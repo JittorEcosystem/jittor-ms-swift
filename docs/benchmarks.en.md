@@ -18,3 +18,5 @@ Use new initial-state and report files for `lora-sft`. Match batch, max length, 
 Synchronize at each real optimizer-step boundary; exclude warmup from the median. Reports retain executed steps, changed parameters, raw timings, input examples/s and hardware/version/full-source identity. Initialization, data encoding, logging and saving are not fully included in step timing; it is not end-to-end throughput. A successful report requires nonzero parameter updates.
 
 Comparison rejects mismatched inputs, parameters, shape settings, hardware and source. It compares time only, not complete gradient/update trajectories. Numerical acceptance follows the [testing rules](testing.en.md). No Jittor hardware timing score is claimed for this new repository.
+
+Use the [fixed training protocol](testing.en.md) for complete gradients and three-step numerical acceptance; timings do not replace it.

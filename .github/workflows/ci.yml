@@ -17,6 +17,8 @@ jobs:
       - run: python tools/support_matrix.py
       - run: python tools/run_upstream_tests.py --help
       - run: python tools/benchmark.py --help
+      - run: python tools/run_training_protocol.py --help
+      - run: python tools/provision_training.py --help
       - run: python tools/check_package.py
       - run: python -m build --no-isolation --outdir "$RUNNER_TEMP/artifacts"
       - run: python tools/check_package.py --artifacts "$RUNNER_TEMP/artifacts"

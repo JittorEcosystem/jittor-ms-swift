@@ -18,3 +18,5 @@ python tools/compare_benchmarks.py --oracle "$STATE/torch.json" --candidate "$ST
 每个真实 optimizer step 起止都同步设备；warmup 不计入中位数。记录执行步数、更新参数、原始逐轮时间、每秒输入样本、硬件/版本/完整源码身份。初始化、数据编码、日志及保存不全部包含在 step 时延内，不能据此宣称端到端吞吐。只有实际非零参数更新才写成功报告。
 
 比较工具拒绝输入、参数、shape 配置、芯片或源码不同的结果。它只比时间，不核验全部梯度/多步数值轨迹；支持升级需按[验收规则](testing.md)另做数值对拍。新仓没有 Jittor 真机测速成绩。
+
+完整梯度和三步训练数值验收使用[固定训练协议](testing.md)，测速结果不替代它。
