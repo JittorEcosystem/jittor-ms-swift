@@ -77,3 +77,12 @@ def test_existing_local_case_records_are_not_dropped():
     case['backends']['cpu']['selection']={'reason':'existing selected case'}
     tasks=vr.make_tasks({'upstream_features':[],'cases':[case]}, {'repository':'https://example.invalid','commit':'abc'}, {})
     assert 'existing selected case' in vr.validation(tasks,{},True)
+
+
+def test_acceptance_criteria_live_in_testing_not_execution_ledger():
+    for suffix in ('','.en'):
+        testing=(ROOT/'docs'/('testing'+suffix+'.md')).read_text()
+        ledger=(ROOT/'docs'/('validation'+suffix+'.md')).read_text()
+        assert '| L2' in testing and '| L2' not in ledger
+        for phrase in ('不是新跑','These are recorded executions','not newly awarded'):
+            assert phrase not in ledger

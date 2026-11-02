@@ -78,7 +78,7 @@ def validation(tasks,results,english,preface=''):
     validate(tasks,results)
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
-           ('Generated from the same scope and evidence as the support matrix. Each task has a stable section. A recorded run is not automatically numerical acceptance.' if english else '与支持表由同一份范围和证据生成，每项任务有固定章节。执行记录不自动等于数值验收。'),'',
+           ('Generated from the same scope and evidence as the support matrix. Each task has a stable section.' if english else '与支持表由同一份范围和证据生成，每项任务有固定章节。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','']
     if preface:lines += [preface,'']
     for task in tasks:
@@ -95,11 +95,11 @@ def validation(tasks,results,english,preface=''):
                 selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
                 selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
                 evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
-                lines.append('| '+device.upper()+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations; no extrapolation' if english else '其他配置；不外推支持'))+' |')
+                lines.append('| '+device.upper()+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
         lines.append('')
     lines+=['<a id="execution-results"></a>','','## '+('Execution summaries' if english else '执行摘要'),'']
     records=runs(results)
-    if not records:lines += [('No official candidate execution is registered. Host/source checks are not model or hardware acceptance.' if english else '尚未登记官方候选端执行。Host/源码检查不代表模型或硬件验收。'),'']
+    if not records:lines += [('No official candidate execution is registered.' if english else '尚未登记官方候选端执行。'),'']
     for key,run in records.items():
         lines+=['<a id="execution-'+anchor(key)+'"></a>','','### '+inline(key),'',
                 '| '+('Field | Recorded value' if english else '字段 | 记录值')+' |','|---|---|']

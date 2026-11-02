@@ -14,7 +14,7 @@
 | TRL | 0.21.0（独立配方） |
 | 本集成包 | 2.0.0.dev1（开发版） |
 
-本仓新验证限于 host 工具与来源契约；Jittor CPU/CUDA/ROCm/Ascend 仍待验收。主仓 tiny Llama FULL SFT 结果保留原历史基线，不作为本仓新通过。详见[功能与芯片支持](docs/support.md)。
+本仓提供 host 工具与来源契约检查；Jittor CPU/CUDA/ROCm/Ascend 仍待验收。详见[功能与芯片支持](docs/support.md)。
 
 ## 开始使用
 

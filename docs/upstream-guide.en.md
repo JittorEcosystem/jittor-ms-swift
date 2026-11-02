@@ -10,7 +10,7 @@ Use [pinned official Swift sources](https://github.com/modelscope/ms-swift/tree/
 - [Inference and deployment](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/docs/source_en/Instruction/Inference-and-deployment.md)
 - [Megatron](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/docs/source_en/Megatron-SWIFT/Quick-start.md)
 
-`support/upstream-catalog.json` statically enumerates model-family, Swift-native tuner, standard/Megatron Trainer, CLI, task and RLHF axes. Denominators remain separate; registrations are not installed dependencies or numerical acceptance. Optional guides and experimental entry points are also pending. Unknown registry constructions fail closed and require extractor review.
+`support/upstream-catalog.json` statically enumerates model-family, Swift-native tuner, standard/Megatron Trainer, CLI, task and RLHF axes. Each axis is maintained separately. Unknown registry constructions fail closed and require extractor review.
 
 ```bash
 python tools/upstream_inventory.py

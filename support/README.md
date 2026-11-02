@@ -1,15 +1,15 @@
 # 支持记录
 
-`scope.json` 是唯一范围，包含自动发现的 upstream_features 和本仓工具 cases；`upstream-catalog.json` 按模型/方法/Trainer/任务等轴枚举分母；`upstream-suites.json` 仅声明精选官方测试。`results.json` 仅记录实际本仓 host 结果与经过审查的 runtime_runs；历史主仓报告单独链接，不填为新通过。`case.template.json` 是新增场景模板。
+`scope.json` 是唯一范围，包含自动发现的 upstream_features 和本仓工具 cases；`upstream-catalog.json` 按模型/方法/Trainer/任务等轴枚举分母；`upstream-suites.json` 仅声明精选官方测试。`results.json` 仅记录实际本仓 host 结果与经过审查的 runtime_runs。`case.template.json` 是新增场景模板。
 
 支持升级需要两侧完整 Swift 源码文件哈希、配套版本、core/compat pin、真实硬件、零fallback、完整逐节点测试生命周期、独立Torch对照及审查的数值断言。每个要求节点还须有 `node_placement[node]`：真实device、正整数tensors_observed、single_process worker_scope以及外部原始驻留trace的64位trace_sha256。通用runner只记录父探针，不能生成这些证据，未补齐时不会授予硬件支持。分布式场景须先扩展逐worker验收协议。
 
 字段：runtime_runs以run id索引；scope的test_nodes列出必需节点，runtime_evidence.<device>引用run id。候选oracle_run_id绑定独立oracle；comparison填写kind=official_assertions、reviewed_nodes、description、有限非负atol/rtol。支持partial/unsupported/not_applicable须填写limitations。新条目默认unverified；删除条目和已验收来源变化须显式复核。
 
-用 `python tools/check_support.py` 和 `python tools/support_matrix.py` 检查；`--update` 生成唯一双语支持表，不自动授予支持。无新设备结果时四芯片均待验收。
+用 `python tools/check_support.py` 和 `python tools/support_matrix.py` 检查；`--update` 生成唯一双语支持表。
 
 <a id="validation-template"></a>
 
 ## 验证模板
 
-`tasks.json` 只保存审查过的中英文任务名称；范围和结果仍是唯一证据来源。`python tools/support_matrix.py --update` 同时生成支持页与验证页，CI 拒绝过期页或任务名称/锚点不一致。支持页仅保留单测一行及任务行，每个设备状态链接稳定验证章节。验证记录保留选择、结果、可读执行摘要和未覆盖配置。计划、失败和不适用理由不得隐藏；部分负面证据不能推导整个任务不支持。验收标准与复现说明放测试或验证页，不新增支持页长章节。
+`tasks.json` 只保存审查过的中英文任务名称；范围和结果仍是唯一证据来源。`python tools/support_matrix.py --update` 同时生成支持页与验证页，CI 拒绝过期页或任务名称/锚点不一致。支持页仅保留单测一行及任务行，每个设备状态链接稳定验证章节。验证记录保留选择、结果、可读执行摘要和未覆盖配置。计划、失败和不适用理由不得隐藏；部分负面证据不能推导整个任务不支持。验收标准与复现说明放测试或验证页，支持页保持精简。

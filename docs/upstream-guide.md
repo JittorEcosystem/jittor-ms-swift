@@ -10,7 +10,7 @@
 - [推理与部署](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/docs/source/Instruction/Inference-and-deployment.md)
 - [Megatron](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/docs/source/Megatron-SWIFT/Quick-start.md)
 
-`support/upstream-catalog.json` 从原始源码静态枚举 model family、Swift-native tuner、标准/Megatron Trainer、CLI、task 和 RLHF 轴。各轴分母独立，不相加成一个支持率；登记不代表依赖已装或数值可用。官方扩展教程和实验入口同样不代表当前支持。新版未知注册结构会拒绝解析，要求显式更新提取器。
+`support/upstream-catalog.json` 从原始源码静态枚举 model family、Swift-native tuner、标准/Megatron Trainer、CLI、task 和 RLHF 轴。各轴分母独立，分别维护。新版未知注册结构会拒绝解析，要求显式更新提取器。
 
 ```bash
 python tools/upstream_inventory.py

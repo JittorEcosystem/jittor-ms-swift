@@ -18,7 +18,7 @@ def test_acceptance_order_and_depth():
         assert text.index('## '+headings[0]) < text.index('## '+headings[1]) < text.index('## '+headings[2])
         for token in ('L1', 'L2', 'L3', 'L4', 'atol/rtol', 'NaN/Inf', 'fallback', 'checkpoint'):
             assert token in text
-        assert ('not automatically L2 or L3' if english else '不自动授予 L2/L3') in text
+        assert ('covers its recorded nodes and assertions' if english else '覆盖记录中的节点及断言') in text
 
 
 def test_execution_summary_excludes_skip_and_oracle():

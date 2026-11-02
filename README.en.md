@@ -14,7 +14,7 @@ Provide a pinned **ms-swift** recipe and validation for **Jittor + jittor.compat
 | TRL | 0.21.0 (separate recipe) |
 | Integration | 2.0.0.dev1 (development release) |
 
-New validation covers host tooling and provenance contracts only; Jittor CPU/CUDA/ROCm/Ascend acceptance remains pending. Main-repository tiny Llama FULL SFT evidence retains its historical baseline and is not a new pass here. See [feature and hardware support](docs/support.en.md).
+Host tooling and provenance checks are available. Jittor CPU/CUDA/ROCm/Ascend acceptance is pending. See [feature and hardware support](docs/support.en.md).
 
 ## Getting started
 
