@@ -23,3 +23,5 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 [主仓历史报告](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md)保留其 `606b602e…` 测量基线：tiny Llama FULL SFT 三步在 CPU/CUDA 的有界 L3，模型族 1/222、Trainer 1/13、task 1/5。不是本仓当前核心 pin、不是新运行，更不是全库支持。历史 Swift 自带 LoRA 与本仓 Trainer `tuner_type=lora` 也不能混同。
 
 本地 `tool-contracts` 场景只覆盖受控 fixture 与工具负向测试，作为维护记录保留，不代表官方工作流验收。
+
+**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。

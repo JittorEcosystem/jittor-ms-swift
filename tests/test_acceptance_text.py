@@ -28,3 +28,11 @@ def test_execution_summary_excludes_skip_and_oracle():
     assert 'runs: 1; fully passed node/hardware combinations: 1' in '\n'.join(current_tests(result, True))
     run['reports'][1]['wasxfail'] = True
     assert 'combinations: 0' in '\n'.join(current_tests(result, True))
+
+
+def test_representative_configuration_does_not_require_all_models():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    text=render(scope,results,True)
+    assert 'Passing every script or model in a directory is not required' in text
+    assert 'not failure of the representative configuration' in text
