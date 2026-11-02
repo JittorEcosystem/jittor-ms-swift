@@ -8,3 +8,5 @@
 - [Feature and hardware support](support.en.md)
 - [Real training-step benchmarks](benchmarks.en.md)
 - [Development and maintenance](development.en.md)
+
+- [Validation records](validation.en.md)

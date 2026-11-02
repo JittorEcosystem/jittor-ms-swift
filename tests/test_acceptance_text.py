@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'tools'))
-from support_matrix import render
+from support_matrix import render_details as render
 from acceptance_text import current_tests
 
 

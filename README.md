@@ -29,6 +29,7 @@
 | 安装与运行 | [安装与运行](docs/quickstart.md) |
 | 测试与验收 | [测试与验收](docs/testing.md) |
 | 功能与芯片支持 | [功能与芯片支持](docs/support.md) |
+| 查看选定配置与执行证据 | [验证记录](docs/validation.md) |
 | 真实训练步测速 | [真实训练步测速](docs/benchmarks.md) |
 | 开发与维护 | [开发与维护](docs/development.md) |
 

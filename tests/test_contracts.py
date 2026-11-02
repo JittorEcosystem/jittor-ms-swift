@@ -167,7 +167,7 @@ def test_support_source_and_generated_pages():
         expected=support_matrix.render(scope,results,english)
         assert expected==(ROOT/'docs'/('support.en.md' if english else 'support.md')).read_text()
         scope['upstream_features'][0]['limitations']='Only measured configuration.'
-        assert 'Only measured configuration.' in support_matrix.render(scope,results,english)
+        assert 'Only measured configuration.' in support_matrix.render_validation(scope,results,english)
         scope['upstream_features'][0].pop('limitations')
 
 def test_package_scripts_relocate(tmp_path):

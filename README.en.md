@@ -29,6 +29,7 @@ New validation covers host tooling and provenance contracts only; Jittor CPU/CUD
 | Installation and usage | [Installation and usage](docs/quickstart.en.md) |
 | Testing and acceptance | [Testing and acceptance](docs/testing.en.md) |
 | Feature and hardware support | [Feature and hardware support](docs/support.en.md) |
+| Inspect selected configurations and execution evidence | [Validation records](docs/validation.en.md) |
 | Real training-step benchmarks | [Real training-step benchmarks](docs/benchmarks.en.md) |
 | Development and maintenance | [Development and maintenance](docs/development.en.md) |
 

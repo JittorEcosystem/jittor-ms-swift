@@ -9,3 +9,5 @@
 - Keep raw logs, caches, models and artifacts outside the repository. Stage task files only.
 
 - No private adapter is currently required. Do not register placeholder hooks or modify Swift/Jittor runtime behavior.
+
+- Keep the fixed support template: concise matrix only, unit tests first, named task rows, per-device links to stable validation anchors. Generate paired support and validation pages together with `tools/support_matrix.py`; retain underlying scope/evidence and task names. New claims still require the existing source/device/evidence gates. Never hand-edit generated statuses.

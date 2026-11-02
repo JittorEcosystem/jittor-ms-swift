@@ -1,0 +1,66 @@
+{
+  "swift/cli/_megatron/export.py": {
+    "zh": "Megatron 模型导出",
+    "en": "Megatron Export"
+  },
+  "swift/cli/_megatron/pt.py": {
+    "zh": "Megatron 预训练",
+    "en": "Megatron Pretraining"
+  },
+  "swift/cli/_megatron/rlhf.py": {
+    "zh": "Megatron 偏好与强化学习训练",
+    "en": "Megatron Preference and reinforcement learning"
+  },
+  "swift/cli/_megatron/sft.py": {
+    "zh": "Megatron 监督微调",
+    "en": "Megatron Supervised fine-tuning"
+  },
+  "swift/cli/app.py": {
+    "zh": "应用交互",
+    "en": "Application interaction"
+  },
+  "swift/cli/deploy.py": {
+    "zh": "模型部署",
+    "en": "Deployment"
+  },
+  "swift/cli/eval.py": {
+    "zh": "模型评估",
+    "en": "Evaluation"
+  },
+  "swift/cli/export.py": {
+    "zh": "模型导出",
+    "en": "Export"
+  },
+  "swift/cli/infer.py": {
+    "zh": "模型推理",
+    "en": "Inference"
+  },
+  "swift/cli/merge_lora.py": {
+    "zh": "LoRA 合并",
+    "en": "LoRA merging"
+  },
+  "swift/cli/pt.py": {
+    "zh": "预训练",
+    "en": "Pretraining"
+  },
+  "swift/cli/rlhf.py": {
+    "zh": "偏好与强化学习训练",
+    "en": "Preference and reinforcement learning"
+  },
+  "swift/cli/rollout.py": {
+    "zh": "采样服务",
+    "en": "Rollout service"
+  },
+  "swift/cli/sample.py": {
+    "zh": "样本生成",
+    "en": "Sample generation"
+  },
+  "swift/cli/sft.py": {
+    "zh": "监督微调",
+    "en": "Supervised fine-tuning"
+  },
+  "swift/cli/web_ui.py": {
+    "zh": "网页交互界面",
+    "en": "Web interface"
+  }
+}

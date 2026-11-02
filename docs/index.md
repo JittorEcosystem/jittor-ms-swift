@@ -8,3 +8,5 @@
 - [功能与芯片支持](support.md)
 - [真实训练步测速](benchmarks.md)
 - [开发与维护](development.md)
+
+- [验证记录](validation.md)

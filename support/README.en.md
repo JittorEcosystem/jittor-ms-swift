@@ -7,3 +7,9 @@ Promotion requires complete installed Swift file hashes on both sides, matched r
 runtime_runs maps run IDs; scope test_nodes declares required nodes and runtime_evidence.<device> selects a run. oracle_run_id binds independent reference evidence. comparison supplies kind=official_assertions, reviewed_nodes, description and finite nonnegative atol/rtol. Partial/unsupported/not_applicable statuses require limitations. New rows start unverified; deletion and provenance changes to accepted rows require explicit review.
 
 Run `python tools/check_support.py` and `python tools/support_matrix.py`; --update generates the unique bilingual matrix without promoting status. All four hardware families remain pending without new evidence.
+
+<a id="validation-template"></a>
+
+## Validation template
+
+`tasks.json` supplies reviewed Chinese/English task names only. Scope and results remain the sole evidence source. `python tools/support_matrix.py --update` regenerates both support and validation pages; CI rejects stale pages or task-name/anchor mismatches. Keep the support page concise: one unit-test row plus task rows, each device linked to a stable validation section. Validation records retain selection, results, readable execution summaries and uncovered configurations. Plans, failures and not-applicable reasons must remain visible; partial negative evidence never rejects a whole task. Acceptance criteria and reproduction belong in testing or validation, not extra support sections.

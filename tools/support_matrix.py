@@ -162,11 +162,11 @@ def feature_sections(scope, results, english):
     return lines
 
 
-def render(scope, results, english):
+def render_details(scope, results, english):
     from acceptance_text import current_tests, acceptance
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','']
     lines += current_tests(results,english)
-    lines += [(('Host contracts: %s passed, %s skipped; no numerical/device acceptance.' if english else '主机契约：%s 通过、%s 跳过；不代表数值或设备验收。') % (results['passed'],results['skipped'])),'']
+    lines += [(('Recorded host contracts: %s passed, %s skipped; no numerical/device acceptance.' if english else '已记录主机契约：%s 通过、%s 跳过；不代表数值或设备验收。') % (results['passed'],results['skipped'])),'']
     if results.get('host_selection'):
         lines += [('Measured host selection: ' if english else '本次 host 验证选择：')+', '.join('`'+path+'`' for path in results['host_selection']),'']
     lines += acceptance(english,tensor_container=False)
@@ -175,6 +175,24 @@ def render(scope, results, english):
     lines += feature_sections(scope,results,english)
     return '\n'.join(lines)
 
+
+def report_inputs(scope):
+    from validation_report import make_tasks
+    lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    return make_tasks(scope,lock,names)
+
+def render(scope, results, english):
+    from validation_report import support
+    return support(report_inputs(scope),results,english)
+
+def render_validation(scope, results, english):
+    from validation_report import validation
+    details=render_details(scope,results,english)
+    heading="## Tests and examples" if english else "## 单测与示例"
+    intro=details.split(heading,1)[0]
+    intro=intro[intro.index("## "):]
+    return validation(report_inputs(scope),results,english,intro)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--update',action='store_true');a=p.parse_args()
@@ -194,5 +212,8 @@ def main():
         path=ROOT/'docs'/('support.en.md' if english else 'support.md');text=render(scope,results,english)
         if a.update:path.write_text(text)
         elif path.read_text()!=text:raise ValueError('Stale support matrix; run --update')
+        path=ROOT/'docs'/('validation.en.md' if english else 'validation.md');text=render_validation(scope,results,english)
+        if a.update:path.write_text(text)
+        elif not path.exists() or path.read_text()!=text:raise ValueError('Stale validation ledger; run --update')
     print('Validated support evidence and bilingual matrix')
 if __name__=='__main__':main()
