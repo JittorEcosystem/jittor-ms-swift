@@ -204,3 +204,11 @@ def test_test_summary_requires_every_target_not_one_pass():
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(support_matrix.feature_sections(scope,results,True))
     for row in rows:row['backends']['cpu']='supported'
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(support_matrix.feature_sections(scope,results,True))
+
+
+def test_public_cli_tasks_remain_independent():
+    catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
+    results=json.loads((ROOT/'support/results.json').read_text())
+    text='\n'.join(support_matrix.feature_sections(scope,results,True))
+    assert '[swift sft](' in text and '[swift rlhf](' in text
+    assert '[swift/cli/sft.py](' not in text

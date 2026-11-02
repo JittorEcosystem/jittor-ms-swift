@@ -136,12 +136,14 @@ def feature_sections(scope, results, english):
         cells.append(value)
     suffix='.en' if english else ''
     lines=['## '+('Tests and examples' if english else '单测与示例'),'',
-           ('Only official candidate evidence contributes to the test summary. Passing selected nodes does not accept every behavior in a module.' if english else '单测汇总仅依据官方候选端证据。选定节点通过不代表模块中全部行为均验收。'),'',
+           ('Each public CLI command is one task; independent commands are not merged into a single cli directory. Only official candidate evidence contributes to the test summary. Passing selected nodes does not accept every behavior in a module.' if english else '每个公开 CLI 命令是一项任务，不将独立命令合并成整个 cli 目录。单测汇总仅依据官方候选端证据。选定节点通过不代表模块中全部行为均验收。'),'',
            '| '+('Item' if english else '项目')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|',
            '| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' |']
     for group in ('examples',):
         for row in (item for item in rows if item['group'] == group):
-            title = row['description_'+language].replace('|', '/')
+            source=row['sources'][0]
+            command=('swift megatron ' if '/_megatron/' in source else 'swift ')+source.rsplit('/',1)[-1].removesuffix('.py').replace('_','-')
+            title=command
             sources = row['sources']
             title = '['+title+']('+base+sources[0]+')'
             if len(sources)>1:

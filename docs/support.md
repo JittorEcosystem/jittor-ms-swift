@@ -31,24 +31,24 @@
 
 ## 单测与示例
 
-单测汇总仅依据官方候选端证据。选定节点通过不代表模块中全部行为均验收。
+每个公开 CLI 命令是一项任务，不将独立命令合并成整个 cli 目录。单测汇总仅依据官方候选端证据。选定节点通过不代表模块中全部行为均验收。
 
 | 项目 | CPU | CUDA | ROCm | Ascend |
 |---|---|---|---|---|
 | [单测](testing.md) | 未验证 | 未验证 | 未验证 | 未验证 |
-| [swift/cli/_megatron/export.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/export.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/_megatron/pt.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/pt.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/_megatron/rlhf.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/rlhf.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/_megatron/sft.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/sft.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/app.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/app.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/deploy.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/deploy.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/eval.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/eval.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/export.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/export.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/infer.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/infer.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/merge_lora.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/merge_lora.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/pt.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/pt.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/rlhf.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rlhf.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/rollout.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rollout.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/sample.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sample.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/sft.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sft.py) | 待验收 | 待验收 | 待验收 | 待验收 |
-| [swift/cli/web_ui.py](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/web_ui.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift megatron export](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/export.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift megatron pt](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/pt.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift megatron rlhf](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/rlhf.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift megatron sft](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/sft.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift app](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/app.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift deploy](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/deploy.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift eval](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/eval.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift export](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/export.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift infer](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/infer.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift merge-lora](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/merge_lora.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift pt](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/pt.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift rlhf](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rlhf.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift rollout](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rollout.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift sample](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sample.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift sft](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sft.py) | 待验收 | 待验收 | 待验收 | 待验收 |
+| [swift web-ui](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/web_ui.py) | 待验收 | 待验收 | 待验收 | 待验收 |
