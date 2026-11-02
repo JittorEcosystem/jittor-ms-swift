@@ -101,19 +101,22 @@ def test_registry_feature_sources_are_complete():
     catalog,paths=inputs();rows=feature_inventory.discover(catalog,paths)
     assert len({row['id'] for row in rows})==len(rows)
     assert all(row['sources'] and set(row['sources'])<=set(paths) for row in rows)
-    for axis in catalog['axes']:
-        assert sum(row['group']==axis['axis'] for row in rows)==axis['count']
+    assert {row['group'] for row in rows}=={'tests','examples'}
+    assert any(row['sources']==['swift/cli/sft.py'] for row in rows)
+    assert not any(row['sources']==['swift/cli/utils.py'] for row in rows)
 
-def test_new_registry_member_starts_unverified():
+def test_new_test_starts_unverified():
     catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
-    changed=copy.deepcopy(catalog);changed['axes'][0]['members'].append({'name':'future','sources':catalog['axes'][0]['members'][0]['sources']})
-    refreshed=support_matrix.refresh_features(scope,changed,paths)
+    changed=copy.deepcopy(catalog);extra='tests/test_future.py';changed['official_test_files'].append(extra)
+    refreshed=support_matrix.refresh_features(scope,changed,paths+[extra])
     new=[row for row in refreshed['upstream_features'] if row['id'] not in {old['id'] for old in scope['upstream_features']}]
     assert len(new)==1 and set(new[0]['backends'].values())=={'unverified'}
 
-def test_new_document_is_discovered():
-    catalog,paths=inputs();extra='docs/source/Instruction/Future.md'
-    assert any(extra in row['sources'] for row in feature_inventory.discover(catalog,paths+[extra]))
+def test_documents_configs_and_helpers_do_not_become_support_rows():
+    catalog,paths=inputs()
+    extra=['docs/source/Instruction/Future.md','examples/config.yaml','swift/cli/utils.py']
+    rows=feature_inventory.discover(catalog,paths+extra)
+    assert not any(path in row['sources'] for path in extra for row in rows)
 
 def test_removal_requires_review():
     catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths);scope['upstream_features'].append({'id':'removed'})

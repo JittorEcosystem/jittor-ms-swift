@@ -21,3 +21,5 @@ Actual installed Swift file sets and recipe versions are verified before/after e
 A parent-process probe cannot establish each test/worker's device. Support promotion additionally requires every node's successful setup/call/teardown, independent oracle, reviewed numerical assertions and per-node tensor-placement traces on both sides. The generic runner never fabricates those traces, so successful execution alone cannot promote hardware support. See [support records](../support/README.en.md).
 
 The [historical main report](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md) retains measurement baseline `606b602e…`: bounded three-step tiny Llama FULL SFT L3 on CPU/CUDA, model-family 1/222, Trainer 1/13, task 1/5. It is not a new run against this repository's core pin and does not establish full-library support. Historical Swift-native LoRA is also distinct from Trainer `tuner_type=lora`.
+
+Local `tool-contracts` cases cover controlled fixtures and tooling negative tests only. They remain maintenance records, not official workflow acceptance.

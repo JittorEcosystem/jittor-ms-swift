@@ -126,14 +126,10 @@ def feature_sections(scope, results, english):
     base = lock['repository'] + '/blob/' + commit + '/'
     labels = {'unverified':'待验收','supported':'已验收','partial':'部分','unsupported':'不支持','not_applicable':'不适用'}
     groups = [group for group in GROUP_TITLES if any(row['group'] == group for row in rows)]
-    lines = ['## '+('Official capability inventory' if english else '官方能力范围'), '',
-             ('Pinned upstream: ' if english else '固定上游：') + '[ms-swift '+lock['version']+' @ '+commit[:12]+']('+base+'README.md)'+('.' if english else '。'), '',
-             (f'{len(rows)} source-backed entries in {len(groups)} groups. Model families, training registries and optional tutorials are separate dimensions and can overlap; the count is not a support percentage or a promise that every cross-product works.' if english else f'按固定源码展开 {len(groups)} 类、{len(rows)} 个能力条目。模型家族、训练注册与可选教程分开列出，存在交叉；条目数不是支持率，也不表示任意组合均可运行。'), '',
-             ('Each source link points to the pinned official implementation, configuration, example or guide. Optional guides and prototype modules remain optional/prototype candidates. A pending row means no Jittor acceptance evidence, not that upstream lacks the capability.' if english else '每行链接到固定版本的官方实现、配置、示例或指南。可选指南和 prototype 模块保留其可选/原型性质。“待验收”表示尚无 Jittor 验收证据，不表示上游没有该能力。'), '',
-             ('This is a review inventory derived from declared entry points, not an exhaustive behavioral specification. Model checkpoints, dtypes, training recipes, worker processes and hardware combinations need separate execution cases. Configuration/source-module/test-file inventories remain available in the [upstream guide](upstream-guide.en.md).' if english else '这是从官方入口发现的验收清单，不是所有行为的完整规格。具体模型 checkpoint、dtype、训练配方、worker 进程和硬件组合仍需分别验收。配置、源码模块和测试文件的完整发现目录见[上游指南](upstream-guide.md)。'), '']
+    lines = []
     for group in groups:
-        lines += ['### '+GROUP_TITLES[group][language], '',
-                  '| '+('Capability / official source' if english else '能力 / 官方依据')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |',
+        lines += ['## '+GROUP_TITLES[group][language], '',
+                  '| '+('Test / script and original path' if english else '测试 / 脚本及原始路径')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |',
                   '|---|---|---|---|---|']
         for row in (item for item in rows if item['group'] == group):
             title = row['description_'+language].replace('|', '/')
@@ -156,39 +152,15 @@ def feature_sections(scope, results, english):
 
 
 def render(scope, results, english):
-    labels = {'unverified':'待验收','supported':'已验收','partial':'部分','unsupported':'不支持','not_applicable':'不适用'}
-    lines = ['# '+('Feature and hardware support' if english else '功能与芯片支持'), '',
-             '[中文](support.md) · [English](support.en.md)', '',
-             ('This is the sole support matrix, generated from scope and evidence. Official capability discovery is not acceptance or a support-rate denominator.' if english else '这是唯一支持范围表，由范围与证据生成。官方能力发现目录不是验收结果，目录数量也不是支持率分母。'), '',
-             ('Host contracts: %s passed, %s skipped; no tensor/device execution. Historical main-repository runs are not current acceptance.' if english else '主机契约：%s 通过、%s 跳过；没有张量/设备执行。主仓历史运行不算本仓当前验收。') % (results['passed'],results['skipped']), '',
-             '| '+('Capability | Host evidence' if english else '能力 | 主机证据')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |', '|---|---|---|---|---|---|']
     from acceptance_text import current_tests, acceptance
-    overview = current_tests(results, english)
-    lines = lines[:4] + overview[:2] + [lines[6], ''] + overview[2:] + [
-        '### '+('Integration tooling contracts' if english else '集成工具契约'), '',
-        ('These are the existing local checks, not the full upstream feature list. Fixture success does not accept an end-to-end workflow.' if english else '以下保留已有本仓检查，不代表上游功能全集。fixture 通过不能提升完整工作流的支持状态。'), '',
-    ] + lines[8:]
-    for case in scope['cases']:
-        title=case.get('description_en',case['description']) if english else case.get('description_zh',case['description'])
-        cells=[]
-        for device in BACKENDS:
-            status=case['backends'][device];cell=status if english else labels[status]
-            if status in ('supported','partial'):
-                run=results['runtime_runs'][case['runtime_evidence'][device]]
-                cell+=' ('+run['hardware']+')'
-            cells.append(cell)
-        host = case['host_contract']
-        if not english:
-            host = {'fixture_subset_passed':'受控 fixture 契约通过', 'tool_negative_controls_only; numerical execution unverified':'工具负向测试；数值待验收'}.get(host, host)
-        if case.get('limitations'):
-            title += '<br>'+('Limit: ' if english else '限制：')+case['limitations'].replace('|','/').replace('\n',' ')
-        lines.append('| '+title+' | '+host+' | '+' | '.join(cells)+' |')
-    lines += ['', *acceptance(english, tensor_container=False), *feature_sections(scope, results, english)]
-    suffix='.en' if english else ''
-    lines += ['', ('Each accepted cell requires matching framework/integration/upstream identity, physical platform, zero fallback delta, full successful lifecycle of every required node and a separate PyTorch oracle with reviewed numerical assertions. Hardware-specific exceptions remain scoped.' if english else '每个已验收单元格都要求框架/集成/上游源码匹配、真实平台、零 fallback 增量、每个要求节点完整通过，以及独立 PyTorch 对照和数值断言审查。单卡结论不能扩展为整个芯片家族。'), '',
-              f'[Testing / 测试](testing{suffix}.md) · [Capability discovery / 能力目录](upstream-guide{suffix}.md) · [Benchmarks / 测速](benchmarks{suffix}.md)', '',
-              ('Update scope and actual evidence, then run `python tools/support_matrix.py --update`. Host tests never automatically grant device support. See the support record schema.' if english else '先更新范围和真实证据，再执行 `python tools/support_matrix.py --update`。主机通过不自动提升设备状态；字段格式见 support 记录说明。'), '']
+    lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','']
+    lines += current_tests(results,english)
+    lines += [(('Host contracts: %s passed, %s skipped; no numerical/device acceptance.' if english else '主机契约：%s 通过、%s 跳过；不代表数值或设备验收。') % (results['passed'],results['skipped'])),'']
+    lines += acceptance(english,tensor_container=False)
+    lines += [('Rows below are original test modules and executable official scripts/CLI entries. Required assets and dependencies follow the pinned source. A module row does not assert every parameterized node passed.' if english else '以下仅列原始测试模块与可执行的官方脚本/CLI 入口。所需资源与依赖以固定来源为准；模块行不表示所有参数化节点均通过。'),'']
+    lines += feature_sections(scope,results,english)
     return '\n'.join(lines)
+
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--update',action='store_true');a=p.parse_args()

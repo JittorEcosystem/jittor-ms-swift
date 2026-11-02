@@ -21,3 +21,5 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 父进程探针不能证明每个测试/worker 的设备。支持升级还要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 不伪造这些 trace，所以其成功结果不能直接升级硬件支持。详见[support 记录](../support/README.md)。
 
 [主仓历史报告](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md)保留其 `606b602e…` 测量基线：tiny Llama FULL SFT 三步在 CPU/CUDA 的有界 L3，模型族 1/222、Trainer 1/13、task 1/5。不是本仓当前核心 pin、不是新运行，更不是全库支持。历史 Swift 自带 LoRA 与本仓 Trainer `tuner_type=lora` 也不能混同。
+
+本地 `tool-contracts` 场景只覆盖受控 fixture 与工具负向测试，作为维护记录保留，不代表官方工作流验收。
