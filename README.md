@@ -45,6 +45,6 @@ tools/              测试、测速和维护工具
 docs/               用户与维护者文档
 ```
 
-每个下游项目独立维护；通用计算能力修回 Jittor，Torch 公共语义修回 compat。本仓不为占位制造 adapter。其他仓可参考此结构，支持结论必须由各自实际测试产生。
+每个下游项目独立维护；通用计算能力修回 Jittor，Torch 公共语义修回 compat。本仓维护 Swift 集成与验证工具。
 
 [许可证](LICENSE.txt) · [官方 ms-swift](https://github.com/modelscope/ms-swift)

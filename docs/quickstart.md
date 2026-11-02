@@ -2,7 +2,7 @@
 
 [English](quickstart.en.md) · [README](../README.md)
 
-此仓库提供固定版本配套与验证工具；**当前不需要 Swift 私有补丁，也不注册占位 adapter**。保留官方 `swift sft`、`swift rlhf`、`SwiftSft` 和 tuner API。使用 Python 3.11、Jittor 所需 C++ 工具链，GPU SDK 单独按平台准备。
+此仓库提供固定版本配套与验证工具；**当前不需要 Swift 私有补丁**。保留官方 `swift sft`、`swift rlhf`、`SwiftSft` 和 tuner API。使用 Python 3.11、Jittor 所需 C++ 工具链，GPU SDK 单独按平台准备。
 
 ```bash
 export STATE="${STATE:-${XDG_STATE_HOME:-$HOME/.local/state}/jittor-ms-swift}"

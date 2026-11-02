@@ -15,7 +15,7 @@ jittor-torch-shim --check
 python -c 'from jittor_ms_swift import check_versions; print(check_versions())'
 ```
 
-Install dependencies before deploying the candidate frontend. Swift is built from a pinned official commit: equal version strings are not source identity. Create a separate native PyTorch oracle environment with the same source/dependencies and no shim:
+Install dependencies before deploying the candidate frontend. Swift is built from a pinned official commit and its installed source files are verified. Create a separate native PyTorch oracle environment with the same source/dependencies and no shim:
 
 ```bash
 python3.11 -m venv "$STATE/oracle-env"

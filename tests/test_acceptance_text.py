@@ -34,5 +34,5 @@ def test_representative_configuration_does_not_require_all_models():
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
     text=render(scope,results,True)
-    assert 'Passing every script or model in a directory is not required' in text
-    assert 'not failure of the representative configuration' in text
+    assert 'The selected configuration defines the acceptance scope' in text
+    assert 'Other configurations remain unverified' in text

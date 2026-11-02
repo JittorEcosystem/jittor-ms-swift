@@ -240,4 +240,3 @@ Measured host selection: `tests/test_contracts.py`, `tests/test_acceptance_text.
 ## Execution summaries
 
 No official candidate execution is registered.
-

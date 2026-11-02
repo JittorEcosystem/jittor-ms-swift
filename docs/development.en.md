@@ -2,7 +2,7 @@
 
 [中文](development.md) · [README](../README.en.md)
 
-Classify failures first: generic computation belongs in Jittor, public Torch semantics in compat, and only Swift-private failures justify an adapter. That set is currently empty. `jittor_ms_swift` checks recipe versions; it registers no module patch and does not replace training loops.
+Classify failures first: generic computation belongs in Jittor, public Torch semantics in compat, and only Swift-private failures justify an adapter. `jittor_ms_swift` checks recipe versions; Swift owns the training loop.
 
 ```bash
 python tools/run_host_tests.py

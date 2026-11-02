@@ -240,4 +240,3 @@ Host 测试选择：`tests/test_contracts.py`, `tests/test_acceptance_text.py`
 ## 执行摘要
 
 尚未登记官方候选端执行。
-

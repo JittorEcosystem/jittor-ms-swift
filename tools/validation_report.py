@@ -65,7 +65,7 @@ def validate(tasks,results):
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
-           ('Select a runnable representative configuration for each task; every script need not pass. Unselected configurations remain unverified. Partial means limited coverage, not a failed representative configuration.' if english else '每项任务选择可运行的代表配置验收，不要求所有脚本通过；未选配置保持未验证。“部分”指覆盖范围有限，不表示代表配置失败。'),'',
+           ('Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.' if english else '每项任务按代表配置验收。未验证配置待验收；部分验证的配置范围见验证记录。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
     for task in tasks:

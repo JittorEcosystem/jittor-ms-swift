@@ -2,7 +2,7 @@
 
 [English](development.en.md) · [README](../README.md)
 
-先分流：通用计算修 Jittor，Torch 公共语义修 compat，只有 Swift 私有断点才考虑 adapter。目前该集合为空，`jittor_ms_swift` 只提供配套版本检查，没有 module-patch entry point，不修改训练循环。
+先分流：通用计算修 Jittor，Torch 公共语义修 compat，只有 Swift 私有断点才考虑 adapter。`jittor_ms_swift` 检查配套版本，训练循环由 Swift 负责。
 
 ```bash
 python tools/run_host_tests.py

@@ -2,7 +2,7 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Select a runnable representative configuration for each task; every script need not pass. Unselected configurations remain unverified. Partial means limited coverage, not a failed representative configuration.
+Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.
 
 [Validation records](validation.en.md) · [Testing and acceptance rules](testing.en.md)
 

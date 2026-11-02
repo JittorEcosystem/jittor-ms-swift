@@ -45,6 +45,6 @@ tools/              Validation, benchmark and maintenance tools
 docs/               User and maintainer documentation
 ```
 
-Maintain one repository per downstream project. General computation belongs in Jittor and public Torch semantics in compat. This repository creates no placeholder adapter. Other repositories can reuse its structure but must earn their own acceptance through testing.
+Maintain one repository per downstream project. General computation belongs in Jittor and public Torch semantics in compat. This repository maintains Swift integration and validation tools.
 
 [License](LICENSE.txt) · [Official ms-swift](https://github.com/modelscope/ms-swift)

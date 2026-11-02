@@ -18,17 +18,17 @@ Repeat `--node tests/<file>::<node>` for exact official selections. Tests remain
 
 Actual installed Swift file sets and recipe versions are verified before/after execution. A version string, source copy or PyTorch self-comparison cannot substitute for Jittor. Raw evidence uses new external files and cannot overwrite earlier records.
 
-A parent-process probe cannot establish each test/worker's device. Support promotion additionally requires every node's successful setup/call/teardown, independent oracle, reviewed numerical assertions and per-node tensor-placement traces on both sides. The generic runner never fabricates those traces, so successful execution alone cannot promote hardware support. See [support records](../support/README.en.md).
+Acceptance requires every node's successful setup/call/teardown, independent oracle, reviewed numerical assertions and per-node tensor-placement traces on both sides. The generic runner supplies the parent-process probe; the acceptance protocol supplies per-node traces. See [support records](../support/README.en.md).
 
 The [historical main report](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md) retains measurement baseline `606b602e…`: bounded three-step tiny Llama FULL SFT L3 on CPU/CUDA, model-family 1/222, Trainer 1/13, task 1/5. Historical Swift-native LoRA is also distinct from Trainer `tuner_type=lora`.
 
 Local `tool-contracts` cases cover controlled fixtures and tooling negative tests only.
 
-**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.
+**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. The selected configuration defines the acceptance scope. Other configurations remain unverified; partial verification records the covered configurations.
 
 ## Fixed training protocol migrated from the core repository
 
-`tools/training/` and `tools/run_training_protocol.py` own the full numerical protocol without importing the core repository's tests. `benchmark.py` remains the timing entry point. This protocol compares identical weights, seeds 0/7/19, every requested gradient and three optimizer updates. Host contracts do not establish numerical or device acceptance.
+`tools/training/` and `tools/run_training_protocol.py` own the full numerical protocol without importing the core repository's tests. `benchmark.py` remains the timing entry point. This protocol compares identical weights, seeds 0/7/19, every requested gradient and three optimizer updates.
 
 ```bash
 # From a clean integration checkout, with Python 3.11 and a C++ toolchain:
@@ -49,7 +49,7 @@ changed installation is rejected rather than accepted from JSON claims alone.
 
 ## Acceptance criteria
 
-**Unverified** means no matching evidence, or evidence lacks the required depth; it does not mean unsupported. Host tests validate fixtures, adapters and tooling only. A bounded accepted cell covers its recorded nodes and assertions.
+**Unverified** means evidence is pending at the required depth. Host tests validate fixtures, adapters and tooling only. A bounded accepted cell covers its recorded nodes and assertions.
 
 | Level | Required evidence |
 |---|---|
@@ -58,6 +58,6 @@ changed installation is rejected rather than accepted from JSON claims alone.
 | L3: training/state parity | Multiple steps: loss, parameters and optimizer-state trajectories; checkpoint save/restore where claimed. |
 | L4: performance acceptance | Synchronize execution, use realistic declared sizes, compare speed and peak memory against an independent baseline with a declared acceptance threshold; timing alone does not qualify. |
 
-Every applicable level requires actual per-node tensor placement on the declared physical device and zero fallback. A parent-process probe is not worker/node proof. CPU, CUDA, ROCm and Ascend results are independent; one board/dtype/model does not accept an entire family. Inference or non-differentiable features may mark backward not applicable only with a specific reason.
+Every applicable level requires actual per-node tensor placement on the declared physical device and zero fallback. Record placement for each worker and node. CPU, CUDA, ROCm and Ascend results are independent. Inference or non-differentiable features may mark backward not applicable only with a specific reason.
 
 Status meanings: **supported** is bounded by linked evidence; **partial** has explicit limits; **unsupported** requires a known incompatibility; **blocked** describes a recorded prerequisite or unresolved failure, not a pass (retain unverified/limitations until resolved); **not applicable** requires a reason.
