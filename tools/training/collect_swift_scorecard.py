@@ -140,7 +140,7 @@ def collect(root, source, checkout, directory, platform_path, baseline, report, 
             'observed_intermediate_gradients': ['embedding_output']},
         'training': training, 'fallback': {'policy': 'error', 'count': 0},
         'evidence': {'command': command, 'report': report,
-            'gate_nodeid': 'tools/training/test_ecosystem_swift.py::EcosystemSwift::test_ms_swift_trainer_full_llama',
+            'gate_nodeid': 'tests/test_ecosystem_swift.py::EcosystemSwift::test_ms_swift_trainer_full_llama',
             'artifacts': artifacts}}
 
 

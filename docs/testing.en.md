@@ -42,3 +42,9 @@ python tools/run_training_protocol.py --oracle-python "$ORACLE_PY" \
 `support/training-protocol.json` pins upstream and core/compat sources. Install both `jittor` and `jittor-compat` from that Git commit; an unproven editable install is rejected. The launcher rejects identical interpreters, existing output directories, missing dependencies and source mismatches, with separate worker caches. CUDA requires an explicitly provisioned toolchain and device; ROCm/Ascend are outside this protocol. The daily CPU workflow runs the complete protocol and retains failure logs externally. Numerical acceptance has not been rerun after migration: `unverified-after-migration` does not upgrade support status.
 
 **Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.
+
+Offline collection also reopens the candidate’s installed Jittor and jittor-compat
+metadata and RECORD files, checks every recorded payload hash, and matches the
+framework commit pinned by the measured integration commit. Retain the candidate
+environment alongside the evidence; a missing environment, empty receipt or
+changed installation is rejected rather than accepted from JSON claims alone.

@@ -42,3 +42,7 @@ python tools/run_training_protocol.py --oracle-python "$ORACLE_PY" \
 `support/training-protocol.json` 固定上游和 core/compat 源码。候选必须分别从固定 Git 提交安装 `jittor` 与 `jittor-compat`，不能用无法证明来源的 editable 安装。执行器拒绝相同解释器、旧输出目录、缺失依赖和来源不符；缓存按两侧隔离。CUDA 需另行配置真实工具链和设备；ROCm/Ascend 尚未接入该协议。每日 CPU workflow 执行完整协议，并在失败时保留外部日志；首次迁移尚未重新执行数值验收，状态为 `unverified-after-migration`，不更新支持页为通过。
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。
+
+离线汇总也会重新读取 candidate 环境中实际安装的 Jittor、jittor-compat 元数据和
+RECORD，核对全部记录的文件哈希，并匹配本次集成提交固定的框架版本。请连同证据保留
+candidate 环境；环境缺失、空回执或安装内容变化都会被拒绝，不能仅凭 JSON 声明验收。

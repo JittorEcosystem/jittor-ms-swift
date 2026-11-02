@@ -34,7 +34,11 @@ def installed_dependencies(site):
 
 
 @pytest.fixture
-def protocol(tmp_path):
+def protocol(tmp_path, monkeypatch):
+    import protocol_runtime
+    from _framework_receipts import framework_receipts
+    monkeypatch.setattr(protocol_runtime, 'framework_source_pin', lambda *_: 'b' * 40)
+    framework = framework_receipts(tmp_path / 'candidate-framework', 'b' * 40)
     dependencies = installed_dependencies(tmp_path / 'installed')
     swift_hashes = dependencies['swift']['installed_files_sha256']
     source = {'repo': 'ms-swift', 'upstream': {'version': '4.5.2', 'commit': 'a' * 40},
@@ -84,6 +88,8 @@ def protocol(tmp_path):
         item = copy.deepcopy(value)
         item.update(runtime=runtime, interpreter={'is_shim': runtime == 'jittor', 'binary_sha256': '1' * 64},
                     fallback_policy='error' if runtime == 'jittor' else None, fallback_count=0)
+        if runtime == 'jittor':
+            item['framework_identity'] = framework
         values.append(item)
     return source, paths, values, [copy.deepcopy(arrays), copy.deepcopy(arrays)]
 
@@ -372,3 +378,18 @@ def test_collector_rejects_unproven_installed_payload(wheel_proof, failure):
         binding['wheel_sha256'] = hashlib.sha256(wheel.read_bytes()).hexdigest()
     with pytest.raises(ValueError):
         validate_installed_payload(source, checkout, wheel, binding)
+
+
+@pytest.mark.parametrize('fault', ['missing', 'wrong-pin', 'empty-receipt', 'changed-captured-file'])
+def test_comparison_rejects_missing_or_changed_framework_identity(protocol, fault):
+    candidate = protocol[2][1]
+    if fault == 'missing':
+        candidate.pop('framework_identity')
+    elif fault == 'wrong-pin':
+        candidate['framework_identity']['jittor']['commit'] = '0' * 40
+    elif fault == 'empty-receipt':
+        candidate['framework_identity']['jittor']['files_sha256'] = {}
+    else:
+        candidate['framework_identity']['jittor']['files_sha256']['jittor/__init__.py'] = '0' * 64
+    with pytest.raises(ValueError, match='framework'):
+        evaluate(protocol)

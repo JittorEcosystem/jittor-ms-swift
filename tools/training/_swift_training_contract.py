@@ -106,6 +106,11 @@ def compare_pair(reference, candidate, source, baseline, *, seed):
                 'Missing actual registered loader/template/Trainer call observations')
         require(value.get('hf_hub_offline') is True, 'Offline guard missing')
         require(value.get('interpreter', {}).get('is_shim') == (runtime == 'jittor'), 'Invalid independent runtime')
+        if runtime == 'jittor':
+            from protocol_runtime import framework_source_pin, validate_framework_identity
+            root = Path(__file__).resolve().parents[2]
+            validate_framework_identity(value.get('framework_identity'), framework_source_pin(root, baseline))
+
         inputs = value.get('observed_inputs', {})
         require(set(inputs) == {'step/%d/observed_input::%s' % (step, name)
                 for step in range(3) for name in value['integer_inputs']}, 'Incomplete real model integer inputs')
