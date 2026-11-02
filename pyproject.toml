@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jittor-ms-swift"
+version = "2.0.0.dev1"
+description = "Pinned ms-swift integration and validation recipe for Jittor"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.txt"}
+dependencies = [
+  "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat",
+  "ms-swift @ https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "transformers==4.56.2", "peft==0.17.1", "accelerate==1.10.1", "trl==0.21.0", "numpy==1.26.4", "pyarrow==19.0.1", "datasets==3.6.0",
+]
+[project.optional-dependencies]
+test = ["pytest==7.4.4", "build", "wheel"]
+[project.urls]
+Repository = "https://github.com/JittorEcosystem/jittor-ms-swift"
+Issues = "https://github.com/JittorEcosystem/jittor-ms-swift/issues"
+[tool.setuptools.packages.find]
+include = ["jittor_ms_swift*"]
+exclude = ["tests*", "upstream*"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "scope": "Selected original files, not full-suite or hardware acceptance. Most upstream model/training tests require separately cached models/data.",
+  "suites": {
+    "sampler-contracts": {
+      "device": "cpu",
+      "nodes": [
+        "tests/general/test_sampler_engine_kwargs.py"
+      ]
+    },
+    "tuners": {
+      "device": "cpu",
+      "nodes": [
+        "tests/tuners/test_swift_base.py"
+      ]
+    }
+  }
+}

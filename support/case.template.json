@@ -1,0 +1,16 @@
+{
+  "id": "new-scenario",
+  "description": "",
+  "tests": [],
+  "host_contract": "unverified",
+  "evidence": "results.json",
+  "backends": {
+    "cpu": "unverified",
+    "cuda": "unverified",
+    "rocm": "unverified",
+    "ascend": "unverified"
+  },
+  "test_nodes": [],
+  "runtime_evidence": {},
+  "limitations": ""
+}

@@ -1,0 +1,9 @@
+include README.md README.en.md LICENSE.txt AGENTS.md compatibility.json
+graft docs
+graft support
+graft tools
+graft tests
+graft examples
+graft upstream
+global-exclude *.py[cod]
+global-exclude __pycache__

@@ -1,0 +1,9 @@
+# Support records
+
+`scope.json` owns the sole scope, with discovered upstream_features and local tooling cases. `upstream-catalog.json` lists separate model/method/Trainer/task denominators; `upstream-suites.json` selects official files. `results.json` contains actual local host results and reviewed runtime_runs only. Historical main-repository reports are linked separately, never counted as new passes. `case.template.json` starts new scenarios.
+
+Promotion requires complete installed Swift file hashes on both sides, matched recipe/core/compat pins, real hardware, zero fallback, every node's full successful lifecycle, independent Torch and reviewed numerical assertions. Each required node also needs node_placement[node]: actual device, positive integer tensors_observed, single_process worker_scope and the 64-character trace_sha256 of its external raw tensor-placement trace. The generic runner records a parent probe only; it cannot fabricate these traces or grant hardware support. Distributed acceptance needs an extended per-worker protocol first.
+
+runtime_runs maps run IDs; scope test_nodes declares required nodes and runtime_evidence.<device> selects a run. oracle_run_id binds independent reference evidence. comparison supplies kind=official_assertions, reviewed_nodes, description and finite nonnegative atol/rtol. Partial/unsupported/not_applicable statuses require limitations. New rows start unverified; deletion and provenance changes to accepted rows require explicit review.
+
+Run `python tools/check_support.py` and `python tools/support_matrix.py`; --update generates the unique bilingual matrix without promoting status. All four hardware families remain pending without new evidence.
