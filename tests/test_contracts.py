@@ -191,3 +191,16 @@ def test_compare_rejects_invalid_timing():
         with pytest.raises(ValueError):compare(oracle,dict(candidate,seconds=[value],median_seconds=value))
     with pytest.raises(ValueError):compare(oracle,dict(candidate,optimizer_steps=[1]))
     with pytest.raises(ValueError):compare(oracle,dict(candidate,upstream_source_after_sha256='changed'))
+
+
+def test_test_summary_requires_every_target_not_one_pass():
+    catalog,paths=inputs();scope=support_matrix.refresh_features({'cases':[]},catalog,paths)
+    results=json.loads((ROOT/'support/results.json').read_text())
+    rows=[row for row in scope['upstream_features'] if row['group']=='tests']
+    text='\n'.join(support_matrix.feature_sections(scope,results,True))
+    assert '| [Unit tests](testing.en.md) | Unverified' in text
+    assert not any('](' in line and '/tests/' in line for line in text.splitlines())
+    rows[0]['backends']['cpu']='supported'
+    assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(support_matrix.feature_sections(scope,results,True))
+    for row in rows:row['backends']['cpu']='supported'
+    assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(support_matrix.feature_sections(scope,results,True))

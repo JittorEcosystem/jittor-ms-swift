@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 50,
+  "passed": 51,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -29,5 +29,9 @@
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "08311f581196b3bae4643c21e8765ea13da3953c2df678342a99d337e725fea6"
+  "raw_log_sha256": "08311f581196b3bae4643c21e8765ea13da3953c2df678342a99d337e725fea6",
+  "host_selection": [
+    "tests/test_contracts.py",
+    "tests/test_acceptance_text.py"
+  ]
 }

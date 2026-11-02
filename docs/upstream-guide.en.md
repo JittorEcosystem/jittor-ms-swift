@@ -20,4 +20,4 @@ python tools/support_matrix.py --update
 
 The unchanged complete `tests/` directory is licensed and hash-locked. Complete `swift/` source lives under isolated static `upstream/snapshot/source/` for registry and installed-file validation, never as the runner's import target. Default suites select only a subset. Training, models, services and distributed tests have additional prerequisites. Official tests execute in an external temporary copy to preserve the immutable snapshot.
 
-The support page lists only original official test modules and executable public CLI entries, with entry declarations checked against the fixed CLI mapping. Registry/config/document inventories remain maintenance data, not support rows.
+The support page combines one unit-test summary with executable public CLI entries; underlying records retain each test module, with entry declarations checked against the fixed CLI mapping. Registry/config/document inventories remain maintenance data, not support rows.

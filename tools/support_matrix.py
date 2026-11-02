@@ -125,12 +125,21 @@ def feature_sections(scope, results, english):
     lock = json.loads((ROOT/'upstream/lock.json').read_text())
     base = lock['repository'] + '/blob/' + commit + '/'
     labels = {'unverified':'待验收','supported':'已验收','partial':'部分','unsupported':'不支持','not_applicable':'不适用'}
-    groups = [group for group in GROUP_TITLES if any(row['group'] == group for row in rows)]
-    lines = []
-    for group in groups:
-        lines += ['## '+GROUP_TITLES[group][language], '',
-                  '| '+('Test / script and original path' if english else '测试 / 脚本及原始路径')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |',
-                  '|---|---|---|---|---|']
+    tests=[row for row in rows if row['group']=='tests']
+    cells=[]
+    for device in BACKENDS:
+        statuses=[row['backends'][device] for row in tests]
+        if any(value in ('supported','partial') for value in statuses):value='Partial' if english else '部分'
+        elif statuses and all(value=='unsupported' for value in statuses):value='Unsupported' if english else '不支持'
+        elif statuses and all(value=='not_applicable' for value in statuses):value='Not applicable' if english else '不适用'
+        else:value='Unverified' if english else '未验证'
+        cells.append(value)
+    suffix='.en' if english else ''
+    lines=['## '+('Tests and examples' if english else '单测与示例'),'',
+           ('Only official candidate evidence contributes to the test summary. Passing selected nodes does not accept every behavior in a module.' if english else '单测汇总仅依据官方候选端证据。选定节点通过不代表模块中全部行为均验收。'),'',
+           '| '+('Item' if english else '项目')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|',
+           '| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' |']
+    for group in ('examples',):
         for row in (item for item in rows if item['group'] == group):
             title = row['description_'+language].replace('|', '/')
             sources = row['sources']
@@ -156,8 +165,10 @@ def render(scope, results, english):
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','']
     lines += current_tests(results,english)
     lines += [(('Host contracts: %s passed, %s skipped; no numerical/device acceptance.' if english else '主机契约：%s 通过、%s 跳过；不代表数值或设备验收。') % (results['passed'],results['skipped'])),'']
+    if results.get('host_selection'):
+        lines += [('Measured host selection: ' if english else '本次 host 验证选择：')+', '.join('`'+path+'`' for path in results['host_selection']),'']
     lines += acceptance(english,tensor_container=False)
-    lines += [('Rows below are original test modules and executable official scripts/CLI entries. Required assets and dependencies follow the pinned source. A module row does not assert every parameterized node passed.' if english else '以下仅列原始测试模块与可执行的官方脚本/CLI 入口。所需资源与依赖以固定来源为准；模块行不表示所有参数化节点均通过。'),'']
+    lines += [('The table combines one unit-test summary with executable official scripts/CLI entries. Required assets and dependencies follow the pinned source. A module row does not assert every parameterized node passed.' if english else '表格将单测汇总为一行，与可执行的官方脚本/CLI 入口并列。所需资源与依赖以固定来源为准；模块行不表示所有参数化节点均通过。'),'']
     lines += feature_sections(scope,results,english)
     return '\n'.join(lines)
 
