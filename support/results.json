@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 48,
+  "passed": 50,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -21,11 +21,13 @@
     "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
     "tools/feature_inventory.py": "098618302a2c195b1d0360b5584537a00a0f31649d4e2ad492c3fd37c8748f61",
     "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
-    "tools/support_matrix.py": "99709773e14597a8db6a0530d39a3de45fd5ec1f3549d2abed8fe5c799c74a11",
+    "tools/support_matrix.py": "25d3e15a8fb6b8e68c7db82558965bfd455e8da1dd1f27ff61b4352b92654bad",
     "tests/conftest.py": "44a6854401525359489f9f65cc807fcda1a673308223e450c30f964c4ae9be65",
-    "tests/test_contracts.py": "63e7bd5179a0e80b7f5b6eaf6e7ecc3b980d774212b3b00ea1231b8c4f7a6db6"
+    "tests/test_contracts.py": "63e7bd5179a0e80b7f5b6eaf6e7ecc3b980d774212b3b00ea1231b8c4f7a6db6",
+    "tools/acceptance_text.py": "63ddf602ba575337eca466c71859c840c7f29f1d8f8bdc84fd546d52e64af333",
+    "tests/test_acceptance_text.py": "eabb045bf58eeb868dafaf290f48821e7d56998dd5579087bf349f1ecd59746a"
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "5097c1dca610d2b1ccd44a56b2a292cb86daba266f617ab615211b63e082a1ad"
+  "raw_log_sha256": "08311f581196b3bae4643c21e8765ea13da3953c2df678342a99d337e725fea6"
 }
