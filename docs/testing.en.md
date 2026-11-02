@@ -24,6 +24,8 @@ The [historical main report](https://github.com/Jittor/jittor/blob/0a23c2410cf35
 
 Local `tool-contracts` cases cover controlled fixtures and tooling negative tests only. They remain maintenance records, not official workflow acceptance.
 
+**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.
+
 ## Fixed training protocol migrated from the core repository
 
 `tools/training/` and `tools/run_training_protocol.py` own the full numerical protocol without importing the core repository's tests. `benchmark.py` remains the timing entry point. This protocol compares identical weights, seeds 0/7/19, every requested gradient and three optimizer updates. Host contracts do not establish numerical or device acceptance.
