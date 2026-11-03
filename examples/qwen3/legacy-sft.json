@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "id": "qwen3-tiny-legacy-sft-convergence-resume",
+  "status": "historical_workload_not_executable",
+  "source_record": {
+    "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+    "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/manifest.md",
+    "sha256": "6440b6e208b31971b76d3da972d524634e8188bc5a2325c82c645629a8e285dd"
+  },
+  "model_scope": "Local synthetic two-layer tiny Qwen3; not official full-size weights",
+  "recorded_parameters": {
+    "dtype": "float32",
+    "attention": "SDPA boolean mask",
+    "tuner": "PEFT LoRA",
+    "target_projections": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ],
+    "rank": 4,
+    "alpha": 8,
+    "dropout": 0,
+    "batch_size": 2,
+    "shuffle": false,
+    "max_length": 64,
+    "updates": 32,
+    "checkpoint_update": 16,
+    "optimizer": "fused AdamW",
+    "learning_rate": 0.0005,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-06,
+    "scheduler": "constant",
+    "seed": 0,
+    "data_seed": 1
+  },
+  "input": "Original fixed eight-row fixture; not yet ported.",
+  "current_repository_acceptance": false,
+  "limitations": [
+    "Original runners, observer and inputs require separate migration.",
+    "Historical cross-runtime floats were diagnostic only; do not infer current L2."
+  ]
+}

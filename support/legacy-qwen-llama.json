@@ -1,0 +1,492 @@
+{
+  "schema_version": 1,
+  "purpose": "Historical Qwen and Llama evidence; never current support.",
+  "external_export": {
+    "variable": "LEGACY_HISTORY_EXPORT",
+    "sha256": "2231f48bfb9ac44f4f4e87a64fedb3831b5036892f56acedf3a424f4c0cbab9e"
+  },
+  "source_matrix": {
+    "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+    "relative_path": "ms-swift-jittor-adaptation-matrix.md",
+    "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef"
+  },
+  "source_matrix_lines": 3138,
+  "discovery": {
+    "indexed_run_directories": 682,
+    "meaning": "Includes retries, diagnostics and blocked attempts; not a supported-case count.",
+    "individual_review_complete": false
+  },
+  "source_records": [
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "ms-swift-jittor-adaptation-matrix.md",
+      "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen2-adapter-public-20261006/manifest.md",
+      "sha256": "2ad6b1e5f78bc035eead06db7e4d512f637ede2e23f62f123cb34ae03ff342d5"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/manifest.md",
+      "sha256": "6440b6e208b31971b76d3da972d524634e8188bc5a2325c82c645629a8e285dd"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/paired-audit.json",
+      "sha256": "cf39df5a338ec94e5e538d4a9fc48b0750e1ebda6cce11ad2eeb70101b589b10"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/manifest.json",
+      "sha256": "4c76b7696c88fb1ae3ae3a9eb5a243482bed69b98b0f9accee26b5c378e3aa1c"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/comparison.json",
+      "sha256": "0ac2c2ad4d46c1c7e7da86ccd7b0dd3ad31ade55033c4d4ad52989919da71ac3"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/manifest.json",
+      "sha256": "9d9cfb3dbffac376a869413fb4c1da12f218fff1982b8996e546cf6e291d80df"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/comparison.json",
+      "sha256": "6d92acbc939eb5174ffa9fa69767e5bc888fee86f80ce124b665e8ece5a9f67a"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/qwen3-0.6b-public-infer-cachedecode-passive-refs-world1-20261018-r22/manifest.json",
+      "sha256": "5bcb866e5b622a5ed7a6cdb24653c8d1f65494648ede666b6d51d868ca2c6aa6"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/peft-lora-resume-20260930/manifest.md",
+      "sha256": "1708b9c927cd2467308c5feca3270b318026c5547c9e145fe5ebc72065024356"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/grpo-world2-20261007/manifest.md",
+      "sha256": "31929ac23fef8c3ded34d72745ce38e42c228f09ebf39ea7d87569a50344ff8b"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/orpo-world2-rngfix-20261007/manifest.md",
+      "sha256": "00543205a4a18429850f2f43343023c53059a7df22ecc4cf59ad456753c60e64"
+    },
+    {
+      "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+      "relative_path": "runs/dpo-world2-2x-full-compare-20261009-fix03/manifest.md",
+      "sha256": "4742949b31ec6aea0240f37bf8a94c01bff511c0a036bd42f69980694f5233fe"
+    }
+  ],
+  "historical_cases": [
+    {
+      "id": "qwen2-tiny-adapter-public",
+      "model_scope": "Synthetic Qwen2: 2 layers, hidden 64, vocab 128",
+      "backend": "ascend",
+      "kind": "historical_training_and_inference",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen2-adapter-public-20261006/manifest.md",
+          "sha256": "2ad6b1e5f78bc035eead06db7e4d512f637ede2e23f62f123cb34ae03ff342d5"
+        }
+      ],
+      "observations": {
+        "jittor_checkout": "9071f3d87b77632a4159b443404d63d912680a4c",
+        "training_steps": 3,
+        "trainable_tensors": 8,
+        "training_max_abs_delta": 3.27825546e-07,
+        "inference_max_logit_abs": 1.1920929e-07,
+        "token_ids_exact": true,
+        "fallback_count": 0,
+        "jobs": [
+          "1296",
+          "1297",
+          "1298",
+          "1299",
+          "1300",
+          "1301",
+          "1302"
+        ]
+      },
+      "limitations": [
+        "Synthetic tokenizer/input, not official Qwen weights or tokenizer.",
+        "Public complete training restore, multi-rank and steady-state performance were not validated."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-sft-convergence-resume",
+      "model_scope": "Synthetic 2-layer Qwen3 FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_functional_training_and_recovery",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/manifest.md",
+          "sha256": "6440b6e208b31971b76d3da972d524634e8188bc5a2325c82c645629a8e285dd"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/paired-audit.json",
+          "sha256": "cf39df5a338ec94e5e538d4a9fc48b0750e1ebda6cce11ad2eeb70101b589b10"
+        }
+      ],
+      "observations": {
+        "jittor_checkout": "9d2aa047bb6abbd4c38ec847606c6045bde701a6",
+        "source_dirty": true,
+        "source_diff_sha256": "bbb9a2f31dd480270eda9ad0404413dad00ff8ec1b68122a9550b1a805f1d105",
+        "native_job": "2532",
+        "candidate_job": "2534",
+        "continuous_updates": 32,
+        "checkpoint_update": 16,
+        "resume_updates": 16,
+        "same_runtime_resume_and_next_batch_checked": true,
+        "cross_runtime_float_threshold_applied": false,
+        "paired_audit": {
+          "run_key": "qwen3-sdpa-convergence-resume-20261012-r2",
+          "initial_full_model_exact": {
+            "arrays": 42,
+            "values": 94160,
+            "max_abs": 0.0,
+            "exact_required": true
+          },
+          "initial_trainable_locked_exact": {
+            "arrays": 16,
+            "values": 3584,
+            "max_abs": 0.0,
+            "exact_required": true
+          },
+          "continuous": {
+            "batches_exact": 32,
+            "numeric_diagnostics": {
+              "logits": {
+                "snapshots": 32,
+                "values": 73728,
+                "max_abs": 2.086162567138672e-07
+              },
+              "gradient": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 7.35744833946228e-08
+              },
+              "pre-update": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 5.960464477539062e-07
+              },
+              "post-update": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 5.979090929031372e-07
+              },
+              "optimizer": {
+                "steps": 32,
+                "values": 229888,
+                "max_abs": 2.7939677238464355e-08
+              }
+            }
+          },
+          "resume": {
+            "batches_exact": 16,
+            "numeric_diagnostics": {
+              "logits": {
+                "snapshots": 16,
+                "values": 36864,
+                "max_abs": 1.7881393432617188e-07
+              },
+              "gradient": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 7.636845111846924e-08
+              },
+              "pre-update": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 5.941838026046753e-07
+              },
+              "post-update": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 5.960464477539062e-07
+              },
+              "optimizer": {
+                "steps": 16,
+                "values": 114944,
+                "max_abs": 2.9802322387695312e-08
+              }
+            }
+          },
+          "acceptance": "QWEN3_PUBLIC_SFT_L0_L3_PASS"
+        }
+      },
+      "limitations": [
+        "Per-runtime loss-window descent and resume checks used the historical functional contract.",
+        "Cross-runtime floating-point differences were diagnostic; do not promote to current numerical acceptance.",
+        "No full-size Qwen or multi-rank claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-eager-generation",
+      "model_scope": "Local tiny Qwen3 fixture",
+      "backend": "ascend",
+      "kind": "historical_public_generation",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/manifest.json",
+          "sha256": "4c76b7696c88fb1ae3ae3a9eb5a243482bed69b98b0f9accee26b5c378e3aa1c"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/comparison.json",
+          "sha256": "0ac2c2ad4d46c1c7e7da86ccd7b0dd3ad31ade55033c4d4ad52989919da71ac3"
+        }
+      ],
+      "observations": {
+        "pass": true,
+        "candidate_backend": "acl",
+        "candidate_fallback_count": 0,
+        "candidate_fallback_policy": "error",
+        "inputs_exact": true,
+        "loaded_parameters_exact": true,
+        "greedy_token_ids_exact": true,
+        "logits_tolerance": {
+          "atol": 1e-05,
+          "rtol": 0.0001
+        },
+        "max_logit_abs": 0.0,
+        "historical_layer_labels": {
+          "L0": "passed",
+          "L1": "passed",
+          "L2": "not_applicable",
+          "L3": "not_applicable",
+          "L4": "passed",
+          "L5": "not_run"
+        },
+        "snapshot_count": 10,
+        "source_baseline": "e400f3ff211e2417a888eebede518fd7e3ffbca5"
+      },
+      "limitations": [
+        "Historical L4 meant public-workflow evidence, not current L4 performance.",
+        "One fixed prompt, greedy eager attention, four-token cap; no full-size Qwen claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-beam2-generation",
+      "model_scope": "Local tiny Qwen3 fixture",
+      "backend": "ascend",
+      "kind": "historical_public_generation",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/manifest.json",
+          "sha256": "9d9cfb3dbffac376a869413fb4c1da12f218fff1982b8996e546cf6e291d80df"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/comparison.json",
+          "sha256": "6d92acbc939eb5174ffa9fa69767e5bc888fee86f80ce124b665e8ece5a9f67a"
+        }
+      ],
+      "observations": {
+        "pass": true,
+        "candidate_backend": "acl",
+        "candidate_fallback_count": 0,
+        "candidate_fallback_policy": "error",
+        "inputs_exact": true,
+        "loaded_parameters_exact": true,
+        "greedy_token_ids_exact": true,
+        "logits_tolerance": {
+          "atol": 1e-05,
+          "rtol": 0.0001
+        },
+        "max_logit_abs": 0.0,
+        "historical_layer_labels": {
+          "L0": "passed: fresh current-source ACL build/check, registry structure 1/1, strict signed Mod ACL regression, native/candidate preflight",
+          "L1": "passed: public swift infer beam2, 4 outputs/16 tokens/37 snapshots; strict gate confirms ACL/error/0",
+          "L2": "not_applicable",
+          "L3": "not_applicable",
+          "L4": "passed: job4724 compares all 37 snapshots; 16 logits max abs diff 0, atol=1e-5/rtol=1e-4",
+          "L5": "not_run"
+        },
+        "snapshot_count": 37,
+        "source_baseline": "e400f3ff211e2417a888eebede518fd7e3ffbca5"
+      },
+      "limitations": [
+        "Historical L4 meant public-workflow evidence, not current L4 performance.",
+        "No training, full-size Qwen or current-source hardware claim.",
+        "Beam2 retained inference output after a wrapper error and used a separate post-gate; do not infer the original wrapper exited successfully."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-0.6b-cachedecode-r22",
+      "model_scope": "Qwen3-0.6B",
+      "backend": "ascend",
+      "kind": "historical_attempt_not_accepted",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-0.6b-public-infer-cachedecode-passive-refs-world1-20261018-r22/manifest.json",
+          "sha256": "5bcb866e5b622a5ed7a6cdb24653c8d1f65494648ede666b6d51d868ca2c6aa6"
+        }
+      ],
+      "observations": {
+        "source_commit": "2fdaa978d2a955b2144e682d825b164670980e69",
+        "candidate_job": "5358",
+        "terminal_comparison_verified": false
+      },
+      "limitations": [
+        "Collected manifest describes intended checks and has no verified terminal comparison.",
+        "Do not infer full-size cache/generation acceptance from this attempt."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-peft-resume",
+      "model_scope": "Tiny Llama FP32 PEFT LoRA",
+      "backend": "ascend",
+      "kind": "historical_microcheck",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/peft-lora-resume-20260930/manifest.md",
+          "sha256": "1708b9c927cd2467308c5feca3270b318026c5547c9e145fe5ebc72065024356"
+        }
+      ],
+      "observations": {
+        "job": "949",
+        "checkout": "0a2ea64ea35004ff513f0791e9610fdfaf6a8a45",
+        "save_after_updates": 2,
+        "resume_to_update": 3,
+        "same_runtime_trace_exact": true,
+        "cross_runtime_resumed_weight_max_abs": 1.0356307029724121e-06,
+        "candidate_fallback_count": 0
+      },
+      "limitations": [
+        "PEFT microcheck, not complete public Swift Trainer recovery.",
+        "No public Trainer RNG/scheduler/dataloader-state acceptance; no full-size Llama claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-grpo-world2",
+      "model_scope": "Tiny Llama FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_training_and_internal_recovery",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/grpo-world2-20261007/manifest.md",
+          "sha256": "31929ac23fef8c3ded34d72745ce38e42c228f09ebf39ea7d87569a50344ff8b"
+        }
+      ],
+      "observations": {
+        "checkout": "a4fa5b2801bef077b54d9bf669c08c1b3c6b4b37",
+        "ranks": 2,
+        "backend": "HCCL",
+        "updates_before_save": 3,
+        "resume_to_update": 4,
+        "same_runtime_state_comparison_mismatches": 0,
+        "jobs": [
+          "1372",
+          "1373",
+          "1374",
+          "1375",
+          "1376",
+          "1377",
+          "1378",
+          "1379"
+        ]
+      },
+      "limitations": [
+        "Native and candidate sampled different rollouts; no complete cross-runtime numerical acceptance.",
+        "Frozen-base and raw next-batch evidence had gaps; full-size, multi-host and performance not established."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-orpo-world2-withdrawn",
+      "model_scope": "Tiny Llama FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_diagnostic_with_withdrawn_target_acceptance",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/orpo-world2-rngfix-20261007/manifest.md",
+          "sha256": "00543205a4a18429850f2f43343023c53059a7df22ecc4cf59ad456753c60e64"
+        }
+      ],
+      "observations": {
+        "jobs": [
+          "1406",
+          "1407",
+          "1408",
+          "1409"
+        ],
+        "historical_numeric_comparison_failure_count": 0,
+        "actual_logged_jittor_version": "1.3.11.0",
+        "per_rank_physical_residency_trace_complete": false,
+        "forward_logits_snapshots_present": false,
+        "target_version_acceptance_withdrawn": true
+      },
+      "limitations": [
+        "Later audits override the initial success section: missing physical residency/forward evidence.",
+        "Actual runtime was Jittor1.3.11, not the target2.0-refactor; target historical L0-L5 were reset to not-run.",
+        "Keep numerical results as diagnostics; do not restore an obsolete pass badge."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "dpo-world2-comparator-fixture-pending",
+      "model_scope": "Historical tiny-model DPO world2 audit; exact fixture still to reconcile",
+      "backend": "ascend",
+      "kind": "historical_comparator_only",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/dpo-world2-2x-full-compare-20261009-fix03/manifest.md",
+          "sha256": "4742949b31ec6aea0240f37bf8a94c01bff511c0a036bd42f69980694f5233fe"
+        }
+      ],
+      "observations": {
+        "comparator_job": "1905",
+        "checks": 170,
+        "failures": 0,
+        "max_abs_delta": 1.1920928955078125e-07,
+        "reused_model_jobs": [
+          "1783",
+          "1887",
+          "1888"
+        ]
+      },
+      "limitations": [
+        "Comparator correction only; model execution was reused, not rerun.",
+        "Recover original model/source/observer records before assigning a precise model or target acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    }
+  ],
+  "pending": [
+    "Port exact original runners and inputs after hash/source review.",
+    "Reconcile the remaining indexed runs with matrix amendments; directory existence is not acceptance.",
+    "Keep historical level definitions and subsequent withdrawals; apply current protocol only to new verified runs."
+  ]
+}

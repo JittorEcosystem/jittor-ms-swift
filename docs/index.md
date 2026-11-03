@@ -10,3 +10,4 @@
 - [开发与维护](development.md)
 
 - [验证记录](validation.md)
+- [历史资产与迁移边界](legacy-migration.md)

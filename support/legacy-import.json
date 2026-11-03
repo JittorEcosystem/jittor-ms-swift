@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+  "source_branch": "migration/legacy-ms-swift",
+  "source_commit": "3e13e819eccb7ce42d8a7bb6de627c307254ec95",
+  "previous_source_commit": "4bb0f4e341f380e3896fdcb0eabb3f617569fc40",
+  "destination_base": "08f2f16bd9859d438d79567e0bf51ecc20c76251",
+  "remote_main_at_audit": "01c549c6adc342a7a516b8a9395da4ddd457148c",
+  "remote_legacy_branch_at_audit": null,
+  "remote_note": "Read-only ls-remote returned main; legacy branch was absent. Import uses the pinned local source commit.",
+  "current_repository_acceptance": false,
+  "raw_external_evidence_reverified": false,
+  "policy": "Historical assets only. No runtime_runs or support statuses are imported. source_sha256 records original bytes; only the paired migration overview is adapted to the destination template.",
+  "assets": [
+    {
+      "path": "docs/legacy-migration.md",
+      "source_sha256": "c5ec3f824df4d74b5ed73fdb6b63ef37a4623ad797ebcf5356f7bdc4f1ca0a4f"
+    },
+    {
+      "path": "docs/legacy-migration.en.md",
+      "source_sha256": "1e9a2d07e15253a8380ade64a90aeda445d84e245b0f366ed7b2d449142e2473"
+    },
+    {
+      "path": "support/legacy-evidence.json",
+      "source_sha256": "e5d8af5aca238431edcf3dccb7777f8e76e1b02a7cab0121755b33b637bb91bc"
+    },
+    {
+      "path": "support/legacy-qwen-llama.json",
+      "source_sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c"
+    },
+    {
+      "path": "examples/deepseek_v2_lite/README.md",
+      "source_sha256": "51a13b650621fe10e1e3f4d522fe478afec72d244d025514dfa0ec311d29b172"
+    },
+    {
+      "path": "examples/deepseek_v2_lite/README.en.md",
+      "source_sha256": "434efb001b27de1fde324569a6ecc48f8b98be3de1051f2a58fb14593ac77026"
+    },
+    {
+      "path": "examples/deepseek_v2_lite/legacy-sft-cuda.json",
+      "source_sha256": "802db6070e27c5b817d29ac1cf70a6914b90736d2b1d08386e15fe5e69b72f41"
+    },
+    {
+      "path": "examples/deepseek_v2_lite/sft-input.jsonl",
+      "source_sha256": "654c6991465afc91538ab090b4e28d65242952738d66413a638193b8ad69dcfc"
+    },
+    {
+      "path": "examples/qwen3/README.md",
+      "source_sha256": "deab32291f42945c60314aef9ec4404668af58ca82dab30fa15bb131c4a07c7d"
+    },
+    {
+      "path": "examples/qwen3/README.en.md",
+      "source_sha256": "529e6281dae57d9aac2feb7761483e38982878d4f1a3a367c9c9ffdde6933218"
+    },
+    {
+      "path": "examples/qwen3/legacy-sft.json",
+      "source_sha256": "28c6b5849dd50e75e168257313caddef2f7a8650f8e8ba0a01922f3542a7103c"
+    }
+  ]
+}

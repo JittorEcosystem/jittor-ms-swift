@@ -10,3 +10,4 @@
 - [Development and maintenance](development.en.md)
 
 - [Validation records](validation.en.md)
+- [Historical assets and migration boundaries](legacy-migration.en.md)

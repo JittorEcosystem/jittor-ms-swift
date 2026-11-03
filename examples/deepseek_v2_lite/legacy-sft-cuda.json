@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "deepseek-v2-lite-cuda-legacy-sft",
+  "status": "historical_recipe_not_validated_on_current_pins",
+  "executable_by_repository_runner": false,
+  "model": {
+    "id": "deepseek-ai/DeepSeek-V2-Lite",
+    "revision": "604d5664dddd88a0433dbae533b7fe9472482de0",
+    "weight_shard_sha256": {
+      "model-00001-of-000004.safetensors": "0d7e9f39bde40111a4c0f390b87497dce4565cf578d916395e6b2c7851f1e8da",
+      "model-00002-of-000004.safetensors": "e0656832b0d594b4a64cad40ff8465231de6ed44c854f74f6b217797660aa4bb",
+      "model-00003-of-000004.safetensors": "843ec689624f3a520526e040f0326c4dc9865e8172942ca98a084fe136fdb21a",
+      "model-00004-of-000004.safetensors": "cfb51658f67cedfbbc4d62ad14187830ceec8ee82c788c5f718feea98905ef31"
+    }
+  },
+  "source": {
+    "jittor_commit": "a2afaf13983dc9348cde9d51093cdbff1239a6ae",
+    "swift_commit": "e1417c0ac378df3dac37010f51ffaeedea9f2911",
+    "complete_companion_versions": "not established by this run record"
+  },
+  "topology": {
+    "processes": 1,
+    "gpus": 4,
+    "placement": "device_map auto across allocated CUDA GPUs",
+    "distributed_training": false
+  },
+  "public_entrypoint": [
+    "python",
+    "-u",
+    "-m",
+    "swift.cli.main",
+    "sft"
+  ],
+  "arguments": [
+    "--model",
+    "${MODEL_DIR}",
+    "--model_type",
+    "deepseek_v2",
+    "--template",
+    "deepseek",
+    "--dataset",
+    "${RECIPE_DIR}/sft-input.jsonl",
+    "--tuner_type",
+    "lora",
+    "--tuner_backend",
+    "peft",
+    "--target_regex",
+    ".*\\.layers\\.26\\.self_attn\\.(q_proj|kv_a_proj_with_mqa|kv_b_proj|o_proj)",
+    "--lora_rank",
+    "8",
+    "--lora_alpha",
+    "32",
+    "--lora_dropout",
+    "0.05",
+    "--device_map",
+    "auto",
+    "--max_memory",
+    "{0:\"20GiB\",1:\"20GiB\",2:\"20GiB\",3:\"20GiB\"}",
+    "--torch_dtype",
+    "bfloat16",
+    "--bf16",
+    "true",
+    "--attn_impl",
+    "eager",
+    "--per_device_train_batch_size",
+    "1",
+    "--gradient_accumulation_steps",
+    "1",
+    "--max_length",
+    "64",
+    "--max_steps",
+    "1",
+    "--save_strategy",
+    "steps",
+    "--save_steps",
+    "1",
+    "--logging_steps",
+    "1",
+    "--report_to",
+    "none",
+    "--gradient_checkpointing",
+    "false",
+    "--split_dataset_ratio",
+    "0",
+    "--dataloader_num_workers",
+    "0",
+    "--add_version",
+    "false",
+    "--output_dir",
+    "${RUN_DIR}/output",
+    "--custom_register_path",
+    "${LEGACY_OBSERVER}",
+    "--callbacks",
+    "last_block_lora_evidence_v1"
+  ],
+  "input_sha256": "654c6991465afc91538ab090b4e28d65242952738d66413a638193b8ad69dcfc",
+  "source_records": [
+    {
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/runs/140827/command.txt",
+      "sha256": "5d820fd634c1755e46304d641482f0bcb5c827dd6ae45c5a96b349a28ab33913"
+    },
+    {
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/runs/140827/run-evidence.json",
+      "sha256": "ba993fc2903af427033d57b09d827a90f52a4054858cb6d4d4ea04ba721cfd6b"
+    },
+    {
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/base16b-one-step.jsonl",
+      "sha256": "654c6991465afc91538ab090b4e28d65242952738d66413a638193b8ad69dcfc"
+    }
+  ],
+  "external_dependencies": {
+    "LEGACY_OBSERVER": {
+      "status": "not migrated; requires source review and version-porting",
+      "historical_sha256": "45d36a7ce728009519a8eb1c4a8760707d2121115708047496adf297c647a9e0"
+    }
+  },
+  "limitations": [
+    "One optimizer update only; no convergence or fresh-process recovery evidence.",
+    "Placeholders are documentation; no automatic shell expansion or runner is provided.",
+    "Historical observer and all dependency sources must be reviewed before execution.",
+    "Do not replace current repository pins or disable source guards to run this recipe."
+  ]
+}

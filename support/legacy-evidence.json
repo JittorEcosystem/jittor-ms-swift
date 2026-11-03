@@ -1,0 +1,432 @@
+{
+  "schema_version": 1,
+  "purpose": "Provenance-preserving migration; historical results do not update current support.",
+  "repository_baseline": "04e272a18b2d18c0cdf528f54dc808b00481320f",
+  "current_framework_pin": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "current_swift_pin": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "current_support_updated": false,
+  "external_state_roots": {
+    "LEGACY_CUDA_STATE": "Existing CUDA DeepSeek project state; configure locally.",
+    "LEGACY_ASCEND_STATE": "Existing Ascend DeepSeek project state; configure locally."
+  },
+  "source_inventory": [
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/runs/140827/command.txt",
+      "sha256": "5d820fd634c1755e46304d641482f0bcb5c827dd6ae45c5a96b349a28ab33913"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/base16b-one-step.jsonl",
+      "sha256": "654c6991465afc91538ab090b4e28d65242952738d66413a638193b8ad69dcfc"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/runs/140827/run-evidence.json",
+      "sha256": "ba993fc2903af427033d57b09d827a90f52a4054858cb6d4d4ea04ba721cfd6b"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/full-base-lastblock-lora-140827-report.md",
+      "sha256": "3edf3e5e200e3316f760195da85552b006d009e10b4769a21a1fc1fb19961772"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/status.json",
+      "sha256": "4ec9e304835ae2d014ff784f28870a14d63cb36fecc245295edcd0813b728a29"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/forward/status.json",
+      "sha256": "8e5b8feb55cff138ae6163895da726e50aa1ab99064aae5856e3d4d14bf3cfe0"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/forward/jittor-full-forward-bf16fix-report.json",
+      "sha256": "8b02ed2d5f57f94fb681f418057c87b59196152f3d4d8f4ce490198bda778794"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/luna/job-snapshot.json",
+      "sha256": "6139f63a19d25322714d3dab64ca3ce47ff90bdcc3a67a07f3a897722a51a03e"
+    },
+    {
+      "side": "cuda",
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/luna/global-open-tasks.json",
+      "sha256": "598441c5651ddfdeb70d2db040462359afbcb107562ebec597356886159ee74d"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "training/full16b-oneblock-lora-sync-6890/result.json",
+      "sha256": "728a32070e1479fcbc214f6eee92f5b4790cd2bb09aaa1fb20816c32c08a78b1"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "training/full16b-oneblock-lora-sync-6890/scripts.sha256",
+      "sha256": "66ad5e9207e2a78bffaefd2fae8feca5a3d844c9bd0eb0f8827bc4d6b184babf"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "training/full16b-oneblock-lora-async-6912/result.json",
+      "sha256": "8fe93ea9c1782775046f2155e307d9a4b42c0fc9de18e0ee451fa08c34da0aaf"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "training/full16b-oneblock-lora-async-6912/scripts.sha256",
+      "sha256": "3c3561c2d898a4aec9e5ce10763acb22a36d77914fc889e2fea6c6a0a216aec6"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "algorithms-11mode-20261101/source-lock.json",
+      "sha256": "591ceaad14554c702a92ebd6a7a5fe84fe3039acc5a64cdfdcdf23719d23cc64"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "algorithms-11mode-20261101/switches-qwen-to-deepseek-crosswalk-20261102.md",
+      "sha256": "8fb9f79cd881dfc82f5cee0d3bc3b92da00c52bfdcb1363f6c5dfd17b5198c44"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "algorithms-11mode-20261101/jobs/pt-repair-bootstrap/manager-terminal.json",
+      "sha256": "81c17551b85aeda21ebab8727d77939972ced35d49362be4c19d2fd9ddd3ce78"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "algorithms-11mode-20261101/jobs/orpo/manager-terminal.json",
+      "sha256": "7b179bd39a28149054ca7cfb0009034411d473ecbeacbd18d413d566a2bdfd85"
+    },
+    {
+      "side": "ascend",
+      "state_root_variable": "LEGACY_ASCEND_STATE",
+      "relative_path": "algorithms-11mode-20261101/status.md",
+      "sha256": "91c9023d12eecde8d7515c5f9b42d64a07da643ad7047b48d5f75e5b800ca8d2"
+    }
+  ],
+  "model": {
+    "id": "deepseek-ai/DeepSeek-V2-Lite",
+    "revision": "604d5664dddd88a0433dbae533b7fe9472482de0",
+    "weight_shard_sha256": {
+      "model-00001-of-000004.safetensors": "0d7e9f39bde40111a4c0f390b87497dce4565cf578d916395e6b2c7851f1e8da",
+      "model-00002-of-000004.safetensors": "e0656832b0d594b4a64cad40ff8465231de6ed44c854f74f6b217797660aa4bb",
+      "model-00003-of-000004.safetensors": "843ec689624f3a520526e040f0326c4dc9865e8172942ca98a084fe136fdb21a",
+      "model-00004-of-000004.safetensors": "cfb51658f67cedfbbc4d62ad14187830ceec8ee82c788c5f718feea98905ef31"
+    }
+  },
+  "historical_cases": [
+    {
+      "id": "cuda-full-forward-136885",
+      "backend": "cuda",
+      "kind": "historical_forward",
+      "jittor_commit": "0130498d3e20d930e4369b080cc3998df366c8c6",
+      "job_id": "136885",
+      "evidence": {
+        "state_root_variable": "LEGACY_CUDA_STATE",
+        "relative_path": "roles/forward/jittor-full-forward-bf16fix-report.json",
+        "sha256": "8b02ed2d5f57f94fb681f418057c87b59196152f3d4d8f4ce490198bda778794"
+      },
+      "observations": {
+        "parameter_tensors": 5291,
+        "parameter_elements": 15706484224,
+        "non_cuda_parameters": 0,
+        "nonresident_parameters": 0,
+        "fallback_delta": 0,
+        "logits_shape": [
+          1,
+          6,
+          102400
+        ],
+        "logits_sha256_float32": "eb840d8ee240371c3545a826accf49d0821e6f6adce80e777ac17d58c02a2f58",
+        "oracle_logits_sha256_float32": "eb840d8ee240371c3545a826accf49d0821e6f6adce80e777ac17d58c02a2f58",
+        "max_abs_error": 0.0,
+        "relative_l2_error": 0.0
+      },
+      "limitations": [
+        "Fixed-input forward only; no backward, generation, convergence or recovery claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "cuda-default-lora-sft-140827",
+      "backend": "cuda",
+      "kind": "historical_one_step_training",
+      "jittor_commit": "a2afaf13983dc9348cde9d51093cdbff1239a6ae",
+      "swift_commit": "e1417c0ac378df3dac37010f51ffaeedea9f2911",
+      "job_id": "140827",
+      "evidence": {
+        "state_root_variable": "LEGACY_CUDA_STATE",
+        "relative_path": "roles/training/full-base-lastblock-lora-140827-report.md",
+        "sha256": "3edf3e5e200e3316f760195da85552b006d009e10b4769a21a1fc1fb19961772"
+      },
+      "observations": {
+        "global_step": 1,
+        "base_tensors": 5291,
+        "base_elements": 15706484224,
+        "base_all_cuda_frozen_unchanged": true,
+        "adapter_tensors": 8,
+        "adapter_elements": 131584,
+        "gradient_finite_tensors": 8,
+        "gradient_nonzero_tensors": 4,
+        "gradient_nonzero_elements": 78336,
+        "adapter_updated_tensors": 8,
+        "fallback_delta": 0
+      },
+      "limitations": [
+        "Default PEFT B=0 initialization: four A gradients were zero on the first step.",
+        "All eight tensors changed, but A changes may arise from AdamW weight decay; this does not prove nonzero A gradients.",
+        "No convergence, multi-rank training or fresh-process restore acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "ascend-lora-sft-6890",
+      "backend": "ascend",
+      "kind": "historical_one_step_training",
+      "jittor_commit": "c0f4eb6e8c953bb80b9bdce1ecfc31604c6a2fb7",
+      "job_id": "6890",
+      "evidence": {
+        "state_root_variable": "LEGACY_ASCEND_STATE",
+        "relative_path": "training/full16b-oneblock-lora-sync-6890/result.json",
+        "sha256": "728a32070e1479fcbc214f6eee92f5b4790cd2bb09aaa1fb20816c32c08a78b1"
+      },
+      "observations": {
+        "loss": 5.09375,
+        "adapter_gradient_l2": 0.08094967919078655,
+        "adapter_update_l2": 8.094968315793315e-05,
+        "base_projection_unchanged": true,
+        "optimizer_only_adapters": true,
+        "parameter_count_frozen": 15706484224,
+        "fallback_delta": 0,
+        "trainer_class": "swift.trainers.seq2seq_trainer.Seq2SeqTrainer",
+        "target_module_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj",
+          "base_model.model.model.layers.26.self_attn.o_proj",
+          "base_model.model.model.layers.26.self_attn.q_proj"
+        ],
+        "trainable_parameter_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight"
+        ]
+      },
+      "limitations": [
+        "One-step final-block four-projection LoRA; no full-parameter training claim.",
+        "Result checks named base projections; do not infer a full-base byte digest from this JSON.",
+        "Exact Swift commit and companion versions must be recovered from the original run environment.",
+        "No convergence, multi-rank training or complete restore acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "ascend-lora-sft-6912",
+      "backend": "ascend",
+      "kind": "historical_one_step_training",
+      "jittor_commit": "ad5b264720c026a294a0abccd97a66f85bf1e289",
+      "job_id": "6912",
+      "evidence": {
+        "state_root_variable": "LEGACY_ASCEND_STATE",
+        "relative_path": "training/full16b-oneblock-lora-async-6912/result.json",
+        "sha256": "8fe93ea9c1782775046f2155e307d9a4b42c0fc9de18e0ee451fa08c34da0aaf"
+      },
+      "observations": {
+        "loss": 5.09375,
+        "adapter_gradient_l2": 0.10836543713644577,
+        "adapter_update_l2": 0.00010836544237690781,
+        "base_projection_unchanged": true,
+        "optimizer_only_adapters": true,
+        "parameter_count_frozen": 15706484224,
+        "fallback_delta": 0,
+        "trainer_class": "swift.trainers.seq2seq_trainer.Seq2SeqTrainer",
+        "target_module_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj",
+          "base_model.model.model.layers.26.self_attn.o_proj",
+          "base_model.model.model.layers.26.self_attn.q_proj"
+        ],
+        "trainable_parameter_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight"
+        ],
+        "async_execution": 1,
+        "async_worker_batches_delta": 29
+      },
+      "limitations": [
+        "One-step final-block four-projection LoRA; no full-parameter training claim.",
+        "Result checks named base projections; do not infer a full-base byte digest from this JSON.",
+        "Exact Swift commit and companion versions must be recovered from the original run environment.",
+        "No convergence, multi-rank training or complete restore acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    }
+  ],
+  "version_gap": {
+    "cuda_accepted_sft": {
+      "jittor_commit": "a2afaf13983dc9348cde9d51093cdbff1239a6ae",
+      "swift_commit": "e1417c0ac378df3dac37010f51ffaeedea9f2911"
+    },
+    "ascend_algorithm_candidates": {
+      "jittor_commit": "9f281ffffa1bdd99547c395894d0e921ff8113ba",
+      "dependencies": {
+        "ms-swift": "4.5.2",
+        "trl": "0.29.1",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "accelerate": "1.15.0",
+        "safetensors": "0.8.0",
+        "shim-torch": "2.11.0"
+      },
+      "evidence": {
+        "state_root_variable": "LEGACY_ASCEND_STATE",
+        "relative_path": "algorithms-11mode-20261101/source-lock.json",
+        "sha256": "591ceaad14554c702a92ebd6a7a5fe84fe3039acc5a64cdfdcdf23719d23cc64"
+      },
+      "applies_to_accepted_sft_runs": false
+    },
+    "repository_recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "trl": "0.21.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    }
+  },
+  "framework_dependencies": [
+    {
+      "component": "Jittor CUDA fused AdamW",
+      "historical_commits": [
+        "6b640191d66422606abd7d9ac442d2046b8292c3",
+        "06673bbbeab9bc9281e20c3240d852522d3f3adf",
+        "a2afaf13983dc9348cde9d51093cdbff1239a6ae"
+      ],
+      "topic": "Per-device grouping and materialization/placement of optimizer step inputs"
+    },
+    {
+      "component": "Jittor Ascend execution",
+      "historical_commits": [
+        "ad5b264720c026a294a0abccd97a66f85bf1e289"
+      ],
+      "topic": "Async root snapshot lifetime; default-async SFT historical source"
+    }
+  ],
+  "framework_dependency_policy": "Audit equivalent implementation at the current pin before cherry-picking. No framework code is copied here.",
+  "excluded_variant": {
+    "job_id": "140966",
+    "public_init_weights": false,
+    "reason": "Different initialization; not merged into default-PEFT acceptance.",
+    "evidence": {
+      "state_root_variable": "LEGACY_CUDA_STATE",
+      "relative_path": "roles/training/status.json",
+      "sha256": "4ec9e304835ae2d014ff784f28870a14d63cb36fecc245295edcd0813b728a29"
+    }
+  },
+  "algorithm_backlog": [
+    {
+      "algorithm": "SFT",
+      "status": "historical_one_step_only",
+      "next": "Port recipe and observer, then verify current pins, multi-step training and fresh-process restore."
+    },
+    {
+      "algorithm": "PT",
+      "status": "unaccepted",
+      "ascend_job": "6921",
+      "blocker": "Swift loss logging/reset in-place gradient semantics; verify current baseline before repair."
+    },
+    {
+      "algorithm": "DPO",
+      "status": "unaccepted",
+      "cuda_job": "148670",
+      "cuda_job_state_at_audit": "FAILED",
+      "next": "Collect first error and audit capacity/source pins before retry."
+    },
+    {
+      "algorithm": "ORPO",
+      "status": "unaccepted",
+      "cuda_job": "148671",
+      "cuda_job_state_at_audit": "FAILED",
+      "next": "Collect first error and audit capacity/source pins before retry."
+    },
+    {
+      "algorithm": "KTO",
+      "status": "unaccepted",
+      "cuda_job": "148672",
+      "cuda_job_state_at_audit": "FAILED",
+      "next": "Collect first error and audit capacity/source pins before retry."
+    },
+    {
+      "algorithm": "CPO",
+      "status": "candidate_only",
+      "next": "Review source, input/target and actual training capacity; no pass carried over."
+    },
+    {
+      "algorithm": "SimPO",
+      "status": "unaccepted",
+      "next": "Collect existing run terminals before creating another candidate."
+    },
+    {
+      "algorithm": "RM",
+      "status": "unaccepted",
+      "cuda_job": "148610",
+      "blocker": "NCCL barrier failed before weight loading; reward-head contract and full training remain unaccepted."
+    },
+    {
+      "algorithm": "GRPO",
+      "status": "candidate_only",
+      "next": "Verify shared Trainer path, discriminative reward, capacity and full restore."
+    },
+    {
+      "algorithm": "GKD",
+      "status": "candidate_only",
+      "next": "Verify same-base adapter-disabled teacher contract, shared Trainer path and capacity."
+    },
+    {
+      "algorithm": "PPO",
+      "status": "blocked",
+      "blocker": "Source-bound reward/value models and a feasible multi-GPU topology are not established."
+    }
+  ],
+  "pending_migration": [
+    "Port and verify the CUDA observer before offering an executable recipe.",
+    "Recover and hash-check exact Ascend runner scripts against scripts.sha256.",
+    "Recover per-run companion versions; do not assign newer candidate source-lock versions to older accepted runs.",
+    "Collect all existing algorithm job terminals and migrate reviewed portable runners.",
+    "Audit historical framework fixes against the new locked framework source.",
+    "Qwen/tiny Llama representative records are indexed in legacy-qwen-llama.json; exact runners and remaining attempts still require reconciliation.",
+    "Extend backend/worker evidence protocols before current Ascend or distributed acceptance."
+  ],
+  "historical_family_catalog": "legacy-qwen-llama.json"
+}
