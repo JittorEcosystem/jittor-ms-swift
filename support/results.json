@@ -32,8 +32,9 @@
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "08311f581196b3bae4643c21e8765ea13da3953c2df678342a99d337e725fea6",
+  "raw_log_sha256": "dc0554cef9980f61a7b2aa2d829f73efe02203479d681be166d59eda0a9cf902",
   "host_selection": [
     "tests"
-  ]
+  ],
+  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/swift-template-alignment/host.log"
 }
