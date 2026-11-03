@@ -97,6 +97,11 @@ def validation(tasks,results,english,preface=''):
         lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for device in DEVICES:
             cases=registered(task['cases'],device)
+            if device == 'cpu':
+                cases = [case for case in cases if claim(case, device)['status'] != 'unverified'
+                         or claim(case, device).get('selection') or claim(case, device).get('run_id')]
+                if not cases:
+                    continue
             if not cases:
                 lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+('No configuration recorded' if english else '尚未登记配置')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |');continue
             for case in cases:
