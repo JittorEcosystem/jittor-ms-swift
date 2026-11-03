@@ -1,6 +1,7 @@
 """Compare complete measured LoRA states; no model execution or repair."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -20,13 +21,12 @@ def structural_differences(left, right, path='', allow_static=False):
             child = path + '/' + key
             if key not in left or key not in right:
                 value = left.get(key, right.get(key))
-                equivalent = allow_static and (
-                    ('/optimizer/param_groups/' in child
-                     and child.endswith('/decoupled_weight_decay') and value is True)
-                    or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
-                        and child.endswith('/verbose') and value is False)
-                    or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
-                        and child.endswith('/_is_initial') and value is False))
+                static_value = re.fullmatch(
+                    r'(?:forward|update)/(?:optimizer/param_groups/\d+/decoupled_weight_decay|'
+                    r'scheduler/(?:verbose|_is_initial))', child)
+                equivalent = allow_static and static_value and (
+                    (child.endswith('/decoupled_weight_decay') and value is True)
+                    or (child.endswith(('/verbose', '/_is_initial')) and value is False))
                 if equivalent:
                     result.append({'path': child, 'single_backend_value': value})
                 else:
