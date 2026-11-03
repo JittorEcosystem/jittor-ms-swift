@@ -103,10 +103,13 @@ def test_unrecognized_feature_group_cannot_silently_disappear():
         vr.make_tasks({'upstream_features':[{'group':'future_group'}]}, {}, {})
 
 
-def test_vllm_template_contains_only_tests_and_example_directories():
+def test_vllm_template_contains_only_tests_and_concrete_example_tasks():
     tasks,results=inputs()
     assert tasks[0]['id']=='unit-tests'
-    assert all(t['id'].startswith('examples/') and '/tree/' in t['url'] for t in tasks[1:])
+    from feature_inventory import FLAT_TASKS
+    assert all(t['id'].startswith('examples/') and
+               ('/blob/' if t['id'] in FLAT_TASKS else '/tree/') in t['url']
+               for t in tasks[1:])
     for english in (False,True):
         matrix=vr.support(tasks,results,english)
         assert 'NVIDIA / CUDA' in matrix and 'AMD / ROCm' in matrix

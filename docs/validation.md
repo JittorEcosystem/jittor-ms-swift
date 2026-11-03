@@ -270,11 +270,59 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
-<a id="examples-train-rlhf"></a>
+<a id="examples-train-rlhf-cpo-sh"></a>
 
-## 其他偏好优化算法
+## CPO 偏好优化
 
-[官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf)
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/cpo.sh)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-train-rlhf-kto-sh"></a>
+
+## KTO 偏好优化
+
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/kto.sh)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-train-rlhf-mpo-sh"></a>
+
+## MPO 混合偏好优化
+
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/mpo.sh)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-train-rlhf-orpo-sh"></a>
+
+## ORPO 偏好优化
+
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/orpo.sh)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-train-rlhf-simpo-sh"></a>
+
+## SIMPO 偏好优化
+
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/simpo.sh)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1438,6 +1486,6 @@
 
 ## 执行摘要
 
-主机契约：155 通过，0 跳过。
+主机契约：156 通过，0 跳过。
 
 尚未登记官方候选端执行。

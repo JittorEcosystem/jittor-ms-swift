@@ -24,7 +24,8 @@ def test_every_official_script_candidate_belongs_to_one_directory():
     assert any(path.endswith('.sh') for path in flattened)
     assert any(path.endswith('.ipynb') for path in flattened)
     assert all(row['description_zh'] != row['task_path'] and row['description_en'] != row['task_path'] for row in rows)
-    assert all(any(path.startswith(row['task_path'] + '/') for path in source) for row in rows)
+    assert all((row['task_path'] in features.FLAT_TASKS and row['sources'] == [row['task_path']])
+               or any(path.startswith(row['task_path'] + '/') for path in source) for row in rows)
 
 
 def test_chip_and_launch_variants_share_their_task():
@@ -82,3 +83,24 @@ def test_training_tasks_do_not_collapse_into_train_parent():
 def test_new_top_level_training_script_requires_semantic_assignment(path):
     with pytest.raises(ValueError, match='Unclassified official example task'):
         features.example_tasks([path])
+
+
+def test_flat_preference_algorithms_keep_distinct_tasks_and_real_script_links():
+    import validation_report as vr
+    source = paths()
+    rows = features.example_tasks(source)
+    by_path = {row['task_path']: row for row in rows}
+    assert 'examples/train/rlhf' not in by_path
+    assert set(features.FLAT_TASKS) <= set(by_path)
+    names = json.loads((ROOT / 'support/tasks.json').read_text())
+    example_names = {row['task_path']: names[row['task_path']] for row in rows}
+    lock = json.loads((ROOT / 'upstream/lock.json').read_text())
+    tasks = {task['id']: task for task in vr.make_tasks({'upstream_features': rows}, lock, example_names)}
+    for path in features.FLAT_TASKS:
+        assert by_path[path]['sources'] == [path]
+        assert by_path[path]['category'] == 'official_example_script'
+        assert tasks[path]['url'] == lock['repository'] + '/blob/' + lock['commit'] + '/' + path
+    for algorithm in ('dpo', 'gkd', 'opsd', 'ppo', 'rm'):
+        assert 'examples/train/rlhf/' + algorithm in by_path
+    with pytest.raises(ValueError, match='Unclassified official example task'):
+        features.example_tasks(['examples/train/rlhf/new_algorithm.sh'])

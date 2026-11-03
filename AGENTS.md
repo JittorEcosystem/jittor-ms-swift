@@ -21,3 +21,5 @@
 - In validation task tables, render CPU only when a CPU selection, status or execution record exists; omit empty CPU placeholders while preserving recorded CPU evidence.
 
 - A task is one concrete example workflow (for example GRPO, LoRA or DPO), not an umbrella such as `examples/train`. Keep independent child tasks separate; model, device and launcher variants may share that workflow. Assign scripts outside task directories explicitly after inspecting their pinned commands; new scripts must fail discovery until reviewed. Do not transfer a parent task's evidence to child tasks automatically.
+
+- When independent algorithms exist only as flat scripts, give each algorithm a named task linked to its actual upstream file (`blob`); do not invent a directory or merge them into their shared parent. Keep genuine directory tasks and their model variants grouped.

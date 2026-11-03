@@ -5292,25 +5292,17 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train/rlhf",
+      "id": "official:example_tasks:examples/train/rlhf/cpo.sh",
       "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "其他偏好优化算法",
-      "description_en": "Additional preference-optimization methods",
-      "task_path": "examples/train/rlhf",
+      "category": "official_example_script",
+      "description_zh": "CPO 偏好优化",
+      "description_en": "CPO preference optimization",
+      "task_path": "examples/train/rlhf/cpo.sh",
       "sources": [
-        "examples/train/rlhf/cpo.sh",
-        "examples/train/rlhf/kto.sh",
-        "examples/train/rlhf/mpo.sh",
-        "examples/train/rlhf/orpo.sh",
-        "examples/train/rlhf/simpo.sh"
+        "examples/train/rlhf/cpo.sh"
       ],
       "discovery_ids": [
-        "examples/train/rlhf/cpo.sh",
-        "examples/train/rlhf/kto.sh",
-        "examples/train/rlhf/mpo.sh",
-        "examples/train/rlhf/orpo.sh",
-        "examples/train/rlhf/simpo.sh"
+        "examples/train/rlhf/cpo.sh"
       ]
     },
     {
@@ -5380,6 +5372,50 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/rlhf/kto.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "KTO 偏好优化",
+      "description_en": "KTO preference optimization",
+      "task_path": "examples/train/rlhf/kto.sh",
+      "sources": [
+        "examples/train/rlhf/kto.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/rlhf/kto.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/rlhf/mpo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "MPO 混合偏好优化",
+      "description_en": "MPO mixed preference optimization",
+      "task_path": "examples/train/rlhf/mpo.sh",
+      "sources": [
+        "examples/train/rlhf/mpo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/rlhf/mpo.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
       "id": "official:example_tasks:examples/train/rlhf/opsd",
       "group": "example_tasks",
       "category": "official_example_directory",
@@ -5393,6 +5429,28 @@
       "discovery_ids": [
         "examples/train/rlhf/opsd/opsd.sh",
         "examples/train/rlhf/opsd/opsd_plugin.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/rlhf/orpo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "ORPO 偏好优化",
+      "description_en": "ORPO preference optimization",
+      "task_path": "examples/train/rlhf/orpo.sh",
+      "sources": [
+        "examples/train/rlhf/orpo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/rlhf/orpo.sh"
       ]
     },
     {
@@ -5441,6 +5499,28 @@
       "discovery_ids": [
         "examples/train/rlhf/rm/infer.py",
         "examples/train/rlhf/rm/train.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/rlhf/simpo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "SIMPO 偏好优化",
+      "description_en": "SIMPO preference optimization",
+      "task_path": "examples/train/rlhf/simpo.sh",
+      "sources": [
+        "examples/train/rlhf/simpo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/rlhf/simpo.sh"
       ]
     },
     {

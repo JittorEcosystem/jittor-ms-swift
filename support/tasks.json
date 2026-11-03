@@ -83,9 +83,25 @@
     "zh": "OPSD 在线策略蒸馏",
     "en": "OPSD on-policy distillation"
   },
-  "examples/train/rlhf": {
-    "zh": "其他偏好优化算法",
-    "en": "Additional preference-optimization methods"
+  "examples/train/rlhf/cpo.sh": {
+    "zh": "CPO 偏好优化",
+    "en": "CPO preference optimization"
+  },
+  "examples/train/rlhf/kto.sh": {
+    "zh": "KTO 偏好优化",
+    "en": "KTO preference optimization"
+  },
+  "examples/train/rlhf/mpo.sh": {
+    "zh": "MPO 混合偏好优化",
+    "en": "MPO mixed preference optimization"
+  },
+  "examples/train/rlhf/orpo.sh": {
+    "zh": "ORPO 偏好优化",
+    "en": "ORPO preference optimization"
+  },
+  "examples/train/rlhf/simpo.sh": {
+    "zh": "SIMPO 偏好优化",
+    "en": "SIMPO preference optimization"
   },
   "examples/eval/llm": {
     "zh": "语言模型评估",

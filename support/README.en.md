@@ -23,3 +23,5 @@ The training support matrix displays NVIDIA / CUDA, AMD / ROCm and Ascend. CPU t
 Validation shows CPU rows only for recorded CPU selections, results or execution evidence; it does not add an empty CPU checklist to every task.
 
 Each task represents a concrete workflow, such as GRPO, LoRA fine-tuning or DPO. An umbrella directory such as `examples/train` is not a task. Model, device and launcher variants share the corresponding workflow, with representative configurations selected for acceptance. Scripts in parent or device directories require explicit assignments based on their pinned commands; unclassified new scripts fail discovery. Review evidence when splitting a task; never propagate a parent claim automatically to its children.
+
+Independent algorithms available only as flat scripts (such as CPO, KTO, MPO, ORPO and SimPO) each get a named task linking to the real file. Do not invent a directory or merge them into a parent task. Workflows with actual task directories remain grouped by directory.

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 155,
+  "passed": 156,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -19,24 +19,24 @@
     "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
     "tools/run_host_tests.py": "772e89f16e48141bf52483bc35a5a7339d3c62aa15147951008d99b78621fb3b",
     "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
-    "tools/feature_inventory.py": "ba245f4dcb6ffa65ac0614e74ac393a3dd0ef48374ed26794fd4eff236d4c288",
+    "tools/feature_inventory.py": "10136af6fd8886e83f3d7daf4eb85b5dcf9c4d8e934aaea96c3665713b157941",
     "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
     "tools/support_matrix.py": "d6e63e8a4b9d7f5c3a16b389202482e1dea97d0bf8395b97b89ea1345bfa9b71",
     "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
     "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tools/validation_report.py": "1744013f208ced73f102140b6bbd31287b22745e741eec64af496bd9cfc7aa99",
-    "tests/test_example_inventory.py": "dfa380ac31d71b118af3b4b73da1e0dd0a730a4a27868ecfd32d9038e5015d93",
-    "tests/test_validation_report.py": "17d81ff8c503c9401047ef82e1d72c1d9f0f7cc1107953860507ed74c96071a1",
+    "tools/validation_report.py": "85c9ee4a395574d23a9db9394452c18909728e5561f0feab8f3d924d6ea40d21",
+    "tests/test_example_inventory.py": "8142cad2d2497b4a79889a9b35f7259615f4007a89a49084fa77ae6ff9ea9dc6",
+    "tests/test_validation_report.py": "a6506f2ca363039094f7070b6f6b184c976561058c4a3292cd89b2d3bc342b40",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c"
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "4da920a6e9480bd1244b4e3fab0c83f96f3cd9b53c27e5112681b4cac57b1044",
+  "raw_log_sha256": "6a481e50c4bc60fbcba7b73719ccfc3228bf0f62be67fa13a12447fd5c86af53",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/swift-task-granularity/host.log",
+  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/swift-task-granularity/flat-algorithms-host.log",
   "test_command": "python tools/run_host_tests.py"
 }

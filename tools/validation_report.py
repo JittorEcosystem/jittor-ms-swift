@@ -33,7 +33,8 @@ def make_tasks(scope,lock,names):
             cli_keys.add(row['sources'][0])
         elif row['group']=='example_tasks':
             key=row['task_path']
-            groups[(key,'tree')].append(row)
+            kind = 'blob' if row.get('category') == 'official_example_script' else 'tree'
+            groups[(key,kind)].append(row)
         else:raise ValueError('Unknown feature group: '+str(row['group']))
     names={key:value for key,value in names.items() if key not in cli_keys}
     if set(names)!={key for key,_ in groups}:raise ValueError('Task names must match discovered tasks')

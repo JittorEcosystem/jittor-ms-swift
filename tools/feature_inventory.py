@@ -85,7 +85,6 @@ TASK_ROOTS = (
     'examples/train/qlora',
     'examples/train/reranker',
     'examples/train/rft',
-    'examples/train/rlhf',
     'examples/train/seq_cls',
     'examples/train/sequence_parallel',
     'examples/train/streaming',
@@ -151,6 +150,15 @@ ALIASES = {
 }
 # Scripts outside task directories are assigned after reviewing their pinned commands.
 # Exact matches prevent new workflows from silently entering an umbrella task.
+# Independent algorithms with no upstream task directory use their real script.
+FLAT_TASKS = {
+    'examples/train/rlhf/cpo.sh',
+    'examples/train/rlhf/kto.sh',
+    'examples/train/rlhf/mpo.sh',
+    'examples/train/rlhf/orpo.sh',
+    'examples/train/rlhf/simpo.sh',
+}
+
 SCRIPT_TASKS = {
     'examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh': 'examples/train/tuners/lora',
     'examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh': 'examples/train/tuners/lora',
@@ -173,7 +181,7 @@ SCRIPT_TASKS = {
 }
 
 # These broad roots own only direct scripts; their child tasks must be classified.
-DIRECT_ONLY = { 'examples/megatron', 'examples/train/rlhf'}
+DIRECT_ONLY = {'examples/megatron'}
 
 
 def runnable(path):
@@ -200,7 +208,9 @@ def example_tasks(paths):
         owners = [root for root in TASK_ROOTS if path.startswith(root + '/')
                   and (root not in DIRECT_ONLY or str(PurePosixPath(path).parent) == root)]
         aliases = [root for root in ALIASES if path.startswith(root + '/')]
-        if path in SCRIPT_TASKS:
+        if path in FLAT_TASKS:
+            root = path
+        elif path in SCRIPT_TASKS:
             root = SCRIPT_TASKS[path]
         elif aliases:
             root = ALIASES[max(aliases, key=len)]
@@ -210,7 +220,8 @@ def example_tasks(paths):
             raise ValueError('Unclassified official example task: ' + path)
         groups.setdefault(root, []).append(path)
     return [dict(id='official:example_tasks:' + root, group='example_tasks',
-                 category='official_example_directory', description_zh=names[root]['zh'],
+                 category=('official_example_script' if root in FLAT_TASKS else 'official_example_directory'),
+                 description_zh=names[root]['zh'],
                  description_en=names[root]['en'], task_path=root,
                  sources=sources, discovery_ids=sources)
             for root, sources in sorted(groups.items())]
