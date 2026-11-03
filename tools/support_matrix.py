@@ -185,12 +185,7 @@ def render(scope, results, english):
 
 def render_validation(scope, results, english):
     from validation_report import validation
-    details=render_details(scope,results,english)
-    heading="## Tests and examples" if english else "## 单测与示例"
-    intro=details.split(heading,1)[0]
-    intro=intro[intro.index("## "):]
-    intro=intro.split("## Acceptance criteria" if english else "## 验收标准",1)[0].rstrip()
-    return validation(report_inputs(scope),results,english,intro)
+    return validation(report_inputs(scope),results,english)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--update',action='store_true');a=p.parse_args()

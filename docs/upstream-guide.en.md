@@ -21,4 +21,23 @@ python tools/support_matrix.py --update
 The unchanged complete `tests/` directory is licensed and hash-locked. Complete `swift/` source lives under isolated static `upstream/snapshot/source/` for registry and installed-file validation, never as the runner's import target. Default suites select only a subset. Training, models, services and distributed tests have additional prerequisites. Official tests execute in an external temporary copy to preserve the immutable snapshot.
 
 
-Official [example directories](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples) are listed by task in the [support table](support.en.md), alongside unit tests and public CLI commands. Follow the linked upstream directory and select a script, model and dtype for your hardware; record the chosen configuration in the [validation record](validation.en.md).
+Official [example directories](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples) are listed by task in the [support table](support.en.md), alongside unit tests. Follow the linked upstream directory and select a script, model and dtype for your hardware; record the chosen configuration in the [validation record](validation.en.md).
+
+## Command reference
+
+- [Megatron Export](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/export.py)
+- [Megatron Pretraining](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/pt.py)
+- [Megatron Preference and reinforcement learning](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/rlhf.py)
+- [Megatron Supervised fine-tuning](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/sft.py)
+- [Application interaction](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/app.py)
+- [Deployment](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/deploy.py)
+- [Evaluation](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/eval.py)
+- [Export](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/export.py)
+- [Inference](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/infer.py)
+- [LoRA merging](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/merge_lora.py)
+- [Pretraining](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/pt.py)
+- [Preference and reinforcement learning](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rlhf.py)
+- [Rollout service](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rollout.py)
+- [Sample generation](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sample.py)
+- [Supervised fine-tuning](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sft.py)
+- [Web interface](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/web_ui.py)

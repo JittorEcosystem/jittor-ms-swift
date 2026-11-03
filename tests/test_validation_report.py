@@ -28,13 +28,13 @@ def test_support_links_every_device_to_existing_stable_anchor():
 
 @pytest.mark.parametrize('change',['missing','extra','invalid','collision'])
 def test_task_names_and_anchor_collisions_fail_closed(change):
-    rows=[dict(id='a',group='examples',sources=['examples/a-b/run.py'])]
+    rows=[dict(id='a',group='example_tasks',task_path='examples/a-b',sources=['examples/a-b/run.py'])]
     names={'examples/a-b':{'zh':'测试任务','en':'Test task'}}
     if change=='missing':names={}
     if change=='extra':names['extra']={'zh':'多余','en':'Extra'}
     if change=='invalid':names['examples/a-b']['en']='bad|name'
     if change=='collision':
-        rows.append(dict(id='b',group='examples',sources=['examples/a_b/run.py']))
+        rows.append(dict(id='b',group='example_tasks',task_path='examples/a_b',sources=['examples/a_b/run.py']))
         names['examples/a_b']={'zh':'另一个','en':'Another'}
     with pytest.raises(ValueError):vr.make_tasks({'upstream_features':rows},{'repository':'https://example.invalid','commit':'abc'},names)
 
@@ -92,7 +92,7 @@ def test_directory_task_keeps_nested_scripts_and_chip_variants_together():
     sources=['examples/train/grpo/run.sh','examples/train/grpo/model/run.sh','examples/ascend/grpo/run.sh']
     row=dict(id='grpo',group='example_tasks',task_path='examples/train/grpo',
              description_zh='GRPO 强化学习',description_en='GRPO training',sources=sources)
-    tasks=vr.make_tasks({'upstream_features':[row]}, {'repository':'https://example.invalid','commit':'abc'}, {})
+    tasks=vr.make_tasks({'upstream_features':[row]}, {'repository':'https://example.invalid','commit':'abc'}, {'examples/train/grpo':{'zh':'GRPO 强化学习','en':'GRPO training'}})
     assert len(tasks)==2
     assert tasks[1]['url']=='https://example.invalid/tree/abc/examples/train/grpo'
     assert tasks[1]['cases'][0]['sources']==sources
@@ -101,3 +101,22 @@ def test_directory_task_keeps_nested_scripts_and_chip_variants_together():
 def test_unrecognized_feature_group_cannot_silently_disappear():
     with pytest.raises(ValueError,match='Unknown feature group'):
         vr.make_tasks({'upstream_features':[{'group':'future_group'}]}, {}, {})
+
+
+def test_vllm_template_contains_only_tests_and_example_directories():
+    tasks,results=inputs()
+    assert tasks[0]['id']=='unit-tests'
+    assert all(t['id'].startswith('examples/') and '/tree/' in t['url'] for t in tasks[1:])
+    for english in (False,True):
+        matrix=vr.support(tasks,results,english)
+        assert 'NVIDIA / CUDA' in matrix and 'AMD / ROCm' in matrix
+        assert 'swift/cli/' not in matrix
+        ledger=sm.render_validation(json.loads((ROOT/'support/scope.json').read_text()),results,english)
+        assert ledger.index('<a id="unit-tests">') < ledger.index('Host contracts:' if english else '主机契约：')
+
+
+def test_example_names_are_owned_by_task_names_file():
+    import feature_inventory as features
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    rows=features.example_tasks(json.loads((ROOT/'upstream/snapshot/source-tree.json').read_text()))
+    assert all((row['description_zh'],row['description_en'])==(names[row['task_path']]['zh'],names[row['task_path']]['en']) for row in rows)
