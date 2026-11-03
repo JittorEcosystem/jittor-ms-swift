@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "18c180af1933ae7ccdfb9e158e548230a63b4647c5af6cae3266e3f381049d27",
+    "tests/test_validation_report.py": "536b355a9c570e1f65f4feb9ee1a2b7a25d7d8367f6c3d8391783268b5ff2f30",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "6d8ee41c1c99f46848d8505f250a4b39738e441f9cacf0c0580aaccbb7c83c9e"
+    "sha256": "d887433a1052635043826b553e88e56cec0e2786c1457d2606b65a243e05651c"
   },
   "previous_host_validation": {
     "passed": 157,
@@ -74,6 +74,55 @@
         ]
       },
       "interpretation": "Complete bounded audit with a retained failure and a separate deterministic pass; task-wide numerical_result remains false."
+    },
+    "examples/infer/demo_reward_model.py": {
+      "task_wide_numerical_result": false,
+      "passed_configuration": {
+        "job_id": "151817",
+        "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+        "revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+        "precision": "float16",
+        "hardware": "NVIDIA GeForce RTX 4090 / CUDA 13.0",
+        "native_torch_cuda_score": 0.489501953125,
+        "jittor_cuda_score": 0.48905426263809204,
+        "native_jittor_absolute_difference": 0.000447690486907959,
+        "atol": 0.005,
+        "rtol": 0.005,
+        "candidate_fallback_before": 0,
+        "candidate_fallback_after": 0,
+        "all_parameters_on_cuda": true,
+        "comparison_checks_passed": "15/15"
+      },
+      "interpretation": "Only the fixed FP16 single-GPU configuration is accepted; this does not promote the complete official inference task or other inputs and precisions."
+    },
+    "examples/deploy/reward_model": {
+      "task_wide_numerical_result": false,
+      "passed_configuration": {
+        "job_id": "151817",
+        "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+        "revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+        "precision": "float16",
+        "hardware": "NVIDIA GeForce RTX 4090 / CUDA 13.0",
+        "jittor_cuda_score": 0.48905426263809204,
+        "http_response_score": 0.48905426263809204,
+        "direct_http_absolute_difference": 0.0,
+        "http_atol": 1e-05,
+        "http_rtol": 1e-05,
+        "server_fallback_before": 0,
+        "server_fallback_after": 0,
+        "http_statuses": {
+          "GET /v1/models": 200,
+          "POST /v1/chat/completions": 200
+        },
+        "choice_count": 1,
+        "usage": {
+          "prompt_tokens": 39,
+          "completion_tokens": 1,
+          "total_tokens": 40
+        },
+        "comparison_checks_passed": "15/15"
+      },
+      "interpretation": "Only the fixed one-request Swift HTTP configuration is accepted; concurrency, streaming, throughput and the complete serving task remain unverified."
     }
   }
 }

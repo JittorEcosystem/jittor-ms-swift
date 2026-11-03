@@ -626,7 +626,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | CUDA-18：同一InternLM2-1.8B固定快照与请求通过Swift HTTP服务；GET /v1/models和POST /v1/chat/completions均成功，返回一条有限评分。HTTP与直接Jittor评分完全相同（绝对差0），server fallback=0。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖同一模型revision、FP16、一个固定非流式请求、单服务进程和单张RTX 4090；未测多请求并发、流式响应、吞吐/延迟基准、模型热切换、多GPU或完整服务特性。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -842,7 +842,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | CUDA-18：InternLM2-1.8B奖励模型固定快照、FP16、单卡、一个固定对话；原生Torch与Jittor直接评分。原生0.489501953125，Jittor 0.48905426263809204，绝对差0.000447690486907959；候选fallback=0。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖记录的模型revision、FP16、固定单条输入和单张RTX 4090；未验证其他输入/精度、批量或并发推理、多GPU、训练或整个官方示例目录。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

@@ -82,7 +82,13 @@ def test_existing_local_case_records_are_not_dropped():
 def test_retained_configurations_preserve_versions_without_promoting_runtime_claims():
     tasks,results=inputs()
     retained=vr.recorded_configurations(results)
-    assert len(retained)==28
+    assert len(retained)==31
+    for key in ('examples/infer/demo_reward_model.py','examples/deploy/reward_model'):
+        record=retained[key]
+        assert record['provenance']=='current_configuration'
+        assert record['result']=='passed'
+        assert record['device']=='cuda'
+        assert 'Limited to' in record['limitations_en']
     dora=retained['examples/train/tuners/dora']
     assert [item['result_at_recorded_revision'] for item in dora['configurations']]==[
         'failed_default_dropout_parity','passed_bounded_deterministic_configuration']

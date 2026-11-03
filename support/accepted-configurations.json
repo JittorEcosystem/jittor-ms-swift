@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T11:11:09+00:00",
+  "recorded_at": "2026-11-03T11:26:43+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3112,6 +3112,94 @@
       "delivery_task_ids": [
         "CUDA-13"
       ]
+    },
+    "examples/infer/demo_reward_model.py": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "CUDA-18：InternLM2-1.8B奖励模型固定快照、FP16、单卡、一个固定对话；原生Torch与Jittor直接评分。原生0.489501953125，Jittor 0.48905426263809204，绝对差0.000447690486907959；候选fallback=0。",
+      "scope_en": "Bounded FP16 single-GPU InternLM2 reward scoring for one fixed conversation, compared against an independent native CUDA PyTorch reference.",
+      "configurations": [
+        {
+          "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+          "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "precision": "float16",
+          "parameters": 1699581952,
+          "python_version": "3.11.15",
+          "jittor_version": "2.0.2",
+          "compat_version": "2.0.2",
+          "swift_version": "4.5.2",
+          "torch_version": "2.11.0+cu130",
+          "hardware": "NVIDIA GeForce RTX 4090 / CUDA 13.0",
+          "job_ids": [
+            "151817"
+          ],
+          "summary": "Job 151817; native Torch CUDA score 0.489501953125 vs Jittor CUDA score 0.48905426263809204; absolute delta 0.000447690486907959 within existing atol=0.005 / rtol=0.005; all parameters CUDA-resident; fallback 0.",
+          "result_at_recorded_revision": "bounded_native_jittor_reward_score_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda18-result-151817",
+          "sha256": "6127cbe0c6066f37eda5f0af1ce707ea3d049697e1855c1482a44ecc44297c4a",
+          "archive_filename": "CUDA-18.md",
+          "description": "Bounded native/Jittor/HTTP result, scope and source/evidence hashes."
+        },
+        {
+          "id": "cuda18-comparator",
+          "sha256": "e8efbbc7153af4c7f26578e7fbbafe38e6e07765f55f5b36a29c7ed3af3f4da2",
+          "archive_filename": "compare_reward_serving.py",
+          "description": "Reproducible numerical/protocol comparator used by job 151817."
+        }
+      ],
+      "limitations_zh": "仅覆盖记录的模型revision、FP16、固定单条输入和单张RTX 4090；未验证其他输入/精度、批量或并发推理、多GPU、训练或整个官方示例目录。",
+      "limitations_en": "Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified."
+    },
+    "examples/deploy/reward_model": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "CUDA-18：同一InternLM2-1.8B固定快照与请求通过Swift HTTP服务；GET /v1/models和POST /v1/chat/completions均成功，返回一条有限评分。HTTP与直接Jittor评分完全相同（绝对差0），server fallback=0。",
+      "scope_en": "Bounded one-request Swift HTTP serving of the pinned FP16 InternLM2 reward model, compared against the direct Jittor score.",
+      "configurations": [
+        {
+          "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+          "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "precision": "float16",
+          "parameters": 1699581952,
+          "python_version": "3.11.15",
+          "jittor_version": "2.0.2",
+          "compat_version": "2.0.2",
+          "swift_version": "4.5.2",
+          "torch_version": "2.11.0+cu130",
+          "hardware": "NVIDIA GeForce RTX 4090 / CUDA 13.0",
+          "job_ids": [
+            "151817"
+          ],
+          "summary": "Job 151817; HTTP listed the served model, returned one finite choice and token usage (39 prompt / 1 completion / 40 total); HTTP score 0.48905426263809204 exactly matched direct Jittor; server fallback 0.",
+          "result_at_recorded_revision": "bounded_http_reward_serving_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda18-result-151817",
+          "sha256": "6127cbe0c6066f37eda5f0af1ce707ea3d049697e1855c1482a44ecc44297c4a",
+          "archive_filename": "CUDA-18.md",
+          "description": "Bounded native/Jittor/HTTP result, scope and source/evidence hashes."
+        },
+        {
+          "id": "cuda18-comparator",
+          "sha256": "e8efbbc7153af4c7f26578e7fbbafe38e6e07765f55f5b36a29c7ed3af3f4da2",
+          "archive_filename": "compare_reward_serving.py",
+          "description": "Reproducible numerical/protocol comparator used by job 151817."
+        }
+      ],
+      "limitations_zh": "仅覆盖同一模型revision、FP16、一个固定非流式请求、单服务进程和单张RTX 4090；未测多请求并发、流式响应、吞吐/延迟基准、模型热切换、多GPU或完整服务特性。",
+      "limitations_en": "Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested."
     }
   }
 }
