@@ -1,0 +1,2942 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-03T08:34:21.019255+00:00",
+  "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive.",
+  "tasks": {
+    "examples/train/tuners/lora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。",
+      "configurations": [
+        {
+          "model": "构造 tiny Llama FP32 PEFT LoRA",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "summary": "已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。",
+          "result_at_recorded_revision": "comparison_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "bf35676dd23a1a6a",
+          "sha256": "6b8272fce37332e9cfa825ebf2f19fa8b019c88382009dab0d0bc0c1d6f83cc0",
+          "archive_filename": "cross-runtime-comparison-final.json"
+        },
+        {
+          "id": "e6029ddac0afcbdd",
+          "sha256": "4c726a1b0037032fb4e2053aa18f02bee1c4248c19119534f08a6926663d7d1c",
+          "archive_filename": "CUDA-05.json"
+        },
+        {
+          "id": "ab969e0b8978fb29",
+          "sha256": "0c58fda454b2e2e3bf626431b4cea463a6331d862b6811c36490280c8cd9eb90",
+          "archive_filename": "on-result.json"
+        },
+        {
+          "id": "61016df0ecee73b0",
+          "sha256": "d6f94f6544552012bc7894c6edc804cedb302b17e8c73ae86b8420c8d92fe542",
+          "archive_filename": "options-current-matrix-addendum-20261023.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "18066390ead93774",
+          "sha256": "0775820541e2b98601182f3a28f0f00cb148c72b83dcb33c53b0f759df99f661",
+          "archive_filename": "result.json"
+        },
+        {
+          "id": "0275c505813a3f2f",
+          "sha256": "954b17f4b2d09d7ea2b88c553f45f9e90dfb028e83d3a2539849508e0f50d1bc",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "4fa866f9b2ae83aa",
+          "sha256": "384f8e1a8b7d7284d9db24a457fb37737e0abfc37afc50850303de4420491c07",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "aab69148801545b6",
+          "sha256": "84a10233598b0426c73d81fefb3e95c8be6efd205b0eb1a875f40b16e2fb4fd1",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "32aaa03c5b3028f9",
+          "sha256": "b2db151922d47296a70c12a1fbfaa349b794fd905de84f5242ed3afade12be0f",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "47e856f0c70837f2",
+          "sha256": "4bc0270b99ee35963835030875c5656faf95b6cef6d970a8b82b4cc152d0647d",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "9d02bf3f8ef51057",
+          "sha256": "69cb1d56455cffabf88f46167b227f68b3d034e7bda4dca5585bc82a4eafa91e",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "ea581faba60f3a73",
+          "sha256": "6b83bd0278ffc43c0c10f21830226cfeda8a021afdf0eb9b4cccd437dd86f503",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "f22aae9d9081c41f",
+          "sha256": "22b4e64aecf2dfcf189977f46286b9f0e4756a095f3b30d6bdf01ef223d15faa",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "9e955eab20cac35c",
+          "sha256": "b8fec595d8fbcd20c37b0e42aca15e29b44bb6720eb557e8648b0af8a6cb0267",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "0fffc3976866e088",
+          "sha256": "0758cbcbc81306f233aacd492d06832d838ef06ec621dea784d6acae5e9b33ca",
+          "archive_filename": "manifest.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "delivery_task_ids": [
+        "CUDA-05"
+      ],
+      "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7."
+    },
+    "examples/train/full": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "用户确认且总控复核通过；三种子各三步限定L2/L3验收，最大误差4.77e-7；已整合1f1522d",
+      "configurations": [
+        {
+          "model": "构造 tiny Llama FP32 FULL，13,408参数",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "summary": "三种子各三步限定L2/L3已复核；最大误差4.77e-7。",
+          "result_at_recorded_revision": "current_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "d9fac51cfdc63b8a",
+          "sha256": "1c893c583d2cea07ed85d58bf0047d593130617ef40e9d6b9408746819672b30",
+          "archive_filename": "audit.json"
+        },
+        {
+          "id": "25160d059a997e08",
+          "sha256": "b5aaf7636af1eaf60da6a86b0ef2f779df185bea55a5c3a7554ab20b06c790de",
+          "archive_filename": "CUDA-01.json"
+        },
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "e79307af42cc4657",
+          "sha256": "0ea6ea77537b65e69fbdf8d32205fc2ebff7bc5d29139dbfb9807bce557cd069",
+          "archive_filename": "validation.json"
+        },
+        {
+          "id": "dbf7f09e17293b9e",
+          "sha256": "e827b3c63dd7a506037922de5881eca10ed8e87333a0fd628a7af1fca803c65b",
+          "archive_filename": "validation.json"
+        },
+        {
+          "id": "c956aca0dd07c5cc",
+          "sha256": "7227647ae002da340707e6c3d6db3e09070012836fe595e7052103871a1f0ab3",
+          "archive_filename": "validation.json"
+        },
+        {
+          "id": "db3bcdf3a21536f4",
+          "sha256": "641c1862049806417d4533a992eb593aa104bc2cae42f507f43ba1627f91ad2d",
+          "archive_filename": "validated.json"
+        },
+        {
+          "id": "5b56c2ccb8ba3d70",
+          "sha256": "e7a2b7d2f6db67020ba9ebe4654975abb3c224e95e899d9caf4260d586ac2198",
+          "archive_filename": "validated.json"
+        },
+        {
+          "id": "fb7f7f0e33a953e3",
+          "sha256": "96d6a3433dd2da203caefed2bd0b5b1d8a3a3c055b1c202ff78eb03829847268",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "51ee10650491466b",
+          "sha256": "f4b2da8b1e9a39ef1bf731ef1f953e3ecbfe4dea0b75a3ff5849eda164f19b42",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a587d1774fc23fbe",
+          "sha256": "79fb1fb67610032435c417f9b9e265216dd65cb5d88f85c675a4065f94597bf9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "25d152da705ca070",
+          "sha256": "db3c1627294281836e4133b9efd137554fb9fd030b89251cf2b0820f5586c0d0",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a29599172daea0e7",
+          "sha256": "81a59b7e79e932e2421a29ae60dfbe5fd2686803baf214d326a597c311e74711",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "26e03e5aa0912929",
+          "sha256": "5a26fd84df0d06242ad96fad57947edc83c29bbd8510a9372efb3e052305c1f9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f208d4261abd37c0",
+          "sha256": "b20fc2ac62bd0a06e55e4b543b8130ea69ff827bc6361fe88fc193baf4b140c7",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "169fe99b027559f9",
+          "sha256": "3b9bd29a0c2a7705690e55bcfe80d9114ab4a70dc2a86de4d521169a81aa02c6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d3eb2929c9caa847",
+          "sha256": "5a0d5b094dc2a316b311fa194370f85abf91f4fcb565ab6a6a837ccf34f6869a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "582755f8bf2db451",
+          "sha256": "e52fe3f9be2946a6aac18409f7ad3f445b781dd0caf4b584851d71e701a72ecd",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3a71e178d363359c",
+          "sha256": "5220c99a5e53882f9f133ff2a0e04de61c1b22ec3432636e6bfb2289f5083c9b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d4724b6142f0616e",
+          "sha256": "6747bcca028da509c8c343eff5e083ca730365fa5eee7b840d0d7e6cf8d5c9a5",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "7f49266f871de73d",
+          "sha256": "cb31dc026bf9300fba7eb0020ffd1efcc389de21a0a4f1593a866555f820cf17",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d93f1ec035388f7b",
+          "sha256": "d33d0af59187a9b374b5295a1dffd10cd7c099ec5f83b9ecc9c3956da97d5da9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4a5b1a681b9a15ce",
+          "sha256": "3d82741b99890a1a66356c4e9a9ac748b2f740aeb85fe8045864e4b49cc80806",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "bfac57453d55dee3",
+          "sha256": "fea8d85d16575f65365c2b93f2d49e390028c2c86ac1b6199e4f62a2f448411a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d32a259e981df166",
+          "sha256": "e7574fd7780cfb77bca824f0d81d93a9aa341ee33e479e0a58556c79a0203401",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0895bb5f2fc20086",
+          "sha256": "1a787b38c180703085c2bc2f654b2a72bf6392ab4a6ddff22990b574ecb9719d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "159234b2b6e53c8a",
+          "sha256": "79180a456b6b09ca3c0566ab468f5a61961052291b44416e14d21a342cbd53ea",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "54534df81186ec08",
+          "sha256": "20ff2aec22c59ec6abf6245c0b3bd1a5c04ed312a9d58cdb368f64c0a684a71c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "80e50d8cbeea4e0b",
+          "sha256": "342755002e7ff7c3dabce479806350fd39f1d382d26b66a4d644681bb031feeb",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cedcce24205e3a75",
+          "sha256": "d1bb642a083c02fdb8368552435937ae38d4304348082034ca72f8ac78fcc67a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e8d8328584435727",
+          "sha256": "3d82741b99890a1a66356c4e9a9ac748b2f740aeb85fe8045864e4b49cc80806",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "36319d9e9eaa6638",
+          "sha256": "49a7ee7ce813ad1bf775aec27ca92c0a2d2b4ec04b7302c4ed568794528d8ca6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4e9c7301c79f4962",
+          "sha256": "08ebf8b4bf01b0a06a27afdbb9637fd774926bb980765572501579db3ba4ebe1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3649070d60cb1a59",
+          "sha256": "0ecda1e14014ebac1b24eea1724c7d5700bf6f5922756aac3afe5ee53bb3aed1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0f109fa401b396e2",
+          "sha256": "be8856ff49987d95bae45a266880bff05cb76c663df576432a73d1ad7d295cda",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "611a5485dbbc2d69",
+          "sha256": "d0eb86afe0340b0b0d1784cdf7175344ae9d7aaea062e78bf939b9a44935d26a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e704581d8746e621",
+          "sha256": "fea8d85d16575f65365c2b93f2d49e390028c2c86ac1b6199e4f62a2f448411a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "04102671d057fb59",
+          "sha256": "d83117981a558e5bcaa58446294dbdc0fa4690916e1887eecf0da8dea734d888",
+          "archive_filename": "summary.md"
+        },
+        {
+          "id": "1e16ed291ae9396e",
+          "sha256": "f8732c93f3f20c6ba170d2e8797f2c1ff4fe5682a1028ccd2300aa67be4e74df",
+          "archive_filename": "trainer-cuda-comparison.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "delivery_task_ids": [
+        "CUDA-01"
+      ],
+      "scope_en": "Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7."
+    },
+    "examples/train/qlora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "NF4、double quant、checkpoint组合及真实更新",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B NF4 LoRA",
+          "framework_source_commit": "1df9bd5ed1092a2c40831c6969692aea6ec928ac",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job117808：公开Qwen2-0.5B NF4 double_quant=true六步；216层均uint8/NF4/nested，96个训练参数张量实际更新，loss下降且零回退。",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B NF4 LoRA",
+          "framework_source_commit": "4a3c79c6352ae1ec1488658c4b41e717cb1c8697",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job116854：公开Qwen2-0.5B NF4与checkpoint组合六步；216量化层、96个训练参数张量实际更新，loss下降且零回退。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "39215d95698bbe76",
+          "sha256": "36656e73c4de1a7f347fca40e3e64922656057f268692bbbf583e67985f9f692",
+          "archive_filename": "run-summary.json"
+        },
+        {
+          "id": "da25cd1afd123c2d",
+          "sha256": "ad56e3fbcf17a7512e884a0b11bcc4bbca158b67f179039d31af3f5c6549eb4d",
+          "archive_filename": "run-summary.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Quantized LoRA fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/grpo": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen GRPO；KL、奖励缩放/裁剪、dynamic sampling、BNPO/Dr.GRPO及局部数学",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "95065047282ec44945ca6081ee88aeca6ad6aca8",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "有效奖励/dynamic sampling训练及独立2→4步恢复有历史证据",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": null,
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "GRPO 奖励缩放/KL/裁剪/组大小/dynamic sampling：完成",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "bb6f413621266d32",
+          "sha256": "895818c24dc9a3eef0862ea039e00b00e00d9efc1c2b96505e74a602b2a0ca11",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "d737ef11f36f0a6f",
+          "sha256": "8fc7088bb6413b887084275019d3ecbb24fafe3701182eac3434975a3119d4ee",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "044a16299370dd27",
+          "sha256": "1c8da5a1cac05a6d1dda95a18e1a5d3b74848cd5715b81d0b81c921e307743e4",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "d450ce615a8bec5f",
+          "sha256": "0d433d2dbf4c1eb0572b08c90f4e869e5b6ab172ba605b42b1010b6252752f0a",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "e355049aac3df14b",
+          "sha256": "2ccecaa4a82c2de15685f68e63c4ff148aac72a4f5c0caf1a50b5783faad2938",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "c39ff9bd9ace3243",
+          "sha256": "d70ce79c30366816249d296106369ff37b04905c7151215d9cf1f1517265377a",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "128b690ab2ceed71",
+          "sha256": "458c164e2922cffeb7c3a08be9fb600977811d77302d2feca1f2e4601fc99054",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "718e72243294d539",
+          "sha256": "c967f6f0928d7aef7514a07d3f55b7a10ec0352bfbd4ec372aab42e3b075f764",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "56ac555d3c1fc2b5",
+          "sha256": "5c7e556d974c4905933dc9f0a41749d446250b6185106c73999246ea2ca93cd5",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "dc00ad2b52057424",
+          "sha256": "60216b827848e874627c987fd6ee62ea60c8f5438e2342d18466b951e28ff2d9",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "0b0d55130e5dfe55",
+          "sha256": "e75391910611285ce492b1d96b9eee2b52475f0a207a8813d0d9cc15bc14ef30",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "6624c0eb8f0423e7",
+          "sha256": "76aca148d44cc613f758d53fbc68fed2388e0e23f75674041b4925e247b65e44",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "14fbed6bd10a3fb1",
+          "sha256": "aaaf8af47055aaf6434fd6fc12b7bdb234d101d79a2df8625e3a5859bb4f80f8",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "14c5b5fb14fa1aec",
+          "sha256": "45439f1a684b3dc2458c6c357ff3d2c3a31e5512c1d5887496b7c05dc3404b71",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "59463c8972659a55",
+          "sha256": "6fe9c61feff7e91a018906c7dc184c67c0acda7e5c4ae0ec871669fa64f70792",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "246d6791d5acd46d",
+          "sha256": "c2cea4021d37f29a012dd456c7aff74a8011803b259863fd630f013560145399",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3ef2f19d2e1e3617",
+          "sha256": "2f64409cf09a4d920216031da74b597baaca743f4619bae6ca458d0774d48fb7",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "e69e794d222e0b1f",
+          "sha256": "4596f3120ebff16258b4a0ffe5ece72cd9c84fd146e226561d415ca196e13972",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "47c77fdf99d5794e",
+          "sha256": "0f47f7666a326b874d224ac38448a397024b0f1c9bd2fb6fad80fd949b494744",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "82651ac8079329dd",
+          "sha256": "39cb9d046afaeaa2576da6b6a69e1aac6eab147ec47e57e8a687ef7a542b67c2",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "b8f259787057cfce",
+          "sha256": "0dae25f805ee07239b7ed8f6b0da7c213196811539e060470b346cbfd8404ce0",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "0f85b66b5571aa08",
+          "sha256": "7851c13f6d14ad4e1bdab3338de7204c915d227a7502de1bbe410f55150a4030",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "1683f59e08917557",
+          "sha256": "18690cc7d1ea215bf91ccbcc36253ce52ca87a1bd34d4b32a3bdf94c5f3374dc",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "0d7e70d5aecf96f6",
+          "sha256": "48db3bd1beaa9e554f2500d78a4a598856c58368baa136d669ae91ef9ec29462",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "0ceadae38016efca",
+          "sha256": "7129bf0dd08adf731de2a5ed771b32200523ccb45910dce2258f473bc1874d78",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "7d5433b2e83a78a7",
+          "sha256": "5b347a36f064254338dd31da26ede751d89ba02559cb96a2d71bde5e0d678d8e",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "2eea53025df1afd1",
+          "sha256": "2be39487ac7af8050b88f0378c27305eeb6c9c9db109aa63dbce43de12c8c191",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "7042f941435a60c6",
+          "sha256": "19317d50a14ec95bd44dcf6ab1065c9d9af39dc19d0812b28581bf315f46e7a4",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "7b001bda1aed3510",
+          "sha256": "16556fda27715bc26f19efe90fe4c505782cfa8dc437b04e0ee51c1282c24e48",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "78283dbcb088b0d3",
+          "sha256": "ef9da5e4ede48de2a393bcdd5dcba55e01d3cc25443fc860cd1e717b67700309",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "d25383662b4c6ec3",
+          "sha256": "61fb2aff5c303a22cbce5c12a1dc589162ef248c6e1191f1d08d25df13d932d2",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "cde72b6e2b9f71c2",
+          "sha256": "b586363ae2c69fcc04ce120fbb1f354ba9d55c87185815b3d1ac1a5b85f2ca4e",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "aa4f048c84bdfd2f",
+          "sha256": "20d922ff2cb2f5993a19d8044ca593d2ee74586c959af96c1a60a3ac21459649",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "cd9e2e0099ac35e1",
+          "sha256": "744617f1b783fb72e0d37bccf84ef4ead7f931f2da43744cc8f021fd7fa67e57",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "c1c2ded3b0292084",
+          "sha256": "71b4f49aea9e036786cacb98a0a264686458f9665ed2a5de99f143364248f562",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "1b528f959aa0c3d9",
+          "sha256": "16fe95f527a6d23dd7265662e47d77c2a19be449610aecdc2d29c2a2044c770b",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "b101a20f45be7846",
+          "sha256": "4f3b3193ce7e744911d4d69ab77ebc80c7c01fb015c98cc26e37ec7fdb04af6b",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "cccf3fb5440f56d9",
+          "sha256": "7a82bb5f72fed4c2a0ee13948ad414a7afd2686767b6e9f34ce782ee28b1c86f",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "479de271ce7c90d6",
+          "sha256": "6d9551c5fc7396c9dbc1b52403d5e83a773c604f4c99a7a26b99f6f0e01a1654",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "6b2ecd893eda167b",
+          "sha256": "6bf300ec05329167418f0ad0bd44e91e3394521a585c2f356ecf524659e82343",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "d8ac331ca3fb6ffb",
+          "sha256": "84c89eff3dcd21b9a90e7c2d3a38d929a1aaf4fee024427ca0817475c2440697",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3eeb5930f945f31f",
+          "sha256": "9586bf34294ea1fd7aef2e8a29b36c97230f5636c80d552e2965617f71724285",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "9af98ac853680a83",
+          "sha256": "8ab12fdc2ebc2aa26447f5d1d47381606bf21e44645a919cdd83966aa394aa49",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "7dadc34ebffed441",
+          "sha256": "90cefe0112ed093052107593c5f6b224c609128524610646a96041b4d9da355f",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "fb1900638177c81e",
+          "sha256": "ff72433f48edcbd1bac6f87da965355a0fd120ef9332b9fb846225c8278963d3",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "37ee2511b1cbb0f8",
+          "sha256": "2eb73239f82876f52742360e4846955ba54675cd9e708f38a39cc529ea0d388c",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "c5877653780be00a",
+          "sha256": "23ac73eb258d0a712121c0f3a31c9f591593c832c7043917c97585a872a51094",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "061a28076ef92eab",
+          "sha256": "d6e75b9032a5d3c190f196022dbee719f1d83ed48652fa1f4a9e49080aca4592",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "f8b6f8f1a372fe42",
+          "sha256": "0c2d666cc23ca72dcd7fa1053abc5e4a745036da8e9af177ed9a223b8300bd0b",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "ea3b7552510618b6",
+          "sha256": "501c67224c43c18881e79dd23316aefdd26ed72d9a84344f3c467864ef91d2ab",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "fa9582416d364f56",
+          "sha256": "57536d8a19c339a1082338bb1cce38d080b25a0743be0c76bc2ec13c1630a198",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "GRPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/dpo": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen DPO sigmoid/IPO",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "95065047282ec44945ca6081ee88aeca6ad6aca8",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "sigmoid/IPO各两步训练历史通过；恢复快照已按旧存储策略移除",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": null,
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "DPO sigmoid + IPO：完成",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/rm": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen RM；margin、centering、AdamW、累积与eval",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（含奖励/价值模型）",
+          "framework_source_commit": "efc074147c2b861cb5cbbf7af7e624eb2bfe8308",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "奖励模型三步FULL训练通过，恢复属于其他旧提交",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "6dc35c914d45e28d",
+          "sha256": "1ca1211ab3dfa0023eedebb298e78a14776825346f40c272206a8a6aabdbec0b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "62744f925710aa68",
+          "sha256": "03583321ddc3732e6e5d96123e65ff325ed7c13c406a85c0bd5dd04472caf114",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "42e8ace2874f1715",
+          "sha256": "28bcd3549ecc839f2f279486931c4b4bfdf79232af53dc58be9cab7bc1953038",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "51a03f294fb20bd0",
+          "sha256": "9fd89ebeb647507d99cf3a79c0813a333525627ed41002bbf717104f2e9d56aa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "8e3d522473c74f8a",
+          "sha256": "173881deb8a9f5c7216d29a3cb83b7d98945ff25d53f913583d06dfe50c81e50",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5063df8bd6021a7b",
+          "sha256": "52bf1fbf88fb69a0672d112b44ca337f9fab1366fdfaa6cbb8fdaf529cb31c50",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "9b8a7b51e9db1a67",
+          "sha256": "f937073dbb8ff8b78f5cee5ac83ad0545ef8dd21a78d845dae884964b2d06fd6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "c6bf84de254dfcc9",
+          "sha256": "6b1f5f3138144a3532c824e752e0c435eda3d346b97256587840f223b5d1c10c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "bc33509e9fe545ea",
+          "sha256": "c6f41a36793ea35f953e1a4034773f62e0a1e9c0485a8be789beff24031f561c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4cf0be4c094a3ffb",
+          "sha256": "b44b699d752826c03e58196d39e0920774a57c5d1925ea33e5bdb7caf68eb825",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "30de1360bb51767e",
+          "sha256": "ab3f7c05f6618e5ee84ca51b1d222300a3ff5270c5f0cdb3693b3206bfcaf742",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "30ccb9a3fb0ddeae",
+          "sha256": "c2285bc5ec70afc18cc862324c98bdc1ba06079bd5c3d697858b0cca9858c204",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "213824f8564c34be",
+          "sha256": "02dc90a0de5696fd420ffc6990fa2e33554ab40d6fba91bba7d5fbfac7f0609e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "348972ec196df362",
+          "sha256": "eb236be5366c06a4e0ba28f90edae967302b1fd41123128bacd4a641a9734d1e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cebfc45f7c42e838",
+          "sha256": "1c39768e3548f1dcda67828aa126e41b7fe6fc0f14f49e7a00f384400ad3aeb8",
+          "archive_filename": "comparison.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/ppo": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen PPO训练与后续单进程恢复",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（含奖励/价值模型）",
+          "framework_source_commit": "efc074147c2b861cb5cbbf7af7e624eb2bfe8308",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "PPO训练历史通过；后续单进程完整恢复亦有通过记录，双rank恢复缺口另列。",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen（精确配置见原PPO job128890/128927）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "2026-10-28后续审计登记：单进程公开PPO完整恢复已通过，jobs128890/128927；此前上游恢复阻塞只属于早期版本。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "PPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/gkd": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen GKD本地冻结教师/混合loss；另有top-k/full-vocab组件",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "95065047282ec44945ca6081ee88aeca6ad6aca8",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "本地冻结教师混合损失训练及独立2→8步恢复有历史证据",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": null,
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "GKD 本地教师与混合损失：完成",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "GKD knowledge distillation; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/infer": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "TinyLlama/Qwen生成、KV、batch、beam、static cache和流式接口",
+      "configurations": [
+        {
+          "model": "TinyLlama（精确规模与revision待state文件绑定）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "公开TinyLlama推理旧报告L0/L1通过、公开入口已执行；8步生成序列一致，logits最大差2.43e-5、候选fallback=0。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "45e1975b6972702e",
+          "sha256": "92d06d86f07a789d2e92c3d552507156d4a436ed0033d54795e23d6e396aa4b3",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "62dddf8ddb94e307",
+          "sha256": "da64028bcef7c4b09aced8fa1bc47c86b3ce726e2762fe405a0c02abd82d08e6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cfaa47b0cc61af06",
+          "sha256": "cc2901ed9a05d253abbb58efbd5bec9089586819df571cf23becb04bba336d81",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "8d0f5fd384b35cd0",
+          "sha256": "57df63e99455ee774c90499749a7c1e3595649de57ee7e2a3efafc7b5e46588c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "706e7451c4ea43cd",
+          "sha256": "9334fa6983a0e7149e407ce9a32de2a090f0bc66fd0ba4c401f5c9cebd402788",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e06041789991bef0",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a3cc4219847b5339",
+          "sha256": "6ecfdc357ca1d621ae186ba40d16bff9be124c9beee32d51ee687991c1a4f21b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0cdbee75ecfa8424",
+          "sha256": "1ad8bd36e36a55a04a5e517103005b6d6b536c1fc2b8586e3a60a1a00954a617",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3bdd41d110aa8b66",
+          "sha256": "0e8052d175a38020560b0b92b4c6d16f8de23b265b7a3eb2fe73529eba0b28f6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f51ca7fa32e03031",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "b9455d998fa3a7d4",
+          "sha256": "9e3f283e6a888d43912f6ac293c40622f98c646fb4312eb50bfb04a1526f58a0",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/deploy": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "旧通用模型服务对照；请求/流式协议与LoRA加载资产",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（指定公开配置）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "Qwen2公开模型服务：原生与候选响应一致、相同GPU，候选全部进程CUDA/零回退；2次warmup后10次请求有旧稳态记录。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Model serving; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/export/merge_lora.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "LoRA加载与合并导出旧证据",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B LoRA",
+          "framework_source_commit": null,
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "旧CUDA已完成LoRA load/merge，输出token完全一致，零fallback；同批cache/增量logits亦有核对。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/pretrain": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "对应算法已有Qwen历史公开训练配置与原始记录",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "efc074147c2b861cb5cbbf7af7e624eb2bfe8308",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "训练及1→3步恢复历史通过",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Continued pretraining; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/infer/transformers": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "总控独立重算232/232数组通过，338参数哈希及来源核验通过；整合b188036，160项host及包检查通过；限定FP32单卡推理/KV验收完成",
+      "configurations": [
+        {
+          "model": "Qwen2.5-1.5B FP32",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "summary": "总控独立重算232/232数组通过，338参数哈希及来源核验通过；整合b188036，160项host及包检查通过；限定FP32单卡推理/KV验收完成",
+          "result_at_recorded_revision": "comparison_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "addab068f2020a93",
+          "sha256": "82b41fd5f92b246d9f4a799b657fa93a375a2ffb44ff4c2a1b4c7bf758f4b316",
+          "archive_filename": "CUDA-02.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "45e1975b6972702e",
+          "sha256": "92d06d86f07a789d2e92c3d552507156d4a436ed0033d54795e23d6e396aa4b3",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "62dddf8ddb94e307",
+          "sha256": "da64028bcef7c4b09aced8fa1bc47c86b3ce726e2762fe405a0c02abd82d08e6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cfaa47b0cc61af06",
+          "sha256": "cc2901ed9a05d253abbb58efbd5bec9089586819df571cf23becb04bba336d81",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "8d0f5fd384b35cd0",
+          "sha256": "57df63e99455ee774c90499749a7c1e3595649de57ee7e2a3efafc7b5e46588c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "706e7451c4ea43cd",
+          "sha256": "9334fa6983a0e7149e407ce9a32de2a090f0bc66fd0ba4c401f5c9cebd402788",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e06041789991bef0",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a3cc4219847b5339",
+          "sha256": "6ecfdc357ca1d621ae186ba40d16bff9be124c9beee32d51ee687991c1a4f21b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0cdbee75ecfa8424",
+          "sha256": "1ad8bd36e36a55a04a5e517103005b6d6b536c1fc2b8586e3a60a1a00954a617",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3bdd41d110aa8b66",
+          "sha256": "0e8052d175a38020560b0b92b4c6d16f8de23b265b7a3eb2fe73529eba0b28f6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f51ca7fa32e03031",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "b9455d998fa3a7d4",
+          "sha256": "9e3f283e6a888d43912f6ac293c40622f98c646fb4312eb50bfb04a1526f58a0",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "delivery_task_ids": [
+        "CUDA-02"
+      ],
+      "scope_en": "Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked."
+    },
+    "examples/train/rlhf/cpo.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "对应算法已有Qwen历史公开训练配置与原始记录",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "5e32f4539c6133b628708df29339f021457ae52b",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "16步有界训练及12→14→16步恢复有历史证据",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "CPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/kto.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "对应算法已有Qwen历史公开训练配置与原始记录",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "efc074147c2b861cb5cbbf7af7e624eb2bfe8308",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "训练及公开新进程1→3步恢复历史通过",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "KTO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/orpo.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "对应算法已有Qwen历史公开训练配置与原始记录",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "efc074147c2b861cb5cbbf7af7e624eb2bfe8308",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "三步FULL训练通过，保留独立旧恢复结论",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "ORPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/rlhf/simpo.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "对应算法已有Qwen历史公开训练配置与原始记录",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "c2542352eb1b236b63b95c8c04af672ac29d487f",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "训练与独立旧恢复历史通过",
+          "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B FP16 autocast / FP32参数",
+          "framework_source_commit": "0baaada1456b48b7c816e6947c4a71c41729542d",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job112083：公开SimPO FP16 autocast，16个有限loss、10次有限SGD更新，零回退；初期GradScaler溢出跳步保留。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "SIMPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/embedding": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen embedding公开流程；MRL、InfoNCE、mask/负例/温度及eval资产",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（指定公开配置）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "Qwen2公开embedding三步对拍报告failures为空；另有双卡新进程恢复通过报告，不能被不同CLI配置的后续差异覆盖。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "0b2a4db96ed83e0d",
+          "sha256": "0e00a5e7a669f41aac422c237d68977b9e862960f52be973550c25fe8bff3622",
+          "archive_filename": "resume-comparison.json"
+        },
+        {
+          "id": "38aea4398c094def",
+          "sha256": "a67e7e719e04d1b94ac90f009173f74b6a1145bf1695f7ca0fa89a1d503a3f23",
+          "archive_filename": "comparison-after-fix.json"
+        },
+        {
+          "id": "0b142eba7b7dca19",
+          "sha256": "8c511e4e42def485ff7df40c97262098fd5a825bf6381821c1ce3def9d402fd2",
+          "archive_filename": "batch-comparison.json"
+        },
+        {
+          "id": "68f33edf4e1d6887",
+          "sha256": "f2f81019f758a868d4109b23c7b795182789e14bc41ce5e805a056176b98a2b0",
+          "archive_filename": "trace-comparison.json"
+        },
+        {
+          "id": "2e62365d7e10f287",
+          "sha256": "1b5952c98ff925f76b1a23cbda5c27dc686ac5cd0020faa62ccd7c79fe52eb33",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fc82244bd689c7b0",
+          "sha256": "1778b717d7e6ca0dc57b2b4f80313023ffef518e31357c3902b7476b615138fa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5e0a6c25f24a1d3a",
+          "sha256": "70f29c84a3d03561bab428f20dbfb122f760b6cfd0561436475e48f8e3c17764",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a4ee376c231d3e4b",
+          "sha256": "57dbc44c794671e556c6b6fd278ecf5f05e177b52ad105462e9bdbf964b71c8f",
+          "archive_filename": "audit.json"
+        },
+        {
+          "id": "4b2bf0cd51445d65",
+          "sha256": "4ed4d6f80bfdcc738ba351b002672982f0933179786b4ea4c1fa6e71e3de9f0e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "b82d960999cb3403",
+          "sha256": "125c448a1edfd916eabd22c33388bff86837cd24e5de9bfe18ac29b019d63ee6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e894a61656d40fbc",
+          "sha256": "e99c9aa6d2cb92da2f7f6d0bd32edd43b2706127e6caaa67a1de3523f94bd531",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "c2e7c6beddb6f951",
+          "sha256": "32f7e1262dd57cb48083f1d1d59cdfc095fb7b726d4e8564ee584f43425fb0c3",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f597819320675d9e",
+          "sha256": "e0b469b9a77d9da5bfd4049706cbb488857b9f29c37d992496851e5f8b6b7c15",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "54f2919e4a44a8b9",
+          "sha256": "1174a5a5e924232fbe384797dedf739b908485bcf2788b96bc855dd004552635",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "aca4b1e2ef6a0891",
+          "sha256": "3ea18a3fc64831e2a643fe3b48103769063eab96f924f3aef11d17b4e1b736d6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "dbc90b508f0a122d",
+          "sha256": "5880efc86d4cdb67823dd85b48a4e163115b149bb3d01909a540df7d9b3cd5ec",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f586f2e3224949de",
+          "sha256": "84b187a5dacc8a3f974d5b681c62a95292c54311be3c3c5b989a02167d6811b6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a58d4cbb4fc2dd0a",
+          "sha256": "dd72ad2a65d3f9773a23b68fec55c9013634cc4182934b910f453ae49ac3cf7f",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d8b988f3624f439c",
+          "sha256": "24d75b285102a0fdc9597edd227827d4be8d99c538df7b6e335d0a83309d9353",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e15573a2ea10700d",
+          "sha256": "f2a51da8f4e241b0f0acdc870ac11e8a8d131540cad6800b2b0554acb9db2b3c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "6b3a476a9e109c8d",
+          "sha256": "30f719a24234ea9e91ab78c1f40776c6bb2c23ae8173116d6008e663ace3c452",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fbf15fe756ad6226",
+          "sha256": "15ff528e1725315d2def23a8fd0df40783adb65642ae7cbd639db8069e7159c6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Embedding-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/reranker": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "生成式/普通reranker、listwise/pointwise及过滤/多负例边界",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（指定公开配置）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "Qwen2生成式listwise reranker三步：输入、loss、logits、norm梯度与更新比较failures为空。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "0b2a4db96ed83e0d",
+          "sha256": "0e00a5e7a669f41aac422c237d68977b9e862960f52be973550c25fe8bff3622",
+          "archive_filename": "resume-comparison.json"
+        },
+        {
+          "id": "38aea4398c094def",
+          "sha256": "a67e7e719e04d1b94ac90f009173f74b6a1145bf1695f7ca0fa89a1d503a3f23",
+          "archive_filename": "comparison-after-fix.json"
+        },
+        {
+          "id": "0b142eba7b7dca19",
+          "sha256": "8c511e4e42def485ff7df40c97262098fd5a825bf6381821c1ce3def9d402fd2",
+          "archive_filename": "batch-comparison.json"
+        },
+        {
+          "id": "68f33edf4e1d6887",
+          "sha256": "f2f81019f758a868d4109b23c7b795182789e14bc41ce5e805a056176b98a2b0",
+          "archive_filename": "trace-comparison.json"
+        },
+        {
+          "id": "2e62365d7e10f287",
+          "sha256": "1b5952c98ff925f76b1a23cbda5c27dc686ac5cd0020faa62ccd7c79fe52eb33",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fc82244bd689c7b0",
+          "sha256": "1778b717d7e6ca0dc57b2b4f80313023ffef518e31357c3902b7476b615138fa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5e0a6c25f24a1d3a",
+          "sha256": "70f29c84a3d03561bab428f20dbfb122f760b6cfd0561436475e48f8e3c17764",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a4ee376c231d3e4b",
+          "sha256": "57dbc44c794671e556c6b6fd278ecf5f05e177b52ad105462e9bdbf964b71c8f",
+          "archive_filename": "audit.json"
+        },
+        {
+          "id": "9f782dcc061acebf",
+          "sha256": "f6f40255aa2fd04761d0eeb8fdbd1deec079606829ee9fe608c67bde790e2f88",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e3b9e2abe08c6aba",
+          "sha256": "a98d5837bb3fcd4ae89658a821e84739f7497151d244c9da84af87aad7d8cb58",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "58673b875f43d28d",
+          "sha256": "4e4ed9a1f598139cb27de14adf126f00a139153e80a5ea1697ae6ba2c65b98c1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e7156e23e87c7c4f",
+          "sha256": "15b0c9e4a730a1c940b0fdb24770133999fc3f065e18740180b6076b46db50cd",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "47afb91515dfb396",
+          "sha256": "6d534cbe425f37ce8921d1b97acb1e9e8fb9066c5d6ad5720b59d45cf68021e6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "7bf5cbec1dfb56c5",
+          "sha256": "9467764200e61d0ea604b222e1fe43ea96dee8150ab293d34565714484a53780",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4c12bc12fc696fc7",
+          "sha256": "de3829a16a8c85893fc57345dc7ab5f05dcb1effcc758ebf557de60fb92a499b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "105c5a41085e9d79",
+          "sha256": "d73263636d753a079e28d47b6408261c4de01192ce8b58cf33cb20f0d076829a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a3a5be5047bbac54",
+          "sha256": "6817805c704a2f08a1d58f3d5e54b565af33594f73e571b44ddb9a3c08ec59ec",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "2a04588604dec89d",
+          "sha256": "dc88508d4b0644626071379f0d745949f8bf6e13cda4f210340270b68f4e3f25",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Reranker training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/seq_cls": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Qwen分类流程与训练开关；BERT模型和分类参考",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B（指定公开配置）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "Qwen2公开seq_cls双rank各8步：输入一致、各rank CUDA梯度与NCCL、loss窗口下降及checkpoint更新已有配对审计。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "0b2a4db96ed83e0d",
+          "sha256": "0e00a5e7a669f41aac422c237d68977b9e862960f52be973550c25fe8bff3622",
+          "archive_filename": "resume-comparison.json"
+        },
+        {
+          "id": "38aea4398c094def",
+          "sha256": "a67e7e719e04d1b94ac90f009173f74b6a1145bf1695f7ca0fa89a1d503a3f23",
+          "archive_filename": "comparison-after-fix.json"
+        },
+        {
+          "id": "0b142eba7b7dca19",
+          "sha256": "8c511e4e42def485ff7df40c97262098fd5a825bf6381821c1ce3def9d402fd2",
+          "archive_filename": "batch-comparison.json"
+        },
+        {
+          "id": "68f33edf4e1d6887",
+          "sha256": "f2f81019f758a868d4109b23c7b795182789e14bc41ce5e805a056176b98a2b0",
+          "archive_filename": "trace-comparison.json"
+        },
+        {
+          "id": "2e62365d7e10f287",
+          "sha256": "1b5952c98ff925f76b1a23cbda5c27dc686ac5cd0020faa62ccd7c79fe52eb33",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fc82244bd689c7b0",
+          "sha256": "1778b717d7e6ca0dc57b2b4f80313023ffef518e31357c3902b7476b615138fa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5e0a6c25f24a1d3a",
+          "sha256": "70f29c84a3d03561bab428f20dbfb122f760b6cfd0561436475e48f8e3c17764",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a4ee376c231d3e4b",
+          "sha256": "57dbc44c794671e556c6b6fd278ecf5f05e177b52ad105462e9bdbf964b71c8f",
+          "archive_filename": "audit.json"
+        },
+        {
+          "id": "fb7f7f0e33a953e3",
+          "sha256": "96d6a3433dd2da203caefed2bd0b5b1d8a3a3c055b1c202ff78eb03829847268",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "51ee10650491466b",
+          "sha256": "f4b2da8b1e9a39ef1bf731ef1f953e3ecbfe4dea0b75a3ff5849eda164f19b42",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a587d1774fc23fbe",
+          "sha256": "79fb1fb67610032435c417f9b9e265216dd65cb5d88f85c675a4065f94597bf9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "25d152da705ca070",
+          "sha256": "db3c1627294281836e4133b9efd137554fb9fd030b89251cf2b0820f5586c0d0",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a29599172daea0e7",
+          "sha256": "81a59b7e79e932e2421a29ae60dfbe5fd2686803baf214d326a597c311e74711",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "26e03e5aa0912929",
+          "sha256": "5a26fd84df0d06242ad96fad57947edc83c29bbd8510a9372efb3e052305c1f9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f208d4261abd37c0",
+          "sha256": "b20fc2ac62bd0a06e55e4b543b8130ea69ff827bc6361fe88fc193baf4b140c7",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "169fe99b027559f9",
+          "sha256": "3b9bd29a0c2a7705690e55bcfe80d9114ab4a70dc2a86de4d521169a81aa02c6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d3eb2929c9caa847",
+          "sha256": "5a0d5b094dc2a316b311fa194370f85abf91f4fcb565ab6a6a837ccf34f6869a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "582755f8bf2db451",
+          "sha256": "e52fe3f9be2946a6aac18409f7ad3f445b781dd0caf4b584851d71e701a72ecd",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3a71e178d363359c",
+          "sha256": "5220c99a5e53882f9f133ff2a0e04de61c1b22ec3432636e6bfb2289f5083c9b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d4724b6142f0616e",
+          "sha256": "6747bcca028da509c8c343eff5e083ca730365fa5eee7b840d0d7e6cf8d5c9a5",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Classification and regression training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/packing": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "同一旧公开配置明确packing=true、padding_free=true，含loss mask与分段SDPA",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": null,
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "packing/padding-free 与 loss mask：完成（FlashAttention math shim 路径）",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/padding_free": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "同一旧公开配置明确packing=true、padding_free=true，含loss mask与分段SDPA",
+      "configurations": [],
+      "evidence": [
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/liger": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Liger真实调用、GaLore非量化训练与optimizer协议",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B FP32",
+          "framework_source_commit": "a5c47875aabe421b1e5faf427e2f24597a1e801f",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job114507：Qwen2-0.5B FP32公开Swift Liger开关四步；RMSNorm/RoPE/SwiGLU/fused CE实际调用，loss与更新有核对，零回退。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "664dc4ca25f60538",
+          "sha256": "e50a6a570758ac875a434ac8ba42e9f437fc725a3e3ee4a7acf47201107f8222",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "4136b27447a53192",
+          "sha256": "6de3c72afbf04ebe176cd2ba90ef7287c88c991c2d9cc03122b2fc0ffdb8ed8f",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3e7dec5d44608775",
+          "sha256": "dc3c10f17909b120457ad28631f5e898989b643280a015f607746a1bba25032f",
+          "archive_filename": "direct-verification.json"
+        },
+        {
+          "id": "ba136ba971bec26d",
+          "sha256": "10a83303b1afede8d4a67c41ff3d0eacb2142bba0f0ab6a6eda2b9bdaed24c0c",
+          "archive_filename": "source-manifest.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Liger-accelerated training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/moe": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "完整DeepSeek15.7B前向与末层LoRA一步；模型、token和oracle已保留",
+      "configurations": [],
+      "evidence": [
+        {
+          "id": "5aa23283957e334f",
+          "sha256": "e5d8af5aca238431edcf3dccb7777f8e76e1b02a7cab0121755b33b637bb91bc",
+          "archive_filename": "legacy-evidence.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "MoE model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/tuners/adapter": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "旧Swift Adapter/LLaMAPro公开训练、推理与恢复脚本",
+      "configurations": [
+        {
+          "model": "Qwen2 Swift Adapter（24层，精确revision待绑定）",
+          "framework_source_commit": null,
+          "swift_source_commit": null,
+          "summary": "旧CUDA Swift Adapter三步：582个比较字段，failures为空；候选device=cuda、fallback=0。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "9e955eab20cac35c",
+          "sha256": "b8fec595d8fbcd20c37b0e42aca15e29b44bb6720eb557e8648b0af8a6cb0267",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "0fffc3976866e088",
+          "sha256": "0758cbcbc81306f233aacd492d06832d838ef06ec621dea784d6acae5e9b33ca",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "f385392b5ffb351b",
+          "sha256": "21bb04e44d6317a77b95b3015415036751291429f0265a79b5c09759e97581c5",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "224f1e5a01af44d8",
+          "sha256": "d05313e8242048c43432e5406bf851c274daaacce78d0330b35514c6e251a237",
+          "archive_filename": "shim.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "adapter efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/tuners/galore": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "Liger真实调用、GaLore非量化训练与optimizer协议",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B FP32",
+          "framework_source_commit": "1c7b9172fb29906cc06e8c2465d4f92a78a0c020",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job114474：Qwen2-0.5B FP32、7个显式目标、rank8，公开Swift四步更新；672条SVD调用记录、零回退。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "664dc4ca25f60538",
+          "sha256": "e50a6a570758ac875a434ac8ba42e9f437fc725a3e3ee4a7acf47201107f8222",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "4136b27447a53192",
+          "sha256": "6de3c72afbf04ebe176cd2ba90ef7287c88c991c2d9cc03122b2fc0ffdb8ed8f",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3e7dec5d44608775",
+          "sha256": "dc3c10f17909b120457ad28631f5e898989b643280a015f607746a1bba25032f",
+          "archive_filename": "direct-verification.json"
+        },
+        {
+          "id": "ba136ba971bec26d",
+          "sha256": "10a83303b1afede8d4a67c41ff3d0eacb2142bba0f0ab6a6eda2b9bdaed24c0c",
+          "archive_filename": "source-manifest.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "GaLore efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/multi-gpu": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "双卡DDP恢复、FSDP2重算、规范optimizer键和NCCL InfoNCE",
+      "configurations": [
+        {
+          "model": "Qwen2-0.5B FP32 LoRA world2",
+          "framework_source_commit": "af6624690fe7b6c5c9b20550b6b8c4405b9693ab",
+          "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "summary": "job119366：公开Swift双卡FSDP2激活重算四步，loss下降；每rank384次checkpoint调用、380次重算，共2,162,688个元素更新且零回退。",
+          "result_at_recorded_revision": "historical_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ad0c11e286360d5b",
+          "sha256": "949e57d5f8ec8e5bd651b2a19a3a6c3f26ad0dd8e09ae88dd27667850f93e7e0",
+          "archive_filename": "validated.json"
+        },
+        {
+          "id": "14bfb4033ad4fc3a",
+          "sha256": "d858341bb4e980ce4d19709da5427ba694b8cb206a7e8219652933d62463fa7a",
+          "archive_filename": "validated.json"
+        },
+        {
+          "id": "ab969e0b8978fb29",
+          "sha256": "0c58fda454b2e2e3bf626431b4cea463a6331d862b6811c36490280c8cd9eb90",
+          "archive_filename": "on-result.json"
+        },
+        {
+          "id": "61016df0ecee73b0",
+          "sha256": "d6f94f6544552012bc7894c6edc804cedb302b17e8c73ae86b8420c8d92fe542",
+          "archive_filename": "options-current-matrix-addendum-20261023.json"
+        },
+        {
+          "id": "18066390ead93774",
+          "sha256": "0775820541e2b98601182f3a28f0f00cb148c72b83dcb33c53b0f759df99f661",
+          "archive_filename": "result.json"
+        },
+        {
+          "id": "0275c505813a3f2f",
+          "sha256": "954b17f4b2d09d7ea2b88c553f45f9e90dfb028e83d3a2539849508e0f50d1bc",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "4fa866f9b2ae83aa",
+          "sha256": "384f8e1a8b7d7284d9db24a457fb37737e0abfc37afc50850303de4420491c07",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "aab69148801545b6",
+          "sha256": "84a10233598b0426c73d81fefb3e95c8be6efd205b0eb1a875f40b16e2fb4fd1",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "32aaa03c5b3028f9",
+          "sha256": "b2db151922d47296a70c12a1fbfaa349b794fd905de84f5242ed3afade12be0f",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "47e856f0c70837f2",
+          "sha256": "4bc0270b99ee35963835030875c5656faf95b6cef6d970a8b82b4cc152d0647d",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "9d02bf3f8ef51057",
+          "sha256": "69cb1d56455cffabf88f46167b227f68b3d034e7bda4dca5585bc82a4eafa91e",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "ea581faba60f3a73",
+          "sha256": "6b83bd0278ffc43c0c10f21830226cfeda8a021afdf0eb9b4cccd437dd86f503",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "f22aae9d9081c41f",
+          "sha256": "22b4e64aecf2dfcf189977f46286b9f0e4756a095f3b30d6bdf01ef223d15faa",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "04102671d057fb59",
+          "sha256": "d83117981a558e5bcaa58446294dbdc0fa4690916e1887eecf0da8dea734d888",
+          "archive_filename": "summary.md"
+        },
+        {
+          "id": "1e16ed291ae9396e",
+          "sha256": "f8732c93f3f20c6ba170d2e8797f2c1ff4fe5682a1028ccd2300aa67be4e74df",
+          "archive_filename": "trainer-cuda-comparison.json"
+        },
+        {
+          "id": "b57cf4902379de6c",
+          "sha256": "f92b73dec642f38f54ee6ed0592d4a88901a967d31dff33ba593ea8b600d03d0",
+          "archive_filename": "source-manifest.json"
+        },
+        {
+          "id": "e33767512334e7e0",
+          "sha256": "9f5189b796488e02f9d03a9e018e22804b25824d5f24fbcc570cd06962a26dae",
+          "archive_filename": "on-argv.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        }
+      ],
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "scope_en": "Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    }
+  }
+}

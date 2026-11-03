@@ -79,6 +79,34 @@ def test_existing_local_case_records_are_not_dropped():
     assert 'existing selected case' in vr.validation(tasks,{},True)
 
 
+def test_retained_configurations_preserve_versions_without_promoting_runtime_claims():
+    tasks,results=inputs()
+    retained=vr.recorded_configurations(results)
+    assert len(retained)==27
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    assert all(row['backends']['cuda']=='unverified' for row in scope['upstream_features'])
+    for english in (False,True):
+        text=vr.support(tasks,results,english)
+        assert ('Historical configuration passed' if english else '历史配置通过') in text
+        assert ('Tested configuration passed' if english else '已测配置通过') in text
+        ledger=vr.validation(tasks,results,english)
+        assert '../support/accepted-configurations.json' in ledger
+        assert '9.54e-7' in ledger
+
+
+def test_retained_configurations_require_digest_and_do_not_bypass_candidate_gate():
+    tasks,results=inputs()
+    broken=copy.deepcopy(results)
+    broken['recorded_configurations']['sha256']='0'*64
+    with pytest.raises(ValueError,match='digest'):
+        vr.support(tasks,broken,True)
+    tasks=copy.deepcopy(tasks)
+    task=next(t for t in tasks if t['id']=='examples/train/tuners/lora')
+    task['cases'][0]['backends']['cuda']='supported'
+    with pytest.raises(ValueError,match='candidate'):
+        vr.support(tasks,results,True)
+
+
 def test_acceptance_criteria_live_in_testing_not_execution_ledger():
     for suffix in ('','.en'):
         testing=(ROOT/'docs'/('testing'+suffix+'.md')).read_text()

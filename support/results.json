@@ -26,9 +26,9 @@
     "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tools/validation_report.py": "85c9ee4a395574d23a9db9394452c18909728e5561f0feab8f3d924d6ea40d21",
+    "tools/validation_report.py": "c01227ae0cdc183757c7c96579d2032ff0090d6aacb6ae2fa0098ab5e1362891",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "a6506f2ca363039094f7070b6f6b184c976561058c4a3292cd89b2d3bc342b40",
+    "tests/test_validation_report.py": "0accbccc8c9987bb1e09dc8f8a2f2fa54dbeef378fd869f351e1c61361610ec1",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5"
   },
@@ -39,5 +39,9 @@
     "tests"
   ],
   "raw_log_reference": "$JITTOR_LAB_ROOT/_state/all-training-tasks/ms-swift/host-final.log",
-  "test_command": "python tools/run_host_tests.py"
+  "test_command": "python tools/run_host_tests.py",
+  "recorded_configurations": {
+    "path": "support/accepted-configurations.json",
+    "sha256": "f4a758b59d31fe2ee408aff2786ebe6163a757c33068ea190ead02d593bdbea2"
+  }
 }

@@ -1,6 +1,8 @@
 """Generate the reader-facing matrix and validation ledger from existing records."""
 import json
 import re
+import hashlib
+from pathlib import Path
 from collections import defaultdict, Counter
 DEVICES=('cpu','cuda','rocm','ascend')
 SUPPORT_DEVICES = ('cuda', 'rocm', 'ascend')
@@ -50,6 +52,23 @@ def make_tasks(scope,lock,names):
     return tasks
 
 def runs(results):return results.get('official_runs',results.get('runtime_runs',{}))
+def recorded_configurations(results):
+    reference=results.get('recorded_configurations')
+    if not reference:return {}
+    if reference.get('path')!='support/accepted-configurations.json':raise ValueError('Invalid configuration record path')
+    payload=(Path(__file__).resolve().parents[1]/reference['path']).read_bytes()
+    if hashlib.sha256(payload).hexdigest()!=reference.get('sha256'):raise ValueError('Configuration evidence digest mismatch')
+    document=json.loads(payload)
+    if document.get('schema_version')!=1:raise ValueError('Unknown configuration record schema')
+    for record in document['tasks'].values():
+        if record.get('result')!='passed' or record.get('device') not in DEVICES:raise ValueError('Invalid recorded configuration result')
+        if record.get('provenance') not in ('historical_configuration','current_configuration'):raise ValueError('Missing original configuration provenance')
+        if not record.get('evidence') or any(not re.fullmatch('[0-9a-f]{64}',e.get('sha256','')) for e in record['evidence']):raise ValueError('Missing retained configuration evidence')
+        if not all(record.get(k) for k in ('scope_zh','scope_en','limitations_zh','limitations_en')):raise ValueError('Missing bilingual configuration scope')
+    return document['tasks']
+
+def recorded_label(record,english):
+    return ('历史配置通过','Historical configuration passed')[int(english)] if record['provenance']=='historical_configuration' else ('已测配置通过','Tested configuration passed')[int(english)]
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
 def status(cases,device):
@@ -63,6 +82,8 @@ def label(state,english):
     return labels[state][int(english)]
 def validate(tasks,results):
     records=runs(results)
+    retained=recorded_configurations(results)
+    if not set(retained)<={t['id'] for t in tasks if t['id']!='unit-tests'}:raise ValueError('Recorded configuration is not an official task')
     ids=[anchor(key) for key in records]
     if len(set(ids))!=len(ids):raise ValueError('Execution anchors collide')
     for task in tasks:
@@ -75,18 +96,21 @@ def validate(tasks,results):
 
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
+    retained=recorded_configurations(results)
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Click a device status for tested configurations and results.' if english else '点击芯片状态查看已测配置与结果。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
-        cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in SUPPORT_DEVICES]
+        record=retained.get(task['id'])
+        cells=['['+(recorded_label(record,english) if record and record['device']==device else label(status(task['cases'],device),english))+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in SUPPORT_DEVICES]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines).rstrip()+'\n'
 
 def validation(tasks,results,english,preface=''):
     validate(tasks,results)
+    retained=recorded_configurations(results)
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Representative configurations and results by task and device.' if english else '按任务和芯片查看代表配置与验证结果。'),'',
@@ -98,6 +122,12 @@ def validation(tasks,results,english,preface=''):
         lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for device in DEVICES:
             cases=registered(task['cases'],device)
+            record=retained.get(task['id'])
+            if record and record['device']==device:
+                language='en' if english else 'zh'
+                evidence='['+('Configuration and evidence hashes' if english else '配置与证据哈希')+'](../support/accepted-configurations.json)'
+                lines.append('| '+{'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]+' | '+inline(record['scope_'+language])+' | '+recorded_label(record,english)+' | '+evidence+' | '+inline(record['limitations_'+language])+' |')
+                if not cases:continue
             if device == 'cpu':
                 cases = [case for case in cases if claim(case, device)['status'] != 'unverified'
                          or claim(case, device).get('selection') or claim(case, device).get('run_id')]
