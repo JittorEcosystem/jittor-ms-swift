@@ -1022,7 +1022,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | A bounded deterministic public-SFT configuration passed; the original default-dropout trajectory failure is retained separately. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

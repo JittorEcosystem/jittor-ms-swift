@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T08:34:21.019255+00:00",
-  "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive.",
+  "recorded_at": "2026-11-03T09:27:16+00:00",
+  "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates.",
   "tasks": {
     "examples/train/tuners/lora": {
       "device": "cuda",
@@ -2937,6 +2937,92 @@
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+    },
+    "examples/train/tuners/dora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "CUDA-15：tiny LLaMA 2层 FP32 DoRA，rank 8 / alpha 16，q/v，batch 1，public Swift SFT 8步；仅 lora_dropout=0.0 的确定性配置通过冻结阈值评分（50项、0失败）。",
+      "scope_en": "A bounded deterministic public-SFT configuration passed; the original default-dropout trajectory failure is retained separately.",
+      "configurations": [
+        {
+          "model": "Constructed tiny 2-layer LLaMA FP32",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "summary": "Original public Swift SFT default lora_dropout=0.05; same seed does not synchronize Torch/Jittor CUDA dropout masks. Original 8-step cross-runtime trajectory parity remains failed; not reclassified by the deterministic control.",
+          "result_at_recorded_revision": "failed_default_dropout_parity",
+          "lora_dropout": 0.05,
+          "steps": 8,
+          "job_ids": [
+            "151238",
+            "151277"
+          ]
+        },
+        {
+          "model": "Constructed tiny 2-layer LLaMA FP32",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "summary": "Paired public Swift SFT: lora_dropout=0.0, rank 8, alpha 16, q/v, batch 1, 8 steps, AdamW fused, lr 0.001, seed 0; fallback error / delta 0; frozen score 50 artifacts, 0 failed fields. Max errors: preclip grad 1.6391e-7, clipped grad 7.4506e-8, updated parameters 2.1979e-7, Adam moments 1.8626e-8, forward 4.7684e-7.",
+          "result_at_recorded_revision": "passed_bounded_deterministic_configuration",
+          "lora_dropout": 0.0,
+          "steps": 8,
+          "job_ids": [
+            "151460"
+          ],
+          "hardware": "RTX 4090 / CUDA 13",
+          "jittor_version": "2.0.2",
+          "compat_version": "2.0.2"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "78aba87b96e575e9",
+          "sha256": "fee1d1caf909978a58ceefc036b3e5f861403aff4c1367752150b22d6ab4b27c",
+          "archive_filename": "CUDA-15-final-report.md",
+          "description": "Original 8-step default-dropout report; parity failed",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-final-report.md"
+        },
+        {
+          "id": "10f2bc5488eae0de",
+          "sha256": "439f926f71bbb2ce64608b17d9b5afdfa2ec5fe915b8e4b7bb2c66c0e2a4ede2",
+          "archive_filename": "CUDA-15-root-cause-report.md",
+          "description": "Dropout RNG root cause and bounded acceptance",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-root-cause-report.md"
+        },
+        {
+          "id": "6b57121ad8e624a4",
+          "sha256": "61085d065998b830eacf1cf56a4e014cb3c93011ab18cd3454f9eb314c83790d",
+          "archive_filename": "CUDA-15-nodropout-eight-step-protocol.md",
+          "description": "Frozen deterministic acceptance protocol",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-nodropout-eight-step-protocol.md"
+        },
+        {
+          "id": "7c9bca2e66bbf5bf",
+          "sha256": "c882e080dbbeedf31e8f2a1ae93c279458bf08185254c52bb77df220c9aa3817",
+          "archive_filename": "CUDA-15-cuda-nodropout-eight-v1/comparison.txt",
+          "description": "Maintained structural comparison output",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-cuda-nodropout-eight-v1/comparison.txt"
+        },
+        {
+          "id": "ceeaee03a0d97b24",
+          "sha256": "86806e6a579bd7986fb66ce28a5b63e4e1ead1ec9ac9d37c9ceaf8c17611ea0f",
+          "archive_filename": "CUDA-15-cuda-nodropout-eight-v1/threshold-score.txt",
+          "description": "Frozen numerical scoring: 50 artifacts, 0 failed fields",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-cuda-nodropout-eight-v1/threshold-score.txt"
+        },
+        {
+          "id": "5f4dd4cd3a14b931",
+          "sha256": "3e4e442518dae4e801e1179b7fda1810242f4eb8bbb4c3f33a6b25f3feafd7ff",
+          "archive_filename": "CUDA-15-cuda-nodropout-eight-v1/evidence-bundle.tar.gz",
+          "description": "Original arrays and run artifacts bundle",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-cuda-nodropout-eight-v1/evidence-bundle.tar.gz"
+        }
+      ],
+      "limitations_zh": "仅限报告所列 tiny LLaMA、FP32、rank/alpha、q/v、八步、RTX 4090/CUDA 13、Jittor/compat 2.0.2 与 lora_dropout=0.0。Swift 默认 0.05 的跨运行时轨迹仍失败；同 seed 不保证随机 mask 一致。该代表配置记录不授予全任务 CUDA 支持或其他模型/精度支持。",
+      "limitations_en": "Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions.",
+      "delivery_task_ids": [
+        "CUDA-15"
+      ]
     }
   }
 }

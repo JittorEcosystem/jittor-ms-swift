@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "0accbccc8c9987bb1e09dc8f8a2f2fa54dbeef378fd869f351e1c61361610ec1",
+    "tests/test_validation_report.py": "18c180af1933ae7ccdfb9e158e548230a63b4647c5af6cae3266e3f381049d27",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "f4a758b59d31fe2ee408aff2786ebe6163a757c33068ea190ead02d593bdbea2"
+    "sha256": "fff26c0af36d550d52d6f92551b767e2be2042b706f75a1384ac6904227d5d37"
   },
   "previous_host_validation": {
     "passed": 157,
@@ -52,5 +52,28 @@
       "tests"
     ]
   },
-  "host_python": "3.11.18"
+  "host_python": "3.11.18",
+  "bounded_numerical_results": {
+    "examples/train/tuners/dora": {
+      "task_wide_numerical_result": false,
+      "failed_configuration": {
+        "lora_dropout": 0.05,
+        "steps": 8,
+        "reason": "Torch/Jittor CUDA dropout masks differ under same seed; original trajectory parity remains failed."
+      },
+      "passed_configuration": {
+        "lora_dropout": 0.0,
+        "steps": 8,
+        "threshold_score": "PASS",
+        "artifacts": 50,
+        "failed_fields": 0,
+        "evidence_ids": [
+          "7c9bca2e66bbf5bf",
+          "ceeaee03a0d97b24",
+          "5f4dd4cd3a14b931"
+        ]
+      },
+      "interpretation": "Complete bounded audit with a retained failure and a separate deterministic pass; task-wide numerical_result remains false."
+    }
+  }
 }
