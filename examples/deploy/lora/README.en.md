@@ -6,4 +6,6 @@ The caller supplies the model and adapter; the example does not copy or download
 
 `CUDA20_MODEL_TYPE` defaults to `llama` for small local configs that may match multiple Swift model registrations. Set it explicitly when deploying another architecture.
 
+`CUDA20_TEMPLATE` defaults to `llama` when Swift cannot infer a chat template from a small local config. Set it explicitly when deploying another architecture.
+
 `prepare_requests.py`, `direct_infer.py`, and `compare_serving.py` provide a fixed-input validation harness. They record direct inference, a no-adapter baseline, and the HTTP response, then check adapter selection, response correspondence, nonzero LoRA weights, and zero Jittor fallback delta. They do not train a LoRA.

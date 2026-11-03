@@ -6,4 +6,6 @@
 
 `CUDA20_MODEL_TYPE` 默认是 `llama`，用于小型本地配置文件可能匹配多个 Swift 注册架构的情况。部署其他架构时应显式设置。
 
+`CUDA20_TEMPLATE` 默认是 `llama`，用于 Swift 无法仅根据小型本地配置判定聊天模板的情况。部署其他架构时应显式设置。
+
 `prepare_requests.py`、`direct_infer.py` 和 `compare_serving.py` 是固定输入验证助手：可分别记录直接推理、无 adapter 基线与 HTTP 输出，核对 HTTP 选择的 adapter、输出对应关系、LoRA 权重非零及 Jittor fallback 增量为零。它们不执行 LoRA 训练。

@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', required=True)
     parser.add_argument('--model-type', default='llama')
+    parser.add_argument('--template-type', default='llama')
     parser.add_argument('--requests-json', required=True)
     parser.add_argument('--output-json', required=True)
     parser.add_argument('--adapter')
@@ -31,6 +32,7 @@ def main():
         engine = TransformersEngine(
             args.model,
             model_type=args.model_type,
+            template_type=args.template_type,
             adapters=adapters,
             max_batch_size=1,
             torch_dtype=torch.float32,
@@ -77,6 +79,7 @@ def main():
     report = {
         'model_path': args.model,
         'model_type': args.model_type,
+        'template_type': args.template_type,
         'adapter_path': args.adapter,
         'backend': 'TransformersEngine+jittor-torch-shim',
         'requests_sha256': payload['source_sha256'],

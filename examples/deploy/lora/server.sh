@@ -13,6 +13,7 @@ export CUDA20_SERVER_RESULT
 python -u - --host "${CUDA20_HOST:-127.0.0.1}" --port "${CUDA20_PORT:-18020}" \
     --model "$CUDA20_MODEL_PATH" \
     --model_type "${CUDA20_MODEL_TYPE:-llama}" \
+    --template "${CUDA20_TEMPLATE:-llama}" \
     --adapters "$CUDA20_ADAPTER_NAME=$CUDA20_ADAPTER_PATH" \
     --infer_backend transformers \
     --torch_dtype float32 \
@@ -33,6 +34,7 @@ finally:
     report = {
         'model_path': os.environ['CUDA20_MODEL_PATH'],
         'model_type': os.getenv('CUDA20_MODEL_TYPE', 'llama'),
+        'template_type': os.getenv('CUDA20_TEMPLATE', 'llama'),
         'adapter_name': os.environ['CUDA20_ADAPTER_NAME'],
         'adapter_path': os.environ['CUDA20_ADAPTER_PATH'],
         'backend': 'transformers+jittor-torch-shim',
