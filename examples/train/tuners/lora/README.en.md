@@ -23,7 +23,10 @@ steps with max_steps still three, and resume step three from checkpoint-2.
 Keeping max_steps=3 preserves the scheduler trajectory. Measurements include all
 parameters, every parameter gradient including None/zero masks, logits/loss,
 complete optimizer/scheduler state, Python/NumPy/CPU/CUDA RNG, and actual inputs
-to verify the data cursor. Within-backend continuation requires exact equality.
+to verify the data cursor. The resumed process deliberately perturbs all four
+RNG streams in the public on_train_begin callback before Trainer restores the
+checkpoint RNG ahead of the first forward, preventing a false pass from equal
+seeds and dropout-free training. Within-backend continuation requires exact equality.
 Independent native Torch vs Jittor comparisons use predeclared atol=3e-4 and
 rtol=3e-3, exact integer inputs and zero-gradient masks; RNG encodings are not
 compared across implementations. Frozen parameters must remain unchanged and

@@ -140,6 +140,19 @@ def main():
                                       logits=encode(output.logits, key + '/logits')))
                 self.output_hook = self.model.register_forward_hook(after)
 
+            def on_train_begin(self, args, state, control, **kwargs):
+                if a.action == 'resume':
+                    # Trainer restores saved RNG after this public callback and
+                    # before the first resumed forward. Disturb every stream so
+                    # equality cannot pass merely because the seeds match and
+                    # this dropout-free model consumes no training randomness.
+                    for _ in range(11):
+                        random.random()
+                        np.random.random()
+                    torch.rand(11, device='cpu')
+                    torch.rand(11, device='cuda')
+                    identity['resume_rng_disturbed_before_public_restore'] = True
+
             def on_pre_optimizer_step(self, args, state, control, **kwargs):
                 prefix = f'grad/{state.global_step + 1}'
                 gradients = {}

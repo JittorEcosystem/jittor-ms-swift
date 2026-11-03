@@ -21,6 +21,8 @@ max_steps=3，但回调在第二步要求停止并保存；resume 从 checkpoint
 不能将 split 的 max_steps 改成 2，否则会改变调度器轨迹。
 记录每步全部参数、全部参数梯度（含 None/零掩码）、logits/loss、完整优化器/
 调度器状态、Python/NumPy/CPU/CUDA RNG、实际输入，用输入序列核验数据游标。
+恢复进程在公开 on_train_begin 回调内主动扰动四类 RNG，再由 Trainer 在恢复
+首个 forward 前加载 checkpoint RNG，避免无 dropout 时仅种子相同造成假通过。
 逐后端连续/恢复要求精确相等；跨独立原生 Torch 与 Jittor 的浮点比较预设
 atol=3e-4、rtol=3e-3，整数输入和零梯度掩码精确；跨实现 RNG 编码不比较。
 检查所有冻结参数不变、四个 adapter 参数最终更新、六项 checkpoint 文件存在。
