@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 169,
+  "passed": 173,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -35,12 +35,12 @@
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "ab14b01b6a386f1429c398c2156b2135f9595f39609d426d9dd2798fcb10e5ec",
+  "raw_log_sha256": "fb346017242dea77113fe409a0d2f6a4465a6ae56938c9d0f19867e5cfa0d7bd",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/all-training-tasks/ms-swift/host-final.log",
-  "test_command": "python tools/run_host_tests.py",
+  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-host311-validation.log",
+  "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
     "sha256": "fff26c0af36d550d52d6f92551b767e2be2042b706f75a1384ac6904227d5d37"
