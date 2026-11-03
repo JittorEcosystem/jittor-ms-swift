@@ -2,6 +2,8 @@
 
 `scope.json` owns the discovered scope; `upstream-catalog.json` enumerates the upstream model, method, Trainer and task axes. `upstream-suites.json` selects official tests. `results.json` records host checks and runtime evidence. Use `case.template.json` for a new case.
 
+The CUDA functional validation for new special tokens is recorded separately in the [run evidence](evidence/CUDA-23-new-special-tokens.en.md). It covers one public `swift sft` configuration and fresh-process checkpoint reload; it does not constitute acceptance of the general official-test matrix.
+
 Hardware promotion requires complete upstream source hashes on both sides, companion versions, core/compat pins, real hardware, zero fallback, full per-node test lifecycles, an independent native Torch reference and numerical assertions. Each required node needs a placement trace with the real device, a positive tensor count, single-process worker scope and a 64-character trace SHA256. A parent process probe cannot grant hardware support. Distributed cases require worker-scoped evidence.
 
 Runtime runs are indexed by run ID. Scope entries name required test nodes and refer to their device evidence. Candidate runs bind an independent oracle. Comparisons identify official assertions, reviewed nodes, scope and finite nonnegative tolerances. Qualified claims require limitations. Missing evidence remains unverified.
