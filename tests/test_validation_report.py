@@ -21,7 +21,7 @@ def test_support_links_every_device_to_existing_stable_anchor():
         matrix=vr.support(tasks,results,english);ledger=vr.validation(tasks,results,english)
         assert '## ' not in matrix and '.json)' not in matrix
         for task in tasks:
-            assert matrix.count('(validation'+suffix+'.md#'+vr.anchor(task['id'])+')')==4
+            assert matrix.count('(validation'+suffix+'.md#'+vr.anchor(task['id'])+')')==3
             assert ledger.count('<a id="'+vr.anchor(task['id'])+'"></a>')==1
             assert task['title']['en' if english else 'zh'] in matrix
         assert [line for line in matrix.splitlines() if line.startswith('| [')][0].startswith('| ['+('Unit tests' if english else '单测')+']')

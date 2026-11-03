@@ -3,6 +3,7 @@ import json
 import re
 from collections import defaultdict, Counter
 DEVICES=('cpu','cuda','rocm','ascend')
+SUPPORT_DEVICES = ('cuda', 'rocm', 'ascend')
 PASS={'supported','partial','bounded_pass'}
 STATES=PASS|{'unverified','blocked','unsupported','not_applicable','failed'}
 def anchor(value):return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
@@ -76,10 +77,10 @@ def support(tasks,results,english):
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Click a device status for tested configurations and results.' if english else '点击芯片状态查看已测配置与结果。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
-           '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
+           '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
-        cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
+        cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in SUPPORT_DEVICES]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines).rstrip()+'\n'
 

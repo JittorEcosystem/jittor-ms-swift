@@ -27,3 +27,20 @@ def test_task_priority_controls_both_languages_and_pages(monkeypatch, tmp_path):
             assert '(validation' + suffix + '.md#' + vr.anchor(key) + ')' in row
         positions = [validation.index('<a id="' + vr.anchor(key) + '"></a>') for key in ids]
         assert positions == sorted(positions)
+
+
+def test_support_display_keeps_cpu_evidence_validation():
+    assert vr.SUPPORT_DEVICES == ('cuda', 'rocm', 'ascend')
+    assert vr.DEVICES == ('cpu', 'cuda', 'rocm', 'ascend')
+    for suffix in ('', '.en'):
+        matrix = (ROOT / ('docs/support' + suffix + '.md')).read_text()
+        ledger = (ROOT / ('docs/validation' + suffix + '.md')).read_text()
+        assert '| CPU |' not in matrix
+        assert '| NVIDIA / CUDA | AMD / ROCm | Ascend |' in matrix
+        assert '| CPU |' in ledger
+    import pytest
+    scope = json.loads((ROOT / 'support/scope.json').read_text())
+    task = sm.report_inputs(scope)[0]
+    task['cases'][0]['backends']['cpu'] = {'status': 'bounded_pass', 'run_id': 'missing-cpu-run'}
+    with pytest.raises(ValueError, match='execution record'):
+        vr.support([task], {}, True)

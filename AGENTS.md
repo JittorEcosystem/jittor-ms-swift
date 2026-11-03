@@ -15,3 +15,5 @@
 - Follow the vLLM support template: only one unit-test row followed by official example task directories. Keep CLI implementations in tutorial navigation, not support rows. Put bilingual task names only in `support/tasks.json`. Keep the support page concise and the validation page task-first; host summaries go after task records. Preserve scope/evidence when changing presentation. Tests must reject CLI rows, missing example tasks and missing device links.
 
 - `support/tasks.json` key insertion order is the sole manual task priority. Keep unit tests first, then core workflows, extensions, scaling and specialized tasks; render both languages and both support/validation pages in that order. Explicitly place new tasks; never alphabetize or sort by validation status.
+
+- The training support matrix displays CUDA, ROCm and Ascend only (`SUPPORT_DEVICES`); evidence validation retains CPU plus all three accelerators (`DEVICES`). Keep CPU runners, CI and validation history. Examples do not require CPU-first acceptance: compare directly on the target hardware with the independent native backend, preserving numerical/gradient and zero-fallback checks.

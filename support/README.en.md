@@ -6,7 +6,7 @@ Promotion requires complete installed Swift file hashes on both sides, matched r
 
 runtime_runs maps run IDs; scope test_nodes declares required nodes and runtime_evidence.<device> selects a run. oracle_run_id binds independent reference evidence. comparison supplies kind=official_assertions, reviewed_nodes, description and finite nonnegative atol/rtol. Partial/unsupported/not_applicable statuses require limitations. New rows start unverified; deletion and provenance changes to accepted rows require explicit review.
 
-Run `python tools/check_support.py` and `python tools/support_matrix.py`; --update generates the unique bilingual matrix without promoting status. All four hardware families remain pending without new evidence.
+Run `python tools/check_support.py` and `python tools/support_matrix.py`; --update generates the unique bilingual matrix without promoting status. Hardware support requires matching execution evidence.
 
 <a id="validation-template"></a>
 
@@ -17,3 +17,5 @@ Run `python tools/check_support.py` and `python tools/support_matrix.py`; --upda
 Follow the vLLM template: one unit-test row first, then official example task directories. CLI implementations belong in the tutorial navigation; registry inventories and host tooling are maintenance data. Keep the support page to its navigation and device matrix. Each device links to a stable validation section with selected configuration, result, evidence and uncovered scope. Keep bilingual task names only in `tasks.json`.
 
 The key insertion order in `tasks.json` is the sole manual task priority: unit tests first, then core workflows, extensions, scaling and specialized tasks. Both languages and both pages follow it. Place new tasks explicitly; do not sort by name or validation status.
+
+The training support matrix displays NVIDIA / CUDA, AMD / ROCm and Ascend. CPU testing and recorded CPU evidence remain available in validation. Examples do not require CPU-first acceptance: run the selected configuration directly on its target device against an independent native reference on matching hardware, with the required numerical and gradient comparisons and zero fallback.

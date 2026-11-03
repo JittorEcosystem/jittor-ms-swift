@@ -61,3 +61,5 @@ changed installation is rejected rather than accepted from JSON claims alone.
 Every applicable level requires actual per-node tensor placement on the declared physical device and zero fallback. Record placement for each worker and node. CPU, CUDA, ROCm and Ascend results are independent. Inference or non-differentiable features may mark backward not applicable only with a specific reason.
 
 Status meanings: **supported** is bounded by linked evidence; **partial** has explicit limits; **unsupported** requires a known incompatibility; **blocked** describes a recorded prerequisite or unresolved failure, not a pass (retain unverified/limitations until resolved); **not applicable** requires a reason.
+
+The training support matrix displays NVIDIA / CUDA, AMD / ROCm and Ascend. CPU testing and recorded CPU evidence remain available in validation. Examples do not require CPU-first acceptance: run the selected configuration directly on its target device against an independent native reference on matching hardware, with the required numerical and gradient comparisons and zero fallback.
