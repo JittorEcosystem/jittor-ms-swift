@@ -41,7 +41,7 @@ All tensor/model execution requires a Slurm CUDA compute node. Use independent
 caches and an external STATE directory. Full observations are retained in
 measurement.json/.npz and the verdict in comparison.json. Failed execution must
 be reported at its actual stage; having a probe does not establish support.
-The comparator accepts only known serialization metadata differences:
+The cross-runtime comparator accepts only known serialization metadata differences:
 Torch AdamW's fixed `decoupled_weight_decay=true` flag (the Jittor AdamW class
 embodies that algorithm and omits the flag), and default-false Transformers
 scheduler fields omitted by the other implementation. Parameter groups and

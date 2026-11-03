@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 
 
-def structural_differences(left, right, path=''):
+def structural_differences(left, right, path='', allow_static=False):
     """Compare JSON state exactly, admitting only known equivalent API metadata.
 
     Torch's AdamW serializes its decoupled-weight-decay implementation flag;
@@ -20,9 +20,9 @@ def structural_differences(left, right, path=''):
             child = path + '/' + key
             if key not in left or key not in right:
                 value = left.get(key, right.get(key))
-                equivalent = ((
-                    '/optimizer/param_groups/' in child
-                    and child.endswith('/decoupled_weight_decay') and value is True)
+                equivalent = allow_static and (
+                    ('/optimizer/param_groups/' in child
+                     and child.endswith('/decoupled_weight_decay') and value is True)
                     or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
                         and child.endswith('/verbose') and value is False)
                     or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
@@ -33,17 +33,17 @@ def structural_differences(left, right, path=''):
                     result.append({'path': child, 'left': left.get(key, '<absent>'),
                                    'right': right.get(key, '<absent>')})
             else:
-                result.extend(structural_differences(left[key], right[key], child))
+                result.extend(structural_differences(left[key], right[key], child, allow_static))
         return result
     if isinstance(left, list) and isinstance(right, list):
         if len(left) != len(right):
             return [{'path': path, 'left_length': len(left), 'right_length': len(right)}]
         return [d for i, (a, b) in enumerate(zip(left, right))
-                for d in structural_differences(a, b, path + '/' + str(i))]
+                for d in structural_differences(a, b, path + '/' + str(i), allow_static)]
     return [] if left == right else [{'path': path, 'left': left, 'right': right}]
 
 
-def compare(left, right, prefixes, atol, rtol, rng=True):
+def compare(left, right, prefixes, atol, rtol, rng=True, allow_static=False):
     a = json.loads((left / 'measurement.json').read_text())
     b = json.loads((right / 'measurement.json').read_text())
     issues, count, worst, accepted_metadata = [], 0, 0., []
@@ -81,7 +81,7 @@ def compare(left, right, prefixes, atol, rtol, rng=True):
         if not rng:
             av.pop('rng', None)
             bv.pop('rng', None)
-        differences = structural_differences(av, bv, event['event'])
+        differences = structural_differences(av, bv, event['event'], allow_static=allow_static)
         unsupported = [d for d in differences if 'single_backend_value' not in d]
         if unsupported:
             issues.append('Event structure/scalar state mismatch: ' + event['event'] + ': ' + str(unsupported))
@@ -90,7 +90,8 @@ def compare(left, right, prefixes, atol, rtol, rng=True):
         issues.append('No arrays compared')
     return dict(passed=not issues, arrays_compared=count, max_abs_error=worst, issues=issues,
                 accepted_static_metadata_differences=accepted_metadata,
-                atol=atol, rtol=rtol, rng_compared=rng)
+                atol=atol, rtol=rtol, rng_compared=rng,
+                static_metadata_compatibility=allow_static)
 
 
 def main():
@@ -129,7 +130,7 @@ def main():
                                                       required=required)
     results['cross_runtime_all_steps'] = compare(a.state / 'torch/continuous', a.state / 'jittor/continuous',
         [f'{name}/{step}/' for step in [1, 2, 3] for name in ['pre', 'output', 'grad', 'update']],
-        3e-4, 3e-3, rng=False)
+        3e-4, 3e-3, rng=False, allow_static=True)
     result = dict(passed=all(v['passed'] for v in results.values()), checks=results,
                   scope='tiny Llama FP32 q_proj/v_proj rank-4 LoRA; public Swift Trainer; CUDA only')
     (a.state / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
