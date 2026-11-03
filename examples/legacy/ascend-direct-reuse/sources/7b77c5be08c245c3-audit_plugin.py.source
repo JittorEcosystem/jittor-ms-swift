@@ -1,0 +1,126 @@
+import json
+import math
+import os
+from pathlib import Path
+
+from swift.callbacks import TrainerCallback, callbacks_map
+
+
+def _dtype(value):
+    return str(getattr(value, "dtype", type(value).__name__))
+
+
+def _json_safe(value):
+    if isinstance(value, float) and not math.isfinite(value):
+        return str(value)
+    if isinstance(value, dict):
+        return {key: _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    return value
+
+
+class FP16Audit(TrainerCallback):
+    def __init__(self, args, trainer):
+        self.trainer = trainer
+        self.events = []
+        self.projection_events = []
+        self.output = Path(os.environ["MSW_AUDIT_OUTPUT"])
+        self.output.mkdir(parents=True, exist_ok=True)
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        import torch
+
+        model = kwargs["model"]
+        parameter = next(model.parameters())
+        event = {
+            "event": "begin",
+            "step": int(state.global_step),
+            "fp16": bool(args.fp16),
+            "bf16": bool(args.bf16),
+            "parameter_dtype": str(parameter.dtype),
+            "parameter_device": str(parameter.device),
+            "optimizer": type(self.trainer.optimizer).__module__ + "." + type(self.trainer.optimizer).__name__ if self.trainer.optimizer else None,
+        }
+        if hasattr(torch, "__jittor_version__"):
+            import jittor as jt
+
+            event.update(
+                runtime="jittor-shim",
+                use_acl=int(jt.flags.use_acl),
+                fallback_policy=str(jt.flags.backend_fallback),
+                fallback_start=int(jt.core.backend_fallback_count()),
+            )
+            assert event["use_acl"] == 1
+            assert event["fallback_policy"] == "error"
+            jt.core.reset_device_memory_peak(0)
+            target = next(
+                ((name, module) for name, module in model.named_modules() if name.endswith("self_attn.q_proj")),
+                None,
+            )
+            if target is None:
+                raise RuntimeError("FP16 audit could not find a public Llama self_attn.q_proj")
+            name, module = target
+            original_forward = module.forward
+
+            def audited_forward(*inputs, **call_kwargs):
+                result = original_forward(*inputs, **call_kwargs)
+                if len(self.projection_events) < 32:
+                    self.projection_events.append(
+                        {
+                            "module": name,
+                            "amp_reg": int(jt.flags.amp_reg),
+                            "input_dtype": _dtype(inputs[0]) if inputs else None,
+                            "output_dtype": _dtype(result),
+                        }
+                    )
+                return result
+
+            module.forward = audited_forward
+            event["instrumented_module"] = name
+        else:
+            import torch_npu
+
+            assert torch.npu.is_available()
+            torch.npu.reset_peak_memory_stats()
+            event.update(runtime="torch_npu", torch_npu=torch_npu.__version__)
+        self.events.append(event)
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        self.events.append({"event": "log", "step": int(state.global_step), "logs": dict(logs or {})})
+
+    def on_save(self, args, state, control, **kwargs):
+        path = Path(args.output_dir) / f"checkpoint-{state.global_step}"
+        self.events.append({"event": "save", "step": int(state.global_step), "checkpoint_exists": path.is_dir()})
+
+    def on_train_end(self, args, state, control, **kwargs):
+        import torch
+
+        event = {"event": "end", "step": int(state.global_step), "device": "npu:0"}
+        if hasattr(torch, "__jittor_version__"):
+            import jittor as jt
+
+            event.update(
+                peak_used_bytes=int(jt.core.device_memory_peak(0)),
+                peak_reserved_bytes=int(jt.core.device_memory_reserved_peak(0)),
+                fallback_end=int(jt.core.backend_fallback_count()),
+                fallback_policy_end=str(jt.flags.backend_fallback),
+            )
+            assert event["fallback_end"] == 0
+            assert event["fallback_policy_end"] == "error"
+        else:
+            event.update(
+                peak_used_bytes=int(torch.npu.max_memory_allocated()),
+                peak_reserved_bytes=int(torch.npu.max_memory_reserved()),
+            )
+        self.events.append(event)
+        if self.projection_events:
+            self.events.append({"event": "fp16_projection_path", "samples": self.projection_events})
+        (self.output / "events.json").write_text(
+            json.dumps(_json_safe(self.events), indent=2, allow_nan=False) + "\n"
+        )
+
+
+if "msw_fp16_audit" in callbacks_map:
+    raise RuntimeError("FP16 audit callback name already registered")
+callbacks_map["msw_fp16_audit"] = FP16Audit

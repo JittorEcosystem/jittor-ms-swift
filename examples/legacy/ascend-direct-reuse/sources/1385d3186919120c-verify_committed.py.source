@@ -1,0 +1,12 @@
+import json,os,sys
+import jittor as jt
+import pytest
+assert jt.flags.use_acl and jt.flags.use_cuda and str(jt.flags.backend_fallback)=='error'
+jt.core.reset_device_memory_peak(0)
+result=pytest.main(['-q',os.environ['MSW_REPO']+'/compat/tests/torch/test_torch_checkpoint.py','-k','module_callable or preserves_acl'])
+jt.sync_all(True)
+data=dict(source_sha=os.environ['SOURCE_SHA'],pytest_exit=int(result),peak_used_bytes=int(jt.core.device_memory_peak(0)),peak_reserved_bytes=int(jt.core.device_memory_reserved_peak(0)),fallback_count=int(jt.core.backend_fallback_count()))
+with open(os.environ['MSW_UNIT_OUTPUT'],'w') as f:json.dump(data,f,indent=2)
+print(json.dumps(data))
+assert data['fallback_count']==0
+sys.exit(int(result))

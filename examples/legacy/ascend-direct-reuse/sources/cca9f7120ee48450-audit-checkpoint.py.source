@@ -1,0 +1,29 @@
+import json, os
+from pathlib import Path
+w=Path(os.environ['ORPO_RECOVERY_RUN']); ck=w/'output'/'checkpoint-8'; ev=w/'evidence'/'train'
+required=['optimizer.pt','scheduler.pt','rng_state_0.pth','rng_state_1.pth','trainer_state.json','training_args.bin','args.json']
+assert all((ck/n).is_file() and (ck/n).stat().st_size for n in required)
+assert any((ck/n).is_file() and (ck/n).stat().st_size for n in ['adapter_model.safetensors','adapter_model.bin','model.safetensors','pytorch_model.bin'])
+state=json.loads((ck/'trainer_state.json').read_text()); assert state['global_step']==8,state.get('global_step')
+args=json.loads((ck/'args.json').read_text()); assert args.get('seed')==0 and args.get('data_seed')==1,(args.get('seed'),args.get('data_seed'))
+trainables={}
+for rank in (0,1):
+    p=ev/f'rank{rank}'/'sampler-and-batches.json'; data=json.loads(p.read_text())
+    events=json.loads((ev/f'rank{rank}'/'events.json').read_text())
+    summary=next(e for e in events if e.get('event')=='summary')
+    trainables[f'rank{rank}']={'sha256_trainable':summary['trainable_digest_final'],'trainable_count':summary['trainable_count'],
+      'optimizer_state_sha256':summary['optimizer_state_sha256'],'optimizer_state_count':summary['optimizer_state_count'],
+      'scheduler_state_sha256':summary['scheduler_state_sha256'],'scheduler_last_epoch':summary['scheduler_last_epoch']}
+    assert data['rank']==rank and data['world_size']==2 and data['seed']==0 and data['data_seed']==1
+    assert data['global_step_end']==8 and len(data['observed_batches'])==8
+    reconstruction={'rank':rank,'world_size':2,'global_step':8,'seed':0,'data_seed':1,
+      'epoch':data['epoch'],'ignore_data_skip':data['ignore_data_skip'],'shuffle':data['shuffle'],
+      'dataset_shuffle':data['dataset_shuffle'],'sampler_type':data['sampler_type'],
+      'sampler_rank':data['sampler_rank'],'sampler_replicas':data['sampler_replicas'],
+      'batch_sampler_type':data['batch_sampler_type'],'observed_batches':data['observed_batches'],
+      'native_sampler_object_serialized':False}
+    (ck/f'sampler-reconstruction-rank{rank}.json').write_text(json.dumps(reconstruction,indent=2,sort_keys=True)+'\n')
+assert trainables['rank0']==trainables['rank1'],trainables
+(ck/'checkpoint-trainables.json').write_text(json.dumps(trainables,indent=2,sort_keys=True)+'\n')
+print(json.dumps({'checkpoint':str(ck),'global_step':8,'required_state_files':required,
+ 'model_file':'adapter model','sampler_reconstruction':['rank0','rank1'],'passed':True},sort_keys=True))

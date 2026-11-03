@@ -1,0 +1,17 @@
+import json,sys,os
+from pathlib import Path
+# Preserve the same source-path spelling used by the warmed build. Pytest's
+# policy resolves symlinks before importing Jittor if it is not yet loaded.
+import jittor as jt
+import pytest
+assert jt.flags.use_acl and jt.flags.backend_fallback == 'error'
+out=Path(os.environ['ALGORITHMS_EVIDENCE'])
+selection=sys.argv[2:] or [str(Path(sys.argv[1])/'compat/tests/torch/test_backward_root_contract.py')]
+rc=pytest.main(['-q',*selection])
+jt.sync_all()
+receipt={'pytest_exit':rc,'fallback_count':int(jt.core.backend_fallback_count()),
+         'device_peak_allocated_bytes':int(jt.core.device_memory_peak(jt.core.current_device())),
+         'native_source_path':jt.compiler.jittor_path}
+(out/'gates.json').write_text(json.dumps(receipt,indent=2)+'\n')
+assert receipt['fallback_count']==0
+raise SystemExit(rc)

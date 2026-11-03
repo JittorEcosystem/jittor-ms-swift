@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=opts-fp16-6d7b
+#SBATCH --partition=npu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=80000M
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/home/xinshen/_state/ms-swift-ascend/sol61-20261021/options/fp16-public-sft-20261023/slurm-%j.log
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+R="$S/sol61-20261021/options/fp16-public-sft-20261023"
+REPO="$R/source"
+MODEL="$S/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca"
+source "$S/host-env.sh"
+# The shared sitecustomize maps sys.executable back to this launcher so
+# extension-build child processes stay inside the image's glibc/Python ABI.
+export MS_SWIFT_PYTHON_LAUNCHER="$S/host-shim-python"
+TMP_TARGET="$R/tmp-$SLURM_JOB_ID"
+TMP_LINK="/tmp/opts-fp16-$SLURM_JOB_ID"
+mkdir -p "$TMP_TARGET" "$R/jittor-home" "$R/ccache" "$R/xdg-cache" "$R/candidate" "$R/oracle"
+ln -s "$TMP_TARGET" "$TMP_LINK"
+trap 'rc=$?; rm -f "$TMP_LINK"; exit "$rc"' EXIT
+export MS_SWIFT_VISIBLE_DEVICES=0 ASCEND_RT_VISIBLE_DEVICES=0 ASCEND_VISIBLE_DEVICES=0
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 DISABLE_MULTIPROCESSING=1
+export JITTOR_HOME="$R/jittor-home" TMPDIR="$TMP_LINK" XDG_CACHE_HOME="$R/xdg-cache"
+export JT_BUILD_CC_PATH="$S/cache-g++" CCACHE_DIR="$R/ccache" CCACHE_BASEDIR="$REPO" CCACHE_NOHASHDIR=1 CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+export MSW_AUDIT_ROOT="$R/audit"
+mkdir -p "$R/audit"
+printf 'source_sha=%s\nslurm_job=%s\n' "$(cat "$R/source-sha.txt")" "$SLURM_JOB_ID" | tee "$R/job-metadata.txt"
+sha256sum "$MODEL/base/model.safetensors" "$MODEL/train.jsonl" > "$R/input-sha256.runtime.txt"
+COMMON=(--model "$MODEL/base" --model_type llama --template llama --dataset "$MODEL/train.jsonl" --tuner_type full --max_steps 20 --per_device_train_batch_size 1 --gradient_accumulation_steps 2 --max_grad_norm 1.0 --optim adamw_torch --learning_rate 1e-4 --lr_scheduler_type constant --max_length 128 --dataset_shuffle false --train_dataloader_shuffle false --dataloader_num_workers 0 --dataset_num_proc 1 --save_strategy steps --save_steps 10 --save_total_limit 2 --save_only_model false --logging_steps 1 --report_to none --seed 42 --data_seed 42 --use_hf true --enable_npu_model_patch false --add_version false --torch_dtype float32 --bf16 false --fp16 true --attn_impl eager --gradient_checkpointing false)
+export PYTHONPATH="$REPO/python:$S/shim/lib/python3.11/site-packages:$REPO:$S/runtime-support:$ASCEND_HOME_PATH/python/site-packages"
+"$S/host-shim-python" -c 'import subprocess, sys; subprocess.run([sys.executable, "-c", "import sys; print(sys.executable)"], check=True)'
+export JITTOR_TORCH_SHIM=1 use_cuda=1 use_acl=1 use_parallel_op_compiler=0 use_mpi=0 backend_fallback=error
+export MSW_AUDIT_OUTPUT="$R/candidate"
+srun --jobid="$SLURM_JOB_ID" --overlap --nodes=1 --ntasks=1 "$S/host-shim-python" -m swift.cli.main sft "${COMMON[@]}" --external_plugins "$R/audit_plugin.py" --callbacks msw_fp16_audit --output_dir "$R/candidate/output" > "$R/candidate.log" 2>&1
+unset JITTOR_TORCH_SHIM use_cuda use_acl use_parallel_op_compiler use_mpi backend_fallback
+export PYTHONPATH="$S/oracle/lib/python3.11/site-packages:$S/runtime-support:$ASCEND_HOME_PATH/python/site-packages"
+srun --jobid="$SLURM_JOB_ID" --overlap --nodes=1 --ntasks=1 "$S/host-oracle-python" -m swift.cli.main sft "${COMMON[@]}" --output_dir "$R/oracle/output" > "$R/oracle.log" 2>&1
+srun --jobid="$SLURM_JOB_ID" --overlap --nodes=1 --ntasks=1 "$S/host-oracle-python" "$R/compare.py" "$R/candidate/output/checkpoint-20" "$R/oracle/output/checkpoint-20" > "$R/compare.json"
+srun --jobid="$SLURM_JOB_ID" --overlap --nodes=1 --ntasks=1 "$S/host-oracle-python" "$R/audit_updates.py" "$MODEL/base/model.safetensors" "$R/candidate/output/checkpoint-20/model.safetensors" > "$R/updates.json"
+printf 'JOB_COMPLETE %s\n' "$SLURM_JOB_ID" > "$R/job-complete"

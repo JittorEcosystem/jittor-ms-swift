@@ -1,0 +1,100 @@
+"""Read-only evidence callback for public Swift training, outside source PR."""
+import json
+import math
+import os
+from pathlib import Path
+import numpy as np
+import jittor as jt
+from swift.callbacks import TrainerCallback, callbacks_map
+
+class AlgorithmsAudit(TrainerCallback):
+    def __init__(self, args, trainer):
+        self.trainer = trainer
+        self.root = Path(os.environ['ALGORITHMS_EVIDENCE'])
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.logs = []
+        self.input_events = []
+        self.gradient_events = []
+
+    def snapshot(self, label, model):
+        arrays = {}
+        for name, parameter in model.named_parameters():
+            if not parameter.requires_grad:
+                continue
+            parameter.sync()
+            assert parameter.location() == 'device', (name, parameter.location())
+            arrays[name] = parameter.detach().cpu().numpy().copy()
+            assert parameter.location() == 'device', ('snapshot moved parameter', name)
+        assert arrays and all(np.isfinite(v).all() for v in arrays.values())
+        np.savez(self.root / (label + '.npz'), **arrays)
+        return arrays
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        assert jt.compiler.has_acl and jt.flags.use_acl and jt.flags.backend_fallback == 'error'
+        self.model = kwargs['model']
+        self.initial = self.snapshot('initial', self.model)
+        self.context = {'device': str(next(self.model.parameters()).device), 'backend': 'acl',
+                        'source_sha': os.environ['ALGORITHMS_SOURCE_SHA'], 'job': os.environ['SLURM_JOB_ID'], 'pid': os.getpid()}
+        assert 'npu' in self.context['device']
+        original = self.trainer.compute_loss
+        def observed_loss(model, inputs, *extra, **options):
+            nested = inputs.get('model_inputs', inputs) if isinstance(inputs, dict) else {}
+            labels = nested.get('labels') if isinstance(nested, dict) else None
+            if labels is not None:
+                label_values = labels.detach().cpu().numpy().copy()
+                event = {'step': int(self.trainer.state.global_step), 'label_shape': list(label_values.shape),
+                         'valid_labels': int(np.count_nonzero(label_values != -100))}
+                batch = inputs.get('gkd_batch')
+                if batch is not None:
+                    event['data_source'] = str(batch.data_source)
+                self.input_events.append(event)
+                (self.root/'input-events.json').write_text(json.dumps(self.input_events,indent=2)+'\n')
+            return original(model, inputs, *extra, **options)
+        self.trainer.compute_loss = observed_loss
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        norms = {}
+        for name,param in self.model.named_parameters():
+            if param.requires_grad and param.grad is not None:
+                param.grad.sync()
+                assert param.grad.location() == 'device', ('gradient left NPU', name)
+                value = param.grad.detach().cpu().numpy().copy()
+                assert np.isfinite(value).all(), ('non-finite gradient',name)
+                norms[name] = float(np.linalg.norm(value.astype(np.float64)))
+        assert norms and any(value>0 for value in norms.values()), 'No nonzero gradients'
+        self.gradient_events.append({'step': int(state.global_step), 'norms': norms})
+        (self.root/'gradients.json').write_text(json.dumps(self.gradient_events,indent=2)+'\n')
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        values = dict(logs or {})
+        for key,value in values.items():
+            if isinstance(value, (float,int)) and not math.isfinite(value):
+                # TRL reports an undefined unbiased ratio variance for its
+                # one-element PPO statistics array, including native Torch-NPU.
+                sample_count = (getattr(args, 'num_ppo_epochs', 0) *
+                                getattr(args, 'num_mini_batches', 0) *
+                                args.gradient_accumulation_steps)
+                if key == 'val/ratio_var' and sample_count == 1:
+                    values[key] = str(value) + ' (one-sample unbiased variance; native also undefined)'
+                else:
+                    raise AssertionError((key, value))
+        self.logs.append({'step': int(state.global_step), **values})
+        (self.root/'logs.json').write_text(json.dumps(self.logs, indent=2, allow_nan=False)+'\n')
+
+    def on_train_end(self, args, state, control, **kwargs):
+        final = self.snapshot('final', self.model)
+        changed = {n: float(np.max(np.abs(final[n]-v))) for n,v in self.initial.items()}
+        assert any(v > 0 for v in changed.values()), 'No actual parameter update'
+        fallback = int(jt.core.backend_fallback_count())
+        assert fallback == 0
+        result = {**self.context, 'steps': int(state.global_step), 'fallback_count': fallback,
+                  'parameter_max_changes': changed, 'logs': self.logs, 'input_events': self.input_events,
+                  'gradient_steps': len(self.gradient_events),
+                  'device_peak_allocated_bytes': int(jt.core.device_memory_peak(jt.core.current_device())),
+                  'device_peak_reserved_bytes': int(jt.core.device_memory_reserved_peak(jt.core.current_device())),
+                  'device_peak_method': 'native allocator allocation-event high-water mark; independent npu-smi samples also retained'}
+        assert result['device_peak_allocated_bytes'] > 0, 'missing real allocator peak'
+        (self.root/'training.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
+
+assert 'algorithms_audit' not in callbacks_map
+callbacks_map['algorithms_audit'] = AlgorithmsAudit

@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "collected_at": "2026-11-03",
+  "origin_device": "ascend",
+  "interpretation": "Exact bytes of selected source files read from the existing server on collection date. These are inert historical references, not portable launchers or proof that these exact script bytes ran in the historical job. Keep original source guards and separately verify runtime/fixture dependencies before use.",
+  "source_roots": {
+    "ascend-state": "Existing ms-swift-ascend state root",
+    "algorithms-state": "Existing msw-ascend-algorithms state root"
+  },
+  "source_count": 52,
+  "new_unique_snapshots": 51,
+  "scripts": [
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-pt.py",
+      "sha256": "c54357ac60ac1bc37b92da88779af4c1ebe6bf1ad8b85b01853cb3ab58e740ce",
+      "bytes": 1507,
+      "id": "0e3313d2c9623a9c",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/0e3313d2c9623a9c-run-pt.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-gkd.py",
+      "sha256": "27867eaf9053c00c21b34f06eb3e69ae6969f906f1858ac1ed4f68a68e767467",
+      "bytes": 2093,
+      "id": "5ca2e1eca5b9df31",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/5ca2e1eca5b9df31-run-gkd.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-grpo.py",
+      "sha256": "6f7c3207ea274b43ef0f59439af7cd3ae8877f3685b9708d086990b37f8eca44",
+      "bytes": 2389,
+      "id": "9d6c160b2b3c93b1",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/9d6c160b2b3c93b1-run-grpo.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-grpo.sbatch",
+      "sha256": "a489d61c2a4955c6c90f31c5311bcedf4eb9739b253ef8f04cd0c844d6bb4052",
+      "bytes": 2654,
+      "id": "6abae9d604d598b0",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/6abae9d604d598b0-run-grpo.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-ppo-frequent.py",
+      "sha256": "0914f71175f8fcb4767448bdb63732ea5f8a2b49671b18966ff2b9aa016c996a",
+      "bytes": 2465,
+      "id": "c33bde589cd5e7c5",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/c33bde589cd5e7c5-run-ppo-frequent.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-ppo-frequent.sbatch",
+      "sha256": "8bc73de071f9de3b26792f92ee583b8afb6bb493ead4f9024ed27edbb1cf77d9",
+      "bytes": 2690,
+      "id": "8debec2084571210",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/8debec2084571210-run-ppo-frequent.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-rm-state.py",
+      "sha256": "909eacd66202938d98a509e3f28d17ae2c67ef60c48afb0c37d28d590cf6e77b",
+      "bytes": 1931,
+      "id": "4319c325f04e8a26",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/4319c325f04e8a26-run-rm-state.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-rm-state.sbatch",
+      "sha256": "3d4da46b76b83de5b48882cecd246b0a25a2f377763d34f6244ac3684da492b7",
+      "bytes": 2732,
+      "id": "b1abec56aaa90ac0",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/b1abec56aaa90ac0-run-rm-state.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/audit.py",
+      "sha256": "a1b18acc307f204cf84744c3b5aa0e1e258d666bbe3d6983c55038476d614d20",
+      "bytes": 5770,
+      "id": "cf5b9d252a3a9109",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/cf5b9d252a3a9109-audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-1",
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/audit-prior.py",
+      "sha256": "8c36cc6525acdafa26059dedea2e4349a0150b1d037da21969072eacac20637d",
+      "bytes": 1078,
+      "id": "511cb7cb9b766238",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/511cb7cb9b766238-audit-prior.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/state-audit.py",
+      "sha256": "df12302c85b0dc7fb458a914b713380375bc6056003f2da75d87c87535d7c8ee",
+      "bytes": 621,
+      "id": "aa0819395e3d6924",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/aa0819395e3d6924-state-audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-fixed.sbatch",
+      "sha256": "73bfa1c9412c1ae77771d74067ebcabfdeb2b6ca002a39fef9a0bfe066ecd5d6",
+      "bytes": 3320,
+      "id": "c357514672d3dbab",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/c357514672d3dbab-run-fixed.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/audit_plugin.py",
+      "sha256": "745945397ac7b7529a66475a9c25b9eb52b0adcd1baf587f2ca2b69be40334f5",
+      "bytes": 6583,
+      "id": "2109b4052d47f010",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/2109b4052d47f010-audit_plugin.py.source",
+      "reuse_groups": [
+        "direct-reuse-4"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/optim_audit.py",
+      "sha256": "80ac17d666db5073444f42b2e0354d559f2dc9cf3e0c07b21d49ffcf6e4f2174",
+      "bytes": 9204,
+      "id": "7de2f0afb02d4062",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/7de2f0afb02d4062-optim_audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-5"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/batch_sampling_probe.py",
+      "sha256": "b28c2834e16d6934daa9c7f1cb8ec92d28a1d7a9a40bbaae1b6217c220d5c076",
+      "bytes": 4378,
+      "id": "3639fae1245dacfe",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/3639fae1245dacfe-batch_sampling_probe.py.source",
+      "reuse_groups": [
+        "direct-reuse-8"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/checkpoint_probe.py",
+      "sha256": "e3af3e0fecce05e1caa2a288b6f9f6a81990b9077934b3d7e836a5fe3a8bfcbd",
+      "bytes": 1325,
+      "id": "9cf1f24092aeaca5",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/9cf1f24092aeaca5-checkpoint_probe.py.source",
+      "reuse_groups": [
+        "direct-reuse-4"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/checkpoint_native_oracle.py",
+      "sha256": "5e0cbd0a8e4975e685a75beabbf41651f8b6b559c48e2db74f95046521088bd7",
+      "bytes": 1397,
+      "id": "8513fbf1eafadfcc",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/8513fbf1eafadfcc-checkpoint_native_oracle.py.source",
+      "reuse_groups": [
+        "direct-reuse-4"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/committed-next.sbatch",
+      "sha256": "d333db7dace7fea9048ad05b82bc4cb719c91ef5ba8af9a860489150561586fc",
+      "bytes": 5041,
+      "id": "33a6eb87d5b48025",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/33a6eb87d5b48025-committed-next.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-5"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/sampling-20261023/sampling.sbatch",
+      "sha256": "7352fe87e94a16b14dca995d66045c0c117bcd55e9b37a51d7d37b68a6ccfeaf",
+      "bytes": 2381,
+      "id": "9b7d912fdbf4ec32",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/9b7d912fdbf4ec32-sampling.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-8"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/fp16-public-sft-20261023/audit_plugin.py",
+      "sha256": "842fbfadda1cc8e7ca98b2aa9a771acc4a49fa5116433c7e6b8de4b17aea91e8",
+      "bytes": 4950,
+      "id": "7b77c5be08c245c3",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/7b77c5be08c245c3-audit_plugin.py.source",
+      "reuse_groups": [
+        "direct-reuse-7"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/fp16-public-sft-20261023/audit_updates.py",
+      "sha256": "09a058e926ddb54f275d31dc86f1893a2f5796ec8f0d94aa2888adc8c3bcd261",
+      "bytes": 888,
+      "id": "18c4ef980710f23c",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/18c4ef980710f23c-audit_updates.py.source",
+      "reuse_groups": [
+        "direct-reuse-7"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/fp16-public-sft-20261023/compare.py",
+      "sha256": "1731e961c036f18568c59cecb1858236c52f5400f5d7a1af5d5058205f1bfdea",
+      "bytes": 1409,
+      "id": "e9420261aca0067a",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/e9420261aca0067a-compare.py.source",
+      "reuse_groups": [
+        "direct-reuse-7"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/fp16-public-sft-20261023/run.sbatch",
+      "sha256": "473de71104f6388327385b57c3262364a3619daa7160d4d527636b8caa80bb73",
+      "bytes": 4100,
+      "id": "250fa620bf9b8921",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/250fa620bf9b8921-run.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-7"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/accept.py",
+      "sha256": "39855d913457316afb0a3b5b68c2d45484fc0a8f69664e232eb57657f919b946",
+      "bytes": 2290,
+      "id": "94198bcd2dedfdb4",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/94198bcd2dedfdb4-accept.py.source",
+      "reuse_groups": [
+        "direct-reuse-6"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/accept-rhs-followup.py",
+      "sha256": "a3ee4f43178fb3573e58bf03188c723c063313a7187eb192ce1fd4f8558973d5",
+      "bytes": 1625,
+      "id": "e756d7fbab78b79d",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/e756d7fbab78b79d-accept-rhs-followup.py.source",
+      "reuse_groups": [
+        "direct-reuse-6"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/audit-instrumented-v2.py",
+      "sha256": "19202310f639e3e1e77b1e95b7b7d01c8be3c341ab9c9587823074a265ab3e1c",
+      "bytes": 12732,
+      "id": "4ff674abf5d154c0",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/4ff674abf5d154c0-audit-instrumented-v2.py.source",
+      "reuse_groups": [
+        "direct-reuse-6"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/followup-current-source.sbatch",
+      "sha256": "43c7404baefa57ce4e6f9d31729053198963435f59e3bc918d7a100450190861",
+      "bytes": 4659,
+      "id": "c97e1af5ab13a8cb",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/c97e1af5ab13a8cb-followup-current-source.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-6"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/runner.py",
+      "sha256": "f1e6f36e731b6f0a74114f891b55ef5927d69ecaf61546506fa8e09523b22c1c",
+      "bytes": 3465,
+      "id": "a75a37975f2b2f83",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/a75a37975f2b2f83-runner.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/orpo_recovery_observer.py",
+      "sha256": "dc1532abe610e2f98e98217e762055ef2276f3370131ff449e7afd07ed632b1b",
+      "bytes": 19768,
+      "id": "7c3c758df46b7be5",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/7c3c758df46b7be5-orpo_recovery_observer.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/audit.py",
+      "sha256": "45dccca0ca7b8c1b663fdf1fe9fd92d9fe621121ce9cb51e090e8a371c69f63d",
+      "bytes": 5821,
+      "id": "9b35724c5f879a96",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/9b35724c5f879a96-audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/audit-checkpoint.py",
+      "sha256": "f4042fd282a204b1fa71b462f0225e708d597775db1066b39711fad3ca068c3b",
+      "bytes": 2522,
+      "id": "cca9f7120ee48450",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/cca9f7120ee48450-audit-checkpoint.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/pair-audit-r3.py",
+      "sha256": "8a47acb56b4d55f0f5a0a01ebe491f9faea7246df09d791dee8fe9fa8a802987",
+      "bytes": 1740,
+      "id": "219fcdfccae70a7e",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/219fcdfccae70a7e-pair-audit-r3.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/submitted-candidate-5123.sbatch",
+      "sha256": "fcf18eb5f3f76ee1207f4f048b45de1489dec04e6d2c3739ec4adf585d737294",
+      "bytes": 4524,
+      "id": "0cc8007b3b28031e",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/0cc8007b3b28031e-submitted-candidate-5123.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/verify-backward-fix.py",
+      "sha256": "b81b119fb7c6f6866c7358f03f641e080b1c3ef30ad3f62fb13231dd62cdec48",
+      "bytes": 847,
+      "id": "58ccae29588d702e",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/58ccae29588d702e-verify-backward-fix.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/algorithms/run-ppo-final-save.py",
+      "sha256": "2cbfdd4fcb2c300ca0d8ee5c079f07d67ed6b5b1eec3a348a1dd7d3728a7ba6b",
+      "bytes": 2468,
+      "id": "28bee38008b7b5bc",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/28bee38008b7b5bc-run-ppo-final-save.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/verify_committed.py",
+      "sha256": "b5ca87fdf6d60c9cacbeddfb8359a1da370bc5bfd95246a941b1393502ef29ed",
+      "bytes": 729,
+      "id": "1385d3186919120c",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/1385d3186919120c-verify_committed.py.source",
+      "reuse_groups": [
+        "direct-reuse-5"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/options/checkpoint-fix.sbatch",
+      "sha256": "0de9d2d72cdfb9626d2fe3884e1a7a03422c8d92d0efc0dfcc0dad792003ec07",
+      "bytes": 4251,
+      "id": "0e72c1c4c8ac49f7",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/0e72c1c4c8ac49f7-checkpoint-fix.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-4"
+      ]
+    },
+    {
+      "source_path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/audit.py",
+      "sha256": "53edaf26dc180fe04ce0234dbe7b2d7c0a1f84ab64c259fd3a37c1944920286f",
+      "bytes": 11025,
+      "id": "eefb8bf2559465df",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/eefb8bf2559465df-audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-6"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/grpo-3step-20261005/reward.py",
+      "sha256": "1e417e6797621ff57c539ec7a58fda6b34c852ec8449bd00080f0b317a4186d3",
+      "bytes": 326,
+      "id": "0daeaaaea9ea2795",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/0daeaaaea9ea2795-reward.py.source",
+      "reuse_groups": [
+        "direct-reuse-1"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/pair-audit.py",
+      "sha256": "e246d253235b40f839cc1108e4fdaeb811242954b76eecbdf3cbe7184a3edeea",
+      "bytes": 1737,
+      "id": "f29e0cf902a69a8b",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/f29e0cf902a69a8b-pair-audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-3"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/runner.py",
+      "sha256": "69ab8e64d5debe360c3f29a95725092cc78f0fab060dbaa8a5aa5fc3ea3b3e93",
+      "bytes": 2419,
+      "id": "a3c8315cd7faa6db",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/a3c8315cd7faa6db-runner.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/dpo_device_audit.py",
+      "sha256": "7f313b3eee124391ba36fb024e4aa74c4f4a834e90515800e18fbe57e17b1890",
+      "bytes": 15970,
+      "id": "07f35d647e3b544b",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/07f35d647e3b544b-dpo_device_audit.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare.py",
+      "sha256": "efbdea38029b1300ebec40052f90cb8f9293bfeaebcdc7afe2dae2016944150c",
+      "bytes": 3245,
+      "id": "bb1e6ff20c3e4022",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/bb1e6ff20c3e4022-compare.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/runner-dpo-sealed.py",
+      "sha256": "5f107092ffee88cee2b48568f76a732f5d48576c293e7069402d96a3e090f390",
+      "bytes": 2208,
+      "id": "2c23c6b9b47cd656",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/2c23c6b9b47cd656-runner-dpo-sealed.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/runner-kto-clean.py",
+      "sha256": "157289b48566e07a3aa4b80c52f8ff06de605f02931a0002b7546c904ba3f912",
+      "bytes": 2323,
+      "id": "a5c68080f838bf19",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/a5c68080f838bf19-runner-kto-clean.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare-kto-retry4.py",
+      "sha256": "efbdea38029b1300ebec40052f90cb8f9293bfeaebcdc7afe2dae2016944150c",
+      "bytes": 3245,
+      "id": "8585fe7f5a3c1930",
+      "existing_snapshot": true,
+      "path": "examples/legacy/ascend-direct-reuse/sources/bb1e6ff20c3e4022-compare.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/run-kto-clean.sbatch",
+      "sha256": "3118ae8773c3257808a77f4bf46d60a464f91be6ac0ca6d71b700764d8314331",
+      "bytes": 2055,
+      "id": "6b91a1b1e208be72",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/6b91a1b1e208be72-run-kto-clean.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/runner-simpo-unobserved.py",
+      "sha256": "43b6e9d5ac732b7d8e047552db9f8979cd677c50e2a4d0797c8009431e8f4d73",
+      "bytes": 1907,
+      "id": "9fce200cf0d23281",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/9fce200cf0d23281-runner-simpo-unobserved.py.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/run-simpo-unobserved.sbatch",
+      "sha256": "715ed715540f2ee9ded46a7b0a48947be1cc6bf970401cd981f6b4ba86741c81",
+      "bytes": 2069,
+      "id": "6f2956a9a7bfc667",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/6f2956a9a7bfc667-run-simpo-unobserved.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/run.sbatch",
+      "sha256": "c2b5a635649f29c0e85ff4b5af9d5d819dcd4c58760cbfa3bb378a27047876ca",
+      "bytes": 2045,
+      "id": "96deefa8cc4cb583",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/96deefa8cc4cb583-run.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-2"
+      ]
+    },
+    {
+      "source_path": "algorithms-state/20261020-r1/adapter_probe.py",
+      "sha256": "9be11f69b529338d8ccdb4a06dd7ec53b4f4cc0253e00bd265e4efcf75539025",
+      "bytes": 3998,
+      "id": "f693fa2b4be63d81",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/f693fa2b4be63d81-adapter_probe.py.source",
+      "reuse_groups": [
+        "direct-reuse-8"
+      ]
+    },
+    {
+      "source_path": "algorithms-state/20261020-r1/adapter.sbatch",
+      "sha256": "37fd6d8d3fff79335c3e95070935dfe45334efe4794cc68bef03f27b5b398fd8",
+      "bytes": 2110,
+      "id": "b69020ba64f63e6a",
+      "existing_snapshot": false,
+      "path": "examples/legacy/ascend-direct-reuse/sources/b69020ba64f63e6a-adapter.sbatch.source",
+      "reuse_groups": [
+        "direct-reuse-8"
+      ]
+    }
+  ]
+}

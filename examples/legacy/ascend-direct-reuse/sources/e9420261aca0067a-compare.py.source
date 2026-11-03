@@ -1,0 +1,22 @@
+import json,sys
+from pathlib import Path
+import numpy as np
+from safetensors import safe_open
+
+def load(path):
+ p=Path(path)/'model.safetensors'
+ if not p.is_file(): raise FileNotFoundError(p)
+ with safe_open(str(p),framework='np') as f: return {k:f.get_tensor(k) for k in f.keys()}
+a,b=load(sys.argv[1]),load(sys.argv[2])
+if set(a)!=set(b): raise AssertionError({'candidate_only':sorted(set(a)-set(b)),'oracle_only':sorted(set(b)-set(a))})
+out={'keys':len(a),'candidate_checkpoint':sys.argv[1],'oracle_checkpoint':sys.argv[2],'max_abs':0.0,'max_rel_rms':0.0,'nonfinite':[],'dtype_mismatch':[],'shape_mismatch':[]}
+for k in a:
+ if a[k].shape!=b[k].shape: out['shape_mismatch'].append(k); continue
+ if a[k].dtype!=b[k].dtype: out['dtype_mismatch'].append([k,str(a[k].dtype),str(b[k].dtype)])
+ x=a[k].astype(np.float64); y=b[k].astype(np.float64)
+ if not np.isfinite(x).all() or not np.isfinite(y).all(): out['nonfinite'].append(k); continue
+ d=np.abs(x-y); out['max_abs']=max(out['max_abs'],float(d.max(initial=0)))
+ den=max(float(np.sqrt(np.mean(y*y))),1e-12); out['max_rel_rms']=max(out['max_rel_rms'],float(np.sqrt(np.mean(d*d))/den))
+# Preliminary parity report only: numerical thresholds are interpreted against the locked FP16 agreement contract, not inferred here.
+print(json.dumps(out,indent=2,sort_keys=True))
+if out['shape_mismatch'] or out['dtype_mismatch'] or out['nonfinite']: raise SystemExit(1)

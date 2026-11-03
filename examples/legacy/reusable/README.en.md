@@ -11,3 +11,5 @@ Select an asset group, then inspect its referenced sources. Preserve the origina
 Core operators and public Torch semantics remain owned by Jittor/compat. This directory preserves reproductions, collection tools and provenance without registering new private Swift implementations. Apply core fixes through a fixed commit in the appropriate repository.
 
 Raw logs, arrays, model weights and caches remain in the external evidence archive. Completed results are in the repository's [validation records](../../../docs/validation.en.md). Asset counts are not counts of accepted tasks.
+
+[Additional Ascend direct-reuse bundle](../ascend-direct-reuse/README.en.md): eight bounded groups, 19 official tasks and additional source snapshots. Counts for this original directory remain unchanged.

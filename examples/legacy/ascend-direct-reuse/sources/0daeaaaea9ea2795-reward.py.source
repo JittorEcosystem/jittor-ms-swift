@@ -1,0 +1,10 @@
+from swift.rewards import orms
+
+class TinyTokenSumReward:
+    def __init__(self, args=None):
+        pass
+    def __call__(self, completions, **kwargs):
+        token_ids = kwargs["response_token_ids"]
+        return [(sum(int(v) for v in ids) % 101) / 101.0 for ids in token_ids]
+
+orms["tiny_token_sum"] = TinyTokenSumReward

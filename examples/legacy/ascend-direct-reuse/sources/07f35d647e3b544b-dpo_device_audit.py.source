@@ -1,0 +1,313 @@
+"""Read-only observations of the public Swift LLaMAPro training path."""
+import json
+import os
+from pathlib import Path
+import numpy as np
+from swift.callbacks import TrainerCallback, callbacks_map
+
+class DPOFrozenAudit(TrainerCallback):
+    def __init__(self, args, trainer):
+        super().__init__(args, trainer)
+        self.root = Path(os.environ['DPO_EVIDENCE_ROOT']) / f"rank{os.environ.get('RANK', '0')}"
+        self.root.mkdir(parents=True, exist_ok=False)
+        self.trainer = trainer
+        self.model = None
+        self.names = None
+        self.events = []
+
+    def snapshot(self, label, state, gradients=False):
+        assert self.model is not None
+        params = dict(self.model.named_parameters())
+        assert tuple(n for n, p in params.items() if p.requires_grad) == self.names
+        arrays = {}
+        for name in self.names:
+            p = params[name]
+            x = p.grad if gradients else p
+            if x is None:
+                assert not gradients, name
+                continue
+            value = x.detach().cpu().numpy().copy()
+            assert np.isfinite(value).all(), name
+            arrays[name] = value
+        assert arrays
+        path = self.root / f'{label}-step{int(state.global_step)}.npz'
+        assert not path.exists(), path
+        np.savez(path, **arrays)
+        self.events.append({'event': label, 'step': int(state.global_step), 'file': path.name, 'keys': list(arrays)})
+
+    def frozen_snapshot(self, label, state):
+        assert self.model is not None
+        frozen = {}
+        for name, param in self.model.named_parameters():
+            if not param.requires_grad:
+                frozen[name] = param.detach().cpu().numpy().copy()
+        buffers = {}
+        for name, buffer in self.model.named_buffers():
+            buffers[name] = buffer.detach().cpu().numpy().copy()
+        for kind, values in (('frozen', frozen), ('buffers', buffers)):
+            if not values:
+                continue
+            assert all(np.isfinite(v).all() for v in values.values()), kind
+            path = self.root / f'{kind}-{label}-step{int(state.global_step)}.npz'
+            assert not path.exists(), path
+            np.savez(path, **values)
+            self.events.append({'event':kind+'-'+label,'step':int(state.global_step),
+                                'file':path.name,'keys':list(values)})
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        original_compute_loss = self.trainer.compute_loss
+        def observed_compute_loss(model, inputs, *extra, **options):
+            step = int(self.trainer.state.global_step)
+            path = self.root / f'batch-step{step}.npz'
+            if step < 4 and not path.exists():
+                arrays = {name: value.detach().cpu().numpy().copy()
+                          for name, value in inputs.items() if hasattr(value, 'detach')}
+                assert arrays, 'training batch contains no observable tensors'
+                np.savez(path, **arrays)
+            return original_compute_loss(model, inputs, *extra, **options)
+        self.trainer.compute_loss = observed_compute_loss
+        self.model = kwargs['model']
+        import socket
+        import torch
+        import torch.distributed as dist
+        parameter = next(self.model.parameters())
+        torch_npu_module = None
+        torch_npu_version = None
+        acl_flag = None
+        if hasattr(torch, '__jittor_version__'):
+            import jittor as jt
+            acl_flag = int(jt.flags.use_acl)
+            assert acl_flag == 1, f'candidate runtime is not using ACL: {acl_flag}'
+        else:
+            import torch_npu
+            torch_npu_module = str(getattr(torch_npu, '__file__', None))
+            torch_npu_version = str(getattr(torch_npu, '__version__', None))
+            assert torch_npu_module and torch_npu_module != 'None'
+        context = {
+            'hostname': socket.gethostname(),
+            'rank': int(os.environ.get('RANK', '0')),
+            'local_rank': int(os.environ.get('LOCAL_RANK', '0')),
+            'world_size': int(os.environ.get('WORLD_SIZE', '1')),
+            'parameter_device': str(parameter.device),
+            'torch_module': str(getattr(torch, '__file__', None)),
+            'torch_version': str(getattr(torch, '__version__', None)),
+            'torch_npu_module': torch_npu_module,
+            'torch_npu_version': torch_npu_version,
+            'acl_flag': acl_flag,
+            'process_group_initialized': bool(dist.is_available() and dist.is_initialized()),
+            'process_group_backend': (str(dist.get_backend()).lower()
+                                      if dist.is_available() and dist.is_initialized()
+                                      else None),
+            'fallback_policy': os.environ.get('backend_fallback'),
+        }
+        if hasattr(torch, '__jittor_version__'):
+            context.update({'runtime': 'jittor-shim', 'provider': 'acl',
+                            'fallback_count_at_start': int(jt.core.backend_fallback_count())})
+        else:
+            context.update({'runtime': 'torch_npu', 'provider': 'torch_npu'})
+        self.events.append({'event': 'runtime-context', **context})
+        self.names = tuple(n for n, p in self.model.named_parameters() if p.requires_grad)
+        assert self.names
+        self.snapshot('initial', state)
+        self.frozen_snapshot('initial', state)
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        self.snapshot('gradient', state, gradients=True)
+        self.snapshot('pre', state)
+
+    def on_optimizer_step(self, args, state, control, **kwargs):
+        self.snapshot('post', state)
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        self.events.append({'event': 'log', 'step': int(state.global_step), 'logs': dict(logs or {})})
+
+    def on_train_end(self, args, state, control, **kwargs):
+        self.snapshot('final', state)
+        self.frozen_snapshot('final', state)
+        import torch
+        if hasattr(torch, '__jittor_version__'):
+            import jittor as jt
+            count = jt.core.backend_fallback_count()
+            self.events.append({'event': 'fallback', 'count': count})
+            assert count == 0
+        (self.root / 'events.json').write_text(json.dumps(self.events, indent=2, allow_nan=False) + '\n')
+
+assert 'dpo_frozen_audit' not in callbacks_map
+callbacks_map['dpo_frozen_audit'] = DPOFrozenAudit
+
+class DPODeviceAudit(DPOFrozenAudit):
+    def __init__(self,args,trainer):
+        super().__init__(args,trainer)
+        self.device_events=[]
+        self.hook=None
+        self.full_output_hook=None
+        self.forward_output_counts={}
+
+    def meta(self,x):
+        location=getattr(x,'location',None)
+        before=str(location()) if callable(location) else None
+        before_device=str(x.device)
+        if before=='none':
+            sync=getattr(x,'sync',None)
+            assert callable(sync), type(x)
+            sync()
+        d={'device':str(x.device),'dtype':str(x.dtype),'shape':list(x.shape)}
+        if callable(location):
+            d['location_before']=before
+            d['location']=str(location())
+            assert d['location']==('cpu' if before_device=='cpu' else 'device'),d
+        return d
+
+    def walk(self,x,prefix):
+        import torch
+        if torch.is_tensor(x):return {prefix:self.meta(x)}
+        if isinstance(x,dict):
+            out={}
+            for k,v in x.items():out.update(self.walk(v,prefix+'.'+str(k)))
+            return out
+        if isinstance(x,(tuple,list)):
+            out={}
+            for i,v in enumerate(x):out.update(self.walk(v,prefix+'.'+str(i)))
+            return out
+        return {}
+
+    def value_walk(self,x,prefix):
+        import torch
+        if torch.is_tensor(x):
+            value=x.detach().cpu().numpy().copy()
+            assert np.isfinite(value).all(),prefix
+            return {prefix:value}
+        if isinstance(x,dict):
+            out={}
+            for k,v in x.items():out.update(self.value_walk(v,prefix+'.'+str(k)))
+            return out
+        if isinstance(x,(tuple,list)):
+            out={}
+            for i,v in enumerate(x):out.update(self.value_walk(v,prefix+'.'+str(i)))
+            return out
+        return {}
+
+    def record(self,kind,step,tensors):
+        assert tensors,kind
+        self.device_events.append({'kind':kind,'step':int(step),'tensors':tensors})
+
+    def on_train_begin(self,args,state,control,**kwargs):
+        super().on_train_begin(args,state,control,**kwargs)
+        adapter_layers = [(name, module) for name, module in self.model.named_modules()
+                          if hasattr(module, '_disable_adapters')]
+        self.adapter_state_events = []
+        def record_adapter_state(module, args, kwargs):
+            states = {name: bool(layer._disable_adapters) for name, layer in adapter_layers}
+            self.adapter_state_events.append({'step': int(self.trainer.state.global_step),
+                                              'disabled': sorted(name for name, value in states.items() if value),
+                                              'enabled_count': sum(not value for value in states.values()),
+                                              'layer_count': len(states)})
+        self.adapter_state_hook = self.model.register_forward_pre_hook(record_adapter_state, with_kwargs=True)
+        target_name = 'base_model.model.model.layers.0.self_attn.q_proj'
+        modules = dict(self.model.named_modules())
+        target = modules.get(target_name)
+        assert target is not None, target_name
+        self.lora_probe_events = []
+        self._lora_base_output = None
+        def base_output(module, args, output):
+            self._lora_base_output = output.detach().cpu().numpy().copy()
+        def lora_output(module, args, output):
+            value = output.detach().cpu().numpy()
+            base = self._lora_base_output
+            self.lora_probe_events.append({
+                'step': int(self.trainer.state.global_step),
+                'disabled': bool(module._disable_adapters),
+                'base_sum': float(np.abs(base).sum()),
+                'output_sum': float(np.abs(value).sum()),
+                'residual_max': float(np.abs(value.astype(np.float64)-base.astype(np.float64)).max(initial=0)),
+            })
+        self.lora_base_hook = target.base_layer.register_forward_hook(base_output)
+        self.lora_output_hook = target.register_forward_hook(lora_output)
+        self.record('parameters-initial',state.global_step,{n:self.meta(p) for n,p in self.model.named_parameters()})
+        original=self.trainer.compute_loss
+        def observed_loss(model,inputs,*extra,**options):
+            self.record('compute-input',self.trainer.state.global_step,self.walk(inputs,'inputs'))
+            result=original(model,inputs,*extra,**options)
+            self.record('compute-output',self.trainer.state.global_step,self.walk(result,'result'))
+            return result
+        self.trainer.compute_loss=observed_loss
+        target=self.model.get_base_model() if callable(getattr(self.model,'get_base_model',None)) else self.model
+        self.device_events.append({'kind':'forward-owner','class':type(target).__module__+'.'+type(target).__qualname__})
+        def after(module,args,kwargs,output):
+            tensors=self.walk(output,'forward')
+            if tensors:self.record('forward-output',self.trainer.state.global_step,tensors)
+        self.hook=target.register_forward_hook(after,with_kwargs=True)
+        def save_full_output(module,args,kwargs,output):
+            values=self.value_walk(output,'model_output')
+            if not values:return
+            step=int(self.trainer.state.global_step)
+            device_tensors=self.walk(output,'model_output')
+            assert device_tensors, 'forward values have no device metadata'
+            self.record('forward-output',step,device_tensors)
+            call=self.forward_output_counts.get(step,0)
+            self.forward_output_counts[step]=call+1
+            path=self.root/f'forward-values-step{step}-call{call}.npz'
+            assert not path.exists(),path
+            np.savez(path,**values)
+            self.events.append({'event':'forward-values','step':step,'call':call,'file':path.name,'keys':list(values)})
+        self.full_output_hook=self.model.register_forward_hook(save_full_output,with_kwargs=True)
+
+    def on_pre_optimizer_step(self,args,state,control,**kwargs):
+        self.frozen_snapshot('step',state)
+        self.record('trainable-parameters',state.global_step,{n:self.meta(p) for n,p in self.model.named_parameters() if p.requires_grad})
+        self.record('gradients',state.global_step,{n:self.meta(p.grad) for n,p in self.model.named_parameters() if p.requires_grad and p.grad is not None})
+        buffers={n:self.meta(b) for n,b in self.model.named_buffers()}
+        if buffers:self.record('buffers',state.global_step,buffers)
+        super().on_pre_optimizer_step(args,state,control,**kwargs)
+
+    def on_optimizer_step(self,args,state,control,**kwargs):
+        super().on_optimizer_step(args,state,control,**kwargs)
+        optimizer=self.trainer.optimizer
+        tensors={}
+        for i,p in enumerate(p for p in self.model.parameters() if p.requires_grad):
+            for k,v in optimizer.state.get(p,{}).items():
+                tensors.update(self.walk(v,f'param{i}.{k}'))
+        if tensors:
+            self.record('optimizer-state',state.global_step,tensors)
+        else:
+            self.events.append({'event': 'optimizer-state-unavailable', 'step': int(state.global_step),
+                                'optimizer_class': type(optimizer).__module__+'.'+type(optimizer).__qualname__,
+                                'state_size': len(optimizer.state)})
+        values={}; scalars={}
+        for name,p in self.model.named_parameters():
+            if not p.requires_grad:continue
+            for key,value in optimizer.state.get(p,{}).items():
+                path=f'{name}::{key}'
+                if hasattr(value,'detach'):
+                    array=value.detach().cpu().numpy().copy()
+                    assert np.isfinite(array).all(),path
+                    values[path]=array
+                elif isinstance(value,(int,float,str,bool)) or value is None:
+                    scalars[path]=value
+                else:
+                    raise TypeError(f'unsupported optimizer state {path}: {type(value)}')
+        if not values:
+            self.events.append({'event': 'optimizer-values-unavailable', 'step': int(state.global_step)})
+            return
+        value_path=self.root/f'optimizer-values-step{int(state.global_step)}.npz'
+        scalar_path=self.root/f'optimizer-scalars-step{int(state.global_step)}.json'
+        assert not value_path.exists() and not scalar_path.exists()
+        np.savez(value_path,**values)
+        (self.root/f'optimizer-scalars-step{int(state.global_step)}.json').write_text(json.dumps(scalars,sort_keys=True,allow_nan=False)+'\n')
+
+    def on_train_end(self,args,state,control,**kwargs):
+        self.adapter_state_hook.remove()
+        (self.root/'adapter-state.json').write_text(json.dumps(self.adapter_state_events,indent=2)+'\n')
+        self.lora_base_hook.remove()
+        self.lora_output_hook.remove()
+        (self.root/'lora-probe.json').write_text(json.dumps(self.lora_probe_events,indent=2)+'\n')
+        self.hook.remove()
+        self.full_output_hook.remove()
+        self.record('parameters-final',state.global_step,{n:self.meta(p) for n,p in self.model.named_parameters()})
+        buffers={n:self.meta(b) for n,b in self.model.named_buffers()}
+        if buffers:self.record('buffers-final',state.global_step,buffers)
+        (self.root/'devices.json').write_text(json.dumps(self.device_events,indent=2)+'\n')
+        super().on_train_end(args,state,control,**kwargs)
+
+assert 'dpo_device_audit' not in callbacks_map
+callbacks_map['dpo_device_audit']=DPODeviceAudit

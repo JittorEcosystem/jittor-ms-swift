@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-11-03",
+  "action_meaning": "Reuse the existing bounded implementation, launch recipe and audit procedure. Remove duplicate from-scratch work; historical acceptance remains tied to its original source and configuration.",
+  "current_repository_acceptance": false,
+  "historical_counts_are_provisional": true,
+  "collection_limit": {
+    "missing_original_entries": 646,
+    "other_backups_available": false,
+    "original_references_traced_to_source": 5093,
+    "interpretation": "User confirmed no other backups. Missing original entries remain unavailable; this does not prove that missing workflows were never implemented."
+  },
+  "script_manifest": "examples/legacy/ascend-direct-reuse/manifest.json",
+  "decisions": [
+    {
+      "task_group": "基础公开训练入口",
+      "existing_scope": "PT、GRPO、GKD、PPO 的已测 tiny 12 步训练；PPO 另有逐步保存。PT/GRPO 不据此声称保存通过。",
+      "can_remove_from_new_implementation": "复用旧实现、脚本和验收；取消同配置从零搭建",
+      "remaining_boundary": "PPO新进程恢复、大模型和新配置仍需独立验证",
+      "source_ids": [
+        "ef9882fad00cfe3c"
+      ],
+      "id": "direct-reuse-1",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "pt-12",
+        "grpo-12",
+        "gkd-12",
+        "ppo-train"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/pretrain",
+        "examples/train/grpo",
+        "examples/train/rlhf/gkd",
+        "examples/train/rlhf/ppo"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "pt-12",
+          "revision": "70eb1f036217de3d6703c17636d74a4519a4c802"
+        },
+        {
+          "record_id": "grpo-12",
+          "revision": "70eb1f036217de3d6703c17636d74a4519a4c802"
+        },
+        {
+          "record_id": "gkd-12",
+          "revision": "70eb1f036217de3d6703c17636d74a4519a4c802"
+        },
+        {
+          "record_id": "ppo-train",
+          "revision": "b80f5e0f30c39bfae97b2b576f1fbe5945111743"
+        }
+      ],
+      "script_ids": [
+        "0e3313d2c9623a9c",
+        "5ca2e1eca5b9df31",
+        "9d6c160b2b3c93b1",
+        "6abae9d604d598b0",
+        "c33bde589cd5e7c5",
+        "8debec2084571210",
+        "cf5b9d252a3a9109",
+        "c357514672d3dbab",
+        "58ccae29588d702e",
+        "28bee38008b7b5bc",
+        "0daeaaaea9ea2795"
+      ]
+    },
+    {
+      "task_group": "偏好优化基础训练",
+      "existing_scope": "DPO、CPO、KTO、ORPO、SimPO 的旧有界公开训练",
+      "can_remove_from_new_implementation": "复用已有算法实现和原生比较流程",
+      "remaining_boundary": "不免除DPO完整恢复、长程/真实尺寸/其他优化器验证",
+      "source_ids": [
+        "ef9882fad00cfe3c"
+      ],
+      "id": "direct-reuse-2",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "dpo-3",
+        "cpo-3",
+        "kto-3",
+        "orpo-3",
+        "simpo-3"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/rlhf/dpo",
+        "examples/train/rlhf/cpo.sh",
+        "examples/train/rlhf/kto.sh",
+        "examples/train/rlhf/orpo.sh",
+        "examples/train/rlhf/simpo.sh"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "dpo-3",
+          "revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615"
+        },
+        {
+          "record_id": "cpo-3",
+          "revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615"
+        },
+        {
+          "record_id": "kto-3",
+          "revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615"
+        },
+        {
+          "record_id": "orpo-3",
+          "revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615"
+        },
+        {
+          "record_id": "simpo-3",
+          "revision": "7f396c615"
+        }
+      ],
+      "script_ids": [
+        "511cb7cb9b766238",
+        "a3c8315cd7faa6db",
+        "07f35d647e3b544b",
+        "bb1e6ff20c3e4022",
+        "2c23c6b9b47cd656",
+        "a5c68080f838bf19",
+        "8585fe7f5a3c1930",
+        "6b91a1b1e208be72",
+        "9fce200cf0d23281",
+        "6f2956a9a7bfc667",
+        "96deefa8cc4cb583"
+      ]
+    },
+    {
+      "task_group": "已有恢复流程",
+      "existing_scope": "RM新进程状态恢复；ORPO指定双NPU配置恢复",
+      "can_remove_from_new_implementation": "复用已通过协议和证据，避免重建同一套恢复方案",
+      "remaining_boundary": "其他模型、源版本、卡数和严格轨迹等价不继承",
+      "source_ids": [
+        "ef9882fad00cfe3c",
+        "86fba5e191f2ced7"
+      ],
+      "id": "direct-reuse-3",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "rm-restore",
+        "orpo-full"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/rlhf/rm",
+        "examples/train/rlhf/orpo.sh"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "rm-restore",
+          "revision": "b80f5e0f30c39bfae97b2b576f1fbe5945111743"
+        },
+        {
+          "record_id": "orpo-full",
+          "revision": "6ef73a4351f7cbe4ddc6b296b56f6a75da59e8c6"
+        }
+      ],
+      "script_ids": [
+        "4319c325f04e8a26",
+        "b1abec56aaa90ac0",
+        "cf5b9d252a3a9109",
+        "aa0819395e3d6924",
+        "a75a37975f2b2f83",
+        "7c3c758df46b7be5",
+        "9b35724c5f879a96",
+        "cca9f7120ee48450",
+        "219fcdfccae70a7e",
+        "0cc8007b3b28031e",
+        "f29e0cf902a69a8b"
+      ]
+    },
+    {
+      "task_group": "Packing、padding-free和激活重算",
+      "existing_scope": "旧tiny配置20步；TND 80次；重算配置160次attention调用",
+      "can_remove_from_new_implementation": "取消基础实现和同配置重复验证",
+      "remaining_boundary": "激活重算不等同断点恢复；FlashAttention3和长序列不继承",
+      "source_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "id": "direct-reuse-4",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "packing"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/packing",
+        "examples/train/padding_free"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "packing",
+          "revision": "收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a"
+        }
+      ],
+      "script_ids": [
+        "2109b4052d47f010",
+        "9cf1f24092aeaca5",
+        "8513fbf1eafadfcc",
+        "0e72c1c4c8ac49f7"
+      ]
+    },
+    {
+      "task_group": "GaLore、MuonClip、qkclip",
+      "existing_scope": "各20步，参数更新与相关算子调用，fallback=0",
+      "can_remove_from_new_implementation": "复用已有实现与验证脚本",
+      "remaining_boundary": "不自动覆盖独立Muon、Megatron Muon或恢复",
+      "source_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "id": "direct-reuse-5",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "galore",
+        "muonclip"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/tuners/galore",
+        "examples/train/optimizer/muonclip.sh"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "galore",
+          "revision": "32a9372074e1173d818279bdcbccc05d4dabc28a"
+        },
+        {
+          "record_id": "muonclip",
+          "revision": "32a9372074e1173d818279bdcbccc05d4dabc28a"
+        }
+      ],
+      "script_ids": [
+        "7de2f0afb02d4062",
+        "33a6eb87d5b48025",
+        "1385d3186919120c"
+      ]
+    },
+    {
+      "task_group": "双NPU HCCL/FSDP2分片SFT",
+      "existing_scope": "2 rank、4步、每rank13参数更新、fallback=0",
+      "can_remove_from_new_implementation": "取消从零打通同配置分片训练任务",
+      "remaining_boundary": "该次无checkpoint；分片恢复、跨world-size、多机仍独立",
+      "source_ids": [
+        "e3e49ee3cfc99c04"
+      ],
+      "id": "direct-reuse-6",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "fsdp-sharded"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/multi-gpu"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "fsdp-sharded",
+          "revision": "ae5561a0656ee5e3c985784eb0883f8f0b863ca9"
+        }
+      ],
+      "script_ids": [
+        "94198bcd2dedfdb4",
+        "e756d7fbab78b79d",
+        "4ff674abf5d154c0",
+        "c97e1af5ab13a8cb",
+        "eefb8bf2559465df"
+      ]
+    },
+    {
+      "task_group": "FP16公开FULL SFT基础链路",
+      "existing_scope": "旧源加明确overlay的20步训练、21参数更新及原生checkpoint比较",
+      "can_remove_from_new_implementation": "复用已定位修复，先核对补丁是否进入目标源码",
+      "remaining_boundary": "不能只凭base提交声称通过；完整恢复和当前版本仍需检查",
+      "source_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "id": "direct-reuse-7",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "full-fp16"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/train/full"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "full-fp16",
+          "revision": "6d7b338e5860b8e1247d1fe63b8a61f9a292b765 + f7d97aa7e5851f315132011cf92d58b8a2515160"
+        }
+      ],
+      "script_ids": [
+        "7b77c5be08c245c3",
+        "18c4ef980710f23c",
+        "e9420261aca0067a",
+        "250fa620bf9b8921"
+      ],
+      "required_core_revisions": {
+        "base": "6d7b338e5860b8e1247d1fe63b8a61f9a292b765",
+        "overlay": "f7d97aa7e5851f315132011cf92d58b8a2515160",
+        "owner": "Jittor/compat, not a private Swift adapter"
+      }
+    },
+    {
+      "task_group": "采样、KV cache与LoRA加载合并",
+      "existing_scope": "指定batch2/top-k3/KV配置及独立LoRA合并logits对照",
+      "can_remove_from_new_implementation": "取消从零实现相同生成/缓存/合并路径",
+      "remaining_boundary": "新模型、其他引擎、部署、量化导出不继承",
+      "source_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "id": "direct-reuse-8",
+      "action": "direct_reuse",
+      "action_label": "直接复用",
+      "record_ids": [
+        "inference-public",
+        "merge-export"
+      ],
+      "current_repository_acceptance": false,
+      "task_paths": [
+        "examples/infer",
+        "examples/infer/transformers",
+        "examples/export/merge_lora.sh"
+      ],
+      "source_revisions": [
+        {
+          "record_id": "inference-public",
+          "revision": "Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d"
+        },
+        {
+          "record_id": "merge-export",
+          "revision": "0b872e5dd；38a8be407db33e3fee1890abe7310173b301d511"
+        }
+      ],
+      "script_ids": [
+        "3639fae1245dacfe",
+        "9b7d912fdbf4ec32",
+        "f693fa2b4be63d81",
+        "b69020ba64f63e6a"
+      ],
+      "required_core_revisions": {
+        "sampling_kv": "b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d",
+        "lora_merge": "38a8be407db33e3fee1890abe7310173b301d511"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "path": "ascend-state/sol61-20261021/options/accepted-options-matrix.json",
+      "bytes": 12874,
+      "sha256": "6a9456a3ddc8e68693cc24d13a6896c690adb9d23e0ccf78d16e2cf4f55306ff",
+      "id": "31a4bea2bc9d286e",
+      "server_verified": true
+    },
+    {
+      "path": "ascend-state/sol61-20261021/algorithms/algorithm-matrix.json",
+      "bytes": 6726,
+      "sha256": "7f34caef1f877e58aae4691e0b0cca1ddb4ab43d0537d9b840939a54a4d3873e",
+      "id": "ef9882fad00cfe3c",
+      "server_verified": true
+    },
+    {
+      "path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/pair-audit-r3.json",
+      "bytes": 298,
+      "sha256": "8941b2f60912639053cabdd39fb9627317be1a0135f8606fd15cd57691bf4497",
+      "id": "86fba5e191f2ced7",
+      "server_verified": true
+    },
+    {
+      "path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/followup-current-6232/acceptance.json",
+      "bytes": 784,
+      "sha256": "a8f0af9a3c1819af601ee4b4756ea66769ad955e342b938366f58a0e6b98d347",
+      "id": "e3e49ee3cfc99c04",
+      "server_verified": true
+    }
+  ],
+  "artifact_reuse": [
+    {
+      "id": "ollama-export-artifact",
+      "action": "reuse_export_flow",
+      "action_label": "直接复用 · 导出流程",
+      "task_paths": [
+        "examples/export/ollama.sh"
+      ],
+      "task_group": "Ollama Modelfile 导出",
+      "existing_scope": "旧日志记录 Save Modelfile done，现存文件清单列出 411 字节 output/Modelfile。",
+      "remaining_boundary": "生成文件的内容与加载仍需核对；没有 Ollama 服务或 NPU 端到端通过结论。",
+      "source_path": "ascend-state/runs/export-ollama-20260929/run.log",
+      "artifact_path": "ascend-state/runs/export-ollama-20260929/output/Modelfile",
+      "artifact_bytes": 411,
+      "evidence_level": "export log and inventory metadata only",
+      "current_repository_acceptance": false,
+      "script_ids": []
+    }
+  ],
+  "repository_base_revision": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2"
+}

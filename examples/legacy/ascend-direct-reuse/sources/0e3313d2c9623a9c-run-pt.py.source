@@ -1,0 +1,20 @@
+import runpy, sys
+mode, root, state = sys.argv[1:]
+run = state + "/runs/pt-fp32-20261003"
+model = state + "/runs/merge-lora-20260929/output4"
+sys.argv = ["pt.py", "--model", model, "--model_type", "llama", "--dataset", run + "/data.jsonl",
+    "--template", "llama", "--max_length", "16", "--output_dir", root + "/pt-output",
+    "--overwrite_output_dir", "--do_train", "--max_steps", "12", "--per_device_train_batch_size", "1",
+    "--gradient_accumulation_steps", "1", "--tuner_type", "lora", "--adapters", run + "/adapter-zero-dropout", "--fp16", "false", "--bf16", "false",
+    "--lr_scheduler_type", "constant", "--seed", "42", "--data_seed", "42", "--learning_rate", "1e-4", "--logging_steps", "1", "--save_strategy", "no", "--report_to", "none",
+    "--dataloader_num_workers", "0", "--dataset_num_proc", "1", "--use_logits_to_keep", "false", "--gradient_checkpointing", "false", "--external_plugins", root + "/audit.py", "--callbacks", "algorithms_audit"]
+if mode == "shim":
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    import torch
+    assert hasattr(torch, "__jittor_version__")
+    with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback="error"), forbid_backend_fallbacks():
+        runpy.run_path(state + "/shim/lib/python3.11/site-packages/swift/cli/pt.py", run_name="__main__")
+    assert jt.core.backend_fallback_count() == 0
+else:
+    runpy.run_path(state + "/oracle/lib/python3.11/site-packages/swift/cli/pt.py", run_name="__main__")

@@ -1,0 +1,72 @@
+import json, os
+from pathlib import Path
+import numpy as np
+w=Path(os.environ['ORPO_RECOVERY_RUN']); root=w/'evidence'; out=w/'output'; ck=out/'checkpoint-8'
+required=['optimizer.pt','scheduler.pt','rng_state_0.pth','rng_state_1.pth','trainer_state.json','training_args.bin','args.json']
+assert all((ck/n).is_file() and (ck/n).stat().st_size for n in required)
+assert any((ck/n).is_file() and (ck/n).stat().st_size for n in ['adapter_model.safetensors','adapter_model.bin','model.safetensors','pytorch_model.bin'])
+assert json.loads((ck/'trainer_state.json').read_text())['global_step']==8
+assert all((ck/f'sampler-reconstruction-rank{r}.json').is_file() for r in (0,1)) and (ck/'checkpoint-trainables.json').is_file()
+phase_data={}; pids={}
+for phase,step,count in [('train',8,8),('resume',12,4)]:
+    rank_data=[]; phase_pids=set(); visible_masks=[]
+    for rank in (0,1):
+        d=root/phase/f'rank{rank}'; events=json.loads((d/'events.json').read_text()); sampler=json.loads((d/'sampler-and-batches.json').read_text())
+        summary=next(e for e in events if e['event']=='summary'); start=next(e for e in events if e['event']=='phase_start')
+        assert summary['phase']==phase and summary['step']==step
+        assert summary['trainable_count']>=100 and summary['updated_tensors']>0
+        assert summary['optimizer_step_values']==[float(step)]
+        if phase=='resume': assert sampler['checkpoint_reconstruction_verified'] is True
+        assert len(sampler['observed_batches'])==count
+        assert [x['trainer_step_before_update'] for x in sampler['observed_batches']]==list(range(step-count,step))
+        assert all(x['input_tensors_sha256'] and x['tensor_keys'] for x in sampler['observed_batches'])
+        assert all(np.isfinite(float(e['logs']['loss'])) for e in events if e.get('event')=='log' and 'loss' in e.get('logs',{}))
+        assert start['scheduler_last_epoch'] is not None
+        ctx=start['runtime_context']
+        assert ctx['world_size']==2 and ctx['rank']==rank and ctx['process_group_backend']=='hccl'
+        assert 'npu' in ctx['parameter_device'].lower()
+        if ctx['runtime']=='jittor-shim':
+            assert ctx['local_rank']==0 and ctx['acl']==1 and summary['fallback_start']==summary['fallback_end']==0
+            assert ctx['hccl_rank']==rank and ctx['hccl_local_rank']==0 and ctx['hccl_world_size']==2
+            mask=ctx['ascend_rt_visible_devices']; assert mask and ',' not in mask
+            visible_masks.append(mask)
+        else:
+            assert ctx['runtime']=='torch_npu' and ctx['local_rank']==rank and ctx['physical_device']==rank and ctx['torch_npu_module']
+        if phase=='resume': assert start['checkpoint_optimizer_exact'] is True and start['checkpoint_scheduler_exact'] is True
+        phase_pids.add(start['pid']); rank_data.append((d,events,sampler))
+    assert phase_pids and len(phase_pids)==2
+    if visible_masks: assert len(visible_masks)==2 and len(set(visible_masks))==2, visible_masks
+    for label in ('loaded','gradient','pre','post','final'):
+        paths=[r[0]/next(e['file'] for e in r[1] if e.get('event')==label) for r in rank_data]
+        with np.load(paths[0],allow_pickle=False) as a,np.load(paths[1],allow_pickle=False) as b:
+            assert set(a.files)==set(b.files) and len(a.files)>=100
+            for key in a.files: assert np.array_equal(a[key],b[key]),(phase,label,key)
+    phase_data[phase]=rank_data; pids[phase]=phase_pids
+assert pids['train'].isdisjoint(pids['resume']),pids
+for rank in (0,1):
+    train_events=phase_data['train'][rank][1]; resume_events=phase_data['resume'][rank][1]
+    trained=next(e for e in train_events if e.get('event')=='summary')
+    resumed=next(e for e in resume_events if e.get('event')=='phase_start')
+    assert trained['trainable_digest_final']==resumed['initial_digest']
+    assert resumed['checkpoint_optimizer_exact'] is True
+    assert resumed['checkpoint_scheduler_exact'] is True
+    assert trained['scheduler_last_epoch']==resumed['scheduler_last_epoch']
+    train_sampler=phase_data['train'][rank][2]
+    resume_sampler=phase_data['resume'][rank][2]
+    assert resume_sampler['checkpoint_observed_batches']==train_sampler['observed_batches']
+train_batches=json.loads((root/'train'/'rank0'/'sampler-and-batches.json').read_text())['observed_batches']
+resume_batches=json.loads((root/'resume'/'rank0'/'sampler-and-batches.json').read_text())['observed_batches']
+assert len(train_batches)+len(resume_batches)==12
+all_events=json.loads((root/'train'/'rank0'/'events.json').read_text())+json.loads((root/'resume'/'rank0'/'events.json').read_text())
+losses=[float(e['logs']['loss']) for e in all_events if e.get('event')=='log' and 'loss' in e.get('logs',{})]
+assert len(losses)>=12,losses
+first=sum(losses[:3])/3; last=sum(losses[-3:])/3
+assert np.isfinite(losses).all() and first>last,(losses,first,last)
+print(json.dumps({'public_cli':'swift.cli.rlhf --rlhf_type orpo','world_size':2,'checkpoint_step':8,'fresh_process_resume':'8->12',
+ 'trainable_tensors_cross_rank':'exact at loaded/gradient/pre/post/final for both phases',
+ 'trainable_count':len(np.load(phase_data['train'][0][0]/'final-step8.npz',allow_pickle=False).files),
+ 'checkpoint_state_files':required+['adapter model','sampler-reconstruction-rank0/1.json'],
+ 'optimizer':'serialized checkpoint compared slot-by-slot against fresh-loaded state; all slots restored at step8 and updated through step12','scheduler':'serialized scheduler state equals fresh-loaded scheduler state',
+ 'rng':'rank0/rank1 checkpoint states present','sampler':'seeded deterministic reconstruction plus 12 actual input-batch hashes',
+ 'loss_first3':first,'loss_last3':last,'loss_count':len(losses),
+ 'fallback':'0' if os.environ.get('ORPO_RECOVERY_RUNTIME')=='jittor' else 'native unavailable', 'passed':True},sort_keys=True))

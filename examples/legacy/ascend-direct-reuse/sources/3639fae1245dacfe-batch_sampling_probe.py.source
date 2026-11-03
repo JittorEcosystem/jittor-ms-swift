@@ -1,0 +1,82 @@
+import json,os
+import numpy as np
+import torch
+from swift.pipelines.infer.infer import SwiftInfer
+from swift.infer_engine.protocol import InferRequest,RequestConfig
+mode=os.environ['MSW_MODE']
+if mode=='shim':
+ import jittor as jt
+ assert jt.flags.use_acl and jt.flags.use_cuda and str(jt.flags.backend_fallback)=='error'
+else:
+ import torch_npu
+ assert not hasattr(torch,'_torch_compat_install_context')
+base=os.environ['MSW_MODEL']
+pipe=SwiftInfer(['--model',base,'--model_type','llama','--template','llama','--infer_backend','transformers','--max_batch_size','2','--torch_dtype','float32','--device_map','npu:0','--attn_impl','eager','--use_hf','true','--load_args','false'])
+engine=pipe.infer_engine
+model=engine.model
+assert next(model.parameters()).device.type=='npu'
+if mode=='shim': jt.core.reset_device_memory_peak(0)
+else: torch.npu.reset_peak_memory_stats()
+observations=[]
+def observe(module,args,out):
+ logits=getattr(out,'logits',None)
+ cache=getattr(out,'past_key_values',None)
+ if logits is not None:
+  assert logits.device.type=='npu'
+  entry={'logits_shape':list(logits.shape),'logits_device':str(logits.device)}
+  if cache is not None:
+   key=cache.layers[0].keys if hasattr(cache,'layers') else cache[0][0]
+   assert key.device.type=='npu'
+   entry.update(cache_shape=list(key.shape),cache_device=str(key.device))
+  observations.append(entry)
+h=model.register_forward_hook(observe)
+requests=[InferRequest(messages=[{'role':'user','content':text}]) for text in ['t10 t11 t12','t10 t11 t12 t13 t14 t15']]
+def responses(config):
+ result=engine.infer(requests,config,use_tqdm=False)
+ return [{'tokens':x.choices[0].__dict__.get('token_ids'),'text':x.choices[0].message.content} for x in result]
+greedy=RequestConfig(max_tokens=4,temperature=0,return_details=True)
+batched=responses(greedy)
+assert any(x['logits_shape'][0]==2 for x in observations),observations
+engine.max_batch_size=1
+single=responses(greedy)
+assert batched==single,(batched,single)
+if mode=='shim':
+ jt.sync_all(True)
+ greedy_metrics={'peak_used_bytes':int(jt.core.device_memory_peak(0)),'peak_reserved_bytes':int(jt.core.device_memory_reserved_peak(0)),'fallback_count':int(jt.core.backend_fallback_count())}
+else:
+ torch.npu.synchronize()
+ greedy_metrics={'peak_used_bytes':int(torch.npu.max_memory_allocated()),'peak_reserved_bytes':int(torch.npu.max_memory_reserved())}
+with open(os.environ['MSW_INFER_OUTPUT']+'.greedy.json','w') as f:json.dump(dict(mode=mode,source_sha=os.environ['SOURCE_SHA'],greedy_batch=batched,greedy_singles=single,forward_observations=observations,metrics=greedy_metrics),f,indent=2)
+engine.max_batch_size=2
+samplings=[]
+original=torch.multinomial
+def observed_sampling(probs,*a,**kw):
+ out=original(probs,*a,**kw)
+ assert probs.device.type=='npu' and out.device.type=='npu'
+ p=probs.detach().float().cpu().numpy();chosen=out.detach().cpu().numpy()
+ assert np.isfinite(p).all() and ((p>0).sum(axis=-1)<=3).all()
+ assert np.all(np.take_along_axis(p,chosen,axis=-1)>0)
+ samplings.append({'device':str(out.device),'positive_counts':(p>0).sum(axis=-1).tolist(),'indices':chosen.tolist()})
+ return out
+torch.multinomial=observed_sampling
+sample_config=RequestConfig(max_tokens=4,temperature=0.7,top_k=3,top_p=1.0,return_details=True)
+try:
+ torch.manual_seed(537);torch.npu.manual_seed_all(537)
+ sampled=responses(sample_config)
+ torch.manual_seed(537);torch.npu.manual_seed_all(537)
+ repeated=responses(sample_config)
+ assert sampled==repeated,(sampled,repeated)
+ assert samplings,'sampled generation did not call multinomial'
+finally:
+ torch.multinomial=original
+ h.remove()
+if mode=='shim':
+ jt.sync_all(True)
+ metrics={'peak_used_bytes':int(jt.core.device_memory_peak(0)),'peak_reserved_bytes':int(jt.core.device_memory_reserved_peak(0)),'fallback_count':int(jt.core.backend_fallback_count())}
+ assert metrics['fallback_count']==0
+else:
+ torch.npu.synchronize()
+ metrics={'peak_used_bytes':int(torch.npu.max_memory_allocated()),'peak_reserved_bytes':int(torch.npu.max_memory_reserved())}
+result=dict(mode=mode,source_sha=os.environ['SOURCE_SHA'],engine=type(engine).__module__+'.'+type(engine).__name__,greedy_batch=batched,greedy_singles=single,sampled=sampled,repeated=repeated,samplings=samplings,forward_observations=observations,metrics=metrics)
+with open(os.environ['MSW_INFER_OUTPUT'],'w') as f:json.dump(result,f,indent=2)
+print(json.dumps(result,indent=2))

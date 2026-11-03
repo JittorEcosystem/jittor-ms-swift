@@ -1,0 +1,24 @@
+import json, sys
+from pathlib import Path
+import numpy as np
+R=Path(__file__).resolve().parent; fail=[]
+def ck(ok,msg):
+ if not ok:fail.append(msg)
+def ev(mode,phase,rank):return json.loads((R/mode/"evidence"/phase/f"rank{rank}"/"events.json").read_text())
+def sm(mode,phase,rank):return json.loads((R/mode/"evidence"/phase/f"rank{rank}"/"sampler-and-batches.json").read_text())
+def arrays(path):
+ with np.load(path,allow_pickle=False) as z:return {k:z[k].copy() for k in z.files}
+for rank in (0,1):
+ for name in ("loaded-step0.npz",):
+  a=arrays(R/"oracle"/"evidence"/"train"/f"rank{rank}"/name); b=arrays(R/"jittor"/"evidence"/"train"/f"rank{rank}"/name)
+  ck(set(a)==set(b),f"initial keys rank{rank}"); ck(all(np.array_equal(a[k],b[k]) for k in a if k in b),f"initial values rank{rank}")
+for mode in ("oracle","jittor"):
+ for rank in (0,1):
+  tr=sm(mode,"train",rank)["observed_batches"]; rs=sm(mode,"resume",rank)["observed_batches"]
+  ck(len(tr)==8 and len(rs)==4,f"batch counts {mode}/rank{rank}")
+  ck(bool(tr) and all(rs[i]["input_tensors_sha256"]==tr[i%2]["input_tensors_sha256"] for i in range(len(rs))),f"resume sampler sequence {mode}/rank{rank}")
+  ck(sm(mode,"resume",rank).get("checkpoint_reconstruction_verified") is True,f"sampler restore {mode}/rank{rank}")
+report={"run_key":"orpo-world2-fullsize-recovery-20261017-r3","initial_trainables":"exact native-Torch/strict-ACL, per rank","sampler":"fresh process continues deterministic per-rank batch cycle; candidate and native separately","status":"passed" if not fail else "failed","failure_count":len(fail),"failures":fail}
+(R/"pair-audit-r3.json").write_text(json.dumps(report,indent=2,sort_keys=True)+"\n")
+print(json.dumps(report,indent=2))
+if fail:raise SystemExit(1)

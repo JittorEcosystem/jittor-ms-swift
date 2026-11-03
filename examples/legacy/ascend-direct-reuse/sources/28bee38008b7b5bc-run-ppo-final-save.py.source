@@ -1,0 +1,41 @@
+import os, runpy, sys, json
+from pathlib import Path
+mode, root, state = sys.argv[1:]
+assert mode == "shim"
+root = Path(root)
+model = "/home/xinshen/_state/ms-swift-ascend/runs/merge-lora-20260929/output4"
+reward = state + "/runs/ppo-world1-0b872e5-20261020-r1/reward-model"
+sys.argv = [
+  "rlhf.py", "--rlhf_type", "ppo", "--tuner_type", "full",
+  "--model", model, "--model_type", "llama", "--ref_model", model,
+  "--reward_model", reward, "--dataset", state + "/runs/ppo-world1-0b872e5-20261020-r1/train.jsonl",
+  "--template", "dummy", "--output_dir", str(root / "ppo-final-save-output"),
+  "--overwrite_output_dir", "--do_train", "--num_train_epochs", "4",
+  "--per_device_train_batch_size", "1", "--gradient_accumulation_steps", "1",
+  "--num_mini_batches", "1", "--num_ppo_epochs", "1",
+  "--local_rollout_forward_batch_size", "1", "--max_completion_length", "2",
+  "--logging_steps", "1", "--save_strategy", "steps", "--save_steps", "12",
+  "--report_to", "none", "--max_length", "24", "--learning_rate", "0.0001",
+  "--lr_scheduler_type", "constant", "--max_grad_norm", "1.0",
+  "--gradient_checkpointing", "false", "--seed", "42", "--data_seed", "42",
+  "--dataloader_num_workers", "0", "--dataset_num_proc", "1",
+  "--fp16", "false", "--temperature", "0.7",
+  "--external_plugins", str(root / "audit.py"), "--callbacks", "algorithms_audit",
+]
+print("RUN_START", mode, os.environ.get("SLURM_JOB_ID"), 'pid', os.getpid(), flush=True)
+Path(os.environ['ALGORITHMS_EVIDENCE']).joinpath('pid').write_text(str(os.getpid())+'\n')
+import jittor as jt
+from jittor._runtime.fallback import forbid_backend_fallbacks
+import torch
+assert hasattr(torch, "__jittor_version__"), "torch import did not resolve to Jittor shim"
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback="error"), forbid_backend_fallbacks():
+    runpy.run_path(state + "/shim/lib/python3.11/site-packages/swift/cli/rlhf.py", run_name="__main__")
+jt.sync_all()
+fallbacks = int(jt.core.backend_fallback_count())
+print("STRICT_PASS", "npu", "fallback_count", fallbacks, flush=True)
+assert fallbacks == 0
+
+Path(os.environ['ALGORITHMS_EVIDENCE']).joinpath('runtime.json').write_text(json.dumps({
+ 'source_sha':os.environ['ALGORITHMS_SOURCE_SHA'],'pid':os.getpid(),
+ 'fallback_count':fallbacks,'device_peak_allocated_bytes':int(jt.core.device_memory_peak(jt.core.current_device())),
+ 'device_peak_reserved_bytes':int(jt.core.device_memory_reserved_peak(jt.core.current_device()))},indent=2)+'\n')

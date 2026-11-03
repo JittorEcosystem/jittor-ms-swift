@@ -1,8 +1,15 @@
 # Ascend historical adaptation handover (HW owner)
 
-This page records the server reconciliation performed on 2026-11-03. The former index linked historical cases to only seven tasks and omitted later algorithm, tuner, resume and inference results. It was not a server progress inventory. All 151 official tasks have now been reconciled against original server reports and subsequent corrections.
+This page records the server reconciliation performed on 2026-11-03. The former index linked historical cases to only seven tasks and omitted later algorithm, tuner, resume and inference results. It was not a server progress inventory. An initial mapping exists for all 151 official tasks, but later retrieval found omissions. The 20/8/12/111 counts below remain a provisional historical snapshot, not final progress.
 
-## Reconciliation results
+
+## Direct reuse update (2026-11-03)
+
+Following user confirmation, eight groups covering 19 official tasks are marked for direct reuse, with a separate Ollama export-flow reuse entry. See the [scope and source bundle](../examples/legacy/ascend-direct-reuse/README.en.md) and [machine-readable decisions](../support/ascend-direct-reuse.json). The bundle adds 51 source snapshots from 52 server source locations and preserves the existing 475. Historical acceptance is not promoted to current-repository acceptance.
+
+Subsequent retrieval traced the origins of 5,093 references. There are still 646 unavailable original inventory entries, and the user confirmed that no other backups exist. These limits differ from the earlier scope of 4,265 hash-matched reports. An Ollama export log and metadata for a 411-byte Modelfile were found; the old row saying no evidence was found is superseded by this bounded finding. File content, loading and serving acceptance remain separate checks.
+
+## Provisional reconciliation snapshot
 
 | Historical state | Official tasks | Meaning |
 | --- | ---: | --- |

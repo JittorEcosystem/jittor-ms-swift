@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=msw-rm-state
+#SBATCH --partition=npu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=40000M
+#SBATCH --gres=gpu:1
+#SBATCH --time=00:05:00
+#SBATCH --output=/home/xinshen/_state/ms-swift-ascend/sol61-20261021/algorithms/rm-state-slurm-%j.out
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+R="$S/sol61-20261021/algorithms"
+REPO=/home/xinshen/worktrees/jittor-lab/worktrees/msw-ascend-algorithms
+source "$S/host-env.sh"
+printf '%s\n' "$SLURM_JOB_ID" > "$S/current-job-id-$SLURM_JOB_ID"
+ALLOCATED_DEVICE_IDS=${SLURM_JOB_GPUS:?missing Slurm allocation}
+export MS_SWIFT_VISIBLE_DEVICES="$ALLOCATED_DEVICE_IDS" ASCEND_RT_VISIBLE_DEVICES="$ALLOCATED_DEVICE_IDS" ASCEND_VISIBLE_DEVICES="$ALLOCATED_DEVICE_IDS"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false HF_DEACTIVATE_ASYNC_LOAD=1
+export PYTHONFAULTHANDLER=1 MALLOC_CHECK_=3
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 MKL_NUM_THREADS=2 DISABLE_MULTIPROCESSING=1
+export use_cuda=1 use_acl=1 use_parallel_op_compiler=0 use_mpi=0 JITTOR_TORCH_SHIM=1 backend_fallback=error
+export ALGORITHMS_SOURCE_SHA=b80f5e0f30c39bfae97b2b576f1fbe5945111743
+[ "$(git -C "$REPO" rev-parse HEAD)" = "$ALGORITHMS_SOURCE_SHA" ]
+[ -z "$(git -C "$REPO" status --porcelain)" ]
+export ALGORITHMS_EVIDENCE="$R/rm-state-$SLURM_JOB_ID"
+export JITTOR_HOME="$R/jittor-home-7b199a674" CCACHE_DIR="$R/ccache" CCACHE_BASEDIR="$REPO" CCACHE_NOHASHDIR=1
+export CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+export TMPDIR="/tmp/msw-algo-$SLURM_JOB_ID" XDG_CACHE_HOME="$R/xdg-$SLURM_JOB_ID"
+export PYTHONPATH="$REPO/python:$REPO:$S/runtime-support:$S/shim/lib/python3.11/site-packages:$ASCEND_HOME_PATH/python/site-packages"
+mkdir -p "$ALGORITHMS_EVIDENCE" "$JITTOR_HOME" "$CCACHE_DIR" "$TMPDIR" "$XDG_CACHE_HOME"
+printf 'source=%s\njob=%s\ndevices=%s\n' "$ALGORITHMS_SOURCE_SHA" "$SLURM_JOB_ID" "$ALLOCATED_DEVICE_IDS" > "$ALGORITHMS_EVIDENCE/receipt.txt"
+npu-smi info -t proc-mem -i "$ALLOCATED_DEVICE_IDS" > "$ALGORITHMS_EVIDENCE/device-preflight.txt"
+# Record all initial occupants; scheduler allocation is authoritative, no process is cancelled.
+(while true; do date -Is; npu-smi info -t proc-mem -i "$ALLOCATED_DEVICE_IDS"; sleep 1; done) > "$ALGORITHMS_EVIDENCE/npu-proc-mem.log" 2>&1 &
+monitor_pid=$!
+trap 'kill "$monitor_pid" 2>/dev/null || true' EXIT
+for phase in first resume; do
+  export ALGORITHMS_EVIDENCE="$R/rm-state-$phase-$SLURM_JOB_ID"
+  mkdir -p "$ALGORITHMS_EVIDENCE"
+  srun --export=ALL --overlap -N1 -n1 "$S/host-shim-python" "$R/run-rm-state.py" shim "$R" "$S" "$phase" > "$ALGORITHMS_EVIDENCE/train.log" 2>&1
+done

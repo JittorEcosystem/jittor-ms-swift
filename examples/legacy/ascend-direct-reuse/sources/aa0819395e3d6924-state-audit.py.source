@@ -1,0 +1,10 @@
+from audit import AlgorithmsAudit
+from swift.callbacks import callbacks_map
+import json
+class StateAudit(AlgorithmsAudit):
+    def on_train_begin(self,args,state,control,**kwargs):
+        super().on_train_begin(args,state,control,**kwargs)
+        opt=kwargs.get("optimizer",self.trainer.optimizer)
+        steps=[int(s["step"].item()) if hasattr(s["step"],"item") else int(s["step"]) for s in opt.state.values() if "step" in s]
+        (self.root/"begin-state.json").write_text(json.dumps({"global_step":int(state.global_step),"optimizer_steps":steps},indent=2)+"\n")
+callbacks_map["algorithms_state_audit"]=StateAudit

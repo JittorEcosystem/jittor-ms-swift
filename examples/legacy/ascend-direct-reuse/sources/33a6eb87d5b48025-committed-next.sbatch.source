@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=options-target-gaps
+#SBATCH --partition=npu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=80000M
+#SBATCH --gres=gpu:1
+#SBATCH --time=01:30:00
+#SBATCH --output=/home/xinshen/_state/ms-swift-ascend/sol61-20261021/options/slurm-%j.log
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+R=$S/sol61-20261021/options
+REPO=/beegfs/home/xinshen/worktrees/jittor-lab/worktrees/msw-ascend-options
+source "$S/host-env.sh"
+export SOURCE_SHA=32a9372074e1173d818279bdcbccc05d4dabc28a
+test "$(git -C "$REPO" rev-parse HEAD)" = "$SOURCE_SHA"
+test -z "$(git -C "$REPO" status --porcelain)"
+printf '%s\n' "$SLURM_JOB_ID" > "$S/current-job-id-$SLURM_JOB_ID"
+trap 'rc=$?; printf "%s\n" "$rc" > "$R/warm-exit-$SLURM_JOB_ID"; rm -f "$S/current-job-id-$SLURM_JOB_ID"' EXIT
+export MS_SWIFT_VISIBLE_DEVICES="$SLURM_JOB_GPUS" ASCEND_RT_VISIBLE_DEVICES="$SLURM_JOB_GPUS" ASCEND_VISIBLE_DEVICES="$SLURM_JOB_GPUS" SWIFT_SINGLE_DEVICE_MODE=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DISABLE_MULTIPROCESSING=1
+export PYTHONPATH="$REPO/python:$REPO:$S/runtime-support:$S/shim/lib/python3.11/site-packages:$ASCEND_HOME_PATH/python/site-packages"
+export JITTOR_TORCH_SHIM=1 use_cuda=1 use_acl=1 use_parallel_op_compiler=0 use_mpi=0 backend_fallback=error
+export JITTOR_HOME="$R/jittor-home" XDG_CACHE_HOME="$R/xdg" TMPDIR="/tmp/int-hccl-$SLURM_JOB_ID" CCACHE_DIR="$R/ccache" CCACHE_BASEDIR="$REPO" CCACHE_NOHASHDIR=1 CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+mkdir -p "$JITTOR_HOME" "$XDG_CACHE_HOME" "$TMPDIR"
+test -f "$S/sol61-20261021/integration-hccl-repro/warm-exit-5998"
+test "$(cat "$S/sol61-20261021/integration-hccl-repro/warm-exit-5998")" = 0
+if [ ! -f "$R/cache-seeded" ]; then
+    cp -a --reflink=auto "$S/sol61-20261021/integration-hccl-repro/jittor-home/." "$JITTOR_HOME/"
+    touch "$R/cache-seeded"
+fi
+mkdir -p "$CCACHE_DIR"
+export JITTOR_TEST_DEVICES=npu HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false
+export JITTOR_NO_BUILD=1
+export PROBE_OUTPUT="$R/checkpoint-probe-$SLURM_JOB_ID.json"
+printf 'sha=%s\nsource_realpath=%s\ncache=%s\n' "$SOURCE_SHA" "$(realpath "$REPO")" "$JITTOR_HOME" > "$R/receipt-$SLURM_JOB_ID.txt"
+sha256sum "$R/audit_plugin.py" "$R/checkpoint_probe.py" >> "$R/receipt-$SLURM_JOB_ID.txt"
+export MSW_REPO="$REPO" MSW_UNIT_OUTPUT="$R/committed-unit-$SLURM_JOB_ID.json"
+srun --overlap -N1 -n1 "$S/host-shim-python" "$R/verify_committed.py" > "$R/committed-unit-$SLURM_JOB_ID.log" 2>&1
+MODEL="$S/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca"
+COMMON=(--model "$MODEL/base" --model_type llama --template llama --dataset "$S/runs/options-attention-20261020-r1/train-varlen.jsonl" --tuner_type full --max_steps 20 --per_device_train_batch_size 1 --gradient_accumulation_steps 2 --max_grad_norm 1.0 --optim adamw_torch --learning_rate 1e-4 --lr_scheduler_type constant --max_length 128 --packing_length 128 --packing_strategy sequential --packing_num_proc 1 --dataset_shuffle false --train_dataloader_shuffle false --dataloader_num_workers 0 --dataset_num_proc 1 --save_strategy no --logging_steps 1 --report_to none --seed 42 --data_seed 42 --use_hf true --enable_npu_model_patch false --external_plugins "$R/optim_audit.py" --callbacks msw_flash_attention_audit --add_version false --torch_dtype bfloat16 --bf16 true --fp16 false)
+export MSW_PACKING=false
+for case in galore muonclip qkclip; do
+ export MSW_FA_AUDIT_OUTPUT="$R/optimizer-$case-$SLURM_JOB_ID"
+ export MSW_EXPECT_OPT="$case" MSW_QK_CLIP=false
+ if [ "$case" = galore ]; then
+  extra=(--optimizer galore --galore_target_modules q_proj k_proj v_proj o_proj --galore_rank 2 --galore_update_proj_gap 2 --galore_scale 1.0)
+ elif [ "$case" = muonclip ]; then
+  extra=(--optimizer muonclip --optim_args newton_schulz_steps=2,qk_clip_enabled=false)
+ else
+  export MSW_EXPECT_OPT=muonclip MSW_QK_CLIP=true
+  extra=(--optimizer muonclip --optim_args newton_schulz_steps=2,qk_clip_enabled=true,qk_clip_tau=0.00000001)
+ fi
+ set +e
+ srun --overlap -N1 -n1 "$S/host-shim-python" -m swift.cli.main sft "${COMMON[@]}" "${extra[@]}" --gradient_checkpointing false --attn_impl sdpa --packing false --output_dir "$MSW_FA_AUDIT_OUTPUT/output" > "$R/optimizer-$case-$SLURM_JOB_ID.log" 2>&1
+ result=$?
+ printf '%s\n' "$result" > "$R/optimizer-$case-$SLURM_JOB_ID.rc"
+ set -e
+done
+export MSW_MODEL="$MODEL/base" MSW_MODE=shim MSW_INFER_OUTPUT="$R/batch-sampling-shim-$SLURM_JOB_ID.json"
+set +e
+srun --overlap -N1 -n1 "$S/host-shim-python" "$R/batch_sampling_probe.py" > "$R/batch-sampling-shim-$SLURM_JOB_ID.log" 2>&1
+printf '%s\n' "$?" > "$R/batch-sampling-shim-$SLURM_JOB_ID.rc"
+srun --overlap -N1 -n1 env -u JITTOR_TORCH_SHIM -u PYTHONPATH MSW_MODE=oracle MSW_INFER_OUTPUT="$R/batch-sampling-oracle-$SLURM_JOB_ID.json" "$S/host-oracle-python" "$R/batch_sampling_probe.py" > "$R/batch-sampling-oracle-$SLURM_JOB_ID.log" 2>&1
+printf '%s\n' "$?" > "$R/batch-sampling-oracle-$SLURM_JOB_ID.rc"

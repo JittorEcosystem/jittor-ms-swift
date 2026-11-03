@@ -1,0 +1,67 @@
+import json
+import sys
+from pathlib import Path
+import numpy as np
+
+root = Path(sys.argv[1])
+algorithm = sys.argv[2]
+native = root / f'trace-{algorithm}-oracle' / 'rank0'
+shim = root / f'trace-{algorithm}-shim' / 'rank0'
+assert (native / 'events.json').is_file() and (shim / 'events.json').is_file()
+with (native / 'events.json').open() as f:
+    ne = json.load(f)
+with (shim / 'events.json').open() as f:
+    se = json.load(f)
+assert max(e.get('step', -1) for e in ne) == 3
+assert max(e.get('step', -1) for e in se) == 3
+assert any(e.get('event') == 'fallback' and e.get('count') == 0 for e in se)
+with (native / 'devices.json').open() as f:
+    nd = json.load(f)
+with (shim / 'devices.json').open() as f:
+    sd = json.load(f)
+for events, label in ((nd, 'native'), (sd, 'shim')):
+    outputs = [e for e in events if e.get('kind') == 'forward-output']
+    assert outputs, label
+    for event in outputs:
+        for tensor in event['tensors'].values():
+            assert 'npu' in tensor['device'].lower(), (label, tensor)
+            if label == 'shim':
+                assert tensor.get('location') == 'device', tensor
+names = sorted(p.name for p in native.glob('*.npz') if (shim / p.name).exists())
+for prefix in ('batch-step0', 'batch-step1', 'batch-step2', 'gradient-step0',
+               'gradient-step1', 'gradient-step2', 'initial-step0', 'final-step3',
+               'post-step0', 'post-step1', 'post-step2'):
+    assert f'{prefix}.npz' in names, prefix
+rows = []
+optimizer_key_differences = {}
+for name in names:
+    with np.load(native / name, allow_pickle=False) as a, np.load(shim / name, allow_pickle=False) as b:
+        if set(a.files) != set(b.files):
+            if not name.startswith('optimizer-values-step'):
+                raise AssertionError((name, set(a.files) ^ set(b.files)))
+            optimizer_key_differences[name] = sorted(set(a.files) ^ set(b.files))
+        for key in sorted(set(a.files) & set(b.files)):
+            x, y = a[key], b[key]
+            assert x.shape == y.shape and x.dtype == y.dtype, (name, key, x.shape, y.shape, x.dtype, y.dtype)
+            assert np.isfinite(x).all() and np.isfinite(y).all(), (name, key)
+            error = np.abs(x.astype(np.float64) - y.astype(np.float64))
+            absolute = float(error.max(initial=0))
+            scale = max(float(np.abs(x).max(initial=0)), 1e-6)
+            relative = absolute / scale
+            rows.append({'file': name, 'field': key, 'max_abs': absolute, 'scaled_relative': relative})
+            if name.startswith(('batch-step', 'initial-step0')):
+                assert absolute == 0, (name, key, absolute)
+result = {
+    'algorithm': algorithm,
+    'baseline': '0b872e5ddf94304ebd9281f50a1cec874092a4dd',
+    'files': len(names), 'fields': len(rows),
+    'max_abs': max(r['max_abs'] for r in rows),
+    'max_scaled_relative': max(r['scaled_relative'] for r in rows),
+    'worst_abs': max(rows, key=lambda r: r['max_abs']),
+    'worst_relative': max(rows, key=lambda r: r['scaled_relative']),
+    'fallback_count': 0,
+    'optimizer_key_differences': optimizer_key_differences,
+    'forward_device': 'npu',
+}
+(root / f'compare-{algorithm}.json').write_text(json.dumps(result, indent=2) + '\n')
+print(json.dumps(result, indent=2))

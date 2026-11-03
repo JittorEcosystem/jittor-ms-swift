@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+#SBATCH --job-name=options-public-sampling
+#SBATCH --partition=npu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=80000M
+#SBATCH --gres=gpu:1
+#SBATCH --time=02:00:00
+#SBATCH --output=/home/xinshen/_state/ms-swift-ascend/sol61-20261021/options/sampling-20261023/slurm-%j.log
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+R=$S/sol61-20261021/options/sampling-20261023
+REPO=$R/source-b735
+source "$S/host-env.sh"
+export SOURCE_SHA=b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d
+printf '%s\n' "$SLURM_JOB_ID" > "$S/current-job-id-$SLURM_JOB_ID"
+trap 'rc=$?; printf "%s\n" "$rc" > "$R/exit-$SLURM_JOB_ID"; rm -f "$S/current-job-id-$SLURM_JOB_ID"' EXIT
+export MS_SWIFT_VISIBLE_DEVICES="$SLURM_JOB_GPUS" ASCEND_RT_VISIBLE_DEVICES="$SLURM_JOB_GPUS" ASCEND_VISIBLE_DEVICES="$SLURM_JOB_GPUS" SWIFT_SINGLE_DEVICE_MODE=1
+export PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DISABLE_MULTIPROCESSING=1
+export PYTHONPATH="$REPO/python:$REPO:$S/runtime-support:$S/shim/lib/python3.11/site-packages:$ASCEND_HOME_PATH/python/site-packages"
+export JITTOR_TORCH_SHIM=1 use_cuda=1 use_acl=1 use_parallel_op_compiler=0 use_mpi=0 backend_fallback=error
+export JITTOR_HOME="$R/jittor-home" XDG_CACHE_HOME="$R/xdg" TMPDIR="/tmp/options-sampling-$SLURM_JOB_ID" CCACHE_DIR="$R/ccache" CCACHE_BASEDIR="$REPO" CCACHE_NOHASHDIR=1 CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+export JITTOR_TEST_DEVICES=npu HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1 TOKENIZERS_PARALLELISM=false
+unset JITTOR_NO_BUILD
+mkdir -p "$JITTOR_HOME" "$XDG_CACHE_HOME" "$TMPDIR"
+cd "$REPO"
+python3 - "$R/source-manifest.json" <<'PY'
+import hashlib,json,pathlib,sys
+m=json.loads(pathlib.Path(sys.argv[1]).read_text())
+assert m['commit']=='b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d'
+for name,expected in m['critical_files'].items():
+ assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==expected,name
+PY
+printf 'source=%s\npath=%s\n' "$SOURCE_SHA" "$REPO" > "$R/receipt-$SLURM_JOB_ID.txt"
+MODEL="$S/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca"
+export MSW_MODEL="$MODEL/base" MSW_MODE=shim MSW_INFER_OUTPUT="$R/sampling-$SLURM_JOB_ID.json"
+srun --overlap -N1 -n1 "$S/host-shim-python" "$S/sol61-20261021/options/batch_sampling_probe.py" > "$R/sampling-$SLURM_JOB_ID.log" 2>&1

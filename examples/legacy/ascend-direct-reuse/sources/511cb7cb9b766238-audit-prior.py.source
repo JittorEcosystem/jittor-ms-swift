@@ -1,0 +1,18 @@
+import json
+import sys
+from pathlib import Path
+import numpy as np
+p=Path(sys.argv[1]);old=Path(sys.argv[2])
+result={}
+for algorithm in ('grpo-fixedreplay','dpo','kto','cpo','orpo'):
+    matches=list(old.glob('trace-'+algorithm+'-shim/rank0'))
+    if not matches:continue
+    root=matches[0]
+    final=sorted(root.glob('final-step*.npz'))
+    if not final:continue
+    with np.load(root/'initial-step0.npz') as a,np.load(final[-1]) as b:
+        changes={n:float(np.max(np.abs(a[n]-b[n]))) for n in a.files}
+    events=json.loads((root/'events.json').read_text())
+    result[algorithm]={'changed_parameters':sum(v>0 for v in changes.values()),'total_parameters':len(changes),'max_parameter_change':max(changes.values()),'fallback_count':[e['count'] for e in events if e.get('event')=='fallback'],'training_logs':[e for e in events if e.get('event')=='log'],'source_evidence':str(root)}
+(p/'prior-parameter-evidence.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:{n:v for n,v in row.items() if n!='training_logs'} for k,row in result.items()},indent=2))

@@ -1,0 +1,314 @@
+import hashlib, json, os, functools
+from pathlib import Path
+import numpy as np
+import torch
+STRICT_ACL = os.environ.get('ORPO_RECOVERY_RUNTIME') == 'jittor'
+if STRICT_ACL:
+    import jittor as jt
+    assert jt.compiler.has_acl == 1 and jt.core.backend_fallback_count() == 0
+else:
+    jt = None
+from swift.callbacks import TrainerCallback, callbacks_map
+
+class OrpoRecoveryObserver(TrainerCallback):
+    def __init__(self, args, trainer):
+        super().__init__(args, trainer)
+        self.trainer = trainer
+        self.rank = int(os.environ['RANK'])
+        self.world = int(os.environ['WORLD_SIZE'])
+        assert self.world == 2
+        self.phase = os.environ['ORPO_RECOVERY_PHASE']
+        assert self.phase in {'train', 'resume'}
+        self.root = Path(os.environ['ORPO_RECOVERY_EVIDENCE']) / self.phase / f'rank{self.rank}'
+        self.root.mkdir(parents=True, exist_ok=True)
+        self.events, self.batch_rows = [], []
+        self.fallback_start = int(jt.core.backend_fallback_count()) if STRICT_ACL else None
+        self.model = None
+        self.names = ()
+        self.optimizer = None
+        self.scheduler = None
+
+    def trainable_digest(self):
+        h = hashlib.sha256()
+        count = 0
+        for name in self.names:
+            a = dict(self.model.named_parameters())[name].detach().cpu().numpy()
+            assert np.isfinite(a).all(), name
+            h.update(name.encode()); h.update(str(a.dtype).encode()); h.update(str(tuple(a.shape)).encode()); h.update(a.tobytes())
+            count += 1
+        return h.hexdigest(), count
+
+    def optimizer_steps(self):
+        params = dict(self.model.named_parameters())
+        out = {}
+        for name in self.names:
+            state = self.optimizer.state.get(params[name], {})
+            if 'step' in state:
+                value = state['step']
+                out[name] = float(value.item()) if hasattr(value, 'item') else float(value)
+        return out
+
+    def optimizer_state_digest(self):
+        h = hashlib.sha256(); count = 0
+        params = dict(self.model.named_parameters())
+        for name in self.names:
+            state = self.optimizer.state.get(params[name], {})
+            for key in sorted(state):
+                value = state[key]; h.update((name + '/' + str(key)).encode())
+                if key == 'step':
+                    step_value = float(value.item()) if torch.is_tensor(value) else float(value)
+                    h.update(b'numeric-step-f64'); h.update(step_value.hex().encode())
+                elif torch.is_tensor(value):
+                    arr = value.detach().clone().cpu().contiguous().numpy()
+                    h.update(str(arr.dtype).encode()); h.update(str(tuple(arr.shape)).encode()); h.update(arr.tobytes())
+                else:
+                    h.update(repr(value).encode())
+                count += 1
+        return h.hexdigest(), count
+
+    def scheduler_state_digest(self):
+        state = self.scheduler.state_dict()
+        encoded = json.dumps(state, sort_keys=True, default=str, separators=(',', ':')).encode()
+        return hashlib.sha256(encoded).hexdigest()
+
+    def capture(self, label, state, gradients=False):
+        params = dict(self.model.named_parameters())
+        arrays = {}
+        for name in self.names:
+            value = params[name].grad if gradients else params[name]
+            assert value is not None, (label, name)
+            a = value.detach().cpu().numpy().copy()
+            assert np.isfinite(a).all(), (label, name)
+            arrays[name] = a
+        path = self.root / f'{label}-step{int(state.global_step)}.npz'
+        np.savez(path, **arrays)
+        self.events.append({'event': label, 'step': int(state.global_step), 'file': path.name,
+                            'tensor_count': len(arrays), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()})
+
+    @staticmethod
+    def hash_inputs(inputs):
+        h = hashlib.sha256()
+        rows = []
+        def walk(prefix, value):
+            if torch.is_tensor(value):
+                a = value.detach().cpu().contiguous().numpy()
+                h.update(prefix.encode()); h.update(str(a.dtype).encode()); h.update(str(tuple(a.shape)).encode()); h.update(a.tobytes())
+                rows.append(prefix)
+            elif isinstance(value, dict):
+                for key in sorted(value): walk(prefix + '/' + str(key), value[key])
+            elif isinstance(value, (tuple, list)):
+                for index, item in enumerate(value): walk(prefix + f'/{index}', item)
+        walk('inputs', inputs)
+        assert rows, type(inputs)
+        return h.hexdigest(), rows
+
+    def compare_checkpoint_optimizer(self, params):
+        ckpt = Path(os.environ['ORPO_RECOVERY_CHECKPOINT']) / 'optimizer.pt'
+        saved = torch.load(ckpt, map_location='cpu', weights_only=False)
+        assert isinstance(saved, dict) and 'state' in saved and 'param_groups' in saved, type(saved)
+        names_by_id = {id(p): n for n, p in params.items()}
+        raw_by_name = {}; live_by_name = {}; count = 0; non_step = 0; step_count = 0; mismatches = []
+        def scalar_step(value):
+            return float(value.item()) if torch.is_tensor(value) else float(value)
+        def add_value(h, name, key, value):
+            h.update((name + '/' + str(key)).encode())
+            if key == 'step':
+                h.update(b'numeric-step-f64'); h.update(scalar_step(value).hex().encode())
+            elif torch.is_tensor(value):
+                arr = value.detach().clone().cpu().contiguous().numpy()
+                h.update(str(arr.dtype).encode()); h.update(str(tuple(arr.shape)).encode()); h.update(arr.tobytes())
+            else:
+                h.update(repr(value).encode())
+        for group_i, (sg, lg) in enumerate(zip(saved['param_groups'], self.optimizer.param_groups)):
+            assert len(sg['params']) == len(lg['params']), (group_i, len(sg['params']), len(lg['params']))
+            for pos, (sid, param) in enumerate(zip(sg['params'], lg['params'])):
+                name = names_by_id.get(id(param), f'group{group_i}/position{pos}')
+                a = saved['state'].get(sid, {}); b = self.optimizer.state.get(param, {})
+                raw_by_name[name] = a; live_by_name[name] = b
+                if set(a) != set(b):
+                    mismatches.append({'name': name, 'reason': 'state_keys', 'checkpoint': sorted(a), 'loaded': sorted(b)})
+                for key in sorted(set(a) & set(b)):
+                    count += 1
+                    if key == 'step':
+                        step_count += 1
+                        if scalar_step(a[key]) != scalar_step(b[key]):
+                            mismatches.append({'name': name, 'key': 'step', 'checkpoint': scalar_step(a[key]), 'loaded': scalar_step(b[key])})
+                    else:
+                        non_step += 1
+                        va=a[key]; vb=b[key]
+                        if not torch.is_tensor(va) or not torch.is_tensor(vb):
+                            mismatches.append({'name': name, 'key': str(key), 'reason': 'non_tensor_moment_state'})
+                        else:
+                            aa=va.detach().clone().cpu().contiguous().numpy(); bb=vb.detach().clone().cpu().contiguous().numpy()
+                            if aa.dtype != bb.dtype or aa.shape != bb.shape or aa.tobytes() != bb.tobytes():
+                                mismatches.append({'name': name, 'key': str(key), 'reason': 'moment_state_bytes'})
+        raw_hash=hashlib.sha256(); live_hash=hashlib.sha256()
+        for name in sorted(raw_by_name):
+            for key in sorted(raw_by_name[name]): add_value(raw_hash,name,key,raw_by_name[name][key])
+            for key in sorted(live_by_name[name]): add_value(live_hash,name,key,live_by_name[name][key])
+        return {'checkpoint_digest':raw_hash.hexdigest(),'loaded_digest':live_hash.hexdigest(),
+                'checkpoint_state_items':count,'step_items_numeric_equal':step_count,
+                'non_step_items_exact_compared':non_step,'mismatch_count':len(mismatches),
+                'mismatch_examples':mismatches[:30]}
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        self.model = self.trainer.accelerator.unwrap_model(kwargs.get('model') or self.trainer.model)
+        import torch.distributed as dist
+        assert dist.is_available() and dist.is_initialized(), 'process group is not initialized'
+        local_rank = int(os.environ['LOCAL_RANK'])
+        assert int(os.environ['WORLD_SIZE']) == 2 and dist.get_rank() == self.rank
+        assert str(dist.get_backend()).lower() == 'hccl'
+        if STRICT_ACL:
+            visible = os.environ.get('ASCEND_RT_VISIBLE_DEVICES', '')
+            assert local_rank == 0 and "," not in visible and visible
+            assert os.environ.get('JT_HCCL_RANK') == str(self.rank)
+            assert os.environ.get('JT_HCCL_LOCAL_RANK') == '0'
+            assert os.environ.get('JT_HCCL_WORLD_SIZE') == '2'
+        else:
+            assert self.rank == local_rank, dist.get_backend()
+        params = dict(self.model.named_parameters())
+        self.names = tuple(sorted(n for n, p in params.items() if p.requires_grad))
+        assert len(self.names) >= 100, len(self.names)
+        self.optimizer = kwargs.get('optimizer') or self.trainer.optimizer
+        self.scheduler = kwargs.get('lr_scheduler') or self.trainer.lr_scheduler
+        assert self.optimizer is not None and self.scheduler is not None
+        expected_step = 0 if self.phase == 'train' else 8
+        assert int(state.global_step) == expected_step, (self.phase, state.global_step)
+        assert args.tuner_type == 'lora', args.tuner_type
+        strategy = str(getattr(args.save_strategy, 'value', args.save_strategy))
+        assert strategy == ('steps' if self.phase == 'train' else 'no'), strategy
+        digest, count = self.trainable_digest()
+        if self.phase == 'train':
+            manifest = json.loads(Path(os.environ['ORPO_RECOVERY_INIT_MANIFEST']).read_text())
+            assert digest == manifest['sha256_trainable_initial'], (digest, manifest)
+            assert count == int(manifest['trainable_count'])
+        else:
+            manifest = json.loads((Path(os.environ['ORPO_RECOVERY_CHECKPOINT']) / 'checkpoint-trainables.json').read_text())
+            expected = manifest[f'rank{self.rank}']
+            assert digest == expected['sha256_trainable'] and count == expected['trainable_count'], (digest, expected)
+        steps = self.optimizer_steps()
+        optimizer_digest, optimizer_state_count = self.optimizer_state_digest()
+        raw_diff = self.compare_checkpoint_optimizer(params) if self.phase == 'resume' else None
+        if raw_diff is not None:
+            print('CHECKPOINT_OPTSTATE ' + json.dumps({'rank': self.rank, **raw_diff}, sort_keys=True), flush=True)
+            assert raw_diff['checkpoint_state_items'] == optimizer_state_count
+            assert raw_diff['step_items_numeric_equal'] == len(self.names)
+            assert raw_diff['non_step_items_exact_compared'] == 2 * len(self.names)
+            assert raw_diff['mismatch_count'] == 0, raw_diff
+            assert raw_diff['checkpoint_digest'] == raw_diff['loaded_digest'], raw_diff
+            assert raw_diff['step_items_numeric_equal'] == len(self.names), raw_diff
+            assert raw_diff['non_step_items_exact_compared'] == 2 * len(self.names), raw_diff
+            assert raw_diff['checkpoint_state_items'] == 3 * len(self.names), raw_diff
+            saved_scheduler = torch.load(Path(os.environ['ORPO_RECOVERY_CHECKPOINT']) / 'scheduler.pt',
+                                         map_location='cpu', weights_only=False)
+            live_scheduler = self.scheduler.state_dict()
+            saved_scheduler_json = json.dumps(saved_scheduler, sort_keys=True, default=str, separators=(',', ':'))
+            live_scheduler_json = json.dumps(live_scheduler, sort_keys=True, default=str, separators=(',', ':'))
+            assert saved_scheduler_json == live_scheduler_json, (saved_scheduler, live_scheduler)
+            assert all((Path(os.environ['ORPO_RECOVERY_CHECKPOINT']) / f'rng_state_{r}.pth').is_file() for r in (0, 1))
+        scheduler_digest = self.scheduler_state_digest()
+        if self.phase == 'train': assert not steps, steps
+        else:
+            assert len(steps) == len(self.names), (len(steps), len(self.names))
+            assert set(steps.values()) == {8.0}, steps
+            assert optimizer_state_count == 3 * len(self.names), optimizer_state_count
+            assert int(self.scheduler.last_epoch) == 8, self.scheduler.last_epoch
+        loader = getattr(self.trainer, 'train_dataloader', None)
+        sampler = getattr(loader, 'sampler', None)
+        batch_sampler = getattr(loader, 'batch_sampler', None)
+        self.sampler = {
+            'rank': self.rank, 'world_size': self.world, 'seed': int(args.seed), 'data_seed': int(args.data_seed),
+            'global_step': int(state.global_step), 'epoch': float(state.epoch or 0),
+            'ignore_data_skip': bool(args.ignore_data_skip),
+            'shuffle': bool(args.train_dataloader_shuffle), 'dataset_shuffle': bool(getattr(args, 'dataset_shuffle', False)),
+            'sampler_type': type(sampler).__name__ if sampler is not None else None,
+            'sampler_rank': getattr(sampler, 'rank', None), 'sampler_replicas': getattr(sampler, 'num_replicas', None),
+            'batch_sampler_type': type(batch_sampler).__name__ if batch_sampler is not None else None,
+            'native_sampler_object_serialized': False,
+        }
+        if self.phase == 'resume':
+            ckpt = Path(os.environ['ORPO_RECOVERY_CHECKPOINT'])
+            saved = json.loads((ckpt / f'sampler-reconstruction-rank{self.rank}.json').read_text())
+            assert saved['global_step'] == 8 and saved['rank'] == self.rank and saved['seed'] == int(args.seed)
+            self.sampler['checkpoint_reconstruction_verified'] = True
+            self.sampler['checkpoint_observed_batches'] = saved['observed_batches']
+        original = self.trainer.training_step
+        @functools.wraps(original)
+        def observe_training_step(model, inputs, *a, **kw):
+            digest_inputs, tensor_keys = self.hash_inputs(inputs)
+            self.batch_rows.append({'trainer_step_before_update': int(self.trainer.state.global_step),
+                                    'input_tensors_sha256': digest_inputs, 'tensor_keys': tensor_keys})
+            return original(model, inputs, *a, **kw)
+        self.trainer.training_step = observe_training_step
+        if STRICT_ACL:
+            assert int(jt.core.backend_fallback_count()) == 0
+        self.capture('loaded', state)
+        parameter_device = str(next(self.model.parameters()).device)
+        assert 'npu' in parameter_device.lower(), parameter_device
+        runtime_context = {'world_size': self.world, 'rank': self.rank, 'local_rank': int(os.environ['LOCAL_RANK']),
+                           'process_group_backend': str(dist.get_backend()).lower(), 'parameter_device': parameter_device,
+                           'runtime': 'jittor-shim' if STRICT_ACL else 'torch_npu'}
+        if STRICT_ACL:
+            runtime_context.update({'ascend_rt_visible_devices': os.environ['ASCEND_RT_VISIBLE_DEVICES'],
+                                    'hccl_rank': int(os.environ['JT_HCCL_RANK']),
+                                    'hccl_local_rank': int(os.environ['JT_HCCL_LOCAL_RANK']),
+                                    'hccl_world_size': int(os.environ['JT_HCCL_WORLD_SIZE'])})
+        if STRICT_ACL:
+            assert int(jt.flags.use_acl) == 1 and int(jt.core.backend_fallback_count()) == 0
+            runtime_context.update({'acl': int(jt.flags.use_acl), 'fallback_start': int(jt.core.backend_fallback_count())})
+        else:
+            import torch_npu
+            assert torch.npu.is_available() and torch.npu.current_device() == self.rank
+            runtime_context.update({'torch_npu_module': str(torch_npu.__file__), 'torch_npu_version': str(torch_npu.__version__),
+                                    'physical_device': int(torch.npu.current_device())})
+        self.events.append({'event': 'phase_start', 'phase': self.phase, 'step': int(state.global_step),
+                            'pid': os.getpid(), 'host': os.uname().nodename, 'trainable_count': count,
+                            'initial_digest': digest, 'optimizer_steps': steps,
+                            'optimizer_state_sha256': optimizer_digest, 'optimizer_state_count': optimizer_state_count,
+                            'scheduler_state_sha256': scheduler_digest,
+                            'scheduler_last_epoch': int(self.scheduler.last_epoch), 'sampler_reconstruction': self.sampler,
+                            'runtime_context': runtime_context,
+                            'checkpoint_optimizer_exact': bool(raw_diff is not None and raw_diff['mismatch_count'] == 0),
+                            'checkpoint_scheduler_exact': bool(raw_diff is not None and saved_scheduler_json == live_scheduler_json)})
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        self.capture('gradient', state, gradients=True)
+        self.capture('pre', state)
+
+    def on_optimizer_step(self, args, state, control, **kwargs):
+        self.capture('post', state)
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        self.events.append({'event': 'log', 'step': int(state.global_step), 'logs': dict(logs or {})})
+
+    def on_save(self, args, state, control, **kwargs):
+        self.events.append({'event': 'save', 'step': int(state.global_step)})
+
+    def on_train_end(self, args, state, control, **kwargs):
+        final_step = 8 if self.phase == 'train' else 12
+        assert int(state.global_step) == final_step, (self.phase, state.global_step)
+        steps = self.optimizer_steps()
+        assert len(steps) == len(self.names) and set(steps.values()) == {float(final_step)}, steps
+        self.capture('final', state)
+        optimizer_digest, optimizer_state_count = self.optimizer_state_digest()
+        scheduler_digest = self.scheduler_state_digest()
+        with np.load(self.root / f'loaded-step{0 if self.phase == "train" else 8}.npz', allow_pickle=False) as before, \
+             np.load(self.root / f'final-step{final_step}.npz', allow_pickle=False) as after:
+            changed = sum(bool(np.any(before[n] != after[n])) for n in self.names)
+        assert changed > 0, changed
+        self.sampler['global_step_end'] = final_step
+        self.sampler['observed_batches'] = self.batch_rows
+        self.root.joinpath('sampler-and-batches.json').write_text(json.dumps(self.sampler, indent=2, sort_keys=True) + '\n')
+        fallback_end = int(jt.core.backend_fallback_count()) if STRICT_ACL else None
+        if STRICT_ACL: assert fallback_end == 0, fallback_end
+        self.events.append({'event': 'summary', 'phase': self.phase, 'step': final_step,
+                            'trainable_count': len(self.names), 'optimizer_step_values': sorted(set(steps.values())),
+                            'trainable_digest_final': self.trainable_digest()[0],
+                            'optimizer_state_sha256': optimizer_digest, 'optimizer_state_count': optimizer_state_count,
+                            'scheduler_state_sha256': scheduler_digest,
+                            'scheduler_last_epoch': int(self.scheduler.last_epoch), 'updated_tensors': changed,
+                            'fallback_start': self.fallback_start, 'fallback_end': fallback_end})
+        self.root.joinpath('events.json').write_text(json.dumps(self.events, indent=2, allow_nan=False, sort_keys=True) + '\n')
+
+assert 'orpo_recovery_observer' not in callbacks_map
+callbacks_map['orpo_recovery_observer'] = OrpoRecoveryObserver

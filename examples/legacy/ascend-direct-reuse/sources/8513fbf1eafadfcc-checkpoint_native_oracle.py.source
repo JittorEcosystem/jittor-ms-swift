@@ -1,0 +1,28 @@
+import json, os
+import torch
+import torch_npu
+assert not hasattr(torch,"_torch_compat_install_context")
+from torch.utils.checkpoint import checkpoint
+torch.utils.checkpoint.checkpoint=checkpoint
+assert torch.npu.is_available()
+class Layer(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.weight = torch.nn.Parameter(torch.tensor([[0.25,-0.5],[0.75,0.125]], device="npu"))
+        self.calls=0
+    def forward(self,x):
+        self.calls+=1
+        return (x @ self.weight).tanh()
+results=[]
+for form in ["plain","bound","module"]:
+    model=Layer()
+    x=torch.tensor([[0.2,0.4],[-0.1,0.8]],device="npu",requires_grad=True)
+    torch.npu.reset_peak_memory_stats()
+    y=model(x) if form=="plain" else torch.utils.checkpoint.checkpoint(model.forward if form=="bound" else model,x,use_reentrant=False)
+    y.square().sum().backward()
+    torch.npu.synchronize()
+    results.append(dict(form=form,calls=model.calls,input_grad=x.grad.cpu().numpy().tolist(),weight_grad=None if model.weight.grad is None else model.weight.grad.cpu().numpy().tolist(),peak_used_bytes=int(torch.npu.max_memory_allocated())))
+print(json.dumps(results,indent=2),flush=True)
+with open(os.environ["PROBE_OUTPUT"],"w") as f: json.dump(results,f,indent=2)
+assert results[1]["weight_grad"]==results[0]["weight_grad"], results
+assert results[2]["weight_grad"]==results[0]["weight_grad"], results

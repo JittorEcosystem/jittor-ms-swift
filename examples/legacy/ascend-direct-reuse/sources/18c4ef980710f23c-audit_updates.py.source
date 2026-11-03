@@ -1,0 +1,25 @@
+import json
+import sys
+import numpy as np
+from safetensors import safe_open
+
+
+def load(path):
+    with safe_open(path, framework="np") as archive:
+        return {key: archive.get_tensor(key) for key in archive.keys()}
+
+base, trained = load(sys.argv[1]), load(sys.argv[2])
+changed, bad, mismatched = [], [], []
+for key, value in trained.items():
+    if key not in base or base[key].shape != value.shape or base[key].dtype != value.dtype:
+        mismatched.append(key)
+        continue
+    if not np.isfinite(value).all():
+        bad.append(key)
+    elif np.any(value != base[key]):
+        changed.append(key)
+result = {"base_keys": len(base), "trained_keys": len(trained), "updated_same_shape_dtype_tensors": changed,
+          "nonfinite": bad, "mismatched": mismatched}
+print(json.dumps(result, indent=2, sort_keys=True))
+if bad or mismatched or not changed:
+    raise SystemExit(1)

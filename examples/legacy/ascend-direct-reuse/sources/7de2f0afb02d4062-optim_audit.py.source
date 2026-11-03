@@ -1,0 +1,170 @@
+import json
+import math
+import os
+import torch
+from pathlib import Path
+from swift.callbacks import TrainerCallback, callbacks_map
+
+class FlashAttentionAudit(TrainerCallback):
+    def __init__(self, args, trainer):
+        self.output = Path(os.environ['MSW_FA_AUDIT_OUTPUT'])
+        self.output.mkdir(parents=True, exist_ok=True)
+        self.trainer = trainer
+        self.args = args
+        self.logs = []
+        self.calls = 0
+        self.layouts = {}
+        self.segments = []
+        self.decoder_calls = 0
+        self.batch_audits = []
+        self.handles = []
+        self._module = None
+        self._original = None
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        import torch
+        import jittor as jt
+        from jittor.compat import diagnostics
+        import torch.nn.functional as F
+        self.sdpa_calls=0
+        self.original_sdpa=F.scaled_dot_product_attention
+        def observed_sdpa(*a,**kw):
+            self.sdpa_calls+=1
+            return self.original_sdpa(*a,**kw)
+        F.scaled_dot_product_attention=observed_sdpa
+        self.clip_audits=[]
+        self.original_clip=torch.nn.utils.clip_grad_norm_
+        def observed_clip(parameters,max_norm,*a,**kw):
+            parameters=list(parameters)
+            before=self.original_clip(parameters,max_norm,*a,**kw)
+            grads=[p.grad.detach().float() for p in parameters if p.grad is not None]
+            post=torch.stack([g.square().sum() for g in grads]).sum().sqrt().item() if grads else 0.0
+            assert math.isfinite(post) and post<=float(max_norm)*1.02
+            self.clip_audits.append({'max_norm':float(max_norm),'pre_norm':float(before.item() if hasattr(before,'item') else before),'post_norm':float(post),'gradient_count':len(grads)})
+            return before
+        torch.nn.utils.clip_grad_norm_=observed_clip
+        self.model = kwargs['model']
+        optimizer = self.trainer.optimizer
+        self.optimizer_classes = []
+        seen=set()
+        while optimizer is not None and id(optimizer) not in seen:
+            seen.add(id(optimizer))
+            self.optimizer_classes.append(type(optimizer).__module__+'.'+type(optimizer).__name__)
+            optimizer=getattr(optimizer,'optimizer',None)
+        assert any(os.environ['MSW_EXPECT_OPT'] in x.lower() for x in self.optimizer_classes), self.optimizer_classes
+        self.qk_values=[]
+        self.restore_qk=None
+        if os.environ.get('MSW_QK_CLIP')=='true':
+            from swift.optimizers.muonclip import _MaxLogitsTracker
+            original_consume=_MaxLogitsTracker.consume
+            def observed_consume():
+                value=original_consume()
+                self.qk_values.append(value)
+                return value
+            _MaxLogitsTracker.consume=staticmethod(observed_consume)
+            self.restore_qk=(_MaxLogitsTracker,original_consume)
+        self.attn_impl = getattr(self.model.config, '_attn_implementation', None)
+        if not hasattr(torch, '__jittor_version__'):
+            raise RuntimeError('public SFT did not install the Jittor Torch shim')
+        if int(jt.flags.use_acl) != 1 or str(jt.flags.backend_fallback) != 'error':
+            raise RuntimeError('public SFT is not running strict ACL mode')
+        self.before = {n:p.detach().float().cpu().numpy().copy() for n,p in self.model.named_parameters() if p.requires_grad}
+        def layer_hook(module, inputs):
+            self.decoder_calls += 1
+        for module in self.model.modules():
+            if type(module).__name__ == 'LlamaDecoderLayer':
+                self.handles.append(module.register_forward_pre_hook(layer_hook))
+        original_forward = self.model.forward
+        self.original_forward = original_forward
+        def batch_forward(*a, **kw):
+            if len(self.batch_audits) < 4:
+                item = {}
+                for name in ('input_ids','labels','position_ids'):
+                    x = kw.get(name)
+                    if x is not None:
+                        item[name] = x.detach().cpu().numpy().tolist()
+                self.batch_audits.append(item)
+            return original_forward(*a, **kw)
+        self.model.forward = batch_forward
+        self.fallback_start = int(jt.core.backend_fallback_count())
+        self._module = __import__('transformers.integrations.npu_flash_attention', fromlist=['npu_fusion_attention'])
+        self._original = self._module.npu_fusion_attention
+        if not callable(self._original):
+            raise RuntimeError('Transformers did not resolve npu_fusion_attention')
+        original = self._original
+        owner = self
+        def observed(*a, **kw):
+            owner.calls += 1
+            layout = kw.get('input_layout', a[4] if len(a)>4 else None)
+            owner.layouts[layout] = owner.layouts.get(layout,0)+1
+            ends = kw.get('actual_seq_qlen')
+            if ends is not None and len(owner.segments)<6:
+                owner.segments.append(list(ends))
+            return original(*a, **kw)
+        self._module.npu_fusion_attention = observed
+        jt.core.reset_device_memory_peak(0)
+        self.jt = jt
+        self.diagnostics = diagnostics
+
+    def on_log(self, args, state, control, logs=None, **kwargs):
+        values = dict(logs or {})
+        if 'loss' in values and not math.isfinite(float(values['loss'])):
+            raise RuntimeError('public SFT produced a non-finite loss')
+        self.logs.append({'step': int(state.global_step), **values})
+
+    def on_train_end(self, args, state, control, **kwargs):
+        if self._module is not None:
+            self._module.npu_fusion_attention = self._original
+        jt = self.jt
+        jt.sync_all(True)
+        peak_used = int(jt.core.device_memory_peak(0))
+        peak_reserved = int(jt.core.device_memory_reserved_peak(0))
+        updates = {}
+        import numpy as np
+        for n,p in self.model.named_parameters():
+            if n in self.before:
+                updates[n] = float(np.max(np.abs(p.detach().float().cpu().numpy()-self.before[n])))
+        self.output.joinpath('raw-final-metrics.json').write_text(json.dumps({'parameter_updates':updates,'peak_used_bytes':peak_used,'peak_reserved_bytes':peak_reserved,'fallback':int(jt.core.backend_fallback_count()),'logs':self.logs,'layouts':self.layouts,'segments':self.segments,'decoder_calls':self.decoder_calls,'batches':self.batch_audits},indent=2)+'\n')
+        assert any(v>0 for v in updates.values()), updates
+        for handle in self.handles: handle.remove()
+        self.model.forward = self.original_forward
+        end = int(jt.core.backend_fallback_count())
+        event = {
+            'source': 'jittor-shim', 'source_sha':os.environ['SOURCE_SHA'],
+            'packing':os.environ.get('MSW_PACKING') == 'true', 'padding_free':os.environ.get('MSW_PACKING') == 'true',
+            'gradient_accumulation_steps':int(self.args.gradient_accumulation_steps),
+            'max_grad_norm':float(self.args.max_grad_norm), 'backend': str(jt.compiler.build_config.backend),
+            'use_acl': int(jt.flags.use_acl), 'fallback_policy': str(jt.flags.backend_fallback),
+            'fallback_start': self.fallback_start, 'fallback_end': end,
+            'device': 'npu:%s' % jt.core.current_device(),
+            'attn_impl': self.attn_impl, 'npu_fusion_attention_calls': self.calls,
+            'peak_used_bytes': peak_used, 'peak_reserved_bytes': peak_reserved,
+            'parameter_updates':updates, 'layouts':self.layouts, 'segments':self.segments,
+            'decoder_calls':self.decoder_calls, 'batches':self.batch_audits,
+            'steps': int(state.global_step), 'logs': self.logs, 'optimizer_classes':self.optimizer_classes, 'qk_clip_max_logits':self.qk_values, 'sdpa_calls':self.sdpa_calls, 'clip_audits':self.clip_audits,
+        }
+        if self.restore_qk is not None:
+            tracker,original_consume=self.restore_qk
+            tracker.consume=staticmethod(original_consume)
+            assert any(v is not None and v>1e-8 for v in self.qk_values), self.qk_values
+        import torch.nn.functional as F
+        F.scaled_dot_product_attention=self.original_sdpa
+        torch.nn.utils.clip_grad_norm_=self.original_clip
+        assert len(self.clip_audits)==int(state.global_step), self.clip_audits
+        assert self.sdpa_calls>0, 'SDPA route was not observed'
+        if end != 0:
+            raise RuntimeError('backend fallback counter is nonzero')
+        import hashlib
+        from importlib import metadata
+        event['dependencies'] = {}
+        for name in ('ms-swift','transformers','peft','trl'):
+            dist=metadata.distribution(name)
+            text=dist.read_text('METADATA')
+            event['dependencies'][name]={'version':dist.version,'metadata_sha256':hashlib.sha256(text.encode()).hexdigest()}
+        event['audit_plugin_sha256']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        self.output.joinpath('events.json').write_text(
+            json.dumps(event, indent=2, allow_nan=False) + '\n')
+
+if 'msw_flash_attention_audit' in callbacks_map:
+    raise RuntimeError('callback name already registered')
+callbacks_map['msw_flash_attention_audit'] = FlashAttentionAudit

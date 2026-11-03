@@ -1,0 +1,51 @@
+import gc, json, os
+import jittor as jt
+from swift.pipelines.infer.infer import SwiftInfer
+from swift.pipelines.export.export import export_main
+from swift.infer_engine.protocol import InferRequest, RequestConfig
+
+assert int(jt.flags.use_acl)==1 and str(jt.flags.backend_fallback)=='error'
+root=os.environ['MSW_RUN_ROOT']; base=os.environ['MSW_MODEL']; adapter=os.environ['MSW_ADAPTER']; repo=os.environ['MSW_REPO_SHA']; merged=os.path.join(root,'merged-lora-'+os.environ['SLURM_JOB_ID'])
+req=InferRequest(messages=[{'role':'user','content':'t10 t11 t12'}]); cfg=RequestConfig(max_tokens=2,temperature=0.0,return_details=True,seed=42)
+def generate(model_path, adapters=None):
+    argv=['--model',model_path,'--model_type','llama','--template','llama','--infer_backend','transformers','--torch_dtype','float32','--device_map','npu:0','--attn_impl','eager','--use_hf','true','--load_args','false']
+    if adapters: argv += ['--adapters',adapters]
+    pipe=SwiftInfer(argv); net=pipe.infer_engine.model
+    p=next(net.parameters()); assert 'npu' in str(p.device).lower(),str(p.device)
+    lora=[n for n,_ in net.named_parameters() if 'lora_' in n.lower() or 'lora' in n.lower()]
+    modules=[{'name':n,'class':type(m).__name__} for n,m in net.named_modules() if 'lora' in type(m).__name__.lower() or 'swift' in type(m).__name__.lower()]
+    adapter_model_type=type(net).__module__+'.'+type(net).__name__
+    if adapters: assert modules or 'SwiftModel' in adapter_model_type, {'model':adapter_model_type,'modules':modules[:20]}
+    seen=[]; handles=[]; last_logits=[]
+    def hook(mod,args,out):
+        logits=getattr(out,'logits',None)
+        if logits is not None:
+            seen.append({'module':type(mod).__name__,'device':str(logits.device),'shape':list(logits.shape)})
+            last_logits.append(logits.detach().clone())
+    for module in net.modules(): handles.append(module.register_forward_hook(hook))
+    response=pipe.infer_engine.infer([req],cfg,use_tqdm=False)[0]
+    for h in handles: h.remove()
+    assert all('npu' in x['device'].lower() for x in seen),seen
+    text=response.choices[0].message.content
+    del pipe,net; gc.collect(); jt.sync_all(True)
+    return {'text':text,'token_ids':response.choices[0].__dict__.get('token_ids'),'forward':seen,'lora_parameter_count':len(lora),'adapter_model_type':adapter_model_type,'adapter_modules':modules[:20],'_logits':last_logits[-1]}
+
+jt.core.reset_device_memory_peak(0)
+loaded=generate(base,adapter)
+loaded_logits=loaded.pop('_logits')
+plain=generate(base)
+plain_logits=plain.pop('_logits')
+adapter_delta=float((loaded_logits-plain_logits).abs().max().item())
+assert adapter_delta > 0.0, 'adapter load did not change model logits'
+export_main(['--model',base,'--model_type','llama','--template','llama','--adapters',adapter,'--merge_lora','true','--output_dir',merged,'--device_map','npu:0','--torch_dtype','float32','--use_hf','true','--safe_serialization','true'])
+assert os.path.isfile(os.path.join(merged,'config.json')), merged
+assert any(x.endswith('.safetensors') for x in os.listdir(merged)),os.listdir(merged)
+merged_result=generate(merged)
+merged_logits=merged_result.pop('_logits')
+merge_delta=float((loaded_logits-merged_logits).abs().max().item())
+assert loaded['token_ids']==merged_result['token_ids'],(loaded,merged_result)
+assert merge_delta < 1e-4, merge_delta
+assert int(jt.core.backend_fallback_count())==0
+result={'repo_sha':repo,'base_model':base,'adapter':adapter,'adapter_load':loaded,'base_inference':plain,'adapter_vs_base_max_logit_delta':adapter_delta,'merge_output':merged,'merged_inference':merged_result,'adapter_vs_merged_max_logit_delta':merge_delta,'peak_used_bytes':int(jt.core.device_memory_peak(0)),'peak_reserved_bytes':int(jt.core.device_memory_reserved_peak(0)),'fallback_end':int(jt.core.backend_fallback_count()),'fallback_policy':str(jt.flags.backend_fallback)}
+with open(os.path.join(root,'adapter-result.json'),'w') as f: json.dump(result,f,indent=2)
+print(json.dumps(result,indent=2))

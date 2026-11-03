@@ -1,0 +1,40 @@
+import json
+import math
+import sys
+from pathlib import Path
+
+run = Path(sys.argv[1])
+checkpoint = run / 'output/checkpoint-8'
+manifests = sorted(checkpoint.rglob('manifest.json'))
+assert len(manifests) >= 2, manifests
+out = []
+for rank in (0, 1):
+    fresh = json.loads((run / 'fresh' / ('rank-%d.json' % rank)).read_text())
+    resumed = json.loads((run / 'resume' / ('rank-%d.json' % rank)).read_text())
+    assert (fresh['start_step'], fresh['end_step']) == (0, 8)
+    assert (resumed['start_step'], resumed['end_step']) == (8, 12)
+    assert fresh['world_size'] == resumed['world_size'] == 2
+    assert fresh['sharded_parameters'] > 0 and resumed['sharded_parameters'] > 0
+    assert fresh['fallback_start'] == fresh['fallback_end'] == 0
+    assert resumed['fallback_start'] == resumed['fallback_end'] == 0
+    for value in (fresh, resumed):
+        assert value['npu_allocator_peak_bytes'] > 0 and value['training_window_peak_bytes'] > 0
+        assert any(delta > 0 for delta in value['parameter_updates'].values())
+    assert resumed['optimizer_restore_exact'] and resumed['scheduler_restore_exact']
+    assert resumed['npu_rng_restore_exact']
+    first = [float(x['loss']) for x in fresh['logs'] if 'loss' in x]
+    last = [float(x['loss']) for x in resumed['logs'] if 'loss' in x]
+    assert len(first) == 8 and len(last) == 4, (first, last)
+    assert all(math.isfinite(x) for x in first + last)
+    assert sum(last[-2:]) / 2 < sum(first[:2]) / 2, (first, last)
+    out.append({'rank': rank, 'fresh_loss': first, 'resume_loss': last,
+                'fresh_peak_bytes': fresh['training_window_peak_bytes'],
+                'resume_peak_bytes': resumed['training_window_peak_bytes'],
+                'fresh_parameter_updates': fresh['parameter_updates'],
+                'resume_parameter_updates': resumed['parameter_updates'],
+                'optimizer_restore_exact': True, 'scheduler_restore_exact': True,
+                'npu_rng_restore_exact': True, 'fallback': 0})
+(run / 'acceptance.json').write_text(json.dumps({'ranks': out,
+    'native_manifests': [str(path.relative_to(checkpoint)) for path in manifests]}, indent=2) + '\n')
+print('SWIFT_SHARDED_DCP_ACCEPTED', json.dumps({'ranks': [x['rank'] for x in out],
+    'native_manifest_count': len(manifests)}), flush=True)

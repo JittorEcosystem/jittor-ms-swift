@@ -18,6 +18,15 @@ def build():
     review = load("support/legacy-ascend-review.json")
     catalog = load("examples/legacy/reusable/catalog.json")
     scripts = load("examples/legacy/reusable/scripts.json")
+    reuse = load("support/ascend-direct-reuse.json")
+    reuse_by_path = {}
+    for decision in reuse["decisions"] + reuse["artifact_reuse"]:
+        if decision["current_repository_acceptance"] is not False:
+            raise ValueError("Reuse cannot grant current acceptance")
+        for path in decision["task_paths"]:
+            if path not in tasks or not path.startswith("examples/"):
+                raise ValueError(f"Invented reuse task: {path}")
+            reuse_by_path.setdefault(path, []).append(decision["id"])
     expected = [path for path in tasks if path.startswith("examples/")]
     rows_by_path = {row["path"]: row for row in review["task_reviews"]}
     if len(rows_by_path) != len(review["task_reviews"]) or set(rows_by_path) != set(expected):
@@ -42,6 +51,7 @@ def build():
             if path not in records[record_id]["task_paths"]:
                 raise ValueError(f"Incorrect source ownership: {path}")
         row["history_status"] = row["state"]
+        row["reuse_decision_ids"] = reuse_by_path.get(path, [])
         rows.append(row)
     counts = dict(Counter(row["state"] for row in rows))
     if counts != review["counts"]:
@@ -49,9 +59,12 @@ def build():
     groups = sorted({group for script in scripts["scripts"]
                      if script["origin_device"] == "ascend" for group in script["asset_groups"]})
     return {
-        "schema_version": 2,
+        "schema_version": 3,
         "generated_from": ["support/tasks.json", "support/legacy-ascend-review.json",
-                           "examples/legacy/reusable/catalog.json", "examples/legacy/reusable/scripts.json"],
+                           "examples/legacy/reusable/catalog.json", "examples/legacy/reusable/scripts.json",
+                           "support/ascend-direct-reuse.json"],
+        "historical_counts_are_provisional": reuse["historical_counts_are_provisional"],
+        "direct_reuse": reuse,
         "official_example_task_count": len(rows),
         "cli_navigation_rows_excluded": sum(path.startswith("swift/") for path in tasks),
         "historical_statuses_do_not_update_current_support": True,

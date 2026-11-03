@@ -1,0 +1,44 @@
+import os
+import runpy
+import sys
+from pathlib import Path
+
+mode, root, state = sys.argv[1:]
+assert mode in {'oracle', 'shim'}
+g = Path(state) / 'runs/grpo-3step-20261005'
+model = Path(state) / 'runs/algorithms-world1-0b872e5-20261019/model-grpo-fixed-chat'
+data = g / 'data/train.jsonl'
+args = [
+    'rlhf.py', '--rlhf_type', 'grpo', '--model', str(model), '--model_type', 'llama',
+    '--dataset', str(data), '--template', 'dummy',
+    '--output_dir', str(Path(root) / f'output-grpo-retry4-{mode}'), '--overwrite_output_dir',
+    '--do_train', '--max_steps', '12', '--per_device_train_batch_size', '2',
+    '--gradient_accumulation_steps', '1', '--logging_steps', '1',
+    '--save_strategy', 'no', '--report_to', 'none', '--max_length', '32',
+    '--external_plugins', str(g / 'reward.py'), str(Path(root) / 'audit.py'),
+    '--callbacks', 'algorithms_audit', '--reward_funcs', 'tiny_token_sum',
+    '--num_generations', '2', '--generation_batch_size', '2', '--max_completion_length', '4',
+    '--lr_scheduler_type', 'constant', '--seed', '42', '--data_seed', '42',
+    '--learning_rate', '1e-4', '--dataloader_num_workers', '0', '--dataset_num_proc', '1',
+    '--adapters', str(Path(state) / 'runs/algorithms-world1-0b872e5-20261019/adapter-zero-dropout'),
+    '--use_logits_to_keep', 'false', '--fp16', 'false', '--gradient_checkpointing', 'false',
+]
+sys.argv = args
+os.environ['DPO_EVIDENCE_ROOT'] = str(Path(root) / f'trace-grpo-retry4-{mode}')
+print('RUN_START', mode, 'grpo', os.environ.get('SLURM_JOB_ID'), flush=True)
+if mode == 'shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    import torch
+    assert hasattr(torch, '__jittor_version__')
+    with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+        runpy.run_path(state + '/shim/lib/python3.11/site-packages/swift/cli/rlhf.py', run_name='__main__')
+    assert jt.core.backend_fallback_count() == 0
+    print('STRICT_PASS shim grpo', jt.core.backend_fallback_count(), flush=True)
+else:
+    import torch
+    import torch_npu
+    assert not hasattr(torch, '__jittor_version__')
+    assert torch.npu.is_available()
+    print('NATIVE_NPU', torch.__version__, torch_npu.__version__, torch.npu.get_device_name(), flush=True)
+    runpy.run_path(state + '/oracle/lib/python3.11/site-packages/swift/cli/rlhf.py', run_name='__main__')

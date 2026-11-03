@@ -1,0 +1,54 @@
+import os, runpy, sys
+from pathlib import Path
+mode, phase, root, state = sys.argv[1:]
+assert mode in {"oracle", "jittor"} and phase in {"train", "resume"}
+R=Path(root); W=R/mode; W.mkdir(parents=True,exist_ok=True)
+os.environ["ORPO_RECOVERY_PHASE"]=phase
+os.environ["ORPO_RECOVERY_RUN"]=str(W)
+os.environ["ORPO_RECOVERY_EVIDENCE"]=str(W/"evidence")
+os.environ["ORPO_RECOVERY_RUNTIME"]="jittor" if mode=="jittor" else "oracle"
+os.environ["ORPO_RECOVERY_INIT_MANIFEST"]=str(R/"initial-trainables.json")
+if phase=="resume":
+ ck=W/"output"/"checkpoint-8"
+ assert (ck/"trainer_state.json").is_file()
+ os.environ["ORPO_RECOVERY_CHECKPOINT"]=str(ck)
+ args=["--resume_from_checkpoint",str(ck)]
+ adapters=[]; save=["--save_strategy","no","--save_steps","1000"]
+ max_steps="12"
+else:
+ args=[]; adapters=["--adapters",str(R/"initial-adapter")]
+ save=["--save_strategy","steps","--save_steps","8","--save_total_limit","2"]
+ max_steps="8"
+cli=["--rlhf_type","orpo","--external_plugins",str(R/"orpo_recovery_observer.py"),"--callbacks","orpo_recovery_observer",
+ "--model",state+"/delivery/real-size-fixtures/fc8a8deae25e7fcc7e97ae0cb6a390926a95c9c2a3c3f36a4064f2622ddedc30/base",
+ "--model_type","llama","--template","dummy","--tuner_type","lora",*adapters,
+ "--dataset",str(R/"train.jsonl"),"--torch_dtype","float32","--fp16","false","--bf16","false","--attn_impl","eager",
+ "--max_length","512","--max_steps",max_steps,"--per_device_train_batch_size","1","--gradient_accumulation_steps","1",
+ "--learning_rate","0.0001","--weight_decay","0.0","--adam_beta1","0.9","--adam_beta2","0.95","--adam_epsilon","1e-8","--max_grad_norm","1.0",
+ "--optim","adamw_torch_fused","--lr_scheduler_type","constant","--warmup_ratio","0","--gradient_checkpointing","false",
+ "--dataset_shuffle","false","--train_dataloader_shuffle","false","--data_seed","1","--seed","0","--dataloader_num_workers","0","--dataset_num_proc","1",*save,
+ "--save_only_model","false","--logging_steps","1","--lora_dropout","0.0","--report_to","none","--add_version","false",
+ "--use_hf","true","--enable_npu_model_patch","false",*args,"--output_dir",str(W/"output")]
+sys.argv=["swift.cli.rlhf",*cli]
+if mode=="jittor":
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ import torch, torch.distributed as dist
+ assert hasattr(torch,"__jittor_version__") and jt.compiler.has_acl==1
+ rank=int(os.environ["RANK"]); local=int(os.environ["LOCAL_RANK"])
+ visible=os.environ.get("ASCEND_RT_VISIBLE_DEVICES", "")
+ assert int(os.environ["WORLD_SIZE"])==2 and rank in (0,1) and local==0
+ assert os.environ.get("JT_HCCL_RANK")==str(rank) and os.environ.get("JT_HCCL_LOCAL_RANK")=="0"
+ assert os.environ.get("JT_HCCL_WORLD_SIZE")=="2" and visible and "," not in visible
+ assert dist.is_available() and dist.is_initialized() and dist.get_rank()==rank and str(dist.get_backend()).lower()=="hccl"
+ with jt.runtime.scope(use_cuda=1,use_acl=1,backend_fallback="error"),forbid_backend_fallbacks():
+  runpy.run_module("swift.cli.rlhf",run_name="__main__")
+ assert jt.core.backend_fallback_count()==0
+ print("ORPO_STRICT_ACL_PASS",rank,local,visible,flush=True)
+else:
+ import torch, torch_npu
+ local=int(os.environ["LOCAL_RANK"]); torch.npu.set_device(local)
+ assert int(torch.npu.current_device())==local
+ assert int(os.environ["WORLD_SIZE"])==2
+ print("ORPO_NATIVE_RANK_DEVICE",os.environ["RANK"],local,torch.npu.current_device(),flush=True)
+ runpy.run_module("swift.cli.rlhf",run_name="__main__")

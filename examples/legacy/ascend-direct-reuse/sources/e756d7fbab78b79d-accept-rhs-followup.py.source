@@ -1,0 +1,30 @@
+import json
+import math
+import sys
+from pathlib import Path
+
+run = Path(sys.argv[1])
+source_sha = sys.argv[2]
+events = []
+for rank in (0, 1):
+    event = json.loads((run / "audit" / f"rank-{rank}.json").read_text())
+    assert event["rank"] == rank and event["world_size"] == 2
+    assert event["backend"] == "acl" and event["process_group_backend"] == "hccl"
+    assert event["source_sha"] == source_sha
+    assert event["fallback_start"] == event["fallback_end"] == 0
+    assert event["start_step"] == 0 and event["end_step"] == 4
+    assert event["sharded_parameters"] > 0
+    assert event["npu_allocator_peak_bytes"] > 0
+    assert event["training_window_peak_bytes"] > 0
+    assert any(delta > 0 for delta in event["parameter_updates"].values())
+    losses = [float(row["loss"]) for row in event["logs"] if "loss" in row]
+    assert len(losses) == 4 and all(math.isfinite(value) for value in losses), losses
+    assert sum(losses[-2:]) / 2 < sum(losses[:2]) / 2, losses
+    events.append({"rank": rank, "losses": losses,
+                   "peak_allocated_bytes": event["npu_allocator_peak_bytes"],
+                   "training_window_peak_bytes": event["training_window_peak_bytes"],
+                   "fallback": 0, "updated_parameters": sum(delta > 0 for delta in event["parameter_updates"].values()),
+                   "source_sha": source_sha})
+summary = {"accepted": True, "world_size": 2, "backend": "hccl", "source_sha": source_sha, "ranks": events}
+(run / "acceptance.json").write_text(json.dumps(summary, indent=2) + "\n")
+print("PUBLIC_SWIFT_SHARDED_RHS_FOLLOWUP_ACCEPTED", json.dumps(summary), flush=True)
