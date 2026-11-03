@@ -43,6 +43,22 @@ def structural_differences(left, right, path='', allow_static=False):
     return [] if left == right else [{'path': path, 'left': left, 'right': right}]
 
 
+def array_difference(key, left, right, atol, rtol):
+    """Apply the declared numeric, RNG/input exactness and gradient-mask gates."""
+    if left.shape != right.shape or left.dtype != right.dtype:
+        return ['shape/dtype mismatch']
+    if left.dtype.kind in 'fc' and (not np.isfinite(left).all() or not np.isfinite(right).all()):
+        return ['nonfinite']
+    exact = left.dtype.kind not in 'fc' or '/rng/' in key or '/inputs/' in key
+    result = []
+    if not (np.array_equal(left, right) if exact else np.allclose(left, right, atol=atol, rtol=rtol)):
+        result.append('numerical mismatch')
+    if '/grad' in key or key.startswith('grad/'):
+        if not np.array_equal(left == 0, right == 0):
+            result.append('zero-gradient mask mismatch')
+    return result
+
+
 def compare(left, right, prefixes, atol, rtol, rng=True, allow_static=False):
     a = json.loads((left / 'measurement.json').read_text())
     b = json.loads((right / 'measurement.json').read_text())
@@ -55,19 +71,9 @@ def compare(left, right, prefixes, atol, rtol, rng=True, allow_static=False):
         for k in sorted(keys(x) & keys(y)):
             v, w = x[k], y[k]
             count += 1
-            if v.shape != w.shape or v.dtype != w.dtype:
-                issues.append(k + ': shape/dtype mismatch')
-                continue
-            exact = v.dtype.kind not in 'fc' or '/rng/' in k or '/inputs/' in k
-            if not np.isfinite(v).all() or not np.isfinite(w).all():
-                issues.append(k + ': nonfinite')
-            elif not (np.array_equal(v, w) if exact else np.allclose(v, w, atol=atol, rtol=rtol)):
-                issues.append(k + ': numerical mismatch')
+            issues.extend(k + ': ' + mismatch for mismatch in array_difference(k, v, w, atol, rtol))
             if v.size and v.dtype.kind in 'fc':
                 worst = max(worst, float(np.max(np.abs(v - w))))
-            if '/grad' in k or k.startswith('grad/'):
-                if not np.array_equal(v == 0, w == 0):
-                    issues.append(k + ': zero-gradient mask mismatch')
     # Compare non-tensor structure, scalar optimizer/scheduler states and RNG.
     # Runtime-specific array identifiers are already aligned by step above.
     for event in b['trace']:
