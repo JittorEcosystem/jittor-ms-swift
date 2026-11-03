@@ -20,9 +20,13 @@ def structural_differences(left, right, path=''):
             child = path + '/' + key
             if key not in left or key not in right:
                 value = left.get(key, right.get(key))
-                equivalent = ((child.endswith('/decoupled_weight_decay') and value is True)
-                              or (child.endswith('/verbose') and value is False)
-                              or (child.endswith('/_is_initial') and value is False))
+                equivalent = ((
+                    '/optimizer/param_groups/' in child
+                    and child.endswith('/decoupled_weight_decay') and value is True)
+                    or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
+                        and child.endswith('/verbose') and value is False)
+                    or (child.startswith(('forward/scheduler/', 'update/scheduler/'))
+                        and child.endswith('/_is_initial') and value is False))
                 if equivalent:
                     result.append({'path': child, 'single_backend_value': value})
                 else:
