@@ -162,7 +162,7 @@ def feature_sections(scope, results, english):
 
 def render_details(scope, results, english):
     from acceptance_text import current_tests, acceptance
-    lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','']
+    lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'']
     lines += current_tests(results,english)
     lines += [(('Recorded host contracts: %s passed, %s skipped; no numerical/device acceptance.' if english else '已记录主机契约：%s 通过、%s 跳过；不代表数值或设备验收。') % (results['passed'],results['skipped'])),'']
     if results.get('host_selection'):

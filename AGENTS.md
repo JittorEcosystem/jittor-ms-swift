@@ -13,3 +13,5 @@
 - Keep the fixed support template: concise matrix only, unit tests first, named task rows, per-device links to stable validation anchors. Generate paired support and validation pages together with `tools/support_matrix.py`; retain underlying scope/evidence and task names. New claims still require the existing source/device/evidence gates. Never hand-edit generated statuses.
 
 - Follow the vLLM support template: only one unit-test row followed by official example task directories. Keep CLI implementations in tutorial navigation, not support rows. Put bilingual task names only in `support/tasks.json`. Keep the support page concise and the validation page task-first; host summaries go after task records. Preserve scope/evidence when changing presentation. Tests must reject CLI rows, missing example tasks and missing device links.
+
+- `support/tasks.json` key insertion order is the sole manual task priority. Keep unit tests first, then core workflows, extensions, scaling and specialized tasks; render both languages and both support/validation pages in that order. Explicitly place new tasks; never alphabetize or sort by validation status.

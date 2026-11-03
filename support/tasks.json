@@ -1,79 +1,183 @@
 {
-  "swift/cli/_megatron/export.py": {
-    "zh": "Megatron 模型导出",
-    "en": "Megatron Export"
+  "examples/train": {
+    "zh": "训练入门与在线蒸馏",
+    "en": "Training basics and on-policy distillation"
   },
-  "swift/cli/_megatron/pt.py": {
-    "zh": "Megatron 预训练",
-    "en": "Megatron Pretraining"
+  "examples/train/tuners/lora": {
+    "zh": "lora 高效微调",
+    "en": "lora efficient fine-tuning"
   },
-  "swift/cli/_megatron/rlhf.py": {
-    "zh": "Megatron 偏好与强化学习训练",
-    "en": "Megatron Preference and reinforcement learning"
+  "examples/train/full": {
+    "zh": "全参数微调",
+    "en": "Full-parameter fine-tuning"
   },
-  "swift/cli/_megatron/sft.py": {
-    "zh": "Megatron 监督微调",
-    "en": "Megatron Supervised fine-tuning"
+  "examples/train/qlora": {
+    "zh": "量化 LoRA 微调",
+    "en": "Quantized LoRA fine-tuning"
   },
-  "swift/cli/app.py": {
-    "zh": "应用交互",
-    "en": "Application interaction"
+  "examples/train/tuners/qlora": {
+    "zh": "qlora 高效微调",
+    "en": "qlora efficient fine-tuning"
   },
-  "swift/cli/deploy.py": {
-    "zh": "模型部署",
-    "en": "Deployment"
+  "examples/train/base_to_chat": {
+    "zh": "基础模型对话微调",
+    "en": "Base-to-chat fine-tuning"
   },
-  "swift/cli/eval.py": {
-    "zh": "模型评估",
-    "en": "Evaluation"
+  "examples/infer": {
+    "zh": "模型推理示例",
+    "en": "Model inference examples"
   },
-  "swift/cli/export.py": {
-    "zh": "模型导出",
-    "en": "Export"
+  "examples/infer/transformers": {
+    "zh": "Transformers 推理",
+    "en": "Transformers inference"
   },
-  "swift/cli/infer.py": {
-    "zh": "模型推理",
-    "en": "Inference"
+  "examples/infer/vllm": {
+    "zh": "vLLM 推理",
+    "en": "vLLM inference"
   },
-  "swift/cli/merge_lora.py": {
-    "zh": "LoRA 合并",
-    "en": "LoRA merging"
+  "examples/infer/sglang": {
+    "zh": "SGLang 推理",
+    "en": "SGLang inference"
   },
-  "swift/cli/pt.py": {
-    "zh": "预训练",
-    "en": "Pretraining"
+  "examples/infer/lmdeploy": {
+    "zh": "LMDeploy 推理",
+    "en": "LMDeploy inference"
   },
-  "swift/cli/rlhf.py": {
-    "zh": "偏好与强化学习训练",
-    "en": "Preference and reinforcement learning"
+  "examples/deploy": {
+    "zh": "模型服务部署",
+    "en": "Model serving"
   },
-  "swift/cli/rollout.py": {
-    "zh": "采样服务",
-    "en": "Rollout service"
-  },
-  "swift/cli/sample.py": {
-    "zh": "样本生成",
-    "en": "Sample generation"
-  },
-  "swift/cli/sft.py": {
-    "zh": "监督微调",
-    "en": "Supervised fine-tuning"
-  },
-  "swift/cli/web_ui.py": {
-    "zh": "网页交互界面",
-    "en": "Web interface"
+  "examples/deploy/lora": {
+    "zh": "LoRA 服务部署",
+    "en": "LoRA serving"
   },
   "examples/app": {
     "zh": "交互式应用",
     "en": "Interactive applications"
   },
-  "examples/custom": {
-    "zh": "自定义模型、数据集与模板",
-    "en": "Custom models, datasets and templates"
+  "examples/export": {
+    "zh": "权重合并与模型导出",
+    "en": "Weight merging and model export"
   },
-  "examples/deploy": {
-    "zh": "模型服务部署",
-    "en": "Model serving"
+  "examples/export/quantize": {
+    "zh": "模型量化导出",
+    "en": "Quantized model export"
+  },
+  "examples/train/grpo": {
+    "zh": "GRPO 强化学习",
+    "en": "GRPO reinforcement learning"
+  },
+  "examples/train/rlhf/dpo": {
+    "zh": "DPO 偏好优化",
+    "en": "DPO preference optimization"
+  },
+  "examples/train/rlhf/rm": {
+    "zh": "奖励模型训练",
+    "en": "Reward-model training"
+  },
+  "examples/train/rlhf/ppo": {
+    "zh": "PPO 强化学习",
+    "en": "PPO reinforcement learning"
+  },
+  "examples/train/rlhf/gkd": {
+    "zh": "GKD 知识蒸馏",
+    "en": "GKD knowledge distillation"
+  },
+  "examples/train/rlhf/opsd": {
+    "zh": "OPSD 在线策略蒸馏",
+    "en": "OPSD on-policy distillation"
+  },
+  "examples/train/rlhf": {
+    "zh": "其他偏好优化算法",
+    "en": "Additional preference-optimization methods"
+  },
+  "examples/eval/llm": {
+    "zh": "语言模型评估",
+    "en": "Language-model evaluation"
+  },
+  "examples/eval/train_eval": {
+    "zh": "训练与评估联动",
+    "en": "Training with evaluation"
+  },
+  "examples/eval/eval_url": {
+    "zh": "在线服务评估",
+    "en": "Online endpoint evaluation"
+  },
+  "examples/eval/vlm": {
+    "zh": "视觉语言模型评估",
+    "en": "Vision-language evaluation"
+  },
+  "examples/train/multimodal": {
+    "zh": "多模态微调",
+    "en": "Multimodal fine-tuning"
+  },
+  "examples/train/multimodal/rlhf": {
+    "zh": "多模态偏好优化",
+    "en": "Multimodal preference optimization"
+  },
+  "examples/train/multimodal/rlhf/dpo": {
+    "zh": "多模态 DPO 训练",
+    "en": "Multimodal DPO training"
+  },
+  "examples/train/multimodal/rlhf/gkd": {
+    "zh": "多模态 GKD 蒸馏",
+    "en": "Multimodal GKD distillation"
+  },
+  "examples/train/embedding": {
+    "zh": "向量嵌入模型训练",
+    "en": "Embedding-model training"
+  },
+  "examples/train/reranker": {
+    "zh": "重排序模型训练",
+    "en": "Reranker training"
+  },
+  "examples/train/seq_cls": {
+    "zh": "分类与回归训练",
+    "en": "Classification and regression training"
+  },
+  "examples/train/pretrain": {
+    "zh": "持续预训练",
+    "en": "Continued pretraining"
+  },
+  "examples/train/agent": {
+    "zh": "Agent 微调与损失加权",
+    "en": "Agent fine-tuning and loss weighting"
+  },
+  "examples/train/think_model": {
+    "zh": "推理模型微调",
+    "en": "Reasoning-model fine-tuning"
+  },
+  "examples/train/cached_dataset": {
+    "zh": "缓存数据集训练",
+    "en": "Cached-dataset training"
+  },
+  "examples/train/early_stop": {
+    "zh": "早停训练",
+    "en": "Early-stopping training"
+  },
+  "examples/train/new_special_tokens": {
+    "zh": "新增特殊 token 微调",
+    "en": "Fine-tuning with new special tokens"
+  },
+  "examples/train/packing": {
+    "zh": "序列打包训练",
+    "en": "Sequence-packed training"
+  },
+  "examples/train/padding_free": {
+    "zh": "无填充训练",
+    "en": "Padding-free training"
+  },
+  "examples/train/predict_with_generate": {
+    "zh": "生成式训练评估",
+    "en": "Generation-based training evaluation"
+  },
+  "examples/train/rft": {
+    "zh": "拒绝采样微调",
+    "en": "Rejection-sampling fine-tuning"
+  },
+  "examples/train/streaming": {
+    "zh": "流式数据训练",
+    "en": "Streaming-data training"
   },
   "examples/deploy/agent": {
     "zh": "Agent 服务部署",
@@ -87,10 +191,6 @@
     "zh": "向量嵌入服务",
     "en": "Embedding serving"
   },
-  "examples/deploy/lora": {
-    "zh": "LoRA 服务部署",
-    "en": "LoRA serving"
-  },
   "examples/deploy/reranker": {
     "zh": "重排序服务",
     "en": "Reranker serving"
@@ -103,49 +203,113 @@
     "zh": "序列分类服务",
     "en": "Sequence-classification serving"
   },
-  "examples/eval/eval_url": {
-    "zh": "在线服务评估",
-    "en": "Online endpoint evaluation"
+  "examples/notebook/qwen2_5-self-cognition": {
+    "zh": "自我认知微调 Notebook",
+    "en": "Self-cognition fine-tuning notebooks"
   },
-  "examples/eval/llm": {
-    "zh": "语言模型评估",
-    "en": "Language-model evaluation"
+  "examples/notebook/qwen2_5-vl-grounding": {
+    "zh": "视觉定位 Notebook",
+    "en": "Visual grounding notebook"
   },
-  "examples/eval/train_eval": {
-    "zh": "训练与评估联动",
-    "en": "Training with evaluation"
+  "examples/notebook/qwen2vl-ocr": {
+    "zh": "文字识别 Notebook",
+    "en": "OCR notebooks"
   },
-  "examples/eval/vlm": {
-    "zh": "视觉语言模型评估",
-    "en": "Vision-language evaluation"
+  "examples/train/tuners/adalora": {
+    "zh": "adalora 高效微调",
+    "en": "adalora efficient fine-tuning"
   },
-  "examples/export": {
-    "zh": "权重合并与模型导出",
-    "en": "Weight merging and model export"
+  "examples/train/tuners/adapter": {
+    "zh": "adapter 高效微调",
+    "en": "adapter efficient fine-tuning"
   },
-  "examples/export/quantize": {
-    "zh": "模型量化导出",
-    "en": "Quantized model export"
+  "examples/train/tuners/boft": {
+    "zh": "boft 高效微调",
+    "en": "boft efficient fine-tuning"
   },
-  "examples/infer": {
-    "zh": "模型推理示例",
-    "en": "Model inference examples"
+  "examples/train/tuners/bone": {
+    "zh": "bone 高效微调",
+    "en": "bone efficient fine-tuning"
   },
-  "examples/infer/lmdeploy": {
-    "zh": "LMDeploy 推理",
-    "en": "LMDeploy inference"
+  "examples/train/tuners/dora": {
+    "zh": "dora 高效微调",
+    "en": "dora efficient fine-tuning"
   },
-  "examples/infer/sglang": {
-    "zh": "SGLang 推理",
-    "en": "SGLang inference"
+  "examples/train/tuners/galore": {
+    "zh": "galore 高效微调",
+    "en": "galore efficient fine-tuning"
   },
-  "examples/infer/transformers": {
-    "zh": "Transformers 推理",
-    "en": "Transformers inference"
+  "examples/train/tuners/lisa": {
+    "zh": "lisa 高效微调",
+    "en": "lisa efficient fine-tuning"
   },
-  "examples/infer/vllm": {
-    "zh": "vLLM 推理",
-    "en": "vLLM inference"
+  "examples/train/tuners/llamapro": {
+    "zh": "llamapro 高效微调",
+    "en": "llamapro efficient fine-tuning"
+  },
+  "examples/train/tuners/longlora": {
+    "zh": "longlora 高效微调",
+    "en": "longlora efficient fine-tuning"
+  },
+  "examples/train/tuners/lora-ga": {
+    "zh": "lora-ga 高效微调",
+    "en": "lora-ga efficient fine-tuning"
+  },
+  "examples/train/tuners/neftune": {
+    "zh": "neftune 高效微调",
+    "en": "neftune efficient fine-tuning"
+  },
+  "examples/train/tuners/olora": {
+    "zh": "olora 高效微调",
+    "en": "olora efficient fine-tuning"
+  },
+  "examples/train/tuners/pissa": {
+    "zh": "pissa 高效微调",
+    "en": "pissa efficient fine-tuning"
+  },
+  "examples/train/tuners/reft": {
+    "zh": "reft 高效微调",
+    "en": "reft efficient fine-tuning"
+  },
+  "examples/train/tuners/unsloth": {
+    "zh": "unsloth 高效微调",
+    "en": "unsloth efficient fine-tuning"
+  },
+  "examples/train/all_to_all": {
+    "zh": "All-to-all 并行训练",
+    "en": "All-to-all parallel training"
+  },
+  "examples/train/flash_attention_3": {
+    "zh": "FlashAttention 3 训练",
+    "en": "FlashAttention 3 training"
+  },
+  "examples/train/liger": {
+    "zh": "Liger 加速训练",
+    "en": "Liger-accelerated training"
+  },
+  "examples/train/moe": {
+    "zh": "MoE 模型训练",
+    "en": "MoE model training"
+  },
+  "examples/train/multi-gpu": {
+    "zh": "多卡分布式训练",
+    "en": "Multi-GPU distributed training"
+  },
+  "examples/train/multi-node": {
+    "zh": "多机分布式训练",
+    "en": "Multi-node distributed training"
+  },
+  "examples/train/optimizer": {
+    "zh": "自定义优化器训练",
+    "en": "Training with custom optimizers"
+  },
+  "examples/train/plugins": {
+    "zh": "训练插件扩展",
+    "en": "Training plugin extensions"
+  },
+  "examples/train/sequence_parallel": {
+    "zh": "序列并行训练",
+    "en": "Sequence-parallel training"
   },
   "examples/megatron": {
     "zh": "Megatron 预训练与微调",
@@ -199,17 +363,21 @@
     "zh": "Megatron 序列分类训练",
     "en": "Megatron sequence-classification training"
   },
-  "examples/notebook/qwen2_5-self-cognition": {
-    "zh": "自我认知微调 Notebook",
-    "en": "Self-cognition fine-tuning notebooks"
+  "examples/megatron/rlhf/dpo": {
+    "zh": "Megatron DPO 偏好优化",
+    "en": "Megatron DPO preference optimization"
   },
-  "examples/notebook/qwen2_5-vl-grounding": {
-    "zh": "视觉定位 Notebook",
-    "en": "Visual grounding notebook"
+  "examples/megatron/rlhf/gkd": {
+    "zh": "Megatron GKD 知识蒸馏",
+    "en": "Megatron GKD knowledge distillation"
   },
-  "examples/notebook/qwen2vl-ocr": {
-    "zh": "文字识别 Notebook",
-    "en": "OCR notebooks"
+  "examples/megatron/rlhf/kto": {
+    "zh": "Megatron KTO 偏好优化",
+    "en": "Megatron KTO preference optimization"
+  },
+  "examples/megatron/rlhf/rm": {
+    "zh": "Megatron 奖励模型训练",
+    "en": "Megatron Reward-model training"
   },
   "examples/ray/gkd": {
     "zh": "Ray 调度的 Megatron GKD 蒸馏",
@@ -226,142 +394,6 @@
   "examples/sampler/sample": {
     "zh": "模型生成数据采样",
     "en": "Model-generated data sampling"
-  },
-  "examples/train": {
-    "zh": "训练入门与在线蒸馏",
-    "en": "Training basics and on-policy distillation"
-  },
-  "examples/train/agent": {
-    "zh": "Agent 微调与损失加权",
-    "en": "Agent fine-tuning and loss weighting"
-  },
-  "examples/train/all_to_all": {
-    "zh": "All-to-all 并行训练",
-    "en": "All-to-all parallel training"
-  },
-  "examples/train/base_to_chat": {
-    "zh": "基础模型对话微调",
-    "en": "Base-to-chat fine-tuning"
-  },
-  "examples/train/cached_dataset": {
-    "zh": "缓存数据集训练",
-    "en": "Cached-dataset training"
-  },
-  "examples/train/early_stop": {
-    "zh": "早停训练",
-    "en": "Early-stopping training"
-  },
-  "examples/train/embedding": {
-    "zh": "向量嵌入模型训练",
-    "en": "Embedding-model training"
-  },
-  "examples/train/flash_attention_3": {
-    "zh": "FlashAttention 3 训练",
-    "en": "FlashAttention 3 training"
-  },
-  "examples/train/full": {
-    "zh": "全参数微调",
-    "en": "Full-parameter fine-tuning"
-  },
-  "examples/train/grpo": {
-    "zh": "GRPO 强化学习",
-    "en": "GRPO reinforcement learning"
-  },
-  "examples/train/liger": {
-    "zh": "Liger 加速训练",
-    "en": "Liger-accelerated training"
-  },
-  "examples/train/moe": {
-    "zh": "MoE 模型训练",
-    "en": "MoE model training"
-  },
-  "examples/train/multi-gpu": {
-    "zh": "多卡分布式训练",
-    "en": "Multi-GPU distributed training"
-  },
-  "examples/train/multi-node": {
-    "zh": "多机分布式训练",
-    "en": "Multi-node distributed training"
-  },
-  "examples/train/multimodal": {
-    "zh": "多模态微调",
-    "en": "Multimodal fine-tuning"
-  },
-  "examples/train/multimodal/rlhf": {
-    "zh": "多模态偏好优化",
-    "en": "Multimodal preference optimization"
-  },
-  "examples/train/multimodal/rlhf/dpo": {
-    "zh": "多模态 DPO 训练",
-    "en": "Multimodal DPO training"
-  },
-  "examples/train/multimodal/rlhf/gkd": {
-    "zh": "多模态 GKD 蒸馏",
-    "en": "Multimodal GKD distillation"
-  },
-  "examples/train/new_special_tokens": {
-    "zh": "新增特殊 token 微调",
-    "en": "Fine-tuning with new special tokens"
-  },
-  "examples/train/optimizer": {
-    "zh": "自定义优化器训练",
-    "en": "Training with custom optimizers"
-  },
-  "examples/train/packing": {
-    "zh": "序列打包训练",
-    "en": "Sequence-packed training"
-  },
-  "examples/train/padding_free": {
-    "zh": "无填充训练",
-    "en": "Padding-free training"
-  },
-  "examples/train/plugins": {
-    "zh": "训练插件扩展",
-    "en": "Training plugin extensions"
-  },
-  "examples/train/predict_with_generate": {
-    "zh": "生成式训练评估",
-    "en": "Generation-based training evaluation"
-  },
-  "examples/train/pretrain": {
-    "zh": "持续预训练",
-    "en": "Continued pretraining"
-  },
-  "examples/train/qlora": {
-    "zh": "量化 LoRA 微调",
-    "en": "Quantized LoRA fine-tuning"
-  },
-  "examples/train/reranker": {
-    "zh": "重排序模型训练",
-    "en": "Reranker training"
-  },
-  "examples/train/rft": {
-    "zh": "拒绝采样微调",
-    "en": "Rejection-sampling fine-tuning"
-  },
-  "examples/train/rlhf": {
-    "zh": "其他偏好优化算法",
-    "en": "Additional preference-optimization methods"
-  },
-  "examples/train/seq_cls": {
-    "zh": "分类与回归训练",
-    "en": "Classification and regression training"
-  },
-  "examples/train/sequence_parallel": {
-    "zh": "序列并行训练",
-    "en": "Sequence-parallel training"
-  },
-  "examples/train/streaming": {
-    "zh": "流式数据训练",
-    "en": "Streaming-data training"
-  },
-  "examples/train/think_model": {
-    "zh": "推理模型微调",
-    "en": "Reasoning-model fine-tuning"
-  },
-  "examples/ascend/activation_cpu_offload": {
-    "zh": "激活值 CPU 卸载训练",
-    "en": "Activation CPU-offloaded training"
   },
   "examples/models/deepseek_ocr": {
     "zh": "DeepSeek-OCR 模型示例",
@@ -435,108 +467,76 @@
     "zh": "Qwen3-VL 模型示例",
     "en": "Qwen3-VL model examples"
   },
-  "examples/train/tuners/adalora": {
-    "zh": "adalora 高效微调",
-    "en": "adalora efficient fine-tuning"
+  "examples/custom": {
+    "zh": "自定义模型、数据集与模板",
+    "en": "Custom models, datasets and templates"
   },
-  "examples/train/tuners/adapter": {
-    "zh": "adapter 高效微调",
-    "en": "adapter efficient fine-tuning"
+  "examples/ascend/activation_cpu_offload": {
+    "zh": "激活值 CPU 卸载训练",
+    "en": "Activation CPU-offloaded training"
   },
-  "examples/train/tuners/boft": {
-    "zh": "boft 高效微调",
-    "en": "boft efficient fine-tuning"
+  "swift/cli/_megatron/export.py": {
+    "zh": "Megatron 模型导出",
+    "en": "Megatron Export"
   },
-  "examples/train/tuners/bone": {
-    "zh": "bone 高效微调",
-    "en": "bone efficient fine-tuning"
+  "swift/cli/_megatron/pt.py": {
+    "zh": "Megatron 预训练",
+    "en": "Megatron Pretraining"
   },
-  "examples/train/tuners/dora": {
-    "zh": "dora 高效微调",
-    "en": "dora efficient fine-tuning"
+  "swift/cli/_megatron/rlhf.py": {
+    "zh": "Megatron 偏好与强化学习训练",
+    "en": "Megatron Preference and reinforcement learning"
   },
-  "examples/train/tuners/galore": {
-    "zh": "galore 高效微调",
-    "en": "galore efficient fine-tuning"
+  "swift/cli/_megatron/sft.py": {
+    "zh": "Megatron 监督微调",
+    "en": "Megatron Supervised fine-tuning"
   },
-  "examples/train/tuners/lisa": {
-    "zh": "lisa 高效微调",
-    "en": "lisa efficient fine-tuning"
+  "swift/cli/app.py": {
+    "zh": "应用交互",
+    "en": "Application interaction"
   },
-  "examples/train/tuners/llamapro": {
-    "zh": "llamapro 高效微调",
-    "en": "llamapro efficient fine-tuning"
+  "swift/cli/deploy.py": {
+    "zh": "模型部署",
+    "en": "Deployment"
   },
-  "examples/train/tuners/longlora": {
-    "zh": "longlora 高效微调",
-    "en": "longlora efficient fine-tuning"
+  "swift/cli/eval.py": {
+    "zh": "模型评估",
+    "en": "Evaluation"
   },
-  "examples/train/tuners/lora": {
-    "zh": "lora 高效微调",
-    "en": "lora efficient fine-tuning"
+  "swift/cli/export.py": {
+    "zh": "模型导出",
+    "en": "Export"
   },
-  "examples/train/tuners/lora-ga": {
-    "zh": "lora-ga 高效微调",
-    "en": "lora-ga efficient fine-tuning"
+  "swift/cli/infer.py": {
+    "zh": "模型推理",
+    "en": "Inference"
   },
-  "examples/train/tuners/neftune": {
-    "zh": "neftune 高效微调",
-    "en": "neftune efficient fine-tuning"
+  "swift/cli/merge_lora.py": {
+    "zh": "LoRA 合并",
+    "en": "LoRA merging"
   },
-  "examples/train/tuners/olora": {
-    "zh": "olora 高效微调",
-    "en": "olora efficient fine-tuning"
+  "swift/cli/pt.py": {
+    "zh": "预训练",
+    "en": "Pretraining"
   },
-  "examples/train/tuners/pissa": {
-    "zh": "pissa 高效微调",
-    "en": "pissa efficient fine-tuning"
+  "swift/cli/rlhf.py": {
+    "zh": "偏好与强化学习训练",
+    "en": "Preference and reinforcement learning"
   },
-  "examples/train/tuners/qlora": {
-    "zh": "qlora 高效微调",
-    "en": "qlora efficient fine-tuning"
+  "swift/cli/rollout.py": {
+    "zh": "采样服务",
+    "en": "Rollout service"
   },
-  "examples/train/tuners/reft": {
-    "zh": "reft 高效微调",
-    "en": "reft efficient fine-tuning"
+  "swift/cli/sample.py": {
+    "zh": "样本生成",
+    "en": "Sample generation"
   },
-  "examples/train/tuners/unsloth": {
-    "zh": "unsloth 高效微调",
-    "en": "unsloth efficient fine-tuning"
+  "swift/cli/sft.py": {
+    "zh": "监督微调",
+    "en": "Supervised fine-tuning"
   },
-  "examples/train/rlhf/dpo": {
-    "zh": "DPO 偏好优化",
-    "en": "DPO preference optimization"
-  },
-  "examples/train/rlhf/gkd": {
-    "zh": "GKD 知识蒸馏",
-    "en": "GKD knowledge distillation"
-  },
-  "examples/train/rlhf/opsd": {
-    "zh": "OPSD 在线策略蒸馏",
-    "en": "OPSD on-policy distillation"
-  },
-  "examples/train/rlhf/ppo": {
-    "zh": "PPO 强化学习",
-    "en": "PPO reinforcement learning"
-  },
-  "examples/train/rlhf/rm": {
-    "zh": "奖励模型训练",
-    "en": "Reward-model training"
-  },
-  "examples/megatron/rlhf/dpo": {
-    "zh": "Megatron DPO 偏好优化",
-    "en": "Megatron DPO preference optimization"
-  },
-  "examples/megatron/rlhf/gkd": {
-    "zh": "Megatron GKD 知识蒸馏",
-    "en": "Megatron GKD knowledge distillation"
-  },
-  "examples/megatron/rlhf/kto": {
-    "zh": "Megatron KTO 偏好优化",
-    "en": "Megatron KTO preference optimization"
-  },
-  "examples/megatron/rlhf/rm": {
-    "zh": "Megatron 奖励模型训练",
-    "en": "Megatron Reward-model training"
+  "swift/cli/web_ui.py": {
+    "zh": "网页交互界面",
+    "en": "Web interface"
   }
 }
