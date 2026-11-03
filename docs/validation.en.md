@@ -1570,6 +1570,6 @@ Representative configurations and results by task and device.
 
 ## Execution summaries
 
-Host contracts: 149 passed, 0 skipped.
+Host contracts: 150 passed, 0 skipped.
 
 No official candidate execution is registered.

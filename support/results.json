@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 149,
+  "passed": 150,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -28,13 +28,15 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "c6697956ea782da24cab266928e3d6855bd9e2ba95b724331ea4ac4fd50fbae7",
     "tests/test_example_inventory.py": "686e8f8a46423d00bbab0c54a33706be684d1ca6fc4ad2e46f005694b3c94c8a",
-    "tests/test_validation_report.py": "5c3d6757b3bf4af83e454050d14c4c19c400ac00c8dd848a66a132badfb45364"
+    "tests/test_validation_report.py": "5c3d6757b3bf4af83e454050d14c4c19c400ac00c8dd848a66a132badfb45364",
+    "tests/test_task_priority.py": "c64a348704f808a9008484f4d3435ec1a6c080551b813b403d351d1b37b0cb4d"
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "dc0554cef9980f61a7b2aa2d829f73efe02203479d681be166d59eda0a9cf902",
+  "raw_log_sha256": "dc4a545eed3f39bf765aabbcaf3ee08eff808bc08c6a0f5bb9456b60abde6568",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/swift-template-alignment/host.log"
+  "raw_log_reference": "$JITTOR_LAB_ROOT/_state/ecosystem-final-audit/priority-ms-swift.log",
+  "test_command": "python tools/run_host_tests.py"
 }
