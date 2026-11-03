@@ -11,7 +11,6 @@ Click a device status for tested configurations and results.
 | Task | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
 | [Unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
-| [Training basics and on-policy distillation](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train) | [Unverified](validation.en.md#examples-train) | [Unverified](validation.en.md#examples-train) | [Unverified](validation.en.md#examples-train) |
 | [lora efficient fine-tuning](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora) | [Unverified](validation.en.md#examples-train-tuners-lora) | [Unverified](validation.en.md#examples-train-tuners-lora) | [Unverified](validation.en.md#examples-train-tuners-lora) |
 | [Full-parameter fine-tuning](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full) | [Unverified](validation.en.md#examples-train-full) | [Unverified](validation.en.md#examples-train-full) | [Unverified](validation.en.md#examples-train-full) |
 | [Quantized LoRA fine-tuning](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora) | [Unverified](validation.en.md#examples-train-qlora) | [Unverified](validation.en.md#examples-train-qlora) | [Unverified](validation.en.md#examples-train-qlora) |

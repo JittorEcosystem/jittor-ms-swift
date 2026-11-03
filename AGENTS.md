@@ -19,3 +19,5 @@
 - The training support matrix displays CUDA, ROCm and Ascend only (`SUPPORT_DEVICES`); evidence validation retains CPU plus all three accelerators (`DEVICES`). Keep CPU runners, CI and validation history. Examples do not require CPU-first acceptance: compare directly on the target hardware with the independent native backend, preserving numerical/gradient and zero-fallback checks.
 
 - In validation task tables, render CPU only when a CPU selection, status or execution record exists; omit empty CPU placeholders while preserving recorded CPU evidence.
+
+- A task is one concrete example workflow (for example GRPO, LoRA or DPO), not an umbrella such as `examples/train`. Keep independent child tasks separate; model, device and launcher variants may share that workflow. Assign scripts outside task directories explicitly after inspecting their pinned commands; new scripts must fail discovery until reviewed. Do not transfer a parent task's evidence to child tasks automatically.

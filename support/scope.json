@@ -3188,7 +3188,8 @@
         "examples/infer/demo_mllm.py",
         "examples/infer/demo_reranker.py",
         "examples/infer/demo_reward_model.py",
-        "examples/infer/demo_vllm_reasoning_parser.py"
+        "examples/infer/demo_vllm_reasoning_parser.py",
+        "examples/train/infer.sh"
       ],
       "discovery_ids": [
         "examples/infer/cli_demo.sh",
@@ -3202,7 +3203,8 @@
         "examples/infer/demo_mllm.py",
         "examples/infer/demo_reranker.py",
         "examples/infer/demo_reward_model.py",
-        "examples/infer/demo_vllm_reasoning_parser.py"
+        "examples/infer/demo_vllm_reasoning_parser.py",
+        "examples/train/infer.sh"
       ]
     },
     {
@@ -3506,6 +3508,8 @@
       "task_path": "examples/megatron/grpo",
       "sources": [
         "examples/ascend/grpo/megatron/qwen3_5_4b_lora.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh",
         "examples/megatron/grpo/dense_colocate.sh",
         "examples/megatron/grpo/dense_server.sh",
         "examples/megatron/grpo/moe_colocate_full.sh",
@@ -3519,6 +3523,8 @@
       ],
       "discovery_ids": [
         "examples/ascend/grpo/megatron/qwen3_5_4b_lora.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh",
         "examples/megatron/grpo/dense_colocate.sh",
         "examples/megatron/grpo/dense_server.sh",
         "examples/megatron/grpo/moe_colocate_full.sh",
@@ -3547,6 +3553,11 @@
       "description_en": "Megatron LoRA fine-tuning",
       "task_path": "examples/megatron/lora",
       "sources": [
+        "examples/ascend/train/qwen3/qwen3_lora_megatron.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
+        "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
         "examples/megatron/lora/dense.sh",
         "examples/megatron/lora/dpo.sh",
         "examples/megatron/lora/loss_scale.sh",
@@ -3556,6 +3567,11 @@
         "examples/megatron/lora/qwen3_235b.sh"
       ],
       "discovery_ids": [
+        "examples/ascend/train/qwen3/qwen3_lora_megatron.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh",
+        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
+        "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
         "examples/megatron/lora/dense.sh",
         "examples/megatron/lora/dpo.sh",
         "examples/megatron/lora/loss_scale.sh",
@@ -3639,6 +3655,10 @@
       "description_en": "Megatron multimodal training",
       "task_path": "examples/megatron/multimodal",
       "sources": [
+        "examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh",
+        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
+        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
+        "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
         "examples/megatron/multimodal/dense/dpo.sh",
         "examples/megatron/multimodal/dense/full.sh",
         "examples/megatron/multimodal/dense/lora.sh",
@@ -3649,6 +3669,10 @@
         "examples/megatron/multimodal/omni/moe.sh"
       ],
       "discovery_ids": [
+        "examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh",
+        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
+        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
+        "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
         "examples/megatron/multimodal/dense/dpo.sh",
         "examples/megatron/multimodal/dense/full.sh",
         "examples/megatron/multimodal/dense/lora.sh",
@@ -4428,62 +4452,6 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train",
-      "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "训练入门与在线蒸馏",
-      "description_en": "Training basics and on-policy distillation",
-      "task_path": "examples/train",
-      "sources": [
-        "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
-        "examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh",
-        "examples/ascend/train/qwen3/qwen3_lora_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
-        "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
-        "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
-        "examples/train/infer.sh",
-        "examples/train/lora_sft.sh",
-        "examples/train/on_policy_distillation.sh"
-      ],
-      "discovery_ids": [
-        "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
-        "examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh",
-        "examples/ascend/train/qwen3/qwen3_lora_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh",
-        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh",
-        "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
-        "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
-        "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
-        "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
-        "examples/train/infer.sh",
-        "examples/train/lora_sft.sh",
-        "examples/train/on_policy_distillation.sh"
-      ]
-    },
-    {
-      "backends": {
-        "cpu": "unverified",
-        "cuda": "unverified",
-        "rocm": "unverified",
-        "ascend": "unverified"
-      },
-      "test_nodes": [],
-      "runtime_evidence": {},
       "id": "official:example_tasks:examples/train/agent",
       "group": "example_tasks",
       "category": "official_example_directory",
@@ -4708,6 +4676,7 @@
       "task_path": "examples/train/grpo",
       "sources": [
         "examples/ascend/grpo/fsdp2/qwen3_5_4b_lora.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh",
         "examples/train/grpo/external/agent.sh",
         "examples/train/grpo/external/grpo_32b_full.sh",
         "examples/train/grpo/external/grpo_7b.sh",
@@ -4753,10 +4722,12 @@
         "examples/train/grpo/plugin/treepo/tree_rollout.sh",
         "examples/train/grpo/plugin/treepo/tree_rollout_plugin.py",
         "examples/train/grpo/qwen2_5_omni/grpo.sh",
-        "examples/train/grpo/qwen2_5_omni/infer.sh"
+        "examples/train/grpo/qwen2_5_omni/infer.sh",
+        "examples/train/on_policy_distillation.sh"
       ],
       "discovery_ids": [
         "examples/ascend/grpo/fsdp2/qwen3_5_4b_lora.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh",
         "examples/train/grpo/external/agent.sh",
         "examples/train/grpo/external/grpo_32b_full.sh",
         "examples/train/grpo/external/grpo_7b.sh",
@@ -4802,7 +4773,8 @@
         "examples/train/grpo/plugin/treepo/tree_rollout.sh",
         "examples/train/grpo/plugin/treepo/tree_rollout_plugin.py",
         "examples/train/grpo/qwen2_5_omni/grpo.sh",
-        "examples/train/grpo/qwen2_5_omni/infer.sh"
+        "examples/train/grpo/qwen2_5_omni/infer.sh",
+        "examples/train/on_policy_distillation.sh"
       ]
     },
     {
@@ -5825,9 +5797,17 @@
       "description_en": "lora efficient fine-tuning",
       "task_path": "examples/train/tuners/lora",
       "sources": [
+        "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
+        "examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh",
+        "examples/train/lora_sft.sh",
         "examples/train/tuners/lora/train.sh"
       ],
       "discovery_ids": [
+        "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
+        "examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh",
+        "examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh",
+        "examples/train/lora_sft.sh",
         "examples/train/tuners/lora/train.sh"
       ]
     },

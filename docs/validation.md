@@ -18,18 +18,6 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
-<a id="examples-train"></a>
-
-## 训练入门与在线蒸馏
-
-[官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train)
-
-| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
-
 <a id="examples-train-tuners-lora"></a>
 
 ## lora 高效微调
@@ -1450,6 +1438,6 @@
 
 ## 执行摘要
 
-主机契约：152 通过，0 跳过。
+主机契约：155 通过，0 跳过。
 
 尚未登记官方候选端执行。

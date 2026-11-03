@@ -55,3 +55,30 @@ def test_new_task_requires_classification(path):
 def test_readme_and_package_helpers_do_not_create_tasks():
     assert features.example_tasks(['examples/new_task/README.md', 'examples/new_task/__init__.py',
                                   'examples/new_task/setup.py', 'examples/new_task/config.yaml']) == []
+
+
+def test_training_tasks_do_not_collapse_into_train_parent():
+    rows = {row['task_path']: row for row in features.example_tasks(paths())}
+    assert 'examples/train' not in rows
+    expected = {root for root in features.TASK_ROOTS if root.startswith('examples/train/')}
+    assert expected <= set(rows)
+    actual = [source for row in rows.values() for source in row['sources']
+              if source.startswith(('examples/train/', 'examples/ascend/train/'))]
+    required = {path for path in paths() if features.example_candidate(path)
+                and path.startswith(('examples/train/', 'examples/ascend/train/'))}
+    assert set(actual) == required
+    assert len(actual) == len(set(actual))
+    owner = {source: root for root, row in rows.items() for source in row['sources']}
+    assert owner['examples/train/lora_sft.sh'] == 'examples/train/tuners/lora'
+    assert owner['examples/train/infer.sh'] == 'examples/infer'
+    assert owner['examples/train/on_policy_distillation.sh'] == 'examples/train/grpo'
+    assert owner['examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh'] == 'examples/megatron/grpo'
+    assert owner['examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh'] == 'examples/train/grpo'
+    assert owner['examples/ascend/train/qwen3/qwen3_lora_megatron.sh'] == 'examples/megatron/lora'
+
+
+@pytest.mark.parametrize('path', ['examples/train/new_algorithm.sh',
+                                 'examples/ascend/train/qwen3/new_algorithm.sh'])
+def test_new_top_level_training_script_requires_semantic_assignment(path):
+    with pytest.raises(ValueError, match='Unclassified official example task'):
+        features.example_tasks([path])

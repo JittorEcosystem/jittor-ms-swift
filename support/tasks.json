@@ -1,8 +1,4 @@
 {
-  "examples/train": {
-    "zh": "训练入门与在线蒸馏",
-    "en": "Training basics and on-policy distillation"
-  },
   "examples/train/tuners/lora": {
     "zh": "lora 高效微调",
     "en": "lora efficient fine-tuning"

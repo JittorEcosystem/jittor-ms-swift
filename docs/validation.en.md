@@ -18,18 +18,6 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="examples-train"></a>
-
-## Training basics and on-policy distillation
-
-[Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
 <a id="examples-train-tuners-lora"></a>
 
 ## lora efficient fine-tuning
@@ -1450,6 +1438,6 @@ Representative configurations and results by task and device.
 
 ## Execution summaries
 
-Host contracts: 152 passed, 0 skipped.
+Host contracts: 155 passed, 0 skipped.
 
 No official candidate execution is registered.

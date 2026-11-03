@@ -58,7 +58,6 @@ TASK_ROOTS = (
     'examples/ray/grpo',
     'examples/sampler/distill',
     'examples/sampler/sample',
-    'examples/train',
     'examples/train/agent',
     'examples/train/all_to_all',
     'examples/train/base_to_chat',
@@ -146,13 +145,35 @@ ALIASES = {
     'examples/ascend/infer/vllm': 'examples/infer/vllm',
     'examples/ascend/megatron': 'examples/megatron',
     'examples/ascend/multi-node/megatron': 'examples/megatron',
-    'examples/ascend/train': 'examples/train',
     'examples/megatron/multi-node': 'examples/megatron',
     'examples/yaml/deepspeed': 'examples/train/multi-gpu',
     'examples/yaml/megatron': 'examples/megatron',
 }
+# Scripts outside task directories are assigned after reviewing their pinned commands.
+# Exact matches prevent new workflows from silently entering an umbrella task.
+SCRIPT_TASKS = {
+    'examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh': 'examples/train/tuners/lora',
+    'examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh': 'examples/train/tuners/lora',
+    'examples/ascend/train/qwen3/qwen3_lora_megatron.sh': 'examples/megatron/lora',
+    'examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh': 'examples/megatron/grpo',
+    'examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh': 'examples/train/tuners/lora',
+    'examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh': 'examples/train/grpo',
+    'examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh': 'examples/megatron/grpo',
+    'examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh': 'examples/megatron/lora',
+    'examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh': 'examples/megatron/lora',
+    'examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh': 'examples/megatron/lora',
+    'examples/ascend/train/qwen3_next/qwen3_next_megatron.sh': 'examples/megatron/lora',
+    'examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh': 'examples/megatron/multimodal',
+    'examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh': 'examples/megatron/multimodal',
+    'examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh': 'examples/megatron/multimodal',
+    'examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh': 'examples/megatron/multimodal',
+    'examples/train/infer.sh': 'examples/infer',
+    'examples/train/lora_sft.sh': 'examples/train/tuners/lora',
+    'examples/train/on_policy_distillation.sh': 'examples/train/grpo',
+}
+
 # These broad roots own only direct scripts; their child tasks must be classified.
-DIRECT_ONLY = {'examples/train', 'examples/megatron', 'examples/train/rlhf'}
+DIRECT_ONLY = { 'examples/megatron', 'examples/train/rlhf'}
 
 
 def runnable(path):
@@ -179,7 +200,9 @@ def example_tasks(paths):
         owners = [root for root in TASK_ROOTS if path.startswith(root + '/')
                   and (root not in DIRECT_ONLY or str(PurePosixPath(path).parent) == root)]
         aliases = [root for root in ALIASES if path.startswith(root + '/')]
-        if aliases:
+        if path in SCRIPT_TASKS:
+            root = SCRIPT_TASKS[path]
+        elif aliases:
             root = ALIASES[max(aliases, key=len)]
         elif owners:
             root = max(owners, key=len)

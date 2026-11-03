@@ -21,3 +21,5 @@ The key insertion order in `tasks.json` is the sole manual task priority: unit t
 The training support matrix displays NVIDIA / CUDA, AMD / ROCm and Ascend. CPU testing and recorded CPU evidence remain available in validation. Examples do not require CPU-first acceptance: run the selected configuration directly on its target device against an independent native reference on matching hardware, with the required numerical and gradient comparisons and zero fallback.
 
 Validation shows CPU rows only for recorded CPU selections, results or execution evidence; it does not add an empty CPU checklist to every task.
+
+Each task represents a concrete workflow, such as GRPO, LoRA fine-tuning or DPO. An umbrella directory such as `examples/train` is not a task. Model, device and launcher variants share the corresponding workflow, with representative configurations selected for acceptance. Scripts in parent or device directories require explicit assignments based on their pinned commands; unclassified new scripts fail discovery. Review evidence when splitting a task; never propagate a parent claim automatically to its children.
