@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T19:14:43+00:00",
+  "recorded_at": "2026-11-03T19:42:32.447118+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3313,6 +3313,57 @@
       ],
       "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。",
       "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298)."
+    },
+    "examples/train/new_special_tokens": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B单卡FP32公开Swift SFT两步；新增token ID 151745，embedding行896个标量更新，checkpoint-2新进程CUDA重载及8-token生成通过，fallback为0。",
+      "scope_en": "Qwen2-0.5B, one CUDA GPU, FP32 public Swift SFT for two steps; new token ID 151745, all 896 embedding-row scalars updated, fresh-process checkpoint-2 CUDA reload and eight-token generation passed with zero fallback.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B",
+          "model_weight_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "08f2f16bd9859d438d79567e0bf51ecc20c76251",
+          "measurement_delivery_commit": "3297fec3cf7a699b4317ff20724822e7e2055379",
+          "dtype": "float32",
+          "fp16": false,
+          "bf16": false,
+          "steps": 2,
+          "train_job": "152671",
+          "reload_job": "152780",
+          "hardware": "RTX 4090 / CUDA 12.2.140 / CPython 3.11 / SM89",
+          "new_token_id": 151745,
+          "embedding_shape": [
+            151936,
+            896
+          ],
+          "updated_row_scalars": 896,
+          "fallback_delta": 0,
+          "result_at_recorded_revision": "passed_bounded_public_sft_and_fresh_process_reload"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda23-embedding-audit",
+          "sha256": "9aa5ca6c8bbac7756f1994b28d20095f40d850d9964f26e0c6b8fc47f95d94ae",
+          "archive_filename": "embedding-audit.json"
+        },
+        {
+          "id": "cuda23-reload-audit",
+          "sha256": "91eddd1b2750e595fefc8ec86a1bbfb59066c3cb1d3d08670ac249ef3b0ee475",
+          "archive_filename": "reload-audit.json"
+        },
+        {
+          "id": "cuda23-runtime-reload",
+          "sha256": "4cf5efa4a4ef8a1c1b75262fa7c717d9dd41112a9d015c3b20fdaf013fc695b1",
+          "archive_filename": "runtime-reload.json"
+        }
+      ],
+      "limitations_zh": "只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。",
+      "limitations_en": "Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite."
     }
   }
 }
