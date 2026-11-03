@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T19:42:32.447118+00:00",
+  "recorded_at": "2026-11-03T19:57:09.214596+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3364,6 +3364,97 @@
       ],
       "limitations_zh": "只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。",
       "limitations_en": "Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite."
+    },
+    "examples/train/cached_dataset": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "公开 swift export --to_cached_dataset true 导出4条样本，再由 swift sft --cached_dataset 读取并完成 Qwen2-0.5B 单卡 FP32 LoRA 两步训练；缓存分支确认调用，逐样本4个监督token，有限loss下降、grad_norm有限、192个LoRA张量更新。",
+      "scope_en": "Public swift export --to_cached_dataset true exported four rows; swift sft --cached_dataset consumed the cache for two single-GPU FP32 LoRA steps on Qwen2-0.5B. The cache branch was observed, all rows had four supervised tokens, loss decreased finitely, gradients were finite, and 192 LoRA tensors changed.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+          "installed_downstream_repository_sha": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+          "measurement_delivery_commit": "f1830388f1522c745071ac929be0a85ae1fbe1be",
+          "dtype": "float32",
+          "fp16": false,
+          "bf16": false,
+          "gradient_checkpointing": false,
+          "optimizer": "adamw_torch",
+          "attention": "sdpa",
+          "lora_rank": 4,
+          "lora_targets": [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj"
+          ],
+          "batch_size": 1,
+          "learning_rate": 0.0001,
+          "steps": 2,
+          "job_id": "152927",
+          "slurm_state": "COMPLETED",
+          "exit_code": "0:0",
+          "hardware": "NVIDIA GeForce RTX 4090 / CUDA 12.2.140 / CPython 3.11 / SM89",
+          "samples": 4,
+          "supervised_tokens_per_sample": 4,
+          "losses": [
+            3.827369213104248,
+            2.472367763519287
+          ],
+          "grad_norms": [
+            86.16325378417969,
+            76.84506225585938
+          ],
+          "changed_trainable_tensor_count": 192,
+          "result_at_recorded_revision": "passed_bounded_public_cached_dataset_sft",
+          "sample_count": 4,
+          "input_jsonl_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+          "export_job": "152669"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda19-args-json",
+          "sha256": "cec98f37a7f87d8a3f2dd57c77fe3a068ef398e2fa332de170b42f20533e8a4d",
+          "archive_filename": "args.json"
+        },
+        {
+          "id": "cuda19-cached-dataset-receipt-json",
+          "sha256": "b9507bd8d558dd18365bcdf8b9d90272f5be58c2dbbf04705551e531af842fcd",
+          "archive_filename": "cached-dataset-receipt.json"
+        },
+        {
+          "id": "cuda19-public-sft-receipt-json",
+          "sha256": "564c642e9d5727ad68499fccb3c6ddf0041bca4ef2b4c53d23bf6695b5373119",
+          "archive_filename": "public-sft-receipt.json"
+        },
+        {
+          "id": "cuda19-sft-log",
+          "sha256": "25bb40eba74d306e43fc2c179e1f736c0fc543b61434c6f3043bf75663fb00e1",
+          "archive_filename": "sft.log"
+        },
+        {
+          "id": "cuda19-slurm-out",
+          "sha256": "a03c3e8fbd98fd0213eed42041a43d7b5c5b6d6a1c4be8240e44ee4bc0a8725f",
+          "archive_filename": "slurm.out"
+        },
+        {
+          "id": "cuda19-slurm-err",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "archive_filename": "slurm.err"
+        },
+        {
+          "id": "cuda19-validation-summary-json",
+          "sha256": "a2b74a99667255ae05c551c8897ae3ea5a7ef4273f565ce4bb54b7d44ff9c73c",
+          "archive_filename": "validation-summary.json"
+        }
+      ],
+      "limitations_zh": "仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。",
+      "limitations_en": "Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json."
     }
   }
 }

@@ -3,6 +3,7 @@
 `scope.json` 是唯一范围，包含自动发现的 upstream_features 和本仓工具 cases；`upstream-catalog.json` 按模型/方法/Trainer/任务等轴枚举分母；`upstream-suites.json` 仅声明精选官方测试。`results.json` 仅记录实际本仓 host 结果与经过审查的 runtime_runs。`case.template.json` 是新增场景模板。
 
 新增特殊 token 的 CUDA 功能验证保留在[独立运行证据](evidence/CUDA-23-new-special-tokens.md)。它覆盖一项公开 `swift sft` 配置及 checkpoint 新进程重载，不构成通用官方测试矩阵验收。
+缓存数据集的公开导出及 SFT 单项 CUDA 配置见[实际运行记录](../docs/cached-dataset-runtime.md)。证据保留原始 `0a23` 安装身份，不替代或降低当前 `77236a` pin 的验收门槛。
 
 支持升级需要两侧完整 Swift 源码文件哈希、配套版本、core/compat pin、真实硬件、零fallback、完整逐节点测试生命周期、独立Torch对照及审查的数值断言。每个要求节点还须有 `node_placement[node]`：真实device、正整数tensors_observed、single_process worker_scope以及外部原始驻留trace的64位trace_sha256。通用runner只记录父探针，不能生成这些证据，未补齐时不会授予硬件支持。分布式场景须先扩展逐worker验收协议。
 

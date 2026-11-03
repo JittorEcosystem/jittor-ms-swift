@@ -10,6 +10,7 @@
 - [开发与维护](development.md)
 
 - [验证记录](validation.md)
+- [缓存数据集 CUDA 实际运行记录](cached-dataset-runtime.md)
 - [历史资产与迁移边界](legacy-migration.md)
 - [Ascend 历史适配与 hw 服务器交接](legacy-ascend-hw-handover.md)
 - [可复用历史资产：46 组、475 份源码快照](../examples/legacy/reusable/README.md)

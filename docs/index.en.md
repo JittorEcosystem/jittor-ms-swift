@@ -10,6 +10,7 @@
 - [Development and maintenance](development.en.md)
 
 - [Validation records](validation.en.md)
+- [Cached-dataset CUDA runtime record](cached-dataset-runtime.en.md)
 - [Historical assets and migration boundaries](legacy-migration.en.md)
 - [Ascend history and HW server handover](legacy-ascend-hw-handover.en.md)
 - [Reusable historical assets: 46 groups and 475 source snapshots](../examples/legacy/reusable/README.en.md)

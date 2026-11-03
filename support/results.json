@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "a227c0215d4f5230228ec5b73614b25d3531571ebf335a178b7a958964d9b66d",
+    "tests/test_validation_report.py": "7f93f8290910bfda07cbac3d833eb1116f1166fda6315762101cc12da2f61b76",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "bfb3a98d016ce8b5b852754eba49fc22fc29ac3021247a1f22b229bf453c5a74"
+    "sha256": "5e3e43cf8a3cf628b833fde1f3d6713527cd08b3a1f469d5e18a1530c0546fc7"
   },
   "previous_host_validation": {
     "passed": 157,
@@ -123,6 +123,36 @@
         "comparison_checks_passed": "15/15"
       },
       "interpretation": "Only the fixed one-request Swift HTTP configuration is accepted; concurrency, streaming, throughput and the complete serving task remain unverified."
+    }
+  },
+  "workflow_runs": {
+    "cached_dataset_cuda_152927": {
+      "status": "complete",
+      "scope": "One bounded public cached-dataset SFT configuration; no general CUDA support promotion.",
+      "job_id": "152927",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:03:46",
+      "device": "NVIDIA GeForce RTX 4090 (SM89)",
+      "cuda_device": "cuda:0",
+      "downstream_repository_sha": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "measurement_delivery_commit": "f1830388f1522c745071ac929be0a85ae1fbe1be",
+      "cache_branch_called": true,
+      "sample_count": 4,
+      "supervised_tokens_per_sample": 4,
+      "optimizer_steps": 2,
+      "losses": [
+        3.827369213104248,
+        2.472367763519287
+      ],
+      "grad_norms": [
+        86.16325378417969,
+        76.84506225585938
+      ],
+      "changed_trainable_tensor_count": 192,
+      "limitations": "Evidence applies only to this configuration and old 0a23 installation; global pin is 77236a."
     }
   }
 }

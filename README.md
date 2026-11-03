@@ -15,6 +15,7 @@
 | 本集成包 | 2.0.0.dev1（开发版） |
 
 本仓提供 host 工具与来源契约检查；Jittor CPU/CUDA/ROCm/Ascend 仍待验收。详见[功能与芯片支持](docs/support.md)。
+缓存数据集 CUDA 的单项运行记录见[限定配置验证](docs/cached-dataset-runtime.md)；不改变总体硬件支持状态或当前 77236a pin。
 
 ## 开始使用
 
@@ -30,6 +31,7 @@
 | 测试与验收 | [测试与验收](docs/testing.md) |
 | 功能与芯片支持 | [功能与芯片支持](docs/support.md) |
 | 查看选定配置与执行证据 | [验证记录](docs/validation.md) |
+| 缓存数据集 CUDA 实际运行 | [限定配置验证](docs/cached-dataset-runtime.md) |
 | 真实训练步测速 | [真实训练步测速](docs/benchmarks.md) |
 | 开发与维护 | [开发与维护](docs/development.md) |
 

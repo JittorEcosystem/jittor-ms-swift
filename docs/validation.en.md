@@ -482,7 +482,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Public swift export --to_cached_dataset true exported four rows; swift sft --cached_dataset consumed the cache for two single-GPU FP32 LoRA steps on Qwen2-0.5B. The cache branch was observed, all rows had four supervised tokens, loss decreased finitely, gradients were finite, and 192 LoRA tensors changed. | Historical configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
