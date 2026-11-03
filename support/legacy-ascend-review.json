@@ -1,0 +1,5742 @@
+{
+  "schema_version": 2,
+  "audited_at": "2026-11-03T10:17:38.299367+00:00",
+  "scope": {
+    "roots": [
+      "ascend-state",
+      "deepseek-state"
+    ],
+    "archived_reports": 4265,
+    "archive_reports_sha256_verified": 4265,
+    "server_reports_sha256_matched": 4265,
+    "extra_reports": 1894,
+    "total_reports": 6159,
+    "run_directories": 1780,
+    "code_checkouts": 73,
+    "scan_depth": 5,
+    "scope_limit": "对所列状态根目录、既有归档及深度5补扫做文本/来源核对；没有重新运行训练或数值比较。报告数量与目录数量不是完成任务数。",
+    "asset_references_checked": 361,
+    "asset_references_present": 359,
+    "asset_references_missing": 2,
+    "assets_checked_at": "2026-11-03T10:28:40.170523+00:00"
+  },
+  "status_meanings": {
+    "complete": "已完成所列配置",
+    "partial": "部分完成，仍有明确缺口",
+    "blocked": "历史失败或依赖阻塞",
+    "no_evidence": "已核查，未找到该任务证据"
+  },
+  "records": [
+    {
+      "id": "lora-qwen",
+      "title": "LoRA · tiny Qwen3 BF16 32 步与恢复",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/tuners/lora"
+      ],
+      "completed": "32 步连续训练，checkpoint-16 后新进程完成 16 次更新；输入批次、调度器、RNG 与优化器状态已核对，fallback 0。",
+      "remaining": "其他模型、优化器、多卡、性能未由此配置覆盖。",
+      "model": "tiny Qwen3 / BF16 / world1",
+      "source_revision": "090e35224da63c7ac29e05791b561d42e35849bf",
+      "job_ids": [
+        "5257"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "采用 R24 的后续观察器归因更正；不沿用较早的 L3 上限。",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "full-fp16",
+      "title": "FULL SFT · tiny Llama FP16 20 步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/full"
+      ],
+      "completed": "公开 SFT 20 步；21 个参数与原生 checkpoint 对照，无非有限值或 key/shape/dtype 差异，loss 下降，fallback 0。",
+      "remaining": "不含全部模型或完整新进程恢复；必须保留源提交叠加补丁身份。",
+      "model": "tiny Llama / full tuner / FP16",
+      "source_revision": "6d7b338e5860b8e1247d1fe63b8a61f9a292b765 + f7d97aa7e5851f315132011cf92d58b8a2515160",
+      "job_ids": [
+        "6262"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "31a4bea2bc9d286e",
+        "28fae58d75e930e7"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "pt-12",
+      "title": "PT · 12 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/pretrain"
+      ],
+      "completed": "公开 PT 12 步，28/28 参数改变、12 步有效梯度、fallback 0。",
+      "remaining": "tiny 预训练配置完成；完整 DeepSeek PT 另有未关闭问题。",
+      "model": "tiny Llama",
+      "source_revision": "70eb1f036217de3d6703c17636d74a4519a4c802",
+      "job_ids": [
+        "6016"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "a468e0878e64a3ec"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "grpo-12",
+      "title": "GRPO · 12 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/grpo"
+      ],
+      "completed": "公开 GRPO 12 步，28/28 参数改变、真实梯度与生成奖励记录、fallback 0。",
+      "remaining": "不把随机 reward 单调性作为要求；旧 world2 分叉及其他算法另列。",
+      "model": "tiny Llama",
+      "source_revision": "70eb1f036217de3d6703c17636d74a4519a4c802",
+      "job_ids": [
+        "6019"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "11b2cb1b1a29c183"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "gkd-12",
+      "title": "GKD · 12 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/gkd"
+      ],
+      "completed": "公开 GKD 12 步，本地冻结教师，21/21 参数改变，dataset/on-policy 分支有梯度，fallback 0。",
+      "remaining": "仅 tiny Llama、beta=.5、sft_alpha=.5；不覆盖多模态或 Megatron GKD。",
+      "model": "tiny Llama",
+      "source_revision": "70eb1f036217de3d6703c17636d74a4519a4c802",
+      "job_ids": [
+        "6016"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "acddaed88d3c4b7d"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "dpo-3",
+      "title": "DPO · tiny 单卡三步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/dpo"
+      ],
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告。",
+      "model": "tiny Llama / world1",
+      "source_revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "6b306c9796b0dbac"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "orpo-3",
+      "title": "ORPO · tiny 单卡三步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/orpo.sh"
+      ],
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告。",
+      "model": "tiny Llama / world1",
+      "source_revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "f1815e859f1cd073"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "kto-3",
+      "title": "KTO · tiny 单卡三步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/kto.sh"
+      ],
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告。",
+      "model": "tiny Llama / world1",
+      "source_revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "c358716f6682225a"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "cpo-3",
+      "title": "CPO · tiny 单卡三步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/cpo.sh"
+      ],
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告。",
+      "model": "tiny Llama / world1",
+      "source_revision": "运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "e5ea2ccf94878301"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "simpo-3",
+      "title": "SimPO · cpo_alpha=0 三步",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/simpo.sh"
+      ],
+      "completed": "原生与候选纯 SimPO 公开三步，cpo_alpha=0；loss/grad_norm 与指标对照，fallback 0。",
+      "remaining": "不等同 CPO 混合损失；完整恢复和其他尺寸未覆盖。",
+      "model": "tiny Llama / world1",
+      "source_revision": "7f396c615",
+      "job_ids": [
+        "5583",
+        "5584"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "rm-restore",
+      "title": "RM · 训练及 3→6 新进程恢复",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/rm"
+      ],
+      "completed": "已完成有界训练；补充 checkpoint-3→6 恢复，21 个参数、AdamW、global_step 和 scheduler 有收据，fallback 0。",
+      "remaining": "没有严格全轨迹一致性、RNG 序列等价或吞吐验收；不覆盖奖励模型服务。",
+      "model": "tiny Llama / full tuner",
+      "source_revision": "b80f5e0f30c39bfae97b2b576f1fbe5945111743",
+      "job_ids": [
+        "6040"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "b1b334303dd68dda"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "ppo-train",
+      "title": "PPO · 12 步训练与保存",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/rlhf/ppo"
+      ],
+      "completed": "12 步公开训练，21/21 policy 参数改变，12 个完整 checkpoint，fallback 0。",
+      "remaining": "新进程恢复未通过：两侧公开 wrapper 丢弃 checkpoint step，恢复后从 step1 开始；历史 heap 根因仍未定位。",
+      "model": "tiny Llama",
+      "source_revision": "b80f5e0f30c39bfae97b2b576f1fbe5945111743",
+      "job_ids": [
+        "6024",
+        "6035"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "318c352caf4764fd",
+        "51ad8eb41e8653cc"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "orpo-full",
+      "title": "ORPO · 1.1B 双 NPU 恢复",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/rlhf/orpo.sh"
+      ],
+      "completed": "原生与严格 ACL 配对通过；308 个 LoRA 张量，训练 8 步后新进程到 12 步，924 个优化器状态项与 12 批数据核对，fallback 0。",
+      "remaining": "仅此 1.1B/FP32/LoRA/world2 配置；不据此宣称所有 ORPO 配置通过。",
+      "model": "完整 Llama 1.1B / FP32 / world2",
+      "source_revision": "6ef73a4351f7cbe4ddc6b296b56f6a75da59e8c6",
+      "job_ids": [
+        "5113",
+        "5126"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "86fba5e191f2ced7"
+      ],
+      "correction": "保留早期 tiny ORPO 撤回记录，但它不能覆盖后来的独立 R3c 通过结果。",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "dpo-full-gap",
+      "title": "DPO · 1.1B 恢复缺口",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/rlhf/dpo"
+      ],
+      "completed": "已有 60 步双卡训练测量；924 项序列化/新加载优化器状态相同。",
+      "remaining": "训练结束摘要与保存状态不一致，恢复后更新未执行，完整恢复未验收；不能以测量完成算性能验收。",
+      "model": "完整 Llama 1.1B / LoRA / FP32 / world2",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "5077",
+        "5097",
+        "5098",
+        "5099",
+        "5103"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "原生恢复与候选加载检查不是候选完整恢复通过。",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "grpo-variants",
+      "title": "Dr.GRPO / BNPO 与 GRPO 开关",
+      "state": "complete",
+      "task_paths": [],
+      "completed": "实际 Swift loss 方法的不同长度 mask 公式及梯度对照；BNPO、Dr.GRPO 各 12 步公开训练；KL、clip、动态采样有界覆盖。",
+      "remaining": "这是 GRPO 的已测变体资产；不能直接计作 GSPO、RLOO、SAPO 等独立官方任务。",
+      "model": "tiny Llama",
+      "source_revision": "b80f5e0f30c39bfae97b2b576f1fbe5945111743",
+      "job_ids": [
+        "6036",
+        "6038",
+        "6047"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "082cb012358d5ea5",
+        "d8b293f611c4918e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "dora-resume",
+      "title": "DoRA · 8 步训练与恢复",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/tuners/dora"
+      ],
+      "completed": "原生与严格 ACL 各连续 8 步，checkpoint-2 后新进程到 8；优化器、scheduler、RNG、初态和后续批次检查完成，loss 窗口下降。",
+      "remaining": "tiny Llama/PEFT DoRA q/v、FP32、单卡；跨运行时浮点轨迹按当时协议保留诊断，不声称逐位相同。",
+      "model": "tiny Llama / PEFT DoRA / FP32 / world1",
+      "source_revision": "447795a0a278ca5b06812883fb901d48f3f6f6c2",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "701694da826c8619",
+        "b044bc56657750ff"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "adapter-train",
+      "title": "Adapter · 公开训练、推理与恢复资料",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/tuners/adapter"
+      ],
+      "completed": "tiny Llama/Qwen2/Mistral 公开训练及推理已完成有界对照；T5/BERT 直接 API 三步与恢复已留证。",
+      "remaining": "各模型入口分开；不同版本的双卡恢复有后续失败与重试，不能以早期 smoke 推广全部 Adapter 恢复。",
+      "model": "tiny Llama / Qwen2 / Mistral / T5 / BERT",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "1267",
+        "1275",
+        "1296",
+        "1302",
+        "1307",
+        "1317"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "9f87c05e66a15f60"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "llamapro-train",
+      "title": "LLaMAPro · 训练通过，公开恢复阻塞",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/tuners/llamapro"
+      ],
+      "completed": "公开单卡三步梯度/参数对照及双卡三步已有结果；指定推理与 adapter 互读已完成。",
+      "remaining": "后来公开 checkpoint 恢复在原生和候选均缺 checkpoint index，未执行恢复更新；不能列完整恢复完成。",
+      "model": "tiny Llama / Swift LLaMAPro",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "1251",
+        "1259",
+        "1304",
+        "1306",
+        "5013",
+        "5100"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "5ce49eaa0f412b36",
+        "6220ddd15a322065"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "neftune-smoke",
+      "title": "NEFTune · 注入与前向",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/tuners/neftune"
+      ],
+      "completed": "tiny Llama 注入与 NPU forward，21 个基础参数可训练且与原生集合相同，fallback 0。",
+      "remaining": "未找到该训练 workflow 的多步噪声注入、更新与恢复验收。",
+      "model": "tiny Llama",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "组件 smoke",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "longlora-block",
+      "title": "LongLoRA · 原生前置失败",
+      "state": "blocked",
+      "task_paths": [
+        "examples/train/tuners/longlora"
+      ],
+      "completed": "已检查原生 LongLoRA 路径并定位配置/接口不匹配。",
+      "remaining": "锁定 Transformers 的 LlamaAttention 无 num_heads；原生先失败，候选无通过。",
+      "model": "Llama / 锁定 Transformers 4.57.6",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "reft-block",
+      "title": "ReFT · 历史依赖阻塞",
+      "state": "blocked",
+      "task_paths": [
+        "examples/train/tuners/reft"
+      ],
+      "completed": "已有依赖盘点。",
+      "remaining": "历史环境缺 pyreft，未取得公开训练结果；不推定当前安装状态。",
+      "model": "限定模型与输入见原报告",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "依赖检查",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "ia3-resume",
+      "title": "IA3 · 双卡 32 步与恢复",
+      "state": "complete",
+      "task_paths": [],
+      "completed": "双卡训练及 checkpoint-16→32 恢复有后续审计，独立收敛/状态连续性协议下 failure_count=0。",
+      "remaining": "IA3 在当前 151 项任务中没有独立条目，保存在额外旧成果；旧严格轨迹差异仍保留。",
+      "model": "tiny Llama / IA3 / world2",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "fd036a6a88f2f88e",
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "审计协议采用独立收敛和 checkpoint 连续性；原 1313 项严格浮点差异没有被抹去。",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "prompt-resume",
+      "title": "Swift Prompt · 直接 API 恢复",
+      "state": "complete",
+      "task_paths": [],
+      "completed": "16 步训练、checkpoint-8 的模型/优化器投影以及新进程数据/RNG/scheduler 恢复通过，fallback 0。",
+      "remaining": "Swift 自有 Prompt 直接 API，不等同 PEFT Prompt 或未注册的公开 SFT CLI。",
+      "model": "tiny Llama",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "2538",
+        "2549",
+        "2553",
+        "2558"
+      ],
+      "entry": "Swift.prepare_model 直接 API",
+      "evidence_ids": [
+        "5e925941d380a34e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "restuning-step",
+      "title": "ResTuning · 单步梯度与更新",
+      "state": "partial",
+      "task_paths": [],
+      "completed": "原生与 ACL 单步，8/8 参数梯度有限非零并更新；loss 相同、fallback 0。",
+      "remaining": "公开 CLI、多步、checkpoint 恢复和多卡没有由该记录验证。",
+      "model": "tiny Llama",
+      "source_revision": "8ce699628595befa3120aa950a3ef29c2256fc16 + manifest 所列 dirty 文件",
+      "job_ids": [
+        "1216",
+        "1217",
+        "1218"
+      ],
+      "entry": "Swift.prepare_model 直接 API",
+      "evidence_ids": [
+        "a19a6264e0a2506e",
+        "0ac89eb72973a7e7"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "side-crossload",
+      "title": "Side · 视觉 tiny 训练与互读",
+      "state": "partial",
+      "task_paths": [],
+      "completed": "tiny 视觉 forward/backward/AdamW、恢复与双向 adapter 互读；15 个 Side 参数加载相同。",
+      "remaining": "真实视觉/多模态公开训练未覆盖，不能映射成多模态任务完成。",
+      "model": "tiny 视觉模型",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "1133",
+        "1134",
+        "1135"
+      ],
+      "entry": "视觉直接 API",
+      "evidence_ids": [
+        "6b18258789b7a2a1",
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "part-crossload",
+      "title": "Part · tiny 训练与 adapter 互读",
+      "state": "partial",
+      "task_paths": [],
+      "completed": "单步更新、保存/全新进程加载及双向跨运行时互读已有结果。",
+      "remaining": "没有独立官方任务行；不扩展成公开完整多步训练验收。",
+      "model": "tiny Llama",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "1219",
+        "1221",
+        "1228",
+        "1230"
+      ],
+      "entry": "Swift Part 直接 API",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "t5-adapter",
+      "title": "T5 · Adapter 直接 API",
+      "state": "complete",
+      "task_paths": [],
+      "completed": "24 个 adapter 参数，确定性三步与新进程恢复有对照。",
+      "remaining": "tiny T5 直接 API；不计作完整 T5 公共训练或多模态任务。",
+      "model": "tiny T5",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "1182",
+        "1185",
+        "1188"
+      ],
+      "entry": "直接 API",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "packing",
+      "title": "Packing · 20 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/packing",
+        "examples/train/padding_free"
+      ],
+      "completed": "packing/padding_free=True，20 步、80 次 TND attention 调用；变长 segment 边界核对、16 参数更新、fallback 0。",
+      "remaining": "只覆盖该 tiny BF16/FlashAttention2 配置；与 FlashAttention3 或任意长序列不同。",
+      "model": "tiny Llama / BF16",
+      "source_revision": "收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a",
+      "job_ids": [
+        "6037"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "31a4bea2bc9d286e",
+        "9e5fa031a455e1bd"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "galore",
+      "title": "GaLore · 20 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/tuners/galore"
+      ],
+      "completed": "20 步训练、16 参数更新、loss 下降，真实 SDPA 与梯度累积/clip 路径有观测，fallback 0。",
+      "remaining": "保留 tiny 配置与原源码；其他模型和恢复未覆盖。",
+      "model": "tiny Llama / BF16",
+      "source_revision": "32a9372074e1173d818279bdcbccc05d4dabc28a",
+      "job_ids": [
+        "6050"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "muonclip",
+      "title": "MuonClip · 20 步公开训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/optimizer/muonclip.sh"
+      ],
+      "completed": "MuonClip 与 qkclip 配置各 20 步；16 参数更新、clip 调用和 qk 触发记录，fallback 0。",
+      "remaining": "不把 MuonClip 直接映射为独立 Muon 或 Megatron Muon。",
+      "model": "tiny Llama",
+      "source_revision": "32a9372074e1173d818279bdcbccc05d4dabc28a",
+      "job_ids": [
+        "6050"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "fsdp-sharded",
+      "title": "FSDP2 · 双 NPU 分片训练",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/multi-gpu"
+      ],
+      "completed": "2 rank HCCL 分片 SFT 四步；两 rank loss 对应、各 13 个参数更新、fallback 0。",
+      "remaining": "本次未保存 checkpoint；跨 world-size 恢复和多机训练需独立证据。",
+      "model": "tiny SFT / FSDP2 / SHARDED_STATE_DICT",
+      "source_revision": "ae5561a0656ee5e3c985784eb0883f8f0b863ca9",
+      "job_ids": [
+        "6232"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "e3e49ee3cfc99c04",
+        "ef9882fad00cfe3c"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "seqcls",
+      "title": "BERT 分类 · 训练与恢复",
+      "state": "complete",
+      "task_paths": [
+        "examples/train/seq_cls"
+      ],
+      "completed": "真实 BERT-base FP32 LoRA 12 步与 BF16 full-tuner 12 步有独立记录；checkpoint-4 后新进程至12、状态和数据对照完成。",
+      "remaining": "不同训练记录的推理/性能结论分开；不外推 reranker、embedding 或所有分类模型。",
+      "model": "BERT-base 109.6M；FP32 LoRA / BF16 full",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "3758",
+        "3760",
+        "5239",
+        "5244",
+        "5248"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "inference-public",
+      "title": "语言模型推理 · 公开 NPU 流程",
+      "state": "complete",
+      "task_paths": [
+        "examples/infer",
+        "examples/infer/transformers"
+      ],
+      "completed": "Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置。",
+      "remaining": "各模型/精度/采样配置独立；外部引擎和全部 batch/长度不继承。",
+      "model": "Qwen3 0.6B / tiny Llama",
+      "source_revision": "Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d",
+      "job_ids": [
+        "5445",
+        "6141"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "31a4bea2bc9d286e",
+        "946b88d86010fad9"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "merge-export",
+      "title": "LoRA 合并 · 导出与重载",
+      "state": "complete",
+      "task_paths": [
+        "examples/export/merge_lora.sh"
+      ],
+      "completed": "公开 adapter load 与 export/merged reload；4 个响应一致、25 个合并张量精确相同，fallback 0；另有 adapter-vs-merged logits 对照。",
+      "remaining": "仅所列 LoRA/model；不推导量化导出、Ollama 或上传 Hub 成功。",
+      "model": "Qwen3 BF16 LoRA / 历史独立 tiny fixture",
+      "source_revision": "0b872e5dd；38a8be407db33e3fee1890abe7310173b301d511",
+      "job_ids": [],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "bert-infer",
+      "title": "BERT 推理 · 已运行且有修复后记录",
+      "state": "partial",
+      "task_paths": [
+        "examples/infer/demo_bert.py"
+      ],
+      "completed": "BERT 分类推理和 merged-model roundtrip 已执行；GELU 分歧、修复和重验过程均保留。",
+      "remaining": "最终部分用例仍失败，不能把 CPU control 或训练恢复通过当 NPU 分类推理全通过。",
+      "model": "BERT-base",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "2945",
+        "5404",
+        "5405",
+        "5414"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "sample",
+      "title": "生成采样 · 公开 sample 入口",
+      "state": "complete",
+      "task_paths": [
+        "examples/sampler/sample"
+      ],
+      "completed": "指定 tiny Llama 单卡公开 swift sample 已在严格 ACL 零回退完成，并保留输出行。",
+      "remaining": "只有该样例；未覆盖 sampler/distill 和拒绝采样微调。",
+      "model": "tiny Llama",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "swift sample",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "streaming-gap",
+      "title": "流式数据 · 历史兼容缺口",
+      "state": "blocked",
+      "task_paths": [
+        "examples/train/streaming"
+      ],
+      "completed": "原生流式读取 3 条样本通过；候选已定位 IterableDataset 初始化的 share_memory_ 缺口。",
+      "remaining": "本次全量检索未找到绑定官方流式训练的后续通过收据；旧错误可能受后续核心变更影响，未重跑判定当前实现。",
+      "model": "本地 JSONL fixture",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "数据组件检查",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "external-engines",
+      "title": "外部推理引擎 · 无 Jittor 验收",
+      "state": "blocked",
+      "task_paths": [
+        "examples/infer/vllm",
+        "examples/infer/sglang",
+        "examples/infer/lmdeploy",
+        "examples/deploy"
+      ],
+      "completed": "已有引擎归属和依赖盘点；原记录明确外部引擎可能绕过 Jittor。",
+      "remaining": "未取得这些官方流程的 Jittor/ACL 验收；服务器上现有 vLLM 服务进程不能作为适配完成证据。",
+      "model": "限定模型与输入见原报告",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "源码/依赖盘点",
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "optional-deps",
+      "title": "量化、Liger · 历史依赖缺口",
+      "state": "blocked",
+      "task_paths": [
+        "examples/train/qlora",
+        "examples/export/quantize",
+        "examples/train/liger"
+      ],
+      "completed": "历史选项审计列出 bitsandbytes、torchao、liger 依赖缺失。",
+      "remaining": "未发现相应量化训练/量化导出/Liger 公开候选通过；普通 safetensors 导出不等同量化导出。",
+      "model": "限定模型与输入见原报告",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "依赖审计",
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "eval-deps",
+      "title": "评估 · 历史 evalscope 依赖缺口",
+      "state": "blocked",
+      "task_paths": [
+        "examples/eval/llm"
+      ],
+      "completed": "已有公开 eval 入口和依赖检查。",
+      "remaining": "锁定环境缺 evalscope；未找到该官方评估流程的后续验收。",
+      "model": "限定模型与输入见原报告",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [],
+      "entry": "公开入口/依赖检查",
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    },
+    {
+      "id": "deepseek-lora",
+      "title": "DeepSeek 15.7B · 同步/异步 LoRA 单步",
+      "state": "partial",
+      "task_paths": [
+        "examples/train/tuners/lora",
+        "examples/train/moe"
+      ],
+      "completed": "完整 DeepSeek-V2-Lite 15.7B 同步与默认异步 LoRA 各单步已有证据，零回退。",
+      "remaining": "冻结底座只核验指定投影；不代表 full-tuner、完整训练恢复或 GRPO 完成。",
+      "model": "完整 DeepSeek-V2-Lite 15.7B",
+      "source_revision": "见所列 manifest；未把汇总表基线套用到各次运行",
+      "job_ids": [
+        "6890",
+        "6912"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "a32727bfe5021082",
+        "f7cc3a7354dfcd22"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false,
+      "legacy_case_ids": [
+        "ascend-lora-sft-6890",
+        "ascend-lora-sft-6912"
+      ]
+    },
+    {
+      "id": "muon-block",
+      "title": "Muon · 公开入口已有失败记录",
+      "state": "blocked",
+      "task_paths": [
+        "examples/train/optimizer/muon.sh"
+      ],
+      "completed": "job5916 已到公开入口，源码与设备收据存在。",
+      "remaining": "训练参数缺少 local_repo_path，进程退出1；未取得训练更新通过结果。",
+      "model": "历史固定输入",
+      "source_revision": "1a015e6f80bb6dfc66f80dd74a54711791eeab9c",
+      "job_ids": [
+        "5916"
+      ],
+      "entry": "公开 Swift 入口",
+      "evidence_ids": [
+        "15b2350959b21c89",
+        "85b23fbd02189207"
+      ],
+      "correction": "",
+      "current_repository_acceptance": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "10ee7efab3a5c16f",
+      "path": "ascend-state/ms-swift-jittor-adaptation-matrix.md",
+      "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+      "bytes": 786981,
+      "server_verified": true
+    },
+    {
+      "id": "b044bc56657750ff",
+      "path": "ascend-state/runs/dora-world1-resume-compare-20261010-r2/comparison.json",
+      "sha256": "5e10a5c4f73d4032bf45aaccb9c33561eda2b4875d077d26ff61446a2c71177b",
+      "bytes": 4914,
+      "server_verified": true
+    },
+    {
+      "id": "86fba5e191f2ced7",
+      "path": "ascend-state/runs/orpo-world2-fullsize-recovery-20261017-r3/pair-audit-r3.json",
+      "sha256": "8941b2f60912639053cabdd39fb9627317be1a0135f8606fd15cd57691bf4497",
+      "bytes": 298,
+      "server_verified": true
+    },
+    {
+      "id": "e5ea2ccf94878301",
+      "path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare-cpo.json",
+      "sha256": "5815dde887b2baf319dc098ac188a8923f3b63b7c9720c243e2474ca26e765c9",
+      "bytes": 7915,
+      "server_verified": true
+    },
+    {
+      "id": "6b306c9796b0dbac",
+      "path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare-dpo.json",
+      "sha256": "d4896e9237c22cc44574b517cd1f82bc45ae6dca7d7fdb802314b8864d353eec",
+      "bytes": 7952,
+      "server_verified": true
+    },
+    {
+      "id": "c358716f6682225a",
+      "path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare-kto-retry4.json",
+      "sha256": "2b7983a74c74631b423fa0599a04ee7462cd6a8e413a05368601e1fa7460cd18",
+      "bytes": 7924,
+      "server_verified": true
+    },
+    {
+      "id": "f1815e859f1cd073",
+      "path": "ascend-state/runs/algorithms-world1-0b872e5-20261019/compare-orpo.json",
+      "sha256": "5091de2ebafc0a6259898e89ff4b75cecc314543863242d649fe4d1faed4c491",
+      "bytes": 7918,
+      "server_verified": true
+    },
+    {
+      "id": "701694da826c8619",
+      "path": "ascend-state/runs/dora-world1-resume-audit-20261010-r5/manifest.md",
+      "sha256": "81beec997b5775fede34c3f7a02fb5ea913999f8028a464c0ec31c1e37b800b9",
+      "bytes": 1770,
+      "server_verified": true
+    },
+    {
+      "id": "6220ddd15a322065",
+      "path": "ascend-state/runs/llamapro-world2-public-direct-20261006/comparison.json",
+      "sha256": "e1dd105a6f975557a56f3a8b799ec31c9397e95e7b391b7614e09e37df14e8ef",
+      "bytes": 4769,
+      "server_verified": true
+    },
+    {
+      "id": "5e925941d380a34e",
+      "path": "ascend-state/runs/swift-prompt-direct-api-checkpoint-world1-20261012-acl-r2/pair-audit.json",
+      "sha256": "0a104e8aec6e147af6e18080a57b775529e5a002ef51941ab91181f7a2a522bf",
+      "bytes": 8585,
+      "server_verified": true
+    },
+    {
+      "id": "9f87c05e66a15f60",
+      "path": "ascend-state/runs/adapter-public-20261006/manifest.md",
+      "sha256": "f35b2dabf6f658e5d81d01b0ba24e5cbf953c4cab3213eac062ad0a428a5b6f3",
+      "bytes": 3852,
+      "server_verified": true
+    },
+    {
+      "id": "5ce49eaa0f412b36",
+      "path": "ascend-state/runs/llamapro-public-20261006/observed-v3-comparison.json",
+      "sha256": "af35c07d2e3a9d0942cbca2bcbb40c4cc02322510d407208b5560c0373a1d06e",
+      "bytes": 20861,
+      "server_verified": true
+    },
+    {
+      "id": "a19a6264e0a2506e",
+      "path": "ascend-state/runs/swift-restuning-step-20261005/manifest.md",
+      "sha256": "42a6420f74fb1d3823628b5cfb7b963c383fefd1eaea4b0be9c1adfcd9e79465",
+      "bytes": 1272,
+      "server_verified": true
+    },
+    {
+      "id": "fd036a6a88f2f88e",
+      "path": "ascend-state/runs/ia3-world2-convergence-resume-20261011-r15-acceptance-audit-v5/acceptance-audit-v2.json",
+      "sha256": "d5bd6865d837330574f18605fb28342ac3856754af474c1c83654915ab9d85e0",
+      "bytes": 4159,
+      "server_verified": true
+    },
+    {
+      "id": "6b18258789b7a2a1",
+      "path": "ascend-state/runs/vision-side-crossload-20261004/compare.json",
+      "sha256": "4ed7d1e4042635528ff8885e12dbb58819a52b72c0d5e743a6d9c06b06d1aa73",
+      "bytes": 258,
+      "server_verified": true
+    },
+    {
+      "id": "31a4bea2bc9d286e",
+      "path": "ascend-state/sol61-20261021/options/accepted-options-matrix.json",
+      "sha256": "6a9456a3ddc8e68693cc24d13a6896c690adb9d23e0ccf78d16e2cf4f55306ff",
+      "bytes": 12874,
+      "server_verified": true
+    },
+    {
+      "id": "9e5fa031a455e1bd",
+      "path": "ascend-state/sol61-20261021/options/checkpoint-acceptance-summary.json",
+      "sha256": "758d217ef40832146e917a28cb7586bc7c6093f7adec9ff52a7c328379a6f37e",
+      "bytes": 5371,
+      "server_verified": true
+    },
+    {
+      "id": "946b88d86010fad9",
+      "path": "ascend-state/sol61-20261021/options/sampling-20261023/acceptance.json",
+      "sha256": "f25486a9e8c645a8cfd2e0865cf6efb6030d0149789e2df5e28edca9832b8e52",
+      "bytes": 910,
+      "server_verified": true
+    },
+    {
+      "id": "e3e49ee3cfc99c04",
+      "path": "ascend-state/sol61-20261021/integration-dcp-public-sharded/followup-current-6232/acceptance.json",
+      "sha256": "a8f0af9a3c1819af601ee4b4756ea66769ad955e342b938366f58a0e6b98d347",
+      "bytes": 784,
+      "server_verified": true
+    },
+    {
+      "id": "51ad8eb41e8653cc",
+      "path": "ascend-state/sol61-20261021/algorithms/20261024-algorithm-matrix-audit.json",
+      "sha256": "d497e5edf0ea31fd153c45c59657b38891289a912eeac2c2fdb9b2e5333254cf",
+      "bytes": 2170,
+      "server_verified": true
+    },
+    {
+      "id": "ef9882fad00cfe3c",
+      "path": "ascend-state/sol61-20261021/algorithms/algorithm-matrix.json",
+      "sha256": "7f34caef1f877e58aae4691e0b0cca1ddb4ab43d0537d9b840939a54a4d3873e",
+      "bytes": 6726,
+      "server_verified": true
+    },
+    {
+      "id": "d8b293f611c4918e",
+      "path": "ascend-state/sol61-20261021/algorithms/grpo-switch-acceptance.json",
+      "sha256": "37c079aca8cbe26ce1633749f82a44b77b8f0e8b88a284262d9a921489f5b4c0",
+      "bytes": 10794,
+      "server_verified": true
+    },
+    {
+      "id": "082cb012358d5ea5",
+      "path": "ascend-state/sol61-20261021/algorithms/grpo-variant-acceptance.json",
+      "sha256": "c479de61b703844fa2705707a0f588ca8b11fb370c440379e8c6e9e048d402a9",
+      "bytes": 5192,
+      "server_verified": true
+    },
+    {
+      "id": "b1b334303dd68dda",
+      "path": "ascend-state/sol61-20261021/algorithms/rm-state-acceptance.json",
+      "sha256": "fc42f3c4d1d49e8dd0f63513126c1f0ec6621e159b770b979e6937906eb59f39",
+      "bytes": 1484,
+      "server_verified": true
+    },
+    {
+      "id": "318c352caf4764fd",
+      "path": "ascend-state/sol61-20261021/algorithms/ppo-frequent-6024/acceptance.json",
+      "sha256": "2b076bd7278771a84a3a319d80245e00641248e51926649e081a9071ea62ba78",
+      "bytes": 11280,
+      "server_verified": true
+    },
+    {
+      "id": "a32727bfe5021082",
+      "path": "deepseek-state/training/full16b-oneblock-lora-sync-6890/result.json",
+      "sha256": "728a32070e1479fcbc214f6eee92f5b4790cd2bb09aaa1fb20816c32c08a78b1",
+      "bytes": 2667,
+      "server_verified": true
+    },
+    {
+      "id": "f7cc3a7354dfcd22",
+      "path": "deepseek-state/training/full16b-oneblock-lora-async-6912/result.json",
+      "sha256": "8fe93ea9c1782775046f2155e307d9a4b42c0fc9de18e0ee451fa08c34da0aaf",
+      "bytes": 2806,
+      "server_verified": true
+    },
+    {
+      "id": "70ecb96a796a5045",
+      "path": "ascend-state/coverage-20261019.tsv",
+      "sha256": "a828d22154870a9c497ef600af1b43aeb6ede552e2b4ffa965305743cb1d2637",
+      "bytes": 4651,
+      "server_verified": true
+    },
+    {
+      "id": "15b2350959b21c89",
+      "path": "ascend-state/runs/muon-public-20261021-r1/receipt-5916.txt",
+      "sha256": "60e7e67fa7017fc3939dd5124afea8009070a6b2f8da3eaecde124ede09b1269",
+      "bytes": 112,
+      "server_verified": true
+    },
+    {
+      "id": "28fae58d75e930e7",
+      "path": "ascend-state/sol61-20261021/options/fp16-public-sft-20261023/after-f7d97/acceptance.json",
+      "sha256": "8c0e8b34fa5447bf8db8c7c06ebacfb38502a48df8a4ad26c2a34dc1e1a97ee5",
+      "bytes": 1200,
+      "server_verified": true
+    },
+    {
+      "id": "0ac89eb72973a7e7",
+      "path": "ascend-state/runs/swift-restuning-step-20261005/shim.json",
+      "sha256": "0ee5c24c42b704c5ef47cb2dda8e243e9c6534b54195dd9d749b7f504999e9f6",
+      "bytes": 145,
+      "server_verified": true
+    },
+    {
+      "id": "acddaed88d3c4b7d",
+      "path": "ascend-state/sol61-20261021/algorithms/gkd-6016/training.json",
+      "sha256": "5a3887c975454b827d86815d66c538f5fa5aa14fa346e44d350a5482e4932356",
+      "bytes": 5921,
+      "server_verified": true
+    },
+    {
+      "id": "11b2cb1b1a29c183",
+      "path": "ascend-state/sol61-20261021/algorithms/grpo-6019/training.json",
+      "sha256": "4f3471cb8355f1b5fb8a542132b2d83b6410a6f22edd630fd24b4b37bc7d17a6",
+      "bytes": 13157,
+      "server_verified": true
+    },
+    {
+      "id": "a468e0878e64a3ec",
+      "path": "ascend-state/sol61-20261021/algorithms/pt-6016/training.json",
+      "sha256": "ad86d95973aa576005895c43f89ab46aadf18defc102e2c91a4f6139a576c0f1",
+      "bytes": 7079,
+      "server_verified": true
+    },
+    {
+      "id": "85b23fbd02189207",
+      "path": "ascend-state/runs/muon-public-20261021-r1/run-5916.log#selected-lines",
+      "sha256": "dd1a1a9f4c2df1216df1d1db7ef77cdbb2c538b8bb6eec0d0c07d3f65e01ff64",
+      "bytes": 23732,
+      "server_verified": true
+    }
+  ],
+  "task_reviews": [
+    {
+      "path": "examples/train/tuners/lora",
+      "name": {
+        "zh": "LoRA 高效微调",
+        "en": "LoRA efficient fine-tuning"
+      },
+      "state": "partial",
+      "completed": "32 步连续训练，checkpoint-16 后新进程完成 16 次更新；输入批次、调度器、RNG 与优化器状态已核对，fallback 0；完整 DeepSeek-V2-Lite 15.7B 同步与默认异步 LoRA 各单步已有证据，零回退",
+      "remaining": "其他模型、优化器、多卡、性能未由此配置覆盖；冻结底座只核验指定投影；不代表 full-tuner、完整训练恢复或 GRPO 完成",
+      "record_ids": [
+        "lora-qwen",
+        "deepseek-lora"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "a32727bfe5021082",
+        "f7cc3a7354dfcd22"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "lora",
+          "LoRAConfig"
+        ],
+        "official_sources": [
+          "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
+          "examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh",
+          "examples/ascend/train/qwen3_5/qwen3_5_lora_fsdp2.sh",
+          "examples/train/lora_sft.sh",
+          "examples/train/tuners/lora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 295,
+        "content_matches": 1118
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/full",
+      "name": {
+        "zh": "全参数微调",
+        "en": "Full-parameter fine-tuning"
+      },
+      "state": "complete",
+      "completed": "公开 SFT 20 步；21 个参数与原生 checkpoint 对照，无非有限值或 key/shape/dtype 差异，loss 下降，fallback 0",
+      "remaining": "不含全部模型或完整新进程恢复；必须保留源提交叠加补丁身份",
+      "record_ids": [
+        "full-fp16"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e",
+        "28fae58d75e930e7"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "full.sft",
+          "full.finetun",
+          "full.tuner"
+        ],
+        "official_sources": [
+          "examples/train/full/infer.sh",
+          "examples/train/full/qwen2_5_32b.sh",
+          "examples/train/full/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 14,
+        "content_matches": 56
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/qlora",
+      "name": {
+        "zh": "量化 LoRA 微调",
+        "en": "Quantized LoRA fine-tuning"
+      },
+      "state": "blocked",
+      "completed": "历史选项审计列出 bitsandbytes、torchao、liger 依赖缺失",
+      "remaining": "未发现相应量化训练/量化导出/Liger 公开候选通过；普通 safetensors 导出不等同量化导出",
+      "record_ids": [
+        "optional-deps"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])qlora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/qlora/awq/merge_lora.sh",
+          "examples/train/qlora/awq/train.sh",
+          "examples/train/qlora/bnb/merge_lora.sh",
+          "examples/train/qlora/bnb/train.sh",
+          "examples/train/qlora/gptq.sh",
+          "examples/train/qlora/hqq.sh",
+          "examples/train/tuners/qlora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo",
+      "name": {
+        "zh": "GRPO 强化学习",
+        "en": "GRPO reinforcement learning"
+      },
+      "state": "complete",
+      "completed": "公开 GRPO 12 步，28/28 参数改变、真实梯度与生成奖励记录、fallback 0",
+      "remaining": "不把随机 reward 单调性作为要求；旧 world2 分叉及其他算法另列",
+      "record_ids": [
+        "grpo-12"
+      ],
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "11b2cb1b1a29c183"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "\\bgrpo\\b",
+          "dr.grpo",
+          "bnpo"
+        ],
+        "official_sources": [
+          "examples/ascend/grpo/fsdp2/qwen3_5_4b_lora.sh",
+          "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_fsdp2.sh",
+          "examples/train/grpo/external/agent.sh",
+          "examples/train/grpo/external/grpo_32b_full.sh",
+          "examples/train/grpo/external/grpo_7b.sh",
+          "examples/train/grpo/external/moe_full.sh",
+          "examples/train/grpo/external/moe_lora.sh",
+          "examples/train/grpo/external/vllm_gym.sh",
+          "examples/train/grpo/external/vllm_multi_turn.sh",
+          "examples/train/grpo/internal/full_lmdeploy.sh",
+          "examples/train/grpo/internal/moe_full.sh",
+          "examples/train/grpo/internal/moe_lora.sh",
+          "examples/train/grpo/internal/qlora.sh",
+          "examples/train/grpo/internal/transformers.sh",
+          "examples/train/grpo/internal/vllm_72b_4gpu.sh",
+          "examples/train/grpo/internal/vllm_lora_qwenvl72b.sh",
+          "examples/train/grpo/internal/vllm_multi_turn.sh",
+          "examples/train/grpo/internal/vllm_vl7b.sh",
+          "examples/train/grpo/multi_node/Qwen2_5_32B_full.sh",
+          "examples/train/grpo/multi_node/colocate_multi_node1.sh",
+          "examples/train/grpo/multi_node/colocate_multi_node2.sh",
+          "examples/train/grpo/multi_node/server_multi_node.sh",
+          "examples/train/grpo/multi_node/train_dlc.sh",
+          "examples/train/grpo/opd_rl.sh",
+          "examples/train/grpo/plugin/deepeyes/deepeyes.sh",
+          "examples/train/grpo/plugin/deepeyes/deepeyes_plugin.py",
+          "examples/train/grpo/plugin/gsm8k/gsm8k.sh",
+          "examples/train/grpo/plugin/gsm8k/gsm8k_plugin.py",
+          "examples/train/grpo/plugin/openenv/run_grpo_sudoku.sh",
+          "examples/train/grpo/plugin/openenv/run_grpo_sudoku_server.sh",
+          "examples/train/grpo/plugin/openenv/start_sudoku_server.py",
+          "examples/train/grpo/plugin/openenv/sudoku_scheduler.py",
+          "examples/train/grpo/plugin/plugin.py",
+          "examples/train/grpo/plugin/run_external_reward_func.sh",
+          "examples/train/grpo/plugin/run_external_reward_model.sh",
+          "examples/train/grpo/plugin/run_external_scheduler.sh",
+          "examples/train/grpo/plugin/treepo/tree_rollout.py",
+          "examples/train/grpo/plugin/treepo/tree_rollout.sh",
+          "examples/train/grpo/plugin/treepo/tree_rollout_plugin.py",
+          "examples/train/grpo/qwen2_5_omni/grpo.sh",
+          "examples/train/grpo/qwen2_5_omni/infer.sh",
+          "examples/train/on_policy_distillation.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 36,
+        "content_matches": 68
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/dpo",
+      "name": {
+        "zh": "DPO 偏好优化",
+        "en": "DPO preference optimization"
+      },
+      "state": "partial",
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留；已有 60 步双卡训练测量；924 项序列化/新加载优化器状态相同",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告；训练结束摘要与保存状态不一致，恢复后更新未执行，完整恢复未验收；不能以测量完成算性能验收",
+      "record_ids": [
+        "dpo-3",
+        "dpo-full-gap"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "6b306c9796b0dbac",
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])dpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/dpo/full.sh",
+          "examples/train/rlhf/dpo/lora.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 83,
+        "content_matches": 166
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/rm",
+      "name": {
+        "zh": "奖励模型训练",
+        "en": "Reward-model training"
+      },
+      "state": "complete",
+      "completed": "已完成有界训练；补充 checkpoint-3→6 恢复，21 个参数、AdamW、global_step 和 scheduler 有收据，fallback 0",
+      "remaining": "没有严格全轨迹一致性、RNG 序列等价或吞吐验收；不覆盖奖励模型服务",
+      "record_ids": [
+        "rm-restore"
+      ],
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "b1b334303dd68dda"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "\\brm\\b",
+          "reward.model"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/rm/infer.py",
+          "examples/train/rlhf/rm/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 7,
+        "content_matches": 52
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/ppo",
+      "name": {
+        "zh": "PPO 强化学习",
+        "en": "PPO reinforcement learning"
+      },
+      "state": "partial",
+      "completed": "12 步公开训练，21/21 policy 参数改变，12 个完整 checkpoint，fallback 0",
+      "remaining": "新进程恢复未通过：两侧公开 wrapper 丢弃 checkpoint step，恢复后从 step1 开始；历史 heap 根因仍未定位",
+      "record_ids": [
+        "ppo-train"
+      ],
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "318c352caf4764fd",
+        "51ad8eb41e8653cc"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])ppo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/ppo/full.sh",
+          "examples/train/rlhf/ppo/lora.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 13,
+        "content_matches": 105
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/gkd",
+      "name": {
+        "zh": "GKD 知识蒸馏",
+        "en": "GKD knowledge distillation"
+      },
+      "state": "complete",
+      "completed": "公开 GKD 12 步，本地冻结教师，21/21 参数改变，dataset/on-policy 分支有梯度，fallback 0",
+      "remaining": "仅 tiny Llama、beta=.5、sft_alpha=.5；不覆盖多模态或 Megatron GKD",
+      "record_ids": [
+        "gkd-12"
+      ],
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "acddaed88d3c4b7d"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])gkd(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/gkd/fast.sh",
+          "examples/train/rlhf/gkd/full.sh",
+          "examples/train/rlhf/gkd/multi_turn.sh",
+          "examples/train/rlhf/gkd/teacher_server.sh",
+          "examples/train/rlhf/gkd/think_model.sh",
+          "examples/train/rlhf/gkd/vllm_colocate.sh",
+          "examples/train/rlhf/gkd/vllm_server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 3,
+        "content_matches": 36
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer",
+      "name": {
+        "zh": "语言模型推理",
+        "en": "Language-model inference"
+      },
+      "state": "complete",
+      "completed": "Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置",
+      "remaining": "各模型/精度/采样配置独立；外部引擎和全部 batch/长度不继承",
+      "record_ids": [
+        "inference-public"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "31a4bea2bc9d286e",
+        "946b88d86010fad9"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "swift.cli.main infer",
+          "swift.cli.infer",
+          "SwiftInfer"
+        ],
+        "official_sources": [
+          "examples/infer/cli_demo.sh",
+          "examples/infer/demo.py",
+          "examples/infer/demo_hf.py",
+          "examples/infer/demo_lora.py",
+          "examples/train/infer.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 88
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/vllm",
+      "name": {
+        "zh": "vLLM 推理",
+        "en": "vLLM inference"
+      },
+      "state": "blocked",
+      "completed": "已有引擎归属和依赖盘点；原记录明确外部引擎可能绕过 Jittor",
+      "remaining": "未取得这些官方流程的 Jittor/ACL 验收；服务器上现有 vLLM 服务进程不能作为适配完成证据",
+      "record_ids": [
+        "external-engines"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])vllm(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/infer/vllm/dp_tp.sh",
+          "examples/infer/vllm/dp_tp.sh",
+          "examples/infer/vllm/mllm_ddp.sh",
+          "examples/infer/vllm/mllm_tp.sh",
+          "examples/infer/vllm/mtp.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 123
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy",
+      "name": {
+        "zh": "模型服务部署",
+        "en": "Model serving"
+      },
+      "state": "blocked",
+      "completed": "已有引擎归属和依赖盘点；原记录明确外部引擎可能绕过 Jittor",
+      "remaining": "未取得这些官方流程的 Jittor/ACL 验收；服务器上现有 vLLM 服务进程不能作为适配完成证据",
+      "record_ids": [
+        "external-engines"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])deploy(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/deploy/vllm.sh",
+          "examples/deploy/client/llm/base/openai_client.py",
+          "examples/deploy/client/llm/base/swift_client.py",
+          "examples/deploy/client/llm/chat/openai_client.py",
+          "examples/deploy/client/llm/chat/swift_client.py",
+          "examples/deploy/client/mllm/openai_client.py",
+          "examples/deploy/client/mllm/swift_client.py",
+          "examples/deploy/sglang.sh",
+          "examples/deploy/vllm.sh",
+          "examples/deploy/vllm_dp.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 15,
+        "content_matches": 47
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/export/merge_lora.sh",
+      "name": {
+        "zh": "LoRA 权重合并",
+        "en": "LoRA weight merging"
+      },
+      "state": "complete",
+      "completed": "公开 adapter load 与 export/merged reload；4 个响应一致、25 个合并张量精确相同，fallback 0；另有 adapter-vs-merged logits 对照",
+      "remaining": "仅所列 LoRA/model；不推导量化导出、Ollama 或上传 Hub 成功",
+      "record_ids": [
+        "merge-export"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "merge.lora",
+          "lora.load.merge"
+        ],
+        "official_sources": [
+          "examples/export/merge_lora.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 46,
+        "content_matches": 124
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/eval/llm",
+      "name": {
+        "zh": "语言模型评估",
+        "en": "Language-model evaluation"
+      },
+      "state": "blocked",
+      "completed": "已有公开 eval 入口和依赖检查",
+      "remaining": "锁定环境缺 evalscope；未找到该官方评估流程的后续验收",
+      "record_ids": [
+        "eval-deps"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])llm(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/eval/llm/sglang.sh",
+          "examples/eval/llm/vllm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 53
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/pretrain",
+      "name": {
+        "zh": "持续预训练",
+        "en": "Continued pretraining"
+      },
+      "state": "complete",
+      "completed": "公开 PT 12 步，28/28 参数改变、12 步有效梯度、fallback 0",
+      "remaining": "tiny 预训练配置完成；完整 DeepSeek PT 另有未关闭问题",
+      "record_ids": [
+        "pt-12"
+      ],
+      "evidence_ids": [
+        "ef9882fad00cfe3c",
+        "a468e0878e64a3ec"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "pretrain",
+          "\\bpt\\b"
+        ],
+        "official_sources": [
+          "examples/train/pretrain/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 265,
+        "content_matches": 413
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal",
+      "name": {
+        "zh": "多模态联合微调",
+        "en": "Joint multimodal fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])multimodal(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/infer.sh",
+          "examples/train/multimodal/lora_llm_full_vit/infer.sh",
+          "examples/train/multimodal/lora_llm_full_vit/merge_lora.sh",
+          "examples/train/multimodal/lora_llm_full_vit/seq_cls.sh",
+          "examples/train/multimodal/lora_llm_full_vit/sft.sh",
+          "examples/train/multimodal/omni/infer.sh",
+          "examples/train/multimodal/omni/sft.sh",
+          "examples/train/multimodal/vit_gradient_checkpointing.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 59
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/base_to_chat",
+      "name": {
+        "zh": "基础模型对话微调",
+        "en": "Base-to-chat fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])base[-_ ]to[-_ ]chat(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/base_to_chat/full.sh",
+          "examples/train/base_to_chat/lora.sh",
+          "examples/train/base_to_chat/lora2.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/transformers",
+      "name": {
+        "zh": "Transformers 推理",
+        "en": "Transformers inference"
+      },
+      "state": "complete",
+      "completed": "Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置",
+      "remaining": "各模型/精度/采样配置独立；外部引擎和全部 batch/长度不继承",
+      "record_ids": [
+        "inference-public"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "31a4bea2bc9d286e",
+        "946b88d86010fad9"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "TransformersEngine",
+          "transformers.engine"
+        ],
+        "official_sources": [
+          "examples/infer/transformers/batch_ddp.sh",
+          "examples/infer/transformers/bert.sh",
+          "examples/infer/transformers/lora.sh",
+          "examples/infer/transformers/mllm_device_map.sh",
+          "examples/infer/transformers/prm.sh",
+          "examples/infer/transformers/reward_model.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 26
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/sglang",
+      "name": {
+        "zh": "SGLang 推理",
+        "en": "SGLang inference"
+      },
+      "state": "blocked",
+      "completed": "已有引擎归属和依赖盘点；原记录明确外部引擎可能绕过 Jittor",
+      "remaining": "未取得这些官方流程的 Jittor/ACL 验收；服务器上现有 vLLM 服务进程不能作为适配完成证据",
+      "record_ids": [
+        "external-engines"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])sglang(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/sglang/demo.sh",
+          "examples/infer/sglang/distill_qwen3_235b.sh",
+          "examples/infer/sglang/mtp.sh",
+          "examples/infer/sglang/tp.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 7
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/lmdeploy",
+      "name": {
+        "zh": "LMDeploy 推理",
+        "en": "LMDeploy inference"
+      },
+      "state": "blocked",
+      "completed": "已有引擎归属和依赖盘点；原记录明确外部引擎可能绕过 Jittor",
+      "remaining": "未取得这些官方流程的 Jittor/ACL 验收；服务器上现有 vLLM 服务进程不能作为适配完成证据",
+      "record_ids": [
+        "external-engines"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])lmdeploy(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/lmdeploy/batch_ddp.sh",
+          "examples/infer/lmdeploy/mllm_tp.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 3
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/lora",
+      "name": {
+        "zh": "LoRA 服务部署",
+        "en": "LoRA serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/deploy/lora",
+          "(?:deploy|serving|server).{0,60}lora",
+          "lora.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/lora/client.py",
+          "examples/deploy/lora/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 2
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/app",
+      "name": {
+        "zh": "交互式应用",
+        "en": "Interactive applications"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])app(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/app/base_url/demo.py",
+          "examples/app/base_url/demo.sh",
+          "examples/app/llm/sglang.sh",
+          "examples/app/llm/vllm.sh",
+          "examples/app/mllm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/export/quantize",
+      "name": {
+        "zh": "模型量化导出",
+        "en": "Quantized model export"
+      },
+      "state": "blocked",
+      "completed": "历史选项审计列出 bitsandbytes、torchao、liger 依赖缺失",
+      "remaining": "未发现相应量化训练/量化导出/Liger 公开候选通过；普通 safetensors 导出不等同量化导出",
+      "record_ids": [
+        "optional-deps"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "quantiz",
+          "gptq",
+          "awq",
+          "bitsandbytes"
+        ],
+        "official_sources": [
+          "examples/export/quantize/awq.sh",
+          "examples/export/quantize/bert/bnb.sh",
+          "examples/export/quantize/bert/gptq.sh",
+          "examples/export/quantize/bnb.sh",
+          "examples/export/quantize/fp8.sh",
+          "examples/export/quantize/gptq.sh",
+          "examples/export/quantize/gptq_v2.sh",
+          "examples/export/quantize/mllm/awq.sh",
+          "examples/export/quantize/mllm/bnb.sh",
+          "examples/export/quantize/mllm/fp8.sh",
+          "examples/export/quantize/mllm/gptq.sh",
+          "examples/export/quantize/moe/awq.sh",
+          "examples/export/quantize/moe/bnb.sh",
+          "examples/export/quantize/moe/fp8.sh",
+          "examples/export/quantize/moe/gptq.sh",
+          "examples/export/quantize/omni/gptq.sh",
+          "examples/export/quantize/reward_model/bnb.sh",
+          "examples/export/quantize/reward_model/gptq.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 4
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/opsd",
+      "name": {
+        "zh": "OPSD 在线策略蒸馏",
+        "en": "OPSD on-policy distillation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])opsd(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/opsd/opsd.sh",
+          "examples/train/rlhf/opsd/opsd_plugin.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/cpo.sh",
+      "name": {
+        "zh": "CPO 偏好优化",
+        "en": "CPO preference optimization"
+      },
+      "state": "complete",
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告",
+      "record_ids": [
+        "cpo-3"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "e5ea2ccf94878301"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])cpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/cpo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 2,
+        "content_matches": 52
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/kto.sh",
+      "name": {
+        "zh": "KTO 偏好优化",
+        "en": "KTO preference optimization"
+      },
+      "state": "complete",
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告",
+      "record_ids": [
+        "kto-3"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "c358716f6682225a"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])kto(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/kto.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 3,
+        "content_matches": 53
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/mpo.sh",
+      "name": {
+        "zh": "MPO 混合偏好优化",
+        "en": "MPO mixed preference optimization"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])mpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/mpo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/orpo.sh",
+      "name": {
+        "zh": "ORPO 偏好优化",
+        "en": "ORPO preference optimization"
+      },
+      "state": "complete",
+      "completed": "原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留；原生与严格 ACL 配对通过；308 个 LoRA 张量，训练 8 步后新进程到 12 步，924 个优化器状态项与 12 批数据核对，fallback 0",
+      "remaining": "训练对照不自动包含完整恢复、真实尺寸或全部优化器状态；细项见比较报告；仅此 1.1B/FP32/LoRA/world2 配置；不据此宣称所有 ORPO 配置通过",
+      "record_ids": [
+        "orpo-3",
+        "orpo-full"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c",
+        "f1815e859f1cd073",
+        "10ee7efab3a5c16f",
+        "86fba5e191f2ced7"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])orpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/orpo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 69,
+        "content_matches": 122
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rlhf/simpo.sh",
+      "name": {
+        "zh": "SIMPO 偏好优化",
+        "en": "SIMPO preference optimization"
+      },
+      "state": "complete",
+      "completed": "原生与候选纯 SimPO 公开三步，cpo_alpha=0；loss/grad_norm 与指标对照，fallback 0",
+      "remaining": "不等同 CPO 混合损失；完整恢复和其他尺寸未覆盖",
+      "record_ids": [
+        "simpo-3"
+      ],
+      "evidence_ids": [
+        "70ecb96a796a5045",
+        "ef9882fad00cfe3c"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])simpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rlhf/simpo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 2,
+        "content_matches": 29
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/eval/train_eval",
+      "name": {
+        "zh": "训练与评估联动",
+        "en": "Training with evaluation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])train[-_ ]eval(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/eval/train_eval/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 3
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/eval/eval_url",
+      "name": {
+        "zh": "在线服务评估",
+        "en": "Online endpoint evaluation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])eval[-_ ]url(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/eval/eval_url/demo.py",
+          "examples/eval/eval_url/eval.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/eval/vlm",
+      "name": {
+        "zh": "视觉语言模型评估",
+        "en": "Vision-language evaluation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])vlm(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/eval/vlm/eval.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/dpo",
+      "name": {
+        "zh": "多模态 DPO 训练",
+        "en": "Multimodal DPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/multimodal/rlhf/dpo",
+          "(?:multimodal|vision|vlm).{0,70}dpo",
+          "dpo.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/rlhf/dpo/full.sh",
+          "examples/train/multimodal/rlhf/dpo/lora.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/gkd",
+      "name": {
+        "zh": "多模态 GKD 蒸馏",
+        "en": "Multimodal GKD distillation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/train/multimodal/rlhf/gkd",
+          "(?:multimodal|vision|vlm).{0,70}gkd",
+          "gkd.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/rlhf/gkd/fast.sh",
+          "examples/train/multimodal/rlhf/gkd/full.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/embedding",
+      "name": {
+        "zh": "向量嵌入模型训练",
+        "en": "Embedding-model training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "命中多为 Embedding 算子/BertEmbeddings 与位置编码，不能证明 embedding 检索训练工作流。",
+        "terms": [
+          "(?<![a-z0-9])embedding(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/embedding/qwen3/infer.py",
+          "examples/train/embedding/qwen3/qwen3_emb.sh",
+          "examples/train/embedding/qwen3/qwen3_vl_emb.sh",
+          "examples/train/embedding/train_gme.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 405
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/reranker",
+      "name": {
+        "zh": "重排序模型训练",
+        "en": "Reranker training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])reranker(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/reranker/qwen3/infer.py",
+          "examples/train/reranker/qwen3/qwen3_reranker.sh",
+          "examples/train/reranker/qwen3/qwen3_vl_reranker.sh",
+          "examples/train/reranker/train_generative_reranker.sh",
+          "examples/train/reranker/train_generative_reranker_listwise.sh",
+          "examples/train/reranker/train_reranker.sh",
+          "examples/train/reranker/train_reranker_auto_patch.sh",
+          "examples/train/reranker/train_reranker_listwise.sh",
+          "examples/train/reranker/train_reranker_mm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 3
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/seq_cls",
+      "name": {
+        "zh": "分类与回归训练",
+        "en": "Classification and regression training"
+      },
+      "state": "complete",
+      "completed": "真实 BERT-base FP32 LoRA 12 步与 BF16 full-tuner 12 步有独立记录；checkpoint-4 后新进程至12、状态和数据对照完成",
+      "remaining": "不同训练记录的推理/性能结论分开；不外推 reranker、embedding 或所有分类模型",
+      "record_ids": [
+        "seqcls"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "seq.cls",
+          "seqcls",
+          "sequence.classification"
+        ],
+        "official_sources": [
+          "examples/train/seq_cls/bert/deploy.sh",
+          "examples/train/seq_cls/bert/infer.sh",
+          "examples/train/seq_cls/bert/sft.sh",
+          "examples/train/seq_cls/multi_label/infer.py",
+          "examples/train/seq_cls/multi_label/infer.sh",
+          "examples/train/seq_cls/multi_label/sft.sh",
+          "examples/train/seq_cls/multi_label/vlm.sh",
+          "examples/train/seq_cls/qwen2_5/deploy.sh",
+          "examples/train/seq_cls/qwen2_5/infer.sh",
+          "examples/train/seq_cls/qwen2_5/sft.sh",
+          "examples/train/seq_cls/qwen2_5_omni/infer.py",
+          "examples/train/seq_cls/qwen2_5_omni/infer.sh",
+          "examples/train/seq_cls/qwen2_5_omni/sft.sh",
+          "examples/train/seq_cls/regression/deploy.sh",
+          "examples/train/seq_cls/regression/infer.sh",
+          "examples/train/seq_cls/regression/sft.sh"
+        ],
+        "exact_mentions": 2,
+        "path_matches": 459,
+        "content_matches": 481
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/agent",
+      "name": {
+        "zh": "Agent 微调与损失加权",
+        "en": "Agent fine-tuning and loss weighting"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "命中多为开发 agent、协作目录和 checkpoint-agent；没有 agent 训练的环境/轨迹/奖励验收。",
+        "terms": [
+          "(?<![a-z0-9])agent(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/agent/deepseek_r1.sh",
+          "examples/train/agent/glm4.sh",
+          "examples/train/agent/loss_scale/infer_lora.py",
+          "examples/train/agent/loss_scale/train.sh",
+          "examples/train/agent/qwen2_5.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 393
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/think_model",
+      "name": {
+        "zh": "推理模型微调",
+        "en": "Reasoning-model fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])think[-_ ]model(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/think_model/deepseek_r1.sh",
+          "examples/train/think_model/qwen3_demo1.sh",
+          "examples/train/think_model/qwen3_demo2.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/cached_dataset",
+      "name": {
+        "zh": "缓存数据集训练",
+        "en": "Cached-dataset training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "cached.dataset",
+          "cached_dataset"
+        ],
+        "official_sources": [
+          "examples/train/cached_dataset/dpo.sh",
+          "examples/train/cached_dataset/mcore.sh",
+          "examples/train/cached_dataset/pretrained.sh",
+          "examples/train/cached_dataset/reranker.sh",
+          "examples/train/cached_dataset/seq_cls.sh",
+          "examples/train/cached_dataset/sft.sh",
+          "examples/train/cached_dataset/vlm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/early_stop",
+      "name": {
+        "zh": "早停训练",
+        "en": "Early-stopping training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])early[-_ ]stop(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/early_stop/lora_sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/new_special_tokens",
+      "name": {
+        "zh": "新增特殊 token 微调",
+        "en": "Fine-tuning with new special tokens"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])new[-_ ]special[-_ ]tokens(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/new_special_tokens/infer.sh",
+          "examples/train/new_special_tokens/merge_lora.sh",
+          "examples/train/new_special_tokens/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/packing",
+      "name": {
+        "zh": "序列打包训练",
+        "en": "Sequence-packed training"
+      },
+      "state": "complete",
+      "completed": "packing/padding_free=True，20 步、80 次 TND attention 调用；变长 segment 边界核对、16 参数更新、fallback 0",
+      "remaining": "只覆盖该 tiny BF16/FlashAttention2 配置；与 FlashAttention3 或任意长序列不同",
+      "record_ids": [
+        "packing"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e",
+        "9e5fa031a455e1bd"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])packing(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/packing/dpo.sh",
+          "examples/train/packing/dpo_vlm.sh",
+          "examples/train/packing/liger_kernel.sh",
+          "examples/train/packing/llm.sh",
+          "examples/train/packing/qwen2_5_omni.sh",
+          "examples/train/packing/qwen2_5_vl.sh",
+          "examples/train/packing/streaming.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 3,
+        "content_matches": 12
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/padding_free",
+      "name": {
+        "zh": "无填充训练",
+        "en": "Padding-free training"
+      },
+      "state": "complete",
+      "completed": "packing/padding_free=True，20 步、80 次 TND attention 调用；变长 segment 边界核对、16 参数更新、fallback 0",
+      "remaining": "只覆盖该 tiny BF16/FlashAttention2 配置；与 FlashAttention3 或任意长序列不同",
+      "record_ids": [
+        "packing"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e",
+        "9e5fa031a455e1bd"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "padding.free",
+          "paddingfree"
+        ],
+        "official_sources": [
+          "examples/train/padding_free/dpo_vlm.sh",
+          "examples/train/padding_free/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 9
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/predict_with_generate",
+      "name": {
+        "zh": "生成式训练评估",
+        "en": "Generation-based training evaluation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])predict[-_ ]with[-_ ]generate(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/predict_with_generate/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/rft",
+      "name": {
+        "zh": "拒绝采样微调",
+        "en": "Rejection-sampling fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])rft(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/rft/rft.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/streaming",
+      "name": {
+        "zh": "流式数据训练",
+        "en": "Streaming-data training"
+      },
+      "state": "blocked",
+      "completed": "原生流式读取 3 条样本通过；候选已定位 IterableDataset 初始化的 share_memory_ 缺口",
+      "remaining": "本次全量检索未找到绑定官方流式训练的后续通过收据；旧错误可能受后续核心变更影响，未重跑判定当前实现",
+      "record_ids": [
+        "streaming-gap"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "streaming.dataset",
+          "streaming.train",
+          "--streaming"
+        ],
+        "official_sources": [
+          "examples/train/streaming/lazy_tokenize.sh",
+          "examples/train/streaming/streaming.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 1,
+        "content_matches": 4
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/agent",
+      "name": {
+        "zh": "Agent 服务部署",
+        "en": "Agent serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/deploy/agent",
+          "(?:deploy|serving|server).{0,60}agent",
+          "agent.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/agent/client.py",
+          "examples/deploy/agent/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/bert",
+      "name": {
+        "zh": "BERT 服务部署",
+        "en": "BERT serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/deploy/bert",
+          "(?:deploy|serving|server).{0,60}bert",
+          "bert.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/bert/client.py",
+          "examples/deploy/bert/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/embedding",
+      "name": {
+        "zh": "向量嵌入服务",
+        "en": "Embedding serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/deploy/embedding",
+          "(?:deploy|serving|server).{0,60}embedding",
+          "embedding.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/embedding/client.py",
+          "examples/deploy/embedding/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/reranker",
+      "name": {
+        "zh": "重排序服务",
+        "en": "Reranker serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/deploy/reranker",
+          "(?:deploy|serving|server).{0,60}reranker",
+          "reranker.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/reranker/client.py",
+          "examples/deploy/reranker/client_generative.py",
+          "examples/deploy/reranker/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/reward_model",
+      "name": {
+        "zh": "奖励模型服务",
+        "en": "Reward-model serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/deploy/reward_model",
+          "(?:deploy|serving|server).{0,60}reward_model",
+          "reward_model.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/reward_model/client.py",
+          "examples/deploy/reward_model/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/deploy/seq_cls",
+      "name": {
+        "zh": "序列分类服务",
+        "en": "Sequence-classification serving"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该具体服务任务的端点/请求/响应验收；训练或本地推理不能代替服务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/deploy/seq_cls",
+          "(?:deploy|serving|server).{0,60}seq_cls",
+          "seq_cls.{0,60}(?:deploy|serving)"
+        ],
+        "official_sources": [
+          "examples/deploy/seq_cls/client.py",
+          "examples/deploy/seq_cls/server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/flash_attention_3",
+      "name": {
+        "zh": "FlashAttention 3 训练",
+        "en": "FlashAttention 3 training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "flash.attention.3",
+          "flash_attn_3"
+        ],
+        "official_sources": [
+          "examples/train/flash_attention_3/mcore.sh",
+          "examples/train/flash_attention_3/transformers.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/liger",
+      "name": {
+        "zh": "Liger 加速训练",
+        "en": "Liger-accelerated training"
+      },
+      "state": "blocked",
+      "completed": "历史选项审计列出 bitsandbytes、torchao、liger 依赖缺失",
+      "remaining": "未发现相应量化训练/量化导出/Liger 公开候选通过；普通 safetensors 导出不等同量化导出",
+      "record_ids": [
+        "optional-deps"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])liger(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/liger/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 5
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/moe",
+      "name": {
+        "zh": "MoE 模型训练",
+        "en": "MoE model training"
+      },
+      "state": "partial",
+      "completed": "完整 DeepSeek-V2-Lite 15.7B 同步与默认异步 LoRA 各单步已有证据，零回退",
+      "remaining": "冻结底座只核验指定投影；不代表 full-tuner、完整训练恢复或 GRPO 完成",
+      "record_ids": [
+        "deepseek-lora"
+      ],
+      "evidence_ids": [
+        "a32727bfe5021082",
+        "f7cc3a7354dfcd22"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])moe(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/moe/llama4.sh",
+          "examples/train/moe/qwen3_moe.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 263
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/plugins",
+      "name": {
+        "zh": "训练插件扩展",
+        "en": "Training plugin extensions"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "external_plugins 多用于观察器与恢复诊断，不是官方自定义 optimizer/loss 插件示例的验收。",
+        "terms": [
+          "(?<![a-z0-9])plugins(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/plugins/loss_scale.sh",
+          "examples/train/plugins/tuner_phi4_mm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 223
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/sampler/distill",
+      "name": {
+        "zh": "蒸馏数据采样",
+        "en": "Distillation data sampling"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])distill(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/sampler/distill/distill.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/sampler/sample",
+      "name": {
+        "zh": "模型生成数据采样",
+        "en": "Model-generated data sampling"
+      },
+      "state": "complete",
+      "completed": "指定 tiny Llama 单卡公开 swift sample 已在严格 ACL 零回退完成，并保留输出行",
+      "remaining": "只有该样例；未覆盖 sampler/distill 和拒绝采样微调",
+      "record_ids": [
+        "sample"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "swift[ .].{0,40}\\bsample\\b",
+          "/sample-public",
+          "/sample-20"
+        ],
+        "official_sources": [
+          "examples/sampler/sample/sample.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 1,
+        "content_matches": 22
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/custom",
+      "name": {
+        "zh": "自定义模型、数据集与模板",
+        "en": "Custom models, datasets and templates"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "custom 多为自定义状态键和适配组件；未绑定官方模型、数据集或模板注册示例。",
+        "terms": [
+          "(?<![a-z0-9])custom(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/custom/dataset.py",
+          "examples/custom/infer.sh",
+          "examples/custom/model.py",
+          "examples/custom/model_hf.py",
+          "examples/custom/my_qwen2_5_omni/my_register.py",
+          "examples/custom/my_qwen2_5_omni/test_register.py",
+          "examples/custom/my_qwen2_5_omni/train.py",
+          "examples/custom/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 162
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/ascend/activation_cpu_offload",
+      "name": {
+        "zh": "激活值 CPU 卸载训练",
+        "en": "Activation CPU-offloaded training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "activation.cpu.offload"
+        ],
+        "official_sources": [
+          "examples/ascend/activation_cpu_offload/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/export/ollama.sh",
+      "name": {
+        "zh": "Ollama 模型导出",
+        "en": "Ollama model export"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])ollama(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/export/ollama.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/export/push_to_hub.sh",
+      "name": {
+        "zh": "模型发布到 Hub",
+        "en": "Publishing models to the Hub"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])push[-_ ]to[-_ ]hub(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/export/push_to_hub.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_agent.py",
+      "name": {
+        "zh": "Agent 推理",
+        "en": "Agent inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])demo[-_ ]agent(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/demo_agent.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_bert.py",
+      "name": {
+        "zh": "BERT 分类推理",
+        "en": "BERT classification inference"
+      },
+      "state": "partial",
+      "completed": "BERT 分类推理和 merged-model roundtrip 已执行；GELU 分歧、修复和重验过程均保留",
+      "remaining": "最终部分用例仍失败，不能把 CPU control 或训练恢复通过当 NPU 分类推理全通过",
+      "record_ids": [
+        "bert-infer"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "bert.{0,100}infer",
+          "infer.{0,100}bert"
+        ],
+        "official_sources": [
+          "examples/infer/demo_bert.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 169,
+        "content_matches": 168
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_embedding.py",
+      "name": {
+        "zh": "向量嵌入推理",
+        "en": "Embedding inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "embedding.{0,100}infer",
+          "infer.{0,100}embedding"
+        ],
+        "official_sources": [
+          "examples/infer/demo_embedding.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 7
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_grounding.py",
+      "name": {
+        "zh": "视觉定位推理",
+        "en": "Visual grounding inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])demo[-_ ]grounding(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/demo_grounding.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_mllm.py",
+      "name": {
+        "zh": "多模态推理",
+        "en": "Multimodal inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])demo[-_ ]mllm(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/demo_mllm.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_reranker.py",
+      "name": {
+        "zh": "重排序推理",
+        "en": "Reranker inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "rerank.{0,100}infer",
+          "infer.{0,100}rerank"
+        ],
+        "official_sources": [
+          "examples/infer/demo_reranker.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_reward_model.py",
+      "name": {
+        "zh": "奖励模型推理",
+        "en": "Reward-model inference"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "reward.model.{0,100}infer",
+          "infer.{0,100}reward.model"
+        ],
+        "official_sources": [
+          "examples/infer/demo_reward_model.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/infer/demo_vllm_reasoning_parser.py",
+      "name": {
+        "zh": "推理输出解析",
+        "en": "Reasoning output parsing"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])demo[-_ ]vllm[-_ ]reasoning[-_ ]parser(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/infer/demo_vllm_reasoning_parser.py"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/audio.sh",
+      "name": {
+        "zh": "音频模型微调",
+        "en": "Audio-model fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/train/multimodal/audio\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}audio",
+          "audio.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/audio.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/caption.sh",
+      "name": {
+        "zh": "图像描述微调",
+        "en": "Image-captioning fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/multimodal/caption\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}caption",
+          "caption.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/caption.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/grounding.sh",
+      "name": {
+        "zh": "视觉定位微调",
+        "en": "Visual-grounding fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/multimodal/grounding\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}grounding",
+          "grounding.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/grounding.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/ocr.sh",
+      "name": {
+        "zh": "文字识别微调",
+        "en": "OCR fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/multimodal/ocr\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}ocr",
+          "ocr.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/ocr.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/video.sh",
+      "name": {
+        "zh": "视频理解微调",
+        "en": "Video-understanding fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/train/multimodal/video\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}video",
+          "video.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/video.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/full/dft.sh",
+      "name": {
+        "zh": "DFT 动态微调",
+        "en": "Dynamic fine-tuning (DFT)"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])dft(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/full/dft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/kto.sh",
+      "name": {
+        "zh": "多模态 KTO 训练",
+        "en": "Multimodal KTO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该多模态公开任务的验收；tiny 视觉 Side 组件保存在旧成果，不计入本任务完成。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/multimodal/rlhf/kto\\.sh",
+          "(?:multimodal|vision|vlm).{0,70}kto",
+          "kto.{0,70}(?:multimodal|vision|vlm)"
+        ],
+        "official_sources": [
+          "examples/train/multimodal/rlhf/kto.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/optimizer/muon.sh",
+      "name": {
+        "zh": "Muon 优化器训练",
+        "en": "Muon optimizer training"
+      },
+      "state": "blocked",
+      "completed": "job5916 已到公开入口，源码与设备收据存在",
+      "remaining": "训练参数缺少 local_repo_path，进程退出1；未取得训练更新通过结果",
+      "record_ids": [
+        "muon-block"
+      ],
+      "evidence_ids": [
+        "15b2350959b21c89",
+        "85b23fbd02189207"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "\\bmuon\\b"
+        ],
+        "official_sources": [
+          "examples/train/optimizer/muon.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 7,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/optimizer/muonclip.sh",
+      "name": {
+        "zh": "MuonClip 优化器训练",
+        "en": "MuonClip optimizer training"
+      },
+      "state": "complete",
+      "completed": "MuonClip 与 qkclip 配置各 20 步；16 参数更新、clip 调用和 qk 触发记录，fallback 0",
+      "remaining": "不把 MuonClip 直接映射为独立 Muon 或 Megatron Muon",
+      "record_ids": [
+        "muonclip"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "muonclip",
+          "qkclip"
+        ],
+        "official_sources": [
+          "examples/train/optimizer/muonclip.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 5,
+        "content_matches": 9
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/adalora",
+      "name": {
+        "zh": "AdaLoRA 高效微调",
+        "en": "AdaLoRA efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])adalora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/adalora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/adapter",
+      "name": {
+        "zh": "adapter 高效微调",
+        "en": "adapter efficient fine-tuning"
+      },
+      "state": "partial",
+      "completed": "tiny Llama/Qwen2/Mistral 公开训练及推理已完成有界对照；T5/BERT 直接 API 三步与恢复已留证",
+      "remaining": "各模型入口分开；不同版本的双卡恢复有后续失败与重试，不能以早期 smoke 推广全部 Adapter 恢复",
+      "record_ids": [
+        "adapter-train"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "9f87c05e66a15f60"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])adapter(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/adapter/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 103,
+        "content_matches": 2486
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/boft",
+      "name": {
+        "zh": "boft 高效微调",
+        "en": "boft efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])boft(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/boft/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/bone",
+      "name": {
+        "zh": "bone 高效微调",
+        "en": "bone efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])bone(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/bone/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/dora",
+      "name": {
+        "zh": "DoRA 高效微调",
+        "en": "DoRA efficient fine-tuning"
+      },
+      "state": "complete",
+      "completed": "原生与严格 ACL 各连续 8 步，checkpoint-2 后新进程到 8；优化器、scheduler、RNG、初态和后续批次检查完成，loss 窗口下降",
+      "remaining": "tiny Llama/PEFT DoRA q/v、FP32、单卡；跨运行时浮点轨迹按当时协议保留诊断，不声称逐位相同",
+      "record_ids": [
+        "dora-resume"
+      ],
+      "evidence_ids": [
+        "701694da826c8619",
+        "b044bc56657750ff"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])dora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/dora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 60,
+        "content_matches": 51
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/galore",
+      "name": {
+        "zh": "GaLore 高效微调",
+        "en": "GaLore efficient fine-tuning"
+      },
+      "state": "complete",
+      "completed": "20 步训练、16 参数更新、loss 下降，真实 SDPA 与梯度累积/clip 路径有观测，fallback 0",
+      "remaining": "保留 tiny 配置与原源码；其他模型和恢复未覆盖",
+      "record_ids": [
+        "galore"
+      ],
+      "evidence_ids": [
+        "31a4bea2bc9d286e"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])galore(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/galore/train_galore.sh",
+          "examples/train/tuners/galore/train_qgalore.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 13,
+        "content_matches": 12
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/lisa",
+      "name": {
+        "zh": "lisa 高效微调",
+        "en": "lisa efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])lisa(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/lisa/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/llamapro",
+      "name": {
+        "zh": "llamapro 高效微调",
+        "en": "llamapro efficient fine-tuning"
+      },
+      "state": "partial",
+      "completed": "公开单卡三步梯度/参数对照及双卡三步已有结果；指定推理与 adapter 互读已完成",
+      "remaining": "后来公开 checkpoint 恢复在原生和候选均缺 checkpoint index，未执行恢复更新；不能列完整恢复完成",
+      "record_ids": [
+        "llamapro-train"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f",
+        "5ce49eaa0f412b36",
+        "6220ddd15a322065"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])llamapro(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/llamapro/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 24,
+        "content_matches": 70
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/longlora",
+      "name": {
+        "zh": "longlora 高效微调",
+        "en": "longlora efficient fine-tuning"
+      },
+      "state": "blocked",
+      "completed": "已检查原生 LongLoRA 路径并定位配置/接口不匹配",
+      "remaining": "锁定 Transformers 的 LlamaAttention 无 num_heads；原生先失败，候选无通过",
+      "record_ids": [
+        "longlora-block"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])longlora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/longlora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 2
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/lora-ga",
+      "name": {
+        "zh": "lora-ga 高效微调",
+        "en": "lora-ga efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])lora\\-ga(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/lora-ga/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/neftune",
+      "name": {
+        "zh": "neftune 高效微调",
+        "en": "neftune efficient fine-tuning"
+      },
+      "state": "partial",
+      "completed": "tiny Llama 注入与 NPU forward，21 个基础参数可训练且与原生集合相同，fallback 0",
+      "remaining": "未找到该训练 workflow 的多步噪声注入、更新与恢复验收",
+      "record_ids": [
+        "neftune-smoke"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "neftune",
+          "NEFTuneConfig"
+        ],
+        "official_sources": [
+          "examples/train/tuners/neftune/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 2
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/olora",
+      "name": {
+        "zh": "olora 高效微调",
+        "en": "olora efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])olora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/olora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/pissa",
+      "name": {
+        "zh": "pissa 高效微调",
+        "en": "pissa efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])pissa(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/pissa/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/reft",
+      "name": {
+        "zh": "reft 高效微调",
+        "en": "reft efficient fine-tuning"
+      },
+      "state": "blocked",
+      "completed": "已有依赖盘点",
+      "remaining": "历史环境缺 pyreft，未取得公开训练结果；不推定当前安装状态",
+      "record_ids": [
+        "reft-block"
+      ],
+      "evidence_ids": [
+        "10ee7efab3a5c16f"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "(?<![a-z0-9])reft(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/reft/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 2
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/tuners/unsloth",
+      "name": {
+        "zh": "unsloth 高效微调",
+        "en": "unsloth efficient fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])unsloth(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/tuners/unsloth/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/gspo.sh",
+      "name": {
+        "zh": "GSPO 训练",
+        "en": "GSPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])gspo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/gspo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/rloo.sh",
+      "name": {
+        "zh": "RLOO 训练",
+        "en": "RLOO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])rloo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/rloo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/reinforce_plus_plus.sh",
+      "name": {
+        "zh": "REINFORCE++ 训练",
+        "en": "REINFORCE++ training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])reinforce[-_ ]plus[-_ ]plus(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/reinforce_plus_plus.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/sapo.sh",
+      "name": {
+        "zh": "SAPO 训练",
+        "en": "SAPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])sapo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/sapo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/fipo.sh",
+      "name": {
+        "zh": "FIPO 训练",
+        "en": "FIPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])fipo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/fipo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/chord.sh",
+      "name": {
+        "zh": "CHORD 训练",
+        "en": "CHORD training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])chord(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/chord.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/grpo/internal/real.sh",
+      "name": {
+        "zh": "REAL 训练",
+        "en": "REAL training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "未找到该独立算法的绑定结果；普通 GRPO、Dr.GRPO、BNPO 不自动覆盖此任务。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/train/grpo/internal/real\\.sh",
+          "(?:loss_type|rlhf_type)[ =\\\":]+real\\b"
+        ],
+        "official_sources": [
+          "examples/train/grpo/internal/real.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/all_to_all",
+      "name": {
+        "zh": "All-to-all 并行训练",
+        "en": "All-to-all parallel training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])all[-_ ]to[-_ ]all(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/all_to_all/infer.sh",
+          "examples/train/all_to_all/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multi-gpu",
+      "name": {
+        "zh": "多卡分布式训练",
+        "en": "Multi-GPU distributed training"
+      },
+      "state": "complete",
+      "completed": "2 rank HCCL 分片 SFT 四步；两 rank loss 对应、各 13 个参数更新、fallback 0",
+      "remaining": "本次未保存 checkpoint；跨 world-size 恢复和多机训练需独立证据",
+      "record_ids": [
+        "fsdp-sharded"
+      ],
+      "evidence_ids": [
+        "e3e49ee3cfc99c04",
+        "ef9882fad00cfe3c"
+      ],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "已逐项核对绑定报告的入口、模型、提交、作业、结果和后续更正；完成仅限所列配置。",
+        "terms": [
+          "world2",
+          "world.size.?2",
+          "fsdp",
+          "ddp",
+          "torchrun"
+        ],
+        "official_sources": [
+          "examples/train/multi-gpu/ddp/train.sh",
+          "examples/train/multi-gpu/ddp_device_map/train.sh",
+          "examples/train/multi-gpu/deepspeed/train_zero2.sh",
+          "examples/train/multi-gpu/deepspeed/train_zero3.sh",
+          "examples/train/multi-gpu/device_map/train.sh",
+          "examples/train/multi-gpu/fsdp2_lora/train.sh",
+          "examples/train/multi-gpu/fsdp_qlora/train.sh",
+          "examples/yaml/deepspeed/infer.sh",
+          "examples/yaml/deepspeed/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 431,
+        "content_matches": 646
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/multi-node",
+      "name": {
+        "zh": "多机分布式训练",
+        "en": "Multi-node distributed training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "multi.node",
+          "multinode"
+        ],
+        "official_sources": [
+          "examples/train/multi-node/accelerate/train_node1.sh",
+          "examples/train/multi-node/accelerate/train_node2.sh",
+          "examples/train/multi-node/deepspeed/train.sh",
+          "examples/train/multi-node/dlc/train.sh",
+          "examples/train/multi-node/ray/sft.sh",
+          "examples/train/multi-node/swift/train_node1.sh",
+          "examples/train/multi-node/swift/train_node2.sh",
+          "examples/train/multi-node/torchrun/train_node1.sh",
+          "examples/train/multi-node/torchrun/train_node2.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 10
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/sequence_parallel",
+      "name": {
+        "zh": "序列并行训练",
+        "en": "Sequence-parallel training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])sequence[-_ ]parallel(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/train/sequence_parallel/sequence_parallel.sh",
+          "examples/train/sequence_parallel/sequence_parallel_512k.sh",
+          "examples/train/sequence_parallel/sequence_parallel_dpo.sh",
+          "examples/train/sequence_parallel/sequence_parallel_emb.sh",
+          "examples/train/sequence_parallel/sequence_parallel_grpo.sh",
+          "examples/train/sequence_parallel/sequence_parallel_qwen3_5.sh",
+          "examples/train/sequence_parallel/sequence_parallel_reranker.sh",
+          "examples/train/sequence_parallel/sequence_parallel_seq_cls.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron",
+      "name": {
+        "zh": "Megatron 监督微调",
+        "en": "Megatron supervised fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])megatron(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/megatron/train_sft_full.sh",
+          "examples/ascend/multi-node/megatron/node1.sh",
+          "examples/ascend/multi-node/megatron/node2.sh",
+          "examples/megatron/multi-node/node1.sh",
+          "examples/megatron/multi-node/node2.sh",
+          "examples/megatron/sft.sh",
+          "examples/yaml/megatron/infer.sh",
+          "examples/yaml/megatron/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 2
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/dense",
+      "name": {
+        "zh": "Megatron 稠密模型训练",
+        "en": "Megatron dense-model training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/dense",
+          "(?:megatron|ray).{0,90}dense(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/dense/72b_offload.sh",
+          "examples/megatron/dense/qwen3_32b.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/embedding",
+      "name": {
+        "zh": "Megatron 向量嵌入训练",
+        "en": "Megatron embedding training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/embedding",
+          "(?:megatron|ray).{0,90}embedding(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/embedding/qwen3_emb.sh",
+          "examples/megatron/embedding/qwen3_vl_emb.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/export",
+      "name": {
+        "zh": "Megatron 权重转换",
+        "en": "Megatron checkpoint conversion"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/megatron/export",
+          "(?:megatron|ray).{0,90}export(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/export/full.sh",
+          "examples/megatron/export/lora.sh",
+          "examples/megatron/export/merge_lora.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/fp8",
+      "name": {
+        "zh": "Megatron FP8 训练",
+        "en": "Megatron FP8 training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/fp8",
+          "(?:megatron|ray).{0,90}fp8(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/fp8/benchmark.sh",
+          "examples/megatron/fp8/llm.sh",
+          "examples/megatron/fp8/lora.sh",
+          "examples/megatron/fp8/quant.sh",
+          "examples/megatron/fp8/vlm.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/grpo",
+      "name": {
+        "zh": "Megatron GRPO 强化学习",
+        "en": "Megatron GRPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/grpo",
+          "(?:megatron|ray).{0,90}grpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/grpo/megatron/qwen3_5_4b_lora.sh",
+          "examples/ascend/train/qwen3_5/qwen3_5_full_grpo_megatron.sh",
+          "examples/ascend/train/qwen3_5/qwen3_5_lora_grpo_megatron.sh",
+          "examples/megatron/grpo/dense_colocate.sh",
+          "examples/megatron/grpo/dense_server.sh",
+          "examples/megatron/grpo/moe_colocate_full.sh",
+          "examples/megatron/grpo/moe_colocate_lora.sh",
+          "examples/megatron/grpo/multi_turn/frozen_lake.sh",
+          "examples/megatron/grpo/multi_turn/frozen_lake_plugin.py",
+          "examples/megatron/grpo/multi_turn/frozen_lake_server.sh",
+          "examples/megatron/grpo/opd_rl.sh",
+          "examples/models/qwen3_5/mcore_grpo_moe.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/lora",
+      "name": {
+        "zh": "Megatron LoRA 微调",
+        "en": "Megatron LoRA fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/megatron/lora",
+          "(?:megatron|ray).{0,90}lora(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/train/qwen3/qwen3_lora_megatron.sh",
+          "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu.sh",
+          "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a3.sh",
+          "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
+          "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
+          "examples/megatron/lora/dense.sh",
+          "examples/megatron/lora/loss_scale.sh",
+          "examples/megatron/lora/moe.sh",
+          "examples/megatron/lora/mtp.sh",
+          "examples/megatron/lora/new_special_tokens.sh",
+          "examples/megatron/lora/qwen3_235b.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/mcore_bridge",
+      "name": {
+        "zh": "Megatron Bridge 全参及 LoRA 微调",
+        "en": "Megatron Bridge full and LoRA fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/mcore_bridge",
+          "(?:megatron|ray).{0,90}mcore_bridge(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/mcore_bridge/full/dense.sh",
+          "examples/megatron/mcore_bridge/full/moe.sh",
+          "examples/megatron/mcore_bridge/lora/moe.sh",
+          "examples/megatron/mcore_bridge/lora/new_special_tokens.sh",
+          "examples/megatron/mcore_bridge/lora/seq_cls.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/moe",
+      "name": {
+        "zh": "Megatron MoE 训练",
+        "en": "Megatron MoE training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/moe",
+          "(?:megatron|ray).{0,90}moe(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/moe/deepseek_v3.sh",
+          "examples/megatron/moe/moe.sh",
+          "examples/megatron/moe/qwen3_moe.sh",
+          "examples/megatron/moe/qwen3_moe_offload.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/multimodal",
+      "name": {
+        "zh": "Megatron 多模态训练",
+        "en": "Megatron multimodal training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/multimodal",
+          "(?:megatron|ray).{0,90}multimodal(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ascend/train/qwen3_omni/qwen3_omni_full_mindspeed.sh",
+          "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
+          "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
+          "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
+          "examples/megatron/multimodal/dense/full.sh",
+          "examples/megatron/multimodal/dense/lora.sh",
+          "examples/megatron/multimodal/lora_llm_vit_full/sft.sh",
+          "examples/megatron/multimodal/moe/lora.sh",
+          "examples/megatron/multimodal/omni/dense.sh",
+          "examples/megatron/multimodal/omni/moe.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/reranker",
+      "name": {
+        "zh": "Megatron 重排序训练",
+        "en": "Megatron reranker training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/reranker",
+          "(?:megatron|ray).{0,90}reranker(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/reranker/qwen3_reranker.sh",
+          "examples/megatron/reranker/qwen3_vl_reranker.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/seq_cls",
+      "name": {
+        "zh": "Megatron 序列分类训练",
+        "en": "Megatron sequence-classification training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/seq_cls",
+          "(?:megatron|ray).{0,90}seq_cls(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/seq_cls/full.sh",
+          "examples/megatron/seq_cls/lora/infer.sh",
+          "examples/megatron/seq_cls/lora/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/rlhf/dpo",
+      "name": {
+        "zh": "Megatron DPO 偏好优化",
+        "en": "Megatron DPO preference optimization"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/megatron/rlhf/dpo",
+          "(?:megatron|ray).{0,90}dpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/lora/dpo.sh",
+          "examples/megatron/multimodal/dense/dpo.sh",
+          "examples/megatron/multimodal/moe/full_dpo_offload.sh",
+          "examples/megatron/rlhf/dpo/dense.sh",
+          "examples/megatron/rlhf/dpo/group_by_length.sh",
+          "examples/megatron/rlhf/dpo/moe.sh",
+          "examples/megatron/rlhf/dpo/packing.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/rlhf/gkd",
+      "name": {
+        "zh": "Megatron GKD 知识蒸馏",
+        "en": "Megatron GKD knowledge distillation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/rlhf/gkd",
+          "(?:megatron|ray).{0,90}gkd(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/rlhf/gkd/dense.sh",
+          "examples/megatron/rlhf/gkd/multi_turn.sh",
+          "examples/megatron/rlhf/gkd/opsd.sh",
+          "examples/megatron/rlhf/gkd/teacher_server.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/rlhf/kto",
+      "name": {
+        "zh": "Megatron KTO 偏好优化",
+        "en": "Megatron KTO preference optimization"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/rlhf/kto",
+          "(?:megatron|ray).{0,90}kto(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/rlhf/kto/dense.sh",
+          "examples/megatron/rlhf/kto/moe.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/rlhf/rm",
+      "name": {
+        "zh": "Megatron 奖励模型训练",
+        "en": "Megatron Reward-model training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "examples/megatron/rlhf/rm",
+          "(?:megatron|ray).{0,90}rm(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/rlhf/rm/dense.sh",
+          "examples/megatron/rlhf/rm/moe.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 3
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/ray/gkd",
+      "name": {
+        "zh": "Ray 调度的 Megatron GKD 蒸馏",
+        "en": "Ray-orchestrated Megatron GKD distillation"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/ray/gkd",
+          "(?:megatron|ray).{0,90}gkd(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ray/gkd/run.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/ray/grpo",
+      "name": {
+        "zh": "Ray 调度的 Megatron GRPO 训练",
+        "en": "Ray-orchestrated Megatron GRPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/ray/grpo",
+          "(?:megatron|ray).{0,90}grpo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/ray/grpo/multi_turn/frozen_lake_colocate.sh",
+          "examples/ray/grpo/run_colocate.sh",
+          "examples/ray/grpo/run_opd.sh",
+          "examples/ray/grpo/run_separate.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/pretrain.sh",
+      "name": {
+        "zh": "Megatron 预训练",
+        "en": "Megatron pretraining"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/pretrain\\.sh",
+          "(?:megatron|ray).{0,90}pretrain(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/pretrain.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/base_to_chat.sh",
+      "name": {
+        "zh": "Megatron 对话微调",
+        "en": "Megatron base-to-chat fine-tuning"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/base_to_chat\\.sh",
+          "(?:megatron|ray).{0,90}base_to_chat(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/base_to_chat.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/long_text.sh",
+      "name": {
+        "zh": "Megatron 长上下文训练",
+        "en": "Megatron long-context training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/long_text\\.sh",
+          "(?:megatron|ray).{0,90}long_text(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/long_text.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/muon.sh",
+      "name": {
+        "zh": "Megatron Muon 优化",
+        "en": "Megatron Muon optimization"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/muon\\.sh",
+          "(?:megatron|ray).{0,90}muon(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/muon.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/grpo/sapo.sh",
+      "name": {
+        "zh": "Megatron SAPO 训练",
+        "en": "Megatron SAPO training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/grpo/sapo\\.sh",
+          "(?:megatron|ray).{0,90}sapo(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/grpo/sapo.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/grpo/real.sh",
+      "name": {
+        "zh": "Megatron REAL 训练",
+        "en": "Megatron REAL training"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/grpo/real\\.sh",
+          "(?:loss_type|rlhf_type)[ =\\\":]+real\\b"
+        ],
+        "official_sources": [
+          "examples/megatron/grpo/real.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/notebook/qwen2_5-self-cognition",
+      "name": {
+        "zh": "自我认知微调 Notebook",
+        "en": "Self-cognition fine-tuning notebooks"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])qwen2[-_ ]5\\-self\\-cognition(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/notebook/qwen2_5-self-cognition/infer.ipynb",
+          "examples/notebook/qwen2_5-self-cognition/infer.sh",
+          "examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb",
+          "examples/notebook/qwen2_5-self-cognition/sft.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/notebook/qwen2_5-vl-grounding",
+      "name": {
+        "zh": "视觉定位 Notebook",
+        "en": "Visual grounding notebook"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])qwen2[-_ ]5\\-vl\\-grounding(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/notebook/qwen2_5-vl-grounding/zh.ipynb"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/notebook/qwen2vl-ocr",
+      "name": {
+        "zh": "文字识别 Notebook",
+        "en": "OCR notebooks"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])qwen2vl\\-ocr(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/notebook/qwen2vl-ocr/infer.ipynb",
+          "examples/notebook/qwen2vl-ocr/ocr-sft.ipynb"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/megatron/benchmark",
+      "name": {
+        "zh": "Megatron 训练测速",
+        "en": "Megatron training benchmarks"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该 Megatron/Ray 流程的验收；普通 Swift 训练或 FSDP/HCCL 结果不能转用。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "examples/megatron/benchmark",
+          "(?:megatron|ray).{0,90}benchmark(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/megatron/benchmark/deepspeed.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/deepseek_ocr",
+      "name": {
+        "zh": "DeepSeek-OCR 模型示例",
+        "en": "DeepSeek-OCR model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])deepseek[-_ ]ocr(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/deepseek_ocr/infer.py",
+          "examples/models/deepseek_ocr/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/deepseek_vl2",
+      "name": {
+        "zh": "DeepSeek-VL2 模型示例",
+        "en": "DeepSeek-VL2 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])deepseek[-_ ]vl2(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/deepseek_vl2/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/gemma4",
+      "name": {
+        "zh": "Gemma 4 模型示例",
+        "en": "Gemma 4 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])gemma4(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/gemma4/diffusion_gemma.sh",
+          "examples/models/gemma4/gemma4_unified.sh",
+          "examples/models/gemma4/mcore.sh",
+          "examples/models/gemma4/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/glm-4.6v",
+      "name": {
+        "zh": "GLM-4.6V 模型示例",
+        "en": "GLM-4.6V model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])glm\\-4(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/glm-4.6v/flash.sh",
+          "examples/models/glm-4.6v/mcore.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/gpt_oss",
+      "name": {
+        "zh": "GPT-OSS 模型示例",
+        "en": "GPT-OSS model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])gpt[-_ ]oss(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/gpt_oss/internvl3_5_gpt.sh",
+          "examples/models/gpt_oss/mcore.sh",
+          "examples/models/gpt_oss/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/hunyuan_ocr",
+      "name": {
+        "zh": "Hunyuan-OCR 模型示例",
+        "en": "Hunyuan-OCR model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])hunyuan[-_ ]ocr(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/hunyuan_ocr/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/internvl3",
+      "name": {
+        "zh": "InternVL3 模型示例",
+        "en": "InternVL3 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "精确入口和语义别名检索未发现可绑定的执行结果；仅代表本次已检查的证据范围。",
+        "terms": [
+          "(?<![a-z0-9])internvl3(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/internvl3/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 0
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/keye",
+      "name": {
+        "zh": "Keye 模型示例",
+        "en": "Keye model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])keye(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/keye/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/llama4",
+      "name": {
+        "zh": "Llama 4 模型示例",
+        "en": "Llama 4 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])llama4(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/llama4/mcore.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/minicpmv",
+      "name": {
+        "zh": "MiniCPM-V 模型示例",
+        "en": "MiniCPM-V model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])minicpmv(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/minicpmv/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/nemotron",
+      "name": {
+        "zh": "Nemotron 模型示例",
+        "en": "Nemotron model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])nemotron(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/nemotron/lora_sft_hf.sh",
+          "examples/models/nemotron/lora_sft_megatron.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/ovis2",
+      "name": {
+        "zh": "Ovis2 模型示例",
+        "en": "Ovis2 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])ovis2(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/ovis2/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/paddle_ocr",
+      "name": {
+        "zh": "PaddleOCR 模型示例",
+        "en": "PaddleOCR model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])paddle[-_ ]ocr(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/paddle_ocr/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/qwen3_5",
+      "name": {
+        "zh": "Qwen3.5 模型示例",
+        "en": "Qwen3.5 model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])qwen3[-_ ]5(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/qwen3_5/fp8.sh",
+          "examples/models/qwen3_5/mcore.sh",
+          "examples/models/qwen3_5/packing.sh",
+          "examples/models/qwen3_5/transformers.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/qwen3_next",
+      "name": {
+        "zh": "Qwen3-Next 模型示例",
+        "en": "Qwen3-Next model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])qwen3[-_ ]next(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/qwen3_next/mcore.sh",
+          "examples/models/qwen3_next/mtp.sh",
+          "examples/models/qwen3_next/transformers.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/qwen3_omni",
+      "name": {
+        "zh": "Qwen3-Omni 模型示例",
+        "en": "Qwen3-Omni model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])qwen3[-_ ]omni(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/qwen3_omni/transformers.sh",
+          "examples/models/qwen3_omni/zero3.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/qwen3_tts",
+      "name": {
+        "zh": "Qwen3-TTS 模型示例",
+        "en": "Qwen3-TTS model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])qwen3[-_ ]tts(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/qwen3_tts/infer.py",
+          "examples/models/qwen3_tts/prepare_data.py",
+          "examples/models/qwen3_tts/train.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/models/qwen3_vl",
+      "name": {
+        "zh": "Qwen3-VL 模型示例",
+        "en": "Qwen3-VL model examples"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "没有该命名模型/Notebook 的可核验运行；相近模型族或 tiny fixture 不能代替。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "没有该工作流的执行收据；正文命中属于注册表、通用组件、命令列表、打包源码或其他任务的边界说明。",
+        "terms": [
+          "(?<![a-z0-9])qwen3[-_ ]vl(?![a-z0-9])"
+        ],
+        "official_sources": [
+          "examples/models/qwen3_vl/mcore.sh",
+          "examples/models/qwen3_vl/mcore_full.sh",
+          "examples/models/qwen3_vl/mixed.sh",
+          "examples/models/qwen3_vl/transformers.sh",
+          "examples/models/qwen3_vl/zero3.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 1
+      },
+      "current_repository_acceptance": false
+    }
+  ],
+  "counts": {
+    "partial": 8,
+    "complete": 20,
+    "blocked": 12,
+    "no_evidence": 111
+  },
+  "unit_test": {
+    "state": "partial",
+    "completed": "存在各旧版本结构/核心/组件测试记录；例如 R66：1494 passed、18 failed、8 skipped。",
+    "remaining": "不是当前仓全部官方单测通过；失败与跳过保留，单测单列。",
+    "evidence_ids": [
+      "10ee7efab3a5c16f"
+    ]
+  },
+  "current_repository_acceptance": false
+}

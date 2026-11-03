@@ -1,48 +1,50 @@
 # Ascend 历史适配交接（hw 专责）
 
-## 目的与边界
+本页记录 2026-11-03 的服务器成果对账。旧版只有 7 项任务绑定历史 case，遗漏了后续算法、调优器、恢复与推理结果，不能作为服务器进度清单。本次以服务器原始报告和后续更正重新核对全部 151 项官方任务。
 
-本页为 Ascend 历史成果交接索引，区分历史运行证据、可复用源码和当前服务器状态。历史 Ascend 结果保留其原设备、框架版本、下游提交、模型与运行配置，不登记成当前 CUDA 通过，也不因旧结果改变当前 `support/` 验收状态。
+## 对账结果
 
-本次接管没有启动训练、JIT、软件安装、作业变更或资产传输。原始模型、权重、缓存、数组和完整运行日志继续留在既有证据存储。
+| 历史状态 | 官方任务数 | 含义 |
+| --- | ---: | --- |
+| 已完成所列配置 | 20 | 存在所列配置的运行结果；不代表该任务所有模型、精度、恢复或性能均通过 |
+| 部分完成 | 8 | 已有可复用结果，同时保留明确缺口 |
+| 历史失败或阻塞 | 12 | 找到失败或依赖/入口阻塞；没有重跑断言当前仍失败 |
+| 已核查、未找到证据 | 111 | 已检查范围内没有可绑定的任务执行结果；不等于从未做过 |
 
-## 连接目标与当前可达性
+单测单列，不计入 151 项分母。例如旧 R66 为 1494 passed、18 failed、8 skipped，并非当前仓全部测试通过。16 个 CLI 导航入口不作为 example 任务。IA3、Swift Prompt、Part、Side、ResTuning、T5 Adapter 和 GRPO 变体等清单外成果单独保留，不虚构官方目录。
 
-- SSH 配置别名为 `cscg-hw00`。具体网络路由只保存在本地接管记录，不写入项目仓库。
-- 2026-11-03 的只读盘点确认：8 张 Ascend 910B3，均报告 health OK；driver 与 `npu-smi` 为 25.5.1。系统 Python 3.9.9 未安装训练栈；实时作业与设备进程快照保留在本地 HW 工作台，不固化到公开项目文档。
-- 旧 Ascend 历史根目录、代码 worktree 和 DeepSeek 状态目录已在服务器侧只读确认；对应绝对路径及不存在的旧路径只保存在本地接管记录，不放入项目仓库。当前权重/训练数据路径未确认，不推测、不上传。
-- 原始历史 Swift/Jittor 脚本快照与结果索引已收录于 `examples/legacy/reusable/` 和 `support/legacy-*.json`；这不证明原始私有 Swift checkout 或全部模型资产仍在线。
+- 人工审阅依据：[`support/legacy-ascend-review.json`](../support/legacy-ascend-review.json)，包含 42 条配置记录、35 个关键证据来源的路径别名和 SHA256、151 项检索与判定理由。
+- 可再生索引：[`support/legacy-ascend-task-map.json`](../support/legacy-ascend-task-map.json)，运行 `python tools/build_legacy_ascend_task_map.py` 生成，保持 `support/tasks.json` 的唯一官方顺序。
+- 当前支持仍以正式 `support/` 验收门禁为准。本次历史整理不改变当前 CUDA、Ascend 或其他设备的通过状态。
 
-## 已找回成果与可复用材料
+## 实际检查范围
 
-已存在于 `examples/legacy/reusable/` 的迁移成果由提交 `7c84f5c` 收录，不重复复制：46 组历史资产、475 份经过筛选并附 SHA256 的源码快照，其中 81 份源自 Ascend。Ascend 源码只存在于 4 个资产组：
+通过既有 SSH 别名 `cscg-hw00` 只读检查 Ascend 和 DeepSeek 两个状态根目录、既有归档及深度 5 的补扫：
 
-| 资产组 | 历史材料 | 使用边界 |
-| --- | --- | --- |
-| `reuse-40` | Swift Adapter、LLaMAPro、IA3 的 tiny 公开流程（5 份 Ascend 脚本） | 可复用固定初态、公开 CLI、冻结/梯度检查和恢复比较；不外推完整模型或多卡通过 |
-| `reuse-41` | Swift 自有 Prompt、Part、ResTuning、Side 的旧流程（33 份） | 可复用配置与观察方法；各调优器、输入形状和入口边界分别保留 |
-| `reuse-42` | BERT、T5、Mistral、TinyLlama 模型 fixture（11 份） | 仅复用测试 fixture 和加载方法；tiny 不代表真实权重 |
-| `reuse-45` | DoRA、NEFTune 及尚未完成调优器的原生参考（53 份） | 可做实现参考；不能把原生/其他设备证据当成 Jittor Ascend 验收 |
+| 核查对象 | 结果 |
+| --- | --- |
+| 原归档报告 | 4,265 份全部在服务器存在，SHA256 逐文件一致 |
+| 补收文本证据 | 1,894 份，包括结果、清单、来源说明和选定日志行 |
+| 合并证据文本 | 6,159 份；数量不是独立运行或完成任务数 |
+| 当前运行目录 / Git checkout | 1,780 / 73 |
+| 报告引用的模型、数据位置 | 核对 361 个；359 个存在，2 个不可访问 |
 
-源码快照与来源、字节数、SHA256 在 `examples/legacy/reusable/scripts.json`；资产用途和限制在 `examples/legacy/reusable/catalog.json` 与双语 README。不得将 `.source` 快照当作可直接运行的当前脚本。
+模型与数据只查文件元数据；目录存在不证明权重完整或环境可运行。2 个不可访问位置分别是 Mistral 采样配置 `topk8-topp08-temp07`（20261015-r1）和 Qwen3 `topk32-topp08-temp03`（20261013-r1）的 fixture。完整路径、各 checkout HEAD、来源文本与实时设备状态只显示在本地 HW 工作台，不上传网络路由、权重、缓存、数组或完整大日志。
 
-## 已确认的历史结果
+检查没有启动训练、JIT、安装、作业变更或下载权重。系统 Python 3.9.9 不代表历史运行环境；8 张 910B3 的健康、进程、本人 Slurm 队列分别查询。无本人作业不能证明设备可分配；历史作业的实际执行节点仍按原记录保留，不能由存储挂载名推断。
 
-逐任务映射见 [`support/legacy-ascend-task-map.json`](../support/legacy-ascend-task-map.json)，由 `tools/build_legacy_ascend_task_map.py` 从官方 `support/tasks.json`、旧证据索引和复用资产索引生成。它为 151 个官方 example 任务逐条给出历史证据、可复用来源或“未找到可绑定记录”；16 个 CLI 导航项不作为官方 example 任务行。未映射仅表示当前这批留存索引没有确认记录，不表示其他归档位置一定不存在。
+## 影响结论的更正
 
-已经存入仓库的明确记录包括：
+- **ORPO**：早期 tiny 结果撤回仍保留；后续完整 1.1B、FP32、LoRA、双 NPU 的 8→12 新进程恢复，308 个参数与 924 个优化器状态项有独立配对审计，通过结果不得被早期撤回覆盖。
+- **PPO / DPO**：PPO 12 步训练与保存通过，但恢复从 step1 重新开始；DPO 已有双卡测量及状态加载检查，恢复后更新未验收，均保留部分完成。
+- **DoRA / LoRA**：DoRA 8 步和 checkpoint-2 恢复有后续比较；LoRA tiny Qwen3 32 步恢复有观察器更正。完整 DeepSeek 15.7B 目前仅指定冻结底座投影的同步/异步 LoRA 单步，不扩成完整训练。
+- **Muon / MuonClip**：Muon job5916 在公开入口因缺 `local_repo_path` 退出；MuonClip 的独立 20 步成功不能覆盖 Muon。
+- **关键词命中**：Embedding 算子、开发 agent、模型注册表、打包源码、观察器插件、Megatron 命令列表都不能自动证明对应官方任务完成。普通 GRPO 不覆盖 GSPO/RLOO 等独立算法。
 
-- `support/legacy-evidence.json`：15.7B DeepSeek 固定输入前向和冻结底座 LoRA 单步记录；具体限制写在各 case 中，均不是完整全参数训练验收。
-- `support/legacy-qwen-llama.json`：tiny Qwen2 Adapter、tiny Qwen3 训练/生成、tiny Llama PEFT 恢复、GRPO、撤回验收的 ORPO 诊断，以及尚待核对的 DPO comparator 记录。每项保留其原观察和限制。
-- `artifacts/cuda-adaptation-board/history/sources/ascend-current-matrix.md` 与 `ascend-historical-matrix.md`：更广的逐运行记录，包括真实入口、Slurm 作业、源码版本、设备和失败原因；原始大日志与产物不搬进仓库。
+## 已有源码和工作台
 
-这些历史条目来自多个 Ascend worker。矩阵中的大量公开设备运行标为 `cscg-hw01`。对 `cscg-hw00` 的全文检索只找到一条特殊记录：曾误在登录节点启动核心编译，发现后发出 SIGINT；运行没有执行到测试，不构成通过。`/mnt/hw00tank` 是历史记录中的存储挂载名，不能据此认定作业运行在 `cscg-hw00`。
+保留 `examples/legacy/reusable/` 的 46 组资产、475 份源码快照，其中 81 份源自 Ascend。本次不重复归档。Ascend 涉及 `reuse-40`、`reuse-41`、`reuse-42`、`reuse-45`，各组引用数 5、33、11、53；跨组复用导致总和不是 81。`.source` 文件是历史快照，必须按原环境与入口复用。
 
-## 真实遗留项与后续顺序
+本地 HW 工作台沿用 CUDA 工作台的侧栏、配色、布局、卡片和导航。官方表格单测置顶，每行显示已完成配置、缺口、来源与检索理由；支持搜索、状态筛选和 CSV。旧运行台账、证据原文、资源与作业、模型/数据、checkout HEAD、阶段记录分别可查看。实时 SSH 查询失败显示未知，不用旧快照冒充现况。
 
-1. 后续需要占用设备前，重新执行只读盘点并核对本人作业、设备进程与资源；本次快照只代表采集时状态，不代表可分配资源。
-2. 对官方任务映射逐条确认历史材料的原始来源、硬件、提交和结论边界。当前明确的基础索引可复用，不需要重跑已完成配置。
-3. 从已收录的 81 份 Ascend 源码快照按需引用；仅当现有快照或历史矩阵中没有、且确实需要的成果才新增归档。
-4. 新的 Ascend 训练、JIT、环境变更、权重/数据下载或核心实现改动仍需先给具体方案并获确认。
-
-工作台实时资源面板只显示最近一次只读 SSH 查询；查询失败时自动回到未知。资源数据与 CUDA 工作台分离，不读取或展示 CUDA 作业和 GPU 预算。设备进程占用与 Slurm 空闲状态分别显示，不能仅凭无本人 Slurm 作业断定 NPU 可立即使用。
+后续优先复用已完成配置，按每项明确缺口选择新验证。新的 Ascend 训练、JIT、环境修改、权重/数据下载或核心实现应先提出具体方案，再执行用户确认的范围。
