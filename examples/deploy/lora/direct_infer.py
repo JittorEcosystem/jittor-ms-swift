@@ -39,10 +39,12 @@ def main():
         )
         lora_tensors = []
         parameter_count = 0
+        cuda_parameter_count = 0
         for name, value in engine.model.named_parameters():
             if not isinstance(value, jt.Var) or value.location() != 'device':
                 raise RuntimeError(f'Model parameter is not resident on Jittor CUDA: {name}')
             parameter_count += int(value.numel())
+            cuda_parameter_count += int(value.numel())
             if 'lora' in name.lower():
                 lora_tensors.append((name, value))
         if args.adapter and not lora_tensors:
@@ -61,6 +63,23 @@ def main():
             infer_requests,
             RequestConfig(max_tokens=args.max_tokens, temperature=0.0, seed=42),
         )
+        # Compare the pre-generation next-token distributions as well as greedy
+        # text: tiny validation models can emit the same EOS-truncated string
+        # even when the loaded LoRA changes the model's logits.
+        from swift.utils import to_device
+        next_token_logits = []
+        for request in infer_requests:
+            encoded = engine.template.encode(request)
+            inputs = to_device(engine.template.data_collator([encoded]), engine.model.device)
+            output = engine.model(**inputs)
+            logits = output.logits[:, -1, :]
+            if hasattr(logits, 'numpy'):
+                logits = logits.numpy()
+            else:
+                logits = logits.detach().cpu().numpy()
+            if not bool(np.isfinite(logits).all()):
+                raise RuntimeError('Model produced non-finite next-token logits.')
+            next_token_logits.append(logits[0].astype('float64').tolist())
         records = []
         for response in responses:
             if len(response.choices) != 1:
@@ -88,6 +107,9 @@ def main():
         'responses': records,
         'lora_tensor_count': len(lora_tensors),
         'parameter_count': parameter_count,
+        'cuda_parameter_count': cuda_parameter_count,
+        'cuda_parameters_checked': cuda_parameter_count == parameter_count and parameter_count > 0,
+        'next_token_logits': next_token_logits,
         'lora_numel': lora_numel,
         'lora_nonzero': lora_nonzero,
         'lora_l2': lora_l2_sq ** 0.5,

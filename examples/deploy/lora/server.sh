@@ -11,7 +11,7 @@ export JITTOR_TORCH_SHIM=1
 export CUDA20_SERVER_RESULT
 python_bin="${CUDA20_PYTHON:-python3}"
 
-"$python_bin" -u - --host "${CUDA20_HOST:-127.0.0.1}" --port "${CUDA20_PORT:-18020}" \
+exec "$python_bin" -u - --host "${CUDA20_HOST:-127.0.0.1}" --port "${CUDA20_PORT:-18020}" \
     --model "$CUDA20_MODEL_PATH" \
     --model_type "${CUDA20_MODEL_TYPE:-llama}" \
     --template "${CUDA20_TEMPLATE:-llama}" \
