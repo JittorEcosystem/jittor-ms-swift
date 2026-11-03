@@ -1,0 +1,98 @@
+import json
+import os
+import tempfile
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+
+    from peft import LoraConfig, get_peft_model
+    from transformers import TrainingArguments
+    from swift.model.model_arch import get_model_arch
+    from swift.optimizers.multimodal import MultimodalOptimizerCallback
+
+    class TinyMultimodalModel(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.model = torch.nn.Module()
+            self.model.language_model = torch.nn.Sequential(
+                torch.nn.Linear(4, 4), torch.nn.LayerNorm(4))
+            self.model.visual = torch.nn.Module()
+            self.model.visual.proj = torch.nn.Linear(4, 4)
+            self.model.visual.merger = torch.nn.Linear(4, 4)
+            self.score = torch.nn.Linear(4, 2)
+            self.frozen = torch.nn.Linear(4, 4).requires_grad_(False)
+            self.model_meta = SimpleNamespace(model_arch=get_model_arch('qwen2_vl'))
+
+    results = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for use_peft in (False, True):
+            model = TinyMultimodalModel()
+            if use_peft:
+                model = get_peft_model(model, LoraConfig(
+                    r=2, target_modules=['language_model.0'], modules_to_save=['score']))
+                model.model.model.visual.requires_grad_(True)
+            model.to('cuda')
+            params = list(model.named_parameters())
+            with torch.no_grad():
+                for index, (_, param) in enumerate(params):
+                    param.fill_((index + 1) / 32.0)
+            assert all(param.device.type == 'cuda' for _, param in params)
+
+            args = TrainingArguments(tmp, learning_rate=.01, weight_decay=.1,
+                                     optim='sgd', use_cpu=True, report_to=[])
+            args.vit_lr = .002
+            args.aligner_lr = .003
+            optimizer = MultimodalOptimizerCallback(
+                args, SimpleNamespace(model=model)).create_optimizer()
+            grouped = {id(param): group for group in optimizer.param_groups
+                       for param in group['params']}
+            trainable = {id(param) for _, param in params if param.requires_grad}
+            assert set(grouped) == trainable
+            assert len(grouped) == sum(len(group['params']) for group in optimizer.param_groups)
+            before_values = {name: param.detach().float().cpu().tolist()
+                             for name, param in params}
+            group_info = {}
+            for name, param in params:
+                if param.requires_grad:
+                    group = grouped[id(param)]
+                    lr = .003 if '.visual.merger.' in name else (
+                        .002 if '.visual.' in name else .01)
+                    assert group['lr'] == lr
+                    assert group['weight_decay'] in (0., .1)
+                    group_info[name] = {'lr': group['lr'], 'wd': group['weight_decay']}
+            for step in range(3):
+                for name, param in params:
+                    if param.requires_grad:
+                        param.grad = torch.ones_like(param) * (step + 1)
+                        assert param.grad.device.type == 'cuda'
+                optimizer.step()
+            assert all(param.device.type == 'cuda' for _, param in params)
+            results.append({
+                'peft': use_peft,
+                'trainable_count': len(trainable),
+                'groups': group_info,
+                'before': before_values,
+                'after': {name: param.detach().float().cpu().tolist()
+                          for name, param in params},
+            })
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'device': 'cuda',
+                      'fallback_delta': delta, 'steps': 3,
+                      'results': results}, sort_keys=True), flush=True)

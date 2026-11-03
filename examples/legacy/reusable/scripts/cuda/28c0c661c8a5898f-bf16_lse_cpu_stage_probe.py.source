@@ -1,0 +1,42 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 0
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    assert hasattr(torch, '_torch_compat_install_context') == shim
+    x = torch.tensor([[[-1.53125, -1.921875, -1.984375]],
+                      [[-1.328125, -1.828125, -2.578125]]],
+                     dtype=torch.bfloat16, device='cpu')
+    maximum = torch.max(x, dim=0, keepdim=True).values
+    shifted = x - maximum
+    exponent = shifted.exp()
+    summed = exponent.sum(dim=0, keepdim=True)
+    logged = summed.log()
+    if shim and os.environ.get('LSE_STOP_FUSE_LOGGED') == '1':
+        logged.stop_fuse()
+    if shim and os.environ.get('LSE_SYNC_LOGGED') == '1':
+        jt.sync([logged])
+    explicit = (logged + maximum).squeeze(0)
+    intrinsic = torch.logsumexp(x, dim=0)
+    def values(value):
+        assert value.device.type == 'cpu'
+        return value.float().tolist()
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    assert not shim or delta == 0
+    print('LSE_CPU_STAGES=' + json.dumps({
+        'shim': shim, 'fallback_delta': delta, 'device': 'cpu',
+        'maximum': values(maximum), 'shifted': values(shifted),
+        'exponent': values(exponent), 'summed': values(summed),
+        'logged': values(logged), 'explicit': values(explicit),
+        'intrinsic': values(intrinsic),
+    }), flush=True)

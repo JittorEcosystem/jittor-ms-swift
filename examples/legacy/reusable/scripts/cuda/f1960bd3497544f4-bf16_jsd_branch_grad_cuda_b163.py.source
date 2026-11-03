@@ -1,0 +1,36 @@
+import json,os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+import torch.nn.functional as F
+assert hasattr(torch,'_torch_compat_install_context')==shim
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ x=torch.tensor([[1.3984375,.5,.30078125]],dtype=torch.bfloat16,device='cuda')
+ t=torch.tensor([[1.,.5,-.2001953125]],dtype=torch.bfloat16,device='cuda')
+ seed_s=F.log_softmax(x/2.,dim=-1).detach()
+ t_log=F.log_softmax(t/2.,dim=-1).detach()
+ beta=torch.tensor(.5,dtype=torch.bfloat16,device='cuda')
+ lb=torch.log(beta);l1=torch.log1p(-beta)
+ results={}
+ for branch in ('teacher','student','both'):
+  s=seed_s.detach().requires_grad_(True)
+  m=torch.logsumexp(torch.stack([s+l1,t_log+lb]),dim=0)
+  kt=(torch.exp(t_log)*(t_log-m)).sum()
+  ks=(torch.exp(s)*(s-m)).sum()
+  if branch=='teacher': loss=beta*kt
+  elif branch=='student': loss=(1-beta)*ks
+  else:loss=beta*kt+(1-beta)*ks
+  loss.backward()
+  results[branch]={'loss':float(loss.item()),'grad':None if s.grad is None else s.grad.float().cpu().tolist()}
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ if shim:assert delta==0
+ print(json.dumps({'shim':shim,'s_log':seed_s.float().cpu().tolist(),
+  't_log':t_log.float().cpu().tolist(),'branches':results,'fallback_delta':delta},sort_keys=True),flush=True)

@@ -1,0 +1,22 @@
+import json
+import jittor as jt
+from jittor._runtime.fallback import forbid_backend_fallbacks
+
+jt.flags.use_cuda = 1
+with jt.runtime.scope(backend_fallback='error'), forbid_backend_fallbacks():
+    before = jt.core.backend_fallback_count()
+    import torch
+    assert hasattr(torch, '_torch_compat_install_context')
+    assert torch.cuda.is_available()
+    import pytest
+    code = pytest.main([
+        '-q', '--import-mode=importlib',
+        'python/jittor/compat/tests/torch/test_torch_half_precision_numerics.py',
+        '-k', 'test_half_bce_with_logits_result_dtype',
+    ])
+    delta = jt.core.backend_fallback_count() - before
+    print('BCE_HALF_REGRESSION=' + json.dumps({
+        'shim': True, 'use_cuda': bool(jt.flags.use_cuda),
+        'fallback_delta': delta, 'pytest_code': code,
+    }), flush=True)
+    assert code == 0 and delta == 0

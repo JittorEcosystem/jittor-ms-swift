@@ -1,0 +1,33 @@
+import json
+import os
+from contextlib import ExitStack
+
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.rl_core.grpo_algorithm import compute_std_for_dynamic_sampling
+
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    rewards = torch.tensor([[1., float('nan')], [3., float('nan')],
+                            [float('nan'), 2.], [float('nan'), 4.]],
+                           dtype=torch.float32, device='cuda')
+    weights = torch.tensor([1., 0.5], dtype=torch.float32, device='cuda')
+    assert rewards.device.type == weights.device.type == 'cuda'
+    grouped = compute_std_for_dynamic_sampling(rewards, weights, 2)
+    singleton = compute_std_for_dynamic_sampling(rewards, weights, 1)
+    assert grouped.device.type == singleton.device.type == 'cuda'
+    assert grouped.shape == singleton.shape == (4,)
+    output = {'shim': shim, 'cuda': torch.cuda.is_available(), 'device': grouped.device.type,
+              'grouped': grouped.cpu().tolist(), 'singleton': singleton.cpu().tolist(),
+              'fallback_delta': jt.core.backend_fallback_count() - before if shim else None}
+    print(json.dumps(output, sort_keys=True), flush=True)

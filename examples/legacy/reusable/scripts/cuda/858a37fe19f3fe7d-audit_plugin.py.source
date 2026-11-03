@@ -1,0 +1,58 @@
+"""Observe actual public optimizer execution without changing its result."""
+import atexit, functools, json, math, os, weakref
+from contextlib import ExitStack
+from pathlib import Path
+import numpy as np
+import jittor as jt
+import torch
+from transformers import Trainer
+import sys, collections, triton
+from jittor._runtime.fallback import forbid_backend_fallbacks
+ROOT=Path(os.environ['MSW_AUDIT_RUN']);STAGE=os.environ['MSW_AUDIT_STAGE']
+scope=ExitStack();scope.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback='error'));scope.enter_context(forbid_backend_fallbacks())
+initial=int(jt.core.backend_fallback_count())
+def append(name,record):
+    with (ROOT/'logs'/name).open('a') as f:f.write(json.dumps(record)+'\n')
+def receipt(event):append('plugin-runtime.jsonl',dict(event=event,stage=STAGE,pid=os.getpid(),cuda=int(jt.flags.use_cuda),fallback=int(jt.core.backend_fallback_count())-initial))
+receipt('start')
+liger_calls=collections.Counter()
+ops_root=str(ROOT.parent/'options-liger-v1/overlay/liger_kernel/ops')
+def profile_liger(frame,event,arg):
+    if event=='call' and frame.f_code.co_filename.startswith(ops_root):
+        name=frame.f_code.co_name
+        if name.endswith(('_forward','_backward')):liger_calls[name]+=1
+sys.setprofile(profile_liger)
+append('provider.jsonl',dict(stage=STAGE,torch_file=torch.__file__,triton=triton.__version__,triton_run_module=triton.runtime.jit.JITFunction.run.__module__,triton_cache=os.environ.get('TRITON_CACHE_DIR')))
+
+def observe_step(original):
+    @functools.wraps(original)
+    def step(self,*args,**kwargs):
+        parameters=list({id(p):p for group in self.param_groups for p in group['params'] if p.requires_grad}.values())
+        assert parameters and all(p.grad is not None for p in parameters)
+        snapshots=[]
+        for p in parameters:
+            before=p.detach().clone();before.sync()
+            norm=float(p.grad.float().norm().item());assert math.isfinite(norm)
+            snapshots.append((p,before,norm))
+        result=original(self,*args,**kwargs)
+        records=[dict(delta=float((p.detach().float()-before.float()).abs().max().item()),grad_norm=norm,device=str(p.device),dtype=str(p.dtype)) for p,before,norm in snapshots]
+        record=max(records,key=lambda value:value['delta'])
+        record.update(parameter_count=len(records),optimizer_module=type(self).__module__,optimizer_class=type(self).__name__,liger_calls=dict(liger_calls))
+        append('updates-'+STAGE+'.jsonl',record)
+        return result
+    return step
+for optimizer_type in [torch.optim.AdamW]:optimizer_type.step=observe_step(optimizer_type.step)
+original_train=Trainer.train
+def measured_train(self,*args,**kwargs):
+    jt.sync_all(True);torch.cuda.reset_peak_memory_stats()
+    try:return original_train(self,*args,**kwargs)
+    finally:
+        jt.sync_all(True)
+        record=dict(allocated_bytes=int(torch.cuda.max_memory_allocated()),reserved_bytes=int(torch.cuda.max_memory_reserved()),counter='native allocation-event high-water',reset='immediately before actual Trainer.train after sync')
+        (ROOT/'logs'/('allocator-'+STAGE+'.json')).write_text(json.dumps(record))
+Trainer.train=measured_train
+
+def finish():
+    (ROOT/'logs'/('liger-calls-'+STAGE+'.json')).write_text(json.dumps(liger_calls))
+    sys.setprofile(None);receipt('end');scope.close()
+atexit.register(finish)

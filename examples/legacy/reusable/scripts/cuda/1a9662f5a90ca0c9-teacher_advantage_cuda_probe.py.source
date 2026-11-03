@@ -1,0 +1,25 @@
+import json
+import os
+from contextlib import ExitStack
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.rl_core.advantage import compute_teacher_kl_per_token, compute_teacher_logratio
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    teacher = torch.tensor([[-2.0, float('nan'), 0.0], [-0.5, 1.0, -1.2]], dtype=torch.float32, device='cuda')
+    policy = torch.tensor([[-3.0, float('inf'), -1e10], [-1.5, -0.2, -2.0]], dtype=torch.float32, device='cuda')
+    mask = torch.tensor([[1, 0, 0], [1, 1, 0]], dtype=torch.bool, device='cuda')
+    kl = compute_teacher_kl_per_token(teacher, policy, mask)
+    ratio = compute_teacher_logratio(teacher, policy, mask)
+    assert kl.device.type == ratio.device.type == 'cuda'
+    assert torch.isfinite(kl).all() and torch.isfinite(ratio).all()
+    out = {'shim': shim, 'cuda': torch.cuda.is_available(), 'kl': kl.cpu().tolist(), 'logratio': ratio.cpu().tolist(), 'fallback_delta': jt.core.backend_fallback_count()-before if shim else None}
+    print(json.dumps(out, sort_keys=True))

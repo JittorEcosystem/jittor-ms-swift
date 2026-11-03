@@ -1,0 +1,39 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.rl_core.advantage import compute_reward_metrics
+    per_func = torch.tensor([[1., float('nan'), float('nan')],
+                             [1., .5, float('nan')],
+                             [2., .25, float('nan')],
+                             [4., float('nan'), float('nan')]],
+                            device='cuda')
+    rewards = torch.tensor([1., 1., 2., 4.], device='cuda')
+    assert per_func.device.type == rewards.device.type == 'cuda'
+    values = {}
+    for scale in ('group', 'batch'):
+        metric = compute_reward_metrics(rewards, per_func,
+                                        ['main', 'aux', 'missing'], 2, scale)
+        values[scale] = vars(metric)
+        assert 'missing' not in metric.per_func_mean
+        assert 'missing' not in metric.per_func_std
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'cuda': True,
+                      'input_device': 'cuda', 'fallback_delta': delta,
+                      'metrics': values}, sort_keys=True), flush=True)

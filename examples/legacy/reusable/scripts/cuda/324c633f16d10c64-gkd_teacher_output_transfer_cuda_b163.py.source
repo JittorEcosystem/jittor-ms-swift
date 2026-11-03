@@ -1,0 +1,39 @@
+import json, os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+assert torch.cuda.is_available()
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before=jt.core.backend_fallback_count()
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput,gkd_loss
+    student=torch.tensor([[[.3,-.7,1.1,.2],[.9,.1,-.4,.8],[-.2,.5,.3,1.4]]],dtype=torch.bfloat16,device='cuda',requires_grad=True)
+    full=torch.tensor([[[.7,-.1,.4,1.2],[-.4,.2,1.1,.3],[1.2,.1,-.7,.5]]],dtype=torch.bfloat16,device='cpu')
+    labels=torch.tensor([[1,-100,3]],device='cpu')
+    source=TeacherOutput(full_logits=full,labels=labels)
+    source.validate()
+    source.to_device('cuda')
+    assert source.full_logits.device.type==source.labels.device.type=='cuda'
+    topk=source.to_topk(3)
+    assert topk.topk_logprobs.device.type==topk.topk_indices.device.type=='cuda'
+    assert topk.labels.device.type=='cuda'
+    active=topk.select(labels.to('cuda')!=-100)
+    assert active.topk_logprobs.device.type==active.topk_indices.device.type=='cuda'
+    assert active.labels.device.type=='cuda'
+    loss,count=gkd_loss(student,topk,labels.to('cuda'),.5,2.,chunk_size=1)
+    loss.backward()
+    assert loss.device.type==count.device.type==student.grad.device.type=='cuda'
+    delta=jt.core.backend_fallback_count()-before if shim else None
+    if shim: assert delta==0
+    print(json.dumps({'shim':shim,'device':'cuda','loss':float(loss.item()),'count':int(count.item()),
+       'values':topk.topk_logprobs.float().cpu().tolist(),
+       'indices':topk.topk_indices.cpu().tolist(),
+       'active_labels':active.labels.cpu().tolist(),
+       'grad':student.grad.float().cpu().tolist(),'fallback_delta':delta},sort_keys=True),flush=True)

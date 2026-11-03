@@ -1,0 +1,42 @@
+import json
+import os
+from contextlib import ExitStack
+
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.rl_core.data import GRPOSample
+from swift.rl_core.grpo_algorithm import score_completions
+
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+assert torch.cuda.is_available()
+
+def sync_reward(completions, **kwargs):
+    return [float(len(text)) for text in completions]
+
+class AsyncReward:
+    async def __call__(self, completions, **kwargs):
+        return [0.5, None]
+
+samples = [GRPOSample(messages=[{'role': 'assistant', 'content': text}], extra={})
+           for text in ('a', 'bb')]
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    rewards = score_completions(samples, [sync_reward, AsyncReward()],
+                                [None, None], False, torch.device('cuda'))
+    assert rewards.device.type == 'cuda'
+    assert rewards.shape == (2, 2)
+    assert torch.isnan(rewards[1, 1]).item()
+    rows = rewards.cpu().tolist()
+    rows[1][1] = None
+    assert rows == [[1.0, 0.5], [2.0, None]]
+    print(json.dumps({'shim': shim, 'cuda': torch.cuda.is_available(),
+                      'device': rewards.device.type, 'rows': rows,
+                      'fallback_delta': jt.core.backend_fallback_count() - before if shim else None},
+                     sort_keys=True), flush=True)

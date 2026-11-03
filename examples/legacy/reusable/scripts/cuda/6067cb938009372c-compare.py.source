@@ -1,0 +1,71 @@
+import os,json,numpy as np
+from pathlib import Path
+r=Path(os.environ["TUNER_RUN"])
+a=np.load(r/"native.npz");b=np.load(r/"shim.npz")
+assert set(a.files)==set(b.files)
+results={};failures=[]
+for k in a.files:
+ x,y=a[k],b[k];assert x.shape==y.shape
+ err=float(np.max(np.abs(x-y)));scale=max(float(np.max(np.abs(x))),1e-6)
+ tolerance=.02 if "/grad/" in k else .005
+ results[k]={"max_abs":err,"scaled_max":err/scale,"relative_l2":float(np.linalg.norm(x-y)/max(np.linalg.norm(x),1e-12)),"threshold":tolerance}
+ if err/scale>tolerance:failures.append(k)
+(r/"comparison.json").write_text(json.dumps({"fields":results,"failures":failures},indent=2))
+assert not failures,failures
+print("PASS",len(results))
+
+
+# Independent FP64 AdamW moments and parameter update from captured CUDA gradients.
+checks={}
+for mode,arrays in (("native",a),("shim",b)):
+ prev_m=np.zeros_like(arrays["0/grad/model.norm.weight"],dtype=np.float64)
+ prev_v=np.zeros_like(prev_m)
+ prev_p=1+(np.arange(prev_m.size)%17-8)*.001
+ for step in range(3):
+  grad=arrays[f"{step}/grad/model.norm.weight"].astype(np.float64)
+  m=.9*prev_m+.1*grad
+  v=.999*prev_v+.001*grad*grad
+  actual_m=arrays[f"{step}/state/exp_avg"].astype(np.float64)
+  actual_v=arrays[f"{step}/state/exp_avg_sq"].astype(np.float64)
+  actual_p=arrays[f"{step}/param/model.norm.weight"].astype(np.float64)
+  count=float(arrays[f"{step}/state/step"][0])
+  assert count==step+1,(mode,step,count)
+  expected_p=prev_p*(1-1e-5*.01)-1e-5*(m/(1-.9**(step+1)))/(np.sqrt(v/(1-.999**(step+1)))+1e-8)
+  e_m=float(np.max(np.abs(actual_m-m)))
+  e_v=float(np.max(np.abs(actual_v-v)))
+  e_p=float(np.max(np.abs(actual_p-expected_p)))
+  assert e_m<1e-5 and e_v<1e-5 and e_p<1e-5,(mode,step,e_m,e_v,e_p)
+  checks[f"{mode}/{step}/m_abs"]=e_m
+  checks[f"{mode}/{step}/v_abs"]=e_v
+  checks[f"{mode}/{step}/param_abs"]=e_p
+  prev_m=actual_m;prev_v=actual_v;prev_p=actual_p
+(r/"adamw-contract.json").write_text(json.dumps(checks,indent=2))
+print("PUBLIC_CAUSAL_ADAMW_FORMULA_PASS")
+
+# Equivalence of two microbatches with the prior batch-two AdamW run.
+base=Path("/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-public-causal-adamw-v2")
+equivalence={}
+for mode,arrays in (("native",a),("shim",b)):
+ full=np.load(base/(mode+".npz"))
+ for step in range(3):
+  for name in ("input","labels"):
+   got=np.concatenate([arrays[f"{2*step+i}/{name}"] for i in range(2)],axis=0)
+   assert np.array_equal(got,full[f"{step}/{name}"]),(mode,step,name)
+  micro_logits=np.concatenate([arrays[f"{2*step+i}/logits"] for i in range(2)],axis=0)
+  full_logits=full[f"{step}/logits"]
+  logit_err=float(np.max(np.abs(micro_logits-full_logits)))
+  logit_scale=max(float(np.max(np.abs(full_logits))),1e-6)
+  assert logit_err/logit_scale<.005,(mode,step,"logits",logit_err)
+  equivalence[f"{mode}/{step}/logits_scaled"]=logit_err/logit_scale
+  micro_loss=float(np.mean([arrays[f"{2*step+i}/loss"] for i in range(2)]))
+  full_loss=float(full[f"{step}/loss"])
+  assert abs(micro_loss-full_loss)<.005,(mode,step,"loss",micro_loss,full_loss)
+  equivalence[f"{mode}/{step}/loss_abs"]=abs(micro_loss-full_loss)
+  for name,limit in (("grad/model.norm.weight",.02),("param/model.norm.weight",.005),("state/exp_avg",.02),("state/exp_avg_sq",.02),("state/step",.005)):
+   x=arrays[f"{step}/{name}"];y=full[f"{step}/{name}"]
+   err=float(np.max(np.abs(x-y)))
+   scale=max(float(np.max(np.abs(y))),1e-6)
+   assert err/scale<limit,(mode,step,name,err/scale)
+   equivalence[f"{mode}/{step}/{name}/scaled"]=err/scale
+(r/"batch-equivalence.json").write_text(json.dumps(equivalence,indent=2))
+print("PUBLIC_CAUSAL_ADAMW_ACCUM_EQUIVALENCE_PASS")

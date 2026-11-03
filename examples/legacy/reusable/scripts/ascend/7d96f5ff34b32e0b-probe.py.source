@@ -1,0 +1,84 @@
+import json
+import os
+from contextlib import nullcontext
+from pathlib import Path
+
+
+candidate = os.environ['PROBE_MODE'] == 'candidate'
+if candidate:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+
+import torch
+from peft import PeftModel
+from transformers import LlamaForCausalLM
+
+
+def values(tensor):
+    return tensor.detach().float().cpu().numpy().reshape(-1).tolist()
+
+
+def capture(step, loss, parameters, optimizer):
+    gradients = {}
+    weights = {}
+    moments = {}
+    for name, parameter in parameters.items():
+        if parameter.grad is None or not bool(torch.isfinite(parameter.grad).all().item()):
+            raise AssertionError(f'invalid gradient: {name}')
+        gradients[name] = values(parameter.grad)
+        weights[name] = values(parameter)
+        state = optimizer.state[parameter]
+        moments[name] = {'exp_avg': values(state['exp_avg']), 'exp_avg_sq': values(state['exp_avg_sq'])}
+    return {'step': step, 'loss': float(loss.item()), 'gradients': gradients, 'weights': weights, 'moments': moments}
+
+
+mode = os.environ['PROBE_MODE']
+phase = os.environ['PROBE_PHASE']
+run_dir = Path(os.environ['RUN_DIR'])
+checkpoint = run_dir / f'{mode}-checkpoint.pt'
+device = 'npu:0' if candidate else 'cpu'
+scope = jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error') if candidate else nullcontext()
+fallback_scope = forbid_backend_fallbacks() if candidate else nullcontext()
+with scope, fallback_scope:
+    fallback_before = jt.core.backend_fallback_count() if candidate else None
+    base = LlamaForCausalLM.from_pretrained(os.environ['MS_SWIFT_BASE'], torch_dtype=torch.float32).to(device)
+    model = PeftModel.from_pretrained(base, os.environ['PEFT_ADAPTER_PATH'], is_trainable=True)
+    model.train()
+    parameters = {name: parameter for name, parameter in model.named_parameters() if parameter.requires_grad}
+    if len(parameters) != 8 or any('lora_' not in name for name in parameters):
+        raise AssertionError(f'unexpected trainable parameters: {list(parameters)}')
+    optimizer = torch.optim.AdamW(parameters.values(), lr=0.01, weight_decay=0.0)
+    if phase == 'resume':
+        restored = torch.load(checkpoint, map_location=device, weights_only=False)
+        model.load_state_dict(restored['model'], strict=True)
+        optimizer.load_state_dict(restored['optimizer'])
+        if restored['completed_steps'] != 2:
+            raise AssertionError('checkpoint step mismatch')
+        selected = [(3, [1, 17, 19, 21])]
+    elif phase == 'save':
+        selected = [(1, [1, 5, 7, 9]), (2, [1, 11, 13, 15])]
+    else:
+        raise ValueError(phase)
+    trace = []
+    for step, sample in selected:
+        optimizer.zero_grad()
+        input_ids = torch.tensor([sample], dtype=torch.int64, device=device)
+        loss = model(input_ids=input_ids, labels=input_ids).loss
+        if not bool(torch.isfinite(loss).item()):
+            raise AssertionError(f'nonfinite loss at step {step}')
+        loss.backward()
+        optimizer.step()
+        trace.append(capture(step, loss, parameters, optimizer))
+        print(json.dumps({'step': step, 'loss': trace[-1]['loss'], 'gradient_count': len(trace[-1]['gradients'])}, sort_keys=True), flush=True)
+    if phase == 'save':
+        torch.save({'model': model.state_dict(), 'optimizer': optimizer.state_dict(), 'completed_steps': 2}, checkpoint)
+    fallback_count = jt.core.backend_fallback_count() - fallback_before if candidate else None
+    if candidate and fallback_count != 0:
+        raise AssertionError(f'backend fallback count: {fallback_count}')
+
+result = {'mode': mode, 'phase': phase, 'pid': os.getpid(), 'step_id': os.environ.get('SLURM_STEP_ID'),
+          'device': device, 'fallback_count': fallback_count, 'trace': trace}
+result_path = run_dir / f'{mode}-{phase}.json'
+result_path.write_text(json.dumps(result, sort_keys=True))
+print(json.dumps({'result_path': str(result_path), 'pid': result['pid'], 'step_count': len(trace),
+                  'fallback_count': fallback_count}, sort_keys=True))

@@ -1,0 +1,27 @@
+import json,os,runpy
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ module=runpy.run_path('/home/xinshen/projects/ms-swift-cuda/ms-swift/tests/general/test_template_forward_hook.py')
+ template=module['_RebuildingTemplate'].__new__(module['_RebuildingTemplate'])
+ model=module['_Model']()
+ model.device=torch.device('cuda')
+ ids=torch.ones(1,2,dtype=torch.long,device='cuda')
+ args,kwargs=template.pre_forward_hook(model,(),{'input_ids':ids,'output_router_logits':True})
+ assert kwargs['output_router_logits'] is True
+ assert kwargs['inputs_embeds'].device.type=='cuda'
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ if shim:assert delta==0
+ print(json.dumps({'shim':shim,'device':kwargs['inputs_embeds'].device.type,
+  'args_len':len(args),'keys':sorted(kwargs),'values':kwargs['inputs_embeds'].cpu().tolist(),
+  'fallback_delta':delta},sort_keys=True),flush=True)

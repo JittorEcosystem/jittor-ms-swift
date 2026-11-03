@@ -1,0 +1,69 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput, gkd_loss
+
+    model = torch.nn.Linear(4, 4, bias=True).to('cuda')
+    with torch.no_grad():
+        model.weight.copy_(torch.eye(4, device='cuda'))
+        model.bias.zero_()
+    lr = float(os.environ.get('GKD_PROBE_LR', '.05'))
+    optimizer = torch.optim.SGD(model.parameters(), lr=lr, momentum=.9)
+    inputs = torch.tensor(
+        [[[.3, -.7, 1.1, .2], [.9, .1, -.4, .8],
+          [-.2, .5, .3, 1.4]]], dtype=torch.float32, device='cuda')
+    values = torch.tensor(
+        [[[2., 1., -.5], [float('-inf')] * 3,
+          [1., .5, -.2]]], dtype=torch.bfloat16, device='cuda')
+    indices = torch.tensor([[[2, 0, 3], [0, 1, 2], [3, 1, 2]]], device='cuda')
+    labels = torch.tensor([[1, 2, 3]], device='cuda')
+    trajectory = []
+    for step in range(3):
+        optimizer.zero_grad()
+        logits = model(inputs).to(torch.bfloat16)
+        total, count = gkd_loss(
+            logits, TeacherOutput(topk_logprobs=values, topk_indices=indices),
+            labels, .5, 2., chunk_size=1)
+        loss = total / count
+        assert logits.device.type == total.device.type == count.device.type == loss.device.type == 'cuda'
+        assert int(count.item()) == 2
+        loss.backward()
+        grads = {}
+        for name, param in model.named_parameters():
+            assert param.device.type == 'cuda'
+            assert param.grad is not None and param.grad.device.type == 'cuda'
+            grads[name] = param.grad.detach().float().cpu().tolist()
+        snapshot = {'step': step, 'loss': float(loss.item()), 'grads': grads}
+        optimizer.step()
+        snapshot['params'] = {
+            name: param.detach().float().cpu().tolist()
+            for name, param in model.named_parameters()}
+        snapshot['momentum'] = {}
+        for name, param in model.named_parameters():
+            state = optimizer.state[param]
+            assert 'momentum_buffer' in state
+            buf = state['momentum_buffer']
+            assert buf.device.type == 'cuda'
+            snapshot['momentum'][name] = buf.detach().float().cpu().tolist()
+        trajectory.append(snapshot)
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'cuda': True, 'device': 'cuda', 'lr': lr,
+                      'fallback_delta': delta, 'trajectory': trajectory},
+                     sort_keys=True, allow_nan=False), flush=True)

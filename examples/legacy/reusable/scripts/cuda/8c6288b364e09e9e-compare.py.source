@@ -1,0 +1,68 @@
+import csv, json, math, os, statistics
+from pathlib import Path
+run=Path(os.environ['SERVICE_RUN_ROOT'])
+def load(path): return json.loads(path.read_text())
+native=load(run/'native-response.json')
+shim=load(run/'shim-response.json')
+assert len(native['rows'])==len(shim['rows'])==12
+assert native['warmup_count']==shim['warmup_count']==2
+assert native['steady_count']==shim['steady_count']==10
+for field in ('text','finish_reason','usage','model'):
+    assert [row[field] for row in native['rows']]==[row[field] for row in shim['rows']], field
+
+def memory(phase):
+    path=run/f'{phase}-nvidia-smi.csv'
+    allowed={line.strip() for line in (run/f'{phase}-pids.txt').read_text().splitlines() if line.strip()}
+    samples=[]
+    for row in csv.reader(path.open()):
+        if len(row)<2: continue
+        try:
+            pid=row[0].strip()
+            if str(int(pid)) in allowed: samples.append((int(pid),int(row[1].strip())))
+        except ValueError: continue
+    assert len(samples)>=10,(phase,len(samples))
+    by_pid={}
+    for pid,mib in samples: by_pid[pid]=max(mib,by_pid.get(pid,0))
+    return {'samples':len(samples),'process_peak_mib':max(by_pid.values()),'pid_peaks_mib':by_pid}
+
+nm=memory('native')
+sm=memory('shim')
+steady_n=[row['elapsed_ms'] for row in native['rows'][2:]]
+steady_s=[row['elapsed_ms'] for row in shim['rows'][2:]]
+def p95(values): return sorted(values)[math.ceil(.95*len(values))-1]
+def throughput(rows,latencies):
+    tokens=sum(row['usage']['completion_tokens'] for row in rows[2:])
+    return tokens/(sum(latencies)/1000)
+cache_warm=json.loads((run/'shim-cache-after-warmup.json').read_text())
+cache_steady=json.loads((run/'shim-cache-after-steady.json').read_text())
+assert cache_warm==cache_steady, 'JIT shared-library cache changed during measured requests'
+assert run.joinpath('gpu-uuid-native.txt').read_text()==run.joinpath('gpu-uuid-shim.txt').read_text()
+rows=[line.strip() for line in (run/'shim-bootstrap.log').read_text().splitlines() if line.strip()]
+starts={line.split()[1] for line in rows if line.startswith('start ')}
+ends={line.split()[1] for line in rows if line.startswith('end ')}
+assert len(starts)>=2 and starts==ends, (starts,ends,rows)
+assert all('use_cuda=1' in line and 'marker=True' in line and 'fallback=0' in line for line in rows)
+for phase in ('native','shim'):
+    health=(run/f'{phase}-readiness.log').read_text()
+    assert 'health_http=200' in health
+    assert 'actual_port=' in health
+result={
+  'run_key':'20261011-qwen2-service-infer-l5-v2',
+  'native_median_ms':statistics.median(steady_n),
+  'shim_median_ms':statistics.median(steady_s),
+  'native_p95_ms':p95(steady_n),
+  'shim_p95_ms':p95(steady_s),
+  'shim_over_native_median':statistics.median(steady_s)/statistics.median(steady_n),
+  'native_completion_tokens_per_second':throughput(native['rows'],steady_n),
+  'shim_completion_tokens_per_second':throughput(shim['rows'],steady_s),
+  'native_memory':nm,
+  'shim_memory':sm,
+  'same_gpu_uuid':True,
+  'responses_equal':True,
+  'strict_cuda_and_fallback_zero_all_shim_processes':True,
+  'post_warmup_cache_stable':True,
+  'warmup_requests':2,
+  'steady_requests':10,
+}
+(run/'comparison.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result,indent=2))

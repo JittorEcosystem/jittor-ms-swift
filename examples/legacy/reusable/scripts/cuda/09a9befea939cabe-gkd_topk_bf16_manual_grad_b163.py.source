@@ -1,0 +1,67 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+import torch.nn.functional as F
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    x = torch.tensor([[1.1015625, 0.30078125, 0.2001953125],
+                      [1.3984375, 0.5, 0.30078125]],
+                     dtype=torch.bfloat16, device='cuda', requires_grad=True)
+    t = torch.tensor([[2.0, 1.0, -0.5], [1.0, 0.5, -0.2001953125]],
+                     dtype=torch.bfloat16, device='cuda')
+    s_scaled = x / 2.
+    s_scaled.retain_grad()
+    t_scaled = t / 2.
+    beta = torch.tensor(.5, dtype=x.dtype, device='cuda')
+    log_beta = torch.log(beta)
+    log_one_minus = torch.log1p(-beta)
+    total = s_scaled.new_zeros(())
+    stages = []
+    for i in range(2):
+        s_log = F.log_softmax(s_scaled[i:i + 1], dim=-1)
+        t_log = F.log_softmax(t_scaled[i:i + 1], dim=-1)
+        s_offset = s_log + log_one_minus
+        t_offset = t_log + log_beta
+        mixture = torch.logsumexp(torch.stack([s_offset, t_offset]), dim=0)
+        t_exp = torch.exp(t_log)
+        s_exp = torch.exp(s_log)
+        k_t = (t_exp * (t_log - mixture)).sum(-1)
+        k_s = (s_exp * (s_log - mixture)).sum(-1)
+        jsd = beta * k_t + (1 - beta) * k_s
+        total = total + jsd.sum()
+        for v in (s_log, s_offset, mixture, s_exp, k_s, k_t):
+            v.retain_grad()
+        stages.append((s_log, s_offset, mixture, s_exp, k_s, k_t))
+    total.backward()
+
+    def snap(v):
+        assert v is not None and v.device.type == 'cuda'
+        return {'dtype': str(v.dtype), 'value': v.detach().float().cpu().tolist()}
+
+    names = ('s_log', 's_offset', 'mixture', 's_exp', 'k_s', 'k_t')
+    trace = {'total': snap(total), 's_scaled_grad': snap(s_scaled.grad),
+             'x_grad': snap(x.grad)}
+    for i, group in enumerate(stages):
+        for name, v in zip(names, group):
+            trace[f'{name}_grad_{i}'] = snap(v.grad)
+        s_offset, mixture = group[1], group[2]
+        trace[f's_offset_formula_grad_{i}'] = snap(
+            torch.exp(s_offset - mixture) * mixture.grad)
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'fallback_delta': delta,
+                      'trace': trace}, sort_keys=True), flush=True)

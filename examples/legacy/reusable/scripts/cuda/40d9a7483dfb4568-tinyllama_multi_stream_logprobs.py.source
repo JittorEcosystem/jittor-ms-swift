@@ -1,0 +1,41 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim
+assert torch.cuda.is_available()
+from swift import TransformersEngine
+from swift.infer_engine import InferRequest, RequestConfig
+
+model = '/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    engine = TransformersEngine(model, model_type='llama', template_type='llama', max_batch_size=2, torch_dtype=torch.bfloat16)
+    requests = [InferRequest([{'role': 'user', 'content': prompt}]) for prompt in ('Hello', 'What is 1+1?')]
+    streams = engine.infer(requests, request_config=RequestConfig(temperature=0, max_tokens=4, stream=True,
+                                                                  logprobs=True, top_logprobs=2))
+    results = []
+    for stream in streams:
+        chunks = []
+        for chunk in stream:
+            if chunk is None:
+                continue
+            choice = chunk.choices[0]
+            lp = choice.logprobs
+            payload = lp.model_dump() if hasattr(lp, 'model_dump') else lp
+            chunks.append({'delta': choice.delta.content, 'finish_reason': choice.finish_reason, 'logprobs': payload})
+        results.append({'chunks': chunks, 'text': ''.join(chunk['delta'] or '' for chunk in chunks)})
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    device = str(next(engine.model.parameters()).device)
+    assert device.startswith('cuda') and (not shim or (jt.flags.use_cuda and delta == 0))
+    print('MULTI_STREAM_LOGPROBS_RESULT=' + json.dumps({'shim': shim, 'device': device, 'fallback_delta': delta,
+        'results': results}, ensure_ascii=False), flush=True)

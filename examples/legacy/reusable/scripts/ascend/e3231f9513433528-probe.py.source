@@ -1,0 +1,59 @@
+import json
+import os
+from contextlib import nullcontext
+
+if os.environ['PROBE_MODE'] == 'candidate':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+
+import torch
+from peft import PeftModel
+from transformers import LlamaForCausalLM
+
+
+candidate = os.environ['PROBE_MODE'] == 'candidate'
+device = 'npu:0' if candidate else 'cpu'
+scope = jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error') if candidate else nullcontext()
+fallback_scope = forbid_backend_fallbacks() if candidate else nullcontext()
+with scope, fallback_scope:
+    fallback_before = jt.core.backend_fallback_count() if candidate else None
+    base = LlamaForCausalLM.from_pretrained(os.environ['MS_SWIFT_BASE'], torch_dtype=torch.float32).to(device)
+    model = PeftModel.from_pretrained(base, os.environ['PEFT_ADAPTER_PATH'], is_trainable=True)
+    model.train()
+    parameters = {name: parameter for name, parameter in model.named_parameters() if parameter.requires_grad}
+    if len(parameters) != 8 or any('lora_' not in name for name in parameters):
+        raise AssertionError(f'unexpected trainable parameters: {list(parameters)}')
+    before = {name: parameter.detach().clone() for name, parameter in parameters.items()}
+    optimizer = torch.optim.AdamW(parameters.values(), lr=0.01, weight_decay=0.0)
+    input_ids = torch.tensor([[1, 5, 7, 9]], dtype=torch.int64, device=device)
+    output = model(input_ids=input_ids, labels=input_ids)
+    loss = output.loss
+    if not bool(torch.isfinite(loss).item()):
+        raise AssertionError(f'nonfinite loss: {loss}')
+    loss.backward()
+    gradient_abs = {}
+    for name, parameter in parameters.items():
+        if parameter.grad is None:
+            raise AssertionError(f'missing gradient: {name}')
+        if not bool(torch.isfinite(parameter.grad).all().item()):
+            raise AssertionError(f'nonfinite gradient: {name}')
+        gradient_abs[name] = float(parameter.grad.float().abs().sum().item())
+    optimizer.step()
+    update_abs = {name: float((parameter.detach() - before[name]).float().abs().sum().item()) for name, parameter in parameters.items()}
+    if not any(value > 0 for value in update_abs.values()):
+        raise AssertionError('optimizer did not update any LoRA parameter')
+    fallback_count = jt.core.backend_fallback_count() - fallback_before if candidate else None
+
+result = {
+    'mode': os.environ['PROBE_MODE'],
+    'torch_path': getattr(torch, '__file__', None),
+    'device': str(loss.device),
+    'loss': float(loss.item()),
+    'trainable_count': len(parameters),
+    'gradient_abs': gradient_abs,
+    'update_abs': update_abs,
+    'fallback_count': fallback_count,
+}
+if candidate and fallback_count != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

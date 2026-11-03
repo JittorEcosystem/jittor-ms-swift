@@ -1,0 +1,70 @@
+import json
+from pathlib import Path
+import numpy as np
+from safetensors import safe_open
+
+p=Path(__file__).parent
+modes=('native','shim');phases=('continuous','split','resume');ranks=(0,1)
+a={(mode,phase,rank):np.load(p/f'{mode}-{phase}-rank{rank}.npz') for mode in modes for phase in phases for rank in ranks}
+fail=[];cross={};intra={};formula={};checkpoints={};fallbacks={}
+def metric(x,y):
+ if x.shape!=y.shape:return {'shape_x':list(x.shape),'shape_y':list(y.shape),'shape_mismatch':True}
+ d=np.asarray(x,dtype=np.float64)-np.asarray(y,dtype=np.float64)
+ return {'max_abs':float(np.max(np.abs(d))),'scaled_max':float(np.max(np.abs(d)))/max(float(np.max(np.abs(x))),1e-6),'relative_l2':float(np.linalg.norm(d))/max(float(np.linalg.norm(x)),1e-12)}
+for mode in modes:
+ for rank in ranks:
+  c=a[mode,'continuous',rank]
+  for phase in ('split','resume'):
+   b=a[mode,phase,rank]
+   for key in b.files:
+    ck='2/'+key.split('/',1)[1] if phase=='resume' else key
+    tag=f'{mode}/rank{rank}/{phase}/{key}'
+    z=metric(c[ck],b[key]);intra[tag]=z
+    if z.get('shape_mismatch') or z['max_abs']>1e-6:fail.append('intra/'+tag)
+for phase in phases:
+ for rank in ranks:
+  n=a['native',phase,rank];s=a['shim',phase,rank]
+  if set(n.files)!=set(s.files):fail.append(f'fields/{phase}/rank{rank}')
+  j=json.loads((p/f'shim-{phase}-rank{rank}.json').read_text())
+  fallbacks[f'{phase}/rank{rank}']=j['fallback']
+  if j['fallback']!=0 or j['fields']!=len(s.files) or j['steps']!=(2 if phase=='split' else 3):fail.append(f'fallback_or_fields/{phase}/rank{rank}')
+  for key in n.files:
+   tag=f'{phase}/rank{rank}/{key}';z=metric(n[key],s[key]);cross[tag]=z
+   if z.get('shape_mismatch'):fail.append('shape/'+tag);continue
+   tol=.02 if '/grad/' in key else .005
+   if z['scaled_max']>tol:fail.append('cross/'+tag)
+for mode in modes:
+ for phase in phases:
+  steps=(0,1,2) if phase=='continuous' else ((0,1) if phase=='split' else (0,))
+  for step in steps:
+   z=np.concatenate([a[mode,phase,rank][f'{step}/embedding'].astype(np.float64) for rank in ranks])
+   if z.shape[0]%4:fail.append(f'group_shape/{mode}/{phase}/{step}');continue
+   n=z.shape[0]//4;groups=z.reshape(n,4,-1);q=groups[:,0];docs=groups[:,1:].reshape(3*n,-1)
+   logits=q@docs.T/0.1;targets=np.arange(n)*3
+   rowmax=logits.max(axis=1);lse=rowmax+np.log(np.exp(logits-rowmax[:,None]).sum(axis=1))
+   expected=float(np.mean(lse-logits[np.arange(n),targets]))
+   for rank in ranks:
+    actual=float(a[mode,phase,rank][f'{step}/loss'])
+    err=abs(actual-expected);tag=f'{mode}/{phase}/rank{rank}/step{step}'
+    formula[tag]={'actual':actual,'expected':expected,'abs_error':err}
+    if err>=1e-5:fail.append('formula/'+tag)
+   p0=a[mode,phase,0][f'{2 if phase=="resume" else step}/param/model.norm.weight']
+   p1=a[mode,phase,1][f'{2 if phase=="resume" else step}/param/model.norm.weight']
+   if not np.allclose(p0,p1,rtol=0,atol=1e-6):fail.append(f'rank_param/{mode}/{phase}/{step}')
+for mode in modes:
+ cp=p/f'{mode}-split/checkpoint-2'
+ files=('model.safetensors','optimizer.pt','scheduler.pt','rng_state_0.pth','rng_state_1.pth','trainer_state.json')
+ info={'files':{f:(cp/f).stat().st_size for f in files}}
+ st=json.loads((cp/'trainer_state.json').read_text());info['global_step']=st['global_step']
+ if st['global_step']!=2:fail.append(f'checkpoint_step/{mode}')
+ with safe_open(cp/'model.safetensors',framework='np') as sf:
+  keys=list(sf.keys());info['tensor_count']=len(keys)
+  norm=sf.get_tensor('model.norm.weight')
+  z=metric(a[mode,'split',0]['1/param/model.norm.weight'],norm)
+  info['norm_vs_step2']=z
+  if z.get('shape_mismatch') or z['max_abs']>1e-6:fail.append(f'checkpoint_norm/{mode}')
+ checkpoints[mode]=info
+out={'cross':cross,'intra':intra,'formula':formula,'fallbacks':fallbacks,'checkpoints':checkpoints,'failures':fail}
+(p/'comparison.json').write_text(json.dumps(out,indent=2))
+assert not fail,fail
+print('QWEN_DDP_STATELESS_RESUME_PASS',len(cross),len(intra),len(formula),fallbacks,{k:v['tensor_count'] for k,v in checkpoints.items()})

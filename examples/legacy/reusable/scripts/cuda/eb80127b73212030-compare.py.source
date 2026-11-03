@@ -1,0 +1,44 @@
+import os,json,numpy as np
+from pathlib import Path
+r=Path(os.environ["TUNER_RUN"])
+a=np.load(r/"native.npz");b=np.load(r/"shim.npz")
+assert set(a.files)==set(b.files)
+results={};failures=[]
+for k in a.files:
+ x,y=a[k],b[k];assert x.shape==y.shape
+ err=float(np.max(np.abs(x-y)));scale=max(float(np.max(np.abs(x))),1e-6)
+ tolerance=.02 if "/grad/" in k else .005
+ results[k]={"max_abs":err,"scaled_max":err/scale,"relative_l2":float(np.linalg.norm(x-y)/max(np.linalg.norm(x),1e-12)),"threshold":tolerance}
+ if err/scale>tolerance:failures.append(k)
+(r/"comparison.json").write_text(json.dumps({"fields":results,"failures":failures},indent=2))
+assert not failures,failures
+print("PASS",len(results))
+
+# Verify public Trainer clipping against its unclipped first step and each SGD update.
+base=Path("/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-public-classifier-trainer")
+checks={}
+for mode,arrays in (("native",a),("shim",b)):
+ unclipped=np.load(base/(mode+".npz"))["0/grad/score.weight"]
+ norm=float(np.linalg.norm(unclipped.astype(np.float64)))
+ assert norm>.1,norm
+ expected=unclipped*min(1.,.1/(norm+1e-6))
+ actual=arrays["0/grad/score.weight"]
+ err=float(np.max(np.abs(expected-actual)))
+ assert err<1e-4,(mode,err)
+ checks[mode+"/first_unclipped_norm"]=norm
+ checks[mode+"/first_clip_formula_max_abs"]=err
+ for step in range(3):
+  grad=arrays[f"{step}/grad/score.weight"]
+  gradnorm=float(np.linalg.norm(grad.astype(np.float64)))
+  assert .0999<gradnorm<.1001,(mode,step,gradnorm)
+  after=arrays[f"{step}/param/score.weight"]
+  if step:
+   before=arrays[f"{step-1}/param/score.weight"]
+  else:
+   before=((np.arange(after.size).reshape(after.shape)%23-11)*.001).astype(after.dtype)
+  update_error=float(np.max(np.abs(after-(before-1e-5*grad))))
+  assert update_error<1e-6,(mode,step,update_error)
+  checks[f"{mode}/{step}/clipped_norm"]=gradnorm
+  checks[f"{mode}/{step}/sgd_update_max_abs"]=update_error
+(r/"clip-contract.json").write_text(json.dumps(checks,indent=2))
+print("TRAINER_CLIP_CONTRACT_PASS")

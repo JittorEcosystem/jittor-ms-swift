@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export PYTHONPYCACHEPREFIX="/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-checkpoint-no-grad/pycache"
+ENV=/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311
+ROOT=/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/ms-swift-cuda-3008-d99
+MS=/home/xinshen/projects/ms-swift-cuda/ms-swift
+export PYTHONPATH="$ROOT/python:$MS"
+export JITTOR_TORCH_SHIM=1 JITTOR_TORCH_PROJECT_ROOT="$ROOT"
+export JITTOR_HOME="$ENV/jittor-home"
+export JT_BUILD_PYTHON_CONFIG_PATH="$ENV/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11-config"
+export JT_CUDA_KERNEL_MATH=strict JT_USE_PARALLEL_OP_COMPILER=0
+export use_cutt=0 use_nccl=0 use_mkl=0 MAX_JOBS=4
+export CPLUS_INCLUDE_PATH=/home/xinshen/_state/cuda-ms-swift/c4-flash-probe/overlay
+export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+hostname
+nvidia-smi --query-gpu=name,uuid,driver_version --format=csv
+cd "$MS"
+export ENV_RUN="$ENV"
+export TUNER_RUN="/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-checkpoint-no-grad"
+env -u JITTOR_TORCH_SHIM -u JITTOR_TORCH_PROJECT_ROOT PYTHONPATH="$MS" "$ENV/venv/bin/python" "$TUNER_RUN/probe.py" native > "$TUNER_RUN/native.log" 2>&1
+"$ENV/venv/bin/python" "$TUNER_RUN/probe.py" shim > "$TUNER_RUN/shim.log" 2>&1
+env -u JITTOR_TORCH_SHIM -u JITTOR_TORCH_PROJECT_ROOT PYTHONPATH="" "$ENV/venv/bin/python" "$TUNER_RUN/compare.py"

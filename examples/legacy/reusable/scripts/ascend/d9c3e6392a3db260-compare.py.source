@@ -1,0 +1,24 @@
+import json
+from pathlib import Path
+
+
+run_dir = Path(__file__).parent
+def result(name):
+    lines = (run_dir / name).read_text().splitlines()
+    return json.loads(next(line for line in reversed(lines) if line.startswith('{')))
+
+
+oracle = result('oracle.log')
+candidate = result('candidate-fixed.log')
+if oracle['trainable_count'] != candidate['trainable_count']:
+    raise AssertionError('trainable parameter count differs')
+diffs = {}
+for field in ('gradient_abs', 'update_abs'):
+    if set(oracle[field]) != set(candidate[field]):
+        raise AssertionError(f'{field} keys differ')
+    diffs[field] = max(abs(oracle[field][key] - candidate[field][key]) for key in oracle[field])
+diffs['loss'] = abs(oracle['loss'] - candidate['loss'])
+limits = {'gradient_abs': 1e-4, 'update_abs': 1e-5, 'loss': 1e-5}
+if any(diffs[field] > limits[field] for field in diffs):
+    raise AssertionError({'diffs': diffs, 'limits': limits})
+print(json.dumps({'max_abs_diff': diffs, 'diagnostic_limits': limits, 'parameter_count': oracle['trainable_count']}, sort_keys=True))

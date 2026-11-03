@@ -1,0 +1,22 @@
+import json,os,sys
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+assert torch.cuda.is_available()
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ from swift.pipelines import infer_main
+ sys.argv=['swift infer']+sys.argv[1:]
+ result=infer_main()
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ if shim:assert delta==0
+ print(json.dumps({'shim':shim,'device':'cuda','use_cuda':bool(jt.flags.use_cuda) if shim else True,
+  'fallback_delta':delta,'result_type':type(result).__name__}),flush=True)

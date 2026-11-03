@@ -1,0 +1,51 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ calls=[]
+ def function(x,w):
+  calls.append(bool(torch.is_grad_enabled()))
+  value=torch.sin(x@w)
+  return value,value.square()
+ x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ w=torch.tensor([[.2,.3],[.4,.5],[.6,.7]],device="cuda",requires_grad=True)
+ if mode=="native":
+  from torch.utils.checkpoint import checkpoint
+  outputs=checkpoint(function,x,w,use_reentrant=False)
+ else:
+  class Recompute(jt.Function):
+   def execute(self,x,w):
+    self.inputs=[x.detach(),w.detach()]
+    with jt.no_grad():
+     outputs=function(x,w)
+     for value in outputs:value.sync()
+    return tuple(value.start_grad() for value in outputs)
+   def grad(self,*grads):
+    with jt.enable_grad():
+     values=[value.detach().start_grad() for value in self.inputs]
+     outputs=function(*values)
+     loss=sum((out*gradient).sum() for out,gradient in zip(outputs,grads) if gradient is not None)
+     return tuple(jt.grad(loss,values))
+  outputs=Recompute()(x,w)
+ loss=outputs[0].sum()+outputs[1].sum()*.3
+ loss.backward()
+ assert len(calls)==2,calls
+ saved={}
+ for name,value in (("output",outputs[0]),("square",outputs[1]),("loss",loss),("grad/x",x.grad),("grad/w",w.grad)):
+  assert value is not None and value.device.type=="cuda",name
+  array=value.detach().float().cpu().numpy().copy()
+  assert np.isfinite(array).all()
+  saved[name]=array.reshape(-1) if name=="loss" else array
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps({"calls_grad_enabled":calls,"fallback":fallback,"device":"cuda","prototype_only":True}))
+ print("RECOMPUTE_PROTOTYPE",calls,fallback)

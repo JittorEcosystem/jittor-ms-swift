@@ -1,0 +1,75 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode,phase=sys.argv[1:];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context") == (mode=="shim")
+ from swift.model import get_model_processor
+ from swift.tuners import Swift,LoHaConfig
+ model,_=get_model_processor("/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",torch_dtype=torch.float32,device_map="cuda:0",model_type="qwen2",attn_impl="eager",download_model=False)
+ model=Swift.prepare_model(model,LoHaConfig(task_type="CAUSAL_LM",r=2,alpha=4,target_modules=["q_proj","v_proj"],rank_dropout=0.0,module_dropout=0.0))
+ model.to("cuda").train()
+ params=[(n,p) for n,p in model.named_parameters() if p.requires_grad]
+ assert params and all("hada_" in n for n,p in params)
+ assert all(p.device.type=="cuda" for p in model.parameters())
+ with torch.no_grad():
+  for n,p in params:
+   p.copy_((torch.arange(p.numel(),device="cuda",dtype=torch.float32).reshape(p.shape)%23-11)*0.001)
+ opt=torch.optim.SGD([p for n,p in params],lr=0.01,momentum=0.9)
+ scheduler=torch.optim.lr_scheduler.StepLR(opt,step_size=1,gamma=0.8)
+ checkpoint=run/(mode+"-checkpoint.pt")
+ start=0
+ if phase=="resume":
+  state=torch.load(checkpoint,map_location="cuda",weights_only=False)
+  with torch.no_grad():
+   for n,p in params:p.copy_(state["params"][n])
+  opt.load_state_dict(state["optimizer"])
+  scheduler.load_state_dict(state["scheduler"])
+  torch.set_rng_state(state["rng_cpu"].cpu())
+  torch.cuda.set_rng_state(state["rng_cuda"].cpu())
+  start=state["cursor"]
+  assert start==2
+ else:
+  torch.manual_seed(42)
+ saved={}
+ def capture(name,value):
+  assert value.device.type=="cuda",name
+  a=value.detach().float().cpu().numpy().copy()
+  assert np.isfinite(a).all(),name
+  saved[name]=a
+ for step in range(start,3):
+  saved[f"{step}/rng"]=torch.randint(0,100000,(8,),device="cuda").cpu().numpy().copy()
+  ids=torch.tensor([[1+step,2,3,4,5,6,7,8]],device="cuda")
+  labels=ids.clone();labels[:,:2]=-100
+  opt.zero_grad()
+  for n,p in params:capture(f"{step}/before/{n}",p)
+  output=model(input_ids=ids,attention_mask=torch.ones_like(ids),labels=labels,use_cache=False,output_hidden_states=True)
+  for layer,hidden in enumerate(output.hidden_states):capture(f"{step}/hidden/{layer:02d}",hidden)
+  capture(f"{step}/loss",output.loss)
+  capture(f"{step}/logits",output.logits)
+  output.loss.backward()
+  for n,p in params:
+   assert p.grad is not None,n
+   capture(f"{step}/grad/{n}",p.grad)
+  opt.step()
+  for n,p in params:
+   capture(f"{step}/param/{n}",p)
+   momentum=opt.state[p]["momentum_buffer"]
+   if mode=="shim":momentum=torch.as_tensor(momentum)
+   capture(f"{step}/momentum/{n}",momentum)
+  scheduler.step()
+  saved[f"{step}/lr"]=np.asarray([opt.param_groups[0]["lr"]])
+  if step==1 and phase=="fresh":
+   torch.save({"params":{n:p.detach().cpu().clone() for n,p in params},"optimizer":opt.state_dict(),"scheduler":scheduler.state_dict(),"rng_cpu":torch.get_rng_state(),"rng_cuda":torch.cuda.get_rng_state(),"cursor":2},checkpoint)
+  print("STEP",step,float(output.loss.item()),flush=True)
+ torch.cuda.synchronize()
+ np.savez(run/(mode+"-"+phase+".npz"),**saved)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ (run/(mode+"-"+phase+".json")).write_text(json.dumps({"fields":len(saved),"trainable":[n for n,p in params],"fallback":fallback,"device":"cuda","steps":3}))

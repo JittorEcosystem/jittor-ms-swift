@@ -1,0 +1,87 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+import torch.nn.functional as F
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput, extract_active, gkd_loss
+
+    student = torch.tensor(
+        [[[0.3, -0.7, 1.1, 0.2], [0.9, 0.1, -0.4, 0.8],
+          [-0.2, 0.5, 0.3, 1.4]]],
+        dtype=torch.bfloat16, device='cuda', requires_grad=True)
+    values = torch.tensor(
+        [[[2.0, 1.0, -0.5], [float('-inf')] * 3,
+          [1.0, 0.5, -0.2]]], dtype=torch.bfloat16, device='cuda')
+    indices = torch.tensor(
+        [[[2, 0, 3], [0, 1, 2], [3, 1, 2]]],
+        dtype=torch.int64, device='cuda')
+    labels = torch.tensor([[1, 2, 3]], dtype=torch.int64, device='cuda')
+    trace = {}
+
+    def snap(name, value):
+        assert value.device.type == 'cuda', (name, value.device)
+        trace[name] = {'dtype': str(value.dtype), 'shape': list(value.shape),
+                       'value': value.detach().float().cpu().tolist()}
+        return value
+
+    active, teacher, count = extract_active(
+        student, TeacherOutput(topk_logprobs=values, topk_indices=indices), labels)
+    snap('active', active)
+    snap('teacher_topk', teacher.topk_logprobs)
+    snap('indices', teacher.topk_indices)
+    s_gather = snap('s_gather', torch.gather(active, -1, teacher.topk_indices))
+    s_scaled = snap('s_scaled', s_gather / 2.)
+    t_scaled = snap('t_scaled', teacher.topk_logprobs / 2.)
+    beta_t = torch.tensor(0.5, dtype=s_scaled.dtype, device='cuda')
+    log_beta = snap('log_beta', torch.log(beta_t))
+    log_one_minus = snap('log_one_minus', torch.log1p(-beta_t))
+    for i in range(2):
+        s_log = snap(f's_log_{i}', F.log_softmax(s_scaled[i:i + 1], -1))
+        t_log = snap(f't_log_{i}', F.log_softmax(t_scaled[i:i + 1], -1))
+        s_offset = snap(f's_offset_{i}', s_log + log_one_minus)
+        t_offset = snap(f't_offset_{i}', t_log + log_beta)
+        stacked = torch.stack([s_offset, t_offset])
+        mx = snap(f'lse_max_{i}', stacked.max(dim=0).values)
+        shift = snap(f'lse_shift_{i}', stacked - mx)
+        exponent = snap(f'lse_exp_{i}', torch.exp(shift))
+        summed = snap(f'lse_sum_{i}', exponent.sum(dim=0))
+        logged = snap(f'lse_log_{i}', torch.log(summed))
+        snap(f'lse_manual_{i}', logged + mx)
+        snap(f'mixture_fp32_cast_{i}', torch.logsumexp(stacked.float(), dim=0).to(stacked.dtype))
+        mixture = snap(f'mixture_{i}', torch.logsumexp(
+            stacked, dim=0))
+        snap(f't_exp_{i}', torch.exp(t_log))
+        snap(f't_delta_{i}', t_log - mixture)
+        snap(f't_prod_{i}', torch.exp(t_log) * (t_log - mixture))
+        snap(f's_exp_{i}', torch.exp(s_log))
+        snap(f's_delta_{i}', s_log - mixture)
+        snap(f's_prod_{i}', torch.exp(s_log) * (s_log - mixture))
+        kt = snap(f'kl_t_{i}', (torch.exp(t_log) * (t_log - mixture)).sum(-1))
+        ks = snap(f'kl_s_{i}', (torch.exp(s_log) * (s_log - mixture)).sum(-1))
+        snap(f'jsd_{i}', beta_t * kt + (1 - beta_t) * ks)
+    total, count = gkd_loss(
+        student, TeacherOutput(topk_logprobs=values, topk_indices=indices),
+        labels, .5, 2., chunk_size=1)
+    snap('total', total)
+    total.backward()
+    assert student.grad is not None and student.grad.device.type == 'cuda'
+    snap('grad', student.grad)
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'fallback_delta': delta,
+                      'trace': trace}, sort_keys=True, allow_nan=False), flush=True)

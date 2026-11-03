@@ -1,0 +1,39 @@
+import json
+import os
+
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from safetensors.torch import load_file, save_file
+
+
+path = os.environ['SAFE_PATH']
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    original = {
+        'weights': torch.tensor([[1.0, -2.5], [3.25, 4.0]], device='npu:0'),
+        'token_ids': torch.tensor([0, 7, 9], dtype=torch.int64, device='npu:0'),
+    }
+    save_file(original, path, metadata={'source': 'job-949'})
+    loaded = load_file(path, device='npu:0')
+    if set(loaded) != set(original):
+        raise AssertionError(f'keys: {sorted(loaded)}')
+    for key in original:
+        if loaded[key].device.type != 'npu':
+            raise AssertionError(f'{key} device: {loaded[key].device}')
+        if loaded[key].dtype != original[key].dtype:
+            raise AssertionError(f'{key} dtype: {loaded[key].dtype}')
+        if not torch.equal(loaded[key], original[key]):
+            raise AssertionError(f'{key} values changed')
+    fallback_after = jt.core.backend_fallback_count()
+
+result = {
+    'device': {key: str(value.device) for key, value in loaded.items()},
+    'dtype': {key: str(value.dtype) for key, value in loaded.items()},
+    'shape': {key: list(value.shape) for key, value in loaded.items()},
+    'fallback_count': fallback_after - fallback_before,
+    'file_size': os.path.getsize(path),
+}
+if result['fallback_count'] != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

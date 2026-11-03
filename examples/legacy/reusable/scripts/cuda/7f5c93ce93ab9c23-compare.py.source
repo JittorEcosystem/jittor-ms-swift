@@ -1,0 +1,49 @@
+import json, sys
+from pathlib import Path
+import numpy as np
+root = Path(sys.argv[1])
+def load(path):
+    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+native = json.loads((root/'state-native.json').read_text())
+shim = json.loads((root/'state-shim.json').read_text())
+assert native['model_class'] == shim['model_class'] and native['count'] == shim['count']
+def signature(s):
+    return [(x['name'], x['shape'], x['dtype'], x['requires_grad']) for x in s['rows']]
+assert signature(native) == signature(shim)
+for backend, state in [('native', native), ('shim', shim)]:
+    assert state['rows'] and all(x['device'].startswith('cuda:') and x['finite'] for x in state['rows'])
+assert native['template_type'] == shim['template_type'] and native['use_chat_template'] and shim['use_chat_template']
+assert native['chat_template_sha256'] == shim['chat_template_sha256']
+a = load(root/'native-result.jsonl'); b = load(root/'shim-result.jsonl')
+assert len(a) == len(b) == 2
+for i, (x, y) in enumerate(zip(a, b)):
+    assert x['messages'] == y['messages'] and x['response'] == y['response'], (i, x.get('response'), y.get('response'))
+na = load(root/'audit-native.jsonl'); sa = load(root/'audit-shim.jsonl')
+def phase_events(events, stage): return [e for e in events if e['phase'] == stage]
+for backend, events in [('native', na), ('shim', sa)]:
+    final = phase_events(events, 'final')
+    models = [e for e in final if e['event'] == 'model']
+    gens = [e for e in final if e['event'] == 'generate']
+    ends = [e for e in final if e['event'] == 'end']
+    assert models and gens and ends and all(e['fallback_count'] == 0 for e in ends)
+    assert models[0]['cuda_only'] and models[0]['all_finite']
+    assert len(gens) == 1 and gens[0]['input_device'].startswith('cuda:') and gens[0]['output_device'].startswith('cuda:')
+ng = [e for e in na if e['event'] == 'generate' and e['phase'] == 'final']
+sg = [e for e in sa if e['event'] == 'generate' and e['phase'] == 'final']
+assert len(ng) == len(sg) == 1
+for k in ['input_sha256', 'mask_sha256', 'output_sha256']:
+    assert ng[0][k] == sg[0][k], (k, ng[0][k], sg[0][k])
+ns, ss = ng[0]['logits'], sg[0]['logits']
+assert len(ns) == len(ss) > 0
+for n, s in zip(ns, ss):
+    assert n['index'] == s['index'] and n['shape'] == s['shape'] and n['dtype'] == s['dtype'] == 'torch.float32'
+    assert n['device'].startswith('cuda:') and s['device'].startswith('cuda:')
+    x = np.load(root/n['file'], allow_pickle=False); y = np.load(root/s['file'], allow_pickle=False)
+    assert x.shape == y.shape and np.isfinite(x).all() and np.isfinite(y).all()
+    delta = np.abs(x-y)
+    max_abs = float(delta.max(initial=0)); rel = float(np.linalg.norm((x-y).ravel()) / max(np.linalg.norm(x.ravel()), 1e-30))
+    argmax = float(np.mean(x.argmax(-1) == y.argmax(-1)))
+    print(json.dumps({'step': n['index'], 'shape': list(x.shape), 'max_abs': max_abs, 'relative_l2': rel, 'argmax_agreement': argmax}))
+    assert max_abs <= 1e-3 and rel <= 1e-5 and argmax == 1.0, (n['index'], max_abs, rel, argmax)
+print(json.dumps({'L0':'PASS','L1':'PASS','L4':'PASS','state_count':native['count'],'template_type':native['template_type'],'use_chat_template':native['use_chat_template'],'generated_rows':len(a),'logit_steps':len(ns),'responses_equal':True,'device':'CUDA','shim_fallback':0}, sort_keys=True))
+print('TINYLLAMA_PUBLIC_INFER_L01_L4_PASS')

@@ -1,0 +1,41 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.rl_core.advantage import compute_advantages_dynamic
+    rewards = torch.tensor([[1., .5], [2., 0.], [3., .25],
+                            [1.5, 0.], [4., .5]], device='cuda')
+    weights = torch.tensor([1., .5], device='cuda')
+    kl = torch.tensor([.1, .2, .3, .4, .5], device='cuda')
+    prompt_ids = ['a', 'a', 'b', 'a', 'b']
+    request_ids = ['r1', 'r2', 'r3', 'r1', 'r4']
+    results = {}
+    for estimator, scale in [('grpo', 'group'), ('rloo', 'batch')]:
+        advantage, scored = compute_advantages_dynamic(
+            rewards, weights, prompt_ids, request_ids,
+            advantage_estimator=estimator, scale_rewards=scale,
+            kl_in_reward=True, beta=0.2, kl_values=kl)
+        assert advantage.device.type == scored.device.type == 'cuda'
+        assert advantage.shape[0] == scored.shape[0] == 5
+        results[estimator] = {'advantage': advantage.cpu().tolist(),
+                              'reward': scored.cpu().tolist()}
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'cuda': True,
+                      'device': 'cuda', 'fallback_delta': delta,
+                      'results': results}, sort_keys=True), flush=True)

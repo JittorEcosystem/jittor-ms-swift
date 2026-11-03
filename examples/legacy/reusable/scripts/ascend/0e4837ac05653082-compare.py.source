@@ -1,0 +1,37 @@
+import json
+import os
+
+run = os.environ['RUN_DIR']
+source = '/home/xinshen/_state/ms-swift-ascend/runs/vision-side-export-20261004'
+
+def max_diff(left, right):
+    if isinstance(left, dict):
+        if left.keys() != right.keys():
+            raise AssertionError(('keys', left.keys(), right.keys()))
+        return max((max_diff(left[key], right[key]) for key in left), default=0.0)
+    if isinstance(left, list):
+        if len(left) != len(right):
+            raise AssertionError(('length', len(left), len(right)))
+        return max((max_diff(a,b) for a,b in zip(left,right)), default=0.0)
+    return abs(float(left) - float(right))
+
+results = {}
+for mode in ('oracle', 'shim'):
+    other = 'shim' if mode == 'oracle' else 'oracle'
+    with open(os.path.join(run, mode + '-load.json')) as f:
+        loaded = json.load(f)
+    with open(os.path.join(source, other + '-save.json')) as f:
+        saved = json.load(f)
+    if mode == 'shim' and loaded['fallback_count'] != 0:
+        raise AssertionError('candidate fallback')
+    results[mode + '_loads_' + other] = {
+        'parameter_max_abs_diff': max_diff(loaded['parameters'], saved['parameters']),
+        'output_max_abs_diff': max_diff(loaded['output'], saved['output']),
+        'side_parameter_count': loaded['side_parameter_count'],
+    }
+with open(os.path.join(run, 'compare.json'), 'w') as f:
+    json.dump(results, f, sort_keys=True)
+for result in results.values():
+    if result['side_parameter_count'] != 15 or result['parameter_max_abs_diff'] > 1e-4 or result['output_max_abs_diff'] > 1e-4:
+        raise AssertionError(('crossload mismatch', result))
+print('VISION_SIDE_CROSSLOAD_COMPARE_PASS', json.dumps(results, sort_keys=True), flush=True)

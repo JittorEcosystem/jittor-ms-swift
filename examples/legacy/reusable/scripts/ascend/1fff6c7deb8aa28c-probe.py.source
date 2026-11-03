@@ -1,0 +1,132 @@
+import json
+import os
+import sys
+
+import numpy as np
+
+mode, phase = sys.argv[1:3]
+if mode == 'shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+else:
+    import torch_npu
+import torch
+from torch import nn
+from collections import OrderedDict
+from swift.tuners import Swift, SideConfig
+
+
+class TinyVision(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.stem = nn.Sequential(OrderedDict([
+            ('conv', nn.Conv2d(3, 8, kernel_size=3, padding=1)),
+            ('act', nn.ReLU()),
+            ('pool', nn.AdaptiveAvgPool2d((1, 1))),
+            ('flat', nn.Flatten()),
+        ]))
+        self.head = nn.Linear(8, 4)
+
+    def forward(self, images):
+        return self.head(self.stem(images))
+
+
+def build():
+    base = TinyVision().to('npu:0')
+    config = SideConfig(dim=8, target_modules='stem', side_module_name='fcn4')
+    model = Swift.prepare_model(base, config).to('npu:0').train()
+    with torch.no_grad():
+        for name, parameter in model.named_parameters():
+            if 'norm' in name.lower() and name.endswith('weight'):
+                value = 1.0
+            elif 'norm' in name.lower() and name.endswith('bias'):
+                value = 0.0
+            elif name.endswith('alpha'):
+                value = 0.3
+            else:
+                value = 0.005 + 0.0003 * (sum((i + 1) * ord(ch) for i, ch in enumerate(name)) % 97)
+            parameter.fill_(value)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01, weight_decay=0.0)
+    scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=0.9)
+    return model, optimizer, scheduler
+
+
+def batch(step):
+    values = np.linspace(-0.5, 0.5, 2 * 3 * 32 * 32, dtype=np.float32)
+    values = (values * (1.0 + 0.1 * step)).reshape(2, 3, 32, 32)
+    return torch.from_numpy(values).to('npu:0')
+
+
+def train_step(model, optimizer, scheduler, step):
+    images = batch(step)
+    optimizer.zero_grad()
+    output = model(images)
+    loss = (output * output).mean()
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    return float(loss.detach().cpu().item())
+
+
+def snapshot(model, optimizer, scheduler, loss, step):
+    values = {}
+    for name, parameter in model.named_parameters():
+        values[name] = np.asarray(parameter.detach().cpu().numpy(), dtype=np.float64).tolist()
+    post = model(batch(step)).detach().cpu().tolist()
+    side = [name for name in values if 'side_default' in name]
+    if len(side) != 15:
+        raise AssertionError(('side parameter count', len(side)))
+    optimizer_state = {}
+    for index, parameter in enumerate(optimizer.param_groups[0]['params']):
+        state = optimizer.state.get(parameter, {})
+        if not state:
+            continue
+        optimizer_state[str(index)] = {
+            key: float(np.abs(np.asarray(value.detach().cpu().numpy(), dtype=np.float64)).sum())
+            for key, value in state.items() if hasattr(value, 'detach')
+        }
+    return {
+        'mode': mode, 'phase': phase, 'step': step, 'loss': loss,
+        'post_output': post, 'parameters': values,
+        'lr': float(optimizer.param_groups[0]['lr']),
+        'optimizer_state': optimizer_state,
+        'side_parameters': len(side),
+        'fallback_count': jt.core.backend_fallback_count() if mode == 'shim' else None,
+    }
+
+
+def run():
+    run_dir = os.environ['RUN_DIR']
+    path = os.path.join(run_dir, mode + '-checkpoint.pt')
+    model, optimizer, scheduler = build()
+    if phase == 'reference':
+        losses = [train_step(model, optimizer, scheduler, i) for i in range(2)]
+        torch.save({
+            'model': model.state_dict(), 'optimizer': optimizer.state_dict(),
+            'scheduler': scheduler.state_dict(), 'next_step': 2,
+            'losses': losses,
+        }, path)
+        loss = train_step(model, optimizer, scheduler, 2)
+    elif phase == 'resume':
+        saved = torch.load(path, map_location='npu:0', weights_only=False)
+        model.load_state_dict(saved['model'], strict=True)
+        optimizer.load_state_dict(saved['optimizer'])
+        scheduler.load_state_dict(saved['scheduler'])
+        if saved['next_step'] != 2 or len(saved['losses']) != 2:
+            raise AssertionError('checkpoint cursor or losses')
+        loss = train_step(model, optimizer, scheduler, saved['next_step'])
+    else:
+        raise ValueError(phase)
+    result = snapshot(model, optimizer, scheduler, loss, 2)
+    if mode == 'shim' and result['fallback_count'] != 0:
+        raise AssertionError(('fallback', result['fallback_count']))
+    with open(os.path.join(run_dir, mode + '-' + phase + '.json'), 'w') as f:
+        json.dump(result, f, sort_keys=True)
+    print('VISION_SIDE_RESUME_PASS', mode, phase, loss, result['lr'], flush=True)
+
+
+if mode == 'shim':
+    with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+        run()
+else:
+    run()

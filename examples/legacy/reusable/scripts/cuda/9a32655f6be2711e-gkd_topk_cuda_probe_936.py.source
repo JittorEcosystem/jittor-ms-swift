@@ -1,0 +1,64 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+
+import torch
+
+dtype_name = os.environ.get('GKD_PROBE_DTYPE', 'float32')
+assert dtype_name in ('float32', 'bfloat16')
+dtype = getattr(torch, dtype_name)
+
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == shim_expected
+assert torch.cuda.is_available()
+if shim:
+    assert jt.flags.use_cuda == 1
+
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput, gkd_loss
+
+    student = torch.tensor(
+        [[[0.3, -0.7, 1.1, 0.2], [0.9, 0.1, -0.4, 0.8],
+          [-0.2, 0.5, 0.3, 1.4]]],
+        dtype=dtype, device='cuda', requires_grad=True)
+    values = torch.tensor(
+        [[[2.0, 1.0, -0.5], [float('-inf')] * 3,
+          [1.0, 0.5, -0.2]]], dtype=dtype, device='cuda')
+    indices = torch.tensor(
+        [[[2, 0, 3], [0, 1, 2], [3, 1, 2]]],
+        dtype=torch.int64, device='cuda')
+    labels = torch.tensor([[1, 2, 3]], dtype=torch.int64, device='cuda')
+    total, count = gkd_loss(
+        student, TeacherOutput(topk_logprobs=values, topk_indices=indices),
+        labels, 0.5, 2.0, chunk_size=1)
+    assert all(x.device.type == 'cuda' for x in (student, values, indices, labels, total, count))
+    assert int(count.item()) == 2
+    total.backward()
+    assert student.grad is not None and student.grad.device.type == 'cuda'
+    result = {
+        'shim': shim,
+        'dtype': dtype_name,
+        'cuda': torch.cuda.is_available(),
+        'use_cuda': bool(jt.flags.use_cuda) if shim else True,
+        'device': student.device.type,
+        'loss_device': total.device.type,
+        'grad_device': student.grad.device.type,
+        'loss': float(total.item()),
+        'count': int(count.item()),
+        'grad': student.grad.detach().cpu().tolist(),
+        'fallback_delta': jt.core.backend_fallback_count() - before if shim else None,
+    }
+    if shim:
+        assert result['fallback_delta'] == 0
+    print(json.dumps(result, sort_keys=True), flush=True)

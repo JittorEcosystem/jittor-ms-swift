@@ -1,0 +1,33 @@
+import json
+import os
+from contextlib import ExitStack
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    assert hasattr(torch, '_torch_compat_install_context'), (torch.__name__, torch.__file__)
+    policy = ExitStack()
+    policy.enter_context(jt.runtime.scope(backend_fallback='error'))
+    policy.enter_context(forbid_backend_fallbacks())
+    before = jt.core.backend_fallback_count()
+else:
+    assert hasattr(torch, '_C') and not hasattr(torch, '_torch_compat_install_context')
+from swift.rl_core.advantage import compute_sdar_loss, apply_rlsd_reweight
+
+student = torch.tensor([[0.2, -0.4, 0.1], [-0.3, 0.5, -0.2]], device='cuda', dtype=torch.float32, requires_grad=True)
+teacher = torch.tensor([[0.5, -0.2, 0.6], [0.1, 0.2, -0.1]], device='cuda', dtype=torch.float32)
+mask = torch.tensor([[1, 1, 0], [1, 1, 1]], device='cuda', dtype=torch.float32)
+base = torch.tensor([0.8, -0.6], device='cuda', dtype=torch.float32, requires_grad=True)
+loss, metrics = compute_sdar_loss(student, teacher, mask, gate_beta=3.0)
+loss.backward()
+sdar_grad = student.grad.detach().cpu().tolist()
+rew = apply_rlsd_reweight(base, mask, teacher, student.detach(), lam=0.5, clip_range=0.2)
+rew.sum().backward()
+assert loss.device.type == 'cuda' and rew.device.type == 'cuda'
+assert student.grad.device.type == 'cuda' and base.grad.device.type == 'cuda'
+print(json.dumps({'shim': hasattr(torch, '_torch_compat_install_context'), 'fallback_delta': jt.core.backend_fallback_count()-before if os.environ.get('JITTOR_TORCH_SHIM') == '1' else None, 'torch_module': torch.__name__, 'cuda': torch.cuda.is_available(), 'loss': loss.item(), 'sdar_grad': sdar_grad, 'reweight': rew.detach().cpu().tolist(), 'base_grad': base.grad.detach().cpu().tolist(), 'metrics': metrics}, sort_keys=True))
+
+if os.environ.get("JITTOR_TORCH_SHIM") == "1":
+    policy.close()

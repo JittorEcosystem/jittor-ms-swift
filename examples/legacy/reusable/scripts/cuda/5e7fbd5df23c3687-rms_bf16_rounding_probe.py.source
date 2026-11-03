@@ -1,0 +1,44 @@
+import json
+import os
+from contextlib import ExitStack
+import numpy as np
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+mode = os.environ.get('RMS_MODE', 'explicit')
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    assert hasattr(torch, '_torch_compat_install_context') == shim
+    rng = np.random.RandomState(734)
+    input_np = rng.randn(2, 2048).astype('float32')
+    weight_np = rng.uniform(0.7, 1.3, 2048).astype('float32')
+    x = torch.tensor(input_np, device='cuda', dtype=torch.bfloat16)
+    weight = torch.tensor(weight_np, device='cuda', dtype=torch.bfloat16)
+    with torch.no_grad():
+        if mode == 'fused':
+            assert shim
+            from jittor.backends.cuda.kernels.nn.rms_norm_cuda import _rms_norm_cuda
+            y = _rms_norm_cuda(x, weight, 1e-6)
+            assert y is not None
+        elif mode == 'explicit':
+            widened = x.float()
+            variance = widened.pow(2).mean(-1, keepdim=True)
+            normalized = widened * torch.rsqrt(variance + 1e-6)
+            y = weight * normalized.to(x.dtype)
+        else:
+            raise ValueError(mode)
+    assert y.device.type == 'cuda'
+    out = os.environ['RMS_PROBE_OUT']
+    np.save(out, y.float().cpu().numpy())
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    assert not shim or delta == 0
+    print('RMS_BF16=' + json.dumps({'shim': shim, 'mode': mode, 'cuda': True,
+          'use_cuda': bool(jt.flags.use_cuda) if shim else None,
+          'fallback_delta': delta, 'path': out}), flush=True)

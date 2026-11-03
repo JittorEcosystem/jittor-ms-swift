@@ -1,0 +1,55 @@
+import json,os,sys
+from pathlib import Path
+import numpy as np
+mode,phase=sys.argv[1:3]
+if mode=='shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+import torch
+from swift.tuners import PromptConfig,Swift
+from transformers import AutoModelForCausalLM
+RUN=Path(os.environ['RUN_DIR'])
+BASE=Path('/home/xinshen/_state/ms-swift-ascend/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca/base')
+INITIAL=Path('/home/xinshen/_state/ms-swift-ascend/runs/swift-prompt-step-20261005/initial-prompt-state.npz')
+def make_base():
+    torch.npu.set_device(0)
+    return AutoModelForCausalLM.from_pretrained(BASE,torch_dtype=torch.float32).to('npu:0')
+def batch():
+    ids=torch.tensor([[1,2,3,4]],dtype=torch.int64,device='npu:0')
+    return ids,torch.ones_like(ids,device='npu:0'),torch.arange(6,dtype=torch.int64,device='npu:0').unsqueeze(0)
+def run():
+    export=RUN/f'{mode}-adapter'
+    base=make_base()
+    if phase=='save':
+        model=Swift.prepare_model(base,PromptConfig(dim=64,target_modules=r'model\.layers\.0',embedding_pos=0,attention_mask_pos='attention_mask',prompt_length=2,attach_front=True))
+        initial={k:torch.from_numpy(v).to('npu:0') for k,v in np.load(INITIAL).items()}
+        model.load_state_dict(initial,strict=True)
+        model.train()
+        params={k:p for k,p in model.named_parameters() if p.requires_grad}
+        optimizer=torch.optim.AdamW(params.values(),lr=0.01,weight_decay=0.0)
+        ids,mask,positions=batch()
+        labels=torch.tensor([[2,3,4,5]],dtype=torch.int64,device='npu:0')
+        optimizer.zero_grad()
+        logits=model(input_ids=ids,attention_mask=mask,position_ids=positions).logits
+        loss=torch.nn.functional.cross_entropy(logits[:,-4:,:].reshape(-1,128),labels.reshape(-1))
+        loss.backward();optimizer.step()
+        model.save_pretrained(export,safe_serialization=True)
+    elif phase in ('load','crossload'):
+        source=export if phase=='load' else RUN/f"{'shim' if mode=='oracle' else 'oracle'}-adapter"
+        model=Swift.from_pretrained(base,source,inference_mode=False).to('npu:0').train()
+        params={k:p for k,p in model.named_parameters() if p.requires_grad}
+    else:raise ValueError(phase)
+    assert len(params)==1
+    ids,mask,positions=batch()
+    logits=model(input_ids=ids,attention_mask=mask,position_ids=positions).logits
+    arrays={k:p.detach().cpu().numpy().copy() for k,p in params.items()}
+    np.savez(RUN/f'{mode}-{phase}-parameters.npz',**arrays)
+    np.save(RUN/f'{mode}-{phase}-logits.npy',logits.detach().cpu().numpy())
+    result={'mode':mode,'phase':phase,'trainable_count':len(params),'logit_shape':list(logits.shape),
+            'fallback_count':jt.core.backend_fallback_count() if mode=='shim' else None}
+    (RUN/f'{mode}-{phase}.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+    if mode=='shim':assert result['fallback_count']==0
+    print('PROMPT_EXPORT_PASS',mode,phase,flush=True)
+if mode=='shim':
+    with jt.runtime.scope(use_cuda=1,use_acl=1,backend_fallback='error'),forbid_backend_fallbacks():run()
+else:run()

@@ -1,0 +1,30 @@
+import json, os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+assert torch.cuda.is_available()
+from swift import TransformersEngine
+from swift.infer_engine import InferRequest, RequestConfig
+from swift.metrics import InferStats
+model='/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ engine=TransformersEngine(model,model_type='llama',template_type='llama',torch_dtype=torch.bfloat16)
+ stats=InferStats()
+ request=InferRequest([{'role':'system','content':'Answer briefly.'},{'role':'user','content':'Say hello.'}])
+ response=engine.infer([request],request_config=RequestConfig(temperature=0,max_tokens=4),metrics=[stats])[0]
+ metrics=stats.compute()
+ device=str(next(engine.model.parameters()).device)
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ assert device.startswith('cuda') and (not shim or delta==0)
+ print('ENGINE_SYSTEM_RESULT='+json.dumps({'shim':shim,'device':device,'use_cuda':bool(jt.flags.use_cuda) if shim else True,
+    'fallback_delta':delta,'text':response.choices[0].message.content,
+    'num_samples':metrics.get('num_samples'),'num_generated_tokens':metrics.get('num_generated_tokens')},ensure_ascii=False),flush=True)

@@ -1,0 +1,25 @@
+import json
+import os
+
+from swift.dataset import load_dataset
+
+
+train, validation = load_dataset(
+    os.environ['DATASET_PATH'],
+    split_dataset_ratio=0,
+    seed=17,
+    num_proc=1,
+    load_from_cache_file=False,
+    shuffle=False,
+    streaming=True,
+    strict=True,
+)
+if validation is not None:
+    raise AssertionError('unexpected validation split')
+rows = list(train)
+if len(rows) != 3:
+    raise AssertionError(f'row count: {len(rows)}')
+contents = [row['messages'][0]['content'] for row in rows]
+if contents != ['question one', 'question two', 'question three']:
+    raise AssertionError(f'content order: {contents}')
+print(json.dumps({'count': len(rows), 'first_user_contents': contents, 'columns': sorted(rows[0])}, sort_keys=True))

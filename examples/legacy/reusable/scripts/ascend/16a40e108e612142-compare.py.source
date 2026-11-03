@@ -1,0 +1,37 @@
+import json, pathlib, sys
+import numpy as np
+root=pathlib.Path(sys.argv[1]); a=root/'evidence-oracle-1457'; b=root/'evidence-shim-1456'
+report={'stages':{},'failures':[]}
+for stage,file in [('initial','initial-step0.npz'),('gradient','gradient-step0.npz'),('pre','pre-step0.npz'),('post','post-step0.npz'),('final','final-step1.npz')]:
+    with np.load(a/file) as x, np.load(b/file) as y:
+        keys=set(x.files); report['stages'][stage]={'keys':len(keys)}
+        if keys!=set(y.files): report['failures'].append(stage+':keys'); continue
+        maximum=0.0
+        for k in sorted(keys):
+            u,v=x[k],y[k]
+            if u.shape!=v.shape or u.dtype!=v.dtype: report['failures'].append(stage+':structure:'+k); continue
+            if not np.isfinite(u).all() or not np.isfinite(v).all(): report['failures'].append(stage+':finite:'+k); continue
+            diff=float(np.max(np.abs(u-v))); maximum=max(maximum,diff)
+            if stage=='initial' and not np.array_equal(u,v): report['failures'].append(stage+':exact:'+k)
+            if stage!='initial' and diff>1e-6: report['failures'].append(stage+':tolerance:'+k)
+        report['stages'][stage]['max_abs']=maximum
+        if len(keys)!=14: report['failures'].append(stage+':key_count')
+for side,d in [('oracle',a),('shim',b)]:
+    with np.load(d/'pre-step0.npz') as pre, np.load(d/'post-step0.npz') as post, np.load(d/'gradient-step0.npz') as grad:
+        report[side]={'nonzero_gradient_keys':sum(bool(np.any(grad[k]!=0)) for k in grad.files),
+                      'nonzero_update_keys':sum(bool(np.any(post[k]-pre[k]!=0)) for k in pre.files)}
+        if report[side]['nonzero_gradient_keys']==0 or report[side]['nonzero_update_keys']==0: report['failures'].append(side+':no_update')
+with np.load(a/'pre-step0.npz') as ap, np.load(a/'post-step0.npz') as aq, np.load(b/'pre-step0.npz') as bp, np.load(b/'post-step0.npz') as bq:
+    report['update_max_abs']=max(float(np.max(np.abs((aq[k]-ap[k])-(bq[k]-bp[k])))) for k in ap.files)
+    if report['update_max_abs']>1e-6: report['failures'].append('update:tolerance')
+for side,d in [('oracle',a),('shim',b)]:
+    ev=json.loads((d/'events.json').read_text()); loss=next(x['logs']['loss'] for x in ev if x['event']=='log' and 'loss' in x['logs']); report[side]['loss']=loss
+    if side=='shim':
+        counts=[x['count'] for x in ev if x['event']=='fallback']
+        report['shim']['fallback_count']=counts
+        if counts!=[0]: report['failures'].append('fallback')
+report['loss_abs']=abs(report['oracle']['loss']-report['shim']['loss'])
+if report['loss_abs']>1e-5: report['failures'].append('loss:tolerance')
+report['failure_count']=len(report['failures'])
+(root/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2)); assert not report['failures']

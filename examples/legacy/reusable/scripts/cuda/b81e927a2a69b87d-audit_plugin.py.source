@@ -1,0 +1,64 @@
+"""Observe actual public optimizer execution without changing its result."""
+import atexit, functools, json, math, os, weakref
+from contextlib import ExitStack
+from pathlib import Path
+import numpy as np
+import jittor as jt
+import torch
+import cupy as cp
+from transformers import Trainer
+from swift.optimizers.galore.adamw import AdamW as GaloreAdamW
+from swift.optimizers.galore.galore_projector import GaLoreProjector
+from jittor._runtime.fallback import forbid_backend_fallbacks
+ROOT=Path(os.environ['MSW_AUDIT_RUN']);STAGE=os.environ['MSW_AUDIT_STAGE']
+scope=ExitStack();scope.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback='error'));scope.enter_context(forbid_backend_fallbacks())
+initial=int(jt.core.backend_fallback_count())
+def append(name,record):
+    with (ROOT/'logs'/name).open('a') as f:f.write(json.dumps(record)+'\n')
+def receipt(event):append('plugin-runtime.jsonl',dict(event=event,stage=STAGE,pid=os.getpid(),cuda=int(jt.flags.use_cuda),fallback=int(jt.core.backend_fallback_count())-initial))
+receipt('start')
+append('provider.jsonl',dict(stage=STAGE,cupy=cp.__version__,file=cp.__file__,runtime=cp.cuda.runtime.runtimeGetVersion()))
+original_cpu_svd=np.linalg.svd
+def forbidden_cpu_svd(*args,**kwargs):raise AssertionError('CPU_NUMPY_SVD_FORBIDDEN')
+np.linalg.svd=forbidden_cpu_svd
+projectors=weakref.WeakSet();svd_calls=[]
+original_ortho=GaLoreProjector.get_orthogonal_matrix
+def observed_ortho(self,weights,rank,type):
+    result=original_ortho(self,weights,rank,type)
+    projectors.add(self)
+    svd_calls.append(dict(shape=list(weights.shape),rank=rank,side=type,dtype=str(weights.dtype),device=str(weights.device)))
+    return result
+GaLoreProjector.get_orthogonal_matrix=observed_ortho
+
+def observe_step(original):
+    @functools.wraps(original)
+    def step(self,*args,**kwargs):
+        parameters=list({id(p):p for group in self.param_groups for p in group['params'] if p.requires_grad}.values())
+        assert parameters and all(p.grad is not None for p in parameters)
+        snapshots=[]
+        for p in parameters:
+            before=p.detach().clone();before.sync()
+            norm=float(p.grad.float().norm().item());assert math.isfinite(norm)
+            snapshots.append((p,before,norm))
+        result=original(self,*args,**kwargs)
+        records=[dict(delta=float((p.detach().float()-before.float()).abs().max().item()),grad_norm=norm,device=str(p.device),dtype=str(p.dtype)) for p,before,norm in snapshots]
+        record=max(records,key=lambda value:value['delta'])
+        record.update(parameter_count=len(records),optimizer_module=type(self).__module__,optimizer_class=type(self).__name__,svd_calls=len(svd_calls),cupy_pool_reserved_bytes=int(cp.get_default_memory_pool().total_bytes()))
+        append('updates-'+STAGE+'.jsonl',record)
+        return result
+    return step
+for optimizer_type in [torch.optim.AdamW,GaloreAdamW]:optimizer_type.step=observe_step(optimizer_type.step)
+original_train=Trainer.train
+def measured_train(self,*args,**kwargs):
+    jt.sync_all(True);torch.cuda.reset_peak_memory_stats()
+    try:return original_train(self,*args,**kwargs)
+    finally:
+        jt.sync_all(True)
+        record=dict(allocated_bytes=int(torch.cuda.max_memory_allocated()),reserved_bytes=int(torch.cuda.max_memory_reserved()),cupy_pool_reserved_bytes=int(cp.get_default_memory_pool().total_bytes()),counter='native allocation-event high-water; CuPy pool reported separately',reset='immediately before actual Trainer.train after sync')
+        (ROOT/'logs'/('allocator-'+STAGE+'.json')).write_text(json.dumps(record))
+Trainer.train=measured_train
+
+def finish():
+    (ROOT/'logs'/('svd-calls-'+STAGE+'.json')).write_text(json.dumps(svd_calls))
+    receipt('end');np.linalg.svd=original_cpu_svd;scope.close()
+atexit.register(finish)

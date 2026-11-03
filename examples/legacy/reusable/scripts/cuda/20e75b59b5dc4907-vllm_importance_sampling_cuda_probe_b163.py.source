@@ -1,0 +1,30 @@
+import json,os,runpy
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+assert torch.cuda.is_available()
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ module=runpy.run_path('/home/xinshen/projects/ms-swift-cuda/ms-swift/tests/train/test_vllm_importance_sampling_basic.py')
+ trainer_class=module['MockGRPOTrainer']
+ ratio=torch.tensor([[0.,.2,1.2,-1e10],[-.3,.9,.1,-1e10]],dtype=torch.float32,device='cuda')
+ mask=torch.tensor([[1.,1.,1.,0.],[1.,1.,1.,0.]],dtype=torch.float32,device='cuda')
+ cases={}
+ for mode in ('token_truncate','token_mask','sequence_truncate','sequence_mask'):
+  trainer=trainer_class(mode=mode,threshold=2.)
+  weights=trainer._apply_rollout_importance_sampling(ratio,mask)
+  metrics=trainer._compute_is_correction_metrics(ratio,weights,mask)
+  assert weights.device.type=='cuda'
+  cases[mode]={'weights':weights.detach().cpu().tolist(),
+               'metrics':{key:float(value) for key,value in metrics.items()}}
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ if shim:assert delta==0
+ print(json.dumps({'shim':shim,'cuda':True,'device':'cuda','cases':cases,'fallback_delta':delta},sort_keys=True,allow_nan=False),flush=True)

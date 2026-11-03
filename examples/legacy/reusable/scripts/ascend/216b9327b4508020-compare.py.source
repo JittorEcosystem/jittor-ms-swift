@@ -1,0 +1,24 @@
+import json,sys
+from pathlib import Path
+import numpy as np
+r=Path(__file__).parent
+for mode in sys.argv[1:]:
+    a=np.load(r/f'{mode}-save-parameters.npz');b=np.load(r/f'{mode}-load-parameters.npz')
+    assert set(a)==set(b) and len(a)==1
+    param=max(float(np.max(np.abs(a[k].astype(np.float64)-b[k].astype(np.float64)))) for k in a)
+    x=np.load(r/f'{mode}-save-logits.npy');y=np.load(r/f'{mode}-load-logits.npy')
+    logits=float(np.max(np.abs(x.astype(np.float64)-y.astype(np.float64))))
+    print(mode,'param_max_abs',param,'logit_max_abs',logits)
+    assert param<1e-6 and logits<1e-5
+    if mode=='shim':
+        for phase in ('save','load'):
+            assert json.loads((r/f'{mode}-{phase}.json').read_text())['fallback_count']==0
+print('PROMPT_EXPORT_COMPARE_PASS')
+a=np.load(r/'oracle-load-parameters.npz');b=np.load(r/'shim-load-parameters.npz')
+assert set(a)==set(b) and len(a)==1
+param=max(float(np.max(np.abs(a[k].astype(np.float64)-b[k].astype(np.float64)))) for k in a)
+x=np.load(r/'oracle-load-logits.npy');y=np.load(r/'shim-load-logits.npy')
+logits=float(np.max(np.abs(x.astype(np.float64)-y.astype(np.float64))))
+print('cross_runtime','param_max_abs',param,'logit_max_abs',logits)
+assert param<1e-4 and logits<1e-4
+print('PROMPT_EXPORT_CROSS_PASS')

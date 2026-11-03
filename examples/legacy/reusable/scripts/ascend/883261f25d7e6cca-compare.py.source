@@ -1,0 +1,21 @@
+import json
+from pathlib import Path
+import numpy as np
+r = Path(__file__).parent
+labels = ['oracle-reference', 'oracle-resume', 'shim-reference', 'shim-resume']
+values = {label: json.loads((r / f'{label}.json').read_text()) for label in labels}
+arrays = {label: np.load(r / f'{label}-parameters.npz') for label in labels}
+for a, b in [('oracle-reference','oracle-resume'), ('shim-reference','shim-resume'), ('oracle-resume','shim-resume')]:
+    assert set(arrays[a]) == set(arrays[b])
+    worst = max(float(np.max(np.abs(arrays[a][key].astype(np.float64) - arrays[b][key].astype(np.float64)))) for key in arrays[a])
+    loss_diff = abs(values[a]['loss'] - values[b]['loss'])
+    opt_a, opt_b = values[a]['optimizer_summary'], values[b]['optimizer_summary']
+    assert set(opt_a) == set(opt_b)
+    opt_diff = max(abs(opt_a[key][name] - opt_b[key][name]) for key in opt_a for name in opt_a[key])
+    print(a, b, 'param_max_abs', worst, 'loss_abs', loss_diff, 'optimizer_summary_max_abs', opt_diff)
+    if a.split('-')[0] == b.split('-')[0]:
+        assert worst < 1e-6 and loss_diff < 1e-5 and opt_diff < 1e-5
+    else:
+        assert worst < 1e-4 and loss_diff < 1e-4 and opt_diff < 1e-3
+assert values['shim-reference']['fallback_count'] == values['shim-resume']['fallback_count'] == 0
+print('T5_COMPARE_PASS')

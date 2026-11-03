@@ -1,0 +1,98 @@
+import json
+import os
+import sys
+from contextlib import ExitStack
+
+mode = sys.argv[1]
+assert mode in ('continuous', 'save', 'resume')
+checkpoint = sys.argv[2]
+consume_rng = os.environ.get('GKD_PROBE_CONSUME_RNG') == '1'
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput, gkd_loss
+    torch.manual_seed(42)
+    torch.cuda.manual_seed_all(42)
+    model = torch.nn.Linear(4, 4, bias=True).to('cuda')
+    with torch.no_grad():
+        model.weight.copy_(torch.eye(4, device='cuda'))
+        model.bias.zero_()
+    optimizer = torch.optim.SGD(model.parameters(), lr=2., momentum=.9)
+    scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=.9)
+    base = torch.tensor(
+        [[[.3, -.7, 1.1, .2], [.9, .1, -.4, .8],
+          [-.2, .5, .3, 1.4]]], dtype=torch.float32, device='cuda')
+    values = torch.tensor(
+        [[[2., 1., -.5], [float('-inf')] * 3,
+          [1., .5, -.2]]], dtype=torch.bfloat16, device='cuda')
+    indices = torch.tensor([[[2, 0, 3], [0, 1, 2], [3, 1, 2]]], device='cuda')
+    labels = torch.tensor([[1, 2, 3]], device='cuda')
+    cursor = 0
+    global_step = 0
+    if mode == 'resume':
+        state = torch.load(checkpoint, map_location='cpu', weights_only=False)
+        model.load_state_dict(state['model'])
+        optimizer.load_state_dict(state['optimizer'])
+        scheduler.load_state_dict(state['scheduler'])
+        torch.set_rng_state(state['cpu_rng'])
+        torch.cuda.set_rng_state(state['cuda_rng'])
+        cursor = int(state['cursor'])
+        global_step = int(state['global_step'])
+    trajectory = []
+    target_step = 1 if mode == 'save' else 3
+    while global_step < target_step:
+        optimizer.zero_grad()
+        random_offset = torch.rand(1, device='cuda') if consume_rng else None
+        inputs = base + cursor * .05
+        if random_offset is not None:
+            inputs = inputs + random_offset * .01
+        logits = model(inputs).to(torch.bfloat16)
+        total, count = gkd_loss(
+            logits, TeacherOutput(topk_logprobs=values, topk_indices=indices),
+            labels, .5, 2., chunk_size=1)
+        loss = total / count
+        assert logits.device.type == loss.device.type == 'cuda'
+        loss.backward()
+        for p in model.parameters():
+            assert p.grad is not None and p.grad.device.type == 'cuda'
+        optimizer.step()
+        scheduler.step()
+        global_step += 1
+        cursor += 1
+        trajectory.append({
+            'step': global_step, 'cursor': cursor, 'loss': float(loss.item()),
+            'random_offset': float(random_offset.item()) if random_offset is not None else None,
+            'lr': float(optimizer.param_groups[0]['lr']),
+            'params': {name: p.detach().float().cpu().tolist()
+                       for name, p in model.named_parameters()},
+        })
+    if mode == 'save':
+        torch.save({
+            'model': model.state_dict(),
+            'optimizer': optimizer.state_dict(),
+            'scheduler': scheduler.state_dict(),
+            'cpu_rng': torch.get_rng_state(),
+            'cuda_rng': torch.cuda.get_rng_state(),
+            'cursor': cursor, 'global_step': global_step,
+        }, checkpoint)
+    rng_next = torch.rand(4, device='cuda').float().cpu().tolist()
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({
+        'shim': shim_expected, 'mode': mode, 'device': 'cuda',
+        'fallback_delta': delta, 'trajectory': trajectory,
+        'consume_rng': consume_rng,
+        'cursor': cursor, 'global_step': global_step, 'rng_next': rng_next,
+    }, sort_keys=True), flush=True)

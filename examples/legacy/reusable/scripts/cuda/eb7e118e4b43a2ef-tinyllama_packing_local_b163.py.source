@@ -1,0 +1,39 @@
+import json,os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=0
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+from datasets import Dataset
+from swift.model import get_processor
+from swift.template import get_template
+from swift.dataset import PackingDataset
+model='/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ processor=get_processor(model,model_type='llama',download_model=False)
+ template=get_template(processor,template_type='llama')
+ template.mode='train'
+ template.init_processor(processor)
+ rows=[]
+ for i in range(4):
+  encoded=template.encode({'messages':[{'role':'user','content':f'Question {i}'},
+    {'role':'assistant','content':f'Answer {i}'}]},return_length=True)
+  rows.append(encoded)
+ dataset=Dataset.from_list(rows)
+ packed=PackingDataset(template,dataset,num_proc=1,strict=True,
+     load_from_cache_file=False,packing_length=512,packing_num_proc=1,
+     multiprocessing_context='fork')
+ groups=[packed[i] for i in range(len(packed))]
+ result={'shim':shim,'rows':len(rows),'source_lengths':list(dataset['lengths']),
+     'groups':[[len(row['input_ids']) for row in group] for group in groups],
+     'packed_lengths':list(packed.packed_length),
+     'fallback_delta':jt.core.backend_fallback_count()-before if shim else None}
+ assert not shim or result['fallback_delta']==0
+ print('PACKING_RESULT='+json.dumps(result),flush=True)

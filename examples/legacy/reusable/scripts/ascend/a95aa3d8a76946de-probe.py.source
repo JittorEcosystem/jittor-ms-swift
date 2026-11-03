@@ -1,0 +1,98 @@
+import json
+import os
+import sys
+from pathlib import Path
+import numpy as np
+
+mode, phase = sys.argv[1:3]
+if mode == "shim":
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+import torch
+from swift import Swift
+from swift.tuners import AdapterConfig
+from transformers import AutoConfig, AutoModelForSeq2SeqLM
+
+RUN = Path(os.environ["RUN_DIR"])
+INITIAL = Path("/home/xinshen/_state/ms-swift-ascend/runs/seq2seq-t5-20261004/initial-full-state.npz")
+
+def build():
+    torch.npu.set_device(0)
+    config = AutoConfig.for_model(
+        "t5", d_model=64, d_kv=32, d_ff=128, num_layers=2,
+        num_decoder_layers=2, num_heads=2, vocab_size=128,
+        dropout_rate=0.0, decoder_start_token_id=0, pad_token_id=0, eos_token_id=1,
+    )
+    model = AutoModelForSeq2SeqLM.from_config(config)
+    base_file = Path("/home/xinshen/_state/ms-swift-ascend/runs/l1-tuner-smoke-20260928/base-t5-adapter.npz")
+    base = {name: torch.from_numpy(value).to("npu:0") for name, value in np.load(base_file).items()}
+    model.load_state_dict(base, strict=True)
+    model = Swift.prepare_model(model, AdapterConfig(dim=64, target_modules=["q"], hidden_pos=0, adapter_length=16))
+    initial = {name: torch.from_numpy(value).to("npu:0") for name, value in np.load(INITIAL).items()}
+    model.load_state_dict(initial, strict=True)
+    model = model.to("npu:0").train()
+    trainable = {name: parameter for name, parameter in model.named_parameters() if parameter.requires_grad}
+    assert len(trainable) == 24
+    optimizer = torch.optim.AdamW(trainable.values(), lr=1e-3, weight_decay=0.0)
+    scheduler = torch.optim.lr_scheduler.StepLR(optimizer, step_size=1, gamma=0.9)
+    return model, trainable, optimizer, scheduler
+
+def train_step(model, optimizer, scheduler, step):
+    ids = torch.tensor([[1 + step, 2 + step, 3 + step, 4 + step, 5 + step, 6 + step, 7 + step, 8 + step]],
+                       dtype=torch.int64, device="npu:0")
+    labels = torch.tensor([[9 + step, 10 + step, 11 + step, 12 + step, 13 + step, 14 + step, 15 + step, 1]],
+                          dtype=torch.int64, device="npu:0")
+    optimizer.zero_grad()
+    loss = model(input_ids=ids, labels=labels).loss
+    loss.backward()
+    optimizer.step()
+    scheduler.step()
+    return float(loss.detach().cpu().item())
+
+def snapshot(trainable, optimizer, scheduler, loss):
+    arrays = {name: p.detach().cpu().numpy().copy() for name, p in trainable.items()}
+    np.savez(RUN / f"{mode}-{phase}-parameters.npz", **arrays)
+    state = optimizer.state_dict()
+    opt_summary = {}
+    for index, item in state["state"].items():
+        opt_summary[str(index)] = {
+            name: float(np.abs(np.asarray(value.detach().cpu().numpy(), dtype=np.float64)).sum())
+            for name, value in item.items() if hasattr(value, "detach")
+        }
+    result = {
+        "mode": mode, "phase": phase, "loss": loss,
+        "lr": float(state["param_groups"][0]["lr"]),
+        "scheduler": scheduler.state_dict(), "optimizer_summary": opt_summary,
+        "fallback_count": jt.core.backend_fallback_count() if mode == "shim" else None,
+    }
+    (RUN / f"{mode}-{phase}.json").write_text(json.dumps(result, sort_keys=True, indent=2) + "\n")
+    if mode == "shim":
+        assert result["fallback_count"] == 0
+    print("T5_RESUME_PASS", mode, phase, loss, result["lr"], flush=True)
+
+def run():
+    model, trainable, optimizer, scheduler = build()
+    checkpoint = RUN / f"{mode}-checkpoint.pt"
+    if phase == "reference":
+        losses = [train_step(model, optimizer, scheduler, i) for i in range(2)]
+        torch.save({
+            "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+            "scheduler": scheduler.state_dict(), "next_step": 2, "losses": losses,
+        }, checkpoint)
+        loss = train_step(model, optimizer, scheduler, 2)
+    elif phase == "resume":
+        saved = torch.load(checkpoint, map_location="npu:0", weights_only=False)
+        model.load_state_dict(saved["model"], strict=True)
+        optimizer.load_state_dict(saved["optimizer"])
+        scheduler.load_state_dict(saved["scheduler"])
+        assert saved["next_step"] == 2 and len(saved["losses"]) == 2
+        loss = train_step(model, optimizer, scheduler, saved["next_step"])
+    else:
+        raise ValueError(phase)
+    snapshot(trainable, optimizer, scheduler, loss)
+
+if mode == "shim":
+    with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback="error"), forbid_backend_fallbacks():
+        run()
+else:
+    run()

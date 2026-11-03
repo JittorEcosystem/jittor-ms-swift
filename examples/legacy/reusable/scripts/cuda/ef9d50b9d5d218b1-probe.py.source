@@ -1,0 +1,50 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ layer=torch.nn.Linear(3,2).to("cuda")
+ with torch.no_grad():
+  layer.weight.copy_(torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda"))
+  layer.bias.fill_(.1)
+ calls=[]
+ layer.register_forward_pre_hook(lambda *args:calls.append(1))
+ x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ if mode=="native":
+  from torch.utils.checkpoint import checkpoint
+  output=checkpoint(layer,x,use_reentrant=False)
+ else:
+  class Recompute(jt.Function):
+   def execute(self,x,*parameters):
+    self.x=x.detach()
+    with jt.no_grad():
+     value=layer(x)
+     value.sync()
+    return value.start_grad()
+   def grad(self,g):
+    with jt.enable_grad():
+     value=self.x.detach().start_grad()
+     output=layer(value)
+     return tuple(jt.grad((output*g).sum(),[value,*layer.parameters()]))
+  output=Recompute()(x,*layer.parameters())
+ loss=output.square().sum()
+ loss.backward()
+ assert len(calls)>=2,calls
+ saved={}
+ for name,value in (("output",output),("grad/x",x.grad),("grad/weight",layer.weight.grad),("grad/bias",layer.bias.grad)):
+  assert value is not None and value.device.type=="cuda",name
+  array=value.detach().float().cpu().numpy().copy()
+  assert np.isfinite(array).all()
+  saved[name]=array
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps({"calls":len(calls),"fallback":fallback,"device":"cuda","prototype_only":True}))
+ print("CAPTURED_PARAMETER_RECOMPUTE_PASS",len(calls),fallback)

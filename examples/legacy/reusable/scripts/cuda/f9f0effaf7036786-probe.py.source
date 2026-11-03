@@ -1,0 +1,45 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+from functools import partial
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ if mode=="shim":from recompute import checkpoint
+ else:from torch.utils.checkpoint import checkpoint
+ layer=torch.nn.Linear(3,2).to("cuda")
+ with torch.no_grad():
+  layer.weight.fill_(.2);layer.bias.fill_(.1)
+ x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ calls=[];layer.register_forward_pre_hook(lambda *args:calls.append(bool(torch.is_grad_enabled())))
+ saved={}
+ def capture(name,value):
+  assert value.device.type=="cuda"
+  a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+  saved[name]=a
+ for name,context in (("no_grad",torch.no_grad),("inference_mode",torch.inference_mode)):
+  before=len(calls)
+  with context():
+   y=checkpoint(partial(layer.__call__),x,use_reentrant=False)
+   assert not y.requires_grad,name
+   capture(name,y)
+  assert len(calls)-before==1,calls
+ assert torch.is_grad_enabled()
+ before=len(calls)
+ y=checkpoint(partial(layer.__call__),x,use_reentrant=False)
+ y.square().sum().backward()
+ assert len(calls)-before>=2,calls
+ for name,value in (("output",y),("grad/x",x.grad),("grad/w",layer.weight.grad),("grad/b",layer.bias.grad)):
+  assert value is not None,name
+  capture(name,value)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(calls=calls,fallback=fallback,prototype_only=True)))
+ print("NO_GRAD_CHECKPOINT_PASS",calls,fallback)

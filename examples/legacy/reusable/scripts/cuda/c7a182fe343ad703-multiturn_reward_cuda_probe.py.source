@@ -1,0 +1,43 @@
+import json
+import math
+import os
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.infer_engine.protocol import ChatCompletionResponse, ChatCompletionResponseChoice, ChatMessage, RolloutOutput, UsageInfo
+from swift.rewards.orm import CosineReward, SoftOverlong
+from swift.rl_core.data import GRPOSample
+from swift.rl_core.grpo_algorithm import score_completions
+
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+args = SimpleNamespace(cosine_min_len_value_wrong=-0.5, cosine_max_len_value_wrong=0.0,
+                       cosine_min_len_value_correct=1.0, cosine_max_len_value_correct=0.5,
+                       cosine_max_len=8, soft_max_length=8, soft_cache_length=2)
+cosine = CosineReward(args, accuracy_orm=lambda completions, solution, **kw:
+                      [float(c == s) for c, s in zip(completions, solution)])
+soft = SoftOverlong(args)
+response = ChatCompletionResponse(model='test', choices=[ChatCompletionResponseChoice(
+    0, ChatMessage('assistant', 'correct'), 'stop')], usage=UsageInfo(1, 7, 8))
+output = RolloutOutput(response=response, messages=[{'role': 'assistant', 'content': 'correct'}],
+                       response_token_ids=[[0, 1, 2], [3, 4, 5, 6]])
+sample = GRPOSample(messages=[], extra={'solution': 'correct'})
+sample.apply_rollout_output(rollout_output=output)
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    rewards = score_completions([sample], [cosine, soft], [None, None], False, torch.device('cuda'))
+    assert rewards.device.type == 'cuda', rewards.device
+    expected = [0.75 + 0.25 * math.cos(7 * math.pi / 8), -0.5]
+    values = rewards.cpu().tolist()[0]
+    assert max(abs(a - b) for a, b in zip(values, expected)) < 1e-6
+    print(json.dumps({'shim': shim, 'cuda': torch.cuda.is_available(), 'device': rewards.device.type,
+                      'values': values, 'fallback_delta': jt.core.backend_fallback_count() - before if shim else None},
+                     sort_keys=True))

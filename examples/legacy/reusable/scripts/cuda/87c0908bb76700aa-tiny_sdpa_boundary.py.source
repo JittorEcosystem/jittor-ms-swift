@@ -1,0 +1,62 @@
+import os
+import json
+import numpy as np
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    import torch.nn.functional as F
+    assert hasattr(torch, '_torch_compat_install_context') == shim
+    assert torch.cuda.is_available()
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+    path = '/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+    tokenizer = AutoTokenizer.from_pretrained(path, trust_remote_code=True)
+    model = AutoModelForCausalLM.from_pretrained(path, torch_dtype=torch.bfloat16, device_map='cuda:0', trust_remote_code=True)
+    model.eval()
+    input_ids = tokenizer('Hello', return_tensors='pt')
+    input_ids = {key: value.cuda() for key, value in input_ids.items()}
+    assert next(model.parameters()).device.type == 'cuda'
+    captured = {}
+    original = F.scaled_dot_product_attention
+    def snap(value):
+        assert value.device.type == 'cuda'
+        return value.detach().float().cpu().numpy()
+    def wrapped(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        first = not captured
+        if first:
+            captured['q'] = snap(query)
+            captured['k'] = snap(key)
+            captured['v'] = snap(value)
+            if attn_mask is not None:
+                captured['mask'] = snap(attn_mask)
+            captured['kwargs'] = dict(dropout_p=float(dropout_p), is_causal=bool(is_causal), scale=scale, enable_gqa=bool(enable_gqa))
+        output = original(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                          is_causal=is_causal, scale=scale, enable_gqa=enable_gqa)
+        if first:
+            captured['out'] = snap(output)
+        return output
+    F.scaled_dot_product_attention = wrapped
+    try:
+        with torch.no_grad():
+            result = model(**input_ids, return_dict=True)
+    finally:
+        F.scaled_dot_product_attention = original
+    assert captured and result.logits.device.type == 'cuda'
+    captured['logits'] = snap(result.logits)
+    out = os.environ['SDPA_TRACE_OUT']
+    np.savez(out, **{key: value for key, value in captured.items() if isinstance(value, np.ndarray)})
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    assert not shim or delta == 0
+    print('SDPA_BOUNDARY=' + json.dumps({'shim': shim, 'device': str(result.logits.device),
+        'use_cuda': bool(jt.flags.use_cuda) if shim else True, 'fallback_delta': delta,
+        'attn_impl': model.config._attn_implementation, 'shapes': {key: list(value.shape) for key, value in captured.items() if isinstance(value, np.ndarray)},
+        'kwargs': captured['kwargs'], 'path': out}), flush=True)

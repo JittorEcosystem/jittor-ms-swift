@@ -1,0 +1,24 @@
+import json, os
+from contextlib import ExitStack
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda=1
+import torch
+import torch.nn.functional as F
+assert hasattr(torch,'_torch_compat_install_context') == shim
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before=jt.core.backend_fallback_count()
+    x=torch.tensor([[.69921875,.25,.150390625]],dtype=torch.bfloat16,device='cuda',requires_grad=True)
+    g=torch.tensor([[.0048828125,-.0107421875,.005859375]],dtype=torch.bfloat16,device='cuda')
+    y=F.log_softmax(x,dim=-1)
+    y.backward(g)
+    delta=jt.core.backend_fallback_count()-before if shim else None
+    if shim: assert delta==0
+    print(json.dumps({'shim':shim,'x':x.detach().float().cpu().tolist(),
+      'y':y.detach().float().cpu().tolist(),'g':g.float().cpu().tolist(),
+      'dx':x.grad.float().cpu().tolist(),'fallback_delta':delta}),flush=True)

@@ -1,0 +1,65 @@
+"""Compare observed public Swift Adapter world-2 training trajectories."""
+import json
+import sys
+from pathlib import Path
+import numpy as np
+
+root=Path(sys.argv[1]); tol=json.loads(Path('/home/xinshen/_state/ms-swift-ascend/delivery/public-parity-tolerances-v1.json').read_text())
+report={'pass':True,'ranks':{},'synchronization':{},'processes':{}}
+required={f'{kind}-step{step}.npz' for kind in ('gradient','pre','post') for step in range(3)}|{'initial-step0.npz','final-step3.npz'}
+def compare(left,right,spec,exact=False):
+ with np.load(left,allow_pickle=False) as a, np.load(right,allow_pickle=False) as b:
+  assert a.files and set(a.files)==set(b.files),(left,right)
+  out={}
+  for key in a.files:
+   x,y=a[key],b[key]
+   assert x.shape==y.shape and x.dtype==y.dtype and np.isfinite(x).all() and np.isfinite(y).all(),(left,right,key)
+   ok=bool(np.array_equal(x,y)) if exact else bool(np.allclose(x,y,**spec))
+   out[key]={'pass':ok,'max_abs':float(np.max(np.abs(x-y))) if x.size else 0.0}
+  return out
+for rank in (0,1):
+ a=root/f'oracle/evidence/rank{rank}'; b=root/f'shim/evidence/rank{rank}'
+ assert all((a/name).exists() and (b/name).exists() for name in required)
+ rows={}
+ for name in sorted(required):
+  kind=name.split('-step')[0]
+  spec=tol['gradients' if kind=='gradient' else 'parameters']
+  value=compare(a/name,b/name,spec,exact=kind=='initial')
+  report['pass'] &= all(x['pass'] for x in value.values())
+  rows[name]={'tensors':len(value),'max_abs':max(x['max_abs'] for x in value.values()),'pass':all(x['pass'] for x in value.values())}
+ for side,p in (('oracle',a),('shim',b)):
+  for step in range(3):
+   with np.load(p/f'pre-step{step}.npz',allow_pickle=False) as before, np.load(p/f'post-step{step}.npz',allow_pickle=False) as after:
+    assert any(np.any(after[k]!=before[k]) for k in before.files), (side,rank,step)
+  events=json.loads((p/'events.json').read_text())
+  logs=[x for x in events if x['event']=='log' and 'loss' in x['logs']]
+  if logs: assert len(logs)==3,(side,rank,logs)
+  rows[side+'_losses']=[float(x['logs']['loss']) for x in logs]
+ if rows['oracle_losses'] and rows['shim_losses']:
+  for x,y in zip(rows['oracle_losses'],rows['shim_losses']): report['pass'] &= bool(np.isclose(x,y,**tol['loss']))
+ report['ranks'][str(rank)]=rows
+for side in ('oracle','shim'):
+ a=root/f'{side}/evidence/rank0'; b=root/f'{side}/evidence/rank1'
+ sync={}
+ for name in ['initial-step0.npz','gradient-step0.npz','gradient-step1.npz','gradient-step2.npz','post-step0.npz','post-step1.npz','post-step2.npz','final-step3.npz']:
+  kind=name.split('-step')[0]; spec=tol['gradients' if kind=='gradient' else 'parameters']
+  value=compare(a/name,b/name,spec,exact=kind=='initial')
+  sync[name]={'pass':all(x['pass'] for x in value.values()),'max_abs':max(x['max_abs'] for x in value.values())}
+  report['pass'] &= sync[name]['pass']
+ report['synchronization'][side]=sync
+ paths=list((root/side/'processes').glob('*-end.json'))
+ assert len(paths)>=3,(side,paths)
+ records=[json.loads(p.read_text()) for p in paths]
+ child=[x for x in records if x['world_size']==2]
+ assert {x['global_rank'] for x in child}=={0,1}
+ assert all(x['backend']==('torch_npu' if side=='oracle' else 'acl') for x in records)
+ if side=='shim': assert all(x['fallback_policy']=='error' and x['fallback_count']==0 for x in records)
+ report['processes'][side]={'count':len(records),'child_ranks':sorted({x['global_rank'] for x in child}),'fallback_zero':all(x.get('fallback_count',0)==0 for x in records)}
+ for step in (2,3):
+  checkpoint=root/side/'output'/f'checkpoint-{step}'
+  assert all((checkpoint/name).exists() for name in ('optimizer.pt','scheduler.pt','rng_state_0.pth','rng_state_1.pth','trainer_state.json'))
+  assert (checkpoint/'default/adapter_model.safetensors').exists()
+  assert json.loads((checkpoint/'trainer_state.json').read_text())['global_step']==step
+out=root/'comparison.json'; assert not out.exists(); out.write_text(json.dumps(report,indent=2,sort_keys=True)+'\n')
+print('WORLD2_COMPARISON',report['pass'],out,flush=True)
+if not report['pass']:sys.exit(1)

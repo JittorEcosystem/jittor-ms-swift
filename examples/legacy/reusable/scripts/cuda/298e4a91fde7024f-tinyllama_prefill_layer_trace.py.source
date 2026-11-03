@@ -1,0 +1,47 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+assert hasattr(torch, '_torch_compat_install_context') == shim
+assert torch.cuda.is_available()
+from swift import TransformersEngine
+from swift.infer_engine import InferRequest, RequestConfig
+
+model = '/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+out_path = os.environ['PREFILL_TRACE_OUT']
+traces = []
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    engine = TransformersEngine(model, model_type='llama', template_type='llama', max_batch_size=1, torch_dtype=torch.bfloat16, attn_impl=os.environ.get('ENGINE_ATTN_IMPL') or None)
+    for layer_idx, layer in enumerate(engine.model.model.layers):
+        original = layer.forward
+        def wrapped(*args, _index=layer_idx, _original=original, **kwargs):
+            output = _original(*args, **kwargs)
+            if not any(t['layer'] == _index for t in traces):
+                hidden = output[0] if isinstance(output, (tuple, list)) else output
+                assert hidden.device.type == 'cuda'
+                traces.append({'layer': _index, 'shape': list(hidden.shape), 'last': hidden[0, -1].detach().float().cpu().tolist()})
+            return output
+        layer.forward = wrapped
+    request = InferRequest([{'role': 'user', 'content': 'What is 1+1?'}])
+    stream = engine.infer([request], request_config=RequestConfig(temperature=0, max_tokens=1, stream=True))[0]
+    pieces = []
+    for chunk in stream:
+        if chunk is not None and chunk.choices[0].delta.content:
+            pieces.append(chunk.choices[0].delta.content)
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    assert next(engine.model.parameters()).device.type == 'cuda'
+    assert not shim or (jt.flags.use_cuda and delta == 0)
+    result = {'shim': shim, 'device': str(next(engine.model.parameters()).device), 'fallback_delta': delta, 'text': ''.join(pieces), 'traces': traces}
+    with open(out_path, 'w') as file:
+        json.dump(result, file)
+    print('PREFILL_TRACE_RESULT=' + json.dumps({'shim': shim, 'device': result['device'], 'fallback_delta': delta, 'text': result['text'], 'layers': len(traces), 'path': out_path}), flush=True)

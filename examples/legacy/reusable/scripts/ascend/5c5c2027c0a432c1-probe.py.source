@@ -1,0 +1,34 @@
+import json
+import os
+
+from swift.dataset import load_dataset
+
+
+path = os.environ['DATASET_PATH']
+train, validation = load_dataset(
+    path,
+    split_dataset_ratio=1 / 3,
+    seed=17,
+    num_proc=1,
+    load_from_cache_file=False,
+    shuffle=False,
+    streaming=False,
+    strict=True,
+)
+if len(train) != 2 or validation is None or len(validation) != 1:
+    raise AssertionError(f'split sizes: {len(train)}, {None if validation is None else len(validation)}')
+for dataset in (train, validation):
+    for row in dataset:
+        messages = row.get('messages')
+        if not isinstance(messages, list) or len(messages) != 2:
+            raise AssertionError(f'bad row: {row}')
+        if [message['role'] for message in messages] != ['user', 'assistant']:
+            raise AssertionError(f'bad roles: {messages}')
+result = {
+    'train_size': len(train),
+    'validation_size': len(validation),
+    'train_columns': sorted(train.column_names),
+    'validation_columns': sorted(validation.column_names),
+    'messages_per_row': [len(row['messages']) for row in train],
+}
+print(json.dumps(result, sort_keys=True))

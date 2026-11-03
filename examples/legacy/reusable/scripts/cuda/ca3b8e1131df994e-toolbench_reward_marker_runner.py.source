@@ -1,0 +1,9 @@
+import pytest
+import jittor
+import torch
+import sys
+
+assert hasattr(torch, '_torch_compat_install_context'), 'torch shim marker missing'
+print('shim_marker=true', flush=True)
+print('jittor_source=' + jittor.__file__, flush=True)
+raise SystemExit(pytest.main(['-q'] + (sys.argv[1:] or ['tests/utils/test_toolbench_reward.py'])))

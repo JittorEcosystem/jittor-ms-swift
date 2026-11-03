@@ -1,0 +1,75 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+run=Path(os.environ["TUNER_RUN"]);mode=sys.argv[1]
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ from swift.model import get_model_processor
+ from swift.template import get_template
+ from swift.rlhf_trainers import RewardTrainer,RewardConfig
+ from transformers import TrainerCallback
+ from datasets import Dataset
+ model,processor=get_model_processor("/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",torch_dtype=torch.bfloat16,device_map="cuda:0",model_type="qwen2",attn_impl="eager",download_model=False,task_type="seq_cls",num_labels=1)
+ model.config.pad_token_id=0
+ for name,p in model.named_parameters():p.requires_grad_(name=="score.weight")
+ trainable=[name for name,p in model.named_parameters() if p.requires_grad]
+ assert trainable==["score.weight"],trainable
+ assert all(p.device.type=="cuda" for p in model.parameters())
+ with torch.no_grad():
+  p=model.score.weight
+  p.copy_((torch.arange(p.numel(),device="cuda",dtype=torch.float32).reshape(p.shape)%23-11)*.001)
+ template=get_template(processor,template_type="qwen",max_length=32)
+ template.set_mode("rlhf")
+ assert template.task_type=="seq_cls",template.task_type
+ data=Dataset.from_list([dict(chosen_input_ids=[1+i,2,3,4,5,6,7,8],chosen_attention_mask=[1]*8,rejected_input_ids=[9+i,10,11,12,13,14,15,16],rejected_attention_mask=[1]*8,margin=0.1+0.05*i) for i in range(6)])
+ args=RewardConfig(center_rewards_coefficient=0.0,output_dir=str(run/mode),max_steps=3,per_device_train_batch_size=2,gradient_accumulation_steps=1,learning_rate=1e-4,lr_scheduler_type="constant",max_grad_norm=0.,dataloader_num_workers=0,dataloader_persistent_workers=False,train_dataloader_shuffle=False,data_seed=42,remove_unused_columns=False,report_to=[],save_strategy="no",logging_steps=1,disable_tqdm=True,fp16=False,bf16=False,gradient_checkpointing=False,check_model=False,seed=42)
+ optimizer=torch.optim.SGD([model.score.weight],lr=1e-4)
+ saved={};forward_count=0
+ def capture(key,t):
+  assert str(t.device).startswith(("cuda","gpu")),(key,t.device)
+  a=t.detach().float().cpu().numpy().copy();assert np.isfinite(a).all(),key
+  saved[key]=a
+ def hook(module,inputs,kwargs,output):
+  global forward_count
+  step=forward_count
+  assert "labels" not in kwargs and output.loss is None
+  print("BATCH",mode,step,kwargs["input_ids"][:,0].detach().cpu().tolist(),flush=True)
+  capture(f"{step}/input",kwargs["input_ids"])
+  capture(f"{step}/mask",kwargs["attention_mask"])
+  capture(f"{step}/logits",output.logits)
+  forward_count+=1
+ h=model.register_forward_hook(hook,with_kwargs=True)
+ class Audit(TrainerCallback):
+  def on_pre_optimizer_step(self,args,state,control,**kwargs):
+   capture(f"{state.global_step}/grad/score.weight",model.score.weight.grad)
+  def on_step_end(self,args,state,control,**kwargs):
+   capture(f"{state.global_step-1}/param/score.weight",model.score.weight)
+ class AuditedRewardTrainer(RewardTrainer):
+  def _get_train_sampler(self,train_dataset=None):
+   return torch.utils.data.SequentialSampler(train_dataset if train_dataset is not None else self.train_dataset)
+  def compute_loss(self,model,inputs,return_outputs=False,num_items_in_batch=None):
+   step=forward_count
+   capture(f"{step}/margin",inputs["margin"])
+   loss=super().compute_loss(model,inputs,return_outputs=return_outputs,num_items_in_batch=num_items_in_batch)
+   capture(f"{step}/loss",loss[0] if return_outputs else loss)
+   return loss
+ trainer=AuditedRewardTrainer(model=model,args=args,template=template,train_dataset=data,optimizers=(optimizer,None))
+ print("CFG",mode,args.train_dataloader_shuffle,args.data_seed,flush=True)
+ dl=trainer.get_train_dataloader()
+ print("SAMPLER",mode,type(dl.batch_sampler).__name__,getattr(dl.batch_sampler,"shuffle",None),flush=True)
+ trainer.add_callback(Audit())
+ result=trainer.train()
+ h.remove()
+ assert trainer.state.global_step==3 and forward_count==3,(trainer.state.global_step,forward_count)
+ assert len(saved)==21,len(saved)
+ np.savez(run/(mode+".npz"),**saved)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ (run/(mode+".json")).write_text(json.dumps(dict(fields=len(saved),fallback=fallback,steps=trainer.state.global_step,metrics=result.metrics),default=str))
+ print("PUBLIC_REWARD_TRAINER_PASS",len(saved),fallback)

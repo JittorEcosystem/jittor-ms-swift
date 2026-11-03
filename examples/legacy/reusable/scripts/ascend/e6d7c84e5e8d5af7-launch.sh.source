@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+R=$S/runs/vision-side-registrationfix-20261004
+WT=/home/xinshen/worktrees/ms-swift-ascend-submit
+MODE=${1:?oracle or shim}
+test "$(cat "$S/current-job-id")" = "${SLURM_JOB_ID:-}" && test -n "${SLURM_STEP_ID:-}"
+source "$S/host-env.sh"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+export TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
+export use_cuda=1 use_acl=1 DISABLE_MULTIPROCESSING=1 use_parallel_op_compiler=0
+export PYTHONPATH="$WT/python:$S/$MODE/lib/python3.11/site-packages:$WT:$S/runtime-support:$ASCEND_HOME_PATH/python/site-packages"
+export JITTOR_HOME="$R/jittor-home-$MODE" TMPDIR="/tmp/visionsidereg-${SLURM_JOB_ID}-$MODE" XDG_CACHE_HOME="$R/cache-$MODE"
+export CCACHE_DIR="$S/runs/sample-20260929/ccache" CCACHE_BASEDIR="$S/runs/sample-20260929" CCACHE_NOHASHDIR=1
+export CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+export RUN_DIR="$R"
+mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$JITTOR_HOME"
+if [ "$MODE" = shim ]; then export JITTOR_TORCH_SHIM=1 backend_fallback=error; else unset JITTOR_TORCH_SHIM; fi
+exec "$S/host-$MODE-python" "$R/probe.py" "$MODE"

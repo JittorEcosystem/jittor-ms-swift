@@ -1,0 +1,29 @@
+import json
+import os
+from contextlib import ExitStack
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.rl_core.advantage import get_local_rollout_values
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    values = torch.arange(10, device='cuda', dtype=torch.float32)
+    counts = [2, 3, 1, 4]
+    chunks = [get_local_rollout_values(values, counts, rank) for rank in range(4)]
+    assert all(x.device.type == 'cuda' for x in chunks)
+    joined = torch.cat(chunks)
+    assert torch.equal(joined, values)
+    try:
+        get_local_rollout_values(values, [2, 2], 0)
+    except AssertionError as exc:
+        rejection = str(exc)
+    else:
+        raise AssertionError('mismatched counts were accepted')
+    print(json.dumps({'shim': shim, 'cuda': torch.cuda.is_available(), 'chunks': [x.cpu().tolist() for x in chunks], 'reject': rejection, 'fallback_delta': jt.core.backend_fallback_count()-before if shim else None}, sort_keys=True))

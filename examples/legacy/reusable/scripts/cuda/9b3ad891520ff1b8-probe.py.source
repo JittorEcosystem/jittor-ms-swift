@@ -1,0 +1,69 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ class Model(torch.nn.Module):
+  def __init__(self):
+   super().__init__()
+   self.left=torch.nn.Sequential(torch.nn.Linear(3,3))
+   self.right=torch.nn.Linear(3,3)
+   self.right.weight=self.left[0].weight
+  def forward(self,x):
+   assert self.right.weight is self.left[0].weight
+   return torch.sin(self.right(torch.sin(self.left(x))))
+ layer=Model().to("cuda")
+ with torch.no_grad():
+  for p in layer.parameters(): p.fill_(.2)
+ assert layer.right.weight is layer.left[0].weight
+ parameters=list(layer.parameters());assert len(parameters)==3
+ bindings=[]
+ for module in layer.modules():
+  for name,p in module._parameters.items():
+   if p is not None:
+    index=next(i for i,v in enumerate(parameters) if v is p)
+    bindings.append((module,name,index))
+ calls=[]
+ layer.register_forward_pre_hook(lambda *args:calls.append(1))
+ x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ if mode=="native":
+  from torch.utils.checkpoint import checkpoint
+  output=checkpoint(layer,x,use_reentrant=False)
+ else:
+  class Recompute(jt.Function):
+   def execute(self,x,*params):
+    self.saved=[x.detach(),*[p.detach() for p in params]]
+    with jt.no_grad():
+     y=layer(x);y.sync()
+    return y.start_grad()
+   def grad(self,g):
+    with jt.enable_grad():
+     inputs=[v.detach().start_grad() for v in self.saved]
+     originals=[getattr(m,n) for m,n,i in bindings]
+     try:
+      for m,n,i in bindings: object.__setattr__(m,n,inputs[i+1])
+      y=layer(inputs[0])
+     finally:
+      for (m,n,i),original in zip(bindings,originals): object.__setattr__(m,n,original)
+     return tuple(jt.grad((y*g).sum(),inputs))
+  output=Recompute()(x,*parameters)
+ output.square().sum().backward()
+ assert len(calls)>=2
+ assert layer.right.weight is layer.left[0].weight
+ saved={}
+ for name,value in [("output",output),("grad/x",x.grad)]+[("grad/"+str(i),p.grad) for i,p in enumerate(parameters)]:
+  assert value is not None and value.device.type=="cuda",name
+  a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+  saved[name]=a
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(calls=len(calls),aliases=len(bindings),parameters=len(parameters),fallback=fallback,prototype_only=True)))
+ print("SHARED_PARAMETER_PASS",len(calls),len(bindings),fallback)

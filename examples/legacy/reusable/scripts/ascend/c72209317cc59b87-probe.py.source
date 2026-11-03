@@ -1,0 +1,66 @@
+import json
+import os
+
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from swift.arguments import BaseArguments
+
+
+base = os.environ['MS_SWIFT_BASE']
+args = BaseArguments(
+    model=base,
+    model_type='llama',
+    template='llama',
+    task_type='causal_lm',
+    max_length=128,
+    truncation_strategy='delete',
+)
+_, processor = args.get_model_processor(load_model=False)
+template = args.get_template(processor)
+template.set_mode('train')
+
+rows = [
+    {'messages': [
+        {'role': 'user', 'content': 'one'},
+        {'role': 'assistant', 'content': 'first answer'},
+    ]},
+    {'messages': [
+        {'role': 'user', 'content': 'a somewhat longer question'},
+        {'role': 'assistant', 'content': 'second answer'},
+    ]},
+]
+
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    encoded = [template.encode(row, return_length=True) for row in rows]
+    batch = template.data_collator(encoded)
+    expected = {'input_ids', 'labels', 'attention_mask'}
+    missing = sorted(expected - set(batch))
+    if missing:
+        raise AssertionError(f'missing collator keys: {missing}')
+    cpu_types = {key: str(batch[key].dtype) for key in expected}
+    cpu_shapes = {key: list(batch[key].shape) for key in expected}
+    source_devices = {key: str(batch[key].device) for key in expected}
+    npu_batch = {key: batch[key].to('npu:0') for key in expected}
+    if any(value.device.type != 'npu' for value in npu_batch.values()):
+        raise AssertionError('collator batch failed to move to NPU')
+    if npu_batch['input_ids'].dtype != torch.int64 or npu_batch['labels'].dtype != torch.int64:
+        raise AssertionError('token ids or labels are not int64')
+    if npu_batch['attention_mask'].dtype != torch.int64:
+        raise AssertionError('attention mask is not int64')
+    fallback_after = jt.core.backend_fallback_count()
+
+result = {
+    'device': str(npu_batch['input_ids'].device),
+    'dtype': {key: str(value.dtype) for key, value in npu_batch.items()},
+    'cpu_dtype': cpu_types,
+    'shape': {key: list(value.shape) for key, value in npu_batch.items()},
+    'cpu_shape': cpu_shapes,
+    'source_device': source_devices,
+    'pad_token_id': processor.pad_token_id,
+    'fallback_count': fallback_after - fallback_before,
+}
+if result['fallback_count'] != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

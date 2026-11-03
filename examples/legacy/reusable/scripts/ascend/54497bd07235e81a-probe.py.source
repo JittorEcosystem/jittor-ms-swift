@@ -1,0 +1,57 @@
+import json,os,sys
+from pathlib import Path
+import numpy as np
+mode=sys.argv[1]
+if mode=='shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+import torch
+from swift import Swift
+from swift.tuners.part import PartConfig
+from transformers import AutoConfig,AutoModelForCausalLM
+RUN=Path(os.environ['RUN_DIR'])
+BASE=Path('/home/xinshen/_state/ms-swift-ascend/runs/l1-tuner-smoke-20260928/base-part.npz')
+def run():
+    torch.npu.set_device(0)
+    torch.manual_seed(20260928)
+    config=AutoConfig.for_model('llama',hidden_size=64,intermediate_size=128,num_hidden_layers=2,
+        num_attention_heads=2,num_key_value_heads=2,vocab_size=128,max_position_embeddings=64,
+        attention_dropout=0.0)
+    base=AutoModelForCausalLM.from_config(config)
+    state={k:torch.from_numpy(v).to('npu:0') for k,v in np.load(BASE).items()}
+    base.load_state_dict(state,strict=True)
+    model=Swift.prepare_model(base,PartConfig(target_modules=r'model\.layers\.0\.self_attn\.q_proj'))
+    initial_file=RUN/'initial-tuner-state.npz'
+    if mode=='oracle':
+        np.savez(initial_file,**{k:v.detach().cpu().numpy() for k,v in model.state_dict().items()})
+    else:
+        initial={k:torch.from_numpy(v).to('npu:0') for k,v in np.load(initial_file).items()}
+        model.load_state_dict(initial,strict=True)
+    model=model.to('npu:0').train()
+    params={k:p for k,p in model.named_parameters() if p.requires_grad}
+    assert len(params)==1,len(params)
+    before={k:p.detach().cpu().numpy().copy() for k,p in params.items()}
+    optimizer=torch.optim.AdamW(params.values(),lr=0.001,weight_decay=0.0)
+    ids=torch.tensor([[1,2,3,4,5,6,7,8]],dtype=torch.int64,device='npu:0')
+    optimizer.zero_grad()
+    loss=model(input_ids=ids,labels=ids).loss
+    assert bool(torch.isfinite(loss).item())
+    loss.backward()
+    grads={k:p.grad.detach().cpu().numpy().copy() for k,p in params.items()}
+    assert all(np.isfinite(g).all() for g in grads.values())
+    assert any(np.any(g!=0) for g in grads.values())
+    optimizer.step()
+    after={k:p.detach().cpu().numpy().copy() for k,p in params.items()}
+    assert any(np.any(after[k]!=before[k]) for k in params)
+    np.savez(RUN/f'{mode}-gradients.npz',**grads)
+    np.savez(RUN/f'{mode}-after.npz',**after)
+    result={'mode':mode,'loss':float(loss.item()),'trainable_count':len(params),
+      'nonzero_gradients':sum(bool(np.any(g!=0)) for g in grads.values()),
+      'changed_count':sum(bool(np.any(after[k]!=before[k])) for k in params),
+      'fallback_count':jt.core.backend_fallback_count() if mode=='shim' else None}
+    (RUN/f'{mode}.json').write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
+    if mode=='shim':assert result['fallback_count']==0
+    print('PART_STEP_PASS',json.dumps(result,sort_keys=True),flush=True)
+if mode=='shim':
+    with jt.runtime.scope(use_cuda=1,use_acl=1,backend_fallback='error'),forbid_backend_fallbacks():run()
+else:run()

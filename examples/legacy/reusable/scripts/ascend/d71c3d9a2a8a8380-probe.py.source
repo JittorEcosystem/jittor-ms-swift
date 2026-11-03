@@ -1,0 +1,24 @@
+import json
+import os
+
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from safetensors.torch import load_file, save_file
+
+
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    original = torch.tensor([1.0, -2.5, 3.25], dtype=torch.bfloat16, device='npu:0')
+    save_file({'weights': original}, os.environ['SAFE_PATH'])
+    loaded = load_file(os.environ['SAFE_PATH'], device='npu:0')['weights']
+    if loaded.device.type != 'npu' or loaded.dtype != torch.bfloat16:
+        raise AssertionError(f'device/dtype: {loaded.device}, {loaded.dtype}')
+    if not torch.equal(original, loaded):
+        raise AssertionError(f'BF16 values changed: {original.float().tolist()} != {loaded.float().tolist()}')
+    fallback_count = jt.core.backend_fallback_count() - fallback_before
+
+result = {'device': str(loaded.device), 'dtype': str(loaded.dtype), 'shape': list(loaded.shape), 'fallback_count': fallback_count}
+if fallback_count != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

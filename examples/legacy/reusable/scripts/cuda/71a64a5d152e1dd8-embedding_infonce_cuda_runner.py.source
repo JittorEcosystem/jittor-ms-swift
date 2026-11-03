@@ -1,0 +1,34 @@
+import json
+import os
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+import pytest
+
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+test_args = [
+    '-q', '-p', 'no:cacheprovider', '--import-mode=importlib',
+    '/home/xinshen/projects/ms-swift-cuda/ms-swift/tests/train/test_embedding_loss.py',
+    '-k', 'test_infonce_padded_loss_and_gradients and cuda',
+]
+if shim_expected:
+    with jt.runtime.scope(backend_fallback='error'), forbid_backend_fallbacks():
+        before = jt.core.backend_fallback_count()
+        code = pytest.main(test_args)
+        delta = jt.core.backend_fallback_count() - before
+        result = {'shim': True, 'use_cuda': bool(jt.flags.use_cuda),
+                  'device': 'cuda', 'fallback_delta': delta,
+                  'pytest_code': code}
+        print('INFONCE_CUDA=' + json.dumps(result, sort_keys=True), flush=True)
+        assert code == 0 and delta == 0
+else:
+    code = pytest.main(test_args)
+    print('INFONCE_CUDA=' + json.dumps({'shim': False, 'device': 'cuda',
+                                       'pytest_code': code}, sort_keys=True), flush=True)
+    assert code == 0

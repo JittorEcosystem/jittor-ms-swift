@@ -1,0 +1,40 @@
+import json
+import os
+
+from swift.arguments import BaseArguments
+
+
+args = BaseArguments(
+    model=os.environ['MS_SWIFT_BASE'],
+    model_type='llama',
+    template='llama',
+    task_type='causal_lm',
+    max_length=128,
+    truncation_strategy='delete',
+)
+_, processor = args.get_model_processor(load_model=False)
+template = args.get_template(processor)
+template.set_mode('train')
+template.packing = True
+template.padding_free = True
+rows = [
+    {'messages': [{'role': 'user', 'content': 'one'}, {'role': 'assistant', 'content': 'first answer'}]},
+    {'messages': [{'role': 'user', 'content': 'second'}, {'role': 'assistant', 'content': 'another answer'}]},
+]
+encoded = [template.encode(row, return_length=True) for row in rows]
+packed = template.data_collator([encoded])
+expected_positions = sum((list(range(row['length'])) for row in encoded), start=[])
+positions = packed['position_ids'][0]
+if positions.tolist() != expected_positions:
+    raise AssertionError('position ids do not reset per segment')
+input_ids = packed['input_ids'][0]
+labels = packed['labels'][0]
+if input_ids.shape != labels.shape or input_ids.shape != positions.shape:
+    raise AssertionError('packed shapes differ')
+print(json.dumps({
+    'device': str(input_ids.device),
+    'dtype': {key: str(packed[key][0].dtype) for key in ('input_ids', 'labels', 'position_ids')},
+    'shape': list(input_ids.shape),
+    'segments': len(encoded),
+    'segment_lengths': [row['length'] for row in encoded],
+}, sort_keys=True))

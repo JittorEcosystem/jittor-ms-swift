@@ -1,0 +1,42 @@
+import os,json,pickle
+from contextlib import ExitStack
+shim=os.environ.get("JITTOR_TORCH_SHIM")=="1"
+with ExitStack() as stack:
+ if shim:
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  jt.flags.use_cuda=1
+  stack.enter_context(jt.runtime.scope(backend_fallback="error"));stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ import torch
+ assert hasattr(torch,"_torch_compat_install_context")==shim
+ def draw(n, generator=None):
+  value=torch.rand(n,device="cpu",generator=generator)
+  value.numpy()
+  return value
+ result={}
+ torch.manual_seed(321)
+ ref1=draw(8);ref2=draw(8)
+ torch.manual_seed(321)
+ a=draw(8,torch.default_generator)
+ b=draw(8,torch.default_generator)
+ result["explicit_default_first"]=torch.equal(a,ref1)
+ result["explicit_default_advances"]=torch.equal(b,ref2)
+ torch.manual_seed(719)
+ draw(7)
+ blob=pickle.dumps(torch.default_generator)
+ expect=draw(11)
+ draw(13)
+ global_before=torch.get_rng_state().clone()
+ cuda_before=torch.cuda.get_rng_state().clone()
+ restored=pickle.loads(blob)
+ result["restore_independent"]=restored is not torch.default_generator
+ out=draw(11,restored)
+ result["restore_position"]=torch.equal(expect,out)
+ result["draw_preserves_global"]=torch.equal(global_before,torch.get_rng_state())
+ restored.manual_seed(17)
+ result["seed_preserves_global"]=torch.equal(global_before,torch.get_rng_state())
+ result["seed_preserves_cuda"]=torch.equal(cuda_before,torch.cuda.get_rng_state())
+ delta=jt.core.backend_fallback_count()-before if shim else 0
+ assert delta==0
+ print("RESULT",json.dumps({"shim":shim,"checks":result,"fallback":delta}),flush=True)

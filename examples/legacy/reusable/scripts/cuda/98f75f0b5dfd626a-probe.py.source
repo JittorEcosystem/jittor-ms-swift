@@ -1,0 +1,61 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack,contextmanager
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ if mode=="shim":from recompute import checkpoint
+ else:from torch.utils.checkpoint import checkpoint
+ state={"phase":"outside","factor":9.};events=[];factory_calls=[]
+ @contextmanager
+ def scope(phase):
+  previous=state.copy();state.update(phase=phase,factor=1.25);events.append("enter/"+phase)
+  try:yield
+  finally:
+   events.append("exit/"+phase);state.update(previous)
+ def context_fn():
+  factory_calls.append(1)
+  return scope("forward"),scope("recompute")
+ class Layer(torch.nn.Module):
+  def __init__(self):
+   super().__init__();self.weight=torch.nn.Parameter(torch.full((3,2),.2,device="cuda"));self.fail=False
+  def forward(self,x):
+   events.append("call/"+state["phase"])
+   assert state["phase"] in ("forward","recompute")
+   if self.fail and state["phase"]=="recompute":raise RuntimeError("intentional-recompute-failure")
+   return torch.sin(x@self.weight)*state["factor"]
+ layer=Layer();x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ y=checkpoint(layer.__call__,x,use_reentrant=False,context_fn=context_fn)
+ assert state=={"phase":"outside","factor":9.}
+ y.square().sum().backward()
+ assert state=={"phase":"outside","factor":9.}
+ expected=["enter/forward","call/forward","exit/forward","enter/recompute","call/recompute","exit/recompute"]
+ assert events==expected,events
+ assert len(factory_calls)==1
+ saved={}
+ for name,value in (("output",y),("grad/x",x.grad),("grad/w",layer.weight.grad)):
+  assert value is not None and value.device.type=="cuda",name
+  a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+  saved[name]=a
+ good_events=list(events);events.clear()
+ layer=Layer();x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ layer.fail=True
+ y=checkpoint(layer.__call__,x,use_reentrant=False,context_fn=context_fn)
+ try:
+  y.square().sum().backward()
+ except RuntimeError as exc:assert "intentional-recompute-failure" in str(exc),str(exc)
+ else:raise AssertionError("expected recompute failure")
+ assert events==expected,events
+ assert state=={"phase":"outside","factor":9.}
+ assert len(factory_calls)==2
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(events=good_events,exception_events=events,fallback=fallback,prototype_only=True)))
+ print("CONTEXT_RECOMPUTE_PASS",events,fallback)

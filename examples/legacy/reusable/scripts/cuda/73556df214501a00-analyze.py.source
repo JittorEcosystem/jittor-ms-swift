@@ -1,0 +1,134 @@
+import json, math
+from pathlib import Path
+import numpy as np
+R=Path(__file__).resolve().parent
+V1=R.parent/'20261012-qwen2-causal-sft-bf16-autocast-l0l3-v1'
+checks={}; failures=[]
+def check(name, ok, details=None):
+    checks[name]={"ok":bool(ok),"details":details}
+    if not ok: failures.append(name)
+def events(path): return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+def kinds(rows,kind): return [x for x in rows if x.get('kind')==kind]
+def first_by_step(rows):
+    out={}
+    for row in rows: out.setdefault(int(row['step']), row)
+    return out
+def gradient_audits_by_step(rows):
+    # The hook emits gradient-audit immediately after training-step and keeps
+    # the step on the training-step event. Associate by trace order rather than
+    # requiring an unrecorded duplicate field in the audit event.
+    current_step=None
+    audits=[]
+    for row in rows:
+        if row.get('kind') == 'training-step':
+            current_step=int(row['step'])
+        elif row.get('kind') == 'gradient-audit':
+            if current_step is None:
+                raise ValueError('gradient-audit appeared before a training-step event')
+            audits.append({**row, 'step':current_step})
+    return audits
+traces={}
+for backend,phases in (("native",("anchor","resume")),("shim",("fresh","resume"))):
+    traces[backend]={}
+    for phase in phases:
+        rows=events(R/f"{backend}-{phase}.trace.jsonl")
+        traces[backend][phase]=rows
+        starts=kinds(rows,"process-start"); ends=kinds(rows,"process-end")
+        check(f"{backend}.{phase}.one_public_cli_process",len(starts)==1 and len(ends)==1,{"starts":len(starts),"ends":len(ends)})
+        check(f"{backend}.{phase}.instrumentation",not kinds(rows,"instrumentation-error"),kinds(rows,"instrumentation-error"))
+        check(f"{backend}.{phase}.shim_mode",bool(starts) and starts[0].get("shim")== (backend=="shim"),starts)
+        if backend=="shim":
+            deltas=[x.get("fallback_delta") for x in kinds(rows,"train-end")+ends]
+            check(f"{backend}.{phase}.strict_cuda_fallback_zero",bool(deltas) and all(v==0 for v in deltas),deltas)
+        forwards=kinds(rows,"first-forward")
+        expected=[25,25] if phase=="anchor" else ([1,25] if phase=="fresh" else [25])
+        check(f"{backend}.{phase}.finite_cuda_forward",[int(x.get("training_step",-1)) for x in forwards]==expected and all(x.get("finite") is True and "cuda" in x.get("logits_device","").lower() for x in forwards),forwards)
+        amp=kinds(rows,"autocast-enter")
+        check(f"{backend}.{phase}.bf16_requested",any("bfloat16" in x.get("requested_dtype","").lower() for x in amp),amp[:3])
+        linears=kinds(rows,"linear-under-autocast")
+        route=[x for x in linears if "float32" in x.get("input_dtype","").lower() and "float32" in x.get("weight_dtype","").lower() and "bfloat16" in x.get("output_dtype","").lower() and "cuda" in x.get("output_device","").lower()]
+        check(f"{backend}.{phase}.fp32_linear_to_bf16_on_cuda",bool(route),linears[:8])
+        if backend=="shim": check(f"{backend}.{phase}.bf16_preference_bit",bool(route) and all((x.get("amp_reg") or 0)&64 for x in route),route)
+
+# Native step 1-24 losses are preserved from completed Slurm 18745; it is never rerun.
+old_state=json.loads((V1/'native-full/checkpoint-24/trainer_state.json').read_text())
+old_logs={int(x['step']):float(x['loss']) for x in old_state['log_history'] if 'step' in x and 'loss' in x}
+check("native.anchor_source_is_completed_18745_step24",int(old_state.get('global_step',-1))==24 and int(old_state.get('max_steps',-1))==24,{"global_step":old_state.get("global_step"),"max_steps":old_state.get("max_steps"),"loss_steps":len(old_logs)})
+shim_full=traces['shim']['fresh']
+shim_logs=first_by_step(kinds(shim_full,"training-step"))
+for backend,logs in (("native",old_logs),("shim",{k:float(v['loss']) for k,v in shim_logs.items()})):
+    early=np.mean([logs[x] for x in (1,2,3,4)]) if all(x in logs for x in (1,2,3,4)) else math.nan
+    late=np.mean([logs[x] for x in (21,22,23,24)]) if all(x in logs for x in (21,22,23,24)) else math.nan
+    check(f"{backend}.own_locked_loss_windows_decrease",math.isfinite(float(early)) and math.isfinite(float(late)) and late<early,{"early_steps":[1,2,3,4],"early_mean":float(early),"late_steps":[21,22,23,24],"late_mean":float(late),"source":"18745 trainer_state.json" if backend=="native" else "v2 fresh CLI trace"})
+
+# Data has exactly 24 fixed non-shuffled batches; resumed epoch 2 must replay rows 1..12 in order.
+input_maps={}
+for backend,phase in (("native","anchor"),("native","resume"),("shim","fresh"),("shim","resume")):
+    rows=kinds(traces[backend][phase],"training-input")
+    input_maps[(backend,phase)]=first_by_step(rows)
+for backend,phase in (("native","anchor"),("native","resume"),("shim","fresh"),("shim","resume")):
+    rows=input_maps[(backend,phase)]
+    expected=list(range(25,37))
+    check(f"{backend}.{phase}.cursor_steps_25_to_36",all(x in rows for x in expected),sorted(rows))
+    if backend=="shim" and phase=="fresh":
+        for step in range(1,13):
+            if step in rows and step+24 in rows:
+                check(f"shim.fresh.epoch_cursor_step{step+24}_matches_step{step}",rows[step]['digests']==rows[step+24]['digests'],{"first":rows[step]['digests'],"resumed_epoch":rows[step+24]['digests']})
+for phase in ("anchor","resume"):
+    native=input_maps[("native",phase)]; shim=input_maps[("shim", "fresh" if phase=="anchor" else "resume")]
+    matches={step:native.get(step,{}).get("digests")==shim.get(step,{}).get("digests") for step in range(25,37)}
+    check(f"native_vs_shim.{phase}.same_resume_inputs",all(matches.values()),matches)
+    if phase=="anchor":
+        start_matches={step:native.get(step+24,{}).get("digests")==shim.get(step,{}).get("digests") for step in range(1,13)}
+        check("native_vs_shim.anchor_epoch2_cursor_restarts_at_dataset_row1",all(start_matches.values()),start_matches)
+
+for backend,phase in (("native","anchor"),("native","resume"),("shim","fresh"),("shim","resume")):
+    rows=traces[backend][phase]
+    begins=[int(x.get("global_step",-1)) for x in kinds(rows,"train-begin")]
+    begin_rows=kinds(rows,"train-begin")
+    expected=([24,24] if phase=="anchor" else ([0,24] if phase=="fresh" else [24]))
+    check(f"{backend}.{phase}.trainer_begin_steps",begins==expected,begins)
+    for index,begin_row in enumerate(begin_rows):
+        check(f"{backend}.{phase}.l0_inventory_{index}",begin_row.get("trainable_count",0)>0 and begin_row.get("parameter_count",0)>=begin_row.get("trainable_count",0) and bool(begin_row.get("parameter_schema_sha256")) and bool(begin_row.get("buffer_schema_sha256")) and all("float32@cuda" in key for key in begin_row.get("parameter_dtype_device_counts",{})),begin_row)
+    grads=first_by_step(gradient_audits_by_step(rows))
+    required=(25,36) if phase in ("anchor","resume") else (1,24,25,36)
+    for step in required:
+        g=grads.get(step)
+        good=bool(g and g.get("trainable_count",0)>0 and g.get("checked_count")==g.get("trainable_count") and not g.get("missing") and not g.get("nonfinite") and g.get("total_l2_norm",0)>0 and any(x.get("nonzero") for x in g.get("parameters",[])))
+        check(f"{backend}.{phase}.all_trainable_grads_step_{step}",good,g)
+    updates=first_by_step([{**row, "step": row["global_step"]} for row in kinds(rows,"parameter-update-audit")])
+    required_updates=(36,) if phase in ("anchor","resume") else (24,36)
+    for step in required_updates:
+        u=updates.get(step)
+        good=bool(u and u.get("checked_count")==u.get("trainable_count") and not u.get("missing") and not u.get("nonfinite") and u.get("changed_numel",0)>0)
+        check(f"{backend}.{phase}.finite_nonempty_update_step_{step}",good,u)
+    loaded=kinds(rows,"model-checkpoint-restored")
+    check(f"{backend}.{phase}.model_restore_calls",bool(loaded) and all(x.get("model_state_loaded") and x.get("model_file") and x.get("model_file_bytes",0)>0 and x.get("trainable_parameters",0)>0 for x in loaded),loaded)
+    opt=[x for x in kinds(rows,"optimizer-scheduler-restored") if "checkpoint-24" in x.get("checkpoint","")]
+    check(f"{backend}.{phase}.optimizer_scheduler_restored",bool(opt) and all(x.get("optimizer",{}).get("state_keys",0)>0 and x.get("optimizer",{}).get("tensor_values",0)>0 and isinstance(x.get("scheduler_state"),dict) for x in opt),opt)
+    rng=[x for x in kinds(rows,"rng-state-restored") if "checkpoint-24" in x.get("checkpoint","")]
+    check(f"{backend}.{phase}.rng_streams_restored_exactly",bool(rng) and all(x.get("matches")=={"python":True,"numpy":True,"cpu":True,"cuda":True} for x in rng),rng)
+    if phase in ("anchor","fresh"):
+        begin=kinds(rows,"same-process-resume-start"); end=kinds(rows,"same-process-resume-end")
+        check(f"{backend}.{phase}.same_process_resume_24_to_36",len(begin)==1 and begin[0].get("saved_global_step")==24 and "checkpoint-24" in begin[0].get("checkpoint","") and len(end)==1 and int(end[0].get("global_step",-1))==36, {"start":begin,"end":end})
+    if phase=="resume":
+        ends=kinds(rows,"train-end")
+        check(f"{backend}.new_process_resume_reached_step36",len(ends)==1 and int(ends[0].get("global_step",-1))==36,ends)
+
+checkpoint_files={}
+for backend,cp in (("native",V1/'native-full/checkpoint-24'),("shim",R/'shim-full/checkpoint-24')):
+    required=("model.safetensors","optimizer.pt","scheduler.pt","rng_state.pth","trainer_state.json")
+    files={name:(cp/name).is_file() and (cp/name).stat().st_size>0 for name in required}
+    checkpoint_files[backend]=files
+    check(f"{backend}.checkpoint24.restore_files",all(files.values()),files)
+    if (cp/'trainer_state.json').is_file():
+        state=json.loads((cp/'trainer_state.json').read_text())
+        check(f"{backend}.checkpoint24.global_step24",int(state.get("global_step",-1))==24,{k:state.get(k) for k in ("global_step","max_steps","epoch")})
+schema_rows={}
+for backend,phase in (("native","anchor"),("shim","fresh")):
+    schema_rows[backend]=[x.get("parameter_schema_sha256") for x in kinds(traces[backend][phase],"train-begin")]
+check("native_vs_shim.same_model_parameter_schema",bool(schema_rows["native"]) and bool(schema_rows["shim"]) and schema_rows["native"][0]==schema_rows["shim"][0],schema_rows)
+summary={"run_key":"20261015-qwen2-causal-sft-bf16-postsync-resume-v2","checks":checks,"checkpoint_files":checkpoint_files,"overall_pass":not failures,"failures":failures,"loss_rule":"Each runtime independently must have its fixed early/final window loss decrease; cross-runtime loss/gradient values are diagnostics only.","status_layers":{"L0":"public SFT construction, FP32 trainable parameters, CUDA device and BF16 request observed","L1":"finite CUDA forward and FP32 Linear to BF16 CUDA output observed","L2":"complete finite gradients, actual finite parameter updates and per-runtime fixed loss windows","L3":"same-process and new-process checkpoint-24 restore including model, optimizer, scheduler, exact RNG streams, data cursor and global-step continuation"},"preserved_native_anchor":"Slurm 18745 completed 24-step native training; checkpoint used read-only, no repeat"}
+(R/'validation.json').write_text(json.dumps(summary,indent=2,sort_keys=True,default=str)+"\n")
+print(json.dumps({"overall_pass":summary["overall_pass"],"failures":failures,"checks":{k:v["ok"] for k,v in checks.items()}},sort_keys=True))
+raise SystemExit(0 if not failures else 1)

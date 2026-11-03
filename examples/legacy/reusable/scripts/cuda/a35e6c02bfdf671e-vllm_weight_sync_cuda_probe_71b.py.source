@@ -1,0 +1,43 @@
+import json
+import os
+from contextlib import ExitStack
+
+if os.environ.get('JITTOR_TORCH_SHIM') == '1':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+from swift.rlhf_trainers.vllm_client import _broadcast_tensors_for_vllm_weight_sync
+
+shim = hasattr(torch, '_torch_compat_install_context')
+assert shim == (os.environ.get('JITTOR_TORCH_SHIM') == '1')
+assert torch.cuda.is_available()
+
+class RecordingCommunicator:
+    device = torch.device('cuda:0')
+    rank = 0
+
+    def __init__(self):
+        self.seen = []
+
+    def broadcast(self, tensor, src, stream):
+        assert tensor.device.type == 'cuda'
+        assert src == self.rank
+        self.seen.append({'device': tensor.device.type, 'values': tensor.cpu().tolist(),
+                          'stream_device': str(getattr(stream, 'device', None))})
+
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    source = torch.tensor([1.0, 2.0, 3.0], device='cpu')
+    communicator = RecordingCommunicator()
+    _broadcast_tensors_for_vllm_weight_sync(communicator, [source])
+    assert source.device.type == 'cpu'
+    assert len(communicator.seen) == 1
+    assert communicator.seen[0]['values'] == [1.0, 2.0, 3.0]
+    print(json.dumps({'shim': shim, 'cuda': torch.cuda.is_available(),
+                      'source_device': source.device.type, 'seen': communicator.seen,
+                      'fallback_delta': jt.core.backend_fallback_count() - before if shim else None},
+                     sort_keys=True), flush=True)

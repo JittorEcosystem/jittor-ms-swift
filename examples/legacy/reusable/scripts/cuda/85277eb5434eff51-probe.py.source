@@ -1,0 +1,73 @@
+import json,os,pathlib,sys
+import numpy as np
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from torch.distributed.fsdp import fully_shard
+from torch.distributed.algorithms._checkpoint.checkpoint_wrapper import checkpoint_wrapper
+from torch.distributed.checkpoint.state_dict import StateDictOptions,get_model_state_dict,get_optimizer_state_dict,set_model_state_dict,set_optimizer_state_dict
+ROOT=pathlib.Path(os.environ["PROBE_ROOT"])
+phase=sys.argv[1]
+rank=int(os.environ["RANK"])
+assert pathlib.Path(jt.__file__).resolve().is_relative_to(pathlib.Path(os.environ["SOURCE_ROOT"]).resolve())
+dist=torch.distributed
+dist.init_process_group(backend="nccl",rank=rank,world_size=2)
+assert dist.get_world_size()==2
+class Block(torch.nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.linear=torch.nn.Linear(4,4,bias=False,device="cuda")
+    def forward(self,x):
+        return self.linear(x)
+def layout(block,kind,wrapped):
+    if kind=="literal_child":
+        model=torch.nn.Module()
+        model.add_module("_checkpoint_wrapped_module",block)
+        return model,"_checkpoint_wrapped_module.linear.weight"
+    body=checkpoint_wrapper(block) if wrapped else block
+    return (torch.nn.Sequential(body),"0.linear.weight") if kind=="nested_wrapper" else (body,"linear.weight")
+def snap(x):
+    assert jt.core.dispatch_context([x])[0]=="cuda"
+    return x.detach().cpu().numpy().copy()
+opts=StateDictOptions(full_state_dict=True)
+with jt.flag_scope(use_cuda=1),forbid_backend_fallbacks():
+    for kind in ["root_wrapper","nested_wrapper","literal_child"]:
+        block=Block()
+        with torch.no_grad():
+            block.linear.weight.copy_(torch.arange(16,device="cuda",dtype=torch.float32).reshape(4,4))
+        fully_shard(block.linear)
+        fs=block.linear._fsdp_state
+        assert fs.true_fsdp_initialized and fs.true_fsdp_world_size==2
+        assert fs.true_fsdp_flat and fs.true_fsdp_flat_shard_numel==8
+        model,name=layout(block,kind,phase=="produce")
+        opt=torch.optim.SGD(model.parameters(),lr=.1,momentum=.9)
+        path=ROOT/(kind+".pt")
+        if phase=="produce":
+            for p in opt.param_groups[0]["params"]:
+                opt.state[p]={"momentum_buffer":torch.full_like(p,rank+.5)}
+            ms=get_model_state_dict(model,options=opts)
+            osd=get_optimizer_state_dict(model,opt,options=opts)
+            assert set(ms)=={name},(rank,kind,list(ms))
+            assert set(osd["state"])=={name},(rank,kind,list(osd["state"]))
+            assert osd["param_groups"][0]["params"]==[name]
+            np.testing.assert_array_equal(snap(ms[name]),np.arange(16,dtype=np.float32).reshape(4,4))
+            expected=np.repeat([.5,1.5],8).astype(np.float32).reshape(4,4)
+            np.testing.assert_array_equal(snap(osd["state"][name]["momentum_buffer"]),expected)
+            if rank==0:torch.save({"model":ms,"optimizer":osd,"producer":os.getpid()},path)
+            dist.barrier()
+        else:
+            saved=torch.load(path,map_location="cuda",weights_only=False)
+            assert saved["producer"]!=os.getpid()
+            set_model_state_dict(model,saved["model"],options=opts)
+            set_optimizer_state_dict(model,opt,saved["optimizer"],options=opts)
+            assert opt.param_groups[0]["lr"]==.1
+            p=opt.param_groups[0]["params"][0]
+            np.testing.assert_array_equal(snap(opt.state[p]["momentum_buffer"]),np.full(tuple(p.shape),rank+.5,dtype=np.float32))
+            before=snap(p)
+            p.grad=torch.full_like(p,2.)
+            opt.step()
+            np.testing.assert_allclose(snap(p),before-.1*(.9*(rank+.5)+2.),rtol=1e-6,atol=1e-6)
+        jt.sync_all(True)
+        print("FSDP_OPT_FQN_PASS",phase,kind,rank,flush=True)
+    (ROOT/(phase+"-rank"+str(rank)+".json")).write_text(json.dumps({"phase":phase,"rank":rank,"pid":os.getpid(),"source":jt.__file__,"world":2,"device":"cuda","layouts":3}))
+dist.destroy_process_group()

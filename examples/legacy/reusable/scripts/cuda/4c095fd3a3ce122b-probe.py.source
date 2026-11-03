@@ -1,0 +1,49 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context") == (mode=="shim")
+ from swift.model import get_model_processor
+ from swift.tuners import Swift,LoKrConfig
+ model,_=get_model_processor("/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",torch_dtype=torch.float32,device_map="cuda:0",model_type="qwen2",attn_impl="eager",download_model=False)
+ model=Swift.prepare_model(model,LoKrConfig(task_type="CAUSAL_LM",r=2,alpha=4,target_modules=["q_proj","v_proj"],rank_dropout=0.0,module_dropout=0.0))
+ model.to("cuda").train()
+ params=[(n,p) for n,p in model.named_parameters() if p.requires_grad]
+ assert params and all("lokr_" in n for n,p in params)
+ assert all(p.device.type=="cuda" for p in model.parameters())
+ with torch.no_grad():
+  for n,p in params:
+   p.copy_((torch.arange(p.numel(),device="cuda",dtype=torch.float32).reshape(p.shape)%23-11)*0.001)
+ opt=torch.optim.SGD([p for n,p in params],lr=0.01)
+ saved={}
+ def capture(name,value):
+  assert value.device.type=="cuda",name
+  a=value.detach().float().cpu().numpy().copy()
+  assert np.isfinite(a).all(),name
+  saved[name]=a
+ for step in range(3):
+  ids=torch.tensor([[1+step,2,3,4,5,6,7,8]],device="cuda")
+  labels=ids.clone();labels[:,:2]=-100
+  opt.zero_grad()
+  output=model(input_ids=ids,attention_mask=torch.ones_like(ids),labels=labels,use_cache=False)
+  capture(f"{step}/loss",output.loss)
+  capture(f"{step}/logits",output.logits)
+  output.loss.backward()
+  for n,p in params:
+   assert p.grad is not None,n
+   capture(f"{step}/grad/{n}",p.grad)
+  opt.step()
+  for n,p in params:capture(f"{step}/param/{n}",p)
+  print("STEP",step,float(output.loss.item()),flush=True)
+ torch.cuda.synchronize()
+ np.savez(run/(mode+".npz"),**saved)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ (run/(mode+".json")).write_text(json.dumps({"fields":len(saved),"trainable":[n for n,p in params],"fallback":fallback,"device":"cuda","steps":3}))

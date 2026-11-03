@@ -1,0 +1,38 @@
+import json
+import os
+import warnings
+
+import torch
+from peft import PeftModel
+from transformers import LlamaForCausalLM
+
+
+base_path = os.environ['MS_SWIFT_BASE']
+adapter_path = os.environ['PEFT_ADAPTER_PATH']
+input_ids = torch.tensor([[1, 5, 7, 9]], dtype=torch.int64)
+base = LlamaForCausalLM.from_pretrained(base_path, torch_dtype=torch.float32).eval()
+with torch.no_grad():
+    base_logits = base(input_ids=input_ids).logits
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter('always')
+        model = PeftModel.from_pretrained(base, adapter_path).eval()
+    logits = model(input_ids=input_ids).logits
+
+missing_warnings = [str(item.message) for item in caught if 'missing adapter keys' in str(item.message)]
+if missing_warnings:
+    raise AssertionError(missing_warnings)
+adapter_parameters = {name: parameter for name, parameter in model.named_parameters() if 'lora_' in name}
+nonzero_b = sum(int(torch.count_nonzero(parameter).item() > 0) for name, parameter in adapter_parameters.items() if 'lora_B' in name)
+effect = float((logits - base_logits).abs().max().item())
+if len(adapter_parameters) != 8 or nonzero_b != 4 or effect <= 1e-5:
+    raise AssertionError(f'loaded adapter has no effective weights: {len(adapter_parameters)}, {nonzero_b}, {effect}')
+print(json.dumps({
+    'torch_path': torch.__file__,
+    'torch_version': torch.__version__,
+    'device': str(logits.device),
+    'shape': list(logits.shape),
+    'adapter_parameters': len(adapter_parameters),
+    'nonzero_lora_b': nonzero_b,
+    'adapter_effect': effect,
+    'missing_adapter_warnings': len(missing_warnings),
+}, sort_keys=True))

@@ -1,0 +1,33 @@
+import json,os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=0
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+from swift.model import get_processor
+from swift.template import get_template
+model='/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ processor=get_processor(model,model_type='llama',download_model=False)
+ template=get_template(processor,template_type='llama')
+ template.mode='train'
+ template.init_processor(processor)
+ rows=[]
+ for prompt,answer in [('Hello','Hi.'),('What is 1+1?','2.')]:
+  encoded=template.encode({'messages':[{'role':'user','content':prompt},{'role':'assistant','content':answer}]},return_length=True)
+  rows.append(encoded)
+ batch=template.data_collator(rows)
+ result={'shim':shim,'encoded_lengths':[len(row['input_ids']) for row in rows],
+  'label_lengths':[len(row['labels']) for row in rows],
+  'batch_shapes':{k:list(v.shape) for k,v in batch.items() if hasattr(v,'shape')},
+  'supervised_tokens':[sum(v!=-100 for v in row['labels']) for row in rows],
+  'fallback_delta':jt.core.backend_fallback_count()-before if shim else None}
+ assert not shim or result['fallback_delta']==0
+ print('PREPROCESS_RESULT='+json.dumps(result),flush=True)

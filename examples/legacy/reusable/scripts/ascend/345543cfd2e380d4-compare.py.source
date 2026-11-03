@@ -1,0 +1,37 @@
+import json
+from pathlib import Path
+
+
+run_dir = Path(__file__).parent
+oracle = json.loads((run_dir / 'oracle.json').read_text())
+candidate = json.loads((run_dir / 'candidate.json').read_text())
+if len(oracle['trace']) != 3 or len(candidate['trace']) != 3:
+    raise AssertionError('step count mismatch')
+limits = {'loss': 1e-5, 'gradients': 1e-4, 'weights': 1e-5, 'exp_avg': 1e-5, 'exp_avg_sq': 1e-5}
+maximum = {key: 0.0 for key in limits}
+counts = {key: 0 for key in limits if key != 'loss'}
+for expected, actual in zip(oracle['trace'], candidate['trace']):
+    if expected['step'] != actual['step']:
+        raise AssertionError('step mismatch')
+    maximum['loss'] = max(maximum['loss'], abs(expected['loss'] - actual['loss']))
+    for field in ('gradients', 'weights'):
+        if set(expected[field]) != set(actual[field]):
+            raise AssertionError(f'{field} keys mismatch')
+        for name in expected[field]:
+            left, right = expected[field][name], actual[field][name]
+            if len(left) != len(right):
+                raise AssertionError(f'{field} shape mismatch: {name}')
+            maximum[field] = max(maximum[field], *(abs(a - b) for a, b in zip(left, right)))
+            counts[field] += len(left)
+    if set(expected['moments']) != set(actual['moments']):
+        raise AssertionError('optimizer state keys mismatch')
+    for name in expected['moments']:
+        for field in ('exp_avg', 'exp_avg_sq'):
+            left, right = expected['moments'][name][field], actual['moments'][name][field]
+            if len(left) != len(right):
+                raise AssertionError(f'{field} shape mismatch: {name}')
+            maximum[field] = max(maximum[field], *(abs(a - b) for a, b in zip(left, right)))
+            counts[field] += len(left)
+if any(maximum[key] > limits[key] for key in limits):
+    raise AssertionError({'maximum': maximum, 'limits': limits})
+print(json.dumps({'step_count': len(oracle['trace']), 'max_abs_diff': maximum, 'element_counts': counts, 'diagnostic_limits': limits}, sort_keys=True))

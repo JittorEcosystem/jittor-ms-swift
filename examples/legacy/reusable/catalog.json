@@ -1,0 +1,3450 @@
+{
+  "schema_version": 1,
+  "group_count": 46,
+  "script_count": 475,
+  "interpretation": "Reusable commands, collectors, comparators, fixtures and core-fix references. Recorded boundaries and source revisions remain explicit; no new acceptance follows from importing an asset.",
+  "asset_groups": [
+    {
+      "id": "reuse-1",
+      "title": "11种公开训练模式",
+      "asset_kind": "已测配置与参考流程",
+      "existing_result": "Qwen2-0.5B旧源已有11模式训练记录，恢复范围分别保留；PPO后续单进程恢复已经通过。",
+      "reusable_parts": [
+        "公开Swift命令、数据格式和训练参数",
+        "原生参考流程、历史loss/更新及恢复记录",
+        "算法特定配置与已定位边界"
+      ],
+      "limitations": [
+        "不把旧源结论自动当成新源全部组合通过；不重跑未变化的已测部分。"
+      ],
+      "potential_uses": [
+        "新的训练配置可沿用入口、模型和比较基础",
+        "补缺时只处理新增机制"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ba4934f3582ed17f"
+      ],
+      "evidence": [
+        {
+          "id": "6c5ddd7e50de9796",
+          "sha256": "65fb0bef94639ebab882580bf6946ef7dc3f06d48920317feb19230306405e94",
+          "archive_filename": "remaining-matrix-v2.json"
+        },
+        {
+          "id": "e48a44362c9b5a63",
+          "sha256": "708487b2a9c11877274354ae2078f875677d88704822a3dfd4ce87b76d7f728f",
+          "archive_filename": "algorithms-post-f90-matrix-audit.json"
+        },
+        {
+          "id": "7d408fa9c074ea1e",
+          "sha256": "cf367e322a9bf370d4dabdd1bed1b1ff9fddbaa4e3ce8209a9ecb68f8cd8b58e",
+          "archive_filename": "posthoc-result.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "fe51c468e4d5cd41",
+          "sha256": "b5fc8f51155fa27e495c7cb36dbf838e4467f15cedfc84aa3f09c4c5d7e06f12",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "8554ac5f6689f7dd",
+          "sha256": "e992b7bf73baf36f440cf53c48658744421b18b4b76700ca8f5d17525d096543",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "db16b04b00a5d17c",
+          "sha256": "6b9e52a68460c0ec3e6af966245a9a68261d9bbffba60a62926b7f15c36868a1",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "13cb77f2f6601d48",
+          "sha256": "a1da896c7a379225735c47f40541e8193680c019b13fa8436bdff61c010a6876",
+          "archive_filename": "cpo-retained-evidence-audit.json"
+        },
+        {
+          "id": "2a544ba09a97def6",
+          "sha256": "fb01ff15b6444bb20cc1fe9a28270b297c6ff081baa31e84e4bec7457872f1d1",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "cf0edacdeac324e9",
+          "sha256": "e5cfc78d9a4b9ab8add065f4219913404e8356b1400a62d3713fbe58f8bb03f3",
+          "archive_filename": "run-manifest.json"
+        },
+        {
+          "id": "f45e09c44b49930d",
+          "sha256": "5361dcb71285b633b1f0d2e43114f65a63b1b7326cde53283d342f120ad6d685",
+          "archive_filename": "training-result.json"
+        },
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "85fde00023383916",
+          "sha256": "015153ae8d1ccbb73bea591e4779383f3f8f5f51cfdb72f2ce5b3fc4fdb1f5e5",
+          "archive_filename": "options-fp16-verification.json"
+        },
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "22a32cfdcd892112",
+          "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
+          "archive_filename": "coverage-network-audit.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-2",
+      "title": "GRPO家族变体与有效奖励",
+      "asset_kind": "已执行配置、原始命令与阶段资产",
+      "existing_result": "已找回Qwen2-0.5B原始CLI、336个adapter更新、CUDA零回退及多组6→8阶段记录。",
+      "reusable_parts": [
+        "loss_type与importance_sampling_level配置",
+        "length_reward.py和固定训练数据",
+        "initial-adapter及checkpoint-6",
+        "原生/候选阶段对照与游标记录"
+      ],
+      "limitations": [
+        "部分完整恢复/逐数组结论未闭合，RLOO的old_per_token_logps差异保留；不把阶段执行摘要扩成全验收。"
+      ],
+      "potential_uses": [
+        "新GRPO变体",
+        "奖励/采样/恢复问题定位"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "bb6f413621266d32",
+          "sha256": "895818c24dc9a3eef0862ea039e00b00e00d9efc1c2b96505e74a602b2a0ca11",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "d737ef11f36f0a6f",
+          "sha256": "8fc7088bb6413b887084275019d3ecbb24fafe3701182eac3434975a3119d4ee",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "044a16299370dd27",
+          "sha256": "1c8da5a1cac05a6d1dda95a18e1a5d3b74848cd5715b81d0b81c921e307743e4",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "d450ce615a8bec5f",
+          "sha256": "0d433d2dbf4c1eb0572b08c90f4e869e5b6ab172ba605b42b1010b6252752f0a",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "e355049aac3df14b",
+          "sha256": "2ccecaa4a82c2de15685f68e63c4ff148aac72a4f5c0caf1a50b5783faad2938",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "c39ff9bd9ace3243",
+          "sha256": "d70ce79c30366816249d296106369ff37b04905c7151215d9cf1f1517265377a",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "128b690ab2ceed71",
+          "sha256": "458c164e2922cffeb7c3a08be9fb600977811d77302d2feca1f2e4601fc99054",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "718e72243294d539",
+          "sha256": "c967f6f0928d7aef7514a07d3f55b7a10ec0352bfbd4ec372aab42e3b075f764",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "56ac555d3c1fc2b5",
+          "sha256": "5c7e556d974c4905933dc9f0a41749d446250b6185106c73999246ea2ca93cd5",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "dc00ad2b52057424",
+          "sha256": "60216b827848e874627c987fd6ee62ea60c8f5438e2342d18466b951e28ff2d9",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "0b0d55130e5dfe55",
+          "sha256": "e75391910611285ce492b1d96b9eee2b52475f0a207a8813d0d9cc15bc14ef30",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "6624c0eb8f0423e7",
+          "sha256": "76aca148d44cc613f758d53fbc68fed2388e0e23f75674041b4925e247b65e44",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "14fbed6bd10a3fb1",
+          "sha256": "aaaf8af47055aaf6434fd6fc12b7bdb234d101d79a2df8625e3a5859bb4f80f8",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "14c5b5fb14fa1aec",
+          "sha256": "45439f1a684b3dc2458c6c357ff3d2c3a31e5512c1d5887496b7c05dc3404b71",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "59463c8972659a55",
+          "sha256": "6fe9c61feff7e91a018906c7dc184c67c0acda7e5c4ae0ec871669fa64f70792",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "246d6791d5acd46d",
+          "sha256": "c2cea4021d37f29a012dd456c7aff74a8011803b259863fd630f013560145399",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3ef2f19d2e1e3617",
+          "sha256": "2f64409cf09a4d920216031da74b597baaca743f4619bae6ca458d0774d48fb7",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "e69e794d222e0b1f",
+          "sha256": "4596f3120ebff16258b4a0ffe5ece72cd9c84fd146e226561d415ca196e13972",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "47c77fdf99d5794e",
+          "sha256": "0f47f7666a326b874d224ac38448a397024b0f1c9bd2fb6fad80fd949b494744",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "82651ac8079329dd",
+          "sha256": "39cb9d046afaeaa2576da6b6a69e1aac6eab147ec47e57e8a687ef7a542b67c2",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "b8f259787057cfce",
+          "sha256": "0dae25f805ee07239b7ed8f6b0da7c213196811539e060470b346cbfd8404ce0",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "0f85b66b5571aa08",
+          "sha256": "7851c13f6d14ad4e1bdab3338de7204c915d227a7502de1bbe410f55150a4030",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "1683f59e08917557",
+          "sha256": "18690cc7d1ea215bf91ccbcc36253ce52ca87a1bd34d4b32a3bdf94c5f3374dc",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "0d7e70d5aecf96f6",
+          "sha256": "48db3bd1beaa9e554f2500d78a4a598856c58368baa136d669ae91ef9ec29462",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "0ceadae38016efca",
+          "sha256": "7129bf0dd08adf731de2a5ed771b32200523ccb45910dce2258f473bc1874d78",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "7d5433b2e83a78a7",
+          "sha256": "5b347a36f064254338dd31da26ede751d89ba02559cb96a2d71bde5e0d678d8e",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "2eea53025df1afd1",
+          "sha256": "2be39487ac7af8050b88f0378c27305eeb6c9c9db109aa63dbce43de12c8c191",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "7042f941435a60c6",
+          "sha256": "19317d50a14ec95bd44dcf6ab1065c9d9af39dc19d0812b28581bf315f46e7a4",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "7b001bda1aed3510",
+          "sha256": "16556fda27715bc26f19efe90fe4c505782cfa8dc437b04e0ee51c1282c24e48",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "78283dbcb088b0d3",
+          "sha256": "ef9da5e4ede48de2a393bcdd5dcba55e01d3cc25443fc860cd1e717b67700309",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "d25383662b4c6ec3",
+          "sha256": "61fb2aff5c303a22cbce5c12a1dc589162ef248c6e1191f1d08d25df13d932d2",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "cde72b6e2b9f71c2",
+          "sha256": "b586363ae2c69fcc04ce120fbb1f354ba9d55c87185815b3d1ac1a5b85f2ca4e",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "aa4f048c84bdfd2f",
+          "sha256": "20d922ff2cb2f5993a19d8044ca593d2ee74586c959af96c1a60a3ac21459649",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "cd9e2e0099ac35e1",
+          "sha256": "744617f1b783fb72e0d37bccf84ef4ead7f931f2da43744cc8f021fd7fa67e57",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "c1c2ded3b0292084",
+          "sha256": "71b4f49aea9e036786cacb98a0a264686458f9665ed2a5de99f143364248f562",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "1b528f959aa0c3d9",
+          "sha256": "16fe95f527a6d23dd7265662e47d77c2a19be449610aecdc2d29c2a2044c770b",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "b101a20f45be7846",
+          "sha256": "4f3b3193ce7e744911d4d69ab77ebc80c7c01fb015c98cc26e37ec7fdb04af6b",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "cccf3fb5440f56d9",
+          "sha256": "7a82bb5f72fed4c2a0ee13948ad414a7afd2686767b6e9f34ce782ee28b1c86f",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "479de271ce7c90d6",
+          "sha256": "6d9551c5fc7396c9dbc1b52403d5e83a773c604f4c99a7a26b99f6f0e01a1654",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "6b2ecd893eda167b",
+          "sha256": "6bf300ec05329167418f0ad0bd44e91e3394521a585c2f356ecf524659e82343",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "d8ac331ca3fb6ffb",
+          "sha256": "84c89eff3dcd21b9a90e7c2d3a38d929a1aaf4fee024427ca0817475c2440697",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "3eeb5930f945f31f",
+          "sha256": "9586bf34294ea1fd7aef2e8a29b36c97230f5636c80d552e2965617f71724285",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "9af98ac853680a83",
+          "sha256": "8ab12fdc2ebc2aa26447f5d1d47381606bf21e44645a919cdd83966aa394aa49",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "7dadc34ebffed441",
+          "sha256": "90cefe0112ed093052107593c5f6b224c609128524610646a96041b4d9da355f",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "fb1900638177c81e",
+          "sha256": "ff72433f48edcbd1bac6f87da965355a0fd120ef9332b9fb846225c8278963d3",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "37ee2511b1cbb0f8",
+          "sha256": "2eb73239f82876f52742360e4846955ba54675cd9e708f38a39cc529ea0d388c",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "c5877653780be00a",
+          "sha256": "23ac73eb258d0a712121c0f3a31c9f591593c832c7043917c97585a872a51094",
+          "archive_filename": "shim-new-phases.json"
+        },
+        {
+          "id": "061a28076ef92eab",
+          "sha256": "d6e75b9032a5d3c190f196022dbee719f1d83ed48652fa1f4a9e49080aca4592",
+          "archive_filename": "native-new-phases.json"
+        },
+        {
+          "id": "f8b6f8f1a372fe42",
+          "sha256": "0c2d666cc23ca72dcd7fa1053abc5e4a745036da8e9af177ed9a223b8300bd0b",
+          "archive_filename": "native-hook-state.json"
+        },
+        {
+          "id": "ea3b7552510618b6",
+          "sha256": "501c67224c43c18881e79dd23316aefdd26ed72d9a84344f3c467864ef91d2ab",
+          "archive_filename": "shim-hook-state.json"
+        },
+        {
+          "id": "fa9582416d364f56",
+          "sha256": "57536d8a19c339a1082338bb1cce38d080b25a0743be0c76bc2ec13c1630a198",
+          "archive_filename": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-3",
+      "title": "BF16公开SFT与断点恢复",
+      "asset_kind": "完整旧验收报告",
+      "existing_result": "三个指定旧配置validation.json均overall_pass=true、failures=0，每份96项检查。",
+      "reusable_parts": [
+        "原生连续训练anchor",
+        "checkpoint、输入与恢复检查",
+        "明确的各后端loss窗口下降规则",
+        "analyze.py和验收结构"
+      ],
+      "limitations": [
+        "旧loss_rule明确跨运行时loss/梯度数值是诊断项；不擅自改成新阈值要求旧成果重跑。"
+      ],
+      "potential_uses": [
+        "新模型BF16训练与恢复",
+        "检查新旧验收口径差异"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "e07cd6c8718fc858",
+        "e4b2a390285f97cf",
+        "73556df214501a00"
+      ],
+      "evidence": [
+        {
+          "id": "e79307af42cc4657",
+          "sha256": "0ea6ea77537b65e69fbdf8d32205fc2ebff7bc5d29139dbfb9807bce557cd069",
+          "archive_filename": "validation.json"
+        },
+        {
+          "id": "dbf7f09e17293b9e",
+          "sha256": "e827b3c63dd7a506037922de5881eca10ed8e87333a0fd628a7af1fca803c65b",
+          "archive_filename": "validation.json"
+        },
+        {
+          "id": "c956aca0dd07c5cc",
+          "sha256": "7227647ae002da340707e6c3d6db3e09070012836fe595e7052103871a1f0ab3",
+          "archive_filename": "validation.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-4",
+      "title": "IA3旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "训练与恢复对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "1b6ae69910cba400",
+        "f105245623cd95e0",
+        "e7e0caf293cd9790"
+      ],
+      "evidence": [
+        {
+          "id": "239db6d618adbca7",
+          "sha256": "4011bd0f818c4875717d8e6efdd4a8d6c4fe854f46a589243c547f3fea9e5e63",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-5",
+      "title": "LoHa旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "训练与恢复对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "6b6b63f99d4a990d",
+        "b218c98a49cd0a2c",
+        "43e04ef63ef229ed"
+      ],
+      "evidence": [
+        {
+          "id": "bebdd93faa23a7a1",
+          "sha256": "537ffa69d1c93d3c7383eb561f9633d35e6df48ba253738c6bb016b754f3ba35",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-6",
+      "title": "LoKr旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "三步训练对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "06345c6870e24887",
+        "fdc5eaf87895ea7c",
+        "4c095fd3a3ce122b"
+      ],
+      "evidence": [
+        {
+          "id": "9bc95454cc069c3f",
+          "sha256": "10b87d948d3eaa84eaba1de465e812bcf76db2e8dad4745af767e90dfd175946",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-7",
+      "title": "VeRA旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "固定训练对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "591f6db4c7d04277",
+        "a3bb828a6381149e",
+        "acaa487f45ee7c0d"
+      ],
+      "evidence": [
+        {
+          "id": "efe5376d540e8bd2",
+          "sha256": "21fe7d6bf48f70ae3058206671e8720bff8d2c1e521f23bcdfea60ecdf916c73",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-8",
+      "title": "Prompt tuning旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "固定训练对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "410dfe07d2be4009",
+        "bca43bf46ecd30e6",
+        "a4c33b7d6d01ec7a"
+      ],
+      "evidence": [
+        {
+          "id": "8c460b6b43a221d7",
+          "sha256": "6ac074b45c92a24f7cef08ff14ec3ad9d006f0672ad1f1b10089efd114db4a1a",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-9",
+      "title": "P-tuning旧实现与验证资产",
+      "asset_kind": "PEFT直接API资产",
+      "existing_result": "固定训练对拍的comparison.json明确failures为空。",
+      "reusable_parts": [
+        "probe.py/compare.py",
+        "原生与候选NPZ/JSON对照",
+        "适配器参数、梯度或序列化验证设计"
+      ],
+      "limitations": [
+        "限该旧配置；API级证据不外推所有公开Trainer入口。"
+      ],
+      "potential_uses": [
+        "参数高效训练的新组合",
+        "共享注入、冻结与保存加载逻辑"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "4c52afa6cb793c12",
+        "9380bc017b788cf2",
+        "c71d0586e7394883"
+      ],
+      "evidence": [
+        {
+          "id": "31a17204bdb5be63",
+          "sha256": "4d51625affa36d102e2ddf5365deca3fd7a0e9dcf0b44c7a32152d75d9e710df",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-10",
+      "title": "非量化GaLore与Liger",
+      "asset_kind": "公开训练配置与底层组件",
+      "existing_result": "GaLore公开四步有真实SVD/更新；Liger默认RMSNorm/RoPE/SwiGLU/fused CE有开关对照。",
+      "reusable_parts": [
+        "GaLore显式7目标/rank8配置与SVD观测",
+        "Liger真实调用检查",
+        "原始更新与显存记录"
+      ],
+      "limitations": [
+        "非量化GaLore不代表量化路径；Liger不授予省显存或性能收益。"
+      ],
+      "potential_uses": [
+        "优化器/融合算子新组合",
+        "复用已测训练配置而非重新搭建"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "858a37fe19f3fe7d",
+        "b81e927a2a69b87d"
+      ],
+      "evidence": [
+        {
+          "id": "664dc4ca25f60538",
+          "sha256": "e50a6a570758ac875a434ac8ba42e9f437fc725a3e3ee4a7acf47201107f8222",
+          "archive_filename": "verification.json"
+        },
+        {
+          "id": "4136b27447a53192",
+          "sha256": "6de3c72afbf04ebe176cd2ba90ef7287c88c991c2d9cc03122b2fc0ffdb8ed8f",
+          "archive_filename": "verification.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-11",
+      "title": "NF4、double quant与checkpoint组合",
+      "asset_kind": "量化训练资产",
+      "existing_result": "旧公开Qwen2-0.5B六步，216层NF4/uint8，double quant有nested状态与非零更新。",
+      "reusable_parts": [
+        "量化配置",
+        "位宽/嵌套量化观测",
+        "6步loss与参数更新记录",
+        "allocator/NVML证据"
+      ],
+      "limitations": [
+        "量化训练不等同量化导出；AWQ/GPTQ等未由此覆盖。"
+      ],
+      "potential_uses": [
+        "新QLoRA组合",
+        "量化状态与训练兼容定位"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "39215d95698bbe76",
+          "sha256": "36656e73c4de1a7f347fca40e3e64922656057f268692bbbf583e67985f9f692",
+          "archive_filename": "run-summary.json"
+        },
+        {
+          "id": "da25cd1afd123c2d",
+          "sha256": "ad56e3fbcf17a7512e884a0b11bcc4bbca158b67f179039d31af3f5c6549eb4d",
+          "archive_filename": "run-summary.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-12",
+      "title": "自定义优化器公共协议",
+      "asset_kind": "核心实现与6项CUDA回归",
+      "existing_result": "job114463：6 pass、0 skip、fallback0，包含defaults/state/scheduler/group/resume。",
+      "reusable_parts": [
+        "optimizer_protocol实现及文件哈希",
+        "自定义优化器最小复现",
+        "SGD/AdamW控制与恢复回归"
+      ],
+      "limitations": [
+        "核心组件通过；不代替每个新优化器的模型训练。"
+      ],
+      "potential_uses": [
+        "新优化器接入",
+        "GaLore等继承Optimizer的流程"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "3e7dec5d44608775",
+          "sha256": "dc3c10f17909b120457ad28631f5e898989b643280a015f607746a1bba25032f",
+          "archive_filename": "direct-verification.json"
+        },
+        {
+          "id": "ba136ba971bec26d",
+          "sha256": "10a83303b1afede8d4a67c41ff3d0eacb2142bba0f0ab6a6eda2b9bdaed24c0c",
+          "archive_filename": "source-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-13",
+      "title": "AdamW必需的原位张量操作",
+      "asset_kind": "核心修复与反例",
+      "existing_result": "16项旧CUDA回归通过；负例定位addcmul_/addcdiv_/lerp_与alpha-aware add。",
+      "reusable_parts": [
+        "修复提交820f454",
+        "原失败与修复后对照",
+        "参数更新原语回归"
+      ],
+      "limitations": [
+        "先查新核心是否已包含修复，不复制补丁、不重修同一根因。"
+      ],
+      "potential_uses": [
+        "优化器与训练更新"
+      ],
+      "source_commits": [
+        "820f454975483ac768674e42044a32852620b339"
+      ],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "db3bcdf3a21536f4",
+          "sha256": "641c1862049806417d4533a992eb593aa104bc2cae42f507f43ba1627f91ad2d",
+          "archive_filename": "validated.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-14",
+      "title": "FSDP FULL优化器规范键与恢复",
+      "asset_kind": "核心能力与真实双卡收据",
+      "existing_result": "job128803真实双rank NCCL producer与新进程consumer，三种布局，恢复momentum并执行下一次SGD更新。",
+      "reusable_parts": [
+        "canonical FQN与wrapper身份处理",
+        "FULL optimizer恢复",
+        "三种布局的检查点/探针哈希",
+        "rank特定momentum与更新测试"
+      ],
+      "limitations": [
+        "组件级状态恢复，不扩成所有模型/FSDP训练通过。"
+      ],
+      "potential_uses": [
+        "分布式保存恢复",
+        "新训练算法的状态管理"
+      ],
+      "source_commits": [
+        "35bcf5873463b89f6b1a7d73db0059e2a257c7c4"
+      ],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "85277eb5434eff51"
+      ],
+      "evidence": [
+        {
+          "id": "ad0c11e286360d5b",
+          "sha256": "949e57d5f8ec8e5bd651b2a19a3a6c3f26ad0dd8e09ae88dd27667850f93e7e0",
+          "archive_filename": "validated.json"
+        },
+        {
+          "id": "14bfb4033ad4fc3a",
+          "sha256": "d858341bb4e980ce4d19709da5427ba694b8cb206a7e8219652933d62463fa7a",
+          "archive_filename": "validated.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-15",
+      "title": "激活重算与BF16 buffer语义",
+      "asset_kind": "核心修复与回归",
+      "existing_result": "已有recorded checkpoint恢复及BF16 buffer修复；CUDA初轮31 pass/1 fail，后续失败点与update-once两项通过。",
+      "reusable_parts": [
+        "checkpoint实现与录制重算设计",
+        "BF16 buffer保持dtype的修复",
+        "buffer仅更新一次的回归"
+      ],
+      "limitations": [
+        "不把旧pass-through结论当成后来仍未实现；不由组件测试推断所有公开训练通过。"
+      ],
+      "potential_uses": [
+        "gradient checkpointing",
+        "混合精度/有状态模块"
+      ],
+      "source_commits": [
+        "d03ec33cc99fafa43707a104d02ae59b71721fe4",
+        "73f151d94b7f3b9cb03c3a86c2fb69578d4f6ea0"
+      ],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "5b56c2ccb8ba3d70",
+          "sha256": "e7a2b7d2f6db67020ba9ebe4654975abb3c224e95e899d9caf4260d586ac2198",
+          "archive_filename": "validated.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-16",
+      "title": "双卡DDP/FSDP2公开训练",
+      "asset_kind": "已测分布式配置",
+      "existing_result": "公开DDP恢复及FSDP2激活重算有旧收据；119366每rank384次checkpoint、380次重算。",
+      "reusable_parts": [
+        "torchrun/公开Swift启动参数",
+        "rank局部观测",
+        "输入/重算/参数更新检查",
+        "独立缓存与资源脚本设计"
+      ],
+      "limitations": [
+        "on/off源不同，不归因省显存；不泛化所有算法或多机。"
+      ],
+      "potential_uses": [
+        "新分布式算法配置",
+        "训练状态与设备驻留定位"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "ab969e0b8978fb29",
+          "sha256": "0c58fda454b2e2e3bf626431b4cea463a6331d862b6811c36490280c8cd9eb90",
+          "archive_filename": "on-result.json"
+        },
+        {
+          "id": "61016df0ecee73b0",
+          "sha256": "d6f94f6544552012bc7894c6edc804cedb302b17e8c73ae86b8420c8d92fe542",
+          "archive_filename": "options-current-matrix-addendum-20261023.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-17",
+      "title": "推理、KV、LoRA合并与服务",
+      "asset_kind": "已测推理/服务配置",
+      "existing_result": "旧Qwen与TinyLlama有生成/KV/adapter记录；本轮Qwen1.5B FP32另有232数组和338参数哈希对拍。",
+      "reusable_parts": [
+        "原生模型初态和请求",
+        "greedy/sampling/batch/增量KV检查",
+        "LoRA加载/合并与服务响应对照",
+        "本轮固定推理worker"
+      ],
+      "limitations": [
+        "通用服务不等于奖励模型服务；旧engine与模型配置分别保留。"
+      ],
+      "potential_uses": [
+        "新模型推理",
+        "接口和服务组合"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ba4934f3582ed17f",
+        "8c6288b364e09e9e",
+        "7f5c93ce93ab9c23"
+      ],
+      "evidence": [
+        {
+          "id": "9b0e8825c35b75f0",
+          "sha256": "8942cda21ba03aa081ee89ae174c8801c12c115ce4c91b5d53b4f7d686dedf4c",
+          "archive_filename": "legacy-qwen-llama.json"
+        },
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "7b02e2aff361ec27",
+          "sha256": "eb4549afcfe8c9db249c09ff13002e7bd760a09eebdeab523c883c6f1d3c0c80",
+          "archive_filename": "review.json"
+        },
+        {
+          "id": "e13c69d75e084869",
+          "sha256": "2f119e00cdcc7d28c63ec3f4ee93a0bfe7039cb756be5a1c1fe762901bd3ebea",
+          "archive_filename": "delivery.json"
+        },
+        {
+          "id": "d583911c516e313d",
+          "sha256": "b84f707f3c50b7c81a903fa058ac5c176d77892083a99d008f89447a5a21e656",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e76c80ac61f094cf",
+          "sha256": "c7d4fa3b87af3562b7ddc67f8d261ba4d28259b3ec9f85c9dab440dbe6a49c51",
+          "archive_filename": "analysis.json"
+        },
+        {
+          "id": "bcf1de8417d94e41",
+          "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-18",
+      "title": "Embedding、listwise/pointwise reranker与分类",
+      "asset_kind": "任务流程与损失验证",
+      "existing_result": "已有公开embedding/双卡恢复、reranker对拍、seq_cls八步收据；部分其他配置的差异保留。",
+      "reusable_parts": [
+        "输入/label/embedding或score对照",
+        "任务特定loss与dtype边界",
+        "训练/恢复与比较脚本"
+      ],
+      "limitations": [
+        "不同配置可能有不同结论；不把一个通过样例扩成所有任务。"
+      ],
+      "potential_uses": [
+        "检索与评分的新配置",
+        "共享Trainer/损失兼容问题"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "3303368be1568556",
+        "35439495ce0ad4b2",
+        "17f9c296a2c5287b",
+        "3ca341c1c7048737",
+        "a5d875aa6791b7a2",
+        "63d97811e3f54267",
+        "8ba9b1fce1584740",
+        "98c23c59bbe6de21",
+        "ce007eec716525bb",
+        "54ca1ee2bed849fd"
+      ],
+      "evidence": [
+        {
+          "id": "0b2a4db96ed83e0d",
+          "sha256": "0e00a5e7a669f41aac422c237d68977b9e862960f52be973550c25fe8bff3622",
+          "archive_filename": "resume-comparison.json"
+        },
+        {
+          "id": "38aea4398c094def",
+          "sha256": "a67e7e719e04d1b94ac90f009173f74b6a1145bf1695f7ca0fa89a1d503a3f23",
+          "archive_filename": "comparison-after-fix.json"
+        },
+        {
+          "id": "0b142eba7b7dca19",
+          "sha256": "8c511e4e42def485ff7df40c97262098fd5a825bf6381821c1ce3def9d402fd2",
+          "archive_filename": "batch-comparison.json"
+        },
+        {
+          "id": "68f33edf4e1d6887",
+          "sha256": "f2f81019f758a868d4109b23c7b795182789e14bc41ce5e805a056176b98a2b0",
+          "archive_filename": "trace-comparison.json"
+        },
+        {
+          "id": "2e62365d7e10f287",
+          "sha256": "1b5952c98ff925f76b1a23cbda5c27dc686ac5cd0020faa62ccd7c79fe52eb33",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fc82244bd689c7b0",
+          "sha256": "1778b717d7e6ca0dc57b2b4f80313023ffef518e31357c3902b7476b615138fa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5e0a6c25f24a1d3a",
+          "sha256": "70f29c84a3d03561bab428f20dbfb122f760b6cfd0561436475e48f8e3c17764",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a4ee376c231d3e4b",
+          "sha256": "57dbc44c794671e556c6b6fd278ecf5f05e177b52ad105462e9bdbf964b71c8f",
+          "archive_filename": "audit.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-19",
+      "title": "完整DeepSeek模型与原生参考",
+      "asset_kind": "模型资产、前向与一步训练记录",
+      "existing_result": "15.7B模型四分片仍在；有5291参数完整前向、旧末层LoRA一步更新及独立原生参考。",
+      "reusable_parts": [
+        "共享模型与固定token输入",
+        "完整前向参考输出",
+        "旧一步LoRA梯度/更新证据",
+        "MoE故障最小复现与定位记录"
+      ],
+      "limitations": [
+        "不代表11算法全通过；新builtin loader与旧远端实现结论分开。"
+      ],
+      "potential_uses": [
+        "完整模型新算法",
+        "MoE/多卡设备问题定位"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "5aa23283957e334f",
+          "sha256": "e5d8af5aca238431edcf3dccb7777f8e76e1b02a7cab0121755b33b637bb91bc",
+          "archive_filename": "legacy-evidence.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-20",
+      "title": "模型缓存、初态与实体文件",
+      "asset_kind": "仍存在的共享资产",
+      "existing_result": "已只读确认Qwen2-0.5B、Qwen2.5-1.5B、DeepSeek模型及多组adapter/checkpoint目录存在。",
+      "reusable_parts": [
+        "共享只读模型",
+        "固定adapter初态",
+        "已有checkpoint和原生参考NPZ",
+        "原始probe/compare/analyze脚本"
+      ],
+      "limitations": [
+        "存在性检查未加载模型；DPO旧已删除快照不列为可直接使用。"
+      ],
+      "potential_uses": [
+        "避免重复下载、随机初始化和重复搭脚本"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "a179f781633f7ab1",
+          "sha256": "27a617ece6a4122f8e2f8bfd7c032cb6399cb34da81d36ba598a954a533fab46",
+          "archive_filename": "reusable-locations-cuda.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-21",
+      "title": "数据、模板、collator与packing样本",
+      "asset_kind": "输入资产与协议检查",
+      "existing_result": "已有公开输入编码、padding/mask、packing分段与固定JSONL记录；部分数据loader单测也保留原生/候选结论。",
+      "reusable_parts": [
+        "固定messages/偏好对/奖励样本",
+        "tokenizer/template/输入哈希",
+        "padding与loss mask检查",
+        "数据游标和恢复样本设计"
+      ],
+      "limitations": [
+        "不由输入组件通过推断streaming全训练或多模态输入通过；旧缺share_memory_等失败记录仍保留。"
+      ],
+      "potential_uses": [
+        "新训练算法的数据准备",
+        "避免随机输入造成误判"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ba4934f3582ed17f"
+      ],
+      "evidence": [
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-22",
+      "title": "旧失败反例与外部边界",
+      "asset_kind": "防重复诊断资产",
+      "existing_result": "已有Muon原生/候选共同参数边界、旧cache-off公开入口限制、量化导出依赖/网络失败和若干同根因尝试记录。",
+      "reusable_parts": [
+        "原失败命令和日志",
+        "同根因排查结果",
+        "原生共同失败与候选自身错误的区分",
+        "依赖/入口限制清单"
+      ],
+      "limitations": [
+        "这些不是通过证明；只复用诊断结论。若新版本入口改变，先核源码，不能照搬旧限制。"
+      ],
+      "potential_uses": [
+        "新任务准入与去重",
+        "避免把已定位外部问题重新当核心bug"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "4535cc3e4ab82bed",
+          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
+          "archive_filename": "options-matrix-audit-latest-20261023.json"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-23",
+      "title": "Qwen packing / padding-free 与 SDPA",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧公开配置已执行 packing=true、padding_free=true；4条样本组成2条packed样本，192次分段SDPA，零回退。BF16+SDPA另有96次真实调用。",
+      "reusable_parts": [
+        "已测packing/padding-free命令、loss mask和分段输入",
+        "GQA KV-head广播与bert_padding兼容修复",
+        "BF16+SDPA训练配置"
+      ],
+      "limitations": [
+        "原路径为SDPA math兼容实现，不代表外部FlashAttention fused kernel；不同源码的显存不作收益归因。"
+      ],
+      "potential_uses": [
+        "已测packing/padding-free命令、loss mask和分段输入",
+        "GQA KV-head广播与bert_padding兼容修复",
+        "BF16+SDPA训练配置"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ba4934f3582ed17f"
+      ],
+      "evidence": [
+        {
+          "id": "89d952a0124fcf74",
+          "sha256": "8f724eb71616f210cf0b06d1ac3e2ee0aba5ed4f8023e3b4b160f353cd065b9d",
+          "archive_filename": "status.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-24",
+      "title": "Qwen SFT / 分类训练开关",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧comparison逐项保留label smoothing、gradient clipping、accumulation、AdamW与eval结果；通过报告failures为空。",
+      "reusable_parts": [
+        "分类和causal Trainer的平滑/裁剪/累积配置",
+        "逐步input、loss、梯度、参数对照",
+        "classifier AdamW恢复样例"
+      ],
+      "limitations": [
+        "部分配置仅训练分类头或指定参数，不外推全参数训练；比较器通过和真实参数覆盖分别记录。"
+      ],
+      "potential_uses": [
+        "分类和causal Trainer的平滑/裁剪/累积配置",
+        "逐步input、loss、梯度、参数对照",
+        "classifier AdamW恢复样例"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "a6647d2394a568be",
+        "dacd50262e149bf0",
+        "691a9c747ecec371",
+        "7fd3616411478195",
+        "6067cb938009372c",
+        "3bfcf95b9e4ed9b1",
+        "25243494a3bf51ed",
+        "4b60b4161add4907",
+        "c56368e8110b8539",
+        "739571f59ea5b5d5",
+        "7d2cfb3816d92361",
+        "8ffc39167c0d893e",
+        "18c5e488400b49ad",
+        "a563d11c38406e8e",
+        "e48e11b268d52f69",
+        "7a16eedffd00190f",
+        "7541b7702caf7098",
+        "bb08c435ddedaaf1",
+        "83d211ed13ee5d1a",
+        "eb80127b73212030",
+        "babd091b1a75615b",
+        "c0e2b3cb06dc33d5",
+        "328516aa12f34467",
+        "b3f0f4fd92e759be",
+        "436f6aad70f49ab9",
+        "c2e3e7ad32e85b24",
+        "f00831b2675a9ae2",
+        "81531a3a073015dc",
+        "10cf5b37281356da",
+        "28ee36873885d3fe",
+        "d02c373c922ae4d0",
+        "b539edd68bcc8edd",
+        "fb9d8396edab685a",
+        "156b5460c6fb49eb",
+        "2f12e922154dcf4b",
+        "149dbee283e33dde"
+      ],
+      "evidence": [
+        {
+          "id": "fb7f7f0e33a953e3",
+          "sha256": "96d6a3433dd2da203caefed2bd0b5b1d8a3a3c055b1c202ff78eb03829847268",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "51ee10650491466b",
+          "sha256": "f4b2da8b1e9a39ef1bf731ef1f953e3ecbfe4dea0b75a3ff5849eda164f19b42",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a587d1774fc23fbe",
+          "sha256": "79fb1fb67610032435c417f9b9e265216dd65cb5d88f85c675a4065f94597bf9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "25d152da705ca070",
+          "sha256": "db3c1627294281836e4133b9efd137554fb9fd030b89251cf2b0820f5586c0d0",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a29599172daea0e7",
+          "sha256": "81a59b7e79e932e2421a29ae60dfbe5fd2686803baf214d326a597c311e74711",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "26e03e5aa0912929",
+          "sha256": "5a26fd84df0d06242ad96fad57947edc83c29bbd8510a9372efb3e052305c1f9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f208d4261abd37c0",
+          "sha256": "b20fc2ac62bd0a06e55e4b543b8130ea69ff827bc6361fe88fc193baf4b140c7",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "169fe99b027559f9",
+          "sha256": "3b9bd29a0c2a7705690e55bcfe80d9114ab4a70dc2a86de4d521169a81aa02c6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d3eb2929c9caa847",
+          "sha256": "5a0d5b094dc2a316b311fa194370f85abf91f4fcb565ab6a6a837ccf34f6869a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "582755f8bf2db451",
+          "sha256": "e52fe3f9be2946a6aac18409f7ad3f445b781dd0caf4b584851d71e701a72ecd",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3a71e178d363359c",
+          "sha256": "5220c99a5e53882f9f133ff2a0e04de61c1b22ec3432636e6bfb2289f5083c9b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d4724b6142f0616e",
+          "sha256": "6747bcca028da509c8c343eff5e083ca730365fa5eee7b840d0d7e6cf8d5c9a5",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-25",
+      "title": "Qwen RewardTrainer 的 margin / centering / 累积 / AdamW",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "多组旧三步comparison已有空failures，包括centered、margin、accum、AdamW、two-param及clip配置。",
+      "reusable_parts": [
+        "奖励模型训练配置与固定偏好样本",
+        "score头/双参数梯度更新对照",
+        "eval与margin/centering损失检查"
+      ],
+      "limitations": [
+        "奖励模型训练不等于奖励模型HTTP服务；指定score参数不等于完整模型全参数训练。"
+      ],
+      "potential_uses": [
+        "奖励模型训练配置与固定偏好样本",
+        "score头/双参数梯度更新对照",
+        "eval与margin/centering损失检查"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "67730febe3622635",
+        "626c1ffee6dac0f2",
+        "7156968a79bdd80a",
+        "e9cff6e48a3dfd71",
+        "383b7c47b13f1e2e",
+        "b9983b24e3e85c1f",
+        "05344419d39a6c63",
+        "1479c4e8afba14a1",
+        "c1ba86544d79ebcf",
+        "8daac258bac5e407",
+        "88454f9a296f387b",
+        "08a5d6d6254648b3",
+        "d3dd06882a6b5e4b",
+        "5692b994d1acaf77",
+        "01edd6ed5cff10ba",
+        "54645350cafc0a66",
+        "211f953c60b44239",
+        "b1eaba0140e3ef1a",
+        "3c710eb135013679",
+        "417b8261f5f57a08",
+        "5beb595755f4da2f",
+        "54ba8091da01ef85",
+        "05e507edb4516452",
+        "c78e80d1d45c0b4d",
+        "5c1c2ad3777bb1ce",
+        "da629650f4b88183",
+        "3db385d750a53ca9",
+        "9ccd96f5b58ff526",
+        "d56e479881417acd",
+        "40467f7f440968a1",
+        "4d14a66c83876f57",
+        "984306d96225acc3",
+        "1dd5215a10d0fb96",
+        "105ca08061fc5597",
+        "181433c5691f0d5f",
+        "c859c5fd5c248dde",
+        "80000d944d4145ae",
+        "2a7002a770df16d9",
+        "6b95fd8b99b95a66",
+        "5ef7cafa0cd2f69a",
+        "da73d629a8516ed0",
+        "5ac2b529ffa4dfa8",
+        "ef17170d3cce4249",
+        "a9567e28eec328ac",
+        "0f66297bdd4fe0b0"
+      ],
+      "evidence": [
+        {
+          "id": "6dc35c914d45e28d",
+          "sha256": "1ca1211ab3dfa0023eedebb298e78a14776825346f40c272206a8a6aabdbec0b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "62744f925710aa68",
+          "sha256": "03583321ddc3732e6e5d96123e65ff325ed7c13c406a85c0bd5dd04472caf114",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "42e8ace2874f1715",
+          "sha256": "28bcd3549ecc839f2f279486931c4b4bfdf79232af53dc58be9cab7bc1953038",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "51a03f294fb20bd0",
+          "sha256": "9fd89ebeb647507d99cf3a79c0813a333525627ed41002bbf717104f2e9d56aa",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "8e3d522473c74f8a",
+          "sha256": "173881deb8a9f5c7216d29a3cb83b7d98945ff25d53f913583d06dfe50c81e50",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5063df8bd6021a7b",
+          "sha256": "52bf1fbf88fb69a0672d112b44ca337f9fab1366fdfaa6cbb8fdaf529cb31c50",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "9b8a7b51e9db1a67",
+          "sha256": "f937073dbb8ff8b78f5cee5ac83ad0545ef8dd21a78d845dae884964b2d06fd6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "c6bf84de254dfcc9",
+          "sha256": "6b1f5f3138144a3532c824e752e0c435eda3d346b97256587840f223b5d1c10c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "bc33509e9fe545ea",
+          "sha256": "c6f41a36793ea35f953e1a4034773f62e0a1e9c0485a8be789beff24031f561c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4cf0be4c094a3ffb",
+          "sha256": "b44b699d752826c03e58196d39e0920774a57c5d1925ea33e5bdb7caf68eb825",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "30de1360bb51767e",
+          "sha256": "ab3f7c05f6618e5ee84ca51b1d222300a3ff5270c5f0cdb3693b3206bfcaf742",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "30ccb9a3fb0ddeae",
+          "sha256": "c2285bc5ec70afc18cc862324c98bdc1ba06079bd5c3d697858b0cca9858c204",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "213824f8564c34be",
+          "sha256": "02dc90a0de5696fd420ffc6990fa2e33554ab40d6fba91bba7d5fbfac7f0609e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "348972ec196df362",
+          "sha256": "eb236be5366c06a4e0ba28f90edae967302b1fd41123128bacd4a641a9734d1e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cebfc45f7c42e838",
+          "sha256": "1c39768e3548f1dcda67828aa126e41b7fe6fc0f14f49e7a00f384400ad3aeb8",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-26",
+      "title": "Embedding 的 MRL / InfoNCE / hard-negative / online contrastive",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧公开任务比较覆盖MRL、contrastive、InfoNCE的mask/hard-cap/hard-pad/temperature等；原逐数组比较结果保留。",
+      "reusable_parts": [
+        "固定检索训练样本和负例组织",
+        "MRL与InfoNCE变体配置",
+        "空组/屏蔽/温度边界及eval对照"
+      ],
+      "limitations": [
+        "部分探针只训练model.norm.weight；不能把参数比较容差内等同每个元素都有效更新。"
+      ],
+      "potential_uses": [
+        "固定检索训练样本和负例组织",
+        "MRL与InfoNCE变体配置",
+        "空组/屏蔽/温度边界及eval对照"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "38133f74ed36dacb",
+        "b175ffb9eb971996",
+        "bfa9dfd19897274b",
+        "88ecad17474edc6f",
+        "3b6aa3a12d215fec",
+        "ad693d148e12b017",
+        "b15546914ec81c1c",
+        "641395376d50905e",
+        "c8d33e651864ab91",
+        "f602d029a2fdaf00",
+        "f8a98135789271e7",
+        "a6cb98699b6ee8bc",
+        "0aeaf840630cad9f",
+        "3c8fffd876ddd0d6",
+        "cd7547bb72ee5ee3",
+        "80f40183ea30ddbd",
+        "96f84b37ca1b59e2",
+        "79911a202d59b9e0",
+        "12e9c4a44b283e7c",
+        "96e3e02cabf25690",
+        "c0ec1fb201c403cd",
+        "99f06daf5844e821",
+        "b668a9ad3895a040",
+        "66b3a1776f380504",
+        "4368286d28ba8f26",
+        "9c36e789498fc02f",
+        "2dfc141372280dc8",
+        "c97e1f2b994c92bf",
+        "733ac9671b49ff3e",
+        "7969e74cf52c6ded",
+        "f95ab4f2c01897c8",
+        "f4ae400689b5d35d",
+        "81761d9df12cd11b",
+        "d2e4fd41bb32421b",
+        "b26e74f352dbcd91",
+        "5ba307b2979984e3",
+        "e03d304b1b4ba6b9",
+        "b5e16ece7e0514b2",
+        "ab4fc3c01821fd0f",
+        "ceec96061f3e1f8b",
+        "25d0076d04367bb0",
+        "0e0cee79bdd06b6f"
+      ],
+      "evidence": [
+        {
+          "id": "4b2bf0cd51445d65",
+          "sha256": "4ed4d6f80bfdcc738ba351b002672982f0933179786b4ea4c1fa6e71e3de9f0e",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "b82d960999cb3403",
+          "sha256": "125c448a1edfd916eabd22c33388bff86837cd24e5de9bfe18ac29b019d63ee6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e894a61656d40fbc",
+          "sha256": "e99c9aa6d2cb92da2f7f6d0bd32edd43b2706127e6caaa67a1de3523f94bd531",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "c2e7c6beddb6f951",
+          "sha256": "32f7e1262dd57cb48083f1d1d59cdfc095fb7b726d4e8564ee584f43425fb0c3",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f597819320675d9e",
+          "sha256": "e0b469b9a77d9da5bfd4049706cbb488857b9f29c37d992496851e5f8b6b7c15",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "54f2919e4a44a8b9",
+          "sha256": "1174a5a5e924232fbe384797dedf739b908485bcf2788b96bc855dd004552635",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "aca4b1e2ef6a0891",
+          "sha256": "3ea18a3fc64831e2a643fe3b48103769063eab96f924f3aef11d17b4e1b736d6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "dbc90b508f0a122d",
+          "sha256": "5880efc86d4cdb67823dd85b48a4e163115b149bb3d01909a540df7d9b3cd5ec",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f586f2e3224949de",
+          "sha256": "84b187a5dacc8a3f974d5b681c62a95292c54311be3c3c5b989a02167d6811b6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a58d4cbb4fc2dd0a",
+          "sha256": "dd72ad2a65d3f9773a23b68fec55c9013634cc4182934b910f453ae49ac3cf7f",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d8b988f3624f439c",
+          "sha256": "24d75b285102a0fdc9597edd227827d4be8d99c538df7b6e335d0a83309d9353",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e15573a2ea10700d",
+          "sha256": "f2a51da8f4e241b0f0acdc870ac11e8a8d131540cad6800b2b0554acb9db2b3c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "6b3a476a9e109c8d",
+          "sha256": "30f719a24234ea9e91ab78c1f40776c6bb2c23ae8173116d6008e663ace3c452",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "fbf15fe756ad6226",
+          "sha256": "15ff528e1725315d2def23a8fd0df40783adb65642ae7cbd639db8069e7159c6",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-27",
+      "title": "生成式与普通 reranker 的分组边界",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧比较保留generative reranker与listwise的multineg、uneven、filtered、allfiltered和eval配置。",
+      "reusable_parts": [
+        "生成式打分与listwise固定样本",
+        "不等长组/全过滤组/多负例检查",
+        "原生与候选比较器"
+      ],
+      "limitations": [
+        "按每份comparison的字段及failures保留，不能把无有效样本的零loss当有效训练。"
+      ],
+      "potential_uses": [
+        "生成式打分与listwise固定样本",
+        "不等长组/全过滤组/多负例检查",
+        "原生与候选比较器"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "6b166e8076a194c8",
+        "9cbd60337904063b",
+        "bb27a7b858265a4b",
+        "c93133cc8c561920",
+        "1c87fa3c581832c7",
+        "d715229b4f66cd3c",
+        "7a2e87b56a67ad74",
+        "8430025184bffb37",
+        "ac97956becb6f24d",
+        "d195b027166f823f",
+        "b110bf86107f245e",
+        "75165c1125875eeb",
+        "7bc6c8b22f06a20b",
+        "711a2b87f1604f4c",
+        "d771273108ea603c",
+        "bd1c9e367adc7291",
+        "b7c3d258da478ba5",
+        "9660f231ce87b622",
+        "7b2520374f63bf11",
+        "23b8e585b5beead3",
+        "f2951192a64d0b76",
+        "17f180c5b7bb9f7b",
+        "442fa5524bb2666d",
+        "09303c993b8e89c1",
+        "bd5642579f94b283",
+        "8276558cfc08e510",
+        "ac9d6028a5ab387e",
+        "575ddcf7798924f7",
+        "deb2ff93a8ca702b",
+        "9f20d0544083838e",
+        "3303368be1568556",
+        "35439495ce0ad4b2",
+        "17f9c296a2c5287b"
+      ],
+      "evidence": [
+        {
+          "id": "9f782dcc061acebf",
+          "sha256": "f6f40255aa2fd04761d0eeb8fdbd1deec079606829ee9fe608c67bde790e2f88",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e3b9e2abe08c6aba",
+          "sha256": "a98d5837bb3fcd4ae89658a821e84739f7497151d244c9da84af87aad7d8cb58",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "58673b875f43d28d",
+          "sha256": "4e4ed9a1f598139cb27de14adf126f00a139153e80a5ea1697ae6ba2c65b98c1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e7156e23e87c7c4f",
+          "sha256": "15b0c9e4a730a1c940b0fdb24770133999fc3f065e18740180b6076b46db50cd",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "47afb91515dfb396",
+          "sha256": "6d534cbe425f37ce8921d1b97acb1e9e8fb9066c5d6ad5720b59d45cf68021e6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "7bf5cbec1dfb56c5",
+          "sha256": "9467764200e61d0ea604b222e1fe43ea96dee8150ab293d34565714484a53780",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4c12bc12fc696fc7",
+          "sha256": "de3829a16a8c85893fc57345dc7ab5f05dcb1effcc758ebf557de60fb92a499b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "105c5a41085e9d79",
+          "sha256": "d73263636d753a079e28d47b6408261c4de01192ce8b58cf33cb20f0d076829a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a3a5be5047bbac54",
+          "sha256": "6817805c704a2f08a1d58f3d5e54b565af33594f73e571b44ddb9a3c08ec59ec",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "2a04588604dec89d",
+          "sha256": "dc88508d4b0644626071379f0d745949f8bf6e13cda4f210340270b68f4e3f25",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "5e0a6c25f24a1d3a",
+          "sha256": "70f29c84a3d03561bab428f20dbfb122f760b6cfd0561436475e48f8e3c17764",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-28",
+      "title": "Qwen static cache / beam / crop / reorder / mixed EOS",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧比较记录包含static/dynamic生成、beam indices与scores、cache crop/reorder/reset以及mixed EOS；指定报告failures为空。",
+      "reusable_parts": [
+        "固定输入和静态/动态KV参考",
+        "beam search与混合结束条件测试",
+        "缓存生命周期与batch重排对照"
+      ],
+      "limitations": [
+        "不是所有engine/精度/模型通过；沿用指定旧配置与其参数覆盖。"
+      ],
+      "potential_uses": [
+        "固定输入和静态/动态KV参考",
+        "beam search与混合结束条件测试",
+        "缓存生命周期与batch重排对照"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "e5495849ebd9db12",
+        "86e2f387d1d2b40d",
+        "e44dfc1a689e161f",
+        "9a6d8647e07be728",
+        "2863744577f2d838",
+        "cac7a975b773e839",
+        "0ce7781f5a6d60a5",
+        "ba8befa07a262e0e",
+        "364368c786feeade",
+        "832ceec971f43473",
+        "9f0b63e008d15675",
+        "3f74f15d789a2ca8"
+      ],
+      "evidence": [
+        {
+          "id": "45e1975b6972702e",
+          "sha256": "92d06d86f07a789d2e92c3d552507156d4a436ed0033d54795e23d6e396aa4b3",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "62dddf8ddb94e307",
+          "sha256": "da64028bcef7c4b09aced8fa1bc47c86b3ce726e2762fe405a0c02abd82d08e6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cfaa47b0cc61af06",
+          "sha256": "cc2901ed9a05d253abbb58efbd5bec9089586819df571cf23becb04bba336d81",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "8d0f5fd384b35cd0",
+          "sha256": "57df63e99455ee774c90499749a7c1e3595649de57ee7e2a3efafc7b5e46588c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "706e7451c4ea43cd",
+          "sha256": "9334fa6983a0e7149e407ce9a32de2a090f0bc66fd0ba4c401f5c9cebd402788",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e06041789991bef0",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a3cc4219847b5339",
+          "sha256": "6ecfdc357ca1d621ae186ba40d16bff9be124c9beee32d51ee687991c1a4f21b",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0cdbee75ecfa8424",
+          "sha256": "1ad8bd36e36a55a04a5e517103005b6d6b536c1fc2b8586e3a60a1a00954a617",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3bdd41d110aa8b66",
+          "sha256": "0e8052d175a38020560b0b92b4c6d16f8de23b265b7a3eb2fe73529eba0b28f6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "f51ca7fa32e03031",
+          "sha256": "54e8b48604a4451bfec5688a80254c38650b63691aebd552eb6f716f2dc611ce",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "b9455d998fa3a7d4",
+          "sha256": "9e3f283e6a888d43912f6ac293c40622f98c646fb4312eb50bfb04a1526f58a0",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-29",
+      "title": "checkpoint 闭包、共享参数、上下文与高阶梯度",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧独立comparison保留captured parameters、nested tree、shared parameters、autocast/no_grad、closure及higher-order结果。",
+      "reusable_parts": [
+        "激活重算语义回归",
+        "一阶/二阶梯度参考",
+        "共享参数与上下文恢复最小复现"
+      ],
+      "limitations": [
+        "原型语义通过不单独证明真实释放激活或省显存；公开FSDP2重算另有独立证据。"
+      ],
+      "potential_uses": [
+        "激活重算语义回归",
+        "一阶/二阶梯度参考",
+        "共享参数与上下文恢复最小复现"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ef9d50b9d5d218b1",
+        "e88e850585b14b8d",
+        "7655c11c30ee56b5",
+        "383e564624012325",
+        "10aba36d2235c438",
+        "941d8e99cac78ac4",
+        "cb063637ef949bf0",
+        "7eebc0b845769359",
+        "04ce9d60b1234e72",
+        "aa1a74890b54af78",
+        "98b5f30a1f2de59a",
+        "0f969b2090e054e3",
+        "11647881b41ad582",
+        "c0551613856e12ab",
+        "150d550742715ec2",
+        "e87f60382af4248b",
+        "8f0a18912bcb8a1c",
+        "f375d7bca3e45a18",
+        "bb9c710e9d508788",
+        "f9f0effaf7036786",
+        "eb0af53d5415db47",
+        "ce026a065a863b73",
+        "4c046a5581364376",
+        "65d10bb5de40e282",
+        "9b3ad891520ff1b8",
+        "02f03be9a2aac70d",
+        "22187c8abae61e0f",
+        "8086d028a5d5bc10",
+        "5ea16873ab556d05",
+        "0590ff92c69b2918",
+        "2d9148f06f7b6f39",
+        "ffad32c4b9c53105",
+        "c5d80730cb79cc7e",
+        "ad65bdd613e9c907",
+        "999a417b19cb0548",
+        "a3380d58e7329d60",
+        "f2b3064d5aca39ad",
+        "31e4460882e37cf4",
+        "16e2481f014c9710",
+        "de2b71759ad9862f",
+        "71580858e4edda75",
+        "985bf9ad5cb56456",
+        "462d7a44be8c8b69",
+        "34188d63a6d39a1b",
+        "b5cc9f9bac71f27c",
+        "ab96d7fe8a98d6f7",
+        "8464d5449a36ce41",
+        "da047521bc888d14",
+        "98f75f0b5dfd626a",
+        "67bc1f0799fcd4b4",
+        "3ce5273e2d6f920b"
+      ],
+      "evidence": [
+        {
+          "id": "7f49266f871de73d",
+          "sha256": "cb31dc026bf9300fba7eb0020ffd1efcc389de21a0a4f1593a866555f820cf17",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d93f1ec035388f7b",
+          "sha256": "d33d0af59187a9b374b5295a1dffd10cd7c099ec5f83b9ecc9c3956da97d5da9",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4a5b1a681b9a15ce",
+          "sha256": "3d82741b99890a1a66356c4e9a9ac748b2f740aeb85fe8045864e4b49cc80806",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "bfac57453d55dee3",
+          "sha256": "fea8d85d16575f65365c2b93f2d49e390028c2c86ac1b6199e4f62a2f448411a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "d32a259e981df166",
+          "sha256": "e7574fd7780cfb77bca824f0d81d93a9aa341ee33e479e0a58556c79a0203401",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0895bb5f2fc20086",
+          "sha256": "1a787b38c180703085c2bc2f654b2a72bf6392ab4a6ddff22990b574ecb9719d",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "159234b2b6e53c8a",
+          "sha256": "79180a456b6b09ca3c0566ab468f5a61961052291b44416e14d21a342cbd53ea",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "54534df81186ec08",
+          "sha256": "20ff2aec22c59ec6abf6245c0b3bd1a5c04ed312a9d58cdb368f64c0a684a71c",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "80e50d8cbeea4e0b",
+          "sha256": "342755002e7ff7c3dabce479806350fd39f1d382d26b66a4d644681bb031feeb",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cedcce24205e3a75",
+          "sha256": "d1bb642a083c02fdb8368552435937ae38d4304348082034ca72f8ac78fcc67a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e8d8328584435727",
+          "sha256": "3d82741b99890a1a66356c4e9a9ac748b2f740aeb85fe8045864e4b49cc80806",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "36319d9e9eaa6638",
+          "sha256": "49a7ee7ce813ad1bf775aec27ca92c0a2d2b4ec04b7302c4ed568794528d8ca6",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "4e9c7301c79f4962",
+          "sha256": "08ebf8b4bf01b0a06a27afdbb9637fd774926bb980765572501579db3ba4ebe1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "3649070d60cb1a59",
+          "sha256": "0ecda1e14014ebac1b24eea1724c7d5700bf6f5922756aac3afe5ee53bb3aed1",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "0f109fa401b396e2",
+          "sha256": "be8856ff49987d95bae45a266880bff05cb76c663df576432a73d1ad7d295cda",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "611a5485dbbc2d69",
+          "sha256": "d0eb86afe0340b0b0d1784cdf7175344ae9d7aaea062e78bf939b9a44935d26a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "e704581d8746e621",
+          "sha256": "fea8d85d16575f65365c2b93f2d49e390028c2c86ac1b6199e4f62a2f448411a",
+          "archive_filename": "comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-30",
+      "title": "RNG、对象持久化与 DDP/FSDP 恢复",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "legacy RNG集成6项通过且零回退；对象scope分布式产物保留两rank producer/resume及扰动验证。",
+      "reusable_parts": [
+        "四类RNG保存恢复与有效扰动检查",
+        "序列化时不改变device policy/RNG的断言",
+        "DDP/FSDP新进程状态比较"
+      ],
+      "limitations": [
+        "组件scope有passed收据，不外推全部模型；producer的effective_perturbation=false不能当恢复扰动验收。"
+      ],
+      "potential_uses": [
+        "四类RNG保存恢复与有效扰动检查",
+        "序列化时不改变device policy/RNG的断言",
+        "DDP/FSDP新进程状态比较"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "18066390ead93774",
+          "sha256": "0775820541e2b98601182f3a28f0f00cb148c72b83dcb33c53b0f759df99f661",
+          "archive_filename": "result.json"
+        },
+        {
+          "id": "0275c505813a3f2f",
+          "sha256": "954b17f4b2d09d7ea2b88c553f45f9e90dfb028e83d3a2539849508e0f50d1bc",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "4fa866f9b2ae83aa",
+          "sha256": "384f8e1a8b7d7284d9db24a457fb37737e0abfc37afc50850303de4420491c07",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "aab69148801545b6",
+          "sha256": "84a10233598b0426c73d81fefb3e95c8be6efd205b0eb1a875f40b16e2fb4fd1",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "32aaa03c5b3028f9",
+          "sha256": "b2db151922d47296a70c12a1fbfaa349b794fd905de84f5242ed3afade12be0f",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "47e856f0c70837f2",
+          "sha256": "4bc0270b99ee35963835030875c5656faf95b6cef6d970a8b82b4cc152d0647d",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "9d02bf3f8ef51057",
+          "sha256": "69cb1d56455cffabf88f46167b227f68b3d034e7bda4dca5585bc82a4eafa91e",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "ea581faba60f3a73",
+          "sha256": "6b83bd0278ffc43c0c10f21830226cfeda8a021afdf0eb9b4cccd437dd86f503",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "f22aae9d9081c41f",
+          "sha256": "22b4e64aecf2dfcf189977f46286b9f0e4756a095f3b30d6bdf01ef223d15faa",
+          "archive_filename": "resume-result.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-31",
+      "title": "GRPO/RLOO/SDAR/RLSD 的 CUDA 数学与奖励组件",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "显式shim标识、真实CUDA及零回退探针覆盖SDAR/RLSD、teacher KL/logratio、动态advantage、动态采样std、异步奖励组装和reward metrics。",
+      "reusable_parts": [
+        "固定输入与独立原生oracle",
+        "变长组/NaN/缺失奖励/组内零方差边界",
+        "rank数量不均时的本地rollout values路由"
+      ],
+      "limitations": [
+        "局部数学和奖励组装不是完整Trainer、真实多rank通信或奖励模型服务。"
+      ],
+      "potential_uses": [
+        "固定输入与独立原生oracle",
+        "变长组/NaN/缺失奖励/组内零方差边界",
+        "rank数量不均时的本地rollout values路由"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "b19a603b9744b98d",
+        "ca3b8e1131df994e",
+        "a35e6457de32e3a8",
+        "9cffe06054855120",
+        "016cac2d457d826f",
+        "c7a182fe343ad703",
+        "1a9662f5a90ca0c9",
+        "aac98088219fde0e",
+        "a89a638f73978d1b",
+        "9a32655f6be2711e",
+        "1f1ee6d121719289",
+        "cac2d406d8bbb0d1",
+        "f49d5ab2159fa436",
+        "01fd3c69aaf494b2",
+        "db16842b21a64b55",
+        "88687da065d289fe",
+        "a14fad500db7f7d1",
+        "dad427ce3677237f",
+        "0b586fa7da41c366",
+        "5ccb9a7c8fc4142b",
+        "b0bde2087cc2d8bd",
+        "65eae490e6e64d97",
+        "0cc0a166c9ab58fe",
+        "6817e24b03c130e8",
+        "5577b50ee3fc0021",
+        "f280db996ad9bf02",
+        "f5bce0f48b7ce520",
+        "b8ff16874bbd810a",
+        "781c6525af01ab74",
+        "c849f9fb799d9c8f",
+        "5e1c3d1809a42970",
+        "db04fd4cf58bce83",
+        "6a5e262c9955a6b1",
+        "4b8b45011e42c02c",
+        "a03e4562c97957c8",
+        "3ce4224bd19fc483",
+        "93840644f6632834",
+        "6b233e3034bcba23",
+        "135b906984423870",
+        "5db952d16dd785ba",
+        "14d4e84e93d7ccf9",
+        "14a46400bdf9fbad",
+        "591c7430c9e7e636",
+        "d7335c5399258983",
+        "07fa7ae1c1b5d2f2",
+        "0ee303233cd18792",
+        "fae46be1fc0c3497",
+        "14f335594a0c9735",
+        "f4abf446d15367f6",
+        "f354010578963e57",
+        "fbc6ef55d2b77ee1",
+        "b04f7048f53940d8",
+        "a3aaf8f10f6ba3ff",
+        "e6d9b9bb13539c74",
+        "e6239128bf1490a4",
+        "466ac94944ffd6fa",
+        "daaa78976155550c",
+        "1daa4dd3ff09bfc4",
+        "dabc40fa7fa95dbb",
+        "1a811ee4e9c578a9",
+        "11db450d284fc6d5",
+        "7013f5ccd5d7b8d6",
+        "3abfe4a1addd2b84",
+        "2672c0569fe94b3c",
+        "82a5251c3008dff0",
+        "10646d48ceff6d14",
+        "2fe291a3bbc2238a",
+        "a173113fcd5c1088",
+        "132748e95123a2b3",
+        "dc1abf63215682ab",
+        "03abbed33c63b0bd",
+        "f51972ae595bd5b1",
+        "9ffc66598b2697fd",
+        "656f1f500077aa2b",
+        "343487b4eca20b01",
+        "e1bc2893c1cdc044",
+        "89bb202fe9417f1a",
+        "62a74791cc5c3359",
+        "feb1ec475a04ec00",
+        "aa10065c1737a07a",
+        "85252b5ee27b0489",
+        "fdae77425869cf73"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-32",
+      "title": "GKD FP32/BF16 full-vocab、top-k、KL endpoints 与空分区",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "有固定输入前反向、指定tiny Linear三步top-k/full-vocab通过记录，beta=0/1四组梯度逐元素相同；空分区梯度存在且为零。",
+      "reusable_parts": [
+        "top-k/full-vocab教师数据和数值oracle",
+        "KL endpoints与空分区回归",
+        "不同词表宽度及TeacherOutput传输/选择脚本",
+        "固定tiny三步optimizer轨迹"
+      ],
+      "limitations": [
+        "旧动态BF16跨后端恢复轨迹仍失败；同后端保存恢复exact可复用，不能升级为跨后端完整恢复通过。后续公开Qwen GKD通过是另一配置。"
+      ],
+      "potential_uses": [
+        "top-k/full-vocab教师数据和数值oracle",
+        "KL endpoints与空分区回归",
+        "不同词表宽度及TeacherOutput传输/选择脚本",
+        "固定tiny三步optimizer轨迹"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "b19a603b9744b98d",
+        "aac98088219fde0e",
+        "9a32655f6be2711e",
+        "1f1ee6d121719289",
+        "cac2d406d8bbb0d1",
+        "f49d5ab2159fa436",
+        "01fd3c69aaf494b2",
+        "db16842b21a64b55",
+        "88687da065d289fe",
+        "a14fad500db7f7d1",
+        "dad427ce3677237f",
+        "0b586fa7da41c366",
+        "5ccb9a7c8fc4142b",
+        "b0bde2087cc2d8bd",
+        "65eae490e6e64d97",
+        "0cc0a166c9ab58fe",
+        "6817e24b03c130e8",
+        "5577b50ee3fc0021",
+        "f280db996ad9bf02",
+        "f5bce0f48b7ce520",
+        "b8ff16874bbd810a",
+        "781c6525af01ab74",
+        "c849f9fb799d9c8f",
+        "5e1c3d1809a42970",
+        "db04fd4cf58bce83",
+        "6a5e262c9955a6b1",
+        "4b8b45011e42c02c",
+        "a03e4562c97957c8",
+        "3ce4224bd19fc483",
+        "93840644f6632834",
+        "6b233e3034bcba23",
+        "135b906984423870",
+        "5db952d16dd785ba",
+        "14d4e84e93d7ccf9",
+        "14a46400bdf9fbad",
+        "591c7430c9e7e636",
+        "d7335c5399258983",
+        "07fa7ae1c1b5d2f2",
+        "0ee303233cd18792",
+        "fae46be1fc0c3497",
+        "14f335594a0c9735",
+        "f4abf446d15367f6",
+        "f354010578963e57",
+        "fbc6ef55d2b77ee1",
+        "b04f7048f53940d8",
+        "a3aaf8f10f6ba3ff",
+        "e6d9b9bb13539c74",
+        "e6239128bf1490a4",
+        "466ac94944ffd6fa",
+        "daaa78976155550c",
+        "1daa4dd3ff09bfc4",
+        "dabc40fa7fa95dbb",
+        "1a811ee4e9c578a9",
+        "11db450d284fc6d5",
+        "7013f5ccd5d7b8d6",
+        "3abfe4a1addd2b84",
+        "2672c0569fe94b3c",
+        "82a5251c3008dff0",
+        "10646d48ceff6d14",
+        "2fe291a3bbc2238a",
+        "a173113fcd5c1088",
+        "132748e95123a2b3",
+        "dc1abf63215682ab",
+        "03abbed33c63b0bd",
+        "f51972ae595bd5b1",
+        "9ffc66598b2697fd",
+        "656f1f500077aa2b",
+        "343487b4eca20b01",
+        "e1bc2893c1cdc044",
+        "89bb202fe9417f1a",
+        "62a74791cc5c3359",
+        "feb1ec475a04ec00",
+        "aa10065c1737a07a",
+        "85252b5ee27b0489",
+        "fdae77425869cf73",
+        "7eb01df787736f49",
+        "400871761fd8247e",
+        "682819cd975b1216",
+        "b800d6212214d082",
+        "2b4b6e863a51a765",
+        "09a9befea939cabe",
+        "c8e1f8e991e7e15b",
+        "34f02cd906c24624",
+        "62568fa69fa7d8bb",
+        "baed0739839ea654",
+        "a89773b85fb8fd97",
+        "324c633f16d10c64",
+        "5f4d3bd432fe0ab9",
+        "f2bf37dec3cff00a",
+        "a35e6c02bfdf671e",
+        "d97616c5a53ff574",
+        "a4ba644727c5124f",
+        "c5eba16d886c7d46",
+        "28c0c661c8a5898f",
+        "a6ceb1bdf18c8dd0"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-33",
+      "title": "OPSD student-only 梯度与 teacher images 局部协议",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "job3008真实CUDA FP32/BF16 student-only分支通过；BF16的66个student梯度元素一致，teacher.grad均为空。另有3个CPU协议用例通过。",
+      "reusable_parts": [
+        "实际TeacherOutput/gkd_loss的学生梯度隔离探针",
+        "不等长teacher/student prompt固定输入",
+        "teacher images请求与样本roundtrip协议"
+      ],
+      "limitations": [
+        "可以复用损失路由和数据协议；真实多模态模型前反向、公开OPSD Trainer与完整恢复未由这些结果覆盖。"
+      ],
+      "potential_uses": [
+        "实际TeacherOutput/gkd_loss的学生梯度隔离探针",
+        "不等长teacher/student prompt固定输入",
+        "teacher images请求与样本roundtrip协议"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "f2bf37dec3cff00a",
+        "a4ba644727c5124f",
+        "c5eba16d886c7d46"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-34",
+      "title": "多模态 OptimizerCallback 参数组与真实更新",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "job3008原生/候选CUDA三步固定梯度更新通过；full10个、LoRA8个trainable参数，分组LR/weight decay/冻结集合一致。",
+      "reusable_parts": [
+        "vit/aligner/LLM/head分组探针",
+        "modules_to_save和LoRA参数分组",
+        "三步更新oracle与冻结参数检查"
+      ],
+      "limitations": [
+        "是tiny组件和固定梯度更新，不是图像前反向或多模态DPO训练。"
+      ],
+      "potential_uses": [
+        "vit/aligner/LLM/head分组探针",
+        "modules_to_save和LoRA参数分组",
+        "三步更新oracle与冻结参数检查"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "c6541c80509848fa",
+        "b4eef73edf81979a"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-35",
+      "title": "InfoNCE / listwise / pointwise 损失 CUDA 原语",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "job3008显式运行时/设备证据覆盖InfoNCE FP32/FP64、listwise分组/跳过分组及pointwise FP32/FP16/BF16。",
+      "reusable_parts": [
+        "独立loss与完整输入梯度oracle",
+        "空/过滤组数值检查",
+        "half CE/BCE返回dtype回归"
+      ],
+      "limitations": [
+        "组件损失不代替模型参数训练或多GPU；早期无marker的pytest计数不作为CUDA依据。"
+      ],
+      "potential_uses": [
+        "独立loss与完整输入梯度oracle",
+        "空/过滤组数值检查",
+        "half CE/BCE返回dtype回归"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "71a64a5d152e1dd8",
+        "a6e11c736f60ab20",
+        "487018f07fdbd708",
+        "df1f3e4f51ab0452",
+        "32daea349f8a535a",
+        "6a3152390009ff59",
+        "2533366577b8dfcb",
+        "f80233e9d8a67b1f"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-36",
+      "title": "vLLM 权重传输与 importance sampling 局部协议",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "有真实CPU→CUDA拷贝/stream路由；四种importance correction的固定CUDA数组与指标相同。",
+      "reusable_parts": [
+        "weight sync设备和stream检查",
+        "token/sequence truncate/mask固定对照"
+      ],
+      "limitations": [
+        "记录communicator与mock correction，不是实际vLLM服务、多rank广播或GRPOTrainer集成。"
+      ],
+      "potential_uses": [
+        "weight sync设备和stream检查",
+        "token/sequence truncate/mask固定对照"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "34f02cd906c24624",
+        "a89773b85fb8fd97",
+        "a35e6c02bfdf671e",
+        "20e75b59b5dc4907"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-37",
+      "title": "数据、模板、SSE、deploy 与注册协议测试",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "显式marker的本地测试覆盖reward解析、async事件、teacher adapter路由、模板/media、mock deploy；早期裸pytest库存单独保留。",
+      "reusable_parts": [
+        "本地模板/序列化/数据样本",
+        "SSE错误与usage协议用例",
+        "自定义dataset/model注册入口",
+        "hub缓存和adapter-cache协议"
+      ],
+      "limitations": [
+        "这是可复用协议/测试资产；CPU协议不算CUDA内核通过，注册成功不等于真实模型训练。"
+      ],
+      "potential_uses": [
+        "本地模板/序列化/数据样本",
+        "SSE错误与usage协议用例",
+        "自定义dataset/model注册入口",
+        "hub缓存和adapter-cache协议"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ca3b8e1131df994e",
+        "c7a182fe343ad703",
+        "1f1ee6d121719289",
+        "cac2d406d8bbb0d1",
+        "f49d5ab2159fa436",
+        "01fd3c69aaf494b2",
+        "db16842b21a64b55",
+        "88687da065d289fe",
+        "a14fad500db7f7d1",
+        "dad427ce3677237f",
+        "0b586fa7da41c366",
+        "5ccb9a7c8fc4142b",
+        "b0bde2087cc2d8bd",
+        "65eae490e6e64d97",
+        "0cc0a166c9ab58fe",
+        "6817e24b03c130e8",
+        "5577b50ee3fc0021",
+        "f280db996ad9bf02",
+        "f5bce0f48b7ce520",
+        "b8ff16874bbd810a",
+        "781c6525af01ab74",
+        "c849f9fb799d9c8f",
+        "5e1c3d1809a42970",
+        "db04fd4cf58bce83",
+        "6a5e262c9955a6b1",
+        "4b8b45011e42c02c",
+        "a03e4562c97957c8",
+        "3ce4224bd19fc483",
+        "93840644f6632834",
+        "6b233e3034bcba23",
+        "135b906984423870",
+        "5db952d16dd785ba",
+        "14d4e84e93d7ccf9",
+        "14a46400bdf9fbad",
+        "591c7430c9e7e636",
+        "d7335c5399258983",
+        "07fa7ae1c1b5d2f2",
+        "0ee303233cd18792",
+        "fae46be1fc0c3497",
+        "14f335594a0c9735",
+        "f4abf446d15367f6",
+        "f354010578963e57",
+        "fbc6ef55d2b77ee1",
+        "b04f7048f53940d8",
+        "a3aaf8f10f6ba3ff",
+        "e6d9b9bb13539c74",
+        "e6239128bf1490a4",
+        "466ac94944ffd6fa",
+        "daaa78976155550c",
+        "1daa4dd3ff09bfc4",
+        "dabc40fa7fa95dbb",
+        "1a811ee4e9c578a9",
+        "11db450d284fc6d5",
+        "7013f5ccd5d7b8d6",
+        "3abfe4a1addd2b84",
+        "2672c0569fe94b3c",
+        "82a5251c3008dff0",
+        "10646d48ceff6d14",
+        "2fe291a3bbc2238a",
+        "a173113fcd5c1088",
+        "132748e95123a2b3",
+        "dc1abf63215682ab",
+        "03abbed33c63b0bd",
+        "f51972ae595bd5b1",
+        "9ffc66598b2697fd",
+        "656f1f500077aa2b",
+        "343487b4eca20b01",
+        "e1bc2893c1cdc044",
+        "89bb202fe9417f1a",
+        "62a74791cc5c3359",
+        "feb1ec475a04ec00",
+        "aa10065c1737a07a",
+        "85252b5ee27b0489",
+        "fdae77425869cf73",
+        "39093dab75f0a14f",
+        "f1960bd3497544f4",
+        "068a2668e5f52dba",
+        "4f1b8536e619da61",
+        "d050d30bce769d54",
+        "eb7e118e4b43a2ef",
+        "03f24a93acc9aee6"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-38",
+      "title": "序列并行的原始测试与阻断定位",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧记录包含zigzag、MoE aux loss、unpadding与Gloo组件测试；真实CUDA E2E曾因缺flash_attn跳过。早期无marker结论已更正。",
+      "reusable_parts": [
+        "序列/环形分块与padding测试",
+        "MoE辅助loss/梯度oracle",
+        "公开sequence resume原始配置与失败边界"
+      ],
+      "limitations": [
+        "保留测试代码与原生参考，不把裸pytest或Gloo组件计成CUDA分布式训练通过。"
+      ],
+      "potential_uses": [
+        "序列/环形分块与padding测试",
+        "MoE辅助loss/梯度oracle",
+        "公开sequence resume原始配置与失败边界"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "b4f3ca4d7756ee6c",
+        "da0efbe9e7ffe936"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "6315496342b9db11",
+          "sha256": "c1d3987f585ce3c107fbab576863e4de2f43f69ad90d06d653f6cbadc9986f9a",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "a161c0c69587fba3",
+          "sha256": "c1d3987f585ce3c107fbab576863e4de2f43f69ad90d06d653f6cbadc9986f9a",
+          "archive_filename": "phase-status.json"
+        },
+        {
+          "id": "a1e85c36fdd81244",
+          "sha256": "2649cc1486308236ef0fa69f833e129209903752fd63197ed2ea397a1c2d6329",
+          "archive_filename": "storage-manifest.json"
+        },
+        {
+          "id": "729f59ca428c04d1",
+          "sha256": "cac45629b1d10a95e6afb0ddb1a780275f58a5d7526953ab6327b543141bab2d",
+          "archive_filename": "shim-grad-manifest-rank0-step1.json"
+        },
+        {
+          "id": "58590120db29245d",
+          "sha256": "1e3cafeaa3d467ca69b9930eeea2753d67ad6c10507b2e312306aa8d5e4df24d",
+          "archive_filename": "shim-grad-manifest-rank1-step1.json"
+        },
+        {
+          "id": "c23acbc10a2234dd",
+          "sha256": "a1a11c528cc227f15a2769c2090bffeca128edfd6591c36feaed62b72d6c3212",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "829601327552cfaf",
+          "sha256": "4cde60faa7bd3c12eb0db361d2a9559f164475408c6d52a4e807735b1d72fa4b",
+          "archive_filename": "phase-status.json"
+        },
+        {
+          "id": "50bc4f778ef1e731",
+          "sha256": "e21a71f30c090b1ea1812d29a5c3f5de5f1d0cf80fe3190e426a35bbaa433f5d",
+          "archive_filename": "storage-manifest.json"
+        },
+        {
+          "id": "eb3faed0e8d71677",
+          "sha256": "4adc36aa8d1f301e0957105155c5571938450ab8f50abb0b49395fe40c24b1a3",
+          "archive_filename": "native-grad-manifest-rank0-step1.json"
+        },
+        {
+          "id": "8383658bab774efe",
+          "sha256": "50598fa0981686947cfd4ed5f6ecc0435e262f4cdfe7f7764d3814e97e8b6a42",
+          "archive_filename": "native-grad-manifest-rank0-step2.json"
+        },
+        {
+          "id": "37c55d20887263c4",
+          "sha256": "7d7325bbf411ec2ad037f1992ee97df2a861549de65dff832cd58ae62ae94b4d",
+          "archive_filename": "native-grad-manifest-rank0-step3.json"
+        },
+        {
+          "id": "5d22af1951f23713",
+          "sha256": "604f43be126fa72a2f1f35864e84a6d166b25dd0feb807520f407c26a4678fb9",
+          "archive_filename": "native-grad-manifest-rank1-step1.json"
+        },
+        {
+          "id": "553ba180f6bd708a",
+          "sha256": "caa0fb0c0c6bae42b1ce18c6e8a4d62f392b828779bf52afe5fc6345f770ccca",
+          "archive_filename": "native-grad-manifest-rank1-step2.json"
+        },
+        {
+          "id": "2bbe845752bf818a",
+          "sha256": "ae4666043aa5968a602831c90986b1fd1a3062cab3e5c989b5f95267bda0148b",
+          "archive_filename": "native-grad-manifest-rank1-step3.json"
+        },
+        {
+          "id": "b7c8cbe6dc2f92e2",
+          "sha256": "ac2bcd1d90b0b456a83f2e43d3f833e22c290a9d1b69cdfc9b8612e2f6c773ee",
+          "archive_filename": "shim-grad-manifest-rank0-step1.json"
+        },
+        {
+          "id": "9d2287040fd4e9ce",
+          "sha256": "ca07c8b9a4431035d27c4f901f89d53358ca6e72e10b893a567d9c84dab47c21",
+          "archive_filename": "shim-grad-manifest-rank0-step2.json"
+        },
+        {
+          "id": "998d81dc3a351075",
+          "sha256": "fc0f492a7c1548f752fb5c578ab14b80979eab136231a991d405f986de69dcc4",
+          "archive_filename": "shim-grad-manifest-rank0-step3.json"
+        },
+        {
+          "id": "c8f53a3eba3524e8",
+          "sha256": "46b861783c161980c1b5edcef19aa1eefa6f82421a2d57aad554c1381cc26b0a",
+          "archive_filename": "shim-grad-manifest-rank1-step1.json"
+        },
+        {
+          "id": "33d4161c235b9b04",
+          "sha256": "9ec55e38b13229fbda4b58ab23c72bd25ea79670320a73af33eed241e9dc6248",
+          "archive_filename": "shim-grad-manifest-rank1-step2.json"
+        },
+        {
+          "id": "efba6fda64e787e3",
+          "sha256": "6b4efd7f3c934fda7ff9e955a251ce9e1f4f32857e49cc31d9270b64240b8c62",
+          "archive_filename": "shim-grad-manifest-rank1-step3.json"
+        },
+        {
+          "id": "3fe9ee827fa9121f",
+          "sha256": "328ae7aa5e4c22e014340d0e9de128b8aebe2aa0fe274a00abc0d2a2288dc739",
+          "archive_filename": "phase-status.json"
+        },
+        {
+          "id": "135239f92084dd71",
+          "sha256": "ca1cb399a0c05e2c2b10fc907d7e9956f526ea1f2598e762c02d396cd2c8e4e7",
+          "archive_filename": "storage-manifest.json"
+        },
+        {
+          "id": "0678990c6ed0b43d",
+          "sha256": "c9882024f025c180df5af8e749ad844ad4783f8d0ca5b9383b6f2038d1771575",
+          "archive_filename": "native-grad-manifest-rank0-step1.json"
+        },
+        {
+          "id": "60e74d7186155d91",
+          "sha256": "14e0cd1fd5fa3a5ab2ddd33f5430e339da67ee1a4b8fd9aedde3a2d4ab15ef37",
+          "archive_filename": "native-grad-manifest-rank1-step1.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-39",
+      "title": "BF16 与 autograd 历史核心修复和反例",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "原记录已定位BF16 leaf构造、mixed-grad log_softmax、分段logsumexp/exp、可导slice assignment、load_state_dict设备保持、CE/BCE输出dtype及SiLU/RMSNorm边界。",
+      "reusable_parts": [
+        "原始最小复现与独立oracle",
+        "对应核心文件和回归测试路径",
+        "BF16多分支梯度累积顺序反例",
+        "已排除的错误根因和观测器影响"
+      ],
+      "limitations": [
+        "旧修改有dirty patch，不能假设全是独立commit或当前源码已含；不把一处旧修复套到当前模型级BF16故障。"
+      ],
+      "potential_uses": [
+        "原始最小复现与独立oracle",
+        "对应核心文件和回归测试路径",
+        "BF16多分支梯度累积顺序反例",
+        "已排除的错误根因和观测器影响"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "b19a603b9744b98d",
+        "aac98088219fde0e",
+        "9a32655f6be2711e",
+        "1f1ee6d121719289",
+        "cac2d406d8bbb0d1",
+        "f49d5ab2159fa436",
+        "01fd3c69aaf494b2",
+        "db16842b21a64b55",
+        "88687da065d289fe",
+        "a14fad500db7f7d1",
+        "dad427ce3677237f",
+        "0b586fa7da41c366",
+        "5ccb9a7c8fc4142b",
+        "b0bde2087cc2d8bd",
+        "65eae490e6e64d97",
+        "0cc0a166c9ab58fe",
+        "6817e24b03c130e8",
+        "5577b50ee3fc0021",
+        "f280db996ad9bf02",
+        "f5bce0f48b7ce520",
+        "b8ff16874bbd810a",
+        "781c6525af01ab74",
+        "c849f9fb799d9c8f",
+        "5e1c3d1809a42970",
+        "db04fd4cf58bce83",
+        "6a5e262c9955a6b1",
+        "4b8b45011e42c02c",
+        "a03e4562c97957c8",
+        "3ce4224bd19fc483",
+        "93840644f6632834",
+        "6b233e3034bcba23",
+        "135b906984423870",
+        "5db952d16dd785ba",
+        "14d4e84e93d7ccf9",
+        "14a46400bdf9fbad",
+        "591c7430c9e7e636",
+        "d7335c5399258983",
+        "07fa7ae1c1b5d2f2",
+        "0ee303233cd18792",
+        "fae46be1fc0c3497",
+        "14f335594a0c9735",
+        "f4abf446d15367f6",
+        "f354010578963e57",
+        "fbc6ef55d2b77ee1",
+        "b04f7048f53940d8",
+        "a3aaf8f10f6ba3ff",
+        "e6d9b9bb13539c74",
+        "e6239128bf1490a4",
+        "466ac94944ffd6fa",
+        "daaa78976155550c",
+        "1daa4dd3ff09bfc4",
+        "dabc40fa7fa95dbb",
+        "1a811ee4e9c578a9",
+        "11db450d284fc6d5",
+        "7013f5ccd5d7b8d6",
+        "3abfe4a1addd2b84",
+        "2672c0569fe94b3c",
+        "82a5251c3008dff0",
+        "10646d48ceff6d14",
+        "2fe291a3bbc2238a",
+        "a173113fcd5c1088",
+        "132748e95123a2b3",
+        "dc1abf63215682ab",
+        "03abbed33c63b0bd",
+        "f51972ae595bd5b1",
+        "9ffc66598b2697fd",
+        "656f1f500077aa2b",
+        "343487b4eca20b01",
+        "e1bc2893c1cdc044",
+        "89bb202fe9417f1a",
+        "62a74791cc5c3359",
+        "feb1ec475a04ec00",
+        "aa10065c1737a07a",
+        "85252b5ee27b0489",
+        "fdae77425869cf73",
+        "7eb01df787736f49",
+        "682819cd975b1216",
+        "2b4b6e863a51a765",
+        "09a9befea939cabe",
+        "c8e1f8e991e7e15b",
+        "62568fa69fa7d8bb",
+        "baed0739839ea654",
+        "5f4d3bd432fe0ab9",
+        "d97616c5a53ff574",
+        "28c0c661c8a5898f",
+        "a6ceb1bdf18c8dd0",
+        "a6e11c736f60ab20",
+        "487018f07fdbd708",
+        "df1f3e4f51ab0452",
+        "6a3152390009ff59",
+        "f80233e9d8a67b1f",
+        "f1960bd3497544f4",
+        "4f1b8536e619da61",
+        "d050d30bce769d54",
+        "0246204dac3ba398",
+        "298e4a91fde7024f",
+        "87c0908bb76700aa",
+        "5e7fbd5df23c3687",
+        "55e4e525e083ff5f"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-40",
+      "title": "Swift Adapter / LLaMAPro / IA3 的 tiny 公开流程",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "Ascend历史已有tiny Llama/Qwen/Mistral公开训练/推理，Adapter与IA3另有后期双rank恢复收据。",
+      "reusable_parts": [
+        "同初值固定fixture与公开CLI配置",
+        "tuner冻结/梯度/更新检查",
+        "新进程optimizer/scheduler/RNG恢复比较"
+      ],
+      "limitations": [
+        "复用设备无关fixture、配置和检查器；Ascend通过不转成CUDA通过，原生恢复限制和不同初始化策略分别保留。"
+      ],
+      "potential_uses": [
+        "同初值固定fixture与公开CLI配置",
+        "tuner冻结/梯度/更新检查",
+        "新进程optimizer/scheduler/RNG恢复比较"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "16a40e108e612142",
+        "197e6a3858547748",
+        "d2b0c5ee652c1e6d",
+        "b5be26de44018a75",
+        "deca362f6675c2ed"
+      ],
+      "evidence": [
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "9e955eab20cac35c",
+          "sha256": "b8fec595d8fbcd20c37b0e42aca15e29b44bb6720eb557e8648b0af8a6cb0267",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "0fffc3976866e088",
+          "sha256": "0758cbcbc81306f233aacd492d06832d838ef06ec621dea784d6acae5e9b33ca",
+          "archive_filename": "manifest.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-41",
+      "title": "Swift 自有 Prompt / Part / ResTuning / Side",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "Ascend旧tiny模型有ResTuning8参数单步、Prompt/Part训练与双向adapter互读、视觉Side训练/恢复/互读。",
+      "reusable_parts": [
+        "Swift.prepare_model固定初态和hook配置",
+        "save_pretrained/from_pretrained双向互读",
+        "视觉Side冻结底座和AdamW回归"
+      ],
+      "limitations": [
+        "不同于PEFT Prompt tuning；这里只复用配置/脚本与参考，不能登记CUDA或完整多模态训练通过。"
+      ],
+      "potential_uses": [
+        "Swift.prepare_model固定初态和hook配置",
+        "save_pretrained/from_pretrained双向互读",
+        "视觉Side冻结底座和AdamW回归"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "92fdbfd2e1d0355e",
+        "40689a496a3358f9",
+        "de260e223196fc82",
+        "a5bd38121fc7a6fd",
+        "62a4b76c2d9d86ab",
+        "b772a4ea93262da8",
+        "6b03da2946640ed8",
+        "9146dc8ffc64b649",
+        "1c4a6de56a654d56",
+        "cbc4fb1c449d12be",
+        "216b9327b4508020",
+        "9e23e155f9b7ab18",
+        "a2d711264c1de174",
+        "7c485bfcf484a669",
+        "a6e98894ea37ecb9",
+        "94d4c227ff38bf4c",
+        "36804c774154c455",
+        "107daa83cfc8cf9e",
+        "1fff6c7deb8aa28c",
+        "86ec404b669d905d",
+        "7f29ce12f6a81f59",
+        "6adf6e8ba24638ce",
+        "675488a6be20a9ff",
+        "df0a10d914f579a3",
+        "54497bd07235e81a",
+        "b6962acc3ef12695",
+        "68bbfb44db189809",
+        "226d22a97df25091",
+        "cecfb48e07c28b48",
+        "e6d7c84e5e8d5af7",
+        "0e4837ac05653082",
+        "f9fbdf84b46be4ea",
+        "2c81c126f5dc8006"
+      ],
+      "evidence": [
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-42",
+      "title": "BERT / T5 / Mistral 与 TinyLlama 的模型 fixture",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧tiny T5 Adapter24参数训练和确定性恢复、BERT分类、Mistral滑窗及TinyLlama推理已留存多级证据。",
+      "reusable_parts": [
+        "模型结构/固定tokenizer/固定base和adapter初态",
+        "seq2seq与encoder分类比较器",
+        "滑动窗口和变长cache请求"
+      ],
+      "limitations": [
+        "tiny Llama与完整TinyLlama1.1B分开；旧T5未注册Swift公开CLI，直接API不能升级为公开训练。"
+      ],
+      "potential_uses": [
+        "模型结构/固定tokenizer/固定base和adapter初态",
+        "seq2seq与encoder分类比较器",
+        "滑动窗口和变长cache请求"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "f42c037b09f6b008",
+        "a88388ab50dfc3b4",
+        "01892d0eef184904",
+        "0f08780e0ead7a54",
+        "40d9a7483dfb4568",
+        "4e22e1183dc31933",
+        "7f4adc2abba9d84e",
+        "ac9f3c9ec3441c51",
+        "a84799901b8a9b31",
+        "2b40fbb95041d444",
+        "0726bea60343590f",
+        "b5b19b77c7948c36",
+        "883261f25d7e6cca",
+        "810f1a78133b74ff",
+        "a95aa3d8a76946de",
+        "73c55bc2f2740d2f",
+        "60bb2fd6f76396ed"
+      ],
+      "evidence": [
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-43",
+      "title": "LISA 动态解冻与 optimizer 空状态",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧LISACallback+HF Trainer真实CUDA小模型4项通过；三步84字段比较最大绝对差5.96e-8。空状态修复另有29项回归。",
+      "reusable_parts": [
+        "LISA三步动态层解冻fixture与比较器",
+        "尚未更新参数的空optimizer.state语义",
+        "延迟参数/删除重建/状态引用回归"
+      ],
+      "limitations": [
+        "不是完整ms-swift LISA模型训练恢复；原来Torch2.5缺FSDPModule的旧阻塞已被后续独立环境解除，不再当当前阻塞。"
+      ],
+      "potential_uses": [
+        "LISA三步动态层解冻fixture与比较器",
+        "尚未更新参数的空optimizer.state语义",
+        "延迟参数/删除重建/状态引用回归"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "f6d6f3681484adc8",
+        "da5b90925cb398fb",
+        "5f2ce1f53b6edbee"
+      ],
+      "evidence": [
+        {
+          "id": "0348cf32d6f23027",
+          "sha256": "e4c8b2e790716ba20267101e4181c4d5b18b30efca229574eb4a1a660715a91a",
+          "archive_filename": "summary.md"
+        },
+        {
+          "id": "448afa8d11936b2a",
+          "sha256": "5abade75faef96d6c8a1590d23531284885f15205a0b2bc235be7fdd6d931a72",
+          "archive_filename": "lisa-comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-44",
+      "title": "partial accumulation、epoch seed 与已解除的旧依赖",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "Python3.11/Torch2.6独立环境后：CUDA partial accumulation九配置、18字段通过；seed/skip/flash-checkpoint协议11项通过；双GPU NCCL InfoNCE后续5852两rank各2项通过。",
+      "reusable_parts": [
+        "Trainer/trainer_no_loss_kwargs/Reranker的window1/2/4配置",
+        "本地数据与teacher路由、seed/skip协议",
+        "已成功的NCCL InfoNCE配置与环境锁定文件"
+      ],
+      "limitations": [
+        "协议测试不等于完整恢复；同批packing仍有失败，DPO/KTO packed仍有half梯度失败，各自边界保留。"
+      ],
+      "potential_uses": [
+        "Trainer/trainer_no_loss_kwargs/Reranker的window1/2/4配置",
+        "本地数据与teacher路由、seed/skip协议",
+        "已成功的NCCL InfoNCE配置与环境锁定文件"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [],
+      "evidence": [
+        {
+          "id": "04102671d057fb59",
+          "sha256": "d83117981a558e5bcaa58446294dbdc0fa4690916e1887eecf0da8dea734d888",
+          "archive_filename": "summary.md"
+        },
+        {
+          "id": "1e16ed291ae9396e",
+          "sha256": "f8732c93f3f20c6ba170d2e8797f2c1ff4fe5682a1028ccd2300aa67be4e74df",
+          "archive_filename": "trainer-cuda-comparison.json"
+        }
+      ]
+    },
+    {
+      "id": "reuse-45",
+      "title": "DoRA / NEFTune 与未完成 tuner 的原生参考",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "已有NEFTune tiny Llama注入/前向smoke；DoRA有固定初态、8步公开SFT oracle与候选采集方案。AdaLoRA存在原生参考；LongLoRA/ReFT有原生接口/依赖阻断。",
+      "reusable_parts": [
+        "DoRA原生fixture、初始adapter哈希及pre/post-clip采集器",
+        "NEFTune注入与参数集合检查",
+        "AdaLoRA原生参考与LongLoRA/ReFT入口诊断"
+      ],
+      "limitations": [
+        "不从manifest计划文字推出DoRA全验收通过；AdaLoRA仅原生参考不能算候选通过。Ascend历史不转换成CUDA通过。"
+      ],
+      "potential_uses": [
+        "DoRA原生fixture、初始adapter哈希及pre/post-clip采集器",
+        "NEFTune注入与参数集合检查",
+        "AdaLoRA原生参考与LongLoRA/ReFT入口诊断"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "6b03da2946640ed8",
+        "9146dc8ffc64b649",
+        "1c4a6de56a654d56",
+        "cbc4fb1c449d12be",
+        "216b9327b4508020",
+        "9e23e155f9b7ab18",
+        "a2d711264c1de174",
+        "7c485bfcf484a669",
+        "a6e98894ea37ecb9",
+        "94d4c227ff38bf4c",
+        "36804c774154c455",
+        "107daa83cfc8cf9e",
+        "1fff6c7deb8aa28c",
+        "86ec404b669d905d",
+        "7f29ce12f6a81f59",
+        "54497bd07235e81a",
+        "b6962acc3ef12695",
+        "68bbfb44db189809",
+        "226d22a97df25091",
+        "cecfb48e07c28b48",
+        "e6d7c84e5e8d5af7",
+        "f24f140dfc9dadb9",
+        "c3835a3f8bf9223a",
+        "7d96f5ff34b32e0b",
+        "b395357d1e904f32",
+        "c89a4de5fd7b7596",
+        "345543cfd2e380d4",
+        "ef2a4ed504ff0ab1",
+        "8773310b0d8bc94f",
+        "580e68696cdda182",
+        "7a1bf925c71ebc78",
+        "f117ef4871659eb1",
+        "d2a05afb75fc89e4",
+        "1df4dd68e171702e",
+        "210799415c165d50",
+        "186155f138413151",
+        "617f1509b1d8e085",
+        "f7d97366bc3614af",
+        "77f353514c0a36c9",
+        "5e2420a177c3b431",
+        "e81ac5e3e1bdfe21",
+        "f4023f6f33534808",
+        "870e501ee2f10ec4",
+        "8c1aa53313574f38",
+        "c72209317cc59b87",
+        "0a12061e03856376",
+        "e3231f9513433528",
+        "d9c3e6392a3db260",
+        "11282369499bdb98",
+        "ef951408272da6db",
+        "44dd53e29534e98f",
+        "d71c3d9a2a8a8380",
+        "5c5c2027c0a432c1"
+      ],
+      "evidence": [
+        {
+          "id": "d65e1d4424f76b2b",
+          "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
+          "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "a1566c09ae549755",
+          "sha256": "1b033f6adc782270f44058130bdedddea9376bf43214fa6ed5ece58c37e59bed",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "4da185c8d5dc09f5",
+          "sha256": "fd3a3ccdb84ec391ef97d91973d2b6e2ddd6badbfcb7327315f0e67fd5103a65",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "0229a2e31bae7928",
+          "sha256": "444945970faa4fb06d427a936e5d301bdebfad9e2b8d1b88ba48b5a599fdf03d",
+          "archive_filename": "manifest.md"
+        },
+        {
+          "id": "014b3d3fddb3f8b6",
+          "sha256": "c9c4c34415e2229bf5c9d1473d6a0e4d82bc53dbf3e2c335d006220cd7fb4e98",
+          "archive_filename": "manifest.md"
+        }
+      ]
+    },
+    {
+      "id": "reuse-46",
+      "title": "构建、bootstrap、设备驻留与证据检查工具",
+      "asset_kind": "历史配置与组件资产",
+      "existing_result": "旧资料保留子进程shim注入、Python headers/JIT冷缓存、fallback与runtime marker、存储/物化回归及校验器修正记录。",
+      "reusable_parts": [
+        "可复用启动脚本与runtime marker断言",
+        "manifest/哈希/进程身份/设备证据采集",
+        "冷JIT超时与真实语义失败分流",
+        "无效验收反例：零测试、原生误导入、观察器扰动"
+      ],
+      "limitations": [
+        "基础设施/审查通过不等于模型通过；先核当前路径和版本，旧环境不能直接覆盖共享环境。"
+      ],
+      "potential_uses": [
+        "可复用启动脚本与runtime marker断言",
+        "manifest/哈希/进程身份/设备证据采集",
+        "冷JIT超时与真实语义失败分流",
+        "无效验收反例：零测试、原生误导入、观察器扰动"
+      ],
+      "source_commits": [],
+      "do_not_repeat": "不重新搭建同配置和重复已通过部分；新范围仅检查实际新增或变化的机制。",
+      "scripts": [
+        "ca3b8e1131df994e",
+        "a35e6457de32e3a8",
+        "c7a182fe343ad703",
+        "1f1ee6d121719289",
+        "cac2d406d8bbb0d1",
+        "f49d5ab2159fa436",
+        "01fd3c69aaf494b2",
+        "db16842b21a64b55",
+        "88687da065d289fe",
+        "a14fad500db7f7d1",
+        "dad427ce3677237f",
+        "0b586fa7da41c366",
+        "5ccb9a7c8fc4142b",
+        "b0bde2087cc2d8bd",
+        "65eae490e6e64d97",
+        "0cc0a166c9ab58fe",
+        "6817e24b03c130e8",
+        "5577b50ee3fc0021",
+        "f280db996ad9bf02",
+        "f5bce0f48b7ce520",
+        "b8ff16874bbd810a",
+        "781c6525af01ab74",
+        "c849f9fb799d9c8f",
+        "5e1c3d1809a42970",
+        "db04fd4cf58bce83",
+        "6a5e262c9955a6b1",
+        "4b8b45011e42c02c",
+        "a03e4562c97957c8",
+        "3ce4224bd19fc483",
+        "93840644f6632834",
+        "6b233e3034bcba23",
+        "135b906984423870",
+        "5db952d16dd785ba",
+        "14d4e84e93d7ccf9",
+        "14a46400bdf9fbad",
+        "591c7430c9e7e636",
+        "d7335c5399258983",
+        "07fa7ae1c1b5d2f2",
+        "0ee303233cd18792",
+        "fae46be1fc0c3497",
+        "14f335594a0c9735",
+        "f4abf446d15367f6",
+        "f354010578963e57",
+        "fbc6ef55d2b77ee1",
+        "b04f7048f53940d8",
+        "a3aaf8f10f6ba3ff",
+        "e6d9b9bb13539c74",
+        "e6239128bf1490a4",
+        "466ac94944ffd6fa",
+        "daaa78976155550c",
+        "1daa4dd3ff09bfc4",
+        "dabc40fa7fa95dbb",
+        "1a811ee4e9c578a9",
+        "11db450d284fc6d5",
+        "7013f5ccd5d7b8d6",
+        "3abfe4a1addd2b84",
+        "2672c0569fe94b3c",
+        "82a5251c3008dff0",
+        "10646d48ceff6d14",
+        "2fe291a3bbc2238a",
+        "a173113fcd5c1088",
+        "132748e95123a2b3",
+        "dc1abf63215682ab",
+        "03abbed33c63b0bd",
+        "f51972ae595bd5b1",
+        "9ffc66598b2697fd",
+        "656f1f500077aa2b",
+        "343487b4eca20b01",
+        "e1bc2893c1cdc044",
+        "89bb202fe9417f1a",
+        "62a74791cc5c3359",
+        "feb1ec475a04ec00",
+        "aa10065c1737a07a",
+        "85252b5ee27b0489",
+        "fdae77425869cf73",
+        "03f24a93acc9aee6",
+        "b4f3ca4d7756ee6c",
+        "da0efbe9e7ffe936",
+        "c8a133ced69f510f",
+        "f04bfda4a6cde538",
+        "64959ee6a970af86",
+        "4cd1beea2fbcfebb",
+        "7a004c08bb3831c0"
+      ],
+      "evidence": [
+        {
+          "id": "e2be2dd013111e58",
+          "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
+          "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "aaad705bc990d48b",
+          "sha256": "f3a0e9eaa80364e45dfe3442d32cb1cf8670353207b5f39b4f7e8a3be38ac234",
+          "archive_filename": "checkpoint-result.json"
+        },
+        {
+          "id": "74c3ca464a414ae3",
+          "sha256": "2023dce571760ad861b98b02c39a743dda1d8e8f7c0ba9f3af82a72e2fefa7cf",
+          "archive_filename": "checkpoint-sdpa-result.json"
+        },
+        {
+          "id": "450eef072fee25b9",
+          "sha256": "bc7203d03c94a38c74d8a7e26fab3e8f6961d2cf19bea7d3684f8456ea1ee8c0",
+          "archive_filename": "cub-private-result.json"
+        },
+        {
+          "id": "055ebef69746cef4",
+          "sha256": "684155161268112da6e3d21da3b4789c4ac71719afc63d923ccf47b8bb4b0bea",
+          "archive_filename": "direct-result.json"
+        },
+        {
+          "id": "54476ec91b4b1fb7",
+          "sha256": "b102a246c0f499e5f944106345bf3f3daa8d56c4654936a71fbf0946f6493fea",
+          "archive_filename": "fetch-tests-result.json"
+        },
+        {
+          "id": "d8f04f2bd5c657df",
+          "sha256": "86aec04bfdf0f3de91c841f70c2fffcf524aa441bb314637fd279a1f8ad85848",
+          "archive_filename": "gpu1-fetch-result.json"
+        },
+        {
+          "id": "34adaeffcd9d8dcd",
+          "sha256": "0d400915965ef9b5c8891c08a51d755a829763e3607964e12077001586ac4b4d",
+          "archive_filename": "logical-public-result.json"
+        },
+        {
+          "id": "9c2b6e889a63be89",
+          "sha256": "e20685de8b8169d8ac32916a1254bd6e296f846b008755c80ab4e0801ce6dd24",
+          "archive_filename": "official-native-result.json"
+        },
+        {
+          "id": "df0836122eb66045",
+          "sha256": "466429cfb6d3bba2efa9cc2425320091b279b60b49d28582ad722d3407e0b16d",
+          "archive_filename": "optimizer-result.json"
+        },
+        {
+          "id": "553723921633d687",
+          "sha256": "357c984e5a03d4975c24d094dfea45d77dbe3b1da5c8c8e6dc1e2b6c5f156fa8",
+          "archive_filename": "private-tests-result.json"
+        },
+        {
+          "id": "e21623d423ec39cf",
+          "sha256": "d77ec4468abd5bfdb7bd8c4878d451ffa17ab0afd922b12316170376d1338122",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "35609f0baff7c8a4",
+          "sha256": "6ff57a758a82c510cdfd9b65ddf3596a291d997aaf31fb2525713f9725548d02",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "4d76b5f79e81ebed",
+          "sha256": "e4214c999bf61e2e0bf52770cd72946d7d0fccef3a777affeae3ad49782d43cb",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "6f3f93f778eae170",
+          "sha256": "a950923a77d246f9a0b96acb99a23da8eda96a65604f0d2de2e3a243eacc8779",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "257b158679bf2ea4",
+          "sha256": "6c8d0793f41152d9efb085adf0e6d98e4102a87036b4690d3da81656c3f89c6b",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "9b387ba08b350229",
+          "sha256": "0212684b4d0d727f8f006ff7253ba11da0ad311aed8f44697c7c42707ca27009",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "7dbfd1c0c146d06d",
+          "sha256": "088c64a40ca0a802b5ced5df103dd093452600062552f0de666385088e6e3358",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "e0b599ab528921e1",
+          "sha256": "6c3c43470dc1b25759c41e8d152b22224d657fcc62583da9c90d189dfd7b7c29",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "597f379029e1ca87",
+          "sha256": "c5c84d31fd3947aff8b42ce22e8b530fae5b1965e99ef3d9759042f3aef2dfe0",
+          "archive_filename": "checkpoint-result.json"
+        },
+        {
+          "id": "39bbde81500a900f",
+          "sha256": "113d80a29fa75d5b1c1cbabc4dfb205d790b702933aae95d6bc7c12ced892e19",
+          "archive_filename": "checkpoint-sdpa-result.json"
+        },
+        {
+          "id": "85c833faa8afbdfd",
+          "sha256": "bd64921112be6839e19a0e3b5a4def7d3202adc329fcdc27fe7e3d7043c3acbb",
+          "archive_filename": "direct-result.json"
+        },
+        {
+          "id": "a4a5b635a8dd5039",
+          "sha256": "28687e122a89da14a2dddff1274598bf4dc556f2b101d7561a923c8bb607442a",
+          "archive_filename": "fetch-tests-result.json"
+        },
+        {
+          "id": "c918f946b7a81602",
+          "sha256": "64b706e2d6b1200d68596616cb2d67d91f7d44d8d1473f0ec1bfeec861b93502",
+          "archive_filename": "gpu1-fetch-result.json"
+        },
+        {
+          "id": "933866e2de591e76",
+          "sha256": "2cb40439628a4b3b6bfe5285c93db75e8918ba40a9fae0de0d79853c3e03e040",
+          "archive_filename": "optimizer-result.json"
+        },
+        {
+          "id": "bb2aca7e4d5dc969",
+          "sha256": "081c01c7eaa78e0c52b26b3a70bccb47f2092828065f24931319a0e5ea706935",
+          "archive_filename": "private-tests-result.json"
+        },
+        {
+          "id": "63f247fe2867b265",
+          "sha256": "4f92b37a848d3be40fa23998c4aefe4acd12074088d9b04f72658280e034026a",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "43fd8372ad692759",
+          "sha256": "cf7680e66a4904e0d658ad54f02fd785b9d942b7f15b7717c87a74443e2cdf13",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "49282d0dcb4df435",
+          "sha256": "3b50fe6b2e2dd0e59e1a91238d6a7eb59873cfe3d873baf2060608f13a8179fc",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "0856e40a082dd220",
+          "sha256": "1bfe40ea382747191939a8d7b209565b38f0f25da481c873fcaac5c489549673",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "bbbe2a437c3050a2",
+          "sha256": "2c7e8e75014339f3955e9114d918fca2a50c6012c47406c147ed6ad356326700",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "57d019ad7dfe13d6",
+          "sha256": "85c50cc704adb1c175bceeb0b1435cc99446ccab7993c74a3a6740b79225c9eb",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "d2ba54f38cb47937",
+          "sha256": "fa58523ff0fdabeb7ac9b7a8da7341dd0ed1d8a079564c14981f3292d9fc433f",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "baf2c36eabed3bcc",
+          "sha256": "54e34af53857cd976212ca951d8235eb6f1d64de17e87db799b4df94b6ed847f",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "76aabdbfdec27566",
+          "sha256": "a659072e8b32f77fe8c42aac03eea76759ba3d9845128b71fe006175e7663ec4",
+          "archive_filename": "result.json"
+        },
+        {
+          "id": "d9b8a20c8f19ef78",
+          "sha256": "ea2dd3f291f7f538b14326b7de5f8bf5da9afa9667e87ecb3d880dc651f5e318",
+          "archive_filename": "native-result.json"
+        },
+        {
+          "id": "726db6a924232daa",
+          "sha256": "2b01f4e3e0b5ac02a33bf64059b51e68132df7a02bcffc061ee11290ec738f7c",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "c1aa3b7ade455512",
+          "sha256": "5477eccb4a00bda11443007b35028c4a39da2062cf74d606017fb0e118b413ec",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "97f7a8acf149d0f9",
+          "sha256": "369972e95bc985c05cbabcddaccec8b3bcd914c627c8df21fbc1448ec04715e3",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "61b3ed9a94d90021",
+          "sha256": "48396417700cf452809b9f4fc1b27488943f4a5300ca6d473f712270e4b3d8ca",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "f217780fe7b24f78",
+          "sha256": "4b29f206b0a1318f138e474b879630db2274521d02b0ad9e8d2ccdd0df13dab5",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "034ae3433de6913b",
+          "sha256": "3236a777f1f59b79faea8d29da81fec4feba7f55ecb0602dc1c14e4e71135ea6",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "dc0b4b3864d8fbdb",
+          "sha256": "117cf66ce3332917fd18e8af14bf079829fce25689f7f6853427c2594c8d8e8b",
+          "archive_filename": "produce-result.json"
+        },
+        {
+          "id": "6b87edf2b37fbfd2",
+          "sha256": "2fb1d2d482d2e533008527e909853b83ddb349e1d6e305c9e40111ffe180a665",
+          "archive_filename": "resume-result.json"
+        },
+        {
+          "id": "4581a94f714a09e1",
+          "sha256": "fd24349631627cf3315d1a86fb5046ee6cef7d4f6c211af8743a9d763239bd80",
+          "archive_filename": "summary.md"
+        },
+        {
+          "id": "b43bcc465097b47c",
+          "sha256": "6d63720dd049fb5685cc768aa92d9bc41e7ee4e01c4201ea4cefc2443ab7e417",
+          "archive_filename": "summary.md"
+        }
+      ]
+    }
+  ]
+}

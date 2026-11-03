@@ -1,0 +1,53 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+run=Path(os.environ["TUNER_RUN"]);mode=sys.argv[1]
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ from swift.model import get_model_processor
+ model,_=get_model_processor("/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",torch_dtype=torch.float32,device_map="cuda:0",model_type="qwen2",attn_impl="sdpa",download_model=False)
+ model.eval()
+ assert all(p.device.type=="cuda" for p in model.parameters())
+ saved={};audit=[]
+ def hook(module,args,kwargs):
+  ids=kwargs.get("input_ids")
+  assert ids is not None and ids.device.type=="cuda"
+  audit.append({"input_shape":list(ids.shape),"cache":type(kwargs.get("past_key_values")).__name__})
+ handle=model.register_forward_pre_hook(hook,with_kwargs=True)
+ for turn in range(2):
+  ids=(torch.arange(32,device="cuda",dtype=torch.int64).reshape(2,16)%41)+1+turn*7
+  mask=torch.ones_like(ids);mask[0,:4]=0;ids[0,:4]=0
+  for implementation in ("dynamic","static"):
+   with torch.no_grad():
+    output=model.generate(input_ids=ids,attention_mask=mask,do_sample=False,max_new_tokens=8,min_new_tokens=8,pad_token_id=0,cache_implementation=implementation,disable_compile=True,return_dict_in_generate=True,output_logits=True)
+   assert output.sequences.device.type=="cuda"
+   assert tuple(output.sequences.shape)==(2,24)
+   assert len(output.logits)==8
+   expected="StaticCache" if implementation=="static" else "DynamicCache"
+   assert type(output.past_key_values).__name__==expected
+   key=f"{turn}/{implementation}"
+   saved[key+"/sequences"]=output.sequences.cpu().numpy().copy()
+   for step,logits in enumerate(output.logits):
+    assert logits.device.type=="cuda"
+    value=logits.float().cpu().numpy().copy()
+    assert np.isfinite(value).all()
+    saved[key+f"/logits/{step}"]=value
+   print("GENERATE_PASS",key,expected,flush=True)
+  np.testing.assert_array_equal(saved[f"{turn}/dynamic/sequences"],saved[f"{turn}/static/sequences"])
+  for step in range(8):
+   x,y=saved[f"{turn}/dynamic/logits/{step}"],saved[f"{turn}/static/logits/{step}"]
+   error=float(np.max(np.abs(x-y)))/max(float(np.max(np.abs(x))),1e-6)
+   assert error<=(1e-4 if mode=="native" else .005),(turn,step,error)
+ handle.remove()
+ assert len(audit)==32,len(audit)
+ assert {a["cache"] for a in audit}=={"DynamicCache","StaticCache"}
+ np.savez(run/(mode+".npz"),**saved)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ (run/(mode+".json")).write_text(json.dumps({"fields":len(saved),"device":"cuda","fallback":fallback,"forwards":audit}))

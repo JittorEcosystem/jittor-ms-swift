@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+W=$S/runs/adapter-world2-public-direct-observed-20261006
+F=$S/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca
+WT=/home/xinshen/worktrees/ms-swift-ascend-followup-20261006
+MODE=${1:?oracle or shim}
+test "$(cat "$S/current-job-id")" = "${SLURM_JOB_ID:-}" && test -n "${SLURM_STEP_ID:-}"
+source "$S/host-env.sh"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+export PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+export MS_SWIFT_BOOTSTRAP="$W/boot" MS_SWIFT_DELIVERY_RUN="$W/$MODE" 
+export ADAPTER_EVIDENCE="$W/$MODE/evidence"
+export MS_SWIFT_VISIBLE_DEVICES=0,1 ASCEND_RT_VISIBLE_DEVICES=0,1 ASCEND_VISIBLE_DEVICES=0,1
+export HCCL_DETERMINISTIC=true FLASH_ATTENTION_DETERMINISTIC=1
+export HOME="$W/$MODE-home" XDG_CACHE_HOME="$W/$MODE-xdg" TMPDIR="/tmp/swift-adapter-world2-${SLURM_JOB_ID}-$MODE"
+mkdir -p "$MS_SWIFT_DELIVERY_RUN" "$HOME" "$XDG_CACHE_HOME" "$TMPDIR"
+if [ "$MODE" = shim ]; then
+ export MS_SWIFT_DELIVERY_RUNTIME=jittor JITTOR_TORCH_SHIM=1 backend_fallback=error use_cuda=1 use_acl=1 use_parallel_op_compiler=0 DISABLE_MULTIPROCESSING=1
+ export PYTHONPATH="$WT/python"
+ export JITTOR_HOME="$S/runs/llamapro-public-20261006/candidate-jittor-home"
+ export CCACHE_DIR="$S/runs/llamapro-public-20261006/ccache" CCACHE_BASEDIR="$S/runs/llamapro-public-20261006" CCACHE_NOHASHDIR=1 CCACHE_CONFIGPATH="$S/runs/llamapro-public-20261006/ccache.conf"
+ export JT_LAUNCH_CACHE_ROOT="$S/runs/adapter-world2-public-20261006/warm-launcher-cache" JT_LAUNCH_RUN_ID=adapter-world2-${SLURM_JOB_ID} JT_LAUNCH_STATE_ROOT="$W/launcher-state" JT_LAUNCH_BACKEND=hccl JT_LAUNCH_LOGDIR="$W/launcher-logs-${SLURM_JOB_ID}"
+ export MS_SWIFT_SERIAL_COMPILE_LOCK="$W/.serial-compile.lock"
+ export ADAPTER_INITIAL_STATE="$W/oracle/evidence/rank0/initial-step0.npz"
+ PLUGIN="$W/adapter_evidence_world2_locked_plugin.py"
+ PY="$S/host-shim-python"; PORT=29818
+else
+ unset JITTOR_TORCH_SHIM JITTOR_TORCH_INDEPENDENT JITTOR_TORCH_PROJECT_ROOT JITTOR_TORCH_RUNTIME_ROOT REAL_TORCH_SITE PYTHONPATH
+ export MS_SWIFT_DELIVERY_RUNTIME=torch
+ PLUGIN="$W/adapter_evidence_world2_plugin.py"
+ PY="$S/host-oracle-python"; PORT=29817
+fi
+cd "$W"
+exec "$PY" -m torch.distributed.run --nproc_per_node 2 --nnodes 1 --node_rank 0 --master_addr 127.0.0.1 --master_port "$PORT" -m swift.cli.sft \
+ --external_plugins "$PLUGIN" --callbacks adapter_evidence \
+ --model "$F/base" --model_type llama --template default --tuner_type adapter --adapter_length 16 --adapter_act gelu \
+ --dataset "$F/train.jsonl" --torch_dtype float32 --fp16 false --bf16 false --attn_impl eager --max_length 64 --max_steps 3 \
+ --per_device_train_batch_size 1 --gradient_accumulation_steps 1 --learning_rate 0.001 --weight_decay 0.01 \
+ --adam_beta1 0.9 --adam_beta2 0.999 --adam_epsilon 1e-8 --optim adamw_torch --lr_scheduler_type constant \
+ --warmup_ratio 0 --gradient_checkpointing false --dataset_shuffle false --train_dataloader_shuffle false \
+ --data_seed 1 --seed 0 --dataloader_num_workers 0 --split_dataset_ratio 0 --save_strategy steps --save_steps 2 \
+ --save_only_model false --save_total_limit 2 --logging_steps 1 --report_to none --add_version false --use_hf true \
+ --enable_npu_model_patch false --output_dir "$W/$MODE/output"

@@ -1,0 +1,57 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+run=Path(os.environ["TUNER_RUN"]);mode=sys.argv[1]
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ from swift.model import get_model_processor
+ from swift.template import get_template
+ from swift.trainers import Trainer,TrainingArguments
+ from transformers import TrainerCallback
+ from datasets import Dataset
+ model,processor=get_model_processor("/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",torch_dtype=torch.float32,device_map="cuda:0",model_type="qwen2",attn_impl="eager",download_model=False,task_type="seq_cls",num_labels=3)
+ model.config.pad_token_id=0;model.config.problem_type="single_label_classification"
+ for name,p in model.named_parameters():p.requires_grad_(name=="score.weight")
+ assert all(p.device.type=="cuda" for p in model.parameters())
+ with torch.no_grad():
+  p=model.score.weight
+  p.copy_((torch.arange(p.numel(),device="cuda",dtype=torch.float32).reshape(p.shape)%23-11)*.001)
+ template=get_template(processor,template_type="qwen",max_length=32)
+ template.set_mode("train")
+ data=Dataset.from_list([dict(input_ids=[1+i,2,3,4,5,6,7,8],attention_mask=[1]*8,labels=i%3) for i in range(6)])
+ args=TrainingArguments(output_dir=str(run/mode),max_steps=3,per_device_train_batch_size=1,gradient_accumulation_steps=2,learning_rate=1e-5,lr_scheduler_type="constant",max_grad_norm=0.,dataloader_num_workers=0,dataloader_persistent_workers=False,train_dataloader_shuffle=False,report_to=[],save_strategy="no",logging_steps=1,disable_tqdm=True,fp16=False,bf16=False,gradient_checkpointing=False,check_model=False,seed=42)
+ optimizer=torch.optim.SGD([model.score.weight],lr=1e-5)
+ saved={};forward_count=0
+ def capture(key,t):
+  assert t.device.type=="cuda",key
+  a=t.detach().float().cpu().numpy().copy();assert np.isfinite(a).all(),key
+  saved[key]=a
+ def hook(module,inputs,kwargs,output):
+  global forward_count
+  step=forward_count
+  capture(f"{step}/input",kwargs["input_ids"]);capture(f"{step}/labels",kwargs["labels"])
+  capture(f"{step}/logits",output.logits);capture(f"{step}/loss",output.loss)
+  forward_count+=1
+ h=model.register_forward_hook(hook,with_kwargs=True)
+ class Audit(TrainerCallback):
+  def on_pre_optimizer_step(self,args,state,control,**kwargs):
+   capture(f"{state.global_step}/grad/score.weight",model.score.weight.grad)
+  def on_step_end(self,args,state,control,**kwargs):
+   capture(f"{state.global_step-1}/param/score.weight",model.score.weight)
+ trainer=Trainer(model=model,args=args,template=template,train_dataset=data,optimizers=(optimizer,None))
+ trainer.add_callback(Audit())
+ result=trainer.train()
+ h.remove()
+ assert trainer.state.global_step==3 and forward_count==6,(trainer.state.global_step,forward_count)
+ assert len(saved)==30,len(saved)
+ np.savez(run/(mode+".npz"),**saved)
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ (run/(mode+".json")).write_text(json.dumps(dict(fields=len(saved),fallback=fallback,steps=trainer.state.global_step,metrics=result.metrics),default=str))
+ print("PUBLIC_TRAINER_PASS",len(saved),fallback)

@@ -1,0 +1,43 @@
+import json
+import os
+
+run = os.environ['RUN_DIR']
+records = {}
+for mode in ('oracle', 'shim'):
+    for phase in ('save', 'load'):
+        with open(os.path.join(run, f'{mode}-{phase}.json')) as f:
+            records[mode, phase] = json.load(f)
+
+def max_diff(left, right):
+    if isinstance(left, dict):
+        if left.keys() != right.keys():
+            raise AssertionError(('keys', left.keys(), right.keys()))
+        return max((max_diff(left[key], right[key]) for key in left), default=0.0)
+    if isinstance(left, list):
+        if len(left) != len(right):
+            raise AssertionError(('length', len(left), len(right)))
+        return max((max_diff(a, b) for a, b in zip(left, right)), default=0.0)
+    return abs(float(left) - float(right))
+
+within = {}
+for mode in ('oracle', 'shim'):
+    saved, loaded = records[mode, 'save'], records[mode, 'load']
+    within[mode] = {
+        'parameter_max_abs_diff': max_diff(saved['parameters'], loaded['parameters']),
+        'output_max_abs_diff': max_diff(saved['output'], loaded['output']),
+    }
+    if max(within[mode].values()) > 1e-7:
+        raise AssertionError(('export roundtrip mismatch', mode, within[mode]))
+for phase in ('save', 'load'):
+    if records['shim', phase]['fallback_count'] != 0:
+        raise AssertionError(('fallback', phase))
+cross = {
+    'parameter_max_abs_diff': max_diff(records['oracle', 'load']['parameters'], records['shim', 'load']['parameters']),
+    'output_max_abs_diff': max_diff(records['oracle', 'load']['output'], records['shim', 'load']['output']),
+}
+result = {'within_runtime': within, 'cross_runtime': cross, 'candidate_fallback_count': 0}
+with open(os.path.join(run, 'compare.json'), 'w') as f:
+    json.dump(result, f, sort_keys=True)
+if cross['parameter_max_abs_diff'] > 1e-4 or cross['output_max_abs_diff'] > 1e-4:
+    raise AssertionError(('cross-runtime mismatch', cross))
+print('VISION_SIDE_EXPORT_COMPARE_PASS', json.dumps(result, sort_keys=True), flush=True)

@@ -1,0 +1,38 @@
+import os,json
+from contextlib import ExitStack
+shim=os.environ.get("JITTOR_TORCH_SHIM")=="1"
+with ExitStack() as stack:
+ if shim:
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ import torch
+ assert hasattr(torch,"_torch_compat_install_context")==shim
+ rows={}
+ for device in ("cpu","cuda"):
+  for kind in ("AdamW","SGD"):
+   p=torch.tensor([1.,2.],device=device,requires_grad=True)
+   opt=getattr(torch.optim,kind)([p],lr=.01)
+   assert opt.state.get(p) is None and p not in opt.state
+   state=opt.state[p]
+   assert state=={} and p in opt.state and len(opt.state)==1
+   assert state is opt.state[p]
+   sd=opt.state_dict()
+   assert sd["state"]=={0:{}}
+   q=torch.tensor([1.,2.],device=device,requires_grad=True)
+   other=getattr(torch.optim,kind)([q],lr=.01)
+   other.load_state_dict(sd)
+   assert q in other.state and other.state[q]=={}
+   (p.square().sum()).backward();opt.step()
+   if kind=="AdamW":
+    assert set(state)=={"step","exp_avg","exp_avg_sq"}
+    assert int(state["step"])==1
+   else:assert state=={}
+   del opt.state[p]
+   assert p not in opt.state
+   rows[device+"/"+kind]=True
+ delta=jt.core.backend_fallback_count()-before if shim else 0
+ assert delta==0
+ print("RESULT",json.dumps({"shim":shim,"cases":rows,"fallback":delta}))

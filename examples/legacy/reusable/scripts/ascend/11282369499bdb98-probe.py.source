@@ -1,0 +1,61 @@
+import json
+import os
+
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from swift.arguments import BaseArguments
+
+
+base = os.environ['MS_SWIFT_BASE']
+args = BaseArguments(
+    model=base,
+    model_type='llama',
+    template='llama',
+    task_type='causal_lm',
+    max_length=128,
+    truncation_strategy='delete',
+)
+_, processor = args.get_model_processor(load_model=False)
+template = args.get_template(processor)
+template.set_mode('train')
+template.packing = True
+template.padding_free = True
+rows = [
+    {'messages': [
+        {'role': 'user', 'content': 'one'},
+        {'role': 'assistant', 'content': 'first answer'},
+    ]},
+    {'messages': [
+        {'role': 'user', 'content': 'second'},
+        {'role': 'assistant', 'content': 'another answer'},
+    ]},
+]
+
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    encoded = [template.encode(row, return_length=True) for row in rows]
+    packed = template.data_collator([encoded])
+    for key in ('input_ids', 'labels', 'position_ids'):
+        if key not in packed or len(packed[key]) != 1:
+            raise AssertionError(f'packing key: {key}')
+    input_ids = torch.tensor(packed['input_ids'][0], dtype=torch.int64, device='npu:0')
+    labels = torch.tensor(packed['labels'][0], dtype=torch.int64, device='npu:0')
+    position_ids = torch.tensor(packed['position_ids'][0], dtype=torch.int64, device='npu:0')
+    if input_ids.shape != labels.shape or input_ids.shape != position_ids.shape:
+        raise AssertionError('packed shapes differ')
+    expected_position_ids = sum((list(range(row['length'])) for row in encoded), start=[])
+    if position_ids.tolist() != expected_position_ids:
+        raise AssertionError('position ids do not reset per packed segment')
+    fallback_after = jt.core.backend_fallback_count()
+
+result = {
+    'device': str(input_ids.device),
+    'dtype': {'input_ids': str(input_ids.dtype), 'labels': str(labels.dtype), 'position_ids': str(position_ids.dtype)},
+    'shape': list(input_ids.shape),
+    'segments': len(encoded),
+    'fallback_count': fallback_after - fallback_before,
+}
+if result['fallback_count'] != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

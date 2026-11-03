@@ -1,0 +1,52 @@
+import json
+import os
+
+import jittor as jt
+import torch
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from peft import LoraConfig, PeftModel, get_peft_model
+from transformers import LlamaForCausalLM
+
+
+base_path = os.environ['MS_SWIFT_BASE']
+adapter_path = os.environ['PEFT_ADAPTER_PATH']
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    base = LlamaForCausalLM.from_pretrained(base_path, torch_dtype=torch.float32).to('npu:0')
+    config = LoraConfig(r=2, lora_alpha=4, target_modules=['q_proj', 'v_proj'], lora_dropout=0.0)
+    model = get_peft_model(base, config)
+    with torch.no_grad():
+        for name, parameter in model.named_parameters():
+            if 'lora_B' in name:
+                parameter.fill_(0.1)
+    input_ids = torch.tensor([[1, 5, 7, 9]], dtype=torch.int64, device='npu:0')
+    model.eval()
+    logits_before = model(input_ids=input_ids).logits
+    model.save_pretrained(adapter_path)
+    fresh_base = LlamaForCausalLM.from_pretrained(base_path, torch_dtype=torch.float32).to('npu:0').eval()
+    base_logits = fresh_base(input_ids=input_ids).logits
+    fresh = PeftModel.from_pretrained(fresh_base, adapter_path).eval()
+    logits_after = fresh(input_ids=input_ids).logits
+    max_diff = float((logits_after - logits_before).abs().max().item())
+    adapter_effect = float((logits_after - base_logits).abs().max().item())
+    adapter_parameters = {name: parameter for name, parameter in fresh.named_parameters() if 'lora_' in name}
+    nonzero_b = sum(int(torch.count_nonzero(parameter).item() > 0) for name, parameter in adapter_parameters.items() if 'lora_B' in name)
+    if not adapter_parameters or nonzero_b == 0:
+        raise AssertionError('fresh LoRA weights were not loaded')
+    if max_diff > 1e-5:
+        raise AssertionError(f'fresh reload changed logits: {max_diff}')
+    if adapter_effect <= 1e-5:
+        raise AssertionError(f'LoRA has no measurable effect: {adapter_effect}')
+    fallback_count = jt.core.backend_fallback_count() - fallback_before
+result = {
+    'device': str(logits_after.device),
+    'shape': list(logits_after.shape),
+    'adapter_parameters': len(adapter_parameters),
+    'nonzero_lora_b': nonzero_b,
+    'max_reload_diff': max_diff,
+    'adapter_effect': adapter_effect,
+    'fallback_count': fallback_count,
+}
+if fallback_count != 0:
+    raise AssertionError(result)
+print(json.dumps(result, sort_keys=True))

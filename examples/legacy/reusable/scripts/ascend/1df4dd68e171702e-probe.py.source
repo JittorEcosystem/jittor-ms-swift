@@ -1,0 +1,44 @@
+import json, os, sys
+from pathlib import Path
+import numpy as np
+mode = sys.argv[1]
+if mode == 'shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+import torch
+from peft import IA3Config, get_peft_model
+from transformers import AutoModelForCausalLM
+RUN = Path(os.environ['RUN_DIR'])
+BASE = Path('/home/xinshen/_state/ms-swift-ascend/delivery/fixtures/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca/base')
+def run():
+    torch.npu.set_device(0)
+    base = AutoModelForCausalLM.from_pretrained(BASE, torch_dtype=torch.float32).to('npu:0')
+    model = get_peft_model(base, IA3Config(target_modules=['k_proj','v_proj','down_proj'], feedforward_modules=['down_proj'], task_type='CAUSAL_LM'))
+    model.train()
+    params = {k:p for k,p in model.named_parameters() if p.requires_grad}
+    assert params and all('ia3_' in k for k in params), list(params)
+    before = {k:p.detach().cpu().numpy().copy() for k,p in params.items()}
+    optimizer = torch.optim.AdamW(params.values(), lr=0.01, weight_decay=0.0)
+    ids = torch.tensor([[1,5,7,9]], dtype=torch.int64, device='npu:0')
+    optimizer.zero_grad()
+    loss = model(input_ids=ids, labels=ids).loss
+    assert bool(torch.isfinite(loss).item())
+    loss.backward()
+    grads = {k:p.grad.detach().cpu().numpy().copy() for k,p in params.items()}
+    assert all(np.isfinite(g).all() for g in grads.values())
+    assert any(np.any(g != 0) for g in grads.values())
+    optimizer.step()
+    after = {k:p.detach().cpu().numpy().copy() for k,p in params.items()}
+    assert any(np.any(after[k] != before[k]) for k in params)
+    np.savez(RUN / f'{mode}-gradients.npz', **grads)
+    np.savez(RUN / f'{mode}-after.npz', **after)
+    result = {'mode':mode,'loss':float(loss.item()),'trainable_count':len(params),
+              'nonzero_gradients':sum(bool(np.any(g != 0)) for g in grads.values()),
+              'changed_count':sum(bool(np.any(after[k] != before[k])) for k in params),
+              'fallback_count':jt.core.backend_fallback_count() if mode == 'shim' else None}
+    (RUN / f'{mode}.json').write_text(json.dumps(result, sort_keys=True, indent=2)+'\n')
+    if mode == 'shim': assert result['fallback_count'] == 0
+    print('IA3_STEP_PASS', json.dumps(result, sort_keys=True), flush=True)
+if mode == 'shim':
+    with jt.runtime.scope(use_cuda=1,use_acl=1,backend_fallback='error'), forbid_backend_fallbacks(): run()
+else: run()

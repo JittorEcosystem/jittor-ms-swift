@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+S=/home/xinshen/_state/ms-swift-ascend
+G="$S/runs/grpo-world2-20261007"
+O="$S/runs/orpo-world2-peerfix-20261006"
+WT=/home/xinshen/worktrees/ms-swift-ascend-followup-20261006
+MODE=$1
+test "$(cat "$S/current-job-id")" = "$SLURM_JOB_ID" && test -n "$SLURM_STEP_ID"
+source "$S/host-env.sh"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DEACTIVATE_ASYNC_LOAD=1
+export TOKENIZERS_PARALLELISM=false PYTHONDONTWRITEBYTECODE=1
+export use_cuda=1 use_acl=1 DISABLE_MULTIPROCESSING=1 use_parallel_op_compiler=0
+export PYTHONPATH="$WT/python:$S/$MODE/lib/python3.11/site-packages:$WT:$S/runtime-support:$ASCEND_HOME_PATH/python/site-packages"
+export TMPDIR="/tmp/grpo-world2-$SLURM_JOB_ID-$MODE" XDG_CACHE_HOME="$G/cache-$MODE"
+export CCACHE_DIR="$O/ccache" CCACHE_BASEDIR="$WT" CCACHE_NOHASHDIR=1
+export CCACHE_CONFIGPATH="$S/runs/sample-20260929/ccache.conf"
+export MS_SWIFT_VISIBLE_DEVICES=0,1 ASCEND_RT_VISIBLE_DEVICES=0,1 ASCEND_VISIBLE_DEVICES=0,1
+export HCCL_DETERMINISTIC=true FLASH_ATTENTION_DETERMINISTIC=1
+if [ "$MODE" = shim ]; then
+  export JITTOR_TORCH_SHIM=1 backend_fallback=error
+  export JT_LAUNCH_CACHE_ROOT="$O/launcher-cache" JT_LAUNCH_RUN_ID="grpo-world2-20261007"
+  export JT_LAUNCH_STATE_ROOT="$G/launcher-state" JT_LAUNCH_BACKEND=hccl JT_LAUNCH_LOGDIR="$G/launcher-logs"
+  export MS_SWIFT_SERIAL_COMPILE_LOCK="$O/.serial-compile.lock"
+  export JITTOR_HOME="$O/jittor-home-shim"
+  PORT=29820
+else
+  unset JITTOR_TORCH_SHIM
+  export JITTOR_HOME="$G/jittor-home-oracle"
+  PORT=29821
+fi
+mkdir -p "$TMPDIR" "$XDG_CACHE_HOME" "$JITTOR_HOME" "$CCACHE_DIR"
+exec "$S/host-$MODE-python" -m torch.distributed.run --nproc_per_node 2 --nnodes 1 --node_rank 0 --master_addr 127.0.0.1 --master_port "$PORT" "$G/runner.py" "$MODE" "$S/runs/ppo-tiny-20261003/model-chat" "$G" "$S"

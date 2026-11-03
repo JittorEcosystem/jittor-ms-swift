@@ -1,0 +1,32 @@
+import json
+import math
+import os
+
+run = os.environ['RUN_DIR']
+with open(os.path.join(run, 'oracle.json')) as f:
+    oracle = json.load(f)
+with open(os.path.join(run, 'shim.json')) as f:
+    shim = json.load(f)
+if oracle['param_names'] != shim['param_names']:
+    raise AssertionError('parameter names differ')
+if oracle['output_device'] != 'npu:0' or shim['output_device'] != 'npu:0':
+    raise AssertionError('output not on NPU')
+if shim['fallback_count'] != 0:
+    raise AssertionError('fallback')
+if oracle['changed_side'] != shim['changed_side'] or len(shim['changed_side']) != 15:
+    raise AssertionError(('side updates', oracle['changed_side'], shim['changed_side']))
+post_diff = max(abs(a-b) for row_a, row_b in zip(oracle['post_output'], shim['post_output']) for a,b in zip(row_a,row_b))
+update_diff = {name: abs(value - shim['updates'][name]) for name,value in oracle['updates'].items()}
+update_rel = {name: delta / max(abs(oracle['updates'][name]), 1e-8) for name,delta in update_diff.items() if oracle['updates'][name] > 0}
+result = {
+    'post_output_max_abs_diff': post_diff,
+    'update_max_abs_diff': max(update_diff.values()),
+    'update_max_rel_diff': max(update_rel.values()),
+    'changed_side_parameters': len(shim['changed_side']),
+    'fallback_count': shim['fallback_count'],
+}
+with open(os.path.join(run, 'compare.json'), 'w') as f:
+    json.dump(result, f, sort_keys=True)
+if post_diff > 1e-4 or max(update_rel.values()) > 0.1:
+    raise AssertionError(('step mismatch', result))
+print('VISION_SIDE_STEP_COMPARE_PASS', json.dumps(result, sort_keys=True), flush=True)

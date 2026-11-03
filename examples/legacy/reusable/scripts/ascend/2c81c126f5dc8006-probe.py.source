@@ -1,0 +1,103 @@
+import json
+import os
+import sys
+from collections import OrderedDict
+
+import numpy as np
+
+mode, phase = sys.argv[1:3]
+if mode == 'shim':
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+else:
+    import torch_npu
+import torch
+from torch import nn
+from swift.tuners import Swift, SideConfig
+
+
+class TinyVision(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.stem = nn.Sequential(OrderedDict([
+            ('conv', nn.Conv2d(3, 8, kernel_size=3, padding=1)),
+            ('act', nn.ReLU()),
+            ('pool', nn.AdaptiveAvgPool2d((1, 1))),
+            ('flat', nn.Flatten()),
+        ]))
+        self.head = nn.Linear(8, 4)
+
+    def forward(self, images):
+        return self.head(self.stem(images))
+
+
+def fill_value(name):
+    if 'norm' in name.lower() and name.endswith('weight'):
+        return 1.0
+    if 'norm' in name.lower() and name.endswith('bias'):
+        return 0.0
+    if name.endswith('alpha'):
+        return 0.3
+    return 0.005 + 0.0003 * (sum((i + 1) * ord(ch) for i, ch in enumerate(name)) % 97)
+
+
+def fill(model, prefix=''):
+    with torch.no_grad():
+        for name, parameter in model.named_parameters():
+            parameter.fill_(fill_value(prefix + name))
+
+
+def images():
+    values = np.linspace(-0.5, 0.5, 2 * 3 * 32 * 32, dtype=np.float32).reshape(2, 3, 32, 32)
+    return torch.from_numpy(values).to('npu:0')
+
+
+def record(model):
+    parameters = {}
+    for name, parameter in model.named_parameters():
+        parameters[name] = np.asarray(parameter.detach().cpu().numpy(), dtype=np.float64).tolist()
+    output = model(images()).detach().cpu().tolist()
+    side = [name for name in parameters if 'side_default' in name]
+    if len(side) != 15:
+        raise AssertionError(('side parameter count', len(side)))
+    return {
+        'mode': mode, 'phase': phase, 'output': output,
+        'parameters': parameters, 'side_parameter_count': len(side),
+        'fallback_count': jt.core.backend_fallback_count() if mode == 'shim' else None,
+    }
+
+
+def run():
+    run_dir = os.environ['RUN_DIR']
+    export_dir = os.path.join('/home/xinshen/_state/ms-swift-ascend/runs/vision-side-export-20261004', ('shim' if mode == 'oracle' else 'oracle') + '-adapter')
+    if phase == 'save':
+        base = TinyVision().to('npu:0')
+        model = Swift.prepare_model(base, SideConfig(dim=8, target_modules='stem', side_module_name='fcn4'))
+        model = model.to('npu:0').train()
+        fill(model)
+        optimizer = torch.optim.AdamW(model.parameters(), lr=0.01, weight_decay=0.0)
+        optimizer.zero_grad()
+        output = model(images())
+        loss = (output * output).mean()
+        loss.backward()
+        optimizer.step()
+        model.save_pretrained(export_dir, safe_serialization=True)
+    elif phase == 'load':
+        base = TinyVision().to('npu:0')
+        fill(base, prefix='base_model.')
+        model = Swift.from_pretrained(base, export_dir, inference_mode=False).to('npu:0').train()
+    else:
+        raise ValueError(phase)
+    result = record(model)
+    if mode == 'shim' and result['fallback_count'] != 0:
+        raise AssertionError(('fallback', result['fallback_count']))
+    with open(os.path.join(run_dir, mode + '-' + phase + '.json'), 'w') as f:
+        json.dump(result, f, sort_keys=True)
+    print('VISION_SIDE_EXPORT_PASS', mode, phase, len(result['parameters']), flush=True)
+
+
+if mode == 'shim':
+    with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+        run()
+else:
+    run()

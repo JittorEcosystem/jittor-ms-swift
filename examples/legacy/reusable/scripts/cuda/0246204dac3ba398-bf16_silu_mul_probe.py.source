@@ -1,0 +1,39 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+import torch.nn.functional as F
+assert hasattr(torch, '_torch_compat_install_context') == shim
+assert torch.cuda.is_available()
+root = '/home/xinshen/_state/cuda-ms-swift/audit-20261001-job3008/'
+source = json.load(open(root + 'layer0-eager-input-native.json'))
+values = {trace['name']: trace['last'] for trace in source['traces']}
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    gate = torch.tensor(values['gate_proj'], dtype=torch.bfloat16, device='cuda')
+    up = torch.tensor(values['up_proj'], dtype=torch.bfloat16, device='cuda')
+    silu = F.silu(gate)
+    product = silu * up
+    decomposed = gate * torch.sigmoid(gate)
+    high_precision = (gate.float() * torch.sigmoid(gate.float())).to(torch.bfloat16)
+    def snap(x):
+        assert x.device.type == 'cuda' and x.dtype == torch.bfloat16
+        return x.float().cpu().tolist()
+    result = {'shim': shim, 'gate': snap(gate), 'up': snap(up), 'silu': snap(silu), 'product': snap(product),
+              'decomposed': snap(decomposed), 'high_precision': snap(high_precision),
+              'fallback_delta': jt.core.backend_fallback_count() - before if shim else None}
+    if shim:
+        assert result['fallback_delta'] == 0
+    out = os.environ['SILU_TRACE_OUT']
+    with open(out, 'w') as file:
+        json.dump(result, file)
+    print('SILU_PROBE_RESULT=' + json.dumps({'shim': shim, 'n': len(result['gate']), 'fallback_delta': result['fallback_delta'], 'path': out}), flush=True)

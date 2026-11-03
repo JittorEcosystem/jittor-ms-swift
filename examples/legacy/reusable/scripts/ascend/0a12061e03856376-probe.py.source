@@ -1,0 +1,30 @@
+import json
+import os
+
+import jittor as jt
+from jittor._runtime.fallback import forbid_backend_fallbacks
+from swift.pipelines import infer_main
+
+
+run_dir = os.environ['RUN_DIR']
+arguments = [
+    '--model', os.environ['MS_SWIFT_BASE'],
+    '--model_type', 'llama',
+    '--template', 'llama',
+    '--adapters', os.environ['PEFT_ADAPTER_PATH'],
+    '--val_dataset', os.path.join(run_dir, 'input.jsonl'),
+    '--result_path', os.path.join(run_dir, 'result.jsonl'),
+    '--infer_backend', 'transformers',
+    '--max_length', '128',
+    '--max_new_tokens', '1',
+    '--stream', 'false',
+]
+with jt.runtime.scope(use_cuda=1, use_acl=1, backend_fallback='error'), forbid_backend_fallbacks():
+    fallback_before = jt.core.backend_fallback_count()
+    results = infer_main(arguments)
+    fallback_count = jt.core.backend_fallback_count() - fallback_before
+if not isinstance(results, list) or len(results) != 1:
+    raise AssertionError(f'invalid Swift results: {results}')
+if fallback_count != 0:
+    raise AssertionError(f'backend fallback count: {fallback_count}')
+print(json.dumps({'result_count': len(results), 'fallback_count': fallback_count, 'result_path': os.path.join(run_dir, 'result.jsonl')}, sort_keys=True))

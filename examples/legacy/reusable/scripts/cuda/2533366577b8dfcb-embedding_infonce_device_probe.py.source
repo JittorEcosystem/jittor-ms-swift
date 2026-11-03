@@ -1,0 +1,49 @@
+import json
+import os
+from contextlib import ExitStack
+
+import numpy as np
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    from swift.loss.embedding import InfonceLoss
+
+    raw = np.array([[1, 0, 0], [1, 1, 0], [-1, 0, 1],
+                    [0, 1, 0], [0, 1, 1], [1, -1, 0]], dtype=np.float64)
+    values = (raw / np.linalg.norm(raw, axis=-1, keepdims=True)).astype(np.float32)
+    np.random.choice = lambda a, size, replace: np.resize(a, size)
+    os.environ.update({
+        'RANK': '0', 'WORLD_SIZE': '1', 'INFONCE_TEMPERATURE': '0.5',
+        'INFONCE_HARD_NEGATIVES': '3', 'INFONCE_MASK_FAKE_NEGATIVE': 'False',
+        'INFONCE_INCLUDE_QQ': 'False', 'INFONCE_INCLUDE_DD': 'False',
+    })
+    rows = []
+    for use_batch in (False, True):
+        os.environ['INFONCE_USE_BATCH'] = str(use_batch)
+        embeddings = torch.tensor(values, device='cuda', requires_grad=True)
+        labels = torch.tensor([1, 0, 1, 0], device='cuda')
+        loss = InfonceLoss(None, None)({'last_hidden_state': embeddings}, labels)
+        assert embeddings.device.type == labels.device.type == loss.device.type == 'cuda'
+        loss.backward()
+        assert embeddings.grad is not None and embeddings.grad.device.type == 'cuda'
+        rows.append({'use_batch': use_batch, 'loss': float(loss.item()),
+                     'grad': embeddings.grad.detach().cpu().tolist()})
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected, 'use_cuda': bool(jt.flags.use_cuda) if shim_expected else True,
+                      'device': 'cuda', 'fallback_delta': delta, 'rows': rows},
+                     sort_keys=True), flush=True)

@@ -1,0 +1,55 @@
+import json
+import os
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+    assert torch.cuda.is_available()
+    from swift.loss.reranker import ListwiseRerankerLoss
+
+    os.environ['LISTWISE_RERANKER_MIN_GROUP_SIZE'] = '3'
+    os.environ['LISTWISE_RERANKER_TEMPERATURE'] = '0.7'
+    loss_fn = ListwiseRerankerLoss(None, None)
+    rows = []
+    for name, dtype, values, target in (
+        ('mixed_fp32', torch.float32, [[4.], [2.], [1.], [3.], [2.]], [1, 0, 1, 0, 0]),
+        ('mixed_fp64', torch.float64, [[4.], [2.], [1.], [3.], [2.]], [1, 0, 1, 0, 0]),
+        ('mixed_bf16', torch.bfloat16, [[4.], [2.], [1.], [3.], [2.]], [1, 0, 1, 0, 0]),
+        ('short_bf16', torch.bfloat16, [[1.], [2.]], [1, 0]),
+        ('nonfinite_skip', torch.float32, [[float('nan')], [float('inf')]], [0, 0]),
+    ):
+        if os.environ.get('RERANKER_CASE') and name != os.environ['RERANKER_CASE']:
+            continue
+        logits = torch.tensor(values, dtype=dtype, device='cuda', requires_grad=True)
+        labels = torch.tensor(target, device='cuda')
+        loss = loss_fn(SimpleNamespace(logits=logits), labels)
+        assert logits.device.type == labels.device.type == loss.device.type == 'cuda'
+        assert bool(torch.isfinite(loss).item())
+        loss.backward()
+        assert logits.grad is not None and logits.grad.device.type == 'cuda'
+        grad = logits.grad.detach().float().cpu().tolist()
+        if 'skip' in name or name.startswith('short'):
+            assert float(loss.item()) == 0.0
+            assert all(value == 0.0 for item in grad for value in item)
+        rows.append({'name': name, 'dtype': str(dtype), 'loss': float(loss.item()),
+                     'grad': grad})
+
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected,
+                      'use_cuda': bool(jt.flags.use_cuda) if shim_expected else True,
+                      'device': 'cuda', 'fallback_delta': delta, 'rows': rows},
+                     sort_keys=True), flush=True)

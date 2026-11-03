@@ -11,3 +11,4 @@
 
 - [Validation records](validation.en.md)
 - [Historical assets and migration boundaries](legacy-migration.en.md)
+- [Reusable historical assets: 46 groups and 475 source snapshots](../examples/legacy/reusable/README.en.md)

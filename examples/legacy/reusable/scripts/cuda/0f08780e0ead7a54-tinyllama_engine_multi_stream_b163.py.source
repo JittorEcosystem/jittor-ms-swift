@@ -1,0 +1,35 @@
+import json,os
+from contextlib import ExitStack
+shim=os.environ.get('JITTOR_TORCH_SHIM')=='1'
+if shim:
+ import jittor as jt
+ from jittor._runtime.fallback import forbid_backend_fallbacks
+ jt.flags.use_cuda=1
+import torch
+assert hasattr(torch,'_torch_compat_install_context')==shim
+assert torch.cuda.is_available()
+from swift import TransformersEngine
+from swift.infer_engine import InferRequest,RequestConfig
+model='/home/xinshen/.cache/jittor/torch-shim/jittor-fc3e442afda7012e/home/.cache/modelscope/hub/models/AI-ModelScope/TinyLlama-1___1B-Chat-v1___0'
+with ExitStack() as stack:
+ if shim:
+  stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+  stack.enter_context(forbid_backend_fallbacks())
+  before=jt.core.backend_fallback_count()
+ engine=TransformersEngine(model,model_type='llama',template_type='llama',max_batch_size=int(os.environ.get('ENGINE_BATCH_SIZE','2')),torch_dtype=getattr(torch,os.environ.get('ENGINE_DTYPE','bfloat16')))
+ prompts=('What is 1+1?',) if os.environ.get('ENGINE_ONLY_SECOND')=='1' else ('Hello','What is 1+1?')
+ requests=[InferRequest([{'role':'user','content':text}]) for text in prompts]
+ streams=engine.infer(requests,request_config=RequestConfig(temperature=0,max_tokens=4,stream=True))
+ outputs=[]
+ for stream in streams:
+  pieces=[]
+  for chunk in stream:
+   if chunk is None: continue
+   delta=chunk.choices[0].delta.content
+   if delta: pieces.append(delta)
+  outputs.append({'pieces':pieces,'text':''.join(pieces)})
+ device=str(next(engine.model.parameters()).device)
+ delta=jt.core.backend_fallback_count()-before if shim else None
+ assert device.startswith('cuda') and (not shim or delta==0)
+ print('MULTI_STREAM_RESULT='+json.dumps({'shim':shim,'device':device,'use_cuda':bool(jt.flags.use_cuda) if shim else True,
+   'fallback_delta':delta,'outputs':outputs},ensure_ascii=False),flush=True)

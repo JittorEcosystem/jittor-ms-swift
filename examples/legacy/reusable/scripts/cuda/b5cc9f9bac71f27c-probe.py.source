@@ -1,0 +1,42 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack,nullcontext
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ if mode=="shim":from recompute import checkpoint
+ else:from torch.utils.checkpoint import checkpoint,set_checkpoint_early_stop
+ class Layer(torch.nn.Module):
+  def __init__(self):
+   super().__init__()
+   self.weight=torch.nn.Parameter(torch.full((3,2),.2,device="cuda"))
+   self.register_buffer("before",torch.zeros((),device="cuda"))
+   self.register_buffer("after",torch.zeros((),device="cuda"))
+  def forward(self,x):
+   self.before.add_(1)
+   y=torch.sin(x@self.weight)
+   self.after.add_(1)
+   return y
+ saved={};audit={}
+ for policy in ("default","full_recompute"):
+  layer=Layer()
+  x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+  context=set_checkpoint_early_stop(False) if mode=="native" and policy=="full_recompute" else nullcontext()
+  with context:y=checkpoint(layer.__call__,x,use_reentrant=False)
+  y.square().sum().backward()
+  for name,value in (("output",y),("grad/x",x.grad),("grad/w",layer.weight.grad),("buffer/before",layer.before),("buffer/after",layer.after)):
+   assert value is not None and value.device.type=="cuda",name
+   a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+   saved[policy+"/"+name]=a
+  audit[policy]={"before":float(layer.before.item()),"after":float(layer.after.item())}
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(audit=audit,fallback=fallback,prototype_only=True)))
+ print("BUFFER_EFFECTS_MEASURED",audit,fallback)

@@ -1,0 +1,18 @@
+import json
+from pathlib import Path
+import numpy as np
+r=Path(__file__).parent
+a=json.loads((r/'oracle.json').read_text()); b=json.loads((r/'shim.json').read_text())
+assert a['trainable_count']==b['trainable_count']==1
+assert a['nonzero_gradients']==b['nonzero_gradients']==1
+assert a['changed_count']==b['changed_count']==1
+assert b['fallback_count']==0
+for kind in ('gradients','after'):
+    x=np.load(r/f'oracle-{kind}.npz'); y=np.load(r/f'shim-{kind}.npz')
+    assert set(x)==set(y)
+    worst=max(float(np.max(np.abs(x[k].astype(np.float64)-y[k].astype(np.float64)))) for k in x)
+    print(kind,'tensor_count',len(x),'max_abs',worst)
+    assert worst<1e-4
+print('loss_abs',abs(a['loss']-b['loss']))
+assert abs(a['loss']-b['loss'])<1e-4
+print('PROMPT_COMPARE_PASS')

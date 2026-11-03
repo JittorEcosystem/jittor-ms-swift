@@ -1,0 +1,23 @@
+import os,json,numpy as np
+from pathlib import Path
+r=Path(os.environ["TUNER_RUN"]);stats={};fail=[]
+for mode in ("native","shim"):
+ a=np.load(r/(mode+"-fresh.npz"));b=np.load(r/(mode+"-resume.npz"))
+ assert b.files and all(k.startswith("2/") for k in b.files)
+ for k in b.files:
+  x,y=a[k],b[k];assert x.shape==y.shape
+  err=float(np.max(np.abs(x-y)));scale=max(float(np.max(np.abs(x))),1e-6)
+  stats[mode+"_resume/"+k]={"max_abs":err,"scaled_max":err/scale}
+  if k.endswith("/rng") or k.endswith("/lr") or "/optimizer_step/" in k:
+   if not np.array_equal(x,y):fail.append(mode+"_resume/"+k)
+  elif err>1e-6+1e-6*scale:fail.append(mode+"_resume/"+k)
+a=np.load(r/"native-resume.npz");b=np.load(r/"shim-resume.npz")
+assert set(a.files)==set(b.files)
+for k in a.files:
+ if k.endswith("/rng"):continue
+ x,y=a[k],b[k];err=float(np.max(np.abs(x-y)));scale=max(float(np.max(np.abs(x))),1e-6)
+ tol=.02 if any(part in k for part in ("/grad/","/exp_avg/","/exp_avg_sq/")) else .005
+ stats["cross/"+k]={"max_abs":err,"scaled_max":err/scale,"threshold":tol}
+ if (not np.array_equal(x,y) if "/optimizer_step/" in k else err/scale>tol):fail.append("cross/"+k)
+(r/"comparison.json").write_text(json.dumps({"fields":stats,"failures":fail},indent=2))
+print("FIELDS",len(stats),"FAILURES",fail);assert not fail,fail

@@ -1,0 +1,57 @@
+import json
+import os
+from contextlib import ExitStack
+
+import numpy as np
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+import torch
+
+assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+assert torch.cuda.is_available()
+dtype_name = os.environ.get('OPSD_DTYPE', 'float32')
+assert dtype_name in ('float32', 'bfloat16')
+dtype = getattr(torch, dtype_name)
+
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+
+    from swift.rlhf_trainers.gkd_loss import TeacherOutput, gkd_loss
+
+    student_data = (np.arange(66, dtype=np.float32).reshape(1, 6, 11) - 31) / 17
+    teacher_data = (np.arange(44, dtype=np.float32).reshape(1, 4, 11) - 19) / 13
+    student = torch.nn.Parameter(torch.tensor(student_data, device='cuda', dtype=dtype))
+    teacher = torch.nn.Parameter(torch.tensor(teacher_data, device='cuda', dtype=dtype))
+    student_labels = torch.tensor([[-100, -100, -100, 4, 5, 6]], device='cuda')
+    teacher_labels = torch.tensor([[-100, 4, 5, 6]], device='cuda')
+    output = TeacherOutput(full_logits=teacher.detach(), labels=teacher_labels)
+    total, count = gkd_loss(student, output, student_labels, beta=0.5, temperature=1.0)
+    loss = total / count
+    loss.backward()
+
+    assert count.item() == 3
+    assert all(x.device.type == 'cuda' for x in
+               (student, teacher, student_labels, teacher_labels, total, loss, student.grad))
+    assert teacher.grad is None
+    assert bool(torch.isfinite(loss).item())
+    assert bool(torch.isfinite(student.grad).all().item())
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({
+        'shim': shim_expected,
+        'dtype': dtype_name,
+        'device': student.device.type,
+        'count': int(count.item()),
+        'loss': float(loss.item()),
+        'student_grad': student.grad.detach().cpu().tolist(),
+        'teacher_grad_none': teacher.grad is None,
+        'fallback_delta': delta,
+    }, sort_keys=True), flush=True)

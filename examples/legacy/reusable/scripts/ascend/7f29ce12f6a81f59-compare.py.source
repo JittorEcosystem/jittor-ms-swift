@@ -1,0 +1,49 @@
+import json
+import math
+import os
+
+run = os.environ['RUN_DIR']
+records = {}
+for mode in ('oracle', 'shim'):
+    for phase in ('reference', 'resume'):
+        with open(os.path.join(run, f'{mode}-{phase}.json')) as f:
+            records[mode, phase] = json.load(f)
+
+def flat_diff(left, right):
+    if isinstance(left, dict):
+        if left.keys() != right.keys():
+            raise AssertionError(('keys', left.keys(), right.keys()))
+        return max((flat_diff(left[k], right[k]) for k in left), default=0.0)
+    if isinstance(left, list):
+        if len(left) != len(right):
+            raise AssertionError(('length', len(left), len(right)))
+        return max((flat_diff(a, b) for a, b in zip(left, right)), default=0.0)
+    return abs(float(left) - float(right))
+
+within = {}
+for mode in ('oracle', 'shim'):
+    reference, resume = records[mode, 'reference'], records[mode, 'resume']
+    within[mode] = {
+        'parameter_max_abs_diff': flat_diff(reference['parameters'], resume['parameters']),
+        'optimizer_state_summary_max_abs_diff': flat_diff(reference['optimizer_state'], resume['optimizer_state']),
+        'output_max_abs_diff': flat_diff(reference['post_output'], resume['post_output']),
+        'loss_abs_diff': abs(reference['loss'] - resume['loss']),
+        'lr_abs_diff': abs(reference['lr'] - resume['lr']),
+    }
+    if max(within[mode].values()) > 1e-7:
+        raise AssertionError(('resume mismatch', mode, within[mode]))
+for phase in ('reference', 'resume'):
+    if records['shim', phase]['fallback_count'] != 0:
+        raise AssertionError(('fallback', phase))
+cross = {
+    'parameter_max_abs_diff': flat_diff(records['oracle', 'resume']['parameters'], records['shim', 'resume']['parameters']),
+    'output_max_abs_diff': flat_diff(records['oracle', 'resume']['post_output'], records['shim', 'resume']['post_output']),
+    'loss_abs_diff': abs(records['oracle', 'resume']['loss'] - records['shim', 'resume']['loss']),
+    'lr_abs_diff': abs(records['oracle', 'resume']['lr'] - records['shim', 'resume']['lr']),
+}
+result = {'within_runtime': within, 'cross_runtime': cross, 'candidate_fallback_count': 0}
+with open(os.path.join(run, 'compare.json'), 'w') as f:
+    json.dump(result, f, sort_keys=True)
+if cross['parameter_max_abs_diff'] > 1e-4 or cross['output_max_abs_diff'] > 1e-4 or cross['loss_abs_diff'] > 1e-5 or cross['lr_abs_diff'] > 1e-9:
+    raise AssertionError(('cross-runtime mismatch', cross))
+print('VISION_SIDE_RESUME_COMPARE_PASS', json.dumps(result, sort_keys=True), flush=True)

@@ -1,0 +1,79 @@
+import os,sys,json,types
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ retention=[]
+ if mode=="shim":
+  from jittor.compat.torch.autograd import _backward_create_graph as requested_graph
+ else:
+  from contextvars import ContextVar
+  requested_graph=ContextVar("native_audit_placeholder",default=None)
+ w=torch.nn.Parameter(torch.tensor([[.1,.2],[.3,.4],[.5,.6]],device="cuda"))
+ x=torch.nn.Parameter(torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda"))
+ calls=[]
+ def make_fn(weight):
+  alias=weight
+  def fn(value):
+   assert alias is weight
+   calls.append(bool(torch.is_grad_enabled()))
+   return torch.sin(value@weight)+.1*(value@alias)
+  return fn
+ fn=make_fn(w)
+ originals=tuple(cell.cell_contents for cell in fn.__closure__)
+ def cell(value):return (lambda:value).__closure__[0]
+ def checkpoint(fn,x):
+  params=[];slots=[]
+  for index,c in enumerate(fn.__closure__):
+   p=c.cell_contents
+   if isinstance(p,jt.Var) and not p.is_stop_grad():
+    if not any(v is p for v in params):params.append(p)
+    slots.append((index,next(i for i,v in enumerate(params) if v is p)))
+  original_values=[x,*params]
+  class Recompute(jt.Function):
+   def execute(self,*values):
+    self.saved=original_values
+    with jt.no_grad():
+     y=fn(values[0]);y.sync()
+    return y.start_grad()
+   def grad(self,g):
+    with jt.enable_grad():
+     values=[v.clone() for v in self.saved]
+     cells=list(fn.__closure__)
+     for slot,index in slots:cells[slot]=cell(values[index+1])
+     replica=types.FunctionType(fn.__code__,fn.__globals__,fn.__name__,fn.__defaults__,tuple(cells))
+     replica.__kwdefaults__=fn.__kwdefaults__
+     y=replica(values[0])
+     retention.append(requested_graph.get())
+     return tuple(jt.grad((y*g).sum(),values,retain_graph=requested_graph.get()))
+  return Recompute()(x,*params)
+ if mode=="native":
+  from torch.utils.checkpoint import checkpoint as native_checkpoint
+ opt=torch.optim.SGD([x,w],lr=.01)
+ saved={}
+ def capture(name,value):
+  assert value is not None and value.device.type=="cuda",name
+  a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+  saved[name]=a
+ y=native_checkpoint(fn,x,use_reentrant=False) if mode=="native" else checkpoint(fn,x)
+ loss=y.square().sum()
+ repeated=torch.autograd.grad(loss,(x,w),retain_graph=True)
+ for name,value in zip(("repeat/x","repeat/w"),repeated):capture(name,value)
+ first=torch.autograd.grad(loss,(x,w),create_graph=True)
+ for name,value in zip(("first/x","first/w"),first):capture(name,value)
+ second=torch.autograd.grad(sum(v.sum() for v in first),(x,w))
+ for name,value in zip(("second/x","second/w"),second):capture(name,value)
+ assert len(calls)>=2,calls
+ assert not requested_graph.get()
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(retention=retention,calls=calls,fallback=fallback,prototype_only=True,fields=len(saved),scope="direct tensor closure cells; aliases preserved; original closure unchanged")))
+ print("CLOSURE_RECOMPUTE_PASS",calls,fallback)

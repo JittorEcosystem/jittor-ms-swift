@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Recorded commands for the native-first OPSD fixed-input CUDA comparisons.
+# Run from the login node; the script is an audit record and is not re-run.
+set -euo pipefail
+STATE=/home/xinshen/_state/cuda-ms-swift/audit-20261001-job3008
+TREE=/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/ms-swift-cuda-3008-d99
+SWIFT=/home/xinshen/projects/ms-swift-cuda/ms-swift
+for dtype in float32 bfloat16; do
+    suffix=
+    if [[ "$dtype" == bfloat16 ]]; then suffix=-bf16; fi
+    srun --jobid=3008 --overlap bash -lc "source /home/xinshen/_state/cuda-ms-swift/env.sh; export PATH=/home/xinshen/projects/ms-swift-cuda/venv/bin:\$PATH; export OPSD_DTYPE=$dtype JITTOR_TORCH_SHIM=0 PYTHONPATH=$SWIFT; cd $SWIFT; timeout 180 python -u $STATE/opsd_student_only_cuda.py" > "$STATE/opsd-student-only$suffix-native.log" 2>&1
+    srun --jobid=3008 --overlap bash -lc "source /home/xinshen/_state/cuda-ms-swift/env.sh; export PATH=/home/xinshen/projects/ms-swift-cuda/venv/bin:\$PATH; export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc JITTOR_HOME=$STATE/jittor-home-d99-stream JITTOR_TORCH_SHIM=1 JITTOR_TORCH_PROJECT_ROOT=$TREE JT_BUILD_PYTHON_CONFIG_PATH=/home/xinshen/_state/cuda-ms-swift/python3.9-config OPSD_DTYPE=$dtype PYTHONPATH=$TREE/python:$SWIFT; cd $TREE; timeout 240 python -u $STATE/opsd_student_only_cuda.py" > "$STATE/opsd-student-only$suffix-shim.log" 2>&1
+done

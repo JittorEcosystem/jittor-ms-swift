@@ -1,0 +1,35 @@
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+run = Path("/home/xinshen/_state/ms-swift-ascend/runs/seq2seq-t5-20261004")
+result = {}
+for field in ("gradients", "after"):
+    with np.load(run / f"oracle-{field}.npz") as oracle, np.load(run / f"shim-{field}.npz") as shim:
+        assert set(oracle.files) == set(shim.files)
+        max_abs = 0.0
+        max_name = None
+        total = 0
+        for name in oracle.files:
+            expected = oracle[name]
+            actual = shim[name]
+            assert expected.shape == actual.shape and expected.dtype == actual.dtype
+            assert np.isfinite(expected).all() and np.isfinite(actual).all()
+            difference = float(np.max(np.abs(expected.astype(np.float64) - actual.astype(np.float64))))
+            if difference > max_abs:
+                max_abs, max_name = difference, name
+            total += expected.size
+        result[field] = {
+            "tensor_count": len(oracle.files),
+            "element_count": total,
+            "max_abs_difference": max_abs,
+            "max_difference_tensor": max_name,
+        }
+oracle_summary = json.loads((run / "oracle.json").read_text())
+shim_summary = json.loads((run / "shim.json").read_text())
+result["loss_abs_difference"] = abs(oracle_summary["loss"] - shim_summary["loss"])
+result["shim_fallback_count"] = shim_summary["fallback_count"]
+(run / "compare.json").write_text(json.dumps(result, indent=2) + "\n")
+print(json.dumps(result), flush=True)

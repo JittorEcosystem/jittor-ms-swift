@@ -1,0 +1,50 @@
+import json
+from pathlib import Path
+
+
+run_dir = Path(__file__).parent
+reference_dir = run_dir.parent / 'peft-lora-three-step-20260930'
+limits = {'loss': 1e-5, 'gradients': 1e-4, 'weights': 1e-5, 'exp_avg': 1e-5, 'exp_avg_sq': 1e-5}
+
+
+def compare_step(expected, actual):
+    if expected['step'] != actual['step']:
+        raise AssertionError('step mismatch')
+    differences = {'loss': abs(expected['loss'] - actual['loss'])}
+    for field in ('gradients', 'weights'):
+        if set(expected[field]) != set(actual[field]):
+            raise AssertionError(f'{field} keys mismatch')
+        differences[field] = 0.0
+        for name in expected[field]:
+            left, right = expected[field][name], actual[field][name]
+            if len(left) != len(right):
+                raise AssertionError(f'{field} shape mismatch: {name}')
+            differences[field] = max(differences[field], *(abs(first - second) for first, second in zip(left, right)))
+    if set(expected['moments']) != set(actual['moments']):
+        raise AssertionError('optimizer state keys mismatch')
+    for field in ('exp_avg', 'exp_avg_sq'):
+        differences[field] = 0.0
+        for name in expected['moments']:
+            left, right = expected['moments'][name][field], actual['moments'][name][field]
+            if len(left) != len(right):
+                raise AssertionError(f'{field} shape mismatch: {name}')
+            differences[field] = max(differences[field], *(abs(first - second) for first, second in zip(left, right)))
+    if any(differences[field] > limits[field] for field in limits):
+        raise AssertionError({'differences': differences, 'limits': limits})
+    return differences
+
+
+results = {}
+for mode in ('oracle', 'candidate'):
+    uninterrupted = json.loads((reference_dir / f'{mode}.json').read_text())['trace']
+    save = json.loads((run_dir / f'{mode}-save.json').read_text())
+    resume = json.loads((run_dir / f'{mode}-resume.json').read_text())
+    if save['pid'] == resume['pid'] or save['step_id'] == resume['step_id']:
+        raise AssertionError(f'not a fresh process/step: {mode}')
+    if len(save['trace']) != 2 or len(resume['trace']) != 1:
+        raise AssertionError(f'trace length mismatch: {mode}')
+    results[mode] = [compare_step(expected, actual) for expected, actual in zip(uninterrupted, save['trace'] + resume['trace'])]
+candidate_resume = json.loads((run_dir / 'candidate-resume.json').read_text())
+oracle_resume = json.loads((run_dir / 'oracle-resume.json').read_text())
+results['cross_runtime_resume'] = compare_step(oracle_resume['trace'][0], candidate_resume['trace'][0])
+print(json.dumps({'max_abs_diff': results, 'diagnostic_limits': limits, 'fresh_process': True}, sort_keys=True))

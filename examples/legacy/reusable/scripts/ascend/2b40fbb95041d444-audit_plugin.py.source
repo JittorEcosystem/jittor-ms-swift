@@ -1,0 +1,259 @@
+"""Read-only callback audit for the public Swift BERT sequence-classification CLI."""
+import json
+import os
+import socket
+import hashlib
+import pickle
+import random
+from pathlib import Path
+
+import numpy as np
+from swift.callbacks import TrainerCallback, callbacks_map
+
+
+class BertSeqClsDeviceAudit(TrainerCallback):
+    def __init__(self, args, trainer):
+        super().__init__(args, trainer)
+        self.trainer = trainer
+        self.root = Path(args.output_dir).parent / 'evidence' / f"rank{os.environ.get('RANK', '0')}"
+        self.root.mkdir(parents=True, exist_ok=False)
+        self.model = None
+        self.events = []
+        self.pending = None
+        self.step_index = 0
+        self.initial_global_step = 0
+        self.hooks = []
+
+    def tensor_meta(self, tensor, name):
+        sync = getattr(tensor, 'sync', None)
+        if callable(sync):
+            sync()
+        device = str(tensor.device)
+        if not device.startswith('npu'):
+            raise RuntimeError(f'{name} not resident on NPU: {device}')
+        meta = {'device': device, 'dtype': str(tensor.dtype), 'shape': list(tensor.shape)}
+        location = getattr(tensor, 'location', None)
+        if callable(location):
+            meta['location'] = str(location())
+            if meta['location'] != 'device':
+                raise RuntimeError(f'{name} physical location is not device: {meta}')
+        return meta
+
+    def add_tensor(self, arrays, meta, name, tensor):
+        if tensor is None:
+            raise RuntimeError(f'missing required tensor: {name}')
+        meta[name] = self.tensor_meta(tensor, name)
+        value = tensor.detach().cpu().numpy().copy()
+        if not np.isfinite(value).all():
+            raise RuntimeError(f'non-finite tensor: {name}')
+        arrays[name] = value
+
+    def save_stage(self, step, stage, arrays, meta):
+        path = self.root / f'step-{step:03d}-{stage}.npz'
+        if path.exists():
+            raise FileExistsError(path)
+        np.savez_compressed(path, **arrays)
+        meta_path = path.with_suffix('.json')
+        meta_path.write_text(json.dumps(meta, indent=2, sort_keys=True, allow_nan=False) + '\n')
+        self.events.append({'step': step, 'stage': stage, 'npz': path.name, 'json': meta_path.name})
+
+    def on_train_begin(self, args, state, control, **kwargs):
+        import torch
+        self.model = kwargs['model']
+        self.optimizer = kwargs['optimizer']
+        self.initial_global_step = int(state.global_step)
+        self.step_index = self.initial_global_step
+        self.names = tuple(name for name, _ in self.model.named_parameters())
+        self.params = dict(self.model.named_parameters())
+        self.rank = int(os.environ.get('RANK', '0'))
+        runtime = {
+            'hostname': socket.gethostname(), 'rank': self.rank,
+            'local_rank': int(os.environ.get('LOCAL_RANK', '0')),
+            'world_size': int(os.environ.get('WORLD_SIZE', '1')),
+            'torch_file': torch.__file__, 'torch_version': str(torch.__version__),
+            'device': str(torch.npu.current_device()),
+            'device_name': json.loads(Path(os.environ['MS_SWIFT_ENVIRONMENT_FACTS']).read_text())['device_model'],
+            'optimizer': type(self.optimizer).__module__ + '.' + type(self.optimizer).__qualname__,
+            'fallback_policy': os.environ.get('backend_fallback'),
+        }
+        if hasattr(torch, '__jittor_version__'):
+            import jittor as jt
+            runtime.update({'runtime': 'jittor-shim', 'provider': 'acl',
+                            'jittor_file': jt.__file__, 'jittor_version': jt.__version__,
+                            'fallback_start': int(jt.core.backend_fallback_count())})
+            if runtime['fallback_policy'] != 'error' or runtime['fallback_start'] != 0:
+                raise RuntimeError(f'candidate strict fallback gate failed: {runtime}')
+        else:
+            import torch_npu
+            runtime.update({'runtime': 'torch_npu', 'provider': 'torch_npu',
+                            'torch_npu_file': torch_npu.__file__, 'fallback_counter': 'unavailable/unknown'})
+        (self.root / 'runtime.json').write_text(json.dumps(runtime, indent=2, sort_keys=True) + '\n')
+
+        def forward_hook(module, args, kwargs, output):
+            step = self.step_index + 1
+            arrays = {}
+            meta = {'kind': 'forward', 'step': step, 'inputs': {}, 'outputs': {}, 'parameters': {}, 'buffers': {}}
+            for key, value in kwargs.items():
+                if torch.is_tensor(value):
+                    self.add_tensor(arrays, meta['inputs'], key, value)
+            if not meta['inputs']:
+                for i, value in enumerate(args):
+                    if torch.is_tensor(value):
+                        self.add_tensor(arrays, meta['inputs'], f'arg{i}', value)
+            for key in ('logits', 'loss'):
+                value = getattr(output, key, None)
+                if value is not None:
+                    self.add_tensor(arrays, meta['outputs'], key, value)
+            for name, param in module.named_parameters():
+                meta['parameters'][name] = self.tensor_meta(param, 'parameter:' + name)
+            for name, buffer in module.named_buffers():
+                meta['buffers'][name] = self.tensor_meta(buffer, 'buffer:' + name)
+            if 'input_ids' not in meta['inputs'] or 'logits' not in meta['outputs']:
+                raise RuntimeError(f'incomplete forward audit: {meta.keys()}')
+            self.pending = {'forward': (arrays, meta)}
+
+        self.hooks.append(self.model.register_forward_hook(forward_hook, with_kwargs=True))
+        self.events.append({'event': 'train_begin', **runtime})
+        initial_arrays = {}
+        initial_meta = {'kind': 'initial', 'step': 0, 'parameters': {}, 'buffers': {}}
+        for name, param in self.model.named_parameters():
+            self.add_tensor(initial_arrays, initial_meta['parameters'], f'parameter::{name}', param)
+        for name, buffer in self.model.named_buffers():
+            self.add_tensor(initial_arrays, initial_meta['buffers'], f'buffer::{name}', buffer)
+        self.save_stage(0, 'initial', initial_arrays, initial_meta)
+        self.write_phase_state(f'phase-start-step-{self.initial_global_step:03d}')
+        if runtime['runtime'] == 'torch_npu' and self.initial_global_step == 0:
+            import shutil
+            target = Path(os.environ['MS_SWIFT_INITIAL_MODEL'])
+            if target.exists(): raise FileExistsError(target)
+            target.mkdir(parents=True)
+            self.model.save_pretrained(target, safe_serialization=True)
+            source = Path(os.environ['MS_SWIFT_BASE_MODEL'])
+            for name in ('vocab.txt', 'tokenizer_config.json'):
+                shutil.copy2(source / name, target / name)
+            print(f'INITIAL_CLASSIFIER_MODEL_SAVED={target}', flush=True)
+
+    def _stable(self, value):
+        if value is None or isinstance(value, (bool, int, float, str)):
+            return value
+        if isinstance(value, (list, tuple)):
+            return [self._stable(v) for v in value]
+        if isinstance(value, dict):
+            return {str(k): self._stable(v) for k, v in sorted(value.items(), key=lambda x: str(x[0]))}
+        if callable(value):
+            return {'callable': getattr(value, '__module__', '') + '.' + getattr(value, '__qualname__', type(value).__qualname__)}
+        return {'type': type(value).__module__ + '.' + type(value).__qualname__}
+
+    def _rng_hashes(self):
+        import torch
+        import numpy as np
+        out = {'python': hashlib.sha256(pickle.dumps(random.getstate(), protocol=4)).hexdigest(),
+               'numpy': hashlib.sha256(pickle.dumps(np.random.get_state(), protocol=4)).hexdigest()}
+        state = torch.get_rng_state()
+        out['torch_cpu'] = hashlib.sha256(state.cpu().numpy().tobytes()).hexdigest()
+        if hasattr(torch, 'npu'):
+            try:
+                states = torch.npu.get_rng_state_all()
+                out['torch_npu'] = [hashlib.sha256(x.cpu().numpy().tobytes()).hexdigest() for x in states]
+            except (AttributeError, RuntimeError, TypeError):
+                out['torch_npu'] = 'unavailable'
+        return out
+
+    def write_phase_state(self, label):
+        arrays, meta = {}, {'label': label, 'global_step': int(self.trainer.state.global_step),
+                            'epoch': self.trainer.state.epoch, 'max_steps': int(self.trainer.state.max_steps),
+                            'world_size': int(os.environ.get('WORLD_SIZE', '1')), 'model': {}, 'optimizer': {}}
+        for name, param in self.model.named_parameters():
+            self.add_tensor(arrays, meta['model'], 'model::' + name, param)
+        for name, buf in self.model.named_buffers():
+            self.add_tensor(arrays, meta['model'], 'buffer::' + name, buf)
+        names = {id(p): n for n, p in self.model.named_parameters()}
+        for param, values in self.optimizer.state.items():
+            pname = names.get(id(param))
+            if pname is None: raise RuntimeError('optimizer state parameter not found in model')
+            meta['optimizer'][pname] = {}
+            for key, value in values.items():
+                if hasattr(value, 'detach'):
+                    self.add_tensor(arrays, meta['optimizer'][pname], f'optimizer::{pname}::{key}', value)
+                else:
+                    meta['optimizer'][pname][key] = {'value': self._stable(value)}
+        scheduler = getattr(self.trainer, 'lr_scheduler', None)
+        meta['scheduler'] = self._stable(scheduler.state_dict()) if scheduler is not None else None
+        meta['optimizer_param_groups'] = self._stable(self.optimizer.state_dict().get('param_groups'))
+        meta['rng'] = self._rng_hashes()
+        if label.startswith('checkpoint-'):
+            checkpoint = Path(self.trainer.args.output_dir) / f"checkpoint-{int(label.rsplit('-', 1)[1])}"
+            meta['checkpoint_files'] = {}
+            for path in sorted(checkpoint.iterdir()):
+                if path.is_file(): meta['checkpoint_files'][path.name] = hashlib.sha256(path.read_bytes()).hexdigest()
+            required = {'model.safetensors', 'optimizer.pt', 'scheduler.pt', 'rng_state.pth', 'trainer_state.json'}
+            if not required <= set(meta['checkpoint_files']): raise RuntimeError('incomplete checkpoint: ' + repr(sorted(set(meta['checkpoint_files']))))
+        np.savez_compressed(self.root / (label + '.npz'), **arrays)
+        (self.root / (label + '.json')).write_text(json.dumps(meta, indent=2, sort_keys=True, allow_nan=False) + '\n')
+
+    def on_save(self, args, state, control, **kwargs):
+        if int(state.global_step) == 4:
+            self.write_phase_state(f'checkpoint-{int(state.global_step):03d}')
+
+    def on_pre_optimizer_step(self, args, state, control, **kwargs):
+        if self.pending is None:
+            raise RuntimeError('optimizer step had no audited forward')
+        step = int(state.global_step) + 1
+        arrays, meta = self.pending['forward']
+        self.save_stage(step, 'forward', arrays, meta)
+        pre_arrays = {}
+        pre_meta = {'kind': 'pre-optimizer', 'step': step, 'parameters': {}, 'gradients': {}}
+        trainable = 0
+        for name, param in self.model.named_parameters():
+            self.add_tensor(pre_arrays, pre_meta['parameters'], f'parameter::{name}', param)
+            if param.requires_grad:
+                trainable += 1
+                self.add_tensor(pre_arrays, pre_meta['gradients'], f'gradient::{name}', param.grad)
+        if trainable == 0:
+            raise RuntimeError('no trainable parameters')
+        self.save_stage(step, 'pre-optimizer', pre_arrays, pre_meta)
+
+    def on_optimizer_step(self, args, state, control, **kwargs):
+        step = int(state.global_step) + 1
+        post_arrays = {}
+        post_meta = {'kind': 'post-optimizer', 'step': step, 'parameters': {}, 'optimizer': {}}
+        trainable_ids = {id(p) for p in self.model.parameters() if p.requires_grad}
+        for name, param in self.model.named_parameters():
+            if param.requires_grad:
+                self.add_tensor(post_arrays, post_meta['parameters'], name, param)
+        for param, values in self.optimizer.state.items():
+            if id(param) not in trainable_ids:
+                raise RuntimeError('optimizer owns a non-trainable parameter')
+            pname = next(name for name, p in self.model.named_parameters() if p is param)
+            post_meta['optimizer'][pname] = {}
+            for key, value in values.items():
+                if hasattr(value, 'detach'):
+                    self.add_tensor(post_arrays, post_meta['optimizer'][pname], f'{pname}::{key}', value)
+                elif isinstance(value, (bool, int, float, str)) or value is None:
+                    post_meta['optimizer'][pname][key] = {'value': value}
+                else:
+                    raise TypeError(f'unsupported optimizer state {pname}:{key}: {type(value)}')
+        if not post_meta['optimizer']:
+            raise RuntimeError('optimizer state missing after update')
+        self.save_stage(step, 'post-optimizer', post_arrays, post_meta)
+        self.step_index += 1
+        self.pending = None
+
+    def on_train_end(self, args, state, control, **kwargs):
+        import torch
+        if self.step_index != int(state.global_step):
+            raise RuntimeError(f'audit step count mismatch: {self.step_index} != {state.global_step}')
+        runtime = json.loads((self.root / 'runtime.json').read_text())
+        if runtime['runtime'] == 'jittor-shim':
+            import jittor as jt
+            runtime['fallback_end'] = int(jt.core.backend_fallback_count())
+            if runtime['fallback_end'] != 0:
+                raise RuntimeError(f'candidate fallback count nonzero: {runtime}')
+            (self.root / 'runtime.json').write_text(json.dumps(runtime, indent=2, sort_keys=True) + '\n')
+        for hook in self.hooks:
+            hook.remove()
+        (self.root / 'events.json').write_text(json.dumps(self.events, indent=2, sort_keys=True) + '\n')
+
+
+assert 'bert_seqcls_device_audit' not in callbacks_map
+callbacks_map['bert_seqcls_device_audit'] = BertSeqClsDeviceAudit

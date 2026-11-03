@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ROOT=/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda
+RUN="$ROOT/20261007-qwen2-public-seqcls-fullparam-ddp-resume-fp32"
+FIXTURE="$ROOT/20261007-qwen2-public-seqcls-cli-fp32/fixed-head-model"
+ENV="$ROOT/20261003-python311"
+MS=/home/xinshen/projects/ms-swift-cuda/ms-swift
+WT=/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/ms-swift-cuda-upstream-71eff-20261006
+backend="$1"
+if [[ "$backend" == shim ]]; then
+  export PYTHONPATH="$RUN/bootstrap:$WT/python:$MS" PYTHONPYCACHEPREFIX="$RUN/pycache-shim"
+  export JITTOR_TORCH_SHIM=1 JITTOR_TORCH_PROJECT_ROOT="$WT"
+  export JT_BUILD_PYTHON_CONFIG_PATH="$ENV/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11-config"
+  export JT_CUDA_KERNEL_MATH=strict JT_USE_PARALLEL_OP_COMPILER=0
+  export use_cutt=0 use_nccl=0 use_mkl=0 MAX_JOBS=4 JT_NCCL_NO_MPI=1 JT_RENDEZVOUS_TIMEOUT_S=180
+  export JT_BUILD_NCCL_INCLUDE_PATH="$ENV/venv/lib/python3.11/site-packages/nvidia/nccl/include"
+  export JT_BUILD_NCCL_LIB_PATH="$ROOT/20261006-qwen2-embedding-ddp-momentum-resume/nccl-lib"
+  export CPLUS_INCLUDE_PATH=/home/xinshen/_state/cuda-ms-swift/c4-flash-probe/overlay
+  export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+elif [[ "$backend" == native ]]; then
+  export PYTHONPATH="$MS" PYTHONPYCACHEPREFIX="$RUN/pycache-native"
+  unset JITTOR_TORCH_SHIM JITTOR_TORCH_PROJECT_ROOT JITTOR_HOME
+else
+  exit 2
+fi
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 OMP_NUM_THREADS=2 NPROC_PER_NODE=2
+hostname
+nvidia-smi --query-gpu=name,uuid,driver_version --format=csv
+cd "$MS"
+for phase in continuous resume; do
+  args=()
+  if [[ "$phase" == resume ]]; then
+    test -s "$RUN/$backend-continuous/checkpoint-2/optimizer.pt"
+    args+=(--resume_from_checkpoint "$RUN/$backend-continuous/checkpoint-2")
+  fi
+  timeout -k 15 2400 "$ENV/venv/bin/python" -m swift.cli.main sft \
+   --model "$FIXTURE" --model_type qwen2 --template qwen \
+   --task_type seq_cls --num_labels 3 --problem_type single_label_classification \
+   --use_chat_template false --init_strategy zero --tuner_type full \
+   --dataset "$RUN/train.jsonl" --dataset_shuffle false --split_dataset_ratio 0 \
+   --torch_dtype float32 --fp16 false --bf16 false --attn_impl eager --max_length 64 \
+   --optim sgd --learning_rate 0.00001 --weight_decay 0 --lr_scheduler_type constant \
+   --max_steps 3 --per_device_train_batch_size 2 --gradient_accumulation_steps 1 \
+   --dataloader_drop_last true --dataloader_num_workers 0 --dataset_num_proc 1 \
+   --save_strategy steps --save_steps 1 --save_total_limit 3 \
+   --output_dir "$RUN/$backend-$phase" --add_version false \
+   --logging_steps 1 --report_to none --gradient_checkpointing false \
+   --load_from_cache_file false --seed 1234 "${args[@]}" > "$RUN/$backend-$phase.log" 2>&1
+  test -s "$RUN/$backend-$phase/checkpoint-3/trainer_state.json"
+  test -s "$RUN/$backend-$phase/checkpoint-3/rng_state_0.pth"
+  test -s "$RUN/$backend-$phase/checkpoint-3/rng_state_1.pth"
+done

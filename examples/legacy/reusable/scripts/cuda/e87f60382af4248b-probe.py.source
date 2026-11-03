@@ -1,0 +1,71 @@
+import os,sys,json
+from pathlib import Path
+from contextlib import ExitStack
+mode=sys.argv[1];run=Path(os.environ["TUNER_RUN"])
+with ExitStack() as stack:
+ if mode=="shim":
+  import jittor as jt
+  from jittor._runtime.fallback import forbid_backend_fallbacks
+  stack.enter_context(jt.runtime.scope(use_cuda=1,backend_fallback="error"))
+  stack.enter_context(forbid_backend_fallbacks())
+ import torch,numpy as np
+ from torch.utils._pytree import tree_flatten,tree_unflatten
+ assert hasattr(torch,"_torch_compat_install_context")==(mode=="shim")
+ calls=[]
+ def fn(inputs,*,scale):
+  calls.append(bool(torch.is_grad_enabled()))
+  x,w=inputs["pair"]
+  value=torch.sin(x@w)*scale
+  return {"values":[value,value.square()],"meta":("kept",None,7)}
+ x=torch.tensor([[.1,.2,.3],[.4,.5,.6]],device="cuda",requires_grad=True)
+ w=torch.tensor([[.1,.2],[.3,.4],[.5,.6]],device="cuda",requires_grad=True)
+ inputs={"pair":[x,w]}
+ if mode=="native":
+  from torch.utils.checkpoint import checkpoint
+  output=checkpoint(fn,inputs,scale=2.,use_reentrant=False)
+ else:
+  flat,spec=tree_flatten((inputs,{"scale":2.}))
+  tensors=[v for v in flat if isinstance(v,jt.Var)]
+  indices=[i for i,v in enumerate(flat) if isinstance(v,jt.Var)]
+  holder={}
+  class Recompute(jt.Function):
+   def run(self,tensors):
+    leaves=list(flat)
+    for i,v in zip(indices,tensors):leaves[i]=v
+    inp,kwargs=tree_unflatten(leaves,spec)
+    return fn(inp,**kwargs)
+   def execute(self,*values):
+    self.saved=[v.detach() for v in values]
+    with jt.no_grad():
+     result=self.run(values)
+     out,outspec=tree_flatten(result)
+     slots=[i for i,v in enumerate(out) if isinstance(v,jt.Var)]
+     self.slots=slots
+     holder.update(leaves=out,spec=outspec,slots=slots)
+     values=[out[i] for i in slots]
+     for v in values:v.sync()
+    return tuple(v.start_grad() for v in values)
+   def grad(self,*grads):
+    with jt.enable_grad():
+     values=[v.detach().start_grad() for v in self.saved]
+     out,_=tree_flatten(self.run(values))
+     loss=sum((out[i]*g).sum() for i,g in zip(self.slots,grads) if g is not None)
+     return tuple(jt.grad(loss,values))
+  values=Recompute()(*tensors)
+  leaves=list(holder["leaves"])
+  for i,v in zip(holder["slots"],values):leaves[i]=v
+  output=tree_unflatten(leaves,holder["spec"])
+ assert output["meta"]==("kept",None,7)
+ # Only one nested output participates; unused output gradient must be handled.
+ output["values"][1].sum().backward()
+ assert len(calls)>=2,calls
+ saved={}
+ for name,value in [("output0",output["values"][0]),("output1",output["values"][1]),("grad/x",x.grad),("grad/w",w.grad)]:
+  assert value is not None and value.device.type=="cuda"
+  a=value.detach().float().cpu().numpy().copy();assert np.isfinite(a).all()
+  saved[name]=a
+ fallback=jt.core.backend_fallback_count() if mode=="shim" else None
+ assert fallback in (None,0)
+ np.savez(run/(mode+".npz"),**saved)
+ (run/(mode+".json")).write_text(json.dumps(dict(calls=calls,fallback=fallback,prototype_only=True)))
+ print("NESTED_TREE_PASS",calls,fallback)

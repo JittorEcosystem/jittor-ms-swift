@@ -1,0 +1,42 @@
+import json
+import os
+from contextlib import ExitStack
+
+shim = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+with ExitStack() as stack:
+    if shim:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    import torch.nn.functional as F
+    assert hasattr(torch, '_torch_compat_install_context') == shim
+    assert torch.cuda.is_available()
+    x = torch.tensor([[1.3984375, .5, .30078125]],
+                     dtype=torch.bfloat16, device='cuda')
+    t = torch.tensor([[1., .5, -.2001953125]],
+                     dtype=torch.bfloat16, device='cuda')
+    s_log = F.log_softmax(x / 2., dim=-1).detach().requires_grad_(True)
+    t_log = F.log_softmax(t / 2., dim=-1).detach()
+    beta = torch.tensor(.5, dtype=torch.bfloat16, device='cuda')
+    lb, l1 = torch.log(beta), torch.log1p(-beta)
+    # This is the new graph key: exp(s) is made before the independent
+    # mixture branch. Their values and the final loss expression are unchanged.
+    exponent = torch.exp(s_log)
+    mixture = torch.logsumexp(torch.stack([s_log + l1, t_log + lb]), dim=0)
+    loss = (1 - beta) * (exponent * (s_log - mixture)).sum()
+    loss.backward()
+    assert s_log.device.type == 'cuda' and s_log.grad.device.type == 'cuda'
+    delta = jt.core.backend_fallback_count() - before if shim else None
+    assert not shim or delta == 0
+    print('JSD_CREATION_ORDER=' + json.dumps({
+        'shim': shim, 'use_cuda': bool(jt.flags.use_cuda) if shim else None,
+        'device': s_log.device.type, 'fallback_delta': delta,
+        'order': 'exp_before_mixture', 'loss': float(loss.item()),
+        's_log': s_log.float().cpu().tolist(),
+        'gradient': s_log.grad.float().cpu().tolist(),
+    }), flush=True)

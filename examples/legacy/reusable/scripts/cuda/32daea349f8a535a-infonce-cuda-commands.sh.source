@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Audit record of the commands used, in order. Do not rerun this run key.
+set -euo pipefail
+state=/home/xinshen/_state/cuda-ms-swift/audit-20261001-job3008
+tree=/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/ms-swift-cuda-3008-d99
+swift=/home/xinshen/projects/ms-swift-cuda/ms-swift
+native() {
+    local probe=$1 log=$2
+    srun --jobid=3008 --overlap bash -lc "source /home/xinshen/_state/cuda-ms-swift/env.sh; export PATH=/home/xinshen/projects/ms-swift-cuda/venv/bin:\$PATH; export JITTOR_TORCH_SHIM=0 PYTHONPATH=$swift; cd $swift; timeout 180 python -u $state/$probe" > "$state/$log" 2>&1
+}
+candidate() {
+    local probe=$1 seconds=$2 log=$3
+    srun --jobid=3008 --overlap bash -lc "source /home/xinshen/_state/cuda-ms-swift/env.sh; export PATH=/home/xinshen/projects/ms-swift-cuda/venv/bin:\$PATH; export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc JITTOR_HOME=$state/jittor-home-d99-stream JITTOR_TORCH_SHIM=1 JITTOR_TORCH_PROJECT_ROOT=$tree JT_BUILD_PYTHON_CONFIG_PATH=/home/xinshen/_state/cuda-ms-swift/python3.9-config PYTHONPATH=$tree/python:$swift; cd $tree; timeout $seconds python -u $state/$probe" > "$state/$log" 2>&1
+}
+native embedding_infonce_cuda_runner.py infonce-cuda-native.log
+candidate embedding_infonce_cuda_runner.py 240 infonce-cuda-shim.log || true  # exited 124 on cold JIT
+candidate embedding_infonce_cuda_runner.py 600 infonce-cuda-shim-warm.log
+native embedding_infonce_device_probe.py infonce-device-native.log
+candidate embedding_infonce_device_probe.py 240 infonce-device-shim.log

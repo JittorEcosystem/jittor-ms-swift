@@ -1,0 +1,44 @@
+import json
+import os
+from contextlib import ExitStack
+from types import SimpleNamespace
+
+shim_expected = os.environ.get('JITTOR_TORCH_SHIM') == '1'
+if shim_expected:
+    import jittor as jt
+    from jittor._runtime.fallback import forbid_backend_fallbacks
+    jt.flags.use_cuda = 1
+with ExitStack() as stack:
+    if shim_expected:
+        stack.enter_context(jt.runtime.scope(backend_fallback='error'))
+        stack.enter_context(forbid_backend_fallbacks())
+        before = jt.core.backend_fallback_count()
+    import torch
+    assert hasattr(torch, '_torch_compat_install_context') == shim_expected
+    assert torch.cuda.is_available()
+    from swift.loss.reranker import PointwiseRerankerLoss
+
+    loss_fn = PointwiseRerankerLoss(None, None)
+    rows = []
+    for name in ('float32', 'float16', 'bfloat16'):
+        if os.environ.get('POINTWISE_DTYPE') and name != os.environ['POINTWISE_DTYPE']:
+            continue
+        dtype = getattr(torch, name)
+        logits = torch.tensor([[-2.], [1.5], [.75], [-.125]],
+                              dtype=dtype, device='cuda', requires_grad=True)
+        labels = torch.tensor([1, 0, 1, 0], device='cuda')
+        loss = loss_fn(SimpleNamespace(logits=logits), labels)
+        assert logits.device.type == labels.device.type == loss.device.type == 'cuda'
+        assert bool(torch.isfinite(loss).item())
+        loss.backward()
+        assert logits.grad is not None and logits.grad.device.type == 'cuda'
+        rows.append({'dtype': name, 'loss_dtype': str(loss.dtype),
+                     'loss': float(loss.item()),
+                     'grad': logits.grad.detach().float().cpu().tolist()})
+    delta = jt.core.backend_fallback_count() - before if shim_expected else None
+    if shim_expected:
+        assert delta == 0
+    print(json.dumps({'shim': shim_expected,
+                      'use_cuda': bool(jt.flags.use_cuda) if shim_expected else True,
+                      'device': 'cuda', 'fallback_delta': delta, 'rows': rows},
+                     sort_keys=True), flush=True)
