@@ -74,6 +74,10 @@ def main():
         ids = [json.loads((root / x / 'measurement.json').read_text())['identity']['pid']
                for x in ['continuous', 'split', 'resume']]
         results[backend + '_fresh_processes'] = dict(passed=len(set(ids)) == 3, pids=ids)
+        resumed = json.loads((root / 'resume/measurement.json').read_text())['identity']
+        changed = resumed.get('resume_rng_perturbation', {})
+        results[backend + '_rng_perturbation'] = dict(passed=set(changed) == {'python', 'numpy', 'cpu', 'cuda'}
+            and all(changed.values()), changed=changed)
         results[backend + '_first_two_steps'] = compare(root / 'continuous', root / 'split',
             [f'{name}/{step}/' for step in [1, 2] for name in ['pre', 'output', 'grad', 'update']], 0., 0.)
         results[backend + '_resume_third_step'] = compare(root / 'continuous', root / 'resume', p3, 0., 0.)

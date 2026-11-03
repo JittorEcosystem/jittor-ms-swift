@@ -146,11 +146,23 @@ def main():
                     # before the first resumed forward. Disturb every stream so
                     # equality cannot pass merely because the seeds match and
                     # this dropout-free model consumes no training randomness.
+                    before_rng = rng()
                     for _ in range(11):
                         random.random()
                         np.random.random()
-                    torch.rand(11, device='cpu')
-                    torch.rand(11, device='cuda')
+                    # Force evaluation as Jittor random operations are lazy.
+                    torch.rand(11, device='cpu').sum().item()
+                    torch.rand(11, device='cuda').sum().item()
+                    after_rng = rng()
+                    changed = dict(python=before_rng['python'] != after_rng['python'],
+                        numpy=(before_rng['numpy'][2] != after_rng['numpy'][2]
+                               or not np.array_equal(before_rng['numpy'][1], after_rng['numpy'][1])),
+                        **{name: not np.array_equal(before_rng[name].cpu().numpy(),
+                                                    after_rng[name].cpu().numpy())
+                           for name in ['cpu', 'cuda']})
+                    if not all(changed.values()):
+                        raise AssertionError('RNG perturbation did not affect all four streams')
+                    identity['resume_rng_perturbation'] = changed
                     identity['resume_rng_disturbed_before_public_restore'] = True
 
             def on_pre_optimizer_step(self, args, state, control, **kwargs):
