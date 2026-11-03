@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 157,
+  "passed": 159,
   "skipped": 0,
   "device_execution": false,
   "runtime_runs": {},
@@ -26,7 +26,7 @@
     "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tools/validation_report.py": "c01227ae0cdc183757c7c96579d2032ff0090d6aacb6ae2fa0098ab5e1362891",
+    "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
     "tests/test_validation_report.py": "0accbccc8c9987bb1e09dc8f8a2f2fa54dbeef378fd869f351e1c61361610ec1",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
@@ -34,7 +34,7 @@
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "130932290c5e4cf7756cf5ec67c65ab7ddfb05f823d881b8b3fe23f9756fdc55",
+  "raw_log_sha256": "0f87603ebbfe35fd3b814408c08af670ec6276de302e074ea05f93e019735094",
   "host_selection": [
     "tests"
   ],
@@ -43,5 +43,13 @@
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
     "sha256": "f4a758b59d31fe2ee408aff2786ebe6163a757c33068ea190ead02d593bdbea2"
-  }
+  },
+  "previous_host_validation": {
+    "passed": 157,
+    "raw_log_sha256": "130932290c5e4cf7756cf5ec67c65ab7ddfb05f823d881b8b3fe23f9756fdc55",
+    "host_selection": [
+      "tests"
+    ]
+  },
+  "host_python": "3.11.18"
 }

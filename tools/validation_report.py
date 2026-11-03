@@ -83,7 +83,9 @@ def label(state,english):
 def validate(tasks,results):
     records=runs(results)
     retained=recorded_configurations(results)
-    if not set(retained)<={t['id'] for t in tasks if t['id']!='unit-tests'}:raise ValueError('Recorded configuration is not an official task')
+    if retained:
+        official=json.loads((Path(__file__).resolve().parents[1]/'support/tasks.json').read_text())
+        if not set(retained)<=set(official):raise ValueError('Recorded configuration is not an official task')
     ids=[anchor(key) for key in records]
     if len(set(ids))!=len(ids):raise ValueError('Execution anchors collide')
     for task in tasks:
