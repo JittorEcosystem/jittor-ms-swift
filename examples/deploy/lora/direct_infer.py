@@ -11,6 +11,7 @@ import numpy as np
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--model', required=True)
+    parser.add_argument('--model-type', default='llama')
     parser.add_argument('--requests-json', required=True)
     parser.add_argument('--output-json', required=True)
     parser.add_argument('--adapter')
@@ -29,6 +30,7 @@ def main():
         adapters = [args.adapter] if args.adapter else []
         engine = TransformersEngine(
             args.model,
+            model_type=args.model_type,
             adapters=adapters,
             max_batch_size=1,
             torch_dtype=torch.float32,
@@ -74,6 +76,7 @@ def main():
         raise RuntimeError(f'Jittor backend fallback count changed: {before} -> {after}')
     report = {
         'model_path': args.model,
+        'model_type': args.model_type,
         'adapter_path': args.adapter,
         'backend': 'TransformersEngine+jittor-torch-shim',
         'requests_sha256': payload['source_sha256'],

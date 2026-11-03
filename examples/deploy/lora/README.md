@@ -4,4 +4,6 @@
 
 模型与 adapter 由调用方提供，不随示例复制或下载。设置 `CUDA20_MODEL_PATH`、`CUDA20_ADAPTER_NAME` 和 `CUDA20_ADAPTER_PATH` 后运行 `server.sh`。默认只监听 `127.0.0.1:18020`。`client.py` 使用 Swift 官方 `InferClient` 向 `/v1/chat/completions` 发真实请求。
 
+`CUDA20_MODEL_TYPE` 默认是 `llama`，用于小型本地配置文件可能匹配多个 Swift 注册架构的情况。部署其他架构时应显式设置。
+
 `prepare_requests.py`、`direct_infer.py` 和 `compare_serving.py` 是固定输入验证助手：可分别记录直接推理、无 adapter 基线与 HTTP 输出，核对 HTTP 选择的 adapter、输出对应关系、LoRA 权重非零及 Jittor fallback 增量为零。它们不执行 LoRA 训练。
