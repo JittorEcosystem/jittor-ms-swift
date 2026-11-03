@@ -182,7 +182,7 @@ def main():
                     parameters=encode(self.parameters, f'update/{self.step}/parameters'),
                     optimizer=encode(self.trainer.optimizer.state_dict(), f'update/{self.step}/optimizer'),
                     scheduler=encode(self.trainer.lr_scheduler.state_dict(), f'update/{self.step}/scheduler')))
-                (state_root / 'warmup.done').write_text(str(os.getpid()))
+                (state_root / (a.backend + '-warmup.done')).write_text(str(os.getpid()))
                 if a.action == 'split' and state.global_step == 2:
                     control.should_training_stop = True
 
