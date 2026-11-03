@@ -11,4 +11,5 @@
 
 - [验证记录](validation.md)
 - [历史资产与迁移边界](legacy-migration.md)
+- [Ascend 历史适配与 hw 服务器交接](legacy-ascend-hw-handover.md)
 - [可复用历史资产：46 组、475 份源码快照](../examples/legacy/reusable/README.md)

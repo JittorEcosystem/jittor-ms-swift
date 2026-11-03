@@ -1,0 +1,2237 @@
+{
+  "schema_version": 1,
+  "generated_from": [
+    "support/tasks.json",
+    "support/legacy-evidence.json",
+    "support/legacy-qwen-llama.json",
+    "examples/legacy/reusable/catalog.json",
+    "examples/legacy/reusable/scripts.json"
+  ],
+  "official_example_task_count": 151,
+  "cli_navigation_rows_excluded": 16,
+  "historical_statuses_do_not_update_current_support": true,
+  "device_scope": "Ascend historical evidence. It is not CUDA acceptance and does not imply current cscg-hw00 availability.",
+  "retained_asset_summary": {
+    "asset_groups": 46,
+    "all_source_snapshots": 475,
+    "ascend_source_snapshots": 81,
+    "groups_with_ascend_source": [
+      "reuse-40",
+      "reuse-41",
+      "reuse-42",
+      "reuse-45"
+    ],
+    "group_script_counts": {
+      "reuse-40": 5,
+      "reuse-41": 33,
+      "reuse-42": 11,
+      "reuse-45": 53
+    }
+  },
+  "task_rows": [
+    {
+      "path": "examples/train/tuners/lora",
+      "name": {
+        "zh": "LoRA 高效微调",
+        "en": "LoRA efficient fine-tuning"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "ascend-lora-sft-6890",
+        "ascend-lora-sft-6912",
+        "llama-tiny-peft-resume",
+        "qwen3-tiny-sft-convergence-resume"
+      ],
+      "reusable_groups": [
+        "reuse-42"
+      ],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/full",
+      "name": {
+        "zh": "全参数微调",
+        "en": "Full-parameter fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/qlora",
+      "name": {
+        "zh": "量化 LoRA 微调",
+        "en": "Quantized LoRA fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo",
+      "name": {
+        "zh": "GRPO 强化学习",
+        "en": "GRPO reinforcement learning"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "llama-tiny-grpo-world2"
+      ],
+      "reusable_groups": [],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/rlhf/dpo",
+      "name": {
+        "zh": "DPO 偏好优化",
+        "en": "DPO preference optimization"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "dpo-world2-comparator-fixture-pending"
+      ],
+      "reusable_groups": [],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/rlhf/rm",
+      "name": {
+        "zh": "奖励模型训练",
+        "en": "Reward-model training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/ppo",
+      "name": {
+        "zh": "PPO 强化学习",
+        "en": "PPO reinforcement learning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/gkd",
+      "name": {
+        "zh": "GKD 知识蒸馏",
+        "en": "GKD knowledge distillation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer",
+      "name": {
+        "zh": "语言模型推理",
+        "en": "Language-model inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/vllm",
+      "name": {
+        "zh": "vLLM 推理",
+        "en": "vLLM inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy",
+      "name": {
+        "zh": "模型服务部署",
+        "en": "Model serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/export/merge_lora.sh",
+      "name": {
+        "zh": "LoRA 权重合并",
+        "en": "LoRA weight merging"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/eval/llm",
+      "name": {
+        "zh": "语言模型评估",
+        "en": "Language-model evaluation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/pretrain",
+      "name": {
+        "zh": "持续预训练",
+        "en": "Continued pretraining"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal",
+      "name": {
+        "zh": "多模态联合微调",
+        "en": "Joint multimodal fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/base_to_chat",
+      "name": {
+        "zh": "基础模型对话微调",
+        "en": "Base-to-chat fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/transformers",
+      "name": {
+        "zh": "Transformers 推理",
+        "en": "Transformers inference"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "qwen3-tiny-eager-generation",
+        "qwen3-tiny-beam2-generation",
+        "qwen3-0.6b-cachedecode-r22"
+      ],
+      "reusable_groups": [
+        "reuse-42"
+      ],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/infer/sglang",
+      "name": {
+        "zh": "SGLang 推理",
+        "en": "SGLang inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/lmdeploy",
+      "name": {
+        "zh": "LMDeploy 推理",
+        "en": "LMDeploy inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/lora",
+      "name": {
+        "zh": "LoRA 服务部署",
+        "en": "LoRA serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/app",
+      "name": {
+        "zh": "交互式应用",
+        "en": "Interactive applications"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/export/quantize",
+      "name": {
+        "zh": "模型量化导出",
+        "en": "Quantized model export"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/opsd",
+      "name": {
+        "zh": "OPSD 在线策略蒸馏",
+        "en": "OPSD on-policy distillation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/cpo.sh",
+      "name": {
+        "zh": "CPO 偏好优化",
+        "en": "CPO preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/kto.sh",
+      "name": {
+        "zh": "KTO 偏好优化",
+        "en": "KTO preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/mpo.sh",
+      "name": {
+        "zh": "MPO 混合偏好优化",
+        "en": "MPO mixed preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rlhf/orpo.sh",
+      "name": {
+        "zh": "ORPO 偏好优化",
+        "en": "ORPO preference optimization"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "llama-tiny-orpo-world2-withdrawn"
+      ],
+      "reusable_groups": [],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/rlhf/simpo.sh",
+      "name": {
+        "zh": "SIMPO 偏好优化",
+        "en": "SIMPO preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/eval/train_eval",
+      "name": {
+        "zh": "训练与评估联动",
+        "en": "Training with evaluation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/eval/eval_url",
+      "name": {
+        "zh": "在线服务评估",
+        "en": "Online endpoint evaluation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/eval/vlm",
+      "name": {
+        "zh": "视觉语言模型评估",
+        "en": "Vision-language evaluation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/dpo",
+      "name": {
+        "zh": "多模态 DPO 训练",
+        "en": "Multimodal DPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/gkd",
+      "name": {
+        "zh": "多模态 GKD 蒸馏",
+        "en": "Multimodal GKD distillation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/embedding",
+      "name": {
+        "zh": "向量嵌入模型训练",
+        "en": "Embedding-model training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/reranker",
+      "name": {
+        "zh": "重排序模型训练",
+        "en": "Reranker training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/seq_cls",
+      "name": {
+        "zh": "分类与回归训练",
+        "en": "Classification and regression training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/agent",
+      "name": {
+        "zh": "Agent 微调与损失加权",
+        "en": "Agent fine-tuning and loss weighting"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/think_model",
+      "name": {
+        "zh": "推理模型微调",
+        "en": "Reasoning-model fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/cached_dataset",
+      "name": {
+        "zh": "缓存数据集训练",
+        "en": "Cached-dataset training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/early_stop",
+      "name": {
+        "zh": "早停训练",
+        "en": "Early-stopping training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/new_special_tokens",
+      "name": {
+        "zh": "新增特殊 token 微调",
+        "en": "Fine-tuning with new special tokens"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/packing",
+      "name": {
+        "zh": "序列打包训练",
+        "en": "Sequence-packed training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/padding_free",
+      "name": {
+        "zh": "无填充训练",
+        "en": "Padding-free training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/predict_with_generate",
+      "name": {
+        "zh": "生成式训练评估",
+        "en": "Generation-based training evaluation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/rft",
+      "name": {
+        "zh": "拒绝采样微调",
+        "en": "Rejection-sampling fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/streaming",
+      "name": {
+        "zh": "流式数据训练",
+        "en": "Streaming-data training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/agent",
+      "name": {
+        "zh": "Agent 服务部署",
+        "en": "Agent serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/bert",
+      "name": {
+        "zh": "BERT 服务部署",
+        "en": "BERT serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/embedding",
+      "name": {
+        "zh": "向量嵌入服务",
+        "en": "Embedding serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/reranker",
+      "name": {
+        "zh": "重排序服务",
+        "en": "Reranker serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/reward_model",
+      "name": {
+        "zh": "奖励模型服务",
+        "en": "Reward-model serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/deploy/seq_cls",
+      "name": {
+        "zh": "序列分类服务",
+        "en": "Sequence-classification serving"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/flash_attention_3",
+      "name": {
+        "zh": "FlashAttention 3 训练",
+        "en": "FlashAttention 3 training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/liger",
+      "name": {
+        "zh": "Liger 加速训练",
+        "en": "Liger-accelerated training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/moe",
+      "name": {
+        "zh": "MoE 模型训练",
+        "en": "MoE model training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/plugins",
+      "name": {
+        "zh": "训练插件扩展",
+        "en": "Training plugin extensions"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/sampler/distill",
+      "name": {
+        "zh": "蒸馏数据采样",
+        "en": "Distillation data sampling"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/sampler/sample",
+      "name": {
+        "zh": "模型生成数据采样",
+        "en": "Model-generated data sampling"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/custom",
+      "name": {
+        "zh": "自定义模型、数据集与模板",
+        "en": "Custom models, datasets and templates"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/ascend/activation_cpu_offload",
+      "name": {
+        "zh": "激活值 CPU 卸载训练",
+        "en": "Activation CPU-offloaded training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/export/ollama.sh",
+      "name": {
+        "zh": "Ollama 模型导出",
+        "en": "Ollama model export"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/export/push_to_hub.sh",
+      "name": {
+        "zh": "模型发布到 Hub",
+        "en": "Publishing models to the Hub"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_agent.py",
+      "name": {
+        "zh": "Agent 推理",
+        "en": "Agent inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_bert.py",
+      "name": {
+        "zh": "BERT 分类推理",
+        "en": "BERT classification inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_embedding.py",
+      "name": {
+        "zh": "向量嵌入推理",
+        "en": "Embedding inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_grounding.py",
+      "name": {
+        "zh": "视觉定位推理",
+        "en": "Visual grounding inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_mllm.py",
+      "name": {
+        "zh": "多模态推理",
+        "en": "Multimodal inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_reranker.py",
+      "name": {
+        "zh": "重排序推理",
+        "en": "Reranker inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_reward_model.py",
+      "name": {
+        "zh": "奖励模型推理",
+        "en": "Reward-model inference"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/infer/demo_vllm_reasoning_parser.py",
+      "name": {
+        "zh": "推理输出解析",
+        "en": "Reasoning output parsing"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/audio.sh",
+      "name": {
+        "zh": "音频模型微调",
+        "en": "Audio-model fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/caption.sh",
+      "name": {
+        "zh": "图像描述微调",
+        "en": "Image-captioning fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/grounding.sh",
+      "name": {
+        "zh": "视觉定位微调",
+        "en": "Visual-grounding fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/ocr.sh",
+      "name": {
+        "zh": "文字识别微调",
+        "en": "OCR fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/video.sh",
+      "name": {
+        "zh": "视频理解微调",
+        "en": "Video-understanding fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/full/dft.sh",
+      "name": {
+        "zh": "DFT 动态微调",
+        "en": "Dynamic fine-tuning (DFT)"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multimodal/rlhf/kto.sh",
+      "name": {
+        "zh": "多模态 KTO 训练",
+        "en": "Multimodal KTO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/optimizer/muon.sh",
+      "name": {
+        "zh": "Muon 优化器训练",
+        "en": "Muon optimizer training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/optimizer/muonclip.sh",
+      "name": {
+        "zh": "MuonClip 优化器训练",
+        "en": "MuonClip optimizer training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/adalora",
+      "name": {
+        "zh": "AdaLoRA 高效微调",
+        "en": "AdaLoRA efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/adapter",
+      "name": {
+        "zh": "adapter 高效微调",
+        "en": "adapter efficient fine-tuning"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "qwen2-tiny-adapter-public"
+      ],
+      "reusable_groups": [
+        "reuse-40",
+        "reuse-42"
+      ],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/tuners/boft",
+      "name": {
+        "zh": "boft 高效微调",
+        "en": "boft efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/bone",
+      "name": {
+        "zh": "bone 高效微调",
+        "en": "bone efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/dora",
+      "name": {
+        "zh": "DoRA 高效微调",
+        "en": "DoRA efficient fine-tuning"
+      },
+      "history_status": "reusable_source_only",
+      "historical_cases": [],
+      "reusable_groups": [
+        "reuse-45"
+      ],
+      "note": "已收录资产可能可复用；没有本索引确认的该任务 Ascend 运行结论。"
+    },
+    {
+      "path": "examples/train/tuners/galore",
+      "name": {
+        "zh": "GaLore 高效微调",
+        "en": "GaLore efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/lisa",
+      "name": {
+        "zh": "lisa 高效微调",
+        "en": "lisa efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/llamapro",
+      "name": {
+        "zh": "llamapro 高效微调",
+        "en": "llamapro efficient fine-tuning"
+      },
+      "history_status": "historical_evidence",
+      "historical_cases": [
+        "ascend-llamapro-public-training"
+      ],
+      "reusable_groups": [
+        "reuse-40"
+      ],
+      "note": "历史结果保留原设备、源码和配置，不构成当前仓/当前 hw00 验收。"
+    },
+    {
+      "path": "examples/train/tuners/longlora",
+      "name": {
+        "zh": "longlora 高效微调",
+        "en": "longlora efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/lora-ga",
+      "name": {
+        "zh": "lora-ga 高效微调",
+        "en": "lora-ga efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/neftune",
+      "name": {
+        "zh": "neftune 高效微调",
+        "en": "neftune efficient fine-tuning"
+      },
+      "history_status": "reusable_source_only",
+      "historical_cases": [],
+      "reusable_groups": [
+        "reuse-45"
+      ],
+      "note": "已收录资产可能可复用；没有本索引确认的该任务 Ascend 运行结论。"
+    },
+    {
+      "path": "examples/train/tuners/olora",
+      "name": {
+        "zh": "olora 高效微调",
+        "en": "olora efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/pissa",
+      "name": {
+        "zh": "pissa 高效微调",
+        "en": "pissa efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/reft",
+      "name": {
+        "zh": "reft 高效微调",
+        "en": "reft efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/tuners/unsloth",
+      "name": {
+        "zh": "unsloth 高效微调",
+        "en": "unsloth efficient fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/gspo.sh",
+      "name": {
+        "zh": "GSPO 训练",
+        "en": "GSPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/rloo.sh",
+      "name": {
+        "zh": "RLOO 训练",
+        "en": "RLOO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/reinforce_plus_plus.sh",
+      "name": {
+        "zh": "REINFORCE++ 训练",
+        "en": "REINFORCE++ training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/sapo.sh",
+      "name": {
+        "zh": "SAPO 训练",
+        "en": "SAPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/fipo.sh",
+      "name": {
+        "zh": "FIPO 训练",
+        "en": "FIPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/chord.sh",
+      "name": {
+        "zh": "CHORD 训练",
+        "en": "CHORD training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/grpo/internal/real.sh",
+      "name": {
+        "zh": "REAL 训练",
+        "en": "REAL training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/all_to_all",
+      "name": {
+        "zh": "All-to-all 并行训练",
+        "en": "All-to-all parallel training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multi-gpu",
+      "name": {
+        "zh": "多卡分布式训练",
+        "en": "Multi-GPU distributed training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/multi-node",
+      "name": {
+        "zh": "多机分布式训练",
+        "en": "Multi-node distributed training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/train/sequence_parallel",
+      "name": {
+        "zh": "序列并行训练",
+        "en": "Sequence-parallel training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron",
+      "name": {
+        "zh": "Megatron 监督微调",
+        "en": "Megatron supervised fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/dense",
+      "name": {
+        "zh": "Megatron 稠密模型训练",
+        "en": "Megatron dense-model training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/embedding",
+      "name": {
+        "zh": "Megatron 向量嵌入训练",
+        "en": "Megatron embedding training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/export",
+      "name": {
+        "zh": "Megatron 权重转换",
+        "en": "Megatron checkpoint conversion"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/fp8",
+      "name": {
+        "zh": "Megatron FP8 训练",
+        "en": "Megatron FP8 training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/grpo",
+      "name": {
+        "zh": "Megatron GRPO 强化学习",
+        "en": "Megatron GRPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/lora",
+      "name": {
+        "zh": "Megatron LoRA 微调",
+        "en": "Megatron LoRA fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/mcore_bridge",
+      "name": {
+        "zh": "Megatron Bridge 全参及 LoRA 微调",
+        "en": "Megatron Bridge full and LoRA fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/moe",
+      "name": {
+        "zh": "Megatron MoE 训练",
+        "en": "Megatron MoE training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/multimodal",
+      "name": {
+        "zh": "Megatron 多模态训练",
+        "en": "Megatron multimodal training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/reranker",
+      "name": {
+        "zh": "Megatron 重排序训练",
+        "en": "Megatron reranker training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/seq_cls",
+      "name": {
+        "zh": "Megatron 序列分类训练",
+        "en": "Megatron sequence-classification training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/rlhf/dpo",
+      "name": {
+        "zh": "Megatron DPO 偏好优化",
+        "en": "Megatron DPO preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/rlhf/gkd",
+      "name": {
+        "zh": "Megatron GKD 知识蒸馏",
+        "en": "Megatron GKD knowledge distillation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/rlhf/kto",
+      "name": {
+        "zh": "Megatron KTO 偏好优化",
+        "en": "Megatron KTO preference optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/rlhf/rm",
+      "name": {
+        "zh": "Megatron 奖励模型训练",
+        "en": "Megatron Reward-model training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/ray/gkd",
+      "name": {
+        "zh": "Ray 调度的 Megatron GKD 蒸馏",
+        "en": "Ray-orchestrated Megatron GKD distillation"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/ray/grpo",
+      "name": {
+        "zh": "Ray 调度的 Megatron GRPO 训练",
+        "en": "Ray-orchestrated Megatron GRPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/pretrain.sh",
+      "name": {
+        "zh": "Megatron 预训练",
+        "en": "Megatron pretraining"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/base_to_chat.sh",
+      "name": {
+        "zh": "Megatron 对话微调",
+        "en": "Megatron base-to-chat fine-tuning"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/long_text.sh",
+      "name": {
+        "zh": "Megatron 长上下文训练",
+        "en": "Megatron long-context training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/muon.sh",
+      "name": {
+        "zh": "Megatron Muon 优化",
+        "en": "Megatron Muon optimization"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/grpo/sapo.sh",
+      "name": {
+        "zh": "Megatron SAPO 训练",
+        "en": "Megatron SAPO training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/grpo/real.sh",
+      "name": {
+        "zh": "Megatron REAL 训练",
+        "en": "Megatron REAL training"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/notebook/qwen2_5-self-cognition",
+      "name": {
+        "zh": "自我认知微调 Notebook",
+        "en": "Self-cognition fine-tuning notebooks"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/notebook/qwen2_5-vl-grounding",
+      "name": {
+        "zh": "视觉定位 Notebook",
+        "en": "Visual grounding notebook"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/notebook/qwen2vl-ocr",
+      "name": {
+        "zh": "文字识别 Notebook",
+        "en": "OCR notebooks"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/megatron/benchmark",
+      "name": {
+        "zh": "Megatron 训练测速",
+        "en": "Megatron training benchmarks"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/deepseek_ocr",
+      "name": {
+        "zh": "DeepSeek-OCR 模型示例",
+        "en": "DeepSeek-OCR model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/deepseek_vl2",
+      "name": {
+        "zh": "DeepSeek-VL2 模型示例",
+        "en": "DeepSeek-VL2 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/gemma4",
+      "name": {
+        "zh": "Gemma 4 模型示例",
+        "en": "Gemma 4 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/glm-4.6v",
+      "name": {
+        "zh": "GLM-4.6V 模型示例",
+        "en": "GLM-4.6V model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/gpt_oss",
+      "name": {
+        "zh": "GPT-OSS 模型示例",
+        "en": "GPT-OSS model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/hunyuan_ocr",
+      "name": {
+        "zh": "Hunyuan-OCR 模型示例",
+        "en": "Hunyuan-OCR model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/internvl3",
+      "name": {
+        "zh": "InternVL3 模型示例",
+        "en": "InternVL3 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/keye",
+      "name": {
+        "zh": "Keye 模型示例",
+        "en": "Keye model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/llama4",
+      "name": {
+        "zh": "Llama 4 模型示例",
+        "en": "Llama 4 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/minicpmv",
+      "name": {
+        "zh": "MiniCPM-V 模型示例",
+        "en": "MiniCPM-V model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/nemotron",
+      "name": {
+        "zh": "Nemotron 模型示例",
+        "en": "Nemotron model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/ovis2",
+      "name": {
+        "zh": "Ovis2 模型示例",
+        "en": "Ovis2 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/paddle_ocr",
+      "name": {
+        "zh": "PaddleOCR 模型示例",
+        "en": "PaddleOCR model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/qwen3_5",
+      "name": {
+        "zh": "Qwen3.5 模型示例",
+        "en": "Qwen3.5 model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/qwen3_next",
+      "name": {
+        "zh": "Qwen3-Next 模型示例",
+        "en": "Qwen3-Next model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/qwen3_omni",
+      "name": {
+        "zh": "Qwen3-Omni 模型示例",
+        "en": "Qwen3-Omni model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/qwen3_tts",
+      "name": {
+        "zh": "Qwen3-TTS 模型示例",
+        "en": "Qwen3-TTS model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    },
+    {
+      "path": "examples/models/qwen3_vl",
+      "name": {
+        "zh": "Qwen3-VL 模型示例",
+        "en": "Qwen3-VL model examples"
+      },
+      "history_status": "no_confirmed_task_match",
+      "historical_cases": [],
+      "reusable_groups": [],
+      "note": "此索引未找到可绑定到该任务的 Ascend 历史记录；不代表其他未归档位置不存在。"
+    }
+  ],
+  "historical_cases": [
+    {
+      "id": "ascend-lora-sft-6890",
+      "backend": "ascend",
+      "kind": "historical_one_step_training",
+      "jittor_commit": "c0f4eb6e8c953bb80b9bdce1ecfc31604c6a2fb7",
+      "job_id": "6890",
+      "evidence": {
+        "state_root_variable": "LEGACY_ASCEND_STATE",
+        "relative_path": "training/full16b-oneblock-lora-sync-6890/result.json",
+        "sha256": "728a32070e1479fcbc214f6eee92f5b4790cd2bb09aaa1fb20816c32c08a78b1"
+      },
+      "observations": {
+        "loss": 5.09375,
+        "adapter_gradient_l2": 0.08094967919078655,
+        "adapter_update_l2": 8.094968315793315e-05,
+        "base_projection_unchanged": true,
+        "optimizer_only_adapters": true,
+        "parameter_count_frozen": 15706484224,
+        "fallback_delta": 0,
+        "trainer_class": "swift.trainers.seq2seq_trainer.Seq2SeqTrainer",
+        "target_module_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj",
+          "base_model.model.model.layers.26.self_attn.o_proj",
+          "base_model.model.model.layers.26.self_attn.q_proj"
+        ],
+        "trainable_parameter_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight"
+        ]
+      },
+      "limitations": [
+        "One-step final-block four-projection LoRA; no full-parameter training claim.",
+        "Result checks named base projections; do not infer a full-base byte digest from this JSON.",
+        "Exact Swift commit and companion versions must be recovered from the original run environment.",
+        "No convergence, multi-rank training or complete restore acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "ascend-lora-sft-6912",
+      "backend": "ascend",
+      "kind": "historical_one_step_training",
+      "jittor_commit": "ad5b264720c026a294a0abccd97a66f85bf1e289",
+      "job_id": "6912",
+      "evidence": {
+        "state_root_variable": "LEGACY_ASCEND_STATE",
+        "relative_path": "training/full16b-oneblock-lora-async-6912/result.json",
+        "sha256": "8fe93ea9c1782775046f2155e307d9a4b42c0fc9de18e0ee451fa08c34da0aaf"
+      },
+      "observations": {
+        "loss": 5.09375,
+        "adapter_gradient_l2": 0.10836543713644577,
+        "adapter_update_l2": 0.00010836544237690781,
+        "base_projection_unchanged": true,
+        "optimizer_only_adapters": true,
+        "parameter_count_frozen": 15706484224,
+        "fallback_delta": 0,
+        "trainer_class": "swift.trainers.seq2seq_trainer.Seq2SeqTrainer",
+        "target_module_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj",
+          "base_model.model.model.layers.26.self_attn.o_proj",
+          "base_model.model.model.layers.26.self_attn.q_proj"
+        ],
+        "trainable_parameter_names": [
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_a_proj_with_mqa.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.kv_b_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.o_proj.lora_B.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.layers.26.self_attn.q_proj.lora_B.default.weight"
+        ],
+        "async_execution": 1,
+        "async_worker_batches_delta": 29
+      },
+      "limitations": [
+        "One-step final-block four-projection LoRA; no full-parameter training claim.",
+        "Result checks named base projections; do not infer a full-base byte digest from this JSON.",
+        "Exact Swift commit and companion versions must be recovered from the original run environment.",
+        "No convergence, multi-rank training or complete restore acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen2-tiny-adapter-public",
+      "model_scope": "Synthetic Qwen2: 2 layers, hidden 64, vocab 128",
+      "backend": "ascend",
+      "kind": "historical_training_and_inference",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen2-adapter-public-20261006/manifest.md",
+          "sha256": "2ad6b1e5f78bc035eead06db7e4d512f637ede2e23f62f123cb34ae03ff342d5"
+        }
+      ],
+      "observations": {
+        "jittor_checkout": "9071f3d87b77632a4159b443404d63d912680a4c",
+        "training_steps": 3,
+        "trainable_tensors": 8,
+        "training_max_abs_delta": 3.27825546e-07,
+        "inference_max_logit_abs": 1.1920929e-07,
+        "token_ids_exact": true,
+        "fallback_count": 0,
+        "jobs": [
+          "1296",
+          "1297",
+          "1298",
+          "1299",
+          "1300",
+          "1301",
+          "1302"
+        ]
+      },
+      "limitations": [
+        "Synthetic tokenizer/input, not official Qwen weights or tokenizer.",
+        "Public complete training restore, multi-rank and steady-state performance were not validated."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-sft-convergence-resume",
+      "model_scope": "Synthetic 2-layer Qwen3 FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_functional_training_and_recovery",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/manifest.md",
+          "sha256": "6440b6e208b31971b76d3da972d524634e8188bc5a2325c82c645629a8e285dd"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-sdpa-convergence-resume-20261012-r2/paired-audit.json",
+          "sha256": "cf39df5a338ec94e5e538d4a9fc48b0750e1ebda6cce11ad2eeb70101b589b10"
+        }
+      ],
+      "observations": {
+        "jittor_checkout": "9d2aa047bb6abbd4c38ec847606c6045bde701a6",
+        "source_dirty": true,
+        "source_diff_sha256": "bbb9a2f31dd480270eda9ad0404413dad00ff8ec1b68122a9550b1a805f1d105",
+        "native_job": "2532",
+        "candidate_job": "2534",
+        "continuous_updates": 32,
+        "checkpoint_update": 16,
+        "resume_updates": 16,
+        "same_runtime_resume_and_next_batch_checked": true,
+        "cross_runtime_float_threshold_applied": false,
+        "paired_audit": {
+          "run_key": "qwen3-sdpa-convergence-resume-20261012-r2",
+          "initial_full_model_exact": {
+            "arrays": 42,
+            "values": 94160,
+            "max_abs": 0.0,
+            "exact_required": true
+          },
+          "initial_trainable_locked_exact": {
+            "arrays": 16,
+            "values": 3584,
+            "max_abs": 0.0,
+            "exact_required": true
+          },
+          "continuous": {
+            "batches_exact": 32,
+            "numeric_diagnostics": {
+              "logits": {
+                "snapshots": 32,
+                "values": 73728,
+                "max_abs": 2.086162567138672e-07
+              },
+              "gradient": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 7.35744833946228e-08
+              },
+              "pre-update": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 5.960464477539062e-07
+              },
+              "post-update": {
+                "snapshots": 32,
+                "values": 114688,
+                "max_abs": 5.979090929031372e-07
+              },
+              "optimizer": {
+                "steps": 32,
+                "values": 229888,
+                "max_abs": 2.7939677238464355e-08
+              }
+            }
+          },
+          "resume": {
+            "batches_exact": 16,
+            "numeric_diagnostics": {
+              "logits": {
+                "snapshots": 16,
+                "values": 36864,
+                "max_abs": 1.7881393432617188e-07
+              },
+              "gradient": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 7.636845111846924e-08
+              },
+              "pre-update": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 5.941838026046753e-07
+              },
+              "post-update": {
+                "snapshots": 16,
+                "values": 57344,
+                "max_abs": 5.960464477539062e-07
+              },
+              "optimizer": {
+                "steps": 16,
+                "values": 114944,
+                "max_abs": 2.9802322387695312e-08
+              }
+            }
+          },
+          "acceptance": "QWEN3_PUBLIC_SFT_L0_L3_PASS"
+        }
+      },
+      "limitations": [
+        "Per-runtime loss-window descent and resume checks used the historical functional contract.",
+        "Cross-runtime floating-point differences were diagnostic; do not promote to current numerical acceptance.",
+        "No full-size Qwen or multi-rank claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-eager-generation",
+      "model_scope": "Local tiny Qwen3 fixture",
+      "backend": "ascend",
+      "kind": "historical_public_generation",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/manifest.json",
+          "sha256": "4c76b7696c88fb1ae3ae3a9eb5a243482bed69b98b0f9accee26b5c378e3aa1c"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-eager-world1-20261015-r1/comparison.json",
+          "sha256": "0ac2c2ad4d46c1c7e7da86ccd7b0dd3ad31ade55033c4d4ad52989919da71ac3"
+        }
+      ],
+      "observations": {
+        "pass": true,
+        "candidate_backend": "acl",
+        "candidate_fallback_count": 0,
+        "candidate_fallback_policy": "error",
+        "inputs_exact": true,
+        "loaded_parameters_exact": true,
+        "greedy_token_ids_exact": true,
+        "logits_tolerance": {
+          "atol": 1e-05,
+          "rtol": 0.0001
+        },
+        "max_logit_abs": 0.0,
+        "historical_layer_labels": {
+          "L0": "passed",
+          "L1": "passed",
+          "L2": "not_applicable",
+          "L3": "not_applicable",
+          "L4": "passed",
+          "L5": "not_run"
+        },
+        "snapshot_count": 10,
+        "source_baseline": "e400f3ff211e2417a888eebede518fd7e3ffbca5"
+      },
+      "limitations": [
+        "Historical L4 meant public-workflow evidence, not current L4 performance.",
+        "One fixed prompt, greedy eager attention, four-token cap; no full-size Qwen claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-tiny-beam2-generation",
+      "model_scope": "Local tiny Qwen3 fixture",
+      "backend": "ascend",
+      "kind": "historical_public_generation",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/manifest.json",
+          "sha256": "9d9cfb3dbffac376a869413fb4c1da12f218fff1982b8996e546cf6e291d80df"
+        },
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-public-infer-beam2-world1-20261015-r2/comparison.json",
+          "sha256": "6d92acbc939eb5174ffa9fa69767e5bc888fee86f80ce124b665e8ece5a9f67a"
+        }
+      ],
+      "observations": {
+        "pass": true,
+        "candidate_backend": "acl",
+        "candidate_fallback_count": 0,
+        "candidate_fallback_policy": "error",
+        "inputs_exact": true,
+        "loaded_parameters_exact": true,
+        "greedy_token_ids_exact": true,
+        "logits_tolerance": {
+          "atol": 1e-05,
+          "rtol": 0.0001
+        },
+        "max_logit_abs": 0.0,
+        "historical_layer_labels": {
+          "L0": "passed: fresh current-source ACL build/check, registry structure 1/1, strict signed Mod ACL regression, native/candidate preflight",
+          "L1": "passed: public swift infer beam2, 4 outputs/16 tokens/37 snapshots; strict gate confirms ACL/error/0",
+          "L2": "not_applicable",
+          "L3": "not_applicable",
+          "L4": "passed: job4724 compares all 37 snapshots; 16 logits max abs diff 0, atol=1e-5/rtol=1e-4",
+          "L5": "not_run"
+        },
+        "snapshot_count": 37,
+        "source_baseline": "e400f3ff211e2417a888eebede518fd7e3ffbca5"
+      },
+      "limitations": [
+        "Historical L4 meant public-workflow evidence, not current L4 performance.",
+        "No training, full-size Qwen or current-source hardware claim.",
+        "Beam2 retained inference output after a wrapper error and used a separate post-gate; do not infer the original wrapper exited successfully."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "qwen3-0.6b-cachedecode-r22",
+      "model_scope": "Qwen3-0.6B",
+      "backend": "ascend",
+      "kind": "historical_attempt_not_accepted",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/qwen3-0.6b-public-infer-cachedecode-passive-refs-world1-20261018-r22/manifest.json",
+          "sha256": "5bcb866e5b622a5ed7a6cdb24653c8d1f65494648ede666b6d51d868ca2c6aa6"
+        }
+      ],
+      "observations": {
+        "source_commit": "2fdaa978d2a955b2144e682d825b164670980e69",
+        "candidate_job": "5358",
+        "terminal_comparison_verified": false
+      },
+      "limitations": [
+        "Collected manifest describes intended checks and has no verified terminal comparison.",
+        "Do not infer full-size cache/generation acceptance from this attempt."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-peft-resume",
+      "model_scope": "Tiny Llama FP32 PEFT LoRA",
+      "backend": "ascend",
+      "kind": "historical_microcheck",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/peft-lora-resume-20260930/manifest.md",
+          "sha256": "1708b9c927cd2467308c5feca3270b318026c5547c9e145fe5ebc72065024356"
+        }
+      ],
+      "observations": {
+        "job": "949",
+        "checkout": "0a2ea64ea35004ff513f0791e9610fdfaf6a8a45",
+        "save_after_updates": 2,
+        "resume_to_update": 3,
+        "same_runtime_trace_exact": true,
+        "cross_runtime_resumed_weight_max_abs": 1.0356307029724121e-06,
+        "candidate_fallback_count": 0
+      },
+      "limitations": [
+        "PEFT microcheck, not complete public Swift Trainer recovery.",
+        "No public Trainer RNG/scheduler/dataloader-state acceptance; no full-size Llama claim."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-grpo-world2",
+      "model_scope": "Tiny Llama FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_training_and_internal_recovery",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/grpo-world2-20261007/manifest.md",
+          "sha256": "31929ac23fef8c3ded34d72745ce38e42c228f09ebf39ea7d87569a50344ff8b"
+        }
+      ],
+      "observations": {
+        "checkout": "a4fa5b2801bef077b54d9bf669c08c1b3c6b4b37",
+        "ranks": 2,
+        "backend": "HCCL",
+        "updates_before_save": 3,
+        "resume_to_update": 4,
+        "same_runtime_state_comparison_mismatches": 0,
+        "jobs": [
+          "1372",
+          "1373",
+          "1374",
+          "1375",
+          "1376",
+          "1377",
+          "1378",
+          "1379"
+        ]
+      },
+      "limitations": [
+        "Native and candidate sampled different rollouts; no complete cross-runtime numerical acceptance.",
+        "Frozen-base and raw next-batch evidence had gaps; full-size, multi-host and performance not established."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "llama-tiny-orpo-world2-withdrawn",
+      "model_scope": "Tiny Llama FP32 LoRA",
+      "backend": "ascend",
+      "kind": "historical_diagnostic_with_withdrawn_target_acceptance",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/orpo-world2-rngfix-20261007/manifest.md",
+          "sha256": "00543205a4a18429850f2f43343023c53059a7df22ecc4cf59ad456753c60e64"
+        }
+      ],
+      "observations": {
+        "jobs": [
+          "1406",
+          "1407",
+          "1408",
+          "1409"
+        ],
+        "historical_numeric_comparison_failure_count": 0,
+        "actual_logged_jittor_version": "1.3.11.0",
+        "per_rank_physical_residency_trace_complete": false,
+        "forward_logits_snapshots_present": false,
+        "target_version_acceptance_withdrawn": true
+      },
+      "limitations": [
+        "Later audits override the initial success section: missing physical residency/forward evidence.",
+        "Actual runtime was Jittor1.3.11, not the target2.0-refactor; target historical L0-L5 were reset to not-run.",
+        "Keep numerical results as diagnostics; do not restore an obsolete pass badge."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "dpo-world2-comparator-fixture-pending",
+      "model_scope": "Historical tiny-model DPO world2 audit; exact fixture still to reconcile",
+      "backend": "ascend",
+      "kind": "historical_comparator_only",
+      "source_records": [
+        {
+          "state_root_variable": "LEGACY_ASCEND_HISTORY_STATE",
+          "relative_path": "runs/dpo-world2-2x-full-compare-20261009-fix03/manifest.md",
+          "sha256": "4742949b31ec6aea0240f37bf8a94c01bff511c0a036bd42f69980694f5233fe"
+        }
+      ],
+      "observations": {
+        "comparator_job": "1905",
+        "checks": 170,
+        "failures": 0,
+        "max_abs_delta": 1.1920928955078125e-07,
+        "reused_model_jobs": [
+          "1783",
+          "1887",
+          "1888"
+        ]
+      },
+      "limitations": [
+        "Comparator correction only; model execution was reused, not rerun.",
+        "Recover original model/source/observer records before assigning a precise model or target acceptance."
+      ],
+      "current_repository_acceptance": false,
+      "acceptance_level": null
+    },
+    {
+      "id": "ascend-llamapro-public-training",
+      "backend": "ascend",
+      "kind": "historical_public_training_partial",
+      "source": "artifacts/cuda-adaptation-board/history/sources/ascend-current-matrix.md#LLaMAPro",
+      "summary": "公开 Swift 单 NPU 三步训练及梯度、更新、参数对拍；恢复、多卡、性能未覆盖。",
+      "limitations": [
+        "历史设备为 Ascend；不是当前 CUDA 或当前 hw00 验收。",
+        "公开恢复、optimizer/RNG 跨侧对拍、多卡与性能未覆盖。"
+      ]
+    }
+  ],
+  "host_observation": {
+    "configured_alias": "cscg-hw00",
+    "credential_material_recorded": false,
+    "local_history_note": "The only explicit cscg-hw00 execution record found was an accidental login-node core compile that was interrupted before tests; no pass is claimed. Most retained public Ascend runs name cscg-hw01."
+  }
+}
