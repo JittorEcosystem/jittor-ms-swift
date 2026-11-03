@@ -1,0 +1,7 @@
+# LoRA 服务部署
+
+此示例通过 ms-swift 的公开部署入口加载命名 LoRA，并提供兼容 OpenAI 的 HTTP 服务。为验证 Jittor CUDA 路径，服务选择 Swift Transformers 后端；vLLM 等外部推理引擎不经过 Jittor shim，不能用来声明 Jittor 服务通过。
+
+模型与 adapter 由调用方提供，不随示例复制或下载。设置 `CUDA20_MODEL_PATH`、`CUDA20_ADAPTER_NAME` 和 `CUDA20_ADAPTER_PATH` 后运行 `server.sh`。默认只监听 `127.0.0.1:18020`。`client.py` 使用 Swift 官方 `InferClient` 向 `/v1/chat/completions` 发真实请求。
+
+`prepare_requests.py`、`direct_infer.py` 和 `compare_serving.py` 是固定输入验证助手：可分别记录直接推理、无 adapter 基线与 HTTP 输出，核对 HTTP 选择的 adapter、输出对应关系、LoRA 权重非零及 Jittor fallback 增量为零。它们不执行 LoRA 训练。
