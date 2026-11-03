@@ -4,7 +4,7 @@
   "upstream_repository": "https://github.com/modelscope/ms-swift",
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "upstream_version": "4.5.2",
-  "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "framework_source_commit": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
   "devices": [
     "cpu",
     "cuda"

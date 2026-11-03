@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T15:06:06Z",
-  "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates.",
+  "recorded_at": "2026-11-03T19:14:43+00:00",
+  "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
       "device": "cuda",
       "result": "passed",
       "provenance": "current_configuration",
-      "scope_zh": "已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。",
+      "scope_zh": "已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。；另记录CUDA-16 Qwen2-0.5B FP32 LoRA+NEFTune alpha5三步同噪声对照通过（5727项0失败，336张量更新），不扩展全任务支持。",
       "configurations": [
         {
           "model": "构造 tiny Llama FP32 PEFT LoRA",
@@ -15,6 +15,22 @@
           "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
           "summary": "已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。",
           "result_at_recorded_revision": "comparison_pass"
+        },
+        {
+          "model": "Qwen2-0.5B, LoRA rank 8 / alpha 32, public NEFTune alpha 5",
+          "framework_source_commit": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+          "downstream_source_commit": "4f57de1ff2b32202fb6176551c26fa01f845e49e",
+          "acceptance_runner_sha256": "cc88d01a1ba32cbdf910c97904f6616d475ca1dc5bef610d8291784b028a2167",
+          "job_id": "152928",
+          "hardware": "NVIDIA GeForce RTX 4090; CUDA 12.2.140; SM 89",
+          "runtime": "CPython 3.11.15; Jittor 2.0.2 + jittor-compat 2.0.2 from VCS commit 77236a54b5c2a6241c947a9833ac63f22cffa53e; ms-swift 4.5.2 (ff5128777dd3dc5538f1a95fbcc29442c327d7d2); Transformers 4.56.2",
+          "precision": "FP32; fp16=false; bf16=false",
+          "training": "seed=2026; batch=1; gradient_accumulation=1; learning_rate=1e-4; 3 optimizer steps; NEFTune alpha=5; fixed three-example dataset",
+          "comparison": "candidate capture replayed exactly in independent native Torch; candidate/oracle noise arrays and replayed_noise arrays had max_abs=0 for all three steps; 5,727 comparisons passed, 0 failed; atol=3e-4, rtol=3e-3; max loss absolute difference 7.152557373046875e-6; 336 trainable tensors updated; candidate fallback start/end=0",
+          "result_at_recorded_revision": "same_noise_comparison_pass",
+          "failure_boundary": "Earlier candidate 152806 and oracle 152851 both had fp16=true despite torch_dtype=float32 and failed the first nonfinite gradient assertion. With fp16 explicitly disabled, 152928 passed. This evidence does not cover FP16/BF16, checkpoint resume, other models, multi-GPU, performance, or whole-package migration support."
         }
       ],
       "evidence": [
@@ -132,14 +148,54 @@
           "id": "0fffc3976866e088",
           "sha256": "0758cbcbc81306f233aacd492d06832d838ef06ec621dea784d6acae5e9b33ca",
           "archive_filename": "manifest.md"
+        },
+        {
+          "id": "cuda16-comparison",
+          "sha256": "c97cb737e5117fc9d1c6c014edc6f82a9fcbdd8e9a9ba549d242aded78ef01f6",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/output/152928/comparison.json"
+        },
+        {
+          "id": "cuda16-candidate_measurement",
+          "sha256": "f435aec0fecdd3797d693a85048485bdd611558b82bc085508a0fd4764e0b6a4",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/output/152928/candidate/measurement.json"
+        },
+        {
+          "id": "cuda16-candidate_arrays",
+          "sha256": "8e5a70d0b102dd63bb34d0e25139168b9fc7108edd9787ae9bedc8b235ee51ca",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/output/152928/candidate/measurement.npz"
+        },
+        {
+          "id": "cuda16-oracle_measurement",
+          "sha256": "8426517ef4aa44dd1f5c86442c863edc02150561ea5a23f2da4685530b0c00ed",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/output/152928/oracle/measurement.json"
+        },
+        {
+          "id": "cuda16-oracle_arrays",
+          "sha256": "fe06de2882d1b22576e985b1311133e6872285b9479810f3e95ad1e329eb95e6",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/output/152928/oracle/measurement.npz"
+        },
+        {
+          "id": "cuda16-job_log",
+          "sha256": "f43009ad6420bcc5216fc6920b911bfb80fd36e5567c1860385b86f1664e6b33",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/logs/msw-c16-neftune-152928.out"
+        },
+        {
+          "id": "cuda16-checksums",
+          "sha256": "b7cab6200ea6d39aeb4b206f1991e5c0b3ab8b3fd875e9af2a875583f08d3bc7",
+          "archive_filename": "artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/SHA256SUMS"
+        },
+        {
+          "id": "cuda16-downstream-package-check",
+          "sha256": "6f080beaa8ad78c5e931884a825109da84878cd32c75174851be749e17109321",
+          "archive_filename": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-16/attempt-152928/new-repository-package-validation.json"
         }
       ],
-      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
-      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
+      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 CUDA-16 本项仅覆盖单卡 Qwen2-0.5B FP32/LoRA rank 8、alpha 5 的三步 NEFTune；恢复、其他模型/精度/多卡和新仓包全库支持均未验证。测试 runner 使用新仓源码 checkout + 用户保留 observer 哈希，运行时 core/compat 来自独立任务 overlay VCS commit；本仓 package 是从该源码路径执行版本检查，并非 wheel 安装验收。",
+      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. The CUDA-16 entry covers only single-GPU Qwen2-0.5B FP32 LoRA rank 8 with NEFTune alpha 5 for three steps; resume, other models/precisions/multi-GPU, and package-wide support remain unverified. Its runner used the new-repository source checkout plus the retained observer hash; runtime core/compat came from the independent task overlay VCS commit. The integration package version check ran from the source path; wheel installation was not validated.",
       "delivery_task_ids": [
         "CUDA-05"
       ],
-      "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7."
+      "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support."
     },
     "examples/train/full": {
       "device": "cuda",

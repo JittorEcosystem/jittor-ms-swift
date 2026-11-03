@@ -26,7 +26,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 已验证tiny Llama FP32公开LoRA保存/新进程恢复：13项通过、183跨后端数组最大差9.54e-7；正式任务分支host162项通过，交付分支5项事件反例回归通过。；另记录CUDA-16 Qwen2-0.5B FP32 LoRA+NEFTune alpha5三步同噪声对照通过（5727项0失败，336张量更新），不扩展全任务支持。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 CUDA-16 本项仅覆盖单卡 Qwen2-0.5B FP32/LoRA rank 8、alpha 5 的三步 NEFTune；恢复、其他模型/精度/多卡和新仓包全库支持均未验证。测试 runner 使用新仓源码 checkout + 用户保留 observer 哈希，运行时 core/compat 来自独立任务 overlay VCS commit；本仓 package 是从该源码路径执行版本检查，并非 wheel 安装验收。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
