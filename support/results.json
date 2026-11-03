@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "536b355a9c570e1f65f4feb9ee1a2b7a25d7d8367f6c3d8391783268b5ff2f30",
+    "tests/test_validation_report.py": "224da4f4d949146e0a0c73b0397cd5c5fc537529e72bc364ed385b022e2a672e",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"

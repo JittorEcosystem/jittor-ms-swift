@@ -82,7 +82,9 @@ def test_existing_local_case_records_are_not_dropped():
 def test_retained_configurations_preserve_versions_without_promoting_runtime_claims():
     tasks,results=inputs()
     retained=vr.recorded_configurations(results)
-    assert len(retained)==31
+    assert len(retained)==32
+    assert retained['examples/deploy/lora']['result']=='passed'
+    assert retained['examples/deploy/lora']['device']=='cuda'
     for key in ('examples/infer/demo_reward_model.py','examples/deploy/reward_model'):
         record=retained[key]
         assert record['provenance']=='current_configuration'
