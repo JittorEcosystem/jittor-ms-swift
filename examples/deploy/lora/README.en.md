@@ -4,6 +4,8 @@ This example loads a named LoRA through ms-swift's public deployment entry point
 
 The caller supplies the model and adapter; the example does not copy or download either asset. Set `CUDA20_MODEL_PATH`, `CUDA20_ADAPTER_NAME`, and `CUDA20_ADAPTER_PATH`, then run `server.sh`. The default listener is local-only at `127.0.0.1:18020`. `client.py` uses Swift's official `InferClient` to send a real request to `/v1/chat/completions`.
 
+The server uses `python3` by default. Set `CUDA20_PYTHON` to select the Python environment with the Jittor shim installed.
+
 `CUDA20_MODEL_TYPE` defaults to `llama` for small local configs that may match multiple Swift model registrations. Set it explicitly when deploying another architecture.
 
 `CUDA20_TEMPLATE` defaults to `llama` when Swift cannot infer a chat template from a small local config. Set it explicitly when deploying another architecture.
