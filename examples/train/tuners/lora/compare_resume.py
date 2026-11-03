@@ -1,0 +1,96 @@
+"""Compare complete measured LoRA states; no model execution or repair."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+
+def compare(left, right, prefixes, atol, rtol, rng=True):
+    a = json.loads((left / 'measurement.json').read_text())
+    b = json.loads((right / 'measurement.json').read_text())
+    issues, count, worst = [], 0, 0.
+    with np.load(left / 'measurement.npz') as x, np.load(right / 'measurement.npz') as y:
+        keys = lambda z: {k for k in z.files if any(k.startswith(p) for p in prefixes)
+                          and (rng or '/rng/' not in k)}
+        if keys(x) != keys(y):
+            issues.append('Array inventory differs')
+        for k in sorted(keys(x) & keys(y)):
+            v, w = x[k], y[k]
+            count += 1
+            if v.shape != w.shape or v.dtype != w.dtype:
+                issues.append(k + ': shape/dtype mismatch')
+                continue
+            exact = v.dtype.kind not in 'fc' or '/rng/' in k or '/inputs/' in k
+            if not np.isfinite(v).all() or not np.isfinite(w).all():
+                issues.append(k + ': nonfinite')
+            elif not (np.array_equal(v, w) if exact else np.allclose(v, w, atol=atol, rtol=rtol)):
+                issues.append(k + ': numerical mismatch')
+            if v.size and v.dtype.kind in 'fc':
+                worst = max(worst, float(np.max(np.abs(v - w))))
+            if '/grad' in k or k.startswith('grad/'):
+                if not np.array_equal(v == 0, w == 0):
+                    issues.append(k + ': zero-gradient mask mismatch')
+    # Compare non-tensor structure, scalar optimizer/scheduler states and RNG.
+    # Runtime-specific array identifiers are already aligned by step above.
+    for event in b['trace']:
+        if not any(str(event['step']) == p.split('/')[1] for p in prefixes):
+            continue
+        same = [e for e in a['trace'] if (e['event'], e['step']) == (event['event'], event['step'])]
+        if len(same) != 1:
+            issues.append('Missing unique event: ' + event['event'])
+            continue
+        av, bv = dict(same[0]), dict(event)
+        if not rng:
+            av.pop('rng', None)
+            bv.pop('rng', None)
+        if av != bv:
+            issues.append('Event structure/scalar state mismatch: ' + event['event'])
+    if not count:
+        issues.append('No arrays compared')
+    return dict(passed=not issues, arrays_compared=count, max_abs_error=worst, issues=issues,
+                atol=atol, rtol=rtol, rng_compared=rng)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('state', type=Path)
+    a = p.parse_args()
+    results = {}
+    p3 = ['pre/3/', 'output/3/', 'grad/3/', 'update/3/']
+    for backend in ['torch', 'jittor']:
+        root = a.state / backend
+        meta = json.loads((root / 'continuous/measurement.json').read_text())
+        frozen_issues, unchanged_trainable = [], []
+        with np.load(root / 'continuous/measurement.npz') as values:
+            for name in meta['identity']['frozen']:
+                if not np.array_equal(values['pre/1/parameters/' + name], values['update/3/parameters/' + name]):
+                    frozen_issues.append(name)
+            for name in meta['identity']['trainable']:
+                if np.array_equal(values['pre/1/parameters/' + name], values['update/3/parameters/' + name]):
+                    unchanged_trainable.append(name)
+        results[backend + '_parameter_scope'] = dict(passed=not frozen_issues and not unchanged_trainable,
+            changed_frozen=frozen_issues, unchanged_trainable=unchanged_trainable)
+        ids = [json.loads((root / x / 'measurement.json').read_text())['identity']['pid']
+               for x in ['continuous', 'split', 'resume']]
+        results[backend + '_fresh_processes'] = dict(passed=len(set(ids)) == 3, pids=ids)
+        results[backend + '_first_two_steps'] = compare(root / 'continuous', root / 'split',
+            [f'{name}/{step}/' for step in [1, 2] for name in ['pre', 'output', 'grad', 'update']], 0., 0.)
+        results[backend + '_resume_third_step'] = compare(root / 'continuous', root / 'resume', p3, 0., 0.)
+        checkpoint = root / 'split/trainer/checkpoint-2'
+        required = ['adapter_config.json', 'adapter_model.safetensors', 'optimizer.pt',
+                    'scheduler.pt', 'rng_state.pth', 'trainer_state.json']
+        results[backend + '_checkpoint_files'] = dict(passed=all((checkpoint / n).is_file() for n in required),
+                                                      required=required)
+    results['cross_runtime_all_steps'] = compare(a.state / 'torch/continuous', a.state / 'jittor/continuous',
+        [f'{name}/{step}/' for step in [1, 2, 3] for name in ['pre', 'output', 'grad', 'update']],
+        3e-4, 3e-3, rng=False)
+    result = dict(passed=all(v['passed'] for v in results.values()), checks=results,
+                  scope='tiny Llama FP32 q_proj/v_proj rank-4 LoRA; public Swift Trainer; CUDA only')
+    (a.state / 'comparison.json').write_text(json.dumps(result, indent=2) + '\n')
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result['passed'] else 1)
+
+
+if __name__ == '__main__':
+    main()
