@@ -25,6 +25,9 @@ max_steps=3，但回调在第二步要求停止并保存；resume 从 checkpoint
 首个 forward 前加载 checkpoint RNG，避免无 dropout 时仅种子相同造成假通过。
 逐后端连续/恢复要求精确相等；跨独立原生 Torch 与 Jittor 的浮点比较预设
 atol=3e-4、rtol=3e-3，整数输入和零梯度掩码精确；跨实现 RNG 编码不比较。
+比较器只容许两种已知序列化差异：Torch AdamW 的固定 `decoupled_weight_decay=true`
+字段（Jittor AdamW 由类本身实现，省略该字段），以及双方值为 false 的默认
+Transformer scheduler 字段（另一端省略）；所有实际参数组和scheduler数值状态仍逐项比较。
 检查所有冻结参数不变、四个 adapter 参数最终更新、六项 checkpoint 文件存在。
 
 在 Slurm CUDA 节点设置独立环境、缓存和外部 `STATE` 后运行：

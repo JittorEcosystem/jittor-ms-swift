@@ -6,10 +6,43 @@ from pathlib import Path
 import numpy as np
 
 
+def structural_differences(left, right, path=''):
+    """Compare JSON state exactly, admitting only known equivalent API metadata.
+
+    Torch's AdamW serializes its decoupled-weight-decay implementation flag;
+    the Jittor-owned AdamW exposes the algorithm as its class and omits that
+    constructor flag. Transformers releases also differ on default-false
+    scheduler fields. Keep those differences explicit and bounded.
+    """
+    if isinstance(left, dict) and isinstance(right, dict):
+        result = []
+        for key in sorted(left.keys() | right.keys()):
+            child = path + '/' + key
+            if key not in left or key not in right:
+                value = left.get(key, right.get(key))
+                equivalent = ((child.endswith('/decoupled_weight_decay') and value is True)
+                              or (child.endswith('/verbose') and value is False)
+                              or (child.endswith('/_is_initial') and value is False))
+                if equivalent:
+                    result.append({'path': child, 'single_backend_value': value})
+                else:
+                    result.append({'path': child, 'left': left.get(key, '<absent>'),
+                                   'right': right.get(key, '<absent>')})
+            else:
+                result.extend(structural_differences(left[key], right[key], child))
+        return result
+    if isinstance(left, list) and isinstance(right, list):
+        if len(left) != len(right):
+            return [{'path': path, 'left_length': len(left), 'right_length': len(right)}]
+        return [d for i, (a, b) in enumerate(zip(left, right))
+                for d in structural_differences(a, b, path + '/' + str(i))]
+    return [] if left == right else [{'path': path, 'left': left, 'right': right}]
+
+
 def compare(left, right, prefixes, atol, rtol, rng=True):
     a = json.loads((left / 'measurement.json').read_text())
     b = json.loads((right / 'measurement.json').read_text())
-    issues, count, worst = [], 0, 0.
+    issues, count, worst, accepted_metadata = [], 0, 0., []
     with np.load(left / 'measurement.npz') as x, np.load(right / 'measurement.npz') as y:
         keys = lambda z: {k for k in z.files if any(k.startswith(p) for p in prefixes)
                           and (rng or '/rng/' not in k)}
@@ -44,11 +77,15 @@ def compare(left, right, prefixes, atol, rtol, rng=True):
         if not rng:
             av.pop('rng', None)
             bv.pop('rng', None)
-        if av != bv:
-            issues.append('Event structure/scalar state mismatch: ' + event['event'])
+        differences = structural_differences(av, bv, event['event'])
+        unsupported = [d for d in differences if 'single_backend_value' not in d]
+        if unsupported:
+            issues.append('Event structure/scalar state mismatch: ' + event['event'] + ': ' + str(unsupported))
+        accepted_metadata.extend(d for d in differences if 'single_backend_value' in d)
     if not count:
         issues.append('No arrays compared')
     return dict(passed=not issues, arrays_compared=count, max_abs_error=worst, issues=issues,
+                accepted_static_metadata_differences=accepted_metadata,
                 atol=atol, rtol=rtol, rng_compared=rng)
 
 
