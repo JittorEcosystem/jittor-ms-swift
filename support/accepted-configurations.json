@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T09:27:16+00:00",
+  "recorded_at": "2026-11-03T11:11:09+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3022,6 +3022,95 @@
       "limitations_en": "Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions.",
       "delivery_task_ids": [
         "CUDA-15"
+      ]
+    },
+    "examples/train/tuners/adalora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "historical_configuration",
+      "scope_zh": "CUDA-13：Qwen2.5-1.5B-Instruct FP32 AdaLoRA，init_r=4/target_r=2/alpha=4，q/v，batch 1，sequence 64，dropout 0；原生Torch参考对照，3种子各3步，1182项配对指标/seed全部通过（atol=0.002, rtol=0.01）。",
+      "scope_en": "CUDA-13: Qwen2.5-1.5B-Instruct FP32 AdaLoRA, init_r=4/target_r=2/alpha=4 on q/v, batch 1, sequence length 64, dropout 0; paired with independent native Torch references; three seeds × three steps, all 1,182 metrics per seed passed (atol=0.002, rtol=0.01).",
+      "configurations": [
+        {
+          "model": "Qwen2.5-1.5B-Instruct, revision 3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34",
+          "framework_source_commit": "e94112cdadc1e73a797519d85ddbde066c2938f9",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_measurement_commit": "585e086443e78d61fd0e02167c26ae4f37eff51e",
+          "summary": "RTX 4090 / CUDA 13.0, Jittor and compat 2.0.2; FP32 AdaLoRA using init_r 4, target_r 2, alpha 4, q_proj/v_proj, AdamW lr 1e-4, batch 1, max_length 64, three steps, TF32 disabled. Seeds 0/7/19 each completed 3 forwards, 3 gradient steps and 3 updates; all 1182 paired comparison fields per seed passed atol 0.002 / rtol 0.01. Initial 168 parameters were exact. Max absolute error by step: seed 0 [3.1281e-4, 4.6349e-4, 6.2943e-4], seed 7 [3.1281e-4, 3.0899e-4, 5.3787e-4], seed 19 [3.1281e-4, 3.3951e-4, 3.7193e-4].",
+          "result_at_recorded_revision": "passed_bounded_three_seed_configuration",
+          "seeds": [
+            0,
+            7,
+            19
+          ],
+          "steps_per_seed": 3,
+          "init_r": 4,
+          "target_r": 2,
+          "alpha": 4,
+          "target_modules": [
+            "q_proj",
+            "v_proj"
+          ],
+          "dropout": 0.0,
+          "batch_size": 1,
+          "max_length": 64,
+          "learning_rate": 0.0001,
+          "optimizer": "adamw_torch",
+          "gradient_accumulation_steps": 1,
+          "tf32": false,
+          "torch_dtype": "float32",
+          "hardware": "NVIDIA RTX 4090 / CUDA 13.0",
+          "jittor_version": "2.0.2",
+          "compat_version": "2.0.2",
+          "swift_version": "4.5.2",
+          "job_ids": [
+            "151750"
+          ],
+          "dataset_sha256": "9d08dc91615e0b52ce12442cc2ea6771a1ed38b3881391ab60bd419bda92ee1d",
+          "native_reference_run": "qwen25-adalora-l3-v4-151350"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "1c783a50161dcd10",
+          "sha256": "1c783a50161dcd10b257c01f34349e0137baf4d81cb89701d7f94fb5a1a7c1b8",
+          "archive_filename": "CUDA-13-adalora.md",
+          "description": "Bounded CUDA AdaLoRA acceptance summary in the unified delivery format.",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/jittor-lab/worktrees/msw-adaptation-delivery/support/evidence/CUDA-13-adalora.md"
+        },
+        {
+          "id": "cb5225a4a5279de6",
+          "sha256": "cb5225a4a5279de64e34761f352106a6c83280fa49ad9aa74149ab64123a42f0",
+          "archive_filename": "comparison-151750.json",
+          "description": "Compact per-seed paired comparison aggregates; raw comparison JSON hash recorded inside.",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-13/comparison-151750.json"
+        },
+        {
+          "id": "c2459f90dd103726",
+          "sha256": "c2459f90dd10372666c563fadfb8d264cccfadcfa3159139d9e2302a960b2d82",
+          "archive_filename": "151750.json",
+          "description": "Final phase receipt including core regression, three training seeds and comparison.",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-13/phase-receipts/151750.json"
+        },
+        {
+          "id": "1d3c913e19597ad8",
+          "sha256": "1d3c913e19597ad867f731e035ab5a5d764e2eb80c02eebe4e5a9e814744ecde",
+          "archive_filename": "source-receipt-151750.json",
+          "description": "Source identities and measurement-source file hashes for the exact run snapshot.",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-13/source-receipt-151750.json"
+        },
+        {
+          "id": "b5149ed9e92df3c4",
+          "sha256": "b5149ed9e92df3c4dd8fea8e2a56ff49698c35f3f5680c0e2ef22e1370a14ebe",
+          "archive_filename": "placement-regression-151750.md",
+          "description": "Three passing placement/order regression test records for the same job.",
+          "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-13/placement-regression-151750.md"
+        }
+      ],
+      "limitations_zh": "仅限本记录所列585e测量快照、e94112c核心、ms-swift 4.5.2、Qwen2.5-1.5B FP32、6行固定数据及三种子各三步。后续下游HEAD e7b0559中的training-protocol.json与run_adalora_cuda.py不同，未由该运行覆盖；其他模型、精度、训练步数、启动方式及完整AdaLoRA官方CUDA任务状态仍未验证。此有限记录不提升scope.json中的任务级CUDA声明。",
+      "limitations_en": "Limited to the recorded 585e measurement snapshot, e94112c core, ms-swift 4.5.2, Qwen2.5-1.5B FP32, the fixed six-row dataset and three seeds × three steps. The later e7b0559 downstream HEAD has different training-protocol.json and run_adalora_cuda.py files and is not covered by this run. Other models, precisions, step counts, launch modes and task-wide official AdaLoRA CUDA support remain unverified. This bounded record does not promote the task-level CUDA claim in scope.json.",
+      "delivery_task_ids": [
+        "CUDA-13"
       ]
     }
   }

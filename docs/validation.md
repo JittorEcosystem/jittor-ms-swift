@@ -974,7 +974,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | CUDA-13：Qwen2.5-1.5B-Instruct FP32 AdaLoRA，init_r=4/target_r=2/alpha=4，q/v，batch 1，sequence 64，dropout 0；原生Torch参考对照，3种子各3步，1182项配对指标/seed全部通过（atol=0.002, rtol=0.01）。 | 历史配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅限本记录所列585e测量快照、e94112c核心、ms-swift 4.5.2、Qwen2.5-1.5B FP32、6行固定数据及三种子各三步。后续下游HEAD e7b0559中的training-protocol.json与run_adalora_cuda.py不同，未由该运行覆盖；其他模型、精度、训练步数、启动方式及完整AdaLoRA官方CUDA任务状态仍未验证。此有限记录不提升scope.json中的任务级CUDA声明。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
