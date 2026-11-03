@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T11:26:43+00:00",
+  "recorded_at": "2026-11-03T15:06:06Z",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3200,6 +3200,63 @@
       ],
       "limitations_zh": "仅覆盖同一模型revision、FP16、一个固定非流式请求、单服务进程和单张RTX 4090；未测多请求并发、流式响应、吞吐/延迟基准、模型热切换、多GPU或完整服务特性。",
       "limitations_en": "Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested."
+    },
+    "examples/deploy/lora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。",
+      "scope_en": "Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645).",
+      "configurations": [
+        {
+          "model": "CUDA-05 synthetic one-layer tiny Llama FP32; adapter checkpoint-3 (rank 4, q_proj/v_proj)",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift/tree/cuda/adaptation/examples/deploy/lora",
+          "downstream_commit": "7dfe71988fe05b766082e1f692b9426b767b6194",
+          "python": "CPython 3.11; CUDA 12.2.140; g++ 11.5.0; SM 89",
+          "job_id": "152355",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "samples": 6,
+          "max_next_token_logit_delta": 0.0024764537811279297,
+          "lora_tensors": 4,
+          "lora_numel": 448,
+          "lora_nonzero": 448,
+          "lora_l2": 0.311190331039382,
+          "runtime_fallback_delta": 0,
+          "http_text_matches_direct_adapter": true,
+          "result_at_recorded_revision": "comparison_pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda20-comparison",
+          "sha256": "853582e5d8398bf6c86d7670e89091037d3a660be747f177227d7d2642382bcf",
+          "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cuda20-direct-adapter",
+          "sha256": "f35265cf69cd743400fa6e2f8192dab0a5d3071b7e4e69d00c7911021dbd6d95",
+          "archive_filename": "direct-adapter.json"
+        },
+        {
+          "id": "cuda20-direct-base",
+          "sha256": "cde5190ed76912e03e53cf919ad841b2a407030b3ccb938e63b344ce89004c29",
+          "archive_filename": "direct-base.json"
+        },
+        {
+          "id": "cuda20-http",
+          "sha256": "adb7d7d85c35d61124a48b1641154499fb7f7ae5c60146d293d046f4267653d0",
+          "archive_filename": "http.json"
+        },
+        {
+          "id": "cuda20-server-runtime",
+          "sha256": "544cc68d7eb7130924c78ce0a3972f46d12752209c696528ef9a03efc1198e03",
+          "archive_filename": "server-runtime.json"
+        }
+      ],
+      "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。",
+      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298)."
     }
   }
 }

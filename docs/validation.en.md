@@ -254,7 +254,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645). | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298). |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
