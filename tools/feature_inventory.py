@@ -31,7 +31,6 @@ TASK_ROOTS = (
     'examples/eval/llm',
     'examples/eval/train_eval',
     'examples/eval/vlm',
-    'examples/export',
     'examples/export/quantize',
     'examples/infer',
     'examples/infer/lmdeploy',
@@ -72,11 +71,9 @@ TASK_ROOTS = (
     'examples/train/multi-gpu',
     'examples/train/multi-node',
     'examples/train/multimodal',
-    'examples/train/multimodal/rlhf',
     'examples/train/multimodal/rlhf/dpo',
     'examples/train/multimodal/rlhf/gkd',
     'examples/train/new_special_tokens',
-    'examples/train/optimizer',
     'examples/train/packing',
     'examples/train/padding_free',
     'examples/train/plugins',
@@ -122,7 +119,6 @@ TASK_ROOTS = (
     'examples/train/tuners/neftune',
     'examples/train/tuners/olora',
     'examples/train/tuners/pissa',
-    'examples/train/tuners/qlora',
     'examples/train/tuners/reft',
     'examples/train/tuners/unsloth',
     'examples/train/rlhf/dpo',
@@ -159,6 +155,8 @@ FLAT_TASKS = {
     'examples/train/rlhf/simpo.sh',
 }
 
+FLAT_TASKS.update({'examples/train/multimodal/ocr.sh', 'examples/infer/demo_vllm_reasoning_parser.py', 'examples/infer/demo_mllm.py', 'examples/megatron/muon.sh', 'examples/train/grpo/internal/chord.sh', 'examples/train/multimodal/grounding.sh', 'examples/export/push_to_hub.sh', 'examples/megatron/grpo/sapo.sh', 'examples/train/multimodal/caption.sh', 'examples/megatron/base_to_chat.sh', 'examples/infer/demo_reranker.py', 'examples/train/multimodal/audio.sh', 'examples/export/merge_lora.sh', 'examples/train/grpo/internal/sapo.sh', 'examples/train/optimizer/muon.sh', 'examples/train/grpo/internal/fipo.sh', 'examples/megatron/grpo/real.sh', 'examples/export/ollama.sh', 'examples/infer/demo_agent.py', 'examples/train/multimodal/video.sh', 'examples/train/grpo/internal/real.sh', 'examples/infer/demo_reward_model.py', 'examples/train/multimodal/rlhf/kto.sh', 'examples/infer/demo_bert.py', 'examples/train/optimizer/muonclip.sh', 'examples/infer/demo_embedding.py', 'examples/train/full/dft.sh', 'examples/megatron/long_text.sh', 'examples/train/grpo/internal/gspo.sh', 'examples/megatron/pretrain.sh', 'examples/train/grpo/internal/reinforce_plus_plus.sh', 'examples/infer/demo_grounding.py', 'examples/train/grpo/internal/rloo.sh'})
+
 SCRIPT_TASKS = {
     'examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh': 'examples/train/tuners/lora',
     'examples/ascend/train/qwen3/qwen3_lora_fsdp/train.sh': 'examples/train/tuners/lora',
@@ -179,6 +177,8 @@ SCRIPT_TASKS = {
     'examples/train/lora_sft.sh': 'examples/train/tuners/lora',
     'examples/train/on_policy_distillation.sh': 'examples/train/grpo',
 }
+
+SCRIPT_TASKS.update({'examples/megatron/lora/dpo.sh': 'examples/megatron/rlhf/dpo', 'examples/megatron/multimodal/dense/dpo.sh': 'examples/megatron/rlhf/dpo', 'examples/megatron/multimodal/moe/full_dpo_offload.sh': 'examples/megatron/rlhf/dpo', 'examples/models/qwen3_5/mcore_grpo_moe.sh': 'examples/megatron/grpo', 'examples/train/tuners/qlora/train.sh': 'examples/train/qlora'})
 
 # These broad roots own only direct scripts; their child tasks must be classified.
 DIRECT_ONLY = {'examples/megatron'}
@@ -201,6 +201,8 @@ def example_candidate(path):
 
 def example_tasks(paths):
     names = json.loads((ROOT / 'support/tasks.json').read_text())
+    from task_sources import TASK_SOURCES
+    reviewed = {source: task for task, sources in TASK_SOURCES.items() for source in sources}
     groups = {}
     for path in sorted(paths):
         if not example_candidate(path):
@@ -217,6 +219,8 @@ def example_tasks(paths):
         elif owners:
             root = max(owners, key=len)
         else:
+            raise ValueError('Unclassified official example task: ' + path)
+        if reviewed.get(path) != root:
             raise ValueError('Unclassified official example task: ' + path)
         groups.setdefault(root, []).append(path)
     return [dict(id='official:example_tasks:' + root, group='example_tasks',

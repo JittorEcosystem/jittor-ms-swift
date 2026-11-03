@@ -23,3 +23,5 @@
 - A task is one concrete example workflow (for example GRPO, LoRA or DPO), not an umbrella such as `examples/train`. Keep independent child tasks separate; model, device and launcher variants may share that workflow. Assign scripts outside task directories explicitly after inspecting their pinned commands; new scripts must fail discovery until reviewed. Do not transfer a parent task's evidence to child tasks automatically.
 
 - When independent algorithms exist only as flat scripts, give each algorithm a named task linked to its actual upstream file (`blob`); do not invent a directory or merge them into their shared parent. Keep genuine directory tasks and their model variants grouped.
+
+- Review every official example against `tools/task_sources.py`: each script has exactly one semantic task owner. A new nested script requires explicit review, even under an existing directory. Independent algorithms/workflows stay separate; model/device/launcher variants stay together. Order core training/inference before extensions, scaling and specialist benchmarks. Preserve per-source evidence when regrouping.

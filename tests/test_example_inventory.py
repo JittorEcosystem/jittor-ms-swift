@@ -40,7 +40,7 @@ def test_chip_and_launch_variants_share_their_task():
 
 def test_examples_are_discovered_without_vendored_runtime_files(tmp_path, monkeypatch):
     monkeypatch.setattr(features, 'SNAPSHOT', tmp_path)
-    sample = ['examples/train/grpo/new_model.sh', 'examples/train/grpo/README.md']
+    sample = ['examples/train/grpo/internal/transformers.sh', 'examples/train/grpo/README.md']
     rows = features.discover({'axes': [], 'official_test_files': []}, sample)
     assert len(rows) == 1
     assert rows[0]['task_path'] == 'examples/train/grpo'
@@ -104,3 +104,20 @@ def test_flat_preference_algorithms_keep_distinct_tasks_and_real_script_links():
         assert 'examples/train/rlhf/' + algorithm in by_path
     with pytest.raises(ValueError, match='Unclassified official example task'):
         features.example_tasks(['examples/train/rlhf/new_algorithm.sh'])
+
+
+def test_distinct_workflows_and_all_reviewed_ownership():
+    from task_sources import TASK_SOURCES
+    rows = {row['task_path']: row['sources'] for row in features.example_tasks(paths())}
+    assert rows == TASK_SOURCES
+    for task in ('examples/export/merge_lora.sh', 'examples/export/ollama.sh',
+                 'examples/export/push_to_hub.sh', 'examples/megatron/pretrain.sh',
+                 'examples/train/grpo/internal/rloo.sh', 'examples/infer/demo_embedding.py',
+                 'examples/train/multimodal/ocr.sh'):
+        assert rows[task] == [task]
+    assert 'examples/train/tuners/qlora/train.sh' in rows['examples/train/qlora']
+    assert 'examples/megatron/lora/dpo.sh' in rows['examples/megatron/rlhf/dpo']
+    for source in ('examples/train/grpo/internal/new_algorithm.sh',
+                   'examples/infer/new_workflow.py', 'examples/megatron/new_method.sh'):
+        with pytest.raises(ValueError, match='Unclassified official example task'):
+            features.example_tasks([source])

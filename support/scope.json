@@ -3088,20 +3088,60 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/export",
+      "id": "official:example_tasks:examples/export/merge_lora.sh",
       "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "权重合并与模型导出",
-      "description_en": "Weight merging and model export",
-      "task_path": "examples/export",
+      "category": "official_example_script",
+      "description_zh": "LoRA 权重合并",
+      "description_en": "LoRA weight merging",
+      "task_path": "examples/export/merge_lora.sh",
       "sources": [
-        "examples/export/merge_lora.sh",
-        "examples/export/ollama.sh",
+        "examples/export/merge_lora.sh"
+      ],
+      "discovery_ids": [
+        "examples/export/merge_lora.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/export/ollama.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Ollama 模型导出",
+      "description_en": "Ollama model export",
+      "task_path": "examples/export/ollama.sh",
+      "sources": [
+        "examples/export/ollama.sh"
+      ],
+      "discovery_ids": [
+        "examples/export/ollama.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/export/push_to_hub.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "模型发布到 Hub",
+      "description_en": "Publishing models to the Hub",
+      "task_path": "examples/export/push_to_hub.sh",
+      "sources": [
         "examples/export/push_to_hub.sh"
       ],
       "discovery_ids": [
-        "examples/export/merge_lora.sh",
-        "examples/export/ollama.sh",
         "examples/export/push_to_hub.sh"
       ]
     },
@@ -3173,38 +3213,198 @@
       "id": "official:example_tasks:examples/infer",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "模型推理示例",
-      "description_en": "Model inference examples",
+      "description_zh": "语言模型推理",
+      "description_en": "Language-model inference",
       "task_path": "examples/infer",
       "sources": [
         "examples/infer/cli_demo.sh",
         "examples/infer/demo.py",
-        "examples/infer/demo_agent.py",
-        "examples/infer/demo_bert.py",
-        "examples/infer/demo_embedding.py",
-        "examples/infer/demo_grounding.py",
         "examples/infer/demo_hf.py",
         "examples/infer/demo_lora.py",
-        "examples/infer/demo_mllm.py",
-        "examples/infer/demo_reranker.py",
-        "examples/infer/demo_reward_model.py",
-        "examples/infer/demo_vllm_reasoning_parser.py",
         "examples/train/infer.sh"
       ],
       "discovery_ids": [
         "examples/infer/cli_demo.sh",
         "examples/infer/demo.py",
-        "examples/infer/demo_agent.py",
-        "examples/infer/demo_bert.py",
-        "examples/infer/demo_embedding.py",
-        "examples/infer/demo_grounding.py",
         "examples/infer/demo_hf.py",
         "examples/infer/demo_lora.py",
-        "examples/infer/demo_mllm.py",
-        "examples/infer/demo_reranker.py",
-        "examples/infer/demo_reward_model.py",
-        "examples/infer/demo_vllm_reasoning_parser.py",
         "examples/train/infer.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_agent.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Agent 推理",
+      "description_en": "Agent inference",
+      "task_path": "examples/infer/demo_agent.py",
+      "sources": [
+        "examples/infer/demo_agent.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_agent.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_bert.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "BERT 分类推理",
+      "description_en": "BERT classification inference",
+      "task_path": "examples/infer/demo_bert.py",
+      "sources": [
+        "examples/infer/demo_bert.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_bert.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_embedding.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "向量嵌入推理",
+      "description_en": "Embedding inference",
+      "task_path": "examples/infer/demo_embedding.py",
+      "sources": [
+        "examples/infer/demo_embedding.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_embedding.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_grounding.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "视觉定位推理",
+      "description_en": "Visual grounding inference",
+      "task_path": "examples/infer/demo_grounding.py",
+      "sources": [
+        "examples/infer/demo_grounding.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_grounding.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_mllm.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "多模态推理",
+      "description_en": "Multimodal inference",
+      "task_path": "examples/infer/demo_mllm.py",
+      "sources": [
+        "examples/infer/demo_mllm.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_mllm.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_reranker.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "重排序推理",
+      "description_en": "Reranker inference",
+      "task_path": "examples/infer/demo_reranker.py",
+      "sources": [
+        "examples/infer/demo_reranker.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_reranker.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_reward_model.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "奖励模型推理",
+      "description_en": "Reward-model inference",
+      "task_path": "examples/infer/demo_reward_model.py",
+      "sources": [
+        "examples/infer/demo_reward_model.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_reward_model.py"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/infer/demo_vllm_reasoning_parser.py",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "推理输出解析",
+      "description_en": "Reasoning output parsing",
+      "task_path": "examples/infer/demo_vllm_reasoning_parser.py",
+      "sources": [
+        "examples/infer/demo_vllm_reasoning_parser.py"
+      ],
+      "discovery_ids": [
+        "examples/infer/demo_vllm_reasoning_parser.py"
       ]
     },
     {
@@ -3333,19 +3533,15 @@
       "id": "official:example_tasks:examples/megatron",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "Megatron 预训练与微调",
-      "description_en": "Megatron pretraining and fine-tuning",
+      "description_zh": "Megatron 监督微调",
+      "description_en": "Megatron supervised fine-tuning",
       "task_path": "examples/megatron",
       "sources": [
         "examples/ascend/megatron/train_sft_full.sh",
         "examples/ascend/multi-node/megatron/node1.sh",
         "examples/ascend/multi-node/megatron/node2.sh",
-        "examples/megatron/base_to_chat.sh",
-        "examples/megatron/long_text.sh",
         "examples/megatron/multi-node/node1.sh",
         "examples/megatron/multi-node/node2.sh",
-        "examples/megatron/muon.sh",
-        "examples/megatron/pretrain.sh",
         "examples/megatron/sft.sh",
         "examples/yaml/megatron/infer.sh",
         "examples/yaml/megatron/sft.sh"
@@ -3354,15 +3550,33 @@
         "examples/ascend/megatron/train_sft_full.sh",
         "examples/ascend/multi-node/megatron/node1.sh",
         "examples/ascend/multi-node/megatron/node2.sh",
-        "examples/megatron/base_to_chat.sh",
-        "examples/megatron/long_text.sh",
         "examples/megatron/multi-node/node1.sh",
         "examples/megatron/multi-node/node2.sh",
-        "examples/megatron/muon.sh",
-        "examples/megatron/pretrain.sh",
         "examples/megatron/sft.sh",
         "examples/yaml/megatron/infer.sh",
         "examples/yaml/megatron/sft.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/base_to_chat.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron 对话微调",
+      "description_en": "Megatron base-to-chat fine-tuning",
+      "task_path": "examples/megatron/base_to_chat.sh",
+      "sources": [
+        "examples/megatron/base_to_chat.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/base_to_chat.sh"
       ]
     },
     {
@@ -3518,8 +3732,7 @@
         "examples/megatron/grpo/multi_turn/frozen_lake_plugin.py",
         "examples/megatron/grpo/multi_turn/frozen_lake_server.sh",
         "examples/megatron/grpo/opd_rl.sh",
-        "examples/megatron/grpo/real.sh",
-        "examples/megatron/grpo/sapo.sh"
+        "examples/models/qwen3_5/mcore_grpo_moe.sh"
       ],
       "discovery_ids": [
         "examples/ascend/grpo/megatron/qwen3_5_4b_lora.sh",
@@ -3533,8 +3746,73 @@
         "examples/megatron/grpo/multi_turn/frozen_lake_plugin.py",
         "examples/megatron/grpo/multi_turn/frozen_lake_server.sh",
         "examples/megatron/grpo/opd_rl.sh",
-        "examples/megatron/grpo/real.sh",
+        "examples/models/qwen3_5/mcore_grpo_moe.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/grpo/real.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron REAL 训练",
+      "description_en": "Megatron REAL training",
+      "task_path": "examples/megatron/grpo/real.sh",
+      "sources": [
+        "examples/megatron/grpo/real.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/grpo/real.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/grpo/sapo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron SAPO 训练",
+      "description_en": "Megatron SAPO training",
+      "task_path": "examples/megatron/grpo/sapo.sh",
+      "sources": [
         "examples/megatron/grpo/sapo.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/grpo/sapo.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/long_text.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron 长上下文训练",
+      "description_en": "Megatron long-context training",
+      "task_path": "examples/megatron/long_text.sh",
+      "sources": [
+        "examples/megatron/long_text.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/long_text.sh"
       ]
     },
     {
@@ -3559,7 +3837,6 @@
         "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
         "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
         "examples/megatron/lora/dense.sh",
-        "examples/megatron/lora/dpo.sh",
         "examples/megatron/lora/loss_scale.sh",
         "examples/megatron/lora/moe.sh",
         "examples/megatron/lora/mtp.sh",
@@ -3573,7 +3850,6 @@
         "examples/ascend/train/qwen3_5/qwen3_lora_megatron_npu_a5.sh",
         "examples/ascend/train/qwen3_next/qwen3_next_megatron.sh",
         "examples/megatron/lora/dense.sh",
-        "examples/megatron/lora/dpo.sh",
         "examples/megatron/lora/loss_scale.sh",
         "examples/megatron/lora/moe.sh",
         "examples/megatron/lora/mtp.sh",
@@ -3659,11 +3935,9 @@
         "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
         "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
         "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
-        "examples/megatron/multimodal/dense/dpo.sh",
         "examples/megatron/multimodal/dense/full.sh",
         "examples/megatron/multimodal/dense/lora.sh",
         "examples/megatron/multimodal/lora_llm_vit_full/sft.sh",
-        "examples/megatron/multimodal/moe/full_dpo_offload.sh",
         "examples/megatron/multimodal/moe/lora.sh",
         "examples/megatron/multimodal/omni/dense.sh",
         "examples/megatron/multimodal/omni/moe.sh"
@@ -3673,14 +3947,56 @@
         "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A3.sh",
         "examples/ascend/train/qwen3_omni/qwen3_omni_lora_megatron_A5.sh",
         "examples/ascend/train/qwen3_vl/moe_full_mindspeed.sh",
-        "examples/megatron/multimodal/dense/dpo.sh",
         "examples/megatron/multimodal/dense/full.sh",
         "examples/megatron/multimodal/dense/lora.sh",
         "examples/megatron/multimodal/lora_llm_vit_full/sft.sh",
-        "examples/megatron/multimodal/moe/full_dpo_offload.sh",
         "examples/megatron/multimodal/moe/lora.sh",
         "examples/megatron/multimodal/omni/dense.sh",
         "examples/megatron/multimodal/omni/moe.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/muon.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron Muon 优化",
+      "description_en": "Megatron Muon optimization",
+      "task_path": "examples/megatron/muon.sh",
+      "sources": [
+        "examples/megatron/muon.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/muon.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/megatron/pretrain.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Megatron 预训练",
+      "description_en": "Megatron pretraining",
+      "task_path": "examples/megatron/pretrain.sh",
+      "sources": [
+        "examples/megatron/pretrain.sh"
+      ],
+      "discovery_ids": [
+        "examples/megatron/pretrain.sh"
       ]
     },
     {
@@ -3723,12 +4039,18 @@
       "description_en": "Megatron DPO preference optimization",
       "task_path": "examples/megatron/rlhf/dpo",
       "sources": [
+        "examples/megatron/lora/dpo.sh",
+        "examples/megatron/multimodal/dense/dpo.sh",
+        "examples/megatron/multimodal/moe/full_dpo_offload.sh",
         "examples/megatron/rlhf/dpo/dense.sh",
         "examples/megatron/rlhf/dpo/group_by_length.sh",
         "examples/megatron/rlhf/dpo/moe.sh",
         "examples/megatron/rlhf/dpo/packing.sh"
       ],
       "discovery_ids": [
+        "examples/megatron/lora/dpo.sh",
+        "examples/megatron/multimodal/dense/dpo.sh",
+        "examples/megatron/multimodal/moe/full_dpo_offload.sh",
         "examples/megatron/rlhf/dpo/dense.sh",
         "examples/megatron/rlhf/dpo/group_by_length.sh",
         "examples/megatron/rlhf/dpo/moe.sh",
@@ -4157,14 +4479,12 @@
       "sources": [
         "examples/models/qwen3_5/fp8.sh",
         "examples/models/qwen3_5/mcore.sh",
-        "examples/models/qwen3_5/mcore_grpo_moe.sh",
         "examples/models/qwen3_5/packing.sh",
         "examples/models/qwen3_5/transformers.sh"
       ],
       "discovery_ids": [
         "examples/models/qwen3_5/fp8.sh",
         "examples/models/qwen3_5/mcore.sh",
-        "examples/models/qwen3_5/mcore_grpo_moe.sh",
         "examples/models/qwen3_5/packing.sh",
         "examples/models/qwen3_5/transformers.sh"
       ]
@@ -4647,16 +4967,36 @@
       "description_en": "Full-parameter fine-tuning",
       "task_path": "examples/train/full",
       "sources": [
-        "examples/train/full/dft.sh",
         "examples/train/full/infer.sh",
         "examples/train/full/qwen2_5_32b.sh",
         "examples/train/full/train.sh"
       ],
       "discovery_ids": [
-        "examples/train/full/dft.sh",
         "examples/train/full/infer.sh",
         "examples/train/full/qwen2_5_32b.sh",
         "examples/train/full/train.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/full/dft.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "DFT 动态微调",
+      "description_en": "Dynamic fine-tuning (DFT)",
+      "task_path": "examples/train/full/dft.sh",
+      "sources": [
+        "examples/train/full/dft.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/full/dft.sh"
       ]
     },
     {
@@ -4684,17 +5024,10 @@
         "examples/train/grpo/external/moe_lora.sh",
         "examples/train/grpo/external/vllm_gym.sh",
         "examples/train/grpo/external/vllm_multi_turn.sh",
-        "examples/train/grpo/internal/chord.sh",
-        "examples/train/grpo/internal/fipo.sh",
         "examples/train/grpo/internal/full_lmdeploy.sh",
-        "examples/train/grpo/internal/gspo.sh",
         "examples/train/grpo/internal/moe_full.sh",
         "examples/train/grpo/internal/moe_lora.sh",
         "examples/train/grpo/internal/qlora.sh",
-        "examples/train/grpo/internal/real.sh",
-        "examples/train/grpo/internal/reinforce_plus_plus.sh",
-        "examples/train/grpo/internal/rloo.sh",
-        "examples/train/grpo/internal/sapo.sh",
         "examples/train/grpo/internal/transformers.sh",
         "examples/train/grpo/internal/vllm_72b_4gpu.sh",
         "examples/train/grpo/internal/vllm_lora_qwenvl72b.sh",
@@ -4735,17 +5068,10 @@
         "examples/train/grpo/external/moe_lora.sh",
         "examples/train/grpo/external/vllm_gym.sh",
         "examples/train/grpo/external/vllm_multi_turn.sh",
-        "examples/train/grpo/internal/chord.sh",
-        "examples/train/grpo/internal/fipo.sh",
         "examples/train/grpo/internal/full_lmdeploy.sh",
-        "examples/train/grpo/internal/gspo.sh",
         "examples/train/grpo/internal/moe_full.sh",
         "examples/train/grpo/internal/moe_lora.sh",
         "examples/train/grpo/internal/qlora.sh",
-        "examples/train/grpo/internal/real.sh",
-        "examples/train/grpo/internal/reinforce_plus_plus.sh",
-        "examples/train/grpo/internal/rloo.sh",
-        "examples/train/grpo/internal/sapo.sh",
         "examples/train/grpo/internal/transformers.sh",
         "examples/train/grpo/internal/vllm_72b_4gpu.sh",
         "examples/train/grpo/internal/vllm_lora_qwenvl72b.sh",
@@ -4775,6 +5101,160 @@
         "examples/train/grpo/qwen2_5_omni/grpo.sh",
         "examples/train/grpo/qwen2_5_omni/infer.sh",
         "examples/train/on_policy_distillation.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/chord.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "CHORD 训练",
+      "description_en": "CHORD training",
+      "task_path": "examples/train/grpo/internal/chord.sh",
+      "sources": [
+        "examples/train/grpo/internal/chord.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/chord.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/fipo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "FIPO 训练",
+      "description_en": "FIPO training",
+      "task_path": "examples/train/grpo/internal/fipo.sh",
+      "sources": [
+        "examples/train/grpo/internal/fipo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/fipo.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/gspo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "GSPO 训练",
+      "description_en": "GSPO training",
+      "task_path": "examples/train/grpo/internal/gspo.sh",
+      "sources": [
+        "examples/train/grpo/internal/gspo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/gspo.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/real.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "REAL 训练",
+      "description_en": "REAL training",
+      "task_path": "examples/train/grpo/internal/real.sh",
+      "sources": [
+        "examples/train/grpo/internal/real.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/real.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/reinforce_plus_plus.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "REINFORCE++ 训练",
+      "description_en": "REINFORCE++ training",
+      "task_path": "examples/train/grpo/internal/reinforce_plus_plus.sh",
+      "sources": [
+        "examples/train/grpo/internal/reinforce_plus_plus.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/reinforce_plus_plus.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/rloo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "RLOO 训练",
+      "description_en": "RLOO training",
+      "task_path": "examples/train/grpo/internal/rloo.sh",
+      "sources": [
+        "examples/train/grpo/internal/rloo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/rloo.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/grpo/internal/sapo.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "SAPO 训练",
+      "description_en": "SAPO training",
+      "task_path": "examples/train/grpo/internal/sapo.sh",
+      "sources": [
+        "examples/train/grpo/internal/sapo.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/grpo/internal/sapo.sh"
       ]
     },
     {
@@ -4911,37 +5391,27 @@
       "id": "official:example_tasks:examples/train/multimodal",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "多模态微调",
-      "description_en": "Multimodal fine-tuning",
+      "description_zh": "多模态联合微调",
+      "description_en": "Joint multimodal fine-tuning",
       "task_path": "examples/train/multimodal",
       "sources": [
-        "examples/train/multimodal/audio.sh",
-        "examples/train/multimodal/caption.sh",
-        "examples/train/multimodal/grounding.sh",
         "examples/train/multimodal/infer.sh",
         "examples/train/multimodal/lora_llm_full_vit/infer.sh",
         "examples/train/multimodal/lora_llm_full_vit/merge_lora.sh",
         "examples/train/multimodal/lora_llm_full_vit/seq_cls.sh",
         "examples/train/multimodal/lora_llm_full_vit/sft.sh",
-        "examples/train/multimodal/ocr.sh",
         "examples/train/multimodal/omni/infer.sh",
         "examples/train/multimodal/omni/sft.sh",
-        "examples/train/multimodal/video.sh",
         "examples/train/multimodal/vit_gradient_checkpointing.sh"
       ],
       "discovery_ids": [
-        "examples/train/multimodal/audio.sh",
-        "examples/train/multimodal/caption.sh",
-        "examples/train/multimodal/grounding.sh",
         "examples/train/multimodal/infer.sh",
         "examples/train/multimodal/lora_llm_full_vit/infer.sh",
         "examples/train/multimodal/lora_llm_full_vit/merge_lora.sh",
         "examples/train/multimodal/lora_llm_full_vit/seq_cls.sh",
         "examples/train/multimodal/lora_llm_full_vit/sft.sh",
-        "examples/train/multimodal/ocr.sh",
         "examples/train/multimodal/omni/infer.sh",
         "examples/train/multimodal/omni/sft.sh",
-        "examples/train/multimodal/video.sh",
         "examples/train/multimodal/vit_gradient_checkpointing.sh"
       ]
     },
@@ -4954,17 +5424,83 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train/multimodal/rlhf",
+      "id": "official:example_tasks:examples/train/multimodal/audio.sh",
       "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "多模态偏好优化",
-      "description_en": "Multimodal preference optimization",
-      "task_path": "examples/train/multimodal/rlhf",
+      "category": "official_example_script",
+      "description_zh": "音频模型微调",
+      "description_en": "Audio-model fine-tuning",
+      "task_path": "examples/train/multimodal/audio.sh",
       "sources": [
-        "examples/train/multimodal/rlhf/kto.sh"
+        "examples/train/multimodal/audio.sh"
       ],
       "discovery_ids": [
-        "examples/train/multimodal/rlhf/kto.sh"
+        "examples/train/multimodal/audio.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/multimodal/caption.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "图像描述微调",
+      "description_en": "Image-captioning fine-tuning",
+      "task_path": "examples/train/multimodal/caption.sh",
+      "sources": [
+        "examples/train/multimodal/caption.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/multimodal/caption.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/multimodal/grounding.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "视觉定位微调",
+      "description_en": "Visual-grounding fine-tuning",
+      "task_path": "examples/train/multimodal/grounding.sh",
+      "sources": [
+        "examples/train/multimodal/grounding.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/multimodal/grounding.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/multimodal/ocr.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "文字识别微调",
+      "description_en": "OCR fine-tuning",
+      "task_path": "examples/train/multimodal/ocr.sh",
+      "sources": [
+        "examples/train/multimodal/ocr.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/multimodal/ocr.sh"
       ]
     },
     {
@@ -5024,6 +5560,50 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/multimodal/rlhf/kto.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "多模态 KTO 训练",
+      "description_en": "Multimodal KTO training",
+      "task_path": "examples/train/multimodal/rlhf/kto.sh",
+      "sources": [
+        "examples/train/multimodal/rlhf/kto.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/multimodal/rlhf/kto.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/multimodal/video.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "视频理解微调",
+      "description_en": "Video-understanding fine-tuning",
+      "task_path": "examples/train/multimodal/video.sh",
+      "sources": [
+        "examples/train/multimodal/video.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/multimodal/video.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
       "id": "official:example_tasks:examples/train/new_special_tokens",
       "group": "example_tasks",
       "category": "official_example_directory",
@@ -5050,18 +5630,38 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train/optimizer",
+      "id": "official:example_tasks:examples/train/optimizer/muon.sh",
       "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "自定义优化器训练",
-      "description_en": "Training with custom optimizers",
-      "task_path": "examples/train/optimizer",
+      "category": "official_example_script",
+      "description_zh": "Muon 优化器训练",
+      "description_en": "Muon optimizer training",
+      "task_path": "examples/train/optimizer/muon.sh",
       "sources": [
-        "examples/train/optimizer/muon.sh",
+        "examples/train/optimizer/muon.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/optimizer/muon.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/optimizer/muonclip.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "MuonClip 优化器训练",
+      "description_en": "MuonClip optimizer training",
+      "task_path": "examples/train/optimizer/muonclip.sh",
+      "sources": [
         "examples/train/optimizer/muonclip.sh"
       ],
       "discovery_ids": [
-        "examples/train/optimizer/muon.sh",
         "examples/train/optimizer/muonclip.sh"
       ]
     },
@@ -5212,7 +5812,8 @@
         "examples/train/qlora/bnb/merge_lora.sh",
         "examples/train/qlora/bnb/train.sh",
         "examples/train/qlora/gptq.sh",
-        "examples/train/qlora/hqq.sh"
+        "examples/train/qlora/hqq.sh",
+        "examples/train/tuners/qlora/train.sh"
       ],
       "discovery_ids": [
         "examples/train/qlora/awq/merge_lora.sh",
@@ -5220,7 +5821,8 @@
         "examples/train/qlora/bnb/merge_lora.sh",
         "examples/train/qlora/bnb/train.sh",
         "examples/train/qlora/gptq.sh",
-        "examples/train/qlora/hqq.sh"
+        "examples/train/qlora/hqq.sh",
+        "examples/train/tuners/qlora/train.sh"
       ]
     },
     {
@@ -5673,8 +6275,8 @@
       "id": "official:example_tasks:examples/train/tuners/adalora",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "adalora 高效微调",
-      "description_en": "adalora efficient fine-tuning",
+      "description_zh": "AdaLoRA 高效微调",
+      "description_en": "AdaLoRA efficient fine-tuning",
       "task_path": "examples/train/tuners/adalora",
       "sources": [
         "examples/train/tuners/adalora/train.sh"
@@ -5761,8 +6363,8 @@
       "id": "official:example_tasks:examples/train/tuners/dora",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "dora 高效微调",
-      "description_en": "dora efficient fine-tuning",
+      "description_zh": "DoRA 高效微调",
+      "description_en": "DoRA efficient fine-tuning",
       "task_path": "examples/train/tuners/dora",
       "sources": [
         "examples/train/tuners/dora/train.sh"
@@ -5783,8 +6385,8 @@
       "id": "official:example_tasks:examples/train/tuners/galore",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "galore 高效微调",
-      "description_en": "galore efficient fine-tuning",
+      "description_zh": "GaLore 高效微调",
+      "description_en": "GaLore efficient fine-tuning",
       "task_path": "examples/train/tuners/galore",
       "sources": [
         "examples/train/tuners/galore/train_galore.sh",
@@ -5873,8 +6475,8 @@
       "id": "official:example_tasks:examples/train/tuners/lora",
       "group": "example_tasks",
       "category": "official_example_directory",
-      "description_zh": "lora 高效微调",
-      "description_en": "lora efficient fine-tuning",
+      "description_zh": "LoRA 高效微调",
+      "description_en": "LoRA efficient fine-tuning",
       "task_path": "examples/train/tuners/lora",
       "sources": [
         "examples/ascend/train/qwen3/qwen3_lora_deepspeed.sh",
@@ -5977,28 +6579,6 @@
       ],
       "discovery_ids": [
         "examples/train/tuners/pissa/train.sh"
-      ]
-    },
-    {
-      "backends": {
-        "cpu": "unverified",
-        "cuda": "unverified",
-        "rocm": "unverified",
-        "ascend": "unverified"
-      },
-      "test_nodes": [],
-      "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train/tuners/qlora",
-      "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "qlora 高效微调",
-      "description_en": "qlora efficient fine-tuning",
-      "task_path": "examples/train/tuners/qlora",
-      "sources": [
-        "examples/train/tuners/qlora/train.sh"
-      ],
-      "discovery_ids": [
-        "examples/train/tuners/qlora/train.sh"
       ]
     },
     {
