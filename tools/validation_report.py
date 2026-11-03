@@ -24,10 +24,16 @@ def task_key(source):
     depth=3 if parts[:2]==['examples','pytorch'] else 2
     return ('/'.join(parts[:depth]),'tree') if len(parts)>depth else (source,'blob')
 def make_tasks(scope,lock,names):
-    groups=defaultdict(list);tests=list(scope.get('cases',[]))
+    groups=defaultdict(list);tests=list(scope.get('cases',[]));example_names={}
     for row in scope['upstream_features']:
         if row['group']=='tests':tests.append(row)
         elif row['group']=='examples':groups[task_key(row['sources'][0])].append(row)
+        elif row['group']=='example_tasks':
+            key=row['task_path']
+            groups[(key,'tree')].append(row)
+            example_names[key]={'zh':row['description_zh'],'en':row['description_en']}
+        else:raise ValueError('Unknown feature group: '+str(row['group']))
+    names={**names,**example_names}
     if set(names)!={key for key,_ in groups}:raise ValueError('Task names must match discovered tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
     for (key,kind),cases in sorted(groups.items()):
@@ -68,11 +74,15 @@ def support(tasks,results,english):
            ('Each task is verified using a representative configuration. Unverified configurations are pending; partial verification covers the configurations listed in the validation record.' if english else '每项任务按代表配置验收。未验证配置待验收；部分验证的配置范围见验证记录。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
+    example_count=sum(task['id'].startswith('examples/') for task in tasks)
+    if example_count:
+        lines[8:8]=[(f'Includes {example_count} official example tasks, grouped by directory. Choose representative scripts and configurations within each task.' if english else
+                     f'包含 {example_count} 个按目录归组的官方示例任务，每项可选择代表脚本和配置验收。'), '']
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
         cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
-    return '\n'.join(lines)+'\n'
+    return '\n'.join(lines).rstrip()+'\n'
 
 def validation(tasks,results,english,preface=''):
     validate(tasks,results)
@@ -107,4 +117,4 @@ def validation(tasks,results,english,preface=''):
         summary={'backend':run.get('backend'),'device':run.get('device'),'hardware':run.get('hardware'),'exit_code':run.get('exit_code'),'collected_nodes':len(set(run.get('collected',[]))),'call_results':dict(counts),'versions':run.get('versions') or {k:v for k,v in run.items() if k.endswith('_version')},'upstream_commit':run.get('upstream_commit'),'framework_source_commit':run.get('framework_source_commit'),'fallback_before':run.get('fallback_before'),'fallback_after':run.get('fallback_after'),'placement_scope':run.get('placement_scope'),'command':run.get('command'),'error':run.get('error')}
         for field,value in summary.items():lines.append('| '+field+' | '+inline(value)+' |')
         lines+=['',('Original selected nodes:' if english else '原始选定节点：'),'']+['- `'+inline(node)+'`' for node in run.get('collected',[])]+['']
-    return '\n'.join(lines)+'\n'
+    return '\n'.join(lines).rstrip()+'\n'

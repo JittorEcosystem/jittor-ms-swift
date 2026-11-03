@@ -18,3 +18,5 @@ python tools/check_package.py --artifacts "$STATE/artifacts"
 维护分母时保留各轴；支持需要同源码/同版本/同设备的真实 oracle 证据。未测功能保持 unverified。原始输出、日志、模型、缓存放外部状态目录，不提交日期结果树。上游首次 JIT 串行，测试与测速使用独立缓存。
 
 历史依据见[主仓报告](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md)，配方变更、源码、Torch语义、训练器选择和平台变化都触发复验。
+
+示例发现读取固定提交的完整 `source-tree.json`，包括 shell、Python 和 notebook。按任务目录归组，硬件变体归入对应任务。升级时审查中英文任务说明；未分类的新脚本必须使清单检查失败。用 `python tools/support_matrix.py --update` 同步生成支持表和验证文档。

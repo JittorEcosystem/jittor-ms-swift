@@ -20,4 +20,5 @@ python tools/support_matrix.py --update
 
 完整原始 `tests/` 随许可证与逐文件 SHA256 保存。完整 `swift/` 放在隔离的静态 `upstream/snapshot/source/`，用于注册表和实际安装文件验证，运行器不会导入该副本。默认套件仅为精选文件；全量训练、模型下载、服务和分布式测试有额外前置条件。官方测试写入临时外部目录，避免污染固定快照。
 
-支持页将单测汇总为一行，与可执行的公开 CLI 入口并列；底层记录保留每个测试模块，并核对固定 CLI 映射声明。注册表、配置和文档目录只保留作维护数据，不作为支持条目。
+
+官方 [examples 目录](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples)按任务列入[支持表](support.md)，与单测和公开 CLI 并列。沿用对应上游目录的教程，选择适合硬件的脚本、模型与精度，将选定配置写入[验证记录](validation.md)。

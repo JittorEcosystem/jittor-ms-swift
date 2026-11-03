@@ -86,3 +86,18 @@ def test_acceptance_criteria_live_in_testing_not_execution_ledger():
         assert '| L2' in testing and '| L2' not in ledger
         for phrase in ('不是新跑','These are recorded executions','not newly awarded'):
             assert phrase not in ledger
+
+
+def test_directory_task_keeps_nested_scripts_and_chip_variants_together():
+    sources=['examples/train/grpo/run.sh','examples/train/grpo/model/run.sh','examples/ascend/grpo/run.sh']
+    row=dict(id='grpo',group='example_tasks',task_path='examples/train/grpo',
+             description_zh='GRPO 强化学习',description_en='GRPO training',sources=sources)
+    tasks=vr.make_tasks({'upstream_features':[row]}, {'repository':'https://example.invalid','commit':'abc'}, {})
+    assert len(tasks)==2
+    assert tasks[1]['url']=='https://example.invalid/tree/abc/examples/train/grpo'
+    assert tasks[1]['cases'][0]['sources']==sources
+
+
+def test_unrecognized_feature_group_cannot_silently_disappear():
+    with pytest.raises(ValueError,match='Unknown feature group'):
+        vr.make_tasks({'upstream_features':[{'group':'future_group'}]}, {}, {})

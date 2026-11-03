@@ -101,7 +101,7 @@ def test_registry_feature_sources_are_complete():
     catalog,paths=inputs();rows=feature_inventory.discover(catalog,paths)
     assert len({row['id'] for row in rows})==len(rows)
     assert all(row['sources'] and set(row['sources'])<=set(paths) for row in rows)
-    assert {row['group'] for row in rows}=={'tests','examples'}
+    assert {row['group'] for row in rows}=={'tests','examples','example_tasks'}
     assert any(row['sources']==['swift/cli/sft.py'] for row in rows)
     assert not any(row['sources']==['swift/cli/utils.py'] for row in rows)
 

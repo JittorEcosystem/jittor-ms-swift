@@ -18,3 +18,5 @@ On upgrade, import unchanged tests/Swift source, license and source tree from a 
 Keep registry denominators separate. Support requires real source/version/device-matched independent oracle evidence. Untested features remain unverified. Raw outputs, logs, models and caches stay in external state directories; no dated report trees are committed. Serialize first JIT and separate test/benchmark caches.
 
 The [main report](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md) records the measured source baseline. Recipe/source changes, Torch semantics, trainer selection and hardware changes trigger revalidation.
+
+Example discovery reads the complete pinned `source-tree.json`, including shell scripts, Python and notebooks. Group entries by task directory and attach hardware variants to the relevant task. Review bilingual task descriptions when upgrading; new unclassified scripts must fail the inventory check. Regenerate both support and validation pages with `python tools/support_matrix.py --update`.
