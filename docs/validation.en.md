@@ -494,7 +494,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

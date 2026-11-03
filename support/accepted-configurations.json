@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T19:57:09.214596+00:00",
+  "recorded_at": "2026-11-03T21:57:20.728575+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3455,6 +3455,73 @@
       ],
       "limitations_zh": "仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。",
       "limitations_en": "Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json."
+    },
+    "examples/train/early_stop": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2.5-1.5B-Instruct单卡BF16模型、FP32 LoRA：公开Swift早停回调在step3/12因评估指标稳定停止，3次真实评估；grad_norm日志标量兼容回归通过，LoRA-B从源码规定零初始化到非零更新。",
+      "scope_en": "Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2.5-1.5B-Instruct",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "588465d3fab166839042f7ca5d5a10d6b64b1bab",
+          "measurement_delivery_commit": "f651e699b6e2e4be6bbac15abef3b15fd176ae14",
+          "dtype": "bfloat16",
+          "lora_dtype": "float32",
+          "bf16": true,
+          "fp16": false,
+          "lora_rank": 8,
+          "lora_alpha": 16,
+          "lora_dropout": 0.05,
+          "learning_rate": 0.001,
+          "logging_steps": 1,
+          "max_steps": 12,
+          "global_step": 3,
+          "evaluation_count": 3,
+          "early_stop_reason": "Training stop because of eval metric is stable at step 3",
+          "job_id": "153182",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "elapsed": "00:08:39",
+          "slurm_failure_stage": "post-training verifier searched one directory too shallow",
+          "corrected_postprocessing": "passed on retained artifacts without retraining",
+          "grad_norm_regression": "1 passed, 6 deselected",
+          "lora_b_tensor_count": 196,
+          "nonzero_lora_b_tensor_count": 193,
+          "lora_b_max_abs": 0.0009999998146668077,
+          "hardware": "RTX4090 / CUDA12.2.140 / CPython3.11",
+          "record_hashed_files_verified": {
+            "jittor": 1176,
+            "jittor_compat": 192,
+            "downstream": 8
+          },
+          "legacy_jittor_torch_record_mismatches": 8,
+          "result_at_recorded_revision": "bounded_public_early_stop_function_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda24-153182-result",
+          "archive_filename": "153182-result.json",
+          "sha256": "a87f07714e30a43e13554087e5cbf8a89d08aac5b1971651cb03a9ee545c7f83"
+        },
+        {
+          "id": "cuda24-153182-training-contract",
+          "archive_filename": "153182-training-contract.json",
+          "sha256": "6f4ba777851bb805a2c5dd67d643f76b57e9ac407b6b09665ecb2d8ba7281d43"
+        },
+        {
+          "id": "cuda24-153182-all-record-verification",
+          "archive_filename": "153182-all-record-verification.json",
+          "sha256": "41897914d8be9ed5ce3ff818db9638ce12f3d8de421ee33997f54ca071d74405"
+        }
+      ],
+      "limitations_zh": "仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。",
+      "limitations_en": "Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance."
     }
   }
 }
