@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -74,23 +75,35 @@ def compare(left, right, prefixes, atol, rtol, rng=True, allow_static=False):
             issues.extend(k + ': ' + mismatch for mismatch in array_difference(k, v, w, atol, rtol))
             if v.size and v.dtype.kind in 'fc':
                 worst = max(worst, float(np.max(np.abs(v - w))))
-    # Compare non-tensor structure, scalar optimizer/scheduler states and RNG.
-    # Runtime-specific array identifiers are already aligned by step above.
-    for event in b['trace']:
-        if not any(str(event['step']) == p.split('/')[1] for p in prefixes):
+    # Compare the complete selected event inventory symmetrically before
+    # matching event payloads. Arrays alone must not hide missing/duplicate
+    # trace records.
+    selected_steps = {p.split('/')[1] for p in prefixes}
+    left_events = [event for event in a['trace'] if str(event['step']) in selected_steps]
+    right_events = [event for event in b['trace'] if str(event['step']) in selected_steps]
+    event_key = lambda event: (event['event'], str(event['step']))
+    left_keys = [event_key(event) for event in left_events]
+    right_keys = [event_key(event) for event in right_events]
+    if Counter(left_keys) != Counter(right_keys):
+        issues.append('Event inventory differs: left=' + str(sorted(Counter(left_keys).items()))
+                      + ', right=' + str(sorted(Counter(right_keys).items())))
+    for side, keys in [('left', left_keys), ('right', right_keys)]:
+        duplicates = sorted(key for key, count in Counter(keys).items() if count > 1)
+        if duplicates:
+            issues.append('Duplicate selected event keys on ' + side + ': ' + str(duplicates))
+    left_by_key = {event_key(event): event for event in left_events}
+    right_by_key = {event_key(event): event for event in right_events}
+    for key in sorted(set(left_keys) & set(right_keys)):
+        if left_keys.count(key) != 1 or right_keys.count(key) != 1:
             continue
-        same = [e for e in a['trace'] if (e['event'], e['step']) == (event['event'], event['step'])]
-        if len(same) != 1:
-            issues.append('Missing unique event: ' + event['event'])
-            continue
-        av, bv = dict(same[0]), dict(event)
+        av, bv = dict(left_by_key[key]), dict(right_by_key[key])
         if not rng:
             av.pop('rng', None)
             bv.pop('rng', None)
-        differences = structural_differences(av, bv, event['event'], allow_static=allow_static)
+        differences = structural_differences(av, bv, key[0], allow_static=allow_static)
         unsupported = [d for d in differences if 'single_backend_value' not in d]
         if unsupported:
-            issues.append('Event structure/scalar state mismatch: ' + event['event'] + ': ' + str(unsupported))
+            issues.append('Event structure/scalar state mismatch: ' + key[0] + ': ' + str(unsupported))
         accepted_metadata.extend(d for d in differences if 'single_backend_value' in d)
     if not count:
         issues.append('No arrays compared')
