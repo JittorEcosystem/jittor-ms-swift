@@ -1,0 +1,135 @@
+{
+  "job": {
+    "id": "155312",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:02:09",
+    "node": "cscg-qh04",
+    "device": "NVIDIA GeForce RTX 4090"
+  },
+  "test": {
+    "nodeid": "test_public_lisa_sft.py::test_public_lisa_sft_seed42_three_steps_against_native",
+    "pytest": "1 passed in 126.57s",
+    "classification": "task-local adaptation of upstream public full-SFT test; not unchanged upstream test and not upstream LISA node",
+    "seed": 42,
+    "steps": 3,
+    "dtype": "float32",
+    "full_tuner": true,
+    "lisa_activated_layers": 2,
+    "lisa_step_interval": 1,
+    "active_layers_by_step": {
+      "1": [
+        2,
+        3
+      ],
+      "2": [
+        4,
+        5
+      ],
+      "3": [
+        6,
+        7
+      ]
+    },
+    "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+    "fallback_before_after": [
+      0,
+      0
+    ],
+    "exact_command": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate-rsqrt-CUDA14/bin/python -m pytest -q -p no:cacheprovider --confcutdir=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-14/test-source-identity-20261104 /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-14/test-source-identity-20261104/test_public_lisa_sft.py::test_public_lisa_sft_seed42_three_steps_against_native"
+  },
+  "downstream_install": {
+    "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "base_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+    "task_local_vcs_commit": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+    "commit_message": "Freeze CUDA14 Swift compatibility pins for LISA acceptance",
+    "worktree_clean": true,
+    "PEP610_direct_url": {
+      "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-14/downstream-vcs-20261104",
+      "vcs_info": {
+        "commit_id": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+        "requested_revision": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+        "vcs": "git"
+      }
+    },
+    "record_hashes_verified": 8,
+    "package_source_manifest": {
+      "jittor_ms_swift/__init__.py": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3"
+    },
+    "recipe_file_hashes": {
+      "compatibility.json": "62a944396a704b3472aa6325167cdd8efcae81b032c572a0de4d76fc03af9bfc",
+      "support/training-protocol.json": "31449d7c8c724a509b8d078db642c5da256e4db073fa22558e4720a81784f9f4"
+    },
+    "recipe_sha256": "6cca3265e6ae68845ca09a6e905047587f6b0ba3f6e17132fc32e80d1615ba79",
+    "commit_patch_sha256": "1fc554b3bb97189748f4f60608f11a3e359d463b539adba87a36a610211effa9"
+  },
+  "frameworks": {
+    "ms_swift_version": "4.5.2",
+    "ms_swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "ms_swift_archive_sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+    "jittor": {
+      "version": "2.0.2",
+      "commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "record_sha256": "f2522cb30e70b1eff4810085c2c7b926357de9aabda8a491cc5e2f1864adfa74"
+    },
+    "jittor_compat": {
+      "version": "2.0.2",
+      "commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "record_sha256": "c6f0557b178564876a3b7a54e0d504ffedbc43a386fed5d23c2523dec2874ccd"
+    }
+  },
+  "comparison": {
+    "passed": true,
+    "fields_compared": 2361,
+    "numeric_fields": 609,
+    "exact_fields": 1752,
+    "failed_fields": 0,
+    "limits": {
+      "parameter_max_scaled": 0.02,
+      "gradient_state_max_scaled": 0.02,
+      "loss": 0.005
+    },
+    "max_scaled_by_family": {
+      "param/": 0.011630618246272206,
+      "grad/": 0.003449240466579795,
+      "state/": 0.0004808680387213826,
+      "loss": 3.4923284173496447e-06
+    }
+  },
+  "historical_integrity_note": {
+    "previous_unfixed_attempt": "154884 passed the adapted regression but its then-installed downstream source was represented by a dirty worktree; its preflight dirty-diff hash a5a1384b60597fe5ce1d70a4dc150f3ae2a48e060293755bf421949f8d5137a9 was not reproducible from the later current checkout. Preserve that historical value and evidence unchanged.",
+    "resolution_for_current_acceptance": "A clean task-local VCS commit 529c6a8 was created from base f5c8 with only the two required compatibility recipe pin files; the exact commit was installed via pip git+file into isolated --target. The PEP610 direct_url, clean HEAD, 8 RECORD hashes, packaged source manifest, and recipe hashes were generated in the test run and match the collected artifacts. Current acceptance therefore relies on the fixed commit and runtime receipt, not on the unreproducible historical diff hash.",
+    "unchanged_official_node": "Not run: the official Alpaca dataset was not cached; no download. The nearest official test_full_sft_minimal does not enable LISA."
+  },
+  "test_source_commit": {
+    "branch": "cuda/task-lisa",
+    "commit": "87ff13582abb0d32295201a2cb9a24b962ba1159",
+    "files": [
+      "tools/task_lisa/test_public_lisa_sft.py",
+      "tools/task_lisa/run_lisa_acceptance.sbatch"
+    ]
+  },
+  "raw_files_sha256": {
+    "compare.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "compare.stdout.log": "8393cc2b7ff6618ae5586d0a839f39dbc38fa1846accf1dcb478601290a52e0a",
+    "compare_public_sft.py": "27ba5cca200d210411a5fcfad99958a60633620ad764b96d3321b00c19f9a217",
+    "comparison-seed42.json": "c78cae0fcf027bae8946ae48db1dbc906651a21304e7ccc295f77e1441db955d",
+    "downstream-529c6a8.patch": "1fc554b3bb97189748f4f60608f11a3e359d463b539adba87a36a610211effa9",
+    "probe.stderr.log": "ab1528432eb630990156c26aa34de2e573018567a7fe59b66acbfdaa4350c0c2",
+    "probe.stdout.log": "0c474094cac527a31606a173227bdeb73ac4899fdc1ef2131ce9dc34c1089c01",
+    "public_sft_probe.py": "fe75e4250a5bd3f029573e301ea521c82d7f7a2054ef7a1895bc402f5ee571a2",
+    "run.json": "950a42916848616ef6c3882fe67efb6475c84e76a5aa90c6754391e8f904061d",
+    "run_lisa_acceptance.sbatch": "7c8ee3bd17fedf1b445b6ea30e23fc7ddf9bc701aa5d4f26fafb706b324cd730",
+    "runtime-direct-urls.json": "59dcd2ccccfac367abf4fefea32a7d8a4e5b49dae4c3d97202974afe503b4fff",
+    "slurm-155312.err": "505c645e5cc805a8a90a6e0ab7327c0031c1bb4b2bced95ff71524f19f342df9",
+    "slurm-155312.out": "4616627fff9207ef1ba46c17e83c843ac4764cede7835aede6a8443d04e76a85",
+    "source-identity.json": "76536255a337da73b6a61d0b6b2b1cad3a0899edf984346ea37c9e287c67bdde",
+    "test_public_lisa_sft.py": "8e86f8bd80d85def27df3691ea4c4b0119b90834004dabf62f1b6d0b65b9de81"
+  },
+  "coordinator_review": {
+    "all_15_raw_file_hashes_verified": true,
+    "probe_and_comparator_match_delivered_source": true,
+    "raw_logs_retained_at": "artifacts/cuda-adaptation-board/evidence/CUDA-14-test-acceptance-155312",
+    "scope": "New public-entry LISA integration regression with local inputs and deterministic active-layer schedule; not an unchanged official node. Historical dirty-source result and strict0.005 parameter failures retained. Actual core/compat fa124, not current global507."
+  }
+}

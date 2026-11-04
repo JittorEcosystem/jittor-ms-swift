@@ -1,0 +1,23 @@
+{
+  "direct_url": {
+    "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-14/downstream-vcs-20261104",
+    "vcs_info": {
+      "commit_id": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+      "requested_revision": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+      "vcs": "git"
+    }
+  },
+  "distribution_version": "2.0.0.dev1",
+  "downstream_commit": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+  "downstream_worktree_clean": true,
+  "recipe_hashes": {
+    "compatibility.json": "62a944396a704b3472aa6325167cdd8efcae81b032c572a0de4d76fc03af9bfc",
+    "support/training-protocol.json": "31449d7c8c724a509b8d078db642c5da256e4db073fa22558e4720a81784f9f4"
+  },
+  "recipe_sha256": "6cca3265e6ae68845ca09a6e905047587f6b0ba3f6e17132fc32e80d1615ba79",
+  "record_hashes_verified": 8,
+  "source_manifest": {
+    "jittor_ms_swift/__init__.py": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3"
+  },
+  "source_manifest_scope": "all tracked jittor_ms_swift package files"
+}

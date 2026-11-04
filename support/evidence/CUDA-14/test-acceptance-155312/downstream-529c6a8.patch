@@ -1,0 +1,39 @@
+From 529c6a8cdcb98a9bf3b8411291fc048ed350f5a1 Mon Sep 17 00:00:00 2001
+From: XinShen <xinshen@local.invalid>
+Date: Wed, 4 Nov 2026 19:56:19 +0800
+Subject: [PATCH] Freeze CUDA14 Swift compatibility pins for LISA acceptance
+
+---
+ compatibility.json             | 2 +-
+ support/training-protocol.json | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/compatibility.json b/compatibility.json
+index a157c0a..bf0180e 100644
+--- a/compatibility.json
++++ b/compatibility.json
+@@ -9,7 +9,7 @@
+     "4.5.2"
+   ],
+   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+-  "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
++  "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+   "framework_version": "2.0.2",
+   "compat_version": "2.0.2",
+   "private_adapter_required": false,
+diff --git a/support/training-protocol.json b/support/training-protocol.json
+index 94b3f73..dfb61ad 100644
+--- a/support/training-protocol.json
++++ b/support/training-protocol.json
+@@ -4,7 +4,7 @@
+   "upstream_repository": "https://github.com/modelscope/ms-swift",
+   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+   "upstream_version": "4.5.2",
+-  "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
++  "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+   "devices": [
+     "cpu",
+     "cuda"
+-- 
+2.52.0
+

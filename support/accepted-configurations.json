@@ -3902,8 +3902,19 @@
       "limitations_zh": "用户批准比较协议调整后，对已有结果事后复核；不是实现修复或重新训练。原Slurm FAILED与旧门槛失败保留。仅seed42三步，不声称3seed、其他模型/精度/恢复/多卡/性能或当前全局507742d pin通过。",
       "limitations_en": "User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_lisa/test_public_lisa_sft.py::test_public_lisa_sft_seed42_three_steps_against_native"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "155312",
+        "receipt": "support/evidence/CUDA-14/test-acceptance-155312/acceptance-manifest.json",
+        "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "tested_checkout_commit": "529c6a8cdcb98a9bf3b8411291fc048ed350f5a1",
+        "scope": "New public-entry LISA regression, local existing Qwen2-0.5B/JSONL, seed42 three steps, deterministic2-layer schedule,2361 comparison fields0failed under user-approved parameter0.02/gradstate0.02/loss0.005, fallback0. Clean task-local VCS installation and runtime PEP610/RECORD/source manifest verified. Original official inputs not run; original strict failures and historical dirty-source receipt retained; not global507 acceptance."
       }
     },
     "examples/train/base_to_chat": {

@@ -1,0 +1,37 @@
+{
+  "jittor": {
+    "direct_url": {
+      "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare",
+      "vcs_info": {
+        "commit_id": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "requested_revision": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "vcs": "git"
+      }
+    },
+    "version": "2.0.2"
+  },
+  "jittor-compat": {
+    "direct_url": {
+      "subdirectory": "compat",
+      "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare",
+      "vcs_info": {
+        "commit_id": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "requested_revision": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "vcs": "git"
+      }
+    },
+    "version": "2.0.2"
+  },
+  "ms-swift": {
+    "direct_url": {
+      "archive_info": {
+        "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+        "hashes": {
+          "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+        }
+      },
+      "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+    },
+    "version": "4.5.2"
+  }
+}
