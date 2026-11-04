@@ -926,7 +926,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B BF16 public full SFT with DFT on one CUDA GPU: four finite-loss steps and258459 changed q_proj elements; native/CUDA fixed-logit error2.98e-8. DFT dispatch is supported by effective configuration and pinned installed source, without dynamic hook events. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

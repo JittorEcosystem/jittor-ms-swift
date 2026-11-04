@@ -1,9 +1,13 @@
-# CUDA-28: DFT full-parameter SFT
+# CUDA-28：DFT全参数训练限定验证
 
-This is a bounded execution of the official [DFT example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/dft.sh), pinned to the same `ms-swift` source used by this repository. It keeps `--tuner_type full` and `--enable_dft_loss true`; it substitutes the already-cached Qwen2-0.5B model and a fixed four-row local JSONL, then limits the run to one CUDA device, one epoch/four optimizer steps, batch size 1, and maximum length 64.
+[English](CUDA-28.en.md)
 
-The base model, rows, upstream Swift source, and candidate framework source are read-only inputs. The run captures the public CLI arguments and verifies a real full-parameter update. Its runtime trace did not capture the lazy-loaded trainer call (`dft_runtime_trace_events` is 0), so the result does not claim dynamic branch observation. Instead, the recorded evidence checks the exact pinned Swift trainer source dispatch, `enable_dft_loss=true` in the saved CLI arguments, the helper's DFT equation, and native-PyTorch/CUDA parity on identical fixed logits. The run completed four optimizer steps with finite loss values; the final checkpoint changed 258,459 elements of `model.layers.0.self_attn.q_proj.weight`.
+在新仓实际安装提交 `ebc275bc18fab10c84df655c8c8bbb38bec73ccd`（完整准确SHA以配置登记为准）、Jittor/compat `f82913e38fbf0487e64a898449a75e1021e520c4`、Swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` 上，使用官方公开 `swift sft` 及 `--tuner_type full --enable_dft_loss true`。复用Qwen2-0.5B和四条本地对话，实际保存参数为BF16、batch size1、max length64、learning rate5e-5、一个epoch/四步。
 
-The machine-readable result and model-independent checks are in [`evidence/CUDA-28/result.json`](../../../evidence/CUDA-28/result.json). The four training losses were 0.10530, 0.00957, 0.09106, and 0.09193. Fixed-logit native/CUDA parity had maximum absolute error `2.98e-8`.
+四步loss均有限，分别为0.10530、0.00957、0.09106、0.09193。checkpoint中的 `model.layers.0.self_attn.q_proj.weight` 有258459个元素变化，最大绝对变化0.00015259；不声称全部参数都已逐项核验。固定logits的独立原生PyTorch与CUDA候选DFT loss最大绝对差为2.98e-8。
 
-The repository's default framework pin remains unchanged. This task records its explicit candidate runtime pin separately: Jittor/Jittor-compat `f82913e38fbf0487e64a898449a75e1021e520c4`, downstream package `ebc275bc18fab10c84df655c8c8bbb38bec73ccd`, and upstream ms-swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2`.
+动态分派观察器记录为0，因此不能声称已动态捕获DFT调用。证据是本次实际保存的 `enable_dft_loss=true`、固定已安装Trainer到DFT helper的源码分派以及helper的CE×exp(-CE)独立对照。没有替换DFT数学。
+
+训练作业153896保留原 `FAILED1:0`：四步和checkpoint完成，收尾验证器因源码字符串匹配假设退出。修正验证器后，独立作业153923 `COMPLETED0:0`，只检查已有产物，没有重训。
+
+[精确配置及证据哈希](../../../support/accepted-configurations.json)，[简洁结果](../../../evidence/CUDA-28/result.json)。这是单卡BF16短样本功能证据，不是全仓测试、完整跨后端训练数值对齐、质量、性能、多卡或恢复结论；不外推当前全局507742d pin。

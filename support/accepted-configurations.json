@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T03:29:49.967453+00:00",
+  "recorded_at": "2026-11-04T04:17:19.413544+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3810,6 +3810,72 @@
       ],
       "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
       "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim."
+    },
+    "examples/train/full/dft.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B单卡BF16公开full SFT启用DFT，四步有限loss、q_proj258459元素变化；固定logits原生/CUDA误差2.98e-8。DFT分派由实际配置与固定已安装源码验证，无动态hook事件。",
+      "scope_en": "Qwen2-0.5B BF16 public full SFT with DFT on one CUDA GPU: four finite-loss steps and258459 changed q_proj elements; native/CUDA fixed-logit error2.98e-8. DFT dispatch is supported by effective configuration and pinned installed source, without dynamic hook events.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B",
+          "framework_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "downstream_source_commit": "ebc275bc18fab10c84df655c8c8bbb38bec73ccd",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "measurement_delivery_commit": "bd180b0cbb3d214d24639c3b0b5c8b5dc1749476",
+          "dtype": "bfloat16",
+          "bf16": true,
+          "fp16": false,
+          "tuner_type": "full",
+          "enable_dft_loss": true,
+          "optimizer_steps": 4,
+          "num_train_epochs": 1,
+          "learning_rate": 5e-05,
+          "max_length": 64,
+          "batch_size": 1,
+          "sample_count": 4,
+          "job_id": "153896",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "failure_stage": "post-training wrapper validation",
+          "corrected_artifact_validation_job": "153923",
+          "corrected_artifact_validation_state": "COMPLETED0:0",
+          "dft_runtime_trace_events": 0,
+          "dispatch_evidence": "fixed installed trainer source plus actual saved enable_dft_loss argument; not dynamically observed",
+          "fixed_logits_max_abs_error": 2.9802322387695312e-08,
+          "training_losses": [
+            0.10529574751853943,
+            0.009574152529239655,
+            0.09105570614337921,
+            0.09193047136068344
+          ],
+          "updated_parameter": "model.layers.0.self_attn.q_proj.weight",
+          "changed_elements": 258459,
+          "max_abs_parameter_delta": 0.000152587890625,
+          "result_at_recorded_revision": "bounded_public_dft_training_and_source_config_validation_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda28-result.json",
+          "archive_filename": "result.json",
+          "sha256": "8fb11011c016d7378fc701cd476d2088ad904ef8afc2a3e0d681d7a667e467e9"
+        },
+        {
+          "id": "cuda28-fixed-logits-native.json",
+          "archive_filename": "fixed-logits-native.json",
+          "sha256": "2e1caa67a1ffd467548eacb9ce8331c9cf7674f2bae9d258015607d2fded4b6b"
+        },
+        {
+          "id": "cuda28-official-dft.sh",
+          "archive_filename": "official-dft.sh",
+          "sha256": "3e663f894945a7cced2a0fc9031d79c8ad34ee1d8a2d875b0a548c294bbcb774"
+        }
+      ],
+      "limitations_zh": "仅限该四行短样本BF16配置；原训练作业FAILED保留，独立产物验收153923通过且未重训。动态DFT分派捕获为0，不声称已动态观察调用或完整loss/梯度/参数跨后端对齐；只抽查q_proj更新，不声称所有参数变化。非全库测试、训练质量、性能、其他模型/精度/多卡/恢复或全局507742d支持。",
+      "limitations_en": "Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim."
     }
   }
 }
