@@ -55,6 +55,14 @@ mkdir -p "$TASK/tmp/${SLURM_JOB_ID}"
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
 cp "$SOURCE/examples/train/full/cuda28_dft_trace.py" "$TASK/env/sitecustomize.py"
 
+cd "$TASK/core-source"
+printf 'core_lock_source_commit=%s\n' "$(git rev-parse HEAD)"
+"$PYTHON" -m pytest -q -s -p no:cacheprovider \
+  --junitxml="$RUN_DIR/core-lock-regression.xml" \
+  tests/runtime/test_lock.py::TestBuildLockIsShared::test_fork_child_cannot_enter_while_parent_holds_the_build_lock \
+  tests/runtime/test_lock.py::TestBuildLockIsShared::test_fork_child_lock_reopen_failure_is_reported_without_releasing_parent \
+  2>&1 | tee "$RUN_DIR/core-lock-regression.log"
+
 cd "$SOURCE"
 printf 'job=%s host=%s repo_commit=%s nodeid=%s\n' "$SLURM_JOB_ID" "$SLURMD_NODENAME" "$(cat "$SOURCE/.codex-source-commit")" "$NODE"
 printf 'exact_test_command=%s -m pytest -q -s -p no:cacheprovider --junitxml=%s %s\n' "$PYTHON" "$RUN_DIR/pytest-results.xml" "$NODE"
