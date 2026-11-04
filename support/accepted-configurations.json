@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T09:11:05.611342+00:00",
+  "recorded_at": "2026-11-04T09:25:53.041074+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3940,8 +3940,19 @@
       "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
       "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "upstream/snapshot/tests/train/test_sft.py::test_lora_sft_minimal"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154899",
+        "receipt": "support/evidence/CUDA-26-test-case-receipt.json",
+        "scope": "Configuration-adapted official nodes; local Base model and 3/1 split, one step, one GPU, packing disabled, SDPA, report_to none; zero NLG scores do not establish quality. Original failed functional job153785 retained.",
+        "new_repository_commit": "272274859fb528a9ba0fd22f4d6c530074f1a5b3",
+        "actual_core_commit": "f82913e38fbf0487e64a898449a75e1021e520c4"
       }
     },
     "examples/train/predict_with_generate": {
@@ -4002,8 +4013,19 @@
       "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
       "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "upstream/snapshot/tests/train/test_sft.py::test_predict_with_generate"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154899",
+        "receipt": "support/evidence/CUDA-26-test-case-receipt.json",
+        "scope": "Configuration-adapted official nodes; local Base model and 3/1 split, one step, one GPU, packing disabled, SDPA, report_to none; zero NLG scores do not establish quality. Original failed functional job153785 retained.",
+        "new_repository_commit": "272274859fb528a9ba0fd22f4d6c530074f1a5b3",
+        "actual_core_commit": "f82913e38fbf0487e64a898449a75e1021e520c4"
       }
     },
     "examples/train/full/dft.sh": {

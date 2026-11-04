@@ -1,0 +1,123 @@
+{
+  "task_ids": [
+    "CUDA-26",
+    "CUDA-27"
+  ],
+  "task_paths": [
+    "examples/train/base_to_chat",
+    "examples/train/predict_with_generate"
+  ],
+  "audit_status": "passed",
+  "new_repository_commit": "272274859fb528a9ba0fd22f4d6c530074f1a5b3",
+  "framework_core_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+  "swift_source": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "version": "4.5.2",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "test_file": {
+    "path": "upstream/snapshot/tests/train/test_sft.py",
+    "sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3"
+  },
+  "existing_matching_test_evidence": "Slurm job 154899 executed the two mapped official pytest nodeids against the unchanged upstream test file.",
+  "prior_functional_evidence_note": "Slurm job 153785 ran a public SFT/generate workflow but did not execute pytest nodeids; it is not accepted as test-case evidence.",
+  "official_input_availability": {
+    "Qwen2-7B-Instruct": "cache directory has only a 45-byte .mdl marker; model weights/config are absent.",
+    "AI-ModelScope/alpaca-gpt4-data-en": "not found in ModelScope/Hugging Face caches inspected; download disabled by task instruction.",
+    "approved_local_alternative": {
+      "model": "cached Qwen2-0.5B Base",
+      "training_rows": 3,
+      "held_out_rows": 1,
+      "fixture_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af"
+    }
+  },
+  "planned_test_cases": [
+    {
+      "nodeid": "upstream/snapshot/tests/train/test_sft.py::test_lora_sft_minimal",
+      "line": 425,
+      "command": "python -m pytest -p cuda26_test_adapter upstream/snapshot/tests/train/test_sft.py::test_lora_sft_minimal upstream/snapshot/tests/train/test_sft.py::test_predict_with_generate -vv --tb=short --capture=tee-sys",
+      "mode": "configuration-adapted official test; test function/file unchanged",
+      "differences": [
+        "Qwen/Qwen2-0.5B model ID replaced by cached local Qwen2-0.5B Base directory",
+        "remote Alpaca #20 dataset replaced by approved local 3-row training split",
+        "max_steps=2 replaced by max_steps=1; batch and accumulation set to 1 for the existing one-GPU task budget",
+        "split ratio set to 0 so the 3-row local training input is not split again",
+        "report_to=none disables TensorBoard reporting unavailable in the installed environment",
+        "the interactive infer_main call receives a scripted prompt followed by exit; the original infer_main implementation runs unchanged"
+      ],
+      "test_file_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+      "device": "NVIDIA GeForce RTX 4090",
+      "job_id": "154899",
+      "exit_code": 0,
+      "passed": true,
+      "failed": false,
+      "skipped": false,
+      "fallback": {
+        "before": 0,
+        "after": 0
+      },
+      "checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/test-acceptance-154899/test_lora_sft_minimal/v0-20261104-165209/checkpoint-1",
+      "runtime_report_sha256": "67b61af8f7f8849413a836ead3690d6a101119d24e9cb041bd882223d23ae49e",
+      "raw_log_sha256": "0d9ab892b3dd22a2ec47cccf68d5b91b79414f93f8615ef56c042147557c6df2"
+    },
+    {
+      "nodeid": "upstream/snapshot/tests/train/test_sft.py::test_predict_with_generate",
+      "line": 283,
+      "command": "python -m pytest -p cuda26_test_adapter upstream/snapshot/tests/train/test_sft.py::test_lora_sft_minimal upstream/snapshot/tests/train/test_sft.py::test_predict_with_generate -vv --tb=short --capture=tee-sys",
+      "mode": "configuration-adapted official test; test function/file unchanged",
+      "differences": [
+        "Qwen2-7B-Instruct replaced by cached local Qwen2-0.5B Base",
+        "ModelScope Alpaca #400 replaced by approved local 3-row training and 1-row held-out split",
+        "one optimizer step, one-GPU batch/accumulation, packing disabled, flash_attn replaced by sdpa for cached supported configuration",
+        "local eval JSONL supplied and eval_steps=1/max_new_tokens=8 added to exercise generated prediction",
+        "report_to=none disables TensorBoard reporting unavailable in the installed environment"
+      ],
+      "test_file_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+      "device": "NVIDIA GeForce RTX 4090",
+      "job_id": "154899",
+      "exit_code": 0,
+      "passed": true,
+      "failed": false,
+      "skipped": false,
+      "fallback": {
+        "before": 0,
+        "after": 0
+      },
+      "checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/test-acceptance-154899/test_predict_with_generate/v0-20261104-165242/checkpoint-1",
+      "runtime_report_sha256": "9eb70806a657b5e08e9045a2594601b8b326829a44cd8a89d303618cba5e9bc0",
+      "raw_log_sha256": "0d9ab892b3dd22a2ec47cccf68d5b91b79414f93f8615ef56c042147557c6df2"
+    }
+  ],
+  "acceptance_adapter": "tools/task_base_to_chat/cuda26_test_adapter.py (task-local pytest plugin; adapts SftArguments, scripts console input for the existing interactive infer_main call, and adds checkpoint/prediction/metric/runtime assertions; preserves official test source and workflow call path)",
+  "execution": {
+    "job_id": "154899",
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "pytest_summary": "2 passed, 3 warnings in 49.10s",
+    "new_repository_commit": "272274859fb528a9ba0fd22f4d6c530074f1a5b3",
+    "test_file_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+    "framework_core_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "swift_version": "4.5.2",
+    "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "raw_log_sha256": "0d9ab892b3dd22a2ec47cccf68d5b91b79414f93f8615ef56c042147557c6df2",
+    "labels_sha256": "b5d8977d3a8bd9d0227cb990e89669c6c63332c71c5bc3e10db747e4d91423da",
+    "raw_generation_token_ids_sha256": "a80453986b19823290462260caa296930637ec280f9340b32790171391104c45",
+    "generated_response": "Hello is a greeting that is used to",
+    "held_out_reference": "你好。",
+    "eval_rouge_1": 0.0,
+    "eval_rouge_2": 0.0,
+    "eval_rouge_l": 0.0,
+    "eval_bleu_4": 0.0,
+    "evidence_root": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/test-acceptance-154899"
+  },
+  "test_log": "tasks/CUDA-26/runs/test-acceptance-154899/pytest.log",
+  "coordinator_review": {
+    "reviewed_at": "2026-11-04T09:25:53.041074+00:00",
+    "test_source_unchanged": true,
+    "raw_log_and_two_runtime_report_hashes_independently_verified": true,
+    "observer_source_commit": "272274859fb528a9ba0fd22f4d6c530074f1a5b3",
+    "observer_source_sha256": "c32af07e62a606d999618001a94d1efcc410ee110f0331afb9c3ec1c6c536379",
+    "classification": "Configuration-adapted official nodes; local Base model and 3/1 split, one step, one GPU, packing disabled, SDPA, report_to none; zero NLG scores do not establish quality. Original failed functional job153785 retained.",
+    "raw_log_archive": "artifacts/cuda-adaptation-board/evidence/CUDA-26-test-acceptance/154899/pytest.log"
+  }
+}
