@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-28",
+  "status": "not_qualified_against_fp64_atol_1e-6",
+  "candidate": {
+    "new_repository_commit": "2c72915c6a7bd6ae888aea7aa7a2a5bd0110036d",
+    "framework_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "compat_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "swift_version": "4.5.2",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "execution": {
+    "job_id": "155320",
+    "node": "cscg-qh04",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "torch_version": "2.0.2",
+    "jittor_version": "2.0.2",
+    "compat_version": "2.0.2",
+    "integration_version": "2.0.0.dev1",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "pytest_tests": 1,
+    "pytest_failures": 1,
+    "failure_is_original_fp64_gate": true,
+    "checkpoint_reused_from_job": "155155",
+    "checkpoint": "runs/dft-accept-155155/sft/v0-20261104-183453/checkpoint-4",
+    "model_class": "Qwen2ForCausalLM",
+    "trainer_class": "Seq2SeqTrainer",
+    "template_class": "Template",
+    "logits_shape": [1, 5, 151936],
+    "active_tokens": 4,
+    "mask_token_loss": 0.0,
+    "helper_calls": [true],
+    "enable_dft_loss": true,
+    "cuda_placement": "cuda:0"
+  },
+  "comparison": {
+    "original_gate": {
+      "rtol": 1e-5,
+      "atol": 1e-6,
+      "reference": "FP64 stable CPU logsumexp over an immutable snapshot of the exact logits passed to the actual Swift helper",
+      "passed": false
+    },
+    "actual_vs_repeated_fp32_helper_formula": {
+      "reference": "captured FP32 cross_entropy result from the real helper, multiplied by exp(-CE)",
+      "max_absolute_error": 0.0,
+      "max_relative_error": 0.0,
+      "max_ulp": 0,
+      "passed_at_original_1e-6_atol": true
+    },
+    "logits_snapshot_integrity": {
+      "max_absolute_change_model_output_to_helper_ce_input": 0.0,
+      "interpretation": "The discrepancy is not caused by reading an aliased or mutated logits Var."
+    },
+    "fp64_reference_summary": {
+      "max_absolute_dft_error": 4.052164975790835e-06,
+      "mean_absolute_dft_error_over_active_tokens": 1.104333756808447e-06,
+      "max_relative_dft_error": 0.06048845982797293,
+      "max_ulp_after_fp32_rounding": 556925,
+      "interpretation": "The large ULP count is on a DFT value near 6.7e-5; absolute and relative errors are reported alongside it."
+    }
+  },
+  "per_token": [
+    {
+      "index": 0,
+      "label_id": 27856,
+      "active": true,
+      "fp32_helper_ce": 11.665946960449219,
+      "fp64_stable_ce": 11.665948171467335,
+      "actual_dft": 0.00010010680125560611,
+      "fp64_stable_dft": 0.00010010669549227555,
+      "absolute_error": 1.057633305614385e-10,
+      "relative_error": 1.0565060612713904e-06,
+      "ulp_to_fp64_rounded_f32": 15
+    },
+    {
+      "index": 1,
+      "label_id": 13,
+      "active": true,
+      "fp32_helper_ce": 1.53533935546875,
+      "fp64_stable_ce": 1.5353392479795858,
+      "actual_dft": 0.3306853771209717,
+      "fp64_stable_dft": 0.3306853754766563,
+      "absolute_error": 1.6443154060574727e-09,
+      "relative_error": 4.97244670613971e-09,
+      "ulp_to_fp64_rounded_f32": 0
+    },
+    {
+      "index": 2,
+      "label_id": 151645,
+      "active": true,
+      "fp32_helper_ce": 0.000762939453125,
+      "fp64_stable_ce": 0.0007625925211343088,
+      "actual_dft": 0.0007623576675541699,
+      "fp64_stable_dft": 0.0007620111954664945,
+      "absolute_error": 3.464720876754021e-07,
+      "relative_error": 0.000454681098829914,
+      "ulp_to_fp64_rounded_f32": 5952
+    },
+    {
+      "index": 3,
+      "label_id": 198,
+      "active": true,
+      "fp32_helper_ce": 6.29425048828125e-05,
+      "fp64_stable_ce": 6.699519994413095e-05,
+      "actual_dft": 6.293854676187038e-05,
+      "fp64_stable_dft": 6.699071173766122e-05,
+      "absolute_error": 4.052164975790835e-06,
+      "relative_error": 0.06048845982797293,
+      "ulp_to_fp64_rounded_f32": 556925,
+      "logsumexp_fp64": 22.28037095027807,
+      "target_logit_fp32": 22.280303955078125,
+      "fp32_operand_spacing": 1.9073486328125e-06,
+      "ce_error_in_operand_spacings": 2.124779388308525,
+      "eps32_times_operand_magnitudes": 5.312046397370838e-06,
+      "dft_derivative_abs": 0.9998660163324465,
+      "explanation": "The helper's FP32 cross_entropy loses about 4.05e-6 when logsumexp and the target logit, both about 22.28, are subtracted to obtain a CE of about 6.70e-5. DFT's derivative at this CE is about 0.999866, so the CE error transfers almost unchanged to the DFT loss. The FP32 DFT multiplication itself matches its captured helper formula exactly."
+    }
+  ],
+  "attempts": [
+    {
+      "job_id": "155215",
+      "result": "failed",
+      "meaning": "The first absolute-tolerance comparison against a reference computed from an unsnapshotted Jittor Var; not used to attribute the error."
+    },
+    {
+      "job_id": "155222",
+      "result": "passed_with_atol_3e-6",
+      "meaning": "Candidate-only pass; this relaxed result is not accepted as satisfying the original 1e-6 gate."
+    },
+    {
+      "job_id": "155314",
+      "result": "failed_atol_1e-6",
+      "meaning": "FP64 audit used a logits view read after helper execution; superseded by immutable pre-helper input snapshots in job 155320."
+    },
+    {
+      "job_id": "155320",
+      "result": "failed_atol_1e-6",
+      "meaning": "Exact pre-helper logits/labels and actual helper CE were captured; strict FP64 mismatch is reproducible and localized to FP32 CE reduction/subtraction."
+    }
+  ],
+  "artifacts": {
+    "numeric_arrays_remote_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155320/real-dft-numeric-arrays.npz",
+    "numeric_arrays_sha256": "be5303ceb4df1377d1568e399382534a1cb8049b0c0ac69c3945eba963b3c791",
+    "receipt_sha256": "c7c5141fba097b1b52597c68424517c02cd1aa3dbf1e0c88c4ae1f0dc2ecb4e5",
+    "junit_sha256": "4725dfd3e0385e2ad159b2f84a3ab88ce63bb021b3b4fb3146d81d9586cd7dd1",
+    "pytest_log_sha256": "3a44cac3030ea1b98ba22aa36a00d0474b30f5464c829c9ce18e8e7a182ec04e",
+    "trace_sha256": "929ccbcb4e6728805d93e1015153a1e667c9305cd128381b82eba06111015e94",
+    "test_source_sha256": "60e8981e884a04de19133bc4b5f274bc3aa4df73847ac6023f3a5176ab019e47"
+  },
+  "proposed_precision_protocol_not_yet_adopted": {
+    "scope": "The fixed Qwen2-0.5B, Swift 4.5.2, Jittor/compat 2.0.2 CUDA recipe only; collect more batches/seeds before any wider claim.",
+    "gate_a_dft_dispatch_and_fp32_equation": "Keep rtol=1e-5, atol=1e-6 between actual trainer DFT output and CE32*exp(-CE32), where CE32 is captured before the helper's in-place DFT scaling. This run's max error is 0 and max ULP is 0.",
+    "gate_b_fp64_accuracy_audit": "For each active token define CE64=logsumexp64(z)-z_y and tau_CE=eps32*(|logsumexp64(z)|+|z_y|). Require |CE32-CE64| <= tau_CE and |DFT32-DFT64| <= max_{c between CE32 and CE64}|exp(-c)*(1-c)|*tau_CE + 0.5*spacing_fp32(DFT32). Record absolute/relative error and ULP; masked tokens must be exactly zero.",
+    "observed_support": "All four active tokens satisfy this operand-scaled error envelope in this run. The largest normalized CE error was 0.763. For the worst token, tau_CE=5.312046397370838e-6, the derivative-scaled DFT envelope is 5.311334669912304e-6 before the half-output-ULP allowance, and the observed DFT absolute error was 4.052164975790835e-6.",
+    "decision": "This is a numeric protocol proposal, not a passing result under the original strict FP64 atol=1e-6 gate. Do not widen the repository-wide gate or pin based on this single short run."
+  }
+}

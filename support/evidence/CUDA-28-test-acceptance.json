@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "task_id": "CUDA-28",
-  "status": "passed",
+  "status": "not_qualified_against_fp64_atol_1e-6",
   "integration_repository": {
     "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
     "branch": "cuda/task-dft-newrepo-test",
@@ -64,6 +64,7 @@
       "receipt_sha256": "facd5496180cd793c19c83348ee657699f62ee757fd9c8b2949c956d4496d7fe"
     },
     "real_model_integration": {
+      "status": "diagnostic_only_at_atol_3e-6",
       "candidate_commit": "64eb23e64994e2b87f80df2beaa91d034aac41d3",
       "slurm_job_id": "155222",
       "node": "cscg-qh04",
@@ -92,6 +93,19 @@
       "pytest_log_sha256": "e1f1a73d4045c6b82b009a4ba53a9ff7d64809724aaab63ec39378529701d062"
     }
   },
+  "precision_investigation": {
+    "status": "strict_fp64_gate_failed",
+    "receipt": "support/evidence/CUDA-28-real-dft-numeric-audit.json",
+    "job_id": "155320",
+    "candidate_commit": "2c72915c6a7bd6ae888aea7aa7a2a5bd0110036d",
+    "actual_dft_matches_fp32_helper_formula": true,
+    "max_absolute_error_vs_fp32_helper_formula": 0.0,
+    "max_absolute_error_vs_fp64_stable_reference": 4.052164975790835e-06,
+    "max_relative_error_vs_fp64_stable_reference": 0.06048845982797293,
+    "original_atol_1e-6_gate": "failed",
+    "root_cause": "FP32 cross_entropy cancellation when logsumexp and target logit are both approximately 22.28 but their CE difference is only approximately 6.70e-5. The DFT scaling itself exactly matches the captured FP32 helper CE formula.",
+    "proposed_condition_scaled_protocol": "See the audit receipt. The proposal is recipe-specific and not adopted as a broader gate."
+  },
   "attempts": [
     {
       "job_id": "155215",
@@ -110,5 +124,5 @@
     "dft_numeric_receipt_sha256": "af70ef425e781a1969eb0024f10509a385cd04d0d2bc630695394e39bb86e410",
     "public_sft_log_sha256": "d168d430bf9d75b4366fd31d3e54071d25410eaf5f82e22062843f41928d3179"
   },
-  "scope": "The lock tests cover the two forked-build-lock regressions. The component DFT test checks the public Swift dispatch against a native PyTorch oracle. The public CLI completed four finite-loss full-SFT steps with enable_dft_loss=true; its diagnostic hook did not capture the callback. Separately, the real-model integration test reloaded that job's saved checkpoint, constructed Swift's production SFT pipeline, template and Seq2SeqTrainer, and observed the actual CUDA forward and DFT callback. It matched CE*exp(-CE) within the recorded tolerance, differed from ordinary CE, and had zero Jittor backend fallbacks. This is targeted evidence for the pinned recipe and checkpoint, not package-wide or all-model coverage."
+  "scope": "The lock tests cover the two forked-build-lock regressions. The component DFT test checks the public Swift dispatch against a native PyTorch oracle. The public CLI completed four finite-loss full-SFT steps with enable_dft_loss=true; its diagnostic hook did not capture the callback. A real-model integration test reused that saved checkpoint and observed the actual CUDA forward and DFT callback. The DFT scaling exactly matches the captured runtime FP32 CE formula, but the original atol=1e-6 comparison against a stable FP64 reference fails by 4.05e-6 on one token due to FP32 cross-entropy cancellation. Therefore the real-model mathematical-fidelity gate is not qualified; see the separate audit and explicitly unadopted numeric protocol proposal. This is not package-wide or all-model coverage."
 }
