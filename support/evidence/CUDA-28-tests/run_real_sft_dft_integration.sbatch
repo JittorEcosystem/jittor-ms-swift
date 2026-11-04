@@ -49,6 +49,7 @@ export WANDB_DISABLED=true TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
 export CUDA28_CHECKPOINT="$CHECKPOINT" CUDA28_DATASET="$DATASET"
 export CUDA28_ITEST_OUTPUT="$RUN_DIR/no-training-output"
 export CUDA28_REAL_INTEGRATION_RECEIPT="$RUN_DIR/real-dft-receipt.json"
+export CUDA28_NUMERIC_ARRAYS="$RUN_DIR/real-dft-numeric-arrays.npz"
 export CUDA28_DFT_TRACE="$RUN_DIR/dft-dispatch.jsonl" CUDA28_DFT_PHASE=real-sft-integration
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
 cp "$SOURCE/examples/train/full/cuda28_dft_trace.py" "$TASK/env/sitecustomize.py"
