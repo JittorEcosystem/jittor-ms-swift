@@ -10,7 +10,7 @@
   },
   "test_fixture_sha256": {},
   "workflow_tool_sha256": {
-    "tools/runtime_context.py": "6368143d9110c38e8e14190877e0f8e8f330f9633f3deb89c47cba23b6406900",
+    "tools/runtime_context.py": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
     "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
     "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
     "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "f2748d9e6f571442d89b59e802c8ad76bc96b7822257780905a18ee1601b644a",
+    "tests/test_validation_report.py": "1cb67eeea5733b7ee5b48286aa2d506a92f01fdb17a71d31208354bc0572caa2",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "b49df34012a9caef803653501a628a33c6b029221e60a98e496af07ad77f5452"
+    "sha256": "bd7a54d775b13cc5cb96d007d93f775b2e764c5842433f3bb3a650132b88167e"
   },
   "previous_host_validation": {
     "passed": 157,

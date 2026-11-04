@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-03T21:57:20.728575+00:00",
+  "recorded_at": "2026-11-04T03:03:59.405595+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3522,6 +3522,77 @@
       ],
       "limitations_zh": "仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。",
       "limitations_en": "Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance."
+    },
+    "examples/eval/train_eval": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "新仓95a5953、core/compat507742d：公开SftArguments/sft_main完成Qwen2-0.5B LoRA五步训练，EvalScope1.14.1对GSM8K main/test完成10条零样本生成评估。",
+      "scope_en": "Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations.",
+      "configurations": [
+        {
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "downstream_source_commit": "95a595397692edd9eae5794c869aa6be088f4f15",
+          "entrypoint": "SftArguments/sft_main",
+          "training_steps": 5,
+          "target_modules": [
+            "all-linear",
+            "all-embedding"
+          ],
+          "modules_to_save": [
+            "all-embedding",
+            "all-norm"
+          ],
+          "evalscope_version": "1.14.1",
+          "dataset": "AI-ModelScope/gsm8k",
+          "subset": "main",
+          "split": "test",
+          "few_shot": 0,
+          "limit": 10,
+          "completed_rows": 10,
+          "accuracy": 0.2,
+          "job_id": "153749",
+          "slurm_state": "COMPLETED",
+          "exit_code": "0:0",
+          "focused_regression_job": "153699",
+          "focused_regression_result": "2 passed, 14 deselected",
+          "hardware": "RTX4090 / CUDA12.2.140 / SM89",
+          "official_pytest_state": "not_run",
+          "result_at_recorded_revision": "public_train_eval_functional_smoke_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda21-core-focused",
+          "archive_filename": "core-fix-regression-153699.out",
+          "sha256": "f2ba002050280ec0506655ce604bae5eff0458f9c1553bd31052df9d638966a6"
+        },
+        {
+          "id": "cuda21-end-to-end",
+          "archive_filename": "153749.log",
+          "sha256": "2b13c9adff626f641b0410a40a2a1ac4432471963c661322d2dec1b969d6ce8b"
+        },
+        {
+          "id": "cuda21-predictions",
+          "archive_filename": "predictions.jsonl",
+          "sha256": "0966273803ffd6c0de9c6c2dd5f5c3c92f84b3b768ca4c0fe6d3533c7be91f07"
+        },
+        {
+          "id": "cuda21-evalscope-report",
+          "archive_filename": "gsm8k.json",
+          "sha256": "7535eff317c76828897ddbf64de46df71045d0de124b4b477f341a7fa7343e2e"
+        },
+        {
+          "id": "cuda21-eval-dataset",
+          "archive_filename": "gsm8k-test.arrow",
+          "sha256": "45965b000311d1550e5619b60b5bf31cf76edebfd8b8eddc62a876fbf8c9be95"
+        }
+      ],
+      "limitations_zh": "仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。",
+      "limitations_en": "Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded."
     }
   }
 }

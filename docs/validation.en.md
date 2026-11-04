@@ -362,7 +362,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
