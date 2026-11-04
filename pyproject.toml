@@ -10,8 +10,8 @@ readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE.txt"}
 dependencies = [
-  "jittor @ https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/77236a54b5c2a6241c947a9833ac63f22cffa53e",
-  "jittor-compat @ https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/77236a54b5c2a6241c947a9833ac63f22cffa53e#subdirectory=compat",
+  "jittor @ https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "jittor-compat @ https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/507742d6c03fcad9a8609d078811dc5c4f7eea00#subdirectory=compat",
   "ms-swift @ https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "transformers==4.56.2", "peft==0.17.1", "accelerate==1.10.1", "trl==0.26.2", "msgspec==0.19.0", "numpy==1.26.4", "pyarrow==19.0.1", "datasets==3.6.0",
 ]
