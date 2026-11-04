@@ -1058,7 +1058,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

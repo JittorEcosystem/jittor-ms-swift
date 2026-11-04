@@ -1,0 +1,110 @@
+{
+  "task_id": "CUDA-33",
+  "official_entry": "examples/train/tuners/llamapro/train.sh",
+  "upstream": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_example": "examples/train/tuners/llamapro/train.sh",
+    "official_example_sha": "verified by pinned GitHub contents API"
+  },
+  "downstream": {
+    "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "base_commit": "8a42c77a9e65161193e0c8b65a875b7b3d1b554e"
+  },
+  "installed_core": {
+    "jittor_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "evidence": "formal-candidate environment direct_url.json"
+  },
+  "model": {
+    "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "config_sha256": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+    "weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "weights_file_bytes": 988097824,
+    "safetensors_tensor_count": 290,
+    "safetensors_data_region_complete": true,
+    "model_type": "qwen2",
+    "layers_before": 24,
+    "dtype": "float32"
+  },
+  "dataset": {
+    "path": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl",
+    "rows": 4,
+    "bytes": 476,
+    "sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af"
+  },
+  "approved_validation": {
+    "tuner_type": "llamapro",
+    "new_blocks": 2,
+    "groups": 2,
+    "optimizer_steps": 3,
+    "old_blocks_frozen": true,
+    "new_blocks_have_gradients": true,
+    "new_blocks_updated": true,
+    "save_then_fresh_process_reload": true
+  },
+  "execution": {
+    "status": "bounded_training_and_fresh_process_reload_passed",
+    "train_job": "154029 FAILED1:0 after training wrapper path check",
+    "reload_job": "154102 COMPLETED0:0",
+    "metrics": {
+      "requested_steps": 3,
+      "completed_steps": 3,
+      "model": "local Qwen2-0.5B",
+      "dtype": "float32",
+      "expanded_layer_count": 26,
+      "added_block_indices": [
+        12,
+        25
+      ],
+      "old_block_trainable_parameters": 0,
+      "old_block_parameter_hashes": 288,
+      "old_block_changed_parameters": 0,
+      "new_block_trainable_parameters": 24,
+      "gradient_steps": [
+        {
+          "step": 1,
+          "block_12_nonzero_gradient_parameters": 2,
+          "block_12_gradient_l2": 0.5839856792,
+          "block_25_nonzero_gradient_parameters": 2,
+          "block_25_gradient_l2": 0.8117640084
+        },
+        {
+          "step": 2,
+          "block_12_nonzero_gradient_parameters": 12,
+          "block_12_gradient_l2": 0.4904949258,
+          "block_25_nonzero_gradient_parameters": 12,
+          "block_25_gradient_l2": 0.871444061
+        },
+        {
+          "step": 3,
+          "block_12_nonzero_gradient_parameters": 12,
+          "block_12_gradient_l2": 0.694791019,
+          "block_25_nonzero_gradient_parameters": 12,
+          "block_25_gradient_l2": 0.7192117467
+        }
+      ],
+      "updates": {
+        "block_12": {
+          "parameters": 12,
+          "changed_parameters": 9,
+          "max_abs_delta": 9.22084e-05,
+          "delta_l2": 0.0120269193
+        },
+        "block_25": {
+          "parameters": 12,
+          "changed_parameters": 10,
+          "max_abs_delta": 8.35955e-05,
+          "delta_l2": 0.0125503726
+        }
+      },
+      "adapter_config": "checkpoint-3/default/adapter_config.json",
+      "adapter_weights": "checkpoint-3/default/adapter_model.safetensors"
+    },
+    "reload_evidence": "evidence/CUDA-33/reload-154102-review.json",
+    "training_evidence": "evidence/CUDA-33/train-154029-review.json",
+    "measured_reload_source_commit": "55c03ba466f0cad13a4a7c9384166451301b85b3",
+    "final_wrapper_source_commit": "491971f2c9be06ef43cd8e63844a364073095b13",
+    "runtime_boundary": "installed corefa124/compatf829 only; declared507742d not tested"
+  }
+}

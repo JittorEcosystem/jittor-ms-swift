@@ -1,0 +1,28 @@
+{
+  "task_id": "CUDA-33",
+  "job_id": "154102",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:04:06",
+  "node": "cscg-qh04",
+  "adapter_dir": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-33/output/154029/trainer/checkpoint-3/default",
+  "adapter_artifacts": ["adapter_config.json", "adapter_model.safetensors"],
+  "inference": {
+    "fresh_process": true,
+    "swift_version": "4.5.2",
+    "validation_dataset_rows": 4,
+    "result_file": "reloaded-predictions.jsonl",
+    "result_bytes": 1474,
+    "result_sha256": "b1cfaf0e31fa65d8510ae17fae4f10649847f6b5ff98ae0823b9eccbe24f836e",
+    "generated_samples": 4,
+    "generated_tokens": 32,
+    "exit_code": 0
+  },
+  "environment_boundary": {
+    "installed_jittor_core": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "installed_jittor_compat": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "downstream_repo_commit": "55c03ba466f0cad13a4a7c9384166451301b85b3",
+    "note": "This evidence validates the actual installed fa124/f829 candidate, not the downstream pyproject's separate 507742d pin."
+  },
+  "scope": "Training was completed in job 154029 and validated separately in fresh-process inference job 154102; no training rerun occurred."
+}

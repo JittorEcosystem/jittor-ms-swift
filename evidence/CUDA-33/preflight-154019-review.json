@@ -1,0 +1,18 @@
+{
+  "task_id": "CUDA-33",
+  "job_id": "154019",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:00:09",
+  "node": "cscg-qh04",
+  "checks": {
+    "installed_core": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "installed_compat": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "cuda_tensor_value": 13.0,
+    "fallback_count": 0,
+    "swift_sft_arguments": ["tuner_type", "llamapro_num_new_blocks", "llamapro_num_groups", "external_plugins", "callbacks"],
+    "llamapro_tuner_registered": true,
+    "llamapro_config": {"model_type": "qwen2", "num_new_blocks": 2, "num_groups": 2}
+  },
+  "scope": "Environment and API preflight only; three-step training and adapter reload not yet run."
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T04:17:19.413544+00:00",
+  "recorded_at": "2026-11-04T05:02:43.319794+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3876,6 +3876,105 @@
       ],
       "limitations_zh": "仅限该四行短样本BF16配置；原训练作业FAILED保留，独立产物验收153923通过且未重训。动态DFT分派捕获为0，不声称已动态观察调用或完整loss/梯度/参数跨后端对齐；只抽查q_proj更新，不声称所有参数变化。非全库测试、训练质量、性能、其他模型/精度/多卡/恢复或全局507742d支持。",
       "limitations_en": "Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim."
+    },
+    "examples/train/tuners/llamapro": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B FP32公开LLaMAPro新增2层至26层、三步训练；旧层288组哈希不变，两新增层均有梯度及更新；adapter在新进程重载并生成4条结果。",
+      "scope_en": "Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_base_commit": "8a42c77a9e65161193e0c8b65a875b7b3d1b554e",
+          "downstream_reload_source_commit": "55c03ba466f0cad13a4a7c9384166451301b85b3",
+          "measurement_delivery_commit": "491971f2c9be06ef43cd8e63844a364073095b13",
+          "dtype": "float32",
+          "optimizer_steps": 3,
+          "tuner_type": "llamapro",
+          "new_blocks": 2,
+          "groups": 2,
+          "expanded_layers": 26,
+          "new_block_indices": [
+            12,
+            25
+          ],
+          "old_block_trainable_parameters": 0,
+          "old_block_hashes_unchanged": 288,
+          "new_block_parameter_count": 24,
+          "gradient_steps": [
+            {
+              "step": 1,
+              "block_12_nonzero_gradient_parameters": 2,
+              "block_12_gradient_l2": 0.5839856792,
+              "block_25_nonzero_gradient_parameters": 2,
+              "block_25_gradient_l2": 0.8117640084
+            },
+            {
+              "step": 2,
+              "block_12_nonzero_gradient_parameters": 12,
+              "block_12_gradient_l2": 0.4904949258,
+              "block_25_nonzero_gradient_parameters": 12,
+              "block_25_gradient_l2": 0.871444061
+            },
+            {
+              "step": 3,
+              "block_12_nonzero_gradient_parameters": 12,
+              "block_12_gradient_l2": 0.694791019,
+              "block_25_nonzero_gradient_parameters": 12,
+              "block_25_gradient_l2": 0.7192117467
+            }
+          ],
+          "updates": {
+            "block_12": {
+              "parameters": 12,
+              "changed_parameters": 9,
+              "max_abs_delta": 9.22084e-05,
+              "delta_l2": 0.0120269193
+            },
+            "block_25": {
+              "parameters": 12,
+              "changed_parameters": 10,
+              "max_abs_delta": 8.35955e-05,
+              "delta_l2": 0.0125503726
+            }
+          },
+          "job_id": "154029",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "failure_stage": "post-training wrapper expected full weights instead of adapter subdirectory",
+          "reload_job_id": "154102",
+          "reload_slurm_state": "COMPLETED",
+          "reload_exit_code": "0:0",
+          "fresh_process": true,
+          "reload_rows": 4,
+          "generated_samples": 4,
+          "generated_tokens": 32,
+          "result_at_recorded_revision": "bounded_public_llamapro_training_and_reload_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda33-train-154029-review.json",
+          "archive_filename": "train-154029-review.json",
+          "sha256": "2372c55250969e89c967ce7b8d9f59733acb0162323ac5eba400aec912a8d6fd"
+        },
+        {
+          "id": "cuda33-reload-154102-review.json",
+          "archive_filename": "reload-154102-review.json",
+          "sha256": "273cdc4f203cc4ba36ff5efdc590a263c04b495d0c97a8b15655099ebfeb9a7b"
+        },
+        {
+          "id": "cuda33-preflight-154019-review.json",
+          "archive_filename": "preflight-154019-review.json",
+          "sha256": "78c4948e832510fdbb590a4ae1e968a42ff2a4b784b7daa298af4b53769e83e2"
+        }
+      ],
+      "limitations_zh": "仅该短样本候选配置，实际corefa124/compatf829，不是声明507742d。训练作业原FAILED为收尾adapter路径检查，独立reload通过未重训；新增层分别9/12及10/12参数变化，不声称每个参数变化或训练质量、数值跨后端对齐、其他模型、性能、多卡支持。",
+      "limitations_en": "Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim."
     }
   }
 }

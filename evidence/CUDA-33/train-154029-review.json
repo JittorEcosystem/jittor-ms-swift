@@ -1,0 +1,33 @@
+{
+  "task_id": "CUDA-33",
+  "job_id": "154029",
+  "slurm_state": "FAILED",
+  "exit_code": "1:0",
+  "elapsed": "00:07:52",
+  "node": "cscg-qh04",
+  "training": {
+    "requested_steps": 3,
+    "completed_steps": 3,
+    "model": "local Qwen2-0.5B",
+    "dtype": "float32",
+    "expanded_layer_count": 26,
+    "added_block_indices": [12, 25],
+    "old_block_trainable_parameters": 0,
+    "old_block_parameter_hashes": 288,
+    "old_block_changed_parameters": 0,
+    "new_block_trainable_parameters": 24,
+    "gradient_steps": [
+      {"step": 1, "block_12_nonzero_gradient_parameters": 2, "block_12_gradient_l2": 0.5839856792, "block_25_nonzero_gradient_parameters": 2, "block_25_gradient_l2": 0.8117640084},
+      {"step": 2, "block_12_nonzero_gradient_parameters": 12, "block_12_gradient_l2": 0.4904949258, "block_25_nonzero_gradient_parameters": 12, "block_25_gradient_l2": 0.8714440610},
+      {"step": 3, "block_12_nonzero_gradient_parameters": 12, "block_12_gradient_l2": 0.6947910190, "block_25_nonzero_gradient_parameters": 12, "block_25_gradient_l2": 0.7192117467}
+    ],
+    "updates": {
+      "block_12": {"parameters": 12, "changed_parameters": 9, "max_abs_delta": 0.0000922084, "delta_l2": 0.0120269193},
+      "block_25": {"parameters": 12, "changed_parameters": 10, "max_abs_delta": 0.0000835955, "delta_l2": 0.0125503726}
+    },
+    "adapter_config": "checkpoint-3/default/adapter_config.json",
+    "adapter_weights": "checkpoint-3/default/adapter_model.safetensors"
+  },
+  "failure_after_training": "The wrapper checked for checkpoint-3/model.safetensors, while Swift saved checkpoint-3/default/adapter_model.safetensors. Consequently the reload subcommand did not run in job 154029.",
+  "scope": "Three training steps, gradient checks, frozen-weight hashes and adapter updates passed. Independent-process reload awaits the separate reload job."
+}
