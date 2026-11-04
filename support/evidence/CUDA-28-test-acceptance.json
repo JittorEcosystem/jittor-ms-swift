@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-28",
+  "status": "passed_with_trace_limitation",
+  "integration_repository": {
+    "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "branch": "cuda/task-dft-newrepo-test",
+    "execution_commit": "add29c78aba747d12d9ec8a4b1e9ce6378343117"
+  },
+  "upstream": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2"
+  },
+  "framework": {
+    "repository": "https://github.com/King-Wood-Shen/jittor",
+    "commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "version": "2.0.2",
+    "compat_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "compat_version": "2.0.2"
+  },
+  "execution": {
+    "slurm_job_id": "155155",
+    "node": "cscg-qh04",
+    "device": "NVIDIA GeForce RTX 4090 (cuda:0)",
+    "exit_code": 0,
+    "core_lock_regression": {
+      "passed": 2,
+      "failed": 0,
+      "testcases": [
+        "test_fork_child_cannot_enter_while_parent_holds_the_build_lock",
+        "test_fork_child_lock_reopen_failure_is_reported_without_releasing_parent"
+      ],
+      "junit_sha256": "69b366663d0933d620dd3bc169d09bd5ac70bb4b64e6e6c4498f6b5aeeb0ce0f"
+    },
+    "dft_trainer_regression": {
+      "passed": 1,
+      "failed": 0,
+      "nodeid": "support/evidence/CUDA-28-tests/test_trainer_dft_regression.py::test_public_trainer_dispatches_dft_and_matches_native_oracle",
+      "dft_branch_entered": true,
+      "loss_device": "cuda:0",
+      "loss_shape": [10],
+      "native_torch_oracle_allclose": true,
+      "max_absolute_error": 2.9802322387695312e-08,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "junit_sha256": "0ce3431b6f1b2ade91b5477fb034dbe765f3cbb45ace9134e657c802c0f8af57"
+    },
+    "public_sft": {
+      "entry": "bash examples/train/full/dft.sh",
+      "model": "Qwen/Qwen2-0.5B (cached local checkpoint)",
+      "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+      "tuner_type": "full",
+      "enable_dft_loss": true,
+      "global_step": 4,
+      "finite_losses": [
+        0.10647714883089066,
+        0.008290591649711132,
+        0.08912075310945511,
+        0.07563379406929016
+      ],
+      "trace_observed": false,
+      "trainer_compute_loss_trace_calls": 0,
+      "receipt_sha256": "facd5496180cd793c19c83348ee657699f62ee757fd9c8b2949c956d4496d7fe"
+    }
+  },
+  "artifacts": {
+    "dft_numeric_receipt_sha256": "af70ef425e781a1969eb0024f10509a385cd04d0d2bc630695394e39bb86e410",
+    "public_sft_log_sha256": "d168d430bf9d75b4366fd31d3e54071d25410eaf5f82e22062843f41928d3179"
+  },
+  "scope": "The lock tests cover the two forked-build-lock regressions. The DFT test exercises the public Swift trainer dispatch on CUDA and checks its loss against a native PyTorch oracle. The public CLI completed four finite-loss full-SFT steps with enable_dft_loss=true. The diagnostic hook observed no public-SFT compute_loss callback, so this run does not claim callback-level DFT tracing for the CLI path. This is not package-wide or all-model coverage."
+}
