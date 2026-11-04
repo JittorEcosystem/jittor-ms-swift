@@ -7,6 +7,13 @@ import importlib.util
 import json
 from pathlib import Path
 
+def _source_matches(direct_url, commit):
+    if not direct_url:
+        return False
+    source = json.loads(direct_url)
+    vcs_commit = source.get('vcs_info', {}).get('commit_id')
+    return vcs_commit == commit or commit in source.get('url', '')
+
 def verify_backend(torch, backend, jt=None):
     native = jt is not None and issubclass(torch.Tensor, jt.Var)
     if (backend == 'jittor') != native:
@@ -80,9 +87,9 @@ def runtime(backend, device, library, version):
                 raise RuntimeError('Installed integration payload differs from checkout')
             direct = importlib.metadata.distribution('jittor').read_text('direct_url.json')
             declared = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())['framework_source_commit']
-            record['framework_source_commit'] = declared if direct and declared in json.loads(direct).get('url', '') else None
+            record['framework_source_commit'] = declared if _source_matches(direct, declared) else None
             compat_direct = importlib.metadata.distribution('jittor-compat').read_text('direct_url.json')
-            record['compat_source_commit'] = declared if compat_direct and declared in json.loads(compat_direct).get('url', '') else None
+            record['compat_source_commit'] = declared if _source_matches(compat_direct, declared) else None
             if record['framework_source_commit'] != declared or record['compat_source_commit'] != declared or record['jittor_version'] != config['framework_version'] or record['compat_version'] != config['compat_version'] or record['integration_version'] != config['version']:
                 raise RuntimeError('Candidate framework/compat/integration source or version differs from the fixed recipe')
         try:
