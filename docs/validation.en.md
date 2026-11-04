@@ -218,7 +218,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

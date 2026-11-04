@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-02",
+  "status": "passed",
+  "upstream": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2"
+  },
+  "integration_repository": {
+    "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "branch": "cuda/adaptation",
+    "delivery_commit": "023f9fb575fb0935b741f3b9225fa74b905a7d86",
+    "execution_checkout_commit": "baa28402e73b7e83764956b791b236c5f9518774"
+  },
+  "framework": {
+    "core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "compat_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "core_version": "2.0.2",
+    "compat_version": "2.0.2",
+    "receipt_identity_verified_by": "tools/training/protocol_runtime.py::framework_identity",
+    "runtime_identity_sha256": "0fa5cd4515eaa6dea64d51b8bdf5ce533b7b8110024b32d1c6f946d99a1c5960"
+  },
+  "official_test": {
+    "path": "upstream/snapshot/tests/infer/test_transformers_engine.py",
+    "sha256": "1dacd27eb825f55fd213df70e4e2dc8072c72e9ec6bda1983f955557f6ebf536",
+    "nodeids": [
+      "upstream/snapshot/tests/infer/test_transformers_engine.py::test_batch_infer",
+      "upstream/snapshot/tests/infer/test_transformers_engine.py::test_stream_infer",
+      "upstream/snapshot/tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+    ],
+    "assertions_preserved": true,
+    "adaptation": {
+      "kind": "local test-copy model initialization only",
+      "official_snapshot_modified": false,
+      "changed_line": "Module-level TransformersEngine constructor only",
+      "replacement_model": "Existing local Qwen2.5-1.5B approved asset",
+      "test_bodies_and_assertions": "Unchanged from fixed snapshot"
+    },
+    "local_copy_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-02/test-acceptance/test_transformers_engine_local.py",
+    "local_copy_sha256": "dff9053aace0f6da603b63d90a7f86840fe53d8069fb68ccdae1a04775ab27ad",
+    "runner_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-02/test-acceptance/run_official_pytest.py",
+    "runner_sha256": "dde480f5aabf48f5de5e7671df1f8fa8f0004027d5744e88aa1292ac2f5c4e5f",
+    "slurm_script_sha256": "4496865b980e76bda4542985b54b697c3ac7dbab220ba860a7bc35fee54a3865"
+  },
+  "execution": {
+    "command": "sbatch --parsable --partition=s1 --job-name=msw-c02-tests --gres=gpu:1 --cpus-per-task=8 --mem=64G --time=00:30:00 --output=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-02/output/slurm-%j.log /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-02/official-tests/run.sh; pytest args: -p no:cacheprovider -q test_transformers_engine_local.py::test_batch_infer test_transformers_engine_local.py::test_stream_infer test_transformers_engine_local.py::test_single_infer_with_system",
+    "slurm_job_id": "154738",
+    "node": "cscg-qh04",
+    "device": "NVIDIA GeForce RTX 4090 (cuda:0)",
+    "offline": true,
+    "model_or_data_downloaded": false,
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "log_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-02/test-acceptance/154738/slurm.log",
+    "log_sha256": "0724bc4d746a429e6fcceeba963fa4c74aed4bad4dfb4a615a06c604f9d416c2",
+    "runtime_identity_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-02/test-acceptance/154738/runtime-identity.json",
+    "runtime_identity_sha256": "0fa5cd4515eaa6dea64d51b8bdf5ce533b7b8110024b32d1c6f946d99a1c5960",
+    "swift_package_sha256_entries": 532,
+    "swift_source_unchanged_during_test": true,
+    "swift_source_unchanged_basis": "Runner verified post-pytest Swift file inventory equals pre-test inventory and exited 0.",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_after_basis": "Runner asserted backend_fallback_count() equals fallback_before after pytest; process exited 0."
+  },
+  "attempts": [
+    {
+      "job_id": "154718",
+      "exit_code": 1,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "classification": "Runtime identity precondition failed before pytest collection; no test node executed.",
+      "log_sha256": "71ad9d22d60afd0df2fca994e0eef67046658dc745913afbea65f8590d14f658"
+    },
+    {
+      "job_id": "154738",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "classification": "Three tests executed and passed under verified pinned CUDA runtime.",
+      "log_sha256": "0724bc4d746a429e6fcceeba963fa4c74aed4bad4dfb4a615a06c604f9d416c2"
+    }
+  ],
+  "resource_leases": {
+    "gpu_released": true,
+    "cold_jit_released": true
+  },
+  "coordinator_review": {
+    "at": "2026-11-04T08:29:14.055323+00:00",
+    "test_function_ast_equal_to_official": true,
+    "verified_hashes": [
+      "official test file",
+      "adapted test copy",
+      "Slurm log",
+      "runtime identity"
+    ],
+    "acceptance_scope": "Three official TransformersEngine test bodies and assertions under an explicitly adapted local constructor. This is not unchanged official-input coverage or all model/precision/backend support.",
+    "constructor_changes": [
+      "Qwen/Qwen2-0.5B replaced with existing local Qwen2.5-1.5B-Instruct",
+      "explicit model_type=qwen2 and template_type=qwen2_5",
+      "explicit FP32, device_map cuda0, eager attention and use_hf=True",
+      "max_batch_size=4 retained"
+    ],
+    "fallback_postcondition": "Runner asserts after pytest and process exits0; persisted runtime identity was written before pytest and has no fallback_after field."
+  }
+}

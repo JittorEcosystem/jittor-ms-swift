@@ -1926,8 +1926,23 @@
       ],
       "scope_en": "Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "test_file": "upstream/snapshot/tests/infer/test_transformers_engine.py",
+        "official_file_sha256": "1dacd27eb825f55fd213df70e4e2dc8072c72e9ec6bda1983f955557f6ebf536",
+        "adapted_file_sha256": "dff9053aace0f6da603b63d90a7f86840fe53d8069fb68ccdae1a04775ab27ad",
+        "nodeids": [
+          "upstream/snapshot/tests/infer/test_transformers_engine.py::test_batch_infer",
+          "upstream/snapshot/tests/infer/test_transformers_engine.py::test_stream_infer",
+          "upstream/snapshot/tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+        ],
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154738",
+        "exit_code": 0,
+        "receipt": "support/evidence/CUDA-02-test-case-receipt.json",
+        "scope": "Local Qwen2.5-1.5B FP32/eager CUDA constructor adaptation; original function bodies/assertions unchanged."
       }
     },
     "examples/train/rlhf/cpo.sh": {
