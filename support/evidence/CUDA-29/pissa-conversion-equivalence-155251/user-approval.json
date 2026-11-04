@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-11-04T11:15:41.931486+00:00",
+  "authority": "real human question reply",
+  "question_call_id": "call_738540fc1e4c4d598124dbbb3c953efa",
+  "answer": "批准该转换等价性门禁，保留原失败",
+  "task_id": "CUDA-29",
+  "algorithm": "pissa",
+  "scope": "Separate FP32 saved-adapter conversion equivalence acceptance; original strict max-absolute gate failure remains separately reported.",
+  "thresholds": {
+    "per_layer_effective_weight_delta_max_abs_lte": 1e-06,
+    "reload_logit_relative_rms_lte": 1e-05,
+    "reload_logit_p99_abs_lte": 0.0001,
+    "p99_definition": "99th percentile over all corresponding logit elements",
+    "always_report_max_abs": true,
+    "original_max_abs_1e_4_failure_preserved": true
+  },
+  "execution": "Reuse existing checkpoint; no unrelated retraining or asset download. Actual corresponding new-repository pytest with exact source/runtime/log evidence required before final delivery."
+}

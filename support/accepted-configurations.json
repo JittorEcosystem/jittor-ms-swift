@@ -4530,6 +4530,70 @@
         "receipt": "support/evidence/CUDA-29/olora-final-receipt-154818.json",
         "scope": "OLoRA node154818 passes original1e-4 gate; same suite PiSSA fails and suite exit1 preserved. Public init+three updates+fresh reload, newly added downstream regression, existingQwen2-.5B/4rowsFP32/507/Swiftff512. No PiSSA promotion or model-quality claim."
       }
+    },
+    "examples/train/tuners/pissa": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "PiSSA公开初始化与三步更新后保存转换，复用检查点的真实CUDA新进程加载/前向pytest在用户批准转换等价性门禁下通过；原最大误差1e-4门槛失败保留。",
+      "scope_en": "PiSSA public initialization/three updates and saved conversion; real fresh CUDA load/forward pytest passes the explicitly approved conversion-equivalence protocol. Original maxabs1e-4 failure retained.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B Base",
+          "precision": "FP32",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_base_at_execution": "9e117219b5f4db2e8fa8eef41a853341056cbcd6",
+          "executed_source_file_hashes": {
+            "test": "f2f3aabe1eb33524b233f5ab2815f2ee366006498284e9cd866987ca736edd09",
+            "diagnostic": "0630514c06a4e3e875f145a4384483a1dc3ac202f4b98ab3761d56bd4d5c3717",
+            "sbatch_runner": "5f7b8e2a45ca14628b95913b48af0e5cbc01f57368095684fb0ff6b1eaa05fb2"
+          },
+          "test_source_commit": "c56ac327ce93729a478a03fc3f715555b512ec45",
+          "training_job_id": "154818",
+          "test_job_id": "155251",
+          "optimizer_steps": 3,
+          "training_performed_in_acceptance": false,
+          "fallback_count": 0,
+          "new_conversion_equivalence_protocol": "passed",
+          "per_layer_effective_delta_max_abs_fp32": 6.437767297029495e-08,
+          "all_logits_relative_rms": 4.135567158532399e-06,
+          "all_logits_p99_abs": 5.555152893066406e-05,
+          "all_logits_max_abs": 0.00016510486602783203,
+          "original_strict_max_abs_gate_atol": 0.0001,
+          "original_strict_max_abs_gate_verdict": "failed",
+          "same_process_repeat_max_abs": 0.0,
+          "logit_shape": [
+            1,
+            29,
+            151936
+          ],
+          "finite_checks": "diagnostic aborts on non-finite values; pytest verifies report and JUnit records pass"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda29-pissa-approved-conversion-equivalence",
+          "archive_filename": "acceptance.json",
+          "sha256": "954910ae9651eeb8e77759005becad04328fedad5012452a33bc2f6e9f81a75b"
+        }
+      ],
+      "limitations_zh": "新增下游转换等价性回归，复用原检查点、无重训；新协议经用户明确批准，原maxabs1e-4失败保留，新协议不冒充旧门槛通过。限定既有Qwen2-.5B四行FP32，无质量/性能/多卡声明。实际执行仓9e117有三个task文件覆盖，精确执行hash独立记录，不伪称全仓clean c56执行。",
+      "limitations_en": "New downstream conversion-equivalence regression reusing an existing checkpoint without retraining. Explicit human-approved protocol does not overwrite original maxabs1e-4 failure. ExistingQwen2-.5B/four-rowFP32 only; no quality/performance/multi-GPU claim. Execution used9e117 checkout with three task files overlaid and exact hashes recorded, not a clean c56 checkout claim.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/integration/test_cuda29_pissa_conversion_equivalence.py::test_pissa_converted_adapter_fp32_equivalence"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "155251",
+        "receipt": "support/evidence/CUDA-29/pissa-conversion-equivalence-155251/acceptance.json",
+        "scope": "User-approved FP32 conversion-equivalence protocol only, actual new CUDA checkpoint-load/forward pytest155251. Original maxabs1e-4 failure retained. Original initializer/three updates were executed in154818; no retraining in155251. Dirty task files in source checkout explicitly hashed, no claim clean executedc56 checkout."
+      }
     }
   },
   "final_acceptance_policy": {

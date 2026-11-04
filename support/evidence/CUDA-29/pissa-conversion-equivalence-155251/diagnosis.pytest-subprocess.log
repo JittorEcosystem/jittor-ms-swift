@@ -1,0 +1,112 @@
+[i 1104 19:20:08.649678 68 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/lib/python3.11/site-packages/jittor
+[i 1104 19:20:08.649899 68 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1104 19:20:08.650052 68 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/cache/jittor-507742d-sm89/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/0cb0a125cb22/default/cfg84e901ca
+[i 1104 19:20:08.650878 68 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1104 19:20:08.651175 68 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1104 19:20:08.651390 68 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1104 19:20:08.692363 68 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1104 19:20:08.692628 68 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1104 19:20:08.977023 68 device.cc:56] CUDA enabled.
+[i 1104 19:20:09.093656 68 init.cc:125] Found device architectures: [89,]
+[i 1104 19:20:09.870357 68 env_report.py:212] environment set 7 setting(s): backend_fallback='error' from backend_fallback [deprecated name], cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from JT_BUILD_NVCC_PATH, use_cuda='1' from use_cuda [deprecated name], use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+`torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+{
+  "job_id": "155251",
+  "algorithm": "pissa",
+  "backend": "Jittor torch shim, required CUDA",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "model_dtype": "torch.float32",
+  "adapter_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/checkpoint-3/converted/default",
+  "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "downstream_commit": "9e117219b5f4db2e8fa8eef41a853341056cbcd6",
+  "probe_inputs_sha256": "828ad9182e0b08ed948abd9b44f95fb8d5782e63b0bfd75d961fe57247526a6f",
+  "same_process_reference_logits_sha256": "d6f088c7da15a81557b08c75ff77027d1c20da9b2b18468904c4a58c79d164ac",
+  "fresh_process_logits_sha256": "1e4e14afdf526882ed1c917969557db03c9731af628a847cbe8b5c24f3140c66",
+  "same_process_reference_shape": [
+    1,
+    29,
+    151936
+  ],
+  "same_process_reference_rms": 3.4594233959912417,
+  "tf32_settings_at_load": {
+    "matmul_allow_tf32": false,
+    "cudnn_allow_tf32": true,
+    "float32_matmul_precision": "highest"
+  },
+  "fresh_load_vs_same_process": {
+    "max_abs": 0.00016510486602783203,
+    "rms_abs": 1.4306677783919999e-05,
+    "p50_abs": 6.198883056640625e-06,
+    "p95_abs": 3.0279159545898438e-05,
+    "p99_abs": 5.555152893066406e-05,
+    "p99_9_abs": 8.14199447631836e-05,
+    "relative_rms": 4.135567158532399e-06,
+    "max_scaled_error_at_atol1e-4_rtol1e-4": 1.4231597688196105
+  },
+  "repeat_same_process": {
+    "max_abs": 0.0,
+    "rms_abs": 0.0,
+    "p50_abs": 0.0,
+    "p95_abs": 0.0,
+    "p99_abs": 0.0,
+    "p99_9_abs": 0.0,
+    "relative_rms": 0.0,
+    "max_scaled_error_at_atol1e-4_rtol1e-4": 0.0
+  },
+  "adapter_factor_diagnostics": {
+    "adapter_files": {
+      "initial": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/initial_model/adapter_model.safetensors",
+        "sha256": "61e14b9c1711c3d53e5ae263d4789ea3f0e50cef475160f37c0814ea04c478b3",
+        "bytes": 2187602
+      },
+      "trained": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/checkpoint-3/adapter_model.safetensors",
+        "sha256": "365ce01e44020755bff28d205836a67cc09d3019c6f59abe56e88fc00433241d",
+        "bytes": 2187602
+      },
+      "converted": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/checkpoint-3/converted/default/adapter_model.safetensors",
+        "sha256": "5811e7b464520524a23680b88eeb6cd9a7988c4753c10dbf763112bbb39f050f",
+        "bytes": 4350386
+      }
+    },
+    "target_layer_count": 96,
+    "formula_tested": "converted=[B_train,B_init] @ [A_train;-A_init], scale=2; native effective delta=2*(B_train@A_train-B_init@A_init)",
+    "max_abs": {
+      "factor_concat_error": 2.62566876411438,
+      "effective_delta_error_fp32": 6.437767297029495e-08,
+      "effective_delta_error_fp64": 8.326672684688674e-17
+    },
+    "rms_abs": {
+      "effective_delta_error_fp32": 3.642251113814973e-10,
+      "effective_delta_error_fp64": 2.510506472361339e-19
+    }
+  },
+  "status": "diagnostic_complete",
+  "tf32_enabled_probe_vs_same_process": {
+    "max_abs": 0.11623895168304443,
+    "rms_abs": 0.00689018188588651,
+    "p50_abs": 0.0018987655639648438,
+    "p95_abs": 0.011455637216567949,
+    "p99_abs": 0.034247398376464844,
+    "p99_9_abs": 0.05659891873598122,
+    "relative_rms": 0.0019917139642030546,
+    "max_scaled_error_at_atol1e-4_rtol1e-4": 1014.6438390927186
+  },
+  "merge_and_unload_vs_same_process": {
+    "status": "passed",
+    "max_abs": 0.00015497207641601562,
+    "rms_abs": 1.6670381038981202e-05,
+    "p50_abs": 7.867813110351562e-06,
+    "p95_abs": 3.62396240234375e-05,
+    "p99_abs": 5.459785461425781e-05,
+    "p99_9_abs": 7.891654968261719e-05,
+    "relative_rms": 4.818832253461295e-06,
+    "max_scaled_error_at_atol1e-4_rtol1e-4": 1.1406412596539468,
+    "max_abs_vs_fresh_unmerged": 0.0001888275146484375
+  },
+  "backend_fallback_count": 0
+}

@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.7.0 -- /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python
+rootdir: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/source/downstream
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 1 item
+
+tests/integration/test_cuda29_pissa_conversion_equivalence.py::test_pissa_converted_adapter_fp32_equivalence PASSED [100%]
+
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/pissa-conversion-equivalence-155251/junit.xml -
+============================== 1 passed in 17.83s ==============================

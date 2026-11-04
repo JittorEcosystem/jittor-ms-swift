@@ -1,0 +1,149 @@
+{
+  "task": "CUDA-29",
+  "algorithm": "PiSSA",
+  "authorization": {
+    "record": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-29/pissa-conversion-protocol-user-approval-20261104.json",
+    "record_sha256": "4cbff7aa75f1863f43c70f7d4805078bcaab288503f7a3ca5c7f81f4dff35136",
+    "question_call_id": "call_738540fc1e4c4d598124dbbb3c953efa",
+    "answer": "批准该转换等价性门禁，保留原失败",
+    "thresholds": {
+      "per_layer_effective_weight_delta_max_abs_lte": 1e-06,
+      "reload_logit_relative_rms_lte": 1e-05,
+      "reload_logit_p99_abs_lte": 0.0001,
+      "p99_definition": "99th percentile over all corresponding logit elements"
+    },
+    "original_max_abs_1e_4_failure_preserved": true
+  },
+  "execution": {
+    "job_id": "155251",
+    "slurm_state": "COMPLETED",
+    "slurm_exit_code": "0:0",
+    "elapsed": "00:00:19",
+    "node": "cscg-qh04",
+    "training_performed": false,
+    "model_or_dataset_downloaded": false,
+    "checkpoint_reused": "support/evidence/CUDA-29/acceptance-154818/pissa/output",
+    "pytest_status": "passed",
+    "pytest_exit_code": 0,
+    "nodeid": "tests/integration/test_cuda29_pissa_conversion_equivalence.py::test_pissa_converted_adapter_fp32_equivalence",
+    "pytest_command": [
+      "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python",
+      "-m",
+      "pytest",
+      "-vv",
+      "-ra",
+      "--junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/pissa-conversion-equivalence-155251/junit.xml",
+      "tests/integration/test_cuda29_pissa_conversion_equivalence.py"
+    ],
+    "backend": "Jittor torch shim, required CUDA",
+    "device": "NVIDIA GeForce RTX 4090",
+    "model_dtype": "torch.float32",
+    "fallback_count": 0,
+    "tf32_matmul_allow": false
+  },
+  "source_identity": {
+    "remote_downstream_head_at_execution": "9e117219b5f4db2e8fa8eef41a853341056cbcd6",
+    "remote_downstream_worktree_state": "three task-local files copied into otherwise clean checkout; exact file hashes below identify executed contents",
+    "core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "new_repository_worktree_commit_for_test_and_runner": "c56ac327ce93729a478a03fc3f715555b512ec45",
+    "test": {
+      "path": "tests/integration/test_cuda29_pissa_conversion_equivalence.py",
+      "sha256": "f2f3aabe1eb33524b233f5ab2815f2ee366006498284e9cd866987ca736edd09",
+      "local_source_commit_path": "tests/integration/test_cuda29_pissa_conversion_equivalence.py"
+    },
+    "diagnostic": {
+      "path": "tools/task_pissa_olora/diagnose_pissa_reload.py",
+      "sha256": "0630514c06a4e3e875f145a4384483a1dc3ac202f4b98ab3761d56bd4d5c3717",
+      "local_source_commit_path": "tools/task_pissa_olora/diagnose_pissa_reload.py"
+    },
+    "sbatch_runner": {
+      "path": "tools/task_pissa_olora/run-pissa-equivalence.sbatch",
+      "sha256": "5f7b8e2a45ca14628b95913b48af0e5cbc01f57368095684fb0ff6b1eaa05fb2",
+      "local_source_commit_path": "tools/task_pissa_olora/run-pissa-equivalence.sbatch"
+    },
+    "pinned_model_weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad"
+  },
+  "inputs": {
+    "checkpoint_root": "support/evidence/CUDA-29/acceptance-154818/pissa/output",
+    "probe_inputs_sha256": "828ad9182e0b08ed948abd9b44f95fb8d5782e63b0bfd75d961fe57247526a6f",
+    "same_process_reference_logits_sha256": "d6f088c7da15a81557b08c75ff77027d1c20da9b2b18468904c4a58c79d164ac",
+    "converted_adapter_sha256": "5811e7b464520524a23680b88eeb6cd9a7988c4753c10dbf763112bbb39f050f",
+    "adapter_file_hashes": {
+      "initial": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/initial_model/adapter_model.safetensors",
+        "sha256": "61e14b9c1711c3d53e5ae263d4789ea3f0e50cef475160f37c0814ea04c478b3",
+        "bytes": 2187602
+      },
+      "trained": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/checkpoint-3/adapter_model.safetensors",
+        "sha256": "365ce01e44020755bff28d205836a67cc09d3019c6f59abe56e88fc00433241d",
+        "bytes": 2187602
+      },
+      "converted": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/pissa/output/checkpoint-3/converted/default/adapter_model.safetensors",
+        "sha256": "5811e7b464520524a23680b88eeb6cd9a7988c4753c10dbf763112bbb39f050f",
+        "bytes": 4350386
+      }
+    }
+  },
+  "verdict": {
+    "new_conversion_equivalence_protocol": "passed",
+    "per_layer_effective_delta_max_abs_fp32": 6.437767297029495e-08,
+    "all_logits_relative_rms": 4.135567158532399e-06,
+    "all_logits_p99_abs": 5.555152893066406e-05,
+    "all_logits_max_abs": 0.00016510486602783203,
+    "original_strict_max_abs_gate_atol": 0.0001,
+    "original_strict_max_abs_gate_verdict": "failed",
+    "same_process_repeat_max_abs": 0.0,
+    "logit_shape": [
+      1,
+      29,
+      151936
+    ],
+    "finite_checks": "diagnostic aborts on non-finite values; pytest verifies report and JUnit records pass"
+  },
+  "files": {
+    "pytest.log": {
+      "path": "pytest.log",
+      "sha256": "176cab3be97f02cc79078b5dfce758a1292cf945205dbe8e5c45c26da9739ea2",
+      "bytes": 745
+    },
+    "junit.xml": {
+      "path": "junit.xml",
+      "sha256": "8fae484e94d27f94aa08c94be71d000f0b11c889c9afa740b4155abfb9aec501",
+      "bytes": 370
+    },
+    "diagnosis.json": {
+      "path": "diagnosis.json",
+      "sha256": "12fac34f0192ba3981e9549991db45a96d2ff46fc5a39083f0682cbd9d7dc4be",
+      "bytes": 4063
+    },
+    "diagnosis.pytest-subprocess.log": {
+      "path": "diagnosis.pytest-subprocess.log",
+      "sha256": "1f1d598ba4b2581308b6f0acaf0e5fc507ca4d57b1d44eb73c0fff57d9c0f6f3",
+      "bytes": 5800
+    },
+    "pytest-execution.json": {
+      "path": "pytest-execution.json",
+      "sha256": "a55e0b954e7a761df28ca91fa3e02b2ae6e36e03bb165c27aa4e059be39d2097",
+      "bytes": 2939
+    },
+    "fresh-logits.npz": {
+      "path": "fresh-logits.npz",
+      "sha256": "1e4e14afdf526882ed1c917969557db03c9731af628a847cbe8b5c24f3140c66",
+      "bytes": 15947717
+    },
+    "remote-SHA256SUMS": {
+      "path": "remote-SHA256SUMS",
+      "sha256": "e5ac2bf7dc295bd3f2ab1b0edef29fdddba6793d107b2eb6c6a091d6c2bf96a9",
+      "bytes": 420
+    }
+  },
+  "coordinator_review": {
+    "reviewed_at": "2026-11-04T11:27:24.600493+00:00",
+    "all_executed_sources_rawlogs_junit_reports_and_original_fresh_logits_hashes_verified": true,
+    "large_raw_logits_retained_at": "/Users/xinshen/Desktop/master2/清华/jittor/jittor-lab/worktrees/cuda29-pissa-olora/support/evidence/CUDA-29/pissa-conversion-equivalence-155251/fresh-logits.npz",
+    "acceptance_scope": "User-approved FP32 conversion-equivalence protocol only, actual new CUDA checkpoint-load/forward pytest155251. Original maxabs1e-4 failure retained. Original initializer/three updates were executed in154818; no retraining in155251. Dirty task files in source checkout explicitly hashed, no claim clean executedc56 checkout."
+  }
+}

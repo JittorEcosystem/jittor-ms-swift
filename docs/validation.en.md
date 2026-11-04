@@ -1118,7 +1118,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | PiSSA public initialization/three updates and saved conversion; real fresh CUDA load/forward pytest passes the explicitly approved conversion-equivalence protocol. Original maxabs1e-4 failure retained. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream conversion-equivalence regression reusing an existing checkpoint without retraining. Explicit human-approved protocol does not overwrite original maxabs1e-4 failure. ExistingQwen2-.5B/four-rowFP32 only; no quality/performance/multi-GPU claim. Execution used9e117 checkout with three task files overlaid and exact hashes recorded, not a clean c56 checkout claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

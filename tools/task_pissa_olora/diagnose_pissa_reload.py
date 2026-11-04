@@ -18,6 +18,10 @@ def sha(path):
 
 
 def error_metrics(actual, reference):
+    if actual.shape != reference.shape:
+        raise ValueError(f"logit shape mismatch: actual={actual.shape}, reference={reference.shape}")
+    if not np.isfinite(actual).all() or not np.isfinite(reference).all():
+        raise ValueError("logits contain non-finite values")
     diff = np.abs(actual.astype(np.float64) - reference.astype(np.float64))
     flat = diff.ravel()
     normalized = flat / (1e-4 + 1e-4 * np.abs(reference.astype(np.float64)).ravel())
@@ -62,6 +66,8 @@ def factor_diagnostics(output_dir):
         native32 = 2.0 * (b3 @ a3 - b0 @ a0)
         converted32 = 2.0 * (bc @ ac)
         diff32 = converted32 - native32
+        if not np.isfinite(diff32).all():
+            raise ValueError(f"non-finite effective adapter delta for {akey}")
         maxima["effective_delta_error_fp32"] = max(maxima["effective_delta_error_fp32"], float(np.max(np.abs(diff32))))
         rms["effective_delta_error_fp32"] += float(np.sum(diff32.astype(np.float64) ** 2))
         native64 = 2.0 * (b3.astype(np.float64) @ a3.astype(np.float64) - b0.astype(np.float64) @ a0.astype(np.float64))
@@ -128,6 +134,8 @@ def main():
             "algorithm": "pissa",
             "backend": "Jittor torch shim, required CUDA",
             "gpu": torch.cuda.get_device_name(),
+            "model_dtype": str(next(model.parameters()).dtype),
+            "adapter_path": str(adapter),
             "core_commit": expected_core,
             "swift_commit": json.loads((repo / "compatibility.json").read_text())["upstream_commit"],
             "downstream_commit": __import__("subprocess").check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip(),
@@ -140,6 +148,7 @@ def main():
             "fresh_load_vs_same_process": error_metrics(logits_a, expected),
             "repeat_same_process": error_metrics(logits_b, logits_a),
             "adapter_factor_diagnostics": factor_diagnostics(output_dir),
+            "status": "diagnostic_complete",
         }
         backend_cuda = getattr(torch.backends.cuda, "matmul", None)
         if backend_cuda is not None and hasattr(backend_cuda, "allow_tf32"):
