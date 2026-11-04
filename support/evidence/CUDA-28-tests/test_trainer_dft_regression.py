@@ -25,7 +25,8 @@ def test_public_trainer_dispatches_dft_and_matches_native_oracle(monkeypatch):
         from swift.trainers import Seq2SeqTrainer
 
         dft_calls = []
-        loss_namespace = Seq2SeqTrainer.compute_loss.__globals__
+        compute_loss = getattr(Seq2SeqTrainer.compute_loss, "__wrapped__", Seq2SeqTrainer.compute_loss)
+        loss_namespace = compute_loss.__globals__
         original_per_token_loss_func = loss_namespace["per_token_loss_func"]
 
         def record_dft_dispatch(outputs, labels_arg, *call_args, **call_kwargs):

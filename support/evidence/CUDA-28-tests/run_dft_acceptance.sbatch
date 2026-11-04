@@ -49,7 +49,8 @@ export use_cuda=1 use_parallel_op_compiler=0 use_mpi=0 backend_fallback=error
 export JITTOR_TORCH_SHIM=1 JITTOR_TORCH_SKIP_EXT_BUILD=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MODELSCOPE_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export WANDB_DISABLED=true TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
-export CUDA28_MODEL="$MODEL" CUDA28_DATASET="$DATASET" CUDA28_TEST_RECEIPT="$RUN_DIR/dft-regression.json"
+export CUDA28_MODEL="$MODEL" CUDA28_DATASET="$DATASET" CUDA28_SOURCE="$SOURCE"
+export CUDA28_TEST_RECEIPT="$RUN_DIR/dft-regression.json"
 export CUDA28_DFT_TRACE="$RUN_DIR/dft-dispatch.jsonl" CUDA28_DFT_PHASE=regression-test
 mkdir -p "$TASK/tmp/${SLURM_JOB_ID}"
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
@@ -105,12 +106,18 @@ if args.get("tuner_type") != "full" or args.get("enable_dft_loss") is not True:
 trace = run / "dft-dispatch.jsonl"
 events = [json.loads(line) for line in trace.read_text().splitlines() if line.strip()] if trace.is_file() else []
 public_events = [event for event in events if event.get("phase") == "public-sft"]
+public_trainer_calls = [event for event in public_events
+                        if event.get("event") == "public_seq2seq_compute_loss_return"
+                        and event.get("enable_dft_loss") is True]
+if not public_trainer_calls:
+    raise SystemExit("public SFT did not execute Seq2SeqTrainer.compute_loss with DFT enabled")
 receipt = {
     "job_id": os.environ["SLURM_JOB_ID"], "host": os.environ["SLURMD_NODENAME"],
-    "repository_commit": (pathlib.Path(os.environ["PYTHONPATH"].split(":")[1]) / ".codex-source-commit").read_text().strip(),
+    "repository_commit": (pathlib.Path(os.environ["CUDA28_SOURCE"]) / ".codex-source-commit").read_text().strip(),
     "public_entry": "bash examples/train/full/dft.sh", "tuner_type": args["tuner_type"],
     "enable_dft_loss": args["enable_dft_loss"], "global_step": int(state["global_step"]),
     "finite_losses": losses, "public_dft_trace_events": len(public_events),
+    "public_trainer_compute_loss_calls": len(public_trainer_calls),
     "public_trace_observed": any(e.get("enable_dft_loss") is True and e.get("dft_branch_entered") is True for e in public_events),
     "dataset_sha256": __import__("hashlib").sha256(pathlib.Path(os.environ["DFT_DATASET"]).read_bytes()).hexdigest(),
     "model": os.environ["DFT_MODEL"],
