@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-28",
+  "contract_status": "covered_for_one_real_Qwen2_SFT_DFT_CUDA_production_forward",
+  "upstream": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "version": "4.5.2",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_test_review": {
+      "test_file": "upstream/snapshot/tests/train/test_sft.py",
+      "observation": "Contains generic SFT tests but no enable_dft_loss-specific test or assertion. The pinned production implementation is in upstream/snapshot/source/swift/trainers/seq2seq_trainer.py and upstream/snapshot/source/swift/trainers/utils.py.",
+      "origin": "official source and generic test inspected; no official DFT-specific test found"
+    }
+  },
+  "coverage_points": [
+    "Exercise the production Seq2SeqTrainer.compute_loss route with enable_dft_loss=true and verify the real helper receives that flag.",
+    "Exercise the real Qwen2 model, Swift Template and encoded batch from the saved training checkpoint/data on CUDA, without substituting a mock model or helper.",
+    "Verify the returned per-token DFT loss is finite, remains on CUDA, and uses no backend fallback.",
+    "Compare every active token with an independent stable FP64 logsumexp reference over the exact logits produced by this real forward, retaining rtol=1e-5 and atol=1e-6.",
+    "Verify the ignored/masked output token is exactly zero.",
+    "Run a separate same-array native PyTorch FP32/FP64 reference on Slurm compute to document backend reduction differences; this is diagnostic support and does not replace the FP64 production acceptance gate."
+  ],
+  "cases": [
+    {
+      "case_id": "CUDA-28-real-production-dft-forward",
+      "test_file": "support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py",
+      "nodeids": [
+        "support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py::test_real_checkpoint_public_sft_dft_matches_fp64_reference"
+      ],
+      "test_origin": "local input adaptation: a task-specific integration regression added because pinned upstream ms-swift 4.5.2 has generic SFT tests but no DFT-specific test. It calls the pinned, installed production Swift pipeline and trainer with an existing local model checkpoint and dataset. It does not mock the model, trainer, template, or DFT implementation.",
+      "sample_model_data": {
+        "model": "Qwen2ForCausalLM, existing saved checkpoint-4 from Slurm job 155155; /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/dft-accept-155155/sft/v0-20261104-183453/checkpoint-4",
+        "dataset": "Existing local four-row SFT JSONL at /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v4/train.jsonl",
+        "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+        "reuse_policy": "Reuses existing checkpoint and dataset; test executes one inference-style compute_loss forward and does not train or save model parameters."
+      },
+      "assertions": [
+        "Construct actual Swift SftArguments with tuner_type=full and enable_dft_loss=true, and instantiate actual SwiftSft, Qwen2 model, Template, TrainerFactory-selected Seq2SeqTrainer and train dataloader.",
+        "Observer records helper enable_dft_loss calls as [true] and does not materialize logits/labels inside the helper.",
+        "Actual output loss is on cuda and finite; active token count is 4; ignored output token loss is exactly 0.",
+        "Jittor backend fallback counter is unchanged by the forward.",
+        "Compare actual per-token DFT output to independent stable FP64 DFT computed from the exact captured logits and helper labels with unchanged rtol=1e-5 and atol=1e-6; do not relax threshold."
+      ],
+      "exact_command": "cd /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/source && /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s -p no:cacheprovider --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155418/pytest-results.xml support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py::test_real_checkpoint_public_sft_dft_matches_fp64_reference 2>&1 | tee /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155418/pytest.log",
+      "execution": {
+        "slurm_job_id": "155418",
+        "node": "cscg-qh04",
+        "partition": "s1",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "pytest_result": "1 passed, 1 warning in 13.64s",
+        "runtime_context_exit_checks": "The receipt is emitted before runtime context exit, but pytest passed and Slurm exited 0:0; runtime_context finally synchronization and post-forward Swift source identity and fallback assertions therefore completed without raising.",
+        "expected_result": "All assertions pass; strict stable-FP64 gate remains rtol=1e-5, atol=1e-6. Observed max absolute error 3.4624711447441784e-7."
+      },
+      "evidence": {
+        "receipt": "support/evidence/CUDA-28-real-dft-numeric-audit.json",
+        "receipt_sha256": "bee0b3d0f4fe82bd92dc825b056e24cbee11bf3b12956c8343707e08b28de38b",
+        "junit_path": "runs/real-dft-155418/pytest-results.xml",
+        "junit_sha256": "a2da53af3506db01a20dd21fd001114883e827ac6f1d936279111cd6bbbabb2a",
+        "pytest_log_path": "runs/real-dft-155418/pytest.log",
+        "pytest_log_sha256": "659cec4cb1396a8c7c418ef55722f17276e1189d7a04eb6becc0151940c07983",
+        "numeric_arrays_path": "runs/real-dft-155418/real-dft-numeric-arrays.npz",
+        "numeric_arrays_sha256": "646ae9c854b52cea1d83543f3606e4dfb8465109364e0b0fb47d46107eb94e77",
+        "test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+        "runner_source_sha256": "ad8a632dd1db991bd849cb819d7f90d264a18a14ea4dc9c6c2a264eb36440a60"
+      }
+    },
+    {
+      "case_id": "CUDA-28-same-array-native-torch-diagnostic",
+      "test_file": "support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py",
+      "nodeids": [],
+      "test_origin": "new diagnostic script run on Slurm compute; it consumes only the immutable array artifact from the real production forward and does not load or mock a model.",
+      "sample_model_data": {
+        "source_arrays_from_job": "155418",
+        "source_arrays_sha256": "646ae9c854b52cea1d83543f3606e4dfb8465109364e0b0fb47d46107eb94e77"
+      },
+      "assertions": [
+        "Require native PyTorch tensors and reject the Jittor Torch compatibility shim.",
+        "Compute native PyTorch FP32 and FP64 cross entropy and DFT from the exact saved logits and shifted labels.",
+        "Record host, Slurm job, Python/Torch module paths, per-token differences and aggregate errors; results are diagnostic, not the strict acceptance gate."
+      ],
+      "exact_command": "PYTHONPATH=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/native-torch:/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/native-reference/compare_dft_arrays_native_torch.py /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155418/real-dft-numeric-arrays.npz > /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/native-torch-reference-155432.json",
+      "execution": {
+        "slurm_job_id": "155432",
+        "node": "cscg-qh04",
+        "partition": "s1",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "expected_result": "Native Torch 2.11.0+cpu computation completes on saved arrays, records provenance, and writes a JSON result."
+      },
+      "evidence": {
+        "receipt": "support/evidence/CUDA-28-native-torch-reference-155432.json",
+        "receipt_sha256": "f7ccd0377cdf34e094225517976c0805a27c41930c8a78a42389c95e488381d9",
+        "tool_sha256": "010a0a272c4d5a479b0c1a2c8a30aa08fa939c19772105245f10e8f07861bf68",
+        "runner_sha256": "927e3186c2982eb7f7198e52032e4b9ac8682e11d658b286fb91231978e427b7",
+        "output_sha256": "085a44d994f4e56d1ec2e854bdd5007a13d37fd0c4dfff9c2908920e7d24435e"
+      },
+      "submission_command": "sbatch /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/native-reference/run_native_torch_dft_reference.sbatch"
+    }
+  ],
+  "unsupported_and_uncovered": [
+    "No dedicated official ms-swift 4.5.2 DFT test exists in the inspected upstream test tree; the real production integration regression is local input adaptation.",
+    "Only one Qwen2-0.5B checkpoint, one four-row dataset batch, four active target tokens and one real CUDA compute_loss forward passed the strict FP64 gate.",
+    "No claim for other architectures, checkpoints, data distributions, sequence lengths, vocabulary sizes or seeds.",
+    "Sequence-parallel per_token_loss_func_sp / ChunkedCrossEntropyLoss path is not covered by this integration case.",
+    "Backward gradients, optimizer update under DFT, multi-step DFT training, convergence, quality, performance, multi-GPU and distributed training are not covered by the strict numeric integration test.",
+    "The earlier four-step CLI SFT run had enable_dft_loss=true and finite losses but its runtime callback observer recorded no helper call; it is not used as proof of DFT dispatch or the strict FP64 gate.",
+    "Native Torch FP32 parity is not an acceptance criterion; same-input FP32 backend differences are documented separately."
+  ]
+}
