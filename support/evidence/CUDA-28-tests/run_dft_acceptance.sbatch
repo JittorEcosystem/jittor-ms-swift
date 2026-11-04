@@ -19,13 +19,13 @@ RUN_DIR="$TASK/runs/dft-accept-${SLURM_JOB_ID}"
 BASE="$STATE/envs/formal-candidate"
 PYTHON="$BASE/bin/python"
 BASE_SITE="$BASE/lib/python3.11/site-packages"
-CORE_SITE="$STATE/tasks/CUDA-19/envs/formal-candidate-0a23/lib/python3.11/site-packages"
+CORE_SITE="$TASK/env/core-lock-c9c7b51e"
 MODEL=/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0.5B
 DATASET=/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v4/train.jsonl
 NODE='support/evidence/CUDA-28-tests/test_trainer_dft_regression.py::test_public_trainer_dispatches_dft_and_matches_native_oracle'
 
-mkdir -p "$TASK/logs" "$RUN_DIR" "$TASK/tmp" "$TASK/cache/core-0a23-sm89/jittor" \
-  "$TASK/cache/core-0a23-sm89/torch-shim" "$TASK/cache/core-0a23-sm89/torch-runtime" \
+mkdir -p "$TASK/logs" "$RUN_DIR" "$TASK/tmp" "$TASK/cache/core-c9c7b51e-sm89/jittor" \
+  "$TASK/cache/core-c9c7b51e-sm89/torch-shim" "$TASK/cache/core-c9c7b51e-sm89/torch-runtime" \
   "$TASK/cache/xdg" "$TASK/ccache" "$TASK/env"
 test -x "$PYTHON"
 test -f "$CORE_SITE/jittor-2.0.2.dist-info/direct_url.json"
@@ -37,11 +37,11 @@ test "$(sha256sum "$DATASET" | awk '{print $1}')" = f38c72953cf933f85bf12abd50d5
 export PATH="$BASE/bin:$PATH"
 export PYTHONPATH="$TASK/env:$SOURCE:$CORE_SITE:$BASE_SITE:$SOURCE/tools:$SOURCE/support/evidence/CUDA-28-tests"
 export PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
-export JITTOR_HOME="$TASK/cache/core-0a23-sm89/jittor"
-export JITTOR_TORCH_CACHE_ROOT="$TASK/cache/core-0a23-sm89/torch-shim"
-export JITTOR_TORCH_RUNTIME_ROOT="$TASK/cache/core-0a23-sm89/torch-runtime"
+export JITTOR_HOME="$TASK/cache/core-c9c7b51e-sm89/jittor"
+export JITTOR_TORCH_CACHE_ROOT="$TASK/cache/core-c9c7b51e-sm89/torch-shim"
+export JITTOR_TORCH_RUNTIME_ROOT="$TASK/cache/core-c9c7b51e-sm89/torch-runtime"
 export XDG_CACHE_HOME="$TASK/cache/xdg" CCACHE_DIR="$TASK/ccache"
-export JT_BUILD_CACHE_NAME=cuda28-newrepo-dft-0a23-sm89
+export JT_BUILD_CACHE_NAME=cuda28-newrepo-dft-c9c7b51e-sm89
 export CUDA_HOME=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux
 export nvcc_path="$CUDA_HOME/bin/nvcc" PATH="$CUDA_HOME/bin:$PATH"
 export JT_USE_CUDA=1 JT_USE_PARALLEL_OP_COMPILER=0 JT_BUILD_CUDA_ARCHS=89 MAX_JOBS=1
