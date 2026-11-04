@@ -1,0 +1,102 @@
+{
+  "task_id": "CUDA-30",
+  "source_commit": "884556f21c1b3363d3f3cc64741eba96eb371b7c",
+  "algorithms": {
+    "muon": {
+      "configuration": {
+        "model": "Qwen/Qwen2-0.5B Base",
+        "precision": "FP32 full SFT; immutable BF16 base converted to FP32 for checkpoint comparison",
+        "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+        "downstream_source_commit": "8c4f5a284807944c1163a2874389169d5c01665c",
+        "measurement_delivery_commit": "884556f21c1b3363d3f3cc64741eba96eb371b7c",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "optimizer_steps": 3,
+        "fixed_gradient_native_device": "cpu",
+        "fixed_gradient_candidate_device": "cuda",
+        "max_abs_update_error": 0.00019410252571105957,
+        "fixed_gradient_atol": 0.002,
+        "qk_clip_branch_hits": 0,
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "changed_tensor_count": 290,
+        "changed_element_count": 493877759,
+        "base_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+        "checkpoint_sha256": "5039f7521023330d496d3f15be24604dee90c12e96df3cc2d7a606676a8fd9d3",
+        "training_job_id": "154397",
+        "training_slurm_state": "FAILED",
+        "failure_stage": "post-training checker rejected unequal BF16/FP32 checkpoint file sizes; original failure retained",
+        "independent_checkpoint_audit_job_id": "154414",
+        "independent_checkpoint_audit_status": "passed",
+        "result_at_recorded_revision": "bounded_fixed_gradient_and_three_step_public_full_sft_passed",
+        "test_only_noop_loguru_injected": true
+      },
+      "evidence": [
+        {
+          "id": "cuda30-muon-fixed-gradient.json",
+          "archive_filename": "muon-fixed-gradient.json",
+          "sha256": "10dfb67a62e6808fbad09c2748d2097d363d3267275e856a80c0ccf9f2028778"
+        },
+        {
+          "id": "cuda30-muon-runtime-report.json",
+          "archive_filename": "muon-runtime-report.json",
+          "sha256": "ba68dee85123a04b08606fc6631e23e36217214616c476320390adfd7c9a6c75"
+        },
+        {
+          "id": "cuda30-muon-weight-update.json",
+          "archive_filename": "muon-weight-update.json",
+          "sha256": "f7af1c558d01292c962e364992cf14cda7fff73f82608eec5387dab51b202b6b"
+        }
+      ]
+    },
+    "muonclip": {
+      "configuration": {
+        "model": "Qwen/Qwen2-0.5B Base",
+        "precision": "FP32 full SFT; immutable BF16 base converted to FP32 for checkpoint comparison",
+        "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+        "downstream_source_commit": "8c4f5a284807944c1163a2874389169d5c01665c",
+        "measurement_delivery_commit": "884556f21c1b3363d3f3cc64741eba96eb371b7c",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "optimizer_steps": 3,
+        "fixed_gradient_native_device": "cpu",
+        "fixed_gradient_candidate_device": "cuda",
+        "max_abs_update_error": 3.176555037498474e-05,
+        "fixed_gradient_atol": 0.002,
+        "qk_clip_branch_hits": 144,
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "changed_tensor_count": 290,
+        "changed_element_count": 493997179,
+        "base_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+        "checkpoint_sha256": "713e3bf32e5d4861f5746b0de845e53b057b86f5f282f4e34fe3cce82509173b",
+        "training_job_id": "154415",
+        "training_slurm_state": "FAILED",
+        "failure_stage": "post-training checker rejected unequal BF16/FP32 checkpoint file sizes; original failure retained",
+        "independent_checkpoint_audit_job_id": "154432",
+        "independent_checkpoint_audit_status": "passed",
+        "result_at_recorded_revision": "bounded_fixed_gradient_and_three_step_public_full_sft_passed",
+        "test_only_noop_loguru_injected": false
+      },
+      "evidence": [
+        {
+          "id": "cuda30-muonclip-fixed-gradient.json",
+          "archive_filename": "muonclip-fixed-gradient.json",
+          "sha256": "05eb819f30fffeb48cd79b4aea350b87afef5a0fe3c66ef9efcbfb0bf36839ae"
+        },
+        {
+          "id": "cuda30-muonclip-runtime-report.json",
+          "archive_filename": "muonclip-runtime-report.json",
+          "sha256": "409995ad5b16ac372a26f684f624981092555a71f4da9f38274855ec1b2a0a0d"
+        },
+        {
+          "id": "cuda30-muonclip-weight-update.json",
+          "archive_filename": "muonclip-weight-update.json",
+          "sha256": "62dd0af37f0c64e54921b24969eff6f7b0b49e950d2dff171e010a3d76f72d8d"
+        }
+      ]
+    }
+  }
+}

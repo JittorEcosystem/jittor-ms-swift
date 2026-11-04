@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "e3cb03d49d33d117c453eee8f6c2b16e88eb67e0deb64995aeafae93e16843ca",
+    "tests/test_validation_report.py": "b6b8d4255863e2ca3cd9c04dd288c60d1fabeb893682d9f8a847a44e5e58ec58",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "c523c5c525934b92e70c53a35aa7c5b41135c5e5c5fd77a6e97df8c9ea0e51cd"
+    "sha256": "913cc7907ab4ac602411401d32e535b688b9fd01857ec140c2e2ace9308b4fca"
   },
   "previous_host_validation": {
     "passed": 157,
