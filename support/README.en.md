@@ -20,3 +20,7 @@ Run `python tools/check_support.py` and `python tools/support_matrix.py`. Use `-
 `accepted-configurations.json` preserves completed representative configurations and original evidence hashes. `results.json` binds its digest. The generator displays either a historical-configuration pass or a tested-configuration pass in the existing task row, with the configuration, evidence index and limitations in that task's validation section. Raw logs, arrays, checkpoints and weights remain in the external evidence archive.
 
 These conclusions apply to the recorded model, precision and source revision. They do not mutate runtime claims in `scope.json` or replace the current pin's source, device, independent-reference and numerical gates. The unit-test summary is validated separately. Update the registration file and generated pages together; do not extrapolate a retained result to another version.
+
+## Required test-case acceptance
+
+Retained functional and historical configurations do not replace corresponding test cases executed successfully in the new repository. Audit test files, node IDs, commands, source and installed identities, device, exit status and raw logs per task. Until verified, label records as pending test evidence audit and do not count them as final completion.

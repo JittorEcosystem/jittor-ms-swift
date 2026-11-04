@@ -101,8 +101,8 @@ def test_retained_configurations_preserve_versions_without_promoting_runtime_cla
     assert all(row['backends']['cuda']=='unverified' for row in scope['upstream_features'])
     for english in (False,True):
         text=vr.support(tasks,results,english)
-        assert ('Historical configuration passed' if english else '历史配置通过') in text
-        assert ('Tested configuration passed' if english else '已测配置通过') in text
+        assert ('Functional/historical evidence retained; new-repository tests pending audit' if english else '功能/历史成果已有；新仓测试待核') in text
+        assert ('Functional/historical evidence retained; new-repository tests pending audit' if english else '功能/历史成果已有；新仓测试待核') in text
         ledger=vr.validation(tasks,results,english)
         assert '../support/accepted-configurations.json' in ledger
         assert '9.54e-7' in ledger

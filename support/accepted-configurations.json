@@ -195,7 +195,11 @@
       "delivery_task_ids": [
         "CUDA-05"
       ],
-      "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support."
+      "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/full": {
       "device": "cuda",
@@ -493,7 +497,11 @@
       "delivery_task_ids": [
         "CUDA-01"
       ],
-      "scope_en": "Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7."
+      "scope_en": "Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/qlora": {
       "device": "cuda",
@@ -535,7 +543,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Quantized LoRA fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Quantized LoRA fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/grpo": {
       "device": "cuda",
@@ -902,7 +914,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "GRPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "GRPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/dpo": {
       "device": "cuda",
@@ -1009,7 +1025,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/rm": {
       "device": "cuda",
@@ -1184,7 +1204,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/ppo": {
       "device": "cuda",
@@ -1291,7 +1315,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "PPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "PPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/gkd": {
       "device": "cuda",
@@ -1403,7 +1431,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "GKD knowledge distillation; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "GKD knowledge distillation; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/infer": {
       "device": "cuda",
@@ -1523,7 +1555,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/deploy": {
       "device": "cuda",
@@ -1588,7 +1624,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Model serving; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Model serving; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/export/merge_lora.sh": {
       "device": "cuda",
@@ -1648,7 +1688,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/pretrain": {
       "device": "cuda",
@@ -1748,7 +1792,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Continued pretraining; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Continued pretraining; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/infer/transformers": {
       "device": "cuda",
@@ -1876,7 +1924,11 @@
       "delivery_task_ids": [
         "CUDA-02"
       ],
-      "scope_en": "Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked."
+      "scope_en": "Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/cpo.sh": {
       "device": "cuda",
@@ -1976,7 +2028,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "CPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "CPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/kto.sh": {
       "device": "cuda",
@@ -2076,7 +2132,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "KTO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "KTO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/orpo.sh": {
       "device": "cuda",
@@ -2176,7 +2236,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "ORPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "ORPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/rlhf/simpo.sh": {
       "device": "cuda",
@@ -2283,7 +2347,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "SIMPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "SIMPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/embedding": {
       "device": "cuda",
@@ -2418,7 +2486,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Embedding-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Embedding-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/reranker": {
       "device": "cuda",
@@ -2533,7 +2605,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Reranker training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Reranker training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/seq_cls": {
       "device": "cuda",
@@ -2663,7 +2739,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Classification and regression training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Classification and regression training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/packing": {
       "device": "cuda",
@@ -2698,7 +2778,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/padding_free": {
       "device": "cuda",
@@ -2725,7 +2809,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/liger": {
       "device": "cuda",
@@ -2770,7 +2858,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Liger-accelerated training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Liger-accelerated training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/moe": {
       "device": "cuda",
@@ -2787,7 +2879,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "MoE model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "MoE model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/adapter": {
       "device": "cuda",
@@ -2837,7 +2933,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "adapter efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "adapter efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/galore": {
       "device": "cuda",
@@ -2882,7 +2982,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "GaLore efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "GaLore efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/multi-gpu": {
       "device": "cuda",
@@ -2992,7 +3096,11 @@
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record."
+      "scope_en": "Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/dora": {
       "device": "cuda",
@@ -3078,7 +3186,11 @@
       "limitations_en": "Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions.",
       "delivery_task_ids": [
         "CUDA-15"
-      ]
+      ],
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/adalora": {
       "device": "cuda",
@@ -3167,7 +3279,11 @@
       "limitations_en": "Limited to the recorded 585e measurement snapshot, e94112c core, ms-swift 4.5.2, Qwen2.5-1.5B FP32, the fixed six-row dataset and three seeds × three steps. The later e7b0559 downstream HEAD has different training-protocol.json and run_adalora_cuda.py files and is not covered by this run. Other models, precisions, step counts, launch modes and task-wide official AdaLoRA CUDA support remain unverified. This bounded record does not promote the task-level CUDA claim in scope.json.",
       "delivery_task_ids": [
         "CUDA-13"
-      ]
+      ],
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/infer/demo_reward_model.py": {
       "device": "cuda",
@@ -3211,7 +3327,11 @@
         }
       ],
       "limitations_zh": "仅覆盖记录的模型revision、FP16、固定单条输入和单张RTX 4090；未验证其他输入/精度、批量或并发推理、多GPU、训练或整个官方示例目录。",
-      "limitations_en": "Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified."
+      "limitations_en": "Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/deploy/reward_model": {
       "device": "cuda",
@@ -3255,7 +3375,11 @@
         }
       ],
       "limitations_zh": "仅覆盖同一模型revision、FP16、一个固定非流式请求、单服务进程和单张RTX 4090；未测多请求并发、流式响应、吞吐/延迟基准、模型热切换、多GPU或完整服务特性。",
-      "limitations_en": "Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested."
+      "limitations_en": "Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/deploy/lora": {
       "device": "cuda",
@@ -3312,7 +3436,11 @@
         }
       ],
       "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。",
-      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298)."
+      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298).",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/new_special_tokens": {
       "device": "cuda",
@@ -3363,7 +3491,11 @@
         }
       ],
       "limitations_zh": "只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。",
-      "limitations_en": "Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite."
+      "limitations_en": "Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/cached_dataset": {
       "device": "cuda",
@@ -3454,7 +3586,11 @@
         }
       ],
       "limitations_zh": "仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。",
-      "limitations_en": "Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json."
+      "limitations_en": "Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/early_stop": {
       "device": "cuda",
@@ -3521,7 +3657,11 @@
         }
       ],
       "limitations_zh": "仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。",
-      "limitations_en": "Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance."
+      "limitations_en": "Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/eval/train_eval": {
       "device": "cuda",
@@ -3592,7 +3732,11 @@
         }
       ],
       "limitations_zh": "仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。",
-      "limitations_en": "Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded."
+      "limitations_en": "Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/lisa": {
       "device": "cuda",
@@ -3693,7 +3837,11 @@
         }
       ],
       "limitations_zh": "用户批准比较协议调整后，对已有结果事后复核；不是实现修复或重新训练。原Slurm FAILED与旧门槛失败保留。仅seed42三步，不声称3seed、其他模型/精度/恢复/多卡/性能或当前全局507742d pin通过。",
-      "limitations_en": "User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin."
+      "limitations_en": "User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/base_to_chat": {
       "device": "cuda",
@@ -3751,7 +3899,11 @@
         }
       ],
       "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
-      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim."
+      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/predict_with_generate": {
       "device": "cuda",
@@ -3809,7 +3961,11 @@
         }
       ],
       "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
-      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim."
+      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/full/dft.sh": {
       "device": "cuda",
@@ -3875,7 +4031,11 @@
         }
       ],
       "limitations_zh": "仅限该四行短样本BF16配置；原训练作业FAILED保留，独立产物验收153923通过且未重训。动态DFT分派捕获为0，不声称已动态观察调用或完整loss/梯度/参数跨后端对齐；只抽查q_proj更新，不声称所有参数变化。非全库测试、训练质量、性能、其他模型/精度/多卡/恢复或全局507742d支持。",
-      "limitations_en": "Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim."
+      "limitations_en": "Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/tuners/llamapro": {
       "device": "cuda",
@@ -3974,7 +4134,11 @@
         }
       ],
       "limitations_zh": "仅该短样本候选配置，实际corefa124/compatf829，不是声明507742d。训练作业原FAILED为收尾adapter路径检查，独立reload通过未重训；新增层分别9/12及10/12参数变化，不声称每个参数变化或训练质量、数值跨后端对齐、其他模型、性能、多卡支持。",
-      "limitations_en": "Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim."
+      "limitations_en": "Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/optimizer/muon.sh": {
       "device": "cuda",
@@ -4031,7 +4195,11 @@
         }
       ],
       "limitations_zh": "固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。",
-      "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim."
+      "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     },
     "examples/train/optimizer/muonclip.sh": {
       "device": "cuda",
@@ -4088,7 +4256,16 @@
         }
       ],
       "limitations_zh": "固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。",
-      "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim."
+      "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim.",
+      "test_case_acceptance": {
+        "status": "pending_evidence_audit",
+        "final_acceptance_complete": false
+      }
     }
+  },
+  "final_acceptance_policy": {
+    "required": "Corresponding test cases executed and passed in the fixed new repository and actual framework installation.",
+    "functional_or_historical_records_are_not_final_acceptance": true,
+    "test_evidence_audit": "pending"
   }
 }

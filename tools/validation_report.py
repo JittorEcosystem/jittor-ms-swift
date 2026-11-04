@@ -68,6 +68,8 @@ def recorded_configurations(results):
     return document['tasks']
 
 def recorded_label(record,english):
+    if record.get('test_case_acceptance',{}).get('status')=='pending_evidence_audit':
+        return ('功能/历史成果已有；新仓测试待核','Functional/historical evidence retained; new-repository tests pending audit')[int(english)]
     return ('历史配置通过','Historical configuration passed')[int(english)] if record['provenance']=='historical_configuration' else ('已测配置通过','Tested configuration passed')[int(english)]
 def registered(cases,device):
     return [case for case in cases if claim(case,device)['status']!='unverified' or claim(case,device).get('selection') or claim(case,device).get('run_id') or case.get('limitations')]
