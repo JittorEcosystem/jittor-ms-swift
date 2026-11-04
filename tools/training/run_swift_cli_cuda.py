@@ -10,6 +10,7 @@ from contextlib import ExitStack
 import importlib.metadata as metadata
 import subprocess
 import json
+import os
 from pathlib import Path
 import runpy
 import sys
@@ -147,6 +148,9 @@ def main():
                 "status": "passed",
             }, ensure_ascii=False, indent=2) + "\n")
         else:
+            if os.environ.get("CUDA26_OBSERVER") == "1":
+                from cuda26_observer import install as install_cuda26_observer
+                install_cuda26_observer()
             import swift.cli.main as swift_main
             if swift_main.use_torchrun():
                 raise RuntimeError("CUDA-23 expects the approved single-process Swift CLI path")

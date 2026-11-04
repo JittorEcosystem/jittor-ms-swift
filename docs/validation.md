@@ -206,7 +206,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | Qwen2-0.5B Base公开LoRA SFT：3条训练样本、1步更新、336张量变化，真实label mask与保存checkpoint通过。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -542,7 +542,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 同次SFT对独立留出样本实际生成8token、记录官方NLG指标与样本映射；原生成ID与指标序列化token分开。 | 已测配置通过 | [配置与证据哈希](../support/accepted-configurations.json) | 同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

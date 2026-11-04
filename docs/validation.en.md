@@ -206,7 +206,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B Base public LoRA SFT: three training rows, one update,336 changed tensors, observed label mask and saved checkpoint. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -542,7 +542,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | The same SFT generated eight tokens for one held-out row with public NLG metrics and sample mapping; raw generation IDs remain separate from serialized metric tokens. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

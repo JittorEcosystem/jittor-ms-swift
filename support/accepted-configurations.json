@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T03:08:49.791569+00:00",
+  "recorded_at": "2026-11-04T03:29:49.967453+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3694,6 +3694,122 @@
       ],
       "limitations_zh": "用户批准比较协议调整后，对已有结果事后复核；不是实现修复或重新训练。原Slurm FAILED与旧门槛失败保留。仅seed42三步，不声称3seed、其他模型/精度/恢复/多卡/性能或当前全局507742d pin通过。",
       "limitations_en": "User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin."
+    },
+    "examples/train/base_to_chat": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B Base公开LoRA SFT：3条训练样本、1步更新、336张量变化，真实label mask与保存checkpoint通过。",
+      "scope_en": "Qwen2-0.5B Base public LoRA SFT: three training rows, one update,336 changed tensors, observed label mask and saved checkpoint.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B Base",
+          "framework_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "4a14797d8c187b400e821dabc2b6caa2ae9384f7",
+          "measurement_delivery_commit": "a0cbb7b",
+          "job_id": "153785",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "postprocessing": "corrected validator passed without retraining",
+          "device": "RTX4090/SM89",
+          "train_rows": 3,
+          "eval_rows": 1,
+          "optimizer_steps": 1,
+          "loss": 4.056927680969238,
+          "changed_lora_tensors": 336,
+          "observed_supervised_tokens": 4,
+          "observed_masked_tokens": 1,
+          "predict_with_generate": true,
+          "max_new_tokens": 8,
+          "eval_rouge_l": 0.0,
+          "eval_bleu_4": 0.0,
+          "prediction_sample_id": "5b11ea2384e142c0",
+          "raw_generation_token_ids": [
+            [
+              9707,
+              374,
+              264,
+              42113,
+              429,
+              374,
+              1483,
+              311
+            ]
+          ],
+          "fallback": 0,
+          "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+          "result_at_recorded_revision": "bounded_public_sft_and_generated_eval_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda26-joint-validation-summary",
+          "archive_filename": "validation-summary.json",
+          "sha256": "ac2c5e01ebf46dd90b403c197ea7817698a4e57cdda1bb34859ff5a04577dc52"
+        }
+      ],
+      "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
+      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim."
+    },
+    "examples/train/predict_with_generate": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "同次SFT对独立留出样本实际生成8token、记录官方NLG指标与样本映射；原生成ID与指标序列化token分开。",
+      "scope_en": "The same SFT generated eight tokens for one held-out row with public NLG metrics and sample mapping; raw generation IDs remain separate from serialized metric tokens.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B Base",
+          "framework_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "4a14797d8c187b400e821dabc2b6caa2ae9384f7",
+          "measurement_delivery_commit": "a0cbb7b",
+          "job_id": "153785",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "postprocessing": "corrected validator passed without retraining",
+          "device": "RTX4090/SM89",
+          "train_rows": 3,
+          "eval_rows": 1,
+          "optimizer_steps": 1,
+          "loss": 4.056927680969238,
+          "changed_lora_tensors": 336,
+          "observed_supervised_tokens": 4,
+          "observed_masked_tokens": 1,
+          "predict_with_generate": true,
+          "max_new_tokens": 8,
+          "eval_rouge_l": 0.0,
+          "eval_bleu_4": 0.0,
+          "prediction_sample_id": "5b11ea2384e142c0",
+          "raw_generation_token_ids": [
+            [
+              9707,
+              374,
+              264,
+              42113,
+              429,
+              374,
+              1483,
+              311
+            ]
+          ],
+          "fallback": 0,
+          "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+          "result_at_recorded_revision": "bounded_public_sft_and_generated_eval_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda26-joint-validation-summary",
+          "archive_filename": "validation-summary.json",
+          "sha256": "ac2c5e01ebf46dd90b403c197ea7817698a4e57cdda1bb34859ff5a04577dc52"
+        }
+      ],
+      "limitations_zh": "同一作业分别覆盖两公开入口限定配置，不是两次独立实验；生成ROUGE/BLEU为0，不宣称质量。原SlurmFAILED因收尾验证器路径错误，修正后仅复核已有产物未重训；不覆盖OCR/VL、其他模型、恢复、性能或全局507742d pin。",
+      "limitations_en": "Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim."
     }
   }
 }

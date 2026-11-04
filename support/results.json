@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "8c9d893dc5131cbf02d57649039d1411e447c2cd4d128964c98a007980cdfb1b",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "55276b4cca584c7434ce0360e2c988a0eb172cfe636c5f808c977254fc2c0bd1",
+    "tests/test_validation_report.py": "2cac95b15b0a392d2f53f654ffea329813b656732898a204947bdb8063648cbb",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "5a87e57771f5fb5cf141e0a997ae0cb2ad7d583049ffb44c134907d2be2fe2da"
+    "sha256": "47f3dcffc86507c28d4670754ecb21767a53d0dd78b263f3da07cdb89611b1ff"
   },
   "previous_host_validation": {
     "passed": 157,
@@ -153,6 +153,38 @@
       ],
       "changed_trainable_tensor_count": 192,
       "limitations": "Evidence applies only to this configuration and old 0a23 installation; global pin is 77236a."
+    },
+    "qwen2_base_chat_predict_generate_cuda_153785": {
+      "status": "complete",
+      "scope": "One bounded public Swift Qwen2-0.5B Base LoRA SFT configuration: 3 train rows, one optimizer step, and generated evaluation on the single held-out row. This is workflow evidence, not a global backend support promotion.",
+      "job_id": "153785",
+      "slurm_state": "FAILED (1:0; task wrapper validator assumed output/predict.jsonl, while Swift wrote versioned checkpoint artifacts)",
+      "artifact_validation": "passed using corrected tools/task_base_to_chat/validate_run.py against retained outputs; training was not repeated",
+      "elapsed": "00:10:06",
+      "device": "NVIDIA GeForce RTX 4090 (SM89)",
+      "downstream_repository_sha": "4a14797d8c187b400e821dabc2b6caa2ae9384f7",
+      "framework_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+      "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "model": "Qwen2-0.5B Base, Qwen2ForCausalLM, local cached model with SHA256 manifest",
+      "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+      "sample_count": 4,
+      "train_rows": 3,
+      "eval_rows": 1,
+      "optimizer_steps": 1,
+      "losses": [
+        4.056927680969238
+      ],
+      "changed_trainable_tensor_count": 336,
+      "supervised_tokens": 4,
+      "masked_tokens": 1,
+      "prediction_sample_id": "5b11ea2384e142c0",
+      "prediction": "Hello is a greeting that is used to",
+      "reference": "你好。",
+      "eval_rouge_l": 0.0,
+      "eval_bleu_4": 0.0,
+      "raw_evidence": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/base-chat-generate-153785/",
+      "validation_anchor": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/base-chat-generate-153785/validation-summary.json",
+      "limitations": "One tiny fixture and one generated evaluation only. Does not establish quality, performance, OCR, Qwen2.5-VL, all models, or global support. The batch job itself exited 1 after wrapper validation path mismatch; retained training, prediction, checkpoint, runtime report and corrected validator all pass."
     }
   }
 }

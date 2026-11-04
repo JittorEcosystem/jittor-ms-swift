@@ -82,7 +82,7 @@ def test_existing_local_case_records_are_not_dropped():
 def test_retained_configurations_preserve_versions_without_promoting_runtime_claims():
     tasks,results=inputs()
     retained=vr.recorded_configurations(results)
-    assert len(retained)==37
+    assert len(retained)==39
     assert retained['examples/train/early_stop']['configurations'][0]['global_step']==3
     assert retained['examples/train/cached_dataset']['configurations'][0]['sample_count']==4
     assert retained['examples/train/new_special_tokens']['configurations'][0]['new_token_id']==151745
