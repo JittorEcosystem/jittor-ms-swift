@@ -1082,7 +1082,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 LoRA-GA:168 weight-gradient initialized layers,336 factors updated over three SGD steps; new checkpoint-factor comparison and fresh-process CUDA inference pytest passes. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression, not an unchanged official node. Pinned507 uses full SVD with q truncation and ignores niter; only Vh orientation is repaired, with no PyTorch randomized-factor equivalence claim. Weight gradients only, no bias coverage. Three SGD steps/four local rows; no quality, performance, multi-GPU or default-optimizer claim. Original155067 path failure retained; supplemental pytest reuses checkpoint without retraining. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

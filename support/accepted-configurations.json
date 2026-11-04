@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T09:25:53.041074+00:00",
+  "recorded_at": "2026-11-04T10:41:43.623792+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -4424,6 +4424,59 @@
         ],
         "receipt": "support/evidence/CUDA-31-test-case-receipt.json",
         "scope": "Real CUDA Swift.prepare_model/BoneConfig tiny-projection gradients/updates/frozen-base/save-reload; independent public Qwen3-step functional run, not Qwen training inside pytest."
+      }
+    },
+    "examples/train/tuners/lora-ga": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B FP32 LoRA-GA：168层真实权重梯度初始化、336因子三步SGD更新；新增checkpoint因子比较及新进程CUDA重载生成pytest通过。",
+      "scope_en": "Qwen2-0.5B FP32 LoRA-GA:168 weight-gradient initialized layers,336 factors updated over three SGD steps; new checkpoint-factor comparison and fresh-process CUDA inference pytest passes.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B Base",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "algorithm_source_commit": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+          "training_source_commit": "dfa826b128154ba1ce3b0fb9ab9f985c0a7da26e",
+          "test_source_commit": "8151d15b47007856343204cfe2d721fa049a4df3",
+          "final_task_source_commit": "2ff9af2",
+          "training_job_id": "154890",
+          "test_job_id": "155138",
+          "optimizer": "sgd",
+          "optimizer_steps": 3,
+          "initialized_layer_count": 168,
+          "changed_factor_count": 336,
+          "fresh_reload_rows": 4,
+          "fallback_before_inference": 0,
+          "fallback_after_inference": 0,
+          "cuda_parameters": 626,
+          "total_parameters": 626,
+          "result_at_recorded_revision": "bounded_weight_gradient_initialization_sgd_update_and_fresh_reload_passed"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda32-runtime-bound-test-receipt",
+          "archive_filename": "receipt.json",
+          "sha256": "9af8dc640dd534a8ffec9a2c099b688674b4ceb32e8ac364bd88dbd0ecdd0e33"
+        }
+      ],
+      "limitations_zh": "新增下游回归，非官方原始专项节点；既有507实现为完整SVD后截断q且忽略niter，本次仅修Vh方向，不宣称与Torch随机低秩SVD因子相同；只核weight梯度，不含bias。限定SGD三步、四行输入，无质量/性能/多卡/默认优化器声明。旧155067路径失败保留，补pytest复用原checkpoint未重训。",
+      "limitations_en": "New downstream regression, not an unchanged official node. Pinned507 uses full SVD with q truncation and ignores niter; only Vh orientation is repaired, with no PyTorch randomized-factor equivalence claim. Weight gradients only, no bias coverage. Three SGD steps/four local rows; no quality, performance, multi-GPU or default-optimizer claim. Original155067 path failure retained; supplemental pytest reuses checkpoint without retraining.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "examples/train/tuners/lora-ga/test_cuda32_loraga_e2e.py::test_saved_loraga_factors_and_fresh_process_reload"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "155138",
+        "receipt": "support/evidence/CUDA-32/receipt.json",
+        "scope": "New artifact-backed downstream integration pytest reuses actual154890 checkpoint, compares336 changed factors and performs real fresh CUDA model inference. TrainingSGD3steps; weight-gradient-only initialization; pinned full-SVD/q-truncation preserved, no randomized Torch factor-parity claim. Old155067 path failure and earlier155102 limited runtime receipt retained."
       }
     }
   },

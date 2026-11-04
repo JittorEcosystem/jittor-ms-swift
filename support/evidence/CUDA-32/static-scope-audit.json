@@ -1,0 +1,37 @@
+{
+  "review_type": "static scope clarification; no retraining",
+  "fixed_sources": {
+    "jittor_compat": {
+      "repository": "https://github.com/King-Wood-Shen/jittor",
+      "commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "path": "compat/torch/installers/numerical/linalg.py",
+      "original_behavior": "svd_lowrank(A,q,niter,M) subtracts M when set, calls jt.linalg.svd(A) (full SVD), clamps q to s.shape[0], returns u[:,:q], s[:q], v[:,:q]; niter is unused. The returned native v is Vh-like row vectors, so this slice has the wrong right-vector shape for non-square matrices."
+    },
+    "public_lora_ga": {
+      "repository": "https://github.com/lxline/LoRA-GA",
+      "commit": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+      "path": "src/lora_ga/lora_ga_utils/lora_ga_model.py:44-60",
+      "call": "torch.svd_lowrank(grad.float(), q=min(4*r,min(grad.shape)), niter=4); then V=V.T.",
+      "ArB2r_contract": "For G in R^(out x in), U has shape (out,q), singular values have shape (q), and V has shape (in,q). After V.T, initialize B=U[:,r:2r] and A=V.T[:r,:], so B@A has shape (out,in)."
+    }
+  },
+  "adaptation_scope": {
+    "candidate_path": "examples/train/tuners/lora-ga/cuda32_loraga_compat.py:4-23",
+    "behavior": "Retains the pinned Jittor-compat full-SVD computation and q truncation, but returns right singular vectors as columns via Vh[:q,:].T to satisfy the torch.svd_lowrank output-shape convention consumed by public LoRA-GA.",
+    "limitations": [
+      "This is not PyTorch torch.svd_lowrank randomized range finding; niter remains unused, as in pinned Jittor-compat. Exact top-q SVD can differ computationally and numerically from randomized approximation.",
+      "The tested change is a non-square right-vector orientation/shape repair relative to pinned Jittor-compat, not evidence of algorithm-identical PyTorch randomized SVD.",
+      "The component regression asserts the non-square output shapes. The E2E run establishes finite/nonzero initialization, base-delta reconstruction, parameter updates, and saved adapter reload; it does not establish equivalence to PyTorch randomized factors."
+    ]
+  },
+  "gradient_observation_scope": {
+    "path": "examples/train/tuners/lora-ga/cuda32_probe.py:_get_record_weight_gradient_hook",
+    "scope": "The task probe records and supplies only named parameter gradients whose names end in .weight, then clears other present gradients. It does not validate or retain bias gradients. The evidence therefore covers matrix weight gradients used by the LoRA-GA linear-layer initializer, not all parameter gradients in an arbitrary model."
+  },
+  "training_configuration": {
+    "path": "examples/train/tuners/lora-ga/train.sh",
+    "optimizer": "sgd",
+    "evidence": "The submitted command and training log both show --optim sgd / optim=sgd.",
+    "scope": "The receipt reports the tested SGD configuration and three optimizer steps; it does not claim default optimizer behavior or exact reproduction of every upstream example setting."
+  }
+}

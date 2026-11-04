@@ -1,0 +1,199 @@
+{
+  "task_id": "CUDA-32",
+  "official_entry": "examples/train/tuners/lora-ga/train.sh",
+  "downstream": {
+    "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "base_commit": "15fb1b756875fda864e61c76d0cbe1a450ef4db9",
+    "branch": "cuda/task-loraga"
+  },
+  "upstream": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_example": "examples/train/tuners/lora-ga/train.sh"
+  },
+  "algorithm_dependency": {
+    "repository": "https://github.com/lxline/LoRA-GA",
+    "commit": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+    "license": "Apache-2.0"
+  },
+  "framework": {
+    "repository": "https://github.com/King-Wood-Shen/jittor",
+    "commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "compat_subdirectory": "compat"
+  },
+  "model": {
+    "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "model_type": "qwen2",
+    "dtype": "float32"
+  },
+  "dataset": {
+    "path": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl",
+    "rows": 4,
+    "sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+    "shuffle": false
+  },
+  "approved_validation": {
+    "tuner_type": "lora",
+    "init_weights": "lora-ga",
+    "gradient_estimation_batch_size": 2,
+    "gradient_estimation_iterations": 2,
+    "gradient_estimation_direction": "ArB2r",
+    "gradient_estimation_scale": "stable",
+    "optimizer_steps": 3,
+    "save_and_fresh_process_reload": true
+  },
+  "evidence_required": [
+    "nonzero finite gradients from all four retained rows",
+    "nonzero finite LoRA-GA A and B initialization factors",
+    "base-weight offset consistent with initialized B @ A",
+    "nonzero factor gradients for each optimizer update",
+    "exactly three optimizer updates and changed trainable factors",
+    "public converted adapter saved and loaded in a new process"
+  ],
+  "status": "completed",
+  "execution_receipt": {
+    "training_job": "154890",
+    "reload_job": "154890",
+    "node": "cscg-qh04",
+    "slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "source_sha_at_run": "dfa826b128154ba1ce3b0fb9ab9f985c0a7da26e",
+    "preflight_job": "154413",
+    "preflight_receipt": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/preflight-154413/receipt.json",
+    "preflight_gpu": "NVIDIA GeForce RTX 4090",
+    "preflight_fallback_count": 0,
+    "result": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/train-154890/result.json",
+    "audit": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/train-154890/loraga-audit.json",
+    "audit_sha256": "79de911a340c5e1e0c077304a09f8ed182622151670a3a13515af2906f2cb4c9",
+    "adapter": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/train-154890/model/checkpoint-3/converted/default",
+    "adapter_sha256": "c17560d8ac3c7eebf0c3b444c9c9b5ad4ea6f3cc631bf3f5dd45a4f1c805915e",
+    "reload_log_sha256": "1c88a880af324f7495fba92edc7c3d2de9fc879aa54b8b903651ef1ee6dc5e5b",
+    "optimizer_steps": 3,
+    "initialized_layer_count": 168,
+    "trainable_factor_count": 336,
+    "changed_factor_count": 336,
+    "fresh_reload_samples": 4,
+    "fresh_reload_generated_tokens": 16,
+    "task_environment": {
+      "jittor": "2.0.2",
+      "jittor_compat": "2.0.2",
+      "ms_swift": "4.5.2",
+      "lora_ga": "0.1",
+      "torch_shim": "2.11.0+cpu",
+      "numpy": "1.26.4",
+      "cupy_cuda12x": "13.6.0",
+      "fastrlock": "0.8.3"
+    },
+    "regression_test": {
+      "path": "examples/train/tuners/lora-ga/test_cuda32_loraga_compat.py",
+      "sha256": "96000c0a2ad6d9a00b8794c31723781307ae7baef2ee7aee08fe9d0447d9252a",
+      "command": "python -m unittest discover -s . -p test_cuda32_loraga_compat.py -v",
+      "test_id": "test_cuda32_loraga_compat.SvdLowrankContractTest.test_non_square_gradient_returns_right_vectors_as_columns",
+      "result": "1 passed, 0 failed, 0 skipped"
+    },
+    "end_to_end_pytest": {
+      "path": "examples/train/tuners/lora-ga/test_cuda32_loraga_e2e.py",
+      "sha256": "7b832f0d7975843ee2794cc909fe8fb78bf4cb9d26554ad92ea1a5149ffc0230",
+      "runtime_wrapper": "examples/train/tuners/lora-ga/cuda32_runtime_wrapper.py",
+      "runtime_wrapper_sha256": "99ef8d1bea058776c2f88956853b5da9c038960de02b943e217011f7881caef9",
+      "source_sha_at_run": "8151d15b47007856343204cfe2d721fa049a4df3",
+      "test_id": "test_cuda32_loraga_e2e.test_saved_loraga_factors_and_fresh_process_reload",
+      "command": "python -m pytest -vv -s test_cuda32_loraga_e2e.py::test_saved_loraga_factors_and_fresh_process_reload",
+      "job": "155138",
+      "node": "cscg-qh04",
+      "device": "NVIDIA GeForce RTX 4090",
+      "exit_code": "0:0",
+      "result": "1 passed, 0 failed, 0 skipped",
+      "pytest_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/pytest-acceptance-155138/pytest.log",
+      "pytest_log_sha256": "0828dcc469e2e06850597dfe1f95b7e71d3c110d105b8a08048681c5c9a7ad0d",
+      "receipt_sha256": "7db3f51ec95cf3ca19484ebbc72ab95fd3cfe54b77c4e2b132269ae80fadab86",
+      "fresh_reload_log_sha256": "d7e8f3ade37f7071760d96b3cdfd403f443b8b345855af61e590d88083e44ddd",
+      "fresh_inference_jsonl_sha256": "5b64ef47122a99a445ddf45323898672ae18f710fae96bbd4d6c79593cc84b9f",
+      "inference_process_pid": 3688829,
+      "parent_pytest_pid": 3688817,
+      "fallback_before_inference": 0,
+      "fallback_after_inference": 0,
+      "fallback_delta": 0,
+      "cuda_parameters": 626,
+      "model_parameters": 626,
+      "model_devices": [
+        "cuda:0"
+      ],
+      "pep610_record_audit": {
+        "jittor": {
+          "version": "2.0.2",
+          "direct_url": {
+            "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/jittor",
+            "vcs_info": {
+              "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+              "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+              "vcs": "git"
+            }
+          },
+          "hashed_files_checked": 1176,
+          "mismatches": 0,
+          "missing": 0
+        },
+        "jittor-compat": {
+          "version": "2.0.2",
+          "direct_url": {
+            "subdirectory": "compat",
+            "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/jittor",
+            "vcs_info": {
+              "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+              "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+              "vcs": "git"
+            }
+          },
+          "hashed_files_checked": 192,
+          "mismatches": 0,
+          "missing": 0
+        },
+        "lora_ga": {
+          "version": "0.1",
+          "direct_url": {
+            "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/LoRA-GA",
+            "vcs_info": {
+              "commit_id": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+              "requested_revision": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+              "vcs": "git"
+            }
+          },
+          "hashed_files_checked": 22,
+          "mismatches": 0,
+          "missing": 0
+        },
+        "ms-swift": {
+          "version": "4.5.2",
+          "direct_url": {
+            "archive_info": {
+              "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+              "hashes": {
+                "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+              }
+            },
+            "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          },
+          "hashed_files_checked": 542,
+          "mismatches": 0,
+          "missing": 0
+        }
+      },
+      "preflight_fallback_count": 0
+    },
+    "svd_compatibility_scope": {
+      "pinned_source": "jittor@507742d6c03fcad9a8609d078811dc5c4f7eea00:compat/torch/installers/numerical/linalg.py",
+      "original_algorithm": "full Jittor SVD and q truncation; niter ignored",
+      "task_fix": "transpose/slice the native Vh rows into right singular-vector columns for the torch.svd_lowrank output-shape contract",
+      "limitation": "not PyTorch randomized torch.svd_lowrank; exact top-q SVD behavior is preserved from pinned compat, and factor equivalence to randomized PyTorch is not claimed"
+    },
+    "gradient_hook_scope": "Probe records .weight gradients only and clears remaining gradients; no bias-gradient coverage claim."
+  },
+  "algorithm_scope_audit": "evidence/CUDA-32/final-acceptance/static-scope-audit.json",
+  "training_configuration": {
+    "optimizer": "sgd",
+    "optimizer_source": "examples/train/tuners/lora-ga/train.sh --optim sgd",
+    "training_log": "runtime/train.log",
+    "claim_scope": "Three verified SGD updates; no default-optimizer or exact-upstream-config claim."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "status": "passed",
+  "training_run": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/train-154890",
+  "initialized_layer_count": 168,
+  "optimizer_steps": 3,
+  "changed_factor_count": 336,
+  "fresh_reload_rows": 4,
+  "generated_tokens": 16,
+  "inference_process": {
+    "distributions": {
+      "jittor": {
+        "direct_url": {
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/jittor",
+          "vcs_info": {
+            "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+            "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+            "vcs": "git"
+          }
+        },
+        "record_hashed_files_checked": 1176,
+        "record_mismatches": [],
+        "record_missing_files": [],
+        "version": "2.0.2"
+      },
+      "jittor-compat": {
+        "direct_url": {
+          "subdirectory": "compat",
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/jittor",
+          "vcs_info": {
+            "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+            "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+            "vcs": "git"
+          }
+        },
+        "record_hashed_files_checked": 192,
+        "record_mismatches": [],
+        "record_missing_files": [],
+        "version": "2.0.2"
+      },
+      "lora_ga": {
+        "direct_url": {
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/LoRA-GA",
+          "vcs_info": {
+            "commit_id": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+            "requested_revision": "ac3de62cdb258bbefe4ce8466a278164f21672e0",
+            "vcs": "git"
+          }
+        },
+        "record_hashed_files_checked": 22,
+        "record_mismatches": [],
+        "record_missing_files": [],
+        "version": "0.1"
+      },
+      "ms-swift": {
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+            "hashes": {
+              "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+            }
+          },
+          "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+        },
+        "record_hashed_files_checked": 542,
+        "record_mismatches": [],
+        "record_missing_files": [],
+        "version": "4.5.2"
+      }
+    },
+    "executable": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/env/bin/python",
+    "fallback_after_inference": 0,
+    "fallback_before_inference": 0,
+    "fallback_delta": 0,
+    "inference_exit_code": 0,
+    "model_placement": {
+      "cuda_parameter_count": 626,
+      "devices": [
+        "cuda:0"
+      ],
+      "hf_device_map": {
+        "": "cuda:0"
+      },
+      "parameter_count": 626
+    },
+    "pid": 3688829,
+    "ppid": 3688817,
+    "prefix": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/env",
+    "swift_entrypoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/swift"
+  },
+  "inference_result_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/output/pytest-acceptance-155138/fresh-inference-results.jsonl",
+  "device": "NVIDIA GeForce RTX 4090",
+  "versions": {
+    "jittor": "2.0.2",
+    "ms-swift": "4.5.2",
+    "lora_ga": "0.1",
+    "numpy": "1.26.4",
+    "cupy-cuda12x": "13.6.0"
+  },
+  "audit_sha256": "79de911a340c5e1e0c077304a09f8ed182622151670a3a13515af2906f2cb4c9",
+  "adapter_sha256": "c17560d8ac3c7eebf0c3b444c9c9b5ad4ea6f3cc631bf3f5dd45a4f1c805915e",
+  "inference_jsonl_sha256": "5b64ef47122a99a445ddf45323898672ae18f710fae96bbd4d6c79593cc84b9f",
+  "reload_log_sha256": "d7e8f3ade37f7071760d96b3cdfd403f443b8b345855af61e590d88083e44ddd",
+  "coordinator_review": {
+    "reviewed_at": "2026-11-04T10:41:43.623792+00:00",
+    "raw_test_wrapper_training_audit_receipt_reload_jsonl_hashes_verified": true,
+    "core507_original_svd_lowrank_independently_read": true,
+    "component_test_not_counted_as_second_feature_node": true,
+    "classification": "New artifact-backed downstream integration pytest reuses actual154890 checkpoint, compares336 changed factors and performs real fresh CUDA model inference. TrainingSGD3steps; weight-gradient-only initialization; pinned full-SVD/q-truncation preserved, no randomized Torch factor-parity claim. Old155067 path failure and earlier155102 limited runtime receipt retained."
+  }
+}

@@ -1082,7 +1082,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 LoRA-GA：168层真实权重梯度初始化、336因子三步SGD更新；新增checkpoint因子比较及新进程CUDA重载生成pytest通过。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 新增下游回归，非官方原始专项节点；既有507实现为完整SVD后截断q且忽略niter，本次仅修Vh方向，不宣称与Torch随机低秩SVD因子相同；只核weight梯度，不含bias。限定SGD三步、四行输入，无质量/性能/多卡/默认优化器声明。旧155067路径失败保留，补pytest复用原checkpoint未重训。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
