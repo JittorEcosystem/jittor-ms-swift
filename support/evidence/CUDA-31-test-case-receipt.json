@@ -1,0 +1,120 @@
+{
+  "task_id": "CUDA-31",
+  "recorded_at": "2026-11-04T08:06:18Z",
+  "result": "PASS",
+  "official_test_audit": {
+    "snapshot_root": "upstream/snapshot/tests",
+    "matching_official_bone_test_nodeids": [],
+    "classification": "No BoNE-specific upstream test exists in the pinned Swift snapshot. Neighboring generic PEFT cases cover LoRA/AdaLoRA, not BoNE; they use unrelated ModelScope fixtures. The executed case below is explicitly new task-added regression coverage, not an unchanged official case."
+  },
+  "new_case": {
+    "classification": "task-added regression; not an upstream official case",
+    "file": "tests/test_bone_cuda_regression.py",
+    "sha256": "1f11a697c554b061f5e68a091b27a0c4f9bdc64a5f84603ac4c0783692f62634",
+    "commit": "08546f8264568fb3e6ce9f899d8728a61696bf19",
+    "nodeid": "tests/test_bone_cuda_regression.py::test_public_bone_adapter_cuda_gradient_update_and_reload",
+    "exact_command": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s tests/test_bone_cuda_regression.py::test_public_bone_adapter_cuda_gradient_update_and_reload",
+    "job_id": "154745",
+    "partition": "s1",
+    "node": "cscg-qh06",
+    "device": "NVIDIA GeForce RTX 4090, compute capability sm_89",
+    "runtime": {
+      "python": "3.11.15 / cpython-311",
+      "jittor": "2.0.2",
+      "jittor_core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "jittor_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "ms_swift": "4.5.2",
+      "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "installed_downstream_vcs_commit": "9e270fa24ad02a630e38b542bc779571de68811f",
+      "peft": "0.17.1",
+      "cuda": "12.2.140",
+      "compiler": "g++ 11.5.0"
+    },
+    "slurm_exit_code": "0:0",
+    "pytest_summary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 27.51,
+      "warnings": 2
+    },
+    "assertions_observed": {
+      "bone_parameters_trainable_only": true,
+      "trainable_parameters": [
+        "base_model.model.q_proj.bone_block.default"
+      ],
+      "gradient_finite": true,
+      "gradient_max_abs": 1.9067418575286865,
+      "bone_parameters_updated": 1,
+      "frozen_base_parameters_unchanged": 1,
+      "save_reload_hash_match": true,
+      "fallback_count_before": 0,
+      "fallback_count_after": 0
+    },
+    "warnings_detail": [
+      "Jittor reports deprecated unprefixed environment aliases: nvcc_path, use_cutt, use_nccl.",
+      "Installed PEFT 0.17.1 warns that Bone will be removed in PEFT 0.19.0; no runtime fallback occurred."
+    ],
+    "raw_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/logs/msw-c31-bone-test-154745.log",
+    "raw_log_sha256": "bbc5c459abdeb9aeccf7694ba5142e6738c858864d4dfffb07566d124753cbf6"
+  },
+  "public_training_acceptance": {
+    "classification": "task-specific three-step end-to-end acceptance run (separate from pytest case)",
+    "script": "examples/train/tuners/bone/bone_acceptance.py",
+    "job_id": "154654",
+    "slurm_exit_code": "0:0",
+    "node": "cscg-qh06",
+    "device": "NVIDIA GeForce RTX 4090, sm_89",
+    "new_repository_checkout_commit": "08546f8264568fb3e6ce9f899d8728a61696bf19",
+    "installed_downstream_commit": "9e270fa24ad02a630e38b542bc779571de68811f",
+    "swift": "4.5.2 at ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "preflight": {
+      "status": "PASS",
+      "tuner_type": "bone",
+      "peft_config": "BoneConfig",
+      "dataset_rows": 4
+    },
+    "train": {
+      "status": "PASS",
+      "steps": 3,
+      "dtype": "float32",
+      "trainable_parameters": 48,
+      "all_trainable_updated_each_step": true,
+      "changed_frozen_parameters": 0,
+      "gradients_finite_nonzero_each_step": true,
+      "fallback_count_before": 0,
+      "fallback_count_after": 0,
+      "loss": [
+        3.90238404,
+        1.58282614,
+        1.98505259
+      ]
+    },
+    "reload": {
+      "status": "PASS",
+      "separate_process": true,
+      "trainable_parameter_count": 48,
+      "adapter_hash_match": true,
+      "fallback_count_before": 0,
+      "fallback_count_after": 0
+    },
+    "train_report": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/output/154654/train.json",
+    "train_report_sha256": "0f5bc95c0db51b7ccbaa8492e9a6649b366f4563dbaa76f642b8228a84533eb2",
+    "reload_report": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/output/154654/reload.json",
+    "reload_report_sha256": "0f91a253cfcaf98532a67fe2d26b146c98d57f08903a582f4ce2eaf3ad203663",
+    "raw_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/logs/msw-c31-bone-154654.log",
+    "raw_log_sha256": "6fa4a215a722380e999eed212bab1e1d5b7a5fba871fc86a87647f55a8b9c4fb",
+    "metric_note": "The train.json field gradient_l2_by_step is legacy-misnamed: its values are per-parameter maximum absolute gradient (computed with abs().max()), not L2 norms. All 48 trainable parameters had finite positive maxima at each of three steps."
+  },
+  "resource_cleanup": {
+    "gpu_reservation_released": true,
+    "jit_lease_released": true,
+    "resource_snapshot": "2026-11-04T08:06:18.702658+00:00"
+  },
+  "coordinator_review": {
+    "at": "2026-11-04T08:55:29.179789+00:00",
+    "source_and_test_log_hashes_checked": true,
+    "classification": "Declared test scope at exact recorded revisions only; original failures and source identities retained."
+  }
+}

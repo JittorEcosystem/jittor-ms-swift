@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T07:18:35.210477+00:00",
+  "recorded_at": "2026-11-04T08:55:29.179789+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3674,8 +3674,21 @@
       "limitations_zh": "仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。",
       "limitations_en": "Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "test_early_stop_callback_regression.py::test_pinned_swift_callback_stops_only_after_stable_metric_interval",
+          "test_cuda24_early_stop_integration.py::test_cuda24_retained_early_stop_output_and_installed_package"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "job_ids": [
+          "154726",
+          "154859"
+        ],
+        "receipt": "support/evidence/CUDA-24-test-case-receipt.json",
+        "scope": "New callback stop/reset semantic test plus actual-installed-package/retained-checkpoint-output verification. No retraining; original153182 FAILED retained and historical training fallback not recorded."
       }
     },
     "examples/eval/train_eval": {
@@ -3749,8 +3762,19 @@
       "limitations_zh": "仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。",
       "limitations_en": "Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_ids": [
+          "154742"
+        ],
+        "receipt": "support/evidence/CUDA-21-test-case-receipt.json",
+        "scope": "Official source/node body unchanged; local cached Qwen2-0.5B Base and96 rows, report_to=[];20 steps and4x10-row EvalScope GSM8K. Original assets not run; no accuracy claim."
       }
     },
     "examples/train/tuners/lisa": {
@@ -4151,8 +4175,19 @@
       "limitations_zh": "仅该短样本候选配置，实际corefa124/compatf829，不是声明507742d。训练作业原FAILED为收尾adapter路径检查，独立reload通过未重训；新增层分别9/12及10/12参数变化，不声称每个参数变化或训练质量、数值跨后端对齐、其他模型、性能、多卡支持。",
       "limitations_en": "Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_llamapro_cuda.py::test_qwen2_llamapro_two_block_sft_and_reload"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_ids": [
+          "154736"
+        ],
+        "receipt": "support/evidence/CUDA-33-test-case-receipt.json",
+        "scope": "New downstream public3-step Qwen2 LLaMAPro regression with expansion, frozen-old and gradient/update assertions plus fresh-process reload4rows. Actual corefa124/compatf829; no matching original upstream node."
       }
     },
     "examples/train/optimizer/muon.sh": {
@@ -4275,6 +4310,56 @@
       "test_case_acceptance": {
         "status": "pending_evidence_audit",
         "final_acceptance_complete": false
+      }
+    },
+    "examples/train/tuners/bone": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B FP32公开BoNE三步，48个可训练BoNE张量每步更新、冻结底座不变、独立进程重载哈希一致；另新增CUDA单投影BoNE梯度/更新/冻结/保存恢复测试1passed、fallback0。",
+      "scope_en": "Qwen2-0.5B FP32 public BoNE completes3 steps with48 trainable BoNE tensors updated each step, frozen base unchanged and fresh-process adapter hash equality. A separate new CUDA single-projection BoNE gradient/update/freeze/save-reload regression passes with zero fallback.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "08546f8264568fb3e6ce9f899d8728a61696bf19",
+          "installed_downstream_commit": "9e270fa24ad02a630e38b542bc779571de68811f",
+          "precision": "FP32",
+          "optimizer_steps": 3,
+          "trainable_tensor_count": 48,
+          "training_job": "154654",
+          "training_exit_code": "0:0",
+          "test_job": "154745",
+          "test_exit_code": "0:0",
+          "result_at_recorded_revision": "bounded_bone_training_reload_and_new_cuda_regression_passed",
+          "protocol_pin_scope": "User-approved task-only training-protocol pin507742d; delivery global protocol pin not changed."
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda31-test-acceptance",
+          "archive_filename": "test-acceptance.json",
+          "sha256": "9be3527f19be3e4d667bcfaed267e94001485c5e70ce9da0df4f824011e118ae"
+        }
+      ],
+      "limitations_zh": "pytest是tiny单投影BoNE API回归，非官方原有用例、非Qwen完整训练轨迹对拍；Qwen三步/新进程恢复为另行真实功能证据。gradient_l2_by_step字段实为各张量abs().max()，不是L2。旧154430 pin失败保留。任务独立协议pin修正不外推当前全局版本或其他模型/精度/多卡。",
+      "limitations_en": "Pytest is a tiny single-projection BoNE API regression, not an original official node or full Qwen trajectory comparison. Qwen training/fresh-process reload have separate real evidence. Legacy gradient_l2_by_step stores tensor absolute maxima, notL2.154430 pin failure is retained. Task-only protocol correction does not promote the current global pin, other models, precision or multi-GPU support.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_bone_cuda_regression.py::test_public_bone_adapter_cuda_gradient_update_and_reload"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_ids": [
+          "154745"
+        ],
+        "receipt": "support/evidence/CUDA-31-test-case-receipt.json",
+        "scope": "Real CUDA Swift.prepare_model/BoneConfig tiny-projection gradients/updates/frozen-base/save-reload; independent public Qwen3-step functional run, not Qwen training inside pytest."
       }
     }
   },

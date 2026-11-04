@@ -26,9 +26,9 @@
     "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tools/validation_report.py": "081dc2806574e2f4678a0adc4f8528ec843524f9a7311232c97279f38e6329bc",
+    "tools/validation_report.py": "8d7bb526c23f3e04a484d597c49916bde15b8d31fd1c4b426611520b284ad1fc",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "017070e804c936c118a5094879cf74d0aabcee4ef9f9395c1bd3d4e3e46d38d8",
+    "tests/test_validation_report.py": "0279ea081c550717d9ae5d6cd7a5c25f8a34c26b55a82d16dccee4d3c3ac952e",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "6536ab8481659cf6674c43e19eda4c49c0d6e966a7f8790f2e08b0c638d54bb3"
+    "sha256": "a5d1f01d772b9e96f1de8f1c50ce6bc1a3111170a7f497bfd43dc5541b5b77b6"
   },
   "previous_host_validation": {
     "passed": 157,

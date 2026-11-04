@@ -68,6 +68,8 @@ def recorded_configurations(results):
     return document['tasks']
 
 def recorded_label(record,english):
+    if record.get('test_case_acceptance',{}).get('status')=='passed_new_regression':
+        return ('对应回归测试通过（新增用例）','Corresponding regression passed (new case)')[int(english)]
     if record.get('test_case_acceptance',{}).get('status')=='passed_adapted_tests':
         return ('对应测试通过（本地配置适配）','Corresponding tests passed (adapted local configuration)')[int(english)]
     if record.get('test_case_acceptance',{}).get('status')=='pending_evidence_audit':

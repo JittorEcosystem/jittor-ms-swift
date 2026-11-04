@@ -1,0 +1,110 @@
+{
+  "task_id": "CUDA-33",
+  "state": "test_passed",
+  "downstream_repository_base": "8a42c77a9e65161193e0c8b65a875b7b3d1b554e",
+  "swift_snapshot": {
+    "upstream": "modelscope/ms-swift",
+    "version": "4.5.2",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "official_inventory_node_count": 637,
+    "llamapro_specific_official_nodes": 0,
+    "scan": "No LLaMAPro algorithm test or nodeid exists in the pinned snapshot. The ten nodeids containing 'llama' are Llama model/template tests, not LLaMAPro tuner tests."
+  },
+  "closest_official_cases_not_substitutes": [
+    {
+      "file": "upstream/snapshot/tests/tuners/test_peft.py",
+      "sha256": "6a0d15056e354842027cdf617f125eced7772b645416d2032dec3f987e0d75f4",
+      "nodeid": "upstream/snapshot/tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
+      "covered": "In-memory StructBERT LoRA insertion, save and state-dict reload equality.",
+      "gap": "LoRA and StructBERT, not Qwen2 LLaMAPro block expansion, freezing, gradients or optimizer updates."
+    },
+    {
+      "file": "upstream/snapshot/tests/tuners/test_peft.py",
+      "sha256": "6a0d15056e354842027cdf617f125eced7772b645416d2032dec3f987e0d75f4",
+      "nodeid": "upstream/snapshot/tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
+      "covered": "LoRA PEFT-format save and reload state-dict equality.",
+      "gap": "Does not exercise LLaMAPro or training."
+    },
+    {
+      "file": "upstream/snapshot/tests/train/test_sft.py",
+      "sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+      "nodeid": "upstream/snapshot/tests/train/test_sft.py::test_lora_sft_minimal",
+      "covered": "Two-step Qwen2-0.5B LoRA SFT, save and infer reload.",
+      "gap": "Different tuner and remote dataset; no LLaMAPro-specific freeze/gradient/update assertions. Not run because this would require a new remote dataset download."
+    }
+  ],
+  "previous_functional_evidence": {
+    "training_job": "154029",
+    "reload_job": "154102",
+    "classification": "Real functional evidence, not a pytest node; cannot count as corresponding test acceptance."
+  },
+  "new_regression": {
+    "classification": "Task-specific downstream regression, not an unchanged upstream test.",
+    "nodeid": "tests/test_llamapro_cuda.py::test_qwen2_llamapro_two_block_sft_and_reload",
+    "difference": "Runs the same public Qwen2 LLaMAPro route with the already-approved local Qwen2-0.5B and four-row local JSONL. It asserts the same task behavior plus zero compat fallback; it does not modify an upstream test or claim upstream exact-node coverage.",
+    "execution": {
+      "result": "passed",
+      "classification": "new downstream regression, not an unchanged upstream test",
+      "test_file_sha256": "39f94112ab6fbd9dafb273f637f8187e79636dcd4960cb00fce50dca5fb27e6a",
+      "repository_commit": "0987e4f5b3dbc0bf5e9f266b347f86131b77b46a",
+      "installed_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "installed_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+      "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "device": "NVIDIA GeForce RTX 4090 (CUDA)",
+      "slurm": {
+        "job_id": "154736",
+        "node": "cscg-qh04",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "elapsed": "00:00:45"
+      },
+      "command": "python -m pytest -q -ra tests/test_llamapro_cuda.py::test_qwen2_llamapro_two_block_sft_and_reload",
+      "pytest": "1 passed in 42.45s",
+      "passed_failed_skipped": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "train_exit": 0,
+      "reload_exit": 0,
+      "assertions": {
+        "requested_steps": 3,
+        "completed_steps": 3,
+        "expanded_layers": 26,
+        "new_block_indices": [
+          12,
+          25
+        ],
+        "old_block_trainable_parameters": 0,
+        "old_block_hashes": 288,
+        "old_block_changed_parameters": 0,
+        "new_block_trainable_parameters": 24,
+        "nonzero_gradient_each_step_for_both_new_blocks": true,
+        "changed_parameters_after_training": {
+          "12": 9,
+          "25": 10
+        },
+        "saved_adapter_and_reload": true,
+        "reloaded_prediction_rows": 4,
+        "compat_fallback_count": 0
+      },
+      "sha256": {
+        "pytest_log": "95d671255c14cfa649c018d4964961027a0aa188898968c76814ae470fc814ca",
+        "train_log": "d17420743bfdb2885a5140c07ca8ad06391255c52cde2781fd4111bbbeb98a90",
+        "reload_log": "68fe0976bb125f1e60731d41d95e4d49d6496bea42bae52fec03a0ff07ba5119",
+        "receipt": "f31ea74294d303ce1cd8ba99886ebae58ac16253a9b1e53b0bf9106707ecfd75",
+        "metrics": "09aa8fd6d129ebc6c9bb90d251b4987bee506a003693842659e19a2b9ad434db",
+        "adapter_config": "1f4c3edca160902976352ecc6ad0933b91f9b5606e31253a49f726d88e8d99cc",
+        "adapter_weights": "537b238fde1053e99aed455f156d1828b2375d75047655977d3271a3ceb3d20a",
+        "predictions": "b1cfaf0e31fa65d8510ae17fae4f10649847f6b5ff98ae0823b9eccbe24f836e"
+      },
+      "asset_policy": "Reused the already-approved local Qwen2-0.5B model and four-row local JSONL; no new downloads or expanded test matrix.",
+      "cold_build_check": "No nvcc/cicc/cudafe/cc1plus process remained after job completion; no additional cold-build slot was acquired."
+    }
+  },
+  "coordinator_review": {
+    "at": "2026-11-04T08:55:29.179789+00:00",
+    "source_and_test_log_hashes_checked": true,
+    "classification": "Declared test scope at exact recorded revisions only; original failures and source identities retained."
+  }
+}

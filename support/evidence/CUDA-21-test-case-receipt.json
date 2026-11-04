@@ -1,0 +1,176 @@
+{
+  "task_id": "CUDA-21",
+  "target": "examples/eval/train_eval",
+  "audited_at": "2026-11-04",
+  "repository": {
+    "url": "https://github.com/JittorEcosystem/jittor-ms-swift.git",
+    "commit": "95a595397692edd9eae5794c869aa6be088f4f15",
+    "worktree": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-21/downstream-latest",
+    "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "swift_source_identity": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "evalscope": "1.14.1"
+  },
+  "official_case": {
+    "test_file": "upstream/snapshot/tests/train/test_train_eval.py",
+    "test_file_sha256": "6a344ac4155bba08879b77b2521281f6acc7c5533216b724182eb6f6d9b7d876",
+    "nodeid": "upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop",
+    "exact_command": "python -m pytest -q upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop --tb=short",
+    "source_unchanged": true,
+    "settings": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#100",
+      "train_batch_size": 5,
+      "save_steps": 5,
+      "gradient_accumulation_steps": 1,
+      "num_train_epochs": 1,
+      "eval_strategy": "steps",
+      "eval_steps": 5,
+      "eval_batch_size": 5,
+      "eval_use_evalscope": true,
+      "eval_dataset": "gsm8k",
+      "few_shot_num": 0,
+      "eval_limit": 10
+    },
+    "test_body_assertions": "No explicit assert statements; successful completion of sft_main is the test oracle.",
+    "existing_exact_test_evidence": null,
+    "historical_test_log_search": "No CUDA-21 task run log matched the official nodeid. Job 153699 tested compat deepcopy only; job 153749 used an external public-route script, not pytest.",
+    "asset_availability": {
+      "official_model": "missing complete cached weights; only temporary ModelScope directory exists, model.safetensors absent",
+      "official_training_dataset": "AI-ModelScope/alpaca-gpt4-data-zh#100 not found in shared or task-local ModelScope caches",
+      "automatic_download": "not performed per task instruction"
+    },
+    "execution_status": "not_run_missing_original_assets",
+    "device": null,
+    "exit_code": null,
+    "passed": null,
+    "failed": null,
+    "skipped": null,
+    "raw_log_sha256": null
+  },
+  "adapted_execution": {
+    "status": "passed_with_local_asset_adaptation",
+    "command": "python -m pytest -q upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop --tb=short -p test_train_eval_asset_adapter",
+    "reported_nodeid": "upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop",
+    "adapter_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-21/scripts/test_train_eval_asset_adapter.py",
+    "adapter_sha256": "a077fcb7bd4fa144151f08ce7e61b7e09cc6f77b08fa792494f059a3e80b88a9",
+    "runner_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-21/scripts/CUDA21-test-train-eval-local-assets.sbatch",
+    "runner_sha256": "cfe01f90eb929e628997361b00bcd128ad857dfa20c86052c6703186375d6df0",
+    "changes_from_official_case": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct replaced with cached Qwen2-0.5B Base; model weights SHA-256 9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+      "training_dataset": "AI-ModelScope/alpaca-gpt4-data-zh#100 replaced with existing 96-row local train.jsonl; SHA-256 c6d57b79740a2cf80333c265359b617e119c46e42a50a812386d1f9e2701afc2",
+      "output_dir": "set to isolated job output directory only",
+      "optional_reporting": "First attempt found SummaryWriter unsupported by Jittor shim, which correctly rejected silent no-op. Retry adapter adds report_to=[] to disable optional TensorBoard event logging only; optimizer/algorithm and EvalScope parameters remain unchanged."
+    },
+    "preserved": "Original test file/nodeid/body and all SftArguments train/eval kwargs, including one epoch, eval every five steps, GSM8K, few-shot 0 and limit 10. Adapter rejects if expected original model/dataset args differ before mapping local assets.",
+    "device": "NVIDIA GeForce RTX 4090; CUDA 12.2.140; SM89; driver 580.178.04; node cscg-qh06",
+    "exit_code": 0,
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "raw_log_sha256": "55be4dcf7365b289d29bd251c4ba2028dff64f8403057d621eb3953d229fdd64",
+    "attempts": [
+      {
+        "job_id": "154724",
+        "status": "FAILED",
+        "exit_code": 1,
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "device": "NVIDIA GeForce RTX 4090 (CUDA 12.2, SM89)",
+        "failure": "transformers TensorBoardCallback called Jittor torch.utils.tensorboard.SummaryWriter; NotImplementedError. Jittor shim refused silent no-op. No training step completed.",
+        "raw_log_sha256": "8fae2c027458ea73182c63c78ce25d62829ee7ef4d0b3517439315bb69722f00",
+        "script_adapter_sha256": "c1d6a3301dc12e16ec9fce39df34bce32b88c0dedae81dadee09d1720c1029a7"
+      },
+      {
+        "job_id": "154742",
+        "status": "COMPLETED",
+        "exit_code": 0,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "device": "NVIDIA GeForce RTX 4090 (CUDA 12.2.140, SM89), cscg-qh06",
+        "pytest_runtime_seconds": 445.96,
+        "slurm_elapsed": "00:07:35",
+        "raw_log_sha256": "55be4dcf7365b289d29bd251c4ba2028dff64f8403057d621eb3953d229fdd64",
+        "script_adapter_sha256": "a077fcb7bd4fa144151f08ce7e61b7e09cc6f77b08fa792494f059a3e80b88a9",
+        "result": "same official test file and nodeid passed; local cached model/data mapped; 20 optimizer steps and four 10-row GSM8K evaluations"
+      }
+    ],
+    "training_evidence": {
+      "global_step": 20,
+      "num_train_epochs": 1,
+      "train_dataset": "96-row local JSONL",
+      "eval_strategy": "steps",
+      "eval_steps": 5,
+      "eval_dataset": "gsm8k",
+      "few_shot_num": 0,
+      "eval_limit": 10,
+      "eval_rows_per_eval": 10,
+      "eval_calls": 4,
+      "metrics": [
+        0.2,
+        0.2,
+        0.1,
+        0.1
+      ]
+    },
+    "elapsed_slurm": "00:07:35",
+    "pytest_runtime_seconds": 445.96,
+    "resource_release": {
+      "gpu": "released after fresh user-scoped /api/resources snapshot showed no active 154742",
+      "jit": "released after terminal completion / first CUDA optimizer warmup",
+      "gpu_snapshot_evidence": {
+        "path": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance/154742/resource-snapshot.json",
+        "observed_at": "2026-11-04T08:40:49.073173+00:00"
+      }
+    },
+    "evidence_files": {
+      "slurm_log": {
+        "path": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance/154742/slurm.out",
+        "sha256": "55be4dcf7365b289d29bd251c4ba2028dff64f8403057d621eb3953d229fdd64"
+      },
+      "training_log": {
+        "path": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance/154742/logging.jsonl",
+        "sha256": "b9aec0756b8a6073ed38a329fdafdb6405ec444df948c4b09b5317495f382a85"
+      },
+      "resolved_arguments": {
+        "path": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance/154742/args.json",
+        "sha256": "30e1041bbdc0c1e56231013c9dd26ad125e99a095738dca502c3f745b705905e"
+      }
+    },
+    "status_note": "The adapted pytest passed. This does not establish the official model/dataset case, whose required assets were absent and were not downloaded."
+  },
+  "prior_functional_evidence": {
+    "job_id": "153749",
+    "state": "COMPLETED 0:0",
+    "training_steps": 5,
+    "completed_gsm8k_rows": 10,
+    "test_case_execution": false,
+    "reason": "Used a standalone SftArguments/sft_main script, not pytest; does not satisfy the new test-case receipt."
+  },
+  "resource_snapshot": {
+    "path": "/private/tmp/cuda21-resource-refresh.json",
+    "observed_at": "2026-11-04T08:40:49.073173+00:00",
+    "scope": "user",
+    "query_user": "xinshen",
+    "error": null,
+    "job_154742_present": false
+  },
+  "test_case_acceptance": {
+    "status": "passed_with_local_asset_adaptation",
+    "required": true,
+    "nodeid": "upstream/snapshot/tests/train/test_train_eval.py::test_train_eval_loop",
+    "pytest_result": "1 passed, 0 failed, 0 skipped",
+    "job_id": "154742",
+    "official_original_assets_executed": false,
+    "limitation": "Original official model and training dataset were not cached; no downloads were performed. The same test source/nodeid passed with explicitly documented cached local model/data substitutions.",
+    "gpu_and_jit_leases_released": true,
+    "audit": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance-audit-20261104.json",
+    "evidence_directory": "artifacts/cuda-adaptation-board/evidence/CUDA-21-test-acceptance/154742"
+  },
+  "coordinator_review": {
+    "at": "2026-11-04T08:55:29.179789+00:00",
+    "source_and_test_log_hashes_checked": true,
+    "classification": "Declared test scope at exact recorded revisions only; original failures and source identities retained."
+  }
+}

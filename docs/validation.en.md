@@ -362,7 +362,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded. |
+| NVIDIA / CUDA | Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -494,7 +494,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance. |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1010,7 +1010,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public BoNE completes3 steps with48 trainable BoNE tensors updated each step, frozen base unchanged and fresh-process adapter hash equality. A separate new CUDA single-projection BoNE gradient/update/freeze/save-reload regression passes with zero fallback. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Pytest is a tiny single-projection BoNE API regression, not an original official node or full Qwen trajectory comparison. Qwen training/fresh-process reload have separate real evidence. Legacy gradient_l2_by_step stores tensor absolute maxima, notL2.154430 pin failure is retained. Task-only protocol correction does not promote the current global pin, other models, precision or multi-GPU support. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1058,7 +1058,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

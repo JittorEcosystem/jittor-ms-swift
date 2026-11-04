@@ -362,7 +362,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 新仓95a5953、core/compat507742d：公开SftArguments/sft_main完成Qwen2-0.5B LoRA五步训练，EvalScope1.14.1对GSM8K main/test完成10条零样本生成评估。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。 |
+| NVIDIA / CUDA | 新仓95a5953、core/compat507742d：公开SftArguments/sft_main完成Qwen2-0.5B LoRA五步训练，EvalScope1.14.1对GSM8K main/test完成10条零样本生成评估。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -494,7 +494,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct单卡BF16模型、FP32 LoRA：公开Swift早停回调在step3/12因评估指标稳定停止，3次真实评估；grad_norm日志标量兼容回归通过，LoRA-B从源码规定零初始化到非零更新。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。 |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct单卡BF16模型、FP32 LoRA：公开Swift早停回调在step3/12因评估指标稳定停止，3次真实评估；grad_norm日志标量兼容回归通过，LoRA-B从源码规定零初始化到非零更新。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅限上述固定配置和公开早停功能；作业Slurm FAILED真实保留，训练与回调已完成，递归查找修正后对已有产物离线验收通过。LoRA零初态依据实际配置及固定源码，没有独立训练前快照；196个B张量中193个非零，不声称全部张量更新。旧jittor_torch发行版8项RECORD因compat重叠覆盖而不匹配，不宣称全环境RECORD通过；不外推当前全局77236a配方、全库、数值对齐、恢复、多卡或性能。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1010,7 +1010,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32公开BoNE三步，48个可训练BoNE张量每步更新、冻结底座不变、独立进程重载哈希一致；另新增CUDA单投影BoNE梯度/更新/冻结/保存恢复测试1passed、fallback0。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | pytest是tiny单投影BoNE API回归，非官方原有用例、非Qwen完整训练轨迹对拍；Qwen三步/新进程恢复为另行真实功能证据。gradient_l2_by_step字段实为各张量abs().max()，不是L2。旧154430 pin失败保留。任务独立协议pin修正不外推当前全局版本或其他模型/精度/多卡。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1058,7 +1058,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32公开LLaMAPro新增2层至26层、三步训练；旧层288组哈希不变，两新增层均有梯度及更新；adapter在新进程重载并生成4条结果。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅该短样本候选配置，实际corefa124/compatf829，不是声明507742d。训练作业原FAILED为收尾adapter路径检查，独立reload通过未重训；新增层分别9/12及10/12参数变化，不声称每个参数变化或训练质量、数值跨后端对齐、其他模型、性能、多卡支持。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32公开LLaMAPro新增2层至26层、三步训练；旧层288组哈希不变，两新增层均有梯度及更新；adapter在新进程重载并生成4条结果。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅该短样本候选配置，实际corefa124/compatf829，不是声明507742d。训练作业原FAILED为收尾adapter路径检查，独立reload通过未重训；新增层分别9/12及10/12参数变化，不声称每个参数变化或训练质量、数值跨后端对齐、其他模型、性能、多卡支持。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
