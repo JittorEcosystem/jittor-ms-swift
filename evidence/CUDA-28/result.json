@@ -1,0 +1,48 @@
+{
+  "task": "CUDA-28",
+  "entry": "official public swift sft CLI adapted from examples/train/full/dft.sh",
+  "global_step": 4,
+  "finite_training_losses": [
+    0.10529574751853943,
+    0.009574152529239655,
+    0.09105570614337921,
+    0.09193047136068344
+  ],
+  "tuner_type": "full",
+  "enable_dft_loss": true,
+  "dft_runtime_trace_events": 0,
+  "dft_dispatch_evidence": "installed pinned Swift trainer source dispatches with args.enable_dft_loss=true; helper applies CE * exp(-CE)",
+  "trainer_source_sha256": "28fe9cb927390ad423add8b98411a90fb2d1c801ead124b354802bdd0779ecf6",
+  "loss_source_sha256": "523a387ce1e5d0f70ce7d764eed9b8087a8bc6c3b1d84e871b7de35aba1eaef8",
+  "native_fixed_logits_oracle": "fixed-logits-native.json",
+  "fixed_logits_oracle": {
+    "allclose": true,
+    "enable_dft_loss": true,
+    "implementation": "pinned swift.trainers.utils.per_token_loss_func",
+    "max_abs_error": 2.9802322387695312e-08,
+    "shape": [
+      10
+    ],
+    "stage": "candidate",
+    "torch_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/venv/lib/python3.11/site-packages/jittor/compat/shim/resources/torch/__init__.py",
+    "torch_version": "2.0.2",
+    "values": [
+      0.14866943657398224,
+      0.15189622342586517,
+      0.15517482161521912,
+      0.15850509703159332,
+      0.14237122237682343,
+      0.16188699007034302,
+      0.16532021760940552,
+      0.1688045859336853,
+      0.17233973741531372,
+      0.14549443125724792
+    ]
+  },
+  "updated_parameter": "model.layers.0.self_attn.q_proj.weight",
+  "changed_elements": 258459,
+  "max_abs_parameter_delta": 0.000152587890625,
+  "checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/output/dft-public-full-traced2/v0-20261104-115143/checkpoint-4/model.safetensors",
+  "base_weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+  "checkpoint_weights_sha256": "abbbea9be7a073acf7cc445030075ecedca51718656043e448286fefe0e6f98a"
+}

@@ -1,0 +1,9 @@
+# CUDA-28: DFT full-parameter SFT
+
+This is a bounded execution of the official [DFT example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/dft.sh), pinned to the same `ms-swift` source used by this repository. It keeps `--tuner_type full` and `--enable_dft_loss true`; it substitutes the already-cached Qwen2-0.5B model and a fixed four-row local JSONL, then limits the run to one CUDA device, one epoch/four optimizer steps, batch size 1, and maximum length 64.
+
+The base model, rows, upstream Swift source, and candidate framework source are read-only inputs. The run captures the public CLI arguments and verifies a real full-parameter update. Its runtime trace did not capture the lazy-loaded trainer call (`dft_runtime_trace_events` is 0), so the result does not claim dynamic branch observation. Instead, the recorded evidence checks the exact pinned Swift trainer source dispatch, `enable_dft_loss=true` in the saved CLI arguments, the helper's DFT equation, and native-PyTorch/CUDA parity on identical fixed logits. The run completed four optimizer steps with finite loss values; the final checkpoint changed 258,459 elements of `model.layers.0.self_attn.q_proj.weight`.
+
+The machine-readable result and model-independent checks are in [`evidence/CUDA-28/result.json`](../../../evidence/CUDA-28/result.json). The four training losses were 0.10530, 0.00957, 0.09106, and 0.09193. Fixed-logit native/CUDA parity had maximum absolute error `2.98e-8`.
+
+The repository's default framework pin remains unchanged. This task records its explicit candidate runtime pin separately: Jittor/Jittor-compat `f82913e38fbf0487e64a898449a75e1021e520c4`, downstream package `ebc275bc18fab10c84df655c8c8bbb38bec73ccd`, and upstream ms-swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2`.
