@@ -50,14 +50,13 @@ export CUDA28_CHECKPOINT="$CHECKPOINT" CUDA28_DATASET="$DATASET"
 export CUDA28_ITEST_OUTPUT="$RUN_DIR/no-training-output"
 export CUDA28_REAL_INTEGRATION_RECEIPT="$RUN_DIR/real-dft-receipt.json"
 export CUDA28_NUMERIC_ARRAYS="$RUN_DIR/real-dft-numeric-arrays.npz"
-export CUDA28_DFT_TRACE="$RUN_DIR/dft-dispatch.jsonl" CUDA28_DFT_PHASE=real-sft-integration
+unset CUDA28_DFT_TRACE CUDA28_DFT_PHASE
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
-cp "$SOURCE/examples/train/full/cuda28_dft_trace.py" "$TASK/env/sitecustomize.py"
 
 cd "$SOURCE"
 set -o pipefail
 "$PYTHON" -m pytest -q -s -p no:cacheprovider \
   --junitxml="$RUN_DIR/pytest-results.xml" \
-  support/evidence/CUDA-28-tests/test_real_sft_dft_integration.py::test_real_checkpoint_runs_public_sft_dft_compute_loss \
+  support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py::test_real_checkpoint_public_sft_dft_matches_fp64_reference \
   2>&1 | tee "$RUN_DIR/pytest.log"
 echo CUDA28_REAL_SFT_DFT_INTEGRATION_PASSED
