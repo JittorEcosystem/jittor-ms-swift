@@ -55,6 +55,18 @@ mkdir -p "$TASK/tmp/${SLURM_JOB_ID}"
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
 cp "$SOURCE/examples/train/full/cuda28_dft_trace.py" "$TASK/env/sitecustomize.py"
 
+UTILS_CACHE="$JITTOR_HOME/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/4df324b761a2/cuda28-newrepo-dft-c9c7b51e-sm89/cfg1bd8b6cc"
+PYTHON_INCLUDE=/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11
+mkdir -p "$UTILS_CACHE"
+/usr/bin/g++ "$CORE_SITE/jittor/src/utils/cache_compile.cc" "$CORE_SITE/jittor/src/utils/log.cc" \
+  "$CORE_SITE/jittor/src/utils/tracer.cc" "$CORE_SITE/jittor/src/utils/jit_utils.cc" \
+  "$CORE_SITE/jittor/src/utils/str_utils.cc" -Wall -Wno-unknown-pragmas -std=c++14 -fPIC \
+  -march=native -fdiagnostics-color=always -lstdc++ -ldl -shared \
+  -I"$CORE_SITE/jittor/src" -I"$CORE_SITE/jittor/backends/cuda" \
+  -I"$PYTHON_INCLUDE" -O2 -o "$UTILS_CACHE/jit_utils_core.cpython-311-x86_64-linux-gnu.so"
+sha256sum "$UTILS_CACHE/jit_utils_core.cpython-311-x86_64-linux-gnu.so" \
+  | tee "$RUN_DIR/jit-utils-core.sha256"
+
 cd "$TASK/core-source"
 printf 'core_lock_source_commit=%s\n' "$(git rev-parse HEAD)"
 "$PYTHON" -m pytest -q -s -p no:cacheprovider \
