@@ -39,6 +39,14 @@ export JT_USE_CUDA=1 JT_BUILD_CUDA_ARCHS=89 JT_USE_PARALLEL_OP_COMPILER=0 JT_CUD
 export CUDA30_OUTPUT_DIR="$OUTPUT" CUDA30_MOONLIGHT_EXAMPLES="$CUDA30_TASK_ROOT/source/Moonlight/examples"
 export CUDA30_OPTIMIZER="$CUDA30_OPT"
 
+if [[ "${CUDA30_TEST_ONLY:-0}" == 1 ]]; then
+  # Avoid source-tree *.egg-info shadowing the task overlay's VCS identity.
+  cd "$CUDA30_TASK_ROOT"
+  "$CUDA30_PYTHON" -m pytest -q -s \
+    "$TASK_CODE/test_public_optimizer_sft.py::test_public_optimizer_sft[$CUDA30_OPT]"
+  exit 0
+fi
+
 "$CUDA30_PYTHON" "$TASK_CODE/compare_fixed_gradient.py" \
   --algorithm "$CUDA30_OPT" --output-dir "$RUN/fixed-gradient"
 
@@ -78,4 +86,3 @@ env -u PYTHONPATH -u JITTOR_TORCH_SHIM \
   --base "$CUDA30_MODEL/model.safetensors" \
   --checkpoint "$checkpoint" \
   --output "$RUN/weight-update.json"
-PY

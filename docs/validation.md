@@ -950,7 +950,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32公开muon全参SFT三步、fallback0、290张量更新；独立原生CPU/候选CUDA固定梯度最大差0.00019410253（容差0.002）。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32公开muon全参SFT三步、fallback0、290张量更新；独立原生CPU/候选CUDA固定梯度最大差0.00019410253（容差0.002）。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -962,7 +962,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32公开muonclip全参SFT三步、fallback0、290张量更新；独立原生CPU/候选CUDA固定梯度最大差3.176555e-05（容差0.002）。专属QK裁剪分支命中144次。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32公开muonclip全参SFT三步、fallback0、290张量更新；独立原生CPU/候选CUDA固定梯度最大差3.176555e-05（容差0.002）。专属QK裁剪分支命中144次。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

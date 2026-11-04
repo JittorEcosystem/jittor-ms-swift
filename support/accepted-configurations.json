@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T08:55:29.179789+00:00",
+  "recorded_at": "2026-11-04T09:11:05.611342+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -4247,8 +4247,17 @@
       "limitations_zh": "固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。",
       "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_muon/test_public_optimizer_sft.py::test_public_optimizer_sft[muon]"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154856",
+        "receipt": "support/evidence/CUDA-30-test-case-receipt.json",
+        "scope": "New downstream regression invokes public three-step full SFT, exact optimizer route/checkpoint/fallback assertions; MuonClip also exercises QK clipping. Test source9d21c23, installed integration8c4f5a2, core/compat507742d, Swiftff512. No unchanged official test or full-training native-parity claim."
       }
     },
     "examples/train/optimizer/muonclip.sh": {
@@ -4308,8 +4317,17 @@
       "limitations_zh": "固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。",
       "limitations_en": "Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_muon/test_public_optimizer_sft.py::test_public_optimizer_sft[muonclip]"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154861",
+        "receipt": "support/evidence/CUDA-30-test-case-receipt.json",
+        "scope": "New downstream regression invokes public three-step full SFT, exact optimizer route/checkpoint/fallback assertions; MuonClip also exercises QK clipping. Test source9d21c23, installed integration8c4f5a2, core/compat507742d, Swiftff512. No unchanged official test or full-training native-parity claim."
       }
     },
     "examples/train/tuners/bone": {

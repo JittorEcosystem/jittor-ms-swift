@@ -1,0 +1,158 @@
+{
+  "task_id": "CUDA-30",
+  "repository_base": "8a42d09b47d2c6d0a3aa61c6e35fd60563e84b31",
+  "task_test_commit": "9d21c2354f595c002ffb6927bbbbcfc05d8c7865",
+  "installed_integration_commit": "8c4f5a284807944c1163a2874389169d5c01665c",
+  "core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_snapshot": {
+    "version": "4.5.2",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "device_expected": "RTX 4090, SM 8.9, CUDA 12.2.140",
+  "official_test_audit": {
+    "optimizer_specific_nodes_found": false,
+    "related_upstream_test": "tests/train/test_sft.py::test_full_sft_minimal",
+    "related_upstream_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+    "limitation": "Pinned snapshot has no Muon/MuonClip-specific test. The related public test defaults to another optimizer and fetches remote inputs, so the runs below are clearly labeled adapted regressions, not an unchanged official test pass."
+  },
+  "adapted_test": {
+    "path": "tools/task_muon/test_public_optimizer_sft.py",
+    "sha256": "4f35365bd637e0c6751f530980cecba150247aed47c66a070670b26df2370d6c",
+    "changes": [
+      "uses existing local model and fixed JSONL",
+      "explicitly selects Muon or MuonClip",
+      "runs three full-SFT steps and asserts checkpoint output",
+      "asserts optimizer steps/global_step and zero fallback; MuonClip also asserts QK branch hit",
+      "Muon imports only the user-approved toy_train.py and a test-process in-memory no-op loguru shim"
+    ]
+  },
+  "cases": [
+    {
+      "nodeid": "tools/task_muon/test_public_optimizer_sft.py::test_public_optimizer_sft[muon]",
+      "optimizer": "muon",
+      "command": "CUDA30_TEST_ONLY=1 CUDA30_OPT=muon sbatch --export=ALL,CUDA30_OPT=muon,CUDA30_TEST_ONLY=1 tools/task_muon/run.sbatch",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "slurm_job_id": "154856",
+      "raw_log_sha256": null,
+      "backend_fallback": null,
+      "qk_clip_branch_hits": 0,
+      "result": "passed",
+      "device": {
+        "node": "cscg-qh04",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "sm": "8.9",
+        "cuda": "12.2.140"
+      },
+      "actual_core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "actual_swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "actual_swift_version": "4.5.2",
+      "actual_integration_commit": "8c4f5a284807944c1163a2874389169d5c01665c",
+      "pytest_summary": "1 passed, 1 warning",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "raw_logs": {
+        "stdout": {
+          "path": "evidence/CUDA-30/pytest-runs/slurm-154856.out",
+          "sha256": "349ef989689ef43c58ce1fad1948e87c9437377d1b1d1728ed5ab7499df62f5f"
+        },
+        "stderr": {
+          "path": "evidence/CUDA-30/pytest-runs/slurm-154856.err",
+          "sha256": "3fae29677f084554e726b2169ce363c6a803d9992b0ac8f8748fabbfc6f1518c"
+        }
+      },
+      "optimizer_step_calls": 3,
+      "global_step": 3,
+      "attempts": [
+        {
+          "slurm_job_id": "154828",
+          "exit_code": 1,
+          "result": "failed_before_training",
+          "reason": "source-tree egg-info masked VCS identity in overlay metadata; no optimizer/training execution",
+          "raw_log_sha256": "91f4ee9785868d9eaa89e6343539116b32e72caa23b8405689a2375087662f76",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "slurm_job_id": "154856",
+          "exit_code": 0,
+          "result": "passed"
+        }
+      ]
+    },
+    {
+      "nodeid": "tools/task_muon/test_public_optimizer_sft.py::test_public_optimizer_sft[muonclip]",
+      "optimizer": "muonclip",
+      "command": "CUDA30_TEST_ONLY=1 CUDA30_OPT=muonclip sbatch --export=ALL,CUDA30_OPT=muonclip,CUDA30_TEST_ONLY=1 tools/task_muon/run.sbatch",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "slurm_job_id": "154861",
+      "raw_log_sha256": null,
+      "backend_fallback": null,
+      "qk_clip_branch_hits": 144,
+      "result": "passed",
+      "device": {
+        "node": "cscg-qh04",
+        "gpu": "NVIDIA GeForce RTX 4090",
+        "sm": "8.9",
+        "cuda": "12.2.140"
+      },
+      "actual_core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "actual_swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "actual_swift_version": "4.5.2",
+      "actual_integration_commit": "8c4f5a284807944c1163a2874389169d5c01665c",
+      "pytest_summary": "1 passed, 1 warning",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "raw_logs": {
+        "stdout": {
+          "path": "evidence/CUDA-30/pytest-runs/slurm-154861.out",
+          "sha256": "9ee6a85668fb104a8370ddd9d6d3b221881e0511376deaf121aea2f0a2def794"
+        },
+        "stderr": {
+          "path": "evidence/CUDA-30/pytest-runs/slurm-154861.err",
+          "sha256": "d4438e3eb1bf7c059cb2d9405923de8b4c371e6ffdef650d80afbeb463c65f07"
+        }
+      },
+      "optimizer_step_calls": 3,
+      "global_step": 3,
+      "attempts": [
+        {
+          "slurm_job_id": "154861",
+          "exit_code": 0,
+          "result": "passed"
+        }
+      ]
+    }
+  ],
+  "remote_execution_attempt": {
+    "ssh": "recovered using approved port 48222 endpoint",
+    "slurm_submissions": 3,
+    "note": "154828 first Muon attempt failed before training because Slurm cwd exposed source-tree egg-info and masked overlay direct_url VCS identity; runner now changes to task state root before pytest. Retry 154856 passed. MuonClip 154861 passed."
+  },
+  "runner_sha256": "412caa9b2d815713f3c12face7306637cf39263c93cc327359692756469097f0",
+  "device_actual": {
+    "node": "cscg-qh04",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "sm": "8.9",
+    "cuda": "12.2.140"
+  },
+  "resource_lease": "1 GPU; serialized Muon then MuonClip; release after fresh dashboard snapshot",
+  "coordinator_review": {
+    "at": "2026-11-04T09:11:05.611342+00:00",
+    "test_file_hash_verified": true,
+    "both_stdout_stderr_hashes_verified": true,
+    "case_classification": "new task-specific public optimizer SFT pytest regressions; not unchanged official tests",
+    "actual_verified_git_base": "8a42c77a9e65161193e0c8b65a875b7b3d1b554e",
+    "owner_reported_repository_base_note": "Original repository_base field is retained as reported; local Git merge-base verifies8a42c77, not its reported8a42d09 value. Tested source and installed commit are separately recorded.",
+    "post_test_wrapper_cleanup": {
+      "commit": "d49174dc0b07d5b8d4f243ddf1cdad10b361b5a8",
+      "change": "Remove stray standalone trailing PY command; pytest-only branch and optimizer algorithms unchanged.",
+      "runner_sha256": "d32ca790b67e0784d9483cec95dafc2abf5e7955b5e9fd9dfdc446af398c90c0",
+      "validation": "bash -n and git diff --check passed; no retraining or claim of new pytest execution."
+    }
+  }
+}
