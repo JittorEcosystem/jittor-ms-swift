@@ -1,0 +1,5 @@
+commit=e30adf990f1e5d32dc95198be074058739c42c19
+parents=248a90f6257284c2979072058d591d08edf7bd2e
+author=XinShen <xinshen@XinShendeMacBook-Air.local>
+date=2026-11-04T16:28:33+08:00
+subject=Fix CUDA-29 clean-base module mapping

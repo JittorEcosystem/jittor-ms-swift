@@ -1,0 +1,20 @@
+{
+  "downstream_commit": "e30adf990f1e5d32dc95198be074058739c42c19",
+  "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/source/downstream/tests/integration/test_cuda29_public_pissa_olora.py",
+  "test_file_sha256": "1e89b77e8cea081f6d80b7bba738a534c6476b549d43d80210a1cfc690ba80c9",
+  "pytest_command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python",
+    "-m",
+    "pytest",
+    "-vv",
+    "-ra",
+    "--junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/junit.xml",
+    "tests/integration/test_cuda29_public_pissa_olora.py"
+  ],
+  "exit_code": 1,
+  "pytest_log_sha256": "a0c20e7ce9895f4b1be4e109739943207a46b764a41769a7232a809d77d7c12c",
+  "junit_sha256": "9336ec965ca46d97bc9622a8406a95949f2b6dcfaed4bd3dd529274e58d63e5c",
+  "status": "failed"
+}

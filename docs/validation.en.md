@@ -1106,7 +1106,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Public OLoRA initialization,three FP32 updates and fresh-process saved-adapter reload pass the original1e-4 gate; actual maximum logit error8.10623e-5. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression,not an unchanged upstream specialized case. ExistingQwen2-.5B/four-rowFP32 profile only. Suite exits1 because PiSSA fails; OLoRA node independently passes. PiSSA remains under review,original-gate failure and later relaxed conditional pass stay separate. No quality/performance/multi-GPU claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

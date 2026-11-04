@@ -4478,6 +4478,58 @@
         "receipt": "support/evidence/CUDA-32/receipt.json",
         "scope": "New artifact-backed downstream integration pytest reuses actual154890 checkpoint, compares336 changed factors and performs real fresh CUDA model inference. TrainingSGD3steps; weight-gradient-only initialization; pinned full-SVD/q-truncation preserved, no randomized Torch factor-parity claim. Old155067 path failure and earlier155102 limited runtime receipt retained."
       }
+    },
+    "examples/train/tuners/olora": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "OLoRA公开初始化、FP32三步更新、保存并新进程重载；原1e-4门槛下独立node通过，实际最大logits误差8.10623e-5。",
+      "scope_en": "Public OLoRA initialization,three FP32 updates and fresh-process saved-adapter reload pass the original1e-4 gate; actual maximum logit error8.10623e-5.",
+      "configurations": [
+        {
+          "model": "Qwen/Qwen2-0.5B Base",
+          "precision": "FP32",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "e30adf990f1e5d32dc95198be074058739c42c19",
+          "job_id": "154818",
+          "suite_exit_code": 1,
+          "node_result": "passed",
+          "optimizer_steps": 3,
+          "fallback_before": 0,
+          "fallback_after": 0,
+          "max_abs_weight_reconstruction_error": 2.9802322387695312e-08,
+          "max_abs_initial_logit_error": 0.0001316070556640625,
+          "max_abs_reload_logit_error": 8.106231689453125e-05,
+          "optimizer_updates": 3,
+          "backend_fallback_count": 0,
+          "node_passes_original_1e-4_reload_gate": true
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda29-olora-independent-original-gate",
+          "archive_filename": "olora-final-receipt-154818.json",
+          "sha256": "2be4a6e562017c31d51e554477151837af546e96d5934436ff23cf16f3a1eb30"
+        }
+      ],
+      "limitations_zh": "新增下游回归，非原官方专项节点；限定既有Qwen2-.5B四行FP32配置。整批因PiSSA失败退出1，OLoRA独立通过；PiSSA仍待审，旧门槛失败与后续放宽条件通过分开，不授予PiSSA通过。不声称质量/性能/多卡。",
+      "limitations_en": "New downstream regression,not an unchanged upstream specialized case. ExistingQwen2-.5B/four-rowFP32 profile only. Suite exits1 because PiSSA fails; OLoRA node independently passes. PiSSA remains under review,original-gate failure and later relaxed conditional pass stay separate. No quality/performance/multi-GPU claim.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/integration/test_cuda29_public_pissa_olora.py::test_public_init_three_updates_and_fresh_process_reload[olora]"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154818",
+        "suite_exit_code": 1,
+        "receipt": "support/evidence/CUDA-29/olora-final-receipt-154818.json",
+        "scope": "OLoRA node154818 passes original1e-4 gate; same suite PiSSA fails and suite exit1 preserved. Public init+three updates+fresh reload, newly added downstream regression, existingQwen2-.5B/4rowsFP32/507/Swiftff512. No PiSSA promotion or model-quality claim."
+      }
     }
   },
   "final_acceptance_policy": {

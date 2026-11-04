@@ -1,0 +1,126 @@
+{
+  "task": "CUDA-29",
+  "algorithm": "olora",
+  "acceptance": {
+    "job_id": "154818",
+    "status": "passed_under_original_gate",
+    "gate": {
+      "metric": "fresh-process max absolute logit error",
+      "atol": 0.0001,
+      "source": "tools/task_pissa_olora/reload_adapter.py at executed downstream commit"
+    },
+    "pytest": {
+      "command": [
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python",
+        "-m",
+        "pytest",
+        "-vv",
+        "-ra",
+        "--junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/junit.xml",
+        "tests/integration/test_cuda29_public_pissa_olora.py"
+      ],
+      "exit_code": 1,
+      "suite_result": "1 failed, 1 passed",
+      "nodeid": "tests/integration/test_cuda29_public_pissa_olora.py::test_public_init_three_updates_and_fresh_process_reload[olora]",
+      "node_status": "passed",
+      "node_duration_seconds": 43.368,
+      "log_path": "support/evidence/CUDA-29/acceptance-154818/pytest.log",
+      "log_sha256": "a0c20e7ce9895f4b1be4e109739943207a46b764a41769a7232a809d77d7c12c",
+      "junit_path": "support/evidence/CUDA-29/acceptance-154818/junit.xml",
+      "junit_sha256": "9336ec965ca46d97bc9622a8406a95949f2b6dcfaed4bd3dd529274e58d63e5c",
+      "execution_receipt_path": "support/evidence/CUDA-29/acceptance-154818/pytest-execution.json",
+      "execution_receipt_sha256": "74d806fb81b0396dc0a5460d127907c2fac9a8d8aeeb49e09633df0b53f3da89"
+    },
+    "source_identity": {
+      "downstream_commit": "e30adf990f1e5d32dc95198be074058739c42c19",
+      "test_path": "tests/integration/test_cuda29_public_pissa_olora.py",
+      "test_sha256": "1e89b77e8cea081f6d80b7bba738a534c6476b549d43d80210a1cfc690ba80c9",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "source_file_local": "support/evidence/CUDA-29/acceptance-154818/executed-test-source.py",
+      "source_file_sha256": "1e89b77e8cea081f6d80b7bba738a534c6476b549d43d80210a1cfc690ba80c9",
+      "commit_metadata_local": "support/evidence/CUDA-29/acceptance-154818/downstream-commit.txt",
+      "commit_metadata_sha256": "80341bafcc5adac469486e4de9cef2cf27c21b117f25e1ec1b0069d4d4171a50"
+    },
+    "proof_scope": {
+      "junit_and_pytest_prove": "The OLoRA parametrized node completed and passed; PiSSA node failed independently.",
+      "test_assertions_imply": "Public OLoRA initialization; factor reconstruction and initial-output checks; three nonzero gradient/update rounds; global_step=3; converted artifact existence; fresh-process reload success; fallback count zero; reload error <= 1e-4.",
+      "runtime_events_reload_artifact_paths": {
+        "runtime": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/runtime.json",
+        "events": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/evidence/events.json",
+        "reload": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/reload.json"
+      },
+      "runtime_events_reload_paths_local": {
+        "runtime": "support/evidence/CUDA-29/acceptance-154818/olora/runtime.json",
+        "events": "support/evidence/CUDA-29/acceptance-154818/olora/evidence/events.json",
+        "reload": "support/evidence/CUDA-29/acceptance-154818/olora/reload.json",
+        "acceptance_test": "support/evidence/CUDA-29/acceptance-154818/olora/acceptance-test.json"
+      },
+      "metrics_from_actual_154818_olora_acceptance_test": {
+        "max_abs_weight_reconstruction_error": 2.9802322387695312e-08,
+        "max_abs_initial_logit_error": 0.0001316070556640625,
+        "max_abs_reload_logit_error": 8.106231689453125e-05,
+        "optimizer_updates": 3,
+        "backend_fallback_count": 0,
+        "node_passes_original_1e-4_reload_gate": true
+      },
+      "runtime_events_reload_sha256": {
+        "runtime": "73d3acb8778bd989e3bc259014e2df3dc087f556f2bb07450d76c4c74efb1315",
+        "events": "1495f7f583531d37a995de5641524b59ae89bc12a77057f9d67d69f98271d8c8",
+        "reload": "e04b48c24900d24b601e5ec4f90f28373566935a8bf2290af273dcc62114ba8d",
+        "acceptance_test": "322f48e0e61cc4344648a9592a6d9e85f03466435109363401869a6b626f4119"
+      },
+      "hash_note": "Files were retrieved from the existing Job 154818 compute-node run by read-only SSH/SCP; recorded local hashes were checked against remote sha256sum. No Job 154872 artifact was substituted."
+    }
+  },
+  "separate_cross_check_not_this_acceptance": {
+    "job_id": "154872",
+    "purpose": "Independent later OLoRA reproduction under the relaxed 3e-4 gate; not evidence that Job 154818 produced the following artifact bytes.",
+    "runtime_path": "support/evidence/CUDA-29/acceptance-154872/olora/runtime.json",
+    "runtime_sha256": "8c62e3f3cd33f5a7a197e85e42805a2bf698e1efcbe5696873115b251e0a1c73",
+    "events_path": "support/evidence/CUDA-29/acceptance-154872/olora/evidence/events.json",
+    "events_sha256": "1c113740ce03cd0c6ab20d0817d374d0b91a4b877c55f228c7ba8f46e04f1d5d",
+    "reload_path": "support/evidence/CUDA-29/acceptance-154872/olora/reload.json",
+    "reload_sha256": "431c16955d400ffc29d127cc5f263cb39cdaa4eaf2ca6e33c15a0d3ad4a4b62a",
+    "downstream_commit": "9e117219b5f4db2e8fa8eef41a853341056cbcd6",
+    "executed_test_sha256": "e7d79700b302e8bcac47de6bb723fef98e6e8e4056f526e9eac2350e0fbf259c",
+    "max_abs_reload_logit_error": 8.881092071533203e-05,
+    "measured_value_below_original_threshold": true
+  },
+  "pissa_candidate_conversion_equivalence_protocol": {
+    "status": "proposal_only_not_applied",
+    "observations_from_same_checkpoint_job_155118": {
+      "layers_compared": 96,
+      "effective_delta_max_abs_fp32": 6.437767297029495e-08,
+      "effective_delta_rms_fp32": 3.642251113814973e-10,
+      "effective_delta_max_abs_fp64": 8.326672684688674e-17,
+      "fresh_reload_logit_relative_rms": 4.217180111957772e-06,
+      "fresh_reload_logit_p99_abs": 5.316734313964844e-05,
+      "fresh_reload_logit_p99_9_abs": 7.557868957519531e-05,
+      "fresh_reload_logit_max_abs": 0.00014603137969970703,
+      "mixed_atol_1e-4_rtol_1e-4_max_normalized_error": 1.2147983992913518,
+      "same_process_repeat_max_abs": 0.0,
+      "fallback_count": 0
+    },
+    "candidate_thresholds_for_review": {
+      "per_layer_effective_delta_max_abs_lte": 1e-06,
+      "reload_logit_relative_rms_lte": 1e-05,
+      "reload_logit_p99_abs_lte": 0.0001,
+      "always_report_max_abs": true,
+      "strict_original_max_abs_1e-4_remains_failed_for_pissa": true
+    },
+    "user_decisions_needed": [
+      "Whether to adopt a separate conversion-equivalence protocol for FP32 save/reload comparisons.",
+      "Whether its three candidate thresholds and percentile definition (p99 over all logit elements) are acceptable.",
+      "Whether the legacy max-absolute 1e-4 criterion remains a separately reported failure or is replaced only for this conversion-equivalence claim."
+    ],
+    "authorization": "No specific approval to change/apply this protocol is recorded."
+  },
+  "coordinator_review": {
+    "reviewed_at": "2026-11-04T11:12:00.774612+00:00",
+    "raw_pytest_junit_original_test_runtime_events_reload_hashes_independently_verified": true,
+    "classification": "OLoRA node154818 passes original1e-4 gate; same suite PiSSA fails and suite exit1 preserved. Public init+three updates+fresh reload, newly added downstream regression, existingQwen2-.5B/4rowsFP32/507/Swiftff512. No PiSSA promotion or model-quality claim.",
+    "large_original_artifacts_retained_at": "/Users/xinshen/Desktop/master2/清华/jittor/jittor-lab/worktrees/cuda29-pissa-olora/support/evidence/CUDA-29/acceptance-154818",
+    "delivered_current_test_guard": "Current test restores original1e-4 and adds truthful missing-env skip; original executed test source/hash retained separately, no claim guard ran in154818."
+  }
+}

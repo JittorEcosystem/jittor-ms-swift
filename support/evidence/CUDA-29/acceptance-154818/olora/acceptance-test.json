@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "new_regression_test": true,
+  "nodeid": "tests/integration/test_cuda29_public_pissa_olora.py::test_public_init_three_updates_and_fresh_process_reload[olora]",
+  "pytest_command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-ra",
+    "tests/integration/test_cuda29_public_pissa_olora.py"
+  ],
+  "downstream_commit": "e30adf990f1e5d32dc95198be074058739c42c19",
+  "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_file_sha256": "1e89b77e8cea081f6d80b7bba738a534c6476b549d43d80210a1cfc690ba80c9",
+  "train_command": [
+    "bash",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/source/downstream/examples/train/tuners/olora/train.sh"
+  ],
+  "train_exit_code": 0,
+  "reload_command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/venv/bin/python",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/source/downstream/tools/task_pissa_olora/reload_adapter.py",
+    "--model",
+    "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "--adapter",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/output/checkpoint-3/converted/default",
+    "--probe-inputs",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/evidence/probe-inputs.npz",
+    "--expected-logits",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/evidence/final-logits.npz",
+    "--output",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/reload.json"
+  ],
+  "reload_exit_code": 0,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "probe_device": "device",
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "max_abs_weight_reconstruction_error": 2.9802322387695312e-08,
+  "max_abs_initial_logit_error": 0.0001316070556640625,
+  "max_abs_reload_logit_error": 8.106231689453125e-05,
+  "optimizer_updates": 3,
+  "runtime_report_sha256": "73d3acb8778bd989e3bc259014e2df3dc087f556f2bb07450d76c4c74efb1315",
+  "events_sha256": "1495f7f583531d37a995de5641524b59ae89bc12a77057f9d67d69f98271d8c8",
+  "reload_report_sha256": "e04b48c24900d24b601e5ec4f90f28373566935a8bf2290af273dcc62114ba8d",
+  "train_log_sha256": "6bd0808dacd53df78d71e6fc4eb574dbcbb0626c14a0d232d0a79a95c24eea88",
+  "reload_log_sha256": "d2ead4653a64f514e52cd24e938d094adef155ba109ce8b3f921a476aa5dbb49"
+}

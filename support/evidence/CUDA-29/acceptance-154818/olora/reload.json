@@ -1,0 +1,12 @@
+{
+  "adapter": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-29/runs/acceptance-154818/olora/output/checkpoint-3/converted/default",
+  "model": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+  "shape": [
+    1,
+    29,
+    151936
+  ],
+  "max_abs_logit_error": 8.106231689453125e-05,
+  "backend_fallback_count": 0,
+  "status": "passed"
+}
