@@ -1,0 +1,11 @@
+47310f0c90c06873b0f4f1086faf1fd48632d4f3feecb17d1c73bd6dab267f23  tests/test_mpo_public_integration.py
+434dae103792a9b3820bc460e4a93654d15ed96a59223ec5008dde72eee814f9  tools/mpo_scalar_acceptance.py
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_mpo_public_integration.py::test_mpo_12k_trace_and_public_training_step
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/CUDA-11-formal-candidate-fa124604/lib/python3.11/site-packages/jittor/__init__.py:373: DeprecationWarning: jittor read 4 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: nvcc_path -> JT_BUILD_NVCC_PATH, use_cutt -> JT_BUILD_USE_CUTT, use_mkl -> JT_BUILD_USE_MKL, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/junit-155417.xml -
+1 passed, 1 warning in 21.90s

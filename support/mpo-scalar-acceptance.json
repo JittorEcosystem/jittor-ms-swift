@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "profile": "bounded_mpo_scalar_convergence",
+  "scope": {
+    "model": "Qwen2-0.5B",
+    "data": "one repeated cached local preference row",
+    "dtype": "FP32",
+    "device": "CUDA",
+    "tuning": "full fine-tuning",
+    "optimizer": "SGD",
+    "learning_rate": 1e-5,
+    "weight_decay": 0.1,
+    "objective": "sigmoid/bco_pair/sft",
+    "objective_weights": [0.8, 0.2, 1.0],
+    "steps": 12000,
+    "checkpoint_exported": false,
+    "fallback_count": 0
+  },
+  "criterion": {
+    "window_size": 50,
+    "plateau": "absolute difference between adjacent final 50-step mean losses <= atol + rtol * abs(early_mean), independently on native and candidate",
+    "scalar_loss_parity": "every paired step abs(native-candidate) <= atol + rtol * abs(native)",
+    "atol": 2e-5,
+    "rtol": 2e-4,
+    "finite_loss_nll_grad_norm": true
+  },
+  "evidence": {
+    "job_id": "154603",
+    "native_loss_start": 2.28798199,
+    "native_loss_end": 0.00194298,
+    "candidate_loss_start": 2.28798056,
+    "candidate_loss_end": 0.00194301,
+    "native_window_delta": 1.56222e-5,
+    "candidate_window_delta": 1.56954e-5,
+    "window_tolerance": 2.0393e-5,
+    "max_loss_abs_delta": 7.27e-6,
+    "max_loss_normalized_error": 0.07295,
+    "scalar_parity_passed": true,
+    "plateau_passed": true,
+    "scalar_gate_passed": true,
+    "strict_l2_tensor_gradient_mask_gate": "failed; unchanged",
+    "local_report": "../artifacts/cuda-adaptation-board/evidence/CUDA-11/runtime/loss-trace-153825-findings.md",
+    "protocol": "../artifacts/cuda-adaptation-board/evidence/CUDA-11/runtime/loss-convergence-protocol-20261104.md"
+  },
+  "limitations": [
+    "This is a bounded scalar optimization smoke on one repeated row, not generalization evidence.",
+    "This profile does not establish or promote L2/L3 support and does not change the general tensor, gradient, or mask acceptance criteria.",
+    "The earlier strict L2 result remains failed; the relative-only 0.1% plateau rule also remains unmet."
+  ]
+}

@@ -4605,6 +4605,80 @@
         "receipt": "support/evidence/CUDA-29/pissa-conversion-equivalence-155251/acceptance.json",
         "scope": "User-approved FP32 conversion-equivalence protocol only, actual new CUDA checkpoint-load/forward pytest155251. Original maxabs1e-4 failure retained. Original initializer/three updates were executed in154818; no retraining in155251. Dirty task files in source checkout explicitly hashed, no claim clean executedc56 checkout."
       }
+    },
+    "examples/train/rlhf/mpo.sh": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "MPO固定Qwen2-0.5B FP32/单偏好行，复用12000步原生/候选标量曲线通过用户批准的平台期及loss接近协议；新增真实公开RLHF一步pytest通过，fallback0。原严格张量/梯度失败保留。",
+      "scope_en": "Bounded Qwen2-0.5B FP32 mixed-preference scalar convergence on one repeated local row, retained12000step native/candidate traces, plus one real public RLHF-step pytest; fallback0. Original strict tensor/gradient failures retained.",
+      "configurations": [
+        {
+          "job_id": "155417",
+          "retained_training_job": "154603",
+          "new_steps": 1,
+          "retained_steps": 12000,
+          "model": "Qwen2-0.5B",
+          "dtype": "float32",
+          "optimizer": "SGD",
+          "loss_type": [
+            "sigmoid",
+            "bco_pair",
+            "sft"
+          ],
+          "loss_weights": [
+            0.8,
+            0.2,
+            1.0
+          ],
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "6e28951c9daa338397bac99c964848093419c267",
+          "fallback": 0,
+          "scalar_convergence": {
+            "candidate_early_mean": 0.0019663462,
+            "candidate_late_mean": 0.0019506508,
+            "candidate_window_delta": 1.569539999999995e-05,
+            "candidate_window_tolerance": 2.039326924e-05,
+            "finite": true,
+            "loss_atol": 2e-05,
+            "loss_rtol": 0.0002,
+            "max_loss_abs_delta": 7.270000000003662e-06,
+            "max_loss_normalized_error": 0.07295289272713948,
+            "native_early_mean": 0.0019661898,
+            "native_late_mean": 0.0019505676,
+            "native_window_delta": 1.5622199999999926e-05,
+            "native_window_tolerance": 2.039323796e-05,
+            "passed": true,
+            "plateau": true,
+            "plateau_window_size": 50,
+            "scalar_parity": true,
+            "steps": 12000
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda11-mpo-test-155417",
+          "archive_filename": "support/evidence/CUDA-11/test-155417/acceptance.json",
+          "sha256": "c2b964dabd43e7d9c5ac22c5c39ea82c6f35bb16b1bbc08ec8fe866ceeb175f4"
+        }
+      ],
+      "limitations_zh": "仅既有单行/单seed标量收敛及公开一步路径，非原官方节点/泛化/重载/多卡；保留原strict失败及155402身份解析失败，不宣称当前全局507通过。",
+      "limitations_en": "Limited to one local row/seed scalar convergence and one public-path step; not original official inputs, generalization, reload, multi-GPU or current global507. Original strict failure and155402 receipt-parsing failure remain.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_mpo_public_integration.py::test_mpo_12k_trace_and_public_training_step"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "155417",
+        "receipt": "support/evidence/CUDA-11/test-155417/acceptance.json",
+        "scope": "new public Swift RLHF mixed-preference integration regression; retained local model/data and12000step scalar traces; not unchanged official test"
+      }
     }
   },
   "final_acceptance_policy": {

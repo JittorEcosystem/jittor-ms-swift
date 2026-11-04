@@ -1,0 +1,39 @@
+sbatch --parsable -p s1 -N 1 --gres=gpu:1 -c 8 --mem=48G -t 00:30:00 -J msw-c11-public-test -o /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/slurm-%j.out --wrap='set -eu
+cd /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test
+while [ ! -f /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/permit-$SLURM_JOB_ID ]; do sleep 2; done
+export MSW_MPO_REPO_ROOT=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-11/mpo-test-repo-identity
+export MSW_MPO_MODEL_PATH=/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B
+export MSW_MPO_DATA_PATH=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/fixed-preference.jsonl
+export MSW_MPO_EVIDENCE_DIR=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-11/runs/mpo-completion/diagnostics/loss-trace-154603
+export MSW_MPO_TEST_RECEIPT="/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/receipt-$SLURM_JOB_ID.json"
+export JITTOR_TORCH_SHIM=1
+export JITTOR_TORCH_PROJECT_ROOT=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-11/mpo-test-repo-identity
+export JITTOR_TORCH_SKIP_EXT_BUILD=1
+export HF_HUB_OFFLINE=1
+export HF_DATASETS_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export MODELSCOPE_OFFLINE=1
+export PYTHONDONTWRITEBYTECODE=1
+export PYTHONNOUSERSITE=1
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+export TOKENIZERS_PARALLELISM=false
+export JT_BUILD_CUDA_ARCHS=89
+export JT_USE_PARALLEL_OP_COMPILER=0
+export JT_BUILD_CACHE_NAME=cuda11-mpo-layerwise
+export JITTOR_HOME=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-11/cache/jittor-mpo/layerwise-debug
+export JT_BUILD_PYTHON_CONFIG_PATH=/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/bin/python3.11-config
+export JT_CUDA_KERNEL_MATH=strict
+export JT_CUDA_ARCHS=89
+export use_cutt=0
+export use_nccl=0
+export use_mkl=0
+export MAX_JOBS=4
+export CPLUS_INCLUDE_PATH=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/include
+export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export TMPDIR=/tmp/xinshen-mpo-test-$SLURM_JOB_ID
+mkdir -p "$TMPDIR"
+sha256sum tests/test_mpo_public_integration.py tools/mpo_scalar_acceptance.py
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/CUDA-11-formal-candidate-fa124604/bin/python -m pytest -q -p no:cacheprovider --confcutdir=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/tests tests/test_mpo_public_integration.py::test_mpo_12k_trace_and_public_training_step --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-11/new-repo-mpo-test/junit-$SLURM_JOB_ID.xml'

@@ -326,7 +326,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Bounded Qwen2-0.5B FP32 mixed-preference scalar convergence on one repeated local row, retained12000step native/candidate traces, plus one real public RLHF-step pytest; fallback0. Original strict tensor/gradient failures retained. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to one local row/seed scalar convergence and one public-path step; not original official inputs, generalization, reload, multi-GPU or current global507. Original strict failure and155402 receipt-parsing failure remain. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

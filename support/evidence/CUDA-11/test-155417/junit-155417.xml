@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="21.901" timestamp="2026-11-04T20:54:01.389313" hostname="cscg-qh17"><testcase classname="tests.test_mpo_public_integration" name="test_mpo_12k_trace_and_public_training_step" time="21.878" /></testsuite></testsuites>

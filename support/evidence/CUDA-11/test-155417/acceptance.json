@@ -1,0 +1,62 @@
+{
+  "job_id": "155417",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "pytest": {
+    "nodeid": "tests/test_mpo_public_integration.py::test_mpo_12k_trace_and_public_training_step",
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 21.9
+  },
+  "classification": "new public Swift RLHF mixed-preference integration regression; retained local model/data and12000step scalar traces; not unchanged official test",
+  "tested_new_repository_commit": "6e28951c9daa338397bac99c964848093419c267",
+  "repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+  "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+  "actual_compat_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+  "swift_source": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2; installed payload fully hashed before/after in runtime receipt",
+  "test_sha256": "47310f0c90c06873b0f4f1086faf1fd48632d4f3feecb17d1c73bd6dab267f23",
+  "scalar_helper_sha256": "434dae103792a9b3820bc460e4a93654d15ed96a59223ec5008dde72eee814f9",
+  "executed_runtime_context_sha256": "3dc5eb56de58156cb62910d756146fd228196aac1c194406ba0003dacfc45773",
+  "exact_command": "See exact-sbatch-command.txt (full env, node,30min and one-step test invocation)",
+  "trace_result": {
+    "candidate_early_mean": 0.0019663462,
+    "candidate_late_mean": 0.0019506508,
+    "candidate_window_delta": 1.569539999999995e-05,
+    "candidate_window_tolerance": 2.039326924e-05,
+    "finite": true,
+    "loss_atol": 2e-05,
+    "loss_rtol": 0.0002,
+    "max_loss_abs_delta": 7.270000000003662e-06,
+    "max_loss_normalized_error": 0.07295289272713948,
+    "native_early_mean": 0.0019661898,
+    "native_late_mean": 0.0019505676,
+    "native_window_delta": 1.5622199999999926e-05,
+    "native_window_tolerance": 2.039323796e-05,
+    "passed": true,
+    "plateau": true,
+    "plateau_window_size": 50,
+    "scalar_parity": true,
+    "steps": 12000
+  },
+  "new_public_steps": 1,
+  "fallback_before_after": [
+    0,
+    0
+  ],
+  "device": "NVIDIA GeForce RTX 4090 / cuda:0",
+  "raw_files_sha256": {
+    "slurm-155417.out": "642d3c8f1633507e0456a034b76b133c4e6bdd2fca30e77552362c4b2816c37f",
+    "junit-155417.xml": "13c1201fe840a396a515c7f5043f3ec1b615964eaa6319bdaca9c3517e1a12c9",
+    "receipt-155417.json": "b69cce5879c1707f21fb50c960e44bd4289e4e410f919800b76b8fc1084cdd11"
+  },
+  "limitations": [
+    "No generalization, checkpoint reload, multi-seed or all-MPO support claim.",
+    "Original strict intermediate tensor/gradient/mask parity remains failed; user-approved scalar convergence/loss-closeness protocol only.",
+    "Original155402 source-receipt parsing failure retained; no train step executed there.",
+    "Actual pinned corecompatfa124, not current global507.",
+    "Executed source is clean task-local6e28951 based onf5c8 plus twofa124 recipe pins and originalowner431833a PEP610 verifier; unchanged approved test/helper stored separately and hashed.",
+    "The executed verifier is retained verbatim under support/evidence; unified existing runtime already accepts PEP610 VCS commits and is not replaced with an older task baseline.",
+    "New test asserts optimizer global_step1, finite nonzero grad_norm and scalar loss; it does not count independently observed changed parameter tensors."
+  ]
+}
