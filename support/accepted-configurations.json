@@ -499,8 +499,19 @@
       ],
       "scope_en": "Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/train/test_sft.py::test_full_sft_minimal"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154915",
+        "receipt": "support/evidence/CUDA-01/test-acceptance/test-acceptance-audit.json",
+        "scope": "Local retained Llama model/JSONL with explicit model_type/template/report_to adaptation; original Qwen/remote dataset not run; one-step execution/checkpoint assertion, no convergence/quality claim.",
+        "actual_core_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+        "tested_checkout_commit": "c4df180a5e920b277113415dc149c5114b2bfc9b"
       }
     },
     "examples/train/qlora": {

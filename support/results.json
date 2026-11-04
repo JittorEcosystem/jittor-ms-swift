@@ -43,7 +43,7 @@
   "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "1378af641aa2aaca74a8525944f16a8e4ffab161780b31cd34d847abd8f4aa27"
+    "sha256": "233c5841ced363a5cc3b76e2a3f46952ad42630c7d3528eaecc06a8e64ab0738"
   },
   "previous_host_validation": {
     "passed": 157,

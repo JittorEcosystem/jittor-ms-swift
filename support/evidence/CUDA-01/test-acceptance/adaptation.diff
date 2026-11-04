@@ -1,0 +1,16 @@
+--- official/test_sft.py
++++ local-adapted/test_sft.py
+@@ -450,8 +450,11 @@
+     from swift import SftArguments, sft_main
+     result = sft_main(
+         SftArguments(
+-            model='Qwen/Qwen2-0.5B',
+-            dataset=['AI-ModelScope/alpaca-gpt4-data-zh#20'],
++            model='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-01/output/protocol-150407/model',
++            dataset=['/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-01/output/protocol-150407/seed0-jittor.work/train.jsonl'],
++            model_type='llama',
++            template='llama',
++            report_to=[],
+             max_steps=1,
+             per_device_train_batch_size=1,
+             gradient_accumulation_steps=1,
