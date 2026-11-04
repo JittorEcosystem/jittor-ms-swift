@@ -79,6 +79,15 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         original_cross_entropy = F.cross_entropy
 
         def record_helper_cross_entropy(*call_args, **call_kwargs):
+            if capture_helper_ce["enabled"]:
+                ce_input = call_kwargs.get("input", call_args[0] if call_args else None)
+                ce_target = call_kwargs.get("target", call_args[1] if len(call_args) > 1 else None)
+                captured["helper_input_logits"] = np.asarray(
+                    ce_input.detach().cpu().numpy(), dtype=np.float32
+                ).copy()
+                captured["helper_input_labels"] = np.asarray(
+                    ce_target.detach().cpu().numpy(), dtype=np.int64
+                ).copy()
             result = original_cross_entropy(*call_args, **call_kwargs)
             if capture_helper_ce["enabled"]:
                 # Copy synchronously before Swift's in-place `loss *= p`.
@@ -89,7 +98,12 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
 
         def record_real_dft_call(outputs, labels, *call_args, **call_kwargs):
             helper_calls.append(bool(call_kwargs.get("enable_dft_loss", False)))
-            captured["logits"] = outputs.logits.detach().float()
+            # Snapshot the actual model output before the helper can consume it.
+            captured["model_output_logits"] = np.asarray(
+                outputs.logits.detach().float().cpu().numpy(), dtype=np.float32
+            ).copy()
+            captured["logits_shape"] = list(outputs.logits.shape)
+            captured["logits_device"] = str(outputs.logits.device)
             captured["labels"] = labels.detach()
             capture_helper_ce["enabled"] = True
             try:
@@ -110,14 +124,21 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         jt.sync_all()
 
         assert helper_calls == [True]
-        assert captured["logits"].ndim == 3
+        assert len(captured["logits_shape"]) == 3
         assert captured["labels"].ndim == 2
-        assert str(captured["logits"].device).split(":")[0] == "cuda"
+        assert captured["logits_device"].split(":")[0] == "cuda"
         assert str(outputs.loss.device).split(":")[0] == "cuda"
         assert outputs.loss.ndim == 1
 
         shifted_labels = torch.roll(captured["labels"], shifts=-1, dims=-1).reshape(-1)
-        flat_logits = captured["logits"].reshape(-1, captured["logits"].shape[-1])
+        helper_logits_np = captured["helper_input_logits"]
+        helper_labels_np = captured["helper_input_labels"].reshape(-1)
+        assert helper_logits_np.shape == (len(helper_labels_np), captured["logits_shape"][-1])
+        assert np.array_equal(helper_labels_np, np.asarray(shifted_labels.detach().cpu().numpy()).reshape(-1))
+        # Rebuild an immutable tensor from the exact values passed into the
+        # helper's CE operation; this avoids reusing a potentially aliased
+        # model-output Var after the helper call.
+        flat_logits = torch.tensor(helper_logits_np.copy(), dtype=torch.float32, device="cuda:0")
         independent_ce = F.cross_entropy(flat_logits, shifted_labels, ignore_index=-100, reduction="none")
         independent_dft = independent_ce * torch.exp(-independent_ce)
 
@@ -132,8 +153,9 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         helper_ce = np.asarray(captured["helper_ce"], dtype=np.float32).reshape(-1)
         independent_ce_np = np.asarray(independent_ce.detach().cpu().numpy(), dtype=np.float32).reshape(-1)
         independent_dft_np = np.asarray(independent_dft.detach().cpu().numpy(), dtype=np.float32).reshape(-1)
-        logits_np = np.asarray(captured["logits"].detach().cpu().numpy(), dtype=np.float32).reshape(-1, captured["logits"].shape[-1])
-        labels_np = np.asarray(shifted_labels.detach().cpu().numpy(), dtype=np.int64).reshape(-1)
+        logits_np = helper_logits_np.reshape(-1, helper_logits_np.shape[-1])
+        model_logits_np = captured["model_output_logits"].reshape(-1, helper_logits_np.shape[-1])
+        labels_np = helper_labels_np
         active_np = labels_np != -100
 
         # Independent FP64 reference: stable CPU logsumexp over the actual
@@ -148,6 +170,16 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         dft64 = np.where(active_np, dft64, 0.0)
         dft64_f32 = dft64.astype(np.float32)
 
+        # A second independent reference keeps the same stable max-shift
+        # algorithm but accumulates exponentials and log in float32.
+        logits32 = logits_np.astype(np.float32)
+        row_max32 = logits32.max(axis=1)
+        exp_sum32 = np.exp(logits32 - row_max32[:, None]).sum(axis=1, dtype=np.float32)
+        log_z32 = row_max32 + np.log(exp_sum32).astype(np.float32)
+        ce32 = log_z32 - logits32[np.arange(len(labels_np)), safe_labels]
+        ce32 = np.where(active_np, ce32, np.float32(0.0))
+        dft32 = np.where(active_np, ce32 * np.exp(-ce32).astype(np.float32), np.float32(0.0))
+
         def ulp_distance_f32(left, right):
             left_bits = np.asarray(left, dtype=np.float32).view(np.int32).astype(np.int64)
             right_bits = np.asarray(right, dtype=np.float32).view(np.int32).astype(np.int64)
@@ -157,6 +189,8 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         rel64 = abs64 / np.maximum(np.abs(dft64), np.finfo(np.float64).tiny)
         abs32 = np.abs(actual.astype(np.float64) - independent_dft_np.astype(np.float64))
         rel32 = abs32 / np.maximum(np.abs(independent_dft_np.astype(np.float64)), np.finfo(np.float64).tiny)
+        abs_stable32 = np.abs(actual.astype(np.float64) - dft32.astype(np.float64))
+        rel_stable32 = abs_stable32 / np.maximum(np.abs(dft32.astype(np.float64)), np.finfo(np.float64).tiny)
         per_token = []
         for index in range(len(actual)):
             per_token.append({
@@ -167,11 +201,16 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
                 "captured_helper_ce_before_inplace_dft": float(helper_ce[index]),
                 "fp32_independent_ce": float(independent_ce_np[index]),
                 "fp32_independent_dft": float(independent_dft_np[index]),
+                "fp32_stable_ce": float(ce32[index]),
+                "fp32_stable_dft": float(dft32[index]),
                 "fp64_stable_ce": float(ce64[index]),
                 "fp64_stable_dft": float(dft64[index]),
                 "abs_error_to_fp32_dft": float(abs32[index]),
                 "relative_error_to_fp32_dft": float(rel32[index]),
                 "ulp_to_fp32_dft": int(ulp_distance_f32(actual[index], independent_dft_np[index])),
+                "abs_error_to_fp32_stable_dft": float(abs_stable32[index]),
+                "relative_error_to_fp32_stable_dft": float(rel_stable32[index]),
+                "ulp_to_fp32_stable_dft": int(ulp_distance_f32(actual[index], dft32[index])),
                 "abs_error_to_fp64_dft": float(abs64[index]),
                 "relative_error_to_fp64_dft": float(rel64[index]),
                 "ulp_to_fp64_dft_rounded_f32": int(ulp_distance_f32(actual[index], dft64_f32[index])),
@@ -182,12 +221,15 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
         np.savez_compressed(
             numeric_path,
             logits_fp32=logits_np,
+            model_output_logits_fp32=model_logits_np,
             shifted_labels=labels_np,
             active_mask=active_np,
             actual_dft=actual,
             captured_helper_ce=helper_ce,
             independent_fp32_ce=independent_ce_np,
             independent_fp32_dft=independent_dft_np,
+            stable_fp32_ce=ce32,
+            stable_fp32_dft=dft32,
             independent_fp64_ce=ce64,
             independent_fp64_dft=dft64,
         )
@@ -202,9 +244,10 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
             "template_class": type(pipeline.template).__name__,
             "enable_dft_loss": args.enable_dft_loss,
             "helper_calls": helper_calls,
-            "logits_shape": list(captured["logits"].shape),
+            "logits_shape": captured["logits_shape"],
             "loss_shape": list(outputs.loss.shape),
-            "logits_device": str(captured["logits"].device),
+            "logits_device": captured["logits_device"],
+            "max_abs_model_to_helper_logits": float(np.max(np.abs(model_logits_np - logits_np))),
             "loss_device": str(outputs.loss.device),
             "mean_dft_loss": float(actual[active_np].mean()),
             "mean_cross_entropy": float(helper_ce[active_np].mean()),
@@ -212,6 +255,9 @@ def test_real_checkpoint_runs_public_sft_dft_compute_loss(monkeypatch):
             "max_absolute_error_to_fp32_dft": float(abs32[active_np].max()),
             "max_relative_error_to_fp32_dft": float(rel32[active_np].max()),
             "max_ulp_to_fp32_dft": int(ulp_distance_f32(actual[active_np], independent_dft_np[active_np]).max()),
+            "max_absolute_error_to_fp32_stable_dft": float(abs_stable32[active_np].max()),
+            "max_relative_error_to_fp32_stable_dft": float(rel_stable32[active_np].max()),
+            "max_ulp_to_fp32_stable_dft": int(ulp_distance_f32(actual[active_np], dft32[active_np]).max()),
             "mean_absolute_error_to_fp64_dft": float(abs64[active_np].mean()),
             "max_absolute_error_to_fp64_dft": float(abs64[active_np].max()),
             "max_relative_error_to_fp64_dft": float(rel64[active_np].max()),
