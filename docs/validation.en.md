@@ -1046,7 +1046,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 seed42 public LISA for three steps: two active layers switch each step, inactive layers unchanged, fallback0. Retained2361 fields pass the user-approved parameter gate0.02; original five failures at0.005 remain. | Tested configuration passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

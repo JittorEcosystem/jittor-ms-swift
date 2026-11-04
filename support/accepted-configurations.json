@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-11-04T03:03:59.405595+00:00",
+  "recorded_at": "2026-11-04T03:08:49.791569+00:00",
   "interpretation": "Retained passing representative configurations; original versions remain explicit. These records do not mutate runtime support claims or replace their source/device/numerical gates. Raw logs, arrays and model weights remain in the external evidence archive. CUDA-15 stores the original failed stochastic parity run and a separately accepted deterministic configuration under one bounded record; neither changes full-task support gates. CUDA-16 records a separate same-noise FP32 NEFTune/LoRA representative configuration on the tested framework pin; it does not promote whole-task, model-family, precision-matrix, checkpoint-resume or package-wide support.",
   "tasks": {
     "examples/train/tuners/lora": {
@@ -3593,6 +3593,107 @@
       ],
       "limitations_zh": "仅限固定版本、五步训练及10条评估功能链路；20%不是模型质量结论。官方test_train_eval_loop未执行，不宣称该pytest、全库、其他模型、精度、数据集、性能或完整数值对齐通过；旧pin失败保留。",
       "limitations_en": "Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded."
+    },
+    "examples/train/tuners/lisa": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "Qwen2-0.5B FP32、seed42三步公开LISA：每步激活2层并切换，非激活层不变、fallback0。2361字段按用户批准参数门槛0.02复核0失败，旧0.005门槛5失败保留。",
+      "scope_en": "Qwen2-0.5B FP32 seed42 public LISA for three steps: two active layers switch each step, inactive layers unchanged, fallback0. Retained2361 fields pass the user-approved parameter gate0.02; original five failures at0.005 remain.",
+      "configurations": [
+        {
+          "seed": 42,
+          "steps": 3,
+          "dtype": "float32",
+          "lisa_activated_layers": 2,
+          "lisa_step_interval": 1,
+          "active_layers": {
+            "1": [
+              2,
+              3
+            ],
+            "2": [
+              4,
+              5
+            ],
+            "3": [
+              6,
+              7
+            ]
+          },
+          "layer_update_counts": {
+            "1": {
+              "2": 12,
+              "3": 12
+            },
+            "2": {
+              "4": 12,
+              "5": 12
+            },
+            "3": {
+              "6": 12,
+              "7": 12
+            }
+          },
+          "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+          "model_files_sha256": {
+            "model.safetensors": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+            "config.json": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+            ".mdl": "b8006faccb0e073fdfc07c9d2de25a5f236f44abba43291fb6ec9dcccf64d5bc",
+            ".mv": "04eaec7a93b64d62e51c28fd635e9882b9dcb982adaf6d2778020fba4c43a096"
+          },
+          "model": "Qwen/Qwen2-0.5B",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_source_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+          "inactive_layer_unchanged": true,
+          "fallback": 0,
+          "fields_compared": 2361,
+          "exact_fields": 1752,
+          "numeric_fields": 609,
+          "parameter_limit": 0.02,
+          "gradient_state_limit": 0.02,
+          "loss_limit": 0.005,
+          "max_scaled_by_family": {
+            "param/": 0.010634691009909119,
+            "grad/": 0.004749151540490083,
+            "state/": 0.0007874041330069304,
+            "loss": 1.6702440256889606e-06
+          },
+          "original_parameter_limit": 0.005,
+          "original_failed_fields": 5,
+          "review_failed_fields": 0,
+          "job_id": "152329",
+          "slurm_state": "FAILED",
+          "exit_code": "1:0",
+          "result_at_recorded_revision": "user_approved_posthoc_bounded_lisa_review_passed",
+          "comparison_source_commit": "44fa5a6"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda14-seed-42.json",
+          "archive_filename": "seed-42.json",
+          "sha256": "77dfab5fa0311c940050d6bad3c7fdd2f510ae25b70e46df81c9f5c687d5af18"
+        },
+        {
+          "id": "cuda14-seed-42-relaxed-param-gate-review.json",
+          "archive_filename": "seed-42-relaxed-param-gate-review.json",
+          "sha256": "f328bb6b850f10c9f25523121bb269725c1308d9d6ec43628301076812f01af5"
+        },
+        {
+          "id": "cuda14-jittor-seed42.json",
+          "archive_filename": "jittor-seed42.json",
+          "sha256": "77cbc4d16931ff492880dad863d7f862da25b817e8b9b308160ecba40501d341"
+        },
+        {
+          "id": "cuda14-torch-seed42.json",
+          "archive_filename": "torch-seed42.json",
+          "sha256": "eeaf6f9355f589154cf017f6ba4fa5bb5198cf0078fb5fffdc48fc31b7c032e6"
+        }
+      ],
+      "limitations_zh": "用户批准比较协议调整后，对已有结果事后复核；不是实现修复或重新训练。原Slurm FAILED与旧门槛失败保留。仅seed42三步，不声称3seed、其他模型/精度/恢复/多卡/性能或当前全局507742d pin通过。",
+      "limitations_en": "User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin."
     }
   }
 }
