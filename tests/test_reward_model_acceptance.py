@@ -40,6 +40,9 @@ def _response(score):
 
 class RewardModelAcceptanceTest(unittest.TestCase):
 
+    @unittest.skipUnless(
+        os.environ.get('CUDA18_RUN_151817'),
+        'requires preserved CUDA-18 job 151817 outputs; set CUDA18_RUN_151817 to their directory')
     def test_saved_cuda18_model_http_outputs_match_recorded_acceptance(self):
         run_dir = Path(os.environ['CUDA18_RUN_151817'])
         expected_hashes = {
