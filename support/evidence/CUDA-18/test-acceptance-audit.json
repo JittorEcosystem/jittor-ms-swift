@@ -1,0 +1,239 @@
+{
+  "schema_version": 1,
+  "task": "CUDA-18",
+  "status": "review",
+  "phase": "compute_tests_passed_bounded_task_review_required",
+  "recorded_at_utc": "2026-11-04T08:58:42.423857+00:00",
+  "new_repository": {
+    "repository": "JittorEcosystem/jittor-ms-swift",
+    "branch": "cuda/adaptation",
+    "commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2",
+    "tested_source_files_commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2"
+  },
+  "runtime_identity_from_prior_functional_evidence": {
+    "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "framework_version": "Jittor/compat 2.0.2",
+    "prior_slurm_job": "151817",
+    "prior_device": "NVIDIA GeForce RTX 4090 / CUDA 13.0",
+    "prior_test_acceptance": "not_a_test_case_receipt",
+    "actual_core_commit_for_new_test_run": "must_be_captured_from_compute_node_before_test",
+    "actual_jittor_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "actual_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "actual_identity_source": "formal-candidate jittor-2.0.2.dist-info/direct_url.json and jittor_compat-2.0.2.dist-info/direct_url.json, statically verified; origin is CUDA-16 c16-final-vcs-bare",
+    "swift_installed_source": "ms_swift 4.5.2 dist-info direct_url points to codeload archive at ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "candidate_python": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python",
+    "candidate_python_version": "3.11.15",
+    "pytest_version": "7.4.4",
+    "runtime_identity_verified_during_test": true
+  },
+  "swift_source": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2",
+    "lock_sha256": "3edb46f6cc63974e59a329bde0b57a37bee21c85f3abd46f20edccbeb1dcf84b",
+    "source_tree_sha256": "703e64f93a72103df7a61bdce014ac2c9346011d4db90a030002549ebca4ec82",
+    "installed_distribution": "ms_swift 4.5.2; dist-info direct_url SHA-256 archive=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+  },
+  "task_sources": {
+    "examples/infer/demo_reward_model.py": "dcd18efb188cfa89a45ae6bffc08c09c482a6187eb2b8dd41e6ee3479939bf42",
+    "examples/deploy/reward_model/server.sh": "3f3ce881a46f5ebcb8d5ee6a203266dd90a86b011d080f0ffb20f41499451543",
+    "examples/deploy/reward_model/client.py": "c718a12b4b1eab34cf0c76dcd3a077b66be92ff5e7ae5066d63f1636193b3b16"
+  },
+  "prior_cuda18_functional_evidence": {
+    "job_id": "151817",
+    "result": "pass",
+    "test_acceptance_credit": false,
+    "reason": "This was a functional script/comparator run, not execution of a fixed Swift pytest node in the new repository.",
+    "direct_score": 0.48905426263809204,
+    "http_score": 0.48905426263809204,
+    "fallback": 0,
+    "saved_remote_run_dir": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/runs/reward-serving-151817",
+    "saved_outputs_verified_present": true,
+    "saved_output_hashes": {
+      "candidate.json": "3bee14fc2f59193e45a1f428db5b79c8be3d1bb3e4dc25da2fadc682caec385d",
+      "oracle.json": "b7cc1490be9d8e2191e4db70093e731f1f49247ed5a5453d752f8d4b7d2a99c2",
+      "client.json": "6f43f3c73717644fb0cf1a40db1fcccd71081e683c1514d3814209c3a68f713d",
+      "server-runtime.json": "b9989b7aa16c6aaca383598fee872c06ea35f950376f837a762cd26d031b3b28",
+      "comparison.json": "51f9659042fc86f02b97ada0bf2e0a5cbfb0f625f24cd2e106fbdbe0e42cea45"
+    },
+    "task_exclusive_model_snapshot": "removed; no model re-download or full model rerun"
+  },
+  "official_case_mapping": [
+    {
+      "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+      "test_file_sha256": "1dacd27eb825f55fd213df70e4e2dc8072c72e9ec6bda1983f955557f6ebf536",
+      "official": true,
+      "execution_status": "not_run",
+      "tested_behavior": "TransformersEngine batched text generation; asserts response count, choices, non-null content and positive generation statistics.",
+      "mismatch": "Loads Qwen/Qwen2-0.5B, not the pinned InternLM2 reward model; no scalar-score, CUDA-residency or fallback assertion."
+    },
+    {
+      "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+      "test_file_sha256": "1dacd27eb825f55fd213df70e4e2dc8072c72e9ec6bda1983f955557f6ebf536",
+      "official": true,
+      "execution_status": "not_run",
+      "tested_behavior": "Single TransformersEngine request and response shape.",
+      "mismatch": "Loads Qwen/Qwen2-0.5B and checks non-null generated content only; no reward-score semantics."
+    },
+    {
+      "nodeid": "tests/deploy/test_logprobs.py::test_pt",
+      "test_file_sha256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+      "official": true,
+      "execution_status": "not_run",
+      "tested_behavior": "Starts the Swift Transformers deployment and exercises non-streaming and streaming HTTP completion clients.",
+      "mismatch": "Uses Qwen/Qwen2-7B-Instruct; has no score finiteness/equality assertion and does not exercise the reward-model example."
+    },
+    {
+      "nodeid": "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode",
+      "test_file_sha256": "031997a932b5ca3869eaf5c8cfd2e0bb979691886810363662c5fa71e025f2ab",
+      "official": true,
+      "execution_status": "passed",
+      "tested_behavior": "Small fixed unit case for inference engine error propagation; no model download.",
+      "mismatch": "Generic engine behavior only; not reward-model or HTTP score coverage.",
+      "job_id": "154891",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "raw_log_sha256": "adb461f0ecb255aaa7ec4a09af06962da3a77600a5fa19d747587768af6139ac",
+      "device": "NVIDIA GeForce RTX 4090 allocated on cscg-qh04; these unit cases do not execute model kernels",
+      "fallback": "not asserted by these upstream unit cases"
+    },
+    {
+      "nodeid": "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode",
+      "test_file_sha256": "031997a932b5ca3869eaf5c8cfd2e0bb979691886810363662c5fa71e025f2ab",
+      "official": true,
+      "execution_status": "passed",
+      "tested_behavior": "Small fixed unit case for inference engine non-strict stream behavior; no model download.",
+      "mismatch": "Generic engine behavior only; not reward-model or HTTP score coverage.",
+      "job_id": "154891",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "raw_log_sha256": "adb461f0ecb255aaa7ec4a09af06962da3a77600a5fa19d747587768af6139ac",
+      "device": "NVIDIA GeForce RTX 4090 allocated on cscg-qh04; these unit cases do not execute model kernels",
+      "fallback": "not asserted by these upstream unit cases"
+    }
+  ],
+  "minimal_regression": {
+    "path": "tests/test_reward_model_acceptance.py",
+    "sha256": "7bbdfd47175895fafd9966f04cd3b79552bb8eda14a625daa805a2ff8d37a263",
+    "kind": "new downstream contract regression; not an official unchanged Swift test",
+    "scope": "One test verifies hashes and numerical/device/fallback/protocol assertions against the preserved real CUDA job 151817 outputs. Two deterministic-double tests exercise current direct result-receipt and HTTP client contract code. These do not rerun model inference or start a live HTTP server.",
+    "differences_from_official": "Adds focused assertions for the CUDA-18 example contract; mocks Swift engine/client/model and therefore does not claim real model or HTTP-server integration.",
+    "production_algorithm_changed": false,
+    "execution_status": "passed",
+    "runner": "support/evidence/CUDA-18/run_test_acceptance.sbatch",
+    "runner_sha256": "f27d503aa7c25a8c99019a959c82be4bc97c03329d534a13aec4a0df5d4b5288",
+    "command": "CUDA18_RUN_151817=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/runs/reward-serving-151817 /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m unittest discover -s tests -p test_reward_model_acceptance.py -v",
+    "nodeids": [
+      "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_saved_cuda18_model_http_outputs_match_recorded_acceptance",
+      "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_direct_reward_example_records_finite_cuda_score",
+      "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_reward_http_client_requires_one_finite_score"
+    ],
+    "runner_sha256_as_executed": "f27d503aa7c25a8c99019a959c82be4bc97c03329d534a13aec4a0df5d4b5288",
+    "job_id": "154891",
+    "exit_code": 0,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "raw_log_sha256": "83a46f4fbcaf4c559d873e7d9796baa98ed20d03671a4f240176026fba963ed5",
+    "device": "NVIDIA GeForce RTX 4090 allocated on cscg-qh04; saved-artifact assertion refers to actual CUDA job 151817",
+    "fallback": "saved actual candidate/server records both zero; fake direct test asserts mocked counter stays zero; HTTP client test has no backend counter",
+    "raw_log_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/runs/154891/regression-test.log",
+    "runner_sha256_current": "1bb0b85b68fc7adb603747518237c9adbcd11e37ea34938f0773f30e749e9c19"
+  },
+  "resource_constraints": {
+    "no_model_or_dataset_download": true,
+    "no_new_full_model_run": true,
+    "framework_imports_and_tests_only_on_slurm_compute_node": true,
+    "gpu_allocation": "one CUDA GPU for bounded tests",
+    "cold_jit": "not expected; no Jittor import or production runtime initialization",
+    "python_runtime_discovery": "The CUDA login has system Python 3.9.9; pytest is absent. Use stdlib unittest doubles only. Actual framework and model are not imported.",
+    "candidate_python": "3.11.15",
+    "pytest": "7.4.4",
+    "jittor_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "jittor_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4"
+  },
+  "test_receipts": [
+    {
+      "new_repository_commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2",
+      "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "actual_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+      "swift_source_identity": "modelscope/ms-swift ff5128777dd3dc5538f1a95fbcc29442c327d7d2, installed ms_swift 4.5.2",
+      "python": "3.11.15",
+      "pytest": "7.4.4",
+      "test_file": "upstream/snapshot/tests/infer/test_infer_engine.py",
+      "test_file_sha256": "031997a932b5ca3869eaf5c8cfd2e0bb979691886810363662c5fa71e025f2ab",
+      "command": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q /home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode /home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode",
+      "nodeids": [
+        "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode",
+        "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode"
+      ],
+      "device": "NVIDIA GeForce RTX 4090, Slurm job 154891, cscg-qh04",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "fallback": "not asserted by these unit tests",
+      "raw_log_sha256": "adb461f0ecb255aaa7ec4a09af06962da3a77600a5fa19d747587768af6139ac",
+      "raw_log_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/runs/154891/official-test.log"
+    },
+    {
+      "new_repository_commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2",
+      "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "actual_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+      "swift_source_identity": "ms_swift 4.5.2 from pinned ff5128777dd3dc5538f1a95fbcc29442c327d7d2 install; Swift API itself is mocked by two contract tests",
+      "python": "3.11.15",
+      "test_file": "tests/test_reward_model_acceptance.py",
+      "test_file_sha256": "7bbdfd47175895fafd9966f04cd3b79552bb8eda14a625daa805a2ff8d37a263",
+      "command": "CUDA18_RUN_151817=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/runs/reward-serving-151817 /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m unittest discover -s tests -p test_reward_model_acceptance.py -v",
+      "nodeids": [
+        "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_saved_cuda18_model_http_outputs_match_recorded_acceptance",
+        "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_direct_reward_example_records_finite_cuda_score",
+        "tests.test_reward_model_acceptance.RewardModelAcceptanceTest.test_reward_http_client_requires_one_finite_score"
+      ],
+      "device": "NVIDIA GeForce RTX 4090, Slurm job 154891; no model kernels in these cases",
+      "exit_code": 0,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "fallback": "historical candidate/server counters both zero; mocked direct path counter remains zero",
+      "raw_log_sha256": "83a46f4fbcaf4c559d873e7d9796baa98ed20d03671a4f240176026fba963ed5",
+      "raw_log_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/runs/154891/regression-test.log"
+    }
+  ],
+  "remaining_gap": "The passed official Swift nodes are generic InferEngine unit cases, not reward-model score or deploy tests. The new regression validates preserved real CUDA results and example contracts, but does not rerun the removed model or start a live HTTP server. Keep CUDA-18 at review until this bounded evidence is reviewed; do not claim full official reward-model integration tests.",
+  "execution_plan": {
+    "status": "completed_job_154891",
+    "gateway": "xinshen@116.177.253.58:48222",
+    "submission": "one Slurm CUDA job on partition s1, one GPU, 2 CPU, 8 GiB, 15 minutes",
+    "script": "support/evidence/CUDA-18/run_test_acceptance.sbatch",
+    "runtime": "existing formal-candidate Python 3.11.15, pytest 7.4.4; ms_swift 4.5.2; Jittor/compat 2.0.2",
+    "official_command": "<formal-candidate-python> -m pytest -q <pinned-swift>/tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode <pinned-swift>/tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode",
+    "model_or_data_download": "none; HF/Transformers/ModelScope/datasets offline",
+    "actual_jittor_import_or_cold_jit": "none expected; tests use saved result JSON or deterministic doubles; official Swift unit case exercises mock engine logic",
+    "model_snapshot": "removed; reuse only saved 151817 outputs",
+    "job_id": "154891",
+    "job_state": "COMPLETED 0:0",
+    "node": "cscg-qh04",
+    "official_test_passed": "2/2",
+    "minimal_regression_passed": "3/3",
+    "compiled_cache": "/home/xinshen/.cache/jittor/torch-shim/repository-snapshot-03aaa5bd0140170f/jittor_cache",
+    "runner_correction": "Current runner now explicitly unsets JITTOR_COMPAT_SOURCE, JITTOR_TORCH_SHIM, JITTOR_TORCH_INDEPENDENT and JITTOR_HOME before generic official tests. This is a preventative edit after job 154891; the recorded test receipt used runner SHA f27d503aa7c25a8c99019a959c82be4bc97c03329d534a13aec4a0df5d4b5288."
+  },
+  "model": {
+    "id": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+    "revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+    "snapshot_status": "weights removed per prior cleanup; reused only job 151817 outputs"
+  },
+  "resource_deviation": {
+    "occurred": true,
+    "description": "The test batch inherited JITTOR_TORCH_SHIM and the official Swift test import triggered a cold Jittor backend.cc compile. At that time the two registered cold-build slots were held by CUDA-17 and CUDA-01; job 154891 was an unregistered third builder. The job completed successfully before the scancel request took effect.",
+    "action": "No additional test jobs submitted. Preserve the resulting cache and logs; no cache cleanup or lease-ledger edits performed.",
+    "build_key": "core=fa124604ffbca11ec2236b647d0725621d5b1298;compat=f82913e38fbf0487e64a898449a75e1021e520c4;python=3.11.15-cp311;cuda=12.2.140;compiler=g++11.5.0;torch-shim=2.0.2;gpu=RTX4090;sm=89",
+    "evidence": "job 154891 runtime.txt notes GPU and identity; test log warning imported jittor/__init__.py; srun process inspection observed g++ compiling backend.cc into compiled_cache.",
+    "runner_environment_correction": "The copied runner for job 154891 did not unset inherited JITTOR_TORCH_SHIM. The repository runner has since been corrected. No test was rerun after this correction."
+  }
+}
