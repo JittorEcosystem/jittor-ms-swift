@@ -60,6 +60,7 @@ def test_real_checkpoint_public_sft_dft_matches_fp64_reference(monkeypatch):
         )
 
         helper_calls = []
+        captured = {}
         compute_loss = Seq2SeqTrainer.compute_loss
         while hasattr(compute_loss, "__wrapped__"):
             compute_loss = compute_loss.__wrapped__
@@ -69,12 +70,12 @@ def test_real_checkpoint_public_sft_dft_matches_fp64_reference(monkeypatch):
         def observe_flag_only(outputs, labels, *call_args, **call_kwargs):
             helper_calls.append(bool(call_kwargs.get("enable_dft_loss", False)))
             # Do not materialize outputs or labels until the trainer returns.
+            captured["labels"] = labels.detach()
             return original_helper(outputs, labels, *call_args, **call_kwargs)
 
         monkeypatch.setitem(namespace, "per_token_loss_func", observe_flag_only)
 
         batch = next(iter(trainer.get_train_dataloader()))
-        labels_snapshot = batch["labels"].detach()
         inputs = trainer._prepare_inputs(batch)
         fallback_before = int(jt.core.backend_fallback_count())
         loss, outputs = trainer.compute_loss(trainer.model, inputs, return_outputs=True)
@@ -82,7 +83,7 @@ def test_real_checkpoint_public_sft_dft_matches_fp64_reference(monkeypatch):
 
         actual = np.asarray(outputs.loss.detach().reshape(-1).cpu().numpy(), dtype=np.float32)
         logits_np = np.asarray(outputs.logits.detach().float().cpu().numpy(), dtype=np.float32)
-        labels_raw = np.asarray(labels_snapshot.cpu().numpy(), dtype=np.int64)
+        labels_raw = np.asarray(captured["labels"].cpu().numpy(), dtype=np.int64)
         shifted_labels = np.roll(labels_raw, -1, axis=-1).reshape(-1)
         logits = logits_np.reshape(-1, logits_np.shape[-1])
         active = shifted_labels != -100
