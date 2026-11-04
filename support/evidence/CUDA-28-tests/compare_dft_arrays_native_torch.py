@@ -5,6 +5,9 @@ site initialization disabled, as in the recorded CUDA-28 audit command.
 """
 
 import json
+import os
+import platform
+import socket
 import sys
 
 import numpy as np
@@ -35,6 +38,12 @@ delta64 = np.abs(candidate_dft - dft64.numpy())
 result = {
     "torch_version": torch.__version__,
     "torch_path": torch.__file__,
+    "torch_module": torch.Tensor.__module__,
+    "python_executable": sys.executable,
+    "python_version": sys.version,
+    "hostname": socket.gethostname(),
+    "slurm_job_id": os.environ.get("SLURM_JOB_ID"),
+    "platform": platform.platform(),
     "device": "cpu",
     "archive": archive_path,
     "logits_shape": list(logits_np.shape),

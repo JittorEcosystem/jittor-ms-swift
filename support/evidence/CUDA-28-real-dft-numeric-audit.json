@@ -38,7 +38,12 @@
     ],
     "enable_dft_loss": true,
     "cuda_placement": "cuda:0",
-    "observer_behavior": "The helper wrapper recorded only the DFT flag and retained labels as a lazy reference. Logits and loss were copied only after compute_loss returned and synchronization completed."
+    "observer_behavior": "The helper wrapper recorded only the DFT flag and retained labels as a lazy reference. Logits and loss were copied only after compute_loss returned and synchronization completed.",
+    "slurm_state": "COMPLETED",
+    "slurm_exit_code": "0:0",
+    "start": "2026-11-04T20:53:59",
+    "end": "2026-11-04T20:54:15",
+    "context_finalization_verified_by": "pytest passed (1 passed, 13.64 s; Slurm exit 0:0), which means runtime() finally synchronization and post-run source/fallback assertions completed without raising."
   },
   "comparison": {
     "original_gate": {
@@ -70,17 +75,24 @@
       "relative_error_to_fp64": 0.003556605117823118
     },
     "native_torch_same_logits_comparison": {
+      "status": "verified_in_slurm_compute_job_155432",
       "torch_version": "2.11.0+cpu",
       "device": "cpu",
-      "input": "Exact logits_fp32 and shifted_labels from the saved 155418 numeric archive",
+      "hostname": "cscg-qh04",
+      "partition": "s1",
+      "slurm_job_id": "155432",
+      "exit_code": "0:0",
+      "input": "Exact real-dft-numeric-arrays.npz saved by production job 155418; no model execution or retraining in this comparison job.",
       "near_certain_token_index": 3,
       "candidate_dft": 6.675274926237762e-05,
-      "native_torch_fp32_dft": 6.484354526e-05,
-      "native_torch_fp64_dft": 6.699100983078995e-05,
-      "candidate_minus_native_fp32_abs_error": 1.90920400237762e-06,
-      "candidate_minus_native_fp64_abs_error": 2.38260562931233e-07,
-      "native_fp32_minus_native_fp64_abs_error": 2.1474645650000003e-06,
-      "interpretation": "Same-dtype FP32 reduction results differ across backends on this near-certain token. Native PyTorch FP32 itself differs from its FP64 result by more than 1e-6, while the Jittor production result is within the original 1e-6 absolute gate of FP64."
+      "native_torch_fp32_dft": 6.269819277804345e-05,
+      "native_torch_fp64_dft": 6.69910098193115e-05,
+      "candidate_minus_native_fp32_abs_error": 4.054556484334171e-06,
+      "candidate_minus_native_fp64_abs_error": 2.3826055693387793e-07,
+      "native_fp32_minus_native_fp64_abs_error": 4.292817041268049e-06,
+      "max_absolute_candidate_vs_native_fp32_dft_over_active_tokens": 1.043081283569336e-05,
+      "max_absolute_candidate_vs_native_fp64_dft_over_active_tokens": 3.462471127452238e-07,
+      "interpretation": "On the near-certain token, native Torch FP32 differs from Jittor production by 4.0546e-6 and from its own FP64 result by 4.2928e-6. Jittor production is 2.3826e-7 from native Torch FP64. This is a same-input backend FP32 reduction difference; it does not invalidate the production job 155418 comparison against independent stable FP64, which passed the original atol=1e-6."
     }
   },
   "attempts": [
@@ -118,7 +130,36 @@
     "junit_sha256": "a2da53af3506db01a20dd21fd001114883e827ac6f1d936279111cd6bbbabb2a",
     "pytest_log_sha256": "659cec4cb1396a8c7c418ef55722f17276e1189d7a04eb6becc0151940c07983",
     "test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
-    "native_torch_comparison": "The same-input values are recorded in comparison.native_torch_same_logits_comparison; comparison utility is support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py."
+    "native_torch_comparison": "The same-input values are recorded in comparison.native_torch_same_logits_comparison; comparison utility is support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py.",
+    "production_test_source_path": "support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py",
+    "production_test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+    "production_runner_path": "support/evidence/CUDA-28-tests/run_real_sft_dft_integration.sbatch",
+    "production_runner_sha256": "ad8a632dd1db991bd849cb819d7f90d264a18a14ea4dc9c6c2a264eb36440a60",
+    "production_pytest_log_path": "runs/real-dft-155418/pytest.log",
+    "production_junit_path": "runs/real-dft-155418/pytest-results.xml",
+    "production_slurm_stdout_path": "logs/real-dft-155418.out",
+    "production_slurm_stdout_sha256": "17b61d510dfdc9f910e4faac3acdcac1bed6d2726efd202599cfcac6efa2a4a6",
+    "production_slurm_stderr_path": "logs/real-dft-155418.err",
+    "production_slurm_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_torch_reference_job_id": "155432",
+    "native_torch_reference_receipt_path": "support/evidence/CUDA-28-native-torch-reference-155432.json",
+    "native_torch_reference_receipt_sha256": "f7ccd0377cdf34e094225517976c0805a27c41930c8a78a42389c95e488381d9",
+    "native_torch_reference_tool_path": "support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py",
+    "native_torch_reference_tool_sha256": "010a0a272c4d5a479b0c1a2c8a30aa08fa939c19772105245f10e8f07861bf68",
+    "native_torch_reference_runner_path": "support/evidence/CUDA-28-tests/run_native_torch_dft_reference.sbatch",
+    "native_torch_reference_runner_sha256": "927e3186c2982eb7f7198e52032e4b9ac8682e11d658b286fb91231978e427b7",
+    "native_torch_reference_slurm_stdout_sha256": "085a44d994f4e56d1ec2e854bdd5007a13d37fd0c4dfff9c2908920e7d24435e",
+    "native_torch_reference_slurm_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_torch_reference_execution": {
+      "job_id": "155432",
+      "node": "cscg-qh04",
+      "partition": "s1",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "start": "2026-11-04T21:07:58",
+      "end": "2026-11-04T21:08:04",
+      "operation": "Native Torch FP32/FP64 computation on saved production logits only; no model load or training."
+    }
   },
   "proposed_precision_protocol_not_yet_adopted": {
     "scope": "The fixed Qwen2-0.5B, Swift 4.5.2, Jittor/compat 2.0.2 CUDA recipe only; collect more batches/seeds before any wider claim.",
@@ -205,5 +246,50 @@
       "trace_sha256": "929ccbcb4e6728805d93e1015153a1e667c9305cd128381b82eba06111015e94",
       "test_source_sha256": "60e8981e884a04de19133bc4b5f274bc3aa4df73847ac6023f3a5176ab019e47"
     }
+  },
+  "native_torch_original_unattributed_comparison": {
+    "status": "superseded_not_used_for_acceptance",
+    "reason": "Its Slurm job, host, command and source identity could not be established from preserved records. The newly preserved compute-node job 155432 is the native-Torch evidence used here."
+  },
+  "installation_identity": {
+    "new_repository_source_commit_at_execution": "3cf75f004f471955410fad4e3bfd18a942cce789",
+    "source_marker_file": ".codex-source-commit",
+    "test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+    "slurm_runner_source_sha256": "ad8a632dd1db991bd849cb819d7f90d264a18a14ea4dc9c6c2a264eb36440a60",
+    "runtime_context_tool_sha256": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
+    "upstream_inventory_tool_sha256": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
+    "check_support_tool_sha256": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
+    "jittor": {
+      "version": "2.0.2",
+      "source_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+      "direct_url_json_sha256": "8c1d3787c3f2f2562717b0f86368729351051e42b352ee14792db70e72d7d667",
+      "record_sha256": "7775f634b73273ea697c30309175cbb4f45d60332715070485f4261bb6127cf9",
+      "metadata_sha256": "79cba151e46f9e68593deb61a6c9634ac479d85ec0042cd6ba781246a9b764bb",
+      "installed_init_sha256": "0036e75e403c71c5ba08d5257fe1918f46ea4ddb87bd00c7b57c0f6ecc7b7d85",
+      "installed_loss_py_sha256": "76ed0cd4db4f34573b8d8228c3aaa4d9b3362be8fbe7f818c369cfc752c5830c",
+      "record_validation": "Installed __init__.py and nn/functional/loss.py SHA256 and file sizes match their wheel RECORD entries.",
+      "direct_url_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor-2.0.2.dist-info/direct_url.json",
+      "record_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor-2.0.2.dist-info/RECORD"
+    },
+    "jittor_compat": {
+      "version": "2.0.2",
+      "source_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+      "direct_url_json_sha256": "d7e73f2c78e24e1d88b264cf2a26b4e12b54e92beee4070fcf13195aa260a721",
+      "record_sha256": "ef3d263d068613c86b658f32e2a4df07691f1e9e5371b4cbe28e01201ddf04d4",
+      "metadata_sha256": "bc1e90b623bea06d407bd6d695935f31ca35421b533b806e5b78ac0418225c34",
+      "installed_compat_init_sha256": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
+      "installed_torch_shim_init_sha256": "53ed402143eba7641609c2d1b6518ad5fb7f5c292064476d64d5876d7ee9cfa8",
+      "record_validation": "Installed compat __init__.py and bundled Torch shim __init__.py SHA256 and file sizes match their wheel RECORD entries.",
+      "direct_url_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor_compat-2.0.2.dist-info/direct_url.json",
+      "record_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor_compat-2.0.2.dist-info/RECORD"
+    },
+    "swift": {
+      "version": "4.5.2",
+      "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "runtime_receipt_inventory": "See artifacts and job receipt; runtime() verified installed source before and after the model forward.",
+      "source_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/swift",
+      "source_inventory_keys": "runtime receipt upstream_source_sha256 contains installed file inventory; runtime_context verifies inventory before and after forward."
+    },
+    "runtime_finalization": "The JSON receipt is written before the runtime context manager exits. However, pytest reports 1 passed and exit code 0; the context manager finally block synchronized tensors and verified Swift import origin/source hashes and unchanged Jittor fallback count. Any exception in those checks would fail the test and Slurm job."
   }
 }

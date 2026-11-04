@@ -115,8 +115,12 @@
     "max_relative_error_vs_fp64_stable_reference": 0.003556605117823118,
     "observer_artifact_job": "155320",
     "observer_artifact_explanation": "The helper-side CPU/NumPy snapshot forced lazy materialization before DFT scaling; its failure is retained as diagnostic evidence and is not representative of the uninstrumented production graph.",
-    "native_torch_fp32_note": "On the same exact logits, native PyTorch FP32 differs from Jittor by 1.90920400237762e-6 on the near-certain token and differs from its own FP64 result by 2.147464565e-6. Jittor production is 2.38260562931233e-7 from native PyTorch FP64 on that token.",
-    "decision": "No widened threshold, new error envelope, core numerical change, or global pin change."
+    "native_torch_fp32_note": "Native PyTorch 2.11.0+cpu was explicitly run on Slurm compute node cscg-qh04 in job 155432 against the exact arrays saved by production job 155418. On the near-certain token, native PyTorch FP32 differs from Jittor by 4.0545565e-6 and from its own FP64 result by 4.2928170e-6; Jittor production is 2.3826056e-7 from native PyTorch FP64. The comparison receipt and command source are included in the repository.",
+    "decision": "No widened threshold, new error envelope, core numerical change, or global pin change.",
+    "native_torch_reference_job": "155432 (cscg-qh04, s1, COMPLETED 0:0)",
+    "native_torch_reference_receipt": "support/evidence/CUDA-28-native-torch-reference-155432.json",
+    "original_unattributed_torch_comparison": "Superseded; the previous comparison had no verifiable compute-job/host record.",
+    "execution_identity_receipt": "support/evidence/CUDA-28-real-dft-numeric-audit.json#installation_identity"
   },
   "attempts": [
     {

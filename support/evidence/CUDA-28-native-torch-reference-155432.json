@@ -1,0 +1,91 @@
+{
+  "active_tokens": 4,
+  "archive": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155418/real-dft-numeric-arrays.npz",
+  "device": "cpu",
+  "hostname": "cscg-qh04",
+  "logits_shape": [
+    5,
+    151936
+  ],
+  "max_absolute_candidate_vs_native_fp32_dft": 1.043081283569336e-05,
+  "max_absolute_candidate_vs_native_fp64_dft": 3.462471127452238e-07,
+  "platform": "Linux-6.1.188-1.el9.elrepo.x86_64-x86_64-with-glibc2.34",
+  "python_executable": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python",
+  "python_version": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+  "slurm_job_id": "155432",
+  "tokens": [
+    {
+      "active": true,
+      "candidate_dft": 0.00010010697587858886,
+      "candidate_helper_ce": null,
+      "candidate_minus_native_fp32_dft": -2.9685907065868378e-09,
+      "candidate_minus_native_fp64_dft": 2.523835463264911e-11,
+      "index": 0,
+      "label": 27856,
+      "native_fp32_minus_native_fp64_dft": 2.993829061219487e-09,
+      "native_torch_fp32_ce": 11.665912628173828,
+      "native_torch_fp32_dft": 0.00010010994446929544,
+      "native_torch_fp64_ce": 11.66594538374832,
+      "native_torch_fp64_dft": 0.00010010695064023422
+    },
+    {
+      "active": true,
+      "candidate_dft": 0.3306857943534851,
+      "candidate_helper_ce": null,
+      "candidate_minus_native_fp32_dft": -1.043081283569336e-05,
+      "candidate_minus_native_fp64_dft": 5.448349621461901e-08,
+      "index": 1,
+      "label": 13,
+      "native_fp32_minus_native_fp64_dft": 1.0485296331907978e-05,
+      "native_torch_fp32_ce": 1.5352449417114258,
+      "native_torch_fp32_dft": 0.3306962251663208,
+      "native_torch_fp64_ce": 1.5353360876578628,
+      "native_torch_fp64_dft": 0.3306857398699889
+    },
+    {
+      "active": true,
+      "candidate_dft": 0.0007623576675541699,
+      "candidate_helper_ce": null,
+      "candidate_minus_native_fp32_dft": 2.9045622795820236e-07,
+      "candidate_minus_native_fp64_dft": 3.462471127452238e-07,
+      "index": 2,
+      "label": 151645,
+      "native_fp32_minus_native_fp64_dft": 5.579088478702143e-08,
+      "native_torch_fp32_ce": 0.0007626485894434154,
+      "native_torch_fp32_dft": 0.0007620672113262117,
+      "native_torch_fp64_ce": 0.0007625927464526948,
+      "native_torch_fp64_dft": 0.0007620114204414247
+    },
+    {
+      "active": true,
+      "candidate_dft": 6.675274926237762e-05,
+      "candidate_helper_ce": null,
+      "candidate_minus_native_fp32_dft": 4.054556484334171e-06,
+      "candidate_minus_native_fp64_dft": -2.3826055693387793e-07,
+      "index": 3,
+      "label": 198,
+      "native_fp32_minus_native_fp64_dft": -4.292817041268049e-06,
+      "native_torch_fp32_ce": 6.270212179515511e-05,
+      "native_torch_fp32_dft": 6.269819277804345e-05,
+      "native_torch_fp64_ce": 6.699549806572474e-05,
+      "native_torch_fp64_dft": 6.69910098193115e-05
+    },
+    {
+      "active": false,
+      "candidate_dft": 0.0,
+      "candidate_helper_ce": null,
+      "candidate_minus_native_fp32_dft": 0.0,
+      "candidate_minus_native_fp64_dft": 0.0,
+      "index": 4,
+      "label": -100,
+      "native_fp32_minus_native_fp64_dft": 0.0,
+      "native_torch_fp32_ce": 0.0,
+      "native_torch_fp32_dft": 0.0,
+      "native_torch_fp64_ce": 0.0,
+      "native_torch_fp64_dft": 0.0
+    }
+  ],
+  "torch_module": "torch",
+  "torch_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/native-torch/torch/__init__.py",
+  "torch_version": "2.11.0+cpu"
+}
