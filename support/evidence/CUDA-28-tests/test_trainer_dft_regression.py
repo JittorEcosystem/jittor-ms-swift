@@ -38,6 +38,7 @@ def test_public_trainer_dispatches_dft_and_matches_native_oracle(monkeypatch):
         assert model_path.is_dir(), model_path
         args = SftArguments(
             model=str(model_path),
+            dataset=[os.environ["CUDA28_DATASET"]],
             tuner_type="full",
             enable_dft_loss=True,
         )

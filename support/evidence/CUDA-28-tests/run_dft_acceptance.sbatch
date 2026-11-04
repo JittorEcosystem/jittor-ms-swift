@@ -49,7 +49,7 @@ export use_cuda=1 use_parallel_op_compiler=0 use_mpi=0 backend_fallback=error
 export JITTOR_TORCH_SHIM=1 JITTOR_TORCH_SKIP_EXT_BUILD=1
 export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 MODELSCOPE_OFFLINE=1 HF_DATASETS_OFFLINE=1
 export WANDB_DISABLED=true TOKENIZERS_PARALLELISM=false OMP_NUM_THREADS=4
-export CUDA28_MODEL="$MODEL" CUDA28_TEST_RECEIPT="$RUN_DIR/dft-regression.json"
+export CUDA28_MODEL="$MODEL" CUDA28_DATASET="$DATASET" CUDA28_TEST_RECEIPT="$RUN_DIR/dft-regression.json"
 export CUDA28_DFT_TRACE="$RUN_DIR/dft-dispatch.jsonl" CUDA28_DFT_PHASE=regression-test
 mkdir -p "$TASK/tmp/${SLURM_JOB_ID}"
 export TMPDIR="$TASK/tmp/${SLURM_JOB_ID}"
