@@ -482,7 +482,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 公开 swift export --to_cached_dataset true 导出4条样本，再由 swift sft --cached_dataset 读取并完成 Qwen2-0.5B 单卡 FP32 LoRA 两步训练；缓存分支确认调用，逐样本4个监督token，有限loss下降、grad_norm有限、192个LoRA张量更新。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。 |
+| NVIDIA / CUDA | 公开 swift export --to_cached_dataset true 导出4条样本，再由 swift sft --cached_dataset 读取并完成 Qwen2-0.5B 单卡 FP32 LoRA 两步训练；缓存分支确认调用，逐样本4个监督token，有限loss下降、grad_norm有限、192个LoRA张量更新。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

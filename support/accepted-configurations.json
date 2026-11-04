@@ -3603,8 +3603,21 @@
       "limitations_zh": "仅覆盖上述固定 Qwen2-0.5B、4条缓存样本、单卡 FP32 与两步配置；不覆盖其他模型、数据规模、FP16/BF16、融合优化器、checkpoint 保存/恢复、评估、分布式训练或当前 77236a 全局 pin。总体 CUDA 状态仍以 scope.json 的官方节点、逐节点驻留轨迹和独立 Torch 对照为准。",
       "limitations_en": "Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/train/test_export_cached_dataset.py::test_export_cached_dataset",
+          "test_cached_dataset_sft.py::test_sft_consumes_exported_cached_dataset_and_saves_adapter"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "job_ids": [
+          "154871",
+          "155020"
+        ],
+        "receipt": "support/evidence/CUDA-19/test-acceptance/test-acceptance-audit.json",
+        "scope": "One adapted official export node plus one new real cached-consumption SFT integration node; local Qwen2-0.5B/4 rows/FP32/2 updates. Original export f5c8e7 dirty task recipes retained explicitly; supplemental consumption uses VCS-installed935f435 and RECORD hashes with0 mismatches. Path-prefixed JUnit module name compared without normalization; pytest exit0/1pass and all real postconditions satisfied. Original Slurm155020 FAILED1:0 retained."
       }
     },
     "examples/train/early_stop": {

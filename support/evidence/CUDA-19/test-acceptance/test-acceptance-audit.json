@@ -1,0 +1,232 @@
+{
+  "acceptance_status": "passed_with_local_input_adaptation",
+  "accepted_attempt": {
+    "classification": "local-input-adapted execution of the pinned official test node; not an unmodified official-input pass",
+    "collected_nodeids": [
+      "_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset"
+    ],
+    "collection_errors": [],
+    "core_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "device": "cuda:0",
+    "executed_test_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py",
+    "executed_test_sha256": "5838d51107a8a65ee7aec54ce62fd6de0097024b8d9411fcdb2941affad649de",
+    "exit_code": 0,
+    "export_postcondition": {
+      "cache_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/runs/test-acceptance-20261104-retry2/export/train",
+      "columns": [
+        "messages",
+        "dataset",
+        "lengths"
+      ],
+      "passed": true,
+      "rows": 4
+    },
+    "failed": 0,
+    "fallback_after": 0,
+    "fallback_before": 0,
+    "fallback_initial": 0,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "input_adaptation": {
+      "actual_dataset": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl",
+      "actual_model": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+      "algorithm_and_test_function": "unchanged; ExportArguments and export_main are imported and called by the original test function",
+      "local_dataset_rows": 4,
+      "network_downloads": "disabled",
+      "original_dataset": "swift/Chinese-Qwen3-235B-2507-Distill-data-110k-SFT",
+      "original_model": "Qwen/Qwen2.5-7B-Instruct",
+      "output_dir": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/runs/test-acceptance-20261104-retry2/export"
+    },
+    "input_adapter_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/cuda19_test_input_adapter.py",
+    "input_adapter_sha256": "256433a32045638dff0c8ae38bb6d554f232aa51336def00719d1b8bc0b9d3a9",
+    "installed_downstream": {
+      "direct_url": {
+        "dir_info": {},
+        "url": "file:///home/xinshen/projects/jittor-ms-swift-cuda-20261102/formal-downstream"
+      },
+      "git": {
+        "head": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+        "status": [
+          " M compatibility.json",
+          " M support/training-protocol.json"
+        ]
+      },
+      "version": "2.0.0.dev1"
+    },
+    "installed_swift_source_sha256": {
+      "pipelines/export/cached_dataset.py": "53bc638483ccbabdceede2b712c65733171c5c28854009045cb675c58709c44e",
+      "pipelines/train/sft.py": "024ff2ff4e6755a07c30bcc3dd081106816b31fbb30169d9e27125f0b67be7d0",
+      "pipelines/utils.py": "3094be26e265bdd672c3e5f4c44a69c5cd6e42d5fa7ccc2a42a39a29aa77fdc5"
+    },
+    "new_repository_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+    "node": "cscg-qh04",
+    "nodeid_matches_official_test_function": true,
+    "official_nodeid": "tests/train/test_export_cached_dataset.py::test_export_cached_dataset",
+    "official_test_path": "tests/train/test_export_cached_dataset.py",
+    "official_test_sha256": "5838d51107a8a65ee7aec54ce62fd6de0097024b8d9411fcdb2941affad649de",
+    "passed": 1,
+    "pytest_exit_code": 0,
+    "pytest_nodeid": "_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset",
+    "raw_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/runs/test-acceptance-20261104-retry2/pytest.log",
+    "raw_log_sha256": "affae0e994c962edd3da9d1e03ba67c0bd4461915a25fe61774418654da592e7",
+    "reports": [
+      {
+        "detail": null,
+        "nodeid": "_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset",
+        "outcome": "passed",
+        "wasxfail": null,
+        "when": "setup"
+      },
+      {
+        "detail": null,
+        "nodeid": "_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset",
+        "outcome": "passed",
+        "wasxfail": null,
+        "when": "call"
+      },
+      {
+        "detail": null,
+        "nodeid": "_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset",
+        "outcome": "passed",
+        "wasxfail": null,
+        "when": "teardown"
+      }
+    ],
+    "runtime": {
+      "compat_vcs_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "compat_version": "2.0.2",
+      "jittor_tensor_probe": "cuda:0",
+      "jittor_vcs_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "jittor_version": "2.0.2",
+      "ms_swift_version": "4.5.2",
+      "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+      "torch_tensor_owner": "torch",
+      "torch_version": "2.0.2"
+    },
+    "schema_version": 1,
+    "skipped": 0,
+    "slurm_job_id": "154871",
+    "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "test_command": "pytest -q -p no:cacheprovider --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/runs/test-acceptance-20261104-retry2/pytest-results.xml /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_export_cached_dataset.py::test_export_cached_dataset",
+    "test_source_unchanged": true
+  },
+  "adaptation_boundary": {
+    "actual_dataset": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl",
+    "actual_dataset_rows": 4,
+    "actual_model": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "claim_limit": "This is not a pass with the upstream 7B model and 110k dataset inputs; it is an adapted execution of the unchanged test node using existing offline assets.",
+    "extra_postcondition": "Separately checked the generated HF cache has 4 rows and columns messages,dataset,lengths; this assertion is not present in the upstream test.",
+    "official_function_and_export_main_algorithm_changed": false,
+    "test_source_changed": false
+  },
+  "official_inputs": {
+    "availability": "7B model cached; 110k dataset not cached; no network downloads attempted.",
+    "dataset": "swift/Chinese-Qwen3-235B-2507-Distill-data-110k-SFT",
+    "model": "Qwen/Qwen2.5-7B-Instruct"
+  },
+  "prior_attempts": [
+    {
+      "elapsed": "00:00:26",
+      "exit_code": "1:0",
+      "job_id": "154750",
+      "pytest_collected": 0,
+      "raw_log_sha256": "a908b7c5e2e7181f1c1c450c696748a07634eced52cb560323d72cddccec0166",
+      "reason": "Harness preflight used an incorrect Swift package-relative path and failed before pytest collection.",
+      "receipt_sha256": "520b93f3c50fb216bb37d0482f5b2f2e7a9f1b1d13d102e7637cf89fbe32566a",
+      "slurm_state": "FAILED"
+    },
+    {
+      "elapsed": "00:00:39",
+      "exit_code": "1:0",
+      "failed": 0,
+      "job_id": "154830",
+      "passed": 1,
+      "pytest_exit_code": 0,
+      "raw_log_sha256": "affae0e994c962edd3da9d1e03ba67c0bd4461915a25fe61774418654da592e7",
+      "reason": "The test passed, but post-test audit rejected its valid path-prefixed pytest nodeid before fallback and output postconditions were recorded.",
+      "receipt_sha256": "81d595cfd22672448ede5713f5bff671bf3f419caf9d35e289dda7e2c195a776",
+      "skipped": 0,
+      "slurm_state": "FAILED"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "CUDA-19 examples/train/cached_dataset; the exact pinned upstream pytest test function was executed with only model, dataset and output path substituted for offline available assets.",
+  "supplemental_cached_consumption_pytest": {
+    "audit_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-155020/cached-consumption-review.json",
+    "audit_sha256": "765d1770bd1318de326c0fc2a82b8eea43e0e397c6e39fca85dae97ee4f940b2",
+    "cached_branch_called": true,
+    "changed_trainable_tensor_count": 192,
+    "command": "pytest -q -p no:cacheprovider --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/runs/test-cached-consumption-20261104/pytest-results.xml /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-19/test-acceptance/test_cached_dataset_sft.py::test_sft_consumes_exported_cached_dataset_and_saves_adapter",
+    "device": "cuda:0",
+    "downstream_task_local_vcs_commit": "935f4355aeb761832efd3c4b4a8cdc1df76d40f0",
+    "failed": 0,
+    "job_id": "155020",
+    "losses": [
+      {
+        "loss": 3.8273673057556152,
+        "step": 1
+      },
+      {
+        "loss": 2.4723663330078125,
+        "step": 2
+      }
+    ],
+    "nodeid": "_state.jittor-ms-swift-cuda-20261102.tasks.CUDA-19.test-acceptance.test_cached_dataset_sft::test_sft_consumes_exported_cached_dataset_and_saves_adapter",
+    "normalized_nodeid": "test_cached_dataset_sft::test_sft_consumes_exported_cached_dataset_and_saves_adapter",
+    "passed": 1,
+    "pytest_exit_code": 0,
+    "saved_adapter_sha256": "4711fd7c509602d280d0d69eecc3465e5a1757c429908688080da343a66540a6",
+    "skipped": 0,
+    "slurm_exit_code": "1:0",
+    "slurm_state": "FAILED",
+    "steps": 2,
+    "test_source_sha256": "5c3b02d75914007ecb7d38b7d1b0d49f002de3e0e7fa54154f3c8db4e7576862",
+    "test_status": "pytest_passed; slurm wrapper exit failed only on nodeid post-audit mismatch"
+  },
+  "supporting_artifact_sha256": {
+    "cuda19_test_input_adapter.py": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/cuda19_test_input_adapter.py",
+      "sha256": "256433a32045638dff0c8ae38bb6d554f232aa51336def00719d1b8bc0b9d3a9"
+    },
+    "pytest-results.xml": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/pytest-results.xml",
+      "sha256": "69799448648a06c9b5fbbbf3695770bb4ccb29d3062247fc43796608a4084d82"
+    },
+    "pytest.log": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/pytest.log",
+      "sha256": "affae0e994c962edd3da9d1e03ba67c0bd4461915a25fe61774418654da592e7"
+    },
+    "run-test-acceptance.sbatch": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/run-test-acceptance.sbatch",
+      "sha256": "4570b05894bb5dcdfba2fe1ddf2473d60de5a7a982cb20dc943b143c4bb30ab4"
+    },
+    "run_test_acceptance.py": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/run_test_acceptance.py",
+      "sha256": "7f12b8db451cf9a1a7fc5d017b4dba182d5ab52a4db3f76249847a6da1bed065"
+    },
+    "test-acceptance-154871.err": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/test-acceptance-154871.err",
+      "sha256": "92b3a35911c80b5b50a9277c634b3fd4772e420d0c6bf2b0ef04b724460c3281"
+    },
+    "test-acceptance-154871.out": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/test-acceptance-154871.out",
+      "sha256": "78f5a03dc2a7cb9038911f4891e54a10d537c1d08eb2eff69a7ba5a02423c6c4"
+    },
+    "test-acceptance-audit.json": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/test-acceptance-audit.json",
+      "sha256": "41290d76a26121ea77664db4ff164dc09f00d0882acbc19c8d54c62f1c652887"
+    },
+    "test_export_cached_dataset.py": {
+      "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-19/test-acceptance/attempt-154871/test_export_cached_dataset.py",
+      "sha256": "5838d51107a8a65ee7aec54ce62fd6de0097024b8d9411fcdb2941affad649de"
+    }
+  },
+  "coordinator_review": {
+    "reviewed_at": "2026-11-04T09:56:21.266225+00:00",
+    "hashes_verified": "Original export pytest log/test and all consumption review artifacts independently SHA256 verified, including raw pytest log/JUnit/checkpoint. No retraining.",
+    "classification": "One adapted official export node plus one new real cached-consumption SFT integration node; local Qwen2-0.5B/4 rows/FP32/2 updates. Original export f5c8e7 dirty task recipes retained explicitly; supplemental consumption uses VCS-installed935f435 and RECORD hashes with0 mismatches.",
+    "original_wrapper_failed": true,
+    "wrapper_failure": "Path-prefixed JUnit module name compared without normalization; pytest exit0/1pass and all real postconditions satisfied. Original Slurm155020 FAILED1:0 retained.",
+    "audit_plugin_sha256": "559ef39d31671b74703709de4e7c59cbc594d2d734d0d47b69350fdcd90a65fc",
+    "claim_limit": "No unchanged official assets, other models, multi-GPU, performance or global507-pin claim."
+  }
+}
