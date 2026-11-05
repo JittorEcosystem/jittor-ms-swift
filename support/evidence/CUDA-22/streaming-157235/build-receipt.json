@@ -1,0 +1,53 @@
+{
+  "task_id": "CUDA-22",
+  "repository": "https://github.com/JittorEcosystem/jittor-ms-swift.git",
+  "downstream_commit": "4543e3458ea295c1658c0d4f405c8e9914382a82",
+  "framework_source_commit": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+  "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/wheelhouse-integration-94c/jittor_ms_swift-2.0.0.dev1-py3-none-any.whl",
+  "wheel_sha256": "128414ba4dacafb25f058b6f333921a004db56d0e152651d1375be0e8b8362bd",
+  "installed_version": "2.0.0.dev1",
+  "installed_module": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/lib/python3.11/site-packages/jittor_ms_swift/__init__.py",
+  "distribution_metadata": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/lib/python3.11/site-packages/jittor_ms_swift-2.0.0.dev1.dist-info",
+  "record_sha256": "aaee7f31a027c6ee73ec682ac35068f4f595445d059e7aad6bafbb06a7a5463f",
+  "direct_url": {
+    "archive_info": {
+      "hash": "sha256=128414ba4dacafb25f058b6f333921a004db56d0e152651d1375be0e8b8362bd",
+      "hashes": {
+        "sha256": "128414ba4dacafb25f058b6f333921a004db56d0e152651d1375be0e8b8362bd"
+      }
+    },
+    "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/wheelhouse-integration-94c/jittor_ms_swift-2.0.0.dev1-py3-none-any.whl"
+  },
+  "isolated_venv": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c",
+  "inherited_candidate_site_packages": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages",
+  "venv_site_packages": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/lib/python3.11/site-packages",
+  "framework_installations": {
+    "jittor": {
+      "version": "2.0.2",
+      "direct_url": {
+        "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22-share-memory/worktree-push-94c",
+        "vcs_info": {
+          "commit_id": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+          "requested_revision": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+          "vcs": "git"
+        }
+      },
+      "metadata_directory": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/lib/python3.11/site-packages/jittor-2.0.2.dist-info",
+      "record_sha256": "763ba110a6f6c2f821c24f0d7d35fe41e75d12f248d1748aad3adae249d113c1"
+    },
+    "jittor-compat": {
+      "version": "2.0.2",
+      "direct_url": {
+        "subdirectory": "compat",
+        "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22-share-memory/worktree-push-94c",
+        "vcs_info": {
+          "commit_id": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+          "requested_revision": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+          "vcs": "git"
+        }
+      },
+      "metadata_directory": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/lib/python3.11/site-packages/jittor_compat-2.0.2.dist-info",
+      "record_sha256": "54cc7c59dd587ffc7c11ff1523aaef41c094950879055990e0f3d4e319fb45ce"
+    }
+  }
+}

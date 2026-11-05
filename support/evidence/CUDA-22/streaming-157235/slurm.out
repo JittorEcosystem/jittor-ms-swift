@@ -1,0 +1,15 @@
+CUDA22_STREAM_INTEGRATION_PYTEST_WAITING_FOR_JIT job=157235 node=cscg-qh04
+CUDA22_STREAM_INTEGRATION_PYTEST_START job=157235 node=cscg-qh04
+Thu Nov  5 03:49:32 PM UTC 2026
+name, uuid, driver_version
+NVIDIA GeForce RTX 4090, GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea, 580.178.04
+52856b4148cc104d837762d1b231886374ce5dbba5dee0db4794830c1e1c233b  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/tests/test_public_streaming_sft.py
+243aea94542bf9f170075b6ebee194d8adfbace71988cc3f5b418019e0b77fd8  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/tests/streaming_public_sft_probe.py
+8b6943774c80799f1d3b909f8814f8a856bc799637f26030f3b5fa32ddb2e747  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/support/training-protocol.json
+f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl
+b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef  /home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B/config.json
+9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad  /home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B/model.safetensors
+Python 3.11.15
+.                                                                        [100%]
+1 passed in 784.73s (0:13:04)
+CUDA22_STREAM_INTEGRATION_PYTEST_PASS job=157235

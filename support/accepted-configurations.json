@@ -4725,6 +4725,45 @@
         "receipt": "support/evidence/CUDA-11/test-155417/acceptance.json",
         "scope": "new public Swift RLHF mixed-preference integration regression; retained local model/data and12000step scalar traces; not unchanged official test"
       }
+    },
+    "examples/train/streaming": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "新增真实公开Swift streaming SFT CUDA pytest，固定Qwen2-0.5B FP32一批；输入/labels匹配、loss有限、168参数更新，fallback0。",
+      "scope_en": "New public Swift streaming SFT CUDA regression on one local Qwen2-0.5B FP32 batch; consumed inputs/labels, finite loss,168 parameter updates and zero fallback verified.",
+      "configurations": [
+        {
+          "job_id": "157235",
+          "downstream_source_commit": "4543e3458ea295c1658c0d4f405c8e9914382a82",
+          "framework_source_commit": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "optimizer_steps": 1,
+          "fallback": 0
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda22-streaming-157235",
+          "archive_filename": "support/evidence/CUDA-22/streaming-157235/acceptance.json",
+          "sha256": "004a55839a325575fcfc5635ff51338774ce5e84488037322f0f41564ea763ab"
+        }
+      ],
+      "limitations_zh": "仅本地Qwen2-0.5B FP32/单卡/单步/num_workers=0/固定首行；未覆盖多进程worker、跨epoch、多卡、checkpoint恢复、质量性能及流式HTTP推理；核心一元素共享epoch存储不宣称通用0D兼容。",
+      "limitations_en": "One local FP32 Qwen2-0.5B batch, single GPU and serial dataloader only. No multi-process workers,epoch transitions,multi-GPU,resume,quality/performance or streaming HTTP claim; shared one-element epoch storage is not general 0D compatibility.",
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_public_streaming_sft.py::test_public_swift_sft_streaming_updates_one_batch_on_cuda"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157235",
+        "receipt": "support/evidence/CUDA-22/streaming-157235/acceptance.json",
+        "scope": "New CUDA public Swift streaming SFT integration regression; one local Qwen2-0.5B FP32 batch, unmodified datasets epoch implementation and real parameter updates."
+      }
     }
   },
   "final_acceptance_policy": {

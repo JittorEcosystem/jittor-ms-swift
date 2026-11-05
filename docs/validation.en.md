@@ -566,7 +566,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | New public Swift streaming SFT CUDA regression on one local Qwen2-0.5B FP32 batch; consumed inputs/labels, finite loss,168 parameter updates and zero fallback verified. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | One local FP32 Qwen2-0.5B batch, single GPU and serial dataloader only. No multi-process workers,epoch transitions,multi-GPU,resume,quality/performance or streaming HTTP claim; shared one-element epoch storage is not general 0D compatibility. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

@@ -566,7 +566,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 新增真实公开Swift streaming SFT CUDA pytest，固定Qwen2-0.5B FP32一批；输入/labels匹配、loss有限、168参数更新，fallback0。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅本地Qwen2-0.5B FP32/单卡/单步/num_workers=0/固定首行；未覆盖多进程worker、跨epoch、多卡、checkpoint恢复、质量性能及流式HTTP推理；核心一元素共享epoch存储不宣称通用0D兼容。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

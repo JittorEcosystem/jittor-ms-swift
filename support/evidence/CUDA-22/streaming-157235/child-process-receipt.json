@@ -1,0 +1,24 @@
+{
+  "test_nodeid": "tests/test_public_streaming_sft.py::test_public_swift_sft_streaming_updates_one_batch_on_cuda",
+  "test_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/tests/test_public_streaming_sft.py",
+  "test_file_sha256": "52856b4148cc104d837762d1b231886374ce5dbba5dee0db4794830c1e1c233b",
+  "child_probe": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/tests/streaming_public_sft_probe.py",
+  "child_probe_sha256": "243aea94542bf9f170075b6ebee194d8adfbace71988cc3f5b418019e0b77fd8",
+  "command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/bin/python",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration/tests/streaming_public_sft_probe.py",
+    "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261004-qwen2-sft-v5/train.jsonl",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/output/157235/pytest-child/cli-output"
+  ],
+  "cwd": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-22/downstream-integration",
+  "python_executable": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/venv-integration-94c/bin/python",
+  "child_exit_code": 0,
+  "stdout_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/output/157235/pytest-child/swift-cli.stdout.log",
+  "stdout_sha256": "588857769a9f148979a6158a949e6abb57a8ef1d5c41dacfa9320d1818a0d74d",
+  "stderr_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/output/157235/pytest-child/swift-cli.stderr.log",
+  "stderr_sha256": "40e0cddaff6a3c2e034c84be80e25ae82550fe9b23d87b3705274ad50312556f",
+  "streaming_receipt_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-22/output/157235/pytest-child/cli-output/streaming-receipt.json",
+  "expected_core_commit": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+  "expected_downstream_commit": "4543e3458ea295c1658c0d4f405c8e9914382a82"
+}

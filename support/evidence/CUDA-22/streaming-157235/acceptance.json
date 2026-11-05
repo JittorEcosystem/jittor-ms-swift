@@ -1,0 +1,46 @@
+{
+  "result": {
+    "status": "passed_new_regression",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tests/test_public_streaming_sft.py::test_public_swift_sft_streaming_updates_one_batch_on_cuda"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157235",
+    "receipt": "support/evidence/CUDA-22/streaming-157235/acceptance.json",
+    "scope": "New CUDA public Swift streaming SFT integration regression; one local Qwen2-0.5B FP32 batch, unmodified datasets epoch implementation and real parameter updates."
+  },
+  "executed_source_commit": "4543e3458ea295c1658c0d4f405c8e9914382a82",
+  "core_compat_commit": "94c30181c0a89c3298aeea2f9678d58e662894c0",
+  "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "classification": "new dedicated integration regression with existing local model/data",
+  "device": "NVIDIA RTX4090, cscg-qh04, cuda:0",
+  "exit_code": 0,
+  "elapsed": "00:14:36",
+  "pytest_time_seconds": 784.73,
+  "exact_command": "CUDA22_RUN_STREAMING_CUDA=1 python -m pytest -q tests/test_public_streaming_sft.py::test_public_swift_sft_streaming_updates_one_batch_on_cuda",
+  "command_environment": "Exact interpreter, source/file hashes and configuration in original slurm.out and child-process-receipt.json; task-local94c core/compat and4543 wheel install; global protocol pin unchanged.",
+  "test_file_sha256": "52856b4148cc104d837762d1b231886374ce5dbba5dee0db4794830c1e1c233b",
+  "probe_sha256": "243aea94542bf9f170075b6ebee194d8adfbace71988cc3f5b418019e0b77fd8",
+  "loss": 3.9023842811584473,
+  "changed_parameter_count": 168,
+  "fallback": [
+    0,
+    0
+  ],
+  "junit": "not emitted by original command; original real pytest stdout retained",
+  "installation_identity": "Core/compat PEP610 VCS commit94c; downstream wheel SHA and build receipt bind4543; installed RECORD hashes retained in streaming-receipt.json.",
+  "limitations_zh": "仅本地Qwen2-0.5B FP32/单卡/单步/num_workers=0/固定首行；未覆盖多进程worker、跨epoch、多卡、checkpoint恢复、质量性能及流式HTTP推理；核心一元素共享epoch存储不宣称通用0D兼容。",
+  "files": {
+    "slurm.out": "1e84405ddac639c16b8ba831432260c3af4627b0228017c41253838b650d2fc8",
+    "slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-receipt.json": "f6a947391059c9ec5491ceb9a2524831e4c9357cdc5932c880bcce36a46f57b0",
+    "child-process-receipt.json": "d4f4a54f1f12bf174cc565d48b641dbb006d0d457a1d48c9214688716bf9047b",
+    "streaming-receipt.json": "8165c0b243bf82aa5470814e763018511aff8f78577116b4adee868cfa65ef19",
+    "swift-cli.stdout.log": "588857769a9f148979a6158a949e6abb57a8ef1d5c41dacfa9320d1818a0d74d",
+    "swift-cli.stderr.log": "40e0cddaff6a3c2e034c84be80e25ae82550fe9b23d87b3705274ad50312556f"
+  },
+  "reviewed_at": "2026-11-05T16:47:09.057191+00:00"
+}
