@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-15",
+  "task_path": "examples/train/tuners/dora",
+  "coverage_points": [
+    "加载固定 tiny LLaMA base 与既有训练 global_step=8 的 DoRA rank-8 alpha-16 adapter",
+    "adapter 与 base model 参数实际驻留 cuda:0，并执行真实 CUDA causal-LM 前向",
+    "通过 ms-swift Swift.from_pretrained 加载已有 PEFT checkpoint，再通过 PeftModel.save_pretrained 持久化",
+    "在独立 Python 进程从刚保存目录重新加载 adapter，并对固定本地输入比较 logits",
+    "候选环境锁定 framework/compat 0a23c241、Swift ff512877，strict fallback 前后保持不变"
+  ],
+  "test_file": "tests/test_dora_cuda_checkpoint_reload.py",
+  "nodeids": [
+    "tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload"
+  ],
+  "test_origin": "新增任务专属pytest集成节点；pytest本体依次启动save和reload两个独立candidate Python子进程；底层调用固定ms-swift Swift.from_pretrained及PEFT save_pretrained；官方snapshot测试原文未改。",
+  "sample_model_data": {
+    "base_model": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/inputs/locked-dora-fixture-9230f301/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca/base",
+    "base_model_sha256": "7893e4efd8a02226699179e75ebb1005c506e34d992ea2ec1ab03670b18b1429",
+    "training_data": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/inputs/locked-dora-fixture-9230f301/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca/train.jsonl",
+    "training_data_sha256": "bf7bc888ae77413126baa0377178e805b17f9ebf7396424f98b4397d28061d84",
+    "checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/runs/dora-cuda-nodropout-eight-v1/candidate/output/checkpoint-8",
+    "checkpoint_source_job": "151460",
+    "checkpoint_global_step": 8,
+    "checkpoint_adapter_sha256": "33cdd49fef9c6fd120be02f63e07ad523b1c51983e151c7fd748e514c7aaf8af",
+    "checkpoint_config": {
+      "use_dora": true,
+      "lora_dropout": 0.0,
+      "r": 8,
+      "lora_alpha": 16,
+      "target_modules": [
+        "v_proj",
+        "q_proj"
+      ]
+    },
+    "execution": "No trainer, optimizer, or dataset iteration; no retraining and no new model/data download."
+  },
+  "assertions": [
+    "source checkpoint trainer_state.global_step == 8",
+    "source adapter config has use_dora=true, dropout=0, rank=8, alpha=16 and q/v targets",
+    "all loaded model parameters report cuda:0 after adapter attachment",
+    "fixed tokenized input runs a finite CUDA forward in both processes",
+    "saved adapter is freshly reloaded in a separate Python process; input token IDs match exactly",
+    "reloaded logits match saved process logits with torch.allclose(atol=1e-6, rtol=1e-6)",
+    "framework and compat installed versions/source commits are recorded; strict fallback count has zero delta"
+  ],
+  "exact_command": "Slurm job 156089: env HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 MODELSCOPE_OFFLINE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=<candidate-overlay>:<task-repo>:<task-repo>/python JITTOR_TORCH_SHIM=1 backend_fallback=error use_cuda=1 use_parallel_op_compiler=0 DISABLE_MULTIPROCESSING=1 nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc JITTOR_HOME=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/runs/dora-cuda-audit/candidate/jittor-home MS_SWIFT_DELIVERY_RUNTIME=jittor CUDA15_DORA_BASE=<fixed-base> CUDA15_DORA_CHECKPOINT=<checkpoint-8> CUDA15_DORA_OUTPUT=<job>/roundtrip <formal-candidate-python> -m pytest -q -s --junitxml=<job>/junit.xml tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload",
+  "expected_result": "Observed: 1 passed; JUnit contains 1 test/0 failures. Save and separate-process reload both run on RTX4090 cuda:0; source step8 config DoRA/dropout0/rank8/alpha16; exact framework+compat commit 0a23; Swift 4.5.2; fallback 0->0; source/saved adapter SHA identical; logits maximum absolute error 0.",
+  "unsupported_and_uncovered": [
+    "DoRA training and gradient update are not rerun; source checkpoint is reused from job 151460.",
+    "The earlier dropout=0.05 cross-runtime training mismatch remains failed and is not superseded.",
+    "The test covers one FP32 rank-8 alpha-16 adapter on the fixed tiny LLaMA only; multi-adapter override, quantized/merged DoRA, other dtypes/models and distributed training are uncovered.",
+    "Original upstream TestSwift::test_save_to_peft_ok remains a separate passed serialization component test; its body does not place model/tensors on CUDA."
+  ],
+  "execution": {
+    "first_attempt_job_id": "155453",
+    "save_phase": "passed on CUDA and produced reusable adapter/logits artifacts",
+    "first_attempt_reload_phase": "harness path error before model reload; retained as a failed attempt, not accepted as reload result",
+    "reload_only_job_id": "155596",
+    "reload_only_phase": "passed in a fresh process",
+    "pytest_node_execution": "156088 and 156089 COMPLETED 0:0; both 1 passed. 156089 generated JUnit.",
+    "executed_exact_command": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156089/junit.xml tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload"
+  },
+  "test_file_commit": "a6599d0775018d77da2f9f26eea99fd0fd6f58fa",
+  "test_file_sha256": "35846b8858bff1951a472aea8bbc4dfdf824763595e002b7e26758c6d2b8b424",
+  "prior_real_runs": {
+    "save_process_job": "155453",
+    "save_phase": "passed; cuda:0 RTX4090; adapter SHA matched source checkpoint; fallback 0->0; saved adapter and logits probe retained.",
+    "reload_process_job": "155596",
+    "reload_phase": "passed in a fresh Python process; cuda:0 RTX4090; max abs logits error 0; adapter SHA matched; fallback 0->0.",
+    "reports": {
+      "save": "evidence/CUDA-15/model-level-acceptance-20261104/save.json",
+      "reload": "evidence/CUDA-15/model-level-acceptance-20261104/reload.json"
+    }
+  },
+  "pytest_execution": {
+    "status": "passed",
+    "job_id": "156088",
+    "nodeid": "tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload",
+    "script_sha256": "8f26b3fe0993d343f488190b239866ff77bb105c561d3e5d3d71068c11d4d4e3",
+    "test_sha256": "35846b8858bff1951a472aea8bbc4dfdf824763595e002b7e26758c6d2b8b424",
+    "remote_hashes_verified": true,
+    "framework_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "resource_api_snapshot": "2026-11-05T01:00:57.031941+00:00",
+    "gpu_reservation": "released after fresh resource snapshot confirmed no active task jobs",
+    "jit_builder": "none; same exact isolated cache/model/input was warmed by prior passing save/reload jobs; monitor for new compile output",
+    "first_job_id": "156088",
+    "first_pytest_log_sha256": "183d58cbb55693dbbfb14b9cde7becb2724577528cabcffcf569779351867583",
+    "first_result": "1 passed in 9.75s; COMPLETED 0:0",
+    "junit_job_id": "156089",
+    "junit_script_sha256": "6cd6148beb897a39b85f4b565fb42e97d26d90652efd50f3398b047a07530616",
+    "junit_capture_reason": "156088 had no --junitxml; this same test node is rerun without training to produce pytest-native JUnit XML receipt.",
+    "first_job_state": "COMPLETED 0:0",
+    "first_job_test_log_sha256": "183d58cbb55693dbbfb14b9cde7becb2724577528cabcffcf569779351867583",
+    "first_job_result": "1 passed in 9.75s",
+    "junit_job_state": "COMPLETED 0:0",
+    "junit_job_result": "1 passed in 9.45s",
+    "junit_sha256": "b1d428521761d32953a63b1d48d42475802cbfa101962f5fc93842ebbfc76f44",
+    "junit_test_log_sha256": "7a0c5aadc56a11f329577a1ab2dc6d1f941cda96e496c2732f6e11db4332bbf6",
+    "save_report_sha256": "07cf2d6ca3f57e0e521f5439af5cd5aaf3937756bc0f8fbc6379f2fc688e5a9e",
+    "reload_report_sha256": "9eed54534b97099f510ee7dfc1b2ec9ec23cd5963e0decafc92f20a6437d18a7",
+    "cold_jit_builder": "none required; job completed from the previously heated exact task cache"
+  }
+}

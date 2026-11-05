@@ -3214,8 +3214,17 @@
         "CUDA-15"
       ],
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "156089",
+        "receipt": "support/evidence/CUDA-15/test-156089/acceptance.json",
+        "scope": "Existing step-8 dropout-0 FP32 DoRA checkpoint, CUDA save and fresh-process reload only. Earlier default-dropout training parity failure retained."
       }
     },
     "examples/train/tuners/adalora": {

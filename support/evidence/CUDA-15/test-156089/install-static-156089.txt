@@ -1,0 +1,25 @@
+
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor-2.0.2.dist-info
+{"url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/jittor-git-0a23c241", "vcs_info": {"commit_id": "0a23c2410cf3571e15200466b4caf4019f90d8cf", "requested_revision": "0a23c2410cf3571e15200466b4caf4019f90d8cf", "vcs": "git"}}
+30a15f58c88aaf87666bac0b33e90680c5bfe6f939ce96d66c8738bc316918e8  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor-2.0.2.dist-info/direct_url.json
+e4cfe6c9d7a620e6ba0deff05141de0172be8e52ace0dce0cb173751ad1e38a9  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor-2.0.2.dist-info/RECORD
+
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_compat-2.0.2.dist-info
+{"subdirectory": "compat", "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/jittor-git-0a23c241", "vcs_info": {"commit_id": "0a23c2410cf3571e15200466b4caf4019f90d8cf", "requested_revision": "0a23c2410cf3571e15200466b4caf4019f90d8cf", "vcs": "git"}}
+088e73c538cbb3f0e6e0d54cf3779ca5a618372f75bd7ab175bc671dcc0fb380  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_compat-2.0.2.dist-info/direct_url.json
+5e8774eb105809d2e9cce2b2cc588241bed0d080830416315b6a3cec37174fc5  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_compat-2.0.2.dist-info/RECORD
+
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_ms_swift-2.0.0.dev1.dist-info
+{"dir_info": {}, "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/repo"}
+65ecb27af6d6c86c102c61bdc118e341b70c0f10ea25d4bb2accfa0ff1c86ccf  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json
+8db6644ce9af9c444f44aa47404b55f203ca042d6544e552c42d61234cd61f69  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_ms_swift-2.0.0.dev1.dist-info/RECORD
+
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/ms_swift-4.5.2.dist-info
+{"archive_info": {"hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2", "hashes": {"sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"}}, "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"}
+e3594923b66d3edd0c95a0e63a61523554ee7e188690191a10045622ada02ecc  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/ms_swift-4.5.2.dist-info/direct_url.json
+b261c5f4abc99a6edfb5b25bc08a4ecf689baca26f1f258e2b99e0da4be754fe  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/ms_swift-4.5.2.dist-info/RECORD
+11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/repo/jittor_ms_swift/__init__.py
+11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/candidate-overlay/jittor_ms_swift/__init__.py
+d345fd8f68077d11730ffe56747a52b1858550e8c21067ed55a1db2f79ab5caf  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/swift/__init__.py
+156088        COMPLETED      0:0   00:00:10 
+156089        COMPLETED      0:0   00:00:10 

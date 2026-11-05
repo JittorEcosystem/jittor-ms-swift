@@ -1,0 +1,27 @@
+{
+  "checkpoint_global_step": 8,
+  "compat_version": "2.0.2",
+  "cuda_device": "NVIDIA GeForce RTX 4090",
+  "device": "cuda:0",
+  "fallback_after": 0,
+  "fallback_before": 0,
+  "framework_version": "2.0.2",
+  "integration_version": "2.0.0.dev1",
+  "jittor_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "jittor_compat_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "logits_shape": [
+    1,
+    7,
+    128
+  ],
+  "max_abs_logit_error": 0.0,
+  "model_devices": [
+    "cuda:0"
+  ],
+  "ms_swift_version": "4.5.2",
+  "phase": "reload",
+  "python_torch_version": "2.0.2",
+  "reloaded_adapter_sha256": "33cdd49fef9c6fd120be02f63e07ad523b1c51983e151c7fd748e514c7aaf8af",
+  "reloaded_dir": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156089/roundtrip",
+  "source_training_job": "151460"
+}

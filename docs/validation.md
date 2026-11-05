@@ -1022,7 +1022,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | CUDA-15：tiny LLaMA 2层 FP32 DoRA，rank 8 / alpha 16，q/v，batch 1，public Swift SFT 8步；仅 lora_dropout=0.0 的确定性配置通过冻结阈值评分（50项、0失败）。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅限报告所列 tiny LLaMA、FP32、rank/alpha、q/v、八步、RTX 4090/CUDA 13、Jittor/compat 2.0.2 与 lora_dropout=0.0。Swift 默认 0.05 的跨运行时轨迹仍失败；同 seed 不保证随机 mask 一致。该代表配置记录不授予全任务 CUDA 支持或其他模型/精度支持。 |
+| NVIDIA / CUDA | CUDA-15：tiny LLaMA 2层 FP32 DoRA，rank 8 / alpha 16，q/v，batch 1，public Swift SFT 8步；仅 lora_dropout=0.0 的确定性配置通过冻结阈值评分（50项、0失败）。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅限报告所列 tiny LLaMA、FP32、rank/alpha、q/v、八步、RTX 4090/CUDA 13、Jittor/compat 2.0.2 与 lora_dropout=0.0。Swift 默认 0.05 的跨运行时轨迹仍失败；同 seed 不保证随机 mask 一致。该代表配置记录不授予全任务 CUDA 支持或其他模型/精度支持。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

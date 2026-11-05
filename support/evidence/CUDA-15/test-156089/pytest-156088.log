@@ -1,0 +1,43 @@
+repository_commit=a6599d0775018d77da2f9f26eea99fd0fd6f58fa
+framework_commit=0a23c2410cf3571e15200466b4caf4019f90d8cf
+swift_commit=ff5128777dd3dc5538f1a95fbcc29442c327d7d2
+source_training_job=151460 checkpoint_global_step=8
+previous_save_job=155453 previous_reload_job=155596
+pytest_node=tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload
+35846b8858bff1951a472aea8bbc4dfdf824763595e002b7e26758c6d2b8b424  tests/test_dora_cuda_checkpoint_reload.py
+221d4d5dd32617b47ac7255b43320d8a2e2b08b5582a8ec9ce80a76a43ed0165  examples/train/tuners/dora/test_dora_cuda_checkpoint_reload.py
+e20bb41f2a8f9cf56229e4c6d6259a4ab2a4a87c1feb8e2ec6be5c6b01143a86  upstream/snapshot/tests/tuners/test_swift_base.py
+7893e4efd8a02226699179e75ebb1005c506e34d992ea2ec1ab03670b18b1429  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/inputs/locked-dora-fixture-9230f301/9230f3017c58f8cb5190bb18d4cbd49f5cc0fd94d206163561bfaa94442cbcca/base/model.safetensors
+33cdd49fef9c6fd120be02f63e07ad523b1c51983e151c7fd748e514c7aaf8af  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/runs/dora-cuda-nodropout-eight-v1/candidate/output/checkpoint-8/adapter_model.safetensors
+ea61b04862b3d382511fcf32db2b64598886775cd8ee9d4419a2ae4044d918f4  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/runs/dora-cuda-nodropout-eight-v1/candidate/output/checkpoint-8/adapter_config.json
+c27c4ad306c9a872fd0e19e28a5d7f54d8fa55ba729c65b7cd28bd395ee25a15  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/runs/dora-cuda-nodropout-eight-v1/candidate/output/checkpoint-8/trainer_state.json
+checkpoint_global_step= 8
+cscg-qh17
+2026-11-05T09:01:15+08:00
+Thu Nov  5 09:01:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        On  |   00000000:61:00.0 Off |                  Off |
+| 30%   28C    P8             29W /  450W |       1MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+exact_command=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload
+.
+1 passed in 9.75s
+d13396bbbf17660ff6e7a577649a678148df7493173440cf2704b838ced27d33  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156088/pytest-save.json
+a4822dd0d0cc2e4aa327764eef6577ff45206e4247ab1997b0759f43f2a4ead4  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156088/pytest-reload.json
+33cdd49fef9c6fd120be02f63e07ad523b1c51983e151c7fd748e514c7aaf8af  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156088/roundtrip/adapter_model.safetensors
+3d237011d5c78ca6cda1ce5ba63a4fafb698204c4e1f58a277c97023f82e0131  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156088/roundtrip/cuda-probe.pt

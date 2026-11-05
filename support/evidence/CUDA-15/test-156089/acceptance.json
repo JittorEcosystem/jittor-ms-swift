@@ -1,0 +1,46 @@
+{
+  "result": {
+    "status": "passed_new_regression",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "156089",
+    "receipt": "support/evidence/CUDA-15/test-156089/acceptance.json",
+    "scope": "Existing step-8 dropout-0 FP32 DoRA checkpoint, CUDA save and fresh-process reload only. Earlier default-dropout training parity failure retained."
+  },
+  "exact_command": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s --junitxml=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-15/test-acceptance-20261104/model-level/pytest-156089/junit.xml tests/test_dora_cuda_checkpoint_reload.py::test_dora_cuda_checkpoint_reload",
+  "device": "NVIDIA GeForce RTX 4090, cscg-qh17, cuda:0",
+  "exit_code": 0,
+  "source_commit": "a6599d0775018d77da2f9f26eea99fd0fd6f58fa",
+  "source_layout": "Task-local source export with no Git metadata. Executed test and helper hashes match Git objects. Integration local-path PEP 610 and matching __init__.py, not a VCS installation.",
+  "core_compat_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "installation_verification": "Core and compat PEP 610 collected in the original children. Swift version observed in both children; Swift archive identity and package RECORD checked separately from the job against the runner environment. Installation files in this static snapshot are not runtime-captured hashes.",
+  "source_training_job": "151460",
+  "checkpoint_step": 8,
+  "retrained": false,
+  "fallback": [
+    0,
+    0
+  ],
+  "max_abs_logit_error": 0.0,
+  "test_file_sha256": "35846b8858bff1951a472aea8bbc4dfdf824763595e002b7e26758c6d2b8b424",
+  "helper_sha256": "221d4d5dd32617b47ac7255b43320d8a2e2b08b5582a8ec9ce80a76a43ed0165",
+  "raw_log_sha256": "7a0c5aadc56a11f329577a1ab2dc6d1f941cda96e496c2732f6e11db4332bbf6",
+  "files": {
+    "install-static-156089.txt": "221db28f30e494297ad982423d8f6bc69b7625049c1aff2fe8a82ad7ae69b593",
+    "junit.xml": "b1d428521761d32953a63b1d48d42475802cbfa101962f5fc93842ebbfc76f44",
+    "pytest-156088.log": "183d58cbb55693dbbfb14b9cde7becb2724577528cabcffcf569779351867583",
+    "pytest-156089.log": "7a0c5aadc56a11f329577a1ab2dc6d1f941cda96e496c2732f6e11db4332bbf6",
+    "pytest-reload.json": "9eed54534b97099f510ee7dfc1b2ec9ec23cd5963e0decafc92f20a6437d18a7",
+    "pytest-save.json": "07cf2d6ca3f57e0e521f5439af5cd5aaf3937756bc0f8fbc6379f2fc688e5a9e",
+    "run-model-checkpoint-reload-pytest.sbatch": "6cd6148beb897a39b85f4b565fb42e97d26d90652efd50f3398b047a07530616",
+    "test-contract.json": "c045ae16ea32a9b90c582adc98ae22fcc40351819cfc4b50fe64aa81522c784b",
+    "executed-test.py": "35846b8858bff1951a472aea8bbc4dfdf824763595e002b7e26758c6d2b8b424"
+  },
+  "published_test_note": "The published test adds only a missing-environment host skip; executed-test.py preserves the exact CUDA job source."
+}
