@@ -1,0 +1,23 @@
+{
+  "task_id": "CUDA-26",
+  "case": "padding-free",
+  "branch_commit": "8ef6aac3b580908f8a3bf8c2c4b9f878ecf8fcee",
+  "test_path": "tests/integration/test_cuda_padding_free_acceptance.py",
+  "test_sha256": "bb7767e770dfdc7d2df0592374721d7c459664c1b96404202051c34aeae0182b",
+  "runtime_helper_path": "tests/integration/_cuda26_packing_runtime.py",
+  "runtime_helper_sha256": "a1fe9c33e6363d95f79ac0635ec75d51e7dfe59f30e2d61d519aebf9d6ee4403",
+  "runner_path": "tools/task_cuda26/run_padding_free.sbatch",
+  "runner_sha256": "ec623f4c5eb66a72fea06596668007451bc44ca6554b92a9595d85b9c566bb85",
+  "syntax_check": "Python compile() syntax check passed; git diff --check passed; remote bash -n passed",
+  "gpu_execution": "157445 passed: COMPLETED 0:0, 1 passed in 1049.74s. Receipt and logs in passed-157445/. CUDA varlen output and q/k/v gradients matched independent segmented reference at 1e-5; public padding-free path recorded CUDA attention boundaries [0,31,60], reset offset [0,31], 2 collated batches, global step 2→3, finite losses, 96 changed LoRA tensors, fallback 0→0. Backend: official Core 507 math stub through Jittor SDPA, explicitly non-fused; no native FlashAttention performance claim. Receipt SHA256 04841e815e2850c2abaecdf3b475eac10c370637f76e5d956952902a309040c2; pytest SHA256 9d6e18a32a01fb51c8f36cba60bdf13d36ad12099ed5d15e1cf67f851033c489. Earlier failures 157266/157275/157280 remain retained.",
+  "remote_checkout_commit": "8ef6aac3b580908f8a3bf8c2c4b9f878ecf8fcee",
+  "remote_checkout_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/source/padding-free",
+  "remote_test_sha256": "bb7767e770dfdc7d2df0592374721d7c459664c1b96404202051c34aeae0182b",
+  "remote_runner_sha256": "ec623f4c5eb66a72fea06596668007451bc44ca6554b92a9595d85b9c566bb85",
+  "remote_transfer": "task-local commit transferred by bundle; remote checkout clean, HEAD and helper/runner SHA verified on 2026-11-06",
+  "runner_sha256_remote_verified": "see task-local server verification; runner path is unchanged except overlay root correction",
+  "framework_overlay_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/prefix-verified/lib/python3.11/site-packages (read-only); official flash_attn stub deployed to CUDA-26 private overlay /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/envs/flash-attn-shim-507/lib/python3.11/site-packages",
+  "failure_157266_pytest_sha256": null,
+  "successful_job_id": "157445",
+  "successful_receipt_sha256": "04841e815e2850c2abaecdf3b475eac10c370637f76e5d956952902a309040c2"
+}

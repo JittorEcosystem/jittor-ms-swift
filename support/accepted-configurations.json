@@ -2823,6 +2823,14 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "packing/padding-free 与 loss mask：完成（FlashAttention math shim 路径）",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "job_id": "157380",
+          "source_commit": "8f33501d75ea4e8a21d8b496faf36475334ce46f",
+          "optimizer_steps_added": 1,
+          "changed_adapter_tensors": 96,
+          "fallback": 0,
+          "limits": "Single existing Qwen2-0.5B BF16 checkpoint, step 2 to 3, with packing and padding-free both enabled. Uses the non-fused Jittor SDPA math implementation on installed 507, while the execution checkout training protocol declared 772. No native fused FlashAttention or speed claim."
         }
       ],
       "evidence": [
@@ -2840,14 +2848,28 @@
           "id": "d65e1d4424f76b2b",
           "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
           "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "cuda26-packing-157380",
+          "archive_filename": "support/evidence/CUDA-26/packing-157380/coordinator-acceptance.json",
+          "sha256": "817f4be3949334c735dd2b08c796f4ad10b23937f540757a32f63162292d6e3d"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/integration/test_cuda_packing_acceptance.py::test_qwen2_sft_packing_cuda"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157380",
+        "receipt": "support/evidence/CUDA-26/packing-157380/coordinator-acceptance.json",
+        "scope": "Four samples packed into two bins, real collator consumption, preserved loss mask. Single existing Qwen2-0.5B BF16 checkpoint, step 2 to 3, with packing and padding-free both enabled. Uses the non-fused Jittor SDPA math implementation on installed 507, while the execution checkout training protocol declared 772. No native fused FlashAttention or speed claim."
       }
     },
     "examples/train/padding_free": {
@@ -2855,7 +2877,16 @@
       "result": "passed",
       "provenance": "historical_configuration",
       "scope_zh": "同一旧公开配置明确packing=true、padding_free=true，含loss mask与分段SDPA",
-      "configurations": [],
+      "configurations": [
+        {
+          "job_id": "157445",
+          "source_commit": "8ef6aac3b580908f8a3bf8c2c4b9f878ecf8fcee",
+          "optimizer_steps_added": 1,
+          "changed_adapter_tensors": 96,
+          "fallback": 0,
+          "limits": "Single existing Qwen2-0.5B BF16 checkpoint, step 2 to 3, with packing and padding-free both enabled. Uses the non-fused Jittor SDPA math implementation on installed 507, while the execution checkout training protocol declared 772. No native fused FlashAttention or speed claim."
+        }
+      ],
       "evidence": [
         {
           "id": "89d952a0124fcf74",
@@ -2871,14 +2902,28 @@
           "id": "d65e1d4424f76b2b",
           "sha256": "dbd974789e0054cab14374d64ba9aa605c29ea2c7d2dd8932563e96d0e3defef",
           "archive_filename": "ms-swift-jittor-adaptation-matrix.md"
+        },
+        {
+          "id": "cuda26-padding-free-157445",
+          "archive_filename": "support/evidence/CUDA-26/padding-free-157445/coordinator-acceptance.json",
+          "sha256": "bd0c20261c012c064479271de9ff2eba2861567c664af1779ce5791e53486996"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/integration/test_cuda_padding_free_acceptance.py::test_qwen2_sft_padding_free_cuda"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157445",
+        "receipt": "support/evidence/CUDA-26/padding-free-157445/coordinator-acceptance.json",
+        "scope": "Position resets and actual CUDA variable-length attention boundaries in two collated batches. Single existing Qwen2-0.5B BF16 checkpoint, step 2 to 3, with packing and padding-free both enabled. Uses the non-fused Jittor SDPA math implementation on installed 507, while the execution checkout training protocol declared 772. No native fused FlashAttention or speed claim."
       }
     },
     "examples/train/liger": {

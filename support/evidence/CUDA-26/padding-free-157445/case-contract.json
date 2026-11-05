@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-26",
+  "new_repository_base": "8870a57f38fa58b27615ce51e387e47be7e6baa8",
+  "expected_framework_core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "expected_swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "swift_version": "4.5.2",
+  "coverage_points": [
+    "Run the task-relevant public Swift SFT pipeline on the existing Qwen2-0.5B fixture with packing=true and padding_free=true.",
+    "Retain the historical sample/model/config scope and validate actual packed batches and masked loss labels.",
+    "Execute one bounded continuation update from the existing step-2 LoRA checkpoint; do not download assets or alter algorithm math."
+  ],
+  "static_official_candidate": {
+    "test_file": "upstream/snapshot/tests/train/test_packing.py",
+    "nodeid": "upstream/snapshot/tests/train/test_packing.py::test_llm",
+    "sha256": "74ed18c014402f0ce0f2a22f947bf7e406184111a85cea9852765e06942f5c11",
+    "source_review": "The official function calls public sft_main with packing=True and then infer_main, but contains no assertions for packed grouping, padding-free sequence boundaries, or loss masking. It is a source candidate only; task acceptance will use a new bounded integration regression."
+  },
+  "sample_model_data": {
+    "model": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "model_scope": "Qwen2-0.5B dense text model; historical model SHA256 9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "dataset": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261007-qwen2-public-causal-fullparam-fp32/train.jsonl",
+    "dataset_sha256": "f38c72953cf933f85bf12abd50d56ed5d7fe1ec13d4a5952c1d2296fec5a65af",
+    "rows": 4,
+    "checkpoint": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/optim-20261020/output/sft-packing-bf16/checkpoint-2",
+    "checkpoint_kind": "existing LoRA checkpoint at optimizer step 2; reuse as continuation input, not as a new-repository pass result",
+    "model_data_downloaded": false,
+    "model_weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "checkpoint_files_sha256": {
+      "adapter_model.safetensors": "54eb116adeae01f1005d8e29afea43d06de584775d119f0531078c743b615622",
+      "adapter_config.json": "1249b2bcc3c21826e932776fb748d35b7869db8514cfa2eb7d661befcb19b015",
+      "trainer_state.json": "05ed7d223c53ebc8a17e5596c78ea03ea621ec3e6ac403bae56d2e97d78fe301"
+    }
+  },
+  "frozen_historical_configuration": {
+    "model": "Qwen2-0.5B",
+    "torch_dtype": "bfloat16",
+    "attn_impl": "flash_attn",
+    "max_length": 64,
+    "packing": true,
+    "padding_free": true,
+    "packing_length": 64,
+    "packing_strategy": "binpack",
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "learning_rate": 0.0001,
+    "seed": 1234,
+    "data_seed": 1234,
+    "split_dataset_ratio": 0.0,
+    "max_steps": 2,
+    "resume_target_step": 3,
+    "report_to": [
+      "none"
+    ]
+  },
+  "new_test_origin": "New task-specific CUDA integration regression exercising the public Swift sft_main path and the installed Jittor/compat runtime. The test observes/ asserts task behavior; it does not replace the public algorithm or change loss/math.",
+  "actual_execution": "Slurm job 157445 COMPLETED 0:0 in 00:17:32; pytest 1 passed in 1049.74s. Acceptance receipt confirms public padding-free training on RTX 4090, global step 2→3, finite losses [3.8203125, 3.25, 2.53125], 96 LoRA tensors changed, fallback 0→0. The official Core 507 FlashAttention stub was loaded from the task-local overlay (version 2.7.4.post1), using Jittor SDPA math, a non-fused local compatibility configuration with no native FlashAttention performance claim. Direct CUDA varlen cu_seqlens [0,2,5] output and q/k/v gradients matched an independent per-segment reference at 1e-5; padding-free callback observed CUDA attention with packed boundaries [0,31,60], position reset offset [0,31], and 2 collated batches. Evidence: passed-157445/acceptance.json, pytest.log, padding-free-157445.out/.err.",
+  "execution_status": "passed",
+  "unsupported_and_uncovered": [
+    "Only Qwen2-0.5B dense text, BF16, max length 64, one RTX 4090 and one bounded continuation step are in scope.",
+    "No external FlashAttention fused kernel claim; historical run uses the JTorch SDPA math path.",
+    "No Qwen2.5, multimodal, MoE, streaming, distributed topology, throughput, convergence, or general packing-strategy claim.",
+    "Historical old-repository results are sample/config provenance only; they are not evidence for the fixed new-repository/core runtime."
+  ],
+  "official_task_path": "examples/train/padding_free",
+  "task_assertions": [
+    "The public SFT path enters the explicit padding_free=True collator with packing=True and operates on a multi-sequence packed row.",
+    "The flattened batch has batch dimension one; position_ids reset to zero at each packed sequence boundary and labels preserve -100 prompt masking.",
+    "The model executes the actual segmented/varlen causal SDPA path on CUDA during the training forward/backward; call count is positive and segmentation metadata agrees with packed sequence lengths.",
+    "The public SFT trainer completes exactly one continuation optimizer step (step 2 to step 3) with finite loss and at least one trainable adapter tensor updated."
+  ],
+  "test_file": "tests/integration/test_cuda_padding_free_acceptance.py",
+  "nodeids": [
+    "tests/integration/test_cuda_padding_free_acceptance.py::test_qwen2_sft_padding_free_cuda"
+  ],
+  "exact_command": "sbatch /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/source/padding-free/tools/task_cuda26/run_padding_free.sbatch",
+  "expected_result": "One pytest pass, zero failures/skips; true explicit padding_free and packed path; nonempty segmentation metadata and CUDA SDPA call; masked labels and sequence-position resets; one finite continuation step; fallback delta 0.",
+  "evidence_directory": "artifacts/cuda-adaptation-board/evidence/CUDA-26/padding-free-test-case",
+  "framework_pin_source": "compatibility.json in downstream commit 8870a57f38fa58b27615ce51e387e47be7e6baa8 pins framework_source_commit to 507742d6c03fcad9a8609d078811dc5c4f7eea00.",
+  "test_helper_assertions_source": "Task-local integration test in the independent branch; assertions are implemented in the test case itself and do not patch the production model/loss/attention algorithms.",
+  "test_source_commit": "8ef6aac3b580908f8a3bf8c2c4b9f878ecf8fcee",
+  "test_file_sha256": "bb7767e770dfdc7d2df0592374721d7c459664c1b96404202051c34aeae0182b",
+  "runtime_helper_sha256": "a1fe9c33e6363d95f79ac0635ec75d51e7dfe59f30e2d61d519aebf9d6ee4403",
+  "runner_source": "tools/task_cuda26/run_padding_free.sbatch",
+  "runner_sha256": "ec623f4c5eb66a72fea06596668007451bc44ca6554b92a9595d85b9c566bb85",
+  "jit_cache_root": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/cache/cuda26-padding-free-core507-cp311-cu122-sm89",
+  "framework_site_overlay": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-31/prefix-verified/lib/python3.11/site-packages (read-only; standalone fail-closed RECORD validation passed: jittor 1176 files, jittor-compat 192 files; both PEP610 pins 507742d6c03fcad9a8609d078811dc5c4f7eea00)",
+  "max_gpu_walltime": "00:30:00",
+  "attention_configuration": {
+    "official_stub_source": "Core 507742d6c03fcad9a8609d078811dc5c4f7eea00 flash_attn stub",
+    "backend": "Jittor SDPA math backend when no native flashattn_jittor extension is available",
+    "performance_claim": "non-fused local compatibility configuration; no native FlashAttention performance claim",
+    "checks": "CUDA varlen q/k/v with cu_seqlens [0,2,5]; output compared against independent per-segment matmul/softmax reference; q/k/v gradients allclose at 1e-5",
+    "overlay_preflight": "flash-attn-overlay-preflight.json"
+  },
+  "latest_result": {
+    "job_id": "157445",
+    "slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:17:32",
+    "pytest": "1 passed, 1 warning in 1049.74s",
+    "receipt_sha256": "04841e815e2850c2abaecdf3b475eac10c370637f76e5d956952902a309040c2",
+    "pytest_sha256": "9d6e18a32a01fb51c8f36cba60bdf13d36ad12099ed5d15e1cf67f851033c489",
+    "slurm_out_sha256": "da439577426d5c2f9d7cb930bfa3696020d2854f8167175e59015fcf91d3de6b",
+    "slurm_err_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "flash_backend": "math",
+    "flash_implementation": "Jittor SDPA math backend; non-fused local compatibility configuration",
+    "varlen_cu_seqlens": [
+      0,
+      2,
+      5
+    ],
+    "varlen_cuda_output_shape": [
+      5,
+      1,
+      4
+    ],
+    "varlen_gradient_reference": "q/k/v allclose atol=rtol=1e-5",
+    "attention_cu_seqlens_unique": [
+      [
+        0,
+        29,
+        57
+      ],
+      [
+        0,
+        31,
+        60
+      ]
+    ],
+    "attention_device_counts": {
+      "cuda:0": 96
+    },
+    "position_reset_offsets": [
+      0,
+      31
+    ],
+    "collated_batch_count": 2,
+    "changed_adapter_tensors": 96,
+    "fallback_before_after": [
+      0,
+      0
+    ]
+  }
+}
