@@ -122,7 +122,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

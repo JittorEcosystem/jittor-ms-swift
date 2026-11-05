@@ -1,0 +1,59 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tools/task_cuda06_infer/test_stream_local.py::test_official_stream_local_qwen"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157114",
+    "receipt": "support/evidence/CUDA-06/infer-stream-157114/acceptance.json",
+    "scope": "Unchanged official test_stream function body with local Qwen2.5-1.5B FP32 single-request Transformers factory and 24-token cap. Both ordinary and tqdm streams include logprobs and stop termination. No HTTP or alternative inference backend coverage."
+  },
+  "executed_source_commit": "37cb7cea42efda7784550b9399d8c6c6afe5e1c3",
+  "official_test_sha256": "c807eb79b698df8fdffc4f600205d4d0fc00c946729b48fd4d33e981e5f1970d",
+  "test_file_sha256": "55b60a650c5b8d4ae1b0185f267d5e09beb992f1c244eef05edfa28543ad13a3",
+  "runner_sha256": "cf831f09886b0d7bd7a4e7517eedd6dfd14063f0034fa5aba170250412821f9f",
+  "raw_log_sha256": "e75e1d6de4a394956276da9a005faae9939111c16cd9c7546247ebe38920db08",
+  "exact_command": "python -m pytest -q -s tools/task_cuda06_infer/test_stream_local.py",
+  "command_environment": "Exact interpreter/environment and immutable task-local install command in run.sbatch; receipt contains PEP610 for core/compat/downstream/Swift and installed metadata/RECORD hashes.",
+  "core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "device": "NVIDIA GeForce RTX 4090, cscg-qh04, cuda:0",
+  "exit_code": 0,
+  "fallback": [
+    0,
+    0
+  ],
+  "training_steps": 0,
+  "metrics_note": "InferStats is cumulative across the two calls. num_samples equals 1 after the first stream and 2 after the second; each stream completes 10 tokens.",
+  "failures_preserved": [
+    {
+      "job_id": "157070",
+      "state": "cancelled_before_acceptance",
+      "reason": "runpy returned namespace mutation did not replace test_stream function globals; log showed official Qwen2-7B default model route. Job was cancelled immediately when route divergence was confirmed; it is not counted as acceptance."
+    },
+    {
+      "job_id": "157102",
+      "state": "failed_before_model_load",
+      "reason": "correct factory binding selected the exact frozen local Qwen2.5-1.5B path; Swift config auto-matching was ambiguous between qwen2 and qwen2_gte. Existing config.json confirms architectures=[Qwen2ForCausalLM], model_type=qwen2."
+    },
+    {
+      "job_id": "157105",
+      "state": "failed_before_model_load",
+      "reason": "Factory correctly selected the local Qwen2.5-1.5B directory and explicit model_type=qwen2; Swift template auto-matching was ambiguous among Qwen families. No checkpoint load or generation began."
+    },
+    {
+      "job_id": "157110",
+      "state": "failed_after_one_valid_stream",
+      "reason": "Actual local Qwen2.5-1.5B CUDA generation succeeded: 338 parameters on cuda:0, seven nonempty chunks, stop finish reason, seven logprob chunks, 10 generated tokens. Harness restored engine.infer after the first pass, so second official pass escaped stream assertions and final two-pass receipt assertion failed. Raw receipt and Slurm logs archived in attempt-157110/."
+    }
+  ],
+  "files": {
+    "case-spec.json": "90dce726c9cf975eb50dec9791325f281b212545bfad6b044140c533f8397549",
+    "slurm.err": "720d29a5a4413c4ae4d2f9465772995d5a1b96631297525457b1914d315f8ece",
+    "slurm.out": "e75e1d6de4a394956276da9a005faae9939111c16cd9c7546247ebe38920db08",
+    "receipt.json": "e6beb01185a047a85e795af5344589b1f0f05de42f0e54703ba2031f33c4a18c"
+  }
+}

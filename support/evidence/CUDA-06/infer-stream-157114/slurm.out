@@ -1,0 +1,25 @@
+Collecting git+file:/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/repository@37cb7cea42efda7784550b9399d8c6c6afe5e1c3
+  Cloning file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/repository (to revision 37cb7cea42efda7784550b9399d8c6c6afe5e1c3) to ./_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/tmp/157114/pip-req-build-jmwvqn3z
+  Resolved file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/repository to commit 37cb7cea42efda7784550b9399d8c6c6afe5e1c3
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: jittor-ms-swift
+  Building wheel for jittor-ms-swift (pyproject.toml): started
+  Building wheel for jittor-ms-swift (pyproject.toml): finished with status 'done'
+  Created wheel for jittor-ms-swift: filename=jittor_ms_swift-2.0.0.dev1-py3-none-any.whl size=11640 sha256=86b9a5cefd2eee17146ca477df365809a3f05413ae52e3069b37fd9db9ce6686
+  Stored in directory: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/xdg/pip/wheels/c8/36/bf/b52a8d93cda0cdfd19d46889df8613c8a3947397882ef5a937
+Successfully built jittor-ms-swift
+Installing collected packages: jittor-ms-swift
+Successfully installed jittor-ms-swift-2.0.0.dev1
+[jittor.compat.shim] runtime: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/torch-shim/repository-e5e2c79ea27a821b
+Hello! How can I assist you today?
+{'num_prompt_tokens': 36, 'num_generated_tokens': 10, 'num_samples': 1, 'runtime': 6.080562124028802, 'samples/s': 0.16445847926596455, 'tokens/s': 1.6445847926596453}
+{'num_prompt_tokens': 72, 'num_generated_tokens': 20, 'num_samples': 2, 'runtime': 6.430035010096617, 'samples/s': 0.31104029711495274, 'tokens/s': 3.1104029711495276}
+.
+=============================== warnings summary ===============================
+tools/task_cuda06_infer/test_stream_local.py::test_official_stream_local_qwen
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/overlay/site/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: backend_fallback -> JT_BACKEND_FALLBACK, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 36.53s

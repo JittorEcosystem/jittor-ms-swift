@@ -1577,8 +1577,17 @@
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_cuda06_infer/test_stream_local.py::test_official_stream_local_qwen"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157114",
+        "receipt": "support/evidence/CUDA-06/infer-stream-157114/acceptance.json",
+        "scope": "Unchanged official test_stream function body with local Qwen2.5-1.5B FP32 single-request Transformers factory and 24-token cap. Both ordinary and tqdm streams include logprobs and stop termination. No HTTP or alternative inference backend coverage."
       }
     },
     "examples/deploy": {

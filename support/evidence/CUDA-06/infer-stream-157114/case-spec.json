@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-06",
+  "historical_configuration": "examples/infer",
+  "status": "passed",
+  "mapped_official_nodeid": "tests/infer/test_infer.py::test_stream",
+  "official_test_file": "upstream/snapshot/tests/infer/test_infer.py",
+  "official_test_sha256": "c807eb79b698df8fdffc4f600205d4d0fc00c946729b48fd4d33e981e5f1970d",
+  "classification": "local_adapter_invokes_official_test_body_unchanged",
+  "why_adapted": "The pinned official test uses Qwen/Qwen2-7B-Instruct and 100 prompts, requires infer_backend parametrization for vLLM/Transformers/LMDeploy, and contains no output assertions. Only Qwen2.5-1.5B-Instruct weights are already present on the authorized host. Run the unchanged official test_stream function with its _prepare factory locally replaced for a single offline Transformers request; preserve stream=true, logprobs=true and use_tqdm second pass.",
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34",
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/models/qwen2.5-1.5b-instruct-3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34",
+    "weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+  },
+  "runtime": {
+    "backend": "jittor",
+    "device": "cuda",
+    "gpu_count": 1,
+    "inference_backend": "transformers",
+    "dtype": "float32",
+    "max_batch_size": 1,
+    "max_new_tokens": 24,
+    "temperature": 0,
+    "stream": true,
+    "logprobs": true,
+    "requests": 1,
+    "passes": 2,
+    "train_steps": 0,
+    "downloads": false
+  },
+  "assertions": [
+    "official test_stream body returns without exception for both regular and tqdm streaming iteration",
+    "all model parameters are Jittor variables resident on CUDA",
+    "each stream yields at least one non-empty text chunk and a final finish_reason",
+    "at least one chunk includes token logprobs when requested",
+    "InferStats reports exactly one sample and positive generated-token count for each pass",
+    "Jittor backend_fallback_count is unchanged and runtime scope uses backend_fallback=error"
+  ],
+  "not_covered": [
+    "Qwen2-7B official configuration",
+    "vLLM/LMDeploy backends",
+    "100-request batching",
+    "CLI test_cli node",
+    "beam/static-cache variants",
+    "any training, model quality or convergence"
+  ],
+  "official_lock_sha256": "3edb46f6cc63974e59a329bde0b57a37bee21c85f3abd46f20edccbeb1dcf84b",
+  "candidate_source_commit": "37cb7cea42efda7784550b9399d8c6c6afe5e1c3",
+  "prior_attempt": {
+    "job_id": "157070",
+    "state": "cancelled_before_acceptance",
+    "reason": "runpy returned namespace mutation did not replace test_stream function globals; log showed official Qwen2-7B default model route. Job was cancelled immediately when route divergence was confirmed; it is not counted as acceptance."
+  },
+  "harness_binding_fix": "Replace _prepare through test_stream.__globals__ and assert exactly one factory invocation; official test body remains unchanged.",
+  "prior_attempts": [
+    {
+      "job_id": "157070",
+      "state": "cancelled_before_acceptance",
+      "reason": "runpy returned namespace mutation did not replace test_stream function globals; log showed official Qwen2-7B default model route. Job was cancelled immediately when route divergence was confirmed; it is not counted as acceptance."
+    },
+    {
+      "job_id": "157102",
+      "state": "failed_before_model_load",
+      "reason": "correct factory binding selected the exact frozen local Qwen2.5-1.5B path; Swift config auto-matching was ambiguous between qwen2 and qwen2_gte. Existing config.json confirms architectures=[Qwen2ForCausalLM], model_type=qwen2."
+    },
+    {
+      "job_id": "157105",
+      "state": "failed_before_model_load",
+      "reason": "Factory correctly selected the local Qwen2.5-1.5B directory and explicit model_type=qwen2; Swift template auto-matching was ambiguous among Qwen families. No checkpoint load or generation began."
+    },
+    {
+      "job_id": "157110",
+      "state": "failed_after_one_valid_stream",
+      "reason": "Actual local Qwen2.5-1.5B CUDA generation succeeded: 338 parameters on cuda:0, seven nonempty chunks, stop finish reason, seven logprob chunks, 10 generated tokens. Harness restored engine.infer after the first pass, so second official pass escaped stream assertions and final two-pass receipt assertion failed. Raw receipt and Slurm logs archived in attempt-157110/."
+    }
+  ],
+  "model_type_override": "qwen2 (matches the already cached config.json model_type and Qwen2ForCausalLM architecture)",
+  "template_type_override": "qwen2_5",
+  "harness_fix": "Keep tracked engine.infer wrapper installed for both calls in unchanged official test_stream body; per-pass InferStats and chunk assertions validate both iterations.",
+  "successful_job_id": "157114",
+  "successful_source_commit": "37cb7cea42efda7784550b9399d8c6c6afe5e1c3",
+  "successful_receipt": "attempt-157114/receipt.json",
+  "successful_log_hashes": {
+    "receipt.json": "e6beb01185a047a85e795af5344589b1f0f05de42f0e54703ba2031f33c4a18c",
+    "slurm.out": "e75e1d6de4a394956276da9a005faae9939111c16cd9c7546247ebe38920db08",
+    "slurm.err": "720d29a5a4413c4ae4d2f9465772995d5a1b96631297525457b1914d315f8ece"
+  },
+  "result_summary": {
+    "streams_passed": 2,
+    "parameters_cuda0": 338,
+    "chunks_per_stream": [
+      7,
+      7
+    ],
+    "completion_tokens": [
+      10,
+      10
+    ],
+    "logprobs_chunks": [
+      7,
+      7
+    ],
+    "finish_reasons": [
+      "stop",
+      "stop"
+    ],
+    "slurm_state": "COMPLETED",
+    "slurm_exit_code": "0:0"
+  }
+}
