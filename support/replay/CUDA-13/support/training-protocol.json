@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "library": "ms-swift",
+  "upstream_repository": "https://github.com/modelscope/ms-swift",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "upstream_version": "4.5.2",
+  "framework_source_commit": "e94112cdadc1e73a797519d85ddbde066c2938f9",
+  "devices": [
+    "cpu",
+    "cuda"
+  ],
+  "source_migration_commit": "140dab6693972a01b31f21101879962d20db1763",
+  "adapter_enabled": false,
+  "status": "unverified-after-migration",
+  "scope": "Three seeds and three optimizer updates, complete gradients and source proof; not a full-library support claim."
+}

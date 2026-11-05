@@ -1,0 +1,18 @@
+CUDA13_PUBLIC_ADALORA_PYTEST_WAITING_FOR_JIT job=157264 node=cscg-qh06 source=3d3ad9bb45208c5efeed47cfb456ff4a7a6bd7e4
+Thu Nov  5 04:16:58 PM UTC 2026
+name, uuid, driver_version
+NVIDIA GeForce RTX 4090, GPU-deaf0c66-ef84-f611-00d3-dd81224c380d, 580.178.04
+32e9a0b9264f7f1b5b9d48d5a859c164247c6fb446489e3c53e9b673a397063d  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-13/downstream-pytest/tests/test_public_adalora_cuda.py
+285c7990e00ddbf07966306c026a9253538e476148ae5d45123c0ee3a55d08a7  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-13/downstream-pytest/support/training-protocol.json
+9d08dc91615e0b52ce12442cc2ea6771a1ed38b3881391ab60bd419bda92ee1d  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/runs/qwen25-adalora-l3-v4-fixedcore-151750/fixed-train.jsonl
+65093a08c48a9603a0685fb4918d952c6761f4b7cf4c80abf3a4dba893e35d68  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/runs/qwen25-adalora-l3-v4-fixedcore-151750/seed0-torch.npz
+98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/models/qwen2.5-1.5b-instruct-3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34/config.json
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_public_adalora_cuda.py::test_public_swift_adalora_trains_three_cuda_steps
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/venv-integration-e941/lib/python3.11/site-packages/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: nvcc_path -> JT_BUILD_NVCC_PATH, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 912.66s (0:15:12)
+CUDA13_PUBLIC_ADALORA_PYTEST_PASS job=157264

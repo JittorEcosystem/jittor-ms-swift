@@ -1,0 +1,76 @@
+{
+  "result": {
+    "status": "passed_new_regression",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tests/test_public_adalora_cuda.py::test_public_swift_adalora_trains_three_cuda_steps"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157264",
+    "receipt": "support/evidence/CUDA-13/public-integration-157264/acceptance.json",
+    "scope": "New dedicated real public Swift AdaLoRA Trainer regression; three local CUDA steps, consumed samples/labels, finite losses and parameter updates. Task-local e941 pin, global507 unchanged."
+  },
+  "test_source_commit": "3d3ad9bb45208c5efeed47cfb456ff4a7a6bd7e4",
+  "test_sha256": "32e9a0b9264f7f1b5b9d48d5a859c164247c6fb446489e3c53e9b673a397063d",
+  "actual_probe_and_helpers_sha256": {
+    "tools/training/adalora_training_probe.py": "f983030cc6311b0bbca7f91e697cf8261de46b9b55efa09fb6d5a739ecb21cc7",
+    "tools/training/_ecosystem_runner.py": "451b86c556b1feb72ae508c688a334ad501ee1a7ea08086ccccc3107b15984d2",
+    "tools/training/run_adalora_cuda.py": "de838d1350a7a9c2d8b2f8eab0faa03d644e5494ca917585c0a9f2be81efc97c",
+    "tools/training/component_measure.py": "e2f2258db81662c7ed78d1739ebffc741a23b1b9061d4cfbf4072676c921bd3d",
+    "tools/training/registry_inventory.py": "86456eee9e639b94d34c82383087aed8fc00417f4ff7af094fcceebf32a2dd6f",
+    "tools/training/protocol_runtime.py": "c85ad72b98cc90011373e2bb5f42fb1c75e0208343273fdb8ee5a400da1e1aaa",
+    "support/training-protocol.json": "285c7990e00ddbf07966306c026a9253538e476148ae5d45123c0ee3a55d08a7"
+  },
+  "core_compat_commit": "e94112cdadc1e73a797519d85ddbde066c2938f9",
+  "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "exact_pytest_command": "python -m pytest -q tests/test_public_adalora_cuda.py",
+  "child_command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/venv-integration-e941/bin/python",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-13/downstream-pytest/tools/training/adalora_training_probe.py",
+    "--root",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-13/downstream-pytest",
+    "--model",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/models/qwen2.5-1.5b-instruct-3c3787b7c81927cc64ad45dc32ff1c9ce2a5de34",
+    "--dataset",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/runs/qwen25-adalora-l3-v4-fixedcore-151750/fixed-train.jsonl",
+    "--initial-state",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/runs/qwen25-adalora-l3-v4-fixedcore-151750/seed0-torch.npz",
+    "--upstream",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877",
+    "--wheel",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/formal-wheels/ms_swift-4.5.2-py3-none-any.whl",
+    "--output",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-13/test-acceptance/157264/seed0-jittor.npz",
+    "--runtime",
+    "jittor",
+    "--device",
+    "cuda",
+    "--seed",
+    "0"
+  ],
+  "device": "RTX4090/cscg-qh04/cuda0",
+  "exit_code": 0,
+  "slurm_elapsed": "00:16:16",
+  "pytest_seconds": 912.66,
+  "fallback": [
+    0,
+    0
+  ],
+  "junit": "not emitted; original pytest stdout retained",
+  "replay_bundle": "support/replay/CUDA-13",
+  "replay_boundary": "Identical accepted test/probe/helper bytes are preserved under task-local recipe root. Replay package itself was assembled after accepted run and is not claimed as a separately rerun package. Global protocol507 unchanged.",
+  "measurement_arrays": {
+    "sha256": "b690cc3983529d3299e1a360fcbc7507c571403dd4a9c1ca9e9ea75669ee2376",
+    "bytes": 79679926,
+    "archive": "retained in coordinator local evidence, not included in repository"
+  },
+  "limitations_zh": "仅本地Qwen2.5-1.5B-Instruct FP32/seed0/3步/init_r4,target_r2固定配置；不外推其他seed、收敛、动态rank全程、重载或多卡。原历史失败保留。",
+  "files": {
+    "pytest-child.log": "c70f1d3c221d090dcba8eefb0cc529f2094eda4e1b305d04cd74e473d63feea1",
+    "measurement.json": "a05e4f03a0eaa8db0c2802227685846fab9fff8c27f61aa8442c7dec32399bc4",
+    "slurm.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "slurm.out": "7bd5a90a42e5bae5cabfa4b4b910bdbc88acb254510d3d6df12dd355d3f61799"
+  }
+}

@@ -3311,6 +3311,14 @@
           ],
           "dataset_sha256": "9d08dc91615e0b52ce12442cc2ea6771a1ed38b3881391ab60bd419bda92ee1d",
           "native_reference_run": "qwen25-adalora-l3-v4-151350"
+        },
+        {
+          "job_id": "157264",
+          "framework_source_commit": "e94112cdadc1e73a797519d85ddbde066c2938f9",
+          "steps": 3,
+          "seed": 0,
+          "fallback": 0,
+          "limits": "仅本地Qwen2.5-1.5B-Instruct FP32/seed0/3步/init_r4,target_r2固定配置；不外推其他seed、收敛、动态rank全程、重载或多卡。原历史失败保留。"
         }
       ],
       "evidence": [
@@ -3348,6 +3356,11 @@
           "archive_filename": "placement-regression-151750.md",
           "description": "Three passing placement/order regression test records for the same job.",
           "archive_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-13/placement-regression-151750.md"
+        },
+        {
+          "id": "cuda13-public157264",
+          "archive_filename": "support/evidence/CUDA-13/public-integration-157264/acceptance.json",
+          "sha256": "d932af382b6ea8fa4e58380766064fe968c974d589c0c314ba3a26db2c5dc232"
         }
       ],
       "limitations_zh": "仅限本记录所列585e测量快照、e94112c核心、ms-swift 4.5.2、Qwen2.5-1.5B FP32、6行固定数据及三种子各三步。后续下游HEAD e7b0559中的training-protocol.json与run_adalora_cuda.py不同，未由该运行覆盖；其他模型、精度、训练步数、启动方式及完整AdaLoRA官方CUDA任务状态仍未验证。此有限记录不提升scope.json中的任务级CUDA声明。",
@@ -3356,8 +3369,17 @@
         "CUDA-13"
       ],
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_public_adalora_cuda.py::test_public_swift_adalora_trains_three_cuda_steps"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157264",
+        "receipt": "support/evidence/CUDA-13/public-integration-157264/acceptance.json",
+        "scope": "New dedicated real public Swift AdaLoRA Trainer regression; three local CUDA steps, consumed samples/labels, finite losses and parameter updates. Task-local e941 pin, global507 unchanged."
       }
     },
     "examples/infer/demo_reward_model.py": {
