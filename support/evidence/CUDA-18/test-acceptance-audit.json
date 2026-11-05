@@ -2,8 +2,8 @@
   "schema_version": 1,
   "task": "CUDA-18",
   "status": "review",
-  "phase": "compute_tests_passed_bounded_task_review_required",
-  "recorded_at_utc": "2026-11-04T08:58:42.423857+00:00",
+  "phase": "live_cuda_reward_cuda_http_pytest_passed_review_required",
+  "recorded_at_utc": "2026-11-05T17:24:47Z",
   "new_repository": {
     "repository": "JittorEcosystem/jittor-ms-swift",
     "branch": "cuda/adaptation",
@@ -202,9 +202,38 @@
       "fallback": "historical candidate/server counters both zero; mocked direct path counter remains zero",
       "raw_log_sha256": "83a46f4fbcaf4c559d873e7d9796baa98ed20d03671a4f240176026fba963ed5",
       "raw_log_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/runs/154891/regression-test.log"
+    },
+    {
+      "new_repository_commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2",
+      "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+      "actual_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+      "swift_source_identity": "modelscope/ms-swift ff5128777dd3dc5538f1a95fbcc29442c327d7d2, installed ms_swift 4.5.2",
+      "python": "3.11.15",
+      "pytest": "7.4.4",
+      "test_file": "tests/test_cuda18_reward_integration.py",
+      "test_file_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2",
+      "command": "python -m pytest -q -s --basetemp=<job-run>/pytest-tmp --junitxml=<job-run>/junit.xml tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score",
+      "nodeids": [
+        "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+        "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+      ],
+      "device": "NVIDIA GeForce RTX 4090, Slurm job 157386, cscg-qh04",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "candidate_score": 0.48905426263809204,
+      "native_torch_score": 0.489501953125,
+      "http_score": 0.48905426263809204,
+      "fallback": "candidate and server counters stayed zero",
+      "runtime_sha256": "ee66544b683ca7f00047aef1c9fce256f5512dd148dc60baadbe73f94f4a9f5a",
+      "junit_sha256": "777917ee179d30807663c34b9194aa6ad287ff288b5e4edd04089c0e968d7645",
+      "pytest_log_sha256": "2dba46c69ca1fd6fc3b29e68cc9df7da52333da9f025be5c32983312392e0555",
+      "evidence_sha256_file_sha256": "660bcda536c18f3044f90bef1c438d3ee88ff04affa70db1c1bcb12722f96e38",
+      "raw_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157386"
     }
   ],
-  "remaining_gap": "The passed official Swift nodes are generic InferEngine unit cases, not reward-model score or deploy tests. The new regression validates preserved real CUDA results and example contracts, but does not rerun the removed model or start a live HTTP server. Keep CUDA-18 at review until this bounded evidence is reviewed; do not claim full official reward-model integration tests.",
+  "remaining_gap": "Live CUDA and HTTP reward pytest acceptance is complete. The task remains in review pending downstream task review.",
   "execution_plan": {
     "status": "completed_job_154891",
     "gateway": "xinshen@116.177.253.58:48222",
@@ -235,5 +264,212 @@
     "build_key": "core=fa124604ffbca11ec2236b647d0725621d5b1298;compat=f82913e38fbf0487e64a898449a75e1021e520c4;python=3.11.15-cp311;cuda=12.2.140;compiler=g++11.5.0;torch-shim=2.0.2;gpu=RTX4090;sm=89",
     "evidence": "job 154891 runtime.txt notes GPU and identity; test log warning imported jittor/__init__.py; srun process inspection observed g++ compiling backend.cc into compiled_cache.",
     "runner_environment_correction": "The copied runner for job 154891 did not unset inherited JITTOR_TORCH_SHIM. The repository runner has since been corrected. No test was rerun after this correction."
+  },
+  "live_reward_integration": {
+    "required_to_close": "A fresh pytest node must execute the installed ms_swift 4.5.2 TransformersEngine with the pinned InternLM2 weights on a Slurm CUDA node, assert finite score and the recorded 0.005/0.005 native-reference threshold, then exercise the actual deploy/reward_model HTTP server/client and assert HTTP/direct score equality within 1e-5 plus zero fallback.",
+    "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+    "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+    "model_directory": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+    "asset_status": "restored on 2026-11-05 from pinned revision eba9b5440705a17171b98e729ffa4596b92f6885; 14 files / 3,400,813,975 bytes; all manifest checks passed before atomic move",
+    "shared_cache_status": "/home/xinshen/.cache/modelscope/hub/models/Shanghai_AI_Laboratory/internlm2-1_8b-reward still metadata-only; no same-version weights found there; test uses the restored task snapshot",
+    "other_model_snapshot_status": "Latest targeted remote check confirmed the task directory absent and the exact shared ModelScope directory contains only the 67-byte .mdl file. A broad _state search was interrupted because it was slow; do not claim exhaustive absence beyond checked locations.",
+    "existing_real_run": "151817 outputs remain intact: candidate 0.48905426263809204; native Torch 0.489501953125; HTTP 0.48905426263809204; candidate and server fallback counters both 0; comparison status pass. This is prior functional evidence and the pytest receipt checks its archived outputs, not a fresh model forward.",
+    "fresh_integration_test_status": "157386 passed both required live pytest nodes on Slurm RTX 4090: candidate CUDA inference matched the independent native Torch score within tolerance; the real Swift HTTP server/client returned an identical reward score; candidate and server fallback counters stayed at zero.",
+    "no_download": "One approved restore from the exact pinned revision completed; no dataset download or training.",
+    "last_gateway_recheck": "Approved elevated read-only SSH to xinshen@116.177.253.58:48222 succeeded on 2026-11-05.",
+    "precise_blocker": null,
+    "latest_attempt": {
+      "time_utc": "2026-11-05T17:23:00Z",
+      "job_id": "157386",
+      "job_state": "COMPLETED 0:0",
+      "elapsed": "00:01:04",
+      "device": "NVIDIA GeForce RTX 4090 on cscg-qh04",
+      "result": "2 passed in 60.83s; exit code 0; both exact live nodeids passed.",
+      "candidate_score": 0.48905426263809204,
+      "native_torch_score": 0.489501953125,
+      "http_score": 0.48905426263809204,
+      "candidate_parameters": "1,699,581,952 float16 parameters; all on CUDA",
+      "fallback": "candidate 0 before/after; server 0 before/after",
+      "evidence_sha256_file_sha256": "660bcda536c18f3044f90bef1c438d3ee88ff04affa70db1c1bcb12722f96e38",
+      "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157386"
+    },
+    "test_collection": {
+      "command": "/private/tmp/msw-publish-host311/bin/python -m pytest -q -rs tests/test_cuda18_reward_integration.py",
+      "result": "2 skipped because the exact pinned model weights are absent; this is collection/guard behavior, not a test pass",
+      "python_compile": "passed with PYTHONPYCACHEPREFIX=/private/tmp/cuda18-pycache",
+      "diff_check": "passed before commit",
+      "latest_recheck": "157386: 2 passed in 60.83s, exit code 0; exact pinned model, direct CUDA inference, native Torch oracle and live HTTP route all exercised."
+    },
+    "rechecked_this_turn": {
+      "restore": "14/14 exact manifest size and SHA checks pass; model at original task path",
+      "failed_job": "157228 FAILED 1:0; 2 setup errors, 0 passes; CPU-only Jittor core due missing nvcc path in test-isolated HOME",
+      "nvcc": "/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc exists and reports CUDA 12.2.140",
+      "failed_cache": "preserved under test-acceptance-20261105/jittor-home; not reused by retry",
+      "retry_cache_root": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home-cuda12/.cache/jittor",
+      "retry_runner_sha256": "11869f212763a902f94cbc3637053e71dea9bd26cb730c4a5924bda8e5f5d5ab",
+      "test_file_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2",
+      "contract_sha256": "b2e0ec1615507360594cabac7d624718b64bdd668ba124e10e8c7453685ec67b",
+      "cold_jit_lease": "released after job 157228 terminal state; no builder currently registered",
+      "gpu_lease": "CUDA-18 1-GPU reservation retained for retry"
+    },
+    "restore_receipt": {
+      "approval": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/model-restore-user-approval-20261105.json",
+      "model_id": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+      "revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+      "source": "https://www.modelscope.cn/Shanghai_AI_Laboratory/internlm2-1_8b-reward.git",
+      "staging_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/.restore-internlm2-1_8b-reward-eba9b5440705a17171b98e729ffa4596b92f6885",
+      "final_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+      "files": 14,
+      "total_bytes": 3400813975,
+      "verification": "14/14 manifest sizes and SHA-256 values passed before mv; source checkout HEAD matched pinned revision",
+      "remote_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/model-restore.log",
+      "attempt_log": "first revision preflight failed before clone due shell quoting; corrected run then completed successfully"
+    },
+    "test_attempts": [
+      {
+        "job_id": "157228",
+        "job_state": "FAILED 1:0",
+        "elapsed": "00:05:49",
+        "device": "NVIDIA GeForce RTX 4090 on cscg-qh04",
+        "nodeids": [
+          "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+          "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+        ],
+        "passed": 0,
+        "failed": 0,
+        "errors": 2,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure": "Jittor compiled 247 core units without CUDA because nvcc was absent from the test-isolated HOME; direct example failed at jt.runtime.scope with CPU-only-core error before loading the model. The second node failed at the shared actual_scores fixture.",
+        "first_attempt_build_key": "core=fa124604ffbca11ec2236b647d0725621d5b1298;compat=f82913e38fbf0487e64a898449a75e1021e520c4;python=3.11.15-cp311;cuda=12.2.140;compiler=g++11.5.0;torch-shim=2.0.2;gpu=RTX4090;sm=89;flags=cuda_kernel_math-strict,cutt-0,nccl-0,parallel-op-compiler-0",
+        "runtime_sha256": "88144fc306e94d48b0e14a6710852f4a7732ff3849ead97654132106a6611b1c",
+        "model_check_sha256": "8bde6e39c172faa851b7a6e38c363a5608c928e55b06d0e0ef01203696189970",
+        "pytest_log_sha256": "00cb2bb6c99d92f255bd622f9cfef138adcb062f804777b2333327790a2abc35",
+        "junit_sha256": "5cc0b655a4507c4b89683b93683e49f8efc424e857c03363277b6031502fc81e",
+        "full_evidence_sha256": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157228/evidence-sha256.txt"
+      },
+      {
+        "job_id": "157233",
+        "job_state": "FAILED 1:0",
+        "elapsed": "00:07:58",
+        "device": "NVIDIA GeForce RTX 4090 on cscg-qh04",
+        "nodeids": [
+          "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+          "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+        ],
+        "passed": 0,
+        "failed": 0,
+        "errors": 2,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure": "The NVCC correction worked: runtime confirms CUDA 12.2.140 and Jittor initialized CUDA; core JIT completed. Both nodes then failed in the shared real-inference fixture while constructing the pinned InternLM2 fast tokenizer. SentencePiece 0.2.2 rejects literal NUL piece id 354 in tokenizer.model, so the Transformers SentencePiece converter falls through to tiktoken and fails parsing protobuf bytes.",
+        "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+        "tokenizer_model_sha256": "f868398fc4e05ee1e8aeba95ddf18ddcc45b8bce55d5093bead5bbf80429b48b",
+        "sentencepiece_candidate_version": "0.2.2",
+        "sentencepiece_failure": "RuntimeError: INTERNAL: piece must not include null character.",
+        "cold_jit_completed": true,
+        "first_cuda_inference_completed": false,
+        "build_key": "core=fa124604ffbca11ec2236b647d0725621d5b1298;compat=f82913e38fbf0487e64a898449a75e1021e520c4;python=3.11.15-cp311;cuda=12.2.140;nvcc=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc;compiler=g++11.5.0;torch-shim=2.0.2;gpu=RTX4090;sm=89;flags=cuda_kernel_math-strict,cutt-0,nccl-0,parallel-op-compiler-0",
+        "runtime_sha256": "f53b6a44450a74e7bc874b81c3192935c42d83bb0eab5e616b116da62b94a0e2",
+        "model_check_sha256": "8bde6e39c172faa851b7a6e38c363a5608c928e55b06d0e0ef01203696189970",
+        "pytest_log_sha256": "623d5dc669bdb323a85507265adfb130455565b65548fa7eb4b17c49300e1987",
+        "junit_sha256": "a500c4137b113ff0a6c97be1295698fe949a71fa42a020804a53f224dabec442",
+        "exit_code_sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "evidence_sha256_file_sha256": "49263824069ba2c5f6d0c82e32a54190053ace1342e0eeae18f1a780a448210c",
+        "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157233",
+        "resource_action": "Confirmed Slurm terminal state; released CUDA-18 cold-JIT builder and one-GPU board lease. Refreshed resource snapshot shows only job 157345 RUNNING; no process for 157233.",
+        "root_cause_fix": "Installed SentencePiece 0.2.0 in CUDA-18 task-local override path. It successfully loads the exact pinned tokenizer.model (vocab 92544) and encodes a sample; global formal-candidate and oracle environments remain unchanged.",
+        "fix_verification": "Task-local override import reported sentencepiece 0.2.0; SentencePieceProcessor loaded pinned tokenizer.model and encoded \"Hello test\" to [9843, 1420].",
+        "next": "Runner exports task-local SentencePiece 0.2.0 overlay to candidate and native-Torch oracle subprocesses; rerun same two nodes with pytest basetemp preserved under run directory."
+      },
+      {
+        "job_id": "157361",
+        "job_state": "FAILED 1:0",
+        "elapsed": "00:05:14",
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure": "The real candidate and native Torch oracle both completed, and the inference comparison node passed. The HTTP client failed because the server advertised multiple model IDs (model, lora1) and the request omitted model.",
+        "candidate_score": 0.48905426263809204,
+        "native_torch_score": 0.489501953125,
+        "runtime_sha256": "29630fcd838752eb0a5bde01d24c0a11fac56af98fc9cfb56c573332af95358c",
+        "pytest_log_sha256": "cc440135795cc40bb11c80d7e3b16009bea861c494502d12909e85599033edad",
+        "junit_sha256": "ecd03261e02c7552a87740a50dc9a46b4e68af7b4308c94e81e6a9db64ebec68",
+        "evidence_sha256_file_sha256": "1a16ddd2a0db3bb84b7c3666e0539ab648766616d5ca3a86f43e6b2d9a8f2fcb",
+        "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157361"
+      },
+      {
+        "job_id": "157383",
+        "job_state": "FAILED 1:0",
+        "elapsed": "00:01:02",
+        "passed": 1,
+        "failed": 1,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure": "The server exposed a single model ID (internlm2-1_8b-reward), so hardcoding model was incorrect. Updated the client to explicitly select the first server-advertised model ID.",
+        "runtime_sha256": "2aee909eb1b67e60b956750e6e7898e8b3e0cdf904c101772988e627ea8f65db",
+        "pytest_log_sha256": "764f6956e136f66c103c5bbee889beeffbbb28c6b5f1a8cca8b5bf7f90aa19f2",
+        "junit_sha256": "f812208e0e6aeadc3efadb83d4ae0155d876958d4cc1e2a292335132f4b8171f",
+        "evidence_sha256_file_sha256": "dd8751c0d6bbbc1f08f40a2810d14eba1111e078b72e8fd1dc0e4c1f16ab37d4",
+        "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157383"
+      },
+      {
+        "job_id": "157386",
+        "job_state": "COMPLETED 0:0",
+        "elapsed": "00:01:04",
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "nodeids": [
+          "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+          "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+        ],
+        "candidate_score": 0.48905426263809204,
+        "native_torch_score": 0.489501953125,
+        "http_score": 0.48905426263809204,
+        "candidate_parameters": "1,699,581,952 float16 parameters; all on CUDA",
+        "candidate_fallback_before_after": [
+          0,
+          0
+        ],
+        "server_fallback_before_after": [
+          0,
+          0
+        ],
+        "runtime_sha256": "ee66544b683ca7f00047aef1c9fce256f5512dd148dc60baadbe73f94f4a9f5a",
+        "pytest_log_sha256": "2dba46c69ca1fd6fc3b29e68cc9df7da52333da9f025be5c32983312392e0555",
+        "junit_sha256": "777917ee179d30807663c34b9194aa6ad287ff288b5e4edd04089c0e968d7645",
+        "evidence_sha256_file_sha256": "660bcda536c18f3044f90bef1c438d3ee88ff04affa70db1c1bcb12722f96e38",
+        "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157386"
+      }
+    ],
+    "runner_sha256": "ea834b396698dec50478482dc5b096f5d13067b3e5053f1086c32702cc7f9a83",
+    "client_sha256": "928c4c9f9dcd9a19926f552d7e3d14e2aab8b209eb5ed6698a92c7f6b14797ff",
+    "source_snapshot_client_sha256": "928c4c9f9dcd9a19926f552d7e3d14e2aab8b209eb5ed6698a92c7f6b14797ff"
+  },
+  "task_test_contract": {
+    "path": "support/evidence/CUDA-18/task-test-contract.json",
+    "sha256": "9277f49211f52a0a9c96780bbb4031d4af7fdd58933eb31f3e5a763c49c694c8",
+    "coverage_tasks": [
+      "examples/infer/demo_reward_model.py",
+      "examples/deploy/reward_model"
+    ],
+    "integration_test_file": "tests/test_cuda18_reward_integration.py",
+    "integration_test_file_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2",
+    "example_client_file": "examples/deploy/reward_model/client.py",
+    "example_client_sha256": "928c4c9f9dcd9a19926f552d7e3d14e2aab8b209eb5ed6698a92c7f6b14797ff",
+    "nodeids": [
+      "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+      "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+    ],
+    "runner": "support/evidence/CUDA-18/run_live_reward_pytest.sbatch",
+    "runner_sha256": "ea834b396698dec50478482dc5b096f5d13067b3e5053f1086c32702cc7f9a83",
+    "live_job": "157386",
+    "live_result": "2 passed, 0 failed, 0 skipped; Slurm COMPLETED 0:0",
+    "evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157386",
+    "receipt": "support/evidence/CUDA-18/test-acceptance-157386/receipt.json",
+    "receipt_sha256": "7983f9a4ffa6e1d5a8b1e0f763ee579d96fdb76e771baec37182ec25df5e8710"
   }
 }

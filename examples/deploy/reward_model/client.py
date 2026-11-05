@@ -25,7 +25,10 @@ if __name__ == '__main__':
     assert models, 'The reward-model server returned an empty model list.'
     print(f'models: {models}')
 
-    resp_list = engine.infer([InferRequest(messages=MESSAGES)])
+    # Use the server-advertised ID: Swift requires an explicit model whenever
+    # multiple models are registered, and the ID can vary across deployments.
+    model = models[0]
+    resp_list = engine.infer([InferRequest(messages=MESSAGES)], model=model)
     assert len(resp_list) == 1, f'Expected one response, got {len(resp_list)}.'
     response = resp_list[0]
     assert len(response.choices) == 1, f'Expected one choice, got {len(response.choices)}.'

@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-18",
+  "status": "live_cuda_reward_cuda_http_pytest_passed_review_required",
+  "new_repository": {
+    "repository": "JittorEcosystem/jittor-ms-swift",
+    "branch": "cuda/adaptation",
+    "source_commit": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2"
+  },
+  "swift_source": {
+    "repository": "modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2"
+  },
+  "runtime_identity": {
+    "python": "3.11.15",
+    "jittor_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "jittor_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "independent_native_torch": "existing oracle environment /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/bin/python"
+  },
+  "cases": [
+    {
+      "task_path": "examples/infer/demo_reward_model.py",
+      "coverage_points": [
+        "Run the repository example through the installed ms_swift TransformersEngine and Jittor backend on the actual pinned InternLM2 reward weights.",
+        "Run the same example, same model files and same fixed messages through the independent native CUDA Torch environment.",
+        "Assert finite scalar scores, all candidate parameters physically CUDA-resident, and candidate fallback counter unchanged at zero.",
+        "Compare candidate and native scores using the existing absolute/relative tolerance 0.005/0.005."
+      ],
+      "test_file": "tests/test_cuda18_reward_integration.py",
+      "nodeids": [
+        "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference"
+      ],
+      "test_origin": "new downstream live integration regression; invokes the existing public example unchanged, uses the same fixed input and retained model revision, preserves the recorded native-score threshold",
+      "sample_model_data": {
+        "model_id": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+        "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+        "existing_snapshot_expected_at": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+        "required_files": [
+          "config.json",
+          "tokenizer.model",
+          "model-00001-of-00002.safetensors",
+          "model-00002-of-00002.safetensors"
+        ],
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello! What's your name?"
+          },
+          {
+            "role": "assistant",
+            "content": "My name is InternLM2! A helpful AI assistant. What can I do for you?"
+          }
+        ],
+        "model_download": "forbidden; this test skips if the pre-existing snapshot is unavailable or revision is not supplied exactly",
+        "required_file_sizes_bytes": {
+          "config.json": 813,
+          "tokenizer.model": 1477754,
+          "model-00001-of-00002.safetensors": 1981392544,
+          "model-00002-of-00002.safetensors": 1417790344
+        },
+        "revision_identity_rule": "Test requires CUDA18_MODEL_REVISION to equal the pinned revision and verifies each required file is present with its recorded byte size."
+      },
+      "assertions": {
+        "candidate_score_finite": true,
+        "native_score_finite": true,
+        "candidate_all_parameters_on_cuda": true,
+        "candidate_fallback_before": 0,
+        "candidate_fallback_after": 0,
+        "native_candidate_atol": 0.005,
+        "native_candidate_rtol": 0.005,
+        "historical_expected_candidate_score": 0.48905426263809204,
+        "historical_expected_native_score": 0.489501953125
+      },
+      "exact_command": "CUDA18_MODEL_PATH=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward CUDA18_MODEL_REVISION=eba9b5440705a17171b98e729ffa4596b92f6885 CUDA18_JITTOR_HOME=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home CUDA18_ORACLE_PYTHON=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/bin/python /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+      "expected_result": "1 passed on one Slurm CUDA GPU; two actual example subprocesses complete on the pinned model, candidate parameters are CUDA-resident with zero fallback, scores finite, and native/Jittor delta meets 0.005/0.005. If weights are absent, the node reports skipped and does not download.",
+      "execution_status": "retry_after_cpu_only_core_build_missing_nvcc_override",
+      "test_file_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2"
+    },
+    {
+      "task_path": "examples/deploy/reward_model",
+      "coverage_points": [
+        "Launch the real repository server.sh with the pinned reward model using the installed Swift deployment API.",
+        "Call the real repository client.py over HTTP and require a nonempty model list, one finite scalar choice and nonzero usage.",
+        "Compare HTTP score against the fresh direct Jittor score under the existing 1e-5/1e-5 threshold.",
+        "Require the live server fallback counter to remain zero."
+      ],
+      "test_file": "tests/test_cuda18_reward_integration.py",
+      "nodeids": [
+        "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+      ],
+      "test_origin": "new downstream live HTTP integration regression; launches existing server.sh and client.py unchanged, preserves the existing fixed request and direct/HTTP comparison threshold",
+      "sample_model_data": {
+        "model_id": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+        "model_revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+        "existing_snapshot_expected_at": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Hello! What's your name?"
+          },
+          {
+            "role": "assistant",
+            "content": "My name is InternLM2! A helpful AI assistant. What can I do for you?"
+          }
+        ],
+        "model_download": "forbidden; this test skips if the pre-existing snapshot is unavailable or revision is not supplied exactly",
+        "required_file_sizes_bytes": {
+          "config.json": 813,
+          "tokenizer.model": 1477754,
+          "model-00001-of-00002.safetensors": 1981392544,
+          "model-00002-of-00002.safetensors": 1417790344
+        },
+        "revision_identity_rule": "Test requires CUDA18_MODEL_REVISION to equal the pinned revision and verifies each required file is present with its recorded byte size."
+      },
+      "assertions": {
+        "models_nonempty": true,
+        "choice_count": 1,
+        "usage_total_tokens_positive": true,
+        "http_score_finite": true,
+        "server_fallback_before": 0,
+        "server_fallback_after": 0,
+        "direct_http_atol": 1e-05,
+        "direct_http_rtol": 1e-05,
+        "historical_expected_http_score": 0.48905426263809204
+      },
+      "exact_command": "CUDA18_MODEL_PATH=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward CUDA18_MODEL_REVISION=eba9b5440705a17171b98e729ffa4596b92f6885 CUDA18_JITTOR_HOME=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home CUDA18_ORACLE_PYTHON=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/bin/python /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python -m pytest -q -s tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score",
+      "expected_result": "1 passed on one Slurm CUDA GPU; real HTTP server and client complete using the pinned model, server fallback is zero and HTTP/direct score delta meets 1e-5/1e-5. If weights are absent, the node reports skipped and does not download.",
+      "execution_status": "retry_after_cpu_only_core_build_missing_nvcc_override",
+      "test_file_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2"
+    }
+  ],
+  "official_test_mapping": [
+    {
+      "test_file": "upstream/snapshot/tests/infer/test_transformers_engine.py",
+      "sha256": "1dacd27eb825f55fd213df70e4e2dc8072c72e9ec6bda1983f955557f6ebf536",
+      "nodeids": [
+        "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+      ],
+      "origin": "official unchanged",
+      "coverage_difference": "Uses Qwen/Qwen2-0.5B generation, not InternLM2 reward scalar scoring; no reward threshold, CUDA-residency or fallback assertions."
+    },
+    {
+      "test_file": "upstream/snapshot/tests/deploy/test_logprobs.py",
+      "sha256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+      "nodeids": [
+        "tests/deploy/test_logprobs.py::test_pt"
+      ],
+      "origin": "official unchanged",
+      "coverage_difference": "Uses Qwen/Qwen2-7B-Instruct; tests completion endpoints but does not assert finite reward scalar or score equality."
+    }
+  ],
+  "unsupported_and_uncovered": [
+    "No fixed Swift official node specifically exercises reward-model scalar scoring or the examples/deploy/reward_model workflow.",
+    "The existing successful job 151817 is prior functional evidence, not a fresh Pytest live integration receipt.",
+    "The previously added mock and saved-output tests are diagnostics only and do not substitute for either live node above.",
+    "Other model revisions, prompts, precisions, batch sizes, streaming, concurrency, throughput/latency, model switching, multi-GPU, training and full-directory coverage are outside CUDA-18 acceptance.",
+    "At the latest authorized remote check, the task-exclusive snapshot directory was absent and the exact shared ModelScope cache path contained only a 67-byte .mdl metadata file. The SSH gateway is now reachable with the approved elevated read-only command, but no existing weight snapshot was located in the checked locations. No model download was attempted."
+  ],
+  "last_known_assets": {
+    "historical_job_151817_outputs": "preserved at /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/runs/reward-serving-151817",
+    "task_model_snapshot": "restored from original pinned revision into original path after all 14 manifest size/SHA checks passed on 2026-11-05",
+    "approved_gateway": "xinshen@116.177.253.58:48222; approved elevated read-only SSH check succeeded on 2026-11-05; exact task model directory remains absent"
+  },
+  "execution_constraints": {
+    "required_device": "One Slurm CUDA GPU, matching the existing RTX 4090 test configuration.",
+    "cold_jit": "Use an existing compatible warmed Jittor cache when available. If runtime evidence shows a cold compile, register the exact canonical cache path and build key before first model command; respect the global two-builder cap and same-cache exclusivity.",
+    "current_job": "Model snapshot restored; one GPU lease and one isolated cold-JIT cache lease held for the upcoming bounded two-node live pytest job.",
+    "expected_software": "Existing formal-candidate Python 3.11.15, pytest 7.4.4, Swift 4.5.2, core fa124604ffbca11ec2236b647d0725621d5b1298, compat f82913e38fbf0487e64a898449a75e1021e520c4."
+  },
+  "latest_static_validation": {
+    "pytest_collection_command": "/private/tmp/msw-publish-host311/bin/python -m pytest -q -rs tests/test_cuda18_reward_integration.py",
+    "result": "2 skipped because pinned model assets are absent; no test passed or claimed on that basis.",
+    "python_compile": "First py_compile attempt was blocked by macOS cache permission while writing __pycache__; rerun with PYTHONPYCACHEPREFIX=/private/tmp if needed.",
+    "git_diff_check": "passed"
+  },
+  "restoration": {
+    "source": "https://www.modelscope.cn/Shanghai_AI_Laboratory/internlm2-1_8b-reward.git",
+    "revision": "eba9b5440705a17171b98e729ffa4596b92f6885",
+    "original_model_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+    "staging_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/.restore-internlm2-1_8b-reward-eba9b5440705a17171b98e729ffa4596b92f6885",
+    "files": 14,
+    "manifest_total_bytes": 3400813975,
+    "manifest": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/model-snapshot-manifest.tsv",
+    "verification": "all 14 file sizes and SHA-256 values passed before atomic move",
+    "download_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/model-restore.log",
+    "download_authorization": "model-restore-user-approval-20261105.json"
+  },
+  "live_test_runner": {
+    "path": "support/evidence/CUDA-18/run_live_reward_pytest.sbatch",
+    "sha256": "ea834b396698dec50478482dc5b096f5d13067b3e5053f1086c32702cc7f9a83",
+    "scope": "only the two task-specific live reward pytest nodes; one shared task Jittor cache; no download",
+    "cold_jit_gate": "Slurm preflight reports compute-node canonical cache path and full core/compat SHA build key; local controller claims after ready marker, then grants permission. The runner explicitly sets JT_BUILD_NVCC_PATH for isolated HOME and test writes warm marker after first successful CUDA inference.",
+    "jittor_home": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home-cuda12"
+  },
+  "updated_at_utc": "2026-11-05T17:24:47Z",
+  "sentencepiece_compatibility": {
+    "reason": "Pinned tokenizer.model includes literal NUL piece id 354; SentencePiece 0.2.2 rejects it while 0.2.0 loads it.",
+    "overlay": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/overrides/sentencepiece-0.2.0",
+    "scope": "Task-local PYTHONPATH overlay, applied to candidate and native Torch oracle subprocesses; shared envs unchanged."
+  },
+  "runner_sha256": "ea834b396698dec50478482dc5b096f5d13067b3e5053f1086c32702cc7f9a83",
+  "origin": "New downstream real CUDA/HTTP integration tests; invoke the repository inference and serving examples with offline pinned weights.",
+  "example_client_file": "examples/deploy/reward_model/client.py",
+  "example_client_sha256": "928c4c9f9dcd9a19926f552d7e3d14e2aab8b209eb5ed6698a92c7f6b14797ff",
+  "live_result": {
+    "job_id": "157386",
+    "slurm_state": "COMPLETED 0:0",
+    "pytest_exit_code": 0,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed": "00:01:04",
+    "candidate_score": 0.48905426263809204,
+    "native_torch_score": 0.489501953125,
+    "http_score": 0.48905426263809204,
+    "candidate_and_server_fallback_delta": 0,
+    "nodeids": [
+      "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference",
+      "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+    ],
+    "integration_test_sha256": "38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2",
+    "local_evidence_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-18/attempts/157386"
+  },
+  "receipt": "support/evidence/CUDA-18/test-acceptance-157386/receipt.json",
+  "receipt_sha256": "7983f9a4ffa6e1d5a8b1e0f763ee579d96fdb76e771baec37182ec25df5e8710"
+}
