@@ -1,0 +1,589 @@
+Collecting git+file:/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository@fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe
+  Cloning file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository (to revision fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe) to /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/tmp/pip-req-build-gck4yvth
+  Resolved file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository to commit fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: jittor-ms-swift
+  Building wheel for jittor-ms-swift (pyproject.toml): started
+  Building wheel for jittor-ms-swift (pyproject.toml): finished with status 'done'
+  Created wheel for jittor-ms-swift: filename=jittor_ms_swift-2.0.0.dev1-py3-none-any.whl size=11640 sha256=15ec35ee56aa43931735268166b77a6543b7c335267e995b3d3bd0da8d31ebe8
+  Stored in directory: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/xdg/pip/wheels/ee/1a/f9/6e2fd775c022ed05e6d2080874bff5683c76a330ef010a491e
+Successfully built jittor-ms-swift
+Installing collected packages: jittor-ms-swift
+Successfully installed jittor-ms-swift-2.0.0.dev1
+[i 1105 22:45:35.722141 08 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor
+[i 1105 22:45:35.722354 08 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1105 22:45:35.722478 08 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/default/cfg1bd8b6cc
+[i 1105 22:45:35.723186 08 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1105 22:45:35.723465 08 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1105 22:45:35.723669 08 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1105 22:45:35.738878 08 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1105 22:45:35.739129 08 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[e 1105 22:45:41.527526 08 compiler.py:382] jit_utils was rebuilt and cannot be reloaded in this process. Nothing else has run: rerun the same command.
+F
+=================================== FAILURES ===================================
+__________________ test_existing_lora_merge_export_and_infer ___________________
+
+    def test_existing_lora_merge_export_and_infer():
+        from runtime_context import runtime
+    
+        receipt = {
+            'status': 'running',
+            'official_nodeid': OFFICIAL_NODEID,
+            'official_test_path': str(OFFICIAL_TEST),
+            'official_test_sha256': sha256(OFFICIAL_TEST),
+            'test_classification': 'adapted_official_export_and_infer_workflow_existing_checkpoint_replaces_training',
+            'source_head': os.environ.get('CUDA06_SOURCE_HEAD'),
+            'base_model': str(BASE_MODEL),
+            'adapter_checkpoint': str(ADAPTER),
+            'sample_dataset': str(SAMPLE_DATASET),
+            'base_model_sha256': sha256(BASE_MODEL / 'model.safetensors'),
+            'adapter_config_sha256': sha256(ADAPTER / 'adapter_config.json'),
+            'adapter_weights_sha256': sha256(ADAPTER / 'adapter_model.safetensors'),
+            'sample_sha256': sha256(SAMPLE_DATASET),
+            'configuration': {
+                'backend': 'jittor', 'device': 'cuda', 'dtype': 'float32',
+                'model_type': 'qwen2', 'template': 'qwen', 'merge_lora': True,
+                'training_steps': 0, 'new_samples': False, 'downloads': False,
+                'comparison': 'adapter versus merged model logits for the identical one-row prompt',
+                'logit_atol': LOGIT_ATOL,
+            },
+            'outputs': {},
+        }
+    
+        try:
+            assert BASE_MODEL.is_dir(), BASE_MODEL
+            assert (ADAPTER / 'adapter_config.json').is_file(), ADAPTER
+            assert (ADAPTER / 'adapter_model.safetensors').is_file(), ADAPTER
+            assert SAMPLE_DATASET.is_file(), SAMPLE_DATASET
+            assert not MERGED_DIR.exists(), f'refusing to reuse existing export directory: {MERGED_DIR}'
+            assert os.environ.get('HF_HUB_OFFLINE') == '1'
+            assert os.environ.get('MODELSCOPE_OFFLINE') == '1'
+    
+>           with runtime('jittor', 'cuda', 'ms-swift', '4.5.2') as (torch, jt, identity):
+
+tools/task_cuda06_export_merge/test_merge_export.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/contextlib.py:137: in __enter__
+    return next(self.gen)
+tools/runtime_context.py:36: in runtime
+    import torch
+../../../../tasks/CUDA-06/export-merge/attempt-157176/site/torch/__init__.py:17: in <module>
+    import jittor as _jittor  # noqa: E402
+../../../../tasks/CUDA-06/export-merge/attempt-157176/site/jittor/__init__.py:107: in <module>
+    from .build import compiler
+../../../../tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compiler.py:975: in <module>
+    check_cache_compile()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def check_cache_compile():
+        files = [
+            "src/utils/cache_compile.cc",
+            "src/utils/log.cc",
+            "src/utils/tracer.cc",
+            "src/utils/jit_utils.cc",
+            "src/utils/str_utils.cc",
+        ]
+        if os.name == 'nt':
+            files = [ x.replace('/', '\\') for x in files ]
+        global jit_utils_core_files
+        jit_utils_core_files = files
+        output = jit_utils.cache_path+'/jit_utils_core'+extension_suffix
+        recompile = compile(cc_path, cc_flags+f" {opt_flags} ", files, output, True)
+        if recompile and jit_utils.cc:
+            # A non-zero code, because nothing the caller asked for was done. With
+            # exit 0 a CI job or a training script that touched src/utils/*.cc
+            # "succeeded" without running a single line of the user's program, and
+            # the only trace was one line of log among hundreds.
+            LOG.e("jit_utils was rebuilt and cannot be reloaded in this process. "
+                  "Nothing else has run: rerun the same command.")
+>           sys.exit(JIT_UTILS_UPDATED_EXIT_CODE)
+E           SystemExit: 3
+
+../../../../tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compiler.py:384: SystemExit
+=========================== short test summary info ============================
+FAILED tools/task_cuda06_export_merge/test_merge_export.py::test_existing_lora_merge_export_and_infer
+1 failed in 6.78s
+Jittor core initialized by rebuild on attempt 1; retrying in the same job/cache/site.
+[i 1105 22:45:42.730299 72 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor
+[i 1105 22:45:42.730507 72 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1105 22:45:42.730632 72 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/default/cfg1bd8b6cc
+[i 1105 22:45:42.731263 72 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1105 22:45:42.731569 72 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1105 22:45:42.731801 72 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1105 22:45:42.743234 72 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1105 22:45:42.743504 72 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+Compiling cuda backend(3/3) used: 2.222s eta: 0.000s
+Compiling jittor_core(2/248) used: 2.636s eta: 324.220sCompiling jittor_core(3/248) used: 4.624s eta: 377.606sCompiling jittor_core(4/248) used: 5.802s eta: 353.915sCompiling jittor_core(5/248) used: 7.029s eta: 341.598sCompiling jittor_core(6/248) used: 8.663s eta: 349.423sCompiling jittor_core(7/248) used: 9.469s eta: 325.995sCompiling jittor_core(8/248) used: 10.652s eta: 319.548sCompiling jittor_core(9/248) used: 11.561s eta: 306.996sCompiling jittor_core(10/248) used: 12.523s eta: 298.049sCompiling jittor_core(11/248) used: 13.527s eta: 291.446sCompiling jittor_core(12/248) used: 14.429s eta: 283.770sCompiling jittor_core(13/248) used: 15.337s eta: 277.241sCompiling jittor_core(14/248) used: 16.446s eta: 274.879sCompiling jittor_core(15/248) used: 17.585s eta: 273.161sCompiling jittor_core(16/248) used: 18.534s eta: 268.748sCompiling jittor_core(17/248) used: 19.772s eta: 268.673sCompiling jittor_core(18/248) used: 20.808s eta: 265.882sCompiling jittor_core(19/248) used: 21.877s eta: 263.678sCompiling jittor_core(20/248) used: 22.707s eta: 258.857sCompiling jittor_core(21/248) used: 23.572s eta: 254.804sCompiling jittor_core(22/248) used: 24.445s eta: 251.122sCompiling jittor_core(23/248) used: 25.233s eta: 246.846sCompiling jittor_core(24/248) used: 26.391s eta: 246.315sCompiling jittor_core(25/248) used: 28.011s eta: 249.859sCompiling jittor_core(26/248) used: 29.136s eta: 248.777sCompiling jittor_core(27/248) used: 30.074s eta: 246.163sCompiling jittor_core(28/248) used: 31.031s eta: 243.814sCompiling jittor_core(29/248) used: 32.019s eta: 241.800sCompiling jittor_core(30/248) used: 32.967s eta: 239.561sCompiling jittor_core(31/248) used: 34.096s eta: 238.669sCompiling jittor_core(32/248) used: 34.950s eta: 235.915sCompiling jittor_core(33/248) used: 35.879s eta: 233.760sCompiling jittor_core(34/248) used: 36.996s eta: 232.860sCompiling jittor_core(35/248) used: 37.870s eta: 230.467sCompiling jittor_core(36/248) used: 38.794s eta: 228.455sCompiling jittor_core(37/248) used: 40.032s eta: 228.289sCompiling jittor_core(38/248) used: 41.112s eta: 227.199sCompiling jittor_core(39/248) used: 42.351s eta: 226.956sCompiling jittor_core(40/248) used: 43.602s eta: 226.731sCompiling jittor_core(41/248) used: 44.485s eta: 224.595sCompiling jittor_core(42/248) used: 45.488s eta: 223.108sCompiling jittor_core(43/248) used: 46.269s eta: 220.587sCompiling jittor_core(44/248) used: 47.367s eta: 219.611sCompiling jittor_core(45/248) used: 49.774s eta: 224.537sCompiling jittor_core(46/248) used: 73.531s eta: 322.899sCompiling jittor_core(47/248) used: 78.217s eta: 334.501sCompiling jittor_core(48/248) used: 78.919s eta: 328.827sCompiling jittor_core(49/248) used: 79.780s eta: 324.004sCompiling jittor_core(50/248) used: 81.212s eta: 321.601sCompiling jittor_core(51/248) used: 81.681s eta: 315.511sCompiling jittor_core(52/248) used: 82.912s eta: 312.516sCompiling jittor_core(53/248) used: 84.402s eta: 310.537sCompiling jittor_core(54/248) used: 85.366s eta: 306.687sCompiling jittor_core(55/248) used: 86.211s eta: 302.521sCompiling jittor_core(56/248) used: 87.278s eta: 299.238sCompiling jittor_core(57/248) used: 87.745s eta: 294.021sCompiling jittor_core(58/248) used: 89.676s eta: 293.768sCompiling jittor_core(59/248) used: 92.110s eta: 295.065sCompiling jittor_core(60/248) used: 93.250s eta: 292.183sCompiling jittor_core(61/248) used: 94.256s eta: 288.949sCompiling jittor_core(62/248) used: 95.268s eta: 285.803sCompiling jittor_core(63/248) used: 95.932s eta: 281.706sCompiling jittor_core(64/248) used: 97.387s eta: 279.988sCompiling jittor_core(65/248) used: 98.015s eta: 275.950sCompiling jittor_core(66/248) used: 99.049s eta: 273.135sCompiling jittor_core(67/248) used: 99.521s eta: 268.855sCompiling jittor_core(68/248) used: 100.137s eta: 265.068sCompiling jittor_core(69/248) used: 100.940s eta: 261.858sCompiling jittor_core(70/248) used: 101.767s eta: 258.778sCompiling jittor_core(71/248) used: 102.586s eta: 255.742sCompiling jittor_core(72/248) used: 103.135s eta: 252.107sCompiling jittor_core(73/248) used: 103.862s eta: 248.984sCompiling jittor_core(74/248) used: 104.618s eta: 245.994sCompiling jittor_core(75/248) used: 107.198s eta: 247.270sCompiling jittor_core(76/248) used: 107.964s eta: 244.339sCompiling jittor_core(77/248) used: 108.962s eta: 241.980sCompiling jittor_core(78/248) used: 109.409s eta: 238.456sCompiling jittor_core(79/248) used: 110.860s eta: 237.156sCompiling jittor_core(80/248) used: 111.556s eta: 234.267sCompiling jittor_core(81/248) used: 112.606s eta: 232.163sCompiling jittor_core(82/248) used: 113.654s eta: 230.080sCompiling jittor_core(83/248) used: 114.472s eta: 227.565sCompiling jittor_core(84/248) used: 114.887s eta: 224.303sCompiling jittor_core(85/248) used: 115.259s eta: 221.026sCompiling jittor_core(86/248) used: 117.388s eta: 221.126sCompiling jittor_core(87/248) used: 118.232s eta: 218.797sCompiling jittor_core(88/248) used: 119.352s eta: 217.003sCompiling jittor_core(89/248) used: 120.894s eta: 215.979sCompiling jittor_core(90/248) used: 121.638s eta: 213.542sCompiling jittor_core(91/248) used: 122.231s eta: 210.881sCompiling jittor_core(92/248) used: 123.003s eta: 208.570sCompiling jittor_core(93/248) used: 123.703s eta: 206.172sCompiling jittor_core(94/248) used: 124.126s eta: 203.356sCompiling jittor_core(95/248) used: 124.796s eta: 200.986sCompiling jittor_core(96/248) used: 125.285s eta: 198.367sCompiling jittor_core(97/248) used: 126.008s eta: 196.157sCompiling jittor_core(98/248) used: 126.440s eta: 193.531sCompiling jittor_core(99/248) used: 127.807s eta: 192.356sCompiling jittor_core(100/248) used: 131.254s eta: 194.256sCompiling jittor_core(101/248) used: 132.000s eta: 192.119sCompiling jittor_core(102/248) used: 133.694s eta: 191.366sCompiling jittor_core(103/248) used: 136.548s eta: 192.228sCompiling jittor_core(104/248) used: 138.998s eta: 192.459sCompiling jittor_core(105/248) used: 140.281s eta: 191.050sCompiling jittor_core(106/248) used: 141.435s eta: 189.469sCompiling jittor_core(107/248) used: 144.122s eta: 189.917sCompiling jittor_core(108/248) used: 144.626s eta: 187.479sCompiling jittor_core(109/248) used: 145.567s eta: 185.631sCompiling jittor_core(110/248) used: 147.593s eta: 185.162sCompiling jittor_core(111/248) used: 148.524s eta: 183.313sCompiling jittor_core(112/248) used: 149.313s eta: 181.308sCompiling jittor_core(113/248) used: 150.262s eta: 179.517sCompiling jittor_core(114/248) used: 151.553s eta: 178.141sCompiling jittor_core(115/248) used: 152.430s eta: 176.288sCompiling jittor_core(116/248) used: 153.876s eta: 175.100sCompiling jittor_core(117/248) used: 154.654s eta: 173.159sCompiling jittor_core(118/248) used: 155.730s eta: 171.567sCompiling jittor_core(119/248) used: 156.827s eta: 170.006sCompiling jittor_core(120/248) used: 158.511s eta: 169.078sCompiling jittor_core(121/248) used: 159.372s eta: 167.275sCompiling jittor_core(122/248) used: 160.398s eta: 165.657sCompiling jittor_core(123/248) used: 162.223s eta: 164.860sCompiling jittor_core(124/248) used: 163.191s eta: 163.191sCompiling jittor_core(125/248) used: 163.893s eta: 161.271sCompiling jittor_core(126/248) used: 167.167s eta: 161.860sCompiling jittor_core(127/248) used: 168.321s eta: 160.369sCompiling jittor_core(128/248) used: 169.091s eta: 158.522sCompiling jittor_core(129/248) used: 172.249s eta: 158.896sCompiling jittor_core(130/248) used: 173.453s eta: 157.442sCompiling jittor_core(131/248) used: 174.125s eta: 155.516sCompiling jittor_core(132/248) used: 175.122s eta: 153.895sCompiling jittor_core(133/248) used: 175.828s eta: 152.032sCompiling jittor_core(134/248) used: 176.822s eta: 150.431sCompiling jittor_core(135/248) used: 177.486s eta: 148.563sCompiling jittor_core(136/248) used: 178.494s eta: 146.995sCompiling jittor_core(137/248) used: 179.228s eta: 145.214sCompiling jittor_core(138/248) used: 180.294s eta: 143.712sCompiling jittor_core(139/248) used: 181.089s eta: 142.005sCompiling jittor_core(140/248) used: 182.141s eta: 140.508sCompiling jittor_core(141/248) used: 183.797s eta: 139.477sCompiling jittor_core(142/248) used: 187.047s eta: 139.626sCompiling jittor_core(143/248) used: 188.574s eta: 138.464sCompiling jittor_core(144/248) used: 189.419s eta: 136.803sCompiling jittor_core(145/248) used: 190.249s eta: 135.143sCompiling jittor_core(146/248) used: 191.121s eta: 133.523sCompiling jittor_core(147/248) used: 192.124s eta: 132.004sCompiling jittor_core(148/248) used: 194.478s eta: 131.404sCompiling jittor_core(149/248) used: 195.288s eta: 129.755sCompiling jittor_core(150/248) used: 196.441s eta: 128.341sCompiling jittor_core(151/248) used: 197.919s eta: 127.140sCompiling jittor_core(152/248) used: 198.800s eta: 125.558sCompiling jittor_core(153/248) used: 201.361s eta: 125.028sCompiling jittor_core(154/248) used: 204.104s eta: 124.583sCompiling jittor_core(155/248) used: 204.726s eta: 122.836sCompiling jittor_core(156/248) used: 206.039s eta: 121.510sCompiling jittor_core(157/248) used: 207.725s eta: 120.401sCompiling jittor_core(158/248) used: 208.483s eta: 118.756sCompiling jittor_core(159/248) used: 209.087s eta: 117.036sCompiling jittor_core(160/248) used: 210.552s eta: 115.804sCompiling jittor_core(161/248) used: 211.228s eta: 114.142sCompiling jittor_core(162/248) used: 211.641s eta: 112.352sCompiling jittor_core(163/248) used: 212.083s eta: 110.595sCompiling jittor_core(164/248) used: 212.931s eta: 109.062sCompiling jittor_core(165/248) used: 213.442s eta: 107.368sCompiling jittor_core(166/248) used: 213.960s eta: 105.691sCompiling jittor_core(167/248) used: 214.896s eta: 104.231sCompiling jittor_core(168/248) used: 215.571s eta: 102.653sCompiling jittor_core(169/248) used: 216.362s eta: 101.140sCompiling jittor_core(170/248) used: 217.080s eta: 99.602sCompiling jittor_core(171/248) used: 217.930s eta: 98.132sCompiling jittor_core(172/248) used: 218.453s eta: 96.526sCompiling jittor_core(173/248) used: 219.173s eta: 95.017sCompiling jittor_core(174/248) used: 219.766s eta: 93.464sCompiling jittor_core(175/248) used: 220.397s eta: 91.937sCompiling jittor_core(176/248) used: 221.457s eta: 90.596sCompiling jittor_core(177/248) used: 222.191s eta: 89.128sCompiling jittor_core(178/248) used: 222.649s eta: 87.559sCompiling jittor_core(179/248) used: 223.307s eta: 86.079sCompiling jittor_core(180/248) used: 224.036s eta: 84.636sCompiling jittor_core(181/248) used: 225.173s eta: 83.351sCompiling jittor_core(182/248) used: 225.676s eta: 81.838sCompiling jittor_core(183/248) used: 226.204s eta: 80.346sCompiling jittor_core(184/248) used: 227.833s eta: 79.246sCompiling jittor_core(185/248) used: 227.898s eta: 77.609sCompiling jittor_core(186/248) used: 228.345s eta: 76.115sCompiling jittor_core(187/248) used: 228.758s eta: 74.622sCompiling jittor_core(188/248) used: 229.259s eta: 73.168sCompiling jittor_core(189/248) used: 229.738s eta: 71.717sCompiling jittor_core(190/248) used: 230.194s eta: 70.270sCompiling jittor_core(191/248) used: 231.325s eta: 69.034sCompiling jittor_core(192/248) used: 232.527s eta: 67.820sCompiling jittor_core(193/248) used: 233.557s eta: 66.558sCompiling jittor_core(194/248) used: 234.702s eta: 65.329sCompiling jittor_core(195/248) used: 236.196s eta: 64.197sCompiling jittor_core(196/248) used: 237.311s eta: 62.960sCompiling jittor_core(197/248) used: 238.486s eta: 61.740sCompiling jittor_core(198/248) used: 239.778s eta: 60.550sCompiling jittor_core(199/248) used: 240.443s eta: 59.205sCompiling jittor_core(200/248) used: 241.740s eta: 58.018sCompiling jittor_core(201/248) used: 242.820s eta: 56.779sCompiling jittor_core(202/248) used: 244.595s eta: 55.700sCompiling jittor_core(203/248) used: 245.342s eta: 54.386sCompiling jittor_core(204/248) used: 247.138s eta: 53.304sCompiling jittor_core(205/248) used: 248.022s eta: 52.024sCompiling jittor_core(206/248) used: 248.898s eta: 50.746sCompiling jittor_core(207/248) used: 249.705s eta: 49.458sCompiling jittor_core(208/248) used: 250.631s eta: 48.198sCompiling jittor_core(209/248) used: 251.697s eta: 46.967sCompiling jittor_core(210/248) used: 252.603s eta: 45.709sCompiling jittor_core(211/248) used: 253.986s eta: 44.538sCompiling jittor_core(212/248) used: 254.860s eta: 43.278sCompiling jittor_core(213/248) used: 255.772s eta: 42.028sCompiling jittor_core(214/248) used: 256.624s eta: 40.772sCompiling jittor_core(215/248) used: 257.353s eta: 39.501sCompiling jittor_core(216/248) used: 258.294s eta: 38.266sCompiling jittor_core(217/248) used: 259.215s eta: 37.031sCompiling jittor_core(218/248) used: 260.017s eta: 35.782sCompiling jittor_core(219/248) used: 260.930s eta: 34.552sCompiling jittor_core(220/248) used: 261.570s eta: 33.291sCompiling jittor_core(221/248) used: 262.268s eta: 32.042sCompiling jittor_core(222/248) used: 263.333s eta: 30.841sCompiling jittor_core(223/248) used: 264.130s eta: 29.611sCompiling jittor_core(224/248) used: 265.599s eta: 28.457sCompiling jittor_core(225/248) used: 266.421s eta: 27.234sCompiling jittor_core(226/248) used: 267.176s eta: 26.008sCompiling jittor_core(227/248) used: 268.507s eta: 24.840sCompiling jittor_core(228/248) used: 269.153s eta: 23.610sCompiling jittor_core(229/248) used: 269.826s eta: 22.387sCompiling jittor_core(230/248) used: 271.967s eta: 21.284sCompiling jittor_core(231/248) used: 273.300s eta: 20.113sCompiling jittor_core(232/248) used: 274.825s eta: 18.953sCompiling jittor_core(233/248) used: 276.380s eta: 17.793sCompiling jittor_core(234/248) used: 278.292s eta: 16.650sCompiling jittor_core(235/248) used: 279.662s eta: 15.471sCompiling jittor_core(236/248) used: 282.230s eta: 14.351sCompiling jittor_core(237/248) used: 283.742s eta: 13.169sCompiling jittor_core(238/248) used: 286.644s eta: 12.044sCompiling jittor_core(239/248) used: 290.212s eta: 10.928sCompiling jittor_core(240/248) used: 292.968s eta: 9.766sCompiling jittor_core(241/248) used: 294.210s eta: 8.546sCompiling jittor_core(242/248) used: 294.852s eta: 7.310sCompiling jittor_core(243/248) used: 296.907s eta: 6.109sCompiling jittor_core(244/248) used: 297.231s eta: 4.873sCompiling jittor_core(245/248) used: 297.662s eta: 3.645sCompiling jittor_core(246/248) used: 298.316s eta: 2.425sCompiling jittor_core(247/248) used: 299.545s eta: 1.213sCompiling jittor_core(248/248) used: 302.404s eta: 0.000s
+[i 1105 22:50:57.932745 72 device.cc:56] CUDA enabled.
+[i 1105 22:50:57.934565 72 init.cc:125] Found device architectures: [89,]
+Compiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(2/7) used: 2.294s eta: 5.734sCompiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(3/7) used: 3.045s eta: 4.060sCompiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(4/7) used: 3.777s eta: 2.833sCompiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(5/7) used: 4.549s eta: 1.819sCompiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(6/7) used: 5.377s eta: 0.896sCompiling gen_ops_cub_arg_reduce_cub_argsort_cub_cumsum_cub____hash3ccf67(7/7) used: 6.117s eta: 0.000s
+Compiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(2/11) used: 2.046s eta: 9.205sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(3/11) used: 3.227s eta: 8.604sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(4/11) used: 4.184s eta: 7.322sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(5/11) used: 5.383s eta: 6.460sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(6/11) used: 6.136s eta: 5.114sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(7/11) used: 7.375s eta: 4.214sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(8/11) used: 8.106s eta: 3.040sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(9/11) used: 9.195s eta: 2.043sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(10/11) used: 9.988s eta: 0.999sCompiling gen_ops_cublas_acc_matmul_cublas_batched_matmul_cu___hashad5f41(11/11) used: 10.937s eta: 0.000s
+Compiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(2/17) used: 3.830s eta: 28.727sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(3/17) used: 5.126s eta: 23.922sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(4/17) used: 6.301s eta: 20.477sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(5/17) used: 7.107s eta: 17.056sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(6/17) used: 8.294s eta: 15.205sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(7/17) used: 9.472s eta: 13.532sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(8/17) used: 10.663s eta: 11.996sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(9/17) used: 11.969s eta: 10.639sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(10/17) used: 13.248s eta: 9.273sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(11/17) used: 14.543s eta: 7.933sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(12/17) used: 15.698s eta: 6.541sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(13/17) used: 17.021s eta: 5.237sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(14/17) used: 17.764s eta: 3.807sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(15/17) used: 18.661s eta: 2.488sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(16/17) used: 19.989s eta: 1.249sCompiling gen_ops_cudnn_conv3d_backward_w_cudnn_conv3d_backw___hash78c3ee(17/17) used: 21.061s eta: 0.000s
+Compiling gen_ops_curand_random(3/6) used: 2.818s eta: 2.818sCompiling gen_ops_curand_random(4/6) used: 3.611s eta: 1.806sCompiling gen_ops_curand_random(5/6) used: 4.512s eta: 0.902sCompiling gen_ops_curand_random(6/6) used: 5.477s eta: 0.000s
+Compiling gen_ops_cufft_fft(3/5) used: 2.522s eta: 1.682sCompiling gen_ops_cufft_fft(4/5) used: 3.581s eta: 0.895sCompiling gen_ops_cufft_fft(5/5) used: 4.494s eta: 0.000s
+Compiling gen_ops_cusparse_spmmcoo_cusparse_spmmcsr(2/6) used: 2.144s eta: 4.288sCompiling gen_ops_cusparse_spmmcoo_cusparse_spmmcsr(3/6) used: 3.427s eta: 3.427sCompiling gen_ops_cusparse_spmmcoo_cusparse_spmmcsr(4/6) used: 4.362s eta: 2.181sCompiling gen_ops_cusparse_spmmcoo_cusparse_spmmcsr(5/6) used: 5.292s eta: 1.058sCompiling gen_ops_cusparse_spmmcoo_cusparse_spmmcsr(6/6) used: 6.162s eta: 0.000s
+[i 1105 22:51:58.798695 72 env_report.py:212] environment set 8 setting(s): backend_fallback='error' from backend_fallback [deprecated name], cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from JT_BUILD_NVCC_PATH, use_cuda='1' from JT_USE_CUDA, use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+[jittor.compat.shim] runtime: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/torch-shim/repository-add7d4a9654ba26d
+[w 1105 22:51:58.939818 72 integrations.py:10] external runtime patch vllm skipped: cannot import name 'vllm' from 'jittor.compat' (/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/compat/__init__.py)
+[INFO:swift] Successfully registered `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/swift/dataset/data/dataset_info.json`.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] Create the template for the infer_engine
+[INFO:swift] Successfully loaded /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-16/output/152928/candidate/swift-output/v0-20261104-023732/checkpoint-3/args.json.
+[INFO:swift] default_system: 'You are a helpful assistant.'
+[INFO:swift] max_length: 131072
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] Successfully loaded /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-16/output/152928/candidate/swift-output/v0-20261104-023732/checkpoint-3/args.json.
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+[INFO:swift] Setting args.lazy_tokenize: False
+[INFO:swift] args.output_dir: `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model`
+[INFO:swift] args: ExportArguments(use_ray=False, ray_exp_name=None, device_groups=None, model='/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B', model_type='qwen2', model_revision=None, task_type='causal_lm', torch_dtype=torch.float32, attn_impl=None, experts_impl=None, new_special_tokens=[], num_labels=None, problem_type=None, rope_scaling=None, device_map=None, max_memory={}, max_model_len=None, local_repo_path=None, init_strategy=None, template='qwen', system=None, max_length=131072, truncation_strategy='delete', max_pixels=None, agent_template=None, norm_bbox=None, use_chat_template=True, padding_side='right', padding_free=False, loss_scale='default', sequence_parallel_size=1, is_binary_loss_scale=None, template_backend='swift', response_prefix=None, enable_thinking=None, preserve_thinking=None, add_non_thinking_prefix=True, disable_ignore_empty_think=False, dataset=[], val_dataset=[], cached_dataset=[], cached_val_dataset=[], split_dataset_ratio=0.0, data_seed=42, dataset_num_proc=1, load_from_cache_file=False, dataset_shuffle=True, val_dataset_shuffle=False, streaming=False, interleave_prob=None, stopping_strategy='first_exhausted', shuffle_buffer_size=1000, download_mode='reuse_dataset_if_exists', columns={}, strict=False, remove_unused_columns=True, disable_auto_column_mapping=False, model_name=None, model_author=None, custom_dataset_info=[], quant_method=None, quant_bits=None, hqq_axis=None, bnb_4bit_compute_dtype=torch.float32, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_quant_storage=None, max_new_tokens=None, temperature=None, top_k=None, top_p=None, repetition_penalty=None, num_beams=1, stream=False, stop_words=[], logprobs=False, top_logprobs=None, structured_outputs_regex=None, tuner_backend='peft', tuner_type='lora', adapters=['/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-16/output/152928/candidate/swift-output/v0-20261104-023732/checkpoint-3'], external_plugins=[], custom_register_path=[], seed=42, model_kwargs={}, enable_npu_model_patch=True, load_args=True, load_data_args=False, packing=False, packing_length=None, packing_num_proc=1, packing_strategy='binpack', lazy_tokenize=False, use_hf=False, hub_token=None, ddp_timeout=18000000, ddp_backend=None, ignore_args_error=False, use_swift_lora=False, merge_lora=True, safe_serialization=True, max_shard_size='5GB', output_dir='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model', quant_n_samples=256, quant_batch_size=1, group_size=128, to_cached_dataset=False, template_mode='train', to_ollama=False, to_mcore=False, to_hf=False, mcore_model=None, mcore_adapter=None, thread_count=None, test_convert_precision=False, test_convert_dtype=torch.float32, save_missing_weights=False, push_to_hub=False, hub_model_id=None, hub_private_repo=False, commit_message='update files', to_peft_format=False, exist_ok=True)
+[INFO:swift] Global seed set to 42
+[INFO:swift] Start time of running main: 2026-11-05 22:57:32.811306
+[INFO:swift] swift.__version__: 4.5.2
+[INFO:swift] merge_device_map: None
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] default_system: 'You are a helpful assistant.'
+[INFO:swift] max_length: 131072
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] Merge LoRA...
+[INFO:swift] Saving merged weights...
+[INFO:swift] Successfully merged LoRA and saved in `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model`.
+[INFO:swift] End time of running main: 2026-11-05 22:57:55.072920
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] Create the template for the infer_engine
+[INFO:swift] Successfully loaded /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model/args.json.
+[INFO:swift] default_system: 'You are a helpful assistant.'
+[INFO:swift] max_length: 131072
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] Successfully loaded /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model/args.json.
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+[INFO:swift] Because len(args.val_dataset) > 0, setting split_dataset_ratio: 0.0
+[INFO:swift] Setting args.eval_human: False
+[INFO:swift] Setting args.lazy_tokenize: False
+[INFO:swift] args: InferArguments(use_ray=False, ray_exp_name=None, device_groups=None, model='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model', model_type='qwen2', model_revision=None, task_type='causal_lm', torch_dtype=torch.float32, attn_impl=None, experts_impl=None, new_special_tokens=[], num_labels=None, problem_type=None, rope_scaling=None, device_map=None, max_memory={}, max_model_len=None, local_repo_path=None, init_strategy=None, template='qwen', system=None, max_length=131072, truncation_strategy='delete', max_pixels=None, agent_template=None, norm_bbox=None, use_chat_template=True, padding_side='right', padding_free=False, loss_scale='default', sequence_parallel_size=1, is_binary_loss_scale=None, template_backend='swift', response_prefix=None, enable_thinking=None, preserve_thinking=None, add_non_thinking_prefix=True, disable_ignore_empty_think=False, dataset=[], val_dataset=['/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/inputs/cuda16-qwen2-0.5b-first-row.jsonl'], cached_dataset=[], cached_val_dataset=[], split_dataset_ratio=0.0, data_seed=42, dataset_num_proc=1, load_from_cache_file=False, dataset_shuffle=True, val_dataset_shuffle=False, streaming=False, interleave_prob=None, stopping_strategy='first_exhausted', shuffle_buffer_size=1000, download_mode='reuse_dataset_if_exists', columns={}, strict=False, remove_unused_columns=True, disable_auto_column_mapping=False, model_name=None, model_author=None, custom_dataset_info=[], quant_method=None, quant_bits=None, hqq_axis=None, bnb_4bit_compute_dtype=torch.float32, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_quant_storage=None, max_new_tokens=16, temperature=0, top_k=None, top_p=None, repetition_penalty=None, num_beams=1, stream=False, stop_words=[], logprobs=False, top_logprobs=None, structured_outputs_regex=None, tuner_backend='peft', tuner_type='lora', adapters=[], external_plugins=[], custom_register_path=[], seed=42, model_kwargs={}, enable_npu_model_patch=True, load_args=True, load_data_args=False, packing=False, packing_length=None, packing_num_proc=1, packing_strategy='binpack', lazy_tokenize=False, use_hf=False, hub_token=None, ddp_timeout=18000000, ddp_backend=None, ignore_args_error=False, use_swift_lora=False, vllm_gpu_memory_utilization=0.9, vllm_tensor_parallel_size=1, vllm_pipeline_parallel_size=1, vllm_enable_expert_parallel=False, vllm_max_num_seqs=256, vllm_max_model_len=None, vllm_disable_custom_all_reduce=True, vllm_enforce_eager=False, vllm_limit_mm_per_prompt=None, vllm_max_lora_rank=16, vllm_enable_prefix_caching=None, vllm_use_async_engine=False, vllm_quantization=None, vllm_reasoning_parser=None, vllm_disable_cascade_attn=False, vllm_mm_processor_cache_gb=None, vllm_speculative_config=None, vllm_engine_kwargs={}, vllm_data_parallel_size=1, sglang_tp_size=1, sglang_pp_size=1, sglang_dp_size=1, sglang_ep_size=1, sglang_enable_ep_moe=False, sglang_mem_fraction_static=None, sglang_context_length=None, sglang_disable_cuda_graph=False, sglang_quantization=None, sglang_kv_cache_dtype='auto', sglang_enable_dp_attention=False, sglang_disable_custom_all_reduce=True, sglang_speculative_algorithm=None, sglang_speculative_num_steps=None, sglang_speculative_eagle_topk=None, sglang_speculative_num_draft_tokens=None, lmdeploy_tp=1, lmdeploy_session_len=None, lmdeploy_cache_max_entry_count=0.8, lmdeploy_quant_policy=0, lmdeploy_vision_batch_size=1, merge_lora=False, safe_serialization=True, max_shard_size='5GB', infer_backend='transformers', result_path='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/infer-results.jsonl', write_batch_size=1000, metric=None, max_batch_size=1, val_dataset_sample=1, reranker_use_activation=True)
+[INFO:swift] Global seed set to 42
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] default_system: 'You are a helpful assistant.'
+[INFO:swift] max_length: 131072
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+[INFO:swift] model: Qwen2ForCausalLM(
+    model: Qwen2Model(
+        embed_tokens: Embedding()
+        layers: Sequential(
+            0: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            1: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            2: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            3: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            4: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            5: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            6: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            7: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            8: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            9: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            10: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            11: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            12: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            13: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            14: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            15: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            16: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            17: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            18: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            19: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            20: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            21: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            22: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+            23: Qwen2DecoderLayer(
+                self_attn: Qwen2Attention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: Qwen2MLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+                post_attention_layernorm: Qwen2RMSNorm((896,), eps=1e-06)
+            )
+        )
+        norm: Qwen2RMSNorm((896,), eps=1e-06)
+        rotary_emb: Qwen2RotaryEmbedding()
+    )
+    lm_head: Linear()
+)
+[INFO:swift] Start time of running main: 2026-11-05 22:59:17.696855
+[INFO:swift] swift.__version__: 4.5.2
+[INFO:swift] request_config: RequestConfig(max_tokens=16, temperature=0, top_k=None, top_p=None, min_p=None, repetition_penalty=None, num_beams=1, stop=[], seed=None, stream=False, logprobs=False, top_logprobs=None, prompt_logprobs=None, n=1, best_of=None, presence_penalty=0.0, frequency_penalty=0.0, length_penalty=1.0, return_details=False, structured_outputs_regex=None)
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 1 examples [00:00, 433.47 examples/s]
+Map:   0%|          | 0/1 [00:00<?, ? examples/s]Map: 100%|██████████| 1/1 [00:00<00:00, 191.78 examples/s]
+[INFO:swift] val_dataset: Dataset({
+    features: ['messages', 'dataset'],
+    num_rows: 1
+})
+  0%|          | 0/1 [00:00<?, ?it/s]100%|██████████| 1/1 [00:00<00:00,  3.09it/s]100%|██████████| 1/1 [00:00<00:00,  3.09it/s]
+{'num_prompt_tokens': 27, 'num_generated_tokens': 16, 'num_samples': 1, 'runtime': 0.32618239894509315, 'samples/s': 3.0657693463353666, 'tokens/s': 49.052309541365865}
+[INFO:swift] The inference results have been saved to result_path: `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/infer-results.jsonl`.
+[INFO:swift] End time of running main: 2026-11-05 22:59:18.079838
+.
+=============================== warnings summary ===============================
+tools/task_cuda06_export_merge/test_merge_export.py::test_existing_lora_merge_export_and_infer
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: backend_fallback -> JT_BACKEND_FALLBACK, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 1 warning in 816.78s (0:13:36)

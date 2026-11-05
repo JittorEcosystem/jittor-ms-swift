@@ -1,0 +1,13 @@
+{
+  "config.json": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model/config.json",
+    "bytes": 1253,
+    "sha256": "e07bb79ee139b5139461aaa169a65721d83a986e3acce0eb9f7b2ca3934e0235"
+  },
+  "model.safetensors": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/merged-model/model.safetensors",
+    "bytes": 1976163462,
+    "sha256": "ae01a30c29ad91f1341540efc3b240a0b1c1be3bff70437e9e8d669682ed4c5d"
+  },
+  "adapter_files_absent": true
+}

@@ -1,0 +1,4 @@
+  Running command git clone --filter=blob:none --quiet file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/tmp/pip-req-build-gck4yvth
+  warning: filtering not recognized by server, ignoring
+  Running command git rev-parse -q --verify 'fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe^{commit}'
+  fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe

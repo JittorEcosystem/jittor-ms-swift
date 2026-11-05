@@ -1,0 +1,23 @@
+{
+  "slurm_job_id": "157176",
+  "execution_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "bundle": {
+    "path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/export-merge/source/source-fc5bc2c.bundle",
+    "sha256": "c3f01ca6c6fc506ba56f625c9bfea93bd6a666be91449f3b2a78ae8d54b066f2",
+    "contains_complete_history": true,
+    "reconstructed_and_checked_out": true
+  },
+  "execution_repository_ref": "refs/heads/cuda/task-c06-export-merge",
+  "executed_test": "tools/task_cuda06_export_merge/test_merge_export.py",
+  "executed_test_sha256": "e16b539ab33a2e74094c2c07d0aaacc85644c0f4a2c2fc8c9614ee226275e9e6",
+  "executed_test_git_blob": "5eddff48e22bf4ae4cfe1d4c813a33d44543e33c",
+  "executed_runner": "tools/task_cuda06_export_merge/run.sbatch",
+  "executed_runner_sha256": "bc65e1d8cbb6ad34fb580d509ac0823e262d5355439c38e5214061d7ff7935c4",
+  "executed_runner_git_blob": "2a81aee29758117a6a5f095f85af9f35a1da0fb3",
+  "source_reconstruction": "git clone --no-checkout source-fc5bc2c.bundle; git checkout --detach fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "slurm_logs_sha256": {
+    "slurm.out": "666cc2e3c8f04fc54e11192f9a4ede5997d9a00bb05719d55a25cde56cfb4162",
+    "slurm.err": "c3558bf3fce837aae79268e4ec5bef12acf198d772f78a74e535d5c7d2a0cec8"
+  },
+  "receipt_sha256": "451227f1543444cfe514d41feadf32694fdf390cfb6e613e4430f99e349d4df5"
+}

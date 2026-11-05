@@ -1,0 +1,55 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tools/task_cuda06_export_merge/test_merge_export.py::test_existing_lora_merge_export_and_infer"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157176",
+    "receipt": "support/evidence/CUDA-06/export-merge-157176/acceptance.json",
+    "scope": "Adapted official export/infer workflow; existing CUDA16checkpoint replaces original training; new exact-prompt prefill comparison, not unchanged official test."
+  },
+  "executed_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "source_bundle_sha256": "c3f01ca6c6fc506ba56f625c9bfea93bd6a666be91449f3b2a78ae8d54b066f2",
+  "core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_sha256": "e16b539ab33a2e74094c2c07d0aaacc85644c0f4a2c2fc8c9614ee226275e9e6",
+  "runner_sha256": "bc65e1d8cbb6ad34fb580d509ac0823e262d5355439c38e5214061d7ff7935c4",
+  "exact_command": "python -m pytest -q -s tools/task_cuda06_export_merge/test_merge_export.py",
+  "exit_code": 0,
+  "pytest_summary": "1 passed in816.78s",
+  "junit": "not emitted by original command; real pytest stdout retained",
+  "device": "NVIDIA RTX4090/cscg-qh04/cuda0",
+  "training_steps": 0,
+  "fallback": [
+    0,
+    0
+  ],
+  "adapter_parameters_cuda": 626,
+  "merged_parameters_cuda": 290,
+  "logits_comparison": {
+    "shape": [
+      1,
+      151936
+    ],
+    "max_abs_difference": 1.52587890625e-05,
+    "atol": 0.0003,
+    "passed": true
+  },
+  "limitations": "Single local Qwen2-0.5B FP32 fixed adapter/one row; existing frozen atol3e-4 applies to last-token prefill logits only. No original training, quality, fresh-process reload, quantization, multi-adapter or multiGPU claim. Runtime source/installPEP610/RECORD are originalfc5, not later delivery commit.",
+  "files": {
+    "source-manifest.json": "e9a904327b876a746edab1fd1986924339e6df952c489c1b233fd1c582f62401",
+    "export-verification.json": "347b71298fa800afa22ef344c1d2d1a984a6d1531d280eb475b3d20bf6e3b191",
+    "frozen-contract-job157176.json": "df7fc586973f84fbe698a9cb3700d7739abf92cd269afecedb3a3637f5da3780",
+    "slurm.err": "c3558bf3fce837aae79268e4ec5bef12acf198d772f78a74e535d5c7d2a0cec8",
+    "infer-results.jsonl": "901e0a71a1e81c1beed081f07db2e9ab76c229dab70d2a6e2e8bc1d2c9ac09cb",
+    "cuda16-qwen2-0.5b-first-row.jsonl": "d8ef20cae8098121a2a736deeb282bf30e1b69193afaa82b99bf8a6f4aaaad12",
+    "slurm.out": "666cc2e3c8f04fc54e11192f9a4ede5997d9a00bb05719d55a25cde56cfb4162",
+    "pytest-init-2.log": "150f615452f19c93266d61537887405ef3539a660f0e07a1676997b86db5d174",
+    "contract.json": "95f12964f2fd1c7421879cf21e8ddf5ca9c14a67c8e702bee2c96c7fcb4ab3c1",
+    "receipt.json": "451227f1543444cfe514d41feadf32694fdf390cfb6e613e4430f99e349d4df5"
+  }
+}

@@ -1671,6 +1671,14 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "旧CUDA已完成LoRA load/merge，输出token完全一致，零fallback；同批cache/增量logits亦有核对。",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "job_id": "157176",
+          "source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "core_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "training_steps": 0,
+          "fallback": 0,
+          "logits_maxabs": 1.52587890625e-05
         }
       ],
       "evidence": [
@@ -1713,14 +1721,28 @@
           "id": "bcf1de8417d94e41",
           "sha256": "f621a08c604a6ea4addefc36ac7535e6524aeb09445c8b1cf4048debe48b116d",
           "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cuda06-export-157176",
+          "archive_filename": "support/evidence/CUDA-06/export-merge-157176/acceptance.json",
+          "sha256": "8f9548eaf2e8115957f7d97ca06259c6e081cca4f5dd500a0a5416b1720176d1"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_cuda06_export_merge/test_merge_export.py::test_existing_lora_merge_export_and_infer"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157176",
+        "receipt": "support/evidence/CUDA-06/export-merge-157176/acceptance.json",
+        "scope": "Adapted official export/infer workflow; existing CUDA16checkpoint replaces original training; new exact-prompt prefill comparison, not unchanged official test."
       }
     },
     "examples/train/pretrain": {

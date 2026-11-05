@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-06",
+  "historical_configuration": "examples/export/merge_lora.sh",
+  "status": "passed",
+  "candidate_nodeid": "tests/export/test_quant.py::test_lora_merge_export_minimal",
+  "candidate_test_file": "upstream/snapshot/tests/export/test_quant.py",
+  "candidate_test_sha256": "8539fdab3ec359d8c67dcd424e3799ac52ae9a3edbb4d8a8c110fac228ed2f50",
+  "candidate_test_classification": "adapted_official_merge_and_infer_workflow_existing_checkpoint_replaces_training",
+  "official_test_has_training": true,
+  "upstream_lock_path": "jittor-ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/upstream/lock.json",
+  "upstream_lock_sha256": "3edb46f6cc63974e59a329bde0b57a37bee21c85f3abd46f20edccbeb1dcf84b",
+  "baseline_repo_commit": "8870a57f38fa58b27615ce51e387e47be7e6baa8",
+  "separate_branch": "cuda/task-c06-export-merge",
+  "sample_assets": {
+    "base_model": "Qwen/Qwen2-0.5B",
+    "base_model_path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "base_weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "adapter_checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-16/output/152928/candidate/swift-output/v0-20261104-023732/checkpoint-3",
+    "adapter_config_sha256": "7a30a4302a6f1fd5632bfe4af9ad127ef75304c7987e0fe8403986467881ecec",
+    "adapter_weights_sha256": "9ff7c94135330609ae35c399f783a451aa997b8929e2f8a858b770d8a00c44c4",
+    "adapter_recipe": {
+      "precision": "float32",
+      "tuner": "LoRA",
+      "rank": 8,
+      "alpha": 32,
+      "dropout": 0.0,
+      "neftune_alpha": 5.0,
+      "training_steps": 3,
+      "seed": 2026
+    },
+    "sample_source": "CUDA-16 approved fixed train.jsonl fixture, first row only; exact row copy, no new prompt/content",
+    "source_dataset_sha256": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+    "single_row_sample_sha256": "d8ef20cae8098121a2a736deeb282bf30e1b69193afaa82b99bf8a6f4aaaad12",
+    "new_sample_content": false
+  },
+  "runtime": {
+    "backend": "jittor",
+    "device": "cuda",
+    "gpu_count": 1,
+    "inference_backend": "transformers",
+    "dtype": "float32",
+    "training_steps": 0,
+    "downloads": false,
+    "model_type": "qwen2",
+    "template": "qwen"
+  },
+  "official_workflow_reused": [
+    "swift.export_main(ExportArguments(... merge_lora=True ...))",
+    "swift.infer_main(InferArguments(... val_dataset=[local one-row fixture] ...))"
+  ],
+  "adaptations": [
+    "Skip only official test training phase; use already-existing CUDA-16 adapter checkpoint.",
+    "Explicitly bind local base model path, model_type=qwen2 and template=qwen for offline reproducibility.",
+    "Replace test prediction dataset with one exact row copied from the already-approved CUDA-16 local fixture."
+  ],
+  "assertions": [
+    "Merged export produces a separate model config and safetensors weights, with no adapter_config or adapter_model files.",
+    "Reopen base+adapter and merged exports in independent TransformersEngine instances; all named parameters are Jittor variables on CUDA.",
+    "Both model forwards yield finite logits for the identical prompt; maximum absolute logit difference <= 3e-4 (existing CUDA-16 fixed comparator atol).",
+    "Both adapter and merged models produce nonempty greedy text and a final finish reason for the same fixed prompt.",
+    "Official infer_main completes against the one-row local dataset and writes exactly one nonempty result record.",
+    "Jittor backend fallback counter does not change; offline mode is enabled for model and dataset hubs."
+  ],
+  "not_covered": [
+    "Official two-step training portion of test_lora_merge_export_minimal.",
+    "The broader multi-adapter weighted merge behavior in skipped TestPeft.test_lora_merge.",
+    "Other models, dtypes, LoRA rank/alpha, quantized merges, quantization export, or multi-GPU.",
+    "Generalization or quality; inference row is a smoke fixture and overlaps prior training data."
+  ],
+  "tolerance_provenance": "Absolute atol=3e-4 is reused from the approved CUDA-16 backend comparison; applying it here to same-runtime prefill logits is a new task-specific fidelity check, documented separately from the original backend comparison.",
+  "official_upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "execution": {
+    "successful_job_id": "157176",
+    "initialization_attempts": [
+      "157173",
+      "157175"
+    ],
+    "successful_job_state": "COMPLETED",
+    "successful_job_exit_code": "0:0",
+    "source_head": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "runtime_hardware": "NVIDIA GeForce RTX 4090",
+    "result": "1 passed in 816.78s",
+    "max_abs_logit_difference": 1.52587890625e-05,
+    "logit_atol": 0.0003,
+    "official_infer_result_count": 1,
+    "exported_weights_sha256": "ae01a30c29ad91f1341540efc3b240a0b1c1be3bff70437e9e8d669682ed4c5d",
+    "adapter_files_absent": true,
+    "archive_dir": "artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/export-merge/attempt-157176",
+    "source_bundle": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/export-merge/source/source-fc5bc2c.bundle",
+    "source_bundle_sha256": "c3f01ca6c6fc506ba56f625c9bfea93bd6a666be91449f3b2a78ae8d54b066f2",
+    "executed_test_sha256": "e16b539ab33a2e74094c2c07d0aaacc85644c0f4a2c2fc8c9614ee226275e9e6",
+    "executed_runner_sha256": "bc65e1d8cbb6ad34fb580d509ac0823e262d5355439c38e5214061d7ff7935c4",
+    "reconstructed_source_verified": true
+  }
+}
