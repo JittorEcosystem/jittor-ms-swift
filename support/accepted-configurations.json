@@ -3363,6 +3363,14 @@
           ],
           "summary": "Job 151817; native Torch CUDA score 0.489501953125 vs Jittor CUDA score 0.48905426263809204; absolute delta 0.000447690486907959 within existing atol=0.005 / rtol=0.005; all parameters CUDA-resident; fallback 0.",
           "result_at_recorded_revision": "bounded_native_jittor_reward_score_pass"
+        },
+        {
+          "job_id": "157386",
+          "test_source_base": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2 plus exact task-local test/client/runner hashes; not a clean executed 8d2 checkout",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "sentencepiece": "task-local0.2.0",
+          "fallback": 0
         }
       ],
       "evidence": [
@@ -3377,13 +3385,27 @@
           "sha256": "e8efbbc7153af4c7f26578e7fbbafe38e6e07765f55f5b36a29c7ed3af3f4da2",
           "archive_filename": "compare_reward_serving.py",
           "description": "Reproducible numerical/protocol comparator used by job 151817."
+        },
+        {
+          "id": "cuda18-live157386",
+          "archive_filename": "support/evidence/CUDA-18/test-acceptance-157386/coordinator-acceptance.json",
+          "sha256": "cdf71b31d282f9ef068956a03ba22901a5778d138c06834127e402d21bc095d8"
         }
       ],
       "limitations_zh": "仅覆盖记录的模型revision、FP16、固定单条输入和单张RTX 4090；未验证其他输入/精度、批量或并发推理、多GPU、训练或整个官方示例目录。",
       "limitations_en": "Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_cuda18_reward_integration.py::test_reward_inference_example_matches_native_cuda_reference"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157386",
+        "receipt": "support/evidence/CUDA-18/test-acceptance-157386/coordinator-acceptance.json",
+        "scope": "Dedicated real CUDA reward example regression on the original fixed InternLM2 FP16 local snapshot; independent native CUDA reference and one non-streaming HTTP request."
       }
     },
     "examples/deploy/reward_model": {
@@ -3411,6 +3433,14 @@
           ],
           "summary": "Job 151817; HTTP listed the served model, returned one finite choice and token usage (39 prompt / 1 completion / 40 total); HTTP score 0.48905426263809204 exactly matched direct Jittor; server fallback 0.",
           "result_at_recorded_revision": "bounded_http_reward_serving_pass"
+        },
+        {
+          "job_id": "157386",
+          "test_source_base": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2 plus exact task-local test/client/runner hashes; not a clean executed 8d2 checkout",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "sentencepiece": "task-local0.2.0",
+          "fallback": 0
         }
       ],
       "evidence": [
@@ -3425,13 +3455,27 @@
           "sha256": "e8efbbc7153af4c7f26578e7fbbafe38e6e07765f55f5b36a29c7ed3af3f4da2",
           "archive_filename": "compare_reward_serving.py",
           "description": "Reproducible numerical/protocol comparator used by job 151817."
+        },
+        {
+          "id": "cuda18-live157386",
+          "archive_filename": "support/evidence/CUDA-18/test-acceptance-157386/coordinator-acceptance.json",
+          "sha256": "cdf71b31d282f9ef068956a03ba22901a5778d138c06834127e402d21bc095d8"
         }
       ],
       "limitations_zh": "仅覆盖同一模型revision、FP16、一个固定非流式请求、单服务进程和单张RTX 4090；未测多请求并发、流式响应、吞吐/延迟基准、模型热切换、多GPU或完整服务特性。",
       "limitations_en": "Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_cuda18_reward_integration.py::test_reward_http_service_matches_direct_cuda_score"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157386",
+        "receipt": "support/evidence/CUDA-18/test-acceptance-157386/coordinator-acceptance.json",
+        "scope": "Dedicated real CUDA reward example regression on the original fixed InternLM2 FP16 local snapshot; independent native CUDA reference and one non-streaming HTTP request."
       }
     },
     "examples/deploy/lora": {

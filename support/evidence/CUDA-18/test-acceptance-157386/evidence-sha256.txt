@@ -1,0 +1,5 @@
+ee66544b683ca7f00047aef9c1fce256f5512dd148dc60baadbe73f94f4a9f5a  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/runtime.txt
+8bde6e39c172faa851b7a6e38c363a5608c928e55b06d0e0ef01203696189970  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/model-manifest-check.log
+2dba46c69ca1fd6fc3b29e68cc9df7da52333da9f025be5c32983312392e0555  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/live-reward-pytest.log
+777917ee179d30807663c34b9194aa6ad287ff288b5e4edd04089c0e968d7645  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/junit.xml
+9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/pytest-exit-code.txt

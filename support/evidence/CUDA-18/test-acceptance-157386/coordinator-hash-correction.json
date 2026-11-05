@@ -1,0 +1,7 @@
+{
+  "field": "receipt.json.sha256.runtime.txt",
+  "original_receipt_value": "ee66544b683ca7f00047aef1c9fce256f5512dd148dc60baadbe73f94f4a9f5a",
+  "actual_original_bytes_sha256": "ee66544b683ca7f00047aef9c1fce256f5512dd148dc60baadbe73f94f4a9f5a",
+  "bytes": 5380,
+  "verification": "Original evidence-sha256.txt agrees with original runtime bytes. Original receipt is preserved unchanged; two transposed hash digits corrected by this independent index, no run or byte content changed."
+}

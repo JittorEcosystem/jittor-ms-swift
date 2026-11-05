@@ -1,0 +1,74 @@
+job_id=157386
+node=cscg-qh04
+slurm_node=cscg-qh04
+python=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python
+Python 3.11.15
+Name: ms_swift
+Version: 4.5.2
+Summary: Swift: Scalable lightWeight Infrastructure for Fine-Tuning
+Home-page: https://github.com/modelscope/ms-swift
+Author: DAMO ModelScope teams
+Author-email: contact@modelscope.cn
+License: Apache License 2.0
+Location: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages
+Requires: accelerate, addict, aiohttp, attrdict, binpacking, charset_normalizer, cpm_kernels, dacite, datasets, einops, fastapi, gradio, importlib_metadata, json_repair, matplotlib, modelscope, nltk, numpy, openai, oss2, pandas, peft, pillow, PyYAML, requests, rouge, safetensors, scipy, sentencepiece, simplejson, sortedcontainers, tensorboard, tiktoken, tqdm, transformers, transformers_stream_generator, trl, uvicorn, zstandard
+Required-by: jittor-ms-swift
+---
+Name: jittor
+Version: 2.0.2
+Summary: a Just-in-time(JIT) deep learning framework
+Home-page: http://jittor.org
+Author: 
+Author-email: Jittor Group <ran.donglang@gmail.com>
+License: 
+Location: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages
+Requires: astunparse, numpy, pillow, tqdm
+Required-by: jittor-compat, jittor-ms-swift, jittor-torch
+---
+Name: jittor-compat
+Version: 2.0.2
+Summary: Independent Torch frontend using Jittor's native Var/Op graph
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages
+Requires: jittor
+Required-by: jittor-ms-swift
+---
+Name: pytest
+Version: 7.4.4
+Summary: pytest: simple powerful testing with Python
+Home-page: https://docs.pytest.org/en/latest/
+Author: Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin and others
+Author-email: 
+License: MIT
+Location: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages
+Requires: iniconfig, packaging, pluggy
+Required-by: 
+repository_commit=2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2
+swift_source_commit=ff5128777dd3dc5538f1a95fbcc29442c327d7d2
+core_commit=fa124604ffbca11ec2236b647d0725621d5b1298
+compat_commit=f82913e38fbf0487e64a898449a75e1021e520c4
+core_direct_url={"url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare", "vcs_info": {"commit_id": "fa124604ffbca11ec2236b647d0725621d5b1298", "requested_revision": "fa124604ffbca11ec2236b647d0725621d5b1298", "vcs": "git"}}compat_direct_url={"subdirectory": "compat", "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare", "vcs_info": {"commit_id": "f82913e38fbf0487e64a898449a75e1021e520c4", "requested_revision": "f82913e38fbf0487e64a898449a75e1021e520c4", "vcs": "git"}}model_revision=eba9b5440705a17171b98e729ffa4596b92f6885
+model_path=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward
+jittor_home=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home-cuda12
+cache_root=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/jittor-home-cuda12/.cache/jittor
+nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+sentencepiece_overlay=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/overrides/sentencepiece-0.2.0
+sentencepiece_version=0.2.0
+sentencepiece_overlay_sha256=6fa162841939d15c7b09e5df5652cff1e550416e0ee845df912cdd3d5043e2c3
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2023 NVIDIA Corporation
+Built on Tue_Aug_15_22:02:13_PDT_2023
+Cuda compilation tools, release 12.2, V12.2.140
+Build cuda_12.2.r12.2/compiler.33191640_0
+model_total_bytes=3400813975
+GPU 0: NVIDIA GeForce RTX 4090 (UUID: GPU-d813000b-1bfa-885e-cd61-0de97b365732)
+7a6afbfb035dcd5b30130200d4d42aeda078b252ccf19821dc1b8b8469d6277c  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/model-snapshot-manifest.tsv
+8bde6e39c172faa851b7a6e38c363a5608c928e55b06d0e0ef01203696189970  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157386/model-manifest-check.log
+38984ec0d05ab9e01106c035ccb52ada2401afbc52f45f08d15dbbcea5145fd2  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/repository-snapshot/tests/test_cuda18_reward_integration.py
+dcd18efb188cfa89a45ae6bffc08c09c482a6187eb2b8dd41e6ee3479939bf42  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/repository-snapshot/examples/infer/demo_reward_model.py
+3f3ce881a46f5ebcb8d5ee6a203266dd90a86b011d080f0ffb20f41499451543  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/repository-snapshot/examples/deploy/reward_model/server.sh
+928c4c9f9dcd9a19926f552d7e3d14e2aab8b209eb5ed6698a92c7f6b14797ff  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261104/repository-snapshot/examples/deploy/reward_model/client.py
+warm_cache_proof=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/test-acceptance-20261105/runs/157361/jit-warmup-complete

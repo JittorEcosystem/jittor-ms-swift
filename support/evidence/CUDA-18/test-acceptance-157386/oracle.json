@@ -1,0 +1,27 @@
+{
+  "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+  "model_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-18/models/internlm2-1_8b-reward",
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello! What's your name?"
+    },
+    {
+      "role": "assistant",
+      "content": "My name is InternLM2! A helpful AI assistant. What can I do for you?"
+    }
+  ],
+  "score": 0.489501953125,
+  "backend": "torch",
+  "parameter_count": 1699581952,
+  "parameter_dtypes": [
+    "float16"
+  ],
+  "all_parameters_on_cuda": true,
+  "torch_version": "2.11.0+cu130",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "job_id": "157386",
+  "node": "cscg-qh04",
+  "fallback_before": null,
+  "fallback_after": null
+}

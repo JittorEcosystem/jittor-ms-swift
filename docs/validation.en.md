@@ -626,7 +626,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Bounded one-request Swift HTTP serving of the pinned FP16 InternLM2 reward model, compared against the direct Jittor score. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested. |
+| NVIDIA / CUDA | Bounded one-request Swift HTTP serving of the pinned FP16 InternLM2 reward model, compared against the direct Jittor score. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -842,7 +842,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Bounded FP16 single-GPU InternLM2 reward scoring for one fixed conversation, compared against an independent native CUDA PyTorch reference. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified. |
+| NVIDIA / CUDA | Bounded FP16 single-GPU InternLM2 reward scoring for one fixed conversation, compared against an independent native CUDA PyTorch reference. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

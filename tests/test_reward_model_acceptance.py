@@ -154,9 +154,10 @@ class RewardModelAcceptanceTest(unittest.TestCase):
 
             @property
             def models(self):
-                return [{'id': 'internlm2-1_8b-reward'}]
+                return ['internlm2-1_8b-reward']
 
-            def infer(self, requests):
+            def infer(self, requests, *, model):
+                self_test.assertEqual(model, 'internlm2-1_8b-reward')
                 self_test.assertEqual(len(requests), 1)
                 return [response]
 
