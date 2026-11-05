@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-28",
+  "status": "strict_fp64_gate_passed_on_uninstrumented_production_path",
+  "candidate": {
+    "new_repository_commit": "3cf75f004f471955410fad4e3bfd18a942cce789",
+    "framework_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "compat_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+    "swift_version": "4.5.2",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "execution": {
+    "job_id": "155418",
+    "node": "cscg-qh04",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "torch_version": "2.0.2",
+    "jittor_version": "2.0.2",
+    "compat_version": "2.0.2",
+    "integration_version": "2.0.0.dev1",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "pytest_tests": 1,
+    "pytest_failures": 0,
+    "checkpoint_reused_from_job": "155155",
+    "checkpoint": "runs/dft-accept-155155/sft/v0-20261104-183453/checkpoint-4",
+    "model_class": "Qwen2ForCausalLM",
+    "trainer_class": "Seq2SeqTrainer",
+    "template_class": "Template",
+    "logits_shape": [
+      1,
+      5,
+      151936
+    ],
+    "active_tokens": 4,
+    "mask_token_loss": 0.0,
+    "helper_calls": [
+      true
+    ],
+    "enable_dft_loss": true,
+    "cuda_placement": "cuda:0",
+    "observer_behavior": "The helper wrapper recorded only the DFT flag and retained labels as a lazy reference. Logits and loss were copied only after compute_loss returned and synchronization completed.",
+    "slurm_state": "COMPLETED",
+    "slurm_exit_code": "0:0",
+    "start": "2026-11-04T20:53:59",
+    "end": "2026-11-04T20:54:15",
+    "context_finalization_verified_by": "pytest passed (1 passed, 13.64 s; Slurm exit 0:0), which means runtime() finally synchronization and post-run source/fallback assertions completed without raising."
+  },
+  "comparison": {
+    "original_gate": {
+      "rtol": 1e-05,
+      "atol": 1e-06,
+      "reference": "Independent stable FP64 logsumexp over the logits from the uninstrumented production forward",
+      "passed": true
+    },
+    "actual_vs_independent_fp32_stable_dft": {
+      "max_absolute_error": 8.940696716308594e-08,
+      "max_relative_error": 2.703684066946462e-07,
+      "max_ulp": 3,
+      "passed_at_original_1e-6_atol": true
+    },
+    "actual_vs_independent_fp64_stable_dft": {
+      "max_absolute_error": 3.4624711447441784e-07,
+      "max_relative_error": 0.003556605117823118,
+      "max_ulp_after_fp32_rounding": 32746,
+      "passed_at_original_1e-6_atol": true,
+      "ulp_context": "The large ULP count is for a small DFT value around 7.6e-4; absolute error is below the unchanged 1e-6 tolerance."
+    },
+    "token_3_near_certain_target": {
+      "label_id": 198,
+      "actual_dft": 6.675274926237762e-05,
+      "independent_fp32_stable_dft": 6.675274198642e-05,
+      "fp64_stable_ce": 6.699549807720473e-05,
+      "fp64_stable_dft": 6.699100983078995e-05,
+      "absolute_error_to_fp64": 2.3826056841232633e-07,
+      "relative_error_to_fp64": 0.003556605117823118
+    },
+    "native_torch_same_logits_comparison": {
+      "status": "verified_in_slurm_compute_job_155432",
+      "torch_version": "2.11.0+cpu",
+      "device": "cpu",
+      "hostname": "cscg-qh04",
+      "partition": "s1",
+      "slurm_job_id": "155432",
+      "exit_code": "0:0",
+      "input": "Exact real-dft-numeric-arrays.npz saved by production job 155418; no model execution or retraining in this comparison job.",
+      "near_certain_token_index": 3,
+      "candidate_dft": 6.675274926237762e-05,
+      "native_torch_fp32_dft": 6.269819277804345e-05,
+      "native_torch_fp64_dft": 6.69910098193115e-05,
+      "candidate_minus_native_fp32_abs_error": 4.054556484334171e-06,
+      "candidate_minus_native_fp64_abs_error": 2.3826055693387793e-07,
+      "native_fp32_minus_native_fp64_abs_error": 4.292817041268049e-06,
+      "max_absolute_candidate_vs_native_fp32_dft_over_active_tokens": 1.043081283569336e-05,
+      "max_absolute_candidate_vs_native_fp64_dft_over_active_tokens": 3.462471127452238e-07,
+      "interpretation": "On the near-certain token, native Torch FP32 differs from Jittor production by 4.0546e-6 and from its own FP64 result by 4.2928e-6. Jittor production is 2.3826e-7 from native Torch FP64. This is a same-input backend FP32 reduction difference; it does not invalidate the production job 155418 comparison against independent stable FP64, which passed the original atol=1e-6."
+    }
+  },
+  "attempts": [
+    {
+      "job_id": "155215",
+      "result": "failed",
+      "meaning": "Initial comparison used an unsnapshotted Jittor Var; not used to attribute error."
+    },
+    {
+      "job_id": "155222",
+      "result": "passed_with_atol_3e-6",
+      "meaning": "Candidate-only relaxed-tolerance pass; not accepted against the original 1e-6 gate."
+    },
+    {
+      "job_id": "155314",
+      "result": "failed_atol_1e-6",
+      "meaning": "Read a logits view after helper execution; superseded."
+    },
+    {
+      "job_id": "155320",
+      "result": "instrumentation_changed_execution",
+      "meaning": "The helper observer synchronously copied logits/CE to CPU inside the public helper before DFT scaling. That forced lazy graph materialization and changed the execution path. Its strict failure is retained as instrumentation diagnostics, not production-path acceptance evidence."
+    },
+    {
+      "job_id": "155418",
+      "result": "passed_original_atol_1e-6_gate",
+      "meaning": "Uninstrumented real Swift production path; observer recorded only the flag and deferred all synchronization until after compute_loss returned."
+    }
+  ],
+  "artifacts": {
+    "production_path_job_id": "155418",
+    "numeric_arrays_remote_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155418/real-dft-numeric-arrays.npz",
+    "numeric_arrays_sha256": "646ae9c854b52cea1d83543f3606e4dfb8465109364e0b0fb47d46107eb94e77",
+    "receipt_sha256": "bee0b3d0f4fe82bd92dc825b056e24cbee11bf3b12956c8343707e08b28de38b",
+    "junit_sha256": "a2da53af3506db01a20dd21fd001114883e827ac6f1d936279111cd6bbbabb2a",
+    "pytest_log_sha256": "659cec4cb1396a8c7c418ef55722f17276e1189d7a04eb6becc0151940c07983",
+    "test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+    "native_torch_comparison": "The same-input values are recorded in comparison.native_torch_same_logits_comparison; comparison utility is support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py.",
+    "production_test_source_path": "support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py",
+    "production_test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+    "production_runner_path": "support/evidence/CUDA-28-tests/run_real_sft_dft_integration.sbatch",
+    "production_runner_sha256": "ad8a632dd1db991bd849cb819d7f90d264a18a14ea4dc9c6c2a264eb36440a60",
+    "production_pytest_log_path": "runs/real-dft-155418/pytest.log",
+    "production_junit_path": "runs/real-dft-155418/pytest-results.xml",
+    "production_slurm_stdout_path": "logs/real-dft-155418.out",
+    "production_slurm_stdout_sha256": "17b61d510dfdc9f910e4faac3acdcac1bed6d2726efd202599cfcac6efa2a4a6",
+    "production_slurm_stderr_path": "logs/real-dft-155418.err",
+    "production_slurm_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_torch_reference_job_id": "155432",
+    "native_torch_reference_receipt_path": "support/evidence/CUDA-28-native-torch-reference-155432.json",
+    "native_torch_reference_receipt_sha256": "f7ccd0377cdf34e094225517976c0805a27c41930c8a78a42389c95e488381d9",
+    "native_torch_reference_tool_path": "support/evidence/CUDA-28-tests/compare_dft_arrays_native_torch.py",
+    "native_torch_reference_tool_sha256": "010a0a272c4d5a479b0c1a2c8a30aa08fa939c19772105245f10e8f07861bf68",
+    "native_torch_reference_runner_path": "support/evidence/CUDA-28-tests/run_native_torch_dft_reference.sbatch",
+    "native_torch_reference_runner_sha256": "927e3186c2982eb7f7198e52032e4b9ac8682e11d658b286fb91231978e427b7",
+    "native_torch_reference_slurm_stdout_sha256": "085a44d994f4e56d1ec2e854bdd5007a13d37fd0c4dfff9c2908920e7d24435e",
+    "native_torch_reference_slurm_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native_torch_reference_execution": {
+      "job_id": "155432",
+      "node": "cscg-qh04",
+      "partition": "s1",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "start": "2026-11-04T21:07:58",
+      "end": "2026-11-04T21:08:04",
+      "operation": "Native Torch FP32/FP64 computation on saved production logits only; no model load or training."
+    }
+  },
+  "proposed_precision_protocol_not_yet_adopted": {
+    "scope": "The fixed Qwen2-0.5B, Swift 4.5.2, Jittor/compat 2.0.2 CUDA recipe only; collect more batches/seeds before any wider claim.",
+    "gate_a_dft_dispatch_and_fp32_equation": "Keep rtol=1e-5, atol=1e-6 between actual trainer DFT output and CE32*exp(-CE32), where CE32 is captured before the helper's in-place DFT scaling. This run's max error is 0 and max ULP is 0.",
+    "gate_b_fp64_accuracy_audit": "For each active token define CE64=logsumexp64(z)-z_y and tau_CE=eps32*(|logsumexp64(z)|+|z_y|). Require |CE32-CE64| <= tau_CE and |DFT32-DFT64| <= max_{c between CE32 and CE64}|exp(-c)*(1-c)|*tau_CE + 0.5*spacing_fp32(DFT32). Record absolute/relative error and ULP; masked tokens must be exactly zero.",
+    "observed_support": "All four active tokens satisfy this operand-scaled error envelope in this run. The largest normalized CE error was 0.763. For the worst token, tau_CE=5.312046397370838e-6, the derivative-scaled DFT envelope is 5.311334669912304e-6 before the half-output-ULP allowance, and the observed DFT absolute error was 4.052164975790835e-6.",
+    "decision": "Not adopted. Keep the original strict atol=1e-6 gate unchanged; the uninstrumented production path passed it.",
+    "meaning": "The previously drafted condition-scaled envelope is retained only as historical diagnostic context. It is not an acceptance criterion and does not justify changing a global pin."
+  },
+  "core_precision_assessment": {
+    "static_observation": "The current cross_entropy implementation computes shifted logsumexp then subtracts the target logit, so the expression can be cancellation-sensitive for near-certain targets.",
+    "production_evidence": "No production-path mathematical accuracy defect was reproduced: job 155418 passed the unchanged FP64 gate on the real Swift/Qwen2 path.",
+    "decision": "No core formula change and no global precision-threshold change. Treat the 155320 mismatch as an observer-induced lazy-execution artifact; treat the 155418 vs native PyTorch FP32 difference as a backend reduction difference supported by the native same-input comparison."
+  },
+  "historical_155320_instrumentation_diagnostic": {
+    "job_id": "155320",
+    "status": "not_a_production_path_acceptance_run",
+    "reason": "The observer called CPU/NumPy materialization from inside the Swift helper, forcing lazy graph execution before DFT scaling.",
+    "original_strict_gate_result_for_that_instrumented_graph": false,
+    "max_absolute_error_vs_fp64_in_that_instrumented_graph": 4.052164975790835e-06,
+    "per_token": [
+      {
+        "index": 0,
+        "label_id": 27856,
+        "active": true,
+        "fp32_helper_ce": 11.665946960449219,
+        "fp64_stable_ce": 11.665948171467335,
+        "actual_dft": 0.00010010680125560611,
+        "fp64_stable_dft": 0.00010010669549227555,
+        "absolute_error": 1.057633305614385e-10,
+        "relative_error": 1.0565060612713904e-06,
+        "ulp_to_fp64_rounded_f32": 15
+      },
+      {
+        "index": 1,
+        "label_id": 13,
+        "active": true,
+        "fp32_helper_ce": 1.53533935546875,
+        "fp64_stable_ce": 1.5353392479795858,
+        "actual_dft": 0.3306853771209717,
+        "fp64_stable_dft": 0.3306853754766563,
+        "absolute_error": 1.6443154060574727e-09,
+        "relative_error": 4.97244670613971e-09,
+        "ulp_to_fp64_rounded_f32": 0
+      },
+      {
+        "index": 2,
+        "label_id": 151645,
+        "active": true,
+        "fp32_helper_ce": 0.000762939453125,
+        "fp64_stable_ce": 0.0007625925211343088,
+        "actual_dft": 0.0007623576675541699,
+        "fp64_stable_dft": 0.0007620111954664945,
+        "absolute_error": 3.464720876754021e-07,
+        "relative_error": 0.000454681098829914,
+        "ulp_to_fp64_rounded_f32": 5952
+      },
+      {
+        "index": 3,
+        "label_id": 198,
+        "active": true,
+        "fp32_helper_ce": 6.29425048828125e-05,
+        "fp64_stable_ce": 6.699519994413095e-05,
+        "actual_dft": 6.293854676187038e-05,
+        "fp64_stable_dft": 6.699071173766122e-05,
+        "absolute_error": 4.052164975790835e-06,
+        "relative_error": 0.06048845982797293,
+        "ulp_to_fp64_rounded_f32": 556925,
+        "logsumexp_fp64": 22.28037095027807,
+        "target_logit_fp32": 22.280303955078125,
+        "fp32_operand_spacing": 1.9073486328125e-06,
+        "ce_error_in_operand_spacings": 2.124779388308525,
+        "eps32_times_operand_magnitudes": 5.312046397370838e-06,
+        "dft_derivative_abs": 0.9998660163324465,
+        "explanation": "The helper's FP32 cross_entropy loses about 4.05e-6 when logsumexp and the target logit, both about 22.28, are subtracted to obtain a CE of about 6.70e-5. DFT's derivative at this CE is about 0.999866, so the CE error transfers almost unchanged to the DFT loss. The FP32 DFT multiplication itself matches its captured helper formula exactly."
+      }
+    ],
+    "legacy_artifacts": {
+      "numeric_arrays_remote_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/runs/real-dft-155320/real-dft-numeric-arrays.npz",
+      "numeric_arrays_sha256": "be5303ceb4df1377d1568e399382534a1cb8049b0c0ac69c3945eba963b3c791",
+      "receipt_sha256": "c7c5141fba097b1b52597c68424517c02cd1aa3dbf1e0c88c4ae1f0dc2ecb4e5",
+      "junit_sha256": "4725dfd3e0385e2ad159b2f84a3ab88ce63bb021b3b4fb3146d81d9586cd7dd1",
+      "pytest_log_sha256": "3a44cac3030ea1b98ba22aa36a00d0474b30f5464c829c9ce18e8e7a182ec04e",
+      "trace_sha256": "929ccbcb4e6728805d93e1015153a1e667c9305cd128381b82eba06111015e94",
+      "test_source_sha256": "60e8981e884a04de19133bc4b5f274bc3aa4df73847ac6023f3a5176ab019e47"
+    }
+  },
+  "native_torch_original_unattributed_comparison": {
+    "status": "superseded_not_used_for_acceptance",
+    "reason": "Its Slurm job, host, command and source identity could not be established from preserved records. The newly preserved compute-node job 155432 is the native-Torch evidence used here."
+  },
+  "installation_identity": {
+    "new_repository_source_commit_at_execution": "3cf75f004f471955410fad4e3bfd18a942cce789",
+    "source_marker_file": ".codex-source-commit",
+    "test_source_sha256": "a1f4a1df543079d6d40165bc062511933d28a7de1ed9c6e29ce907fe0475ead7",
+    "slurm_runner_source_sha256": "ad8a632dd1db991bd849cb819d7f90d264a18a14ea4dc9c6c2a264eb36440a60",
+    "runtime_context_tool_sha256": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
+    "upstream_inventory_tool_sha256": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
+    "check_support_tool_sha256": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
+    "jittor": {
+      "version": "2.0.2",
+      "source_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+      "direct_url_json_sha256": "8c1d3787c3f2f2562717b0f86368729351051e42b352ee14792db70e72d7d667",
+      "record_sha256": "7775f634b73273ea697c30309175cbb4f45d60332715070485f4261bb6127cf9",
+      "metadata_sha256": "79cba151e46f9e68593deb61a6c9634ac479d85ec0042cd6ba781246a9b764bb",
+      "installed_init_sha256": "0036e75e403c71c5ba08d5257fe1918f46ea4ddb87bd00c7b57c0f6ecc7b7d85",
+      "installed_loss_py_sha256": "76ed0cd4db4f34573b8d8228c3aaa4d9b3362be8fbe7f818c369cfc752c5830c",
+      "record_validation": "Installed __init__.py and nn/functional/loss.py SHA256 and file sizes match their wheel RECORD entries.",
+      "direct_url_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor-2.0.2.dist-info/direct_url.json",
+      "record_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor-2.0.2.dist-info/RECORD"
+    },
+    "jittor_compat": {
+      "version": "2.0.2",
+      "source_commit": "c9c7b51eac7d10b070230e2079592f7c42b04076",
+      "direct_url_json_sha256": "d7e73f2c78e24e1d88b264cf2a26b4e12b54e92beee4070fcf13195aa260a721",
+      "record_sha256": "ef3d263d068613c86b658f32e2a4df07691f1e9e5371b4cbe28e01201ddf04d4",
+      "metadata_sha256": "bc1e90b623bea06d407bd6d695935f31ca35421b533b806e5b78ac0418225c34",
+      "installed_compat_init_sha256": "47970d6ecfa5b44aec048a42fa76163e44859e9d1a41860e4b7afc6c3b377a43",
+      "installed_torch_shim_init_sha256": "53ed402143eba7641609c2d1b6518ad5fb7f5c292064476d64d5876d7ee9cfa8",
+      "record_validation": "Installed compat __init__.py and bundled Torch shim __init__.py SHA256 and file sizes match their wheel RECORD entries.",
+      "direct_url_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor_compat-2.0.2.dist-info/direct_url.json",
+      "record_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-28/newrepo-test/env/core-lock-c9c7b51e/jittor_compat-2.0.2.dist-info/RECORD"
+    },
+    "swift": {
+      "version": "4.5.2",
+      "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "runtime_receipt_inventory": "See artifacts and job receipt; runtime() verified installed source before and after the model forward.",
+      "source_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/swift",
+      "source_inventory_keys": "runtime receipt upstream_source_sha256 contains installed file inventory; runtime_context verifies inventory before and after forward."
+    },
+    "runtime_finalization": "The JSON receipt is written before the runtime context manager exits. However, pytest reports 1 passed and exit code 0; the context manager finally block synchronized tensors and verified Swift import origin/source hashes and unchanged Jittor fallback count. Any exception in those checks would fail the test and Slurm job."
+  }
+}

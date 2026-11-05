@@ -4148,8 +4148,17 @@
       "limitations_zh": "仅限该四行短样本BF16配置；原训练作业FAILED保留，独立产物验收153923通过且未重训。动态DFT分派捕获为0，不声称已动态观察调用或完整loss/梯度/参数跨后端对齐；只抽查q_proj更新，不声称所有参数变化。非全库测试、训练质量、性能、其他模型/精度/多卡/恢复或全局507742d支持。",
       "limitations_en": "Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "support/evidence/CUDA-28-tests/test_real_sft_dft_production_path.py::test_real_checkpoint_public_sft_dft_matches_fp64_reference"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "155418",
+        "receipt": "support/evidence/CUDA-28/test-155418/real-dft-receipt.json",
+        "scope": "One real CUDA DFT compute_loss forward on a reused Qwen2-0.5B checkpoint. Strict FP64 gate passed at rtol=1e-5 and atol=1e-6. No backward or optimizer coverage."
       }
     },
     "examples/train/tuners/llamapro": {
