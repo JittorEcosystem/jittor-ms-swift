@@ -1,0 +1,14 @@
+{
+  "job_id": 157700,
+  "checkout_base": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "checkout_state": "Base Git checkout plus untracked task test and runner. Current bytes match recorded job manifest.",
+  "installed_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "installed_site": "tasks/CUDA-06/export-merge/attempt-157176/site",
+  "files_sha256": {
+    "CUDA-06/export-merge/repository/tools/task_cuda06_rm.sbatch": "040f0f6c6ca46b2be2b788ab01a7d54975e47d9128659429e60366b1e2d8c489",
+    "CUDA-06/export-merge/repository/tools/task_cuda06_dpo/test_rm_local.py": "152d12c111a8663f1592e892032fbaf6685e3f4d64e9ce38f1e1575bfb51da4e",
+    "CUDA-11/fixed-preference.jsonl": "5fd06bff17bc409ce5d69325b68abcef5bdd4d9549ba317746c1d0be051808e4"
+  },
+  "pytest_command": "\"$BASE_PYTHON\" -m pytest -q -s -p no:cacheprovider tools/task_cuda06_dpo/test_rm_local.py --junitxml=\"$CASE_ROOT/junit.xml\"",
+  "acceptance_scope": "Fixed one-pair public RM training step with finite positive gradient norm, scalar reward head and fallback delta 0. Original pair accuracy 0.0. No checkpoint saved."
+}

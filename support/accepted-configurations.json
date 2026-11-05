@@ -1063,6 +1063,13 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "奖励模型三步FULL训练通过，恢复属于其他旧提交",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "job_id": "157700",
+          "steps": 1,
+          "grad_norm": 420.10211181640625,
+          "accuracy": 0.0,
+          "fallback": 0
         }
       ],
       "evidence": [
@@ -1220,14 +1227,28 @@
           "id": "cebfc45f7c42e838",
           "sha256": "1c39768e3548f1dcda67828aa126e41b7fe6fc0f14f49e7a00f384400ad3aeb8",
           "archive_filename": "comparison.json"
+        },
+        {
+          "id": "cuda06-rm-157700",
+          "archive_filename": "support/evidence/CUDA-06/rm-157700/coordinator-acceptance.json",
+          "sha256": "16e4669aed58bed73dd02e5dfedfcb66586ec89b60d73eddf436f88d98f77b4a"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
       "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
       "scope_en": "Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tools/task_cuda06_dpo/test_rm_local.py::test_reward_model_public_training_step_with_local_pair"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157700",
+        "receipt": "support/evidence/CUDA-06/rm-157700/coordinator-acceptance.json",
+        "scope": "One local Qwen2-0.5B CUDA training step on a fixed preference pair through public Swift RM with a scalar reward head. Finite loss and positive finite grad norm, fallback delta 0. Original accuracy 0.0; no saved checkpoint or quality claim."
       }
     },
     "examples/train/rlhf/ppo": {

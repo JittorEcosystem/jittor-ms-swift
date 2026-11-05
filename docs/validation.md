@@ -86,7 +86,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen RM；margin、centering、AdamW、累积与eval | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | Qwen RM；margin、centering、AdamW、累积与eval | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

@@ -1,0 +1,58 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tools/task_cuda06_dpo/test_rm_local.py::test_reward_model_public_training_step_with_local_pair"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157700",
+    "receipt": "support/evidence/CUDA-06/rm-157700/coordinator-acceptance.json",
+    "scope": "One local Qwen2-0.5B CUDA training step on a fixed preference pair through public Swift RM with a scalar reward head. Finite loss and positive finite grad norm, fallback delta 0. Original accuracy 0.0; no saved checkpoint or quality claim."
+  },
+  "source_identity": {
+    "job_id": 157700,
+    "checkout_base": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "checkout_state": "Base Git checkout plus untracked task test and runner. Current bytes match recorded job manifest.",
+    "installed_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "installed_site": "tasks/CUDA-06/export-merge/attempt-157176/site",
+    "files_sha256": {
+      "CUDA-06/export-merge/repository/tools/task_cuda06_rm.sbatch": "040f0f6c6ca46b2be2b788ab01a7d54975e47d9128659429e60366b1e2d8c489",
+      "CUDA-06/export-merge/repository/tools/task_cuda06_dpo/test_rm_local.py": "152d12c111a8663f1592e892032fbaf6685e3f4d64e9ce38f1e1575bfb51da4e",
+      "CUDA-11/fixed-preference.jsonl": "5fd06bff17bc409ce5d69325b68abcef5bdd4d9549ba317746c1d0be051808e4"
+    },
+    "pytest_command": "\"$BASE_PYTHON\" -m pytest -q -s -p no:cacheprovider tools/task_cuda06_dpo/test_rm_local.py --junitxml=\"$CASE_ROOT/junit.xml\"",
+    "acceptance_scope": "Fixed one-pair public RM training step with finite positive gradient norm, scalar reward head and fallback delta 0. Original pair accuracy 0.0. No checkpoint saved."
+  },
+  "actual_core_compat": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_snapshot": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "exit_code": "0:0",
+  "device": "NVIDIA GeForce RTX 4090",
+  "step_log": {
+    "loss": 1.1354652643203735,
+    "grad_norm": 420.10211181640625,
+    "learning_rate": 1e-05,
+    "center_rewards_loss": 0.0057686977088451385,
+    "rewards/accuracies": 0.0,
+    "rewards/chosen": -0.7494690418243408,
+    "rewards/margins": -0.739418625831604,
+    "rewards/rejected": -0.010050415992736816,
+    "epoch": 1.0,
+    "step": 1
+  },
+  "fallback": [
+    0,
+    0
+  ],
+  "files": {
+    "case-spec.json": "2b9392e1fd8638806526161eb8dc38fbc17fb27a52d6322ae36a1fd28d84ac70",
+    "acceptance-manifest.json": "fef6275f9525e2321cfb7e8b3cf3b4606beedec3105b9814cffd44dbc98d8e9a",
+    "source-identity.json": "0dd51c2e485e7518ecad73b0a5b8c917883a4a38ac6121d86c5fd4af87ea314b",
+    "rm-157700.err": "eb44734e5e2f2d93666ead693020493bb53ab78e0b089e74f061bcbf02db4a79",
+    "rm-157700.out": "297568ceb67e16f5aa10850b28512a98948027c2a46d78b6cead92485712b85a",
+    "junit.xml": "3e60439395464b7867b713dfbbd6792591ecb6709110cea4995fc26c625ea261",
+    "receipt.json": "83fc7ce51ac77a0e6259c6f5ed535ba30e75fc4d6f0ce8a7f64f709bd27b53e2"
+  }
+}

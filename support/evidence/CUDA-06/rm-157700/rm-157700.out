@@ -1,0 +1,14 @@
+152d12c111a8663f1592e892032fbaf6685e3f4d64e9ce38f1e1575bfb51da4e  tools/task_cuda06_dpo/test_rm_local.py
+3000188bd99ee8d98b087ed5c61f9dad42c1028d9269ed288814400162007246  upstream/snapshot/tests/train/test_ppo.py
+[jittor.compat.shim] runtime: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/torch-shim/repository-add7d4a9654ba26d
+{'loss': 1.13546526, 'grad_norm': 420.10211182, 'learning_rate': 1e-05, 'center_rewards_loss': 0.0057687, 'rewards/accuracies': 0.0, 'rewards/chosen': -0.74946904, 'rewards/margins': -0.73941863, 'rewards/rejected': -0.01005042, 'epoch': 1.0, 'global_step/max_steps': '1/1', 'elapsed_time': '1m 40s', 'remaining_time': '0s', 'memory(GiB)': 9.75, 'train_speed(s/it)': 100.098403}
+{'train_runtime': 100.1062, 'train_samples_per_second': 0.01, 'train_steps_per_second': 0.01, 'train_loss': 1.13546526, 'epoch': 1.0, 'global_step/max_steps': '1/1', 'elapsed_time': '1m 40s', 'remaining_time': '0s', 'memory(GiB)': 9.75, 'train_speed(s/it)': 100.10012}
+.
+=============================== warnings summary ===============================
+tools/task_cuda06_dpo/test_rm_local.py::test_reward_model_public_training_step_with_local_pair
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: backend_fallback -> JT_BACKEND_FALLBACK, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/rm/attempt-157700/junit.xml -
+1 passed, 1 warning in 117.66s (0:01:57)

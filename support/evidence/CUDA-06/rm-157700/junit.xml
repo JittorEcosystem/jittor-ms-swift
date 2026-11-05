@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="117.669" timestamp="2026-11-06T03:56:06.350319" hostname="cscg-qh06"><testcase classname="tools.task_cuda06_dpo.test_rm_local" name="test_reward_model_public_training_step_with_local_pair" time="117.646" /></testsuite></testsuites>

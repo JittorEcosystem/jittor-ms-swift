@@ -1,0 +1,40 @@
+{
+  "task_path": "examples/train/rlhf/rm",
+  "status": "passed_with_diagnostic",
+  "official_reference": {
+    "nodeid": "tests/train/test_ppo.py::test_rm",
+    "source": "upstream/snapshot/tests/train/test_ppo.py",
+    "source_sha256": "3000188bd99ee8d98b087ed5c61f9dad42c1028d9269ed288814400162007246",
+    "official_configuration": "internlm2-1_8b-reward + remote DPO dataset; unavailable locally."
+  },
+  "executed_test": "tools/task_cuda06_dpo/test_rm_local.py::test_reward_model_public_training_step_with_local_pair",
+  "adaptation": {
+    "task_type": "seq_cls",
+    "num_labels": 1,
+    "base_model": "cached Qwen/Qwen2-0.5B with a new scalar reward head",
+    "dataset": "existing fixed preference pair",
+    "dataset_sha256": "5fd06bff17bc409ce5d69325b68abcef5bdd4d9549ba317746c1d0be051808e4",
+    "tuner_type": "full",
+    "optim": "sgd",
+    "learning_rate": 1e-05,
+    "max_steps": 1,
+    "max_length": 64,
+    "center_rewards_coefficient": 0.01,
+    "downloads": false
+  },
+  "assertions": [
+    "Jittor CUDA runtime identity/no fallback",
+    "public rlhf_main completes global_step=1",
+    "trainable parameters > 0",
+    "finite loss and positive finite grad_norm"
+  ],
+  "interpretation_limit": "Randomly initialized scalar reward head and one preference pair provide execution coverage only; no reward calibration or quality claim. No checkpoint saved.",
+  "submission": {
+    "job_id": "157700",
+    "state_at_record": "RUNNING",
+    "test_sha256": "152d12c111a8663f1592e892032fbaf6685e3f4d64e9ce38f1e1575bfb51da4e",
+    "runner_sha256": "040f0f6c6ca46b2be2b788ab01a7d54975e47d9128659429e60366b1e2d8c489",
+    "installed_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe"
+  },
+  "result": "One scalar reward-head update passed; rewards/accuracies=0.0 on the sole pair; no reward quality/calibration claim."
+}
