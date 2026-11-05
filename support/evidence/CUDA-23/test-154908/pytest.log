@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.7.0 -- /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/bin/python
+rootdir: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows PASSED [ 50%]
+tests/test_cuda23_special_tokens_integration.py::test_fresh_python_process_loads_adapter_and_generates_on_cuda PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/lib/python3.11/site-packages/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: nvcc_path -> JT_BUILD_NVCC_PATH, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 1 warning in 20.73s =========================

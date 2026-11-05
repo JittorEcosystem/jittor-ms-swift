@@ -506,7 +506,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B, one CUDA GPU, FP32 public Swift SFT for two steps; new token ID 151745, all 896 embedding-row scalars updated, fresh-process checkpoint-2 CUDA reload and eight-token generation passed with zero fallback. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite. |
+| NVIDIA / CUDA | Qwen2-0.5B, one CUDA GPU, FP32 public Swift SFT for two steps; new token ID 151745, all 896 embedding-row scalars updated, fresh-process checkpoint-2 CUDA reload and eight-token generation passed with zero fallback. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

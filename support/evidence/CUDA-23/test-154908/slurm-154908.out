@@ -1,0 +1,29 @@
+CUDA23_INTEGRATION_TEST_START job=154908 node=cscg-qh04
+Wed Nov  4 08:54:56 AM UTC 2026
+name, uuid, driver_version
+NVIDIA GeForce RTX 4090, GPU-f54b1242-12ae-0c83-66b0-1c08461046ec, 580.178.04
+08f2f16bd9859d438d79567e0bf51ecc20c76251
+0a23c2410cf3571e15200466b4caf4019f90d8cf
+1d0e81be51d593ce92bf6ce3492e590b41b6f2029e626877a6fc4ae6c1242a81  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream/tests/test_cuda23_special_tokens_integration.py
+ac84f91a055ebe07e49201e5e3b91299c00cfdba650aa3a828298d6aafaa5a54  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream/tools/training/run_swift_cli_cuda.py
+b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef  /home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B/config.json
+f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8  /home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B/tokenizer.json
+067db7ab5cc95193c0c37391b7335b912bbc122b3b31a8cf14a4d17f78ccf082  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/inputs/tokens.txt
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-7.4.4, pluggy-1.7.0 -- /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/bin/python
+rootdir: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 2 items
+
+tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows PASSED [ 50%]
+tests/test_cuda23_special_tokens_integration.py::test_fresh_python_process_loads_adapter_and_generates_on_cuda PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/lib/python3.11/site-packages/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: nvcc_path -> JT_BUILD_NVCC_PATH, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 2 passed, 1 warning in 20.73s =========================
+CUDA23_SPECIAL_TOKEN_INTEGRATION_TESTS_PASSED

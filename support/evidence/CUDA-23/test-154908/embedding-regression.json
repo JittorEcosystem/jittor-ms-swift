@@ -1,0 +1,18 @@
+{
+  "token": "<|99|>",
+  "token_id": 151745,
+  "tokenizer_length": 151746,
+  "base_embedding_shape": [
+    151936,
+    896
+  ],
+  "checkpoint1_embedding_shape": [
+    151936,
+    896
+  ],
+  "base_row_equals_checkpoint1": true,
+  "changed_scalars_checkpoint1_to_checkpoint2": 896,
+  "total_scalars": 896,
+  "base_row_sha256": "1adf3a138d6591935449a64386eaf41fd8bce9ac50ae3376e541a0f2b6d28be2",
+  "checkpoint2_row_sha256": "071c70a28fa3f4785c2e621c5e0a02659506eb9d26769e0e228de9f2312d430a"
+}

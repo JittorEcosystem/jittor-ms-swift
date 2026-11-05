@@ -1,0 +1,19 @@
+{
+  "adapter": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/152671/train/v0-20261104-004738/checkpoint-2",
+  "token": "<|99|>",
+  "token_id": 151745,
+  "tokenizer_length": 151746,
+  "input_embedding_rows": 151936,
+  "embedding_expanded": true,
+  "input_contains_added_token_id": true,
+  "logit_shape": [
+    1,
+    5,
+    151936
+  ],
+  "all_logits_finite": true,
+  "max_abs_logit": 18.175323486328125,
+  "generated_text": "Answer briefly using <|99|>, -----------\r\nI have a question about",
+  "generated_token_count": 8,
+  "status": "passed"
+}

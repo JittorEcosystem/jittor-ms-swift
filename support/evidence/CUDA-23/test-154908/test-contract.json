@@ -1,0 +1,58 @@
+{
+  "task": "CUDA-23",
+  "feature": "examples/train/new_special_tokens",
+  "status": "executed_and_passed",
+  "coverage_points": [
+    "Register the complete fixed list of 100 previously unseen special tokens on the existing tokenizer.",
+    "Encode <|99|> as one distinct added token ID and verify embedding table capacity covers the ID.",
+    "Load actual base-model and saved checkpoint safetensors and compare the added-token embedding row at initialization and after optimizer updates.",
+    "Start an independent Python child process using the pinned runtime, load the saved adapter with the added-token configuration, perform CUDA forward, and generate a bounded continuation.",
+    "Verify the child runtime's physical CUDA probe and unchanged Jittor fallback counter."
+  ],
+  "test_file": "tests/test_cuda23_special_tokens_integration.py",
+  "nodeids": [
+    "tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows",
+    "tests/test_cuda23_special_tokens_integration.py::test_fresh_python_process_loads_adapter_and_generates_on_cuda"
+  ],
+  "test_origin": "新增下游真实集成回归；固定版 ms-swift@ff5128777dd3dc5538f1a95fbcc29442c327d7d2 的 upstream/snapshot/tests 未找到覆盖新 token 注册、embedding 行训练更新和 fresh-process reload 的对应官方节点。154706 的历史 JSON 收据断言明确归类为 receipt-only，不算功能验收。",
+  "sample_model_data": {
+    "model": "Qwen/Qwen2-0.5B from existing local cache /home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B; config.json SHA-256 b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+    "tokenizer": "Same model cache; tokenizer.json SHA-256 f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "added_tokens": "Existing fixed 100-token input at tasks/CUDA-23/inputs/tokens.txt; SHA-256 067db7ab5cc95193c0c37391b7335b912bbc122b3b31a8cf14a4d17f78ccf082",
+    "training_data": "Previously used fixed 3-row local sample; SHA-256 a7035b7198db40d8c850395dd5501e47af34a79e25ed2843a3f0828d460f9afa",
+    "checkpoints": "Existing output of Slurm job 152671, train/v0-20261104-004738/checkpoint-{1,2}; no retraining for test job 154908."
+  },
+  "assertions": [
+    "Exactly 100 added tokens; <|99|> ID is 151745; decoding that ID returns <|99|>; tokenizer length is 151746.",
+    "Base and checkpoint embedding shape is [151936, 896], finite; checkpoint-1 added-token row equals the base row exactly.",
+    "All 896/896 scalars of the <|99|> embedding row differ between checkpoint-1 and checkpoint-2, proving an optimizer update reached that row.",
+    "Fresh subprocess exits 0 after loading the real model and checkpoint-2 adapter; its input contains ID 151745, embedding table covers the ID, logits are finite, and generation returns exactly 8 new tokens.",
+    "Child runtime identity reports probe_device='device' and fallback_before == fallback_after == 0."
+  ],
+  "exact_command": "CUDA23_MODEL_DIR=/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B CUDA23_TOKEN_FILE=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/inputs/tokens.txt CUDA23_CHECKPOINT1=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/152671/train/v0-20261104-004738/checkpoint-1 CUDA23_CHECKPOINT2=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/152671/train/v0-20261104-004738/checkpoint-2 CUDA23_SWIFT_RUNNER=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream/tools/training/run_swift_cli_cuda.py CUDA23_INTEGRATION_OUTPUT_DIR=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/154908/integration /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/bin/python -m pytest -vv -ra tests/test_cuda23_special_tokens_integration.py",
+  "execution": {
+    "slurm_job": "154908",
+    "node": "cscg-qh04",
+    "device": "NVIDIA GeForce RTX 4090; UUID GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "exit_code": 0,
+    "passed_failed_skipped": {"passed": 2, "failed": 0, "skipped": 0},
+    "result": "2 passed, 1 existing Jittor environment deprecation warning"
+  },
+  "source_identity": {
+    "test_checkout_head": "08f2f16bd9859d438d79567e0bf51ecc20c76251",
+    "test_checkout_state": "dirty; test and runner were untracked at execution, not a clean checkout and not commit a346182",
+    "test_sha256": "1d0e81be51d593ce92bf6ce3492e590b41b6f2029e626877a6fc4ae6c1242a81",
+    "runner_sha256": "ac84f91a055ebe07e49201e5e3b91299c00cfdba650aa3a828298d6aafaa5a54",
+    "installed_jittor_ms_swift_distribution": "2.0.0.dev1 PEP610 file URL points to separate formal-downstream checkout f5c8e713d59e63499fdac6d5bab0bb50813a7f00, whose compatibility.json and support/training-protocol.json were dirty and pinned fa124604ffbca11ec2236b647d0725621d5b1298; the test runner's task-local Jittor and compat PEP610 identities both resolve to 0a23c2410cf3571e15200466b4caf4019f90d8cf.",
+    "swift": "ms-swift 4.5.2, source commit ff5128777dd3dc5538f1a95fbcc29442c327d7d2; runtime verified 532 installed source files before/after reload."
+  },
+  "artifacts": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-23/test-154908",
+  "expected_result": "两条功能集成用例通过；实际证据为 154908 COMPLETED/exit 0、2 passed/0 failed/0 skipped。关键行比较 SHA-256: base=checkpoint-1=1adf3a138d6591935449a64386eaf41fd8bce9ac50ae3376e541a0f2b6d28be2，checkpoint-2=071c70a28fa3f4785c2e621c5e0a02659506eb9d26769e0e228de9f2312d430a。",
+  "unsupported_and_uncovered": [
+    "没有声称 pinned Swift 上游官方测试通过；上游固定测试快照里没有相应节点。",
+    "不覆盖除 Qwen2-0.5B、100 个固定 token、3 条既有样本、FP32、两步 LoRA 及本次 checkpoint 外的模型、dtype、tuner、数据规模或训练时长组合。",
+    "CUDA 前向与生成由实际 pinned runner 在子进程验证，但 pytest 本身没有断言生成文本语义质量。",
+    "不覆盖 checkpoint 继续训练/resume、tokenizer 单独序列化发行、合并 LoRA、分布式训练或其他 CUDA 架构。",
+    "不把旧 154706 收据测试、host/package/fork 检查或公开训练脚本执行作为本测试节点通过的替代。"
+  ]
+}

@@ -3519,8 +3519,18 @@
       "limitations_zh": "只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。",
       "limitations_en": "Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows",
+          "tests/test_cuda23_special_tokens_integration.py::test_fresh_python_process_loads_adapter_and_generates_on_cuda"
+        ],
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154908",
+        "receipt": "support/evidence/CUDA-23/test-154908/receipt.json",
+        "scope": "Fixed Qwen2 sample, checkpoint embedding row and fresh CUDA adapter reload. Runtime RECORD hashes are over original CRLF bytes. Later text-normalized hashes are not runtime identity."
       }
     },
     "examples/train/cached_dataset": {

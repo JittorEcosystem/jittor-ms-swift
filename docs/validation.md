@@ -506,7 +506,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B单卡FP32公开Swift SFT两步；新增token ID 151745，embedding行896个标量更新，checkpoint-2新进程CUDA重载及8-token生成通过，fallback为0。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B单卡FP32公开Swift SFT两步；新增token ID 151745，embedding行896个标量更新，checkpoint-2新进程CUDA重载及8-token生成通过，fallback为0。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 只限上述Qwen2-0.5B、FP32、两步和固定3样本。原默认fp16=True时NaN梯度与未更新失败保留；显式fp16=False配置通过。此记录不授予其他模型、精度、多卡或当前全局77236a pin的运行支持，也不是完整官方单测通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

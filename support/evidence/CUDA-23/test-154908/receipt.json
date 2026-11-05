@@ -1,0 +1,146 @@
+{
+  "task": "CUDA-23",
+  "slurm_job": "154908",
+  "result": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:00:21",
+    "pytest": "2 passed, 0 failed, 0 skipped",
+    "device": "NVIDIA GeForce RTX 4090",
+    "node": "cscg-qh04",
+    "gpu_uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec"
+  },
+  "classification": "new downstream feature integration test; not an upstream official Swift test",
+  "source_identity": {
+    "test_checkout": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream",
+      "head": "08f2f16bd9859d438d79567e0bf51ecc20c76251",
+      "clean": false,
+      "test_file_was_untracked": true,
+      "test_sha256": "1d0e81be51d593ce92bf6ce3492e590b41b6f2029e626877a6fc4ae6c1242a81",
+      "runner_sha256": "ac84f91a055ebe07e49201e5e3b91299c00cfdba650aa3a828298d6aafaa5a54",
+      "statement": "154908 executed directly from this 08f2 checkout with untracked test/runner and other dirty task files; it was neither a clean 08f2 tree nor a checkout at a346182.",
+      "dirty_coverage": {
+        "tracked_modified": [
+          "support/README.en.md",
+          "support/README.md"
+        ],
+        "untracked_task_files": [
+          "support/CUDA-23-new-special-tokens.md",
+          "support/evidence/",
+          "tests/test_cuda23_special_tokens_acceptance.py",
+          "tests/test_cuda23_special_tokens_integration.py",
+          "tools/training/audit_new_special_tokens.py",
+          "tools/training/cuda23_checkpoint_diagnostic.sbatch",
+          "tools/training/cuda23_special_tokens.sbatch",
+          "tools/training/cuda23_special_tokens_postprocess.sbatch",
+          "tools/training/diagnose_cuda23_checkpoint_updates.py",
+          "tools/training/run_swift_cli_cuda.py"
+        ],
+        "other_untracked_logs": [
+          "slurm-152644.out",
+          "slurm-152671.out",
+          "slurm-152751.out",
+          "slurm-152780.out"
+        ],
+        "executed_test_and_runner_hashes_match_archived_source": true,
+        "coverage_note": "The pytest and runner were untracked task files in the source-audit mirror at execution. The test covered actual tokenizer plus safetensors content and a separate child-process adapter load/CUDA generation. It did not execute a clean checkout or the later a346182 commit."
+      }
+    },
+    "installed_downstream_distribution": {
+      "name": "jittor-ms-swift",
+      "version": "2.0.0.dev1",
+      "pep610_url": "file:///home/xinshen/projects/jittor-ms-swift-cuda-20261102/formal-downstream",
+      "checkout_head": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+      "dirty_files": [
+        "compatibility.json",
+        "support/training-protocol.json"
+      ],
+      "dirty_details": "both files changed framework pin from 0a23c2410cf3571e15200466b4caf4019f90d8cf to fa124604ffbca11ec2236b647d0725621d5b1298",
+      "record_sha256": "8a9b7718ed0150699697d17b43fa4aeb752187c92af4767f1b67d118e0889d4f",
+      "installed_module_sha256": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3",
+      "supporting_evidence_dir": "install-identities/jittor-ms-swift"
+    },
+    "jittor_and_compat": {
+      "version": "2.0.2",
+      "pep610_source": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/vcs/jittor-0a23",
+      "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "record_sha256": {
+        "jittor": "3899dfa7b29743a14a4ad428aef178e4a833586a604a86a3864800d14209b77b",
+        "jittor-compat": "b2031ccfd76afe0aa79ba90faf29511d7380beacb9fbc292de1f120553dade73"
+      },
+      "runner_identity_match": true,
+      "supporting_pep610_dir": "install-identities",
+      "record_hashing_explanation": {
+        "authoritative_execution_value": "runtime.json framework_identity.*.record_sha256 uses SHA-256 over raw RECORD file bytes (Path.read_bytes); current archived raw RECORDs reproduce those values exactly.",
+        "later_source_state_values": {
+          "jittor": "dac696b10a297f52bf9832b4a99ca23dc7f743a6b1ccc6f189238e356648a6a7",
+          "jittor-compat": "dfbe39af114565f7bb10690131737df72e16b099664c82ebc5e2fcf3049871ca"
+        },
+        "later_hash_method": "The source-state collector used importlib.metadata.Distribution.read_text(\"RECORD\").encode(), which normalizes CRLF to LF before hashing; this is a text-representation hash, not the RECORD byte hash.",
+        "newline_counts": {
+          "jittor_record_crlf": 1612,
+          "jittor_compat_record_crlf": 355
+        },
+        "normalized_hashes_reproduced": true
+      }
+    },
+    "swift": {
+      "name": "ms-swift",
+      "version": "4.5.2",
+      "pep610_url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "source_archive_sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+      "runtime_source_payload_files": 532,
+      "runtime_source_payload_verified_before_and_after": true,
+      "runtime_payload_map_sha256": "468ee332f5cd5438b1b34c9a65600cdbbe0445f5338c022d00ebe7f9e1724ba9",
+      "supporting_pep610_dir": "install-identities/ms-swift/direct_url.json"
+    },
+    "python": "CPython 3.11.15",
+    "pytest": "7.4.4"
+  },
+  "test_cases": [
+    {
+      "nodeid": "tests/test_cuda23_special_tokens_integration.py::test_real_tokenizer_and_checkpoint_embedding_rows",
+      "result": "passed",
+      "behavior": "loads local tokenizer and directly reads base/checkpoint safetensors rows; token ID 151745; checkpoint-1 row equals base initialization; checkpoint-2 changed 896/896 scalars"
+    },
+    {
+      "nodeid": "tests/test_cuda23_special_tokens_integration.py::test_fresh_python_process_loads_adapter_and_generates_on_cuda",
+      "result": "passed",
+      "behavior": "pytest launches independent Python child via pinned runner; real model+adapter reload; CUDA input/forward; finite logits; 8-token generation; child runtime probe_device=device; fallback 0->0"
+    }
+  ],
+  "exact_invocation": "CUDA23_MODEL_DIR=/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B CUDA23_TOKEN_FILE=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/inputs/tokens.txt CUDA23_CHECKPOINT1=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/152671/train/v0-20261104-004738/checkpoint-1 CUDA23_CHECKPOINT2=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/152671/train/v0-20261104-004738/checkpoint-2 CUDA23_SWIFT_RUNNER=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-23/downstream/tools/training/run_swift_cli_cuda.py CUDA23_INTEGRATION_OUTPUT_DIR=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/output/154908/integration /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-23/venv/bin/python -m pytest -vv -ra tests/test_cuda23_special_tokens_integration.py",
+  "artifacts": {
+    "embedding-regression.json": "53b69cac6585bc64cb148e0688aec4900f1ceb6437283f5bd5f63321604951eb",
+    "install-identities/jittor/RECORD.raw": "3899dfa7b29743a14a4ad428aef178e4a833586a604a86a3864800d14209b77b",
+    "install-identities/jittor/direct_url.json": "23c36df725c570bf55ee4d6aed853bd7863851ea5ea96970799c6181d2d3ba52",
+    "install-identities/jittor-compat/RECORD.raw": "b2031ccfd76afe0aa79ba90faf29511d7380beacb9fbc292de1f120553dade73",
+    "install-identities/jittor-compat/direct_url.json": "43c69fe27dc86036a56d3a967b2e82d4255d79068a5d43003b3778c32cf78656",
+    "install-identities/jittor-ms-swift/__init__.py": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3",
+    "install-identities/jittor-ms-swift/compatibility.json": "62a944396a704b3472aa6325167cdd8efcae81b032c572a0de4d76fc03af9bfc",
+    "install-identities/jittor-ms-swift/direct_url.json": "843114a218776cc6d4dca7d75171ec8f16fc8f18487ef9ce904c62e87ae3533c",
+    "install-identities/jittor-ms-swift/training-protocol.json": "31449d7c8c724a509b8d078db642c5da256e4db073fa22558e4720a81784f9f4",
+    "install-identities/ms-swift/direct_url.json": "e3594923b66d3edd0c95a0e63a61523554ee7e188690191a10045622ada02ecc",
+    "pytest.log": "965071cc17c4282767cfe487f344fa51dda4db66cf51fb14d99e8670c0813214",
+    "reload.json": "eddb5c08fb6caab3ff3153a293dadc40ff0832f3afe61b59a200fcea0c828d27",
+    "runtime.json": "c21a68c965211558c134db61e55049771a18b6ca10368c87d0e7c1ff79042106",
+    "slurm-154908.out": "61035995e989132a182b7a8510ca29444aae0ceffc3272ae5dd7fac0aa07f4cd",
+    "source/compatibility.json": "9572b672fb7534b8c3c629c892c307b8ccca24787bd99d2746c5fa8c9477f5d4",
+    "source/pyproject.toml": "7296aaf9e49c7902b56a7e29bc498ab802895c0f57a24b1694230d8826859796",
+    "source/tests/test_cuda23_special_tokens_integration.py": "1d0e81be51d593ce92bf6ce3492e590b41b6f2029e626877a6fc4ae6c1242a81",
+    "source/tools/training/cuda23_special_token_integration_tests.sbatch": "2c850afe14646aeede8d142d85773d9e89f46dd8f595cb154bbd33836cb510a7",
+    "source/tools/training/run_swift_cli_cuda.py": "ac84f91a055ebe07e49201e5e3b91299c00cfdba650aa3a828298d6aafaa5a54",
+    "source-state.txt": "f03cdb9fd0ea641539c0eadd5baf6277407cfe38072ba10589d35fd9a96992bf",
+    "test-contract.json": "dcaf97ef983eeb3f7dfb2004ee1d56bec437838bc2a37e98c8d8eaa4b31a316c"
+  },
+  "notes": [
+    "The pinned Swift snapshot tests have no matching official special-token test nodeid.",
+    "Slurm job 154706 remains receipt-only and is excluded from feature-test acceptance.",
+    "No training was repeated; job 154908 reused existing checkpoints and local model cache.",
+    "Integration tests were uploaded to the isolated 08f2 source-audit checkout. The Python environment also resolves the installed jittor-ms-swift distribution from the separate f5c8 formal-downstream checkout, which had two dirty pin metadata files; both source identities are recorded explicitly."
+  ],
+  "artifact_directory": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-23/test-154908",
+  "test_contract": "test-contract.json",
+  "test_contract_sha256": "dcaf97ef983eeb3f7dfb2004ee1d56bec437838bc2a37e98c8d8eaa4b31a316c"
+}
