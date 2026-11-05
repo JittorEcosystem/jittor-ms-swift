@@ -1094,7 +1094,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 固定 Qwen2-0.5B FP32 单卡，三步公开 Swift SFT，三次噪声调用、样例与标签配对、有限损失和有效梯度及参数变化，fallback 增量为 0。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅 seed 2026、LoRA r8/alpha32/dropout0、NeFTune alpha5 与原三条样本。历史同噪声对照与本次 pytest 分别记录。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

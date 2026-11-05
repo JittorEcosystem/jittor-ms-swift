@@ -4897,6 +4897,47 @@
         "receipt": "support/evidence/CUDA-22/streaming-157235/acceptance.json",
         "scope": "New CUDA public Swift streaming SFT integration regression; one local Qwen2-0.5B FP32 batch, unmodified datasets epoch implementation and real parameter updates."
       }
+    },
+    "examples/train/tuners/neftune": {
+      "device": "cuda",
+      "result": "passed",
+      "provenance": "current_configuration",
+      "scope_zh": "固定 Qwen2-0.5B FP32 单卡，三步公开 Swift SFT，三次噪声调用、样例与标签配对、有限损失和有效梯度及参数变化，fallback 增量为 0。",
+      "scope_en": "Single-GPU local FP32 NeFTune three-step public Swift regression.",
+      "configurations": [
+        {
+          "job_id": "157285",
+          "source_commit": "ec960052ce9321bb43b81275e1c504439acca0ab",
+          "framework_source_commit": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
+          "steps": 3,
+          "fallback": 0
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cuda16-public157285",
+          "archive_filename": "support/evidence/CUDA-16/public-integration-157285/acceptance.json",
+          "sha256": "fe1f051714d3dd2e37cebb107bbe5b3c2117a2ad975c82ceb8cca9aab7e3ba5a"
+        }
+      ],
+      "limitations_zh": "仅 seed 2026、LoRA r8/alpha32/dropout0、NeFTune alpha5 与原三条样本。历史同噪声对照与本次 pytest 分别记录。",
+      "limitations_en": "Fixed fixture and FP32 configuration only. The earlier same-noise comparison is a separate record.",
+      "delivery_task_ids": [
+        "CUDA-16"
+      ],
+      "test_case_acceptance": {
+        "status": "passed_new_regression",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "tests/test_public_neftune_cuda.py::test_public_swift_sft_neftune_updates_three_cuda_steps"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157285",
+        "receipt": "support/evidence/CUDA-16/public-integration-157285/acceptance.json",
+        "scope": "固定 Qwen2-0.5B FP32 单卡，三步公开 Swift SFT，三次噪声调用、样例与标签配对、有限损失和有效梯度及参数变化，fallback 增量为 0。"
+      }
     }
   },
   "final_acceptance_policy": {

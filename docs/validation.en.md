@@ -1094,7 +1094,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | Single-GPU local FP32 NeFTune three-step public Swift regression. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed fixture and FP32 configuration only. The earlier same-noise comparison is a separate record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

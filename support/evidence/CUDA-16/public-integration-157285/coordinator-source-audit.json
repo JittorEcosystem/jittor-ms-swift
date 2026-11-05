@@ -1,0 +1,21 @@
+{
+  "job_id": 157285,
+  "slurm": "COMPLETED 0:0 / 00:02:16 / cscg-qh06",
+  "execution_source": "ec960052ce9321bb43b81275e1c504439acca0ab",
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "installed_core_compat": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
+  "nodeid": "tests/test_public_neftune_cuda.py::test_public_swift_sft_neftune_updates_three_cuda_steps",
+  "checked_source_sha256": {
+    "support/replay/CUDA-16/train.jsonl": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+    "support/replay/CUDA-16/run-public-neftune-pytest.sbatch": "2717c2100dee9a97ac2fb0a8862bba7787a1f3ccd54181fdf2a420568abae585",
+    "tests/test_public_neftune_cuda.py": "c381e491137c3d312a9b8ce68d071f4e4820f1932cc8df87b7ae39b9c89bd3c6",
+    "examples/train/tuners/neftune/neftune_acceptance.py": "cc88d01a1ba32cbdf910c97904f6616d475ca1dc5bef610d8291784b028a2167",
+    "support/training-protocol.json": "9eeccf809a0ad2132ca6431a6edb54c9cb1391ca77ddcc144d8e3880154c3105",
+    "support/replay/CUDA-16/README.md": "88638ec44ad5c5279b8146d29740b066b78ed6ece82ab5fc3ae76969fed1aa0c"
+  },
+  "raw_stdout_sha256": "bcdf4fd47420ed35287abb29c449303642ebe410d76b838849a859397cf86676",
+  "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "measurement_sha256": "27c18790afa3753db1fbbfc6877ed946dceed45fae967fc6dba65c33505ca306",
+  "measurement_npz_sha256": "34ae572ad7f4b0a73a8ad32d3d83be9a7f584cab05c73b07d881ce4e18d644e4",
+  "delivery_state": "evidence verified; pending unified replay packaging"
+}

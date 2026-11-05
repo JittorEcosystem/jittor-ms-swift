@@ -1,0 +1,36 @@
+{
+  "result": {
+    "status": "passed_new_regression",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tests/test_public_neftune_cuda.py::test_public_swift_sft_neftune_updates_three_cuda_steps"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157285",
+    "receipt": "support/evidence/CUDA-16/public-integration-157285/acceptance.json",
+    "scope": "固定 Qwen2-0.5B FP32 单卡，三步公开 Swift SFT，三次噪声调用、样例与标签配对、有限损失和有效梯度及参数变化，fallback 增量为 0。"
+  },
+  "execution_source": "ec960052ce9321bb43b81275e1c504439acca0ab",
+  "installed_core_compat": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "device": "RTX4090 / cscg-qh06",
+  "exit_code": 0,
+  "fallback": [
+    0,
+    0
+  ],
+  "exact_command": "python -m pytest -q -p no:cacheprovider tests/test_public_neftune_cuda.py",
+  "pytest_seconds": 43.79,
+  "source_archive": "support/replay/CUDA-16",
+  "limitations": "仅 seed 2026、LoRA r8/alpha32/dropout0、NeFTune alpha5 与原三条样本。历史同噪声对照与本次 pytest 分别记录。",
+  "array_archive_sha256": "34ae572ad7f4b0a73a8ad32d3d83be9a7f584cab05c73b07d881ce4e18d644e4",
+  "files": {
+    "public-neftune-pytest-157285.out": "bcdf4fd47420ed35287abb29c449303642ebe410d76b838849a859397cf86676",
+    "candidate.pytest-child.log": "e9ade997bf11608fa4019ddc22d94819d1f9212cf0f3691d192ae2969da96927",
+    "measurement.json": "27c18790afa3753db1fbbfc6877ed946dceed45fae967fc6dba65c33505ca306",
+    "public-neftune-pytest-157285.err": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "coordinator-source-audit.json": "d92722f750e43085fa51b480237db5000d87717e78f94095d979c101b2ca1b74"
+  }
+}
