@@ -11,7 +11,7 @@
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
 | [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
-| [LoRA 高效微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora) | [功能/历史成果已有；新仓测试待核](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) |
+| [LoRA 高效微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora) | [对应测试通过（本地配置适配）](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) |
 | [全参数微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full) | [对应测试通过（本地配置适配）](validation.md#examples-train-full) | [未验证](validation.md#examples-train-full) | [未验证](validation.md#examples-train-full) |
 | [量化 LoRA 微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora) | [功能/历史成果已有；新仓测试待核](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) |
 | [GRPO 强化学习](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo) | [功能/历史成果已有；新仓测试待核](validation.md#examples-train-grpo) | [未验证](validation.md#examples-train-grpo) | [未验证](validation.md#examples-train-grpo) |

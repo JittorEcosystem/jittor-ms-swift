@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "task": "CUDA-05",
+  "purpose": "CUDA LoRA checkpoint resume behavior and diagnosis of logged early grad_norm NaNs",
+  "coverage_points": [
+    "Fixed Swift test verifies save-at-step-5, fresh-process resume to step-10, and original resumed-loss equality assertion.",
+    "One-step real CUDA diagnostic inspects trainable gradients before clipping, independent CPU float64 global L2, compat clipping return, and gradients after clipping without an optimizer update."
+  ],
+  "test_cases": [
+    {
+      "test_file": "upstream/snapshot/tests/train/test_resume_from_checkpoint.py",
+      "nodeids": [
+        "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint"
+      ],
+      "test_origin": "official_test_function_invoked_unchanged_with_task-approved local model/data and one-GPU argument adaptation",
+      "sample_model_data": {
+        "model": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/model",
+        "dataset": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/train.jsonl",
+        "model_data_downloaded": false
+      },
+      "assertions": [
+        "Original save/resume test assertions retained",
+        "abs(result['log_history'][6]['loss'] - result2['log_history'][6]['loss']) < 0.01"
+      ],
+      "exact_command": "sbatch /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/test-acceptance/run_adapted_resume.sbatch",
+      "expected_result": "one pytest pass and loss difference below 0.01",
+      "observed_result": {
+        "job_id": "154888",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "pytest": "1 passed",
+        "loss_difference": 0.0
+      }
+    },
+    {
+      "test_file": "artifacts/cuda-adaptation-board/evidence/CUDA-05/test-acceptance/one_backward_grad_audit.py",
+      "nodeids": [
+        "one_backward_grad_audit.py::OneBackwardSft.train (bounded integration probe)"
+      ],
+      "test_origin": "new bounded real-CUDA diagnostic using Swift SFT model/template/dataloader and the installed Jittor compat clip_grad_norm_ path",
+      "sample_model_data": {
+        "model": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/model",
+        "dataset": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/train.jsonl",
+        "training_configuration_source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output/model/v1-20261104-164807/args.json",
+        "historical_step_replay": false
+      },
+      "assertions": [
+        "Exactly one backward",
+        "no optimizer.step",
+        "no checkpoint save",
+        "all trainable gradients inspected",
+        "compat norm return compared to independent FP64 norm",
+        "pre-clip and post-clip finite counts and norms recorded"
+      ],
+      "exact_command": "sbatch /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/test-acceptance/one_backward_grad_audit.sbatch",
+      "expected_result": "COMPLETED 0:0 and nonempty gradient/norm evidence; determine raw-gradient versus clipping-norm failure for this diagnostic sample",
+      "job_id": "155455",
+      "status": "passed_diagnostic",
+      "observed_result": {
+        "job_id": "155455",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "loss": 4.158934593200684,
+        "trainable_gradient_elements": 4096,
+        "trainable_gradient_nonfinite_elements": 0,
+        "independent_fp64_l2": 140130.8544948878,
+        "accelerator_compat_return": 140130.859375,
+        "post_clip_fp64_l2": 0.9999999749425824,
+        "post_clip_nonfinite_elements": 0,
+        "backend_fallback_delta": 0,
+        "optimizer_step": false,
+        "checkpoint_saved": false,
+        "historical_step1_replay": false
+      },
+      "prior_attempts": [
+        {
+          "job_id": "155452",
+          "state": "FAILED",
+          "exit_code": "1:0",
+          "valid_backward_evidence": false,
+          "failure": "Trainer.training_step was invoked outside its training loop and lacked current_gradient_accumulation_steps; failure occurred after forward but before accelerator.backward. The probe was corrected and rerun as 155455."
+        }
+      ]
+    }
+  ],
+  "unsupported_and_uncovered": [
+    "The bounded backward uses the same tiny Llama, data, LoRA scope, precision, gradient checkpointing, seed, and max_grad_norm as the logged run, but it is not a historical replay of step 1 because the exact initial process RNG state was not archived.",
+    "This task evidence covers only the local tiny-Llama LoRA resume path; it does not establish gradient behavior for other model families, tuners, distributed configurations, or full-size models.",
+    "The resume test and gradient diagnostic are separate evidence: the resume pass does not prove per-step gradient finiteness or general LoRA gradient fidelity.",
+    "The one-step diagnostic backward passed with finite gradients and a compat return matching independent FP64 norm, so it shows no bug on that sample; the historical steps 1–6 NaN source remains unresolved because exact historical RNG/initial state were not available."
+  ]
+}

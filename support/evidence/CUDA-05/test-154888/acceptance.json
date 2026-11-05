@@ -1,0 +1,72 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "pytest_adapted_resume.py::test_resume_from_checkpoint_adapted"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "154888",
+    "receipt": "support/evidence/CUDA-05/test-154888/acceptance.json",
+    "scope": "Official checkpoint resume function with existing tiny Llama/local data and one-GPU eager input adaptation. Save at step 5, resume to step 10, original loss difference assertion passed with 0.0. Historical early grad_norm NaNs remain unresolved."
+  },
+  "source": {
+    "name": "jittor-ms-swift downstream integration task worktree",
+    "branch": "cuda/task-lora-resume",
+    "commit": "23e7777cf8a7eae05e9ce3c1cb98c220aed55d97",
+    "worktree_clean_after_commit": true,
+    "runtime_context_sha256": "02514943a9bedaa5beafd3136980e964d84885503c331a004326f0e4dd9a8d29",
+    "runtime_context_fix": "Read PEP 610 vcs_info.commit_id exactly instead of searching a path URL for the full SHA.",
+    "installed_integration_version": "2.0.0.dev1",
+    "installed_integration_source_sha256": {
+      "jittor_ms_swift/__init__.py": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3"
+    }
+  },
+  "official_test": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2",
+    "file": "upstream/snapshot/tests/train/test_resume_from_checkpoint.py",
+    "file_sha256": "8132333fb88ddeb30f5c290f74374d31e214b94b19df13fb553f7a0d38aadde7",
+    "official_nodeid": "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint",
+    "test_function_invoked_unchanged": true,
+    "assertion": "abs(result[\"log_history\"][6][\"loss\"] - result2[\"log_history\"][6][\"loss\"]) < 0.01",
+    "adapted_pytest_nodeid": "pytest_adapted_resume.py::test_resume_from_checkpoint_adapted",
+    "adapter_file": "evidence/CUDA-05/test-acceptance/pytest_adapted_resume.py",
+    "adapter_sha256": "6e189bf32da588c879986f0a432b527182c7b6dafff500cf8e7095e13238a3a0",
+    "adaptation": "existing local tiny Llama and train.jsonl; explicit model_type=llama and template=llama, report_to=[] from prior successful C05 arguments; one GPU; no sequence parallel; eager attention; original save/resume schedule and loss-difference assertion unchanged"
+  },
+  "commands": {
+    "submission": "sbatch /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/test-acceptance/run_adapted_resume.sbatch",
+    "effective": "cd /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05 && /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/env/bin/python -u -m pytest -q -s --confcutdir=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/test-acceptance -p no:cacheprovider /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/test-acceptance/pytest_adapted_resume.py"
+  },
+  "slurm": {
+    "job_id": "154888",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:06:56",
+    "node": "cscg-qh04",
+    "requested_gpus": 1,
+    "gpu_name": "NVIDIA GeForce RTX 4090"
+  },
+  "fallback": [
+    0,
+    0
+  ],
+  "observed_loss_difference": 0.0,
+  "source_identity_scope": "Runtime checked core/compat PEP610 and installed Swift file hashes before and after function. Installed integration __init__.py hash recorded; source worktree commit asserted by owner. No child-process or all-parameter-placement claim.",
+  "corrections": "Official test invokes two sft_main calls within the same Python process. Earlier contract wording fresh-process resume is inaccurate. This acceptance covers same-process resume.",
+  "limitations": "Local tiny Llama only, no new training performed for this review. Logged early grad_norm NaNs retained, bounded later backward does not replay historical RNG or establish their root cause.",
+  "files": {
+    "run_adapted_resume.sbatch": "92a0788b0076c50db727cd61881f28228e6d92090e8246402918987f0b7e8069",
+    "remote-runtime-record.json": "7be05cb44fbeed7026f562a2eba31c6f6ddf5fff61245eff468c81a5bd04c1ac",
+    "one-backward-155455.log": "7479f2ca678402ac0a1d652fdae4809a9e61f15686223d0651becb0cf4da786d",
+    "test-acceptance-audit.json": "fb3a9c44115a9267a3d1c5dfb0ca17565aa5a55d2a506bcaf6b6330269cc9596",
+    "slurm-154888.log": "ce20e691e975a730250a4eb057b5ade23714ee97ae8d335e6e66a67f6597d1ef",
+    "pytest_adapted_resume.py": "6e189bf32da588c879986f0a432b527182c7b6dafff500cf8e7095e13238a3a0",
+    "one-backward-grad-audit.json": "a24d4370c7ee05e471b9e326e17b61e8b121df04f65f2617526a5391a4b73813",
+    "task-test-contract.json": "93737af7dda25620a3a392d82d03505e028e263d620ef1ef6f4cf227468ed286"
+  }
+}

@@ -197,8 +197,17 @@
       ],
       "scope_en": "Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "nodeids": [
+          "pytest_adapted_resume.py::test_resume_from_checkpoint_adapted"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "154888",
+        "receipt": "support/evidence/CUDA-05/test-154888/acceptance.json",
+        "scope": "Official checkpoint resume function with existing tiny Llama/local data and one-GPU eager input adaptation. Save at step 5, resume to step 10, original loss difference assertion passed with 0.0. Historical early grad_norm NaNs remain unresolved."
       }
     },
     "examples/train/full": {
