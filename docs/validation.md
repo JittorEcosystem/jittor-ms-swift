@@ -254,7 +254,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 |
+| NVIDIA / CUDA | Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

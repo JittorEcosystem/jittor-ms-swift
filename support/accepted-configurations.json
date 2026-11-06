@@ -3592,8 +3592,8 @@
       "device": "cuda",
       "result": "passed",
       "provenance": "current_configuration",
-      "scope_zh": "Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。",
-      "scope_en": "Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645).",
+      "scope_zh": "Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。",
+      "scope_en": "Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645). An additional official test_pt node passed on Slurm 157912 with a local tiny Llama/adapter injection and one non-streaming plus one streaming request; the intermittent 157866 empty-output failure was not reproduced.",
       "configurations": [
         {
           "model": "CUDA-05 synthetic one-layer tiny Llama FP32; adapter checkpoint-3 (rank 4, q_proj/v_proj)",
@@ -3613,6 +3613,27 @@
           "runtime_fallback_delta": 0,
           "http_text_matches_direct_adapter": true,
           "result_at_recorded_revision": "comparison_pass"
+        },
+        {
+          "model": "CUDA-05 synthetic one-layer tiny Llama FP32 with checkpoint-3 LoRA adapter; focused official HTTP serving test",
+          "framework_source_commit": "04ba2550b364cae4ffe155321ca548bbcb3da6a4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift/tree/main",
+          "downstream_commit": "7dfe71988fe05b766082e1f692b9426b767b6194",
+          "python": "CPython 3.11.15; CUDA 12.2; Jittor 2.0.2",
+          "job_id": "157912",
+          "hardware": "NVIDIA GeForce RTX 4090 (cscg-qh17)",
+          "samples": 2,
+          "runtime_fallback_delta": 0,
+          "http_checks": {
+            "nonstream_status": 200,
+            "stream_status": 200,
+            "models": [
+              "model",
+              "lora1"
+            ]
+          },
+          "result_at_recorded_revision": "focused_official_test_pass; intermittent_157866_failure_unresolved"
         }
       ],
       "evidence": [
@@ -3642,11 +3663,22 @@
           "archive_filename": "server-runtime.json"
         }
       ],
-      "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。",
-      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298).",
+      "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。",
+      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298). The focused official node on Slurm 157912 passed but did not reproduce the intermittent 157866 empty-output failure; its root cause remains unresolved, so this does not establish a fix.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": false,
+        "nodeids": [
+          "tests/deploy/test_logprobs.py::test_pt"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157912",
+        "receipt": "support/evidence/CUDA-20/test-acceptance-157912/acceptance-summary.json",
+        "scope": "One focused official Swift HTTP LoRA serving node on one RTX 4090. Local tiny Llama and CUDA-05 adapter were injected through DeployArguments; one non-streaming and one streaming request completed with HTTP 200 and fallback delta 0. The test passed, but did not reproduce intermittent empty-output failure 157866; root cause remains unresolved and final acceptance is incomplete.",
+        "actual_core_commit": "04ba2550b364cae4ffe155321ca548bbcb3da6a4",
+        "tested_checkout_commit": "04ba2550b364cae4ffe155321ca548bbcb3da6a4"
       }
     },
     "examples/train/new_special_tokens": {

@@ -17,3 +17,10 @@
 Raw runtime reports are retained at `/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-20/attempt-152355/`. Their SHA-256 digests are recorded in `support/accepted-configurations.json`.
 
 The six greedy response texts are identical because the tiny model stops early; the measured logits difference establishes that the nonzero loaded adapter changes the model distribution. This result covers only this tiny FP32 model, adapter, Transformers serving route and six requests. vLLM is not installed. The compatibility pin `0a23c2410cf3571e15200466b4caf4019f90d8cf` was not tested; the actual candidate was `fa124604ffbca11ec2236b647d0725621d5b1298`.
+
+
+## Focused official regression run — Slurm 157912
+
+The official node `tests/deploy/test_logprobs.py::test_pt` passed on one NVIDIA RTX 4090 (`cscg-qh17`): `1 passed in 258.51s`, exit code 0. The local tiny Llama and CUDA-05 adapter were injected through `DeployArguments`; one non-streaming and one streaming request both returned HTTP 200, and the fallback delta was 0. The tested Swift commit was `ff5128777dd3dc5538f1a95fbcc29442c327d7d2`; the instrumented Jittor source commit was `04ba2550b364cae4ffe155321ca548bbcb3da6a4`, based on `fa124604ffbca11ec2236b647d0725621d5b1298`.
+
+This run did not reproduce the intermittent empty-output failure from job 157866, so the root cause remains unresolved and this pass does not establish a fix. A sanitized receipt summary is retained in `support/evidence/CUDA-20/test-acceptance-157912/acceptance-summary.json`; raw run files remain outside this repository.
