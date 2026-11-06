@@ -35,3 +35,18 @@ The CUDA adaptation board retains the original evidence in `artifacts/cuda-adapt
 | `pytest.stderr.log` | `3bbba55767270e6c0ad448cd72166a93d4631ed2aeae45deed0196d3b8bd7165` |
 | `runtime.txt` | `1e9287440ef2e8995056d8614b461b55bcd2c4806c4bc03166999b530a2b3601` |
 | `server-runtime.json` | `c47e6dc9e67c67a8a6be8ba033bb4f4b1eb971bae09e61d956832a5c5dda433d` |
+
+## Follow-up diagnostic preparation
+
+After reviewing `Node::free()`, the local trace now records each output edge identity immediately before `Node::free()` clears an Op's `_outputs` vector. It also records ordinary final `erase_output` events and filters both paths to batch stamp 320. Failure reporting matches both Op address and Op ID to reduce false matches if an address is reused.
+
+Local static checks passed: `git diff --check`, `bash -n` for the bounded batch script, and C++ `-fsyntax-only` for `node.cc`, `exec_plan.cc`, and `fused_op.cc`. The compiler emitted existing style/VLA-extension warnings. No full core build, CUDA run, or upload has occurred for this expanded diagnostic. It remains unvalidated and has not been pushed as a fix.
+
+Local diagnostic input hashes:
+
+- `exec_plan.cc`: `041e35b9574da04fddfdc3e5871582736992edae0b254be94f0030a904759427`
+- `exec_plan.h`: `edacdd0678f6db21ae871cb356a703ac6dda71e3d34965cc0238cf10bfe01ab0`
+- `fused_op.cc`: `b17d1df35f2441a70a36a43e00adab4ead453c2046c21e2dd97c2af70f83df13`
+- `node.cc`: `375f710d3cd92855a1b376f08e3fbf1384d1d255dcc8d2315aef4e380bb2d683`
+- `node.h`: `1b8f2c7d0e7e53fc414cd9056d32beabce04921570f600902797d1158d66878a`
+- `run-strong-test.sbatch`: `ef6c458a414e4efbda88c3fa79932821ac7e0fa0f12b188617c052cf1a1eb147`
