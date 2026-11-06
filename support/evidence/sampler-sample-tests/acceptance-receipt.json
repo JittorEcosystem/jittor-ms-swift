@@ -3,9 +3,10 @@
   "case": "examples/sampler/sample",
   "classification": "local_asset_config_adaptation",
   "sample_pipeline_status": "passed",
-  "slurm_job_status": "FAILED",
+  "pytest_status": "passed",
+  "slurm_job_status": "COMPLETED",
   "device": "NVIDIA GeForce RTX 4090",
-  "repository_commit_under_test": "959543f111aa0ea02b1e3ed658b28d15e7be0bb7",
+  "repository_commit_under_test": "37b3a7c2caa31d9d3ac1c1e296c52d95b61e9cc4",
   "runtime": {
     "python": "3.11.15",
     "jittor": "2.0.2",
@@ -14,6 +15,7 @@
     "ms_swift": "4.5.2",
     "transformers": "4.56.2",
     "datasets": "3.6.0",
+    "pytest": "7.4.4",
     "vllm": "not_installed",
     "sampler_engine": "transformers",
     "prm_model": null,
@@ -37,14 +39,27 @@
     "cuda_active": true,
     "backend_fallback_delta": 0
   },
-  "wrapper_failure": {
-    "stage": "post-sampling receipt copy",
-    "cause": "The sbatch wrapper copied from $run_dir/sampling-receipt.json instead of $run_dir/sample/sampling-receipt.json after all sampling assertions had passed.",
-    "slurm_exit_code": "1:0",
-    "fix_included_in_this_commit": true,
-    "fix_rerun": false
+  "final_run": {
+    "slurm_job_id": "159467",
+    "slurm_exit_code": "0:0",
+    "elapsed": "00:00:23",
+    "pytest_nodeid": "test_sampler_acceptance.py::test_swift_sampling_cuda_jsonl_contract",
+    "junit_tests": 1,
+    "junit_failures": 0,
+    "repository_commit_identity_verified": true,
+    "output_sha256": "6bf7c12ad8e0091bbcbdf1085e061203bc11f699d9b9e8f3e8ef93b5ea4f0f2a",
+    "sampling_log_sha256": "decdf8aa787beb87eb95684eee164541a8d7ae14818d92422c03258e0aa093f7",
+    "environment_log_sha256": "51181acf2b0ea8480a3d7504ea798167062864da6ba0359d716b2f1a87e084f4",
+    "junit_sha256": "074408ee14b39134e7fd2c353a8114f8df720de86c267a3f98bd224d8ca83e14"
   },
-  "raw_execution_evidence": "retained locally; omitted from the remote commit",
+  "initial_run_159387": {
+    "slurm_status": "FAILED",
+    "sample_assertions": "passed",
+    "failure_stage": "post-sampling receipt copy",
+    "cause": "The wrapper copied from $run_dir/sampling-receipt.json instead of $run_dir/sample/sampling-receipt.json.",
+    "fix": "Corrected path and verified by completed pytest run 159467."
+  },
+  "raw_execution_evidence": "archived in the persistent sampler task directory; omitted from the remote code branch",
   "semantic_quality_evaluated": false,
   "official_four_gpu_vllm_prm_orm_path_evaluated": false,
   "checkpoint_saved": false

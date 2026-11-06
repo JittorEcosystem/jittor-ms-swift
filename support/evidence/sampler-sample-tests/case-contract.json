@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_path": "examples/sampler/sample",
   "classification": "local_asset_config_adaptation",
-  "status": "sample_pipeline_passed_wrapper_failed",
+  "status": "passed",
   "official_source": {
     "repository": "https://github.com/modelscope/ms-swift",
     "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
@@ -85,12 +85,26 @@
   ],
   "execution": {
     "sample_pipeline_status": "passed",
-    "slurm_job_status": "FAILED",
-    "slurm_exit_code": "1:0",
-    "failure_stage": "post-sampling receipt copy in run_sampling.sbatch",
-    "failure_cause": "wrapper attempted to copy $run_dir/sampling-receipt.json although the runner wrote it under $run_dir/sample/sampling-receipt.json",
-    "wrapper_fix": "run_sampling.sbatch now copies from $run_dir/sample/sampling-receipt.json",
-    "raw_execution_evidence": "retained locally; omitted from remote commit",
+    "pytest_status": "passed",
+    "pytest_nodeid": "test_sampler_acceptance.py::test_swift_sampling_cuda_jsonl_contract",
+    "slurm_job_id": "159467",
+    "slurm_job_status": "COMPLETED",
+    "slurm_exit_code": "0:0",
+    "junit_tests": 1,
+    "junit_failures": 0,
+    "repository_commit": "37b3a7c2caa31d9d3ac1c1e296c52d95b61e9cc4",
+    "device": "NVIDIA GeForce RTX 4090",
+    "output_sha256": "6bf7c12ad8e0091bbcbdf1085e061203bc11f699d9b9e8f3e8ef93b5ea4f0f2a",
+    "sampling_log_sha256": "decdf8aa787beb87eb95684eee164541a8d7ae14818d92422c03258e0aa093f7",
+    "environment_log_sha256": "51181acf2b0ea8480a3d7504ea798167062864da6ba0359d716b2f1a87e084f4",
+    "junit_sha256": "074408ee14b39134e7fd2c353a8114f8df720de86c267a3f98bd224d8ca83e14",
+    "initial_attempt": {
+      "slurm_job_id": "159387",
+      "slurm_job_status": "FAILED",
+      "sample_assertions": "passed",
+      "failure_stage": "post-sampling receipt copy; fixed and passed in 159467"
+    },
+    "raw_execution_evidence": "archived in the persistent sampler task directory; raw logs and generated samples are omitted from the remote code branch",
     "limitations": [
       "The official four-GPU vLLM plus PRM/ORM path was not exercised.",
       "Generated answer quality was not evaluated; this run validates CUDA execution, output structure, and prompt-ID mapping."
