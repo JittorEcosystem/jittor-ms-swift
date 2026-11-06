@@ -23,3 +23,9 @@ A previous experiment found that simply holding the graph mutation lock during t
 ## Gate
 
 The diagnostic upload was blocked by automatic review, and the cluster reconnect attempt did not submit a job. The local patch remains unvalidated. Keep CUDA-20 marked failed/pending diagnosis; do not mark streaming accepted or push the diagnostic as a fix to the personal CUDA branch.
+
+## GDB 159273 follow-up
+
+The same official pytest passed once in GDB job 159273, while earlier jobs on the same pinned candidate failed. GDB recorded no C++ throw and did not hit the selected `Node::erase_output` breakpoint. It did observe three stamp-320 Ops going through `Node::free()` with one output and reaching destruction with zero outputs on the same worker thread. This confirms the run is intermittent, but those process-local Ops cannot be matched to the failing Op from another process.
+
+Source review explains why the `erase_output` breakpoint alone is incomplete: `Node::free()` removes the Op's own output list using `_outputs.clear()` after unlinking the output Vars' reverse inputs. It does not call `erase_output()` on the Op itself. The local diagnostic has therefore been expanded to record the exact output edge identities immediately before `Node::free()` clears an Op's output vector, alongside ordinary final `erase_output` events. This expanded local diagnostic has not been compiled or run.
