@@ -40,7 +40,7 @@ mkdir -p "$state/logs" "$state/cache" "$state/tmp/$SLURM_JOB_ID" "$run_dir"
     sha256sum "$model/config.json" "$model/model.safetensors" "$model/tokenizer.json"
     "$python" - <<'PY'
 from importlib import metadata as md
-for name in ("jittor", "jittor-compat", "jittor-ms-swift", "ms-swift", "transformers", "datasets", "vllm"):
+    for name in ("jittor", "jittor-compat", "jittor-ms-swift", "ms-swift", "transformers", "datasets", "pytest", "vllm"):
     try:
         print("PACKAGE", name, md.version(name))
     except md.PackageNotFoundError:
@@ -50,6 +50,6 @@ PY
 } > "$run_dir/environment.log" 2>&1
 
 cd "$source_dir"
-"$python" run_sampling_case.py > "$run_dir/sampling.log" 2>&1
+"$python" -m pytest -q -s --junitxml="$run_dir/junit.xml" test_sampler_acceptance.py::test_swift_sampling_cuda_jsonl_contract > "$run_dir/sampling.log" 2>&1
 cp "$run_dir/sample/sampling-receipt.json" "$run_dir/runner-receipt.json"
 echo "SAMPLER_CASE_COMPLETED=1" >> "$run_dir/environment.log"
