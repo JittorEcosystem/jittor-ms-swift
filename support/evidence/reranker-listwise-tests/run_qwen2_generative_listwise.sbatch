@@ -21,7 +21,7 @@ export HF_DEACTIVATE_ASYNC_LOAD=1 JITTOR_ECOSYSTEM_TF32=0 JITTOR_TORCH_SHIM=1
 export JT_USE_CUDA=1 JT_USE_PARALLEL_OP_COMPILER=0 JT_BUILD_CUDA_ARCHS=89
 export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MAX_JOBS=4
-export JITTOR_HOME="$state/cache/jittor-$SLURM_JOB_ID"
+export JITTOR_HOME="${RERANKER_JITTOR_HOME:-$state/cache/jittor-$SLURM_JOB_ID}"
 export JITTOR_TORCH_CACHE_ROOT="$state/cache/torch-shim"
 export XDG_CACHE_HOME="$state/cache/xdg" HF_HOME="$state/cache/hf"
 export TMPDIR="$state/tmp/$SLURM_JOB_ID"
@@ -65,7 +65,7 @@ def sha256(path):
         for chunk in iter(lambda: stream.read(1024*1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
-        payload={"job_id":sys.argv[2],"node":sys.argv[3],"device":"cuda","test_exit":int(sys.argv[4]),
+payload={"job_id":sys.argv[2],"node":sys.argv[3],"device":"cuda","test_exit":int(sys.argv[4]),
          "nodeid":"test_qwen2_generative_listwise_three_steps_preserve_candidate_binding",
          "repository_commit":os.environ["RERANKER_REPOSITORY_COMMIT"],
          "test_file_sha256":sha256(os.environ["RERANKER_TEST_FILE"]),
