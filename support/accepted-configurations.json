@@ -3592,8 +3592,8 @@
       "device": "cuda",
       "result": "passed",
       "provenance": "current_configuration",
-      "scope_zh": "Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。",
-      "scope_en": "Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645). An additional official test_pt node passed on Slurm 157912 with a local tiny Llama/adapter injection and one non-streaming plus one streaming request; the intermittent 157866 empty-output failure was not reproduced.",
+      "scope_zh": "Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。 最新强化逐 token logprobs 回归（Slurm 158963）中，非流式通过；流式末尾 content token 缺少 logprobs，严格断言失败。",
+      "scope_en": "Jittor-ms-swift LoRA HTTP serving: pinned Swift 4.5.2 source, Transformers deploy_main with the Jittor Torch shim, RTX 4090 and FP32 tiny Llama; all six fixed official HTTP InferClient requests succeeded and matched direct LoRA text, all model parameters were resident on Jittor CUDA with zero fallback delta, and LoRA changed next-token logits (maximum absolute delta 0.00247645). An additional official test_pt node passed on Slurm 157912 with a local tiny Llama/adapter injection and one non-streaming plus one streaming request; the intermittent 157866 empty-output failure was not reproduced. The latest strengthened per-token logprobs regression (Slurm 158963) passed non-streaming checks but failed the strict streaming assertion because the final content token had no logprobs.",
       "configurations": [
         {
           "model": "CUDA-05 synthetic one-layer tiny Llama FP32; adapter checkpoint-3 (rank 4, q_proj/v_proj)",
@@ -3634,6 +3634,27 @@
             ]
           },
           "result_at_recorded_revision": "focused_official_test_pass; intermittent_157866_failure_unresolved"
+        },
+        {
+          "model": "CUDA-05 synthetic one-layer tiny Llama FP32 with checkpoint-3 LoRA adapter; strengthened HTTP logprobs regression",
+          "framework_source_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "compat_source_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift/tree/main",
+          "downstream_commit": "7dfe71988fe05b766082e1f692b9426b767b6194",
+          "python": "CPython 3.11.15; CUDA 12.2; Jittor 2.0.2",
+          "job_id": "158963",
+          "hardware": "NVIDIA GeForce RTX 4090 (cscg-qh04)",
+          "runtime_fallback_delta": 0,
+          "http_checks": {
+            "nonstream_status": 200,
+            "stream_status": 200,
+            "nonstream_logprob_tokens": 2,
+            "stream_logprob_tokens": 11,
+            "stream_top_logprob_entries": 55,
+            "stream_final_content_token_logprobs": null
+          },
+          "result_at_recorded_revision": "failed_strict_stream_logprobs_assertion; request_completed_http_200"
         }
       ],
       "evidence": [
@@ -3661,11 +3682,33 @@
           "id": "cuda20-server-runtime",
           "sha256": "544cc68d7eb7130924c78ce0a3972f46d12752209c696528ef9a03efc1198e03",
           "archive_filename": "server-runtime.json"
+        },
+        {
+          "id": "cuda20-logprobs-regression-158963",
+          "sha256": "6fae3d5316015911e1cb92f3ef548c685eaf22a25a6d8fd81b4a465b0a669da3",
+          "archive_filename": "acceptance-summary.json"
         }
       ],
-      "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。",
-      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298). The focused official node on Slurm 157912 passed but did not reproduce the intermittent 157866 empty-output failure; its root cause remains unresolved, so this does not establish a fix.",
+      "limitations_zh": "仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。 最新强化逐 token 流式 logprobs 断言在 Slurm 158963 失败：finish_reason=length 的末尾 content token 返回 logprobs=None；请求仍完成且 fallback 增量为0。根因未确认，修复未验证。",
+      "limitations_en": "Covers only the supplied tiny Llama FP32 checkpoint, one GPU, Swift Transformers HTTP backend and six fixed requests. All greedy texts were identical due to early stopping; adapter activation is evidenced by measured next-token logit differences. vLLM was not installed. Other model sizes, dtypes, serving backends and compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf were not covered (the actual core/compat candidate was fa124604ffbca11ec2236b647d0725621d5b1298). The focused official node on Slurm 157912 passed but did not reproduce the intermittent 157866 empty-output failure; its root cause remains unresolved, so this does not establish a fix. The latest strengthened per-token streaming logprobs assertion failed on Slurm 158963: the final content token with finish_reason=length returned logprobs=None, although the request completed and fallback delta was 0. The root cause is unconfirmed and no fix is verified.",
       "test_case_acceptance": {
+        "status": "failed_adapted_tests",
+        "final_acceptance_complete": false,
+        "nodeids": [
+          "tests/deploy/test_logprobs.py::test_pt"
+        ],
+        "passed": 0,
+        "failed": 1,
+        "skipped": 0,
+        "job_id": "158963",
+        "receipt": "support/evidence/CUDA-20/test-acceptance-158963/acceptance-summary.json",
+        "scope": "Strengthened per-token logprob checks around the official Swift 4.5.2 test_pt HTTP path on one RTX 4090. Non-streaming request passed with 2 scored tokens. Streaming request completed with HTTP 200, 11 content tokens and 55 finite top-logprob entries, but the final content token (finish_reason=length) had logprobs=None, causing the strict assertion to fail. Runtime reported CUDA active and fallback delta 0. This is not a confirmed root-cause diagnosis or fix.",
+        "actual_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+        "actual_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+        "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+        "junit_sha256": "250d83cdcab2bffe0c72968fc8562f9e614ac5f400d25b8aeb7e20df76218630"
+      },
+      "previous_test_case_acceptance": {
         "status": "passed_adapted_tests",
         "final_acceptance_complete": false,
         "nodeids": [

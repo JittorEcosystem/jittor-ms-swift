@@ -68,6 +68,8 @@ def recorded_configurations(results):
     return document['tasks']
 
 def recorded_label(record,english):
+    if record.get('test_case_acceptance',{}).get('status')=='failed_adapted_tests':
+        return ('最新适配回归失败；既有有限测试证据保留','Latest adapted regression failed; prior bounded test evidence retained')[int(english)]
     if record.get('test_case_acceptance',{}).get('status')=='passed_new_regression':
         return ('对应回归测试通过（新增用例）','Corresponding regression passed (new case)')[int(english)]
     if record.get('test_case_acceptance',{}).get('status')=='passed_adapted_tests':
