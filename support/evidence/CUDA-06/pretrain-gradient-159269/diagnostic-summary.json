@@ -1,0 +1,41 @@
+{
+  "status": "diagnostic_passed_training_path_failed_gradient_finiteness",
+  "job_id": "159269",
+  "slurm_state": "COMPLETED 0:0",
+  "elapsed": "00:00:29",
+  "pytest": "1 passed in 27.84s",
+  "test_source_sha256": "f816dc0890b7138c5109c3e17ca2ea6d91ba0c6ff994ce04597c85f32baf06d5",
+  "runner_source_sha256": "6f3de3fdc197ecf4a938da61072cbb1c22d06f180bed6dc424ee825dbe94a392",
+  "assets_reused": {
+    "model_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "fixture_sha256": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+    "downloads": false
+  },
+  "runtime": {
+    "backend": "jittor",
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_after_basis": "runtime_context pytest passed; its scope exit compares the post-run counter to the saved before value and raises if changed; receipt snapshot was taken before scope exit."
+  },
+  "gradient_observation": {
+    "steps": 1,
+    "gradient_tensors": 336,
+    "finite_gradient_tensors": 30,
+    "nonfinite_gradient_tensors": 306,
+    "independent_fp64_l2_norm": "NaN",
+    "clip_grad_norm_return": "NaN",
+    "post_clip_non_null_gradient_tensors": 336
+  },
+  "checkpoint": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-159269/output/v0-20261106-213532/checkpoint-1",
+    "adapter_model_sha256": "07aecaccb490b4cc5d69c0a012689ce691f73775e3332a47d58dc41778407e1c",
+    "lora_b_tensor_count": 168,
+    "lora_b_nonfinite_tensors": 0,
+    "lora_b_tensors_with_nonzero_elements": 0,
+    "interpretation": "No evidence of LoRA-B learning in the one-step diagnostic; the saved B tensors all remain zero."
+  },
+  "diagnosis": "This is a real non-finite-gradient training anomaly, not only a logger/clip-norm display issue: 306/336 pre-clip gradient tensors contained non-finite values, independently recomputed FP64 L2 and Accelerator.clip_grad_norm_ both returned NaN. The one-step loss is finite, but this does not imply a valid update.",
+  "scope": "One-step CUDA diagnostic only; no training fix, quality, or convergence claim."
+}

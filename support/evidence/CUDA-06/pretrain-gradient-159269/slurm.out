@@ -1,0 +1,16 @@
+[jittor.compat.shim] runtime: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/torch-shim/repository-1d9a48174b4f20a5
+{'loss': 4.0703125, 'grad_norm': nan, 'learning_rate': 0.0001, 'token_acc': 0.125, 'epoch': 0.5, 'global_step/max_steps': '1/1', 'elapsed_time': '8s', 'remaining_time': '0s', 'memory(GiB)': 2.84, 'train_speed(s/it)': 7.639728}
+{'eval_loss': 3.66992188, 'eval_runtime': 0.205, 'eval_samples_per_second': 4.878, 'eval_steps_per_second': 4.878, 'eval_token_acc': 0.125, 'epoch': 0.5, 'global_step/max_steps': '1/1', 'elapsed_time': '8s', 'remaining_time': '0s', 'memory(GiB)': 2.84, 'train_speed(s/it)': 7.84652}
+{'train_runtime': 8.0689, 'train_samples_per_second': 0.124, 'train_steps_per_second': 0.124, 'train_loss': 4.0703125, 'epoch': 0.5, 'global_step/max_steps': '1/1', 'elapsed_time': '8s', 'remaining_time': '0s', 'memory(GiB)': 2.86, 'train_speed(s/it)': 8.053863}
+.
+=============================== warnings summary ===============================
+projects/ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/tools/task_cuda06_pretrain/test_grad_diagnostic.py::test_pretrain_grad_diagnostic
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: backend_fallback -> JT_BACKEND_FALLBACK, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+projects/ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/tools/task_cuda06_pretrain/test_grad_diagnostic.py::test_pretrain_grad_diagnostic
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/compat/torch/installers/data.py:522: RuntimeWarning: torch.utils.data.DataLoader(num_workers>0) is approximated by Jittor's torch compatibility layer: batches are prefetched by 1 worker THREADS rather than worker processes. Datasets holding jittor Vars cannot be forked; pass num_workers=0 for strictly serial fetching.
+    self._iterator = _MultiProcessingDataLoaderIter(self)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 2 warnings in 25.68s

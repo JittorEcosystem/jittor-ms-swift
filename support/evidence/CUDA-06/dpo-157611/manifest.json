@@ -1,0 +1,114 @@
+{
+  "job_id": "157611",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "00:16:40",
+  "node": "cscg-qh06",
+  "pytest": "1 passed, 1 warning in 998.30s",
+  "junit": "junit.xml",
+  "official_related_nodeid": "tests/train/test_rlhf.py::test_dpo_minimal",
+  "executed_nodeid": "tests/test_mpo_public_integration.py::test_mpo_12k_trace_and_public_training_step",
+  "interpretation": "Passes bounded DPO public rlhf_main integration and reuse of existing 12k native/candidate scalar traces. Objective is mixed sigmoid/bco_pair/sft through rlhf_type=dpo, so it is not a pure sigmoid-only DPO acceptance. One-step functionality only; no convergence/generalization claim.",
+  "runtime": {
+    "backend": "jittor",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "jittor_version": "2.0.2",
+    "torch_version": "2.0.2",
+    "library": "ms-swift",
+    "library_version": "4.5.2",
+    "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "compat_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "integration_version": "2.0.0.dev1",
+    "fallback_before": 0,
+    "fallback_after": 0
+  },
+  "integration_check": {
+    "candidate_trace_sha256": "6abdf24b4aff31f2799d3547ed3d8db137a9e7320b844baeb78ac32f3c35373e",
+    "entrypoint": "swift.rlhf_main / RLHFArguments",
+    "global_step": 1,
+    "loss_type": [
+      "sigmoid",
+      "bco_pair",
+      "sft"
+    ],
+    "loss_weights": [
+      0.8,
+      0.2,
+      1.0
+    ],
+    "model_parameter_info": "Qwen2ForCausalLM: 494.0328M Params (494.0328M Trainable [100.0000%]), 0.0000M Buffers.",
+    "native_trace_sha256": "c1abd9bee1257d4bd9511503fedaad5598ac4bc5fd3ba8770d4ee04285f5c37d",
+    "repository_head": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "rlhf_type": "dpo",
+    "step_log": {
+      "epoch": 1.0,
+      "grad_norm": 177.38006591796875,
+      "learning_rate": 1e-05,
+      "logits/chosen": -2.43615984916687,
+      "logits/rejected": -2.505152940750122,
+      "logps/chosen": -13.105834007263184,
+      "logps/rejected": -40.51612854003906,
+      "loss": 2.2879810333251953,
+      "nll_loss": 1.456203818321228,
+      "rewards/accuracies": 0.0,
+      "rewards/chosen": -1.5258790426742053e-06,
+      "rewards/margins": -1.5258790426742053e-06,
+      "rewards/rejected": 0.0,
+      "step": 1
+    },
+    "test_sha256": "47310f0c90c06873b0f4f1086faf1fd48632d4f3feecb17d1c73bd6dab267f23",
+    "trace": {
+      "candidate_early_mean": 0.0019663462,
+      "candidate_late_mean": 0.0019506508,
+      "candidate_window_delta": 1.569539999999995e-05,
+      "candidate_window_tolerance": 2.039326924e-05,
+      "finite": true,
+      "loss_atol": 2e-05,
+      "loss_rtol": 0.0002,
+      "max_loss_abs_delta": 7.270000000003662e-06,
+      "max_loss_normalized_error": 0.07295289272713948,
+      "native_early_mean": 0.0019661898,
+      "native_late_mean": 0.0019505676,
+      "native_window_delta": 1.5622199999999926e-05,
+      "native_window_tolerance": 2.039323796e-05,
+      "passed": true,
+      "plateau": true,
+      "plateau_window_size": 50,
+      "scalar_parity": true,
+      "steps": 12000
+    }
+  },
+  "files": {
+    "junit.xml": {
+      "bytes": 345,
+      "sha256": "a9ce101684b4ea1372c9a8df8204040bb6c94088431363d9926860ec4229fe73"
+    },
+    "receipt.json": {
+      "bytes": 110055,
+      "sha256": "2cc02b617d63154dfe9ec95da8ce8aa9696cebab4397068050a7801336e69f76"
+    },
+    "slurm.err": {
+      "bytes": 35110,
+      "sha256": "5aa3ee97cf3d93f7bcc06017708e890a39a1b56259bf0926d6958da368a85b2e"
+    },
+    "slurm.out": {
+      "bytes": 23982,
+      "sha256": "f9d2c8786d541b92ea9dc09ddaaaa55f6f49fca2c52706d812abfe11ccb06789"
+    }
+  },
+  "source": {
+    "repository_head": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "test_sha256": "47310f0c90c06873b0f4f1086faf1fd48632d4f3feecb17d1c73bd6dab267f23",
+    "runner_sha256": "57d17a18b058de3288ba45878a321ca15c1533f9367a19410e25643748c425bf",
+    "runtime_context_sha256": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
+    "compatibility_sha256": "3fcda3e4aed5b2878db6b7d0d16dddfd074436a102b38db912197b4683df539e"
+  },
+  "reused_assets": {
+    "preference_fixture_sha256": "5fd06bff17bc409ce5d69325b68abcef5bdd4d9549ba317746c1d0be051808e4",
+    "native_trace_sha256": "c1abd9bee1257d4bd9511503fedaad5598ac4bc5fd3ba8770d4ee04285f5c37d",
+    "candidate_trace_sha256": "6abdf24b4aff31f2799d3547ed3d8db137a9e7320b844baeb78ac32f3c35373e",
+    "trace_steps": 12000,
+    "model": "cached Qwen/Qwen2-0.5B"
+  }
+}

@@ -959,6 +959,16 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "DPO sigmoid + IPO：完成",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "integration_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "summary": "CUDA-06 job 157611 passed one public RLHF step with rlhf_type=dpo and mixed sigmoid/bco_pair/sft losses (0.8/0.2/1.0); loss=2.287981, grad_norm=177.3801, zero fallback. This supplements historical records and is not pure sigmoid-only DPO or convergence evidence.",
+          "result_at_recorded_revision": "one_step_mixed_dpo_functional_pass",
+          "job_id": "157611",
+          "evidence_path": "support/evidence/CUDA-06/dpo-157611/"
         }
       ],
       "evidence": [
@@ -1041,6 +1051,11 @@
           "id": "22a32cfdcd892112",
           "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
           "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "dpo-157611-identity",
+          "sha256": "3e65e27c2361c0644aa95574bb5029e3a4961e640582663f0e45d43d71a06013",
+          "archive_filename": "runtime-identity.json"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
@@ -1778,6 +1793,16 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "训练及1→3步恢复历史通过",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B",
+          "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "integration_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "summary": "CUDA-06 job 157220 adapted official smoke passed two steps with finite loss but grad_norm NaN; follow-up 159269 independently found 306/336 pre-clip gradients nonfinite, independent L2 NaN, clip return NaN and all LoRA-B tensors unchanged at zero. Treat as training-gradient failure, not a healthy update.",
+          "result_at_recorded_revision": "smoke_pass_gradient_failure_diagnosed",
+          "diagnostic_job_id": "159269",
+          "evidence_path": "support/evidence/CUDA-06/pretrain-gradient-159269/diagnostic-summary.json"
         }
       ],
       "evidence": [
@@ -1860,6 +1885,11 @@
           "id": "22a32cfdcd892112",
           "sha256": "5a0935cab8d38a47fd5dcde9ab1d05d5e0bdc744a9d82120a00d6f67d8622c3d",
           "archive_filename": "coverage-network-audit.json"
+        },
+        {
+          "id": "pretrain-gradient-159269",
+          "sha256": "9f3bee18828ff11682cf0e6a187b8a5e2c1b12d9bc72ef891934ba0195737791",
+          "archive_filename": "diagnostic-summary.json"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",

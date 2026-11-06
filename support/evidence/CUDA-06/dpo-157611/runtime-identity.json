@@ -1,0 +1,56 @@
+{
+  "job_id": "157611",
+  "slurm_state": "COMPLETED 0:0",
+  "installed_ms_swift": {
+    "version": "4.5.2",
+    "direct_url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "direct_url_sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+    "installed_source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/swift",
+    "source_tree_sha256_recorded_in_receipt": "upstream_source_sha256 and upstream_source_after_sha256; equal at run start/end",
+    "note": "DPO job imports the installed wheel tree. The separate project checkout 88d727 is not claimed as the installed source."
+  },
+  "jittor_ms_swift_integration": {
+    "version": "2.0.0.dev1",
+    "commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository",
+    "direct_url_sha256": "b85b8b9f96e35e5a9cd1d54c6848c3b31e5a0631e314d5e75f3491088f7782ad"
+  },
+  "jittor_core_and_compat": {
+    "version": "2.0.2",
+    "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "core_direct_url_sha256": "b6c62071de7c3534f5f6e70671770b4a2fbb7feea0233934fdfad1ca45320db9",
+    "compat_direct_url_sha256": "a7665b97b7c9f17b4365763e6b865ffef2793400e1d111b6bb85f85988753ab9"
+  },
+  "torch_shim_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/compat/shim/resources/torch/__init__.py",
+  "cuda": {
+    "device": "cuda:0",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "fallback_before": 0,
+    "fallback_after": 0
+  },
+  "dpo_scope": {
+    "rlhf_type": "dpo",
+    "loss_types": [
+      "sigmoid",
+      "bco_pair",
+      "sft"
+    ],
+    "loss_weights": [
+      0.8,
+      0.2,
+      1.0
+    ],
+    "global_step": 1,
+    "loss": 2.2879810333251953,
+    "grad_norm": 177.38006591796875,
+    "claim_limit": "one-step mixed-objective functionality; not pure sigmoid DPO or convergence"
+  },
+  "evidence_paths": [
+    "receipt.json",
+    "manifest.json",
+    "junit.xml",
+    "slurm.out",
+    "slurm.err"
+  ]
+}
