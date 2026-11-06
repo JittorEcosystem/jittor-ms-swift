@@ -1,0 +1,10 @@
+{
+  "source_repo": "King-Wood-Shen/jittor",
+  "source_commit": "5776eca61896fcb26bb4a2bce65310f06e289c6c",
+  "scope": "isolated overlay of three compat Python modules; core and installed site metadata unchanged",
+  "files": {
+    "amp.py": "767980fcb88a1544a3b65c437aba7762c773975d686ca3c97ded634c285693eb",
+    "compiler.py": "ec70d3fb661ec04ba07cc8eb0e0a4c6881cc6b5a13d108eb4915432f71fdd863",
+    "method_api.py": "65c839e1c447510b14ef80e080a289e638ec9dbc6ba2ec192fae9f21c4b183d4"
+  }
+}

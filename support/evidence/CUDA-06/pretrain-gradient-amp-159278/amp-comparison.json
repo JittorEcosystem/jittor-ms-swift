@@ -1,0 +1,112 @@
+{
+  "status": "completed_diagnostic_amp_fix_insufficient_fp16_off_control_finite",
+  "jobs": {
+    "159276": {
+      "state": "FAILED 1:0",
+      "elapsed": "00:00:01",
+      "cause": "runner PATCH_ROOT omitted pretrain/ path; stdout/stderr empty; failed before test launch."
+    },
+    "159277": {
+      "state": "FAILED 1:0",
+      "elapsed": "00:00:11",
+      "cause": "Jittor rebuilt jit_utils for isolated site and intentionally raised SystemExit(3), saying rerun same command; no training occurred."
+    },
+    "159278": {
+      "state": "COMPLETED 0:0",
+      "elapsed": "00:15:59",
+      "pytest": "1 passed, 2 warnings in 957.40s",
+      "configuration": {
+        "fp16": true,
+        "bf16": false,
+        "torch_dtype": "float32",
+        "gradient_checkpointing": true,
+        "optimizer": "adamw_torch_fused",
+        "global_step": 1,
+        "train_loss": 4.07055664,
+        "eval_loss": 3.66943359
+      },
+      "gradient": {
+        "tensors": 336,
+        "finite": 30,
+        "nonfinite": 306,
+        "independent_fp64_l2": "NaN",
+        "clip_grad_norm_return": "NaN",
+        "first_nonfinite_parameter_names": [
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_A.default.weight",
+          "base_model.model.model.layers.0.self_attn.q_proj.lora_B.default.weight",
+          "base_model.model.model.layers.0.self_attn.k_proj.lora_A.default.weight",
+          "base_model.model.model.layers.0.self_attn.k_proj.lora_B.default.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_A.default.weight",
+          "base_model.model.model.layers.0.self_attn.v_proj.lora_B.default.weight"
+        ]
+      },
+      "lora_B": {
+        "tensor_count": 168,
+        "finite_tensors": 168,
+        "nonzero_tensors": 0,
+        "nonzero_elements": 0
+      },
+      "fallback_before": 0,
+      "fallback_after": 0
+    },
+    "159322": {
+      "state": "COMPLETED 0:0",
+      "elapsed": "00:03:20",
+      "pytest": "1 passed, 2 warnings in 197.84s",
+      "configuration": {
+        "fp16": false,
+        "bf16": false,
+        "torch_dtype": "float32",
+        "gradient_checkpointing": true,
+        "optimizer": "adamw_torch_fused",
+        "global_step": 1,
+        "train_loss": 4.0654788,
+        "eval_loss": 3.15403914
+      },
+      "gradient": {
+        "tensors": 336,
+        "finite": 336,
+        "nonfinite": 0,
+        "independent_fp64_l2": 37.04335591787854,
+        "clip_grad_norm_return": 37.04335403442383
+      },
+      "lora_B": {
+        "tensor_count": 168,
+        "finite_tensors": 168,
+        "nonzero_tensors": 168,
+        "nonzero_elements": 2433024
+      },
+      "fallback_before": 0,
+      "fallback_after": 0
+    }
+  },
+  "frozen_assets": {
+    "model_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "fixture_sha256": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+    "downloads": false
+  },
+  "runtime": {
+    "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "installed_compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "ms_swift_archive_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "integration_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "accelerator": "NVIDIA GeForce RTX 4090",
+    "visible_gpus": 1,
+    "fallback_count": 0
+  },
+  "compat_overlay": {
+    "source_commit": "5776eca61896fcb26bb4a2bce65310f06e289c6c",
+    "modules": {
+      "amp.py": "767980fcb88a1544a3b65c437aba7762c773975d686ca3c97ded634c285693eb",
+      "compiler.py": "ec70d3fb661ec04ba07cc8eb0e0a4c6881cc6b5a13d108eb4915432f71fdd863",
+      "method_api.py": "65c839e1c447510b14ef80e080a289e638ec9dbc6ba2ec192fae9f21c4b183d4"
+    },
+    "isolation": "copied site; only three compat Python modules overlaid; base installed site/core and source checkout were not changed"
+  },
+  "comparison": {
+    "result": "fp16_enabled_path_reproduces nonfinite training gradients even when CUDA-17 RMSNorm AMP-preservation patch is overlaid; setting fp16=false under the same patched site, same model, same fixture, same optimizer/checkpointing yields all-finite gradients and all LoRA-B tensors updated.",
+    "interpretation": "The exact CUDA-17 RMSNorm arithmetic fix is insufficient to resolve CUDA-06. The failure is specific to the fp16-enabled training path in this frozen configuration; its underlying failing AMP operation remains to be localized. This does not establish the CUDA-17 and CUDA-06 issues as the same root cause.",
+    "first_nonfinite": "Layer 0 q_proj lora_A/lora_B gradients are the first named non-finite leaves reported by the Trainer clipping hook; this is parameter-order evidence, not full backward-topological attribution."
+  },
+  "scope": "One-step diagnostic only; no fix or quality/convergence claim. Keep CUDA-06 pretrain acceptance blocked at healthy-gradient/update validation."
+}

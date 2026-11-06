@@ -1,0 +1,15 @@
+{
+  "159276": {
+    "state": "FAILED 1:0",
+    "stderr": "attempt-159276/pretrain-amp-diag-159276.err",
+    "stdout": "attempt-159276/pretrain-amp-diag-159276.out",
+    "diagnosis": "runner path typo; no lines emitted"
+  },
+  "159277": {
+    "state": "FAILED 1:0",
+    "stderr": "attempt-159277/pretrain-amp-diag-159277.err",
+    "stdout": "attempt-159277/pretrain-amp-diag-159277.out",
+    "receipt": "attempt-159277/receipt.json",
+    "diagnosis": "Jittor SystemExit 3 after jit_utils rebuild; prescribed rerun on same site path"
+  }
+}

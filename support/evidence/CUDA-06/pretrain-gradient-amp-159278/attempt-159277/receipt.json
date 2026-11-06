@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "job_id": "159277",
+  "model_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+  "fixture_sha256": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+  "observations": [],
+  "amp_overlay": {
+    "source_repo": "King-Wood-Shen/jittor",
+    "source_commit": "5776eca61896fcb26bb4a2bce65310f06e289c6c",
+    "scope": "isolated overlay of three compat Python modules; core and installed site metadata unchanged",
+    "files": {
+      "amp.py": "767980fcb88a1544a3b65c437aba7762c773975d686ca3c97ded634c285693eb",
+      "compiler.py": "ec70d3fb661ec04ba07cc8eb0e0a4c6881cc6b5a13d108eb4915432f71fdd863",
+      "method_api.py": "65c839e1c447510b14ef80e080a289e638ec9dbc6ba2ec192fae9f21c4b183d4"
+    }
+  },
+  "error_type": "SystemExit",
+  "error": "3",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/tools/task_cuda06_pretrain/test_grad_diagnostic_amp_fix.py\", line 42, in test_pretrain_grad_diagnostic_with_cuda17_amp_fix\n    import jittor as jt\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/__init__.py\", line 107, in <module>\n    from .build import compiler\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/build/compiler.py\", line 975, in <module>\n    check_cache_compile()\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/build/compiler.py\", line 384, in check_cache_compile\n    sys.exit(JIT_UTILS_UPDATED_EXIT_CODE)\nSystemExit: 3\n"
+}

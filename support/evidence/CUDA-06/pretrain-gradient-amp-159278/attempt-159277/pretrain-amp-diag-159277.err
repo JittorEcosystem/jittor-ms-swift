@@ -1,0 +1,9 @@
+[i 1106 21:51:04.528934 60 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor
+[i 1106 21:51:04.529246 60 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1106 21:51:04.529392 60 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/default/cfg1bd8b6cc
+[i 1106 21:51:04.530242 60 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1106 21:51:04.530552 60 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1106 21:51:04.530779 60 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1106 21:51:04.547339 60 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1106 21:51:04.547618 60 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[e 1106 21:51:11.007051 60 compiler.py:382] jit_utils was rebuilt and cannot be reloaded in this process. Nothing else has run: rerun the same command.

@@ -1,0 +1,51 @@
+F
+=================================== FAILURES ===================================
+______________ test_pretrain_grad_diagnostic_with_cuda17_amp_fix _______________
+
+    def test_pretrain_grad_diagnostic_with_cuda17_amp_fix():
+        rec = {'status': 'running', 'job_id': os.getenv('SLURM_JOB_ID'),
+               'model_sha256': sha(MODEL / 'model.safetensors'),
+               'fixture_sha256': sha(DATASET), 'observations': []}
+        try:
+            assert rec['model_sha256'] == os.environ['CUDA06_EXPECTED_MODEL_SHA256']
+            assert rec['fixture_sha256'] == os.environ['CUDA06_EXPECTED_DATASET_SHA256']
+            assert not OUT.exists()
+            rec['amp_overlay'] = json.loads(OVERLAY_MANIFEST.read_text())
+>           import jittor as jt
+
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/tools/task_cuda06_pretrain/test_grad_diagnostic_amp_fix.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../../tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/__init__.py:107: in <module>
+    from .build import compiler
+../../../../tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/build/compiler.py:975: in <module>
+    check_cache_compile()
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def check_cache_compile():
+        files = [
+            "src/utils/cache_compile.cc",
+            "src/utils/log.cc",
+            "src/utils/tracer.cc",
+            "src/utils/jit_utils.cc",
+            "src/utils/str_utils.cc",
+        ]
+        if os.name == 'nt':
+            files = [ x.replace('/', '\\') for x in files ]
+        global jit_utils_core_files
+        jit_utils_core_files = files
+        output = jit_utils.cache_path+'/jit_utils_core'+extension_suffix
+        recompile = compile(cc_path, cc_flags+f" {opt_flags} ", files, output, True)
+        if recompile and jit_utils.cc:
+            # A non-zero code, because nothing the caller asked for was done. With
+            # exit 0 a CI job or a training script that touched src/utils/*.cc
+            # "succeeded" without running a single line of the user's program, and
+            # the only trace was one line of log among hundreds.
+            LOG.e("jit_utils was rebuilt and cannot be reloaded in this process. "
+                  "Nothing else has run: rerun the same command.")
+>           sys.exit(JIT_UTILS_UPDATED_EXIT_CODE)
+E           SystemExit: 3
+
+../../../../tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/build/compiler.py:384: SystemExit
+=========================== short test summary info ============================
+FAILED ../../../../../../projects/ms-swift-cuda/jittor-lab/worktrees/msw-c06-export-merge/tools/task_cuda06_pretrain/test_grad_diagnostic_amp_fix.py::test_pretrain_grad_diagnostic_with_cuda17_amp_fix
+1 failed in 7.51s

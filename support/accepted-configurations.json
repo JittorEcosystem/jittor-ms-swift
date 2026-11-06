@@ -1799,10 +1799,15 @@
           "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
           "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
           "integration_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
-          "summary": "CUDA-06 job 157220 adapted official smoke passed two steps with finite loss but grad_norm NaN; follow-up 159269 independently found 306/336 pre-clip gradients nonfinite, independent L2 NaN, clip return NaN and all LoRA-B tensors unchanged at zero. Treat as training-gradient failure, not a healthy update.",
-          "result_at_recorded_revision": "smoke_pass_gradient_failure_diagnosed",
+          "summary": "CUDA-06 job 157220 adapted official smoke passed two steps with finite loss but grad_norm NaN. Jobs 159269 and 159278 found 306/336 pre-clip gradients nonfinite; 159278 showed the CUDA-17 RMSNorm AMP fix alone does not remove them when fp16=true. Under the same model/fixture and overlay, 159322 with fp16=false had 336/336 finite gradients and updated all LoRA-B tensors. Treat the fp16-enabled path as a training failure until the first non-finite operation is localized.",
+          "result_at_recorded_revision": "smoke_pass_fp16_gradient_failure_diagnosed_fp16_off_control_finite",
           "diagnostic_job_id": "159269",
-          "evidence_path": "support/evidence/CUDA-06/pretrain-gradient-159269/diagnostic-summary.json"
+          "evidence_path": "support/evidence/CUDA-06/pretrain-gradient-amp-159278/amp-comparison.json",
+          "followup_jobs": [
+            "159269",
+            "159278",
+            "159322"
+          ]
         }
       ],
       "evidence": [
@@ -1890,6 +1895,11 @@
           "id": "pretrain-gradient-159269",
           "sha256": "9f3bee18828ff11682cf0e6a187b8a5e2c1b12d9bc72ef891934ba0195737791",
           "archive_filename": "diagnostic-summary.json"
+        },
+        {
+          "id": "pretrain-gradient-amp-159278",
+          "sha256": "e9b250213ea565d84d777b5150087c8a567c064675b35adc7110e973da0ea4c3",
+          "archive_filename": "amp-comparison.json"
         }
       ],
       "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",

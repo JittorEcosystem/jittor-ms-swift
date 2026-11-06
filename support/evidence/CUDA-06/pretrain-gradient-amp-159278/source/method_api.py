@@ -1,0 +1,2412 @@
+"""Stable Torch Tensor method implementations; install only binds these objects."""
+from importlib import import_module
+import contextlib
+from jittor._core.dtypes import dtype_name as _jittor_dtype_name
+from jittor._runtime import amp_context as _amp_context
+from ...context import get_install_context
+from ...amp import _preserve_autocast_arithmetic
+from ...types import _PYTHON_SCALAR_DTYPES, _make_cpu_resident, _make_cuda_resident, _var_is_cpu_resident
+from ....stub_policy import degraded as _degraded, unimplemented as _unimplemented
+from ..core import _promote_pair
+
+_owner = import_module(__package__)
+_NativeVar = _owner.jt.Var
+
+_DTYPE_BYTES = {
+    "float64": 8, "float32": 4, "float16": 2, "bfloat16": 2,
+    "int64": 8, "int32": 4, "int16": 2, "int8": 1, "uint8": 1,
+    "uint16": 2, "uint32": 4, "uint64": 8, "bool": 1,
+    "float8_e4m3fn": 1, "float8_e5m2": 1,
+    "complex64": 8, "complex128": 16,
+}
+
+
+_FP_DTYPES = {"float16", "float32", "float64", "bfloat16",
+              "float8_e4m3fn", "float8_e4m3fnuz", "float8_e5m2",
+              "float8_e5m2fnuz", "float8_e8m0fnu", "float4_e2m1fn_x2"}
+
+
+_DTYPE_TO_TYPENAME = {
+    "float32": "torch.FloatTensor", "float64": "torch.DoubleTensor",
+    "float16": "torch.HalfTensor", "bfloat16": "torch.BFloat16Tensor",
+    "int64": "torch.LongTensor", "int32": "torch.IntTensor",
+    "int16": "torch.ShortTensor", "int8": "torch.CharTensor",
+    "uint8": "torch.ByteTensor", "bool": "torch.BoolTensor",
+    "complex64": "torch.ComplexFloatTensor",
+    "complex128": "torch.ComplexDoubleTensor",
+}
+
+
+_TYPENAME_TO_DTYPE = {v: k for k, v in _DTYPE_TO_TYPENAME.items()}
+
+
+_TYPENAME_TO_DTYPE.update({v.replace("torch.", "torch.cuda."): k
+                           for k, v in _DTYPE_TO_TYPENAME.items()})
+
+
+def _dtype_get(self):
+    # Every `.dtype` read on a frontend tensor lands here -- kernel selection,
+    # promotion and each `supports` check ask it, about 5000 times in one SD1.5
+    # UNet step -- so it reads what it needs from the tensor's own type, where
+    # the installer put it, instead of resolving the install context each time.
+    cls = type(self)
+    name = str(cls._frontend_native_dtype.__get__(self, cls))
+    return cls._frontend_dtype_objects.get(name, name)
+
+
+def _numpy_data_value(value):
+    if isinstance(value, _NativeVar):
+        return value.numpy()
+    if isinstance(value, tuple):
+        return tuple(_numpy_data_value(item) for item in value)
+    if isinstance(value, list):
+        return [_numpy_data_value(item) for item in value]
+    return value
+
+
+def _write_data_owner_numpy(view, value, slices):
+    _context = get_install_context(_owner.jt)
+    Var = _context.state["Var"]
+    _native = _context.state["tensor_native_api"]
+    _native_data_descriptor = _native['_native_data_descriptor']
+    owner = getattr(view, "_torch_data_owner", None)
+    if not isinstance(owner, _NativeVar) or _native_data_descriptor is None:
+        return False
+    target = _native_data_descriptor.__get__(owner, Var)
+    for index in getattr(view, "_torch_data_path", ()):
+        target = target[_numpy_data_value(index)]
+    if not getattr(getattr(target, "flags", None), "writeable", True):
+        return _assign_data_owner(view, value, (slices,))
+    target[_numpy_data_value(slices)] = _numpy_data_value(value)
+    return True
+
+
+def _is_basic_data_index(index):
+    if isinstance(index, tuple):
+        return all(_is_basic_data_index(item) for item in index)
+    if index is None or index is Ellipsis or isinstance(index, slice):
+        return True
+    return isinstance(index, _owner.numbers.Integral) and not isinstance(
+        index, (bool, _owner.np.bool_)
+    )
+
+
+def _data_owner_uses_device(owner):
+    if owner.placement_backend >= 0:
+        return owner.placement_backend != 0
+    try:
+        location = owner.location()
+    except _owner.EXPECTED as exc:
+        _owner.swallowed("torch/installers/tensor.py _data_owner_uses_device: location = owner.location()", exc)
+        location = None
+    if location == "device":
+        return True
+    if location == "cpu":
+        return False
+    return bool(
+        _owner.jt.flags.use_cuda or getattr(getattr(_owner.jt, "compiler", None), "has_acl", 0)
+    )
+
+
+def _restore_trainable_state(value, was_trainable):
+    if was_trainable and value.is_stop_grad():
+        value.start_grad()
+    elif not was_trainable and not value.is_stop_grad():
+        value.stop_grad()
+
+
+def _assign_data_owner(view, value, extra_path=()):
+    """Write a detached ``.data`` alias back without leaving the device."""
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _orig_getitem = _native['_orig_getitem']
+
+    owner = getattr(view, "_torch_data_owner", None)
+    if not isinstance(owner, _NativeVar):
+        return False
+
+    view_path = getattr(view, "_torch_data_path", ())
+    path = view_path + tuple(extra_path)
+    bases = []
+    target = owner
+    for index in path:
+        bases.append((target, index))
+        target = _orig_getitem(target, index)
+
+    updated = value if isinstance(value, _NativeVar) else _owner.jt.array(value)
+    if updated.numel() == 1 and target.numel() != 1:
+        updated = updated.broadcast(target.shape)
+    for base, index in reversed(bases):
+        updated = base.setitem(index, updated)
+
+    # `requires_grad`, not the stop-grad bit: `requires_grad_(False)` need not
+    # set it, and reading the bit alone unfroze a frozen tensor on assignment.
+    owner_was_trainable = bool(owner.requires_grad)
+    owner.assign(updated)
+    _restore_trainable_state(owner, owner_was_trainable)
+
+    # A retained ``data = parameter.data`` alias observes its own mutation,
+    # just like a Torch tensor sharing the parameter storage.
+    view_updated = updated
+    for index in view_path:
+        view_updated = _orig_getitem(view_updated, index)
+    view_was_trainable = not view.is_stop_grad()
+    # The detached data alias must not share its requires-grad bit with
+    # the newly assigned owner Var. Native assignment preserves that bit
+    # by setting it on the RHS, so give the alias its own detached node.
+    view.assign(view_updated.detach())
+    _restore_trainable_state(view, view_was_trainable)
+    return True
+
+
+def _set_data_owner(view, slices, value):
+    owner = getattr(view, "_torch_data_owner", None)
+    if not isinstance(owner, _NativeVar):
+        return False
+    if _data_owner_uses_device(owner) and _is_basic_data_index(slices):
+        return _assign_data_owner(view, value, (slices,))
+    # Native Jittor exposes ``Var.data`` as a shared NumPy DataView. Keep
+    # that exact CPU behavior so writes made after a sync remain visible to
+    # already-materialized outputs which share the same storage.
+    return _write_data_owner_numpy(view, value, slices)
+
+
+def _torch_setitem(self, slices, value):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _orig_setitem = _native['_orig_setitem']
+    slices = _align_advanced_index(self, slices)
+    # PyTorch promotes a no-grad destination to a differentiable non-leaf when
+    # an indexed assignment consumes a grad-enabled source. Jittor otherwise
+    # leaves the destination stopped, so even a differentiable replacement
+    # expression cannot reach its source during backward(). Respect no_grad
+    # while enabling the normal training-time promotion.
+    if (isinstance(value, _NativeVar) and bool(value.requires_grad)
+            and not bool(getattr(_owner.jt.flags, "no_grad", 0))
+            and not bool(self.requires_grad)):
+        self.start_grad()
+    # Jittor's indexed-assignment backward exposes one gradient row per
+    # selected position when a rank-1 parameter is assigned through a lower
+    # rank boolean mask (for example Wav2Vec2 SpecAugment's
+    # ``hidden_states[mask] = masked_spec_embed``). Torch reduces that RHS
+    # gradient to the parameter's shape. Express the same update as a
+    # device-resident blend so the normal broadcast backward performs the
+    # reduction without changing the visible in-place holder.
+    if (isinstance(slices, _NativeVar)
+            and _jittor_dtype_name(slices.dtype) in ("bool", "uint8")
+            and isinstance(value, _NativeVar)
+            and len(slices.shape) + 1 == len(self.shape)
+            and tuple(value.shape) == (int(self.shape[-1]),)):
+        mask = slices.unsqueeze(-1).broadcast(self.shape)
+        rhs_shape = (1,) * len(slices.shape) + (int(self.shape[-1]),)
+        expanded = value.reshape(rhs_shape).broadcast(self.shape)
+        self.assign(self + mask * (expanded - self))
+        return self
+    # A lower-rank boolean mask with a per-selected-row source (for example
+    # SmolVLM's ``image_embeds[image_mask] = image_hidden_states[...]``) must
+    # preserve the source graph. Native setitem mutates the destination
+    # without an autograd edge, so the vision tower and connector receive no
+    # gradients. Torch's masked-scatter expresses the same update as ``where``
+    # and is differentiable with respect to ``value``.
+    if (isinstance(slices, _NativeVar)
+            and _jittor_dtype_name(slices.dtype) in ("bool", "uint8")
+            and isinstance(value, _NativeVar)
+            and len(slices.shape) < len(self.shape)
+            and len(value.shape) == len(self.shape) - len(slices.shape) + 1):
+        try:
+            trailing = 1
+            for dimension in self.shape[len(slices.shape):]:
+                trailing *= int(dimension)
+            selected = int(slices.sum().item())
+            if selected > 0 and int(value.numel()) == selected * trailing:
+                self.assign(_owner.masked_scatter(self, slices, value))
+                return self
+        except _owner.EXPECTED as exc:
+            _owner.swallowed(
+                "torch/installers/tensor.py _torch_setitem: differentiable masked assignment",
+                exc,
+            )
+    if _set_data_owner(self, slices, value):
+        return self
+    if isinstance(value, _NativeVar):
+        # torch copies a value into the destination's placement, so
+        # `cuda_t[...] = cpu_value` and `cpu_t[...] = cuda_value` both work.
+        # Jittor dispatches the assignment on placement and rejects the mix
+        # ("Expected all tensor inputs on the same backend and device"), which
+        # is what a layout block hits when it writes a host grid into a device
+        # position tensor. Move the value onto the destination's placement
+        # first; the same-placement path is untouched.
+        if _var_is_cpu_resident(value) and not _var_is_cpu_resident(self):
+            value = _make_cuda_resident(value)
+        elif not _var_is_cpu_resident(value) and _var_is_cpu_resident(self):
+            value = _make_cpu_resident(value)
+    try:
+        mask = slices
+        if isinstance(mask, _NativeVar) and _jittor_dtype_name(mask.dtype) in ("bool", "uint8") \
+                and isinstance(value, _NativeVar) \
+                and len(mask.shape) < len(self.shape):
+            # Region selected by a lower-rank bool mask has shape
+            # (N, *self.shape[mask.ndim:]). Drop only provably redundant
+            # leading singleton axes from value until ranks agree.
+            region_rank = 1 + (len(self.shape) - len(mask.shape))
+            while len(value.shape) > region_rank and value.shape[0] == 1:
+                value = value.squeeze(0)
+    except _owner.EXPECTED as exc:
+        _owner.swallowed("torch/installers/tensor.py _torch_setitem: mask = slices", exc)
+    result = _orig_setitem(self, slices, value)
+    return result
+
+
+#: Depth of `_optimizer_write_scope`: readers resolved for a whole group.
+_OPTIMIZER_WRITES = [0]
+
+
+@contextlib.contextmanager
+def _optimizer_write_scope():
+    """Resolve every reader once for a group of optimizer stores.
+
+    Each in-place store otherwise resolves the destination storage's readers
+    with a full `sync_all` -- three stores per parameter for AdamW, which on
+    an Ascend 910B3 was 1.19 s of a 4.7 s ten-step `qwen3_train`. In an
+    optimizer update a parameter's readers are upstream of its new value, so
+    one sweep before the group covers them; the stores then only materialize
+    their own source.
+    """
+    _owner.jt.sync_all()
+    _OPTIMIZER_WRITES[0] += 1
+    try:
+        yield
+    finally:
+        _OPTIMIZER_WRITES[0] -= 1
+
+
+def _copy_detached_storage(self, value):
+    # Optimizer buckets retain detached aliases of dense slices. Rebinding a
+    # holder would leave those aliases reading the old allocation. Only use
+    # the native imperative store when no differentiable RHS edge is needed.
+    if not isinstance(value, _NativeVar):
+        return False
+    if not (_owner.jt.flags.no_grad
+            or (not self.requires_grad and not value.requires_grad)):
+        return False
+    if (tuple(self.shape) != tuple(value.shape)
+            or self.dtype != value.dtype):
+        return False
+    from jittor._runtime import step_capture
+    if step_capture.active():
+        # The capture logs graph writes and commits them to the original
+        # storage at its boundary. Executing a store here would run part of
+        # the step before that transaction can accept or refuse the graph.
+        return False
+    if self.numel():
+        # Establish the destination before a storage-preserving write. A
+        # pending view may already alias a materialized base; graph rebinding
+        # would lose that storage, its overlap guards and its gradient history.
+        if not self._mem_ptr_now:
+            self.sync(False, False)
+        if not self._mem_ptr_now:
+            # A deferred capture may still have no backing storage. Retain its
+            # graph write instead of calling the imperative primitive on null.
+            return False
+        # Resolve pending readers (including clone snapshots) before changing
+        # bytes. _copy_into owns placement, stream ordering and dense copies.
+        # An optimizer group resolves them once for every parameter instead
+        # (see `_optimizer_write_scope`), and here only materializes the value
+        # whose graph contains this tensor's readers.
+        if _OPTIMIZER_WRITES[0]:
+            value.sync()
+        else:
+            _owner.jt.sync_all()
+        if not self._mem_ptr_now or not value._mem_ptr_now:
+            # Still unbuilt after the sync: a call being captured for replay,
+            # where the sync runs nothing. Such a tensor has no storage an
+            # alias could be reading, so rebinding it loses nothing -- and
+            # writing into it is impossible (`_copy_into needs an allocated
+            # tensor`), which is what every `embeddings += ...` of a captured
+            # BERT call raised.
+            return False
+        with _owner.jt.no_grad():
+            if self._copy_view_into(value):
+                return True
+        self._copy_into(value)
+    else:
+        # A zero-byte store still advances the native shared write version.
+        with _owner.jt.no_grad():
+            self._copy_into(value)
+    return True
+
+
+def _ip(self, value, preserve_storage=False):
+    self._check_inplace_autograd()
+    if preserve_storage or getattr(self, "_torch_data_owner", None) is not None:
+        if self.requires_grad and not _owner.jt.flags.no_grad:
+            if self.is_leaf:
+                raise RuntimeError("a leaf Variable that requires grad is being used in an in-place operation.")
+            if self._view_base_is_trainable_leaf():
+                raise RuntimeError("a view of a leaf Variable that requires grad is being used in an in-place operation.")
+        if _copy_detached_storage(self, value):
+            return self
+    # Keep the RHS graph through an in-place operation. start_grad() on an
+    # already connected result would replace its graph with a fresh leaf.
+    if _assign_data_owner(self, value):
+        return self
+    target = self
+    # A frozen tensor stays frozen unless the written value requires grad.
+    was_trainable = bool(target.requires_grad)
+    # Torch then makes the target a non-leaf (`out = zeros(); out.index_add_(0, i, h)`
+    # must backpropagate into `h`). A value built under no_grad is stop-grad,
+    # so the frozen-under-no_grad case above is unaffected. Read before the
+    # assignment, which hands the target's flags over to the value's Var.
+    gains_grad = (not was_trainable and isinstance(value, _NativeVar)
+                  and not value.is_stop_grad() and bool(value.requires_grad))
+    if gains_grad and (target.is_stop_grad() or target._is_view()):
+        # A detached/clone reset has a permanent stop-grad bit. Native assign
+        # copies that old bit into the replacement and irreversibly releases
+        # the RHS graph before the descriptor below can clear disabled-grad.
+        # A live view must also propagate the RHS edge through its frozen
+        # base and sibling refresh, including reversible requires_grad_(False).
+        # _update selects that existing native writeback path explicitly.
+        target._update(value)
+    else:
+        target.assign(value)
+    if was_trainable and target.is_stop_grad():
+        target.start_grad()
+    elif gains_grad and not target.is_stop_grad():
+        # The native setter only clears the reversible requires-grad-disabled
+        # bit here (the Var is not stop-grad), so the graph edge is kept; the
+        # Python property would also register a non-leaf as a backward leaf.
+        _context = get_install_context(_owner.jt)
+        _context.state["tensor_native_api"]["_native_requires_grad"].__set__(target, True)
+    elif not was_trainable and not target.is_stop_grad():
+        # A no-grad store must preserve a reversible freeze, including the
+        # source from which a recorded view inherits its existing history.
+        # Permanent stop_grad would release that producer after execution.
+        _context = get_install_context(_owner.jt)
+        _context.state["tensor_native_api"]["_native_requires_grad"].__set__(target, False)
+    return self
+
+
+def _optimizer_update(self, value):
+    # Optimizers write values without building an autograd edge. Reuse the
+    # same storage, pending-reader and version rules as public in-place ops.
+    with _owner.jt.no_grad():
+        return _ip(self, value, preserve_storage=True)
+
+
+def _copy_(self, other, non_blocking=False):
+    src = other if isinstance(other, _NativeVar) else _owner.jt.array(other)
+    if hasattr(self, "dtype") and _jittor_dtype_name(src.dtype) != _jittor_dtype_name(self.dtype):
+        src = src.cast(_jittor_dtype_name(self.dtype))
+    # torch's `copy_` is in place: the destination keeps its own device, and a
+    # cross-device copy is a transfer. jittor's `assign` (what `_ip` uses for
+    # every `x.foo_()`) writes x's values into *y's* storage and then aliases
+    # the two, so `dst.copy_(host_src)` left `dst` reporting the host device.
+    # vLLM-Omni's PinnedModuleStager builds device storages and fills them from
+    # CPU masters that way; every parameter then came back as a host tensor and
+    # the encoder's `load_to_device()` guard fired. Materialize the source on
+    # the destination's device first.
+    destination = getattr(self, "device", None)
+    if destination is not None and str(destination).split(":")[0] in ("cpu", "cuda", "npu"):
+        if src.device != destination:
+            src = src.to(destination)
+    if tuple(src.shape) != tuple(self.shape):
+        if len(src.shape) > len(self.shape) or any(
+                source not in (1, target)
+                for source, target in zip(reversed(src.shape), reversed(self.shape))):
+            raise RuntimeError("copy_ source shape cannot broadcast to destination shape")
+        src = src.broadcast(self.shape)
+    return _ip(self, src, preserve_storage=True)
+
+
+def _record_stream(self, stream):
+    from ..cuda.api import _Stream
+    if not isinstance(stream, _Stream):
+        raise TypeError("record_stream expects a torch.cuda.Stream")
+    if self.device.type == "cuda":
+        if stream.device.index != self.device.index:
+            raise RuntimeError("record_stream stream and tensor devices differ")
+        # Logical streams share one native execution stream. Complete pending
+        # use before ZeRO can release or replace this tensor's storage.
+        _owner.jt.sync_all(True)
+    return None
+
+
+def _norm_size(args):
+    # torch allows new_ones(2,3), new_ones((2,3)), or new_ones(<NanoVector/Size>)
+    # -- unwrap any single iterable that isn't itself a scalar int/Var.
+    if len(args) == 1 and not isinstance(args[0], (int, _owner.jt.Var)) \
+            and hasattr(args[0], "__len__"):   # tuple/list/NanoVector/Size
+        args = tuple(args[0])
+    # torch accepts 0-d int Vars / numpy ints as sizes (e.g. longformer computes
+    # dims via torch.div); jittor's factories need plain ints -- coerce.
+    return tuple(int(s.item()) if isinstance(s, _owner.jt.Var) else int(s) for s in args)
+
+
+def _resolve_size(size, kw):
+    # torch allows new_ones(2,3), new_ones((2,3)) AND the keyword form
+    # new_ones(size=(2,3)) (used by longformer's new_ones(size=mask.size())).
+    if not size and "size" in kw:
+        return (kw["size"],)
+    return size
+
+
+def _new_finish(v, device=None, requires_grad=False):
+    if _owner._device_is_cpu(device):
+        v = _owner._make_cpu_resident(v)
+    elif _owner._device_is_cuda(device):
+        if v.placement_backend < 0:
+            _owner._set_use_cuda()
+        v = _owner._make_cuda_resident(v, force=True, device=device)
+    if requires_grad:
+        v.requires_grad_(True)
+        _owner._torch_register_leaf(v)
+    return v
+
+
+def _new_scope(self, device):
+    from ...frontend import tensor_frontend
+    context = get_install_context(_owner.jt)
+    return tensor_frontend(context.target_namespace.Var, device=device, like=self)
+
+
+def _new_ones(self, *size, dtype=None, device=None, requires_grad=False, **kw):
+    dt = _owner._dtype_to_str(dtype) if dtype is not None else _jittor_dtype_name(self.dtype)
+    with _new_scope(self, device):
+        return _new_finish(_owner.jt.ones(_norm_size(_resolve_size(size, kw)), dt), device, requires_grad)
+
+
+def _new_zeros(self, *size, dtype=None, device=None, requires_grad=False, **kw):
+    dt = _owner._dtype_to_str(dtype) if dtype is not None else _jittor_dtype_name(self.dtype)
+    with _new_scope(self, device):
+        return _new_finish(_owner.jt.zeros(_norm_size(_resolve_size(size, kw)), dt), device, requires_grad)
+
+
+def _new_full(self, size, fill_value, dtype=None, device=None, requires_grad=False, **kw):
+    dt = _owner._dtype_to_str(dtype) if dtype is not None else _jittor_dtype_name(self.dtype)
+    # size may be a tuple/list/torch.Size OR a jittor NanoVector (e.g. from
+    # x.new_full(x.shape, v)); both are iterable with __len__.
+    shp = tuple(int(s) for s in size) if hasattr(size, "__len__") else (int(size),)
+    with _new_scope(self, device):
+        return _new_finish(_owner.jt.full(shp, fill_value, dt), device, requires_grad)
+
+
+def _new_empty(self, *size, dtype=None, device=None, requires_grad=False, **kw):
+    dt = _owner._dtype_to_str(dtype) if dtype is not None else _jittor_dtype_name(self.dtype)
+    with _new_scope(self, device):
+        return _new_finish(_owner.jt.empty(_norm_size(_resolve_size(size, kw)), dt), device, requires_grad)
+
+
+def _new_tensor(self, data, dtype=None, device=None, requires_grad=False, **kw):
+    dt = _owner._dtype_to_str(dtype) if dtype is not None else _jittor_dtype_name(self.dtype)
+    # torch's new_tensor accepts a python list whose elements are 0-d tensors
+    # (e.g. centernet_update_head builds start_coord_pre_level by accumulating
+    # `_start = _start + batch * area_per_level[level]`, where the indexed term
+    # is a scalar). jittor has no 0-d tensors, so those scalars are [1] Vars and
+    # jt.array([int, Var, Var, ...]) raises "inhomogeneous shape". Coerce any
+    # numel-1 Var element to a python number first so the list is homogeneous.
+    if isinstance(data, (list, tuple)):
+        def _coerce(v):
+            if isinstance(v, _owner.jt.Var):
+                return v.item() if v.numel() == 1 else v.tolist()
+            if isinstance(v, (list, tuple)):
+                return [_coerce(e) for e in v]
+            return v
+        data = [_coerce(v) for v in data]
+    with _new_scope(self, device):
+        return _new_finish(_owner.jt.array(data).cast(dt), device, requires_grad)
+
+
+def _clamp(input, min=None, max=None, min_v=None, max_v=None):
+    # accept BOTH torch (min/max) and jittor-native (min_v/max_v) kwarg names:
+    # this override REPLACES jt.clamp, and jittor's own ops (e.g. nn.hardswish ->
+    # jt.clamp(x+3, min_v=0, max_v=6)) call it with min_v/max_v.
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_clamp = _native['_native_clamp']
+    return _native_clamp(input, min if min is not None else min_v,
+                         max if max is not None else max_v)
+
+
+def _ne_operand(value, peer):
+    if isinstance(value, _NativeVar):
+        return value
+    if isinstance(peer, _NativeVar) and isinstance(
+            value, (int, float, complex, _owner.np.generic)):
+        from jittor._core.var import device_scope_like
+        with device_scope_like(peer):
+            return _owner.jt.array(value)
+    return _owner.jt.array(value)
+
+
+def _torch_ne(input, other):
+    a = _ne_operand(input, other)
+    b = _ne_operand(other, a)
+    if _jittor_dtype_name(a.dtype) == "bool":
+        a = a.int32()
+    if isinstance(b, _NativeVar) and _jittor_dtype_name(b.dtype) == "bool":
+        b = b.int32()
+    diff = (a - b).abs()
+    out = diff > 0
+    if "float" in _jittor_dtype_name(a.dtype) or (isinstance(b, _NativeVar) and "float" in _jittor_dtype_name(b.dtype)):
+        try:
+            from jittor._core.var import device_scope_like
+            with device_scope_like(a):
+                out = out | _owner.jt.isnan(a) | _owner.jt.isnan(b)
+        except _owner.EXPECTED as exc:
+            _owner.swallowed("torch/installers/tensor.py _torch_ne: out = out | jt.isnan(a) | jt.isnan(b)", exc)
+    return out
+
+
+def _nonzero(self, as_tuple=False, **kw):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_nonzero = _native['_native_nonzero']
+    idx = _native_nonzero(self)
+    if not as_tuple:
+        return idx
+    # idx is (N, ndim); split into one 1-D index Var per dimension. For a
+    # 0/1-D input torch still returns a 1-tuple of the flat indices.
+    ndim = idx.shape[1] if idx.ndim == 2 else 1
+    if idx.ndim != 2:
+        return (idx.reshape(-1),)
+    return tuple(idx[:, d] for d in range(ndim))
+
+
+def _element_size(self):
+    _context = get_install_context(_owner.jt)
+    return _DTYPE_BYTES.get(_jittor_dtype_name(self.dtype), 4)
+
+
+def _storage_dsize(var):
+    return _DTYPE_BYTES.get(_jittor_dtype_name(var.dtype), 4)
+
+
+def _storage_reach_elements(var):
+    """One past the last element this tensor addresses from its allocation origin.
+
+    jittor keeps the allocation itself -- `allocator` + `allocation`,
+    `storage_offset_bytes` and `storage_strides` (`core/var.h`) -- so a weight
+    sliced out of a fused one is a *shard* with a nonzero `_storage_offset()`
+    that addresses past its own first element. Both exports used here are real,
+    so the reach is exact.
+    """
+    if not int(var.numel()):
+        # torch reports 0 bytes for `torch.empty(0)`'s storage. There is no last
+        # element to reach, and "offset plus one" would hand a caller sizing a
+        # buffer from `nbytes()` one element that is not there.
+        return 0
+    hi = int(var._storage_offset())
+    for size, step in zip([int(s) for s in var.shape], list(var._storage_strides())):
+        if size <= 0:
+            continue
+        delta = (size - 1) * int(step)
+        if delta > 0:
+            hi += delta
+    return hi + 1
+
+
+class _Storage:
+    def __init__(self, var):
+        self._var = var
+    def data_ptr(self):
+        return id(self._var)
+    def size(self):
+        return int(self._var.numel())
+    def nbytes(self):
+        """Bytes from the allocation's origin to this tensor's last element.
+
+        Not `numel * dsize`: a shard of a fused allocation addresses its own
+        elements from an offset, and callers (`PinnedModuleStager`) place it at
+        `storage_offset()` inside these bytes. Reporting only the shard's own
+        bytes put that placement past the end of the buffer it was given.
+        """
+        return _storage_reach_elements(self._var) * _storage_dsize(self._var)
+
+
+def _add(input, other, *, alpha=1, out=None):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_add = _native['_native_add']
+    if alpha != 1:
+        other = other * alpha
+    result = _native_add(input, other)
+    if out is not None:
+        return _owner._assign_out(out, result)
+    return result
+
+
+def _invert(self):
+    if _jittor_dtype_name(self.dtype) == "bool":
+        return self.logical_not()
+    return _owner.jt.logical_not(self) if _jittor_dtype_name(self.dtype) == "bool" else (-self - 1)
+
+
+def _device(self):
+    # A Var built through a factory's `device="meta"` argument keeps its mark:
+    # torch's meta is a real device the tensor reports forever, not just a
+    # context the `with torch.device("meta")` stack below emulates.
+    if getattr(self, "_jittor_torch_meta", False):
+        return _owner.device("meta")
+    if self.placement_backend >= 0:
+        if self.placement_backend == 0:
+            return _owner.device("cpu")
+        name = "npu" if self.placement_backend == 2 else "cuda"
+        return _owner.device(name, int(self.device_id))
+    # Inside a `with torch.device("meta")` block (transformers'
+    # from_pretrained), report "meta" so its meta-context detection
+    # fires and eager weight init is skipped. See device.__enter__.
+    if _owner._DEVICE_CTX_STACK:
+        return _owner._DEVICE_CTX_STACK[-1]
+    # Report the Var's ACTUAL memory residency (matches jtorch's C++
+    # is_cpu()/device()): a Var built/migrated to host -- e.g. via
+    # torch.zeros(device='cpu') or .cpu() -- is "cpu" even while the
+    # global use_cuda flag is 1. Only fall back to the global flag when
+    # CUDA is on and the Var is genuinely device-resident.
+    if (_owner.jt.flags.use_cuda or getattr(_owner.jt.compiler, "has_acl", 0)):
+        if _owner._var_is_cpu_resident(self):
+            return _owner.device("cpu")
+        # The index is the Var's own, not a hardcoded 0: every Var carries
+        # the device it lives on.
+        idx = getattr(self, "device_id", 0)
+        return _owner.device("cuda", int(idx) if idx is not None and idx >= 0 else 0)
+    return _owner.device("cpu")
+
+
+def _var_get_device(self):
+    d = _device(self)
+    if getattr(d, "type", "cpu") == "cpu":
+        return -1
+    return int(getattr(d, "index", 0) or 0)
+
+
+def _is_basic_index(index):
+    if isinstance(index, tuple):
+        return all(_is_basic_index(item) for item in index)
+    if index is None or index is Ellipsis or isinstance(index, slice):
+        return True
+    return isinstance(index, _owner.numbers.Integral) and not isinstance(index, (bool, _owner.np.bool_))
+
+
+def _align_advanced_index(data, index):
+    """Move tensor indices beside the indexed tensor before native dispatch."""
+    if isinstance(index, _NativeVar):
+        data_cuda = bool(getattr(data, "is_cuda", False))
+        index_cuda = bool(getattr(index, "is_cuda", False))
+        if data_cuda != index_cuda:
+            return index.cuda() if data_cuda else index.cpu()
+        return index
+    if isinstance(index, tuple):
+        return tuple(_align_advanced_index(data, item) for item in index)
+    if isinstance(index, list):
+        return [_align_advanced_index(data, item) for item in index]
+    return index
+
+
+def _torch_getitem(self, slices):
+    # PyTorch accepts NumPy integer/bool arrays as advanced indices.
+    # Convert them before the native fast path or the dispatcher sees them.
+    def normalize(index):
+        if isinstance(index, _owner.np.ndarray) and index.ndim:
+            if index.dtype.kind not in ("b", "i", "u"):
+                return index
+            return _owner.jt.array(index, dtype=str(index.dtype))
+        if isinstance(index, tuple):
+            return tuple(normalize(item) for item in index)
+        return index
+
+    slices = normalize(slices)
+    slices = _align_advanced_index(self, slices)
+    # A basic index, natively (`src/bindings/pyjt/py_compat_fast.h`).
+    fast = _owner.jt.core._fast_getitem(self, slices)
+    if fast is not NotImplemented:
+        return fast
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _orig_getitem = _native['_orig_getitem']
+    out = _orig_getitem(self, slices)
+    if isinstance(out, _NativeVar) and _owner._var_has_cpu_residency_hint(self):
+        out = _owner._mark_cpu_like(out, self)
+    # The core owns basic-index views and flattens them to their root.
+    # Complete that record for Torch-only slice spellings; advanced
+    # indexing stays a copy. No Python parent chain is needed.
+    if isinstance(out, _NativeVar) and _is_basic_index(slices):
+        if not out._is_view():
+            out._set_view_of(self, slices)
+        try:
+            data_owner = getattr(self, "_torch_data_owner", None)
+            if isinstance(data_owner, _NativeVar):
+                out._torch_data_owner = data_owner
+                out._torch_data_path = getattr(
+                    self, "_torch_data_path", ()
+                ) + (slices,)
+        except _owner.EXPECTED as exc:
+            _owner.swallowed("torch/installers/tensor.py _torch_getitem: out._torch_data_owner = data_owner", exc)
+    return out
+
+
+def _data_get(self):
+    _context = get_install_context(_owner.jt)
+    Var = _context.state["Var"]
+    _native = _context.state["tensor_native_api"]
+    _native_data_descriptor = _native['_native_data_descriptor']
+    from ...tensor_state import compatibility_owner
+    # Only when this interpreter is actually serving the torch
+    # namespace. Composition runs either way, and a plain
+    # ``import jittor`` must keep Jittor's own contract, where ``.data``
+    # is a numpy view -- code like ``a.data[mask]`` with a numpy mask
+    # depends on it, and 2.0 is meant to leave the native interface
+    # as it was.
+    preflight = getattr(_owner.jt, "_compat_preflight_result", None)
+    torch_mode = (
+        getattr(preflight, "active", False)
+        or bool(vars(compatibility_owner(_owner.jt)).get(
+            "_torch_compat_install_complete", False))
+        or compatibility_owner(_owner.jt) is not _owner.jt
+    )
+    if (
+        _native_data_descriptor is not None
+        and not torch_mode
+    ):
+        return _native_data_descriptor.__get__(self, Var)
+    view = self._storage_data_alias()
+    if getattr(self, "_torch_0d", False):
+        view._torch_0d = True
+    view._torch_data_owner = self
+    view._torch_data_path = ()
+    return view
+
+
+def _data_set(self, value):
+    src = value if isinstance(value, _NativeVar) else _owner.jt.array(value)
+    # torch's `x.data = y` *replaces* x's data, shape and dtype; it does not
+    # copy elements into x's existing buffer. `assign` is the in-place
+    # primitive used by `x.foo_()`: it writes x's values into y's storage and
+    # only then aliases the two, so it demands equal element counts and would
+    # clobber y. `_update` is the pure rebind. vLLM-Omni's layerwise offload
+    # depends on the replace semantics -- it swaps a parameter for a
+    # zero-element placeholder -- and `assign` rejected that with
+    # "reshape shape is invalid for input of size [x_items(0) == y_items(1152)]".
+    # Native storage replacement preserves the Var, producer and gradient
+    # policy; .data neither activates an accumulator nor writes old views.
+    self._update(src, logical_write=False)
+    self._torch_0d = getattr(src, "_torch_0d", False)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+def _to(self, *args, **kwargs):
+    ds = None
+    dev = None
+    copy = bool(kwargs.get("copy", False))
+    if kwargs.get("memory_format") not in (None, "preserve_format", "contiguous_format"):
+        raise NotImplementedError("to supports preserve_format and contiguous_format")
+    # device passed as a keyword (torch's .to(device=..., dtype=...))
+    if "device" in kwargs:
+        dev = kwargs["device"]
+    # Only the two keywords that can *carry* a device or a dtype join the
+    # positional scan. Sweeping every keyword value into it dragged
+    # `memory_format="contiguous_format"` through the string branch below,
+    # where an unrecognised string is now an error rather than a silent drop.
+    _KNOWN_TO_KEYWORDS = ("device", "dtype", "non_blocking", "copy",
+                          "memory_format")
+    unknown = [name for name in kwargs if name not in _KNOWN_TO_KEYWORDS]
+    if unknown:
+        raise TypeError("to() got an unexpected keyword argument %r"
+                        % (sorted(unknown)[0],))
+    scanned = list(args)
+    if kwargs.get("dtype") is not None:
+        scanned.append(kwargs["dtype"])
+    for a in scanned:
+        if isinstance(a, _owner.dtype):
+            ds = a.name
+        elif isinstance(a, _owner.device):
+            dev = a
+        elif isinstance(a, _NativeVar):
+            # .to(other) copies other's dtype AND device.
+            ds = _jittor_dtype_name(a.dtype)
+            dev = a.device
+        elif type(a) is type and a in _PYTHON_SCALAR_DTYPES:
+            # `.to(int)` is torch's int64; it used to match no branch and be dropped.
+            ds = _PYTHON_SCALAR_DTYPES[a]
+        elif _owner._is_index(a):
+            # A bare int can only mean a device index, and it used to match none
+            # of these branches and be **dropped**: `.to(1)` returned the tensor
+            # unchanged, so a fresh tensor stayed wherever it was built -- the
+            # ambient device -- and a caller that asked for cuda:1 got cuda:0
+            # with no error. That is the same silent misplacement this shim has
+            # been fixing one entry point at a time (`*_like`, `new_*`,
+            # `torch.arange(..., device=...)`), and on a rank whose ambient
+            # device is not the tensor's it is an illegal address waiting for a
+            # consumer that indexes with it. torch raises on an int here; being
+            # more useful than the reference is fine, silently ignoring the
+            # argument is not.
+            # `numbers.Integral` rather than `int`, so a numpy integer -- what
+            # `np.arange(world_size)[rank]` or a parsed config gives you -- is
+            # read the same way instead of falling off the end of the chain.
+            dev = "cuda:%d" % int(a)
+        elif isinstance(a, str):
+            bare = a.replace("torch.", "")
+            if bare in _owner.dtype._registry:
+                ds = bare
+            elif bare.split(":")[0] in ("cpu", "cuda", "npu"):
+                dev = bare
+            else:
+                # An unrecognised string used to fall off the end of this
+                # chain and be **dropped**: `x.to("cuda1")` -- any typo, or a
+                # device type this layer does not serve -- returned the tensor
+                # unchanged on the ambient device, with no error, while the
+                # caller believed it had moved. A string that is not a device
+                # type at all is refused by `device()` with torch's own
+                # message; one that is a real torch device this layer cannot
+                # place a tensor on goes through the stub policy, so it fails
+                # loudly by default and is still escapable with
+                # JITTOR_TORCH_ALLOW_STUB=1 for the meta-device flows that
+                # only ever read the result back.
+                _owner.device(bare.split(":")[0])
+                _unimplemented(
+                    "torch.Tensor.to(%r)" % (a,),
+                    "hand back a tensor that is still on its old device while "
+                    "reporting that the move to %r succeeded" % (a,),
+                    "This layer places tensors on cpu, cuda and npu only.",
+                    stub_result=None)
+    if dev is None:
+        dev = self.device
+    out = self.clone() if copy else self
+    if ds is not None:
+        out = _cast_if_needed(out, ds)
+    # Honor an explicit device= target by migrating residency. device=None
+    # (the common .to(dtype) call) leaves placement on the global default.
+    if _owner._device_is_cpu(dev):
+        out = _owner._make_cpu_resident(out)
+    elif _owner._device_is_cuda(dev):
+        if out.placement_backend >= 0:
+            return _owner._make_cuda_resident(out, force=True, device=dev)
+        out = _owner._make_cuda_resident(out, force=True)
+        # .to("cuda:N") copies across devices when N is not where the Var
+        # already is; a bare .to("cuda") names the *current* device, as in
+        # torch -- not "wherever it already is".
+        moved = _owner._move_to_cuda_index(
+            out, dev, _owner.current_accelerator_index())
+        if moved is not out and getattr(out, "_torch_0d", False):
+            moved._torch_0d = True
+        out = moved
+    if getattr(self, "_torch_0d", False):
+        out._torch_0d = True
+    return out
+
+
+
+def _type_as(self, other):
+    """Match ``Tensor.type_as`` by inheriting dtype and device from ``other``."""
+    if not isinstance(other, _NativeVar):
+        raise TypeError("type_as expects a Tensor argument")
+    # Passing the tensor itself through ``_to`` applies both its dtype and
+    # device. Jittor's native ``type_as`` only changes dtype, which leaves
+    # CUDA constants created by Transformers on the host.
+    return _to(self, other)
+
+def _var_detach(self):
+    _context = get_install_context(_owner.jt)
+    Var = _context.state["Var"]
+    _native = _context.state["tensor_native_api"]
+    _native_detach = _native['_native_detach']
+    out = _native_detach(self)
+    # Jittor's native detach marks the producing clone op as stopped while
+    # leaving the returned Var's requires_grad bit set.  Torch's detached
+    # tensor is a stopped leaf.  The torch-facing runtime selects
+    # EXPLICIT_REQUIRES_GRAD, so apply that policy at this API boundary;
+    # native Jittor callers retain the native behavior.
+    policy = getattr(getattr(_owner.jt, "autograd", None), "get_policy", None)
+    if Var is not _NativeVar or (
+            policy is not None and policy().stop_outputs_when_inputs_stopped):
+        # This Python method runs after the native binding's policy scope
+        # has restored its caller. Its frontend owner determines detach's
+        # contract even when the surrounding native policy is unchanged.
+        out = out.stop_grad()
+    if getattr(self, "_torch_0d", False):
+        out._torch_0d = True
+    return out
+
+
+def _var_detach_inplace(self):
+    if self._has_view_provenance():
+        raise RuntimeError("Can't detach views in-place. Use detach() instead.")
+    if self.is_backward_leaf:
+        # Keep earlier graph edges to this leaf usable after requires_grad_()
+        # is restored. A permanent stop_grad would sever those old edges.
+        context = get_install_context(_owner.jt)
+        context.state["tensor_native_api"]["_native_requires_grad"].__set__(self, False)
+    else:
+        # Rebind the holder to the native storage-sharing detached alias so
+        # consumers built before this call retain the original producer.
+        self.assign(_var_detach(self))
+        self.stop_grad()
+    return self
+
+
+def _var_numpy(self, *args, **kwargs):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_numpy = _native['_native_numpy']
+    out = _native_numpy(self, *args, **kwargs)
+    if getattr(self, "_torch_0d", False) and getattr(out, "size", 0) == 1:
+        return out.reshape(())
+    return out
+
+
+def _var_cpu(self, *a, **k):
+    out = _owner._make_cpu_resident(self)
+    if out.placement_backend >= 0:
+        return out
+    try:
+        out._jittor_torch_force_cpu = True
+        if getattr(self, "_torch_0d", False):
+            out._torch_0d = True
+    except (AttributeError, TypeError) as exc:
+        _owner.swallowed("torch/installers/tensor.py _var_cpu: out._jittor_torch_force_cpu = True", exc)
+    return out
+
+
+def _var_cuda(self, device=None, *a, **k):
+    # `.cuda()` with no argument is `.to("cuda")`, and a bare "cuda" is the
+    # *current* device in torch. Passing `device=None` down instead made the
+    # placed branch below read the Var's own device and keep it there, so
+    # `x_on_cuda1.cuda()` with current_device()==0 stayed on cuda:1 while
+    # `x_on_cuda1.to("cuda")` -- the same request, one line apart -- moved to
+    # cuda:0. See types.current_accelerator_index.
+    if device is None:
+        device = "cuda"
+    if self.placement_backend >= 0:
+        return _owner._make_cuda_resident(self, force=True, device=device)
+    _owner._set_use_cuda()
+    out = _owner._make_cuda_resident(self, force=True)
+    # .cuda(N) is .to("cuda:N"); a bare .cuda() is the current device.
+    out = _owner._move_to_cuda_index(
+        out, device, _owner.current_accelerator_index())
+    if getattr(self, "_torch_0d", False):
+        out._torch_0d = True
+    return out
+
+
+def _cast_if_needed(tensor, dtype):
+    return tensor if _jittor_dtype_name(tensor.dtype) == dtype else tensor.cast(dtype)
+
+
+def _var_type(self, dst_type=None, non_blocking=False, **kw):
+    _context = get_install_context(_owner.jt)
+    if dst_type is None:
+        return _DTYPE_TO_TYPENAME.get(_jittor_dtype_name(self.dtype), "torch.FloatTensor")
+    if isinstance(dst_type, str) and dst_type in _jittor_dtype_name(_TYPENAME_TO_DTYPE):
+        return _cast_if_needed(self, _TYPENAME_TO_DTYPE[dst_type])
+    # Typed tensor classes (torch.BoolTensor, torch.LongTensor, ...) carry the
+    # native dtype on ``_jdtype``; they are not dtype objects for
+    # ``_dtype_to_str``, which would otherwise route through ``str()``.
+    typed_dtype = getattr(dst_type, "_jdtype", None)
+    if typed_dtype is not None:
+        return _cast_if_needed(self, typed_dtype)
+    ds = _owner._dtype_to_str(dst_type)
+    return _cast_if_needed(self, ds) if ds is not None else self
+
+
+def _complex_scalar_var(value):
+    # Python/NumPy complex scalars are not accepted by Jittor's automatic
+    # Var converter. Materialize the torch-default complex64 scalar first;
+    # the actual arithmetic remains a normal device op.
+    return _owner.jt.array(_owner.np.asarray([value], dtype=_owner.np.complex64))
+
+
+def _truediv_target(da, db):
+    _context = get_install_context(_owner.jt)
+    g = _context.target_namespace
+    r = _promote_pair(da, db)
+    if r.startswith(("float", "bfloat", "complex")):
+        return r
+    return _owner._dtype_to_str(g.get_default_dtype()) or "float32"
+
+
+def _scalar_dtype_name(x):
+    _context = get_install_context(_owner.jt)
+    g = _context.target_namespace
+    if isinstance(x, bool):
+        return "bool"
+    if isinstance(x, int):
+        return "int64"
+    if isinstance(x, float):
+        return _owner._dtype_to_str(g.get_default_dtype()) or "float32"
+    if isinstance(x, complex):
+        return "complex64"
+    return None
+
+
+def _is_cuda(self):
+    if self.placement_backend >= 0:
+        return self.placement_backend != 0
+    if not (_owner.jt.flags.use_cuda or getattr(_owner.jt.compiler, "has_acl", 0)):
+        return False
+    return not _owner._var_is_cpu_resident(self)
+
+
+def _narrow(self, dim, start, length):
+    nd = self.ndim
+    d = dim if dim >= 0 else dim + nd
+    if start < 0:
+        start += self.shape[d]
+    sl = [slice(None)] * nd
+    sl[d] = slice(start, start + length)
+    return self[tuple(sl)]
+
+
+def _stride(self, dim=None):
+    st = tuple(self._storage_strides())
+    if dim is None:
+        return tuple(st)
+    return st[dim]
+
+
+#: Set on the host tensor ``pin_memory()`` hands back, and read by
+#: ``is_pinned()``. A plain attribute, so a clone or a slice of a pinned
+#: tensor is not itself pinned -- which is also torch's answer.
+_PINNED_ATTRIBUTE = "_jittor_torch_pinned"
+
+
+def _is_pinned(self, device=None):
+    """torch.Tensor.is_pinned -- did ``pin_memory()`` produce this tensor?
+
+    It used to be ``return False`` unconditionally, next to a ``pin_memory()``
+    that returned ``self``. So the pair contradicted each other on the one
+    invariant every caller checks: ``x.pin_memory().is_pinned()`` was False,
+    and a staging loop that pins once and asserts it reported that pinning had
+    silently failed. The buffer is host memory but not page-locked (jittor has
+    no page-locked allocator), which is what the fidelity record says; the
+    predicate now at least agrees with the method next to it.
+    """
+    return bool(getattr(self, _PINNED_ATTRIBUTE, False))
+
+
+def _pin_memory(self, device=None):
+    """torch.Tensor.pin_memory -- a host copy, not a page-locked one.
+
+    Two things used to be wrong rather than merely approximate:
+
+    * it returned ``self``, so ``x.pin_memory()`` on a **CUDA** tensor handed
+      back the CUDA tensor and called it host memory. torch raises there
+      ("only dense CPU tensors can be pinned"), and code that pins a staging
+      buffer and then DMAs into it was quietly given device memory;
+    * the result was the same object as the source, so writing into the
+      "pinned" copy wrote into the tensor it was copied from.
+
+    Now it always returns an independent **host-resident** copy, and
+    ``is_pinned()`` agrees with it. That copy is not page-locked, so a
+    ``non_blocking`` host-to-device transfer out of it is still synchronous --
+    the semantics callers read (host residency, ``is_pinned()``, independence)
+    hold; the overlap does not. Registered APPROXIMATE with that wording.
+    """
+    if _is_cuda(self):
+        # torch refuses here ("only dense CPU tensors can be pinned"), but it
+        # can afford to: in torch the tensor a caller pins is already on the
+        # host, while under this facade a tensor built with no `device=` is on
+        # the accelerator, because that is what jittor's ambient placement
+        # means. Refusing would abort ordinary staging code that runs on
+        # torch. Copying it to the host is what the caller asked for and
+        # nothing about the result is misreported -- but it is a difference,
+        # so it goes on the record once.
+        _degraded(
+            "torch.Tensor.pin_memory",
+            "a tensor already on an accelerator is copied to the host rather "
+            "than refused, because this facade places a device-less tensor on "
+            "the accelerator where torch places it on the host")
+    if getattr(self, _PINNED_ATTRIBUTE, False):
+        return self
+    out = _var_cpu(self)
+    if out is self:
+        out = _var_cpu(self.clone())
+    try:
+        setattr(out, _PINNED_ATTRIBUTE, True)
+    except (AttributeError, TypeError) as exc:
+        _owner.swallowed("torch/installers/tensor/method_api.py _pin_memory: "
+                         "setattr(out, _PINNED_ATTRIBUTE, True)", exc,
+                         "is_pinned() will report False for a tensor pin_memory() produced")
+    return out
+
+
+def _as_byte_view(var):
+    """A contiguous uint8 view of a contiguous tensor's own bytes.
+
+    A strided tensor has no physical byte range: the bytes between its elements
+    belong to other elements of the allocation. Refusing is the honest answer --
+    packing it instead would place values at positions a later strided read does
+    not look at, which reads as silently wrong data rather than an error.
+    """
+    if not bool(var.is_contiguous()):
+        raise ValueError(
+            "set_: cannot materialize %s with strides %s as bytes; a storage "
+            "can only be read from a physically contiguous tensor"
+            % (tuple(var.shape), tuple(var.stride())))
+    nbytes = int(var.numel()) * _storage_dsize(var)
+    if _storage_dsize(var) == 1:
+        return var.reshape(-1)
+    return _owner.jt.reinterpret_view(var, (nbytes,), "uint8")
+
+
+def _strided_index(size, stride, base):
+    """The flat gather a strided view of `size`/`stride` performs, shifted by `base`."""
+    idx = None
+    for d in range(len(size)):
+        ar = _owner.jt.arange(size[d], dtype="int64") * stride[d]
+        shp = [1] * len(size)
+        shp[d] = size[d]
+        ar = ar.reshape(shp)
+        idx = ar if idx is None else idx + ar
+    if base:
+        idx = idx - base
+    return idx.reshape(-1)
+
+
+def _set_(self, source, storage_offset=0, size=None, stride=None):
+    """torch.Tensor.set_ -- re-point this tensor at `source`'s storage.
+
+    `source` is a tensor or an untyped-storage carrier. jittor has no
+    user-visible byte storage, so `set_` materializes the bytes it is asked for
+    and the two tensors do not share memory. Values are exact either way.
+
+    A *storage* is byte-addressed from the allocation's origin, exactly as in
+    torch: `storage_offset` and `stride` count elements of `self.dtype` and the
+    bytes of those elements are read. A whole-storage request (`size ==
+    (nbytes,)`, stride `(1,)`, offset 0) -- what vLLM-Omni's residency manager
+    takes to snapshot a group -- yields the owning tensor's bytes placed at its
+    own `storage_offset()`. Only that shard's bytes have a Python handle here;
+    the rest of a shared allocation does not, which is why each group is
+    materialized from the tensor that owns its storage.
+    """
+    base = getattr(source, "_var", source)
+    if not isinstance(base, _NativeVar):
+        raise TypeError("Tensor.set_ expects a Tensor or a storage, got %s"
+                        % type(source).__name__)
+    # A storage exposes `nbytes` as a method, a Tensor as a property: the
+    # native VarHolder binds it with @pyjt(__get__nbytes). Calling it
+    # unconditionally made `set_` raise "'int' object is not callable" for
+    # every Tensor source, which is half the sources the signature accepts.
+    raw_nbytes = getattr(source, "nbytes", None)
+    is_storage = callable(raw_nbytes)
+    if is_storage:
+        raw_nbytes = raw_nbytes()
+    nbytes = int(raw_nbytes) if raw_nbytes is not None else None
+    if size is None:
+        size = tuple(int(s) for s in base.shape)
+    else:
+        size = tuple(int(s) for s in size)
+    if stride is None:
+        stride = tuple(int(s) for s in base.stride())
+    else:
+        stride = tuple(int(s) for s in stride)
+    whole_storage = is_storage and size == (nbytes,) and stride == (1,) \
+        and not int(storage_offset)
+    if whole_storage:
+        start = int(base._storage_offset()) * _storage_dsize(base)
+        member = _as_byte_view(base)
+        if start + int(member.numel()) > int(nbytes):
+            raise ValueError(
+                "set_: %d byte(s) of storage are too few for the %d element(s) "
+                "starting at offset %d of %s"
+                % (int(nbytes), base.numel(), int(base._storage_offset()),
+                   tuple(base.shape)))
+        with _new_scope(base, base.device):
+            image = _owner.jt.zeros((int(nbytes),), "uint8")
+        if int(member.numel()):
+            image[start : start + int(member.numel())] = member
+        result = image
+    elif is_storage:
+        # Byte-addressed read: `storage_offset`/`stride` are in elements of this
+        # tensor's dtype, so the addressed range is [lo, hi] *elements* from the
+        # offset, i.e. [(offset+lo)*dsize, (offset+hi+1)*dsize) *bytes*, and the
+        # gather then walks that span with no further offset.
+        dsize = self.element_size()
+        lo = hi = 0
+        for s, st in zip(size, stride):
+            if s <= 0:
+                continue
+            span = (s - 1) * st
+            if span >= 0:
+                hi += span
+            else:
+                lo += span
+        start = (int(storage_offset) + lo) * dsize
+        n = (hi - lo + 1) * dsize
+        if start < 0 or start + n > int(nbytes):
+            raise ValueError(
+                "set_: sizes %s, strides %s, storage_offset %d are too large for "
+                "the %d byte(s) this storage holds (the view would span "
+                "[%d, %d] bytes)"
+                % (size, stride, int(storage_offset), int(nbytes), start, start + n - 1))
+        # These byte addresses count from the allocation's origin, and so does
+        # `nbytes`, but the bytes with a Python handle here are only the
+        # carrier's own: they *begin* at `base._storage_offset()`. Slicing them
+        # with an origin-relative address is off by exactly that offset, so a
+        # fused weight's tail re-read from its own storage sliced past the end
+        # and the gather below then indexed an empty tensor -- the out-of-bounds
+        # read `as_strided`'s check exists to refuse, arrived at the long way.
+        view = _as_byte_view(base)
+        origin = int(base._storage_offset()) * _storage_dsize(base)
+        avail = int(view.numel())
+        if start < origin or start + n > origin + avail:
+            raise ValueError(
+                "set_: bytes [%d, %d) of this storage are outside the tensor "
+                "that carries it (its own are [%d, %d)); the rest of a shared "
+                "allocation has no handle here and cannot be read from it"
+                % (start, start + n, origin, origin + avail))
+        seg = view[start - origin : start - origin + n]
+        flat = (seg.view(self.dtype) if dsize != 1 else seg).reshape(-1)
+        result = flat[_strided_index(size, stride, lo)].reshape(size)
+    else:
+        result = base.as_strided(size, stride, int(storage_offset))
+    self._update(result)
+    return self
+
+
+def _dense_strides(size):
+    """Row-major strides for `size`, innermost last."""
+    strides = [1] * len(size)
+    for d in range(len(size) - 2, -1, -1):
+        strides[d] = strides[d + 1] * size[d + 1]
+    return strides
+
+
+def _as_strided_as_view(flat, size, stride, storage_offset):
+    """`as_strided` as a real view, or None when it cannot be expressed as one.
+
+    The gather below this returns the right *numbers* and a tensor that shares
+    nothing: writing to it does not reach the base, which is the half of
+    `as_strided` that torch callers rely on -- an optimizer updating a slice,
+    tied weights that are meant to be one buffer, a shard written in place.
+
+    Nothing new is needed to fix that. Slicing, reshaping and transposing
+    already produce views that write through (`VarHolder::attach_view`), so a
+    request that *is* one of those compositions is served by composing them:
+
+      * strides equal to the dense strides of `size` -- a contiguous window --
+        is a flat slice reshaped;
+      * strides that are a permutation of the dense strides of the permuted
+        shape is that window reshaped and permuted back.
+
+    Anything else (overlapping windows, zero or negative strides, a stride that
+    no permutation makes dense) falls back to the gather, which is honest about
+    being a copy rather than pretending to alias.
+    """
+    rank = len(size)
+    if rank == 0 or any(st <= 0 for st in stride):
+        return None
+    numel = 1
+    for s in size:
+        numel *= s
+    order = sorted(range(rank), key=lambda d: -stride[d])
+    permuted = [size[d] for d in order]
+    if [stride[d] for d in order] != _dense_strides(permuted):
+        return None
+    window = flat[storage_offset:storage_offset + numel]
+    if int(window.shape[0]) != numel:
+        return None
+    view = window.reshape(permuted)
+    if order == list(range(rank)):
+        return view
+    inverse = [0] * rank
+    for position, axis in enumerate(order):
+        inverse[axis] = position
+    return view.permute(*inverse)
+
+
+def _as_strided(self, size, stride, storage_offset=0):
+    size = [int(s) for s in size]
+    stride = [int(s) for s in stride]
+    flat = self.reshape(-1)
+    # The gather below can only reach `flat`'s own elements, so a view that
+    # reaches past them reads outside this tensor: on a device tensor that is an
+    # `cudaErrorIllegalAddress` at whatever CUDA call comes next, with nothing
+    # naming this one. torch validates the same thing and raises
+    # ("setStorage: sizes ..., strides ..., storage_offset ... are too large").
+    #
+    # Measured on the H3 TP2 request, whose failure was a `getitem` with a
+    # full-length int64 index: `388956160 // 64 * 65 + 1` was the top index
+    # against a 388956160-element buffer -- a view described one sixty-fourth
+    # too large. Nothing else in the failure pointed at `as_strided`.
+    #
+    # A caller whose view really does fit a *larger* allocation has to go
+    # through the storage (`Tensor.set_(storage, offset, size, stride)`), which
+    # is byte-addressed from the allocation origin and can serve a shard at a
+    # nonzero offset. Called on a *tensor*, `flat` below is that tensor's own
+    # elements and the request genuinely cannot be served from them: rejecting
+    # it is the honest answer, serving it by reading past them is not.
+    n = int(flat.shape[0]) if len(flat.shape) else 1
+    # A zero-length axis addresses nothing, so no tensor is too small for it.
+    # torch requires `storage_offset + sum((size - 1) * stride) + 1` elements
+    # only when the view *has* elements and otherwise checks nothing but the
+    # sign of the offset: `arange(10).as_strided((0,), (1,), 10)`, a `(3, 0, 2)`
+    # shape and every view of an empty tensor come back empty. The span below
+    # drops `s <= 0` axes but keeps `storage_offset`, so an empty view read as
+    # one starting past the end and was refused -- and with it `x.set_(y)` for
+    # an empty `y`, which is how layerwise offload swaps a parameter for a
+    # zero-element placeholder.
+    empty = any(s == 0 for s in size)
+    lo = hi = int(storage_offset)
+    for s, st in zip(size, stride):
+        if s <= 0:
+            continue
+        span = (s - 1) * st
+        if span >= 0:
+            hi += span
+        else:
+            lo += span
+    if int(storage_offset) < 0 or (not empty and (lo < 0 or hi >= n)):
+        raise ValueError(
+            "as_strided: sizes %s, strides %s, storage_offset %d are too large "
+            "for the %d element(s) this tensor can address (the view would span "
+            "[%d, %d])" % (tuple(size), tuple(stride), int(storage_offset), n, lo, hi))
+    if empty:
+        return flat[:0].reshape(size)
+    view = _as_strided_as_view(flat, size, stride, int(storage_offset))
+    if view is not None:
+        return view
+    idx = None
+    for d in range(len(size)):
+        ar = _owner.jt.arange(size[d], dtype="int64") * stride[d]
+        shp = [1] * len(size)
+        shp[d] = size[d]
+        ar = ar.reshape(shp)
+        idx = ar if idx is None else idx + ar
+    if storage_offset:
+        idx = idx + int(storage_offset)
+    return flat[idx.reshape(-1)].reshape(size)
+
+
+def _torch_where(self, *args):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _jt_var_where = _native['_jt_var_where']
+    if len(args) == 2:
+        condition, other = args
+        return _owner._torch_where_select(condition, self, other)
+    return _jt_var_where(self, *args)
+
+
+def _tile(self, *dims):
+    if len(dims) == 1 and isinstance(dims[0], (tuple, list)):
+        dims = tuple(dims[0])
+    return self.repeat(*dims)
+
+
+def _squeeze(self, dim=None):
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_squeeze = _native['_native_squeeze']
+    if dim is None:
+        out = _native_squeeze(self)
+        logical_0d = all(int(s) == 1 for s in self.shape)
+        if logical_0d:
+            out._torch_0d = True
+        return out
+    dims = dim if isinstance(dim, (tuple, list)) else (dim,)
+    nd = self.ndim
+    # normalize negatives and keep only the dims whose size is 1 (torch
+    # silently ignores the rest). Remove from highest index to lowest so
+    # earlier removals don't shift the indices of later ones.
+    norm = sorted({(d if d >= 0 else d + nd) for d in dims}, reverse=True)
+    out = self
+    for d in norm:
+        if 0 <= d < out.ndim and out.shape[d] == 1:
+            out = _native_squeeze(out, d)
+    removed = {d for d in norm if 0 <= d < nd and self.shape[d] == 1}
+    if len(removed) == nd:
+        out._torch_0d = True
+    return out
+
+
+def _baddbmm(self, batch1, batch2, *, beta=1, alpha=1):
+    res = _owner.jt.matmul(batch1, batch2)
+    if alpha != 1:
+        res = res * alpha
+    if beta == 0:
+        return res
+    return beta * self + res
+
+
+def _addmm_method(self, mat1, mat2, *, beta=1, alpha=1):
+    res = _owner.jt.matmul(mat1, mat2)
+    if alpha != 1:
+        res = res * alpha
+    if beta == 0:
+        return res
+    return beta * self + res
+
+
+def _T(self):
+    nd = self.ndim
+    if nd < 2:
+        return self
+    return self.permute(*range(nd - 1, -1, -1))
+
+
+def _mT(self):
+    return self.transpose(-1, -2)
+
+
+def _var_norm(self, p="fro", dim=None, keepdims=None, *rest,
+              keepdim=False, dtype=None, eps=None, **kw):
+    # jittor's internal convention is norm(p, dim, keepdims, eps): when a
+    # 4th positional eps (a non-bool number) or an explicit eps= is present,
+    # this is an internal call -- delegate verbatim to the native op so its
+    # eps-floor (used by misc.normalize/weightnorm to avoid div-by-zero) is
+    # preserved exactly.
+    _context = get_install_context(_owner.jt)
+    _native = _context.state["tensor_native_api"]
+    _native_norm = _native['_native_norm']
+    _norm_via = _native['_norm_via']
+    fourth = rest[0] if rest else None
+    is_internal = eps is not None or (
+        isinstance(fourth, (int, float)) and not isinstance(fourth, bool))
+    if is_internal:
+        kdv = bool(keepdims) if keepdims is not None else keepdim
+        ev = eps if eps is not None else (fourth if fourth is not None else 1e-30)
+        d = -1 if dim is None else dim
+        return _native_norm(self, p if p != "fro" else 2, d, kdv, ev)
+    # torch convention: norm(p='fro', dim=None, keepdim=False, dtype=None)
+    kd = bool(keepdims) if keepdims is not None else keepdim
+    if fourth is not None:
+        dtype = fourth
+    return _norm_via(self, p=p, dim=dim, keepdim=kd, dtype=dtype)
+
+
+
+def _binary_native(opname, left, right, native_api=None):
+    if native_api is None:
+        native_api = get_install_context(_owner.jt).state["tensor_native_api"]
+    result = native_api["operators"][opname](left, right)
+    return _owner._mark_cpu_like(result, left, right)
+
+
+#: A Python scalar of these kinds against a tensor of these dtypes leaves the
+#: tensor's dtype, in torch's promotion: a float against a floating tensor, an
+#: int against any non-bool tensor. Everything else asks `result_type`.
+_FLOATING_NAMES = frozenset(("float16", "bfloat16", "float32", "float64"))
+_SCALAR_KEEPS_DTYPE = {
+    float: _FLOATING_NAMES,
+    int: _FLOATING_NAMES | frozenset(("uint8", "int8", "int16", "int32", "int64")),
+}
+
+
+def _own_dtype_name(value, native_api):
+    """A Var's native dtype name, without the torch dtype object round trip.
+
+    `.dtype` on a frontend tensor builds the torch dtype object from the native
+    name, and `_jittor_dtype_name` turns it back into that name; an elementwise
+    operator asked both questions for both operands, and a diffusers step makes
+    thousands of them.
+    """
+    descriptor = native_api['_native_desc']
+    if descriptor is None:
+        return _jittor_dtype_name(value.dtype)
+    return str(descriptor.__get__(value, type(value)))
+
+
+def _promoting_binary(self, other, opname, reflected):
+    context = get_install_context(_owner.jt)
+    native_api = context.state["tensor_native_api"]
+    g = context.target_namespace
+    if isinstance(other, (str, bytes)):
+        if reflected and opname == '__rmul__':
+            if self.numel() != 1 or _jittor_dtype_name(self.dtype) not in (
+                    "bool", "uint8", "int8", "int16", "int32", "int64"):
+                raise TypeError(
+                    "only integer tensors of a single element can be converted to an index")
+            return other * int(self.item())
+        return NotImplemented
+    if isinstance(other, (complex, _owner.np.complexfloating)):
+        other = _complex_scalar_var(other)
+    if isinstance(other, _NativeVar):
+        # PyTorch permits a CPU zero-dimensional scalar to participate in a
+        # CUDA tensor operation (for example ``cuda.arange(3) + x.max()``),
+        # while still rejecting mixed-device non-scalar tensors. Jittor's
+        # native binary operators require matching placements, so migrate only
+        # the scalar operand before dispatching.
+        self_scalar = getattr(self, "ndim", None) == 0
+        other_scalar = getattr(other, "ndim", None) == 0
+        self_cuda = bool(getattr(self, "is_cuda", False))
+        other_cuda = bool(getattr(other, "is_cuda", False))
+        if self_cuda != other_cuda and (self_scalar or other_scalar):
+            if self_scalar and not other_scalar:
+                self = self.cuda() if other_cuda else self.cpu()
+            elif other_scalar and not self_scalar:
+                other = other.cuda() if self_cuda else other.cpu()
+        da, db = _own_dtype_name(self, native_api), _own_dtype_name(other, native_api)
+        if da == db and not da.startswith("uint"):
+            return _binary_native(opname, self, other, native_api)
+        # `result_type`, not `_promote_pair`: a 0-dim operand promotes only
+        # from a higher category, so half_tensor * tensor(2.0) stays half.
+        res = _owner._dtype_to_str(g.result_type(self, other))
+        a = self if da == res else self.cast(res)
+        b = other if db == res else other.cast(res)
+        out = _binary_native(opname, a, b)
+        # native may still mis-infer (unsigned -> signed); fix it up.
+        if isinstance(out, _NativeVar) and _jittor_dtype_name(out.dtype) != res:
+            out = out.cast(res)
+        return out
+    # torch defers numeric ops against a Python sequence to the sequence's
+    # own protocol: `Tensor.__mul__([x])` / `__rmul__([x])` return
+    # NotImplemented, so `[x] * t` becomes list-repeat (via Tensor.__index__)
+    # and `t * [x]` raises. jittor's native op would instead broadcast the
+    # list into a Var (e.g. `[tok] * grid.prod()` -> Var, breaking ms-swift's
+    # `_extend_tokens` list concatenation). Match torch: defer to the sequence.
+    if isinstance(other, (list, tuple)):
+        return NotImplemented
+    if reflected and isinstance(other, (bool, int, float)):
+        # For ``base ** tensor`` the Python base would be built on the host
+        # while the tensor may live on the accelerator; materialize it beside
+        # the tensor. Torch's weak-scalar rule then keeps a float/complex
+        # tensor's dtype (float16 ** 2 stays float16), while an integer tensor
+        # takes the promoted type (int32 * 1.5 is float32).
+        own = _own_dtype_name(self, native_api)
+        if own.startswith(("float", "bfloat", "complex")):
+            scalar_dtype = own
+        else:
+            scalar_dtype = _owner._dtype_to_str(g.result_type(self, other))
+        scalar = _owner.jt.array(other, dtype=scalar_dtype)
+        if bool(getattr(self, "is_cuda", False)):
+            # A bare .cuda() chooses the current device, which may differ
+            # from this tensor under a multi-device module placement.
+            scalar = scalar.to(self.device)
+        elif bool(getattr(self, "is_cpu", False)):
+            scalar = scalar.cpu()
+        # Python numbers are constants in Torch autograd. Placement conversion
+        # creates a new native Var, so stop gradients after that conversion.
+        scalar.stop_grad()
+        result = _promoting_binary(self, scalar, opname, reflected)
+        # CUDA native binary ops may mark an output trainable even when both
+        # inputs are stopped. The Python scalar contributes no autograd edge.
+        if not bool(self.requires_grad):
+            result.stop_grad()
+        return result
+    out = _binary_native(opname, self, other, native_api)
+    if isinstance(other, (bool, int, float)) and isinstance(out, _NativeVar):
+        own = _own_dtype_name(self, native_api)
+        if own in _SCALAR_KEEPS_DTYPE.get(type(other), ()):
+            expected = own
+        else:
+            expected = _owner._dtype_to_str(g.result_type(self, other))
+        if expected is not None and _own_dtype_name(out, native_api) != expected:
+            out = out.cast(expected)
+    return out
+
+
+def _true_division(self, other, opname):
+    if isinstance(other, (complex, _owner.np.complexfloating)):
+        other = _complex_scalar_var(other)
+    if isinstance(other, _NativeVar):
+        da, db = _jittor_dtype_name(self.dtype), _jittor_dtype_name(other.dtype)
+        if da == db and da.startswith(("float", "bfloat", "complex")):
+            return _binary_native(opname, self, other)
+        # The 0-dim tier, as in `_promoting_binary`. The quotient's dtype is
+        # the promoted type alone (or the default float for an integral one):
+        # promoting it with `self` again would let a 0-dim `self` back in.
+        rt = _owner._dtype_to_str(
+            get_install_context(_owner.jt).target_namespace.result_type(self, other))
+        tgt = _truediv_target(rt, rt)
+        a = self if da == tgt else self.cast(tgt)
+        b = other if db == tgt else other.cast(tgt)
+        out = _binary_native(opname, a, b)
+        if isinstance(out, _NativeVar) and _jittor_dtype_name(out.dtype) != tgt:
+            out = out.cast(tgt)
+        return out
+    # python sequence: defer to it (torch returns NotImplemented), matching
+    # the integer-op behaviour above.
+    if isinstance(other, (list, tuple)):
+        return NotImplemented
+    sd = _scalar_dtype_name(other)
+    if sd is not None:
+        # A Python scalar joins type promotion only when it is of a higher
+        # category than the tensor (torch's `result_type`), so a float16 tensor
+        # divided by 1.0 stays float16. Promoting the pair as if the scalar were
+        # a float32 tensor turned it into float32: every diffusers ResnetBlock2D
+        # ends in `/ self.output_scale_factor`, so a float16 UNet silently ran
+        # in float32 from its first block and then refused SDPA for mixing a
+        # float32 query with float16 keys.
+        rt = _owner._dtype_to_str(
+            get_install_context(_owner.jt).target_namespace.result_type(self, other))
+        tgt = _truediv_target(rt, rt)
+        src_dt = _jittor_dtype_name(self.dtype)
+        # CPU/CUDA used to widen a float32 operand to float64 here "for PyTorch
+        # 1-ulp parity"; measured against torch 2.11 that is the wrong way
+        # round. `x / 0.28209479177387814` for 20000 float32 `x` matches
+        # `x / float32(scale)` bit for bit (0 differ) and differs from the
+        # float64 route on 12615 of them: torch computes a Python float in the
+        # tensor's own dtype (the weak-scalar rule the promotion above already
+        # applies). Half precision still widens to float32, which is its
+        # opmath, and the float64 route also cost 0.55 ms of a diffusers
+        # UNet2D step on a part whose double rate is 1/64.
+        calc_dt = "float32" if src_dt in ("float16", "bfloat16") else tgt
+        a = self if src_dt == calc_dt else self.cast(calc_dt)
+        if sd.startswith("float") or isinstance(other, _owner.np.generic):
+            with _owner.jt.no_grad():
+                b = _owner.jt.array(other, dtype=calc_dt)
+        else:
+            b = other
+        if (opname == "__rtruediv__" and src_dt in ("float32", "float64")
+                and sd.startswith("float")):
+            # torch answers `pyfloat / t` as `t_dtype(scalar) * (1 / t)`, not
+            # as a division: over 20000 values that form matches it bit for
+            # bit in both float32 and float64 (0 differ) while an IEEE
+            # division differs on 5106 and 5109 of them. Half precision does
+            # not follow it, so it keeps the division below.
+            with _owner.jt.no_grad():
+                one = _owner.jt.array(1, dtype=calc_dt).stop_grad()
+            out = _binary_native(
+                "__mul__", b, _binary_native("__truediv__", one, a))
+        else:
+            out = _binary_native(opname, a, b)
+        if isinstance(out, _NativeVar) and _jittor_dtype_name(out.dtype) != tgt:
+            out = out.cast(tgt)
+        return out
+    return _binary_native(opname, self, other)
+
+
+#: `src/bindings/pyjt/py_compat_fast.h`'s `_fast_binary`, once the tensor
+#: installer has bound it: the common operand pairs below, built without the
+#: frames. It answers None for everything else, which takes the Python path.
+#: The order of `_FAST_BINARY_OPERATORS` is the code each operator passes.
+_FAST_BINARY = None
+_FAST_BINARY_OPERATORS = ('__add__', '__radd__', '__sub__', '__rsub__',
+                          '__mul__', '__rmul__', '__truediv__', '__rtruediv__')
+
+
+def _bfloat_python_float_mul(self, other):
+    if type(other) is not float:
+        return None
+    native_api = get_install_context(_owner.jt).state["tensor_native_api"]
+    if _own_dtype_name(self, native_api) != "bfloat16":
+        return None
+    # Torch keeps the result in BF16 but computes with a float32 Python scalar.
+    # Native BF16 * float first rounds the scalar to BF16, changing attention
+    # scores at BF16 halfway points before the following softmax.
+    wide = self.cast("float32")
+    return _binary_native('__mul__', wide, other, native_api).cast("bfloat16")
+
+
+def _tensor_add(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 0)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__add__', False)
+
+
+def _tensor_radd(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 1)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__radd__', True)
+
+
+def _tensor_sub_dispatch(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 2)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__sub__', False)
+
+
+def _tensor_sub(self, other):
+    # Torch leaves subtraction of two float32 tensors in float32 under
+    # autocast. Jittor's global amp_reg otherwise lowers this fall-through op.
+    if _amp_context.torch_autocast_active() and isinstance(other, _NativeVar):
+        native_api = get_install_context(_owner.jt).state["tensor_native_api"]
+        if (_own_dtype_name(self, native_api) == "float32"
+                and _own_dtype_name(other, native_api) == "float32"):
+            with _owner.jt.flag_scope(amp_reg=0):
+                return _tensor_sub_dispatch(self, other)
+    return _tensor_sub_dispatch(self, other)
+
+
+def _tensor_rsub(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 3)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__rsub__', True)
+
+
+def _tensor_mul(self, other):
+    half_scalar = _bfloat_python_float_mul(self, other)
+    if half_scalar is not None:
+        return half_scalar
+    if (isinstance(other, _NativeVar)
+            and _preserve_autocast_arithmetic()
+            and _own_dtype_name(
+                self, get_install_context(_owner.jt).state["tensor_native_api"])
+            == "float32"
+            and _own_dtype_name(
+                other, get_install_context(_owner.jt).state["tensor_native_api"])
+            == "float32"):
+        with _owner.jt.flag_scope(amp_reg=_owner.jt.amp_flags.disabled):
+            return _promoting_binary(self, other, '__mul__', False)
+    if type(other) in (int, float) and _preserve_autocast_arithmetic():
+        with _owner.jt.flag_scope(amp_reg=0):
+            return _promoting_binary(self, other, '__mul__', False)
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 4)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__mul__', False)
+
+
+def _tensor_rmul(self, other):
+    half_scalar = _bfloat_python_float_mul(self, other)
+    if half_scalar is not None:
+        return half_scalar
+    if type(other) in (int, float) and _preserve_autocast_arithmetic():
+        with _owner.jt.flag_scope(amp_reg=0):
+            return _promoting_binary(self, other, '__rmul__', True)
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 5)
+        if out is not None:
+            return out
+    return _promoting_binary(self, other, '__rmul__', True)
+
+
+def _tensor_floordiv(self, other):
+    return _promoting_binary(self, other, '__floordiv__', False)
+
+
+def _tensor_rfloordiv(self, other):
+    return _promoting_binary(self, other, '__rfloordiv__', True)
+
+
+def _tensor_mod(self, other):
+    return _promoting_binary(self, other, '__mod__', False)
+
+
+def _tensor_rmod(self, other):
+    return _promoting_binary(self, other, '__rmod__', True)
+
+
+def _tensor_pow(self, other):
+    if (_preserve_autocast_arithmetic()
+            and _own_dtype_name(
+                self, get_install_context(_owner.jt).state["tensor_native_api"])
+            == "float32"):
+        with _owner.jt.flag_scope(amp_reg=_owner.jt.amp_flags.disabled):
+            return _promoting_binary(self, other, '__pow__', False)
+    return _promoting_binary(self, other, '__pow__', False)
+
+
+def _tensor_rpow(self, other):
+    if (_preserve_autocast_arithmetic()
+            and _own_dtype_name(
+                self, get_install_context(_owner.jt).state["tensor_native_api"])
+            == "float32"):
+        with _owner.jt.flag_scope(amp_reg=_owner.jt.amp_flags.disabled):
+            return _promoting_binary(self, other, '__rpow__', True)
+    return _promoting_binary(self, other, '__rpow__', True)
+
+
+def _tensor_truediv(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 6)
+        if out is not None:
+            return out
+    return _true_division(self, other, '__truediv__')
+
+
+def _tensor_rtruediv(self, other):
+    fast = _FAST_BINARY
+    if fast is not None:
+        out = fast(self, other, 7)
+        if out is not None:
+            return out
+    return _true_division(self, other, '__rtruediv__')
+
+
+_BINARY_APIS = {
+    '__add__': _tensor_add,
+    '__radd__': _tensor_radd,
+    '__sub__': _tensor_sub,
+    '__rsub__': _tensor_rsub,
+    '__mul__': _tensor_mul,
+    '__rmul__': _tensor_rmul,
+    '__floordiv__': _tensor_floordiv,
+    '__rfloordiv__': _tensor_rfloordiv,
+    '__mod__': _tensor_mod,
+    '__rmod__': _tensor_rmod,
+    '__pow__': _tensor_pow,
+    '__rpow__': _tensor_rpow,
+    '__truediv__': _tensor_truediv,
+    '__rtruediv__': _tensor_rtruediv,
+}
+
+
+def _fill_captured_state(self, val):
+    """Fill state a step capture replays in its own buffer; True if done.
+
+    `_ip` rebinds the tensor to a newly computed one. For state a capture
+    keeps (`_capture_owned`), the capture still holds the old buffer, so the
+    new one is a second copy for as long as the capture lives: a static KV
+    cache reset before every `generate` held two caches through the prompt.
+    A setitem over the whole tensor fills the old buffer in place instead.
+    Only a constant fill without a gradient: one that read the tensor itself
+    could read what it is overwriting.
+    """
+    if (not self._capture_owned() or not self.shape
+            or not (_owner.jt.flags.no_grad or self.is_stop_grad())
+            or getattr(self, "_torch_data_owner", None) is not None):
+        return False
+    value = _owner.jt.array(val).cast(self.dtype)
+    self.assign(self.setitem((slice(None),) * len(self.shape), value))
+    return True
+
+
+def _api_fill(self, val):
+    if _fill_captured_state(self, val):
+        return self
+    with _new_scope(self, None):
+        value = _owner.jt.ones(self.shape, self.dtype).stop_grad() * val
+    return _ip(self, value, preserve_storage=True)
+
+
+def _api_fill_diagonal(self, fill_value, wrap=False):
+    """Fill the shared diagonal in place on the tensor's own device."""
+    shape = tuple(self.shape)
+    if len(shape) < 2:
+        raise RuntimeError("dimensions must be at least 2")
+    if len(shape) > 2 and len(set(shape)) != 1:
+        raise RuntimeError("all dimensions of input must be of equal length")
+
+    from jittor._core.var import device_scope_like
+    with device_scope_like(self):
+        if len(shape) == 2 and wrap and shape[0] > shape[1] and shape[1]:
+            columns = shape[1]
+            step = columns + 1
+            length = (shape[0] * columns + step - 1) // step
+            linear = _owner.jt.arange(length, dtype="int64") * step
+            indices = (linear // columns, linear % columns)
+        else:
+            length = min(shape)
+            diagonal = _owner.jt.arange(length, dtype="int64")
+            indices = (diagonal,) * len(shape)
+        if length:
+            self[indices] = fill_value
+    return self
+
+
+def _api_zero(self):
+    if _fill_captured_state(self, 0):
+        return self
+    with _new_scope(self, None), _owner.jt.no_grad():
+        zeros = _owner.jt.zeros(self.shape, self.dtype)
+    if self.requires_grad and not _owner.jt.flags.no_grad and not self.is_leaf:
+        # Select rather than multiply by zero: NaN/Inf values must clear to
+        # exact zero while the old non-leaf graph receives a zero derivative.
+        zeros = _owner.jt.ternary(zeros.cast("bool"), self, zeros)
+    return _ip(self, zeros, preserve_storage=True)
+
+
+def _api_zero_batch(tensors):
+    """``Tensor.zero_`` for a list, through one reader sync.
+
+    ``_copy_detached_storage`` resolves every pending reader of a tensor's
+    storage before it writes -- that is what keeps a detached alias correct --
+    and doing it once per tensor also drained the device between writes.
+    ``Module.zero_grad(set_to_none=False)`` paid that 199 times for BERT-large
+    and cost 12 ms against PyTorch's 1.5 ms. Nothing in this list reads a
+    parameter, so one sweep ahead of the writes covers all of them; anything
+    the single-tensor path must handle itself (a deferred capture, an unbuilt
+    tensor, a differentiable one) falls back to it.
+    """
+    if not tensors:
+        return
+    _owner.jt.sync_all()
+    cache = {}
+    for tensor in tensors:
+        if (getattr(tensor, "_mem_ptr_now", None) is None
+                or (tensor.requires_grad and not _owner.jt.flags.no_grad
+                    and not tensor.is_leaf)
+                or _fill_captured_state(tensor, 0)):
+            tensor.zero_()
+            continue
+        key = (tuple(tensor.shape), str(tensor.dtype))
+        zeros = cache.get(key)
+        if zeros is None:
+            with _new_scope(tensor, None), _owner.jt.no_grad():
+                zeros = _owner.jt.zeros(tensor.shape, tensor.dtype)
+            cache[key] = zeros
+        with _owner.jt.no_grad():
+            if not tensor._copy_view_into(zeros):
+                tensor._copy_into(zeros)
+
+
+def _api_add(self, o, alpha=1):
+    return _ip(self, self + o * alpha, preserve_storage=True)
+
+
+def _scaled_add_inplace(self, term, value):
+    from numbers import Number
+    from ..core import can_cast
+
+    if not isinstance(value, Number):
+        raise TypeError("value must be a number")
+    result = self + term * value
+    if tuple(result.shape) != tuple(self.shape):
+        raise RuntimeError("in-place output shape cannot expand to the broadcast shape")
+    if not can_cast(result.dtype, self.dtype):
+        raise RuntimeError("result type cannot be cast to the in-place destination dtype")
+    result = _cast_if_needed(result, _jittor_dtype_name(self.dtype))
+    return _ip(self, result, preserve_storage=True)
+
+
+def _api_addcmul(self, tensor1, tensor2, *, value=1):
+    self._check_inplace_autograd()
+    return _scaled_add_inplace(self, tensor1 * tensor2, value)
+
+
+def _api_addcdiv(self, tensor1, tensor2, *, value=1):
+    self._check_inplace_autograd()
+    return _scaled_add_inplace(self, tensor1 / tensor2, value)
+
+
+def _api_lerp_inplace(self, end, weight):
+    from numbers import Number
+    from ..core import can_cast
+    from ..numerical.elementwise import lerp
+
+    self._check_inplace_autograd()
+    if not isinstance(end, _NativeVar):
+        raise TypeError("lerp end must be a Tensor")
+    if not (self.is_floating_point() or self.is_complex()):
+        raise RuntimeError("lerp requires floating point or complex tensors")
+    if end.dtype != self.dtype:
+        raise RuntimeError("lerp end must have the same dtype as the destination")
+    if isinstance(weight, _NativeVar):
+        if weight.dtype != self.dtype:
+            raise RuntimeError("lerp weight must have the same dtype as the destination")
+    elif not isinstance(weight, Number):
+        raise TypeError("lerp weight must be a number or Tensor")
+    result = lerp(self, end, weight)
+    if tuple(result.shape) != tuple(self.shape):
+        raise RuntimeError("in-place output shape cannot expand to the broadcast shape")
+    if not can_cast(result.dtype, self.dtype):
+        raise RuntimeError("result type cannot be cast to the in-place destination dtype")
+    result = _cast_if_needed(result, _jittor_dtype_name(self.dtype))
+    return _ip(self, result, preserve_storage=True)
+
+
+def _api_sub(self, o, alpha=1):
+    return _ip(self, self - o * alpha, preserve_storage=True)
+
+
+def _api_mul(self, o):
+    return _ip(self, self * o, preserve_storage=True)
+
+
+def _api_div(self, o):
+    return _ip(self, self / o, preserve_storage=True)
+
+
+def _api_clamp_min(input, v):
+    return _clamp(input, min=v)
+
+
+def _api_clamp_max(input, v):
+    return _clamp(input, max=v)
+
+
+def _api_clamp(self, min=None, max=None, min_v=None, max_v=None):
+    return _clamp(self, min, max, min_v, max_v)
+
+
+def _api_clamp_alias(self, min=None, max=None, min_v=None, max_v=None):
+    return _ip(self, _clamp(self, min, max, min_v, max_v))
+
+
+def _api_ne(self, other):
+    return _torch_ne(self, other)
+
+
+def _api_ne_alias(self, other):
+    return _torch_ne(self, other)
+
+
+def _api_nonzero(input, as_tuple=False, **kw):
+    return _nonzero(input, as_tuple=as_tuple)
+
+
+def _random_inplace(self, draw, *parameters, generator=None):
+    tracks_grad = bool(self.requires_grad and not _owner.jt.flags.no_grad)
+    # Validate before the sampler can reserve or advance a private/global RNG.
+    if tracks_grad:
+        if self.is_leaf:
+            raise RuntimeError("a leaf Variable that requires grad is being used in an in-place operation.")
+        if self._view_base_is_trainable_leaf():
+            raise RuntimeError("a view of a leaf Variable that requires grad is being used in an in-place operation.")
+    value = draw(self, *parameters, generator=generator)
+    if tracks_grad:
+        # Overwriting a non-leaf has a zero derivative through its old graph.
+        # As in zero_(), selection clears even NaN/Inf without multiplying by 0.
+        with _new_scope(self, None), _owner.jt.no_grad():
+            mask = _owner.jt.zeros(self.shape, "bool")
+        value = _owner.jt.ternary(mask, self, value)
+    return _ip(self, value, preserve_storage=True)
+
+
+def _api_normal(self, mean=0.0, std=1.0, generator=None):
+    from ..nn_init import _normal_values
+    return _random_inplace(self, _normal_values, mean, std, generator=generator)
+
+
+def _random_integer_values(tensor, generator=None):
+    """Draw Torch random_ integers on the destination tensor's device."""
+    dtype = _jittor_dtype_name(tensor.dtype)
+    bits = {"bool": 1, "uint8": 8, "int8": 7, "int16": 15,
+            "int32": 31, "int64": 63, "float16": 11,
+            "bfloat16": 8, "float32": 24, "float64": 53}.get(dtype)
+    if bits is None:
+        raise TypeError("torch.Tensor.random_ requires a real or integral tensor")
+    from jittor._core.var import device_scope_like
+    with device_scope_like(tensor), _owner.jt.no_grad():
+        # Keep each piece exactly representable in the native random sampler.
+        remaining = bits
+        value = None
+        while remaining:
+            width = min(remaining, 21)
+            piece = _owner.jt.randint(0, 1 << width, tensor.shape, "int64")
+            value = piece if value is None else value * (1 << width) + piece
+            remaining -= width
+        return value.cast(dtype)
+
+
+def _api_random(self):
+    return _random_inplace(self, _random_integer_values)
+
+
+def _api_uniform(self, a=0.0, b=1.0, generator=None):
+    from ..nn_init import _uniform_values
+    return _random_inplace(self, _uniform_values, a, b, generator=generator)
+
+
+def _api_exponential(self, lambd=1.0, *, generator=None):
+    from ..nn_init import _exponential_values
+    return _random_inplace(self, _exponential_values, lambd, generator=generator)
+
+
+def _api_tolist(self):
+    return self.item() if getattr(self, '_torch_0d', False) else self.numpy().tolist()
+
+
+def _api_contiguous(self, memory_format="contiguous_format"):
+    """Torch's ``contiguous``: the same tensor when already contiguous, else a copy.
+
+    A Jittor Var can carry storage smaller than its logical shape -- ``broadcast``
+    and the strided slicing views do -- and torch code relies on ``contiguous()``
+    to materialize exactly that. Returning ``self`` unconditionally made it a
+    silent no-op: the following ``reshape``/``view`` failed with "call
+    contiguous() first" while the call meant to fix the layout did nothing.
+    A Var whose storage already matches its shape is still returned unchanged,
+    so the hot ``transpose(...).contiguous()`` path keeps its zero-copy behavior.
+
+    Only the default memory format is supported; ``channels_last`` is rejected
+    rather than silently ignored, which is what torch callers asking for a
+    layout change would otherwise get. The copy is made inside the tensor's own
+    placement scope so it lands on the device the tensor already lives on.
+    """
+    if memory_format not in (None, "contiguous_format"):
+        raise NotImplementedError("contiguous supports contiguous_format")
+    if self._storage_is_contiguous():
+        return self
+    with _new_scope(self, None):
+        return _owner.jt.contiguous(self)
+
+
+def _api_argwhere(input):
+    return _nonzero(input, as_tuple=False)
+
+
+def _api_argwhere_alias(self):
+    return _nonzero(self, as_tuple=False)
+
+
+def _api_hash(self):
+    return id(self)
+
+
+def _api_nelement(self):
+    return int(self.numel())
+
+
+def _api_is_floating_point(self):
+    return _jittor_dtype_name(self.dtype) in _FP_DTYPES
+
+
+def _api_is_complex(self):
+    return _jittor_dtype_name(self.dtype) in ('complex64', 'complex128')
+
+
+def _api_is_signed(self):
+    return _jittor_dtype_name(self.dtype) not in ('bool', 'uint8', 'uint16', 'uint32', 'uint64')
+
+
+def _api_storage(self):
+    return _Storage(self)
+
+
+def _api_untyped_storage(self):
+    return _Storage(self)
+
+
+def _api_data_ptr(self):
+    _owner.jt.graph_replay_barrier("Tensor.data_ptr exposes storage to an external consumer")
+    return int(self._storage_address)
+
+
+def _api_is_contiguous(self, *a, **k):
+    return self._storage_is_contiguous()
+
+
+def _api_is_leaf(self):
+    return bool(self.is_backward_leaf)
+
+
+def _api_is_sparse(self):
+    # Native Var storage is dense; unsupported sparse factories never produce
+    # a Var whose storage this capability query could misclassify.
+    return False
+
+
+def _api_retains_grad(self):
+    return bool(getattr(self, '_torch_retains_grad', False))
+
+
+def _api_is_cpu(self):
+    return not _is_cuda(self)
+
+
+def _api_is_mps(self):
+    return False
+
+
+def _api_is_xpu(self):
+    return False
+
+
+def _api_is_meta(self):
+    return getattr(self.device, 'type', None) == 'meta'
+
+
+def _api_get_device(self):
+    return _var_get_device(self)
+
+
+def _api_storage_offset(self):
+    return int(self._storage_offset())
+
+
+def _api_reduce_ex(self, protocol):
+    from ...frontend import reduce_tensor
+    return reduce_tensor(self)
+
+
+def _api_share_memory(self):
+    """Share only the one-element CPU int64 storage used by dataset epochs."""
+    if self._is_shared_memory():
+        return self
+    if _jittor_dtype_name(self.dtype) != "int64" or self.numel() != 1:
+        raise NotImplementedError(
+            "share_memory_ currently supports one-element int64 tensors only")
+    if not _var_is_cpu_resident(self):
+        raise NotImplementedError("share_memory_ currently supports CPU tensors only")
+    if self.requires_grad:
+        raise RuntimeError("share_memory_ does not support tensors requiring gradients")
+
+    self.sync()
+    initial_value = int(self.item())
+    from ...shared_memory import create_epoch_buffer
+    owner, array = create_epoch_buffer(initial_value)
+    from ...frontend import tensor_frontend
+    with tensor_frontend(type(self), device="cpu"):
+        shared = _owner.jt.core._reuse_shared_np_array(array, owner)
+    self._torch_shared_memory_owner = owner
+    try:
+        self._replace_with_shared_storage(shared)
+        # The native share ring stores a Var* parent while aliases live.
+        # Keep its holder alive for the lifetime of this rebound Var.
+        self._torch_shared_storage_source = shared
+    except BaseException:
+        self.__dict__.pop("_torch_shared_memory_owner", None)
+        owner.unlink_after_failed_install()
+        raise
+    return self
+
+
+def _api_is_shared(self):
+    return bool(self._is_shared_memory())
+
+
+def _api_reduce(self):
+    return (_owner._rebuild_var_from_numpy, (self.numpy(), _jittor_dtype_name(self.dtype)))
+
+
+def _api_is_nested(self):
+    return False
+
+
+def _cast_byte(self):
+    return _cast_if_needed(self, 'uint8')
+
+
+def _cast_char(self):
+    return _cast_if_needed(self, 'int8')
+
+
+def _cast_short(self):
+    return _cast_if_needed(self, 'int16')
+
+
+def _cast_int(self):
+    return _cast_if_needed(self, 'int32')
+
+
+def _cast_long(self):
+    return _cast_if_needed(self, 'int64')
+
+
+def _cast_half(self):
+    return _cast_if_needed(self, 'float16')
+
+
+def _cast_float(self):
+    return _cast_if_needed(self, 'float32')
+
+
+def _cast_double(self):
+    return _cast_if_needed(self, 'float64')
+
+
+def _cast_bfloat16(self):
+    return _cast_if_needed(self, 'bfloat16')
+
+
+def _cast_bool(self):
+    return _cast_if_needed(self, 'bool')
+
+
+_CAST_APIS = {
+    'byte': _cast_byte,
+    'char': _cast_char,
+    'short': _cast_short,
+    'int': _cast_int,
+    'long': _cast_long,
+    'half': _cast_half,
+    'float': _cast_float,
+    'double': _cast_double,
+    'bfloat16': _cast_bfloat16,
+    'bool': _cast_bool,
+}
+
+def _api_neg_(self):
+    return _ip(self, -self)
+
+
+def _api_reciprocal_(self):
+    return _ip(self, 1.0 / self)
+
+
+def _api_rsqrt_(self):
+    return _ip(self, 1.0 / _owner.jt.sqrt(self))
+
+
+_UNARY_INPLACE_APIS = {
+    'neg_': _api_neg_,
+    'reciprocal_': _api_reciprocal_,
+    'rsqrt_': _api_rsqrt_,
+}
+
+from .autograd_api import (
+    _TorchGradFn,
+    _backward,
+    _fill_opt_grads,
+    _grad_fn,
+    _grad_get,
+    _grad_set,
+    _optimizer_maybe_has_fsdp_params,
+    _register_leaf,
+    _register_post_accumulate_grad_hook as _register_post_accumulate_grad_hook,
+    _retain_grad,
+    _rg_get,
+    _rg_set,
+    requires_grad_,
+)
+
+def _api_log_(self):
+    return _ip(self, _owner.jt.log(self))
+
+def _api_exp_(self):
+    return _ip(self, _owner.jt.exp(self))
+
+def _api_sqrt_(self):
+    return _ip(self, _owner.jt.sqrt(self))
+
+def _api_abs_(self):
+    return _ip(self, _owner.jt.abs(self))
+
+def _api_round_(self):
+    return _ip(self, _owner.jt.round(self))
+
+
+def _api_floor_(self):
+    return _ip(self, _owner.jt.floor(self))
+
+
+def _api_ceil_(self):
+    return _ip(self, _owner.jt.ceil(self))
+
+
+def _api_sigmoid_(self):
+    return _ip(self, _owner.jt.sigmoid(self))
+
+def _api_tanh_(self):
+    return _ip(self, _owner.jt.tanh(self))
+
+_UNARY_INPLACE_APIS.update({
+    'log_': _api_log_,
+    'exp_': _api_exp_,
+    'sqrt_': _api_sqrt_,
+    'abs_': _api_abs_,
+    'sigmoid_': _api_sigmoid_,
+    'tanh_': _api_tanh_,
+    'round_': _api_round_,
+    'floor_': _api_floor_,
+    'ceil_': _api_ceil_,
+})

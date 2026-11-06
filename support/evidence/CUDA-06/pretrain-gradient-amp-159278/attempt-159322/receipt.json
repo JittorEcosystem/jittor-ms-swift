@@ -1,0 +1,87 @@
+{
+  "status": "passed",
+  "job_id": "159322",
+  "model_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+  "fixture_sha256": "a187929eb0f6d1249ff3bda8f3ecd61ebf1b90405631855fc4f82c1861399092",
+  "observations": [
+    {
+      "gradient_tensors": 336,
+      "finite_gradient_tensors": 336,
+      "nonfinite_gradient_tensors": 0,
+      "first_nonfinite_gradients": [],
+      "preclip_independent_fp64_l2_norm": 37.04335591787854,
+      "clip_grad_norm_return": 37.04335403442383
+    }
+  ],
+  "amp_overlay": {
+    "source_repo": "King-Wood-Shen/jittor",
+    "source_commit": "5776eca61896fcb26bb4a2bce65310f06e289c6c",
+    "scope": "isolated overlay of three compat Python modules; core and installed site metadata unchanged",
+    "files": {
+      "amp.py": "767980fcb88a1544a3b65c437aba7762c773975d686ca3c97ded634c285693eb",
+      "compiler.py": "ec70d3fb661ec04ba07cc8eb0e0a4c6881cc6b5a13d108eb4915432f71fdd863",
+      "method_api.py": "65c839e1c447510b14ef80e080a289e638ec9dbc6ba2ec192fae9f21c4b183d4"
+    }
+  },
+  "training_options": {
+    "fp16": false,
+    "bf16": false,
+    "torch_dtype": "float32"
+  },
+  "runtime": {
+    "jittor_version": "2.0.2",
+    "torch_version": "2.0.2",
+    "torch_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159277/site-amp5776/jittor/compat/shim/resources/torch/__init__.py",
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "ms_swift": {
+      "version": "4.5.2",
+      "direct_url": {
+        "archive_info": {
+          "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+          "hashes": {
+            "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+          }
+        },
+        "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+      }
+    },
+    "jittor_ms_swift": {
+      "version": "2.0.0.dev1",
+      "direct_url": {
+        "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository",
+        "vcs_info": {
+          "commit_id": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "requested_revision": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "vcs": "git"
+        }
+      }
+    },
+    "core_direct_url": {
+      "url": "file:///home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/cuda30-core-507742",
+      "vcs_info": {
+        "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "vcs": "git"
+      }
+    },
+    "compat_direct_url": {
+      "subdirectory": "compat",
+      "url": "file:///home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/cuda30-core-507742",
+      "vcs_info": {
+        "commit_id": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "requested_revision": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+        "vcs": "git"
+      }
+    },
+    "fallback_before": 0,
+    "fallback_after": 0
+  },
+  "checkpoint": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/pretrain/grad-diagnostic-amp-159322/output/v0-20261106-221120/checkpoint-1",
+  "checkpoint_adapter_sha256": "631b8a24ff80c7a15e4a8d2b1cff68b3c80d7e3385fb23c05161d6634bb369f2",
+  "lora_b": {
+    "tensor_count": 168,
+    "finite_tensors": 168,
+    "nonzero_tensors": 168,
+    "nonzero_elements": 2433024
+  }
+}
