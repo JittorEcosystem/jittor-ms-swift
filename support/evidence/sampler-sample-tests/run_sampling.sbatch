@@ -21,7 +21,7 @@ export JITTOR_TORCH_SHIM=1 JT_USE_CUDA=1 JT_USE_PARALLEL_OP_COMPILER=0 JT_BUILD_
 export backend_fallback=error use_cuda=1
 export nvcc_path=/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 MAX_JOBS=4
-export JITTOR_HOME="$state/cache/jittor-$SLURM_JOB_ID"
+export JITTOR_HOME="${SAMPLER_JITTOR_HOME:-$state/cache/jittor-$SLURM_JOB_ID}"
 export JITTOR_TORCH_CACHE_ROOT="$state/cache/torch-shim"
 export XDG_CACHE_HOME="$state/cache/xdg" HF_HOME="$state/cache/hf"
 export TMPDIR="$state/tmp/$SLURM_JOB_ID"
