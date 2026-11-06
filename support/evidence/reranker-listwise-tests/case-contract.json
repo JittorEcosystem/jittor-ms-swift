@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_path": "examples/train/reranker",
   "case": "Qwen2-0.5B generative listwise, three training steps, CUDA",
-  "status": "frozen_pending_cuda_execution",
+  "status": "passed_new_cuda_regression",
   "historical_asset": {
     "path": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261005-qwen2-generative-reranker-listwise",
     "steps": 3,
@@ -50,6 +50,25 @@
     "wall_time_limit_minutes": 30,
     "checkpoint_write": false,
     "offline_mode": true
+  },
+  "execution": {
+    "job_id": "159124",
+    "node": "cscg-qh04",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed": "00:00:18",
+    "device": "NVIDIA GeForce RTX 4090 (CUDA)",
+    "result": "1 passed, 0 failed, 0 skipped; three optimizer steps; finite nonzero gradients and parameter updates on every step; independently recomputed listwise loss matched trainer loss; candidate IDs, input rows, labels and scores remained aligned; fallback delta 0.",
+    "test_classification": "new downstream CUDA regression; not an unchanged official upstream node",
+    "runner_repair_attempt": {
+      "job_id": "159118",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "pytest_result": "1 passed in 806.81s",
+      "failure": "Runner receipt heredoc had an indentation error after pytest completed. The corrected runner was rerun as job 159124 using the populated Jittor compile cache."
+    },
+    "evidence_directory": "artifacts/cuda-adaptation-board/evidence/reranker-generative-listwise-20261106",
+    "receipt": "support/evidence/reranker-listwise-tests/acceptance-receipt.json"
   },
   "uncovered": [
     "Natural-language relevance quality and expected positive-over-negative ranking.",

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "task_path": "examples/train/reranker",
+  "classification": "new_downstream_cuda_regression",
+  "status": "passed",
+  "repository": {
+    "url": "https://github.com/JittorEcosystem/jittor-ms-swift.git",
+    "baseline_commit": "6e6b65a5817e25afa810558673af25503b75b010",
+    "test_source_commit": "f3d807bd8b92b264cae0d8aac84f5224f50be6b2",
+    "core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "swift_version": "4.5.2",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "installed_downstream_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00"
+  },
+  "test": {
+    "nodeid": "test_qwen2_generative_listwise_three_steps_preserve_candidate_binding",
+    "file": "support/evidence/reranker-listwise-tests/test_qwen2_generative_listwise_cuda.py",
+    "file_sha256": "c0fa229109e35338f23040acd838b37be94a95ae82ab865cd21ce9c84f54ddd2",
+    "result": "1 passed, 0 failed, 0 skipped",
+    "runtime_seconds": 13.91,
+    "requested_steps": 3,
+    "completed_steps": 3,
+    "queries": 6,
+    "candidates_per_query": 2,
+    "optimizer": "SGD",
+    "learning_rate": 0.00001,
+    "trainable_parameters": ["model.norm.weight"],
+    "assertions": {
+      "candidate_ids_match_input_rows_labels_and_scores_each_step": true,
+      "independent_listwise_cross_entropy_matches_trainer_loss": true,
+      "finite_nonzero_gradient_each_step": true,
+      "nonzero_parameter_update_each_step": true,
+      "cuda_active": true,
+      "compat_fallback_delta": 0,
+      "checkpoint_saved": false
+    }
+  },
+  "execution": {
+    "slurm": {
+      "job_id": "159124",
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:00:18",
+      "device": "NVIDIA GeForce RTX 4090, CUDA 12.2.140, SM89, driver 580.178.04"
+    },
+    "model": {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+      "weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+      "config_sha256": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8"
+    },
+    "asset_policy": "Reused local model cache and historical fixed-token fixture; offline mode enabled; no model or dataset download. No compatible generative-listwise checkpoint was found, so training started from the cached base model."
+  },
+  "earlier_attempt": {
+    "job_id": "159118",
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "pytest_result": "1 passed in 806.81s",
+    "failure": "Runner receipt writer raised IndentationError after pytest passed. Corrected and reran; the second run reused this job's Jittor compile cache.",
+    "evidence_directory": "artifacts/cuda-adaptation-board/evidence/reranker-generative-listwise-20261106/attempt-159118",
+    "evidence_sha256": {
+      "candidate-audit.json": "b4d9b36498ef0920079860b3385e7481ac9b431c267f6d57acdbed1e059955e0",
+      "command.txt": "c7a1ed721ef6cc6cfa3f5a9394d68258cfc5c5f643b99ec9ed44f91f5f777a2c",
+      "environment.log": "4a6332a87f1093bb23fc2bb749136f851070b8fdfa78e8aef464e7da2d53e54b",
+      "pytest.log": "ba73f74098ae15e83c65b903bc4be0c6384b44f6755dcd4950bc7f6375c550a0",
+      "slurm.out": "162cb3b886e5e9d89e35f2a177663722da14fad52c1a217d82b100368e587140"
+    }
+  },
+  "evidence_files": {
+    "directory": "artifacts/cuda-adaptation-board/evidence/reranker-generative-listwise-20261106",
+    "candidate_audit": {
+      "path": "candidate-audit.json",
+      "sha256": "823e01f1ab56081a2e0f7109eecad52f406cf7fd0017ce4ad9ebea7894377ca3"
+    },
+    "pytest_log": {
+      "path": "pytest.log",
+      "sha256": "3a52af8052da52ceb7095bfc9664159cdf5bb5bc44f67c94b305435b1db26652"
+    },
+    "environment_log": {
+      "path": "environment.log",
+      "sha256": "7723fb1259f0505c34c9a5f31bb3eeb00a0136fc17decb8c45229a72d3e140ce"
+    },
+    "runner_receipt": {
+      "path": "runner-receipt.json",
+      "sha256": "558c78d7645cabbbb074a9a2dcdff65a2da7d0e9cc617b782ca98c09be982ff9"
+    },
+    "command": {
+      "path": "command.txt",
+      "sha256": "c7a1ed721ef6cc6cfa3f5a9394d68258cfc5c5f643b99ec9ed44f91f5f777a2c"
+    }
+  },
+  "limitations": [
+    "The fixture contains token sequences rather than query/document text; no semantic relevance or ranking-quality claim is made.",
+    "The run validates the public generative listwise trainer path and the frozen sample, not external dataset ingestion, tokenizer/template preprocessing, checkpoint reload, other models or distributed execution."
+  ]
+}
