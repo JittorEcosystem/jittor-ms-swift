@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "scope": "existing_qwen2_embedding_checkpoint_public_cuda_inference",
+  "checkpoint": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3",
+  "sample": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/train.jsonl",
+  "hashes": {
+    "model.safetensors": "30f06b97ae7ff55cc4bcf54e5e96b209ef3e8b7a01b7c2162455fc059375f39c",
+    "config.json": "ec4375cbe65456f6ea3537993287376ca3169c856d0b5353fb3e8eb0be0ad307",
+    "tokenizer.json": "bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9",
+    "args.json": "35981ddd08a11b71baa4e4382e058cafc81c69d4e92041784c95ec5cdaa39530",
+    "sample": "6b69fd53a87c54615855f0eef31179855c0ea7eb1a99e38b9213108d6cf39d92",
+    "official_test": "e55239be19717f3317349ed5552cda0c6b3af55636ddfcdcd9965d0c7df86d93",
+    "official_infer_example": "2e0f140da80d39905f57113785addb8d415fe1a0f6c6d979955e15e1cff9705c"
+  },
+  "saved_training_args": {
+    "task_type": "embedding",
+    "loss_type": "infonce",
+    "max_length": 64,
+    "tuner_type": "full"
+  },
+  "model_class": "Qwen2ForCausalLM",
+  "cuda_device": "NVIDIA GeForce RTX 4090",
+  "embedding_shape": [
+    4,
+    896
+  ],
+  "all_embedding_values_finite": true,
+  "similarity_shape": [
+    4,
+    4
+  ],
+  "all_similarity_values_finite": true,
+  "coverage_limit": "inference reload only; no training, convergence, or semantic-quality claim",
+  "job_id": "159030"
+}

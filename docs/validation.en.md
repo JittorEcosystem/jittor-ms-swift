@@ -422,7 +422,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Embedding-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Historical Qwen embedding training assets (MRL/InfoNCE and mask/negative/eval); new-repository Qwen2-0.5B checkpoint-3 single-GPU public embedding inference on four local rows, reload and forward only. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | The new-repository check does not train or reproduce the official Qwen3-Embedding-0.6B/STSB workflow; it does not establish convergence, semantic/ranking quality, or other model configurations. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

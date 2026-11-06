@@ -1,0 +1,25 @@
+{
+  "status": "passed_with_scope_limit",
+  "job_id": "159030",
+  "slurm_state": "COMPLETED 0:0",
+  "pytest": "1 passed, 1 warning in 123.83s",
+  "elapsed": "00:02:12",
+  "receipt": "attempt-159030/receipt.json",
+  "junit": "attempt-159030/junit.xml",
+  "stdout": "attempt-159030/embed-159030.out",
+  "stderr": "attempt-159030/embed-159030.err",
+  "source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+  "installed_site_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "test_sha256": "956604132e14e44502367928537557d4fbe1c1b7ec32bcc08e30d169de8eb966",
+  "runner_sha256": "104075aed2e427de4accc19af084278ac844aaea7e1771916e6e29ebdf824373",
+  "output_shape": [
+    4,
+    896
+  ],
+  "similarity_shape": [
+    4,
+    4
+  ],
+  "all_finite": true,
+  "diagnostic": "Checkpoint reload and public embedding inference only. No training, convergence, or semantic-quality claim."
+}

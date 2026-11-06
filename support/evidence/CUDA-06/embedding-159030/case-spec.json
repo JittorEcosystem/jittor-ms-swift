@@ -1,0 +1,40 @@
+{
+  "task_path": "examples/train/embedding",
+  "scope": "existing_qwen2_embedding_checkpoint_public_cuda_inference",
+  "official_training_test": {
+    "path": "tests/train/test_embedding.py",
+    "sha256": "e55239be19717f3317349ed5552cda0c6b3af55636ddfcdcd9965d0c7df86d93",
+    "pinned_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "intent": "public SftArguments task_type=embedding / loss_type=infonce training path"
+  },
+  "official_inference_example": {
+    "path": "examples/train/embedding/qwen3/infer.py",
+    "sha256": "2e0f140da80d39905f57113785addb8d415fe1a0f6c6d979955e15e1cff9705c",
+    "intent": "public TransformersEngine + InferRequest embedding interface"
+  },
+  "local_configuration": {
+    "model": "Qwen2-0.5B existing full checkpoint-3",
+    "saved_task_type": "embedding",
+    "saved_loss_type": "infonce",
+    "saved_tuner_type": "full",
+    "saved_max_length": 64,
+    "dtype": "float32",
+    "attention": "eager",
+    "sample_rows": 4,
+    "runtime_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+    "installed_site_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe"
+  },
+  "frozen_assertions": [
+    "checkpoint/sample/official source hashes match",
+    "saved training args match embedding/infonce/full/max_length 64",
+    "one CUDA device and model parameters on CUDA",
+    "public TransformersEngine returns four embeddings of same nonzero dimension",
+    "embedding values and 4x4 cosine similarity matrix are finite"
+  ],
+  "limits": [
+    "no training or retraining",
+    "no loss/convergence claim",
+    "no semantic-quality/ranking claim",
+    "local Qwen2 checkpoint and 4 local rows do not reproduce official Qwen3/STSB training test"
+  ]
+}

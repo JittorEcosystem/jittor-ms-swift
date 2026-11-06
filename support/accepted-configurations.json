@@ -2444,7 +2444,7 @@
       "device": "cuda",
       "result": "passed",
       "provenance": "historical_configuration",
-      "scope_zh": "Qwen embedding公开流程；MRL、InfoNCE、mask/负例/温度及eval资产",
+      "scope_zh": "历史Qwen embedding训练资产（MRL/InfoNCE及mask/负例/eval）与新仓Qwen2-0.5B checkpoint-3单卡公开embedding推理；新仓用本地四行样例，仅重载和前向。",
       "configurations": [
         {
           "model": "Qwen2-0.5B（指定公开配置）",
@@ -2452,6 +2452,13 @@
           "swift_source_commit": null,
           "summary": "Qwen2公开embedding三步对拍报告failures为空；另有双卡新进程恢复通过报告，不能被不同CLI配置的后续差异覆盖。",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B existing full embedding checkpoint-3",
+          "framework_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "swift_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "summary": "Public TransformersEngine embedding inference on one RTX 4090; 4 local rows yield finite [4,896] embeddings and finite [4,4] similarity matrix. No training/quality claim.",
+          "result_at_recorded_revision": "passed_adapted_tests"
         }
       ],
       "evidence": [
@@ -2569,14 +2576,20 @@
           "id": "e2be2dd013111e58",
           "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
           "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "embedding-159030",
+          "sha256": "42d8003169272c445dc3da1a4e35cdc507ef66bcd01b07f0f12a7ae5efe83eb2",
+          "archive_filename": "coordinator-acceptance.json"
         }
       ],
-      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
-      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Embedding-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "limitations_zh": "新仓补验不训练，不复现官方 Qwen3-Embedding-0.6B/STSB 流程；不证明收敛、语义质量、排序质量或其他模型配置。",
+      "limitations_en": "The new-repository check does not train or reproduce the official Qwen3-Embedding-0.6B/STSB workflow; it does not establish convergence, semantic/ranking quality, or other model configurations.",
+      "scope_en": "Historical Qwen embedding training assets (MRL/InfoNCE and mask/negative/eval); new-repository Qwen2-0.5B checkpoint-3 single-GPU public embedding inference on four local rows, reload and forward only.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "acceptance": "Existing local Qwen2 checkpoint-3 public embedding inference only; see support/evidence/CUDA-06/embedding-159030/."
       }
     },
     "examples/train/reranker": {

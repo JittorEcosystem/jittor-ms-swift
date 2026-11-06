@@ -1,0 +1,30 @@
+[i 1106 18:30:03.371307 76 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor
+[i 1106 18:30:03.371504 76 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1106 18:30:03.371630 76 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/cuda06-seqcls-checkpoint-reload/cfg1bd8b6cc
+[i 1106 18:30:03.372329 76 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1106 18:30:03.372599 76 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1106 18:30:03.372800 76 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1106 18:30:03.389195 76 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1106 18:30:03.389423 76 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1106 18:30:03.709379 76 device.cc:56] CUDA enabled.
+[i 1106 18:30:03.710564 76 init.cc:125] Found device architectures: [89,]
+[i 1106 18:30:04.678599 76 env_report.py:212] environment set 9 setting(s): backend_fallback='error' from backend_fallback [deprecated name], cache_name='cuda06-seqcls-checkpoint-reload' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from JT_BUILD_NVCC_PATH, use_cuda='1' from JT_USE_CUDA, use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+[w 1106 18:30:04.834134 76 integrations.py:10] external runtime patch vllm skipped: cannot import name 'vllm' from 'jittor.compat' (/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/compat/__init__.py)
+[WARNING:swift] Loading model from '/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3' with trust_remote_code=True. This will execute custom Python code shipped in the model repository (e.g. configuration_*.py, modeling_*.py, tokenization_*.py). Only proceed if you trust the source of this model.
+`torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Successfully registered `/home/xinshen/projects/ms-swift-cuda/ms-swift/swift/dataset/data/dataset_info.json`.
+[INFO:swift] Successfully loaded /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/args.json.
+[INFO:swift] Setting model_type: qwen2
+[INFO:swift] Setting torch_dtype: torch.float32
+[WARNING:swift] Loading config from '/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] attn_impl: eager
+[WARNING:swift] Loading tokenizer/processor from '/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3' with trust_remote_code=True. Custom Python code from the model repository will be executed. Only use models from sources you trust.
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] Create the template for the infer_engine
+[INFO:swift] Successfully loaded /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/args.json.
+[INFO:swift] default_system: 'You are a helpful assistant.'
+[INFO:swift] max_length: 131072
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: hermes
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [01:16<03:48, 76.08s/it] 50%|█████     | 2/4 [01:23<01:10, 35.49s/it] 75%|███████▌  | 3/4 [01:34<00:24, 24.58s/it]100%|██████████| 4/4 [01:34<00:00, 23.69s/it]
+[w 1106 18:31:54.102537 76 compile_extern.py:178] use_mkl is on, but oneDNN v3 is not installed and cannot be built here: building it requires cmake, which is not on PATH. CPU matmul and convolution use Jittor's generic kernels. Install cmake, or set JT_BUILD_MKL_INCLUDE_PATH/JT_BUILD_MKL_LIB_PATH, to enable oneDNN; set use_mkl=0 to silence this warning.

@@ -1,0 +1,56 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "test_embedding_checkpoint.py::test_existing_embedding_checkpoint_public_inference"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "159030",
+    "receipt": "support/evidence/CUDA-06/embedding-159030/coordinator-acceptance.json",
+    "scope": "Single RTX 4090 public TransformersEngine embedding inference using the existing Qwen2-0.5B full checkpoint-3. Four cached samples produced finite [4,896] embeddings and a finite [4,4] similarity matrix. No training or semantic-quality claim."
+  },
+  "source_identity": {
+    "job_id": 159030,
+    "checkout_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+    "checkout_path": "/home/xinshen/projects/ms-swift-cuda/ms-swift",
+    "installed_site_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "installed_site_direct_url": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json",
+    "official_training_test_sha256": "e55239be19717f3317349ed5552cda0c6b3af55636ddfcdcd9965d0c7df86d93",
+    "official_inference_example_sha256": "2e0f140da80d39905f57113785addb8d415fe1a0f6c6d979955e15e1cff9705c",
+    "test_sha256": "956604132e14e44502367928537557d4fbe1c1b7ec32bcc08e30d169de8eb966",
+    "runner_sha256": "104075aed2e427de4accc19af084278ac844aaea7e1771916e6e29ebdf824373"
+  },
+  "runtime": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "visible_cuda_devices": 1,
+    "slurm_exit_code": "0:0",
+    "elapsed": "00:02:12",
+    "pytest": "1 passed, 1 warning in 123.83s",
+    "output_shape": [
+      4,
+      896
+    ],
+    "similarity_shape": [
+      4,
+      4
+    ],
+    "all_finite": true,
+    "downloads": "disabled"
+  },
+  "interpretation": "Official test_embedding trains Qwen3-Embedding-0.6B on remote STSB data. This adapted test reuses a local Qwen2-0.5B checkpoint and local four-row dataset, and follows the official public TransformersEngine inference example. It only validates checkpoint reload and embedding inference.",
+  "files_sha256": {
+    "case-spec.json": "53cf9b49a3788a46652c65fad5098074a007d8cf4dd45c262b3c2026df860de6",
+    "acceptance-manifest.json": "dc4b9b0c83794e7cbade9059e4e0d301cbfcbae9412aa1825c58673e507ea8c0",
+    "test_embedding_checkpoint.py": "956604132e14e44502367928537557d4fbe1c1b7ec32bcc08e30d169de8eb966",
+    "run_embedding_checkpoint.sbatch": "104075aed2e427de4accc19af084278ac844aaea7e1771916e6e29ebdf824373",
+    "receipt.json": "1b3cade2eaa4b28596493d12c2bbbe534e1f13d5b54a3395249fa729b133aa66",
+    "junit.xml": "7255cd003db87e8a24dd75e40845ab5ce7cfb6a5ecb01f24da29afe19549b983",
+    "input-sha256.txt": "bd50d4a6ecb7f45e37ca284dc318ede1de808a5b4eff1aa02dc2dbfa596611c6",
+    "source-commit.txt": "5b953f4be3e635f1e037c53a3bc3b6212093f11d8d4a9176d9403ddec66b98b9",
+    "embed-159030.out": "e0d6413d6dc5ad2be0c8816c544e7e3bfbc87166a792e9dad9726d165ded9f13",
+    "embed-159030.err": "20c9e4963191ad90997c29be45259b770054f77077f0e6adf1195c85f4a3099b"
+  }
+}

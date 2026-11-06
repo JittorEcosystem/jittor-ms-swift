@@ -422,7 +422,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen embedding公开流程；MRL、InfoNCE、mask/负例/温度及eval资产 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 历史Qwen embedding训练资产（MRL/InfoNCE及mask/负例/eval）与新仓Qwen2-0.5B checkpoint-3单卡公开embedding推理；新仓用本地四行样例，仅重载和前向。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 新仓补验不训练，不复现官方 Qwen3-Embedding-0.6B/STSB 流程；不证明收敛、语义质量、排序质量或其他模型配置。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
