@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "task_path": "examples/sampler/sample",
+  "classification": "local_asset_config_adaptation",
+  "status": "sample_pipeline_passed_wrapper_failed",
+  "official_source": {
+    "repository": "https://github.com/modelscope/ms-swift",
+    "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "version": "4.5.2",
+    "entrypoint_file": "examples/sampler/sample/sample.sh",
+    "entrypoint_sha256": "a09b9f9b8ceae43d3b2049806827bcd2b6db23e528d07ab8f47a09b54862d990",
+    "entrypoint_command": "swift sample examples/sampler/sample/sampling.yaml",
+    "yaml_file": "examples/sampler/sample/sampling.yaml",
+    "yaml_sha256": "31b4eaff443ff87649e475b8811416e455a47f8ba2f660f54f8d3d4b665b2fbe",
+    "official_config": {
+      "sampler_engine": "vllm",
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "dataset": "modelscope/competition_math#16",
+      "num_return_sequences": 4,
+      "prm_model": "Qwen/Qwen2.5-Math-PRM-7B",
+      "orm_model": "math",
+      "nproc_per_node": 4,
+      "sample_ranks": [0, 1],
+      "prm_orm_ranks": [2, 3]
+    },
+    "official_asset_availability": {
+      "vllm_installed": false,
+      "qwen2_5_vl_3b_weights_cached": false,
+      "qwen2_5_math_prm_7b_weights_cached": false,
+      "competition_math_dataset_cached": false
+    }
+  },
+  "local_adaptation": {
+    "pipeline": "SwiftSampling -> VanillaSampler -> TransformersEngine; uses pinned sampling_main/SwiftSampling generation and JSONL write path",
+    "changes": [
+      "sampler_engine: vllm -> transformers because vLLM is not installed and the official config is four-GPU",
+      "model: Qwen2.5-VL-3B-Instruct -> already-cached Qwen2-0.5B base model",
+      "dataset: remote competition_math#16 -> two fixed local message prompts",
+      "disable unavailable PRM and ORM; validate raw generated samples only"
+    ],
+    "prompts": [
+      {
+        "source": "Existing CUDA-32 Qwen2-0.5B inference fixture",
+        "user": "What is one plus one?",
+        "assistant_prefix": "One plus one is"
+      },
+      {
+        "source": "Existing CUDA-32 local sft-input.jsonl fixture",
+        "user": "What is two plus three?",
+        "assistant_reference": "Two plus three is five."
+      }
+    ],
+    "expected": {
+      "input_prompts": 2,
+      "sequences_per_prompt": 2,
+      "jsonl_rows": 4,
+      "rows_per_prompt_id": 2,
+      "output_fields": "source dataset fields plus id and messages; generated answer replaces the source assistant answer",
+      "assertions": [
+        "exactly four nonempty JSONL rows",
+        "the two source prompt IDs each map to exactly two output rows",
+        "each output row retains its originating user prompt and a nonempty generated assistant message",
+        "recorded output path and SHA256",
+        "CUDA active and compatibility fallback delta zero"
+      ]
+    },
+    "model": {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+      "weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+      "config_sha256": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+      "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8"
+    },
+    "runtime_limits": {
+      "devices": 1,
+      "wall_time_limit_minutes": 30,
+      "offline": true,
+      "output_isolated_by_job": true
+    }
+  },
+  "uncovered": [
+    "Official vLLM four-GPU configuration and four-rank role split",
+    "Qwen2.5-VL-3B-Instruct model, competition_math dataset and Qwen2.5-Math-PRM-7B/ORM scoring",
+    "PRM/ORM ranking, filtering, accuracy or semantic output quality",
+    "Other models, datasets, engines, sequence counts, multi-GPU or resume behavior"
+  ],
+  "execution": {
+    "sample_pipeline_status": "passed",
+    "slurm_job_status": "FAILED",
+    "slurm_exit_code": "1:0",
+    "failure_stage": "post-sampling receipt copy in run_sampling.sbatch",
+    "failure_cause": "wrapper attempted to copy $run_dir/sampling-receipt.json although the runner wrote it under $run_dir/sample/sampling-receipt.json",
+    "wrapper_fix": "run_sampling.sbatch now copies from $run_dir/sample/sampling-receipt.json",
+    "raw_execution_evidence": "retained locally; omitted from remote commit",
+    "limitations": [
+      "The official four-GPU vLLM plus PRM/ORM path was not exercised.",
+      "Generated answer quality was not evaluated; this run validates CUDA execution, output structure, and prompt-ID mapping."
+    ]
+  }
+}

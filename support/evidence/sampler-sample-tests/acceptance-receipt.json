@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "case": "examples/sampler/sample",
+  "classification": "local_asset_config_adaptation",
+  "sample_pipeline_status": "passed",
+  "slurm_job_status": "FAILED",
+  "device": "NVIDIA GeForce RTX 4090",
+  "repository_commit_under_test": "959543f111aa0ea02b1e3ed658b28d15e7be0bb7",
+  "runtime": {
+    "python": "3.11.15",
+    "jittor": "2.0.2",
+    "jittor_compat": "2.0.2",
+    "jittor_ms_swift": "2.0.0.dev1",
+    "ms_swift": "4.5.2",
+    "transformers": "4.56.2",
+    "datasets": "3.6.0",
+    "vllm": "not_installed",
+    "sampler_engine": "transformers",
+    "prm_model": null,
+    "orm_model": null,
+    "offline": true
+  },
+  "model": {
+    "name": "Qwen2-0.5B",
+    "weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "config_sha256": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+    "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8"
+  },
+  "assertions": {
+    "source_prompts": 2,
+    "sequences_per_prompt": 2,
+    "output_rows": 4,
+    "distinct_prompt_ids": 2,
+    "rows_per_prompt_id": 2,
+    "all_rows_preserve_user_prompt": true,
+    "all_assistant_messages_nonempty": true,
+    "cuda_active": true,
+    "backend_fallback_delta": 0
+  },
+  "wrapper_failure": {
+    "stage": "post-sampling receipt copy",
+    "cause": "The sbatch wrapper copied from $run_dir/sampling-receipt.json instead of $run_dir/sample/sampling-receipt.json after all sampling assertions had passed.",
+    "slurm_exit_code": "1:0",
+    "fix_included_in_this_commit": true,
+    "fix_rerun": false
+  },
+  "raw_execution_evidence": "retained locally; omitted from the remote commit",
+  "semantic_quality_evaluated": false,
+  "official_four_gpu_vllm_prm_orm_path_evaluated": false,
+  "checkpoint_saved": false
+}
