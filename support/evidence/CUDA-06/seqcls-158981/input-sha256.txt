@@ -1,0 +1,6 @@
+f6cc3bef1060f73543990936e826ed9f1ab150642dab02f7f67b7a647856f05d  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_seq_cls_checkpoint.py
+d22f650f93251e3a2b05c7361f0b4a174c794967ac11600720e1345a40ca788a  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-06/export-merge/repository/upstream/snapshot/tests/test_align/test_cls.py
+6b4c59a4db1d485ed940882326a83d31c26273c9e193a1e81d35dda6d5bd945c  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-seqcls-l2-grad3-v1/train.jsonl
+a8f49579b29a30d2d4440f07aee285cc072e41def3d6d34cd527177ef69f8040  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/model.safetensors
+cb2a68533176bc3376815a3ede24b9edaf2c127f2242779c744870665dc6212f  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/config.json
+bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/tokenizer.json

@@ -1,0 +1,21 @@
+{
+  "status": "passed_with_scope_limit",
+  "job_id": "158981",
+  "slurm_state": "COMPLETED 0:0",
+  "pytest": "1 passed, 1 warning in 179.01s",
+  "receipt": "attempt-158981/receipt.json",
+  "junit": "attempt-158981/junit.xml",
+  "slurm_stdout": "attempt-158981/seqcls-158981.out",
+  "slurm_stderr": "attempt-158981/seqcls-158981.err",
+  "source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+  "installed_site_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "installed_site_direct_url": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json",
+  "test_sha256": "f6cc3bef1060f73543990936e826ed9f1ab150642dab02f7f67b7a647856f05d",
+  "runner_sha256": "bcd23738c83f6e86adc9e7ed5954898f6c9a7ff1dfb4c58ab23c1d6393dd9143",
+  "attempt_158957": {
+    "slurm_state": "FAILED 1:0",
+    "pytest": "1 failed in 376.53s",
+    "diagnostic": "Incorrectly expected num_labels in config.json; actual training args are in args.json. Preserved, then corrected without changing scope."
+  },
+  "diagnostic": "Finite logits and classification head reload only; no training or claim about DDP/NCCL."
+}

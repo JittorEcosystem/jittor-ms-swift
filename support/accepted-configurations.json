@@ -2702,7 +2702,7 @@
       "device": "cuda",
       "result": "passed",
       "provenance": "historical_configuration",
-      "scope_zh": "Qwen分类流程与训练开关；BERT模型和分类参考",
+      "scope_zh": "历史Qwen分类流程及双rank训练审计；新仓检查复用Qwen2-0.5B checkpoint-8完成单卡分类重载与有限logits前向，不训练。",
       "configurations": [
         {
           "model": "Qwen2-0.5B（指定公开配置）",
@@ -2710,6 +2710,13 @@
           "swift_source_commit": null,
           "summary": "Qwen2公开seq_cls双rank各8步：输入一致、各rank CUDA梯度与NCCL、loss窗口下降及checkpoint更新已有配对审计。",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B existing checkpoint-8",
+          "framework_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "swift_source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+          "summary": "Single-GPU reload and inference forward: 2-class score head [2,896], finite logits [8,2] on existing 8-row sample; no training and no historical DDP claim.",
+          "result_at_recorded_revision": "passed_adapted_tests"
         }
       ],
       "evidence": [
@@ -2822,14 +2829,20 @@
           "id": "e2be2dd013111e58",
           "sha256": "5c449697128e144b452e350af584634428f1d5033cb3470397342fe97834bd23",
           "archive_filename": "2026-09-26-ms-swift-cuda-compat.md"
+        },
+        {
+          "id": "seqcls-158981",
+          "sha256": "6d3146d3783f55435776cec5ec4b1807000c17d6de76a2c498f85cc122aad43b",
+          "archive_filename": "coordinator-acceptance.json"
         }
       ],
-      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
-      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "Classification and regression training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "limitations_zh": "checkpoint重载不验证参数更新、收敛或历史双rank NCCL；只覆盖本配置和样例，不代表完整官方测试。",
+      "limitations_en": "Checkpoint reload does not verify parameter updates, convergence, or historical two-rank NCCL; limited to this configuration and sample, not the full official test.",
+      "scope_en": "Historical Qwen classification flow and two-rank training audit; new-repository check reloads the existing Qwen2-0.5B checkpoint-8 and verifies finite single-GPU logits without training.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "acceptance": "Existing checkpoint-8 reload only; test and two attempts are indexed under support/evidence/CUDA-06/seqcls-158981/."
       }
     },
     "examples/train/packing": {

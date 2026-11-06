@@ -1,0 +1,51 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tools/task_cuda06_dpo/test_seq_cls_checkpoint.py::test_seq_cls_checkpoint_reload_head_and_finite_logits"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "158981",
+    "receipt": "support/evidence/CUDA-06/seqcls-158981/coordinator-acceptance.json",
+    "scope": "Single RTX 4090 reload of existing Qwen2ForSequenceClassification checkpoint-8. Verified saved args num_labels=2/task_type=seq_cls/max_length=64, classification score head [2,896], and finite logits [8,2] for the 8-row cached sample. No training; historical two-rank NCCL not covered."
+  },
+  "source_identity": {
+    "job_id": 158981,
+    "checkout_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+    "checkout_path": "/home/xinshen/projects/ms-swift-cuda/ms-swift",
+    "installed_site_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+    "installed_site_direct_url": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json",
+    "official_reference_sha256": "d22f650f93251e3a2b05c7361f0b4a174c794967ac11600720e1345a40ca788a",
+    "test_sha256": "f6cc3bef1060f73543990936e826ed9f1ab150642dab02f7f67b7a647856f05d",
+    "runner_sha256": "bcd23738c83f6e86adc9e7ed5954898f6c9a7ff1dfb4c58ab23c1d6393dd9143"
+  },
+  "first_attempt": {
+    "job_id": 158957,
+    "slurm_state": "FAILED 1:0",
+    "pytest": "1 failed",
+    "diagnostic": "Test initially expected num_labels in config.json; actual num_labels=2 stored in checkpoint args.json. Corrected assertion source and reran; both attempts preserved."
+  },
+  "runtime": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "visible_cuda_devices": 1,
+    "slurm_exit_code": "0:0",
+    "elapsed": "00:03:03",
+    "pytest": "1 passed, 1 warning in 179.01s",
+    "fallback_policy": "error"
+  },
+  "artifacts_sha256": {
+    "receipt.json": "77000f0ba4089d09306a32301390105f1bbdb3c45d537367e35b549660fc2e28",
+    "junit.xml": "f47fe6fa9cb2b77c6bf7dffaf1a3dac0d5d6d50d57c580418646e743a907ea16",
+    "input-sha256.txt": "0feb51c72a2f621cb22e9eab9ffeff47da6a2cef3367fae2826d1246a2536239",
+    "source-commit.txt": "5b953f4be3e635f1e037c53a3bc3b6212093f11d8d4a9176d9403ddec66b98b9",
+    "seqcls-158981.out": "0c8fb7d4159c711be5e8c3ba3c00856a5c2239b631934f895aa4ed71a934343e",
+    "seqcls-158981.err": "5f7178f389e9250ba32687a0fd1736624f9a034c3de9b88e58fffd184e9e2802",
+    "test_seq_cls_checkpoint.py": "f6cc3bef1060f73543990936e826ed9f1ab150642dab02f7f67b7a647856f05d",
+    "case-spec.json": "639af2377ad026a353276bb556ea0bb2d48d99cb6a0e63929b93db85bedb2d16",
+    "acceptance-manifest.json": "6f8163f6766d2b538d14a7cef4b351145b8814226c19427c5d6d5d5534e9cb1a",
+    "run_seq_cls_checkpoint.sbatch": "bcd23738c83f6e86adc9e7ed5954898f6c9a7ff1dfb4c58ab23c1d6393dd9143"
+  }
+}

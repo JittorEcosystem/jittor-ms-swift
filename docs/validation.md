@@ -446,7 +446,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen分类流程与训练开关；BERT模型和分类参考 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 历史Qwen分类流程及双rank训练审计；新仓检查复用Qwen2-0.5B checkpoint-8完成单卡分类重载与有限logits前向，不训练。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | checkpoint重载不验证参数更新、收敛或历史双rank NCCL；只覆盖本配置和样例，不代表完整官方测试。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

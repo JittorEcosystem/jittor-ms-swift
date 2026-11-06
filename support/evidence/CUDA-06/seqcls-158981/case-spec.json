@@ -1,0 +1,27 @@
+{
+  "task_path": "examples/train/seq_cls",
+  "scope": "single_gpu_existing_checkpoint_classification_reload",
+  "official_reference": "upstream/snapshot/tests/test_align/test_cls.py",
+  "official_reference_sha256": "d22f650f93251e3a2b05c7361f0b4a174c794967ac11600720e1345a40ca788a",
+  "checkpoint": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8",
+  "sample": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-seqcls-l2-grad3-v1/train.jsonl",
+  "expected_assertions": [
+    "checkpoint weights/config/tokenizer/training-args and sample hashes match frozen values",
+    "saved args: task_type=seq_cls,num_labels=2,max_length=64",
+    "single-label classification architecture and problem type",
+    "classification head shape (2,896)",
+    "single RTX 4090 forward over all 8 cached rows yields finite logits shape (8,2)"
+  ],
+  "limits": [
+    "no training performed",
+    "does not test historical two-rank NCCL execution",
+    "upstream official test itself trains/downloads; used only as pinned reference; adapted offline checkpoint reload test"
+  ],
+  "asset_hashes": {
+    "model.safetensors": "a8f49579b29a30d2d4440f07aee285cc072e41def3d6d34cd527177ef69f8040",
+    "config.json": "cb2a68533176bc3376815a3ede24b9edaf2c127f2242779c744870665dc6212f",
+    "tokenizer.json": "bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9",
+    "args.json": "af6b58bf1445b319494d293ba3cabd50830f7ec14ccdcfebb44a69d62fcef509",
+    "train.jsonl": "6b4c59a4db1d485ed940882326a83d31c26273c9e193a1e81d35dda6d5bd945c"
+  }
+}

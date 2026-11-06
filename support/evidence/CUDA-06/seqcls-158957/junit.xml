@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="376.537" timestamp="2026-11-06T18:00:13.097458" hostname="cscg-qh04"><testcase classname="_state.jittor-ms-swift-cuda-20261102.tasks.CUDA-06.source.test_seq_cls_checkpoint" name="test_seq_cls_checkpoint_reload_head_and_finite_logits" time="0.002"><failure message="KeyError: 'num_labels'">def test_seq_cls_checkpoint_reload_head_and_finite_logits():
+        config = json.loads((CHECKPOINT / "config.json").read_text())
+        records = [json.loads(line) for line in SAMPLE.read_text().splitlines() if line.strip()]
+        assert config["architectures"] == ["Qwen2ForSequenceClassification"]
+&gt;       assert config["num_labels"] == 2
+E       KeyError: 'num_labels'
+
+../../../_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_seq_cls_checkpoint.py:35: KeyError</failure></testcase></testsuite></testsuites>
