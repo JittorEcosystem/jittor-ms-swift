@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="4.891" timestamp="2026-11-06T18:55:43.105920" hostname="cscg-qh04"><testcase classname="_state.jittor-ms-swift-cuda-20261102.tasks.CUDA-06.source.test_identity_fallback" name="test_runtime_identities_and_zero_backend_fallback_for_both_cases" time="4.838"><failure message="AttributeError: backend_fallback_count">def test_runtime_identities_and_zero_backend_fallback_for_both_cases():
+        receipt = {"status": "running", "job_id": os.environ.get("SLURM_JOB_ID")}
+        try:
+            assert os.environ.get("backend_fallback") == "error"
+            assert os.environ.get("HF_HUB_OFFLINE") == "1"
+            assert os.environ.get("TRANSFORMERS_OFFLINE") == "1"
+            frozen = {
+                str(SEQ_CHECKPOINT / "model.safetensors"): "a8f49579b29a30d2d4440f07aee285cc072e41def3d6d34cd527177ef69f8040",
+                str(SEQ_CHECKPOINT / "config.json"): "cb2a68533176bc3376815a3ede24b9edaf2c127f2242779c744870665dc6212f",
+                str(SEQ_CHECKPOINT / "tokenizer.json"): "bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9",
+                str(SEQ_CHECKPOINT / "args.json"): "af6b58bf1445b319494d293ba3cabd50830f7ec14ccdcfebb44a69d62fcef509",
+                str(SEQ_SAMPLE): "6b4c59a4db1d485ed940882326a83d31c26273c9e193a1e81d35dda6d5bd945c",
+                str(EMBED_CHECKPOINT / "model.safetensors"): "30f06b97ae7ff55cc4bcf54e5e96b209ef3e8b7a01b7c2162455fc059375f39c",
+                str(EMBED_CHECKPOINT / "config.json"): "ec4375cbe65456f6ea3537993287376ca3169c856d0b5353fb3e8eb0be0ad307",
+                str(EMBED_CHECKPOINT / "tokenizer.json"): "bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9",
+                str(EMBED_CHECKPOINT / "args.json"): "35981ddd08a11b71baa4e4382e058cafc81c69d4e92041784c95ec5cdaa39530",
+                str(EMBED_SAMPLE): "6b69fd53a87c54615855f0eef31179855c0ea7eb1a99e38b9213108d6cf39d92",
+            }
+            assert {p: sha256(p) for p in frozen} == frozen
+            sys.path.insert(0, str(REPO))
+            import jittor as jt
+            import torch
+            import swift
+    
+            assert torch.cuda.is_available() and torch.cuda.device_count() == 1
+            assert Path(torch.__file__).resolve().is_relative_to(SITE.resolve())
+            assert Path(jt.__file__).resolve().is_relative_to(SITE.resolve())
+            assert Path(swift.__file__).resolve().is_relative_to(REPO.resolve())
+            assert importlib.metadata.version("jittor") == "2.0.2"
+            assert importlib.metadata.version("jittor-compat") == "2.0.2"
+            assert importlib.metadata.version("jittor-ms-swift") == "2.0.0.dev1"
+    
+            identity_urls = {
+                "core": json.loads((SITE / "jittor-2.0.2.dist-info/direct_url.json").read_text()),
+                "compat": json.loads((SITE / "jittor_compat-2.0.2.dist-info/direct_url.json").read_text()),
+                "swift_helper": json.loads((SITE / "jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json").read_text()),
+            }
+            core_commit = identity_urls["core"]["vcs_info"]["commit_id"]
+            compat_commit = identity_urls["compat"]["vcs_info"]["commit_id"]
+            helper_commit = identity_urls["swift_helper"]["vcs_info"]["commit_id"]
+            assert core_commit == compat_commit == "507742d6c03fcad9a8609d078811dc5c4f7eea00"
+            assert helper_commit == "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe"
+            swift_checkout = subprocess.check_output(
+                ["git", "-C", str(REPO), "rev-parse", "HEAD"], text=True,
+            ).strip()
+            assert swift_checkout == os.environ["CUDA06_EXPECTED_SWIFT_CHECKOUT_COMMIT"]
+            assert swift_checkout == "88d727951203256baa564c643c651b6f8d90fd7e"
+    
+&gt;           fallback_before = int(jt.backend_fallback_count())
+
+../../../_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_identity_fallback.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+../../../_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compile_extern.py:1399: in runtime_state_getattr
+    return distributed_state_getattr(name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'backend_fallback_count'
+
+    def distributed_state_getattr(name):
+        """Module ``__getattr__`` serving the distributed identity from its owner.
+    
+        Bound as ``__getattr__`` in both ``jittor/__init__.py`` and
+        ``jittor/_runtime/core_api.py``, so ``jt.rank`` and ``core_api.in_mpi`` are
+        read channels rather than copies taken at import time. They used to be
+        copies -- ``jt.rank`` from the import list, ``core_api.in_mpi`` via
+        ``from jittor import *`` -- and anything that later corrected
+        ``compile_extern.rank`` (the torch NCCL installer does exactly that) left
+        them stale with no error. ``Module.mpi_param_broadcast()`` read the stale
+        one and silently did nothing, so every rank kept its own random init. 6.B15.
+    
+        Assigning any of these names on either module would put an entry in that
+        module's ``__dict__``, which shadows ``__getattr__`` permanently and brings
+        the snapshot straight back. Write to ``compile_extern`` instead.
+        """
+        if name in _DISTRIBUTED_STATE_NAMES:
+            return globals()[name]
+&gt;       raise AttributeError(name)
+E       AttributeError: backend_fallback_count
+
+../../../_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compile_extern.py:1393: AttributeError</failure></testcase></testsuite></testsuites>

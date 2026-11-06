@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "job_id": "159094",
+  "error_type": "AttributeError",
+  "error": "backend_fallback_count",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_identity_fallback.py\", line 76, in test_runtime_identities_and_zero_backend_fallback_for_both_cases\n    fallback_before = int(jt.backend_fallback_count())\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compile_extern.py\", line 1399, in runtime_state_getattr\n    return distributed_state_getattr(name)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/build/compile_extern.py\", line 1393, in distributed_state_getattr\n    raise AttributeError(name)\nAttributeError: backend_fallback_count\n"
+}

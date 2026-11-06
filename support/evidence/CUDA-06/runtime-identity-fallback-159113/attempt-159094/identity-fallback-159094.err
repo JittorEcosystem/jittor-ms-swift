@@ -1,0 +1,11 @@
+[i 1106 18:55:45.961322 64 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor
+[i 1106 18:55:45.961598 64 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1106 18:55:45.961726 64 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/cuda06-seqcls-checkpoint-reload/cfg1bd8b6cc
+[i 1106 18:55:45.962398 64 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1106 18:55:45.962746 64 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1106 18:55:45.963035 64 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1106 18:55:45.973824 64 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1106 18:55:45.974068 64 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1106 18:55:46.293983 64 device.cc:56] CUDA enabled.
+[i 1106 18:55:46.295180 64 init.cc:125] Found device architectures: [89,]
+[i 1106 18:55:47.159227 64 env_report.py:212] environment set 9 setting(s): backend_fallback='error' from backend_fallback [deprecated name], cache_name='cuda06-seqcls-checkpoint-reload' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from JT_BUILD_NVCC_PATH, use_cuda='1' from JT_USE_CUDA, use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER

@@ -1,0 +1,9 @@
+.
+=============================== warnings summary ===============================
+_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_identity_fallback.py::test_runtime_identities_and_zero_backend_fallback_for_both_cases
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/__init__.py:373: DeprecationWarning: jittor read 3 setting(s) from unprefixed environment variable(s), which are deprecated because they have no namespace and collide with unrelated shell variables: backend_fallback -> JT_BACKEND_FALLBACK, use_cutt -> JT_BUILD_USE_CUTT, use_nccl -> JT_BUILD_USE_NCCL
+    _env_report.report(core, LOG)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/runtime-identity-fallback/attempt-159113/junit.xml -
+1 passed, 1 warning in 21.14s

@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "job_id": "159113",
+  "jittor_core_version": "2.0.2",
+  "jittor_core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "compat_version": "2.0.2",
+  "compat_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "swift_checkout_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+  "swift_module_path": "/home/xinshen/projects/ms-swift-cuda/ms-swift/swift/__init__.py",
+  "installed_swift_helper_version": "2.0.0.dev1",
+  "installed_swift_helper_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+  "torch_shim_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor/compat/shim/resources/torch/__init__.py",
+  "fallback_policy": "error",
+  "backend_fallback_count": {
+    "before": 0,
+    "after_seq_cls": 0,
+    "after_embedding": 0
+  },
+  "seq_cls_logits_shape": [
+    8,
+    2
+  ],
+  "embedding_shape": [
+    4,
+    896
+  ],
+  "downloaded_assets": false,
+  "training_performed": false
+}

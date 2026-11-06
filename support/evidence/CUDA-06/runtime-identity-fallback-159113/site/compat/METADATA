@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: jittor-compat
+Version: 2.0.2
+Summary: Independent Torch frontend using Jittor's native Var/Op graph
+Requires-Python: >=3.7
+Requires-Dist: jittor==2.0.2

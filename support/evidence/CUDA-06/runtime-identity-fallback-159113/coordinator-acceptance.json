@@ -1,0 +1,176 @@
+{
+  "status": "passed_supplemental_identity_and_fallback_audit",
+  "job_id": "159113",
+  "failed_attempt": "159094",
+  "slurm_state": "COMPLETED 0:0",
+  "pytest": "1 passed, 1 warning in 21.14s",
+  "elapsed": "00:00:27",
+  "scope": "Reused both exact seq_cls and embedding checkpoints with inference only; no training and no downloads.",
+  "actual_modules": {
+    "jittor_core": {
+      "version": "2.0.2",
+      "commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "installed_path": "$SITE/jittor",
+      "direct_url_sha256": "b6c62071de7c3534f5f6e70671770b4a2fbb7feea0233934fdfad1ca45320db9"
+    },
+    "jittor_compat": {
+      "version": "2.0.2",
+      "commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "torch_shim_path": "$SITE/jittor/compat/shim/resources/torch",
+      "direct_url_sha256": "a7665b97b7c9f17b4365763e6b865ffef2793400e1d111b6bb85f85988753ab9"
+    },
+    "swift_imported_source": {
+      "checkout_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
+      "module_path": "/home/xinshen/projects/ms-swift-cuda/ms-swift/swift/__init__.py"
+    },
+    "jittor_ms_swift_installed_helper": {
+      "version": "2.0.0.dev1",
+      "source_commit": "fc5bc2c2d4a07267b0a91e5c3272dbca7388e2fe",
+      "direct_url_sha256": "b85b8b9f96e35e5a9cd1d54c6848c3b31e5a0631e314d5e75f3491088f7782ad"
+    }
+  },
+  "runtime": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "visible_gpus": 1,
+    "backend_fallback_policy": "error",
+    "backend_fallback_counter_before": 0,
+    "backend_fallback_counter_after_seq_cls": 0,
+    "backend_fallback_counter_after_embedding": 0,
+    "seq_cls_logits": [
+      8,
+      2
+    ],
+    "embedding_vectors": [
+      4,
+      896
+    ]
+  },
+  "fallback_semantics_source": {
+    "header_sha256": "4834fc17404ab77ac866e9fa68fe78e4b9264c434fdb865dd65ee16e4ea227bf",
+    "implementation_sha256": "f4da8ebd2505637a87b40cf54875592f76e03d0b9bd6ea696a26b14eceaf8efd",
+    "interpretation": "counter counts cross-backend decisions; error policy rejects unsupported kernel fallback; observed counter remains zero across both forwards."
+  },
+  "failed_attempt_diagnostic": "159094 FAILED 1:0 because the test called a top-level counter name. Jittor exposes jt.core.backend_fallback_count(); corrected in 159113. Preserved JUnit/log and did not change inference scope.",
+  "artifacts": [
+    {
+      "path": "attempt-159094/identity-fallback-159094.err",
+      "sha256": "2d918c8893c1586a6d236962b22ab8cfb208d6777c3cb3ea9dd82d8c01dd1268",
+      "bytes": 1753
+    },
+    {
+      "path": "attempt-159094/identity-fallback-159094.out",
+      "sha256": "6f2de2ae9414f22770f19084ac87802263586b917e3fc64e30a3c773e30c9b63",
+      "bytes": 6630
+    },
+    {
+      "path": "attempt-159094/input-sha256.txt",
+      "sha256": "9e04ddf4f5022e161f103875819aad013a4b4fd1cff7be211c0b570252319496",
+      "bytes": 2894
+    },
+    {
+      "path": "attempt-159094/junit.xml",
+      "sha256": "22af0ee61d4afe6269fd44fee689de2cd7d9b2bcd0ae526fb8a260ffb563b736",
+      "bytes": 5790
+    },
+    {
+      "path": "attempt-159094/receipt.json",
+      "sha256": "e6ee2fe5163c12f2ede4850c848782d7dd4e1363da9c6344616580dfb6aa1336",
+      "bytes": 990
+    },
+    {
+      "path": "attempt-159094/source-commit.txt",
+      "sha256": "5b953f4be3e635f1e037c53a3bc3b6212093f11d8d4a9176d9403ddec66b98b9",
+      "bytes": 41
+    },
+    {
+      "path": "attempt-159113/identity-fallback-159113.err",
+      "sha256": "a327a07f9c5e85588ab39d8d3a59412782eaae7d7d1a60e894fa989a288d626e",
+      "bytes": 3924
+    },
+    {
+      "path": "attempt-159113/identity-fallback-159113.out",
+      "sha256": "7d2a58427703c2eb2828a60f95b99799bec634373728b76a49c983e06a613753",
+      "bytes": 918
+    },
+    {
+      "path": "attempt-159113/input-sha256.txt",
+      "sha256": "2a38c6f2ddd349d92e980ea539907098b6f32605e3b52e195bb30e080dcb70eb",
+      "bytes": 2894
+    },
+    {
+      "path": "attempt-159113/junit.xml",
+      "sha256": "3b89292b725c5c5f78d6130d079ab8628aea1a26da3fea75beb151f0cd53ddcf",
+      "bytes": 411
+    },
+    {
+      "path": "attempt-159113/receipt.json",
+      "sha256": "05acea889c5c0cdc545f17520050cca0c09845ba5e156fd694f7bab36c53cfa3",
+      "bytes": 981
+    },
+    {
+      "path": "attempt-159113/source-commit.txt",
+      "sha256": "5b953f4be3e635f1e037c53a3bc3b6212093f11d8d4a9176d9403ddec66b98b9",
+      "bytes": 41
+    },
+    {
+      "path": "run_identity_fallback.sbatch",
+      "sha256": "b437abbbd2f4010d1159c858e43d221cd64496ea074b42c8f4503aec73ff8de7",
+      "bytes": 3844
+    },
+    {
+      "path": "site/METADATA",
+      "sha256": "5220127c95e8b108064455c1d87fa6aad7a05e670b040ba94b33ef1954c476a9",
+      "bytes": 16524
+    },
+    {
+      "path": "site/backend_fallback.cc",
+      "sha256": "f4da8ebd2505637a87b40cf54875592f76e03d0b9bd6ea696a26b14eceaf8efd",
+      "bytes": 1199
+    },
+    {
+      "path": "site/backend_fallback.h",
+      "sha256": "4834fc17404ab77ac866e9fa68fe78e4b9264c434fdb865dd65ee16e4ea227bf",
+      "bytes": 768
+    },
+    {
+      "path": "site/compat/METADATA",
+      "sha256": "bc1e90b623bea06d407bd6d695935f31ca35421b533b806e5b78ac0418225c34",
+      "bytes": 180
+    },
+    {
+      "path": "site/compat/direct_url.json",
+      "sha256": "a7665b97b7c9f17b4365763e6b865ffef2793400e1d111b6bb85f85988753ab9",
+      "bytes": 271
+    },
+    {
+      "path": "site/core/METADATA",
+      "sha256": "79cba151e46f9e68593deb61a6c9634ac479d85ec0042cd6ba781246a9b764bb",
+      "bytes": 13461
+    },
+    {
+      "path": "site/core/direct_url.json",
+      "sha256": "b6c62071de7c3534f5f6e70671770b4a2fbb7feea0233934fdfad1ca45320db9",
+      "bytes": 245
+    },
+    {
+      "path": "site/direct_url.json",
+      "sha256": "b85b8b9f96e35e5a9cd1d54c6848c3b31e5a0631e314d5e75f3491088f7782ad",
+      "bytes": 264
+    },
+    {
+      "path": "site/swift-helper/METADATA",
+      "sha256": "5220127c95e8b108064455c1d87fa6aad7a05e670b040ba94b33ef1954c476a9",
+      "bytes": 16524
+    },
+    {
+      "path": "site/swift-helper/direct_url.json",
+      "sha256": "b85b8b9f96e35e5a9cd1d54c6848c3b31e5a0631e314d5e75f3491088f7782ad",
+      "bytes": 264
+    },
+    {
+      "path": "test_identity_fallback.py",
+      "sha256": "1876c0c81d7734365ea178067f07eb8b6c923bb2ff9a88ce3979e02015e93e94",
+      "bytes": 7504
+    }
+  ]
+}

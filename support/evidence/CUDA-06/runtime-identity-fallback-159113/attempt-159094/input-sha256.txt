@@ -1,0 +1,14 @@
+d0dc91cb8d37059e2c31265d0ee0e26964c69f6b198c5e236cf79190284dd352  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/source/test_identity_fallback.py
+a8f49579b29a30d2d4440f07aee285cc072e41def3d6d34cd527177ef69f8040  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/model.safetensors
+cb2a68533176bc3376815a3ede24b9edaf2c127f2242779c744870665dc6212f  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/config.json
+bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/tokenizer.json
+af6b58bf1445b319494d293ba3cabd50830f7ec14ccdcfebb44a69d62fcef509  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261011-qwen2-seqcls-ddp-convergence-training-v2/shim/checkpoint-8/args.json
+6b4c59a4db1d485ed940882326a83d31c26273c9e193a1e81d35dda6d5bd945c  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-seqcls-l2-grad3-v1/train.jsonl
+30f06b97ae7ff55cc4bcf54e5e96b209ef3e8b7a01b7c2162455fc059375f39c  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/model.safetensors
+ec4375cbe65456f6ea3537993287376ca3169c856d0b5353fb3e8eb0be0ad307  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/config.json
+bcfe42da0a4497e8b2b172c1f9f4ec423a46dc12907f4349c55025f670422ba9  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/tokenizer.json
+35981ddd08a11b71baa4e4382e058cafc81c69d4e92041784c95ec5cdaa39530  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/shim-output/checkpoint-3/args.json
+6b69fd53a87c54615855f0eef31179855c0ea7eb1a99e38b9213108d6cf39d92  /home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261008-qwen2-embedding-sft-cli-361bf-r2/train.jsonl
+b6c62071de7c3534f5f6e70671770b4a2fbb7feea0233934fdfad1ca45320db9  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor-2.0.2.dist-info/direct_url.json
+a7665b97b7c9f17b4365763e6b865ffef2793400e1d111b6bb85f85988753ab9  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor_compat-2.0.2.dist-info/direct_url.json
+b85b8b9f96e35e5a9cd1d54c6848c3b31e5a0631e314d5e75f3491088f7782ad  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/export-merge/attempt-157176/site/jittor_ms_swift-2.0.0.dev1.dist-info/direct_url.json

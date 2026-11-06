@@ -2581,6 +2581,11 @@
           "id": "embedding-159030",
           "sha256": "42d8003169272c445dc3da1a4e35cdc507ef66bcd01b07f0f12a7ae5efe83eb2",
           "archive_filename": "coordinator-acceptance.json"
+        },
+        {
+          "id": "runtime-id-fallback-159113",
+          "sha256": "82066c71c0c896c11f0cd709690ca6984d601f60adcfcf591eddd11d0dd61266",
+          "archive_filename": "coordinator-acceptance.json"
         }
       ],
       "limitations_zh": "新仓补验不训练，不复现官方 Qwen3-Embedding-0.6B/STSB 流程；不证明收敛、语义质量、排序质量或其他模型配置。",
@@ -2846,6 +2851,11 @@
         {
           "id": "seqcls-158981",
           "sha256": "6d3146d3783f55435776cec5ec4b1807000c17d6de76a2c498f85cc122aad43b",
+          "archive_filename": "coordinator-acceptance.json"
+        },
+        {
+          "id": "runtime-id-fallback-159113",
+          "sha256": "82066c71c0c896c11f0cd709690ca6984d601f60adcfcf591eddd11d0dd61266",
           "archive_filename": "coordinator-acceptance.json"
         }
       ],
