@@ -3151,7 +3151,7 @@
       "device": "cuda",
       "result": "passed",
       "provenance": "historical_configuration",
-      "scope_zh": "Liger真实调用、GaLore非量化训练与optimizer协议",
+      "scope_zh": "已验收 Qwen2-0.5B FP32、单卡 RTX 4090、非量化 GaLore 两步训练与优化器协议；Liger调用及量化/低精度/多卡未覆盖。",
       "configurations": [
         {
           "model": "Qwen2-0.5B FP32",
@@ -3159,41 +3159,49 @@
           "swift_source_commit": "88d727951203256baa564c643c651b6f8d90fd7e",
           "summary": "job114474：Qwen2-0.5B FP32、7个显式目标、rank8，公开Swift四步更新；672条SVD调用记录、零回退。",
           "result_at_recorded_revision": "historical_pass"
+        },
+        {
+          "model": "Qwen2-0.5B FP32",
+          "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+          "compat_overlay_commit": "41ebf75108bef2c23e9f7ad38c0fea822c7bb148",
+          "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+          "downstream_source_commit": "b24729c85585259d660edbd0394ae9deb7627e14",
+          "job_id": "157345",
+          "hardware": "NVIDIA GeForce RTX 4090; cscg-qh04; CUDA 12.2.140; SM 89",
+          "runtime": "CPython 3.11.15; Jittor 2.0.2; task compat overlay from core-fix worktree; ms-swift source ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+          "precision": "FP32; fp16=false; bf16=false",
+          "training": "Swift sft_main; tuner_type=full; optimizer=galore; use_galore=true; rank=8; update_proj_gap=1; one GPU; batch=1; 2 optimizer steps; local frozen model and one-row messages dataset",
+          "summary": "Dedicated adapted integration node passed 1/1. Seven compat optimizer protocol/in-place regression tests passed 7/7. GaLore optimizer class verified; 168 selected target parameters had finite nonzero gradients and nonzero weight deltas on both steps; rank-8 projected states present; checkpoint-2 verified; fallback 0→0.",
+          "result_at_recorded_revision": "passed_adapted_tests",
+          "receipt": "support/evidence/CUDA-06/galore-157345/acceptance.json",
+          "test_file_sha256": "d0aba651347cefb30df97ffda61a17527ff884dd68d3e3931e3a683119172f4f",
+          "runner_sha256": "e03aa537593b9f573e4bc7c2d9bfa5b42b9048a11e3b4163b98104ce127414ec",
+          "raw_log_sha256": "8ed695b3b6b44e17757cb89ef290eaae57930c3d7f21d98ca4a5549075619ff7"
         }
       ],
       "evidence": [
         {
-          "id": "664dc4ca25f60538",
-          "sha256": "e50a6a570758ac875a434ac8ba42e9f437fc725a3e3ee4a7acf47201107f8222",
-          "archive_filename": "verification.json"
-        },
-        {
-          "id": "4136b27447a53192",
-          "sha256": "6de3c72afbf04ebe176cd2ba90ef7287c88c991c2d9cc03122b2fc0ffdb8ed8f",
-          "archive_filename": "verification.json"
-        },
-        {
-          "id": "3e7dec5d44608775",
-          "sha256": "dc3c10f17909b120457ad28631f5e898989b643280a015f607746a1bba25032f",
-          "archive_filename": "direct-verification.json"
-        },
-        {
-          "id": "ba136ba971bec26d",
-          "sha256": "10a83303b1afede8d4a67c41ff3d0eacb2142bba0f0ab6a6eda2b9bdaed24c0c",
-          "archive_filename": "source-manifest.json"
-        },
-        {
-          "id": "4535cc3e4ab82bed",
-          "sha256": "276dd88bf9e67670cbe9620efa336cb3cbe6de89fbaec5a8d15d322ac498ac05",
-          "archive_filename": "options-matrix-audit-latest-20261023.json"
+          "id": "cuda06-galore-157345",
+          "sha256": "9d1020fc107dd73633465b0b5e4dc1d12d899d56157f4f66558fdfa53bdad0f7",
+          "archive_filename": "galore-157345/acceptance.json"
         }
       ],
-      "limitations_zh": "仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。",
-      "limitations_en": "Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.",
-      "scope_en": "GaLore efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.",
+      "limitations_zh": "仅覆盖本回执记录的固定模型、FP32、单卡、rank 8 和非量化配置。Q-GaLore、FP16/BF16、多卡、性能/收敛及 Liger 调用未验证；不得据此推导整个训练任务或通用 CUDA 支持。",
+      "limitations_en": "Limited to the recorded model, FP32, one GPU, rank 8 and non-quantized mode. Q-GaLore, FP16/BF16, multi-GPU, performance/convergence and Liger invocation are unverified; this does not establish full-task or general CUDA support.",
+      "scope_en": "Accepted Qwen2-0.5B FP32 non-quantized GaLore training and optimizer protocol for two steps on one RTX 4090. Liger invocation, quantized/low-precision/multi-GPU modes remain unverified.",
       "test_case_acceptance": {
-        "status": "pending_evidence_audit",
-        "final_acceptance_complete": false
+        "status": "passed_adapted_tests",
+        "final_acceptance_complete": true,
+        "receipt": "support/evidence/CUDA-06/galore-157345/acceptance.json",
+        "nodeids": [
+          "tests/integration/test_galore_cuda.py::test_galore_optimizer_projects_and_updates_selected_weights"
+        ],
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "job_id": "157345",
+        "scope": "Bounded non-quantized FP32 GaLore case only; Liger is not covered."
       }
     },
     "examples/train/multi-gpu": {

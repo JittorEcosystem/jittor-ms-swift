@@ -1034,7 +1034,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | GaLore efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Accepted Qwen2-0.5B FP32 non-quantized GaLore training and optimizer protocol for two steps on one RTX 4090. Liger invocation, quantized/low-precision/multi-GPU modes remain unverified. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded model, FP32, one GPU, rank 8 and non-quantized mode. Q-GaLore, FP16/BF16, multi-GPU, performance/convergence and Liger invocation are unverified; this does not establish full-task or general CUDA support. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 

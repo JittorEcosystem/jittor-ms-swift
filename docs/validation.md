@@ -1034,7 +1034,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Liger真实调用、GaLore非量化训练与optimizer协议 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 已验收 Qwen2-0.5B FP32、单卡 RTX 4090、非量化 GaLore 两步训练与优化器协议；Liger调用及量化/低精度/多卡未覆盖。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖本回执记录的固定模型、FP32、单卡、rank 8 和非量化配置。Q-GaLore、FP16/BF16、多卡、性能/收敛及 Liger 调用未验证；不得据此推导整个训练任务或通用 CUDA 支持。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 

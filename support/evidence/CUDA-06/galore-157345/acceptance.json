@@ -1,0 +1,78 @@
+{
+  "result": {
+    "status": "passed_adapted_tests",
+    "final_acceptance_complete": true,
+    "nodeids": [
+      "tests/integration/test_galore_cuda.py::test_galore_optimizer_projects_and_updates_selected_weights"
+    ],
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "job_id": "157345",
+    "receipt": "support/evidence/CUDA-06/galore-157345/acceptance.json",
+    "scope": "单卡 RTX 4090 上 Qwen2-0.5B FP32、非量化 GaLore；Swift sft_main 两步训练，168 个 GaLore 目标参数在两步均有有限非零梯度和非零权重变化，rank-8 投影状态有效，checkpoint-2 创建成功。CUDA active，fallback 0→0。仅此配置。"
+  },
+  "source_identity": {
+    "downstream_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "new_repository_commit": "b24729c85585259d660edbd0394ae9deb7627e14",
+    "test_sha256": "d0aba651347cefb30df97ffda61a17527ff884dd68d3e3931e3a683119172f4f",
+    "runner_sha256": "e03aa537593b9f573e4bc7c2d9bfa5b42b9048a11e3b4163b98104ce127414ec",
+    "core_installed_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "compat_overlay_head": "41ebf75108bef2c23e9f7ad38c0fea822c7bb148",
+    "compat_fix_commits": [
+      "b01ec9b68",
+      "f193a8f21e35f078222c9b29de88a859fd7d8eda"
+    ],
+    "swift_source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+  },
+  "runtime": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "node": "cscg-qh04",
+    "visible_cuda_devices": 1,
+    "slurm_exit_code": "0:0",
+    "pytest": "1 passed, 0 failed, 0 skipped",
+    "compat_regression": "7 passed, 0 skipped",
+    "optimizer_class": "swift.optimizers.galore.adamw.AdamW",
+    "selected_target_parameters": 168,
+    "steps": 2,
+    "losses": [
+      0.05870359390974045,
+      0.057300496846437454
+    ],
+    "projected_moment_shapes": [
+      [
+        896,
+        8
+      ],
+      [
+        8,
+        896
+      ],
+      [
+        4864,
+        8
+      ],
+      [
+        8,
+        4864
+      ]
+    ],
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "checkpoint_files": 16
+  },
+  "interpretation": "专属适配集成用例；固定上游 Swift 源码未包含专属 GaLore pytest，未声称官方未改测试。真实执行路径是 Swift sft_main，验证优化器协议、GaLore 投影和参数更新。",
+  "limitations": [
+    "Q-GaLore/量化 GaLore 未覆盖",
+    "FP16/BF16、多卡、性能/收敛与全部目标发现未覆盖",
+    "Liger真实调用属于另一个覆盖点，本回执不覆盖",
+    "general CUDA support and full-task migration are not inferred"
+  ],
+  "raw_evidence_sha256": {
+    "galore_training_log_sha256": "8ed695b3b6b44e17757cb89ef290eaae57930c3d7f21d98ca4a5549075619ff7",
+    "compat_regression_log_sha256": "fbab9ec3ad262aa9915e0bcae132bcd85089e1fa3c25c005c129870a44c6a169",
+    "slurm_log_sha256": "e4790a448fd0e7bb8f4070b6d181696236422e0f39447e251346fabc8203bc0f",
+    "structured_result_sha256": "4f927efc501e5eb3aa48c67842983043b21b3f69119a6a4a7e0f2ae21bb6bad6"
+  },
+  "raw_evidence_location": "原始日志与完整结果留存在任务工作区 artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/galore/runs/attempt-corefix-20261106/"
+}
