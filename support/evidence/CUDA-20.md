@@ -49,3 +49,8 @@ A bounded diagnostic reran the exact lifecycle-handoff source, pinned official S
 GDB attached to the task's own server process and captured the first SIGSEGV (SEGV_MAPERR) at PC 0x191. The native stack was Node::release_both_liveness()+579 -> recycle_batch_state -> Executor::run_sync -> sync_all. Disassembly shows a deferred Node destruction through an invalid virtual destructor target: register rax=0x191; candidate object address in r14=0x7f249f345a60. All-thread stacks, registers, and process mappings were archived locally. GDB exited 255 after the script recorded evidence and redelivered SIGSEGV to the server; this was the expected capture termination, not an attach failure.
 
 This locates the observed failure in deferred Node destruction during batch-state cleanup. The exact Node identity and the earlier overwrite/reclamation event remain unresolved, so the lifecycle-handoff candidate is not accepted and no source code was pushed. The step-142 and step-175 raw records are archived in the local CUDA-20 evidence directory.
+
+
+## Core availability note
+
+The system generated a Python core for the step-175 server, but its file is owned by root with mode 0640. The task account cannot read it, and its journal permissions do not allow `coredumpctl` access. No privilege escalation or permission change was attempted. The first-chance GDB stacks, registers, and process mappings remain available in the local evidence archive.
