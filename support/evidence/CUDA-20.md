@@ -40,3 +40,12 @@ The bounded one-GPU rerun of the lifecycle-handoff candidate failed (`exit 1, 00
 Immediately before the crash, the trace recorded a non-empty plan snapshot at stamp 320 (`ops=2, vars=2, op_outputs=2, producer_audits=2, enqueue_audits=2`). The reported fault PC (`0x00007fd565ad1130`) had no mapping; the captured stack contains only signal-handler frames and libc. The exact faulting object or code pointer is unresolved. Therefore the lifecycle-handoff candidate is not accepted as a fix, and no source code has been pushed. CUDA-20 released its child-step GPU/JIT leases; the shared parent allocation was left unchanged.
 
 The next diagnostic is to archive the raw step logs and obtain the first-chance native stack plus process mappings or invalid object/code-pointer identity, then inspect for a concrete hold-coverage gap before another run. A read-only desktop SSH attempt could not resolve the task node hostname, so raw logs are not yet in the local evidence archive.
+
+
+## First-chance GDB diagnosis — pool step 161087.175
+
+A bounded diagnostic reran the exact lifecycle-handoff source, pinned official Swift test, and warm JIT cache on one GPU. The exception-unwind probe passed. The official test passed its non-streaming request with 2 scored tokens, then the streaming server crashed before producing any scored stream token; pytest failed after 47.63 seconds.
+
+GDB attached to the task's own server process and captured the first SIGSEGV (SEGV_MAPERR) at PC 0x191. The native stack was Node::release_both_liveness()+579 -> recycle_batch_state -> Executor::run_sync -> sync_all. Disassembly shows a deferred Node destruction through an invalid virtual destructor target: register rax=0x191; candidate object address in r14=0x7f249f345a60. All-thread stacks, registers, and process mappings were archived locally. GDB exited 255 after the script recorded evidence and redelivered SIGSEGV to the server; this was the expected capture termination, not an attach failure.
+
+This locates the observed failure in deferred Node destruction during batch-state cleanup. The exact Node identity and the earlier overwrite/reclamation event remain unresolved, so the lifecycle-handoff candidate is not accepted and no source code was pushed. The step-142 and step-175 raw records are archived in the local CUDA-20 evidence directory.
