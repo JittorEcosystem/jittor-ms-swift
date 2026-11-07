@@ -3183,7 +3183,7 @@
       "evidence": [
         {
           "id": "cuda06-galore-157345",
-          "sha256": "9d1020fc107dd73633465b0b5e4dc1d12d899d56157f4f66558fdfa53bdad0f7",
+          "sha256": "0cca2128157dbdbb2ff667f125c5d2a4300b4a03d229bb92d1ae234d502b7424",
           "archive_filename": "galore-157345/acceptance.json"
         }
       ],
@@ -3202,6 +3202,14 @@
         "skipped": 0,
         "job_id": "157345",
         "scope": "Bounded non-quantized FP32 GaLore case only; Liger is not covered."
+      },
+      "public_source_equivalence": {
+        "repository": "https://github.com/King-Wood-Shen/jittor",
+        "branch": "cuda",
+        "head": "39073d99fac7dade8f48b11adb5e41f5e2b8624d",
+        "optimizer_protocol_commit": "04a0cd2210cf0e2f7f483ba95fef19a23e440d87",
+        "addcmul_commit": "820f454975483ac768674e42044a32852620b339",
+        "disposition": "equivalent tested behavior already present; no duplicate source push"
       }
     },
     "examples/train/multi-gpu": {

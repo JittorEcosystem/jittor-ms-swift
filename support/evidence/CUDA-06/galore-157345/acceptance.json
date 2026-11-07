@@ -74,5 +74,32 @@
     "slurm_log_sha256": "e4790a448fd0e7bb8f4070b6d181696236422e0f39447e251346fabc8203bc0f",
     "structured_result_sha256": "4f927efc501e5eb3aa48c67842983043b21b3f69119a6a4a7e0f2ae21bb6bad6"
   },
-  "raw_evidence_location": "原始日志与完整结果留存在任务工作区 artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/galore/runs/attempt-corefix-20261106/"
+  "raw_evidence_location": "原始日志与完整结果留存在任务工作区 artifacts/cuda-adaptation-board/evidence/CUDA-06/test-acceptance/galore/runs/attempt-corefix-20261106/",
+  "source_equivalence_review": {
+    "repository": "https://github.com/King-Wood-Shen/jittor",
+    "branch": "cuda",
+    "head": "39073d99fac7dade8f48b11adb5e41f5e2b8624d",
+    "review_basis": "Fetched current branch into an isolated worktree and compared source trees, commit ancestry, patch IDs, registered API and the unchanged compatibility regression.",
+    "optimizer_defaults_fix": {
+      "tested_commit": "b01ec9b687312b15169ef65a2b71d74b30883dee",
+      "equivalent_public_commit": "04a0cd2210cf0e2f7f483ba95fef19a23e440d87",
+      "patch_id": "c6d86b95c6447cc63a53ca978ed942d32d4dd0d5",
+      "result": "same patch ID; optimizer frontend/API/protocol/state files have matching SHA-256 between the tested fix commit and public branch commit; all four files also match current cuda branch head.",
+      "files_sha256": {
+        "compat/torch/optim_frontend.py": "321cca1c5523c90627c60dc7b451a9e5d56ee983de55e34c6738e7d4551a9e06",
+        "compat/torch/optimizer_api.py": "17b38df16eda5647d41444bae77e9334d506f3c202969cedf2086fdf1033dd70",
+        "compat/torch/optimizer_protocol.py": "471b8651d6b1a46f4ab893b973b81a1d41652b24e4b475751edaca74630e2bd7",
+        "compat/torch/optimizer_state.py": "20c1f26979499e14c2a138ab5418541a381894a05f46fa4f0f17fa17f115e384"
+      }
+    },
+    "addcmul_inplace_fix": {
+      "tested_commit": "f193a8f21e35f078222c9b29de88a859fd7d8eda",
+      "equivalent_public_commit": "820f454975483ac768674e42044a32852620b339",
+      "result": "public branch already registers Tensor.addcmul_ and uses a storage-preserving implementation with in-place/autograd and shape/dtype checks; the tested isolated method is a simpler equivalent for the exercised GaLore update. The identity/value regression and API manifest are byte-identical to the tested commit.",
+      "public_test_commit": "f8ef1eb34aac5ea7d6403e8befd018c0824943f4",
+      "test_file_sha256": "e148044a484ffaae8d8949ee9471fa6e5cf2b7f21c97f8bc86dee7637e2b01cd",
+      "api_manifest_sha256": "f3b14f9477755fc97b151cea7a16b7798f62c4706b42a15f239ba4697917b14d"
+    },
+    "disposition": "Both required behaviors and regression evidence are already present on the current public cuda branch. Original local commit IDs are not themselves ancestors, but equivalent source is published; no redundant code push was needed."
+  }
 }
