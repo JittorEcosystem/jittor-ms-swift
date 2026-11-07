@@ -1,0 +1,19 @@
+[i 1108 01:18:44.801495 76 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor
+[i 1108 01:18:44.801714 76 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1108 01:18:44.801840 76 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc
+[i 1108 01:18:44.802350 76 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1108 01:18:44.802599 76 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1108 01:18:44.802791 76 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1108 01:18:44.812996 76 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1108 01:18:44.813250 76 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1108 01:18:45.060239 76 init.cc:125] Found device architectures: [89,]
+[i 1108 01:18:45.656344 76 env_report.py:212] environment set 4 setting(s): cache_name='cuda20-root-pin-clean-161535' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from nvcc_path [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor/__init__.py:373: UserWarning: jittor does not read 1 environment variable(s) that use its JT_ prefix, so they have no effect: JT_TRACE_PLAN_LIFETIME
+  _env_report.report(core, LOG)
+[w 1108 01:18:45.657853 76 exec_plan.cc:219] exec_plan_hold_acquired  generation= 1  bfs_nodes= 8  batch_vars_held= 4  weak_op_anchors_held= 0
+[w 1108 01:18:45.657911 76 executor.cc:648] exec_plan_hold_exception_unwind  generation= 1  batch_vars_held= 4  weak_op_anchors_held= 0
+[w 1108 01:18:45.657933 76 executor.cc:510] exec_plan_hold_release  batch_vars_released= 4  weak_op_anchors_released= 0  batch_vars_remaining= 0  weak_op_anchors_remaining= 0
+[w 1108 01:18:45.753920 76 exec_plan.cc:219] exec_plan_hold_acquired  generation= 2  bfs_nodes= 8  batch_vars_held= 4  weak_op_anchors_held= 0
+[w 1108 01:18:45.753945 76 executor.cc:685] exec_plan_hold_handoff  generation= 2  plan_vars= 4  batch_vars_held= 4  weak_op_anchors_held= 0
+[w 1108 01:18:45.766243 76 executor.cc:510] exec_plan_hold_release  batch_vars_released= 4  weak_op_anchors_released= 0  batch_vars_remaining= 0  weak_op_anchors_remaining= 0
+plan_hold_exception_recovered=true

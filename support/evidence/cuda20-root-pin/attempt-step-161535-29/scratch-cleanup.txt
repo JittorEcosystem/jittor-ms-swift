@@ -1,0 +1,8 @@
++ printf 'scratch=%s\n' /tmp/cuda20-lifetime-handoff.zC7V8b
+scratch=/tmp/cuda20-lifetime-handoff.zC7V8b
++ du -sh /tmp/cuda20-lifetime-handoff.zC7V8b
+3.1M	/tmp/cuda20-lifetime-handoff.zC7V8b
++ df -hT /tmp/cuda20-lifetime-handoff.zC7V8b /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20
+Filesystem              Type    Size  Used Avail Use% Mounted on
+rootfs                  rootfs  498G   13G  486G   3% /tmp
+10.0.0.20:/home/xinshen nfs4    1.0T  973G   52G  95% /home/xinshen

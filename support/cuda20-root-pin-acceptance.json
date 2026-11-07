@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "task_id": "CUDA-20",
+  "path": "examples/deploy/lora",
+  "recorded_at": "2026-11-07T17:39:22.474854+00:00",
+  "status": "bounded_root_pin_repair_verified_personal_code_delivered",
+  "code": {
+    "repository": "King-Wood-Shen/jittor",
+    "branch": "cuda",
+    "commit": "ac3517c906de348f3ac84cf118121c187346b087",
+    "preserved_ancestor": "2f9748591403f8a740b358d3c3b0a8a998e720bf"
+  },
+  "test": {
+    "nodeid": "tests/deploy/test_logprobs.py::test_pt",
+    "steps": [
+      "161535.29",
+      "161535.30"
+    ],
+    "passed_per_run": 1,
+    "failed_per_run": 0,
+    "skipped_per_run": 0,
+    "fallback_delta_per_run": 0,
+    "stream_logprob_tokens_per_run": 11,
+    "stream_usage_per_run": 11,
+    "core_sha256": "47fb10607ecada4fb726ed8c465e29ab2495a98713ec2693cd817fadc6248ab3"
+  },
+  "source_runtime_mapping": "support/evidence/cuda20-root-pin/delivery-source-verification.md",
+  "bundle_manifest_sha256": "284a403e6cbb757f7881760701046df1287fa77084a45328f3967dbf1d0e94b8",
+  "scope": "fixed local tiny Llama plus existing CUDA-05 adapter, pinned Swift ff512877, source candidate based on fa124604; same source and same warm core; does not establish arbitrary concurrency/model/stress coverage",
+  "prior_failures_retained": true,
+  "new_formal_task_count_promoted": false
+}

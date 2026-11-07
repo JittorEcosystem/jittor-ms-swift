@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="396.906" timestamp="2026-11-08T01:10:32.920754" hostname="cscg-qh08"><testcase classname="tests.deploy.test_logprobs" name="test_pt" time="396.893" /></testsuite></testsuites>

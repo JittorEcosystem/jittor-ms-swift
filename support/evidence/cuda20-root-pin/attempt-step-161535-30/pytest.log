@@ -1,0 +1,328 @@
+[i 1108 01:18:46.426997 40 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor
+[i 1108 01:18:46.427225 40 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1108 01:18:46.427348 40 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc
+[i 1108 01:18:46.427900 40 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1108 01:18:46.428159 40 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1108 01:18:46.428340 40 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1108 01:18:46.443396 40 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1108 01:18:46.443647 40 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1108 01:18:46.697801 40 init.cc:125] Found device architectures: [89,]
+[i 1108 01:18:47.473394 40 device.cc:56] CUDA enabled.
+[i 1108 01:18:47.742450 40 env_report.py:212] environment set 7 setting(s): cache_name='cuda20-root-pin-clean-161535' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from nvcc_path [deprecated name], use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+[jittor.compat.shim] runtime: /tmp/cuda20-lifetime-handoff.vJsSgM/xdg/jittor/torch-shim/swift-git-ff512877-e21d4913ceed3442
+[w 1108 01:18:47.924097 40 integrations.py:10] external runtime patch vllm skipped: cannot import name 'vllm' from 'jittor.compat' (/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor/compat/__init__.py)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[INFO:swift] Successfully registered `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/swift/dataset/data/dataset_info.json`.
+[INFO:swift] Successfully loaded /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/jittor/continuous/trainer/checkpoint-3/args.json.
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+`torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Setting args.lazy_tokenize: False
+[i 1108 01:18:51.857330 08 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor
+[i 1108 01:18:51.857531 08 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1108 01:18:51.857653 08 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc
+[i 1108 01:18:51.858177 08 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1108 01:18:51.858428 08 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1108 01:18:51.858607 08 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1108 01:18:51.869223 08 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1108 01:18:51.869454 08 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1108 01:18:52.050536 08 init.cc:125] Found device architectures: [89,]
+[i 1108 01:18:52.772988 08 device.cc:56] CUDA enabled.
+[i 1108 01:18:53.013481 08 env_report.py:212] environment set 7 setting(s): cache_name='cuda20-root-pin-clean-161535' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from nvcc_path [deprecated name], use_cutt='0' from use_cutt [deprecated name], use_nccl='0' from use_nccl [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+[w 1108 01:18:53.150587 08 integrations.py:10] external runtime patch vllm skipped: cannot import name 'vllm' from 'jittor.compat' (/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor/compat/__init__.py)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/transformers/utils/hub.py:111: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+[INFO:swift] Successfully registered `/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/swift/dataset/data/dataset_info.json`.
+[INFO:swift] args: DeployArguments(use_ray=False, ray_exp_name=None, device_groups=None, model='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/model', model_type='llama', model_revision=None, task_type='causal_lm', torch_dtype=torch.float32, attn_impl=None, experts_impl=None, new_special_tokens=[], num_labels=None, problem_type=None, rope_scaling=None, device_map=None, max_memory={}, max_model_len=None, local_repo_path=None, init_strategy=None, template='llama', system=None, max_length=128, truncation_strategy='delete', max_pixels=None, agent_template=None, norm_bbox=None, use_chat_template=True, padding_side='right', padding_free=False, loss_scale='default', sequence_parallel_size=1, is_binary_loss_scale=None, template_backend='swift', response_prefix=None, enable_thinking=None, preserve_thinking=None, add_non_thinking_prefix=True, disable_ignore_empty_think=False, dataset=[], val_dataset=[], cached_dataset=[], cached_val_dataset=[], split_dataset_ratio=0.0, data_seed=42, dataset_num_proc=1, load_from_cache_file=False, dataset_shuffle=True, val_dataset_shuffle=False, streaming=False, interleave_prob=None, stopping_strategy='first_exhausted', shuffle_buffer_size=1000, download_mode='reuse_dataset_if_exists', columns={}, strict=False, remove_unused_columns=True, disable_auto_column_mapping=False, model_name=None, model_author=None, custom_dataset_info=[], quant_method=None, quant_bits=None, hqq_axis=None, bnb_4bit_compute_dtype=torch.float32, bnb_4bit_quant_type='nf4', bnb_4bit_use_double_quant=True, bnb_4bit_quant_storage=None, max_new_tokens=None, temperature=None, top_k=None, top_p=None, repetition_penalty=None, num_beams=1, stream=False, stop_words=[], logprobs=False, top_logprobs=None, structured_outputs_regex=None, tuner_backend='peft', tuner_type='lora', adapters=[], external_plugins=[], custom_register_path=[], seed=42, model_kwargs={}, enable_npu_model_patch=True, load_args=True, load_data_args=False, packing=False, packing_length=None, packing_num_proc=1, packing_strategy='binpack', lazy_tokenize=False, use_hf=False, hub_token=None, ddp_timeout=18000000, ddp_backend=None, ignore_args_error=False, use_swift_lora=False, vllm_gpu_memory_utilization=0.9, vllm_tensor_parallel_size=1, vllm_pipeline_parallel_size=1, vllm_enable_expert_parallel=False, vllm_max_num_seqs=256, vllm_max_model_len=None, vllm_disable_custom_all_reduce=True, vllm_enforce_eager=False, vllm_limit_mm_per_prompt=None, vllm_max_lora_rank=16, vllm_enable_prefix_caching=None, vllm_use_async_engine=True, vllm_quantization=None, vllm_reasoning_parser=None, vllm_disable_cascade_attn=False, vllm_mm_processor_cache_gb=None, vllm_speculative_config=None, vllm_engine_kwargs={}, vllm_data_parallel_size=1, sglang_tp_size=1, sglang_pp_size=1, sglang_dp_size=1, sglang_ep_size=1, sglang_enable_ep_moe=False, sglang_mem_fraction_static=None, sglang_context_length=None, sglang_disable_cuda_graph=False, sglang_quantization=None, sglang_kv_cache_dtype='auto', sglang_enable_dp_attention=False, sglang_disable_custom_all_reduce=True, sglang_speculative_algorithm=None, sglang_speculative_num_steps=None, sglang_speculative_eagle_topk=None, sglang_speculative_num_draft_tokens=None, lmdeploy_tp=1, lmdeploy_session_len=None, lmdeploy_cache_max_entry_count=0.8, lmdeploy_quant_policy=0, lmdeploy_vision_batch_size=1, merge_lora=False, safe_serialization=True, max_shard_size='5GB', infer_backend='transformers', result_path=None, write_batch_size=1000, metric=None, max_batch_size=1, val_dataset_sample=None, reranker_use_activation=True, host='0.0.0.0', port=8000, api_key=None, ssl_keyfile=None, ssl_certfile=None, owned_by='swift', served_model_name=None, verbose=False, log_interval=20, log_level='info', max_logprobs=20)
+[INFO:swift] Global seed set to 42
+`torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.float32}
+[INFO:swift] default_system: "You are a helpful, respectful and honest assistant. Always answer as helpfully as possible, while being safe. Your answers should not include any harmful, unethical, racist, sexist, toxic, dangerous, or illegal content. Please ensure that your responses are socially unbiased and positive in nature.\n\nIf a question does not make any sense, or is not factually coherent, explain why instead of answering something not correct. If you don't know the answer to a question, please don't share false information."
+[INFO:swift] max_length: 128
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: None
+[INFO:swift] model: LlamaForCausalLM(
+    model: LlamaModel(
+        embed_tokens: Embedding()
+        layers: Sequential(
+            0: LlamaDecoderLayer(
+                self_attn: LlamaAttention(
+                    q_proj: Linear()
+                    k_proj: Linear()
+                    v_proj: Linear()
+                    o_proj: Linear()
+                )
+                mlp: LlamaMLP(
+                    gate_proj: Linear()
+                    up_proj: Linear()
+                    down_proj: Linear()
+                    act_fn: SiLU()
+                )
+                input_layernorm: LlamaRMSNorm((32,), eps=1e-06)
+                post_attention_layernorm: LlamaRMSNorm((32,), eps=1e-06)
+            )
+        )
+        norm: LlamaRMSNorm((32,), eps=1e-06)
+        rotary_emb: LlamaRotaryEmbedding()
+    )
+    lm_head: Linear()
+)
+[INFO:swift] Start time of running main: 2026-11-08 01:18:55.839073
+[INFO:swift] swift.__version__: 4.5.2
+[INFO:swift] model_list: ['model', 'lora1']
+INFO:     Started server process [2831585]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57890 - "GET /v1/models HTTP/1.1" 200 OK
+models: ['model', 'lora1']
+[WARNING:swift] max_model_len(128) - num_tokens(117) < max_tokens(256). Setting max_tokens: 11
+INFO:     127.0.0.1:57896 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+query: 123*234=?
+response: word4
+{'content': [{'bytes': [119, 111, 114, 100, 52],
+              'logprob': -4.1500654220581055,
+              'token': 'word4',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -3.8192102909088135,
+                                'token': 'word17'},
+                               {'bytes': [119, 111, 114, 100, 50, 56],
+                                'logprob': -3.9021153450012207,
+                                'token': 'word28'},
+                               {'bytes': [119, 111, 114, 100, 49, 53],
+                                'logprob': -3.937642812728882,
+                                'token': 'word15'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -3.984273672103882,
+                                'token': 'word2'},
+                               {'bytes': [119, 111, 114, 100, 50, 50],
+                                'logprob': -3.9883131980895996,
+                                'token': 'word22'}]},
+             {'bytes': [60, 47, 115, 62],
+              'logprob': -4.071242332458496,
+              'token': '</s>',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 57],
+                                'logprob': -3.985614538192749,
+                                'token': 'word9'},
+                               {'bytes': [119, 111, 114, 100, 52, 51],
+                                'logprob': -4.000430583953857,
+                                'token': 'word43'},
+                               {'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -4.004029750823975,
+                                'token': 'word17'},
+                               {'bytes': [60, 115, 62],
+                                'logprob': -4.007478713989258,
+                                'token': '<s>'},
+                               {'bytes': [119, 111, 114, 100, 54],
+                                'logprob': -4.0106401443481445,
+                                'token': 'word6'}]}]}
+query: 123*234=?
+response: [WARNING:swift] max_model_len(128) - num_tokens(117) < max_tokens(256). Setting max_tokens: 11
+INFO:     127.0.0.1:57910 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+word40 {'content': [{'bytes': [119, 111, 114, 100, 52, 48],
+              'logprob': -4.095824718475342,
+              'token': 'word40',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -3.8192102909088135,
+                                'token': 'word17'},
+                               {'bytes': [119, 111, 114, 100, 50, 56],
+                                'logprob': -3.9021153450012207,
+                                'token': 'word28'},
+                               {'bytes': [119, 111, 114, 100, 49, 53],
+                                'logprob': -3.937642812728882,
+                                'token': 'word15'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -3.984273672103882,
+                                'token': 'word2'},
+                               {'bytes': [119, 111, 114, 100, 50, 50],
+                                'logprob': -3.9883131980895996,
+                                'token': 'word22'}]},
+             {'bytes': [119, 111, 114, 100, 53, 53],
+              'logprob': -3.9046318531036377,
+              'token': 'word55',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.9046318531036377,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 50, 55],
+                                'logprob': -3.931736707687378,
+                                'token': 'word27'},
+                               {'bytes': [119, 111, 114, 100, 51, 57],
+                                'logprob': -3.94399356842041,
+                                'token': 'word39'},
+                               {'bytes': [119, 111, 114, 100, 51, 56],
+                                'logprob': -3.9588966369628906,
+                                'token': 'word38'},
+                               {'bytes': [119, 111, 114, 100, 53, 48],
+                                'logprob': -4.016404628753662,
+                                'token': 'word50'}]}]}
+word55 {'content': [{'bytes': [119, 111, 114, 100, 50, 50],
+              'logprob': -4.019474506378174,
+              'token': 'word22',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.966219186782837,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 52, 49],
+                                'logprob': -3.977980852127075,
+                                'token': 'word41'},
+                               {'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -3.987006187438965,
+                                'token': 'word17'},
+                               {'bytes': [60, 47, 115, 62],
+                                'logprob': -3.9872887134552,
+                                'token': '</s>'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -3.9905645847320557,
+                                'token': 'word2'}]}]}
+word22 {'content': [{'bytes': [119, 111, 114, 100, 53, 54],
+              'logprob': -3.9689621925354004,
+              'token': 'word56',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 52, 55],
+                                'logprob': -3.884456157684326,
+                                'token': 'word47'},
+                               {'bytes': [119, 111, 114, 100, 49, 52],
+                                'logprob': -3.932098865509033,
+                                'token': 'word14'},
+                               {'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.941246509552002,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 53, 54],
+                                'logprob': -3.9689621925354004,
+                                'token': 'word56'},
+                               {'bytes': [60, 115, 62],
+                                'logprob': -3.981780767440796,
+                                'token': '<s>'}]}]}
+word56 {'content': [{'bytes': [119, 111, 114, 100, 53, 53],
+              'logprob': -3.936394691467285,
+              'token': 'word55',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 52, 50],
+                                'logprob': -3.884632110595703,
+                                'token': 'word42'},
+                               {'bytes': [119, 111, 114, 100, 53, 56],
+                                'logprob': -3.913600444793701,
+                                'token': 'word58'},
+                               {'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.936394691467285,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 54],
+                                'logprob': -3.976052761077881,
+                                'token': 'word6'},
+                               {'bytes': [119, 111, 114, 100, 51, 56],
+                                'logprob': -3.982536554336548,
+                                'token': 'word38'}]}]}
+word55 {'content': [{'bytes': [119, 111, 114, 100, 53, 53],
+              'logprob': -3.9671823978424072,
+              'token': 'word55',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.9671823978424072,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 52, 49],
+                                'logprob': -3.9779863357543945,
+                                'token': 'word41'},
+                               {'bytes': [60, 47, 115, 62],
+                                'logprob': -3.98695707321167,
+                                'token': '</s>'},
+                               {'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -3.988703489303589,
+                                'token': 'word17'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -3.9926576614379883,
+                                'token': 'word2'}]}]}
+word55 {'content': [{'bytes': [119, 111, 114, 100, 52, 49],
+              'logprob': -3.9785614013671875,
+              'token': 'word41',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.9678564071655273,
+                                'token': 'word55'},
+                               {'bytes': [119, 111, 114, 100, 52, 49],
+                                'logprob': -3.9785614013671875,
+                                'token': 'word41'},
+                               {'bytes': [60, 47, 115, 62],
+                                'logprob': -3.9864635467529297,
+                                'token': '</s>'},
+                               {'bytes': [119, 111, 114, 100, 49, 55],
+                                'logprob': -3.9892454147338867,
+                                'token': 'word17'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -3.993504285812378,
+                                'token': 'word2'}]}]}
+word41 {'content': [{'bytes': [119, 111, 114, 100, 53, 56],
+              'logprob': -3.979504346847534,
+              'token': 'word58',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 51, 57],
+                                'logprob': -3.9070000648498535,
+                                'token': 'word39'},
+                               {'bytes': [119, 111, 114, 100, 51, 56],
+                                'logprob': -3.9348208904266357,
+                                'token': 'word38'},
+                               {'bytes': [119, 111, 114, 100, 51, 52],
+                                'logprob': -3.9561004638671875,
+                                'token': 'word34'},
+                               {'bytes': [119, 111, 114, 100, 53, 56],
+                                'logprob': -3.979504346847534,
+                                'token': 'word58'},
+                               {'bytes': [119, 111, 114, 100, 53, 53],
+                                'logprob': -3.995556354522705,
+                                'token': 'word55'}]}]}
+word58 {'content': [{'bytes': [119, 111, 114, 100, 49, 55],
+              'logprob': -4.090372085571289,
+              'token': 'word17',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 53, 56],
+                                'logprob': -3.9415085315704346,
+                                'token': 'word58'},
+                               {'bytes': [119, 111, 114, 100, 53, 54],
+                                'logprob': -3.97298526763916,
+                                'token': 'word56'},
+                               {'bytes': [119, 111, 114, 100, 52, 51],
+                                'logprob': -3.978846311569214,
+                                'token': 'word43'},
+                               {'bytes': [119, 111, 114, 100, 53, 49],
+                                'logprob': -3.9851603507995605,
+                                'token': 'word51'},
+                               {'bytes': [119, 111, 114, 100, 51, 52],
+                                'logprob': -4.00559663772583,
+                                'token': 'word34'}]}]}
+word17 {'content': [{'bytes': [119, 111, 114, 100, 50, 56],
+              'logprob': -3.964264392852783,
+              'token': 'word28',
+              'top_logprobs': [{'bytes': [60, 47, 115, 62],
+                                'logprob': -3.878535509109497,
+                                'token': '</s>'},
+                               {'bytes': [119, 111, 114, 100, 50, 56],
+                                'logprob': -3.964264392852783,
+                                'token': 'word28'},
+                               {'bytes': [119, 111, 114, 100, 50, 55],
+                                'logprob': -3.9945642948150635,
+                                'token': 'word27'},
+                               {'bytes': [119, 111, 114, 100, 50],
+                                'logprob': -4.003872871398926,
+                                'token': 'word2'},
+                               {'bytes': [119, 111, 114, 100, 49, 48],
+                                'logprob': -4.016663074493408,
+                                'token': 'word10'}]}]}
+word28 {'content': [{'bytes': [119, 111, 114, 100, 56],
+              'logprob': -4.040536403656006,
+              'token': 'word8',
+              'top_logprobs': [{'bytes': [119, 111, 114, 100, 50, 55],
+                                'logprob': -3.959278106689453,
+                                'token': 'word27'},
+                               {'bytes': [119, 111, 114, 100, 51, 51],
+                                'logprob': -3.9879322052001953,
+                                'token': 'word33'},
+                               {'bytes': [60, 112, 97, 100, 62],
+                                'logprob': -3.993638753890991,
+                                'token': '<pad>'},
+                               {'bytes': [119, 111, 114, 100, 53, 56],
+                                'logprob': -4.00074577331543,
+                                'token': 'word58'},
+                               {'bytes': [119, 111, 114, 100, 52, 50],
+                                'logprob': -4.002850532531738,
+                                'token': 'word42'}]}]}
+word8
+.
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/runs/root-pin-clean-161535-30/test-receipt.junit.xml -
+1 passed in 10.86s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[INFO:swift] {'num_prompt_tokens': 234, 'num_generated_tokens': 13, 'num_samples': 2, 'runtime': 6.58253241, 'samples/s': 0.30383443, 'tokens/s': 1.97492381}
+INFO:     Application shutdown complete.
+INFO:     Finished server process [2831585]

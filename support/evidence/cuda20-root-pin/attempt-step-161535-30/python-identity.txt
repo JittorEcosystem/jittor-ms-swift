@@ -1,0 +1,15 @@
+[i 1108 01:18:43.188648 32 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor
+[i 1108 01:18:43.188852 32 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1108 01:18:43.188973 32 compiler.py:637] cache_path: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc
+[i 1108 01:18:43.189914 32 __init__.py:1186] Found nvcc(12.2.140) at /home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc
+[i 1108 01:18:43.190163 32 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1108 01:18:43.190347 32 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1108 01:18:43.206056 32 install_cuda.py:72] Using NVIDIA CUDA pip wheels: pipcu122_2d71d265ba1e
+[i 1108 01:18:43.206297 32 compiler.py:693] cuda key:cu12.2.140_pipcu122_2d71d265ba1e_sm_89
+[i 1108 01:18:43.605614 32 init.cc:125] Found device architectures: [89,]
+[i 1108 01:18:44.339115 32 env_report.py:212] environment set 4 setting(s): cache_name='cuda20-root-pin-clean-161535' from JT_BUILD_CACHE_NAME, cuda_archs='89' from JT_BUILD_CUDA_ARCHS, nvcc_path='/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/...' from nvcc_path [deprecated name], use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+jittor_module=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/python/jittor/__init__.py
+jittor_core_module=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so
+jittor_core_mapped=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d4c92ad103b4/cuda20-root-pin-clean-161535/cfg1bd8b6cc/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so
+installed_jittor_version=2.0.2
+installed_jittor_direct_url={"url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare", "vcs_info": {"commit_id": "fa124604ffbca11ec2236b647d0725621d5b1298", "requested_revision": "fa124604ffbca11ec2236b647d0725621d5b1298", "vcs": "git"}}

@@ -1,0 +1,64 @@
+++ hostname
++ printf 'job_id=%s\nstep_id=%s\nnode=%s\ncuda_visible_devices=%s\n' 161535 30 cscg-qh08 0
+job_id=161535
+step_id=30
+node=cscg-qh08
+cuda_visible_devices=0
++ printf source_base=
+source_base=+ git -C /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch rev-parse HEAD
+fa124604ffbca11ec2236b647d0725621d5b1298
++ printf source_patch_sha256=
+source_patch_sha256=+ sha256sum
++ git -C /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch diff -- src/core/exec_plan.cc src/core/exec_plan.h src/core/executor.cc src/core/fused_op.cc src/core/node.cc src/core/node.h
+334a1bf6974dcab657b6ef1ba09af1563ca8cd15031c243bc0b263e72121d84b  -
++ sha256sum /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_plan.cc /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_plan.h /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/executor.cc /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_runner.cc /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/fused_op.cc /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/node.cc /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/node.h /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/var.h
+b29ea807c6cb95e9169ad0af737af9ef2bef7ac8e4a70b20c8be8367fa367bab  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_plan.cc
+4fc0c6c7b9070ce50bd3c03f396c593ed20d12015807b40383febc266260c0b7  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_plan.h
+de563465d40e8fadd74b41e31414326c9e35d13acaada3b5292491c8cea08989  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/executor.cc
+b3065976ed103f394ef3dc0d4db65a0272ba5eb766969801142dd141763e0d21  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/exec_runner.cc
+9d48d06b20744593b1f5713d6ca1c0fea1aad23c927d3b0279a8c539be42555e  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/fused_op.cc
+87d9aac8e6732f5bc7ee075a5fa814a26afb527e1035623187f4d37c977552e8  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/node.cc
+1c6477b2719d8a44ed6f706109dd357ac043138e25ad318808810326b0480d07  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/node.h
+5b6a3b83bda85da1f14d6ebe2f2495fbefd03615d5d82ea7c15afde1c1eed999  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/source-diagnostic-hold-mismatch/src/core/var.h
++ printf hold_unwind_check_sha256=
+hold_unwind_check_sha256=+ sha256sum /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-20/test-acceptance/plan-hold-unwind-check.py
+715b5235563cefef3ca22af3a1a3037c4363bce50fb9bd121f93a66bd94c6d41  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-20/test-acceptance/plan-hold-unwind-check.py
++ printf runner_sha256=
+runner_sha256=+ sha256sum /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/run-root-pin-clean-step.sh
+8893fe8e55c2f3f031fddd58ac682102d7aa553e7de074a27a131d3eb4a98df4  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/run-root-pin-clean-step.sh
++ printf swift_commit=
+swift_commit=+ git -C /home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877 rev-parse HEAD
+ff5128777dd3dc5538f1a95fbcc29442c327d7d2
++ printf official_test_sha256=
+official_test_sha256=+ sha256sum /home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/tests/deploy/test_logprobs.py
+83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/tests/deploy/test_logprobs.py
++ printf 'cache_root=%s\nbuild_cache_name=%s\n' /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535 cuda20-root-pin-clean-161535
+cache_root=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/cache/cuda20-root-pin-clean-161535
+build_cache_name=cuda20-root-pin-clean-161535
++ date -Is
+2026-11-08T01:18:12+08:00
++ df -hT /tmp/cuda20-lifetime-handoff.vJsSgM /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20
+Filesystem              Type    Size  Used Avail Use% Mounted on
+rootfs                  rootfs  498G   13G  486G   3% /tmp
+10.0.0.20:/home/xinshen nfs4    1.0T  973G   52G  95% /home/xinshen
++ nvidia-smi
+Sun Nov  8 01:18:12 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4090        On  |   00000000:23:00.0 Off |                  Off |
+| 45%   28C    P8             20W /  450W |       1MiB /  24564MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+

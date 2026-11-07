@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "pytest_exit_code": 0,
+  "nodeid": "tests/deploy/test_logprobs.py::test_pt",
+  "adaptation": "Unmodified pinned Swift test_pt function and _test_client request/configuration; local tiny Llama and CUDA-05 adapter injected through DeployArguments; InferClient routes to the selected adapter and asserts finite per-token logprobs and top-logprobs, then aligns each streamed score count with cumulative usage token deltas; allows text-only flush chunks only when no new token was generated.",
+  "checks": {
+    "adapter_name": "lora1",
+    "models": [
+      "model",
+      "lora1"
+    ],
+    "nonstream_responses": 1,
+    "stream_responses": 1,
+    "nonstream_logprob_tokens": 2,
+    "stream_logprob_tokens": 11,
+    "stream_top_logprob_entries": 55,
+    "stream_final_usage_tokens": 11,
+    "stream_flush_only_content_chunks": 1,
+    "stream_chunk_audit": [
+      {
+        "content_chars": 7,
+        "token_delta": 2,
+        "logprob_entries": 2,
+        "finish_reason": null,
+        "completion_tokens": 2
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 3
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 4
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 5
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 6
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 7
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 8
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 9
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 10
+      },
+      {
+        "content_chars": 7,
+        "token_delta": 1,
+        "logprob_entries": 1,
+        "finish_reason": null,
+        "completion_tokens": 11
+      },
+      {
+        "content_chars": 5,
+        "token_delta": 0,
+        "logprob_entries": 0,
+        "finish_reason": "length",
+        "completion_tokens": 11
+      }
+    ]
+  },
+  "junitxml": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-20/runs/root-pin-clean-161535-30/test-receipt.junit.xml",
+  "junitxml_sha256": "af6a5226aefa3d46f67d783ffeb12e993347c32e3a2ee936e7ca362a4d94ceb7",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/model",
+  "adapter_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/jittor/continuous/trainer/checkpoint-3",
+  "job_id": "161535",
+  "step_id": "30",
+  "cuda_visible_devices": "0",
+  "node": "cscg-qh08"
+}

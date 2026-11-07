@@ -1,0 +1,107 @@
+{
+  "job_id": "161535",
+  "node": "cscg-qh08",
+  "python": {
+    "version": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+    "executable": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/bin/python"
+  },
+  "distributions": {
+    "ms-swift": {
+      "installed": true,
+      "version": "4.5.2",
+      "direct_url": null,
+      "record_sha256": null
+    },
+    "jittor": {
+      "installed": true,
+      "version": "2.0.2",
+      "direct_url": {
+        "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare",
+        "vcs_info": {
+          "commit_id": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "requested_revision": "fa124604ffbca11ec2236b647d0725621d5b1298",
+          "vcs": "git"
+        }
+      },
+      "record_sha256": "ab91288a798554a3da003bad91e77312553b3b729829e27e865cfaf1e5b114ac"
+    },
+    "jittor-compat": {
+      "installed": true,
+      "version": "2.0.2",
+      "direct_url": {
+        "subdirectory": "compat",
+        "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/source-audit/CUDA-16/c16-final-vcs-bare",
+        "vcs_info": {
+          "commit_id": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "requested_revision": "f82913e38fbf0487e64a898449a75e1021e520c4",
+          "vcs": "git"
+        }
+      },
+      "record_sha256": "32456543a71d9cdbeb27392dde402b2f79560d7a723c3006e52956219e8e431b"
+    },
+    "torch": {
+      "installed": true,
+      "version": "2.11.0",
+      "direct_url": null,
+      "record_sha256": null
+    }
+  },
+  "swift_source": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/swift/__init__.py",
+    "sha256": "d345fd8f68077d11730ffe56747a52b1858550e8c21067ed55a1db2f79ab5caf"
+  },
+  "deploy_source": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/swift/pipelines/infer/deploy.py",
+    "sha256": "d001bd0ca04adbe756da28a36c12e0849a8e47f174365b61f83788e7881cb32d"
+  },
+  "official_test_source": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/sources/swift-git-ff512877/tests/deploy/test_logprobs.py",
+    "sha256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93"
+  },
+  "model_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/model",
+  "adapter_name": "lora1",
+  "adapter_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-05/output-final/jittor/continuous/trainer/checkpoint-3",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "jittor_runtime": {
+    "use_cuda": 1,
+    "backend_fallback_count": 0
+  },
+  "model_placement": {
+    "engine_class": "swift.infer_engine.transformers_engine.TransformersEngine",
+    "model_class": "peft.peft_model.PeftModelForCausalLM",
+    "hf_device_map": {
+      "": "cuda:0"
+    },
+    "parameter_count_by_device": {
+      "cuda:0": 16
+    }
+  },
+  "requests": [
+    {
+      "model": "lora1",
+      "stream": false,
+      "fallback_before": 0,
+      "completed": true,
+      "finish_reasons": [
+        "stop"
+      ],
+      "http_status": 200,
+      "fallback_after": 0,
+      "fallback_delta": 0
+    },
+    {
+      "model": "lora1",
+      "stream": true,
+      "fallback_before": 0,
+      "completed": true,
+      "finish_reasons": [
+        "length"
+      ],
+      "http_status": 200,
+      "fallback_after": 0,
+      "fallback_delta": 0
+    }
+  ],
+  "fallback_baseline": 0,
+  "fallback_delta": 0
+}
