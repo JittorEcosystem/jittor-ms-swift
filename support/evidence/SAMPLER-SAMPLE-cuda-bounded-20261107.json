@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "task_path": "examples/sampler/sample",
+  "title": "Model-generated data sampling",
+  "recorded_at": "2026-11-07T04:20:00Z",
+  "status": "passed_bounded_local_adaptation",
+  "official_task_status": "unverified",
+  "classification": "New task-specific regression case; not an unchanged official test and not a full official sample acceptance.",
+  "source": {
+    "integration_repository": "https://github.com/JittorEcosystem/jittor-ms-swift",
+    "tested_source_commit": "37b3a7c2caa31d9d3ac1c1e296c52d95b61e9cc4",
+    "test_file": "test_sampler_acceptance.py",
+    "test_file_sha256": "0f73700cf22aee46ecf3a24402a37a8e56dad324957635dd513724d402f2547d",
+    "upstream_swift_version": "4.5.2",
+    "upstream_swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "jittor_core_commit": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "jittor_compat_commit": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "jittor_ms_swift_integration_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00"
+  },
+  "adapted_configuration": {
+    "model": "Qwen2-0.5B",
+    "model_path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-0___5B",
+    "model_safetensors_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "sampler_pipeline": "SwiftSampling.main -> VanillaSampler -> TransformersEngine",
+    "device": "NVIDIA GeForce RTX 4090, cscg-qh04, CUDA_VISIBLE_DEVICES=0",
+    "prompt_count": 2,
+    "sequences_per_prompt": 2,
+    "prm_model": null,
+    "orm_model": null,
+    "offline": true
+  },
+  "test": {
+    "nodeid": "test_sampler_acceptance.py::test_swift_sampling_cuda_jsonl_contract",
+    "command": "formal-candidate/bin/python -m pytest -q -s --junitxml=<job-step-evidence>/junit.xml test_sampler_acceptance.py::test_swift_sampling_cuda_jsonl_contract",
+    "pool_command": "python3 /home/xinshen/_state/jittor-ms-swift-cuda-20261102/resource-pool/pool.py run --owner sampler-pytest-20261107 --gpus 1 --cpus 8 --memory-gb 32 --time 00:30:00 --job-id 161181 -- /bin/bash /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/SAMPLER-SAMPLE/run-scripts/run_sampling_pool_step.sh",
+    "pool_job_id": "161181",
+    "step_id": "1",
+    "node": "cscg-qh04",
+    "resources": {
+      "gpus": 1,
+      "cpus": 8,
+      "memory_gb": 32,
+      "elapsed": "00:00:23"
+    },
+    "slurm_state": "COMPLETED",
+    "slurm_exit_code": "0:0",
+    "pytest_exit_code": 0,
+    "pytest_summary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "elapsed_seconds": 19.792
+    },
+    "assertions": {
+      "output_rows": 4,
+      "rows_per_prompt_id": {
+        "6bb21dba83fe08aecc2b33ad9e91aa59": 2,
+        "3fa59df3d7683801e0e3a73af6b7cf0d": 2
+      },
+      "row_fields": [
+        "dataset",
+        "id",
+        "messages"
+      ],
+      "assistant_response_nonempty": true,
+      "device": "cuda",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "fallback_delta": 0,
+      "checkpoint_saved": false
+    }
+  },
+  "outputs": {
+    "sampling_jsonl_sha256": "6bf7c12ad8e0091bbcbdf1085e061203bc11f699d9b9e8f3e8ef93b5ea4f0f2a",
+    "runner_receipt_sha256": "3b8c3171bf24aa7a9f06671ad96a396d4acc1032460e4fd009a5512a3a5225d2",
+    "pytest_junit_sha256": "921b8d88829231199d9f82938e00e79984a3c428657f6cd74fd8bb99bc8263d8",
+    "sampling_log_sha256": "19ac4dad13439ba94bcf706b58bb49f30d165d3830a87111855c82ec98ef2774",
+    "environment_log_sha256": "2a651cc899d98ea9123fc5e2fe8bafa2d0933ae5496a1757f4ed7fc87a988e4c",
+    "slurm_step_receipt_sha256": "cc911ba4fa394067e3394710c5ea49a44f824fdaa41c3f501e91f56e0a714a62",
+    "run_script_sha256": "17a16ccb8ab5ee7e736f33338830fe1d058cbce03b8004226735b973aa3747ea",
+    "sha256_manifest_sha256": "2f5ff38563f2722a622188c8418319b01957e9db6b97973d3098665356f43933",
+    "prompt_fixture_sha256": "f59a91d16137e70277f2d11915906249eb609400580dd398476ca1334d8e4155",
+    "sampling_config_sha256": "04db5badfc920cbc030a70d2bc2123ee25fbc6e60f50948146f588fa2f351059"
+  },
+  "evidence_archive": {
+    "workstation_path": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/SAMPLER-SAMPLE/managed-161181-1",
+    "compute_node_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/SAMPLER-SAMPLE/output/pool-161181-1",
+    "slurm_step_receipt": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/resource-pool/steps/1350252653c243c9839e741d34e32ffe.json"
+  },
+  "not_covered": [
+    "Official vLLM sampling engine; vLLM was not installed in the candidate environment.",
+    "Official four-GPU sample configuration.",
+    "Qwen2.5-VL-3B or any image/video input.",
+    "7B PRM or ORM model execution.",
+    "Remote competition_math dataset access or downloads.",
+    "Full official sample script, all prompts, distributed execution, and other model/backend combinations."
+  ],
+  "support_matrix_effect": "None. The CUDA hardware support matrix remains unverified because this bounded adapted case does not satisfy the official hardware-support promotion requirements."
+}

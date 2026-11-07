@@ -5,6 +5,8 @@
 The CUDA functional validation for new special tokens is recorded separately in the [run evidence](evidence/CUDA-23-new-special-tokens.en.md). It covers one public `swift sft` configuration and fresh-process checkpoint reload; it does not constitute acceptance of the general official-test matrix.
 The cached-dataset public export and CUDA SFT configuration are documented in the [runtime record](../docs/cached-dataset-runtime.en.md). It retains the original `0a23` install identity and does not replace or lower acceptance gates for the current `77236a` pin.
 
+The single-GPU local Transformers adaptation for model-generated sampling is recorded in the [task acceptance index](evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json). It records a bounded four-row JSONL run; the official vLLM/four-GPU/vision/PRM and remote-data configurations remain unverified, and the CUDA support matrix remains unverified.
+
 Hardware promotion requires complete upstream source hashes on both sides, companion versions, core/compat pins, real hardware, zero fallback, full per-node test lifecycles, an independent native Torch reference and numerical assertions. Each required node needs a placement trace with the real device, a positive tensor count, single-process worker scope and a 64-character trace SHA256. A parent process probe cannot grant hardware support. Distributed cases require worker-scoped evidence.
 
 Runtime runs are indexed by run ID. Scope entries name required test nodes and refer to their device evidence. Candidate runs bind an independent oracle. Comparisons identify official assertions, reviewed nodes, scope and finite nonnegative tolerances. Qualified claims require limitations. Missing evidence remains unverified.
