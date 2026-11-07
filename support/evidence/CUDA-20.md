@@ -31,3 +31,12 @@ This run did not reproduce the intermittent empty-output failure from job 157866
 The focused official `tests/deploy/test_logprobs.py::test_pt` path was rerun with strict per-token logprob checks on one RTX 4090 (`cscg-qh04`). The non-streaming request passed with two scored tokens. The streaming request completed with HTTP 200 and returned 11 content tokens plus 55 finite top-logprob entries, but its final content token (`word8`, `finish_reason=length`) had `logprobs=None`; the strengthened assertion failed (`1 failed in 399.81s`, pytest exit 1). Runtime evidence reports CUDA active and fallback delta 0.
 
 This is the latest regression result and it supersedes the earlier bounded pass for the stricter per-token streaming criterion. It does not confirm a root cause or a fix. A sanitized summary is retained in `support/evidence/CUDA-20/test-acceptance-158963/acceptance-summary.json`; raw logs and JUnit remain in the local evidence archive. The JUnit SHA-256 is `250d83cdcab2bffe0c72968fc8562f9e614ac5f400d25b8aeb7e20df76218630`.
+
+
+## Lifecycle-handoff candidate regression — pool step 161087.142
+
+The bounded one-GPU rerun of the lifecycle-handoff candidate failed (`exit 1, 00:07:48`). The exception-unwind probe passed and released its temporary holds; this is probe evidence only. In the official Swift HTTP test, the non-streaming request returned HTTP 200. The streaming request returned HTTP 200 headers, then the server terminated with SIGSEGV before any scored token (`stream_logprob_tokens=0`).
+
+Immediately before the crash, the trace recorded a non-empty plan snapshot at stamp 320 (`ops=2, vars=2, op_outputs=2, producer_audits=2, enqueue_audits=2`). The reported fault PC (`0x00007fd565ad1130`) had no mapping; the captured stack contains only signal-handler frames and libc. The exact faulting object or code pointer is unresolved. Therefore the lifecycle-handoff candidate is not accepted as a fix, and no source code has been pushed. CUDA-20 released its child-step GPU/JIT leases; the shared parent allocation was left unchanged.
+
+The next diagnostic is to archive the raw step logs and obtain the first-chance native stack plus process mappings or invalid object/code-pointer identity, then inspect for a concrete hold-coverage gap before another run. A read-only desktop SSH attempt could not resolve the task node hostname, so raw logs are not yet in the local evidence archive.
