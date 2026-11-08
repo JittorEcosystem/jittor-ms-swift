@@ -55,3 +55,7 @@ The existing `examples/legacy/reusable/` contains 46 asset groups and 475 source
 The local HW board reuses the CUDA board's sidebar, colors, layout, cards and navigation. Unit tests appear first; each official row shows completed configurations, gaps, sources and review rationale. Search, status filters and CSV export are available. The board also exposes the old run ledger, original evidence, resources and jobs, model/data metadata, checkout HEADs and phase records. Failed SSH queries display unknown rather than presenting an old snapshot as current.
 
 Subsequent work should reuse completed configurations and select new validation from explicit gaps. New Ascend training, JIT, environment changes, model/data downloads or core implementation require a concrete proposal and the user's confirmed scope.
+
+## Main-branch status display (2026-11-08)
+
+The repository homepage and generated support matrix now consume `ascend-direct-reuse.json`. Explicit Ascend tasks show direct reuse with new-repository tests pending; Ollama is limited to export-flow reuse with loading pending. Each status links to original configurations, revisions, evidence and remaining boundaries. Reuse dispositions remain separate from current test acceptance and do not change device claims in `scope.json`.

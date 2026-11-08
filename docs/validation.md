@@ -40,7 +40,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 用户确认且总控复核通过；三种子各三步限定L2/L3验收，最大误差4.77e-7；已整合1f1522d | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 公开 SFT 20 步；21 个参数与原生 checkpoint 对照，无非有限值或 key/shape/dtype 差异，loss 下降，fallback 0。；源码：6d7b338e5860b8e1247d1fe63b8a61f9a292b765 + f7d97aa7e5851f315132011cf92d58b8a2515160 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不能只凭base提交声称通过；完整恢复和当前版本仍需检查 |
 
 <a id="examples-train-qlora"></a>
 
@@ -64,7 +64,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen GRPO；KL、奖励缩放/裁剪、dynamic sampling、BNPO/Dr.GRPO及局部数学 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 公开 GRPO 12 步，28/28 参数改变、真实梯度与生成奖励记录、fallback 0。；源码：70eb1f036217de3d6703c17636d74a4519a4c802 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | PPO新进程恢复、大模型和新配置仍需独立验证 |
 
 <a id="examples-train-rlhf-dpo"></a>
 
@@ -76,7 +76,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen DPO sigmoid/IPO | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。；源码：运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证 |
 
 <a id="examples-train-rlhf-rm"></a>
 
@@ -88,7 +88,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen RM；margin、centering、AdamW、累积与eval | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 已完成有界训练；补充 checkpoint-3→6 恢复，21 个参数、AdamW、global_step 和 scheduler 有收据，fallback 0。；源码：b80f5e0f30c39bfae97b2b576f1fbe5945111743 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 其他模型、源版本、卡数和严格轨迹等价不继承 |
 
 <a id="examples-train-rlhf-ppo"></a>
 
@@ -100,7 +100,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen PPO训练与后续单进程恢复 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 12 步公开训练，21/21 policy 参数改变，12 个完整 checkpoint，fallback 0。；源码：b80f5e0f30c39bfae97b2b576f1fbe5945111743 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | PPO新进程恢复、大模型和新配置仍需独立验证 |
 
 <a id="examples-train-rlhf-gkd"></a>
 
@@ -112,7 +112,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen GKD本地冻结教师/混合loss；另有top-k/full-vocab组件 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 公开 GKD 12 步，本地冻结教师，21/21 参数改变，dataset/on-policy 分支有梯度，fallback 0。；源码：70eb1f036217de3d6703c17636d74a4519a4c802 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | PPO新进程恢复、大模型和新配置仍需独立验证 |
 
 <a id="examples-infer"></a>
 
@@ -124,7 +124,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | TinyLlama/Qwen生成、KV、batch、beam、static cache和流式接口 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置。；源码：Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 新模型、其他引擎、部署、量化导出不继承 |
 
 <a id="examples-infer-vllm"></a>
 
@@ -160,7 +160,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | LoRA加载与合并导出旧证据 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 公开 adapter load 与 export/merged reload；4 个响应一致、25 个合并张量精确相同，fallback 0；另有 adapter-vs-merged logits 对照。；源码：0b872e5dd；38a8be407db33e3fee1890abe7310173b301d511 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 新模型、其他引擎、部署、量化导出不继承 |
 
 <a id="examples-eval-llm"></a>
 
@@ -184,7 +184,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 对应算法已有Qwen历史公开训练配置与原始记录 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 公开 PT 12 步，28/28 参数改变、12 步有效梯度、fallback 0。；源码：70eb1f036217de3d6703c17636d74a4519a4c802 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | PPO新进程恢复、大模型和新配置仍需独立验证 |
 
 <a id="examples-train-multimodal"></a>
 
@@ -220,7 +220,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 总控独立重算232/232数组通过，338参数哈希及来源核验通过；整合b188036，160项host及包检查通过；限定FP32单卡推理/KV验收完成 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置。；源码：Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 新模型、其他引擎、部署、量化导出不继承 |
 
 <a id="examples-infer-sglang"></a>
 
@@ -304,7 +304,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 对应算法已有Qwen历史公开训练配置与原始记录 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。；源码：运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证 |
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -316,7 +316,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 对应算法已有Qwen历史公开训练配置与原始记录 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。；源码：运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证 |
 
 <a id="examples-train-rlhf-mpo-sh"></a>
 
@@ -340,7 +340,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 对应算法已有Qwen历史公开训练配置与原始记录 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。；原生与严格 ACL 配对通过；308 个 LoRA 张量，训练 8 步后新进程到 12 步，924 个优化器状态项与 12 批数据核对，fallback 0。；源码：运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615; 6ef73a4351f7cbe4ddc6b296b56f6a75da59e8c6 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证; 其他模型、源版本、卡数和严格轨迹等价不继承 |
 
 <a id="examples-train-rlhf-simpo-sh"></a>
 
@@ -352,7 +352,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 对应算法已有Qwen历史公开训练配置与原始记录 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 原生与候选纯 SimPO 公开三步，cpo_alpha=0；loss/grad_norm 与指标对照，fallback 0。；源码：7f396c615 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证 |
 
 <a id="examples-eval-train-eval"></a>
 
@@ -520,7 +520,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 同一旧公开配置明确packing=true、padding_free=true，含loss mask与分段SDPA | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | packing/padding_free=True，20 步、80 次 TND attention 调用；变长 segment 边界核对、16 参数更新、fallback 0。；源码：收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 激活重算不等同断点恢复；FlashAttention3和长序列不继承 |
 
 <a id="examples-train-padding-free"></a>
 
@@ -532,7 +532,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 同一旧公开配置明确packing=true、padding_free=true，含loss mask与分段SDPA | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | packing/padding_free=True，20 步、80 次 TND attention 调用；变长 segment 边界核对、16 参数更新、fallback 0。；源码：收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 激活重算不等同断点恢复；FlashAttention3和长序列不继承 |
 
 <a id="examples-train-predict-with-generate"></a>
 
@@ -748,7 +748,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 旧日志记录 Save Modelfile done，现存文件清单列出 411 字节 output/Modelfile。 | 直接复用导出流程；加载待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 生成文件的内容与加载仍需核对；没有 Ollama 服务或 NPU 端到端通过结论。 |
 
 <a id="examples-export-push-to-hub-sh"></a>
 
@@ -964,7 +964,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen2-0.5B FP32公开muonclip全参SFT三步、fallback0、290张量更新；独立原生CPU/候选CUDA固定梯度最大差3.176555e-05（容差0.002）。专属QK裁剪分支命中144次。 | 对应回归测试通过（新增用例） | [配置与证据哈希](../support/accepted-configurations.json) | 固定梯度对照是原生CPU对候选CUDA，不是完整训练轨迹跨后端对齐；三步不证明质量或收敛。原训练Slurm FAILED保留，后续只复核同一checkpoint、未重训。Muon使用已批准的进程内非优化器loguru记录shim与local_repo_path测试适配；MuonClip使用锁定callback实际参数qk_clip_tau，不声称原示例旧参数名有效。无其他模型、多卡、性能或全任务支持声明。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | MuonClip 与 qkclip 配置各 20 步；16 参数更新、clip 调用和 qk 触发记录，fallback 0。；源码：32a9372074e1173d818279bdcbccc05d4dabc28a | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不自动覆盖独立Muon、Megatron Muon或恢复 |
 
 <a id="examples-train-tuners-adalora"></a>
 
@@ -1036,7 +1036,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 已验收 Qwen2-0.5B FP32、单卡 RTX 4090、非量化 GaLore 两步训练与优化器协议；Liger调用及量化/低精度/多卡未覆盖。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖本回执记录的固定模型、FP32、单卡、rank 8 和非量化配置。Q-GaLore、FP16/BF16、多卡、性能/收敛及 Liger 调用未验证；不得据此推导整个训练任务或通用 CUDA 支持。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 20 步训练、16 参数更新、loss 下降，真实 SDPA 与梯度累积/clip 路径有观测，fallback 0。；源码：32a9372074e1173d818279bdcbccc05d4dabc28a | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不自动覆盖独立Muon、Megatron Muon或恢复 |
 
 <a id="examples-train-tuners-lisa"></a>
 
@@ -1252,7 +1252,7 @@
 |---|---|---|---|---|
 | NVIDIA / CUDA | 双卡DDP恢复、FSDP2重算、规范optimizer键和NCCL InfoNCE | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 2 rank HCCL 分片 SFT 四步；两 rank loss 对应、各 13 个参数更新、fallback 0。；源码：ae5561a0656ee5e3c985784eb0883f8f0b863ca9 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 该次无checkpoint；分片恢复、跨world-size、多机仍独立 |
 
 <a id="examples-train-multi-node"></a>
 
@@ -1834,6 +1834,6 @@
 
 ## 执行摘要
 
-主机契约：173 通过，0 跳过。
+主机契约：194 通过，12 跳过。
 
 尚未登记官方候选端执行。

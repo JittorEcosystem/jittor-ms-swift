@@ -14,8 +14,10 @@ Provide a pinned **ms-swift** recipe and validation for **Jittor + jittor.compat
 | TRL | 0.21.0 (separate recipe) |
 | Integration | 2.0.0.dev1 (development release) |
 
-Host tooling and provenance checks are available. Jittor CPU/CUDA/ROCm/Ascend acceptance is pending. See [feature and hardware support](docs/support.en.md).
+See [feature and hardware support](docs/support.en.md) for tested configurations, corresponding test results and pending device validation. Host tooling checks and device acceptance are recorded separately.
 The scoped cached-dataset CUDA run is documented in [its runtime record](docs/cached-dataset-runtime.en.md); it does not change overall hardware support or the current 77236a pin.
+
+**HW / Ascend: 19 official tasks have direct-reuse decisions, plus one Ollama export flow; corresponding new-repository tests remain pending.** See the [HW status and handover](docs/legacy-ascend-hw-handover.en.md), [reuse evidence index](support/ascend-direct-reuse.json) and [device matrix](docs/support.en.md). The 646 unavailable historical entries remain explicitly missing.
 
 ## Getting started
 
@@ -31,6 +33,7 @@ The scoped cached-dataset CUDA run is documented in [its runtime record](docs/ca
 | Testing and acceptance | [Testing and acceptance](docs/testing.en.md) |
 | Feature and hardware support | [Feature and hardware support](docs/support.en.md) |
 | Inspect selected configurations and execution evidence | [Validation records](docs/validation.en.md) |
+| HW / Ascend historical reuse and pending validation | [HW status and handover](docs/legacy-ascend-hw-handover.en.md) |
 | Cached-dataset CUDA run | [Scoped runtime record](docs/cached-dataset-runtime.en.md) |
 | Real training-step benchmarks | [Real training-step benchmarks](docs/benchmarks.en.md) |
 | Development and maintenance | [Development and maintenance](docs/development.en.md) |

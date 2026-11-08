@@ -4,6 +4,7 @@ import re
 import hashlib
 from pathlib import Path
 from collections import defaultdict, Counter
+from ascend_reuse import load_reuse, reuse_label, reuse_details
 DEVICES=('cpu','cuda','rocm','ascend')
 SUPPORT_DEVICES = ('cuda', 'rocm', 'ascend')
 PASS={'supported','partial','bounded_pass'}
@@ -107,6 +108,7 @@ def validate(tasks,results):
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
     retained=recorded_configurations(results)
+    reuse=load_reuse()
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Click a device status for tested configurations and results.' if english else '点击芯片状态查看已测配置与结果。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
@@ -114,13 +116,20 @@ def support(tasks,results,english):
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
         record=retained.get(task['id'])
-        cells=['['+(recorded_label(record,english) if record and record['device']==device else label(status(task['cases'],device),english))+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in SUPPORT_DEVICES]
+        cells=[]
+        for device in SUPPORT_DEVICES:
+            text=recorded_label(record,english) if record and record['device']==device else label(status(task['cases'],device),english)
+            if device=='ascend' and task['id'] in reuse:
+                disposition=reuse_label(reuse[task['id']],english)
+                text=disposition if text==label('unverified',english) else text+'; '+disposition
+            cells.append('['+text+'](validation'+suffix+'.md#'+anchor(task['id'])+')')
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines).rstrip()+'\n'
 
 def validation(tasks,results,english,preface=''):
     validate(tasks,results)
     retained=recorded_configurations(results)
+    reuse=load_reuse()
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)', '', ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Representative configurations and results by task and device.' if english else '按任务和芯片查看代表配置与验证结果。'),'',
@@ -133,6 +142,12 @@ def validation(tasks,results,english,preface=''):
         for device in DEVICES:
             cases=registered(task['cases'],device)
             record=retained.get(task['id'])
+            if device=='ascend' and task['id'] in reuse:
+                row=reuse[task['id']]
+                selected,boundary=reuse_details(row,english)
+                evidence='['+('Reuse scope, source revisions and evidence index' if english else '复用范围、源码版本与证据索引')+'](../support/ascend-direct-reuse.json)'
+                lines.append('| Ascend | '+inline(selected)+' | '+reuse_label(row,english)+' | '+evidence+' | '+inline(boundary)+' |')
+                if not cases and not (record and record['device']==device):continue
             if record and record['device']==device:
                 language='en' if english else 'zh'
                 evidence='['+('Configuration and evidence hashes' if english else '配置与证据哈希')+'](../support/accepted-configurations.json)'

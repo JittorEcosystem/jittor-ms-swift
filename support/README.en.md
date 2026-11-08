@@ -26,3 +26,7 @@ These conclusions apply to the recorded model, precision and source revision. Th
 ## Required test-case acceptance
 
 Retained functional and historical configurations do not replace corresponding test cases executed successfully in the new repository. Audit test files, node IDs, commands, source and installed identities, device, exit status and raw logs per task. Until verified, label records as pending test evidence audit and do not count them as final completion.
+
+## Main-branch status display (2026-11-08)
+
+The repository homepage and generated support matrix now consume `ascend-direct-reuse.json`. Explicit Ascend tasks show direct reuse with new-repository tests pending; Ollama is limited to export-flow reuse with loading pending. Each status links to original configurations, revisions, evidence and remaining boundaries. Reuse dispositions remain separate from current test acceptance and do not change device claims in `scope.json`.

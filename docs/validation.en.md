@@ -40,7 +40,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | full-fp16 (tiny Llama / full tuner / FP16); source: 6d7b338e5860b8e1247d1fe63b8a61f9a292b765 + f7d97aa7e5851f315132011cf92d58b8a2515160 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Acceptance requires the recorded base plus overlay, not the base alone. Full restore and the current source still need checking. |
 
 <a id="examples-train-qlora"></a>
 
@@ -64,7 +64,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | GRPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | grpo-12 (tiny Llama); source: 70eb1f036217de3d6703c17636d74a4519a4c802 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Fresh-process PPO restore, larger models and new configurations require independent validation. |
 
 <a id="examples-train-rlhf-dpo"></a>
 
@@ -76,7 +76,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | dpo-3 (tiny Llama / world1); source: 运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered. |
 
 <a id="examples-train-rlhf-rm"></a>
 
@@ -88,7 +88,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | rm-restore (tiny Llama / full tuner); source: b80f5e0f30c39bfae97b2b576f1fbe5945111743 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Other models, source revisions, world sizes and strict trajectory equivalence do not inherit acceptance. |
 
 <a id="examples-train-rlhf-ppo"></a>
 
@@ -100,7 +100,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | PPO reinforcement learning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | ppo-train (tiny Llama); source: b80f5e0f30c39bfae97b2b576f1fbe5945111743 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Fresh-process PPO restore, larger models and new configurations require independent validation. |
 
 <a id="examples-train-rlhf-gkd"></a>
 
@@ -112,7 +112,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | GKD knowledge distillation; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | gkd-12 (tiny Llama); source: 70eb1f036217de3d6703c17636d74a4519a4c802 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Fresh-process PPO restore, larger models and new configurations require independent validation. |
 
 <a id="examples-infer"></a>
 
@@ -124,7 +124,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | inference-public (Qwen3 0.6B / tiny Llama); source: Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
 <a id="examples-infer-vllm"></a>
 
@@ -160,7 +160,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | merge-export (Qwen3 BF16 LoRA / 历史独立 tiny fixture); source: 0b872e5dd；38a8be407db33e3fee1890abe7310173b301d511 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
 <a id="examples-eval-llm"></a>
 
@@ -184,7 +184,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Continued pretraining; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | pt-12 (tiny Llama); source: 70eb1f036217de3d6703c17636d74a4519a4c802 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Fresh-process PPO restore, larger models and new configurations require independent validation. |
 
 <a id="examples-train-multimodal"></a>
 
@@ -220,7 +220,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | inference-public (Qwen3 0.6B / tiny Llama); source: Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
 <a id="examples-infer-sglang"></a>
 
@@ -304,7 +304,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | CPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | cpo-3 (tiny Llama / world1); source: 运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered. |
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -316,7 +316,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | KTO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | kto-3 (tiny Llama / world1); source: 运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered. |
 
 <a id="examples-train-rlhf-mpo-sh"></a>
 
@@ -340,7 +340,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | ORPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | orpo-3 (tiny Llama / world1); orpo-full (完整 Llama 1.1B / FP32 / world2); source: 运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615; 6ef73a4351f7cbe4ddc6b296b56f6a75da59e8c6 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered.; Other models, source revisions, world sizes and strict trajectory equivalence do not inherit acceptance. |
 
 <a id="examples-train-rlhf-simpo-sh"></a>
 
@@ -352,7 +352,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | SIMPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | simpo-3 (tiny Llama / world1); source: 7f396c615 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered. |
 
 <a id="examples-eval-train-eval"></a>
 
@@ -520,7 +520,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | packing (tiny Llama / BF16); source: 收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Activation recomputation is not checkpoint resume. FlashAttention 3 and long contexts are not covered. |
 
 <a id="examples-train-padding-free"></a>
 
@@ -532,7 +532,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | packing (tiny Llama / BF16); source: 收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Activation recomputation is not checkpoint resume. FlashAttention 3 and long contexts are not covered. |
 
 <a id="examples-train-predict-with-generate"></a>
 
@@ -748,7 +748,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | The historical export log records Save Modelfile done; inventory metadata lists a 411-byte output/Modelfile. | Reuse export flow; loading pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | File contents and loading still need checking; there is no Ollama serving or NPU end-to-end acceptance. |
 
 <a id="examples-export-push-to-hub-sh"></a>
 
@@ -964,7 +964,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen2-0.5B FP32 public muonclip full SFT completes three steps with zero fallback and290 changed tensors; independent native CPU/candidate CUDA fixed-gradient update comparison passes at atol0.002. QK clipping hits: 144. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | muonclip (tiny Llama); source: 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Separate Muon, Megatron Muon and recovery are not covered. |
 
 <a id="examples-train-tuners-adalora"></a>
 
@@ -1036,7 +1036,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Accepted Qwen2-0.5B FP32 non-quantized GaLore training and optimizer protocol for two steps on one RTX 4090. Liger invocation, quantized/low-precision/multi-GPU modes remain unverified. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded model, FP32, one GPU, rank 8 and non-quantized mode. Q-GaLore, FP16/BF16, multi-GPU, performance/convergence and Liger invocation are unverified; this does not establish full-task or general CUDA support. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | galore (tiny Llama / BF16); source: 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Separate Muon, Megatron Muon and recovery are not covered. |
 
 <a id="examples-train-tuners-lisa"></a>
 
@@ -1252,7 +1252,7 @@ Representative configurations and results by task and device.
 |---|---|---|---|---|
 | NVIDIA / CUDA | Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| Ascend | fsdp-sharded (tiny SFT / FSDP2 / SHARDED_STATE_DICT); source: ae5561a0656ee5e3c985784eb0883f8f0b863ca9 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | This run saved no checkpoint. Sharded restore, cross-world-size restore and multi-node runs remain separate. |
 
 <a id="examples-train-multi-node"></a>
 
@@ -1834,6 +1834,6 @@ Representative configurations and results by task and device.
 
 ## Execution summaries
 
-Host contracts: 173 passed, 0 skipped.
+Host contracts: 194 passed, 12 skipped.
 
 No official candidate execution is registered.

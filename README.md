@@ -14,7 +14,9 @@
 | TRL | 0.21.0（独立配方） |
 | 本集成包 | 2.0.0.dev1（开发版） |
 
-本仓提供 host 工具与来源契约检查；Jittor CPU/CUDA/ROCm/Ascend 仍待验收。详见[功能与芯片支持](docs/support.md)。
+各设备的已测配置、对应测试结果及待核状态见[功能与芯片支持](docs/support.md)。主机工具检查与设备验收分别登记。
+
+**HW / Ascend：19 项官方任务直接复用，另有 1 项 Ollama 导出流程；新仓对应测试仍待核。** 原配置、源码版本及剩余缺口见[HW 状态与交接](docs/legacy-ascend-hw-handover.md)和[复用证据索引](support/ascend-direct-reuse.json)。646 个无法找回的历史条目继续保留为缺失。
 缓存数据集 CUDA 的单项运行记录见[限定配置验证](docs/cached-dataset-runtime.md)；不改变总体硬件支持状态或当前 77236a pin。
 
 ## 开始使用
@@ -30,6 +32,7 @@
 | 安装与运行 | [安装与运行](docs/quickstart.md) |
 | 测试与验收 | [测试与验收](docs/testing.md) |
 | 功能与芯片支持 | [功能与芯片支持](docs/support.md) |
+| 查看 HW / Ascend 最新状态 | [HW 状态与交接](docs/legacy-ascend-hw-handover.md) |
 | 查看选定配置与执行证据 | [验证记录](docs/validation.md) |
 | 缓存数据集 CUDA 实际运行 | [限定配置验证](docs/cached-dataset-runtime.md) |
 | 真实训练步测速 | [真实训练步测速](docs/benchmarks.md) |

@@ -66,7 +66,8 @@
         "58ccae29588d702e",
         "28bee38008b7b5bc",
         "0daeaaaea9ea2795"
-      ]
+      ],
+      "remaining_boundary_en": "Fresh-process PPO restore, larger models and new configurations require independent validation."
     },
     {
       "task_group": "偏好优化基础训练",
@@ -128,7 +129,8 @@
         "9fce200cf0d23281",
         "6f2956a9a7bfc667",
         "96deefa8cc4cb583"
-      ]
+      ],
+      "remaining_boundary_en": "Full DPO restore, longer runs, full-size models and other optimizers are not covered."
     },
     {
       "task_group": "已有恢复流程",
@@ -173,7 +175,8 @@
         "219fcdfccae70a7e",
         "0cc8007b3b28031e",
         "f29e0cf902a69a8b"
-      ]
+      ],
+      "remaining_boundary_en": "Other models, source revisions, world sizes and strict trajectory equivalence do not inherit acceptance."
     },
     {
       "task_group": "Packing、padding-free和激活重算",
@@ -205,7 +208,8 @@
         "9cf1f24092aeaca5",
         "8513fbf1eafadfcc",
         "0e72c1c4c8ac49f7"
-      ]
+      ],
+      "remaining_boundary_en": "Activation recomputation is not checkpoint resume. FlashAttention 3 and long contexts are not covered."
     },
     {
       "task_group": "GaLore、MuonClip、qkclip",
@@ -241,7 +245,8 @@
         "7de2f0afb02d4062",
         "33a6eb87d5b48025",
         "1385d3186919120c"
-      ]
+      ],
+      "remaining_boundary_en": "Separate Muon, Megatron Muon and recovery are not covered."
     },
     {
       "task_group": "双NPU HCCL/FSDP2分片SFT",
@@ -273,7 +278,8 @@
         "4ff674abf5d154c0",
         "c97e1af5ab13a8cb",
         "eefb8bf2559465df"
-      ]
+      ],
+      "remaining_boundary_en": "This run saved no checkpoint. Sharded restore, cross-world-size restore and multi-node runs remain separate."
     },
     {
       "task_group": "FP16公开FULL SFT基础链路",
@@ -309,7 +315,8 @@
         "base": "6d7b338e5860b8e1247d1fe63b8a61f9a292b765",
         "overlay": "f7d97aa7e5851f315132011cf92d58b8a2515160",
         "owner": "Jittor/compat, not a private Swift adapter"
-      }
+      },
+      "remaining_boundary_en": "Acceptance requires the recorded base plus overlay, not the base alone. Full restore and the current source still need checking."
     },
     {
       "task_group": "采样、KV cache与LoRA加载合并",
@@ -351,7 +358,8 @@
       "required_core_revisions": {
         "sampling_kv": "b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d",
         "lora_merge": "38a8be407db33e3fee1890abe7310173b301d511"
-      }
+      },
+      "remaining_boundary_en": "New models, external engines, serving and quantized export do not inherit acceptance."
     }
   ],
   "sources": [
@@ -400,7 +408,9 @@
       "artifact_bytes": 411,
       "evidence_level": "export log and inventory metadata only",
       "current_repository_acceptance": false,
-      "script_ids": []
+      "script_ids": [],
+      "remaining_boundary_en": "File contents and loading still need checking; there is no Ollama serving or NPU end-to-end acceptance.",
+      "existing_scope_en": "The historical export log records Save Modelfile done; inventory metadata lists a 411-byte output/Modelfile."
     }
   ],
   "repository_base_revision": "2df50e04aee9f4ec2d89944beb4f0baf35ab7eb2"
