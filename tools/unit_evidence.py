@@ -92,6 +92,7 @@ class NodeEvidence:
         self._lock = threading.RLock()
         self._owner_pid = os.getpid()
         self._profile_callback = self._profile
+        self._resolved_paths = {}
 
     def _source(self, nodeid):
         relative = Path(nodeid.split("::", 1)[0].replace("\\", "/"))
@@ -118,6 +119,7 @@ class NodeEvidence:
             raise RuntimeError("A node evidence observer is already active in this process")
         if nodeid in self.placements:
             raise ValueError("A node trace cannot be overwritten: " + nodeid)
+        self._resolved_paths = {}
         source = self._source(nodeid)
         self.trace_root.mkdir(parents=True, exist_ok=True)
         path = self.trace_root / (hashlib.sha256(nodeid.encode("utf-8")).hexdigest() + ".jsonl")
@@ -156,11 +158,19 @@ class NodeEvidence:
                 self._write("worker_spawn", audit_event=event,
                             scope="child process is not instrumented by this parent trace")
 
+    def _resolved_path(self, filename):
+        # Profiling an import can visit the same file millions of times. Keep
+        # path resolution out of that hot loop, then rebind observed sources
+        # at finish so a changed symlink cannot reuse the cached identity.
+        if filename not in self._resolved_paths:
+            self._resolved_paths[filename] = Path(filename).resolve()
+        return self._resolved_paths[filename]
+
     def _eligible(self, frame):
         filename = frame.f_code.co_filename
         if filename.startswith("<"):
             return False
-        path = Path(filename).resolve()
+        path = self._resolved_path(filename)
         module = str(frame.f_globals.get("__name__", ""))
         return _under(path, self.test_root) or any(module == name or module.startswith(name + ".") for name in _FRAME_MODULES)
 
@@ -182,8 +192,8 @@ class NodeEvidence:
             allowed = True
         initializer = vars(type(value)).get("__init__")
         code = getattr(initializer, "__code__", None)
-        if code is not None and not code.co_filename.startswith("<"):
-            allowed = allowed or _under(Path(code.co_filename).resolve(), self.test_root)
+        if not allowed and code is not None and not code.co_filename.startswith("<"):
+            allowed = _under(self._resolved_path(code.co_filename), self.test_root)
         if allowed:
             try:
                 attributes = object.__getattribute__(value, "__dict__")
@@ -273,7 +283,7 @@ class NodeEvidence:
             self._write("worker_thread_spawn", scope="thread launch observed; worker scope is not a single-thread trace")
         if event not in ("call", "return", "c_return") or not self._eligible(frame):
             return
-        path = Path(frame.f_code.co_filename).resolve()
+        path = self._resolved_path(frame.f_code.co_filename)
         if path.is_file() and str(path) not in self._source_hashes:
             self._source_hashes[str(path)] = _sha(path)
         values = list(frame.f_locals.values())
@@ -332,6 +342,10 @@ class NodeEvidence:
         changed = [path for path, digest in self._source_hashes.items() if not Path(path).is_file() or _sha(path) != digest]
         if changed:
             self._errors.append({"error_type": "SourceChanged", "paths": changed})
+        rebound = [filename for filename, path in self._resolved_paths.items()
+                   if str(path) in self._source_hashes and Path(filename).resolve() != path]
+        if rebound:
+            self._errors.append({"error_type": "SourcePathChanged", "paths": rebound})
         threads = self._initial_threads | self._seen_threads | {t.ident for t in threading.enumerate() if t.ident is not None}
         children = self._initial_children | _children()
         configured_worlds = {}

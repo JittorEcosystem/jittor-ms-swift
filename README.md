@@ -12,7 +12,7 @@
 |---|---|
 | ms-swift | 4.5.2（固定官方提交） |
 | Jittor / jittor-compat | 2.0.2 |
-| Transformers / PEFT / Accelerate | 4.56.2 / 0.17.1 / 1.10.1 |
+| Transformers / PEFT / Accelerate | 4.57.6 / 0.17.1 / 1.10.1 |
 | TRL | 0.26.2（独立配方） |
 | 本集成包 | 2.0.0.dev1（开发版） |
 

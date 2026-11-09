@@ -73,8 +73,10 @@ def runtime(backend, device, library, version):
         probe = torch.ones(2, device=tensor_device(device)).sum()
         if jt and not isinstance(probe, jt.Var):
             raise RuntimeError('Probe is not a Jittor tensor')
-        verify_device(probe, device)
+        # Scalar .item() is a deliberate host readback in Jittor. Bind the
+        # materialized accelerator placement before that diagnostic boundary.
         probe_placement = verify_tensor(probe, device, jt)
+        verify_device(probe, device)
         synchronize(torch, jt, device)
         accelerator = ascend_hardware(torch, jt) if device == 'ascend' else None
         record = dict(backend=backend, device=device, library=library, library_version=actual,

@@ -248,3 +248,41 @@ def test_replaced_profile_cannot_grant_placement(tmp_path, change):
     assert record["placement_eligible"] is False
     assert record["worker_scope"] == "unobserved_workers"
     assert any("ProfilerReplaced" in error["error_type"] for error in record["observation_errors"])
+
+
+def test_repeated_events_keep_all_tensor_observations_without_repeated_filesystem_resolution(tmp_path, monkeypatch):
+    root, path, workload = source_fixture(tmp_path, "x = FixtureTensor()\nfor _ in range(40):\n    assert len(x.shape) == 1")
+    original = Path.resolve
+    resolutions = []
+    def tracked(value, *args, **kwargs):
+        if str(value) == str(path):
+            resolutions.append(str(value))
+        return original(value, *args, **kwargs)
+    monkeypatch.setattr(Path, 'resolve', tracked)
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, 'cpu', tmp_path/'traces', root)
+    node = 'tests/test_observed.py::test_case'
+    observer.start(node)
+    workload()
+    record = observer.finish(node)
+    assert record['tensor_observations'] >= 40
+    assert len(resolutions) <= 5
+    assert not record['observation_errors']
+
+
+def test_cached_source_path_cannot_hide_rebinding(tmp_path, monkeypatch):
+    root, path, workload = source_fixture(tmp_path, 'x = FixtureTensor()')
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, 'cpu', tmp_path/'traces', root)
+    node = 'tests/test_observed.py::test_case'
+    observer.start(node)
+    workload()
+    original = Path.resolve
+    changed = tmp_path/'different-source.py'
+    changed.write_bytes(path.read_bytes())
+    def rebound(value, *args, **kwargs):
+        return original(changed if str(value) == str(path) else value, *args, **kwargs)
+    monkeypatch.setattr(Path, 'resolve', rebound)
+    record = observer.finish(node)
+    assert record['placement_eligible'] is False
+    assert any(error['error_type'] == 'SourcePathChanged' for error in record['observation_errors'])

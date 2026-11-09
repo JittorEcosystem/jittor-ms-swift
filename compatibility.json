@@ -16,7 +16,7 @@
   "full_library_support": false,
   "recipe_versions": {
     "ms-swift": "4.5.2",
-    "transformers": "4.56.2",
+    "transformers": "4.57.6",
     "peft": "0.17.1",
     "accelerate": "1.10.1",
     "trl": "0.26.2",

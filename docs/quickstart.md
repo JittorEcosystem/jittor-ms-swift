@@ -19,7 +19,7 @@ python -c 'from jittor_ms_swift import check_versions; print(check_versions())'
 
 ```bash
 python3.11 -m venv "$STATE/oracle-env"
-"$STATE/oracle-env/bin/python" -m pip install 'torch==2.11.0' 'numpy==1.26.4' 'pyarrow==19.0.1' 'datasets==3.6.0' 'transformers==4.56.2' 'peft==0.17.1' 'accelerate==1.10.1' 'trl==0.26.2' 'msgspec==0.19.0' pytest==7.4.4 'ms-swift @ https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
+"$STATE/oracle-env/bin/python" -m pip install 'torch==2.11.0' 'numpy==1.26.4' 'pyarrow==19.0.1' 'datasets==3.6.0' 'transformers==4.57.6' 'peft==0.17.1' 'accelerate==1.10.1' 'trl==0.26.2' 'msgspec==0.19.0' pytest==7.4.4 'ms-swift @ https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
 "$STATE/oracle-env/bin/python" -m pip check
 ```
 

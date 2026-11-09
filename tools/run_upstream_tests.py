@@ -100,7 +100,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             if default_device:
                 active_torch.set_default_device(tensor_device(device))
             arguments = ['-c', str(Path.cwd() / 'pytest.ini'), '--confcutdir', str(Path.cwd()),
-                         '-p', 'no:cacheprovider', '-q', '-ra', '--continue-on-collection-errors']
+                         '--import-mode=importlib', '-p', 'no:cacheprovider', '-q', '-ra', '--continue-on-collection-errors']
             if collect_only:
                 arguments.append('--collect-only')
             try:

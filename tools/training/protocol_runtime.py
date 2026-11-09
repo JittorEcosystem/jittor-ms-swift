@@ -27,10 +27,11 @@ def _distribution_identity(name, module_file, pin, *, dist=None):
         if entry.hash is None:
             continue
         path = Path(dist.locate_file(entry))
-        actual = base64.urlsafe_b64encode(hashlib.new(entry.hash.mode, path.read_bytes()).digest()).rstrip(b'=').decode()
+        payload = path.read_bytes()
+        actual = base64.urlsafe_b64encode(hashlib.new(entry.hash.mode, payload).digest()).rstrip(b'=').decode()
         if actual != entry.hash.value:
             raise ValueError('Installed framework file differs from its wheel receipt: ' + str(entry))
-        files[str(entry)] = hashlib.sha256(path.read_bytes()).hexdigest()
+        files[str(entry)] = hashlib.sha256(payload).hexdigest()
     if owned not in files:
         raise ValueError('Missing complete installed framework receipt: ' + name)
     receipt = Path(dist._path) / 'RECORD'

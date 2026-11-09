@@ -22,6 +22,8 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
 
+当前配套 Transformers 固定为4.57.6，TRL 固定为0.26.2。固定 Swift 的 NPU patch 模块直接导入 `transformers.models.qwen3_vl_moe`，旧4.56.2配方会在原生参考侧产生收集错误；版本升级后的导入检查只证明该依赖断点已解除。探针先记录已物化 Tensor 的物理驻留，再执行标量 `.item()` 读回；测试观察器不读回 Tensor，仅缓存源码路径解析，并在节点结束时复核来源与路径绑定。全部文件使用 pytest importlib 导入模式，避免不同目录中的同名官方模块互相覆盖。
+
 最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
 
 ```bash

@@ -22,6 +22,8 @@ Acceptance requires every node's successful setup/call/teardown, independent ora
 
 Ascend uses `--device ascend`, Torch tensor device `npu` and Jittor build/dispatch backend `acl`. Load the verified CANN environment and set `ASCEND_RT_VISIBLE_DEVICES` from an actual allocation: `srun` may supply `SLURM_STEP_GPUS` without `SLURM_JOB_GPUS`. Both runtimes record board serial/PCIe identity, native extensions or installed receipts, and device identity before and after execution. `--default-device` explicitly configures official default tensor factories on the target device; explicit CPU inputs remain CPU. The seed and scope are recorded without changing upstream tests or counting host-only work as NPU computation.
 
+The companion recipe pins Transformers 4.57.6 and TRL 0.26.2. The fixed Swift NPU patch module directly imports `transformers.models.qwen3_vl_moe`; the previous 4.56.2 recipe caused native-reference collection failures. The upgraded import trial establishes that dependency boundary only. The probe records materialized physical placement before scalar `.item()` readback. The test observer never reads tensors back: it caches source-path resolution and rechecks source bytes and path bindings at node completion. Pytest's importlib mode keeps identically named official modules in different directories distinct.
+
 The final execution JSON retains an independent worker receipt and the parent's actual exit status. A native-extension crash, timeout, missing receipt or premature worker success cannot become a pass. Reopen the original traces with:
 
 ```bash
