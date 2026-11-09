@@ -9,6 +9,7 @@ import sys
 import shutil
 import tempfile
 from upstream_inventory import ROOT, SNAPSHOT, LIBRARY, check
+from worker_process import run_worker
 
 def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
@@ -125,9 +126,9 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         if tracer is not None:
             record['node_placement'] = tracer.placements
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py'):
             if source.is_file():
-                record['measurement_source_sha256'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()
+                record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:
                 record.setdefault('missing_measurement_sources', []).append(str(source))
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -173,50 +174,59 @@ def main():
         # tests that create real workers remain visible to the observer.
         env.update(DISABLE_MULTIPROCESSING='1',use_parallel_op_compiler='0',
                    JT_NO_SIGNAL_HANDLER='1',PYTHONFAULTHANDLER='1')
-    with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
-        work = Path(directory)
-        shutil.copytree(SNAPSHOT/'tests',work/'tests')
-        shutil.copy2(ROOT/'upstream/runner.ini',work/'pytest.ini')
-        env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
-        worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
-        options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed]
+    code, launch_error, launch_error_type = 1, None, None
+    launch = None
+    try:
+        with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
+            work = Path(directory)
+            shutil.copytree(SNAPSHOT/'tests',work/'tests')
+            shutil.copy2(ROOT/'upstream/runner.ini',work/'pytest.ini')
+            env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
+            worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
+            options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed]
+            launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
+                                env=env,cwd=work,timeout=args.timeout)
+            code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
+    except subprocess.TimeoutExpired:
+        code, launch_error_type = 124, 'TimeoutExpired'
+        launch_error = 'Official test worker exceeded its declared wall-clock limit'
+    except KeyboardInterrupt:
+        code, launch_error_type, launch_error = 130, 'KeyboardInterrupt', 'Official test launcher interrupted'
+    except Exception as error:
+        code, launch_error_type, launch_error = code or 1, type(error).__name__, str(error)
+    record = {'kind':'official-collection' if args.collect_only else 'official-tests',
+              'backend':args.backend,'device':args.device,'collected':[],'reports':[],
+              'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
+    record['file_collection'] = {node.split('::',1)[0]:{'collection_outcome':'not_completed',
+        'collected_nodes':0,'execution':'not_executed'} for node in nodes}
+    record['selected_file_count'] = len(record['file_collection'])
+    if worker_output.is_file():
+        payload = None
         try:
-            completed = subprocess.run([sys.executable,'-u','-c',worker,json.dumps(options)],
-                                       env=env,cwd=work,check=False,timeout=args.timeout)
-            code = completed.returncode
-            launch_error = None
-        except subprocess.TimeoutExpired:
-            code = 124
-            launch_error = 'Official test worker exceeded its declared wall-clock limit'
-        record = {'kind':'official-collection' if args.collect_only else 'official-tests',
-                  'backend':args.backend,'device':args.device,'collected':[],'reports':[],
-                  'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
-        record['file_collection'] = {node.split('::',1)[0]:{'collection_outcome':'not_completed',
-            'collected_nodes':0,'execution':'not_executed'} for node in nodes}
-        record['selected_file_count'] = len(record['file_collection'])
-        if worker_output.is_file():
-            payload = None
-            try:
-                payload = worker_output.read_bytes()
-                child = json.loads(payload.decode('utf-8'))
-                if not isinstance(child,dict):
-                    raise ValueError('Worker receipt must be an object')
-                record.update(child)
-                record['worker_reported_exit_code'] = child.get('exit_code')
-                record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
-            except (ValueError, OSError) as error:
-                record.update(exit_code=code or 1,worker_receipt_error=str(error))
-            record['worker_receipt'] = {'path':str(worker_output),
-                'sha256':hashlib.sha256(payload).hexdigest() if payload is not None else None}
-        else:
-            record['missing_worker_receipt'] = True
-        record['launcher_exit_code'] = code
-        if launch_error:
-            record['launcher_error'] = launch_error
-        args.output.parent.mkdir(parents=True,exist_ok=True)
-        with args.output.open('x',encoding='utf-8',newline='\n') as stream:
-            json.dump(record,stream,indent=2)
-            stream.write('\n')
-        return record['exit_code']
+            payload = worker_output.read_bytes()
+            child = json.loads(payload.decode('utf-8'))
+            if not isinstance(child,dict):
+                raise ValueError('Worker receipt must be an object')
+            record.update(child)
+            record['worker_reported_exit_code'] = child.get('exit_code')
+            record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
+        except (ValueError, OSError) as error:
+            record.update(exit_code=code or 1,worker_receipt_error=str(error))
+        record['worker_receipt'] = {'path':str(worker_output),
+            'sha256':hashlib.sha256(payload).hexdigest() if payload is not None else None}
+    else:
+        record['missing_worker_receipt'] = True
+    record['launcher_exit_code'] = code
+    if launch is not None:
+        record['worker_process_exit_code'] = launch['worker_process_exit_code']
+        record['process_control'] = launch['process_control']
+    if launch_error:
+        record['launcher_error'] = launch_error
+        record['launcher_error_type'] = launch_error_type
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    with args.output.open('x',encoding='utf-8',newline='\n') as stream:
+        json.dump(record,stream,indent=2)
+        stream.write('\n')
+    return record['exit_code']
 if __name__ == '__main__':
     raise SystemExit(main())

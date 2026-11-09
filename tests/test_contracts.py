@@ -87,14 +87,15 @@ def test_upstream_selection_rejects_escape(node):
 
 def test_official_runner_uses_external_test_only_tree(monkeypatch,tmp_path):
     target=tmp_path/'run.json';seen={}
-    def fake_run(command,cwd,env,check,timeout):
+    def fake_run(command,cwd,env,timeout):
         root=Path(cwd);seen['called']=True
         assert (root/'tests').is_dir() and not (root/'swift').exists() and not (root/'source').exists()
         assert str(upstream.SNAPSHOT) not in env['PYTHONPATH']
         assert env['PYTEST_DISABLE_PLUGIN_AUTOLOAD']=='1' and 'PYTEST_ADDOPTS' not in env and 'PYTEST_PLUGINS' not in env
         Path(json.loads(command[-1])[2]).write_text(json.dumps({'kind':'official-tests','exit_code':0}),encoding='utf-8')
-        return SimpleNamespace(returncode=0)
-    monkeypatch.setattr(subprocess,'run',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')
+        return {'returncode':0, 'worker_process_exit_code':0, 'error':None,
+                'error_type':None, 'process_control':{'closed':True}}
+    monkeypatch.setattr(run_upstream_tests,'run_worker',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')
     monkeypatch.setattr(sys,'argv',['runner','--backend','torch','--suite','sampler-contracts','--output',str(target)])
     assert run_upstream_tests.main()==0 and seen['called']
 

@@ -56,7 +56,9 @@ def test_source_failure_still_writes_a_new_external_failure_record(tmp_path, mon
     assert record['exit_code'] != 0 and record['error_type'] == 'ValueError'
     assert record['selected_file_count'] == 1
     assert record['file_collection']['tests/missing.py']['execution'] == 'not_executed'
-    assert len(record['measurement_source_sha256']) == 5
+    assert set(record['measurement_source_sha256']) == {
+        'tools/run_upstream_tests.py','tools/runtime_context.py','tools/device_runtime.py',
+        'tools/unit_evidence.py','tools/unit_recipe.py','tools/worker_process.py','tools/posix_worker.py'}
 
 
 def test_exit_failure_keeps_the_updated_identity(tmp_path, monkeypatch):

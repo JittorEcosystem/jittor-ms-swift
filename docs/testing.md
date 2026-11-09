@@ -30,6 +30,8 @@ Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.j
 
 最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
 
+执行器在删除外部测试目录前关闭其实际拥有的进程树。Linux 使用独立 session 和仅监管该 worker 的 subreaper；按内核子进程列表追踪后代，包含另建 session 或父进程退出后的孤儿，并通过 pidfd 定向终止。监管器在启动 worker 前设定父进程死亡通知，控制器被操作系统终止后也会收束其拥有的后代。Windows 先挂起 worker，加入专属 kill-on-close Job Object 后才恢复执行，并等待已拥有的进程句柄真正终止。超时仍返回124，取消返回130，启动、监管或清理失败均保留非零结果；正常退出后遗留的后台进程也会被收束并记录为失败。`process_control` 保留实际启动PID、监管器/worker退出状态和清理结果；原始worker JSON及其SHA256保持独立。进程收束不补足张量、线程或多进程的设备观测，也不授予设备支持。
+
 ```bash
 python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --output "$STATE/official-jittor.audit.json"
 ```

@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 385,
-  "skipped": 12,
+  "passed": 404,
+  "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
   "runtime_source_sha256": {
@@ -11,15 +11,16 @@
   "test_fixture_sha256": {},
   "workflow_tool_sha256": {
     "tests/_framework_receipts.py": "d562d8eeca4c59a3eeba8d8c8ce7beefcae9e6e0ade85e9413df775c3999638a",
+    "tests/_process_tree_fixture.py": "10bb02778cd4eaccd19c7326c603587dc7ee7740a59e1acabf55827f56c1786c",
     "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tests/test_ascend_execution.py": "cee9d5826318bf39c49fb114de9055d086e725b8f51eb010c1a2b0c6f2211795",
+    "tests/test_ascend_execution.py": "c365e0e3d0ed5dee7d7c6e14a2e9d9828e6ffc447c6f3d23bd87c2cd0c179f38",
     "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f",
     "tests/test_check_unit_evidence.py": "f6ef970db02f6a3a832d8bfa9768229be1e023b611a6e47bd0641a690b2ada28",
-    "tests/test_contracts.py": "ab8dc849b8220cddfb4dc11dcf50e4b28e7b26c7077b9fbeb991ba8fffd8e226",
+    "tests/test_contracts.py": "bb1c563ced77981678155cd3037a62ed3d6fd4ce77ee36913b2ce4660f905366",
     "tests/test_ecosystem_swift.py": "1359866e03c949ea55afa3c416d3bcb51949a03c0c992b05779e284090d1f2ab",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_official_launcher.py": "6331607e1158a4f3a1f7eb95e4caa44e375e97f8d50cdfc0857d68f18322cc61",
+    "tests/test_official_launcher.py": "c8e3ecc0b1acd48e99aaa56e248705c374b667020a55ab3c01923170d9a6c8c9",
     "tests/test_official_test_bindings.py": "41b8f8f7346434b3df89344b45ed30e148398723af297bc5c355f257e35112b3",
     "tests/test_recipe_consistency.py": "254b81108eb57f76d9c9db21e360cb81cf7ca9c510e1dcfdb0d3203f5672c623",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
@@ -29,6 +30,7 @@
     "tests/test_unit_evidence.py": "49d9fb208356564f56659758dad2bfc3b14ee7f3ff7c4c131e8f5d96311d74ed",
     "tests/test_unit_recipe.py": "011198cf1fbd106fe9e17ab69f3aff8d845cab05856a084cb98caf6b2d0897fb",
     "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
+    "tests/test_worker_process.py": "dbec374f2f91225f8db53003fb1e3d237cdab8fb29571a7d43d6e1d800d131ec",
     "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
@@ -40,11 +42,12 @@
     "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
     "tools/device_runtime.py": "4d62b11ceb5941726601249af655a6558a5d0ee5b0d7ee0476894b38c4d07cd6",
     "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
+    "tools/posix_worker.py": "ccb8a6a1fd3ea25e14feaf5459be4c9f39e648318fe9a96137ec40319349e73c",
     "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
     "tools/provision_training.py": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
     "tools/run_host_tests.py": "0804c034741ceeb4e12d785b6d4d2edb774d9afc737f0a71a86b5b2ca558d8c0",
     "tools/run_training_protocol.py": "45e9fccf53714dae29e497a59e18f9b40120a2b98cd769855768be93a8793b02",
-    "tools/run_upstream_tests.py": "d56e1db1f575eec10b17dcb20d02d28f83329c3478d612a2fa94218a3b1e687b",
+    "tools/run_upstream_tests.py": "5db7e34624cb8f58174b4bb993cf79c52f999d6fbe5236819f0608a0b1aa4ca0",
     "tools/runtime_context.py": "4c9308d9151315ecb0528ee130a4cf6068c4b3be243f35859d8c82ff60aa14f9",
     "tools/support_matrix.py": "7c560064cbfcdc0dc324d850bc01c28192e51142fecc574c5d30ad871e5fe44d",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
@@ -55,7 +58,8 @@
     "tools/unit_evidence.py": "317ea42316a171a9bd76e4f7ec14b03713da2cf9e1bbfbfd846c4c2e0094eac1",
     "tools/unit_recipe.py": "86720f1700decebee5561d8251ac795f43df02189c3f1658e026c994027bc86f",
     "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
-    "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361"
+    "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
+    "tools/worker_process.py": "a04a046d08432ee1a8b63777a35e0e8857a5713eda9f48531b2ac0d526d03eaf"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
@@ -203,7 +207,7 @@
       "masked_tokens": 1,
       "prediction_sample_id": "5b11ea2384e142c0",
       "prediction": "Hello is a greeting that is used to",
-      "reference": "你好。",
+      "reference": "\u4f60\u597d\u3002",
       "eval_rouge_l": 0.0,
       "eval_bleu_4": 0.0,
       "raw_evidence": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-26/runs/base-chat-generate-153785/",
@@ -218,7 +222,7 @@
       "skipped": 0,
       "device_execution": false,
       "raw_log_sha256": "fb346017242dea77113fe409a0d2f6a4465a6ae56938c9d0f19867e5cfa0d7bd",
-      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-host311-validation.log",
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/\u6e05\u534e/jittor/artifacts/cuda-adaptation-board/evidence/CUDA-15-host311-validation.log",
       "test_command": "/private/tmp/msw-publish-host311/bin/python tools/run_host_tests.py",
       "host_python": "3.11.18",
       "host_selection": [
@@ -255,7 +259,7 @@
       "skipped": 12,
       "device_execution": false,
       "raw_log_sha256": "6fcc3df02c19a795a345d81ead0a2016af3f1352ef6773e325d1af7fc1998e51",
-      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/hw-adaptation-board/reuse-review/main-status-host-tests-20261108.log",
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/\u6e05\u534e/jittor/artifacts/hw-adaptation-board/reuse-review/main-status-host-tests-20261108.log",
       "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
       "host_python": "3.11.18",
       "host_selection": [
@@ -294,7 +298,7 @@
       "skipped": 12,
       "device_execution": false,
       "raw_log_sha256": "5b1d721b7e737dbef22d28140c68ea9a2f2d8974262d6d5802cae24bb544351f",
-      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/host-tests.log",
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/\u6e05\u534e/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/host-tests.log",
       "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
       "host_python": "3.11.18",
       "host_selection": [
@@ -369,7 +373,7 @@
       "host_selection": [
         "tests"
       ],
-      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/concise-status-host-tests.log",
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/\u6e05\u534e/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/concise-status-host-tests.log",
       "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
       "host_python": "3.11.18"
     },
@@ -774,5 +778,21 @@
     "formal_count_increment": 0
   },
   "host_platform": "Windows; source/tool contracts only",
-  "framework_source_role": "Declared recipe only; host validation does not import the framework"
+  "framework_source_role": "Declared recipe only; host validation does not import the framework",
+  "host_validation_runs": {
+    "windows": {
+      "passed": 401,
+      "skipped": 16,
+      "failed": 0,
+      "device_execution": false,
+      "junit_sha256": "f0b094162808b2dd16532e0c37ae5cea31cb7e5ba42984cfe667d3330729ab27"
+    },
+    "linux-aarch64": {
+      "passed": 404,
+      "skipped": 13,
+      "failed": 0,
+      "device_execution": false,
+      "junit_sha256": "46b0fa58c7f1121db98d54f85abca9f84a40725e7d7a7099b88f9dbe9678f996"
+    }
+  }
 }

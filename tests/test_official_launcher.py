@@ -15,8 +15,10 @@ def configure(monkeypatch, tmp_path, behavior):
         '--node','tests/utils/test_teacher_advantage.py','--output',str(output)])
     def execute(command, **kwargs):
         worker_output=Path(json.loads(command[-1])[2])
-        return behavior(command,worker_output,kwargs)
-    monkeypatch.setattr(runner.subprocess,'run',execute)
+        result=behavior(command,worker_output,kwargs)
+        return {'returncode':result.returncode, 'worker_process_exit_code':result.returncode,
+                'error':None, 'error_type':None, 'process_control':{'closed':True}}
+    monkeypatch.setattr(runner,'run_worker',execute)
     return output
 
 
@@ -60,3 +62,51 @@ def test_worker_cannot_return_non_object_evidence(monkeypatch,tmp_path):
     output=configure(monkeypatch,tmp_path,invalid)
     assert runner.main()!=0
     assert 'object' in json.loads(output.read_text(encoding='utf-8'))['worker_receipt_error']
+
+
+@pytest.mark.parametrize('failure,code', [(OSError('cannot start worker'),1), (KeyboardInterrupt(),130)])
+def test_parent_exception_writes_failure_receipt(monkeypatch,tmp_path,failure,code):
+    def reject(*_):
+        raise failure
+    output=configure(monkeypatch,tmp_path,reject)
+    assert runner.main()==code
+    record=json.loads(output.read_text(encoding='utf-8'))
+    assert record['launcher_exit_code']==record['exit_code']==code
+    assert record['launcher_error_type']==type(failure).__name__
+    assert record['missing_worker_receipt'] is True
+
+
+def test_temporary_tree_cleanup_error_cannot_remove_final_receipt(monkeypatch,tmp_path):
+    original=runner.tempfile.TemporaryDirectory
+
+    class BrokenCleanup(original):
+        def __exit__(self,*args):
+            super().__exit__(*args)
+            raise OSError('temporary cleanup failed')
+
+    def success(command,worker_output,kwargs):
+        worker_output.write_text('{"kind":"official-tests","exit_code":0}',encoding='utf-8')
+        return SimpleNamespace(returncode=0)
+
+    output=configure(monkeypatch,tmp_path,success)
+    monkeypatch.setattr(runner.tempfile,'TemporaryDirectory',BrokenCleanup)
+    assert runner.main()==1
+    record=json.loads(output.read_text(encoding='utf-8'))
+    assert record['launcher_exit_code']==record['exit_code']==1
+    assert record['worker_reported_exit_code']==0
+    assert record['launcher_error_type']=='OSError'
+    assert 'cleanup failed' in record['launcher_error']
+
+
+def test_measurement_identity_includes_process_supervision_sources(monkeypatch,tmp_path):
+    def stop_before_runtime():
+        raise RuntimeError('host-only stop before framework runtime')
+
+    monkeypatch.setattr(runner,'check',stop_before_runtime)
+    output=tmp_path/'failed-worker.json'
+    with pytest.raises(RuntimeError,match='host-only stop'):
+        runner.execute('torch','cpu',output,['tests/utils/test_teacher_advantage.py'])
+    record=json.loads(output.read_text(encoding='utf-8'))
+    for name in ('tools/worker_process.py','tools/posix_worker.py'):
+        assert record['measurement_source_sha256'][name] == hashlib.sha256((runner.ROOT/name).read_bytes()).hexdigest()
+    assert record['exit_code'] != 0
