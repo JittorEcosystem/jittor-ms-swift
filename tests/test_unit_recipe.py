@@ -74,3 +74,26 @@ def test_unknown_runtime_source_mapping_requires_explicit_review(local_profile):
     identities={'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
     with pytest.raises(ValueError,match='requires review'):
         validate_installed_changes({'profile':profile},identities)
+
+
+@pytest.mark.parametrize('source', ['MANIFEST.in', 'compat/MANIFEST.in'])
+def test_source_manifests_remain_hash_bound_without_a_fictitious_runtime_file(local_profile,source):
+    config,profile,path,root=local_profile
+    profile['changed_files_sha256'][source]='e'*64
+    path.write_text(json.dumps(profile))
+    _,receipt=candidate_recipe(config,'ascend',root)
+    assert receipt['profile']['changed_files_sha256'][source]=='e'*64
+    assert receipt['sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
+    identities={'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
+    validate_installed_changes(receipt,identities)
+    identities['jittor-compat']['files_sha256'].clear()
+    with pytest.raises(ValueError,match='installers/core.py'):
+        validate_installed_changes(receipt,identities)
+
+
+def test_nested_manifest_name_cannot_bypass_runtime_ownership(local_profile):
+    _,profile,_,_=local_profile
+    profile['changed_files_sha256']['compat/torch/MANIFEST.in']='e'*64
+    identities={'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
+    with pytest.raises(ValueError,match='compat/torch/MANIFEST.in'):
+        validate_installed_changes({'profile':profile},identities)

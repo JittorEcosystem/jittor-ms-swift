@@ -45,6 +45,11 @@ def candidate_recipe(config, device, root=ROOT):
 def validate_installed_changes(provenance, identities):
     """Bind every declared runtime source change to the real installed RECORD."""
     for source, expected in provenance['profile']['changed_files_sha256'].items():
+        # Source-distribution manifests stay bound to the full source profile
+        # and external Git bundle. They are build inputs, not installed modules.
+        # Keep these exact names: a nested file must still pass runtime mapping.
+        if source in ('MANIFEST.in', 'compat/MANIFEST.in'):
+            continue
         if source.startswith(('tests/','compat/tests/','docs/','agent/')):
             continue
         if source.startswith('compat/'):
