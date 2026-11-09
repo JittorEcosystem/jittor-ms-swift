@@ -4,6 +4,7 @@ from email.parser import BytesParser
 import hashlib
 import importlib
 import importlib.metadata
+from importlib.metadata import DistributionFinder, MetadataPathFinder, PathDistribution
 import os
 import sys
 import platform
@@ -63,8 +64,7 @@ def _directory_binding(path):
                 device=value.st_dev, inode=value.st_ino)
 
 
-def _installation_identity(name):
-    dist = importlib.metadata.distribution(name)
+def _path_installation_identity(name, dist):
     directory = Path(dist._path)
     root = Path(dist.locate_file(''))
     before = (_directory_binding(directory), _directory_binding(root))
@@ -84,17 +84,44 @@ def _installation_identity(name):
                 metadata_files=files)
 
 
+def _installation_identity(name, search_path=None):
+    # distribution(name) dispatches through third-party sys.meta_path finders.
+    # A compat shim may intentionally expose virtual public Torch metadata;
+    # this guard instead measures the actual installed filesystem identities.
+    paths = _installation_search_path() if search_path is None else search_path
+    context = DistributionFinder.Context(name=name, path=paths)
+    distributions = list(MetadataPathFinder.find_distributions(context))
+    if not distributions:
+        raise importlib.metadata.PackageNotFoundError(name)
+    candidates = []
+    for dist in distributions:
+        # Keep standard-library path discovery order, including duplicates.
+        # Archive/virtual metadata cannot silently stand in for a real directory.
+        actual = PathDistribution(Path(dist._path))
+        candidates.append(_path_installation_identity(name, actual))
+    return dict(candidates[0], metadata_discovery='stdlib filesystem MetadataPathFinder/PathDistribution',
+                distribution_candidates=candidates)
+
+
+def _installation_search_path():
+    # Empty and relative entries bind to this snapshot's actual cwd. Python's
+    # module path ignores non-string entries; do not invoke arbitrary __fspath__.
+    return [os.path.abspath(value or os.curdir) for value in sys.path if isinstance(value, str)]
+
+
 def installation_snapshot(names):
     """Read only selected installed distributions; absent optional packages are None.
 
     This metadata identity guard does not import packages or rehash all runtime
     payloads. Existing source/RECORD ownership and device checks remain required.
     """
-    importlib.invalidate_caches()
+    # Do not call unrelated meta-path finder hooks, even for invalidation.
+    MetadataPathFinder.invalidate_caches()
+    search_path = _installation_search_path()
     identities, errors = {}, {}
     for name in names:
         try:
-            identities[name] = _installation_identity(name)
+            identities[name] = _installation_identity(name, search_path)
         except importlib.metadata.PackageNotFoundError:
             identities[name] = None
         except Exception as failure:
@@ -135,6 +162,7 @@ def _installation_guard(config, record, required=()):
                    {_canonical_distribution(config['package'])})
     record['installation_identity_scope'] = names
     record['installation_identity_required'] = required
+    record['installation_search_path_before'] = _installation_search_path()
     before, before_errors = installation_snapshot(names)
     record['installation_identity_before'] = before
     record['installation_identity_errors'] = {'before': before_errors}
@@ -150,6 +178,7 @@ def _installation_guard(config, record, required=()):
         yield
     finally:
         primary = sys.exc_info()[1]
+        record['installation_search_path_after'] = _installation_search_path()
         after, after_errors = installation_snapshot(names)
         record['installation_identity_after'] = after
         record['installation_identity_errors']['after'] = after_errors

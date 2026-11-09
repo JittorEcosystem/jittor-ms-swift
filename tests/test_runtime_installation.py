@@ -1,8 +1,8 @@
 """Real temporary installation metadata; synthetic reports grant no device support."""
 from contextlib import contextmanager
 import hashlib
-import importlib.metadata
 import json
+import sys
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -37,14 +37,14 @@ def installed(tmp_path, monkeypatch):
                      'huggingface-hub': '0.36.2', 'tokenizers': '0.22.2'})
     paths = {name: distribution(tmp_path/'site', name, version) for name, version in versions.items()}
 
-    def lookup(name):
-        name = runtime._canonical_distribution(name)
-        if name not in paths:
-            raise importlib.metadata.PackageNotFoundError(name)
-        return importlib.metadata.PathDistribution(paths[name])
+    monkeypatch.syspath_prepend(str(tmp_path/'site'))
+    return SimpleNamespace(config=config, paths=paths, root=tmp_path)
 
-    monkeypatch.setattr(runtime.importlib.metadata, 'distribution', lookup)
-    return SimpleNamespace(config=config, paths=paths, root=tmp_path, lookup=lookup)
+
+def remove_metadata(directory):
+    for path in directory.iterdir():
+        path.unlink()
+    directory.rmdir()
 
 
 @pytest.mark.parametrize('filename', ['METADATA', 'RECORD', 'direct_url.json', 'INSTALLER', 'WHEEL', 'REQUESTED'])
@@ -64,11 +64,12 @@ def test_same_version_metadata_changes_cannot_pass(installed, filename):
     assert 'initial-secret' not in json.dumps(record)
 
 
-def test_same_version_root_replacement_is_visible(installed):
+def test_same_version_root_replacement_is_visible(installed,monkeypatch):
     record = {}
     with pytest.raises(RuntimeError, match='installation identity changed'):
         with runtime._installation_guard(installed.config, record):
             installed.paths['transformers'] = distribution(installed.root/'replacement', 'transformers', '4.57.6')
+            monkeypatch.syspath_prepend(str(installed.root/'replacement'))
     assert record['recipe_versions_before'] == record['recipe_versions_after']
     assert 'installation_root' in record['installation_identity_changes']['transformers']
 
@@ -111,7 +112,7 @@ def test_optional_dependency_installation_changes_fail(installed, change):
             if change == 'appear':
                 installed.paths['math-verify'] = distribution(installed.root/'site', 'math-verify', '0.8.0')
             else:
-                del installed.paths['math-verify']
+                remove_metadata(installed.paths.pop('math-verify'))
     assert record['installation_identity_changes']['math-verify'] == ('appeared' if change == 'appear' else 'disappeared')
 
 
@@ -161,11 +162,18 @@ def test_bootstrap_failure_still_updates_shared_record(installed, monkeypatch):
 @pytest.mark.parametrize('backend,device,missing', [('torch', 'cpu', 'torch'),
     ('torch', 'ascend', 'torch-npu'), ('jittor', 'cpu', 'jittor-compat')])
 def test_active_framework_metadata_is_required_even_before_bootstrap(installed, backend, device, missing):
-    del installed.paths[missing]
+    remove_metadata(installed.paths.pop(missing))
+    # This test's missing framework must not fall through to a developer's
+    # unrelated real installation; bootstrap is rejected before imports.
+    original=sys.path
+    sys.path=[str(installed.root/'site')]
     record = {}
-    with pytest.raises(RuntimeError, match='Missing required runtime installation metadata'):
-        with runtime.runtime(backend, device, 'ms-swift', '4.5.2', record):
-            pytest.fail('missing framework metadata must not reach bootstrap')
+    try:
+        with pytest.raises(RuntimeError, match='Missing required runtime installation metadata'):
+            with runtime.runtime(backend, device, 'ms-swift', '4.5.2', record):
+                pytest.fail('missing framework metadata must not reach bootstrap')
+    finally:
+        sys.path=original
     assert missing in record['installation_identity_required']
     assert record['installation_identity_before'][missing] is None
     assert record['installation_identity_after'][missing] is None
