@@ -11,6 +11,7 @@ import tempfile
 from upstream_inventory import ROOT, SNAPSHOT, LIBRARY, check
 from worker_process import run_worker
 from test_materializer import materialize_tests, verify_materialized_assets, check_sources
+import asset_access
 
 def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
@@ -38,7 +39,8 @@ def seed_value(value):
         raise argparse.ArgumentTypeError('seed must fit PYTHONHASHSEED and NumPy: 0 through 2**32-1')
     return value
 
-def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0):
+def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
+            allow_network_assets=False, asset_manifest=None):
     path = Path(evidence).resolve()
     if path.exists() or path == ROOT or ROOT in path.parents:
         raise ValueError('Evidence must be a new external file')
@@ -55,7 +57,15 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     record['selected_file_count'] = len(record['file_collection'])
     tracer = None
     identity = None
+    previous_flags = {name:os.environ.get(name) for name in asset_access.OFFLINE_FLAGS}
+    os.environ.update(asset_access.offline_environment(allow_network_assets))
     try:
+        record['asset_access_policy_before'] = asset_access.policy(allow_network_assets,asset_manifest)
+        record['execution_configuration']['asset_access_policy'] = record['asset_access_policy_before']
+        if allow_network_assets:
+            record['network_assets_before'] = asset_access.snapshot(asset_manifest)
+            if not record['network_assets_before']['verified']:
+                raise ValueError('External input manifest failed before execution')
         from runtime_context import runtime
         from device_runtime import tensor_device
         from unit_evidence import NodeEvidence
@@ -131,6 +141,24 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         if tracer is not None:
             record['node_placement'] = tracer.placements
         try:
+            record['asset_access_policy_after'] = asset_access.policy(allow_network_assets,asset_manifest)
+            if allow_network_assets:
+                record['network_assets_after'] = asset_access.snapshot(asset_manifest,record.get('network_assets_before'))
+            if not asset_access.receipt_valid(record,record.get('asset_access_policy_before')):
+                raise ValueError('Input access policy or asset identity changed during execution')
+        except Exception as failure:
+            asset_error = failure
+            record.setdefault('network_asset_errors',[]).append({'error_type':type(failure).__name__,'error':str(failure)})
+            record['exit_code'] = 1
+            if error is None:
+                record.update(error=str(failure),error_type=type(failure).__name__)
+        finally:
+            for name,value in previous_flags.items():
+                if value is None:
+                    os.environ.pop(name,None)
+                else:
+                    os.environ[name] = value
+        try:
             record['test_asset_sources_after'] = verify_materialized_assets(
                 Path.cwd(),nodes,expected=record.get('test_asset_sources_before'))
         except Exception as failure:
@@ -140,7 +168,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             if error is None:
                 record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py'):
             if source.is_file():
                 record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:
@@ -175,10 +203,14 @@ def main():
     p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
     p.add_argument('--seed', type=seed_value, default=0)
     p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
+    p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
+    p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
     p.add_argument('--output', type=Path, required=True, help='New external evidence JSON; never overwritten')
     args = p.parse_args()
     if args.timeout <= 0:
         p.error('--timeout must be positive')
+    if bool(args.allow_network_assets) != bool(args.asset_manifest):
+        p.error('--allow-network-assets and --asset-manifest must be used together')
     nodes = selection(args.suite, args.node, args.all_official_tests)
     if args.output.exists() or ROOT == args.output.resolve() or ROOT in args.output.resolve().parents:
         p.error('Output must be a new file outside the repository')
@@ -193,7 +225,7 @@ def main():
     for key in ('PYTEST_ADDOPTS', 'PYTEST_PLUGINS'):
         env.pop(key, None)
     env.update(PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
-    env.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', MODELSCOPE_OFFLINE='1')
+    env.update(asset_access.offline_environment(args.allow_network_assets))
     env['PYTHONHASHSEED'] = str(args.seed)
     if args.backend == 'jittor' and args.device == 'ascend':
         # The single-process trace contract cannot cover an idle compiler pool.
@@ -204,13 +236,21 @@ def main():
     code, launch_error, launch_error_type = 1, None, None
     launch = None
     materialization = {}
+    input_assets = {}
+    expected_policy = None
     try:
+        expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env)
+        if args.allow_network_assets:
+            input_assets['before'] = asset_access.snapshot(args.asset_manifest)
+            if not input_assets['before']['verified']:
+                raise ValueError('External input manifest failed before worker launch')
         with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
             work = Path(directory)
             materialization['before'] = materialize_tests(work,nodes)
             env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
-            options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed]
+            options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
+                       args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
             launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                 env=env,cwd=work,timeout=args.timeout)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
@@ -222,6 +262,13 @@ def main():
         code, launch_error_type, launch_error = 130, 'KeyboardInterrupt', 'Official test launcher interrupted'
     except Exception as error:
         code, launch_error_type, launch_error = code or 1, type(error).__name__, str(error)
+    finally:
+        if args.allow_network_assets:
+            input_assets['after'] = asset_access.snapshot(args.asset_manifest,input_assets.get('before'))
+            if not input_assets['after']['verified']:
+                code = code or 1
+                launch_error_type = launch_error_type or 'ValueError'
+                launch_error = launch_error or 'External input manifest failed after worker execution'
     record = {'kind':'official-collection' if args.collect_only else 'official-tests',
               'backend':args.backend,'device':args.device,'collected':[],'reports':[],
               'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
@@ -244,6 +291,11 @@ def main():
                     code = code or 1
                     record.update(exit_code=code, worker_receipt_error=
                                   'Successful worker receipt contradicts installation identity evidence')
+                if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before')):
+                    code = code or 1
+                    record['exit_code'] = code
+                    record.setdefault('worker_receipt_error',
+                                      'Successful worker receipt contradicts input access policy evidence')
         except (ValueError, OSError) as error:
             record.update(exit_code=code or 1,worker_receipt_error=str(error))
         record['worker_receipt'] = {'path':str(worker_output),
@@ -251,6 +303,8 @@ def main():
     else:
         record['missing_worker_receipt'] = True
     record['launcher_exit_code'] = code
+    record['launcher_asset_access_policy'] = expected_policy
+    record['launcher_network_assets'] = input_assets
     record['test_materialization'] = materialization
     if launch is not None:
         record['worker_process_exit_code'] = launch['worker_process_exit_code']

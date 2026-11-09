@@ -56,6 +56,14 @@ python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --outp
 
 ## 固定训练协议（从主仓迁入）
 
+### 官方测试的显式在线输入资产
+
+官方 runner 默认将四个 SDK 开关（`HF_HUB_OFFLINE`、`HF_DATASETS_OFFLINE`、`TRANSFORMERS_OFFLINE`、`MODELSCOPE_OFFLINE`）设为 `1`。数据已经缓存时，SDK 仍可能需要实时 Hub 元数据重建带哈希的 builder 配置。审查过的整文件输入流程可显式使用 `--allow-network-assets --asset-manifest "$STATE/inputs.json"`，将 worker 四个开关统一设为 `0`。原测试字节、SDK 调用、断言、安装守卫和张量观测保持完整。父进程与 worker 保存所选策略、实际前后开关、去除凭据的配置 endpoint，以及仓外清单的 SHA256；成功 worker 缺少这些证据仍会被拒绝。
+
+仓外 JSON 清单包含 `schema_version: 1`、`cache_roots`（已存在的仓外绝对目录）、`immutable_files`（包含整数 `root` 索引、相对 `path`、`bytes`、`sha256` 的对象）及 `input_receipts`（包含仓外 `path`、`sha256`、`dataset`、`rows`、`content_sha256` 的对象）。输入回执必须是保留的、成功完成安装身份守卫的资产准备 JSON。已准备的 `AI-ModelScope/alpaca-gpt4-data-zh#20` 输入对应7734原始 online 回执，绑定20条预处理数据，内容 SHA256 为 `f2040a0a65c585104290d3f0e879a782aba4e9ac73500adeab16feae3a023278`；其独立 offline 阶段失败，仍保留为失败。将真实准备的 Arrow/数据载荷列为不可变文件，不伪造缓存别名，也不改 SDK 配置使其加载。
+
+launcher 与 worker 均在执行前后核验声明缓存根下的文件哈希，记录新增、删除和修改，拒绝清单、准备回执或不可变载荷身份改变。失败及异常路径仍保存 after 事实和原 pytest 结果或异常。仓外批次继续固定 `PIP_CONSTRAINT` 并使用配套安装守卫；本开关只允许输入访问，不授权改包。实时 SDK 元数据、重定向及新增下载属于明确保留的在线范围；两个盘点边界的哈希相同不证明远端输入全程不可变。准备样本摘要用于来源记录，不证明后续在线测试收到相同数据。本模式本身不授予数值、训练或设备支持。
+
 完整数值协议由本仓 `tools/training/` 和 `tools/run_training_protocol.py` 维护；不依赖主仓测试目录，也不复制测速入口。`benchmark.py` 仍负责测速；本协议检查同权重、种子 0/7/19、完整请求梯度和三步参数轨迹。
 
 ```bash

@@ -10,6 +10,8 @@ import tempfile
 from unittest.mock import patch
 
 import runtime_context
+import asset_access
+import os
 
 
 def host_installation_receipt(tmp_path, *, backend='torch', device='cpu'):
@@ -41,4 +43,6 @@ def host_installation_receipt(tmp_path, *, backend='torch', device='cpu'):
         with runtime_context._installation_guard(config, record, required):
             pass
     assert runtime_context.installation_receipt_valid(record)
+    policy = asset_access.policy(environ=dict(os.environ, **asset_access.offline_environment(False)))
+    record.update(asset_access_policy_before=policy,asset_access_policy_after=policy)
     return record
