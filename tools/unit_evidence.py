@@ -31,6 +31,10 @@ _METADATA_ERRORS = (AttributeError, RuntimeError, TypeError, ValueError, Overflo
 # Exact builtins cannot contain tensor attributes. Subclasses remain eligible:
 # a string/int subclass may have a framework-owned __dict__ with tensor state.
 _ATOMIC_TYPES = frozenset((str, bytes, bytearray, int, float, complex, bool, type(None)))
+# Bound the I/O buffer, never the trace or observation count. Lifecycle records
+# are explicitly flushed so partial runs retain their completed phases.
+_TRACE_BUFFER_BYTES = 64 * 1024
+_FLUSH_EVENTS = frozenset(("node_start", "lifecycle", "node_finish", "observation_error"))
 
 
 def _under(path, root):
@@ -115,8 +119,28 @@ class NodeEvidence:
                "thread_id": threading.get_ident(), "time_ns": time.monotonic_ns(), **payload}
         # No line/observation cap: raw data are complete for the stated profiler.
         with self._lock:
-            self._stream.write(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n")
-            self._events += 1
+            if self._trace_error is not None:
+                raise RuntimeError("Node trace previously failed") from self._trace_error
+            try:
+                line = json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n"
+                if self._stream.write(line) != len(line):
+                    raise OSError("Incomplete node trace write")
+                if event in _FLUSH_EVENTS:
+                    self._stream.flush()
+                self._events += 1
+            except BaseException as error:
+                # CPython may disable a profiler after a callback exception.
+                # Keep a permanent error so finish cannot publish that trace.
+                self._trace_error = error
+                self._capturing = False
+                raise
+
+    def _close_trace(self):
+        """Attempt both operations; either failure prevents a receipt."""
+        try:
+            self._stream.flush()
+        finally:
+            self._stream.close()
 
     def start(self, nodeid):
         if self._node is not None or any(observer._node is not None for observer in tuple(_ACTIVE)):
@@ -128,10 +152,11 @@ class NodeEvidence:
         source = self._source(nodeid)
         self.trace_root.mkdir(parents=True, exist_ok=True)
         path = self.trace_root / (hashlib.sha256(nodeid.encode("utf-8")).hexdigest() + ".jsonl")
-        stream = path.open("x", encoding="utf-8", newline="\n", buffering=1)
+        stream = path.open("x", encoding="utf-8", newline="\n", buffering=_TRACE_BUFFER_BYTES)
         self._owner_pid, self._owner_thread = os.getpid(), threading.get_ident()
         self._node, self._source_path, self._trace_path = nodeid, source, path
         self._stream = stream
+        self._trace_error = None
         self._events = self._observations = self._qualifying = 0
         self._devices, self._physical = Counter(), Counter()
         self._errors, self._lifecycle, self._spawn_events = [], [], []
@@ -143,13 +168,20 @@ class NodeEvidence:
         self._foreign_accelerators = set()
         self._previous_profile = sys.getprofile()
         self._previous_thread_profile = threading.getprofile()
-        self._write("node_start", platform=self.device, source=str(source),
-                    source_sha256=self._source_hashes[str(source)],
-                    owner_thread=self._owner_thread,
-                    existing_threads=sorted(self._initial_threads),
-                    existing_child_pids=sorted(self._initial_children),
-                    synchronization="none; observation does not evaluate or synchronize tensors",
-                    observation_scope="Python-visible test/framework frame locals, returns, builtin containers and module parameters/buffers; opaque native temporaries are not observed")
+        try:
+            self._write("node_start", platform=self.device, source=str(source),
+                        source_sha256=self._source_hashes[str(source)],
+                        owner_thread=self._owner_thread,
+                        existing_threads=sorted(self._initial_threads),
+                        existing_child_pids=sorted(self._initial_children),
+                        synchronization="none; observation does not evaluate or synchronize tensors",
+                        observation_scope="Python-visible test/framework frame locals, returns, builtin containers and module parameters/buffers; opaque native temporaries are not observed")
+        except BaseException:
+            try:
+                self._close_trace()
+            finally:
+                self._node = None
+            raise
         _install_audit()
         _ACTIVE.add(self)
         self._capturing = True
@@ -351,6 +383,22 @@ class NodeEvidence:
         sys.setprofile(self._previous_profile)
         threading.setprofile(self._previous_thread_profile)
         _ACTIVE.discard(self)
+        try:
+            if self._trace_error is not None:
+                raise RuntimeError("Node trace previously failed") from self._trace_error
+            record = self._finish_record(nodeid, reports, profile_replaced, thread_profile_replaced)
+        finally:
+            try:
+                self._close_trace()
+            finally:
+                self._node = None
+        # Publish only after every row, explicit flush, close and hash succeeds.
+        record["trace_sha256"] = _sha(self._trace_path)
+        record["trace_events"] = self._events
+        self.placements[nodeid] = record
+        return record
+
+    def _finish_record(self, nodeid, reports, profile_replaced, thread_profile_replaced):
         if reports is not None:
             for report in reports:
                 if report.get("nodeid", nodeid) == nodeid:
@@ -393,9 +441,4 @@ class NodeEvidence:
                   "synchronization": "none; no tensor evaluation or synchronization added by observation",
                   "trace_path": str(self._trace_path)}
         self._write("node_finish", placement=record)
-        self._stream.close()
-        record["trace_sha256"] = _sha(self._trace_path)
-        record["trace_events"] = self._events
-        self.placements[nodeid] = record
-        self._node = None
         return record

@@ -40,6 +40,8 @@ Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.j
 
 执行器在删除外部测试目录前关闭其实际拥有的进程树。Linux 使用独立 session 和仅监管该 worker 的 subreaper；按内核子进程列表追踪后代，包含另建 session 或父进程退出后的孤儿，并通过最初持有的 pidfd 定向终止。遍历父分支前后核对其原始身份和 pidfd 存活；PID 被复用时丢弃该分支并重试，持续变化则记录失败，监管器回收后也不按旧 PID 重新接管进程。监管器在启动 worker 前设定父进程死亡通知，控制器被操作系统终止后也会收束其拥有的后代。Windows 先挂起 worker，加入专属 kill-on-close Job Object 后才恢复执行，并等待已拥有的进程句柄真正终止。超时仍返回124，取消返回130，启动、监管或清理失败均保留非零结果；正常退出后遗留的后台进程也会被收束并记录为失败。`process_control` 保留实际启动PID、监管器/worker退出状态和清理结果；原始worker JSON及其SHA256保持独立。进程收束不补足张量、线程或多进程的设备观测，也不授予设备支持。
 
+原始 JSONL 使用有界 64 KiB I/O 缓冲，保留全部观测及其序列化顺序；节点开始、每个生命周期报告、观测错误和节点结束均显式刷新。完成或异常清理时先刷新并关闭文件，再发布 placement 回执。写入、短写、刷新或关闭失败均拒绝该节点；强制终止可能留下不完整 trace，缺少完整原始审计及 worker/launcher 回执时不能通过。本改动只调整文件 I/O，不增加张量求值、同步、采样或观测数量上限。主机写盘测量不证明整项测试提速或设备支持。
+
 ```bash
 python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --output "$STATE/official-jittor.audit.json"
 ```
@@ -51,6 +53,14 @@ python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --outp
 本地 `tool-contracts` 场景只覆盖受控 fixture 与工具负向测试，作为维护记录保留。
 
 **代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。
+
+## 官方测试的显式在线输入资产
+
+官方 runner 默认将四个 SDK 开关（`HF_HUB_OFFLINE`、`HF_DATASETS_OFFLINE`、`TRANSFORMERS_OFFLINE`、`MODELSCOPE_OFFLINE`）设为 `1`。数据已经缓存时，SDK 仍可能需要实时 Hub 元数据重建带哈希的 builder 配置。审查过的整文件输入流程可显式使用 `--allow-network-assets --asset-manifest "$STATE/inputs.json"`，将 worker 四个开关统一设为 `0`。原测试字节、SDK 调用、断言、安装守卫和张量观测保持完整。父进程与 worker 保存所选策略、实际前后开关、去除凭据的配置 endpoint，以及仓外清单的 SHA256；成功 worker 缺少这些证据仍会被拒绝。
+
+仓外 JSON 清单包含 `schema_version: 1`、`cache_roots`（已存在的仓外绝对目录）、`immutable_files`（包含整数 `root` 索引、相对 `path`、`bytes`、`sha256` 的对象）及 `input_receipts`（包含仓外 `path`、`sha256`、`dataset`、`rows`、`content_sha256` 的对象）。输入回执必须是保留的、成功完成安装身份守卫的资产准备 JSON。已准备的 `AI-ModelScope/alpaca-gpt4-data-zh#20` 输入对应7734原始 online 回执，绑定20条预处理数据，内容 SHA256 为 `f2040a0a65c585104290d3f0e879a782aba4e9ac73500adeab16feae3a023278`；其独立 offline 阶段失败，仍保留为失败。将真实准备的 Arrow/数据载荷列为不可变文件，不伪造缓存别名，也不改 SDK 配置使其加载。
+
+launcher 与 worker 均在执行前后核验声明缓存根下的文件哈希，记录新增、删除和修改，拒绝清单、准备回执或不可变载荷身份改变。失败及异常路径仍保存 after 事实和原 pytest 结果或异常。仓外批次继续固定 `PIP_CONSTRAINT` 并使用配套安装守卫；本开关只允许输入访问，不授权改包。实时 SDK 元数据、重定向及新增下载属于明确保留的在线范围；两个盘点边界的哈希相同不证明远端输入全程不可变。准备样本摘要用于来源记录，不证明后续在线测试收到相同数据。本模式本身不授予数值、训练或设备支持。
 
 ## 固定训练协议（从主仓迁入）
 
