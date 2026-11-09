@@ -99,7 +99,7 @@ def build():
 def main():
     out = build()
     destination = ROOT / "support/legacy-ascend-task-map.json"
-    destination.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    destination.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(f"wrote {destination}: {len(out['task_rows'])} tasks; {out['counts']}")
 
 

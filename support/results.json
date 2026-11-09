@@ -1,48 +1,63 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 194,
+  "passed": 296,
   "skipped": 12,
   "device_execution": false,
   "runtime_runs": {},
   "runtime_source_sha256": {
-    "jittor_ms_swift/__init__.py": "418a2ba121831a4c5d1dfbb9879f06cec8a259cfb5cf4c954dcb310e87e306d6"
+    "jittor_ms_swift/__init__.py": "11bd47c896424ddff87f2608e21ccd820364bb68834f34e97b98e9d7b0988de3"
   },
   "test_fixture_sha256": {},
   "workflow_tool_sha256": {
-    "tools/runtime_context.py": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
-    "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
-    "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
-    "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
-    "tools/benchmark.py": "866c39335f6ee3af9ec0bf5c70dcfc20d4f17c69b4e802282a76fa04bfca1493",
-    "tools/run_upstream_tests.py": "1132b15b87a48caa84548c6ea4554d424ef8a08b30c921ed11f7f2e01826ab2d",
-    "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
-    "tools/run_host_tests.py": "772e89f16e48141bf52483bc35a5a7339d3c62aa15147951008d99b78621fb3b",
-    "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
-    "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
-    "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
-    "tools/support_matrix.py": "d6e63e8a4b9d7f5c3a16b389202482e1dea97d0bf8395b97b89ea1345bfa9b71",
+    "tests/_framework_receipts.py": "d562d8eeca4c59a3eeba8d8c8ce7beefcae9e6e0ade85e9413df775c3999638a",
     "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
-    "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
-    "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
+    "tests/test_ascend_execution.py": "6aeee55dc9ddae80ad071af52a3e28c361b774e376b0b15d98aaccc4760cd669",
+    "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f",
+    "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
+    "tests/test_ecosystem_swift.py": "1359866e03c949ea55afa3c416d3bcb51949a03c0c992b05779e284090d1f2ab",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
-    "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
-    "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+    "tests/test_recipe_consistency.py": "254b81108eb57f76d9c9db21e360cb81cf7ca9c510e1dcfdb0d3203f5672c623",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
+    "tests/test_swift_training_scorecard.py": "1ce5c7555232dbb264f6078e2eb82d8c9e3fe98586b63c48ba96d9aad3a3bbee",
+    "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
+    "tests/test_training_tools.py": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
+    "tests/test_unit_evidence.py": "6dbca68d4d18eee35c6b8536968d64cf7d96963c3bb1998a5bce078066ed3454",
+    "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
+    "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
+    "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
-    "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f"
+    "tools/benchmark.py": "b7a4e095bbd4fef26f057d9b06287431cfc8b9dd6c505c5647fefa44bf2cf7d0",
+    "tools/build_legacy_ascend_task_map.py": "ab3855b8737ce41fc2436becbad6423240986855abde474da77ddf7fe00f3263",
+    "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
+    "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
+    "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
+    "tools/device_runtime.py": "4d62b11ceb5941726601249af655a6558a5d0ee5b0d7ee0476894b38c4d07cd6",
+    "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
+    "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
+    "tools/provision_training.py": "51c0c408bb984530f338a078dd11cf7292d2a21247245fba48b18bc805806fcf",
+    "tools/run_host_tests.py": "0804c034741ceeb4e12d785b6d4d2edb774d9afc737f0a71a86b5b2ca558d8c0",
+    "tools/run_training_protocol.py": "45e9fccf53714dae29e497a59e18f9b40120a2b98cd769855768be93a8793b02",
+    "tools/run_upstream_tests.py": "c074fd6b543d18a3ea0bbb5c58ffe6c8aad752615af470fe0437c70c3446f7af",
+    "tools/runtime_context.py": "7f0d5adb5463ea35242fe24106ba776144f3e153c29da94da1daf58ac6ffcb47",
+    "tools/support_matrix.py": "8f1cc5fcc76be4dd3f8985f14eb50b85a51cbf538f8d3ab37fa2d4e4c7e154b1",
+    "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+    "tools/training/_ecosystem_runner.py": "9bccb511d899bdaf2f03e9485853ba5d9f91013c9ff96c08d878f064fc0b896e",
+    "tools/training/component_measure.py": "f8497b7e8e47143494a4510bc3d4d406a90413169eb18fe11790a7bc2ab99435",
+    "tools/training/swift_training_probe.py": "4bf3952adc2d7062c18ef50cf9c11125ba1e03e87f4e8ca3c971046f6133e234",
+    "tools/unit_evidence.py": "68f95bbf55113cf120c4d97ee63dcf9ae5d77b189df74548463ba6295cc9bdd4",
+    "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
+    "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361"
   },
-  "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+  "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "dcfb0187259f74e8496e1bf3eb751c776a2b830d8c822e360611c681fdc2b98d",
+  "raw_log_sha256": "6ee56ae94a94ea4c1112d890fd3b2f7e7dcf6ac1eb697dd43e75f5eb04f3d16c",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/concise-status-host-tests.log",
-  "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
+  "raw_log_reference": "external:npu-unit-tests/unit-host-final.log",
+  "test_command": "python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
     "sha256": "003a9f3f16609a4c5513db90509a00b939a9994e67577e5f0d343b4e6afaa5d9"
@@ -54,7 +69,7 @@
       "tests"
     ]
   },
-  "host_python": "3.11.18",
+  "host_python": "3.11.13",
   "bounded_numerical_results": {
     "examples/train/tuners/dora": {
       "task_wide_numerical_result": false,
@@ -304,6 +319,52 @@
         "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
         "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f"
       }
+    },
+    {
+      "retained_before": "TRL 0.26.2 and Ascend unit execution integration",
+      "status": "host_validation_passed",
+      "passed": 194,
+      "skipped": 12,
+      "device_execution": false,
+      "runtime_source_sha256": {
+        "jittor_ms_swift/__init__.py": "418a2ba121831a4c5d1dfbb9879f06cec8a259cfb5cf4c954dcb310e87e306d6"
+      },
+      "test_fixture_sha256": {},
+      "workflow_tool_sha256": {
+        "tools/runtime_context.py": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
+        "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
+        "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
+        "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
+        "tools/benchmark.py": "866c39335f6ee3af9ec0bf5c70dcfc20d4f17c69b4e802282a76fa04bfca1493",
+        "tools/run_upstream_tests.py": "1132b15b87a48caa84548c6ea4554d424ef8a08b30c921ed11f7f2e01826ab2d",
+        "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
+        "tools/run_host_tests.py": "772e89f16e48141bf52483bc35a5a7339d3c62aa15147951008d99b78621fb3b",
+        "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
+        "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
+        "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
+        "tools/support_matrix.py": "d6e63e8a4b9d7f5c3a16b389202482e1dea97d0bf8395b97b89ea1345bfa9b71",
+        "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
+        "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
+        "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
+        "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
+        "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
+        "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
+        "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
+        "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
+        "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+        "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
+        "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
+        "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f"
+      },
+      "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+      "package_version": "2.0.0.dev1",
+      "raw_log_sha256": "dcfb0187259f74e8496e1bf3eb751c776a2b830d8c822e360611c681fdc2b98d",
+      "host_selection": [
+        "tests"
+      ],
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/concise-status-host-tests.log",
+      "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
+      "host_python": "3.11.18"
     }
   ],
   "cuda_server_results_20261109": {
@@ -311,5 +372,7 @@
     "sha256": "d8119fc289f1fec71538dd267171cc4fc4d531e3e02acbeca6f35b1f36c1fa9d",
     "bounded_results": 26,
     "formal_count_increment": 0
-  }
+  },
+  "host_platform": "Windows; source/tool contracts only",
+  "framework_source_role": "Declared recipe only; host validation does not import the framework"
 }

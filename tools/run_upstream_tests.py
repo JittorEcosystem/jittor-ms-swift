@@ -1,5 +1,6 @@
 """Run selected unchanged official tests with explicit backend/device evidence."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -9,9 +10,13 @@ import shutil
 import tempfile
 from upstream_inventory import ROOT, SNAPSHOT, LIBRARY, check
 
-def selection(suite, node):
+def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
-    nodes = suites[suite]['nodes'] if suite else node
+    if all_official:
+        from upstream_inventory import catalog
+        nodes = catalog()['official_test_files']
+    else:
+        nodes = suites[suite]['nodes'] if suite else node
     if not nodes:
         raise ValueError('Choose --suite or at least one --node')
     prefix = check()['test_directory'] + '/'
@@ -24,52 +29,123 @@ def selection(suite, node):
 def has_real_pass(reports):
     return any(r["when"] == "call" and r["outcome"] == "passed" and not r.get("wasxfail") for r in reports)
 
-def execute(backend, device, evidence, nodes):
-    from runtime_context import runtime
+
+def seed_value(value):
+    value = int(value)
+    if not 0 <= value < 2**32:
+        raise argparse.ArgumentTypeError('seed must fit PYTHONHASHSEED and NumPy: 0 through 2**32-1')
+    return value
+
+def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0):
+    path = Path(evidence).resolve()
+    if path.exists() or path == ROOT or ROOT in path.parents:
+        raise ValueError('Evidence must be a new external file')
     record = {'kind': 'official-tests', 'exit_code': 1, 'collected': [], 'reports': [], 'collection_errors': []}
-    lock = check()
-    record['upstream_commit'] = lock['commit']
-    class Evidence:
-        def pytest_collection_finish(self, session):
-            record['collected'] = [item.nodeid for item in session.items]
-        def pytest_collectreport(self, report):
-            if report.failed:
-                record['collection_errors'].append({'nodeid': report.nodeid, 'error': str(report.longrepr)})
-        def pytest_runtest_logreport(self, report):
-            record['reports'].append({'nodeid': report.nodeid, 'when': report.when,
-                'outcome': report.outcome, 'wasxfail': getattr(report, 'wasxfail', None),
-                'detail': str(report.longrepr) if report.longrepr else None})
+    if collect_only:
+        record['kind'] = 'official-collection'
+    record.update(seed=seed, default_device_scope=bool(default_device),
+                  selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
+    record['file_collection'] = {node.split('::', 1)[0]:{'collection_outcome':'not_completed', 'collected_nodes':0,
+        'execution':'not_executed'} for node in nodes}
+    record['selected_file_count'] = len(record['file_collection'])
+    tracer = None
+    identity = None
     try:
-        with runtime(backend, device, LIBRARY, lock['version']) as (_, _, identity):
+        from runtime_context import runtime
+        from device_runtime import tensor_device
+        from unit_evidence import NodeEvidence
+        import random
+        import numpy as np
+        import pytest
+        lock = check()
+        record['upstream_commit'] = lock['commit']
+        class Evidence:
+            def pytest_collection_finish(self, session):
+                record['collected'] = [item.nodeid for item in session.items]
+                for name, file_record in record['file_collection'].items():
+                    selected = [node for node in record['collected'] if node.split('::', 1)[0] == name]
+                    file_record['collected_nodes'] = len(selected)
+                    if not selected and file_record['collection_outcome'] == 'passed':
+                        file_record['execution'] = 'no_pytest_nodes; script entry requires separate execution'
+            def pytest_collectreport(self, report):
+                if report.nodeid in record['file_collection']:
+                    record['file_collection'][report.nodeid]['collection_outcome'] = report.outcome
+                if report.failed:
+                    record['collection_errors'].append({'nodeid': report.nodeid, 'error': str(report.longrepr)})
+            def pytest_runtest_logreport(self, report):
+                name = report.nodeid.split('::', 1)[0]
+                if name in record['file_collection']:
+                    record['file_collection'][name]['execution'] = 'attempted'
+                record['reports'].append({'nodeid': report.nodeid, 'when': report.when,
+                    'outcome': report.outcome, 'wasxfail': getattr(report, 'wasxfail', None),
+                    'detail': str(report.longrepr) if report.longrepr else None})
+                if tracer is not None:
+                    tracer.record_lifecycle(report.nodeid, report.when, report.outcome, getattr(report, 'wasxfail', None))
+            @pytest.hookimpl(hookwrapper=True, tryfirst=True)
+            def pytest_runtest_protocol(self, item, nextitem):
+                random.seed(seed)
+                np.random.seed(seed)
+                active_torch.manual_seed(seed)
+                tracer.start(item.nodeid)
+                try:
+                    yield
+                finally:
+                    tracer.finish(item.nodeid)
+        with runtime(backend, device, LIBRARY, lock['version']) as (active_torch, jt, identity):
             record.update(identity)
-            import pytest
-            status = int(pytest.main(['-c', str(Path.cwd() / 'pytest.ini'), '--confcutdir', str(Path.cwd()),
-                                     '-p', 'no:cacheprovider', '-q', '-ra'] + nodes, plugins=[Evidence()]))
-            if not record['collected'] or not has_real_pass(record['reports']):
+            tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests')
+            previous_device = active_torch.get_default_device() if default_device else None
+            if default_device:
+                active_torch.set_default_device(tensor_device(device))
+            arguments = ['-c', str(Path.cwd() / 'pytest.ini'), '--confcutdir', str(Path.cwd()),
+                         '-p', 'no:cacheprovider', '-q', '-ra', '--continue-on-collection-errors']
+            if collect_only:
+                arguments.append('--collect-only')
+            try:
+                status = int(pytest.main(arguments + nodes, plugins=[Evidence()]))
+            finally:
+                if default_device:
+                    active_torch.set_default_device(previous_device)
+            record['node_placement'] = tracer.placements
+            record['placement_scope'] = 'Observed test tensors only; empty, unmaterialized and unbound worker traces cannot grant device support.'
+            if not record['collected'] or (not collect_only and not has_real_pass(record['reports'])):
                 status = status or 5
         record.update(identity)
         record['exit_code'] = status
         return status
     finally:
         error = sys.exc_info()[1]
+        if identity is not None:
+            record.update(identity)
         if error:
             record.update(error=str(error), error_type=type(error).__name__, exit_code=1)
-        path = Path(evidence)
+        if tracer is not None:
+            record['node_placement'] = tracer.placements
+        record['measurement_source_sha256'] = {}
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py'):
+            if source.is_file():
+                record['measurement_source_sha256'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()
+            else:
+                record.setdefault('missing_measurement_sources', []).append(str(source))
         path.parent.mkdir(parents=True, exist_ok=True)
-        with path.open('x') as f:
+        with path.open('x', encoding='utf-8', newline='\n') as f:
             json.dump(record, f, indent=2)
             f.write('\n')
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--backend', choices=['jittor', 'torch'], required=True)
-    p.add_argument('--device', choices=['cpu', 'cuda'], default='cpu')
+    p.add_argument('--device', choices=['cpu', 'cuda', 'ascend'], default='cpu')
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument('--suite', choices=list(json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']))
     group.add_argument('--node', action='append', help='Official relative file or pytest node id; repeatable')
+    group.add_argument('--all-official-tests', action='store_true', help='All pinned official test files; never a selected-suite substitute')
+    p.add_argument('--collect-only', action='store_true', help='Record collection without claiming test execution')
+    p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
+    p.add_argument('--seed', type=seed_value, default=0)
     p.add_argument('--output', type=Path, required=True, help='New external evidence JSON; never overwritten')
     args = p.parse_args()
-    nodes = selection(args.suite, args.node)
+    nodes = selection(args.suite, args.node, args.all_official_tests)
     if args.output.exists() or ROOT == args.output.resolve() or ROOT in args.output.resolve().parents:
         p.error('Output must be a new file outside the repository')
     if args.suite:
@@ -81,13 +157,15 @@ def main():
         env.pop(key, None)
     env.update(PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
     env.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', MODELSCOPE_OFFLINE='1')
+    env['PYTHONHASHSEED'] = str(args.seed)
     with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
         work = Path(directory)
         shutil.copytree(SNAPSHOT/'tests',work/'tests')
         shutil.copy2(ROOT/'upstream/runner.ini',work/'pytest.ini')
         env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
-        worker = 'from run_upstream_tests import execute; import sys; raise SystemExit(execute(sys.argv[1],sys.argv[2],sys.argv[3],sys.argv[4:]))'
-        return subprocess.run([sys.executable,'-u','-c',worker,args.backend,args.device,str(args.output.resolve())]+nodes,
+        worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
+        options = [args.backend, args.device, str(args.output.resolve()), nodes, args.collect_only, args.default_device, args.seed]
+        return subprocess.run([sys.executable,'-u','-c',worker,json.dumps(options)],
                               env=env,cwd=work,check=False).returncode
 if __name__ == '__main__':
     raise SystemExit(main())

@@ -14,11 +14,13 @@ python tools/run_upstream_tests.py --backend jittor --device cpu --suite sampler
 python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-contracts --output "$STATE/official-torch.json"
 ```
 
-可重复 `--node tests/<file>::<node>` 精选官方节点。保持官方测试原文；依赖缺失、收集错误、全 skip/xfail、backend 身份错误、源码差异或 fallback 均不算通过。执行器清理 pytest 环境注入并关闭自动插件加载，强制离线；有模型的官方测试须事先缓存资源。CPU/CUDA 执行入口不授予相应芯片支持；ROCm/Ascend 待专用执行器验收。
+可重复 `--node tests/<file>::<node>` 精选官方节点；`--all-official-tests` 选择固定清单的全部111个测试文件，`--collect-only` 单独记录收集而不计执行。保持官方测试原文；依赖缺失、收集错误、全 skip/xfail、backend 身份错误、源码差异或 fallback 均不算通过。执行器清理 pytest 环境注入并关闭自动插件加载，强制离线；有模型的官方测试须事先缓存资源。CPU/CUDA/Ascend 执行入口均不自动授予芯片支持；ROCm 尚待独立执行器。逐文件记录收集与执行状态，没有 pytest 节点的脚本入口继续保留待执行。
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
-验收要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 提供父进程探针，验收协议提供逐节点 trace。详见[support 记录](../support/README.md)。
+验收要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 现按节点采集实际测试张量、来源、生命周期与进程范围，JSONL 原始 trace 和摘要均写入仓外。它不创建节点探针，不强制同步，不观测不透明的 C++ 临时值；未物化张量、纯主机节点及未完整观测的 worker 不会生成设备通过资格。详见[support 记录](../support/README.md)。
+
+Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
 
 [主仓历史报告](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md)保留其 `606b602e…` 测量基线：tiny Llama FULL SFT 三步在 CPU/CUDA 的有界 L3，模型族 1/222、Trainer 1/13、task 1/5。历史 Swift 自带 LoRA 与本仓 Trainer `tuner_type=lora` 也不能混同。
 
@@ -39,7 +41,7 @@ python tools/run_training_protocol.py --oracle-python "$ORACLE_PY" \
   --device cpu --output "$STATE/evidence"
 ```
 
-`support/training-protocol.json` 固定上游和 core/compat 源码。候选必须分别从固定 Git 提交安装 `jittor` 与 `jittor-compat`，不能用无法证明来源的 editable 安装。执行器拒绝相同解释器、旧输出目录、缺失依赖和来源不符；缓存按两侧隔离。CUDA 需另行配置真实工具链和设备；ROCm/Ascend 尚未接入该协议。每日 CPU workflow 执行完整协议，并在失败时保留外部日志；数值验收待完成。
+`support/training-protocol.json` 固定上游和 core/compat 源码，配套 TRL 统一为0.26.2。候选必须分别从固定 Git 提交安装 `jittor` 与 `jittor-compat`，不能用无法证明来源的 editable 安装。执行器拒绝相同解释器、旧输出目录、缺失依赖和来源不符；缓存按两侧隔离。CUDA 与 Ascend 需另行配置真实工具链和设备；Ascend 入口已接入，实际数值验收仍以新运行证据为准，ROCm 尚未接入该协议。每日 CPU workflow 执行完整协议，并在失败时保留外部日志；数值验收待完成。
 
 离线汇总也会重新读取 candidate 环境中实际安装的 Jittor、jittor-compat 元数据和
 RECORD，核对全部记录的文件哈希，并匹配集成固定的框架版本。请连同证据保留

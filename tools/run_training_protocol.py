@@ -23,7 +23,7 @@ def main(argv=None):
     parser.add_argument('--candidate-python', type=Path, required=True)
     parser.add_argument('--upstream', type=Path, required=True)
     parser.add_argument('--wheel', type=Path, required=True)
-    parser.add_argument('--device', choices=('cpu','cuda'), default='cpu')
+    parser.add_argument('--device', choices=('cpu','cuda','ascend'), default='cpu')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args(argv)
     for path in (args.oracle_python,args.candidate_python,args.wheel):
@@ -39,7 +39,7 @@ def main(argv=None):
     env=os.environ.copy()
     env.update(REAL_TORCH_PYTHON=str(args.oracle_python.absolute()),
         JITTOR_CANDIDATE_PYTHON=str(args.candidate_python.absolute()),
-        JITTOR_TEST_DEVICES=args.device,JITTOR_TRAINING_PROTOCOL='1',
+        JITTOR_TEST_DEVICES=('npu' if args.device=='ascend' else args.device),JITTOR_TRAINING_PROTOCOL='1',
         PYTHONDONTWRITEBYTECODE='1',PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
     env[UPSTREAM_ENV]=str(args.upstream.resolve());env[WHEEL_ENV]=str(args.wheel.resolve())
     env[OUTPUT_ENV]=str(output);env[ENABLE_ENV]='1'

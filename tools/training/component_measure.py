@@ -43,7 +43,7 @@ class SnapshotObserver:
         if self.runtime == 'jittor':
             value.sync()
             row.update(location=value.location(), dispatch=sys.modules['jittor'].core.dispatch_context([value])[0])
-            if row['location'] != ('device' if self.device == 'cuda' else 'cpu') or row['dispatch'] != self.device:
+            if row['location'] != ('cpu' if self.device == 'cpu' else 'device') or row['dispatch'] != ('acl' if self.device == 'npu' else self.device):
                 raise AssertionError('Physical VERL tensor residency/dispatch mismatch before serialization')
         if self.verify_cuda_pointer and self.device == 'cuda':
             import ctypes
