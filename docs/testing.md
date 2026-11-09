@@ -40,6 +40,8 @@ Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.j
 
 执行器在删除外部测试目录前关闭其实际拥有的进程树。Linux 使用独立 session 和仅监管该 worker 的 subreaper；按内核子进程列表追踪后代，包含另建 session 或父进程退出后的孤儿，并通过最初持有的 pidfd 定向终止。遍历父分支前后核对其原始身份和 pidfd 存活；PID 被复用时丢弃该分支并重试，持续变化则记录失败，监管器回收后也不按旧 PID 重新接管进程。监管器在启动 worker 前设定父进程死亡通知，控制器被操作系统终止后也会收束其拥有的后代。Windows 先挂起 worker，加入专属 kill-on-close Job Object 后才恢复执行，并等待已拥有的进程句柄真正终止。超时仍返回124，取消返回130，启动、监管或清理失败均保留非零结果；正常退出后遗留的后台进程也会被收束并记录为失败。`process_control` 保留实际启动PID、监管器/worker退出状态和清理结果；原始worker JSON及其SHA256保持独立。进程收束不补足张量、线程或多进程的设备观测，也不授予设备支持。
 
+原始 JSONL 使用有界 64 KiB I/O 缓冲，保留全部观测及其序列化顺序；节点开始、每个生命周期报告、观测错误和节点结束均显式刷新。完成或异常清理时先刷新并关闭文件，再发布 placement 回执。写入、短写、刷新或关闭失败均拒绝该节点；强制终止可能留下不完整 trace，缺少完整原始审计及 worker/launcher 回执时不能通过。本改动只调整文件 I/O，不增加张量求值、同步、采样或观测数量上限。主机写盘测量不证明整项测试提速或设备支持。
+
 ```bash
 python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --output "$STATE/official-jittor.audit.json"
 ```
