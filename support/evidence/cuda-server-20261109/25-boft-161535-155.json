@@ -1,0 +1,448 @@
+{
+  "task_path": "examples/train/tuners/boft",
+  "status": "passed_bounded_cuda_contract",
+  "candidate_commit": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+  "base_commit": "ac3517c906de348f3ac84cf118121c187346b087",
+  "scope": {
+    "model": "Qwen2-0.5B",
+    "model_safetensors_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "dtype": "float32",
+    "attention": "eager",
+    "target": "model.layers.0.self_attn.q_proj",
+    "boft_block_size": 4,
+    "boft_butterfly_factor": 2,
+    "steps": 1,
+    "optimizer": "SGD",
+    "learning_rate": 0.01,
+    "base_parameters_unchanged": true,
+    "trainable_tensor_count": 2,
+    "trainable_names": [
+      "base_model.model.model.layers.0.self_attn.q_proj.boft_R.default",
+      "base_model.model.model.layers.0.self_attn.q_proj.boft_s.default"
+    ],
+    "input_ids": [
+      3,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "labels": [
+      -100,
+      -100,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "results": {
+    "boft_training": {
+      "step": "161535.155",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "candidate_global_step": 1,
+      "native_reference_step": "161183.67",
+      "native_training_repeated": false
+    },
+    "public_cpp_regression": {
+      "step": "161535.155",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 6
+    },
+    "real_two_gpu_guard": {
+      "step": "161535.174",
+      "slurm_state": "COMPLETED",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "visible_cuda_devices": 2
+    },
+    "fbd_warm_diagnostic": {
+      "step": "161535.184",
+      "slurm_state": "COMPLETED",
+      "status": "passed",
+      "iterations": 12,
+      "forward": "exact",
+      "backward": "exact",
+      "multi_arg_scope_restore": true,
+      "exception_scope_restore": true,
+      "sync_environment": {
+        "JITTOR_TORCH_EXT_SYNC_BOUNDARY": null,
+        "JITTOR_TORCH_EXT_SYNC_RETURN": null,
+        "JITTOR_TORCH_EXT_SYNC_DATA_PTR": null,
+        "JITTOR_TORCH_EXT_SYNC_METADATA": null,
+        "JITTOR_TORCH_EXT_ASYNC_DATA_PTR": null,
+        "JITTOR_TORCH_EXT_ASYNC_RETURN": null
+      },
+      "model_training_repeated": false
+    },
+    "fallback_all_validated_stages": 0
+  },
+  "training_loss": {
+    "native": 5.640252590179443,
+    "candidate": 5.640249729156494
+  },
+  "training_errors": {
+    "initial/base_model.model.model.layers.0.self_attn.q_proj.boft_R.default": {
+      "exact": true
+    },
+    "initial/base_model.model.model.layers.0.self_attn.q_proj.boft_s.default": {
+      "exact": true
+    },
+    "input/input_ids": {
+      "exact": true
+    },
+    "input/attention_mask": {
+      "exact": true
+    },
+    "input/labels": {
+      "exact": true
+    },
+    "loss": {
+      "absolute_max": 2.86102294921875e-06,
+      "scaled_max": 5.072508550769935e-07,
+      "limit": 0.005,
+      "shape": []
+    },
+    "grad/base_model.model.model.layers.0.self_attn.q_proj.boft_R.default": {
+      "absolute_max": 8.023343980312347e-07,
+      "scaled_max": 3.253023612760069e-05,
+      "limit": 0.02,
+      "shape": [
+        2,
+        224,
+        4,
+        4
+      ]
+    },
+    "grad/base_model.model.model.layers.0.self_attn.q_proj.boft_s.default": {
+      "absolute_max": 3.557652235031128e-07,
+      "scaled_max": 1.5039998916490131e-05,
+      "limit": 0.02,
+      "shape": [
+        896,
+        1
+      ]
+    },
+    "updated/base_model.model.model.layers.0.self_attn.q_proj.boft_R.default": {
+      "absolute_max": 8.021743269637227e-09,
+      "scaled_max": 3.252374720295774e-05,
+      "limit": 0.005,
+      "shape": [
+        2,
+        224,
+        4,
+        4
+      ]
+    },
+    "updated/base_model.model.model.layers.0.self_attn.q_proj.boft_s.default": {
+      "absolute_max": 5.960464477539063e-08,
+      "scaled_max": 5.9594109289160275e-08,
+      "limit": 0.005,
+      "shape": [
+        896,
+        1
+      ]
+    }
+  },
+  "peft_variant": {
+    "kind": "explicit_local_third_party_source_variant",
+    "upstream_version": "0.17.1",
+    "source_site": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages",
+    "original_kernel_sha256": "4a016b670f968c9acec6af90deaba0c0b028238801583a891a59dfa0f82940fb",
+    "variant_kernel_sha256": "78022da78653db74d5c363600d2314137b5cf3c925f8ef14d163f2de3489b044",
+    "patch_sha256": "2c475b625ac0bdb5a97410570a68f963ce1dda289d4f8dea1975d9e7ce039209",
+    "changed_files": [
+      "peft/tuners/boft/fbd/fbd_cuda_kernel.cu"
+    ],
+    "replacement_sites": 2,
+    "mathematics_changed": false,
+    "butterfly_factor": 2,
+    "scope": "Same isolated PEFT copy for native Torch and candidate; shared installations unchanged"
+  },
+  "installations": {
+    "candidate_before": {
+      "ms-swift": {
+        "version": "4.5.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/ms_swift-4.5.2.dist-info",
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+            "hashes": {
+              "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+            }
+          },
+          "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+        },
+        "record_sha256": "b261c5f4abc99a6edfb5b25bc08a4ecf689baca26f1f258e2b99e0da4be754fe",
+        "verified_files": 542
+      },
+      "peft": {
+        "version": "0.17.1",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/peft-variant/peft-0.17.1.dist-info",
+        "direct_url": {},
+        "record_sha256": "c7bbdb8ff968fafa5fa974125767e65a6959e9255178b443277a690e7e8b5959",
+        "verified_files": 168
+      },
+      "transformers": {
+        "version": "4.56.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/transformers-4.56.2.dist-info",
+        "direct_url": {},
+        "record_sha256": "d38dc2aa7ba42510f6f008261906638b762b65d05d7493b08f2a37539656c1c6",
+        "verified_files": 2182
+      },
+      "accelerate": {
+        "version": "1.10.1",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/accelerate-1.10.1.dist-info",
+        "direct_url": {},
+        "record_sha256": "0a7d1525de0359cf5ca582668f3c29f1650a37bdd12e74f8e908e78975b775a8",
+        "verified_files": 95
+      },
+      "jittor": {
+        "version": "2.0.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/env-dispatch/lib/python3.11/site-packages/jittor-2.0.2.dist-info",
+        "direct_url": {
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/core-dispatch-source",
+          "vcs_info": {
+            "commit_id": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "requested_revision": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "vcs": "git"
+          }
+        },
+        "record_sha256": "ffda7389f2015d7a0f8ea483d8e605b9f3409ef9a02435b2ed2f004219cdc76c",
+        "verified_files": 1176
+      },
+      "jittor-compat": {
+        "version": "2.0.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/env-dispatch/lib/python3.11/site-packages/jittor_compat-2.0.2.dist-info",
+        "direct_url": {
+          "subdirectory": "compat",
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/core-dispatch-source",
+          "vcs_info": {
+            "commit_id": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "requested_revision": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "vcs": "git"
+          }
+        },
+        "record_sha256": "d775e1e20ab5aed346496e540298a77786c96acde67f186137c3b4bcd0d4f29c",
+        "verified_files": 194
+      }
+    },
+    "candidate_after": {
+      "ms-swift": {
+        "version": "4.5.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/ms_swift-4.5.2.dist-info",
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+            "hashes": {
+              "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+            }
+          },
+          "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+        },
+        "record_sha256": "b261c5f4abc99a6edfb5b25bc08a4ecf689baca26f1f258e2b99e0da4be754fe",
+        "verified_files": 542
+      },
+      "peft": {
+        "version": "0.17.1",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/peft-variant/peft-0.17.1.dist-info",
+        "direct_url": {},
+        "record_sha256": "c7bbdb8ff968fafa5fa974125767e65a6959e9255178b443277a690e7e8b5959",
+        "verified_files": 168
+      },
+      "transformers": {
+        "version": "4.56.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/transformers-4.56.2.dist-info",
+        "direct_url": {},
+        "record_sha256": "d38dc2aa7ba42510f6f008261906638b762b65d05d7493b08f2a37539656c1c6",
+        "verified_files": 2182
+      },
+      "accelerate": {
+        "version": "1.10.1",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/formal-candidate/lib/python3.11/site-packages/accelerate-1.10.1.dist-info",
+        "direct_url": {},
+        "record_sha256": "0a7d1525de0359cf5ca582668f3c29f1650a37bdd12e74f8e908e78975b775a8",
+        "verified_files": 95
+      },
+      "jittor": {
+        "version": "2.0.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/env-dispatch/lib/python3.11/site-packages/jittor-2.0.2.dist-info",
+        "direct_url": {
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/core-dispatch-source",
+          "vcs_info": {
+            "commit_id": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "requested_revision": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "vcs": "git"
+          }
+        },
+        "record_sha256": "ffda7389f2015d7a0f8ea483d8e605b9f3409ef9a02435b2ed2f004219cdc76c",
+        "verified_files": 1176
+      },
+      "jittor-compat": {
+        "version": "2.0.2",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/env-dispatch/lib/python3.11/site-packages/jittor_compat-2.0.2.dist-info",
+        "direct_url": {
+          "subdirectory": "compat",
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/core-dispatch-source",
+          "vcs_info": {
+            "commit_id": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "requested_revision": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+            "vcs": "git"
+          }
+        },
+        "record_sha256": "d775e1e20ab5aed346496e540298a77786c96acde67f186137c3b4bcd0d4f29c",
+        "verified_files": 194
+      }
+    },
+    "numeric_dependencies": {
+      "cupy-cuda12x": {
+        "version": "13.6.0",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/numeric-deps/cupy_cuda12x-13.6.0.dist-info",
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=77ba6745a130d880c962e687e4e146ebbb9014f290b0a80dbc4e4634eb5c3b48",
+            "hashes": {
+              "sha256": "77ba6745a130d880c962e687e4e146ebbb9014f290b0a80dbc4e4634eb5c3b48"
+            }
+          },
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/cupy_cuda12x-13.6.0-cp311-cp311-manylinux2014_x86_64.whl"
+        },
+        "record_sha256": "b66397b0a31a86da5479f0416aaaae52ea79422c0c7442ac29e878255489106d",
+        "verified_files": 2152
+      },
+      "fastrlock": {
+        "version": "0.8.3",
+        "metadata_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/numeric-deps/fastrlock-0.8.3.dist-info",
+        "direct_url": {
+          "archive_info": {
+            "hash": "sha256=04bb5eef8f460d13b8c0084ea5a9d3aab2c0573991c880c0a34a56bb14951d30",
+            "hashes": {
+              "sha256": "04bb5eef8f460d13b8c0084ea5a9d3aab2c0573991c880c0a34a56bb14951d30"
+            }
+          },
+          "url": "file:///home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-32/source/fastrlock-0.8.3-cp311-cp311-manylinux_2_5_x86_64.whl"
+        },
+        "record_sha256": "be1da38b3891ba5e3fde899fb10179d3d04322617f0268f9a155c36a575ec8fc",
+        "verified_files": 13
+      }
+    },
+    "all_verified_records_unchanged": true
+  },
+  "raw_remote_paths": {
+    "main": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/runs/boft-frontend-161535-155",
+    "device_guard": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/runs/boft-deviceguard-161535-174",
+    "warm_diagnostic": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/runs/boft-warm-161535-184"
+  },
+  "junit_checks": {
+    "work/boft-passed155/junit.xml": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "work/boft-passed155/gate-junit.xml": {
+      "tests": 28,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 6
+    },
+    "work/boft-deviceguard174/deviceguard/junit.xml": {
+      "tests": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "artifacts_sha256": {
+    "boft-passed155": {
+      "pytest.log": "2243bde89b4d0d55b78f612780ed35cf477cd3668319df2b26f5c3a9b6ec4ad2",
+      "ninja-path.txt": "6e4c40de71b631b9bdc304d14c1ae949ace906a6dbce0ebbebc08cf1855b2243",
+      "cold-permit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original-hashes.txt": "068ab8fcb157efc52bce88c9b2423f4eb91cfdde559307419b316f7b4e4e5ac1",
+      "gate-junit.xml": "4fe0ddcfc12e60da42cb386ab265ae05445d0319ae2b31866af578a31baa0dc2",
+      "ninja-version.txt": "e2d14d3b09221b66ba4be4e6fcdf0b867181f75109973bd744ba1833d231a543",
+      "gpu.txt": "e09e1b8f528ce13953a17a521c13e25f55abe3cc9e224540bbbb6ee97a1a1e2b",
+      "started-at.txt": "01bd313cfba2758e42c8faac0b0abd80afcb2c45d10d2084b5b5ac0ca8b69719",
+      "node.txt": "f0b53e7b5353307ea5d26c568f3282ca485de54094b999afb28b28a133494d58",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "junit.xml": "740ff6a82981c8841a75b1ceec98cca8b89d71cc4f93c1514de580635942becf",
+      "gate.log": "29c4480fb83ee8ae93cc09c899d66ad767b5c8c5c5fb9a23c4f9b4101ffdc880",
+      "gate-runtime.json": "d699f9fed00217148177035cad666e90334c73e2767bd88622bd9dee151bb4bc",
+      "case/jittor.log": "031fd3bbe8c656fe04e618c59acfbc74c9f5896022864bdd1a719a703efbdada",
+      "case/jittor-warmup-complete": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case/native-reuse.json": "6c16d480a304a0832a9aa1574d48feb5c01608b641c7d1092da346786cabea5b",
+      "case/jittor/runtime.json": "953a109b16a6f86c40c9e6638a4e7c9b254188083e891115a4033171fb232705",
+      "case/jittor/arrays.npz": "a2c1152049374fb9b41bcfea4d4fb3e96001eafc829fe39a30d18bcd490cbb90",
+      "case/jittor/fixture.jsonl": "e8db159d4c7794f594e7dc66a9dc4851a8ad8451bee742b163806f16c1d094c2",
+      "case/jittor/trainer/logging.jsonl": "16b75b393ccc1ce26d575e9f0fc562a38b18c91415e3df231ba2c7fd65e75b5f"
+    },
+    "boft-deviceguard174": {
+      "ninja-path.txt": "6e4c40de71b631b9bdc304d14c1ae949ace906a6dbce0ebbebc08cf1855b2243",
+      "cold-permit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original-hashes.txt": "0f37a4ff37ddbc91534612ca52e73483d303fb182f1690aa38f871eadf0ecefa",
+      "ninja-version.txt": "e2d14d3b09221b66ba4be4e6fcdf0b867181f75109973bd744ba1833d231a543",
+      "gpu.txt": "d91711e453f6baee963175b04d6b021bc6b23f5633d4711c8fe34072ec4d2665",
+      "deviceguard.log": "1ae64f192d222400bc59f851ded79975bc36e7d6b7beb454864c71262655901e",
+      "framework-ready-cuda": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "started-at.txt": "0f61636ac34461ded913a0a1110e43bf9021d027183199b6b93cde653a7dee97",
+      "node.txt": "f0b53e7b5353307ea5d26c568f3282ca485de54094b999afb28b28a133494d58",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "deviceguard/runtime.json": "926465293b1b3dcfd1d16d92c1bd4c442374db631a818cb8f703878ea40616a3",
+      "deviceguard/junit.xml": "07f3b37e1d3c3efd26d0b9c791f957f144599de08d311b7374eb9bd2242bae1c"
+    },
+    "boft-warm184": {
+      "warmup-complete": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "ninja-path.txt": "6e4c40de71b631b9bdc304d14c1ae949ace906a6dbce0ebbebc08cf1855b2243",
+      "cold-permit": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original-hashes.txt": "3c15cc80676241337fe9e11568e8ee452856ea5b6afc46d0cbbdbc71c4ebebfe",
+      "ninja-version.txt": "e2d14d3b09221b66ba4be4e6fcdf0b867181f75109973bd744ba1833d231a543",
+      "gpu.txt": "37a4d574532884a8779fffae730464719d62c21d59683ee5b50fae2d1a6b990e",
+      "diagnostic.json": "f1228e804a25f1c9af546cf6595bf609167d7f24b94995f1bde70f9d706652e8",
+      "started-at.txt": "bd5770a1352bc95c8939e226d0a3d882f0c6baa77e032f281c39597642d96908",
+      "node.txt": "f0b53e7b5353307ea5d26c568f3282ca485de54094b999afb28b28a133494d58",
+      "diagnostic.log": "c695275d34e4031b4c3c288c263e8d0d349d612336c469f50a7344a8cd6816cb",
+      "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "limitations": [
+    "Explicit task-local PEFT0.17.1 two-site API sourcevariant required, not unchanged upstream PEFT",
+    "No original official train.sh coverage claim; pinned script absent in available snapshot",
+    "Only listed FP32 one-layer two-factor one-step publicTrainer contract; no full-model/all-linear/multi-step/resume/quality/performance claim",
+    "CPP frontend inference covers directTensor inputs; container inputs and no-input factories not claimed",
+    "Repository-wide structure baseline issues retained; targeted publicCPP/device regressions and compat packaging checked",
+    "Original Adapter2node acceptance and rejected99028B overlay remain pending; no Adapter payload retried"
+  ],
+  "test_origin": "new dedicated public SwiftSft/TrainerFactory BOFT case, not official original train.sh",
+  "test_node": "test_boft_public_trainer.py::test_boft_two_factor_public_trainer_one_step",
+  "test_source_sha256": "7cb06c03b04a6d26624508b14a6a71f4bff5b45a1d22c1c7592405907725af28",
+  "execution_command": "python3 /home/xinshen/_state/jittor-ms-swift-cuda-20261102/resource-pool/pool.py run --owner BOFT-TUNER --job-id 161535 --gpus 1 --cpus 8 --memory-gb 32 --time 00:30:00 -- env CUPY_CACHE_DIR=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/cache-dispatch/cupy bash /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/BOFT-TUNER/frontend-kit/run.sh",
+  "code_delivery": {
+    "recorded_at": "2026-11-08T13:13:13.094083+00:00",
+    "state": "pushed_verified",
+    "destination": "https://github.com/King-Wood-Shen/jittor.git",
+    "branch": "cuda",
+    "before": "ac3517c906de348f3ac84cf118121c187346b087",
+    "after": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94",
+    "force": false,
+    "push_result": "ac3517c90..06ec09fbf HEAD -> cuda",
+    "ls_remote_result": "06ec09fbf9da62cfd734d2fd6fcc0d4f85d4fe94 refs/heads/cuda",
+    "source_patch_sha256": "bc3c3187b3a148ce01c479d2cd9e1ddc663a4ffd84f331a4635b4074b1965737"
+  },
+  "review": {
+    "status": "bounded_execution_and_recorded_identity_reviewed",
+    "verified_local_artifacts": 43,
+    "source_receipt_sha256": "58151cb3bb673392db803634748e59bcf7dcfcfab7869de8894adb2121155696",
+    "formal_task_count_increment": 0
+  }
+}

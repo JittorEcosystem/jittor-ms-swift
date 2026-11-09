@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-09T06:17:04.118711+00:00",
+  "remote_main_baseline": "54561e2704b82b8e55657dfd63380d7f9bb51c6d",
+  "formal_baseline": "41/151; not recomputed or increased by result count",
+  "bounded_results": 26,
+  "source_acceptance_sha256": "8b43bdffa4393ffdaa63a64442f9bb47d00cda42e89c428a5d7f4c47c96cb4a4",
+  "records": [
+    {
+      "index": 0,
+      "task": "CUDA-12-OPSD-HTTP",
+      "title_zh": "OPSD checkpoint HTTP部署",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.225",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "local Qwen2.5-1.5B + existing OPSD seed0 checkpoint3, Swift Transformers backend, health/models/nonstream/SSE/usage",
+      "limits_en": [
+        "No vLLM/SGLang",
+        "No semantic answer quality",
+        "No new OPSD training"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/01-161535-225.json",
+      "receipt_sha256": "3948feb63b3d59201ad0cd18d661d10cf594911f27581c9b7808a6b99c738299",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 1,
+      "task": "T04-FSDP2-LORA",
+      "title_zh": "FSDP2四rank训练（四行样例）",
+      "formal_path": "examples/train/multi-gpu",
+      "relation": "adjacent_specialized",
+      "job_step": "161087.392",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "four-row fixture repeats original two rows to satisfy one sample/rank; Qwen2-0.5B BF16 LoRA one-step smoke",
+      "limits_en": [
+        "Does not prove two-row sampler support at world4",
+        "Binary/compat loaded file hash and fallback telemetry not yet independently in receipt; formal count awaits bounded audit"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/02-161087-392.json",
+      "receipt_sha256": "2e06063a5ec99054c432cf00114992973f6f65e2f4eb6cc4a7d03c5758e354ab",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 2,
+      "task": "T04-LongLoRA",
+      "title_zh": "LongLoRA非FP16训练",
+      "formal_path": "examples/train/tuners/longlora",
+      "relation": "direct_candidate",
+      "job_step": "161535.227",
+      "result": "bounded_cuda_strict_assertion_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "TinyLlama one real training step, fp16 explicitly false; 22 grouped LongLoRA training attention calls q_len1024/group256/4 groups; 154/154 finite nonzero LoRA B gradients and updated checkpoint tensors",
+      "limits_en": [
+        "FP16 AMP path remains failed and not accepted",
+        "No wider model/length/config inference"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/03-161535-227.json",
+      "receipt_sha256": "810867d5be142fe394e694594346a370dd53adf0a216d26dc3a3cb9e3b4b8854",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 3,
+      "task": "T04-Custom-Dataset-NaN",
+      "title_zh": "自定义数据非FP16回归",
+      "formal_path": "examples/custom",
+      "relation": "adjacent_diagnostic",
+      "job_step": "161535.233",
+      "result": "bounded_cuda_fp16_off_regression_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "Qwen2-0.5B local custom STSB fixture, explicitly fp16=false; NumPy CPU logits/loss reference and CUDA first-fault hooks",
+      "limits_en": [
+        "FP16-on path remains failed and is not accepted",
+        "First observed nonfinite gradient is not proof of the internal kernel that first produced the invalid value",
+        "No default precision behavior change or generic custom dataset claim"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/04-161535-233.json",
+      "receipt_sha256": "77715bb187179c9fe1b6f74eaf3f7049c2110316b7be600e1e699ae13d1c2077",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 4,
+      "task": "AGENT-HTTP-DEPLOY",
+      "title_zh": "HTTP聊天/流式/工具字段",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.236",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "existing local Qwen2.5-1.5B, Swift 4.5.2 TransformersEngine/Jittor CUDA; real health/models/nonstream/SSE [DONE]/usage/forced function tool name and arguments; fallback delta 0",
+      "limits_en": [
+        "Original Qwen2.5-7B Agent/vLLM path remains unavailable and untested",
+        "No tool execution or semantic answer quality claim",
+        "No vLLM/SGLang backend coverage"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/05-161535-236.json",
+      "receipt_sha256": "edb18cc01be7828d19c72364631d971e89c84044f549740f5c2f7649728900cf",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 5,
+      "task": "DDP-DEVICE-MAP",
+      "title_zh": "DDP＋device_map四卡训练",
+      "formal_path": "examples/train/multi-gpu",
+      "relation": "adjacent_specialized",
+      "job_step": "161183.176",
+      "result": "bounded_four_gpu_cuda_regression_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "local Qwen2-0.5B BF16 LoRA, two NCCL ranks across four RTX 4090, device maps rank0 0/2 rank1 1/3, two optimizer steps and checkpoint2; each rank two finite nonzero gradients and changed parameters, per-step hashes match, fallback0",
+      "limits_en": [
+        "Does not cover distinct Qwen2.5-3B FP16 32K DP2xUlysses2 CE256 scenario",
+        "No code push or main publication claimed"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/06-161183-176.json",
+      "receipt_sha256": "b0720080d1614cd14aecade358accf1caf59134c849b82e9f6a3b7f84bbd6f8f",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 6,
+      "task": "AGENT-OPENAI-SDK-CLIENT",
+      "title_zh": "OpenAI SDK聊天与流式客户端",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.241",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "OpenAI SDK 3.42.1 real models.list, decoded nonstream completion and usage, follow-up conversation, 22 streamed chunks with content/finish and each chunk usage coherent; local Qwen2.5-1.5B Swift TransformersEngine/Jittor CUDA, 338/338 parameters cuda:0, fallback delta 0",
+      "limits_en": [
+        "Original Agent Qwen2.5-7B/vLLM unavailable and untested",
+        "No tool execution quality claim",
+        "No network deployment/auth coverage"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/07-161535-241.json",
+      "receipt_sha256": "257e6dd9a10f1200ce6bca236c6329e7f527a60425b62d21beeef6075067ae87",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 7,
+      "task": "AGENT-SWIFT-INFER-CLIENT",
+      "title_zh": "Swift InferClient非流式客户端",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.244",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Native Swift InferClient.models and InferClient.infer one-item InferRequest/RequestConfig through aiohttp/dacite to ChatCompletionResponse dataclass; local Qwen2.5-1.5B-Instruct TransformersEngine/Jittor CUDA, 338/338 cuda:0 tensors, fallback0, coherent usage 14/63/77",
+      "limits_en": [
+        "Original Agent Qwen2.5-7B/vLLM unavailable and untested",
+        "No streaming or tool execution coverage in this native client case",
+        "No semantic answer quality claim"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/08-161535-244.json",
+      "receipt_sha256": "93774e8c9cefa5b61353050683377df4b201e7ffa6735f6f927b22f60408ac3d",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 8,
+      "task": "T04-LOSS-SCALE-ALL",
+      "title_zh": "loss_scale=all插件",
+      "formal_path": "examples/train/tuners/lora",
+      "relation": "adjacent_diagnostic",
+      "job_step": "161535.247",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "existing local TinyLlama one real CUDA LoRA step, loss_scale=all plugin trace20, 154/154 finite nonzero gradients and optimizer updates, checkpoint1 with finite nonzero LoRA B; fp16=false, float32/eager",
+      "limits_en": [
+        "Only one-step local TinyLlama/LoRA loss_scale=all configuration",
+        "No FP16 AMP path claim",
+        "Prior .243 pytest pass with Slurm FAILED 1:0 remains preserved and not counted"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/09-161535-247.json",
+      "receipt_sha256": "e380e2474d58bd1a16cd6fed0c8218c708c72b63b55821c85a55f62d731a34f7",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 9,
+      "task": "AGENT-OPENAI-TEXT-COMPLETION",
+      "title_zh": "OpenAI文本completion",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.249",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Public OpenAI SDK prompt/text completions.create via /v1/completions, actual text_completion object and nonempty text, coherent usage14/63/77; existing local Qwen2.5-1.5B-Instruct TransformersEngine/Jittor CUDA, 338/338 parameters cuda:0, fallback0",
+      "limits_en": [
+        "Original Agent Qwen2.5-7B/vLLM remains unavailable and untested",
+        "No chat/stream/tool execution or answer semantic quality claim in this node",
+        "No model download"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/10-161535-249.json",
+      "receipt_sha256": "86fc2793b85c04b666ff0bc67c1a75cc2c51465445083e85c9d082bfc099113f",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 10,
+      "task": "T04-FSDP2-TWO-ROW-WORLD4",
+      "title_zh": "FSDP2四rank原始两行样例",
+      "formal_path": "examples/train/multi-gpu",
+      "relation": "adjacent_specialized",
+      "job_step": "161183.182",
+      "result": "bounded_four_gpu_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "original two-row fixture, four actual FSDP2 ranks one step, sampler IDs 0/1/0/1, each rank 290 base DTensor shards and 336/336 finite nonzero trainable gradients and parameter updates, checkpoint1; Qwen2-0.5B BF16 LoRA",
+      "limits_en": [
+        "One 0.5B BF16 LoRA step; not every N/world/shuffle/drop_last sampler combination",
+        "No larger model/length/precision inference",
+        "Prior .181 strict audit glob failure preserved; no DDP substitution"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/11-161183-182.json",
+      "receipt_sha256": "9457f797443583adb42e64cb768eb0e4bd4268d6fbeb2a9d3faef533a0da8e95",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 11,
+      "task": "T04-REFT",
+      "title_zh": "ReFT单步训练",
+      "formal_path": "examples/train/tuners/reft",
+      "relation": "direct_candidate",
+      "job_step": "161087.403",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "existing local Qwen2-0.5B one-step public Swift ReFT SFT, LoreftIntervention module1, three trainable parameters all finite gradients on cuda:0 and all finite nonzero optimizer deltas, 7169 nonzero gradient elements, checkpoint1 official key-derived artifact 29221 bytes",
+      "limits_en": [
+        "No original remote Qwen2.5-7B plus self-cognition#1000 run",
+        "No multi-layer/multi-step ReFT or inference/reload/merge quality claim",
+        "Prior .401/.402 checkpoint assertion failures preserved"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/12-161087-403.json",
+      "receipt_sha256": "46a52568c48ec315b1d1df0d36b1eae349fc8d2f5d0512209074e884a3023992",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 12,
+      "task": "NATIVE-NCCL-WORLD4",
+      "title_zh": "原生NCCL四rank混合collective",
+      "formal_path": "examples/train/all_to_all",
+      "relation": "adjacent_diagnostic",
+      "job_step": "161183.185",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "native_collective_supplement_only",
+      "scope_en": "native Jittor CUDA/NCCL world_size=4, no Torch shim, five mixed collective types, 75 exact NumPy output checks per rank, fallback counter unchanged under backend_fallback=error",
+      "limits_en": [
+        "Four-rank native collective topology only; not a new DDP/FSDP2 training pass",
+        "Historical two-rank test is not recounted",
+        "No guarantee of other collectives or node/GPU types"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/13-161183-185.json",
+      "receipt_sha256": "65cb467c01a93c1fb9e0b58b0e9a46c88364210684aacfb0c74d5b6f11fe563c",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 13,
+      "task": "T04-LISA-public-CUDA",
+      "title_zh": "LISA单步训练与重载",
+      "formal_path": "examples/train/tuners/lisa",
+      "relation": "direct_candidate",
+      "job_step": "161087.404",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "adapted local Qwen2-0.5B one-step official Swift full-tuner LISA SFT on CUDA; active layers 2/3 each 12 parameter updates with finite nonzero gradients; 264 inactive parameters unchanged; fallback0; checkpoint CUDA reload 290 parameter hashes match final",
+      "limits_en": [
+        "Original remote 7B/self-cognition recipe unavailable and untested",
+        "Historical exact Torch/Jittor layer parity 71/74 boundaries differs and remains unresolved",
+        "Only one step, float32, adapted local dataset"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/14-161087-404.json",
+      "receipt_sha256": "00c9fcf78f3aab359961b35a874c3254ecd4071e04fdc0ffd3f420e973053b87",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 14,
+      "task": "SWIFT-INFER-CLI-QWEN25",
+      "title_zh": "公开swift infer命令",
+      "formal_path": "examples/infer",
+      "relation": "direct_candidate",
+      "job_step": "161535.257",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "true public console swift infer one-prompt stream, local Qwen2.5-1.5B, TransformersEngine/Jittor CUDA; official list-form child dispatch and infer_main scope traced, 338/338 parameters cuda:0, fallback0, nonempty Ready. stream and matching JSONL",
+      "limits_en": [
+        "No vLLM/SGLang",
+        "No original Agent 7B path",
+        "No semantic answer-quality claim"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/15-161535-257.json",
+      "receipt_sha256": "d5a8b907270855e8f5f60e5af10ae8c586a2ba7069ea8e849fd6990c8046e8e8",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 15,
+      "task": "T04-FSDP2-PUBLIC-SFT-RESUME-CONSTANT",
+      "title_zh": "FSDP2恒定学习率新进程恢复",
+      "formal_path": "examples/train/multi-gpu",
+      "relation": "adjacent_specialized",
+      "job_step": "161087.406",
+      "result": "bounded_cuda_pytest_pass_with_cache_policy_deviation",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "public Swift four-rank FSDP2 LoRA SFT fresh-process checkpoint restore using local Qwen2-0.5B/two-row fixture: optimizer step1->2, scheduler epoch1->2, trainer global step1->2, per-rank 336 finite nonzero trainable updates, fallback0, changed adapter hash",
+      "limits_en": [
+        "Original one-step cosine scheduler resume remains failed/uncovered (.405)",
+        "No other model/precision/world size or long resume sequence",
+        "No claim that hot-cache stop condition was satisfied"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/16-161087-406.json",
+      "receipt_sha256": "38aa328eedebf45de652e04737435c020fa719d01539ae8923d707d69231d6a1",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 16,
+      "task": "DEPLOY-MULTILORA-QWEN",
+      "title_zh": "单LoRA适配器与base路由",
+      "formal_path": "examples/deploy/lora",
+      "relation": "direct_candidate",
+      "job_step": "161535.279",
+      "result": "bounded_public_swift_inferclient_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "public Swift InferClient adapter ID first then base ID on local Qwen2-0.5B; explicit adapter path and __base__ resolution, 336/336 exact checkpoint adapter tensor values on cuda:0, 626/626 model parameters cuda:0, all finite, fallback delta0",
+      "limits_en": [
+        "Agent7B/vLLM backend absent and untested",
+        "Tool semantics, adapter output quality, production network/auth not tested"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/17-161535-279.json",
+      "receipt_sha256": "cf55c113c36fa366e858a0a1f65f71a8ae24eb05d6e7bb669dc6d92df2de2dc7",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 17,
+      "task": "Swift InferClient base stream/InferStats",
+      "title_zh": "InferClient流式与InferStats",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.284",
+      "result": "bounded_public_swift_inferclient_stream_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Public Swift InferClient stream=True local Qwen2.5-1.5B Transformers Jittor CUDA, 5 nonempty deltas, terminal stop, per-chunk usage terminal 25/15/40 equal InferStats, 338 CUDA parameters, fallback delta0",
+      "limits_en": [
+        "Qwen3.5/vLLM/SGLang/LMDeploy backend and remote auth/network untested",
+        "base+adapter routing, semantic answer quality not claimed"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/18-161535-284.json",
+      "receipt_sha256": "5bccf3fbab78ec508d052dbe10d660c16610b20787a9b8cf210391814fd082ac",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 18,
+      "task": "Pure sigmoid DPO public Swift RLHF one-step CUDA",
+      "title_zh": "纯sigmoid DPO单步与重载",
+      "formal_path": "examples/train/rlhf/dpo",
+      "relation": "direct_candidate",
+      "job_step": "161087.409",
+      "result": "bounded_public_pure_sigmoid_dpo_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Public swift.rlhf_main pure loss_type=sigmoid FP32 LoRA on local Qwen2-0.5B, one optimizer step, finite nonzero adapter gradient/update, base unchanged, checkpoint-1 and fresh public inference reload, training/reload fallback delta0",
+      "limits_en": [
+        "one-step bounded regression; no quality/convergence claim",
+        "FSDP2 .406 independent accepted evidence untouched; .407/.408 failures preserved"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/19-161087-409.json",
+      "receipt_sha256": "30d2cedc6d39536034a7d127483768eac7484c71a071d3839b2fa7e2f61615fb",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 19,
+      "task": "Public OpenAI SDK tool-result roundtrip on Swift Transformers CUDA",
+      "title_zh": "SDK工具结果双请求往返",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.290",
+      "result": "bounded_public_openai_sdk_tool_result_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Public OpenAI SDK two-request assistant tool_calls then exact matching role=tool tool_call_id then assistant continuation/usage through Swift TransformersEngine on local Qwen2.5-1.5B; 338 CUDA:0 parameters, RTX4090, fallback delta0",
+      "limits_en": [
+        "Agent7B/vLLM and external tool semantics/answer quality not covered",
+        ".283/.285 failed steps preserved; dynamic jittor.lock metadata changed but no new JIT signatures or core change"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/20-161535-290.json",
+      "receipt_sha256": "52ceb84affa643c1616a2ffdb6a58616295011c82bb55ed0d60c07646d6eb55f",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 20,
+      "task": "Public Swift InferClient infer_async nonstream two-request CUDA",
+      "title_zh": "InferClient双请求异步非流式",
+      "formal_path": "examples/deploy",
+      "relation": "direct_candidate",
+      "job_step": "161535.292",
+      "result": "bounded_public_swift_inferclient_async_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Public InferClient.infer_async nonstream two requests via asyncio.gather on local Qwen2.5-1.5B TransformersEngine Jittor CUDA; GET models and both POST HTTP200, distinct IDs, nonempty contents, finish=stop, usage each25/15/40, 338 CUDA parameters, fallback delta0",
+      "limits_en": [
+        "does not establish server-side parallel scheduling",
+        "vLLM/Qwen3.5 and remote auth/network untested",
+        ".287/.289/.291 failed original steps preserved; .284 separate stream acceptance"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/21-161535-292.json",
+      "receipt_sha256": "75072b55306d51a7c066b78fee66406ceaa8001317fd7e31f2e4e731e95c9dbe",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 21,
+      "task": "T04 public Swift KTO FP32 one-step",
+      "title_zh": "KTO单步与重载",
+      "formal_path": "examples/train/rlhf/kto.sh",
+      "relation": "direct_candidate",
+      "job_step": "161087.412",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "Public Swift KTOTrainer FP32 local Qwen2-0.5B, one real CUDA optimizer step, finite nonzero LoRA gradient/update, base unchanged, checkpoint-1 and separate fresh CUDA reload, fallback0, exact loaded core",
+      "limits_en": [
+        "One local two-row fixture and one optimizer step",
+        "No broad KTO quality or convergence claim",
+        "Historical 157625 NaN, .410/.411 audit failures preserved"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/22-161087-412.json",
+      "receipt_sha256": "c1bae1bd163c217e2af970d99eb7733a01dd7446fac7dd3643d55ea7960619d5",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 22,
+      "task": "T04 public Swift CPO FP32 one-step",
+      "title_zh": "CPO单步与重载",
+      "formal_path": "examples/train/rlhf/cpo.sh",
+      "relation": "direct_candidate",
+      "job_step": "161087.414",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "public Swift rlhf_main→CPOTrainer, local Qwen2-0.5B, FP32, one GPU, one optimizer step; sigmoid CPO loss matches reference; finite nonzero LoRA gradient/update, 336 finite checkpoint tensors, fresh CUDA reload, fallback0",
+      "limits_en": [
+        "Original 7B/BF16/two-GPU/DeepSpeed/remote preference dataset not covered",
+        "No trajectory/quality/convergence inference",
+        "Prior .413 FAILED retained"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/23-161087-414.json",
+      "receipt_sha256": "3a3417bf697f98d83aecbeeb1188dd920e6a796c41fe557715d7e8c02b811aa4",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 23,
+      "task": "T04 public Swift SimPO FP32 one-step",
+      "title_zh": "SimPO单步与重载",
+      "formal_path": "examples/train/rlhf/simpo.sh",
+      "relation": "direct_candidate",
+      "job_step": "161087.415",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "execution_pass_retained_identity_or_fallback_audit_pending",
+      "scope_en": "public Swift rlhf_main simpo normalization to real TRL SimPO branch in CPOTrainer; local Qwen2-0.5B FP32 one GPU one optimizer step; reference loss, finite nonzero LoRA gradients/update, 336 finite checkpoint tensors, fresh CUDA reload, fallback0",
+      "limits_en": [
+        "Original example Qwen2.5-3B/BF16/two-GPU/DeepSpeed/remote preference dataset uncovered",
+        "No convergence or quality inference",
+        "CPO/DPO/KTO passed cases not rerun"
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/24-161087-415.json",
+      "receipt_sha256": "a3627803536d5716af5cd116ec33ca93061d1fec652ad9e44dbc2605a77697b2",
+      "eligible_bounded_record": false
+    },
+    {
+      "index": 24,
+      "task": "BOFT public Trainer numerical parity and C++ device guard",
+      "title_zh": "BOFT训练数值对照与C++双卡设备守卫",
+      "formal_path": "examples/train/tuners/boft",
+      "relation": "direct_bounded_configuration",
+      "job_step": "161535.155 / .174 / .184",
+      "result": "bounded_cuda_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Qwen2-0.5B FP32, one q_proj, two butterfly factors, one SGD update; independent saved native arrays, 28 C++ regressions including six real two-GPU guards; 12 warm forward/backward checks, fallback0. Personal cuda06ec09fbf push verified.",
+      "limits_en": [
+        "Task-local PEFT two-line API variant; not whole official model/script or multi-step BOFT coverage.",
+        "Original Adapter activation tests are a separate workflow and are not accepted here."
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/25-boft-161535-155.json",
+      "receipt_sha256": "3dfda672bed3debb0391c3f93194bf75b2b7be15f24dd8ccdd14e7c48ef25722",
+      "eligible_bounded_record": true
+    },
+    {
+      "index": 25,
+      "task": "Public Swift GKD/OPSD three-seed training and checkpoint restore",
+      "title_zh": "OPSD三seed训练及新进程checkpoint恢复",
+      "formal_path": "examples/train/rlhf/opsd",
+      "relation": "direct_bounded_configuration",
+      "job_step": "161535.202",
+      "result": "bounded_cuda_pytest_pass",
+      "review": "bounded_execution_and_recorded_identity_reviewed",
+      "scope_en": "Local Qwen2.5-1.5B FP32 LoRA, public GKD/OPSD, three seeds with three steps each; seed0 checkpoint3 restored to step4; 112/112 finite nonzero gradients and updates; fallback delta0.",
+      "limits_en": [
+        "No convergence or generalization claim; only ten bounded optimizer steps over two local arithmetic rows.",
+        "No OpenThoughts remote dataset download or broad-corpus evaluation; exact plugin is imported and its preprocessing contract is directly exercised on the local rows.",
+        "No multi-GPU, vLLM, BF16, long-run stability, throughput, or full checkpoint recovery of optimizer/scheduler progression beyond the one-step seed-0 resume.",
+        "Existing job 3008 remains the loss/gradient unit-path evidence and is not repeated.",
+        "No changes to the shared formal-downstream worktree, global pin, unified main, or ledger; all runner/test/evidence files are task-local.",
+        "Inference is limited to the exact one-GPU FP32 public GKD/OPSD test fixture and pinned candidate versions; it does not establish the general cause of all prior NaNs, a shared attention-core bug, BF16/FP16 support, convergence, or large-dataset behavior."
+      ],
+      "receipt": "support/evidence/cuda-server-20261109/26-opsd-training-161535-202.json",
+      "receipt_sha256": "213c34609447a6fbcae998e71d64401bb428aa6a380564fa6b7c3784fc7b4e90",
+      "eligible_bounded_record": true
+    }
+  ],
+  "policy": "Different tests/configurations sharing a formal path are not separate completed tasks. Adjacent plugin/diagnostic/native-collective results never accept a different workflow. Source, precision, backend, sampler, scheduler and cache-policy limitations remain explicit."
+}

@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "task": "DDP-DEVICE-MAP",
+  "title_zh": "DDP＋device_map四卡训练",
+  "device": "cuda",
+  "job_step": "161183.176",
+  "result_at_recorded_run": "bounded_four_gpu_cuda_regression_pass",
+  "scope_en": "local Qwen2-0.5B BF16 LoRA, two NCCL ranks across four RTX 4090, device maps rank0 0/2 rank1 1/3, two optimizer steps and checkpoint2; each rank two finite nonzero gradients and changed parameters, per-step hashes match, fallback0",
+  "uncovered_en": [
+    "Does not cover distinct Qwen2.5-3B FP16 32K DP2xUlysses2 CE256 scenario",
+    "No code push or main publication claimed"
+  ],
+  "junit_original_summary": [],
+  "strict_assertion_without_pytest": false,
+  "recorded_runtime_facts": [
+    {
+      "original_file": "summary.json",
+      "original_sha256": "b401378d497368e63feefa6d414ee0e43a30eb34971f57eea6fc520aa52f9266",
+      "facts": {
+        "fallback_count": 0
+      }
+    },
+    {
+      "original_file": "final-summary-161183.176.json",
+      "original_sha256": "8ffdef74ff22734043a0dc317bbc404cbf2a0b205efc25235a452c49a82dfda0",
+      "facts": {
+        "runtime_acceptance": {
+          "rank_world_size": [
+            2,
+            2
+          ],
+          "rank_device_maps": {
+            "0": [
+              0,
+              2
+            ],
+            "1": [
+              1,
+              3
+            ]
+          },
+          "bound_nccl_groups_per_rank": 2,
+          "finite_nonzero_gradient_steps_per_rank": 2,
+          "finite_changed_parameter_updates_per_rank": 2,
+          "gradient_hashes_match_across_ranks_each_step": true,
+          "parameter_hashes_match_across_ranks_each_update": true,
+          "fallback_count": 0,
+          "out_of_memory": false
+        },
+        "source_identity": {
+          "jittor_base_sha": "dd1a1d7e9b550d1faa22ecb5e58f7fb023154239",
+          "jittor_patch_sha256": "c0a0f56dbe628ab6094d6ae185eb25b53932d8630b6e58de0f348b74b1031ad0",
+          "swift_sha": "88d727951203256baa564c643c651b6f8d90fd7e",
+          "swift_public_script_sha256": "46db359046228165fcde9886d1d7b8eb20354d1aaa66d854e5fd045dc3b891c9",
+          "runner_sha256": "30f89b44fd280bf5fa5edb53003fd5e2a1046244bdb51042f20b2db5ed6ab914",
+          "integrated_test_driver_sha256": "6391cae417f18fe81dcb3fbbcb48b28f8c059666dc1f58b769577165d85673ce",
+          "python": "3.11.15",
+          "cuda": "12.2.140",
+          "jittor": "2.0.2",
+          "compat_source": "JITTOR_TORCH_SHIM=1, task-owned Jittor worktree compat tree"
+        },
+        "runtime_binary_identity": {
+          "0": {
+            "module_file": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/ddp-device-map-core-dd1a1d7e/jittor-home/rank-0/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ecb8fdf0494f/default/cfg1bd8b6cc/cu12.2.140_sm_89/custom_ops/jittor_nccl_core.cpython-311-x86_64-linux-gnu.so",
+            "sha256": "221fda254c8eb9d0b58388ae04890464fcd7401dfc01c51601f89c9fdac0b5df",
+            "loaded_core_modules_confirmed": true
+          },
+          "1": {
+            "module_file": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/ddp-device-map-core-dd1a1d7e/jittor-home/rank-1/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ecb8fdf0494f/default/cfg1bd8b6cc/cu12.2.140_sm_89/custom_ops/jittor_nccl_core.cpython-311-x86_64-linux-gnu.so",
+            "sha256": "4955682c6650aada897214021a717f490ef992ec2dce04fb8d169141629678d4",
+            "loaded_core_modules_confirmed": true
+          }
+        }
+      }
+    },
+    {
+      "original_file": "logs/success-161183.176/summary.json",
+      "original_sha256": "b401378d497368e63feefa6d414ee0e43a30eb34971f57eea6fc520aa52f9266",
+      "facts": {
+        "fallback_count": 0
+      }
+    }
+  ],
+  "fallback_observations": [
+    {
+      "field": "0.facts.fallback_count",
+      "value": 0
+    },
+    {
+      "field": "1.facts.runtime_acceptance.fallback_count",
+      "value": 0
+    },
+    {
+      "field": "2.facts.fallback_count",
+      "value": 0
+    }
+  ],
+  "raw_artifact_manifest": [
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/summary.json",
+      "relative": "summary.json",
+      "bytes": 1979,
+      "sha256": "b401378d497368e63feefa6d414ee0e43a30eb34971f57eea6fc520aa52f9266"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/final-summary-161183.176.json",
+      "relative": "final-summary-161183.176.json",
+      "bytes": 3774,
+      "sha256": "8ffdef74ff22734043a0dc317bbc404cbf2a0b205efc25235a452c49a82dfda0"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/failure-161183.170.sha256",
+      "relative": "logs/failure-161183.170.sha256",
+      "bytes": 1444,
+      "sha256": "3bf743fe687570513ed87606697b4bae47de24adfcb055ae97af38adcc1bc9ff"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/failure-161183.172.sha256",
+      "relative": "logs/failure-161183.172.sha256",
+      "bytes": 829,
+      "sha256": "26f1aad6b40e2f91e93629911d61c1471205f7a0f13611aa2476838f2ff071ed"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/swift-sft.161183.169.failed.log.sha256",
+      "relative": "logs/swift-sft.161183.169.failed.log.sha256",
+      "bytes": 209,
+      "sha256": "06d4eb89e6c47b1365d6e2da6e09a8b278b6eee6c6ca129668e5798e245a8138"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/rank-logs.161183.169.sha256",
+      "relative": "logs/rank-logs.161183.169.sha256",
+      "bytes": 410,
+      "sha256": "7aa5dfc36ab7e22fbf63593593c9059ed203245dd8c4b5d06c86374e48735e7b"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/unit-tests.161183.164.failed.log.sha256",
+      "relative": "logs/unit-tests.161183.164.failed.log.sha256",
+      "bytes": 210,
+      "sha256": "e058a47c869ec65ddacee1832fe8fe035a394c5486793656d5e4245be9a5362f"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/unit-tests.161183.167.failed.log.sha256",
+      "relative": "logs/unit-tests.161183.167.failed.log.sha256",
+      "bytes": 210,
+      "sha256": "510fdcd724740de3fb593fd01da8d879eb988c4d312c7f49430adb0fa49a7ae4"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/failure-161183.175.sha256",
+      "relative": "logs/failure-161183.175.sha256",
+      "bytes": 671,
+      "sha256": "fdd1698f664612c711aa48d88b5c471d215797b60628e1a1d7abb8e8343ef67a"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/unit-tests.161183.174.failed.log.sha256",
+      "relative": "logs/unit-tests.161183.174.failed.log.sha256",
+      "bytes": 210,
+      "sha256": "d0dc4843b72142c301f856cb0775e0aacb03f4db1cec5ba74199a2b546151977"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/failure-161183.171.sha256",
+      "relative": "logs/failure-161183.171.sha256",
+      "bytes": 829,
+      "sha256": "7f7b0c2a07292ee907450def147bc4e91b780c6e9358be1e614238f083470dfc"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/failure-161183.173.sha256",
+      "relative": "logs/failure-161183.173.sha256",
+      "bytes": 829,
+      "sha256": "a8359b26d5b5371e77c94a8d03d3ae2b00470fbbfa46ee46c71890be33675f6a"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/runtime-identity.json",
+      "relative": "logs/success-161183.176/runtime-identity.json",
+      "bytes": 5511,
+      "sha256": "890a51a9e3c1f9e465a224b03097ccc9ecfc2fe3f01a2db3455728f4ac787ef4"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/summary.json",
+      "relative": "logs/success-161183.176/summary.json",
+      "bytes": 1979,
+      "sha256": "b401378d497368e63feefa6d414ee0e43a30eb34971f57eea6fc520aa52f9266"
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/SHA256SUMS",
+      "relative": "logs/success-161183.176/SHA256SUMS",
+      "bytes": 813,
+      "sha256": "05835a02c7d03c95f2b209d3bb0b9a4247bf93d53afe08004bcd5d80baedc1ed"
+    }
+  ],
+  "original_evidence_archive": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/final-summary-161183.176.json",
+  "review": {
+    "status": "bounded_execution_and_recorded_identity_reviewed",
+    "all_transferred_artifact_hashes_match_server_inventory": true,
+    "loaded_binary_identity_recorded": true,
+    "zero_fallback_recorded": true,
+    "swift_source_identity_recorded": true,
+    "formal_task_count_increment": 0
+  },
+  "raw_log_hash_review": [
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/prewarm-rank1.log",
+      "bytes": 3063,
+      "sha256": "e798827092895f3924900c47c5109de95749324a83a645a32e36d5ec7c1e33be",
+      "recorded_manifest_sha256": "e798827092895f3924900c47c5109de95749324a83a645a32e36d5ec7c1e33be",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/rank1.log",
+      "bytes": 3491,
+      "sha256": "87b94fd5323e13745124544846e74394e389b6adec6d2b75070850ab83275b56",
+      "recorded_manifest_sha256": "87b94fd5323e13745124544846e74394e389b6adec6d2b75070850ab83275b56",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/rank0.log",
+      "bytes": 157778,
+      "sha256": "e827c11daf61138a7c4998290d75eff5304cf7da4fc62b750abb75c9846c111e",
+      "recorded_manifest_sha256": "e827c11daf61138a7c4998290d75eff5304cf7da4fc62b750abb75c9846c111e",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/prewarm-rank0.log",
+      "bytes": 3063,
+      "sha256": "818b4ed775c835ac907e7e58b964a68cac4fd40fd598233b5d0554eaff2dfc82",
+      "recorded_manifest_sha256": "818b4ed775c835ac907e7e58b964a68cac4fd40fd598233b5d0554eaff2dfc82",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/unit-tests.log",
+      "bytes": 5883,
+      "sha256": "31a2a78d6a3be09d1099449dbd89bf9006f14856d04dc17959edcd31cf322c46",
+      "recorded_manifest_sha256": "31a2a78d6a3be09d1099449dbd89bf9006f14856d04dc17959edcd31cf322c46",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": [
+        "15 passed, 2 subtests passed in 0.16s",
+        "96 passed, 1 skipped, 7 subtests passed in 3.44s"
+      ]
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/swift-sft.log",
+      "bytes": 10712,
+      "sha256": "e9bc7fb64a3f4c416ac6a2aa230f57f1f18e2af7776adcf7f3c19cad5d711138",
+      "recorded_manifest_sha256": "e9bc7fb64a3f4c416ac6a2aa230f57f1f18e2af7776adcf7f3c19cad5d711138",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/cuda-ms-swift/sol61-20261021/public-ddp-device-map-dd1a1d7e-pytest-20261108/evidence/logs/success-161183.176/pytest-run.log",
+      "bytes": 21,
+      "sha256": "64068f60393b6373b7380f6bb48644546cae1e75a7f95164462e519f7993beb1",
+      "recorded_manifest_sha256": "64068f60393b6373b7380f6bb48644546cae1e75a7f95164462e519f7993beb1",
+      "recorded_manifest_matches": true,
+      "pytest_summary_lines": [
+        "1 passed in 43.34s"
+      ]
+    }
+  ],
+  "note": "A retained passing bounded configuration, not whole-task support. Raw logs, checkpoints, arrays, and model weights remain outside this repository. No new GPU run was performed for this reconciliation."
+}

@@ -28,7 +28,7 @@
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
     "tools/validation_report.py": "e148c265d2d7d00ed3bd4ad9e8fa0472413fbd7b7d8b770ed958492787ef7772",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_validation_report.py": "d4a92b2d275611f8cf03d793e4982d45b2506d42eec56e56bd46d6c0b4cbf979",
+    "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
@@ -37,15 +37,15 @@
   },
   "framework_source_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "6fcc3df02c19a795a345d81ead0a2016af3f1352ef6773e325d1af7fc1998e51",
+  "raw_log_sha256": "5b1d721b7e737dbef22d28140c68ea9a2f2d8974262d6d5802cae24bb544351f",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/hw-adaptation-board/reuse-review/main-status-host-tests-20261108.log",
+  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/cuda-adaptation-board/evidence/main-delivery-20261109/host-tests.log",
   "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
-    "sha256": "1069c91c503ef2ba0a04f8a49baa6c0676061e69b748340d0ea10d961ab03274"
+    "sha256": "003a9f3f16609a4c5513db90509a00b939a9994e67577e5f0d343b4e6afaa5d9"
   },
   "previous_host_validation": {
     "passed": 157,
@@ -226,6 +226,51 @@
         "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
         "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9"
       }
+    },
+    {
+      "status": "host_validation_passed",
+      "passed": 194,
+      "skipped": 12,
+      "device_execution": false,
+      "raw_log_sha256": "6fcc3df02c19a795a345d81ead0a2016af3f1352ef6773e325d1af7fc1998e51",
+      "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/hw-adaptation-board/reuse-review/main-status-host-tests-20261108.log",
+      "test_command": "/private/tmp/msw-hw-status-venv/bin/python tools/run_host_tests.py",
+      "host_python": "3.11.18",
+      "host_selection": [
+        "tests"
+      ],
+      "workflow_tool_sha256": {
+        "tools/runtime_context.py": "1c6ff12e0802eb7b08c0801d37a1ced801676aa9bf1dbe8c8b693dbafa13aae2",
+        "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
+        "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
+        "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
+        "tools/benchmark.py": "866c39335f6ee3af9ec0bf5c70dcfc20d4f17c69b4e802282a76fa04bfca1493",
+        "tools/run_upstream_tests.py": "1132b15b87a48caa84548c6ea4554d424ef8a08b30c921ed11f7f2e01826ab2d",
+        "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
+        "tools/run_host_tests.py": "772e89f16e48141bf52483bc35a5a7339d3c62aa15147951008d99b78621fb3b",
+        "tools/check_support.py": "8da2d782442140262242a0d8ee5e698cf231a6d8f16c87b59ab194f8bd94d253",
+        "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
+        "tools/check_package.py": "b2868eda970ab21c09583b3b1c4525bce7559eb790cbbb50c9cfe7ab889e47c0",
+        "tools/support_matrix.py": "d6e63e8a4b9d7f5c3a16b389202482e1dea97d0bf8395b97b89ea1345bfa9b71",
+        "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
+        "tests/test_contracts.py": "f28d3bd118738ded011b81a2405a8ab6fabedbfe0c0be05a4c3500e71a51cbb7",
+        "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
+        "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
+        "tools/validation_report.py": "e148c265d2d7d00ed3bd4ad9e8fa0472413fbd7b7d8b770ed958492787ef7772",
+        "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
+        "tests/test_validation_report.py": "d4a92b2d275611f8cf03d793e4982d45b2506d42eec56e56bd46d6c0b4cbf979",
+        "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
+        "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+        "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
+        "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
+        "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f"
+      }
     }
-  ]
+  ],
+  "cuda_server_results_20261109": {
+    "path": "support/cuda-bounded-results-20261109.json",
+    "sha256": "d8119fc289f1fec71538dd267171cc4fc4d531e3e02acbeca6f35b1f36c1fa9d",
+    "bounded_results": 26,
+    "formal_count_increment": 0
+  }
 }

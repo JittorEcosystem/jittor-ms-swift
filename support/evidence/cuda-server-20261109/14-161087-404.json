@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "task": "T04-LISA-public-CUDA",
+  "title_zh": "LISA单步训练与重载",
+  "device": "cuda",
+  "job_step": "161087.404",
+  "result_at_recorded_run": "bounded_cuda_pytest_pass",
+  "scope_en": "adapted local Qwen2-0.5B one-step official Swift full-tuner LISA SFT on CUDA; active layers 2/3 each 12 parameter updates with finite nonzero gradients; 264 inactive parameters unchanged; fallback0; checkpoint CUDA reload 290 parameter hashes match final",
+  "uncovered_en": [
+    "Original remote 7B/self-cognition recipe unavailable and untested",
+    "Historical exact Torch/Jittor layer parity 71/74 boundaries differs and remains unresolved",
+    "Only one step, float32, adapted local dataset"
+  ],
+  "junit_original_summary": [],
+  "strict_assertion_without_pytest": false,
+  "recorded_runtime_facts": [
+    {
+      "original_file": "run/run.json",
+      "original_sha256": "d6c44b5eb01b5d4e6c2cb58c11a8b4ce198a72217d3c68db2a8fac08600d04ff",
+      "facts": {
+        "jittor_core_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-14/cache/candidate-jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/77336af5e9c8/default/cfg1bd8b6cc/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so",
+        "jittor_core_sha256": "196f880225adff56f931a5e27f30420808c57d61b9d0f6b7ab45b565a6c48663",
+        "swift_version": "4.5.2",
+        "swift_direct_url": {
+          "archive_info": {
+            "hash": "sha256=a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2",
+            "hashes": {
+              "sha256": "a6c8da072ef0982e1024a44ea0cfeed9a1543595b1fad0f767fa73930a499ad2"
+            }
+          },
+          "url": "https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+        },
+        "fallback_before": 0,
+        "fallback_after": 0
+      }
+    }
+  ],
+  "fallback_observations": [
+    {
+      "field": "0.facts.fallback_before",
+      "value": 0
+    },
+    {
+      "field": "0.facts.fallback_after",
+      "value": 0
+    }
+  ],
+  "raw_artifact_manifest": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-LISA-public-CUDA/runs/lisa-161087/run/run.json",
+      "relative": "run/run.json",
+      "bytes": 250151,
+      "sha256": "d6c44b5eb01b5d4e6c2cb58c11a8b4ce198a72217d3c68db2a8fac08600d04ff"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-LISA-public-CUDA/runs/lisa-161087/run/swift-output/args.json",
+      "relative": "run/swift-output/args.json",
+      "bytes": 40681,
+      "sha256": "0273e02fc4863aeeb822cb2c38e438891ca72da87be2ef00b6823777b63747c3"
+    }
+  ],
+  "original_evidence_archive": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-LISA-public-CUDA/runs/lisa-161087",
+  "review": {
+    "status": "execution_pass_retained_identity_or_fallback_audit_pending",
+    "all_transferred_artifact_hashes_match_server_inventory": true,
+    "loaded_binary_identity_recorded": true,
+    "zero_fallback_recorded": true,
+    "swift_source_identity_recorded": true,
+    "formal_task_count_increment": 0
+  },
+  "raw_log_hash_review": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-LISA-public-CUDA/runs/lisa-161087/sft.stdout.log",
+      "bytes": 587,
+      "sha256": "4b4f81cf1a19411ca24f35c653b2201d3a4c31951927b377d27ea45b7380a321",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-LISA-public-CUDA/runs/lisa-161087/sft.stderr.log",
+      "bytes": 30144,
+      "sha256": "03946c801c683c1130808c432fec72b31459be0f2f94954b6213b647d423d3e0",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": []
+    }
+  ],
+  "note": "A retained passing bounded configuration, not whole-task support. Raw logs, checkpoints, arrays, and model weights remain outside this repository. No new GPU run was performed for this reconciliation."
+}

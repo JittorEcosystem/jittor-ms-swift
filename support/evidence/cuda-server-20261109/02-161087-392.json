@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "task": "T04-FSDP2-LORA",
+  "title_zh": "FSDP2四rank训练（四行样例）",
+  "device": "cuda",
+  "job_step": "161087.392",
+  "result_at_recorded_run": "bounded_cuda_pytest_pass",
+  "scope_en": "four-row fixture repeats original two rows to satisfy one sample/rank; Qwen2-0.5B BF16 LoRA one-step smoke",
+  "uncovered_en": [
+    "Does not prove two-row sampler support at world4",
+    "Binary/compat loaded file hash and fallback telemetry not yet independently in receipt; formal count awaits bounded audit"
+  ],
+  "junit_original_summary": [
+    {
+      "file": "junit.xml",
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "nodeids": [
+        "source-audit.T04-fsdp2-lora-20261108.test_fsdp2_lora::test_four_rank_fsdp2_lora_sft"
+      ]
+    }
+  ],
+  "strict_assertion_without_pytest": false,
+  "recorded_runtime_facts": [],
+  "fallback_observations": [],
+  "raw_artifact_manifest": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/pytest-exit-code.txt",
+      "relative": "pytest-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/exit-code.txt",
+      "relative": "exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/rank-0-audit.json",
+      "relative": "rank-0-audit.json",
+      "bytes": 2840,
+      "sha256": "5bf10ed932754d64dfbfd014b7036ab915c94037bd1ca90651df2408cacbd37f"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/rank-2-audit.json",
+      "relative": "rank-2-audit.json",
+      "bytes": 2840,
+      "sha256": "e7365d51a79656a9d057337f8625ebf74f29ea43bf3c8a6c6e38612c269c6499"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/junit.xml",
+      "relative": "junit.xml",
+      "bytes": 346,
+      "sha256": "85ce6b99741ae3114361475e0aefd057684850b3b8786345c5baf8700f1d3c6a"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/command.txt",
+      "relative": "command.txt",
+      "bytes": 1343,
+      "sha256": "3fe9a7332e4d8cd7c5e9a4c2ed4c457086adb1166863874fc96eb1eef1e135ad"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/rank-3-audit.json",
+      "relative": "rank-3-audit.json",
+      "bytes": 2840,
+      "sha256": "5c723e892e993b5933af986a4d55a71b5b3306786b59bbd5f1f042a99f310e72"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/official-source-sha256.txt",
+      "relative": "official-source-sha256.txt",
+      "bytes": 316,
+      "sha256": "6e5be42b853b51a2403ab0c347d448a7a9612e38c2b235b4ae076d64197a6717"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/rank-1-audit.json",
+      "relative": "rank-1-audit.json",
+      "bytes": 2839,
+      "sha256": "5f74c76ae68ffc29e19a277fa003341b910ce1af3660b23d545f2949f38f05c8"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/input-sha256.txt",
+      "relative": "input-sha256.txt",
+      "bytes": 1014,
+      "sha256": "522db0f31028331e9e17a15900a043f4982d794c334d10956fd42db0bf0a7d62"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/runtime.txt",
+      "relative": "runtime.txt",
+      "bytes": 156,
+      "sha256": "da76964c81944f327a975cb28a63e8be819e55367203f6c56149e47157dbb370"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/swift-source-commit.txt",
+      "relative": "swift-source-commit.txt",
+      "bytes": 41,
+      "sha256": "5b953f4be3e635f1e037c53a3bc3b6212093f11d8d4a9176d9403ddec66b98b9"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/output/v0-20261108-220457/args.json",
+      "relative": "output/v0-20261108-220457/args.json",
+      "bytes": 41047,
+      "sha256": "1f2f3282a12925d36a3fbb26a6e5ca4002204a00434462337a646be757723c15"
+    }
+  ],
+  "original_evidence_archive": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392",
+  "review": {
+    "status": "execution_pass_retained_identity_or_fallback_audit_pending",
+    "all_transferred_artifact_hashes_match_server_inventory": true,
+    "loaded_binary_identity_recorded": false,
+    "zero_fallback_recorded": false,
+    "swift_source_identity_recorded": false,
+    "formal_task_count_increment": 0
+  },
+  "raw_log_hash_review": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/pytest.log",
+      "bytes": 234,
+      "sha256": "43ffbcdac86d2a275bb023c0dd4908b2f6000ec70fda641f1f01d2490dc5f6e8",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": [
+        "1 passed in 0.01s"
+      ]
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/sft.log",
+      "bytes": 7769,
+      "sha256": "b469829c95d15c663b55326dbfcdd9b92b5ade4fd2a12b8a162db9adee936d02",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": []
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-fsdp2-lora-20261108/runs/step-161087-392/junit.xml",
+      "bytes": 346,
+      "sha256": "85ce6b99741ae3114361475e0aefd057684850b3b8786345c5baf8700f1d3c6a",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": []
+    }
+  ],
+  "note": "A retained passing bounded configuration, not whole-task support. Raw logs, checkpoints, arrays, and model weights remain outside this repository. No new GPU run was performed for this reconciliation."
+}

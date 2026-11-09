@@ -74,7 +74,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen DPO sigmoid/IPO | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | Qwen DPO sigmoid/IPO；2026-11-09补登记：纯sigmoid DPO单步与重载（161087.409）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 原生 Torch-NPU 与严格 ACL 公开三步训练已对照；固定输入与参数、梯度/更新及零回退记录保留。；源码：运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 不免除DPO完整恢复、长程/真实尺寸/其他优化器验证 |
 
@@ -122,7 +122,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | TinyLlama/Qwen生成、KV、batch、beam、static cache和流式接口 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | TinyLlama/Qwen生成、KV、batch、beam、static cache和流式接口；2026-11-09补登记：公开swift infer命令（161535.257）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置。；源码：Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 新模型、其他引擎、部署、量化导出不继承 |
 
@@ -146,7 +146,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 旧通用模型服务对照；请求/流式协议与LoRA加载资产 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 旧通用模型服务对照；请求/流式协议与LoRA加载资产；2026-11-09补登记：HTTP聊天/流式/工具字段（161535.236）；OpenAI SDK聊天与流式客户端（161535.241）；Swift InferClient非流式客户端（161535.244）；OpenAI文本completion（161535.249）；InferClient流式与InferStats（161535.284）；SDK工具结果双请求往返（161535.290）；InferClient双请求异步非流式（161535.292）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -254,7 +254,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。 最新强化逐 token logprobs 回归（Slurm 158963）中，非流式通过；流式末尾 content token 缺少 logprobs，严格断言失败。 | 最新适配回归失败；既有有限测试证据保留 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。 最新强化逐 token 流式 logprobs 断言在 Slurm 158963 失败：finish_reason=length 的末尾 content token 返回 logprobs=None；请求仍完成且 fallback 增量为0。根因未确认，修复未验证。 |
+| NVIDIA / CUDA | Jittor-ms-swift LoRA HTTP 服务：Swift 4.5.2 固定源码，Transformers deploy_main + Jittor Torch shim，RTX 4090、FP32 tiny Llama；6条固定请求的官方 HTTP InferClient 均成功且与直连 LoRA 文本一致，所有模型参数驻留 Jittor CUDA、fallback 增量为0，LoRA 改变下一token logits（最大绝对差0.00247645）。 另有 Slurm 157912 的官方 test_pt 节点通过：本地 tiny Llama/adapter 注入后，非流式与流式各完成一次；该次未复现 157866 间歇性空输出故障。 最新强化逐 token logprobs 回归（Slurm 158963）中，非流式通过；流式末尾 content token 缺少 logprobs，严格断言失败。；2026-11-09补登记：单LoRA适配器与base路由（161535.279）。仅对应收据所列本地配置。 | 最新适配回归失败；既有有限测试证据保留 | [配置与证据哈希](../support/accepted-configurations.json) | 仅覆盖给定 tiny Llama FP32 检查点、单卡、Swift Transformers HTTP 后端和6条固定请求；六条贪心输出文本均因早停相同，适配器生效由直接测得的下一 token logits 差异证明。vLLM 未安装；未覆盖其他模型规模、精度、服务后端或 compatibility pin 0a23c2410cf3571e15200466b4caf4019f90d8cf（实际运行 core/compat 为 fa124604ffbca11ec2236b647d0725621d5b1298）。 Slurm 157912 的聚焦官方节点通过，但未复现 157866 间歇性空输出；根因未明，不能据此宣称修复。 最新强化逐 token 流式 logprobs 断言在 Slurm 158963 失败：finish_reason=length 的末尾 content token 返回 logprobs=None；请求仍完成且 fallback 增量为0。根因未确认，修复未验证。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -290,7 +290,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 2026-11-09补登记：OPSD三seed训练及新进程checkpoint恢复（161535.202）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -998,7 +998,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 2026-11-09补登记：BOFT训练数值对照与C++双卡设备守卫（161535.155 / .174 / .184）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
@@ -1250,7 +1250,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 双卡DDP恢复、FSDP2重算、规范optimizer键和NCCL InfoNCE | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 双卡DDP恢复、FSDP2重算、规范optimizer键和NCCL InfoNCE；2026-11-09补登记：DDP＋device_map四卡训练（161183.176）。仅对应收据所列本地配置。 | 对应测试通过（本地配置适配） | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 2 rank HCCL 分片 SFT 四步；两 rank loss 对应、各 13 个参数更新、fallback 0。；源码：ae5561a0656ee5e3c985784eb0883f8f0b863ca9 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 该次无checkpoint；分片恢复、跨world-size、多机仍独立 |
 

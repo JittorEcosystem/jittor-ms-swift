@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "task": "T04 public Swift CPO FP32 one-step",
+  "title_zh": "CPO单步与重载",
+  "device": "cuda",
+  "job_step": "161087.414",
+  "result_at_recorded_run": "bounded_cuda_pytest_pass",
+  "scope_en": "public Swift rlhf_main→CPOTrainer, local Qwen2-0.5B, FP32, one GPU, one optimizer step; sigmoid CPO loss matches reference; finite nonzero LoRA gradient/update, 336 finite checkpoint tensors, fresh CUDA reload, fallback0",
+  "uncovered_en": [
+    "Original 7B/BF16/two-GPU/DeepSpeed/remote preference dataset not covered",
+    "No trajectory/quality/convergence inference",
+    "Prior .413 FAILED retained"
+  ],
+  "junit_original_summary": [
+    {
+      "file": "junit.xml",
+      "tests": 1,
+      "failed": 0,
+      "skipped": 0,
+      "nodeids": [
+        "tools.task_cuda06_cpo.test_public_swift_cpo_cuda::test_public_swift_rlhf_cpo_cuda"
+      ]
+    }
+  ],
+  "strict_assertion_without_pytest": false,
+  "recorded_runtime_facts": [
+    {
+      "original_file": "cpo-runtime-audit.json",
+      "original_sha256": "eb599b3ce3379d2411f81bd0c441ab41862d70ad1358a295db102c7658af99cf",
+      "facts": {
+        "fallback_count_at_train_end": 0,
+        "loaded_core_path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/CUDA-06/cache/cuda06-core507-cp311-cuda122-sm89/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/d744d55399af/cuda06-dpo-public-step/cfg1bd8b6cc/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so",
+        "loaded_core_sha256": "c26c91f309fc710f8b0967ad9915ebf21892f924e1c19914aed9493d2cf1b03b",
+        "training_fallback_after": 0,
+        "training_fallback_before": 0
+      }
+    }
+  ],
+  "fallback_observations": [
+    {
+      "field": "0.facts.fallback_count_at_train_end",
+      "value": 0
+    },
+    {
+      "field": "0.facts.training_fallback_after",
+      "value": 0
+    },
+    {
+      "field": "0.facts.training_fallback_before",
+      "value": 0
+    }
+  ],
+  "raw_artifact_manifest": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/cpo-runtime-audit.json",
+      "relative": "cpo-runtime-audit.json",
+      "bytes": 110515,
+      "sha256": "eb599b3ce3379d2411f81bd0c441ab41862d70ad1358a295db102c7658af99cf"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/junit.xml",
+      "relative": "junit.xml",
+      "bytes": 346,
+      "sha256": "a98f59e560c6553f422bcd3cedd9a7b96a3ebd385cecbba3c09535b17170f8e5"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/runtime.txt",
+      "relative": "runtime.txt",
+      "bytes": 179,
+      "sha256": "fec0a20b93621094587b792d04364dd06b29fbf8b89f6a11a8f8f968380aa13e"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/pytest-exit-code.txt",
+      "relative": "pytest-exit-code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/output/v0-20261109-073953/args.json",
+      "relative": "output/v0-20261109-073953/args.json",
+      "bytes": 45262,
+      "sha256": "4c51f035c6789f529f7ec9bd68855a052be6573e3e9bedcd22eb28d7624da1c5"
+    }
+  ],
+  "original_evidence_archive": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2",
+  "review": {
+    "status": "execution_pass_retained_identity_or_fallback_audit_pending",
+    "all_transferred_artifact_hashes_match_server_inventory": true,
+    "loaded_binary_identity_recorded": true,
+    "zero_fallback_recorded": true,
+    "swift_source_identity_recorded": false,
+    "formal_task_count_increment": 0
+  },
+  "raw_log_hash_review": [
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/pytest.log",
+      "bytes": 3231,
+      "sha256": "1d4037b29b2d6893db3210cba6dad2c8c48cbc92207af3c41767b90980776034",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": [
+        "1 passed, 7 warnings in 72.41s (0:01:12)"
+      ]
+    },
+    {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-CPO-20261109/runs/cpo-strict-r2/junit.xml",
+      "bytes": 346,
+      "sha256": "a98f59e560c6553f422bcd3cedd9a7b96a3ebd385cecbba3c09535b17170f8e5",
+      "recorded_manifest_sha256": null,
+      "recorded_manifest_matches": null,
+      "pytest_summary_lines": []
+    }
+  ],
+  "note": "A retained passing bounded configuration, not whole-task support. Raw logs, checkpoints, arrays, and model weights remain outside this repository. No new GPU run was performed for this reconciliation."
+}

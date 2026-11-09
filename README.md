@@ -1,5 +1,7 @@
 # Jittor ms-swift
 
+[最新 CUDA 限定测试结果（2026-11-09）](docs/cuda-results-20261109.md)
+
 [English](README.en.md) · [使用文档](docs/index.md)
 
 为固定版本的 **ms-swift** 提供 **Jittor + jittor.compat** 配套与验证。保留官方 `swift sft`、`swift rlhf` 和 Python API；当前无需 Swift 私有补丁。

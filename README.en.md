@@ -1,5 +1,7 @@
 # Jittor ms-swift
 
+[Latest bounded CUDA results (2026-11-09)](docs/cuda-results-20261109.en.md)
+
 [中文](README.md) · [Documentation](docs/index.en.md)
 
 Provide a pinned **ms-swift** recipe and validation for **Jittor + jittor.compat**. Retain official `swift sft`, `swift rlhf` and Python APIs; no Swift-private patch is currently required.
