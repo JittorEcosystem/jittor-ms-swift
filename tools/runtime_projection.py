@@ -1,0 +1,240 @@
+"""Bind the one verified Core-generated Torch runtime metadata projection.
+
+This observer writes no Core manifest or distribution metadata. It retains an
+observer-derived source/copy ledger and never treats arbitrary same-name paths
+as runtime projections. No tensor evaluation or framework import occurs here.
+"""
+import hashlib
+import base64
+import csv
+import io
+import json
+import os
+from pathlib import Path
+import re
+import sys
+import types
+from importlib.metadata import PathDistribution
+
+_CODE = ('shim/runtime.py','shim/deploy.py','shim/preflight.py','shim/build.py','torch/context.py')
+_RESOURCE = ('shim/resources/torch/__init__.py',
+             'shim/resources/torch_dist_info/METADATA',
+             'shim/resources/torch_dist_info/top_level.txt')
+_KIND = 'observer-derived-Core-runtime-metadata-projection'
+
+
+def _require(condition, message):
+    if not condition:
+        raise ValueError('Runtime metadata projection: ' + message)
+
+
+def _digest(value):
+    return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+
+def _facts(path):
+    from runtime_context import _metadata_file
+    result,_ = _metadata_file(path)
+    _require(result is not None and not path.is_symlink(),'missing or linked file')
+    return result
+
+
+def _owner(record):
+    owner=record.get('framework_identity',{}).get('jittor-compat',{})
+    pin=record.get('framework_source_commit')
+    _require(record.get('backend')=='jittor' and isinstance(pin,str) and re.fullmatch('[0-9a-f]{40}',pin)
+             and owner.get('commit')==pin==record.get('compat_source_commit'),'missing pinned framework ownership')
+    directory=Path(owner.get('metadata_directory',''))
+    _require(directory.is_absolute() and directory.is_dir(),'missing actual owner metadata')
+    _require(_facts(directory/'RECORD')['sha256']==owner.get('record_sha256'),'owner RECORD changed')
+    dist=PathDistribution(directory)
+    _require((dist.metadata.get('Name') or '').lower().replace('_','-')=='jittor-compat','owner distribution differs')
+    direct=json.loads(dist.read_text('direct_url.json') or '{}')
+    _require(direct.get('vcs_info',{}).get('commit_id')==pin,'owner VCS pin differs')
+    module=Path(owner.get('module_file','')).resolve(strict=True)
+    _require(module==Path(dist.locate_file('jittor/compat/__init__.py')).resolve(strict=True),'owner import binding differs')
+    payload=(directory/'RECORD').read_bytes()
+    _require(hashlib.sha256(payload).hexdigest()==owner['record_sha256'],'owner RECORD read changed')
+    entries={}
+    for row in csv.reader(io.StringIO(payload.decode('utf-8'))):
+        _require(len(row)==3 and row[0] not in entries,'malformed/duplicate owner RECORD entry')
+        entries[row[0]]=row[1]
+    return dict(owner,_record_entries=entries),module.parent
+
+
+def _source(owner, root, relative):
+    path=root/relative
+    value=_facts(path)
+    _require(Path(value['resolved_path']).is_relative_to(root.resolve()) and
+             value['sha256']==owner.get('files_sha256',{}).get('jittor/compat/'+relative),'resource/source is not RECORD-owned')
+    encoded=base64.urlsafe_b64encode(bytes.fromhex(value['sha256'])).rstrip(b'=').decode()
+    _require(owner['_record_entries'].get('jittor/compat/'+relative)=='sha256='+encoded,
+             'source/resource digest differs from actual owner RECORD')
+    return value
+
+
+def _module(name, root, relative):
+    module=sys.modules.get(name)
+    _require(isinstance(module,types.ModuleType) and
+             Path(vars(module).get('__file__','')).resolve()==(root/relative).resolve(),'loaded module ownership differs')
+    return module
+
+
+def capture(record, torch, jt):
+    """Read already-loaded activation state after source validation, before tests.
+
+    No exception is available when activation has no independently identifiable
+    generated site. Unknown additions remain ordinary installation changes.
+    """
+    module=sys.modules.get('jittor.compat.shim.runtime')
+    if module is None or not record.get('framework_identity'):
+        return None
+    owner,root=_owner(record)
+    code={name:_source(owner,root,name) for name in _CODE}
+    module=_module('jittor.compat.shim.runtime',root,'shim/runtime.py')
+    reader=vars(module).get('activation_status')
+    _require(isinstance(reader,types.FunctionType) and
+             Path(reader.__code__.co_filename).resolve()==(root/'shim/runtime.py').resolve(),'activation reader ownership differs')
+    status=reader(jt)
+    if getattr(status,'phase',None)!='active' or getattr(status,'active',None) is not True:
+        return None
+    result=getattr(status,'result',None)
+    _require(type(result) is dict and result.get('torch') is torch,'activation namespace differs')
+    if not result.get('shim_site'):
+        return None
+    runtime=Path(result.get('runtime_root',''))
+    site=Path(result['shim_site'])
+    _require(runtime.is_absolute() and site.is_absolute() and
+             site==runtime/'site-packages' and site.resolve()==site,'activation site binding differs')
+    context_module=_module('jittor.compat.torch.context',root,'torch/context.py')
+    context=vars(torch).get('_torch_compat_install_context')
+    _require(context is not None and type(context) is vars(context_module).get('InstallContext'),'InstallContext type differs')
+    registry=vars(context).get('registry')
+    _require(registry is not None and type(registry) is vars(context_module).get('ModuleRegistry')
+             and vars(context).get('jittor_module') is torch
+             and vars(context).get('native_backend') is jt
+             and vars(registry).get('root_module') is torch
+             and vars(registry).get('native_backend') is jt
+             and vars(torch).get('_torch_compat_install_complete') is True
+             and sys.modules.get('torch') is torch and sys.modules.get('jittor') is jt,'InstallContext/registry ownership differs')
+    sources={name:_source(owner,root,name) for name in _RESOURCE}
+    metadata=(root/_RESOURCE[1]).read_text(encoding='utf-8')
+    from email.parser import Parser
+    parsed=Parser().parsestr(metadata)
+    version=parsed.get('Version','')
+    _require(parsed.get('Name','').lower()=='torch' and re.fullmatch('[A-Za-z0-9.!+_-]+',version),'resource distribution identity differs')
+    directory=site/('torch-'+version+'.dist-info')
+    _require(directory.is_dir() and not directory.is_symlink() and
+             set(p.name for p in directory.iterdir())=={'METADATA','top_level.txt'},'generated metadata directory is not the exact deployment')
+    targets={_RESOURCE[0]:site/'torch/__init__.py',_RESOURCE[1]:directory/'METADATA',_RESOURCE[2]:directory/'top_level.txt'}
+    copies={name:_facts(path) for name,path in targets.items()}
+    _require(all(copies[name]['sha256']==sources[name]['sha256'] for name in _RESOURCE),'deployed resources differ')
+    entry=Path(vars(torch).get('__file__','')).resolve()
+    _require(entry in {(root/_RESOURCE[0]).resolve(),targets[_RESOURCE[0]].resolve()},'published entry origin differs')
+    from runtime_context import _directory_binding, _path_installation_identity
+    value=dict(schema_version=1,kind=_KIND,source_pin=record['framework_source_commit'],
+        owner_metadata_directory=owner['metadata_directory'],owner_record_sha256=owner['record_sha256'],
+        runtime_root=_directory_binding(runtime),site_root=_directory_binding(site),
+        distribution_identity=_path_installation_identity('torch',PathDistribution(directory)),
+        source_files=code,resource_sources=sources,deployed_files=copies,
+        process_owner=dict(pid=os.getpid(),torch_id=id(torch),jittor_id=id(jt),context_id=id(context),registry_id=id(registry)),
+        entry_origin=str(entry),activation=dict(phase='active',runtime_root=str(runtime),shim_site=str(site)),
+        classification='Runtime projection only; original installed distributions remain guarded')
+    value['manifest_sha256']=_digest(value)
+    validate_manifest(record,value)
+    return value
+
+
+def validate_manifest(record, proof):
+    """Reopen source/copies and cross-check real provenance, not a boolean tag."""
+    _require(type(proof) is dict and proof.get('kind')==_KIND and proof.get('schema_version')==1,'missing observer ledger')
+    unsigned={k:v for k,v in proof.items() if k!='manifest_sha256'}
+    _require(_digest(unsigned)==proof.get('manifest_sha256'),'observer ledger changed')
+    owner,root=_owner(record)
+    _require(proof.get('source_pin')==record.get('framework_source_commit') and
+             proof.get('owner_metadata_directory')==owner['metadata_directory'] and
+             proof.get('owner_record_sha256')==owner['record_sha256'],'source receipt differs')
+    _require(proof.get('source_files')=={name:_source(owner,root,name) for name in _CODE}
+             and proof.get('resource_sources')=={name:_source(owner,root,name) for name in _RESOURCE},'source/resource binding changed')
+    from runtime_context import _directory_binding, _path_installation_identity
+    runtime=Path(proof.get('runtime_root',{}).get('path',''))
+    site=Path(proof.get('site_root',{}).get('path',''))
+    _require(runtime.is_absolute() and site==runtime/'site-packages' and
+             proof['runtime_root']==_directory_binding(runtime) and proof['site_root']==_directory_binding(site),'runtime root binding changed')
+    identity=proof.get('distribution_identity',{})
+    directory=site/('torch-'+identity.get('version','')+'.dist-info')
+    _require(identity==_path_installation_identity('torch',PathDistribution(directory)) and
+             set(p.name for p in directory.iterdir())=={'METADATA','top_level.txt'},'runtime metadata changed')
+    targets={_RESOURCE[0]:site/'torch/__init__.py',_RESOURCE[1]:directory/'METADATA',_RESOURCE[2]:directory/'top_level.txt'}
+    _require(proof.get('deployed_files')=={name:_facts(path) for name,path in targets.items()}
+             and all(proof['deployed_files'][name]['sha256']==proof['resource_sources'][name]['sha256'] for name in _RESOURCE),'copy binding changed')
+    ids=proof.get('process_owner',{})
+    _require(set(ids)=={'pid','torch_id','jittor_id','context_id','registry_id'} and
+             all(type(value) is int and value>0 for value in ids.values()) and
+             len({ids[key] for key in ids if key!='pid'})==4 and
+             record.get('pid')==ids['pid'],'missing process ownership binding')
+    _require(proof.get('entry_origin') in {str((root/_RESOURCE[0]).resolve()),str(targets[_RESOURCE[0]].resolve())}
+             and proof.get('activation')==dict(phase='active',runtime_root=str(runtime),shim_site=str(site)),'missing activation evidence')
+
+
+def installed_scope(raw, proof):
+    """Remove only the exact fully bound generated Torch candidate."""
+    if proof is None:
+        return raw
+    result=dict(raw)
+    identity=raw.get('torch')
+    if identity is None:
+        return result
+    projected=proof['distribution_identity']
+    candidates=identity.get('distribution_candidates',[])
+    kept=[]
+    for candidate in candidates:
+        if candidate['metadata_directory']['resolved_path']==projected['metadata_directory']['resolved_path']:
+            _require(candidate==projected,'raw projected candidate contradicts bootstrap ledger')
+        else:
+            kept.append(candidate)
+    result['torch']=(dict(kept[0],metadata_discovery=identity['metadata_discovery'],distribution_candidates=kept) if kept else None)
+    return result
+
+
+def validate_original_roots(raw, proof):
+    if proof is None:
+        return
+    site=Path(proof['site_root']['resolved_path'])
+    for identity in raw.values():
+        for candidate in (identity or {}).get('distribution_candidates',[]):
+            root=Path(candidate['installation_root']['resolved_path'])
+            _require(site!=root and site not in root.parents and root not in site.parents,
+                     'runtime site overlaps an original installation root')
+
+
+def receipt_valid(record):
+    try:
+        raw=record.get('installation_discovery')
+        _require(type(raw) is dict and set(raw)=={'before','after'},'missing complete filesystem discovery')
+        proof=record.get('runtime_metadata_projection')
+        if proof is not None:
+            validate_manifest(record,proof)
+            validate_original_roots(raw['before'],proof)
+            _require(record.get('runtime_metadata_projection_after')==proof and
+                     record.get('installation_bootstrap_identity')==record.get('installation_identity_before'),
+                     'missing projection closure or bootstrap comparison')
+            bootstrap=record.get('installation_bootstrap_discovery')
+            _require(type(bootstrap) is dict and installed_scope(bootstrap,proof)==record['installation_bootstrap_identity'],
+                     'missing raw bootstrap observation')
+            for discovery in (bootstrap,raw['after']):
+                _require(sum(candidate==proof['distribution_identity'] for candidate in
+                             (discovery.get('torch') or {}).get('distribution_candidates',[]))==1,
+                         'missing or ambiguous projected filesystem observation')
+            owner=record['installation_identity_before'].get('jittor-compat') or {}
+            _require(owner.get('metadata_directory',{}).get('resolved_path')==str(Path(proof['owner_metadata_directory']).resolve())
+                     and owner.get('metadata_files',{}).get('RECORD',{}).get('sha256')==proof['owner_record_sha256'],
+                     'projection source is not the guarded original installation')
+        else:
+            _require(record.get('runtime_metadata_projection_after') is None,'unexpected projection closure')
+        for phase in ('before','after'):
+            _require(type(raw[phase]) is dict and installed_scope(raw[phase],proof)==record.get('installation_identity_'+phase),
+                     'raw discovery contradicts installed scope')
+        return True
+    except Exception:
+        return False

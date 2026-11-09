@@ -13,6 +13,7 @@ import json
 import re
 from pathlib import Path
 from device_runtime import ascend_hardware, native_extension, platform_device, tensor_device, verify_tensor
+import runtime_projection
 
 
 _INSTALLATION_DEPENDENCIES = (
@@ -150,12 +151,15 @@ def installation_receipt_valid(record):
     expected = {_canonical_distribution(name): value for name, value in recipe.items()}
     return (record.get('recipe_versions_before') == record.get('recipe_versions_after') == expected
             and set(expected).issubset(required)
+            and runtime_projection.receipt_valid(record)
             and all(isinstance(before.get(name), dict) and before[name].get('version') == version
                     for name, version in expected.items()))
 
 
 @contextmanager
-def _installation_guard(config, record, required=()):
+def _installation_guard(config, record, required=(), state=None):
+    import copy
+    state = {} if state is None else state
     expected = {_canonical_distribution(name): value for name, value in config['recipe_versions'].items()}
     required = sorted(set(expected) | {_canonical_distribution(name) for name in required})
     names = sorted(set(required) | set(_INSTALLATION_DEPENDENCIES) |
@@ -164,7 +168,9 @@ def _installation_guard(config, record, required=()):
     record['installation_identity_required'] = required
     record['installation_search_path_before'] = _installation_search_path()
     before, before_errors = installation_snapshot(names)
-    record['installation_identity_before'] = before
+    state['before'] = copy.deepcopy(before)
+    record['installation_discovery'] = {'before':copy.deepcopy(before)}
+    record['installation_identity_before'] = copy.deepcopy(before)
     record['installation_identity_errors'] = {'before': before_errors}
     versions = lambda snapshot: {name: snapshot[name]['version'] if snapshot.get(name) else None for name in expected}
     record['recipe_versions_before'] = versions(before)
@@ -180,6 +186,26 @@ def _installation_guard(config, record, required=()):
         primary = sys.exc_info()[1]
         record['installation_search_path_after'] = _installation_search_path()
         after, after_errors = installation_snapshot(names)
+        record_changed = record.get('installation_discovery',{}).get('before') != state['before']
+        record['installation_discovery'] = {'before':copy.deepcopy(state['before']),'after':after}
+        projection_error = None
+        proof = state.get('projection')
+        if proof is not None:
+            try:
+                actual = runtime_projection.capture(record,*state['owners'])
+                record['runtime_metadata_projection_after'] = actual
+                if actual != proof or record.get('runtime_metadata_projection') != proof:
+                    raise ValueError('Runtime metadata projection or observer ledger changed')
+                if (record.get('installation_bootstrap_discovery') != state['bootstrap_discovery'] or
+                        record.get('installation_bootstrap_identity') != state['bootstrap_identity']):
+                    raise ValueError('Bootstrap installation evidence changed')
+                before = runtime_projection.installed_scope(before,proof)
+                after = runtime_projection.installed_scope(after,proof)
+            except Exception as failure:
+                projection_error = failure
+                record.setdefault('runtime_guard_errors',[]).append({
+                    'guard':'runtime_metadata_projection','error_type':type(failure).__name__})
+        record['installation_identity_before'] = before
         record['installation_identity_after'] = after
         record['installation_identity_errors']['after'] = after_errors
         record['recipe_versions_after'] = versions(after)
@@ -190,7 +216,9 @@ def _installation_guard(config, record, required=()):
                 changes[name] = ('appeared' if old is None else 'disappeared') if old is None or new is None else [
                     field for field in sorted(set(old) | set(new)) if old.get(field) != new.get(field)]
         record['installation_identity_changes'] = changes
-        verified = (not changes and not before_errors and not after_errors
+        if record_changed:
+            record.setdefault('runtime_guard_errors',[]).append({'guard':'installation_identity','error_type':'RecordChanged'})
+        verified = (not changes and not before_errors and not after_errors and projection_error is None and not record_changed
                     and all(before[name] is not None and after[name] is not None for name in required)
                     and record['recipe_versions_before'] == record['recipe_versions_after'] == expected)
         record['installation_identity_verified'] = bool(verified)
@@ -201,6 +229,26 @@ def _installation_guard(config, record, required=()):
                 'changed_distributions': sorted(changes)})
             if primary is None:
                 raise RuntimeError('Companion recipe or installation identity changed during execution')
+
+
+def _bind_runtime_projection(record,state,owners):
+    """Seal trusted bootstrap facts before pytest can import original test code."""
+    import copy
+    proof = runtime_projection.capture(record,*owners)
+    runtime_projection.validate_original_roots(state['before'],proof)
+    state.update(projection=copy.deepcopy(proof),owners=owners)
+    if proof is not None:
+        record['runtime_metadata_projection'] = copy.deepcopy(proof)
+    names=record['installation_identity_scope']
+    raw,errors=installation_snapshot(names)
+    state['bootstrap_discovery'] = copy.deepcopy(raw)
+    record['installation_bootstrap_discovery'] = copy.deepcopy(raw)
+    before=runtime_projection.installed_scope(state['before'],proof)
+    installed=runtime_projection.installed_scope(raw,proof)
+    state['bootstrap_identity'] = copy.deepcopy(installed)
+    record['installation_bootstrap_identity'] = copy.deepcopy(installed)
+    if errors or installed != before:
+        raise RuntimeError('Installation metadata changed during framework bootstrap')
 
 def _source_matches(direct_url, commit):
     if not direct_url:
@@ -354,14 +402,18 @@ def runtime(backend, device, library, version, record=None):
     """
     device = platform_device(device)
     record = {} if record is None else record
+    record.setdefault('pid',os.getpid())
     config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
     record.update(backend=backend, device=device, library=library, requested_library_version=version)
     required = ('torch',) + (('torch-npu',) if device == 'ascend' else ()) if backend == 'torch' else (
         'jittor', 'jittor-compat', config['package'])
-    with _installation_guard(config, record, required):
+    installation_state = {}
+    with _installation_guard(config, record, required, installation_state):
         framework_profile = None
         if backend == 'jittor':
             from unit_recipe import candidate_recipe
             config, framework_profile = candidate_recipe(config, device)
         with _runtime_body(backend, device, library, version, config, framework_profile, record) as values:
+            if backend == 'jittor':
+                _bind_runtime_projection(record,installation_state,values[:2])
             yield values

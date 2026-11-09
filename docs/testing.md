@@ -22,6 +22,10 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 安装快照直接调用标准库 `MetadataPathFinder`，通过目录形式的 `PathDistribution` 读取真实文件，绕过第三方 metadata finder。compat shim 可以公开不同的 Torch 版本，而不替换物理安装的 Torch 分发。守卫保留实际 `sys.path` 优先级及全部匹配的物理候选，包括重复与被遮蔽的安装；任何已记录候选变化仍失败。前后搜索路径单独留痕，无匹配元数据的无关路径新增不虚构安装漂移。物理元数据缺失时，即使虚拟 finder 提供该包也仍记缺失。目录形式 dist-info/egg-info 保留既有完整文件、root、inode 和哈希核验；归档或虚拟元数据不能替代该身份。本改动只修正观察来源，不改变框架公开 metadata 语义。
 
+candidate 保留框架启动前、bootstrap 边界和退出时的完整文件系统 raw 发现记录；可比较的 `installation_identity_*` 继续表示原始 installed scope。仅在固定框架 VCS/RECORD 归属核验完成、原 pytest 收集开始之前，才可将唯一的 Core 生成 Torch 运行时投影单独记录。观察器将 active InstallContext、registry、原生 owner 与已加载且有源码归属的 activation reader 绑定；精确的 runtime/site 目录须位于原安装根之外。部署入口、METADATA、top_level 字节须等于这些特定 RECORD 所有的 Core 资源，其他 metadata 文件须缺失。该清单由观察器推导，不冒称 Core 生成 manifest，也不写入 Core 资源或发行元数据。
+
+退出及成功回执校验再次核对 raw 投影和完整源码、复制文件、root、inode 绑定。bootstrap 期间真实安装变化、任一原始重复候选变化、未知同名路径、额外 RECORD、复制文件替换、源码或资源变化、清单篡改及 raw/来源证据缺失都会拒绝通过。Native 没有投影例外；bootstrap 缺少充分来源证明时不会过滤未知 metadata。此观察边界不改变公开 metadata 语义，也不授予设备或数值支持。
+
 自动安装控制须使用实际 SDK 的入口契约：[ModelScope1.40.3 的模型入口](https://github.com/modelscope/modelscope/blob/v1.40.3/modelscope/models/base/base_model.py)以显式 `trust_remote_code` 控制远程模型代码/插件，不能把它描述成所有预处理器通用的 `auto_install=False` 开关。外部 batch 可用有来源记录的约束文件与 [`PIP_CONSTRAINT`](https://pip.pypa.io/en/stable/cli/pip_install/)约束子进程 pip 的目标环境版本；约束不会主动安装依赖，也不证明源码来源或阻止相同版本重装。[pip 构建约束](https://pip.pypa.io/en/stable/user_guide/#build-constraints)作用于隔离构建环境，与目标环境约束不同。约束文件应保留实际路径与前后摘要，冲突须明确失败；运行器不改官方测试、模型 requirements 或超时来避开冲突。
 
 外部测试目录由 `tools/test_materializer.py` 准备。选中 `tests/megatron/test_ray_gkd.py` 时，按原相对路径补入固定 ff512877 的三个 `examples/ray/gkd/*.yaml` 和原 LICENSE；snapshot/tests 与锁保持原样。独立资产清单和已审查 Git blob 共同校验来源，拒绝缺失、改写、重新签名的内容、越界路径和符号链接。worker 与父进程均保存执行前后资产身份，测量来源包含 materializer、清单、YAML 和许可证；资产或清理失败仍写失败回执。host 回归通过原始 YAML 合约函数的精确源检查布局，使用 PyYAML6.0.2，不导入框架；它不表示 Ray/Megatron 的16个节点、真实引擎或设备已通过。

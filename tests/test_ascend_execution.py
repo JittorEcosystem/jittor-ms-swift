@@ -57,7 +57,7 @@ def test_source_failure_still_writes_a_new_external_failure_record(tmp_path, mon
     assert record['selected_file_count'] == 1
     assert record['file_collection']['tests/missing.py']['execution'] == 'not_executed'
     assert set(record['measurement_source_sha256']) == {
-        'tools/run_upstream_tests.py','tools/runtime_context.py','tools/device_runtime.py',
+        'tools/run_upstream_tests.py','tools/runtime_context.py','tools/runtime_projection.py','tools/device_runtime.py',
         'tools/unit_evidence.py','tools/unit_recipe.py','tools/worker_process.py','tools/posix_worker.py',
         'tools/test_materializer.py','tools/asset_access.py','upstream/test-assets.json','upstream/snapshot/LICENSE',
         'upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_colocate.yaml',
