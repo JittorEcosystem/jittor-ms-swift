@@ -98,6 +98,22 @@ def test_manifest_must_remain_external(tmp_path,monkeypatch):
     assert not access.snapshot(path)['verified']
 
 
+def test_manifest_switch_during_read_is_rejected(tmp_path,monkeypatch):
+    path,_,_,_,_=manifest(tmp_path)
+    original=Path.read_bytes
+
+    def switched(candidate):
+        payload=original(candidate)
+        if candidate==path:
+            candidate.write_bytes(payload+b' ')
+        return payload
+
+    monkeypatch.setattr(Path,'read_bytes',switched)
+    result=access.snapshot(path)
+    assert not result['verified']
+    assert 'changed during reading' in result['errors'][0]['error']
+
+
 def test_parent_passes_explicit_selection_and_actual_policy_to_worker(tmp_path,monkeypatch):
     path,_,root,_,_=manifest(tmp_path)
     output=tmp_path/'output.json'

@@ -75,8 +75,8 @@
     "tests/test_runtime_installation.py": "5b9d462be1a6230df1a47dd44c0e3dea747c22e8d7df7c35123155d69db0e013",
     "tests/_installation_receipts.py": "6cb005797737f230710dbd1b4cd27fb40684c4597ee85ec4fa09a3899a25d279",
     "tests/test_unit_evidence_buffer.py": "445f35faf1c7dbaf55d2ae767f153cd3bc2b04b0250aa17833363015104a7368",
-    "tools/asset_access.py": "1de8a09637f4f47f3618dfe03e38bf5a0f0dd4cfa797bd668e7d3e16bd0d2ca5",
-    "tests/test_asset_access.py": "327775e30f843a38eea1b9dac5af66a538fc0494e58d6cf9eb33b769fc12fff8"
+    "tools/asset_access.py": "be1f29bcec10feb742f589dd8c69ca2c274194075cfc2feee78a3822fdd7c3b8",
+    "tests/test_asset_access.py": "d6d0595858107288f534e7cccd6db17fb0b968d0bddd6137c5de809dd4c3cde3"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",

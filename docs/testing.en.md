@@ -56,15 +56,15 @@ Local `tool-contracts` cases cover controlled fixtures and tooling negative test
 
 **Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. The selected configuration defines the acceptance scope. Other configurations remain unverified; partial verification records the covered configurations.
 
-## Fixed training protocol migrated from the core repository
-
-### Explicit live input assets for official tests
+## Explicit live input assets for official tests
 
 The official runner defaults all four SDK flags (`HF_HUB_OFFLINE`, `HF_DATASETS_OFFLINE`, `TRANSFORMERS_OFFLINE`, `MODELSCOPE_OFFLINE`) to `1`. A fully cached dataset can still require live Hub metadata to reconstruct a hashed builder configuration. For a reviewed whole-file input workflow, use `--allow-network-assets --asset-manifest "$STATE/inputs.json"`; this explicitly sets all four flags to `0` in the worker. Original test bytes, SDK calls, assertions, installation guards and tensor observations remain intact. Parent and worker retain the selected policy, actual before/after flags, configured endpoints with credentials removed, and the external manifest's SHA256. A successful worker missing this evidence is rejected.
 
 The external JSON manifest uses `schema_version: 1`, `cache_roots` (existing absolute external directories), `immutable_files` (objects with integer `root` index, relative `path`, `bytes` and `sha256`), and `input_receipts` (objects with external `path`, `sha256`, `dataset`, `rows` and `content_sha256`). An input receipt must be the retained successful guarded asset-preparation JSON. For the prepared `AI-ModelScope/alpaca-gpt4-data-zh#20` input, the original job7734 online receipt binds 20 preprocessed rows with content SHA256 `f2040a0a65c585104290d3f0e879a782aba4e9ac73500adeab16feae3a023278`; its separate offline phase failed and remains a failure. Declare the actual prepared Arrow/data payloads as immutable files; do not manufacture cache aliases or change the SDK configuration to make them load.
 
 Both launcher and worker hash files under the declared cache roots before and after execution, record additions/removals/modifications, and reject changed manifest, preparation receipt or immutable payload identities. Failures and exceptions still retain after facts and the original pytest result/error. Keep `PIP_CONSTRAINT` and the companion installation guard in the external batch: this flag permits input access and never authorizes package changes. Live SDK metadata, redirects and any new downloads remain explicitly in scope; equal hashes at the two inventory boundaries do not prove remote input immutability throughout execution. The preparation sample digest is provenance, not proof that a later online test received identical data. This mode grants no numerical, training or device support by itself.
+
+## Fixed training protocol migrated from the core repository
 
 `tools/training/` and `tools/run_training_protocol.py` own the full numerical protocol without importing the core repository's tests. `benchmark.py` remains the timing entry point. This protocol compares identical weights, seeds 0/7/19, every requested gradient and three optimizer updates.
 

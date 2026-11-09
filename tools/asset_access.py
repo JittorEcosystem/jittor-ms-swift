@@ -79,10 +79,22 @@ def _file(path):
     before = path.stat()
     digest = _sha(path)
     after = path.stat()
-    if (before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_ino) != (
-            after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino):
+    if (before.st_size, before.st_mtime_ns, before.st_ctime_ns, before.st_ino, before.st_dev) != (
+            after.st_size, after.st_mtime_ns, after.st_ctime_ns, after.st_ino, after.st_dev):
         raise ValueError('Input file changed during hashing: ' + str(path))
     return {'bytes':after.st_size, 'sha256':digest, 'resolved_path':str(path.resolve(strict=True))}
+
+
+def _json_file(path):
+    # The digest must identify the very payload parsed, not a separate read.
+    before, bound = path.stat(), path.resolve(strict=True)
+    payload = path.read_bytes()
+    after = path.stat()
+    fields = ('st_size','st_mtime_ns','st_ctime_ns','st_ino','st_dev')
+    if (tuple(getattr(before,k) for k in fields) != tuple(getattr(after,k) for k in fields)
+            or path.resolve(strict=True) != bound):
+        raise ValueError('Input JSON changed during reading: ' + str(path))
+    return hashlib.sha256(payload).hexdigest(), json.loads(payload.decode('utf-8'))
 
 
 def snapshot(manifest, expected=None):
@@ -95,8 +107,7 @@ def snapshot(manifest, expected=None):
     try:
         path = _external(manifest)
         result['manifest_path'] = str(path)
-        result['manifest_sha256'] = _sha(path)
-        data = json.loads(path.read_text(encoding='utf-8'))
+        result['manifest_sha256'], data = _json_file(path)
         if type(data.get('schema_version')) is not int or data['schema_version'] != 1 or not data.get('cache_roots') or not data.get('immutable_files') or not data.get('input_receipts'):
             raise ValueError('Asset manifest requires schema1, cache_roots, immutable_files and input_receipts')
         roots = [_external(value) for value in data['cache_roots']]
@@ -130,10 +141,9 @@ def snapshot(manifest, expected=None):
                 raise ValueError('Immutable input file changed or is missing: ' + relative.as_posix())
         for item in data['input_receipts']:
             receipt = _external(item['path'])
-            digest = _sha(receipt)
+            digest, original = _json_file(receipt)
             if digest != item['sha256']:
                 raise ValueError('Original input preparation receipt changed')
-            original = json.loads(receipt.read_text(encoding='utf-8'))
             if original.get('status') != 'asset_load_completed' or original.get('installation_identity_verified') is not True:
                 raise ValueError('Input receipt did not complete its guarded preparation')
             for key in ('dataset','rows','content_sha256'):
