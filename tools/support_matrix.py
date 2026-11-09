@@ -130,6 +130,11 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Host evidence cannot promote a device without matching runtime evidence')
     if device == 'ascend' and run.get('launcher_exit_code') != 0:
         raise ValueError('Ascend requires a successful parent launcher receipt')
+    if device == 'ascend':
+        from unit_recipe import candidate_recipe
+        compatibility, profile = candidate_recipe(compatibility, device)
+        if run.get('framework_source_profile') != profile or run.get('framework_source_profile_after') != profile:
+            raise ValueError('Ascend candidate source does not match its local unit profile')
     probe_kind = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}[device]
     if run.get('probe_device', '').split(':')[0] != probe_kind or not run.get('hardware'):
         raise ValueError('Missing hardware or mismatched probe')

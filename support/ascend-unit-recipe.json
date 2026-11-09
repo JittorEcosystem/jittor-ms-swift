@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "ascend-local-unit-tests-default-device",
+  "device": "ascend",
+  "scope": "official-unit-tests",
+  "local_source_required": true,
+  "base_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "framework_source_commit": "611311ba117d57a3bef1d8f46d273bd58fe3ecdd",
+  "source_bundle": {
+    "distribution": "local-git-delta-bundle",
+    "artifact": "external:npu-unit-tests/core-default-device/core-default-device-611311b-delta.bundle",
+    "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "sha256": "579b0f9c460c62212134dec2e7ed5f00bb55591618ee11d88d8d70d45e6dd726"
+  },
+  "changed_files_sha256": {
+    "compat/torch/installers/core.py": "54166101c0a4653d7c2dbbf5038e3cba373514e454c7613f5453a07e687dcff2",
+    "compat/tests/torch/test_npu_default_device.py": "139ddd6c8292777b030053d84bffa422bfe056aea1478b0f93813c2459915409"
+  },
+  "purpose": "Preserve the requested NPU type in the public default-device query. This source configuration does not grant unit-test or hardware support; actual execution evidence is required."
+}

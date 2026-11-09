@@ -56,7 +56,7 @@ def test_source_failure_still_writes_a_new_external_failure_record(tmp_path, mon
     assert record['exit_code'] != 0 and record['error_type'] == 'ValueError'
     assert record['selected_file_count'] == 1
     assert record['file_collection']['tests/missing.py']['execution'] == 'not_executed'
-    assert len(record['measurement_source_sha256']) == 4
+    assert len(record['measurement_source_sha256']) == 5
 
 
 def test_exit_failure_keeps_the_updated_identity(tmp_path, monkeypatch):

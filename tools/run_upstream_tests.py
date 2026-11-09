@@ -124,7 +124,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         if tracer is not None:
             record['node_placement'] = tracer.placements
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py'):
             if source.is_file():
                 record['measurement_source_sha256'][str(source.relative_to(ROOT))] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:

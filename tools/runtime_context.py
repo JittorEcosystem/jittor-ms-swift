@@ -55,6 +55,10 @@ def runtime(backend, device, library, version):
     if device == 'cuda' and getattr(torch.version, 'hip', None):
         raise RuntimeError('CUDA runner does not accept ROCm; separate hardware validation required')
     config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
+    framework_profile = None
+    if backend == 'jittor':
+        from unit_recipe import candidate_recipe
+        config, framework_profile = candidate_recipe(config, device)
     recipe = {name:importlib.metadata.version(name) for name in config['recipe_versions']}
     if recipe != config['recipe_versions']:
         raise RuntimeError('Installed companion recipe versions differ: '+repr(recipe))
@@ -91,6 +95,8 @@ def runtime(backend, device, library, version):
         if backend == 'torch':
             record['torch_extension_sha256'] = native_extension(torch._C.__file__)['sha256']
         if jt:
+            if framework_profile:
+                record['framework_source_profile'] = framework_profile
             record['fallback_before'] = before
             record['compat_version'] = importlib.metadata.version('jittor-compat')
             record['integration_version'] = importlib.metadata.version('jittor-' + library)
@@ -102,7 +108,7 @@ def runtime(backend, device, library, version):
             if record['runtime_source_sha256'] != expected_runtime:
                 raise RuntimeError('Installed integration payload differs from checkout')
             direct = importlib.metadata.distribution('jittor').read_text('direct_url.json')
-            declared = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())['framework_source_commit']
+            declared = config['framework_source_commit']
             record['framework_source_commit'] = declared if _source_matches(direct, declared) else None
             compat_direct = importlib.metadata.distribution('jittor-compat').read_text('direct_url.json')
             record['compat_source_commit'] = declared if _source_matches(compat_direct, declared) else None
@@ -112,6 +118,11 @@ def runtime(backend, device, library, version):
             import jittor.compat as compat
             record['framework_identity'] = {name:_distribution_identity(name, module.__file__, declared)
                 for name, module in (('jittor', jt), ('jittor-compat', compat))}
+            if framework_profile:
+                expected_blob = framework_profile['profile']['changed_files_sha256']['compat/torch/installers/core.py']
+                installed_blob = record['framework_identity']['jittor-compat']['files_sha256'].get('jittor/compat/torch/installers/core.py')
+                if installed_blob != expected_blob:
+                    raise RuntimeError('Installed Ascend public-device fix differs from its source profile')
         try:
             yield torch, jt, record
         finally:
@@ -129,5 +140,11 @@ def runtime(backend, device, library, version):
             record['upstream_source_after_sha256'] = verify_installed(actual_origin)
             if jt:
                 record['fallback_after'] = int(jt.core.backend_fallback_count())
+                if framework_profile:
+                    base = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
+                    _, after_profile = candidate_recipe(base, device)
+                    record['framework_source_profile_after'] = after_profile
+                    if after_profile != framework_profile:
+                        raise RuntimeError('Ascend local unit source profile changed during execution')
             if jt and record['fallback_after'] != before:
                 raise RuntimeError('Unexpected backend fallback during execution')

@@ -14,7 +14,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu --suite sampler
 python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-contracts --output "$STATE/official-torch.json"
 ```
 
-可重复 `--node tests/<file>::<node>` 精选官方节点；`--all-official-tests` 选择固定清单的全部111个测试文件，`--collect-only` 单独记录收集而不计执行。保持官方测试原文；依赖缺失、收集错误、全 skip/xfail、backend 身份错误、源码差异或 fallback 均不算通过。执行器清理 pytest 环境注入并关闭自动插件加载，强制离线；有模型的官方测试须事先缓存资源。CPU/CUDA/Ascend 执行入口均不自动授予芯片支持；ROCm 尚待独立执行器。逐文件记录收集与执行状态，没有 pytest 节点的脚本入口继续保留待执行。
+可重复 `--node tests/<file>::<node>` 精选官方节点；`--all-official-tests` 选择固定清单的全部111个测试文件，`--collect-only` 单独记录收集而不计执行。保持官方测试原文；依赖缺失、收集错误、全 skip/xfail、backend 身份错误、源码差异或 fallback 均不算通过。执行器清理 pytest 环境注入并关闭自动插件加载，设置常见离线环境变量；有模型的官方测试须事先缓存资源。CPU/CUDA/Ascend 执行入口均不自动授予芯片支持；ROCm 尚待独立执行器。逐文件记录收集与执行状态，没有 pytest 节点的脚本入口继续保留待执行。
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
@@ -23,6 +23,8 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
 
 当前配套 Transformers 固定为4.57.6，TRL 固定为0.26.2。固定 Swift 的 NPU patch 模块直接导入 `transformers.models.qwen3_vl_moe`，旧4.56.2配方会在原生参考侧产生收集错误；版本升级后的导入检查只证明该依赖断点已解除。探针先记录已物化 Tensor 的物理驻留，再执行标量 `.item()` 读回；测试观察器不读回 Tensor，仅缓存源码路径解析，并在节点结束时复核来源与路径绑定。全部文件使用 pytest importlib 导入模式，避免不同目录中的同名官方模块互相覆盖。
+
+Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.json)安装 core/compat，修复公共默认 NPU 设备查询。公共依赖 URL 继续指向可获取的507742d基线；来源锁中的修复提交仅保存在本轮外部 Git bundle，不声明已发布到远端。先在仓外 Git checkout 中验证并导入 bundle（需要锁定的父提交），核对最终提交与修改文件哈希，再将两发行包从该 checkout 的真实 VCS 安装到独立环境，最后以 `--no-deps` 安装集成 wheel。执行器检查实际 VCS/RECORD、修复文件哈希及运行前后来源锁；未准备本地源码时会失败。此锁仅用于官方单测，不改写历史 CPU/CUDA 来源或训练协议的固定来源。
 
 最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
 
