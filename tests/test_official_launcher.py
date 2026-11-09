@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 import run_upstream_tests as runner
+from _installation_receipts import host_installation_receipt
 
 
 def configure(monkeypatch, tmp_path, behavior):
@@ -33,7 +34,8 @@ def test_zero_process_exit_without_worker_receipt_is_not_success(monkeypatch,tmp
 
 def test_native_exit_crash_overrides_a_worker_reported_pass(monkeypatch,tmp_path):
     def crash(command,worker_output,kwargs):
-        worker_output.write_text(json.dumps({'kind':'official-tests','exit_code':0}),encoding='utf-8')
+        receipt=host_installation_receipt(tmp_path,device='ascend')
+        worker_output.write_text(json.dumps(dict(receipt,kind='official-tests',exit_code=0)),encoding='utf-8')
         return SimpleNamespace(returncode=-11)
     output=configure(monkeypatch,tmp_path,crash)
     assert runner.main()==-11
@@ -86,7 +88,8 @@ def test_temporary_tree_cleanup_error_cannot_remove_final_receipt(monkeypatch,tm
             raise OSError('temporary cleanup failed')
 
     def success(command,worker_output,kwargs):
-        worker_output.write_text('{"kind":"official-tests","exit_code":0}',encoding='utf-8')
+        receipt=host_installation_receipt(tmp_path)
+        worker_output.write_text(json.dumps(dict(receipt,kind='official-tests',exit_code=0)),encoding='utf-8')
         return SimpleNamespace(returncode=0)
 
     output=configure(monkeypatch,tmp_path,success)
@@ -113,3 +116,20 @@ def test_measurement_identity_includes_process_supervision_sources(monkeypatch,t
     for name in ('tools/worker_process.py','tools/posix_worker.py'):
         assert record['measurement_source_sha256'][name] == hashlib.sha256((runner.ROOT/name).read_bytes()).hexdigest()
     assert record['exit_code'] != 0
+
+
+def test_success_without_any_installation_guard_fields_is_rejected(monkeypatch,tmp_path):
+    def incomplete(command,worker_output,kwargs):
+        worker_output.write_text(json.dumps({'kind':'official-tests','exit_code':0,
+            'reports':[{'when':'call','outcome':'passed'}]}),encoding='utf-8')
+        return SimpleNamespace(returncode=0)
+    output=configure(monkeypatch,tmp_path,incomplete)
+    assert runner.main()==1
+    record=json.loads(output.read_text(encoding='utf-8'))
+    assert record['worker_process_exit_code']==record['worker_reported_exit_code']==0
+    assert record['exit_code']==record['launcher_exit_code']==1
+    assert 'installation identity' in record['worker_receipt_error']
+    assert record['reports'][0]['outcome']=='passed'
+    raw=Path(record['worker_receipt']['path']).read_bytes()
+    assert record['worker_receipt']['sha256']==hashlib.sha256(raw).hexdigest()
+    assert json.loads(raw)['exit_code']==0

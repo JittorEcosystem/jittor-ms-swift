@@ -18,7 +18,7 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
-`runtime_context.runtime` 在框架启动前和全部正常/异常退出时记录 `recipe_versions_before/after` 与 `installation_identity_before/after`。范围包括原九项配方、Torch/NPU/core/compat、集成包及 ModelScope、MathVerify、HFHub、tokenizers 等指定依赖；缺失的可选包保留为 `None`。身份包含实际安装根目录、metadata 目录及 METADATA、RECORD、direct_url 等文件的安全摘要和文件绑定，不输出原始 direct_url。相同版本的文件替换、目录变化、依赖新增/消失或读取失败也会拒绝通过；无关宿主包导致的 site-packages 目录时间变化不算漂移。退出复核保留已收集报告、`pytest_exit_code` 和原始异常，另记守卫错误；即使 pytest 全部通过，安装身份变化仍产生失败回执。父进程也拒绝声明成功但身份字段互相矛盾的 worker JSON。该检查不替代完整源码/RECORD 归属、数值和设备证据，也不能为被强制杀死而无法完成退出复核的进程补齐证据。
+`runtime_context.runtime` 在框架启动前和全部正常/异常退出时记录 `recipe_versions_before/after` 与 `installation_identity_before/after`。范围包括原九项配方、Torch/NPU/core/compat、集成包及 ModelScope、MathVerify、HFHub、tokenizers 等指定依赖；缺失的可选包保留为 `None`。身份包含实际安装根目录、metadata 目录及 METADATA、RECORD、direct_url 等文件的安全摘要和文件绑定，不输出原始 direct_url。相同版本的文件替换、目录变化、依赖新增/消失或读取失败也会拒绝通过；无关宿主包导致的 site-packages 目录时间变化不算漂移。退出复核保留已收集报告、`pytest_exit_code` 和原始异常，另记守卫错误；即使 pytest 全部通过，安装身份变化仍产生失败回执。父进程要求每个声明成功的当前 worker 都有完整且自洽的安装身份守卫；完全缺少这些字段也不能通过。该检查不替代完整源码/RECORD 归属、数值和设备证据，也不能为被强制杀死而无法完成退出复核的进程补齐证据。
 
 自动安装控制须使用实际 SDK 的入口契约：[ModelScope1.40.3 的模型入口](https://github.com/modelscope/modelscope/blob/v1.40.3/modelscope/models/base/base_model.py)以显式 `trust_remote_code` 控制远程模型代码/插件，不能把它描述成所有预处理器通用的 `auto_install=False` 开关。外部 batch 可用有来源记录的约束文件与 [`PIP_CONSTRAINT`](https://pip.pypa.io/en/stable/cli/pip_install/)约束子进程 pip 的目标环境版本；约束不会主动安装依赖，也不证明源码来源或阻止相同版本重装。[pip 构建约束](https://pip.pypa.io/en/stable/user_guide/#build-constraints)作用于隔离构建环境，与目标环境约束不同。约束文件应保留实际路径与前后摘要，冲突须明确失败；运行器不改官方测试、模型 requirements 或超时来避开冲突。
 

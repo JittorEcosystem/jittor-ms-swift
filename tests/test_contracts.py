@@ -19,6 +19,7 @@ import support_matrix
 import check_support
 import benchmark
 import jittor_ms_swift
+from _installation_receipts import host_installation_receipt
 ROOT=Path(__file__).resolve().parents[1]
 
 def inputs():return upstream.catalog(),json.loads((upstream.SNAPSHOT/'source-tree.json').read_text())
@@ -92,7 +93,8 @@ def test_official_runner_uses_external_test_only_tree(monkeypatch,tmp_path):
         assert (root/'tests').is_dir() and not (root/'swift').exists() and not (root/'source').exists()
         assert str(upstream.SNAPSHOT) not in env['PYTHONPATH']
         assert env['PYTEST_DISABLE_PLUGIN_AUTOLOAD']=='1' and 'PYTEST_ADDOPTS' not in env and 'PYTEST_PLUGINS' not in env
-        Path(json.loads(command[-1])[2]).write_text(json.dumps({'kind':'official-tests','exit_code':0}),encoding='utf-8')
+        receipt=host_installation_receipt(tmp_path)
+        Path(json.loads(command[-1])[2]).write_text(json.dumps(dict(receipt,kind='official-tests',exit_code=0)),encoding='utf-8')
         return {'returncode':0, 'worker_process_exit_code':0, 'error':None,
                 'error_type':None, 'process_control':{'closed':True}}
     monkeypatch.setattr(run_upstream_tests,'run_worker',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')

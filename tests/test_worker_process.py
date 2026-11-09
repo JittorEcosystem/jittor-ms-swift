@@ -9,16 +9,19 @@ import time
 import pytest
 
 import worker_process as process
+from _installation_receipts import host_installation_receipt
 
 FIXTURE = Path(__file__).with_name('_process_tree_fixture.py')
 
 
-def command(directory, mode='hang', ignore=False, receipt=None, detached=False):
+def command(directory, mode='hang', ignore=False, receipt=None, detached=False, installation_receipt=None):
     values = [sys.executable, str(FIXTURE), '--role', 'root', '--directory', str(directory), '--mode', mode]
     if ignore:
         values.append('--ignore-term')
     if receipt:
         values += ['--receipt', str(receipt)]
+    if installation_receipt:
+        values += ['--installation-receipt', str(installation_receipt)]
     if detached:
         values.append('--detached')
     return values
@@ -268,10 +271,12 @@ def test_real_parent_failure_preserves_worker_receipt_identity(tmp_path,sentinel
     output = tmp_path/'parent.json'
     markers = tmp_path/'processes'
     real = process.run_worker
+    installation = tmp_path/'host-installation.json'
+    installation.write_bytes(json.dumps(host_installation_receipt(tmp_path)).encode())
 
     def launch(original, **kwargs):
         receipt = Path(json.loads(original[-1])[2])
-        return real(command(markers,mode,receipt=receipt), **kwargs)
+        return real(command(markers,mode,receipt=receipt,installation_receipt=installation), **kwargs)
 
     monkeypatch.setattr(runner,'run_worker',launch)
     monkeypatch.setattr(runner.sys,'argv',['runner','--backend','torch','--device','cpu','--timeout','3',

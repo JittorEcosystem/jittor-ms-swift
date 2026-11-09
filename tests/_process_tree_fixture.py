@@ -34,6 +34,7 @@ def main():
     parser.add_argument('--mode', choices=('hang','leave','crash'), default='hang')
     parser.add_argument('--ignore-term', action='store_true')
     parser.add_argument('--receipt', type=Path)
+    parser.add_argument('--installation-receipt', type=Path)
     parser.add_argument('--detached', action='store_true')
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=True)
@@ -60,8 +61,10 @@ def main():
                 raise RuntimeError('Grandchild did not start')
             time.sleep(0.01)
         if args.receipt:
+            receipt = json.loads(args.installation_receipt.read_bytes()) if args.installation_receipt else {}
+            receipt.update(kind='host-launcher-fixture',exit_code=0,numerical_support=False)
             with args.receipt.open('x', encoding='utf-8', newline='\n') as stream:
-                stream.write('{"kind":"host-launcher-fixture","exit_code":0,"numerical_support":false}\n')
+                stream.write(json.dumps(receipt)+'\n')
         if args.mode == 'leave':
             return 0
         if args.mode == 'crash':

@@ -238,8 +238,7 @@ def main():
             record.update(child)
             record['worker_reported_exit_code'] = child.get('exit_code')
             record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
-            if child.get('exit_code') == 0 and (any(key.startswith('installation_identity_') for key in child)
-                    or 'recipe_versions_before' in child or 'recipe_versions_after' in child):
+            if child.get('exit_code') == 0:
                 from runtime_context import installation_receipt_valid
                 if not installation_receipt_valid(child):
                     code = code or 1

@@ -11,6 +11,7 @@ import pytest
 import run_upstream_tests as runner
 import test_materializer as assets
 from upstream_inventory import ROOT, SNAPSHOT, inventory
+from _installation_receipts import host_installation_receipt
 
 RAY = 'tests/megatron/test_ray_gkd.py'
 OTHER = 'tests/general/test_sampler_engine_kwargs.py'
@@ -146,7 +147,8 @@ def test_after_asset_failure_preserves_failed_parent_and_original_worker(tmp_pat
     monkeypatch.setattr(runner.sys,'argv',['runner','--backend','torch','--device','cpu','--node',RAY,'--output',str(output)])
 
     def worker(command,**kwargs):
-        Path(json.loads(command[-1])[2]).write_text('{"exit_code":0,"kind":"official-tests"}',encoding='utf-8')
+        receipt=host_installation_receipt(tmp_path)
+        Path(json.loads(command[-1])[2]).write_text(json.dumps(dict(receipt,exit_code=0,kind='official-tests')),encoding='utf-8')
         (Path(kwargs['cwd'])/assets.ASSETS[0]).write_bytes(b'changed after worker wrote success')
         return dict(returncode=0,worker_process_exit_code=0,error=None,error_type=None,process_control={'closed':True})
 
