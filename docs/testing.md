@@ -18,6 +18,8 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
+外部测试目录由 `tools/test_materializer.py` 准备。选中 `tests/megatron/test_ray_gkd.py` 时，按原相对路径补入固定 ff512877 的三个 `examples/ray/gkd/*.yaml` 和原 LICENSE；snapshot/tests 与锁保持原样。独立资产清单和已审查 Git blob 共同校验来源，拒绝缺失、改写、重新签名的内容、越界路径和符号链接。worker 与父进程均保存执行前后资产身份，测量来源包含 materializer、清单、YAML 和许可证；资产或清理失败仍写失败回执。host 回归通过原始 YAML 合约函数的精确源检查布局，使用 PyYAML6.0.2，不导入框架；它不表示 Ray/Megatron 的16个节点、真实引擎或设备已通过。
+
 验收要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 现按节点采集实际测试张量、来源、生命周期与进程范围，JSONL 原始 trace 和摘要均写入仓外。它不创建节点探针，不强制同步，不观测不透明的 C++ 临时值；未物化张量、纯主机节点及未完整观测的 worker 不会生成设备通过资格。详见[support 记录](../support/README.md)。
 
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
@@ -28,7 +30,7 @@ Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.j
 
 候选使用框架提供的 `JT_NO_SIGNAL_HANDLER=1`，由 `PYTHONFAULTHANDLER=1` 保存崩溃诊断，避免默认 fork 的符号化辅助进程进入单进程采集；编译多进程也显式关闭。实际测试创建的进程和线程仍被记录为未完整覆盖，不能据此授予 NPU 支持。
 
-采集器将精确类型的内置字符串、数值、字节序列和 `None` 作为无张量叶子，避免在导入结构扫描时逐对象检查大量源码文本；标量子类仍按实际对象检查。容器每次都检查当前内容，后续插入的张量仍会被观察，不缓存“此容器无张量”的假设，也不限制事件或观测数量。
+采集器将精确类型的内置字符串、数值、字节序列和 `None` 作为无张量叶子，避免在导入结构扫描时逐对象检查大量源码文本；标量子类仍按实际对象检查。容器每次都检查当前内容，后续插入的张量仍会被观察，不缓存“此容器无张量”的假设，也不限制事件或观测数量。帧资格按文件名、模块名、测试根目录和模块前缀规则缓存布尔结果，并在每个节点开始时清空；新键仍先解析源码路径，再以框架模块名短路路径归属检查。同一节点已登记的源码不在每次事件中重复检查文件存在性，节点结束时仍完整复核文件、摘要和路径绑定。
 
 最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
 

@@ -10,6 +10,7 @@ import shutil
 import tempfile
 from upstream_inventory import ROOT, SNAPSHOT, LIBRARY, check
 from worker_process import run_worker
+from test_materializer import materialize_tests, verify_materialized_assets, check_sources
 
 def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
@@ -63,6 +64,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         import pytest
         lock = check()
         record['upstream_commit'] = lock['commit']
+        record['test_asset_sources_before'] = verify_materialized_assets(Path.cwd(),nodes)
         class Evidence:
             def pytest_collection_finish(self, session):
                 record['collected'] = [item.nodeid for item in session.items]
@@ -119,22 +121,45 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         return status
     finally:
         error = sys.exc_info()[1]
+        asset_error = None
         if identity is not None:
             record.update(identity)
         if error:
             record.update(error=str(error), error_type=type(error).__name__, exit_code=1)
         if tracer is not None:
             record['node_placement'] = tracer.placements
+        try:
+            record['test_asset_sources_after'] = verify_materialized_assets(
+                Path.cwd(),nodes,expected=record.get('test_asset_sources_before'))
+        except Exception as failure:
+            asset_error = failure
+            record.setdefault('test_asset_errors',[]).append({'error_type':type(failure).__name__,'error':str(failure)})
+            record['exit_code'] = 1
+            if error is None:
+                record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py'):
             if source.is_file():
                 record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:
                 record.setdefault('missing_measurement_sources', []).append(str(source))
+        try:
+            sources=check_sources()['source_sha256']
+            if record.get('test_asset_sources_after',{}).get('source_sha256',sources) != sources:
+                raise ValueError('Test asset sources changed during final measurement')
+            record['measurement_source_sha256'].update(sources)
+        except Exception as failure:
+            asset_error = asset_error or failure
+            record.setdefault('test_asset_errors',[]).append({'error_type':type(failure).__name__,'error':str(failure)})
+            record['exit_code'] = 1
+            if error is None:
+                record.update(error=str(failure),error_type=type(failure).__name__)
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open('x', encoding='utf-8', newline='\n') as f:
             json.dump(record, f, indent=2)
             f.write('\n')
+        if asset_error is not None and error is None:
+            raise asset_error
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -176,17 +201,18 @@ def main():
                    JT_NO_SIGNAL_HANDLER='1',PYTHONFAULTHANDLER='1')
     code, launch_error, launch_error_type = 1, None, None
     launch = None
+    materialization = {}
     try:
         with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
             work = Path(directory)
-            shutil.copytree(SNAPSHOT/'tests',work/'tests')
-            shutil.copy2(ROOT/'upstream/runner.ini',work/'pytest.ini')
+            materialization['before'] = materialize_tests(work,nodes)
             env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed]
             launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                 env=env,cwd=work,timeout=args.timeout)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
+            materialization['after'] = verify_materialized_assets(work,nodes,expected=materialization['before'])
     except subprocess.TimeoutExpired:
         code, launch_error_type = 124, 'TimeoutExpired'
         launch_error = 'Official test worker exceeded its declared wall-clock limit'
@@ -217,6 +243,7 @@ def main():
     else:
         record['missing_worker_receipt'] = True
     record['launcher_exit_code'] = code
+    record['test_materialization'] = materialization
     if launch is not None:
         record['worker_process_exit_code'] = launch['worker_process_exit_code']
         record['process_control'] = launch['process_control']

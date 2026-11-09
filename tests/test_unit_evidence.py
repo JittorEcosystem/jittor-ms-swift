@@ -10,6 +10,7 @@ from types import SimpleNamespace
 
 import pytest
 
+import unit_evidence
 from unit_evidence import NodeEvidence
 
 
@@ -317,3 +318,145 @@ def test_metadata_scalars_do_not_enter_attribute_or_backend_inspection(tmp_path,
     monkeypatch.setattr(observer,'_object_values',tracked)
     assert list(observer._walk(['source']*10000+[None,1,2.,True,b'bytes']))==[]
     assert inspected==[list]
+
+
+def test_frame_short_circuit_preserves_eligibility_and_resolves_before_module_match(tmp_path, monkeypatch):
+    root = (tmp_path / "official").resolve()
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root)
+    original_under = unit_evidence._under
+    calls = []
+
+    def resolved(filename):
+        calls.append("resolve")
+        return Path(filename).resolve()
+
+    def under(path, test_root):
+        calls.append("under")
+        return original_under(path, test_root)
+
+    monkeypatch.setattr(observer, "_resolved_path", resolved)
+    monkeypatch.setattr(unit_evidence, "_under", under)
+    modules = ["", "tests.fixture", "torch_extra", "swiftly"]
+    modules += list(unit_evidence._FRAME_MODULES)
+    modules += [name + ".fixture" for name in unit_evidence._FRAME_MODULES]
+    for path in (root / "tests" / "case.py", tmp_path / "framework.py"):
+        for module in modules:
+            matches = any(module == name or module.startswith(name + ".")
+                          for name in unit_evidence._FRAME_MODULES)
+            expected = original_under(path, root) or matches
+            frame = SimpleNamespace(f_code=SimpleNamespace(co_filename=str(path)),
+                                    f_globals={"__name__": module})
+            calls.clear()
+            assert observer._eligible(frame) is expected
+            assert calls == (["resolve"] if matches else ["resolve", "under"])
+            calls.clear()
+            assert observer._eligible(frame) is expected
+            assert calls == []
+    calls.clear()
+    frame = SimpleNamespace(f_code=SimpleNamespace(co_filename="<generated>"),
+                            f_globals={"__name__": "swift.fixture"})
+    assert observer._eligible(frame) is False
+    assert calls == []
+
+
+@pytest.mark.parametrize("change", ["unchanged", "modified", "deleted"])
+def test_repeated_framework_events_skip_stat_but_finish_rechecks_source(tmp_path, monkeypatch, change):
+    root, _, _ = source_fixture(tmp_path, "pass")
+    path = tmp_path / "framework.py"
+    path.write_text("def framework_call(value):\n    for _ in range(40):\n        assert len(value.shape) == 1\n",
+                    encoding="utf-8")
+    original_digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    namespace = {"__name__": "swift.fixture"}
+    exec(compile(path.read_text(encoding="utf-8"), str(path), "exec"), namespace)
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root)
+    original_is_file = Path.is_file
+    stats = []
+
+    def is_file(value):
+        if str(value) == str(path):
+            stats.append(str(value))
+        return original_is_file(value)
+
+    monkeypatch.setattr(Path, "is_file", is_file)
+    node = "tests/test_observed.py::test_case"
+    reports = [{"nodeid": node, "when": when, "outcome": "passed"}
+               for when in ("setup", "call", "teardown")]
+    observer.start(node)
+    try:
+        namespace["framework_call"](FixtureTensor())
+        first_stats = len(stats)
+        if change == "modified":
+            path.write_text("# source changed after compilation\n", encoding="utf-8")
+        elif change == "deleted":
+            path.unlink()
+        namespace["framework_call"](FixtureTensor())
+        repeated_stats = len(stats)
+    finally:
+        record = observer.finish(node, reports)
+    assert first_stats == repeated_stats == 1
+    assert len(stats) == 2
+    assert record["tensor_observations"] >= 80
+    assert record["source_sha256"][str(path)] == original_digest
+    if change == "unchanged":
+        assert record["observation_errors"] == []
+        assert record["device_pass_eligible"] is True
+    else:
+        assert record["placement_eligible"] is record["device_pass_eligible"] is False
+        assert any(error["error_type"] == "SourceChanged" and str(path) in error["paths"]
+                   for error in record["observation_errors"])
+
+
+def test_eligibility_cache_tracks_dynamic_module_root_and_prefix_rules(tmp_path, monkeypatch):
+    root = (tmp_path / "official").resolve()
+    path = (tmp_path / "framework.py").resolve()
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root)
+    original = observer._resolved_path
+    resolutions = []
+
+    def resolved(filename):
+        resolutions.append(filename)
+        return original(filename)
+
+    monkeypatch.setattr(observer, "_resolved_path", resolved)
+    namespace = {"__name__": "unrelated.fixture"}
+    frame = SimpleNamespace(f_code=SimpleNamespace(co_filename=str(path)), f_globals=namespace)
+    for module, selected_root, prefixes, expected in [
+        ("unrelated.fixture", root, unit_evidence._FRAME_MODULES, False),
+        ("swift.fixture", root, unit_evidence._FRAME_MODULES, True),
+        ("unrelated.fixture", tmp_path.resolve(), unit_evidence._FRAME_MODULES, True),
+        ("unrelated.fixture", root, unit_evidence._FRAME_MODULES + ("unrelated",), True),
+    ]:
+        namespace["__name__"] = module
+        observer.test_root = selected_root
+        monkeypatch.setattr(unit_evidence, "_FRAME_MODULES", prefixes)
+        count = len(resolutions)
+        assert observer._eligible(frame) is expected
+        assert observer._eligible(frame) is expected
+        assert len(resolutions) == count + 1
+    namespace["__name__"] = "unrelated.fixture"
+    monkeypatch.setattr(unit_evidence, "_FRAME_MODULES", unit_evidence._FRAME_MODULES[:-1])
+    assert observer._eligible(frame) is False
+    assert len(resolutions) == 4
+
+
+def test_frame_eligibility_cache_is_cleared_at_every_node_start(tmp_path):
+    root, path, workload = source_fixture(tmp_path, "x = FixtureTensor()")
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root)
+    key = (str(path), "", root.resolve(), unit_evidence._FRAME_MODULES)
+    for index in range(2):
+        node = f"tests/test_observed.py::test_case[{index}]"
+        observer.start(node)
+        try:
+            was_cached_before_workload = key in observer._frame_eligibility
+            workload()
+            was_cached_after_workload = key in observer._frame_eligibility
+        finally:
+            record = observer.finish(node)
+        assert was_cached_before_workload is False
+        assert was_cached_after_workload is True
+        assert record["tensor_observations"] > 0
+        assert record["observation_errors"] == []

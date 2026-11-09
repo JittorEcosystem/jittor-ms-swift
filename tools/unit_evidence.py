@@ -96,6 +96,7 @@ class NodeEvidence:
         self._owner_pid = os.getpid()
         self._profile_callback = self._profile
         self._resolved_paths = {}
+        self._frame_eligibility = {}
 
     def _source(self, nodeid):
         relative = Path(nodeid.split("::", 1)[0].replace("\\", "/"))
@@ -123,6 +124,7 @@ class NodeEvidence:
         if nodeid in self.placements:
             raise ValueError("A node trace cannot be overwritten: " + nodeid)
         self._resolved_paths = {}
+        self._frame_eligibility = {}
         source = self._source(nodeid)
         self.trace_root.mkdir(parents=True, exist_ok=True)
         path = self.trace_root / (hashlib.sha256(nodeid.encode("utf-8")).hexdigest() + ".jsonl")
@@ -173,9 +175,14 @@ class NodeEvidence:
         filename = frame.f_code.co_filename
         if filename.startswith("<"):
             return False
-        path = self._resolved_path(filename)
         module = str(frame.f_globals.get("__name__", ""))
-        return _under(path, self.test_root) or any(module == name or module.startswith(name + ".") for name in _FRAME_MODULES)
+        key = (filename, module, self.test_root, _FRAME_MODULES)
+        if key not in self._frame_eligibility:
+            path = self._resolved_path(filename)
+            self._frame_eligibility[key] = (any(module == name or module.startswith(name + ".")
+                                                for name in _FRAME_MODULES)
+                                            or _under(path, self.test_root))
+        return self._frame_eligibility[key]
 
     def _object_values(self, value):
         if isinstance(value, dict):
@@ -293,7 +300,7 @@ class NodeEvidence:
         if event not in ("call", "return", "c_return") or not self._eligible(frame):
             return
         path = self._resolved_path(frame.f_code.co_filename)
-        if path.is_file() and str(path) not in self._source_hashes:
+        if str(path) not in self._source_hashes and path.is_file():
             self._source_hashes[str(path)] = _sha(path)
         values = list(frame.f_locals.values())
         if event == "return":

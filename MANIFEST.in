@@ -1,4 +1,5 @@
 include README.md README.en.md LICENSE.txt AGENTS.md compatibility.json
+include .github/workflows/ci.yml
 graft docs
 graft support
 graft tools
