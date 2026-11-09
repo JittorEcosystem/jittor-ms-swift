@@ -1,13 +1,177 @@
 """Explicit backend identity and device scopes shared by numerical tools."""
 from contextlib import contextmanager, nullcontext
+from email.parser import BytesParser
+import hashlib
+import importlib
 import importlib.metadata
 import os
 import sys
 import platform
 import importlib.util
 import json
+import re
 from pathlib import Path
 from device_runtime import ascend_hardware, native_extension, platform_device, tensor_device, verify_tensor
+
+
+_INSTALLATION_DEPENDENCIES = (
+    'torch', 'torch-npu', 'jittor', 'jittor-compat', 'modelscope', 'modelscope-hub',
+    'math-verify', 'latex2sympy2-extended', 'sympy', 'antlr4-python3-runtime',
+    'huggingface-hub', 'tokenizers', 'safetensors', 'transformers-stream-generator',
+)
+_METADATA_FILES = ('METADATA', 'PKG-INFO', 'RECORD', 'direct_url.json', 'INSTALLER',
+                   'WHEEL', 'REQUESTED', 'entry_points.txt', 'top_level.txt')
+
+
+def _canonical_distribution(name):
+    return re.sub(r'[-_.]+', '-', name).lower()
+
+
+def _stat_identity(value):
+    return tuple(getattr(value, name) for name in
+                 ('st_dev', 'st_ino', 'st_size', 'st_mtime_ns', 'st_ctime_ns'))
+
+
+def _metadata_file(path):
+    """Hash a single opened file, retaining no raw direct_url or RECORD text."""
+    try:
+        stream = path.open('rb')
+    except FileNotFoundError:
+        return None, None
+    digest, chunks = hashlib.sha256(), []
+    with stream:
+        before = os.fstat(stream.fileno())
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+            if path.name in ('METADATA', 'PKG-INFO'):
+                chunks.append(chunk)
+        after = os.fstat(stream.fileno())
+    if _stat_identity(before) != _stat_identity(after) or _stat_identity(after) != _stat_identity(path.stat()):
+        raise RuntimeError('Installation metadata changed while being read')
+    return dict(path=str(path.absolute()), resolved_path=str(path.resolve(strict=True)),
+                sha256=digest.hexdigest(), device=after.st_dev, inode=after.st_ino,
+                size=after.st_size, mtime_ns=after.st_mtime_ns, ctime_ns=after.st_ctime_ns), b''.join(chunks)
+
+
+def _directory_binding(path):
+    value = path.stat()
+    if not path.is_dir():
+        raise RuntimeError('Installation metadata requires an actual directory')
+    # Shared site-packages mtime changes when unrelated packages are installed.
+    # Bind the directory itself without treating those unrelated writes as drift.
+    return dict(path=str(path.absolute()), resolved_path=str(path.resolve(strict=True)),
+                device=value.st_dev, inode=value.st_ino)
+
+
+def _installation_identity(name):
+    dist = importlib.metadata.distribution(name)
+    directory = Path(dist._path)
+    root = Path(dist.locate_file(''))
+    before = (_directory_binding(directory), _directory_binding(root))
+    files, metadata = {}, None
+    for filename in _METADATA_FILES:
+        files[filename], payload = _metadata_file(directory / filename)
+        if payload is not None and metadata is None:
+            metadata = BytesParser().parsebytes(payload)
+    if metadata is None or _canonical_distribution(metadata.get('Name', '')) != name:
+        raise RuntimeError('Missing or mismatched installation metadata')
+    version = metadata.get('Version', '')
+    if not re.fullmatch(r'[A-Za-z0-9.!+_-]+', version):
+        raise RuntimeError('Invalid installation version metadata')
+    if before != (_directory_binding(directory), _directory_binding(root)):
+        raise RuntimeError('Installation root changed while being read')
+    return dict(version=version, metadata_directory=before[0], installation_root=before[1],
+                metadata_files=files)
+
+
+def installation_snapshot(names):
+    """Read only selected installed distributions; absent optional packages are None.
+
+    This metadata identity guard does not import packages or rehash all runtime
+    payloads. Existing source/RECORD ownership and device checks remain required.
+    """
+    importlib.invalidate_caches()
+    identities, errors = {}, {}
+    for name in names:
+        try:
+            identities[name] = _installation_identity(name)
+        except importlib.metadata.PackageNotFoundError:
+            identities[name] = None
+        except Exception as failure:
+            identities[name] = None
+            # Exception text could include an installer URL. Preserve only type.
+            errors[name] = {'error_type': type(failure).__name__}
+    return identities, errors
+
+
+def installation_receipt_valid(record):
+    """Reject contradictory metadata in a nominally successful worker receipt."""
+    scope = record.get('installation_identity_scope')
+    required = record.get('installation_identity_required')
+    before, after = (record.get('installation_identity_' + phase) for phase in ('before', 'after'))
+    recipe = record.get('recipe_versions')
+    if (record.get('installation_identity_verified') is not True
+            or not isinstance(scope, list) or not all(isinstance(name, str) for name in scope)
+            or scope != sorted(set(scope)) or not isinstance(before, dict) or not isinstance(after, dict)
+            or not isinstance(required, list) or not all(isinstance(name, str) for name in required)
+            or required != sorted(set(required)) or not set(required).issubset(scope)
+            or not all(isinstance(before.get(name), dict) for name in required)
+            or set(before) != set(scope) or before != after
+            or record.get('installation_identity_errors') != {'before': {}, 'after': {}}
+            or not isinstance(recipe, dict) or not recipe or record.get('runtime_guard_errors')):
+        return False
+    expected = {_canonical_distribution(name): value for name, value in recipe.items()}
+    return (record.get('recipe_versions_before') == record.get('recipe_versions_after') == expected
+            and set(expected).issubset(required)
+            and all(isinstance(before.get(name), dict) and before[name].get('version') == version
+                    for name, version in expected.items()))
+
+
+@contextmanager
+def _installation_guard(config, record, required=()):
+    expected = {_canonical_distribution(name): value for name, value in config['recipe_versions'].items()}
+    required = sorted(set(expected) | {_canonical_distribution(name) for name in required})
+    names = sorted(set(required) | set(_INSTALLATION_DEPENDENCIES) |
+                   {_canonical_distribution(config['package'])})
+    record['installation_identity_scope'] = names
+    record['installation_identity_required'] = required
+    before, before_errors = installation_snapshot(names)
+    record['installation_identity_before'] = before
+    record['installation_identity_errors'] = {'before': before_errors}
+    versions = lambda snapshot: {name: snapshot[name]['version'] if snapshot.get(name) else None for name in expected}
+    record['recipe_versions_before'] = versions(before)
+    try:
+        if before_errors:
+            raise RuntimeError('Cannot bind installed companion metadata before execution')
+        if any(before[name] is None for name in required):
+            raise RuntimeError('Missing required runtime installation metadata before execution')
+        if record['recipe_versions_before'] != expected:
+            raise RuntimeError('Installed companion recipe versions differ: ' + repr(record['recipe_versions_before']))
+        yield
+    finally:
+        primary = sys.exc_info()[1]
+        after, after_errors = installation_snapshot(names)
+        record['installation_identity_after'] = after
+        record['installation_identity_errors']['after'] = after_errors
+        record['recipe_versions_after'] = versions(after)
+        changes = {}
+        for name in names:
+            old, new = before[name], after[name]
+            if old != new:
+                changes[name] = ('appeared' if old is None else 'disappeared') if old is None or new is None else [
+                    field for field in sorted(set(old) | set(new)) if old.get(field) != new.get(field)]
+        record['installation_identity_changes'] = changes
+        verified = (not changes and not before_errors and not after_errors
+                    and all(before[name] is not None and after[name] is not None for name in required)
+                    and record['recipe_versions_before'] == record['recipe_versions_after'] == expected)
+        record['installation_identity_verified'] = bool(verified)
+        if not verified:
+            record.setdefault('runtime_guard_errors', []).append({
+                'guard': 'installation_identity', 'error_type': 'RuntimeError',
+                'error': 'Companion recipe or installation metadata is invalid or changed',
+                'changed_distributions': sorted(changes)})
+            if primary is None:
+                raise RuntimeError('Companion recipe or installation identity changed during execution')
 
 def _source_matches(direct_url, commit):
     if not direct_url:
@@ -36,7 +200,7 @@ def synchronize(torch, jt, device):
         torch.npu.synchronize()
 
 @contextmanager
-def runtime(backend, device, library, version):
+def _runtime_body(backend, device, library, version, config, framework_profile, record):
     device = platform_device(device)
     import torch
     jt = None
@@ -54,11 +218,8 @@ def runtime(backend, device, library, version):
         raise RuntimeError('Expected %s==%s, got %s' % (library, version, actual))
     if device == 'cuda' and getattr(torch.version, 'hip', None):
         raise RuntimeError('CUDA runner does not accept ROCm; separate hardware validation required')
-    config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
-    framework_profile = None
     if backend == 'jittor':
         from unit_recipe import candidate_recipe
-        config, framework_profile = candidate_recipe(config, device)
     recipe = {name:importlib.metadata.version(name) for name in config['recipe_versions']}
     if recipe != config['recipe_versions']:
         raise RuntimeError('Installed companion recipe versions differ: '+repr(recipe))
@@ -83,7 +244,7 @@ def runtime(backend, device, library, version):
         verify_device(probe, device)
         synchronize(torch, jt, device)
         accelerator = ascend_hardware(torch, jt) if device == 'ascend' else None
-        record = dict(backend=backend, device=device, library=library, library_version=actual,
+        record.update(backend=backend, device=device, library=library, library_version=actual,
                       torch_version=torch.__version__, torch_file=torch.__file__,
                       jittor_version=getattr(jt, '__version__', None), probe_device=str(probe.device),
                       platform_family=device, hardware=(accelerator['hardware'] if accelerator else torch.cuda.get_device_name() if device == 'cuda' else platform.machine() + ' / ' + (platform.processor() or 'CPU')),
@@ -124,25 +285,54 @@ def runtime(backend, device, library, version):
         try:
             yield torch, jt, record
         finally:
-            synchronize(torch, jt, device)
-            if device == 'ascend':
-                record['accelerator_allocation_after'] = {name:os.environ.get(name) for name in
-                    ('ASCEND_RT_VISIBLE_DEVICES', 'ASCEND_VISIBLE_DEVICES', 'SLURM_STEP_GPUS')}
-                record['accelerator_evidence_after'] = ascend_hardware(torch, jt)
-                for key in ('hardware', 'logical_device', 'physical_device', 'visible_physical_devices', 'device_count'):
-                    if record['accelerator_evidence_after'][key] != accelerator[key]:
-                        raise RuntimeError('Ascend device identity changed during execution: ' + key)
-            actual_origin = Path(importlib.util.find_spec('swift').origin).resolve().parent
-            if actual_origin != origin:
-                raise RuntimeError('Swift import origin changed during execution')
-            record['upstream_source_after_sha256'] = verify_installed(actual_origin)
-            if jt:
-                record['fallback_after'] = int(jt.core.backend_fallback_count())
-                if framework_profile:
-                    base = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
-                    _, after_profile = candidate_recipe(base, device)
-                    record['framework_source_profile_after'] = after_profile
-                    if after_profile != framework_profile:
-                        raise RuntimeError('Ascend local unit source profile changed during execution')
-            if jt and record['fallback_after'] != before:
-                raise RuntimeError('Unexpected backend fallback during execution')
+            primary = sys.exc_info()[1]
+            try:
+                synchronize(torch, jt, device)
+                if device == 'ascend':
+                    record['accelerator_allocation_after'] = {name:os.environ.get(name) for name in
+                        ('ASCEND_RT_VISIBLE_DEVICES', 'ASCEND_VISIBLE_DEVICES', 'SLURM_STEP_GPUS')}
+                    record['accelerator_evidence_after'] = ascend_hardware(torch, jt)
+                    for key in ('hardware', 'logical_device', 'physical_device', 'visible_physical_devices', 'device_count'):
+                        if record['accelerator_evidence_after'][key] != accelerator[key]:
+                            raise RuntimeError('Ascend device identity changed during execution: ' + key)
+                actual_origin = Path(importlib.util.find_spec('swift').origin).resolve().parent
+                if actual_origin != origin:
+                    raise RuntimeError('Swift import origin changed during execution')
+                record['upstream_source_after_sha256'] = verify_installed(actual_origin)
+                if jt:
+                    record['fallback_after'] = int(jt.core.backend_fallback_count())
+                    if framework_profile:
+                        base = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
+                        _, after_profile = candidate_recipe(base, device)
+                        record['framework_source_profile_after'] = after_profile
+                        if after_profile != framework_profile:
+                            raise RuntimeError('Ascend local unit source profile changed during execution')
+                if jt and record['fallback_after'] != before:
+                    raise RuntimeError('Unexpected backend fallback during execution')
+            except Exception as failure:
+                record.setdefault('runtime_guard_errors', []).append({
+                    'guard': 'runtime_exit', 'error_type': type(failure).__name__, 'error': str(failure)})
+                if primary is None:
+                    raise
+
+
+@contextmanager
+def runtime(backend, device, library, version, record=None):
+    """Verify selected installation identities across bootstrap and all exits.
+
+    An optional shared record receives before/after facts even when bootstrap
+    fails before the context yields. An original body exception stays primary.
+    """
+    device = platform_device(device)
+    record = {} if record is None else record
+    config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
+    record.update(backend=backend, device=device, library=library, requested_library_version=version)
+    required = ('torch',) + (('torch-npu',) if device == 'ascend' else ()) if backend == 'torch' else (
+        'jittor', 'jittor-compat', config['package'])
+    with _installation_guard(config, record, required):
+        framework_profile = None
+        if backend == 'jittor':
+            from unit_recipe import candidate_recipe
+            config, framework_profile = candidate_recipe(config, device)
+        with _runtime_body(backend, device, library, version, config, framework_profile, record) as values:
+            yield values

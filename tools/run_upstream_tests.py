@@ -97,7 +97,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                     yield
                 finally:
                     tracer.finish(item.nodeid)
-        with runtime(backend, device, LIBRARY, lock['version']) as (active_torch, jt, identity):
+        identity = {}
+        with runtime(backend, device, LIBRARY, lock['version'], identity) as (active_torch, jt, identity):
             record.update(identity)
             tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests')
             previous_device = active_torch.get_default_device() if default_device else None
@@ -109,6 +110,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                 arguments.append('--collect-only')
             try:
                 status = int(pytest.main(arguments + nodes, plugins=[Evidence()]))
+                record['pytest_exit_code'] = status
             finally:
                 if default_device:
                     active_torch.set_default_device(previous_device)
@@ -236,6 +238,13 @@ def main():
             record.update(child)
             record['worker_reported_exit_code'] = child.get('exit_code')
             record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
+            if child.get('exit_code') == 0 and (any(key.startswith('installation_identity_') for key in child)
+                    or 'recipe_versions_before' in child or 'recipe_versions_after' in child):
+                from runtime_context import installation_receipt_valid
+                if not installation_receipt_valid(child):
+                    code = code or 1
+                    record.update(exit_code=code, worker_receipt_error=
+                                  'Successful worker receipt contradicts installation identity evidence')
         except (ValueError, OSError) as error:
             record.update(exit_code=code or 1,worker_receipt_error=str(error))
         record['worker_receipt'] = {'path':str(worker_output),
