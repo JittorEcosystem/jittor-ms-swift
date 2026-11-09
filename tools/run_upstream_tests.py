@@ -46,7 +46,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     record.update(seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
     record['execution_configuration'] = {name:os.environ.get(name) for name in
-        ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES')}
+        ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES',
+         'JT_NO_SIGNAL_HANDLER','PYTHONFAULTHANDLER')}
     record['file_collection'] = {node.split('::', 1)[0]:{'collection_outcome':'not_completed', 'collected_nodes':0,
         'execution':'not_executed'} for node in nodes}
     record['selected_file_count'] = len(record['file_collection'])
@@ -170,7 +171,8 @@ def main():
         # The single-process trace contract cannot cover an idle compiler pool.
         # This documented Jittor build mode runs compilation in the owner process;
         # tests that create real workers remain visible to the observer.
-        env.update(DISABLE_MULTIPROCESSING='1',use_parallel_op_compiler='0')
+        env.update(DISABLE_MULTIPROCESSING='1',use_parallel_op_compiler='0',
+                   JT_NO_SIGNAL_HANDLER='1',PYTHONFAULTHANDLER='1')
     with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
         work = Path(directory)
         shutil.copytree(SNAPSHOT/'tests',work/'tests')

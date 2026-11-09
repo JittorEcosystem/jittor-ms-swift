@@ -26,6 +26,8 @@ The companion recipe pins Transformers 4.57.6 and TRL 0.26.2. The fixed Swift NP
 
 Ascend official units install core/compat from the separate [local framework source lock](../support/ascend-unit-recipe.json), which fixes the public default NPU device query. Public dependency URLs retain the available 507742d baseline. The lock's fix commit is distributed in an external task Git bundle and is not advertised as remotely published. Verify and import that bundle into an external Git checkout with the required parent commit, check the final commit and changed-file hashes, install both distributions through real VCS installation from that checkout, then install the integration wheel with `--no-deps`. The runner verifies VCS/RECORD ownership, the installed fix hash and the source lock before/after execution; unavailable local sources fail. This lock applies to official units only and preserves historical CPU/CUDA identities and the fixed training-protocol source.
 
+The candidate uses the documented `JT_NO_SIGNAL_HANDLER=1` opt-out with `PYTHONFAULTHANDLER=1` for crash diagnostics, keeping the default forked symbolizer helper out of single-process traces. Multiprocess compilation is also disabled explicitly. Processes and threads created by the tests remain recorded as incompletely observed and cannot grant NPU support.
+
 The final execution JSON retains an independent worker receipt and the parent's actual exit status. A native-extension crash, timeout, missing receipt or premature worker success cannot become a pass. Reopen the original traces with:
 
 ```bash

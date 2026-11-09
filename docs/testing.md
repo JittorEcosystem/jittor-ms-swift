@@ -26,6 +26,8 @@ Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建
 
 Ascend 官方单测另按[本地框架来源锁](../support/ascend-unit-recipe.json)安装 core/compat，修复公共默认 NPU 设备查询。公共依赖 URL 继续指向可获取的507742d基线；来源锁中的修复提交仅保存在本轮外部 Git bundle，不声明已发布到远端。先在仓外 Git checkout 中验证并导入 bundle（需要锁定的父提交），核对最终提交与修改文件哈希，再将两发行包从该 checkout 的真实 VCS 安装到独立环境，最后以 `--no-deps` 安装集成 wheel。执行器检查实际 VCS/RECORD、修复文件哈希及运行前后来源锁；未准备本地源码时会失败。此锁仅用于官方单测，不改写历史 CPU/CUDA 来源或训练协议的固定来源。
 
+候选使用框架提供的 `JT_NO_SIGNAL_HANDLER=1`，由 `PYTHONFAULTHANDLER=1` 保存崩溃诊断，避免默认 fork 的符号化辅助进程进入单进程采集；编译多进程也显式关闭。实际测试创建的进程和线程仍被记录为未完整覆盖，不能据此授予 NPU 支持。
+
 最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
 
 ```bash
