@@ -194,13 +194,15 @@ def _installation_guard(config, record, required=(), state=None):
             try:
                 actual = runtime_projection.capture(record,*state['owners'])
                 record['runtime_metadata_projection_after'] = actual
-                if actual != proof or record.get('runtime_metadata_projection') != proof:
+                if (runtime_projection.stable_identity(actual) != runtime_projection.stable_identity(proof)
+                        or record.get('runtime_metadata_projection') != proof):
                     raise ValueError('Runtime metadata projection or observer ledger changed')
+                record['runtime_metadata_projection_timestamp_delta'] = runtime_projection.timestamp_delta(proof,actual)
                 if (record.get('installation_bootstrap_discovery') != state['bootstrap_discovery'] or
                         record.get('installation_bootstrap_identity') != state['bootstrap_identity']):
                     raise ValueError('Bootstrap installation evidence changed')
                 before = runtime_projection.installed_scope(before,proof)
-                after = runtime_projection.installed_scope(after,proof)
+                after = runtime_projection.installed_scope(after,actual)
             except Exception as failure:
                 projection_error = failure
                 record.setdefault('runtime_guard_errors',[]).append({

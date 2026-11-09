@@ -26,6 +26,10 @@ candidate 保留框架启动前、bootstrap 边界和退出时的完整文件系
 
 退出及成功回执校验再次核对 raw 投影和完整源码、复制文件、root、inode 绑定。bootstrap 期间真实安装变化、任一原始重复候选变化、未知同名路径、额外 RECORD、复制文件替换、源码或资源变化、清单篡改及 raw/来源证据缺失都会拒绝通过。Native 没有投影例外；bootstrap 缺少充分来源证明时不会过滤未知 metadata。此观察边界不改变公开 metadata 语义，也不授予设备或数值支持。
 
+仅三个已核验的生成副本及两个 metadata 镜像在稳定身份比较中区分 `mtime_ns`/`ctime_ns`；路径、device、inode、容量与 SHA256 仍须相同。schema2 的两份完整历史投影分别保留时间事实和自身哈希，并单独重算稳定身份哈希及精确前后时间差。父进程核对两份历史哈希、各自 metadata/副本镜像、对应阶段的 raw 观测，以及当前文件的稳定身份；生成副本的历史时间无需等于当前时间。Core 源码/资源、owner 元数据、原安装候选及其他所有字段保持完整严格核验。同字节的 inode 或目录替换仍失败。
+
+原始 optional-template 依赖测试会启动导入 Swift 模板的子 Python；Core 入口激活 shim，部署 helper 无条件将打包资源复制到既有文件。该调用链可以解释观测到的同 inode、同内容时间变化，但未动态捕获实际 writer syscall。旧失败回执继续保留失败及原来源身份。
+
 自动安装控制须使用实际 SDK 的入口契约：[ModelScope1.40.3 的模型入口](https://github.com/modelscope/modelscope/blob/v1.40.3/modelscope/models/base/base_model.py)以显式 `trust_remote_code` 控制远程模型代码/插件，不能把它描述成所有预处理器通用的 `auto_install=False` 开关。外部 batch 可用有来源记录的约束文件与 [`PIP_CONSTRAINT`](https://pip.pypa.io/en/stable/cli/pip_install/)约束子进程 pip 的目标环境版本；约束不会主动安装依赖，也不证明源码来源或阻止相同版本重装。[pip 构建约束](https://pip.pypa.io/en/stable/user_guide/#build-constraints)作用于隔离构建环境，与目标环境约束不同。约束文件应保留实际路径与前后摘要，冲突须明确失败；运行器不改官方测试、模型 requirements 或超时来避开冲突。
 
 外部测试目录由 `tools/test_materializer.py` 准备。选中 `tests/megatron/test_ray_gkd.py` 时，按原相对路径补入固定 ff512877 的三个 `examples/ray/gkd/*.yaml` 和原 LICENSE；snapshot/tests 与锁保持原样。独立资产清单和已审查 Git blob 共同校验来源，拒绝缺失、改写、重新签名的内容、越界路径和符号链接。worker 与父进程均保存执行前后资产身份，测量来源包含 materializer、清单、YAML 和许可证；资产或清理失败仍写失败回执。host 回归通过原始 YAML 合约函数的精确源检查布局，使用 PyYAML6.0.2，不导入框架；它不表示 Ray/Megatron 的16个节点、真实引擎或设备已通过。

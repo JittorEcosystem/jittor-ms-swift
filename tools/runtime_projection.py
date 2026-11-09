@@ -7,6 +7,7 @@ as runtime projections. No tensor evaluation or framework import occurs here.
 import hashlib
 import base64
 import csv
+import copy
 import io
 import json
 import os
@@ -21,6 +22,7 @@ _RESOURCE = ('shim/resources/torch/__init__.py',
              'shim/resources/torch_dist_info/METADATA',
              'shim/resources/torch_dist_info/top_level.txt')
 _KIND = 'observer-derived-Core-runtime-metadata-projection'
+_TIMES = ('mtime_ns','ctime_ns')
 
 
 def _require(condition, message):
@@ -30,6 +32,46 @@ def _require(condition, message):
 
 def _digest(value):
     return hashlib.sha256(json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+
+
+def _stable_file(value):
+    _require(type(value) is dict and set(value)=={'path','resolved_path','sha256','device','inode','size',*_TIMES},
+             'incomplete generated file facts')
+    _require(all(type(value[name]) is int and value[name]>=0 for name in ('device','inode','size',*_TIMES)),
+             'invalid generated file identity or time facts')
+    return {key:item for key,item in value.items() if key not in _TIMES}
+
+
+def _stable_distribution(identity):
+    result=copy.deepcopy(identity)
+    for name in ('METADATA','top_level.txt'):
+        result['metadata_files'][name]=_stable_file(result['metadata_files'][name])
+    return result
+
+
+def stable_identity(proof):
+    """Only three exact generated copies and their two metadata mirrors omit time.
+
+    All source/resource timestamps, inode/device/bytes, roots and ownership stay
+    in this comparison. Complete historical proofs retain their original times.
+    """
+    result=copy.deepcopy(proof)
+    result.pop('manifest_sha256',None)
+    result.pop('stable_identity_sha256',None)
+    _require(set(result['deployed_files'])==set(_RESOURCE),'unexpected generated copy set')
+    result['deployed_files']={name:_stable_file(value) for name,value in result['deployed_files'].items()}
+    result['distribution_identity']=_stable_distribution(result['distribution_identity'])
+    return result
+
+
+def timestamp_delta(before, after):
+    def changed(old,new):
+        return {name:{'before':old[name],'after':new[name]} for name in _TIMES if old[name]!=new[name]}
+    files={name:changed(before['deployed_files'][name],after['deployed_files'][name]) for name in _RESOURCE}
+    metadata={name:changed(before['distribution_identity']['metadata_files'][name],
+                           after['distribution_identity']['metadata_files'][name]) for name in ('METADATA','top_level.txt')}
+    return {'deployed_files':{name:value for name,value in files.items() if value},
+            'metadata_files':{name:value for name,value in metadata.items() if value}}
 
 
 def _facts(path):
@@ -132,7 +174,7 @@ def capture(record, torch, jt):
     entry=Path(vars(torch).get('__file__','')).resolve()
     _require(entry in {(root/_RESOURCE[0]).resolve(),targets[_RESOURCE[0]].resolve()},'published entry origin differs')
     from runtime_context import _directory_binding, _path_installation_identity
-    value=dict(schema_version=1,kind=_KIND,source_pin=record['framework_source_commit'],
+    value=dict(schema_version=2,kind=_KIND,source_pin=record['framework_source_commit'],
         owner_metadata_directory=owner['metadata_directory'],owner_record_sha256=owner['record_sha256'],
         runtime_root=_directory_binding(runtime),site_root=_directory_binding(site),
         distribution_identity=_path_installation_identity('torch',PathDistribution(directory)),
@@ -140,6 +182,7 @@ def capture(record, torch, jt):
         process_owner=dict(pid=os.getpid(),torch_id=id(torch),jittor_id=id(jt),context_id=id(context),registry_id=id(registry)),
         entry_origin=str(entry),activation=dict(phase='active',runtime_root=str(runtime),shim_site=str(site)),
         classification='Runtime projection only; original installed distributions remain guarded')
+    value['stable_identity_sha256']=_digest(stable_identity(value))
     value['manifest_sha256']=_digest(value)
     validate_manifest(record,value)
     return value
@@ -147,9 +190,10 @@ def capture(record, torch, jt):
 
 def validate_manifest(record, proof):
     """Reopen source/copies and cross-check real provenance, not a boolean tag."""
-    _require(type(proof) is dict and proof.get('kind')==_KIND and proof.get('schema_version')==1,'missing observer ledger')
+    _require(type(proof) is dict and proof.get('kind')==_KIND and proof.get('schema_version')==2,'missing observer ledger')
     unsigned={k:v for k,v in proof.items() if k!='manifest_sha256'}
     _require(_digest(unsigned)==proof.get('manifest_sha256'),'observer ledger changed')
+    _require(_digest(stable_identity(proof))==proof.get('stable_identity_sha256'),'stable identity digest differs')
     owner,root=_owner(record)
     _require(proof.get('source_pin')==record.get('framework_source_commit') and
              proof.get('owner_metadata_directory')==owner['metadata_directory'] and
@@ -163,11 +207,14 @@ def validate_manifest(record, proof):
              proof['runtime_root']==_directory_binding(runtime) and proof['site_root']==_directory_binding(site),'runtime root binding changed')
     identity=proof.get('distribution_identity',{})
     directory=site/('torch-'+identity.get('version','')+'.dist-info')
-    _require(identity==_path_installation_identity('torch',PathDistribution(directory)) and
+    _require(_stable_distribution(identity)==_stable_distribution(_path_installation_identity('torch',PathDistribution(directory))) and
              set(p.name for p in directory.iterdir())=={'METADATA','top_level.txt'},'runtime metadata changed')
     targets={_RESOURCE[0]:site/'torch/__init__.py',_RESOURCE[1]:directory/'METADATA',_RESOURCE[2]:directory/'top_level.txt'}
-    _require(proof.get('deployed_files')=={name:_facts(path) for name,path in targets.items()}
+    _require({name:_stable_file(value) for name,value in proof.get('deployed_files',{}).items()}==
+             {name:_stable_file(_facts(path)) for name,path in targets.items()}
              and all(proof['deployed_files'][name]['sha256']==proof['resource_sources'][name]['sha256'] for name in _RESOURCE),'copy binding changed')
+    _require(all(identity['metadata_files'][name]==proof['deployed_files']['shim/resources/torch_dist_info/'+name]
+                 for name in ('METADATA','top_level.txt')),'historical metadata/copy mirror differs')
     ids=proof.get('process_owner',{})
     _require(set(ids)=={'pid','torch_id','jittor_id','context_id','registry_id'} and
              all(type(value) is int and value>0 for value in ids.values()) and
@@ -216,14 +263,17 @@ def receipt_valid(record):
         if proof is not None:
             validate_manifest(record,proof)
             validate_original_roots(raw['before'],proof)
-            _require(record.get('runtime_metadata_projection_after')==proof and
+            after_proof=record.get('runtime_metadata_projection_after')
+            validate_manifest(record,after_proof)
+            _require(stable_identity(proof)==stable_identity(after_proof) and
+                     record.get('runtime_metadata_projection_timestamp_delta')==timestamp_delta(proof,after_proof) and
                      record.get('installation_bootstrap_identity')==record.get('installation_identity_before'),
                      'missing projection closure or bootstrap comparison')
             bootstrap=record.get('installation_bootstrap_discovery')
             _require(type(bootstrap) is dict and installed_scope(bootstrap,proof)==record['installation_bootstrap_identity'],
                      'missing raw bootstrap observation')
-            for discovery in (bootstrap,raw['after']):
-                _require(sum(candidate==proof['distribution_identity'] for candidate in
+            for discovery,phase_proof in ((bootstrap,proof),(raw['after'],after_proof)):
+                _require(sum(candidate==phase_proof['distribution_identity'] for candidate in
                              (discovery.get('torch') or {}).get('distribution_candidates',[]))==1,
                          'missing or ambiguous projected filesystem observation')
             owner=record['installation_identity_before'].get('jittor-compat') or {}
@@ -233,7 +283,8 @@ def receipt_valid(record):
         else:
             _require(record.get('runtime_metadata_projection_after') is None,'unexpected projection closure')
         for phase in ('before','after'):
-            _require(type(raw[phase]) is dict and installed_scope(raw[phase],proof)==record.get('installation_identity_'+phase),
+            phase_proof=record.get('runtime_metadata_projection_after') if proof is not None and phase=='after' else proof
+            _require(type(raw[phase]) is dict and installed_scope(raw[phase],phase_proof)==record.get('installation_identity_'+phase),
                      'raw discovery contradicts installed scope')
         return True
     except Exception:
