@@ -18,6 +18,8 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
+外部测试目录由 `tools/test_materializer.py` 准备。选中 `tests/megatron/test_ray_gkd.py` 时，按原相对路径补入固定 ff512877 的三个 `examples/ray/gkd/*.yaml` 和原 LICENSE；snapshot/tests 与锁保持原样。独立资产清单和已审查 Git blob 共同校验来源，拒绝缺失、改写、重新签名的内容、越界路径和符号链接。worker 与父进程均保存执行前后资产身份，测量来源包含 materializer、清单、YAML 和许可证；资产或清理失败仍写失败回执。host 回归通过原始 YAML 合约函数的精确源检查布局，使用 PyYAML6.0.2，不导入框架；它不表示 Ray/Megatron 的16个节点、真实引擎或设备已通过。
+
 验收要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 现按节点采集实际测试张量、来源、生命周期与进程范围，JSONL 原始 trace 和摘要均写入仓外。它不创建节点探针，不强制同步，不观测不透明的 C++ 临时值；未物化张量、纯主机节点及未完整观测的 worker 不会生成设备通过资格。详见[support 记录](../support/README.md)。
 
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。

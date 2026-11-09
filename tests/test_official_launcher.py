@@ -76,7 +76,8 @@ def test_parent_exception_writes_failure_receipt(monkeypatch,tmp_path,failure,co
     assert record['missing_worker_receipt'] is True
 
 
-def test_temporary_tree_cleanup_error_cannot_remove_final_receipt(monkeypatch,tmp_path):
+@pytest.mark.parametrize('node',['tests/utils/test_teacher_advantage.py','tests/megatron/test_ray_gkd.py'])
+def test_temporary_tree_cleanup_error_cannot_remove_final_receipt(monkeypatch,tmp_path,node):
     original=runner.tempfile.TemporaryDirectory
 
     class BrokenCleanup(original):
@@ -89,6 +90,8 @@ def test_temporary_tree_cleanup_error_cannot_remove_final_receipt(monkeypatch,tm
         return SimpleNamespace(returncode=0)
 
     output=configure(monkeypatch,tmp_path,success)
+    monkeypatch.setattr(runner.sys,'argv',['runner','--backend','torch','--device','cpu',
+        '--node',node,'--output',str(output)])
     monkeypatch.setattr(runner.tempfile,'TemporaryDirectory',BrokenCleanup)
     assert runner.main()==1
     record=json.loads(output.read_text(encoding='utf-8'))

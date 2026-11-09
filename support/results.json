@@ -1,26 +1,35 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 411,
+  "passed": 441,
   "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
   "runtime_source_sha256": {
     "jittor_ms_swift/__init__.py": "96ac4a99690ab00b5685dbfbf2eee3724b929ca68f649c46535ecb2646090b2d"
   },
-  "test_fixture_sha256": {},
+  "test_fixture_sha256": {
+    "upstream/snapshot/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "upstream/test-assets.json": "1cc51a6f6d605ed0e9e2f81cda947c9e1698a7393ff3d0fa1d5233861a3e7ac9",
+    "upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_colocate.yaml": "fe7a5bf62f7f6af3e81506338f69353176d62a831451a5739d50476e1973c0af",
+    "upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_standalone.yaml": "2ebbdcd2aebbfcdd24cc8fcf587db98c41f931d540df131a23f7751a3cc9e8e9",
+    "upstream/test-assets/examples/ray/gkd/rollout_separate_teacher_colocate.yaml": "19fa804d54ec0f2ff2fc37fb61d7e741c8dc66e4bd87a0467318799bbabcb460"
+  },
   "workflow_tool_sha256": {
+    ".github/workflows/ci.yml": "8c7f9c69fd554b0933ea97a8b6b2d63a56ce04303fd2bc4cd0c24e92a50aca99",
+    "pyproject.toml": "7f42e101770d858eae2c08289eb49c43478faa058b8b448df2db54e98b10142b",
     "tests/_framework_receipts.py": "d562d8eeca4c59a3eeba8d8c8ce7beefcae9e6e0ade85e9413df775c3999638a",
     "tests/_process_tree_fixture.py": "10bb02778cd4eaccd19c7326c603587dc7ee7740a59e1acabf55827f56c1786c",
     "tests/conftest.py": "c52dfc1df9b771ceaf67afac49ba167b5c01d5603f5727ea88500767c93f0485",
     "tests/test_acceptance_text.py": "ffb8490f6d1ac182b55b7b9a003faf91996b820ae8d5144ecb96df9397ce18e1",
-    "tests/test_ascend_execution.py": "c365e0e3d0ed5dee7d7c6e14a2e9d9828e6ffc447c6f3d23bd87c2cd0c179f38",
+    "tests/test_ascend_execution.py": "92668bd5805cab7c875ac3ecfab0533b677cb825598e61a79013d3f4a381b81c",
     "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f",
     "tests/test_check_unit_evidence.py": "f6ef970db02f6a3a832d8bfa9768229be1e023b611a6e47bd0641a690b2ada28",
     "tests/test_contracts.py": "bb1c563ced77981678155cd3037a62ed3d6fd4ce77ee36913b2ce4660f905366",
     "tests/test_ecosystem_swift.py": "1359866e03c949ea55afa3c416d3bcb51949a03c0c992b05779e284090d1f2ab",
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
-    "tests/test_official_launcher.py": "c8e3ecc0b1acd48e99aaa56e248705c374b667020a55ab3c01923170d9a6c8c9",
+    "tests/test_official_assets.py": "81d1ddd155b7bdb36d3a80a522abef5e83dd6bf99b8141849683c5a4af2636cf",
+    "tests/test_official_launcher.py": "c3f10b3c8e754a4988f147f649fadf9a036fce6dd0871ae8eab668be47e9040a",
     "tests/test_official_test_bindings.py": "41b8f8f7346434b3df89344b45ed30e148398723af297bc5c355f257e35112b3",
     "tests/test_process_identity.py": "7da54652033c638e271630e950775aa2f85dde12fe339752c31d63bf45956e84",
     "tests/test_recipe_consistency.py": "254b81108eb57f76d9c9db21e360cb81cf7ca9c510e1dcfdb0d3203f5672c623",
@@ -48,10 +57,11 @@
     "tools/provision_training.py": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
     "tools/run_host_tests.py": "0804c034741ceeb4e12d785b6d4d2edb774d9afc737f0a71a86b5b2ca558d8c0",
     "tools/run_training_protocol.py": "45e9fccf53714dae29e497a59e18f9b40120a2b98cd769855768be93a8793b02",
-    "tools/run_upstream_tests.py": "5db7e34624cb8f58174b4bb993cf79c52f999d6fbe5236819f0608a0b1aa4ca0",
+    "tools/run_upstream_tests.py": "95e671e4c8882a3a95d017af6068f7e2b86fb3b8fd23b4814c797ad51dd5130f",
     "tools/runtime_context.py": "4c9308d9151315ecb0528ee130a4cf6068c4b3be243f35859d8c82ff60aa14f9",
     "tools/support_matrix.py": "7c560064cbfcdc0dc324d850bc01c28192e51142fecc574c5d30ad871e5fe44d",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+    "tools/test_materializer.py": "1599fac10814b3b004801937cbb808b63c7102c357bc225d78b58b36c3533312",
     "tools/training/_ecosystem_runner.py": "9bccb511d899bdaf2f03e9485853ba5d9f91013c9ff96c08d878f064fc0b896e",
     "tools/training/component_measure.py": "f8497b7e8e47143494a4510bc3d4d406a90413169eb18fe11790a7bc2ab99435",
     "tools/training/protocol_runtime.py": "fe619673a9942dd50e02edf5105537f253bf379a376ecae4f3a63bf600f2dc76",
@@ -60,7 +70,8 @@
     "tools/unit_recipe.py": "86720f1700decebee5561d8251ac795f43df02189c3f1658e026c994027bc86f",
     "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
     "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
-    "tools/worker_process.py": "1da60867d6ba6268711f1102af3025d1131bc326b060a772eb70236dad04fdf6"
+    "tools/worker_process.py": "1da60867d6ba6268711f1102af3025d1131bc326b060a772eb70236dad04fdf6",
+    "MANIFEST.in": "f56b0851bdeeb300dcd7ec503f0273e86ce10c8e44b3cf43604cd4586d80cd08"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
@@ -782,18 +793,18 @@
   "framework_source_role": "Declared recipe only; host validation does not import the framework",
   "host_validation_runs": {
     "windows": {
-      "passed": 408,
+      "passed": 438,
       "skipped": 16,
       "failed": 0,
       "device_execution": false,
-      "junit_sha256": "4d16934720df967fa3f5acc2e22f658ac2cff19a98c0a65d81d898d0b18d9a2e"
+      "junit_sha256": "87a0ab6774d97a22f1ea9757a5daa3fc142598a3b79cf8c10745398a5a570bee"
     },
     "linux-aarch64": {
-      "passed": 411,
+      "passed": 441,
       "skipped": 13,
       "failed": 0,
       "device_execution": false,
-      "junit_sha256": "27c37bf27e1a3a2a634756e49d80c1267dfc127357506ec1011b391e09deec39"
+      "junit_sha256": "e87590ec7d0b9e072e8defb7ce9e999962fd8d3fac87d8799f368ba0094baa6b"
     }
   }
 }
