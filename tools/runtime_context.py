@@ -119,10 +119,8 @@ def runtime(backend, device, library, version):
             record['framework_identity'] = {name:_distribution_identity(name, module.__file__, declared)
                 for name, module in (('jittor', jt), ('jittor-compat', compat))}
             if framework_profile:
-                expected_blob = framework_profile['profile']['changed_files_sha256']['compat/torch/installers/core.py']
-                installed_blob = record['framework_identity']['jittor-compat']['files_sha256'].get('jittor/compat/torch/installers/core.py')
-                if installed_blob != expected_blob:
-                    raise RuntimeError('Installed Ascend public-device fix differs from its source profile')
+                from unit_recipe import validate_installed_changes
+                validate_installed_changes(framework_profile, record['framework_identity'])
         try:
             yield torch, jt, record
         finally:

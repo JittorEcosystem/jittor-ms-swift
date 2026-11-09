@@ -40,3 +40,21 @@ def candidate_recipe(config, device, root=ROOT):
     result['framework_source_commit']=pin
     return result,{'profile':profile,'path':'support/ascend-unit-recipe.json',
                    'sha256':hashlib.sha256(payload).hexdigest()}
+
+
+def validate_installed_changes(provenance, identities):
+    """Bind every declared runtime source change to the real installed RECORD."""
+    for source, expected in provenance['profile']['changed_files_sha256'].items():
+        if source.startswith(('tests/','compat/tests/','docs/','agent/')):
+            continue
+        if source.startswith('compat/'):
+            distribution, installed = 'jittor-compat','jittor/'+source
+        elif source.startswith(('backends/','src/')):
+            distribution, installed = 'jittor','jittor/'+source
+        elif source.startswith('python/'):
+            distribution, installed = 'jittor',source[len('python/'):]
+        else:
+            raise ValueError('Ascend source installation mapping requires review: '+source)
+        observed=identities.get(distribution,{}).get('files_sha256',{}).get(installed)
+        if observed!=expected:
+            raise ValueError('Installed Ascend source differs from its local profile: '+source)

@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from unit_recipe import candidate_recipe
+from unit_recipe import candidate_recipe, validate_installed_changes
 
 
 @pytest.fixture
@@ -46,3 +46,31 @@ def test_unproven_or_mislabeled_local_core_cannot_enter_the_device_runner(local_
     path.write_text(json.dumps(profile))
     with pytest.raises(ValueError):
         candidate_recipe(config,'ascend',root)
+
+
+def test_every_declared_core_and_compat_runtime_change_is_installed(local_profile):
+    _,profile,_,_=local_profile
+    profile['changed_files_sha256'].update({'backends/acl/kernels/neural.py':'e'*64,
+        'compat/tests/torch/test_contract.py':'f'*64})
+    identities={'jittor':{'files_sha256':{'jittor/backends/acl/kernels/neural.py':'e'*64}},
+        'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
+    validate_installed_changes({'profile':profile},identities)
+    identities['jittor']['files_sha256']['jittor/backends/acl/kernels/neural.py']='0'*64
+    with pytest.raises(ValueError,match='neural.py'):
+        validate_installed_changes({'profile':profile},identities)
+
+
+def test_missing_installed_math_change_cannot_hide_behind_correct_compat_metadata(local_profile):
+    _,profile,_,_=local_profile
+    profile['changed_files_sha256']['backends/acl/kernels/neural.py']='e'*64
+    identities={'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
+    with pytest.raises(ValueError,match='neural.py'):
+        validate_installed_changes({'profile':profile},identities)
+
+
+def test_unknown_runtime_source_mapping_requires_explicit_review(local_profile):
+    _,profile,_,_=local_profile
+    profile['changed_files_sha256']['unreviewed/runtime.py']='e'*64
+    identities={'jittor-compat':{'files_sha256':{'jittor/compat/torch/installers/core.py':'d'*64}}}
+    with pytest.raises(ValueError,match='requires review'):
+        validate_installed_changes({'profile':profile},identities)
