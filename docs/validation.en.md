@@ -1834,6 +1834,6 @@ Representative configurations and results by task and device.
 
 ## Execution summaries
 
-Host contracts: 296 passed, 12 skipped.
+Host contracts: 372 passed, 12 skipped.
 
 No official candidate execution is registered.
