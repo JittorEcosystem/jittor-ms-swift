@@ -286,3 +286,34 @@ def test_cached_source_path_cannot_hide_rebinding(tmp_path, monkeypatch):
     record = observer.finish(node)
     assert record['placement_eligible'] is False
     assert any(error['error_type'] == 'SourcePathChanged' for error in record['observation_errors'])
+
+
+def test_large_import_metadata_retains_late_tensor_mutations_and_scalar_subclasses(tmp_path):
+    torch,jt=fixture_backend()
+    observer=NodeEvidence(torch,jt,'cpu',tmp_path/'traces',tmp_path/'official')
+    lines=['metadata source line']*10000
+    first,second,third=FixtureTensor(),FixtureTensor(),FixtureTensor()
+    class TextPayload(str):
+        __module__='swift.fixture'
+    payload=TextPayload('metadata with tensor state')
+    payload.tensor=third
+    root={'lines':lines,'nested':[first,payload]}
+    root['cycle']=root
+    assert {id(value) for value in observer._walk(root)}=={id(first),id(third)}
+    lines[-1]=second
+    assert {id(value) for value in observer._walk(root)}=={id(first),id(second),id(third)}
+    lines[-1]='metadata restored'
+    assert {id(value) for value in observer._walk(root)}=={id(first),id(third)}
+
+
+def test_metadata_scalars_do_not_enter_attribute_or_backend_inspection(tmp_path,monkeypatch):
+    torch,jt=fixture_backend()
+    observer=NodeEvidence(torch,jt,'cpu',tmp_path/'traces',tmp_path/'official')
+    original=observer._object_values
+    inspected=[]
+    def tracked(value):
+        inspected.append(type(value))
+        return original(value)
+    monkeypatch.setattr(observer,'_object_values',tracked)
+    assert list(observer._walk(['source']*10000+[None,1,2.,True,b'bytes']))==[]
+    assert inspected==[list]

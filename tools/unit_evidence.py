@@ -28,6 +28,9 @@ _AUDIT_INSTALLED = False
 _SPAWN_EVENTS = frozenset(("subprocess.Popen", "os.fork", "os.forkpty", "os.posix_spawn"))
 _FRAME_MODULES = ("torch", "swift", "jittor", "transformers", "peft", "accelerate")
 _METADATA_ERRORS = (AttributeError, RuntimeError, TypeError, ValueError, OverflowError)
+# Exact builtins cannot contain tensor attributes. Subclasses remain eligible:
+# a string/int subclass may have a framework-owned __dict__ with tensor state.
+_ATOMIC_TYPES = frozenset((str, bytes, bytearray, int, float, complex, bool, type(None)))
 
 
 def _under(path, root):
@@ -207,6 +210,8 @@ class NodeEvidence:
         stack, seen = [value], set()
         while stack:
             current = stack.pop()
+            if type(current) in _ATOMIC_TYPES:
+                continue
             identity = id(current)
             if identity in seen:
                 continue
@@ -214,7 +219,11 @@ class NodeEvidence:
             if isinstance(current, self.torch.Tensor):
                 yield current
             else:
-                stack.extend(self._object_values(current))
+                # Import scanners keep large source-line/name lists in locals.
+                # Avoid revisiting each scalar as an object on every event,
+                # while inspecting the current contents anew after mutations.
+                stack.extend(child for child in self._object_values(current)
+                             if type(child) not in _ATOMIC_TYPES)
 
     def _tensor(self, value):
         device = str(value.device)
