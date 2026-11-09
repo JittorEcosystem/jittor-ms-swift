@@ -35,6 +35,7 @@ class _PosixScope:
         self.status_file = None
         self.status = None
         self.worker_returncode = None
+        self.root_identity = None
         self.terminate_grace = 1.0
 
     def start(self, command, env, cwd):
@@ -50,6 +51,11 @@ class _PosixScope:
         else:
             self.process = subprocess.Popen(command, env=env, cwd=cwd, start_new_session=True)
         self.identity = _linux_process(self.process.pid) if os.path.isdir('/proc') else None
+        if self.supervised:
+            from posix_worker import bind_process
+            self.root_identity = bind_process(self.process.pid, self.identity)
+            if self.root_identity is None:
+                raise RuntimeError('Cannot bind original worker supervisor identity')
         return self.process
 
     def wait(self, timeout):
@@ -79,11 +85,12 @@ class _PosixScope:
         if self.process is None:
             return []
         if self.supervised:
-            from posix_worker import descendants
-            rows = descendants(self.process.pid)
-            root = _linux_process(self.process.pid)
-            if root and root['state'] not in ('Z','X'):
-                rows.append(root)
+            from posix_worker import descendants, bound_live
+            if not bound_live(self.root_identity):
+                return []
+            rows = descendants(self.process.pid, self.root_identity)
+            if bound_live(self.root_identity):
+                rows.append(self.root_identity)
             return sorted(row['pid'] for row in rows)
         try:
             os.killpg(self.process.pid, 0)
@@ -93,17 +100,17 @@ class _PosixScope:
 
     def terminate(self, force):
         if self.supervised:
-            from posix_worker import descendants, signal_owned
+            from posix_worker import descendants, signal_owned, bound_live
+            if not bound_live(self.root_identity):
+                return
             if force:
                 # Stop the adopting supervisor and its descendants before
                 # killing them: an active parent must not fork past the final
                 # inventory and lose attribution when the supervisor exits.
-                root = _linux_process(self.process.pid)
-                if root is not None:
-                    signal_owned(root, signal.SIGSTOP)
+                signal_owned(self.root_identity, signal.SIGSTOP)
                 deadline = time.monotonic() + 1
                 while True:
-                    rows = descendants(self.process.pid)
+                    rows = descendants(self.process.pid, self.root_identity)
                     for row in rows:
                         signal_owned(row, signal.SIGSTOP)
                     if all(row['state'] in ('T','t') for row in rows):
@@ -114,13 +121,11 @@ class _PosixScope:
                 for row in rows:
                     signal_owned(row, signal.SIGKILL)
                 deadline = time.monotonic() + 3
-                while descendants(self.process.pid):
+                while descendants(self.process.pid, self.root_identity):
                     if time.monotonic() >= deadline:
                         raise RuntimeError('Owned descendants remain live; supervisor retained')
                     time.sleep(0.01)
-            root = _linux_process(self.process.pid)
-            if root is not None:
-                signal_owned(root, signal.SIGKILL if force else signal.SIGTERM)
+            signal_owned(self.root_identity, signal.SIGKILL if force else signal.SIGTERM)
             return
         try:
             os.killpg(self.process.pid, signal.SIGKILL if force else signal.SIGTERM)
@@ -128,8 +133,12 @@ class _PosixScope:
             pass
 
     def close(self):
-        if self.status_file is not None:
-            self.status_file.close()
+        try:
+            if self.status_file is not None:
+                self.status_file.close()
+        finally:
+            if self.root_identity is not None:
+                self.root_identity.close()
 
     def _read_status(self):
         if not self.supervised:

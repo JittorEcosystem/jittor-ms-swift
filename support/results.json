@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 404,
+  "passed": 411,
   "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
@@ -22,6 +22,7 @@
     "tests/test_example_inventory.py": "63a7a3462deba161b34d2ad80bffb4f23a08111af015529dfd7911bb0658af01",
     "tests/test_official_launcher.py": "c8e3ecc0b1acd48e99aaa56e248705c374b667020a55ab3c01923170d9a6c8c9",
     "tests/test_official_test_bindings.py": "41b8f8f7346434b3df89344b45ed30e148398723af297bc5c355f257e35112b3",
+    "tests/test_process_identity.py": "7da54652033c638e271630e950775aa2f85dde12fe339752c31d63bf45956e84",
     "tests/test_recipe_consistency.py": "254b81108eb57f76d9c9db21e360cb81cf7ca9c510e1dcfdb0d3203f5672c623",
     "tests/test_reusable_assets.py": "50f74e4208e2812c8bd6f9be2ba47fca83cae78ed9181730f77a5a5c206b45e9",
     "tests/test_swift_training_scorecard.py": "1ce5c7555232dbb264f6078e2eb82d8c9e3fe98586b63c48ba96d9aad3a3bbee",
@@ -30,7 +31,7 @@
     "tests/test_unit_evidence.py": "49d9fb208356564f56659758dad2bfc3b14ee7f3ff7c4c131e8f5d96311d74ed",
     "tests/test_unit_recipe.py": "011198cf1fbd106fe9e17ab69f3aff8d845cab05856a084cb98caf6b2d0897fb",
     "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
-    "tests/test_worker_process.py": "dbec374f2f91225f8db53003fb1e3d237cdab8fb29571a7d43d6e1d800d131ec",
+    "tests/test_worker_process.py": "1e5e2c57705089429c46a8d3e61022005d41fb138fe56c54d72c9dddf9e122e3",
     "tools/_registry.py": "19f251c1738ecae08886d1aa06c9ccc7db5f26c0636bcad4b00ec2876d4cdab9",
     "tools/acceptance_text.py": "bbd229b7c1ec093d2189e1607c0a28fa8bcd7e297d97ce3e71d49a50ca8d59c2",
     "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
@@ -42,7 +43,7 @@
     "tools/compare_benchmarks.py": "52a13731a7dd946c3b068e97ad9ce3b2798b6bd07e0c01e86f7d2cb751fc1f38",
     "tools/device_runtime.py": "4d62b11ceb5941726601249af655a6558a5d0ee5b0d7ee0476894b38c4d07cd6",
     "tools/feature_inventory.py": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
-    "tools/posix_worker.py": "ccb8a6a1fd3ea25e14feaf5459be4c9f39e648318fe9a96137ec40319349e73c",
+    "tools/posix_worker.py": "210593ad995375438c6740a019b2d9b76d9b1bdea039956ff15e5f0834bda45e",
     "tools/prepare_tiny.py": "17bdc71445a0d65b46a63d623ac4a154a2371c6eea9dc656aacbf0f565af2084",
     "tools/provision_training.py": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
     "tools/run_host_tests.py": "0804c034741ceeb4e12d785b6d4d2edb774d9afc737f0a71a86b5b2ca558d8c0",
@@ -59,7 +60,7 @@
     "tools/unit_recipe.py": "86720f1700decebee5561d8251ac795f43df02189c3f1658e026c994027bc86f",
     "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
     "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
-    "tools/worker_process.py": "a04a046d08432ee1a8b63777a35e0e8857a5713eda9f48531b2ac0d526d03eaf"
+    "tools/worker_process.py": "1da60867d6ba6268711f1102af3025d1131bc326b060a772eb70236dad04fdf6"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
@@ -781,18 +782,18 @@
   "framework_source_role": "Declared recipe only; host validation does not import the framework",
   "host_validation_runs": {
     "windows": {
-      "passed": 401,
+      "passed": 408,
       "skipped": 16,
       "failed": 0,
       "device_execution": false,
-      "junit_sha256": "f0b094162808b2dd16532e0c37ae5cea31cb7e5ba42984cfe667d3330729ab27"
+      "junit_sha256": "4d16934720df967fa3f5acc2e22f658ac2cff19a98c0a65d81d898d0b18d9a2e"
     },
     "linux-aarch64": {
-      "passed": 404,
+      "passed": 411,
       "skipped": 13,
       "failed": 0,
       "device_execution": false,
-      "junit_sha256": "46b0fa58c7f1121db98d54f85abca9f84a40725e7d7a7099b88f9dbe9678f996"
+      "junit_sha256": "27c37bf27e1a3a2a634756e49d80c1267dfc127357506ec1011b391e09deec39"
     }
   }
 }

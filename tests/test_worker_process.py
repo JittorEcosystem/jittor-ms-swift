@@ -180,11 +180,16 @@ Path(sys.argv[1],'controller-result.json').write_text(json.dumps(record))
             owner.wait(timeout=5)
         if sys.platform.startswith('linux'):
             # Failure cleanup targets only identities created by this fixture.
-            from posix_worker import signal_owned
+            from posix_worker import signal_owned, bind_process
             import signal
             for row in rows:
                 if alive(row):
-                    signal_owned(row,signal.SIGKILL)
+                    lease=bind_process(row['pid'],row)
+                    if lease is not None:
+                        try:
+                            signal_owned(lease,signal.SIGKILL)
+                        finally:
+                            lease.close()
 
 
 @pytest.mark.skipif(not sys.platform.startswith('linux'), reason='Linux subreaper and detached sessions')
@@ -208,7 +213,7 @@ def test_unresponsive_supervisor_is_hard_stopped_with_owned_tree(tmp_path,sentin
             time.sleep(0.01)
         from posix_worker import signal_owned
         import signal
-        signal_owned(process._linux_process(self.process.pid), signal.SIGSTOP)
+        signal_owned(self.root_identity, signal.SIGSTOP)
         raise RuntimeError('Supervisor became unresponsive')
 
     monkeypatch.setattr(process._PosixScope,'wait',wait)

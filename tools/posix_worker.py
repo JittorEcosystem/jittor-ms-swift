@@ -9,10 +9,12 @@ import ctypes
 import json
 import os
 import platform
+import select
 import signal
 import subprocess
 import sys
 import time
+import weakref
 
 
 def _pidfd_syscall(number, *arguments):
@@ -52,47 +54,127 @@ def process_row(pid):
         return None
 
 
-def descendants(root):
-    # Follow only the kernel child lists of this private supervisor's tree.
-    # All thread child lists matter: a loader thread can fork a process too.
-    rows, pending = {}, [root]
-    while pending:
-        parent = pending.pop()
+class ProcessIdentity(dict):
+    """A snapshot bound to its original pidfd, never a reusable numeric PID."""
+    def __init__(self, row, descriptor):
+        super().__init__(row)
+        self.descriptor = descriptor
+        self._release = weakref.finalize(self, os.close, descriptor)
+
+    def close(self):
+        self._release()
+
+
+def _same_identity(left, right):
+    return bool(left and right and left['pid'] == right['pid']
+                and left['start_ticks'] == right['start_ticks'])
+
+
+def bind_process(pid, expected=None):
+    before = process_row(pid)
+    if before is None or (expected is not None and not _same_identity(before, expected)):
+        return None
+    try:
+        descriptor = pidfd_open(pid)
+    except ProcessLookupError:
+        return None
+    row = ProcessIdentity(before, descriptor)
+    if not _same_identity(row, process_row(pid)):
+        row.close()
+        return None
+    return row
+
+
+def bound_live(row):
+    if row is None or not row._release.alive:
+        return False
+    poller = select.poll()
+    poller.register(row.descriptor, select.POLLIN)
+    if poller.poll(0):
+        return False  # The original process exited, even if its PID was reused.
+    current = process_row(row['pid'])
+    return (_same_identity(row, current) and current['state'] not in ('Z','X')
+            and not poller.poll(0))
+
+
+def _child_pids(parent):
+    # Follow only this parent's kernel child lists, including loader threads.
+    children = set()
+    for thread in os.listdir('/proc/%d/task' % parent):
         try:
-            threads = os.listdir('/proc/%d/task' % parent)
+            with open('/proc/%d/task/%s/children' % (parent,thread), encoding='ascii') as stream:
+                children.update(int(value) for value in stream.read().split())
         except (FileNotFoundError, ProcessLookupError):
             continue
-        for thread in threads:
+    return children
+
+
+class _TreeChanged(Exception):
+    pass
+
+
+def descendants(root, root_identity=None):
+    """Return leased descendants after closing every parent ownership branch.
+
+    A pidfd stays open from discovery through traversal and signal use. A
+    replaced parent can never lend its numeric PID to an unrelated subtree.
+    Bounded retries cover reparenting; persistent churn fails closed.
+    """
+    owner = root_identity if root_identity is not None else bind_process(root)
+    try:
+        for attempt in range(4):
+            rows, pending = {}, [owner]
             try:
-                with open('/proc/%d/task/%s/children' % (parent,thread), encoding='ascii') as stream:
-                    children = [int(value) for value in stream.read().split()]
-            except (FileNotFoundError, ProcessLookupError):
-                continue
-            for pid in children:
-                if pid in rows:
-                    continue
-                row = process_row(pid)
-                if row is not None and row['ppid'] in (parent,root):
-                    rows[pid] = row
-                    pending.append(pid)
-    return [row for pid,row in sorted(rows.items()) if row['state'] not in ('Z','X')]
+                if not bound_live(owner):
+                    return []
+                root_children = None
+                while pending:
+                    parent = pending.pop()
+                    if not bound_live(parent):
+                        raise _TreeChanged()
+                    children = _child_pids(parent['pid'])
+                    if parent is owner:
+                        root_children = children
+                    staged = []
+                    for pid in sorted(children):
+                        if pid in rows:
+                            continue
+                        row = bind_process(pid)
+                        if row is None:
+                            continue
+                        rows[pid] = row  # Retain its original pidfd for cleanup.
+                        if row['ppid'] != parent['pid']:
+                            raise _TreeChanged()
+                        if bound_live(row):
+                            staged.append(row)
+                    if not bound_live(parent):
+                        raise _TreeChanged()
+                    pending.extend(staged)
+                if not bound_live(owner) or _child_pids(root) != root_children or not bound_live(owner):
+                    raise _TreeChanged()
+                if any(not bound_live(row) and row['state'] not in ('Z','X') for row in rows.values()):
+                    raise _TreeChanged()
+                return [row for pid,row in sorted(rows.items()) if bound_live(row)]
+            except (FileNotFoundError, ProcessLookupError, _TreeChanged):
+                for row in rows.values():
+                    row.close()
+                if not bound_live(owner):
+                    return []
+        raise RuntimeError('Owned process tree changed during identity-closed inventory')
+    finally:
+        if root_identity is None and owner is not None:
+            owner.close()
 
 
 def signal_owned(row, sig):
-    try:
-        descriptor = pidfd_open(row['pid'])
-    except ProcessLookupError:
+    if not isinstance(row, ProcessIdentity):
+        raise TypeError('Signals require the originally owned pidfd lease')
+    if not bound_live(row):
         return
     try:
-        current = process_row(row['pid'])
-        if current is None or current['start_ticks'] != row['start_ticks']:
-            return
-        try:
-            pidfd_send_signal(descriptor, sig)
-        except ProcessLookupError:
-            pass
-    finally:
-        os.close(descriptor)
+        pidfd_send_signal(row.descriptor, sig)
+    except ProcessLookupError:
+        pass
 
 
 def supervise(command, descriptor, grace, owner_pid):
