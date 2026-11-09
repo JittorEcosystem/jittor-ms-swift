@@ -26,7 +26,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. The CUDA-16 entry covers only single-GPU Qwen2-0.5B FP32 LoRA rank 8 with NEFTune alpha 5 for three steps; resume, other models/precisions/multi-GPU, and package-wide support remain unverified. Its runner used the new-repository source checkout plus the retained observer hash; runtime core/compat came from the independent task overlay VCS commit. The integration package version check ran from the source path; wheel installation was not validated. |
+| NVIDIA / CUDA | Synthetic tiny Llama FP32 rank-4 q_proj/v_proj LoRA via public Swift Trainer: fresh-process checkpoint resume, 183 cross-runtime arrays; maximum absolute error 9.54e-7. A separate CUDA-16 Qwen2-0.5B FP32 LoRA + NEFTune alpha-5 three-step same-noise comparison also passed (5,727 comparisons, zero failures; 336 trainable tensors updated), without promoting task-wide support. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. The CUDA-16 entry covers only single-GPU Qwen2-0.5B FP32 LoRA rank 8 with NEFTune alpha 5 for three steps; resume, other models/precisions/multi-GPU, and package-wide support remain unverified. Its runner used the new-repository source checkout plus the retained observer hash; runtime core/compat came from the independent task overlay VCS commit. The integration package version check ran from the source path; wheel installation was not validated. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -38,7 +38,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Synthetic tiny Llama FP32 FULL SFT: three seeds, three updates per seed; complete gradient/parameter trajectory comparison, maximum absolute error 4.77e-7. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | full-fp16 (tiny Llama / full tuner / FP16); source: 6d7b338e5860b8e1247d1fe63b8a61f9a292b765 + f7d97aa7e5851f315132011cf92d58b8a2515160 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Acceptance requires the recorded base plus overlay, not the base alone. Full restore and the current source still need checking. |
 
@@ -74,7 +74,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: Pure sigmoid DPO public Swift RLHF one-step CUDA (161087.409). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | DPO preference optimization; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: Pure sigmoid DPO public Swift RLHF one-step CUDA (161087.409). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | dpo-3 (tiny Llama / world1); source: 运行基线 0b872e5dd；训练源归属见 coverage/source 7f396c615 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Full DPO restore, longer runs, full-size models and other optimizers are not covered. |
 
@@ -86,7 +86,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Reward-model training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | rm-restore (tiny Llama / full tuner); source: b80f5e0f30c39bfae97b2b576f1fbe5945111743 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Other models, source revisions, world sizes and strict trajectory equivalence do not inherit acceptance. |
 
@@ -122,7 +122,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: SWIFT-INFER-CLI-QWEN25 (161535.257). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | Language-model inference; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: SWIFT-INFER-CLI-QWEN25 (161535.257). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | inference-public (Qwen3 0.6B / tiny Llama); source: Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
@@ -146,7 +146,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Model serving; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: AGENT-HTTP-DEPLOY (161535.236); AGENT-OPENAI-SDK-CLIENT (161535.241); AGENT-SWIFT-INFER-CLIENT (161535.244); AGENT-OPENAI-TEXT-COMPLETION (161535.249); Swift InferClient base stream/InferStats (161535.284); Public OpenAI SDK tool-result roundtrip on Swift Transformers CUDA (161535.290); Public Swift InferClient infer_async nonstream two-request CUDA (161535.292). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | Model serving; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: AGENT-HTTP-DEPLOY (161535.236); AGENT-OPENAI-SDK-CLIENT (161535.241); AGENT-SWIFT-INFER-CLIENT (161535.244); AGENT-OPENAI-TEXT-COMPLETION (161535.249); Swift InferClient base stream/InferStats (161535.284); Public OpenAI SDK tool-result roundtrip on Swift Transformers CUDA (161535.290); Public Swift InferClient infer_async nonstream two-request CUDA (161535.292). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -158,7 +158,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | LoRA weight merging; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | merge-export (Qwen3 BF16 LoRA / 历史独立 tiny fixture); source: 0b872e5dd；38a8be407db33e3fee1890abe7310173b301d511 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
@@ -206,7 +206,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B Base public LoRA SFT: three training rows, one update,336 changed tensors, observed label mask and saved checkpoint. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
+| NVIDIA / CUDA | Qwen2-0.5B Base public LoRA SFT: three training rows, one update,336 changed tensors, observed label mask and saved checkpoint. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -218,7 +218,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Qwen2.5-1.5B FP32/eager single-GPU inference, greedy generation and bounded incremental KV cache: 232 arrays compared and 338 parameter hashes checked. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | inference-public (Qwen3 0.6B / tiny Llama); source: Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | New models, external engines, serving and quantized export do not inherit acceptance. |
 
@@ -290,7 +290,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Reconciled 2026-11-09: Public Swift GKD/OPSD three-seed training and checkpoint restore (161535.202). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | Reconciled 2026-11-09: Public Swift GKD/OPSD three-seed training and checkpoint restore (161535.202). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -326,7 +326,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Bounded Qwen2-0.5B FP32 mixed-preference scalar convergence on one repeated local row, retained12000step native/candidate traces, plus one real public RLHF-step pytest; fallback0. Original strict tensor/gradient failures retained. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to one local row/seed scalar convergence and one public-path step; not original official inputs, generalization, reload, multi-GPU or current global507. Original strict failure and155402 receipt-parsing failure remain. |
+| NVIDIA / CUDA | Bounded Qwen2-0.5B FP32 mixed-preference scalar convergence on one repeated local row, retained12000step native/candidate traces, plus one real public RLHF-step pytest; fallback0. Original strict tensor/gradient failures retained. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to one local row/seed scalar convergence and one public-path step; not original official inputs, generalization, reload, multi-GPU or current global507. Original strict failure and155402 receipt-parsing failure remain. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -362,7 +362,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded. |
+| NVIDIA / CUDA | Pinned repository95a5953 and core/compat507742d: public SftArguments/sft_main completed five Qwen2-0.5B LoRA steps; EvalScope1.14.1 completed ten zero-shot GSM8K main/test generations. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the pinned five-step training and ten-row evaluation route. Accuracy20% is not a model-quality claim. Official test_train_eval_loop was not run; no claim covers that pytest, the full library, other models, precisions, datasets, performance or full numerical parity. Prior-pin failures remain recorded. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -422,7 +422,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Historical Qwen embedding training assets (MRL/InfoNCE and mask/negative/eval); new-repository Qwen2-0.5B checkpoint-3 single-GPU public embedding inference on four local rows, reload and forward only. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | The new-repository check does not train or reproduce the official Qwen3-Embedding-0.6B/STSB workflow; it does not establish convergence, semantic/ranking quality, or other model configurations. |
+| NVIDIA / CUDA | Historical Qwen embedding training assets (MRL/InfoNCE and mask/negative/eval); new-repository Qwen2-0.5B checkpoint-3 single-GPU public embedding inference on four local rows, reload and forward only. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | The new-repository check does not train or reproduce the official Qwen3-Embedding-0.6B/STSB workflow; it does not establish convergence, semantic/ranking quality, or other model configurations. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -446,7 +446,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Historical Qwen classification flow and two-rank training audit; new-repository check reloads the existing Qwen2-0.5B checkpoint-8 and verifies finite single-GPU logits without training. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Checkpoint reload does not verify parameter updates, convergence, or historical two-rank NCCL; limited to this configuration and sample, not the full official test. |
+| NVIDIA / CUDA | Historical Qwen classification flow and two-rank training audit; new-repository check reloads the existing Qwen2-0.5B checkpoint-8 and verifies finite single-GPU logits without training. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Checkpoint reload does not verify parameter updates, convergence, or historical two-rank NCCL; limited to this configuration and sample, not the full official test. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -482,7 +482,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Public swift export --to_cached_dataset true exported four rows; swift sft --cached_dataset consumed the cache for two single-GPU FP32 LoRA steps on Qwen2-0.5B. The cache branch was observed, all rows had four supervised tokens, loss decreased finitely, gradients were finite, and 192 LoRA tensors changed. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json. |
+| NVIDIA / CUDA | Public swift export --to_cached_dataset true exported four rows; swift sft --cached_dataset consumed the cache for two single-GPU FP32 LoRA steps on Qwen2-0.5B. The cache branch was observed, all rows had four supervised tokens, loss decreased finitely, gradients were finite, and 192 LoRA tensors changed. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the stated Qwen2-0.5B, four cached rows, one GPU, FP32 and two steps. It does not cover other models or data scales, FP16/BF16, fused optimizers, checkpoint save/restore, evaluation, distributed training, or the current global 77236a pin. Overall CUDA status remains governed by the official nodes, per-node placement traces and independent Torch comparison in scope.json. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -494,7 +494,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance. |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct with BF16 model and FP32 LoRA on one CUDA GPU: public Swift early-stop callback stopped at step3/12 after stable evaluation metrics, with three real evaluations. Grad-norm logging compatibility regression passed; LoRA-B became nonzero from the source-defined zero initialization. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded public early-stop configuration. The original Slurm FAILED result is retained: training and callback completed, and corrected recursive artifact discovery passed offline without retraining. Zero initialization follows effective configuration and pinned source, without a separate pre-step snapshot; 193 of196 B tensors are nonzero, not every tensor updated. Eight legacy jittor_torch RECORD entries mismatch after overlapping compat installation; no whole-environment RECORD pass is claimed. This does not cover the current global77236a recipe, the full library, numerical parity, resume, multi-GPU or performance. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -506,7 +506,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B, one CUDA GPU, FP32 public Swift SFT for two steps; new token ID 151745, all 896 embedding-row scalars updated, fresh-process checkpoint-2 CUDA reload and eight-token generation passed with zero fallback. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite. |
+| NVIDIA / CUDA | Qwen2-0.5B, one CUDA GPU, FP32 public Swift SFT for two steps; new token ID 151745, all 896 embedding-row scalars updated, fresh-process checkpoint-2 CUDA reload and eight-token generation passed with zero fallback. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded Qwen2-0.5B FP32 two-step configuration and three fixed samples. The original default-fp16 NaN-gradient/non-update failure is retained; the explicit fp16=False configuration passed. This record does not grant support for other models, dtypes, multiple GPUs, the current global 77236a pin, or the complete official test suite. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -518,7 +518,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Sequence-packed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | packing (tiny Llama / BF16); source: 收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Activation recomputation is not checkpoint resume. FlashAttention 3 and long contexts are not covered. |
 
@@ -530,7 +530,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Padding-free training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | packing (tiny Llama / BF16); source: 收据 7cfcc743d4637a9a7acedbb94d08e13430571e1a；源码归属 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Activation recomputation is not checkpoint resume. FlashAttention 3 and long contexts are not covered. |
 
@@ -542,7 +542,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | The same SFT generated eight tokens for one held-out row with public NLG metrics and sample mapping; raw generation IDs remain separate from serialized metric tokens. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
+| NVIDIA / CUDA | The same SFT generated eight tokens for one held-out row with public NLG metrics and sample mapping; raw generation IDs remain separate from serialized metric tokens. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Two bounded public routes share one run, not two independent experiments. ROUGE/BLEU are zero, with no quality claim. Original SlurmFAILED came from a postprocessing path assumption; corrected verification reused artifacts without retraining. No OCR/VL, other models, resume, performance or global507742d-pin claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -566,7 +566,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | New public Swift streaming SFT CUDA regression on one local Qwen2-0.5B FP32 batch; consumed inputs/labels, finite loss,168 parameter updates and zero fallback verified. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | One local FP32 Qwen2-0.5B batch, single GPU and serial dataloader only. No multi-process workers,epoch transitions,multi-GPU,resume,quality/performance or streaming HTTP claim; shared one-element epoch storage is not general 0D compatibility. |
+| NVIDIA / CUDA | New public Swift streaming SFT CUDA regression on one local Qwen2-0.5B FP32 batch; consumed inputs/labels, finite loss,168 parameter updates and zero fallback verified. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | One local FP32 Qwen2-0.5B batch, single GPU and serial dataloader only. No multi-process workers,epoch transitions,multi-GPU,resume,quality/performance or streaming HTTP claim; shared one-element epoch storage is not general 0D compatibility. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -626,7 +626,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Bounded one-request Swift HTTP serving of the pinned FP16 InternLM2 reward model, compared against the direct Jittor score. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested. |
+| NVIDIA / CUDA | Bounded one-request Swift HTTP serving of the pinned FP16 InternLM2 reward model, compared against the direct Jittor score. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the same model revision, FP16, one fixed non-streaming request, one server process and one RTX 4090. Concurrent requests, streaming, throughput/latency benchmarks, model switching, multi-GPU and the full serving feature set were not tested. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -842,7 +842,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Bounded FP16 single-GPU InternLM2 reward scoring for one fixed conversation, compared against an independent native CUDA PyTorch reference. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified. |
+| NVIDIA / CUDA | Bounded FP16 single-GPU InternLM2 reward scoring for one fixed conversation, compared against an independent native CUDA PyTorch reference. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this model revision, FP16, one fixed input and one RTX 4090. Other inputs/precisions, batching or concurrent inference, multi-GPU, training and the complete official example directory remain unverified. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -926,7 +926,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B BF16 public full SFT with DFT on one CUDA GPU: four finite-loss steps and258459 changed q_proj elements; native/CUDA fixed-logit error2.98e-8. DFT dispatch is supported by effective configuration and pinned installed source, without dynamic hook events. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim. |
+| NVIDIA / CUDA | Qwen2-0.5B BF16 public full SFT with DFT on one CUDA GPU: four finite-loss steps and258459 changed q_proj elements; native/CUDA fixed-logit error2.98e-8. DFT dispatch is supported by effective configuration and pinned installed source, without dynamic hook events. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to this four-row BF16 configuration. Original training-jobFAILED is retained; independent artifact validation153923 passed without retraining. Dynamic DFT trace count is zero: no dynamic branch-observation or full cross-backend loss/gradient/parameter-parity claim. Updates were checked for one q_proj tensor, not every parameter. No full-suite, quality, performance, other-model/precision, multi-GPU, resume or global507742d claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -950,7 +950,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 public muon full SFT completes three steps with zero fallback and290 changed tensors; independent native CPU/candidate CUDA fixed-gradient update comparison passes at atol0.002. QK clipping hits: 0. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public muon full SFT completes three steps with zero fallback and290 changed tensors; independent native CPU/candidate CUDA fixed-gradient update comparison passes at atol0.002. QK clipping hits: 0. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -962,7 +962,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 public muonclip full SFT completes three steps with zero fallback and290 changed tensors; independent native CPU/candidate CUDA fixed-gradient update comparison passes at atol0.002. QK clipping hits: 144. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public muonclip full SFT completes three steps with zero fallback and290 changed tensors; independent native CPU/candidate CUDA fixed-gradient update comparison passes at atol0.002. QK clipping hits: 144. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed-gradient oracle is native CPU against candidate CUDA, not full-training trajectory parity. Three steps establish neither quality nor convergence. Original training-job FAILED states remain; later audits check the same checkpoints without retraining. Muon uses the approved process-local non-optimizer logger shim and local_repo_path test adapter. MuonClip uses the pinned callback qk_clip_tau rather than the stale shell argument. No other-model, multi-GPU, performance or task-wide claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | muonclip (tiny Llama); source: 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Separate Muon, Megatron Muon and recovery are not covered. |
 
@@ -974,7 +974,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | CUDA-13: Qwen2.5-1.5B-Instruct FP32 AdaLoRA, init_r=4/target_r=2/alpha=4 on q/v, batch 1, sequence length 64, dropout 0; paired with independent native Torch references; three seeds × three steps, all 1,182 metrics per seed passed (atol=0.002, rtol=0.01). | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded 585e measurement snapshot, e94112c core, ms-swift 4.5.2, Qwen2.5-1.5B FP32, the fixed six-row dataset and three seeds × three steps. The later e7b0559 downstream HEAD has different training-protocol.json and run_adalora_cuda.py files and is not covered by this run. Other models, precisions, step counts, launch modes and task-wide official AdaLoRA CUDA support remain unverified. This bounded record does not promote the task-level CUDA claim in scope.json. |
+| NVIDIA / CUDA | CUDA-13: Qwen2.5-1.5B-Instruct FP32 AdaLoRA, init_r=4/target_r=2/alpha=4 on q/v, batch 1, sequence length 64, dropout 0; paired with independent native Torch references; three seeds × three steps, all 1,182 metrics per seed passed (atol=0.002, rtol=0.01). | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded 585e measurement snapshot, e94112c core, ms-swift 4.5.2, Qwen2.5-1.5B FP32, the fixed six-row dataset and three seeds × three steps. The later e7b0559 downstream HEAD has different training-protocol.json and run_adalora_cuda.py files and is not covered by this run. Other models, precisions, step counts, launch modes and task-wide official AdaLoRA CUDA support remain unverified. This bounded record does not promote the task-level CUDA claim in scope.json. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -998,7 +998,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Reconciled 2026-11-09: BOFT public Trainer numerical parity and C++ device guard (161535.155 / .174 / .184). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | Reconciled 2026-11-09: BOFT public Trainer numerical parity and C++ device guard (161535.155 / .174 / .184). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1010,7 +1010,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 public BoNE completes3 steps with48 trainable BoNE tensors updated each step, frozen base unchanged and fresh-process adapter hash equality. A separate new CUDA single-projection BoNE gradient/update/freeze/save-reload regression passes with zero fallback. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Pytest is a tiny single-projection BoNE API regression, not an original official node or full Qwen trajectory comparison. Qwen training/fresh-process reload have separate real evidence. Legacy gradient_l2_by_step stores tensor absolute maxima, notL2.154430 pin failure is retained. Task-only protocol correction does not promote the current global pin, other models, precision or multi-GPU support. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public BoNE completes3 steps with48 trainable BoNE tensors updated each step, frozen base unchanged and fresh-process adapter hash equality. A separate new CUDA single-projection BoNE gradient/update/freeze/save-reload regression passes with zero fallback. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Pytest is a tiny single-projection BoNE API regression, not an original official node or full Qwen trajectory comparison. Qwen training/fresh-process reload have separate real evidence. Legacy gradient_l2_by_step stores tensor absolute maxima, notL2.154430 pin failure is retained. Task-only protocol correction does not promote the current global pin, other models, precision or multi-GPU support. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1022,7 +1022,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | A bounded deterministic public-SFT configuration passed; the original default-dropout trajectory failure is retained separately. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions. |
+| NVIDIA / CUDA | A bounded deterministic public-SFT configuration passed; the original default-dropout trajectory failure is retained separately. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the reported tiny LLaMA, FP32, rank/alpha, q/v, 8 steps, RTX 4090/CUDA 13, Jittor/compat 2.0.2 and lora_dropout=0.0. Cross-runtime parity with Swift default 0.05 remains failed; a shared seed does not guarantee identical stochastic masks. This representative configuration does not grant task-wide CUDA support or support for other models/precisions. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1034,7 +1034,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Accepted Qwen2-0.5B FP32 non-quantized GaLore training and optimizer protocol for two steps on one RTX 4090. Liger invocation, quantized/low-precision/multi-GPU modes remain unverified. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded model, FP32, one GPU, rank 8 and non-quantized mode. Q-GaLore, FP16/BF16, multi-GPU, performance/convergence and Liger invocation are unverified; this does not establish full-task or general CUDA support. |
+| NVIDIA / CUDA | Accepted Qwen2-0.5B FP32 non-quantized GaLore training and optimizer protocol for two steps on one RTX 4090. Liger invocation, quantized/low-precision/multi-GPU modes remain unverified. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the recorded model, FP32, one GPU, rank 8 and non-quantized mode. Q-GaLore, FP16/BF16, multi-GPU, performance/convergence and Liger invocation are unverified; this does not establish full-task or general CUDA support. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | galore (tiny Llama / BF16); source: 32a9372074e1173d818279bdcbccc05d4dabc28a | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | Separate Muon, Megatron Muon and recovery are not covered. |
 
@@ -1046,7 +1046,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 seed42 public LISA for three steps: two active layers switch each step, inactive layers unchanged, fallback0. Retained2361 fields pass the user-approved parameter gate0.02; original five failures at0.005 remain. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 seed42 public LISA for three steps: two active layers switch each step, inactive layers unchanged, fallback0. Retained2361 fields pass the user-approved parameter gate0.02; original five failures at0.005 remain. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | User-approved post-hoc protocol review of retained results, not an implementation fix or retraining. Original Slurm FAILED and strict failures remain. Limited to seed42/three steps, not three seeds, other models, precisions, resume, multi-GPU, performance or the current global507742d pin. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1058,7 +1058,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 public LLaMAPro adds two blocks to26 layers for three steps.288 old-block hashes remain unchanged; both new blocks receive gradients and updates. A fresh process reloads the adapter and generates four results. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the short-row candidate with actual corefa124/compatf829, not declared507742d. Training-jobFAILED is retained after a wrapper adapter-path check; independent reload passed without retraining.9/12 and10/12 new-block parameters changed, not every parameter. No quality, cross-backend parity, other-model, performance or multi-GPU claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1082,7 +1082,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32 LoRA-GA:168 weight-gradient initialized layers,336 factors updated over three SGD steps; new checkpoint-factor comparison and fresh-process CUDA inference pytest passes. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression, not an unchanged official node. Pinned507 uses full SVD with q truncation and ignores niter; only Vh orientation is repaired, with no PyTorch randomized-factor equivalence claim. Weight gradients only, no bias coverage. Three SGD steps/four local rows; no quality, performance, multi-GPU or default-optimizer claim. Original155067 path failure retained; supplemental pytest reuses checkpoint without retraining. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32 LoRA-GA:168 weight-gradient initialized layers,336 factors updated over three SGD steps; new checkpoint-factor comparison and fresh-process CUDA inference pytest passes. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression, not an unchanged official node. Pinned507 uses full SVD with q truncation and ignores niter; only Vh orientation is repaired, with no PyTorch randomized-factor equivalence claim. Weight gradients only, no bias coverage. Three SGD steps/four local rows; no quality, performance, multi-GPU or default-optimizer claim. Original155067 path failure retained; supplemental pytest reuses checkpoint without retraining. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1094,7 +1094,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Single-GPU local FP32 NeFTune three-step public Swift regression. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed fixture and FP32 configuration only. The earlier same-noise comparison is a separate record. |
+| NVIDIA / CUDA | Single-GPU local FP32 NeFTune three-step public Swift regression. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Fixed fixture and FP32 configuration only. The earlier same-noise comparison is a separate record. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1106,7 +1106,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Public OLoRA initialization,three FP32 updates and fresh-process saved-adapter reload pass the original1e-4 gate; actual maximum logit error8.10623e-5. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression,not an unchanged upstream specialized case. ExistingQwen2-.5B/four-rowFP32 profile only. Suite exits1 because PiSSA fails; OLoRA node independently passes. PiSSA remains under review,original-gate failure and later relaxed conditional pass stay separate. No quality/performance/multi-GPU claim. |
+| NVIDIA / CUDA | Public OLoRA initialization,three FP32 updates and fresh-process saved-adapter reload pass the original1e-4 gate; actual maximum logit error8.10623e-5. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream regression,not an unchanged upstream specialized case. ExistingQwen2-.5B/four-rowFP32 profile only. Suite exits1 because PiSSA fails; OLoRA node independently passes. PiSSA remains under review,original-gate failure and later relaxed conditional pass stay separate. No quality/performance/multi-GPU claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1118,7 +1118,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | PiSSA public initialization/three updates and saved conversion; real fresh CUDA load/forward pytest passes the explicitly approved conversion-equivalence protocol. Original maxabs1e-4 failure retained. | Corresponding regression passed (new case) | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream conversion-equivalence regression reusing an existing checkpoint without retraining. Explicit human-approved protocol does not overwrite original maxabs1e-4 failure. ExistingQwen2-.5B/four-rowFP32 only; no quality/performance/multi-GPU claim. Execution used9e117 checkout with three task files overlaid and exact hashes recorded, not a clean c56 checkout claim. |
+| NVIDIA / CUDA | PiSSA public initialization/three updates and saved conversion; real fresh CUDA load/forward pytest passes the explicitly approved conversion-equivalence protocol. Original maxabs1e-4 failure retained. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | New downstream conversion-equivalence regression reusing an existing checkpoint without retraining. Explicit human-approved protocol does not overwrite original maxabs1e-4 failure. ExistingQwen2-.5B/four-rowFP32 only; no quality/performance/multi-GPU claim. Execution used9e117 checkout with three task files overlaid and exact hashes recorded, not a clean c56 checkout claim. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
@@ -1250,7 +1250,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: DDP-DEVICE-MAP (161183.176). Only the configurations named in the receipts. | Corresponding tests passed (adapted local configuration) | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
+| NVIDIA / CUDA | Multi-GPU distributed training; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record.; Reconciled 2026-11-09: DDP-DEVICE-MAP (161183.176). Only the configurations named in the receipts. | Validation passed | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record.; No whole-directory support promotion. Model, precision, backend, length and retained-failure limitations are recorded per receipt. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | fsdp-sharded (tiny SFT / FSDP2 / SHARDED_STATE_DICT); source: ae5561a0656ee5e3c985784eb0883f8f0b863ca9 | Direct reuse; new-repository tests pending | [Reuse scope, source revisions and evidence index](../support/ascend-direct-reuse.json) | This run saved no checkpoint. Sharded restore, cross-world-size restore and multi-node runs remain separate. |
 
