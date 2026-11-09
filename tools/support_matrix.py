@@ -107,6 +107,20 @@ def validate_placement(run, nodes, device):
                 raise ValueError('Ascend per-node placement is incomplete, contradicted or not device-eligible')
             _validate_ascend_counts(run, placement)
 
+
+def validate_official_test_bindings(run, nodes):
+    """Bind the observed test file itself to the unchanged official snapshot."""
+    from upstream_inventory import check
+    expected = check()['files_sha256']
+    for node in nodes:
+        name = node.split('::', 1)[0].replace('\\', '/')
+        digest = expected.get(name)
+        bindings = run.get('node_placement', {}).get(node, {}).get('source_sha256', {})
+        observed = {value for path, value in bindings.items() if isinstance(path, str)
+                    and path.replace('\\', '/').endswith('/' + name)}
+        if not digest or observed != {digest}:
+            raise ValueError('Ascend node test source differs from the locked official file: ' + name)
+
 def validate_claim(case, device, results, compatibility):
     run_id = case.get('runtime_evidence', {}).get(device)
     runs = results.get('runtime_runs', {})
@@ -114,6 +128,8 @@ def validate_claim(case, device, results, compatibility):
     nodes = case.get('test_nodes', [])
     if run.get('kind') != 'official-tests' or run.get('backend') != 'jittor' or run.get('device') != device:
         raise ValueError('Host evidence cannot promote a device without matching runtime evidence')
+    if device == 'ascend' and run.get('launcher_exit_code') != 0:
+        raise ValueError('Ascend requires a successful parent launcher receipt')
     probe_kind = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}[device]
     if run.get('probe_device', '').split(':')[0] != probe_kind or not run.get('hardware'):
         raise ValueError('Missing hardware or mismatched probe')
@@ -121,6 +137,9 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Hardware platform family differs from claim')
     if run.get('fallback_before') is None or run.get('fallback_after') != run.get('fallback_before'):
         raise ValueError('Fallback evidence missing or nonzero')
+    if device == 'ascend' and (type(run.get('fallback_before')) is not int
+            or type(run.get('fallback_after')) is not int or run['fallback_before'] < 0):
+        raise ValueError('Ascend fallback counters require actual nonnegative integer observations')
     if run.get('upstream_commit') != compatibility['upstream_commit'] or run.get('library_version') not in compatibility['upstream_versions']:
         raise ValueError('Upstream identity mismatch')
     if run.get('framework_source_commit') != compatibility['framework_source_commit'] or run.get('runtime_source_sha256') != results['runtime_source_sha256']:
@@ -135,7 +154,11 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Companion recipe versions mismatch')
     lifecycle(run, nodes)
     validate_placement(run,nodes,device)
+    if device == 'ascend':
+        validate_official_test_bindings(run, nodes)
     oracle = runs.get(run.get('oracle_run_id'), {})
+    if device == 'ascend' and oracle.get('launcher_exit_code') != 0:
+        raise ValueError('Ascend oracle requires a successful parent launcher receipt')
     if oracle.get('backend') != 'torch' or oracle.get('kind') != 'official-tests' or oracle.get('device') != device or oracle.get('platform_family') != device:
         raise ValueError('Missing independent same-platform PyTorch oracle')
     if oracle.get('hardware') != run['hardware'] or oracle.get('upstream_commit') != run['upstream_commit'] or oracle.get('library_version') != run['library_version']:
@@ -146,6 +169,8 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Oracle actual source/recipe differs')
     lifecycle(oracle, nodes)
     validate_placement(oracle,nodes,device)
+    if device == 'ascend':
+        validate_official_test_bindings(oracle, nodes)
     comparison = run.get('comparison', {})
     if comparison.get('kind') != 'official_assertions' or not set(nodes) <= set(comparison.get('reviewed_nodes', [])):
         raise ValueError('Numerical assertion review does not cover claimed nodes')

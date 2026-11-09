@@ -45,6 +45,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         record['kind'] = 'official-collection'
     record.update(seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
+    record['execution_configuration'] = {name:os.environ.get(name) for name in
+        ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES')}
     record['file_collection'] = {node.split('::', 1)[0]:{'collection_outcome':'not_completed', 'collected_nodes':0,
         'execution':'not_executed'} for node in nodes}
     record['selected_file_count'] = len(record['file_collection'])
@@ -143,11 +145,17 @@ def main():
     p.add_argument('--collect-only', action='store_true', help='Record collection without claiming test execution')
     p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
     p.add_argument('--seed', type=seed_value, default=0)
+    p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
     p.add_argument('--output', type=Path, required=True, help='New external evidence JSON; never overwritten')
     args = p.parse_args()
+    if args.timeout <= 0:
+        p.error('--timeout must be positive')
     nodes = selection(args.suite, args.node, args.all_official_tests)
     if args.output.exists() or ROOT == args.output.resolve() or ROOT in args.output.resolve().parents:
         p.error('Output must be a new file outside the repository')
+    worker_output = args.output.resolve().with_suffix('.worker.json')
+    if worker_output.exists():
+        p.error('Worker receipt already exists; choose a new output prefix')
     if args.suite:
         suite = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites'][args.suite]
         if args.device != suite['device']:
@@ -158,14 +166,55 @@ def main():
     env.update(PYTHONDONTWRITEBYTECODE='1', PYTEST_DISABLE_PLUGIN_AUTOLOAD='1')
     env.update(HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1', MODELSCOPE_OFFLINE='1')
     env['PYTHONHASHSEED'] = str(args.seed)
+    if args.backend == 'jittor' and args.device == 'ascend':
+        # The single-process trace contract cannot cover an idle compiler pool.
+        # This documented Jittor build mode runs compilation in the owner process;
+        # tests that create real workers remain visible to the observer.
+        env.update(DISABLE_MULTIPROCESSING='1',use_parallel_op_compiler='0')
     with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
         work = Path(directory)
         shutil.copytree(SNAPSHOT/'tests',work/'tests')
         shutil.copy2(ROOT/'upstream/runner.ini',work/'pytest.ini')
         env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
         worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
-        options = [args.backend, args.device, str(args.output.resolve()), nodes, args.collect_only, args.default_device, args.seed]
-        return subprocess.run([sys.executable,'-u','-c',worker,json.dumps(options)],
-                              env=env,cwd=work,check=False).returncode
+        options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed]
+        try:
+            completed = subprocess.run([sys.executable,'-u','-c',worker,json.dumps(options)],
+                                       env=env,cwd=work,check=False,timeout=args.timeout)
+            code = completed.returncode
+            launch_error = None
+        except subprocess.TimeoutExpired:
+            code = 124
+            launch_error = 'Official test worker exceeded its declared wall-clock limit'
+        record = {'kind':'official-collection' if args.collect_only else 'official-tests',
+                  'backend':args.backend,'device':args.device,'collected':[],'reports':[],
+                  'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
+        record['file_collection'] = {node.split('::',1)[0]:{'collection_outcome':'not_completed',
+            'collected_nodes':0,'execution':'not_executed'} for node in nodes}
+        record['selected_file_count'] = len(record['file_collection'])
+        if worker_output.is_file():
+            payload = None
+            try:
+                payload = worker_output.read_bytes()
+                child = json.loads(payload.decode('utf-8'))
+                if not isinstance(child,dict):
+                    raise ValueError('Worker receipt must be an object')
+                record.update(child)
+                record['worker_reported_exit_code'] = child.get('exit_code')
+                record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
+            except (ValueError, OSError) as error:
+                record.update(exit_code=code or 1,worker_receipt_error=str(error))
+            record['worker_receipt'] = {'path':str(worker_output),
+                'sha256':hashlib.sha256(payload).hexdigest() if payload is not None else None}
+        else:
+            record['missing_worker_receipt'] = True
+        record['launcher_exit_code'] = code
+        if launch_error:
+            record['launcher_error'] = launch_error
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        with args.output.open('x',encoding='utf-8',newline='\n') as stream:
+            json.dump(record,stream,indent=2)
+            stream.write('\n')
+        return record['exit_code']
 if __name__ == '__main__':
     raise SystemExit(main())

@@ -22,6 +22,14 @@ Acceptance requires every node's successful setup/call/teardown, independent ora
 
 Ascend uses `--device ascend`, Torch tensor device `npu` and Jittor build/dispatch backend `acl`. Load the verified CANN environment and set `ASCEND_RT_VISIBLE_DEVICES` from an actual allocation: `srun` may supply `SLURM_STEP_GPUS` without `SLURM_JOB_GPUS`. Both runtimes record board serial/PCIe identity, native extensions or installed receipts, and device identity before and after execution. `--default-device` explicitly configures official default tensor factories on the target device; explicit CPU inputs remain CPU. The seed and scope are recorded without changing upstream tests or counting host-only work as NPU computation.
 
+The final execution JSON retains an independent worker receipt and the parent's actual exit status. A native-extension crash, timeout, missing receipt or premature worker success cannot become a pass. Reopen the original traces with:
+
+```bash
+python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --output "$STATE/official-jittor.audit.json"
+```
+
+This rechecks raw bytes, locked official test sources, lifecycles, physical placement and launcher/fallback closure without requiring the deleted temporary test directory. Audit exit 0 establishes evidence integrity only; it does not grant device support. Independent native reference, installed/hardware identities and actual numerical assertion review remain required. Collection results and host-only nodes cannot substitute for NPU computation.
+
 The [historical main report](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md) retains measurement baseline `606b602e…`: bounded three-step tiny Llama FULL SFT L3 on CPU/CUDA, model-family 1/222, Trainer 1/13, task 1/5. Historical Swift-native LoRA is also distinct from Trainer `tuner_type=lora`.
 
 Local `tool-contracts` cases cover controlled fixtures and tooling negative tests only.

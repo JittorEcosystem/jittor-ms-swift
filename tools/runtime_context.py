@@ -1,6 +1,7 @@
 """Explicit backend identity and device scopes shared by numerical tools."""
 from contextlib import contextmanager, nullcontext
 import importlib.metadata
+import os
 import sys
 import platform
 import importlib.util

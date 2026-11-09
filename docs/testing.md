@@ -22,6 +22,14 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
 
+最终执行JSON同时保留独立worker回执及父进程退出状态；原生扩展崩溃、超时、空回执或子进程退出前的伪成功不会变成通过。原始trace可用下列入口重新审计：
+
+```bash
+python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --output "$STATE/official-jittor.audit.json"
+```
+
+审计重新核对原始字节、锁定测试源码、生命周期、物理驻留和launcher/fallback闭环，不依赖已清理的测试临时目录。审计退出0仅证明原始证据完整性，不自动授予设备支持；仍需独立原生参考、安装和硬件身份以及实际数值断言审查。仅有收集结果或纯主机节点不能代替NPU计算。
+
 [主仓历史报告](https://github.com/Jittor/jittor/blob/0a23c2410cf3571e15200466b4caf4019f90d8cf/docs/results/2026-10-15-swift-trainer-installed-source.md)保留其 `606b602e…` 测量基线：tiny Llama FULL SFT 三步在 CPU/CUDA 的有界 L3，模型族 1/222、Trainer 1/13、task 1/5。历史 Swift 自带 LoRA 与本仓 Trainer `tuner_type=lora` 也不能混同。
 
 本地 `tool-contracts` 场景只覆盖受控 fixture 与工具负向测试，作为维护记录保留。
