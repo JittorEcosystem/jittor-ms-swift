@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "pending",
-  "passed": 0,
-  "skipped": 0,
+  "status": "host_validation_passed",
+  "passed": 609,
+  "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
   "runtime_source_sha256": {
@@ -89,11 +89,11 @@
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": null,
+  "raw_log_sha256": "432957855964f5dea1289044632a42b2788c72652adedcb252b630b6f923170d",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "external:processor-input-receipt/final-host-pending",
+  "raw_log_reference": "external:processor-input-receipt/linux-host.log",
   "test_command": "python -m pytest -q -ra tests",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
@@ -2227,5 +2227,27 @@
     "numpy": "1.26.4",
     "PyYAML": "6.0.2",
     "framework_imported": false
+  },
+  "host_validation_runs": {
+    "windows": {
+      "passed": 606,
+      "skipped": 16,
+      "failed": 0,
+      "device_execution": false,
+      "python": "3.11.13",
+      "junit_sha256": "c4cd44dca01fa7f9eb77323b2b03a34e4742ef24db3f7b6aaabe937f671c26f0",
+      "raw_log_sha256": "545d39a1585cc68699d18e9a959a867f91ba7ce236cbf92a96c4d81717b4a7ed",
+      "raw_log_reference": "external:processor-input-receipt/windows-host.log"
+    },
+    "linux-aarch64": {
+      "passed": 609,
+      "skipped": 13,
+      "failed": 0,
+      "device_execution": false,
+      "python": "3.11.17",
+      "junit_sha256": "b5625441ef18c18dba6f4b6fd091073e532b3399fa8d4e4e354b6957d0e56072",
+      "raw_log_sha256": "432957855964f5dea1289044632a42b2788c72652adedcb252b630b6f923170d",
+      "raw_log_reference": "external:processor-input-receipt/linux-host.log"
+    }
   }
 }
