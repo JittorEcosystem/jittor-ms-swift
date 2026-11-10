@@ -202,3 +202,14 @@ def test_named_profile_cannot_use_another_official_source_revision(modern_instal
  r=receipt(modern_installation);r['upstream_commit']='a'*40
  with pytest.raises(ValueError,match='source commit'):profiles.verify_record(r)
  assert not runtime.installation_receipt_valid(r)
+
+
+def test_invalid_requires_dist_does_not_disclose_an_installer_url(modern_installation):
+ item=modern_installation;owner=distribution(item.root/'site','jittor-ms-swift','2.0.0.dev1')
+ with (owner/'METADATA').open('a') as stream:stream.write('Requires-Dist: bad @ https://user:fixture-secret@example.invalid/a extra-invalid-text\n')
+ r={}
+ with runtime._installation_guard(item.config,r,('jittor-ms-swift',)):
+  with pytest.raises(ValueError,match='invalid candidate dependency metadata') as captured:
+   profiles.check_candidate_requirements(item.config,r)
+ assert 'fixture-secret' not in str(captured.value) and 'fixture-secret' not in json.dumps(r)
+ assert r['unit_profile_dependency_check']['verified'] is False

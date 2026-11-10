@@ -127,7 +127,7 @@ def verify_record(record, expected=_UNSET, measurement=True):
 def check_candidate_requirements(config, record):
     """Check the real downstream Requires-Dist before importing any framework."""
     from email.parser import BytesParser
-    from packaging.requirements import Requirement
+    from packaging.requirements import InvalidRequirement, Requirement
     before = record['installation_identity_before']
     owner = config['package']
     metadata = Path(before[owner]['metadata_directory']['path'])/'METADATA'
@@ -136,7 +136,12 @@ def check_candidate_requirements(config, record):
              'candidate metadata changed before dependency check')
     errors = []
     for text in BytesParser().parsebytes(payload).get_all('Requires-Dist', []):
-        requirement = Requirement(text)
+        try:
+            requirement = Requirement(text)
+        except InvalidRequirement:
+            record['unit_profile_dependency_check'] = {'owner':owner, 'verified':False,
+                'errors':[{'error_type':'InvalidRequirement'}]}
+            raise ValueError('Unit profile: invalid candidate dependency metadata') from None
         if requirement.marker is not None and not requirement.marker.evaluate({'extra':''}):
             continue
         name = requirement.name.lower().replace('_', '-')

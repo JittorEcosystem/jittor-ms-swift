@@ -262,7 +262,9 @@ def main():
             env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
-                       args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None,args.profile]
+                       args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
+            if args.profile is not None:
+                options.append(args.profile)
             launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                 env=env,cwd=work,timeout=args.timeout)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']

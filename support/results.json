@@ -58,7 +58,7 @@
     "tools/provision_training.py": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
     "tools/run_host_tests.py": "0804c034741ceeb4e12d785b6d4d2edb774d9afc737f0a71a86b5b2ca558d8c0",
     "tools/run_training_protocol.py": "45e9fccf53714dae29e497a59e18f9b40120a2b98cd769855768be93a8793b02",
-    "tools/run_upstream_tests.py": "e93931e5cf778cc28a91bbe6bce2f62ddb55bb4d0ed59406069a8be8d275def2",
+    "tools/run_upstream_tests.py": "0ef96d535314f7d07cc2134863525cadfc0718a7b182202ac4311544bd5869cd",
     "tools/runtime_context.py": "e7cc098e8dfd35289936773414efc8ca4d61d755537c12fecb3fa926d5c37d86",
     "tools/support_matrix.py": "7c560064cbfcdc0dc324d850bc01c28192e51142fecc574c5d30ad871e5fe44d",
     "tools/task_sources.py": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
@@ -87,9 +87,9 @@
     "tests/test_processor_inputs.py": "80bbeef457c7a4e53da61a2d35ecc78fd2008aa6db9cd060c137ef4b064cdeb9",
     "support/processor-input-profiles.json": "1abfa22bd4e33b7ec26b8e846656985a6521722fa49dea48de997556f10b67d7",
     "support/ascend-unit-recipe.json": "905d04a8592f1a7c89a7b5a9fe06ac354476861bafd1fd5ad3d62f166e4eb036",
-    "tools/unit_profiles.py": "4ba25b45930b83dca5941597b732605ae78b06fd7cd9916179de36797dbf6a85",
+    "tools/unit_profiles.py": "e92da5a6fc10a8fd89e0225890e2bad8305732140e7c7bf4344bc2dcf61c7e7a",
     "support/unit-profiles.json": "d8eaa2c5bb58bd446357ab6343e982a3503eb3b988d647825862b5668e849f31",
-    "tests/test_unit_profiles.py": "b1fb2a5f09a7db62b091650b0650526188feb19e16786af7c27eed336c4ae99c"
+    "tests/test_unit_profiles.py": "b80e59aaf1eb06181f7f57cfc03524891f2793d8d43484281e1bb6213d7e122c"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
