@@ -120,7 +120,7 @@ def test_unvisited_alias_target_cannot_supply_an_inventory(tmp_path,monkeypatch)
     assert not result['verified'] and 'not fully traversed' in result['errors'][0]['error']
 
 
-@pytest.mark.parametrize('fault',['worker-before','worker-after','parent-before','parent-after','outside','unvisited','source','all-omitted','manifest'])
+@pytest.mark.parametrize('fault',['worker-before','worker-after','parent-before','parent-after','outside','unvisited','source','all-omitted','manifest','parent-before-failed','parent-after-failed'])
 def test_audit_rejects_changed_or_omitted_alias_bindings(tmp_path,fault):
     path,value,_,_,_=layout(tmp_path)
     before=access.snapshot(path);assert before['verified']
@@ -129,6 +129,8 @@ def test_audit_rejects_changed_or_omitted_alias_bindings(tmp_path,fault):
     elif fault=='worker-after':raw['network_assets_after']['cache_directory_aliases']={}
     elif fault=='parent-before':raw['launcher_network_assets']['before']['cache_directory_aliases']={}
     elif fault=='parent-after':raw['launcher_network_assets']['after']['cache_directory_aliases']={}
+    elif fault=='parent-before-failed':raw['launcher_network_assets']['before']['verified']=False
+    elif fault=='parent-after-failed':raw['launcher_network_assets']['after']['verified']=False
     elif fault=='source':raw['measurement_source_sha256']['tools/asset_access.py']='0'*64
     elif fault=='manifest':value['extra']='different bytes';save(path,value)
     elif fault=='all-omitted':

@@ -317,7 +317,8 @@ def verify_alias_record(record):
     if not receipt_valid(record, policy, launcher.get('before'), launcher.get('after')):
         raise ValueError('Cache directory alias parent/worker receipts contradict one another')
     for value in inventories:
-        if (value.get('directory_alias_policy') != DIRECTORY_ALIAS_POLICY
+        if (value.get('verified') is not True or not _alias_receipt_valid(value)
+                or value.get('directory_alias_policy') != DIRECTORY_ALIAS_POLICY
                 or value.get('manifest_path') != str(path) or value.get('manifest_sha256') != digest
                 or value.get('cache_roots') != roots):
             raise ValueError('Cache directory alias identity differs from retained manifest')
