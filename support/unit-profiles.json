@@ -62,7 +62,13 @@
           ]
         }
       },
-      "purpose": "Explicit modern processor-only companion recipe; complete original files only. No model weights or device/numerical support is established by this configuration."
+      "purpose": "Explicit modern processor-only companion recipe; complete original files only. No model weights or device/numerical support is established by this configuration.",
+      "integration": {
+        "package": "jittor-ms-swift-modern-unit-recipe",
+        "module": "jittor_ms_swift_modern_unit_recipe",
+        "version": "0.1.0",
+        "source_root": "recipes/modern-processor"
+      }
     }
   }
 }

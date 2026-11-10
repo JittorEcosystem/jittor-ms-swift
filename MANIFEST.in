@@ -6,5 +6,6 @@ graft tools
 graft tests
 graft examples
 graft upstream
+graft recipes
 global-exclude *.py[cod]
 global-exclude __pycache__

@@ -84,6 +84,10 @@ processor-only 输入使用显式 `input_receipts` 项 `{ "kind": "processor-onl
 
 profile 保留原 backend/device 接口及 Core C1来源/硬件守卫；processor 实际 CPU 张量不因 Ascend selector 获得设备资格。首轮只有经独立正常安装检查的 Native CPU 前缀可用：继承旧集成发行包的现代 candidate 会与其精确 Transformers4.57.6/PEFT0.17.1 Requires-Dist 冲突，执行前将重开真实 METADATA 并拒绝。默认 pyproject 依赖不放宽，不伪造发行元数据、不以忽略依赖或 pip check 代替运行验收。此配置不加载模型权重、不增加 adapter 或数值/设备支持；真实原测试与独立证据仍需另行完成。
 
+现代 candidate 使用独立的依赖配方项目 `recipes/modern-processor`，真实发行包为 `jittor-ms-swift-modern-unit-recipe==0.1.0`，模块为 `jittor_ms_swift_modern_unit_recipe`。profile 声明并经 sourceguard 绑定该包名、模块、版本和相对源码根；运行前后重开实际 METADATA/完整 RECORD，校验完整 Requires-Dist 与模块载荷，并保留原始依赖/源码身份。该包仅含版本元数据和 `check_versions()`，没有 SDK 或运行时 adapter。默认根项目的精确九配方保持原样。
+
+任务协调者须在无 Jittor、无旧 `jittor-ms-swift` 父依赖的全新前缀中先正常安装真实 Core/compat C1，再正常安装新 recipe wheel、现代依赖和所需 vision 包，并执行完整 pip check；当前只交付源码与 host/包检查，未安装此前缀或授予运行支持。显式现代 candidate 即使处理 CPU 输入，也必须通过原 C1 VCS/RECORD、26源码和本地 bundle 来源守卫；来源选择不改变实际 Tensor device。旧集成包的 TF4.57.6/PEFT0.17.1 Requires-Dist 冲突仍拒绝，不篡改元数据、忽略依赖或复用旧环境。原 profile 证据保留其冻结声明与工具，不迁移到新源码。
+
 ## 固定训练协议（从主仓迁入）
 
 完整数值协议由本仓 `tools/training/` 和 `tools/run_training_protocol.py` 维护；不依赖主仓测试目录，也不复制测速入口。`benchmark.py` 仍负责测速；本协议检查同权重、种子 0/7/19、完整请求梯度和三步参数轨迹。

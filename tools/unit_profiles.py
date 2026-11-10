@@ -35,7 +35,7 @@ def resolve(config, name=None, nodes=None):
     profiles = data['profiles']
     _require(type(name) is str and type(profiles) is dict and name in profiles, 'unknown selection')
     for profile in profiles.values():
-        _require(type(profile) is dict and set(profile) == {'recipe_versions', 'extra_versions', 'files', 'purpose'}
+        _require(type(profile) is dict and set(profile) == {'recipe_versions', 'extra_versions', 'files', 'purpose', 'integration'}
                  and set(profile['recipe_versions']) == set(config['recipe_versions'])
                  and profile['recipe_versions'].get('trl') == '0.26.2'
                  and all(type(v) is str and v for v in profile['recipe_versions'].values())
@@ -57,8 +57,12 @@ def resolve(config, name=None, nodes=None):
                  and node.name.startswith('test_')], 'incomplete original node declaration')
     result['recipe_versions'] = copy.deepcopy(profile['recipe_versions'])
     result['_unit_extra_versions'] = copy.deepcopy(profile['extra_versions'])
+    from unit_integration import validate_declaration
+    sources = validate_declaration(profile['integration'], result)
+    result.update({key:profile['integration'][key] for key in ('package', 'module', 'version')})
+    result['_unit_integration'] = copy.deepcopy(profile['integration'])
     return result, {'name':name, 'path':DECLARATION, 'sha256':_sha(payload), 'upstream_commit':lock['commit'],
-                    'declaration':copy.deepcopy(profile)}
+                    'declaration':copy.deepcopy(profile), 'integration_source_sha256':sources}
 
 
 def verify_record(record, expected=_UNSET, measurement=True):
@@ -98,6 +102,10 @@ def verify_record(record, expected=_UNSET, measurement=True):
         check_candidate_requirements(selected_config, actual)
         _require(record.get('unit_profile_dependency_check') == actual['unit_profile_dependency_check'],
                  'candidate dependency proof differs from actual distribution metadata')
+        from unit_integration import capture
+        for phase in ('before', 'after'):
+            _require(record.get('unit_profile_integration_'+phase) == capture(selected_config, record, phase),
+                     'actual integration distribution/source proof differs')
     _require(type(record.get('execution_configuration')) is dict
              and record['execution_configuration'].get('unit_profile') == bound,
              'execution configuration omits selection')
@@ -121,6 +129,10 @@ def verify_record(record, expected=_UNSET, measurement=True):
         _require(sources.get(DECLARATION) == bound['sha256']
                  and sources.get(SOURCE) == _sha((ROOT/SOURCE).read_bytes()),
                  'missing or changed profile measurement source')
+        from unit_integration import SOURCE as integration_tool
+        _require(sources.get(integration_tool) == _sha((ROOT/integration_tool).read_bytes())
+                 and all(sources.get(name) == digest for name, digest in bound['integration_source_sha256'].items()),
+                 'missing or changed integration source measurement')
     return bound
 
 

@@ -1,0 +1,4 @@
+include README.md README.en.md LICENSE.txt
+recursive-include jittor_ms_swift_modern_unit_recipe *.py
+global-exclude *.py[cod]
+global-exclude __pycache__

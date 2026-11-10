@@ -18,7 +18,10 @@ FILES=list(json.loads((ROOT/profiles.DECLARATION).read_bytes())['profiles']['mod
 NAME='modern-processor-only'
 
 def measurements():
- return {name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest() for name in (profiles.DECLARATION,profiles.SOURCE)}
+ from unit_integration import SOURCE, source_inventory
+ integration=json.loads((ROOT/profiles.DECLARATION).read_bytes())['profiles'][NAME]['integration']
+ return dict(source_inventory(integration),**{name:hashlib.sha256((ROOT/name).read_bytes()).hexdigest()
+             for name in (profiles.DECLARATION,profiles.SOURCE,SOURCE)})
 
 
 def test_default_is_an_owned_unchanged_recipe_and_modern_changes_only_declared_versions():
@@ -105,9 +108,9 @@ def test_profile_receipt_tamper_during_body_fails(modern_installation):
 
 def test_actual_candidate_requires_dist_conflict_is_rejected_without_framework(modern_installation):
  item=modern_installation
- for n,v in [('jittor','2.0.2'),('jittor-compat','2.0.2'),('jittor-ms-swift','2.0.0.dev1')]:
+ for n,v in [('jittor','2.0.2'),('jittor-compat','2.0.2'),(item.config['package'],item.config['version'])]:
   item.paths[n]=distribution(item.root/'site',n,v)
- p=item.paths['jittor-ms-swift']/'METADATA'
+ p=item.paths[item.config['package']]/'METADATA'
  with p.open('a') as stream:stream.write('Requires-Dist: transformers==4.57.6\nRequires-Dist: peft==0.17.1\n')
  r={}
  with pytest.raises(ValueError,match='Requires-Dist conflicts'):
@@ -205,10 +208,10 @@ def test_named_profile_cannot_use_another_official_source_revision(modern_instal
 
 
 def test_invalid_requires_dist_does_not_disclose_an_installer_url(modern_installation):
- item=modern_installation;owner=distribution(item.root/'site','jittor-ms-swift','2.0.0.dev1')
+ item=modern_installation;owner=distribution(item.root/'site',item.config['package'],item.config['version'])
  with (owner/'METADATA').open('a') as stream:stream.write('Requires-Dist: bad @ https://user:fixture-secret@example.invalid/a extra-invalid-text\n')
  r={}
- with runtime._installation_guard(item.config,r,('jittor-ms-swift',)):
+ with runtime._installation_guard(item.config,r,(item.config['package'],)):
   with pytest.raises(ValueError,match='invalid candidate dependency metadata') as captured:
    profiles.check_candidate_requirements(item.config,r)
  assert 'fixture-secret' not in str(captured.value) and 'fixture-secret' not in json.dumps(r)

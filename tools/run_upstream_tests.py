@@ -174,6 +174,11 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             if error is None:
                 record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
+        binding = record.get('unit_profile')
+        if isinstance(binding, dict) and 'integration_source_sha256' in binding:
+            from unit_integration import source_inventory, SOURCE as integration_tool
+            record['measurement_source_sha256'].update(source_inventory(binding['declaration']['integration']))
+            record['measurement_source_sha256'][integration_tool] = hashlib.sha256((ROOT/integration_tool).read_bytes()).hexdigest()
         for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json'):
             if source.is_file():
                 record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()

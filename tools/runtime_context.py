@@ -171,6 +171,8 @@ def _installation_guard(config, record, required=(), state=None):
     required = sorted(set(all_expected) | {_canonical_distribution(name) for name in required})
     names = sorted(set(required) | set(_INSTALLATION_DEPENDENCIES) |
                    {_canonical_distribution(config['package'])})
+    if config.get('_unit_integration'):
+        names = sorted(set(names) | {'jittor-ms-swift'})
     record['installation_identity_scope'] = names
     record['installation_identity_required'] = required
     record['installation_search_path_before'] = _installation_search_path()
@@ -349,12 +351,18 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
                 record['framework_source_profile'] = framework_profile
             record['fallback_before'] = before
             record['compat_version'] = importlib.metadata.version('jittor-compat')
-            record['integration_version'] = importlib.metadata.version('jittor-' + library)
+            record['integration_version'] = importlib.metadata.version(
+                config['package'] if config.get('_unit_integration') else 'jittor-' + library)
             package = config['module']
             integration_origin = Path(importlib.util.find_spec(package).origin).parent
             from check_support import runtime_inventory
             record['runtime_source_sha256'] = runtime_inventory(integration_origin.parent, package)
-            expected_runtime = runtime_inventory(Path(__file__).resolve().parents[1], package)
+            source_root = Path(__file__).resolve().parents[1]
+            if config.get('_unit_integration'):
+                source_root = source_root / config['_unit_integration']['source_root']
+                if str((integration_origin/'__init__.py').resolve()) != record['unit_profile_integration_before']['module_file']:
+                    raise RuntimeError('Selected integration module is not owned by its real distribution')
+            expected_runtime = runtime_inventory(source_root, package)
             if record['runtime_source_sha256'] != expected_runtime:
                 raise RuntimeError('Installed integration payload differs from checkout')
             direct = importlib.metadata.distribution('jittor').read_text('direct_url.json')
@@ -392,7 +400,7 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
                     record['fallback_after'] = int(jt.core.backend_fallback_count())
                     if framework_profile:
                         base = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
-                        _, after_profile = candidate_recipe(base, device)
+                        _, after_profile = candidate_recipe(base, 'ascend' if config.get('_unit_integration') else device)
                         record['framework_source_profile_after'] = after_profile
                         if after_profile != framework_profile:
                             raise RuntimeError('Ascend local unit source profile changed during execution')
@@ -430,11 +438,16 @@ def runtime(backend, device, library, version, record=None, profile=None, select
         framework_profile = None
         if backend == 'jittor':
             from unit_recipe import candidate_recipe
-            config, framework_profile = candidate_recipe(config, device)
+            # The explicit modern recipe requires the C1 source contract even
+            # for CPU processor inputs; this selects source, not tensor device.
+            config, framework_profile = candidate_recipe(config, 'ascend' if config.get('_unit_integration') else device)
         try:
             if profile is not None and backend == 'jittor':
                 from unit_profiles import check_candidate_requirements
                 check_candidate_requirements(config, record)
+                from unit_integration import capture, bind_import
+                record['unit_profile_integration_before'] = capture(config, record)
+                bind_import(config, record['unit_profile_integration_before'])
             with _runtime_body(backend, device, library, version, config, framework_profile, record) as values:
                 if backend == 'jittor':
                     _bind_runtime_projection(record,installation_state,values[:2])
@@ -443,6 +456,12 @@ def runtime(backend, device, library, version, record=None, profile=None, select
             primary = sys.exc_info()[1]
             if profile is not None:
                 try:
+                    if backend == 'jittor' and 'unit_profile_integration_before' in record:
+                        from unit_integration import capture, bind_import
+                        record['unit_profile_integration_after'] = capture(config, record)
+                        bind_import(config, record['unit_profile_integration_after'])
+                        if record['unit_profile_integration_after'] != record['unit_profile_integration_before']:
+                            raise RuntimeError('Selected integration payload changed during execution')
                     _, after_profile = resolve(json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text()), profile, selected_nodes)
                     record['unit_profile_after'] = after_profile
                     if after_profile != selected_profile or record.get('unit_profile') != selected_profile:
