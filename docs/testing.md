@@ -72,6 +72,11 @@ python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --outp
 
 仓外 JSON 清单包含 `schema_version: 1`、`cache_roots`（已存在的仓外绝对目录）、`immutable_files`（包含整数 `root` 索引、相对 `path`、`bytes`、`sha256` 的对象）及 `input_receipts`（包含仓外 `path`、`sha256`、`dataset`、`rows`、`content_sha256` 的对象）。输入回执必须是保留的、成功完成安装身份守卫的资产准备 JSON。已准备的 `AI-ModelScope/alpaca-gpt4-data-zh#20` 输入对应7734原始 online 回执，绑定20条预处理数据，内容 SHA256 为 `f2040a0a65c585104290d3f0e879a782aba4e9ac73500adeab16feae3a023278`；其独立 offline 阶段失败，仍保留为失败。将真实准备的 Arrow/数据载荷列为不可变文件，不伪造缓存别名，也不改 SDK 配置使其加载。
 
+
+已有缓存中的目录符号链接默认仍被拒绝。可在仓外清单中显式声明 `"directory_alias_policy": "internal-targets-v1"`，盘点 SDK 已创建的根内别名；本工具不创建、移动或复制链接。每个目标必须是同一声明根内的真实目录，并通过普通目录路径完整遍历，文件仅按真实路径盘点一次；不可变文件继续声明真实载荷相对路径。外部目标（即使由另一根覆盖）、循环、断链、未遍历目标及盘点中改向均失败。先记录全部别名，再读取文件，最后复核原链接文字、device/inode/mode/大小/mtime/ctime 与目标身份；前后别名增删改保留为独立 `directory_alias_changes`，不隐藏文件差异。
+
+launcher 与 worker 的两份别名边界记录必须分别一致；raw auditor 重开保留的清单并核对 SHA、策略、根目录、观测工具源码和全部路径事实。失败或被省略的记录不能借目录别名模式获得验收。本选项仅描述已有输入布局，旧拒绝记录保持原样，且不授予模型、数值或设备支持。
+
 launcher 与 worker 均在执行前后核验声明缓存根下的文件哈希，记录新增、删除和修改，拒绝清单、准备回执或不可变载荷身份改变。失败及异常路径仍保存 after 事实和原 pytest 结果或异常。仓外批次继续固定 `PIP_CONSTRAINT` 并使用配套安装守卫；本开关只允许输入访问，不授权改包。实时 SDK 元数据、重定向及新增下载属于明确保留的在线范围；两个盘点边界的哈希相同不证明远端输入全程不可变。准备样本摘要用于来源记录，不证明后续在线测试收到相同数据。本模式本身不授予数值、训练或设备支持。
 
 processor-only 输入使用显式 `input_receipts` 项 `{ "kind": "processor-only-v1", "path": "/external/envelope.json", "sha256": "..." }`；省略 kind 或显式 `dataset` 保留原 dataset 契约。`tools/processor_inputs.py` 将保留的原始记录组织为新的 observer-derived envelope，不调用 SDK，也不改写准备历史。经审阅的 profile 固定 progress、completion、安装前后、生成器、终态、提交记录及 batch 八份原件哈希、producer 来源、完整模型名单和 SDK 身份。未知 kind/profile、证据变化、准备失败或未完成、非空 policy events、安装差异、模型/路径/哈希矛盾及不可变载荷缺失均拒绝；同时重开原安装元数据和完整 Swift 源码，TRL 保持0.26.2。

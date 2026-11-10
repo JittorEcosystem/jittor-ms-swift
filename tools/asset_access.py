@@ -9,10 +9,12 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import stat
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFLINE_FLAGS = ('HF_HUB_OFFLINE', 'HF_DATASETS_OFFLINE', 'TRANSFORMERS_OFFLINE', 'MODELSCOPE_OFFLINE')
+DIRECTORY_ALIAS_POLICY = 'internal-targets-v1'
 
 
 def offline_environment(allow):
@@ -97,29 +99,82 @@ def _json_file(path):
     return hashlib.sha256(payload).hexdigest(), json.loads(payload.decode('utf-8'))
 
 
+def _directory_alias(path, root):
+    """Bind an existing link; its real target must also be walked normally."""
+    before = path.lstat()
+    if not stat.S_ISLNK(before.st_mode):
+        raise ValueError('Cache directory alias is no longer a symbolic link')
+    link = os.readlink(path)
+    target = path.resolve(strict=True)
+    if not target.is_relative_to(root) or not target.is_dir():
+        raise ValueError('Cache directory alias escapes its declared root')
+    if target == path.parent or target in path.parent.parents:
+        raise ValueError('Cyclic cache directory alias is not allowed')
+    target_stat = target.stat()
+    fields = ('st_dev', 'st_ino', 'st_mode', 'st_size', 'st_mtime_ns', 'st_ctime_ns')
+    if (tuple(getattr(before, key) for key in fields) !=
+            tuple(getattr(path.lstat(), key) for key in fields)
+            or os.readlink(path) != link or path.resolve(strict=True) != target):
+        raise ValueError('Cache directory alias changed while reading')
+    return {'link_target': link, 'resolved_target': str(target),
+            'link_identity': {key: getattr(before, key) for key in fields},
+            'target_identity': {key: getattr(target_stat, key) for key in fields}}
+
+
+def _cache_aliases(root):
+    aliases = {}
+    for folder, directories, _ in os.walk(root, followlinks=False):
+        directory = Path(folder)
+        if directory.resolve(strict=True) != directory:
+            raise ValueError('Cache traversal directory changed to an alias')
+        for name in directories:
+            alias = directory/name
+            if alias.is_symlink():
+                aliases[alias] = _directory_alias(alias, root)
+    return aliases
+
+
 def snapshot(manifest, expected=None):
     """Read all declared roots, required file bytes and original input receipts.
 
     Failures are returned as facts so the caller can persist after evidence even
     when a test or the validation itself fails. Callers must require verified.
     """
-    result = {'verified':False, 'errors':[], 'cache_files':{}, 'input_receipts':[]}
+    result = {'verified':False, 'errors':[], 'cache_files':{}, 'input_receipts':[],
+              'directory_alias_policy':None, 'cache_directory_aliases':{}}
     try:
         path = _external(manifest)
         result['manifest_path'] = str(path)
         result['manifest_sha256'], data = _json_file(path)
         if type(data.get('schema_version')) is not int or data['schema_version'] != 1 or not data.get('cache_roots') or not data.get('immutable_files') or not data.get('input_receipts'):
             raise ValueError('Asset manifest requires schema1, cache_roots, immutable_files and input_receipts')
+        if 'directory_alias_policy' in data and data['directory_alias_policy'] != DIRECTORY_ALIAS_POLICY:
+            raise ValueError('Unknown cache directory alias policy')
+        result['directory_alias_policy'] = data.get('directory_alias_policy')
         roots = [_external(value) for value in data['cache_roots']]
         if (len(set(roots)) != len(roots) or any(not root.is_dir() for root in roots)
                 or any(a != b and a in b.parents for a in roots for b in roots)):
             raise ValueError('Cache roots must be unique existing directories')
         result['cache_roots'] = list(map(str,roots))
         for index, root in enumerate(roots):
+            visited, aliases = set(), {}
+            initial_aliases = (_cache_aliases(root)
+                               if result['directory_alias_policy'] == DIRECTORY_ALIAS_POLICY else {})
             for folder, directories, names in os.walk(root, followlinks=False):
-                # A link to an unvisited subtree is not a complete inventory.
-                if any((Path(folder)/name).is_symlink() for name in directories):
-                    raise ValueError('Symlink cache directories require a directly declared resolved root')
+                directory = Path(folder)
+                if directory.resolve(strict=True) != directory:
+                    raise ValueError('Cache traversal directory changed to an alias')
+                visited.add(directory)
+                for name in directories:
+                    alias = directory/name
+                    if not alias.is_symlink():
+                        continue
+                    if result['directory_alias_policy'] != DIRECTORY_ALIAS_POLICY:
+                        raise ValueError('Symlink cache directories require a directly declared resolved root')
+                    facts = _directory_alias(alias, root)
+                    if initial_aliases.get(alias) != facts:
+                        raise ValueError('Cache directory alias changed during inventory')
+                    aliases[alias] = facts
                 for name in sorted(names):
                     candidate = Path(folder)/name
                     resolved = candidate.resolve(strict=True)
@@ -129,6 +184,15 @@ def snapshot(manifest, expected=None):
                     if not Path(facts['resolved_path']).is_relative_to(root):
                         raise ValueError('Cache file binding changed outside its declared root')
                     result['cache_files'][str(index) + '/' + candidate.relative_to(root).as_posix()] = facts
+            if set(aliases) != set(initial_aliases):
+                raise ValueError('Cache directory aliases changed during inventory')
+            for alias, facts in aliases.items():
+                if Path(facts['resolved_target']) not in visited:
+                    raise ValueError('Cache directory alias target was not fully traversed')
+                if _directory_alias(alias, root) != facts:
+                    raise ValueError('Cache directory alias changed during inventory')
+                result['cache_directory_aliases'][str(index) + '/' + alias.relative_to(root).as_posix()] = dict(
+                    facts, target_fully_traversed=True)
         for item in data['immutable_files']:
             relative = PurePosixPath(item['path'])
             index = item['root']
@@ -159,7 +223,7 @@ def snapshot(manifest, expected=None):
             result['input_receipts'].append({'path':str(receipt),'sha256':digest,
                 **{key:item[key] for key in ('dataset','rows','content_sha256')}})
         if expected is not None:
-            for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts'):
+            for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy'):
                 if result.get(key) != expected.get(key):
                     raise ValueError('Input identity changed: ' + key)
         result['verified'] = True
@@ -169,11 +233,55 @@ def snapshot(manifest, expected=None):
         before, after = expected.get('cache_files',{}), result['cache_files']
         result['changes'] = {'added':sorted(set(after)-set(before)), 'removed':sorted(set(before)-set(after)),
             'modified':sorted(key for key in set(before)&set(after) if before[key] != after[key])}
+        before = expected.get('cache_directory_aliases',{})
+        after = result['cache_directory_aliases']
+        result['directory_alias_changes'] = {'added':sorted(set(after)-set(before)), 'removed':sorted(set(before)-set(after)),
+            'modified':sorted(key for key in set(before)&set(after) if before[key] != after[key])}
     result['remote_content_immutability_proven'] = False
     return result
 
 
-def receipt_valid(record, expected_policy, expected_inputs=None):
+def _alias_receipt_valid(value):
+    """Validate historical alias facts without rereading mutable cache contents."""
+    policy = value.get('directory_alias_policy')
+    aliases = value.get('cache_directory_aliases', {})
+    if policy is None:
+        return aliases == {}
+    if policy != DIRECTORY_ALIAS_POLICY or type(aliases) is not dict:
+        return False
+    try:
+        roots = [Path(name) for name in value['cache_roots']]
+        for key, facts in aliases.items():
+            index, relative = key.split('/', 1)
+            if str(int(index)) != index or not 0 <= int(index) < len(roots):
+                return False
+            root = roots[int(index)]
+            path = PurePosixPath(relative)
+            if (path.is_absolute() or not path.parts or '..' in path.parts
+                    or '\\' in relative or ':' in relative):
+                return False
+            target = Path(facts['resolved_target'])
+            parent = (root/relative).parent
+            if (not target.is_absolute() or not target.is_relative_to(root)
+                    or target == parent or target in parent.parents
+                    or type(facts['link_target']) is not str or not facts['link_target']
+                    or facts['target_fully_traversed'] is not True):
+                return False
+            for label in ('link_identity', 'target_identity'):
+                identity = facts[label]
+                fields = {'st_dev','st_ino','st_mode','st_size','st_mtime_ns','st_ctime_ns'}
+                if (type(identity) is not dict or set(identity) != fields
+                        or any(type(n) is not int or n < 0 for n in identity.values())):
+                    return False
+            if (not stat.S_ISLNK(facts['link_identity']['st_mode'])
+                    or not stat.S_ISDIR(facts['target_identity']['st_mode'])):
+                return False
+        return True
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return False
+
+
+def receipt_valid(record, expected_policy, expected_inputs=None, expected_after=None):
     if not valid_policy(expected_policy):
         return False
     if record.get('asset_access_policy_before') != expected_policy or record.get('asset_access_policy_after') != expected_policy:
@@ -181,6 +289,41 @@ def receipt_valid(record, expected_policy, expected_inputs=None):
     if expected_policy['allow_network_assets']:
         before, after = record.get('network_assets_before',{}), record.get('network_assets_after',{})
         return (before.get('verified') is True and after.get('verified') is True
-                and all(before.get(key) == after.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts'))
-                and (expected_inputs is None or all(before.get(key) == expected_inputs.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts'))))
+                and _alias_receipt_valid(before) and _alias_receipt_valid(after)
+                and all(before.get(key) == after.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy'))
+                and (expected_inputs is None or all(before.get(key) == expected_inputs.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy','cache_directory_aliases')))
+                and (expected_after is None or all(after.get(key) == expected_after.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy','cache_directory_aliases'))))
     return True
+
+
+def verify_alias_record(record):
+    """Audit explicit alias manifests using retained parent and worker facts."""
+    inventories = [record.get(name,{}) for name in ('network_assets_before','network_assets_after')]
+    launcher = record.get('launcher_network_assets', {})
+    inventories += [launcher.get(name,{}) for name in ('before','after')]
+    claimed = any(item.get('directory_alias_policy') is not None or item.get('cache_directory_aliases') for item in inventories)
+    policy = record.get('launcher_asset_access_policy')
+    if not valid_policy(policy) or policy['allow_network_assets'] is not True:
+        if claimed:
+            raise ValueError('Cache directory alias evidence requires explicit live input policy')
+        return None
+    path = _external(policy['asset_manifest_path'])
+    digest, manifest = _json_file(path)
+    if not claimed and 'directory_alias_policy' not in manifest:
+        return None
+    if manifest.get('directory_alias_policy') != DIRECTORY_ALIAS_POLICY:
+        raise ValueError('Cache directory alias manifest policy differs')
+    roots = list(map(str, [_external(name) for name in manifest['cache_roots']]))
+    if not receipt_valid(record, policy, launcher.get('before'), launcher.get('after')):
+        raise ValueError('Cache directory alias parent/worker receipts contradict one another')
+    for value in inventories:
+        if (value.get('directory_alias_policy') != DIRECTORY_ALIAS_POLICY
+                or value.get('manifest_path') != str(path) or value.get('manifest_sha256') != digest
+                or value.get('cache_roots') != roots):
+            raise ValueError('Cache directory alias identity differs from retained manifest')
+    if record.get('measurement_source_sha256',{}).get('tools/asset_access.py') != _sha(Path(__file__)):
+        raise ValueError('Cache directory alias observer source differs')
+    return {'directory_alias_policy': DIRECTORY_ALIAS_POLICY, 'manifest_sha256': digest,
+            'before_aliases': inventories[0]['cache_directory_aliases'],
+            'after_aliases': inventories[1]['cache_directory_aliases'],
+            'device_support_granted': False}

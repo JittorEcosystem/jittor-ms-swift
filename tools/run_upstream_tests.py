@@ -373,7 +373,7 @@ def main():
                                   'Successful worker receipt contradicts installation identity evidence')
                 else:
                     verify_record(child,expected_profile)
-                if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before')):
+                if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before'),input_assets.get('after')):
                     code = code or 1
                     record['exit_code'] = code
                     record.setdefault('worker_receipt_error',
