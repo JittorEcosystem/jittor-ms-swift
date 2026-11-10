@@ -1,6 +1,7 @@
 """Prepare unchanged official tests and their reviewed, source-bound inputs."""
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import shutil
 
@@ -135,12 +136,14 @@ def verify_materialized_assets(destination,nodes,expected=None,root=ROOT):
     return receipt
 
 
-def materialize_tests(destination,nodes,root=ROOT):
-    """Copy to a new empty external directory, without making a Swift import tree."""
+def materialize_tests(destination,nodes,root=ROOT,existing_inputs=None):
+    """Materialize pinned tests beside explicitly inventoried external input files."""
     root=Path(root); destination=Path(destination)
+    if not destination.exists() and existing_inputs is None:
+        destination.mkdir(parents=True)
     if (destination.is_symlink() or destination.resolve()==root.resolve()
             or destination.resolve().is_relative_to(root.resolve())
-            or (destination.exists() and (not destination.is_dir() or any(destination.iterdir())))):
+            or not destination.exists() or not destination.is_dir()):
         raise ValueError('Test materialization requires an empty external directory')
     lock=json.loads(_read_source(root,'upstream/lock.json').decode('utf-8'))
     check(root/'upstream/snapshot',lock)
@@ -149,7 +152,45 @@ def materialize_tests(destination,nodes,root=ROOT):
     if not selected or any(not file.startswith('tests/') or file not in lock['files_sha256']
                            or '..' in PurePosixPath(file).parts for file in selected):
         raise ValueError('Only pinned official test files may be materialized')
-    destination.mkdir(parents=True,exist_ok=True)
+    allow_existing_inputs=existing_inputs is not None
+    existing_inputs={} if existing_inputs is None else dict(existing_inputs)
+    actual={};actual_directories=set()
+    for folder,directories,names in os.walk(destination,followlinks=False):
+        parent=Path(folder)
+        if parent.is_symlink() or (allow_existing_inputs and parent.resolve()!=parent):
+            raise ValueError('External input working directory contains a symlink')
+        for name in list(directories):
+            item=parent/name
+            if item.is_symlink():
+                raise ValueError('External input working directory contains a symlink')
+            actual_directories.add(item.relative_to(destination).as_posix())
+        for name in names:
+            item=parent/name
+            if item.is_symlink() or not item.is_file():
+                raise ValueError('External input working directory contains a non-regular file')
+            relative=item.relative_to(destination).as_posix()
+            actual[relative]=item
+    if not existing_inputs and actual:
+        raise ValueError('Test materialization requires an empty external directory')
+    if set(actual)!=set(existing_inputs):
+        raise ValueError('External input working directory differs from its inventory')
+    required_directories={parent.as_posix() for relative in actual for parent in PurePosixPath(relative).parents
+                          if parent.as_posix()!='.'}
+    if actual_directories!=required_directories:
+        raise ValueError('External input working directory contains empty or unbound directories')
+    for relative,item in actual.items():
+        expected_file=existing_inputs[relative]
+        digest=hashlib.sha256()
+        with item.open('rb') as stream:
+            for block in iter(lambda:stream.read(8*1024*1024),b''):digest.update(block)
+        if (item.stat().st_size!=expected_file['bytes'] or digest.hexdigest()!=expected_file['sha256']):
+            raise ValueError('External input working directory file differs: '+relative)
+    selected_paths=set(selected)
+    conflicts={'tests','pytest.ini','LICENSE'}|set(required)|selected_paths
+    for relative in set(actual)|actual_directories:
+        if any(relative==name or relative.startswith(name+'/') or name.startswith(relative+'/')
+               for name in conflicts):
+            raise ValueError('External input working directory conflicts with official materialization: '+relative)
     shutil.copytree(root/'upstream/snapshot/tests',destination/'tests')
     shutil.copy2(root/'upstream/runner.ini',destination/'pytest.ini')
     for relative in required:

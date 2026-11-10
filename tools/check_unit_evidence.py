@@ -401,6 +401,8 @@ def audit_run(record, expected_test_sources=None):
         argument_state = verify_argument_record(record)
         from asset_access import verify_alias_record
         directory_aliases = verify_alias_record(record)
+        from asset_access import verify_working_directory_record
+        working_directory = verify_working_directory_record(record)
         from generated_outputs import verify_record as verify_generated_outputs
         generated_diagnostics = verify_generated_outputs(record)
         if unit_profile is not None:
@@ -429,6 +431,7 @@ def audit_run(record, expected_test_sources=None):
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,
             'fallback_check':fallback, 'unit_profile':unit_profile, 'argument_state_input':argument_state,
             'input_directory_aliases':directory_aliases,
+            'input_working_directory':working_directory,
             'generated_outputs':generated_diagnostics,
             'node_count':len(nodes), 'device_eligible_node_count':sum(node['eligible_for_device_claim'] for node in nodes.values()),
             'nodes':nodes, 'device_support_granted':False,

@@ -9,6 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path, PurePosixPath
+import re
 import stat
 from urllib.parse import urlsplit
 
@@ -239,6 +240,150 @@ def snapshot(manifest, expected=None):
             'modified':sorted(key for key in set(before)&set(after) if before[key] != after[key])}
     result['remote_content_immutability_proven'] = False
     return result
+
+
+def working_directory_inventory(directory, asset_snapshot, expected=None):
+    """Bind every pre-existing working-directory file to one manifest cache root."""
+    path = Path(directory).expanduser()
+    if path.is_symlink():
+        raise ValueError('External test working directory cannot be a symlink')
+    requested = path.absolute()
+    path = _external(path)
+    if requested != path:
+        raise ValueError('External test working directory path cannot traverse symlinks or parent aliases')
+    if not path.is_dir() or not asset_snapshot.get('verified'):
+        raise ValueError('External test working directory requires a verified asset manifest')
+    roots = [Path(value) for value in asset_snapshot.get('cache_roots', [])]
+    matches = [index for index, root in enumerate(roots) if root == path]
+    if len(matches) != 1:
+        raise ValueError('External test working directory must be an exact declared cache root')
+    index = matches[0]
+    bound = {key.split('/', 1)[1]: value for key, value in asset_snapshot.get('cache_files', {}).items()
+             if key.startswith(str(index) + '/')}
+    manifest_path = Path(asset_snapshot['manifest_path'])
+    manifest_digest, manifest = _json_file(manifest_path)
+    if manifest_digest != asset_snapshot.get('manifest_sha256'):
+        raise ValueError('External test working-directory manifest changed')
+    declared = {item['path']: {'bytes':item['bytes'], 'sha256':item['sha256']}
+                for item in manifest.get('immutable_files', []) if item.get('root') == index}
+    if expected is not None:
+        if expected.get('path') != str(path) or expected.get('cache_root_index') != index:
+            raise ValueError('External test working directory changed identity')
+        files = expected.get('files')
+        if type(files) is not dict or not files:
+            raise ValueError('External test working-directory input receipt is missing')
+        for folder, directories, names in os.walk(path, followlinks=False):
+            parent = Path(folder)
+            if parent.is_symlink() or parent.resolve(strict=True) != parent:
+                raise ValueError('External test working directory contains a symlink')
+            if any((parent/name).is_symlink() for name in directories+names):
+                raise ValueError('External test working directory contains a symlink')
+        for relative, facts in files.items():
+            candidate = path/PurePosixPath(relative)
+            if (not candidate.is_relative_to(path) or candidate.is_symlink()
+                    or not candidate.is_file()):
+                raise ValueError('External test working-directory input disappeared or became a symlink')
+            current = _file(candidate)
+            expected_facts = {'bytes':current['bytes'], 'sha256':current['sha256']}
+            manifest_facts = bound.get(relative)
+            declared_facts = declared.get(relative)
+            if expected_facts != facts or manifest_facts is None or any(
+                    manifest_facts[key] != facts[key] for key in ('bytes', 'sha256')) or declared_facts != facts:
+                raise ValueError('External test working-directory input changed: '+relative)
+        return {'path':str(path), 'cache_root_index':index, 'files':dict(sorted(files.items()))}
+    actual = {}
+    actual_directories = set()
+    for folder, directories, names in os.walk(path, followlinks=False):
+        parent = Path(folder)
+        if parent.is_symlink() or parent.resolve(strict=True) != parent:
+            raise ValueError('External test working directory contains a symlink')
+        for name in list(directories):
+            child = parent/name
+            if child.is_symlink():
+                raise ValueError('External test working directory contains a symlink')
+            actual_directories.add(child.relative_to(path).as_posix())
+        for name in names:
+            candidate = parent/name
+            if candidate.is_symlink() or not candidate.is_file():
+                raise ValueError('External test working directory contains a non-regular file')
+            relative = candidate.relative_to(path).as_posix()
+            facts = _file(candidate)
+            actual[relative] = {'bytes':facts['bytes'], 'sha256':facts['sha256']}
+    if actual != {relative: {'bytes': facts['bytes'], 'sha256': facts['sha256']}
+                  for relative, facts in bound.items()}:
+        raise ValueError('External test working directory differs from its manifest-bound files')
+    if actual != declared:
+        raise ValueError('External test working directory contains files not declared immutable in its manifest')
+    required_directories = {parent.as_posix() for relative in actual for parent in PurePosixPath(relative).parents
+                            if parent.as_posix() != '.'}
+    if actual_directories != required_directories:
+        raise ValueError('External test working directory contains empty or unbound directories')
+    if not actual:
+        raise ValueError('External test working directory must contain manifest-bound files')
+    return {'path':str(path), 'cache_root_index':index,
+            'files':dict(sorted(actual.items()))}
+
+
+def verify_working_directory_record(record):
+    """Verify parent/worker CWD and complete local-input hash receipts."""
+    parent = record.get('launcher_working_directory')
+    worker = record.get('working_directory')
+    if parent is None and worker is None:
+        return None
+    if type(parent) is not dict or type(worker) is not dict:
+        raise ValueError('External test working-directory receipt is incomplete')
+    if not valid_policy(record.get('launcher_asset_access_policy')) or not record['launcher_asset_access_policy']['allow_network_assets']:
+        raise ValueError('External test working directory requires explicit live asset policy')
+    from pathlib import PurePosixPath
+    for value in (parent, worker):
+        if (type(value.get('path')) is not str or not Path(value['path']).is_absolute()
+                or Path(value['path']).is_symlink() or Path(value['path']).resolve() != Path(value['path'])
+                or Path(value['path']) == ROOT or ROOT in Path(value['path']).parents
+                or type(value.get('cache_root_index')) is not int or value['cache_root_index'] < 0
+                or type(value.get('before')) is not dict or type(value.get('after')) is not dict
+                or value['before'] != value['after']):
+            raise ValueError('External test working-directory identity is invalid or changed')
+        if (value['before'].get('path') != value['path']
+                or value['before'].get('cache_root_index') != value['cache_root_index']):
+            raise ValueError('External test working-directory before identity differs from its outer receipt')
+        files = value['before'].get('files')
+        if type(files) is not dict or not files:
+            raise ValueError('External test working-directory hash inventory is missing')
+        for relative, facts in files.items():
+            item = PurePosixPath(relative)
+            if (not relative or item.is_absolute() or '..' in item.parts or '\\' in relative
+                    or type(facts) is not dict or type(facts.get('bytes')) is not int
+                    or facts['bytes'] < 0 or type(facts.get('sha256')) is not str
+                    or re.fullmatch('[0-9a-f]{64}', facts['sha256']) is None):
+                raise ValueError('External test working-directory file receipt is invalid')
+    if parent['path'] != worker['path'] or parent['cache_root_index'] != worker['cache_root_index'] or parent['before'] != worker['before']:
+        raise ValueError('Launcher and worker working-directory receipts differ')
+    manifest_path = Path(record['launcher_asset_access_policy']['asset_manifest_path'])
+    manifest_digest, manifest = _json_file(manifest_path)
+    declared = {item['path']: {'bytes':item['bytes'], 'sha256':item['sha256']}
+                for item in manifest.get('immutable_files', [])
+                if item.get('root') == parent['cache_root_index']}
+    if (manifest_digest != record.get('network_assets_before', {}).get('manifest_sha256')
+            or declared != parent['before']['files']):
+        raise ValueError('External test working-directory receipt differs from immutable manifest bindings')
+    inventories = [record.get('network_assets_before', {}), record.get('network_assets_after', {})]
+    launcher_assets = record.get('launcher_network_assets', {})
+    inventories.extend([launcher_assets.get('before', {}), launcher_assets.get('after', {})])
+    for snapshot_record in inventories:
+        if snapshot_record.get('verified') is not True:
+            raise ValueError('External test working-directory manifest inventory is unverified')
+        index = parent['cache_root_index']
+        roots = snapshot_record.get('cache_roots', [])
+        if not 0 <= index < len(roots) or roots[index] != parent['path']:
+            raise ValueError('External test working directory is not bound to the retained manifest')
+        expected = {key.split('/', 1)[1]: {'bytes':facts['bytes'], 'sha256':facts['sha256']}
+                    for key, facts in snapshot_record.get('cache_files', {}).items()
+                    if key.startswith(str(index) + '/')}
+        if any(expected.get(relative) != facts for relative, facts in parent['before']['files'].items()):
+            raise ValueError('External test working-directory hashes differ from the retained manifest')
+    return {'path':parent['path'], 'cache_root_index':parent['cache_root_index'],
+            'file_count':len(parent['before']['files']), 'files':parent['before']['files'],
+            'device_support_granted':False}
 
 
 def _alias_receipt_valid(value):
