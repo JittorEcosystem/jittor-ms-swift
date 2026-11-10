@@ -106,6 +106,9 @@ def verify_record(record, expected=_UNSET, measurement=True):
         for phase in ('before', 'after'):
             _require(record.get('unit_profile_integration_'+phase) == capture(selected_config, record, phase),
                      'actual integration distribution/source proof differs')
+        _require(record.get('integration_version') == selected_config['version']
+                 and record.get('runtime_source_sha256') == record['unit_profile_integration_before']['module_source_sha256'],
+                 'main integration version/source contradicts its actual owner proof')
     _require(type(record.get('execution_configuration')) is dict
              and record['execution_configuration'].get('unit_profile') == bound,
              'execution configuration omits selection')

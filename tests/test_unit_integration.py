@@ -58,6 +58,8 @@ def installed_recipe(tmp_path, monkeypatch):
     def body(backend, device, library, version, cfg, framework_profile, record):
         bodies.append((device, cfg, framework_profile))
         record['recipe_versions'] = dict(cfg['recipe_versions'])
+        record['integration_version'] = cfg['version']
+        record['runtime_source_sha256'] = dict(record['unit_profile_integration_before']['module_source_sha256'])
         yield SimpleNamespace(), None, record
     monkeypatch.setattr(runtime, '_runtime_body', body)
     item = SimpleNamespace(config=config, binding=binding, site=site, owner=owner, paths=paths, bodies=bodies)
@@ -147,6 +149,15 @@ def test_record_cannot_resign_changed_actual_module_bytes(installed_recipe):
     write_record(item.site, item.owner, item.config['module'])
     with pytest.raises(ValueError, match='metadata changed|payload differs'):
         profiles.verify_record(record)
+
+
+@pytest.mark.parametrize('field,value', [('integration_version','wrong'), ('runtime_source_sha256',{})])
+def test_main_runtime_identity_cannot_contradict_recipe_proof(installed_recipe,field,value):
+    record = run_candidate(installed_recipe)
+    record[field] = value
+    with pytest.raises(ValueError, match='main integration'):
+        profiles.verify_record(record)
+    assert not runtime.installation_receipt_valid(record)
 
 
 def test_old_real_integration_requires_dist_still_conflicts_with_modern_recipe(installed_recipe):
