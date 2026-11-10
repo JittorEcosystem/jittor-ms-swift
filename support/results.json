@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "status": "pending",
-  "passed": 0,
-  "skipped": 0,
+  "status": "host_validation_passed",
+  "passed": 609,
+  "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
   "runtime_source_sha256": {
@@ -85,15 +85,16 @@
     "tools/processor_inputs.py": "ac0a12f521b749aecc114ff8c81b9d97dde84288110533c235ba4d5d1837c4e1",
     "tests/_processor_fixture.py": "bfddacbedaad5bfa94b5c4d31ec2b937a518663dd1a0a26c9d83d97c7cfa7f45",
     "tests/test_processor_inputs.py": "80bbeef457c7a4e53da61a2d35ecc78fd2008aa6db9cd060c137ef4b064cdeb9",
-    "support/processor-input-profiles.json": "1abfa22bd4e33b7ec26b8e846656985a6521722fa49dea48de997556f10b67d7"
+    "support/processor-input-profiles.json": "1abfa22bd4e33b7ec26b8e846656985a6521722fa49dea48de997556f10b67d7",
+    "support/ascend-unit-recipe.json": "905d04a8592f1a7c89a7b5a9fe06ac354476861bafd1fd5ad3d62f166e4eb036"
   },
   "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": null,
+  "raw_log_sha256": "d35993def2840af0d7f36ba3ecdb6f35ba4791ee7b53c56262b488666ea4de90",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "external:ascend-c1-source-profile/host-pending",
+  "raw_log_reference": "external:ascend-c1-source-profile/linux-host.log",
   "test_command": "python -m pytest -q -ra tests",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
@@ -2339,5 +2340,27 @@
     "numpy": "1.26.4",
     "PyYAML": "6.0.2",
     "framework_imported": false
+  },
+  "host_validation_runs": {
+    "windows": {
+      "passed": 606,
+      "skipped": 16,
+      "failed": 0,
+      "device_execution": false,
+      "python": "3.11.13",
+      "junit_sha256": "bba04fce7e3d8caa9f3659bdc35515195d62c8b0e3516ec70f0e11545a1983af",
+      "raw_log_sha256": "2f57ff9705f99233951ef325f0b2e829d632b19920fd545d3b7b9727d275f055",
+      "raw_log_reference": "external:ascend-c1-source-profile/windows-host.log"
+    },
+    "linux-aarch64": {
+      "passed": 609,
+      "skipped": 13,
+      "failed": 0,
+      "device_execution": false,
+      "python": "3.11.17",
+      "junit_sha256": "a6d0581c8d32f6165edf1abb6608c522f28e9474f45454b9f70573d613f8764a",
+      "raw_log_sha256": "d35993def2840af0d7f36ba3ecdb6f35ba4791ee7b53c56262b488666ea4de90",
+      "raw_log_reference": "external:ascend-c1-source-profile/linux-host.log"
+    }
   }
 }
