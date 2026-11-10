@@ -22,7 +22,7 @@ _PLATFORMS = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}
 _WORLD_NAMES = {'WORLD_SIZE', 'OMPI_COMM_WORLD_SIZE', 'PMI_SIZE', 'SLURM_NTASKS'}
 _TERMINAL_ERRORS = {'ProfilerReplaced', 'ThreadProfilerReplaced'}
 _SPAWN_EVENTS = {'subprocess.Popen', 'os.fork', 'os.forkpty', 'os.posix_spawn'}
-_LAUNCH_FIELDS = {'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt',
+_LAUNCH_FIELDS = {'launcher_unit_profile', 'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt',
                   'missing_worker_receipt', 'worker_receipt_error', 'launcher_error'}
 
 
@@ -394,6 +394,14 @@ def audit_run(record, expected_test_sources=None):
     _require(type(placements) is dict and placements and set(placements) <= set(collected),
              'No complete execution traces for the actual collection')
     _require({row['nodeid'] for row in reports} <= set(placements), 'Executed node has no raw observation trace')
+    try:
+        from unit_profiles import verify_record
+        unit_profile = verify_record(record)
+        if unit_profile is not None:
+            from runtime_context import installation_receipt_valid
+            _require(installation_receipt_valid(record), 'Unit profile installation identity is invalid')
+    except (ValueError, OSError, KeyError, TypeError) as failure:
+        raise EvidenceAuditError(str(failure)) from failure
     launch = _launcher(record)
     nodes = {node:_audit_node(node, placement, record, expected) for node, placement in placements.items()}
     if record['backend'] == 'jittor':
@@ -413,7 +421,7 @@ def audit_run(record, expected_test_sources=None):
     return {'schema_version':1, 'kind':'official-test-trace-audit', 'audit_status':'integrity_verified',
             'backend':record['backend'], 'device':record['device'], 'upstream_commit':record['upstream_commit'],
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,
-            'fallback_check':fallback,
+            'fallback_check':fallback, 'unit_profile':unit_profile,
             'node_count':len(nodes), 'device_eligible_node_count':sum(node['eligible_for_device_claim'] for node in nodes.values()),
             'nodes':nodes, 'device_support_granted':False,
             'auditor_sha256':_file_sha(__file__),

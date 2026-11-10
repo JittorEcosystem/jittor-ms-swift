@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "profiles": {
+    "modern-processor-only": {
+      "recipe_versions": {
+        "ms-swift": "4.5.2",
+        "transformers": "5.15.1",
+        "peft": "0.19.1",
+        "accelerate": "1.10.1",
+        "trl": "0.26.2",
+        "msgspec": "0.19.0",
+        "numpy": "1.26.4",
+        "pyarrow": "19.0.1",
+        "datasets": "3.6.0"
+      },
+      "extra_versions": {
+        "huggingface-hub": "1.5.0"
+      },
+      "files": {
+        "tests/test_align/test_template/test_deepseek_v4_flash.py": {
+          "sha256": "996131ed8489cc1d609fde5717928619c862858d3d4fa8b7b4e1a00b8e19e44d",
+          "nodes": [
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_thinking",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_reasoning_effort",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_generation_prompt",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_chat_mode",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_keeps_history_thinking",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_parallel_tool_calls",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_roundtrip",
+            "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_is_text_only"
+          ]
+        },
+        "tests/test_align/test_template/test_kimi_k3.py": {
+          "sha256": "0964318e8f3c212ef778ae1d75e263c9ca64642138f68c736d104d524a11f9da",
+          "nodes": [
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_multimodal_encode_align",
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_text_infer_align",
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_text_multiturn_align",
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_thinking_effort_align",
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_tool_call_align",
+            "tests/test_align/test_template/test_kimi_k3.py::test_kimi_k3_decode_thinking"
+          ]
+        },
+        "tests/test_align/test_template/test_muse_glimmer.py": {
+          "sha256": "1a2dedebab150e1797fbc578552656dc3c3e49129524f89914385d526aa8102b",
+          "nodes": [
+            "tests/test_align/test_template/test_muse_glimmer.py::test_text",
+            "tests/test_align/test_template/test_muse_glimmer.py::test_image",
+            "tests/test_align/test_template/test_muse_glimmer.py::test_video"
+          ]
+        },
+        "tests/test_align/test_template/test_template.py": {
+          "sha256": "324d05c50facca40a0f9f65ce92844ed74a04cb14cea3cd8b17650d1ee8fc338",
+          "nodes": [
+            "tests/test_align/test_template/test_template.py::test_deepseek_v2_5",
+            "tests/test_align/test_template/test_template.py::test_qwen2_5_math_reward",
+            "tests/test_align/test_template/test_template.py::test_minimax",
+            "tests/test_align/test_template/test_template.py::test_minimax_vl",
+            "tests/test_align/test_template/test_template.py::test_deepseek_v3_1",
+            "tests/test_align/test_template/test_template.py::test_preserve_thinking"
+          ]
+        }
+      },
+      "purpose": "Explicit modern processor-only companion recipe; complete original files only. No model weights or device/numerical support is established by this configuration."
+    }
+  }
+}

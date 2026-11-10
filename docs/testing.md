@@ -78,6 +78,10 @@ processor-only 输入使用显式 `input_receipts` 项 `{ "kind": "processor-onl
 
 该 profile 在原准备计算节点的文件系统命名空间重新打开安装身份，路径、device、inode、时间及内容全部严格相等；其他客户端的 `st_dev` 差异也不会被过滤或改写。跨节点当前安装匹配未经证明时必须拒绝。
 
+现代 processor 配方须显式选择 `--profile modern-processor-only`，只接受 DeepSeek-V4-Flash、Kimi-K3、Muse-Glimmer 和 alignment-template 四个原完整文件的 `--node tests/...py`；可逐文件或多文件执行，禁止 `::node` 子集、suite、all111、未知 profile 或任意版本覆盖。声明见 `support/unit-profiles.json`，固定完整九配方（仅 Transformers5.15.1、PEFT0.19.1 变化，TRL仍0.26.2）和额外必需 Hub1.5.0，以及四文件原 SHA 和24个原节点；默认 `compatibility.json` 九配方完全不变。执行器与原始 trace 审计使用同一 sourceguard 绑定的声明/工具哈希，保留 `unit_profile`、退出复核和 launcher 选择，核对完整实际安装身份与 Hub 版本，成功 collection 必须完整覆盖所选文件全部原节点。未知、缺失、篡改或自报版本/范围证明均拒绝；旧默认历史保持原审计规则，不迁移7778失败。
+
+profile 保留原 backend/device 接口及 Core C1来源/硬件守卫；processor 实际 CPU 张量不因 Ascend selector 获得设备资格。首轮只有经独立正常安装检查的 Native CPU 前缀可用：继承旧集成发行包的现代 candidate 会与其精确 Transformers4.57.6/PEFT0.17.1 Requires-Dist 冲突，执行前将重开真实 METADATA 并拒绝。默认 pyproject 依赖不放宽，不伪造发行元数据、不以忽略依赖或 pip check 代替运行验收。此配置不加载模型权重、不增加 adapter 或数值/设备支持；真实原测试与独立证据仍需另行完成。
+
 ## 固定训练协议（从主仓迁入）
 
 完整数值协议由本仓 `tools/training/` 和 `tools/run_training_protocol.py` 维护；不依赖主仓测试目录，也不复制测速入口。`benchmark.py` 仍负责测速；本协议检查同权重、种子 0/7/19、完整请求梯度和三步参数轨迹。

@@ -40,7 +40,7 @@ def seed_value(value):
     return value
 
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
-            allow_network_assets=False, asset_manifest=None):
+            allow_network_assets=False, asset_manifest=None, profile=None):
     path = Path(evidence).resolve()
     if path.exists() or path == ROOT or ROOT in path.parents:
         raise ValueError('Evidence must be a new external file')
@@ -60,6 +60,11 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     previous_flags = {name:os.environ.get(name) for name in asset_access.OFFLINE_FLAGS}
     os.environ.update(asset_access.offline_environment(allow_network_assets))
     try:
+        from unit_profiles import resolve
+        _, binding = resolve(json.loads((ROOT/'compatibility.json').read_text()), profile, nodes)
+        record['unit_profile'] = binding
+        record['unit_profile_after'] = binding
+        record['execution_configuration']['unit_profile'] = binding
         record['asset_access_policy_before'] = asset_access.policy(allow_network_assets,asset_manifest)
         record['execution_configuration']['asset_access_policy'] = record['asset_access_policy_before']
         if allow_network_assets:
@@ -108,7 +113,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                 finally:
                     tracer.finish(item.nodeid)
         identity = {}
-        with runtime(backend, device, LIBRARY, lock['version'], identity) as (active_torch, jt, identity):
+        runtime_args = {'profile':profile, 'selected_nodes':nodes} if profile is not None else {}
+        with runtime(backend, device, LIBRARY, lock['version'], identity, **runtime_args) as (active_torch, jt, identity):
             record.update(identity)
             tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests')
             previous_device = active_torch.get_default_device() if default_device else None
@@ -168,7 +174,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             if error is None:
                 record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json'):
             if source.is_file():
                 record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:
@@ -199,6 +205,7 @@ def main():
     group.add_argument('--suite', choices=list(json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']))
     group.add_argument('--node', action='append', help='Official relative file or pytest node id; repeatable')
     group.add_argument('--all-official-tests', action='store_true', help='All pinned official test files; never a selected-suite substitute')
+    p.add_argument('--profile', help='Reviewed companion profile; complete allowed files only')
     p.add_argument('--collect-only', action='store_true', help='Record collection without claiming test execution')
     p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
     p.add_argument('--seed', type=seed_value, default=0)
@@ -238,7 +245,12 @@ def main():
     materialization = {}
     input_assets = {}
     expected_policy = None
+    expected_profile = None
     try:
+        from unit_profiles import resolve
+        if args.profile is not None and (args.suite or args.all_official_tests):
+            raise ValueError('Unit profile requires explicit complete file selection')
+        _, expected_profile = resolve(json.loads((ROOT/'compatibility.json').read_text()), args.profile, nodes)
         expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env)
         if args.allow_network_assets:
             input_assets['before'] = asset_access.snapshot(args.asset_manifest)
@@ -250,7 +262,7 @@ def main():
             env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
-                       args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
+                       args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None,args.profile]
             launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                 env=env,cwd=work,timeout=args.timeout)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
@@ -287,21 +299,26 @@ def main():
             record['exit_code'] = code or (child.get('exit_code') if type(child.get('exit_code')) is int else 1)
             if child.get('exit_code') == 0:
                 from runtime_context import installation_receipt_valid
+                from unit_profiles import verify_record
                 if not installation_receipt_valid(child):
                     code = code or 1
                     record.update(exit_code=code, worker_receipt_error=
                                   'Successful worker receipt contradicts installation identity evidence')
+                else:
+                    verify_record(child,expected_profile)
                 if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before')):
                     code = code or 1
                     record['exit_code'] = code
                     record.setdefault('worker_receipt_error',
                                       'Successful worker receipt contradicts input access policy evidence')
         except (ValueError, OSError) as error:
-            record.update(exit_code=code or 1,worker_receipt_error=str(error))
+            code = code or 1
+            record.update(exit_code=code,worker_receipt_error=str(error))
         record['worker_receipt'] = {'path':str(worker_output),
             'sha256':hashlib.sha256(payload).hexdigest() if payload is not None else None}
     else:
         record['missing_worker_receipt'] = True
+    record['launcher_unit_profile'] = expected_profile
     record['launcher_exit_code'] = code
     record['launcher_asset_access_policy'] = expected_policy
     record['launcher_network_assets'] = input_assets

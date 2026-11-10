@@ -134,6 +134,11 @@ def installation_snapshot(names):
 
 def installation_receipt_valid(record):
     """Reject contradictory metadata in a nominally successful worker receipt."""
+    try:
+        from unit_profiles import verify_record
+        verify_record(record)
+    except (ValueError, OSError, KeyError, TypeError):
+        return False
     scope = record.get('installation_identity_scope')
     required = record.get('installation_identity_required')
     before, after = (record.get('installation_identity_' + phase) for phase in ('before', 'after'))
@@ -161,7 +166,9 @@ def _installation_guard(config, record, required=(), state=None):
     import copy
     state = {} if state is None else state
     expected = {_canonical_distribution(name): value for name, value in config['recipe_versions'].items()}
-    required = sorted(set(expected) | {_canonical_distribution(name) for name in required})
+    extras = config.get('_unit_extra_versions', {})
+    all_expected = dict(expected, **extras)
+    required = sorted(set(all_expected) | {_canonical_distribution(name) for name in required})
     names = sorted(set(required) | set(_INSTALLATION_DEPENDENCIES) |
                    {_canonical_distribution(config['package'])})
     record['installation_identity_scope'] = names
@@ -179,6 +186,8 @@ def _installation_guard(config, record, required=(), state=None):
             raise RuntimeError('Cannot bind installed companion metadata before execution')
         if any(before[name] is None for name in required):
             raise RuntimeError('Missing required runtime installation metadata before execution')
+        if any(before[name]['version'] != version for name, version in extras.items()):
+            raise RuntimeError('Installed profile extra versions differ')
         if record['recipe_versions_before'] != expected:
             raise RuntimeError('Installed companion recipe versions differ: ' + repr(record['recipe_versions_before']))
         yield
@@ -222,7 +231,8 @@ def _installation_guard(config, record, required=(), state=None):
             record.setdefault('runtime_guard_errors',[]).append({'guard':'installation_identity','error_type':'RecordChanged'})
         verified = (not changes and not before_errors and not after_errors and projection_error is None and not record_changed
                     and all(before[name] is not None and after[name] is not None for name in required)
-                    and record['recipe_versions_before'] == record['recipe_versions_after'] == expected)
+                    and record['recipe_versions_before'] == record['recipe_versions_after'] == expected
+                    and all(after.get(name) and after[name]['version'] == version for name, version in extras.items()))
         record['installation_identity_verified'] = bool(verified)
         if not verified:
             record.setdefault('runtime_guard_errors', []).append({
@@ -396,7 +406,7 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
 
 
 @contextmanager
-def runtime(backend, device, library, version, record=None):
+def runtime(backend, device, library, version, record=None, profile=None, selected_nodes=None):
     """Verify selected installation identities across bootstrap and all exits.
 
     An optional shared record receives before/after facts even when bootstrap
@@ -407,6 +417,12 @@ def runtime(backend, device, library, version, record=None):
     record.setdefault('pid',os.getpid())
     config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
     record.update(backend=backend, device=device, library=library, requested_library_version=version)
+    from unit_profiles import resolve
+    config, selected_profile = resolve(config, profile, selected_nodes)
+    if profile is not None:
+        import copy
+        record['unit_profile'] = copy.deepcopy(selected_profile)
+        record['selected_nodes'] = list(selected_nodes)
     required = ('torch',) + (('torch-npu',) if device == 'ascend' else ()) if backend == 'torch' else (
         'jittor', 'jittor-compat', config['package'])
     installation_state = {}
@@ -415,7 +431,23 @@ def runtime(backend, device, library, version, record=None):
         if backend == 'jittor':
             from unit_recipe import candidate_recipe
             config, framework_profile = candidate_recipe(config, device)
-        with _runtime_body(backend, device, library, version, config, framework_profile, record) as values:
-            if backend == 'jittor':
-                _bind_runtime_projection(record,installation_state,values[:2])
-            yield values
+        try:
+            if profile is not None and backend == 'jittor':
+                from unit_profiles import check_candidate_requirements
+                check_candidate_requirements(config, record)
+            with _runtime_body(backend, device, library, version, config, framework_profile, record) as values:
+                if backend == 'jittor':
+                    _bind_runtime_projection(record,installation_state,values[:2])
+                yield values
+        finally:
+            primary = sys.exc_info()[1]
+            if profile is not None:
+                try:
+                    _, after_profile = resolve(json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text()), profile, selected_nodes)
+                    record['unit_profile_after'] = after_profile
+                    if after_profile != selected_profile or record.get('unit_profile') != selected_profile:
+                        raise RuntimeError('Unit profile declaration or receipt changed')
+                except Exception as failure:
+                    record.setdefault('runtime_guard_errors', []).append({'guard':'unit_profile','error_type':type(failure).__name__})
+                    if primary is None:
+                        raise

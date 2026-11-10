@@ -1,0 +1,148 @@
+"""Explicit companion recipes for complete pinned official test files only."""
+import ast
+import copy
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DECLARATION = 'support/unit-profiles.json'
+SOURCE = 'tools/unit_profiles.py'
+_UNSET = object()
+
+
+def _require(condition, message):
+    if not condition:
+        raise ValueError('Unit profile: ' + message)
+
+
+def _sha(payload):
+    return hashlib.sha256(payload).hexdigest()
+
+
+def resolve(config, name=None, nodes=None):
+    """Return an owned config and source-bound declaration; no arbitrary overrides."""
+    result = copy.deepcopy(config)
+    if name is None:
+        return result, None
+    payload = (ROOT/DECLARATION).read_bytes()
+    guard = json.loads((ROOT/'support/results.json').read_bytes())['workflow_tool_sha256']
+    _require(guard.get(DECLARATION) == _sha(payload), 'declaration differs from source guard')
+    _require(guard.get(SOURCE) == _sha((ROOT/SOURCE).read_bytes()), 'profile tool differs from source guard')
+    data = json.loads(payload)
+    _require(type(data.get('schema_version')) is int and data['schema_version'] == 1
+             and set(data) == {'schema_version', 'profiles'}, 'invalid declaration schema')
+    profiles = data['profiles']
+    _require(type(name) is str and type(profiles) is dict and name in profiles, 'unknown selection')
+    for profile in profiles.values():
+        _require(type(profile) is dict and set(profile) == {'recipe_versions', 'extra_versions', 'files', 'purpose'}
+                 and set(profile['recipe_versions']) == set(config['recipe_versions'])
+                 and profile['recipe_versions'].get('trl') == '0.26.2'
+                 and all(type(v) is str and v for v in profile['recipe_versions'].values())
+                 and profile['extra_versions'] == {'huggingface-hub': '1.5.0'}, 'invalid locked recipe or TRL')
+    profile = profiles[name]
+    _require(type(nodes) is list and nodes and all(type(n) is str and n in profile['files'] for n in nodes)
+             and len(nodes) == len(set(nodes)), 'select unique complete allowed files; no node subsets')
+    lock = json.loads((ROOT/'upstream/lock.json').read_bytes())
+    for file, entry in profile['files'].items():
+        _require(type(entry) is dict and set(entry) == {'sha256', 'nodes'}
+                 and lock['files_sha256'].get(file) == entry['sha256']
+                 and type(entry['nodes']) is list and entry['nodes']
+                 and len(entry['nodes']) == len(set(entry['nodes']))
+                 and all(type(n) is str and n.startswith(file+'::') for n in entry['nodes']),
+                 'official file/source declaration differs')
+        source = (ROOT/'upstream/snapshot'/file).read_bytes()
+        _require(_sha(source) == entry['sha256'] and entry['nodes'] == [file+'::'+node.name
+                 for node in ast.parse(source).body if isinstance(node, ast.FunctionDef)
+                 and node.name.startswith('test_')], 'incomplete original node declaration')
+    result['recipe_versions'] = copy.deepcopy(profile['recipe_versions'])
+    result['_unit_extra_versions'] = copy.deepcopy(profile['extra_versions'])
+    return result, {'name':name, 'path':DECLARATION, 'sha256':_sha(payload), 'upstream_commit':lock['commit'],
+                    'declaration':copy.deepcopy(profile)}
+
+
+def verify_record(record, expected=_UNSET, measurement=True):
+    """Legacy receipts retain their rules; named/current receipts bind exact scope."""
+    config = json.loads((ROOT/'compatibility.json').read_bytes())
+    value = record.get('unit_profile')
+    versions = record.get('recipe_versions', {})
+    _require(type(versions) is dict and type(record.get('measurement_source_sha256', {})) is dict,
+             'invalid recipe or measurement inventory')
+    # A modern recipe cannot erase its selector and masquerade as legacy evidence.
+    modern = (str(versions.get('transformers', '')).split('.')[0].isdigit()
+              and int(str(versions.get('transformers')).split('.')[0]) >= 5)
+    current = ('unit_profile' in record or 'unit_profile_after' in record
+               or SOURCE in record.get('measurement_source_sha256', {}) or modern)
+    if expected is _UNSET and not current:
+        return None
+    if expected is None and not current:
+        _require(versions == config['recipe_versions'], 'unbound worker recipe override')
+        return None
+    _require('unit_profile' in record, 'missing bound selection')
+    name = value.get('name') if type(value) is dict else None
+    selected_config, bound = resolve(config, name, record.get('selected_nodes'))
+    _require(value == bound and record.get('unit_profile_after') == bound,
+             'missing, changed or contradictory declaration receipt')
+    if expected is not _UNSET:
+        _require(bound == expected, 'worker selection differs from launcher')
+    _require(versions == selected_config['recipe_versions'], 'reported recipe differs from selection')
+    if bound is None:
+        for phase in ('before', 'after'):
+            identities = record.get('installation_identity_'+phase, {})
+            _require(type(identities) is dict and all(not isinstance(identities.get(name), dict)
+                     or identities[name].get('version') == version for name, version in versions.items()),
+                     'unbound actual installation differs from default recipe')
+        return None
+    if record.get('backend') == 'jittor':
+        actual = {'installation_identity_before':record.get('installation_identity_before', {})}
+        check_candidate_requirements(selected_config, actual)
+        _require(record.get('unit_profile_dependency_check') == actual['unit_profile_dependency_check'],
+                 'candidate dependency proof differs from actual distribution metadata')
+    _require(type(record.get('execution_configuration')) is dict
+             and record['execution_configuration'].get('unit_profile') == bound,
+             'execution configuration omits selection')
+    if 'upstream_commit' in record:
+        _require(record['upstream_commit'] == bound['upstream_commit'], 'official source commit differs')
+    if 'launcher_exit_code' in record:
+        _require(record.get('launcher_unit_profile') == bound, 'launcher selection differs')
+    all_versions = dict(versions, **selected_config['_unit_extra_versions'])
+    for phase in ('before', 'after'):
+        identities = record.get('installation_identity_'+phase, {})
+        _require(type(identities) is dict and type(record.get('installation_identity_required')) is list
+                 and all(name in record['installation_identity_required']
+                     and type(identities.get(name)) is dict and identities[name].get('version') == version
+                     for name, version in all_versions.items()), 'actual installed recipe or extra identity differs')
+    if record.get('exit_code') == 0:
+        complete = {node for file in record['selected_nodes'] for node in bound['declaration']['files'][file]['nodes']}
+        _require(type(record.get('collected')) is list and set(record['collected']) == complete
+                 and len(record['collected']) == len(complete), 'successful collection is not the complete selected files')
+    if measurement:
+        sources = record.get('measurement_source_sha256', {})
+        _require(sources.get(DECLARATION) == bound['sha256']
+                 and sources.get(SOURCE) == _sha((ROOT/SOURCE).read_bytes()),
+                 'missing or changed profile measurement source')
+    return bound
+
+
+def check_candidate_requirements(config, record):
+    """Check the real downstream Requires-Dist before importing any framework."""
+    from email.parser import BytesParser
+    from packaging.requirements import Requirement
+    before = record['installation_identity_before']
+    owner = config['package']
+    metadata = Path(before[owner]['metadata_directory']['path'])/'METADATA'
+    payload = metadata.read_bytes()
+    _require(_sha(payload) == before[owner]['metadata_files']['METADATA']['sha256'],
+             'candidate metadata changed before dependency check')
+    errors = []
+    for text in BytesParser().parsebytes(payload).get_all('Requires-Dist', []):
+        requirement = Requirement(text)
+        if requirement.marker is not None and not requirement.marker.evaluate({'extra':''}):
+            continue
+        name = requirement.name.lower().replace('_', '-')
+        value = before.get(name)
+        if value is None or not requirement.specifier.contains(value['version'], prereleases=True):
+            errors.append({'dependency':name, 'required':str(requirement.specifier),
+                           'installed':value.get('version') if value else None})
+    record['unit_profile_dependency_check'] = {'owner':owner, 'verified':not errors, 'errors':errors}
+    _require(not errors, 'candidate installed Requires-Dist conflicts with selected recipe')
