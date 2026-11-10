@@ -13,17 +13,36 @@
       "sdk_api": "Unchanged swift.utils.safe_snapshot_download(model,download_model=False)",
       "method": "Processor assets only; no model loader, installation, original tests, numerical or device execution",
       "models": [
-        "deepseek-ai/DeepSeek-V4-Flash-0731", "moonshotai/Kimi-K3", "meta-models/Muse-Glimmer-30B",
-        "deepseek-ai/DeepSeek-V2.5-1210", "Qwen/Qwen2.5-Math-RM-72B", "MiniMax/MiniMax-Text-01",
-        "MiniMax/MiniMax-VL-01", "deepseek-ai/DeepSeek-V3.1", "Qwen/Qwen3.6-35B-A3B"
+        "deepseek-ai/DeepSeek-V4-Flash-0731",
+        "moonshotai/Kimi-K3",
+        "meta-models/Muse-Glimmer-30B",
+        "deepseek-ai/DeepSeek-V2.5-1210",
+        "Qwen/Qwen2.5-Math-RM-72B",
+        "MiniMax/MiniMax-Text-01",
+        "MiniMax/MiniMax-VL-01",
+        "deepseek-ai/DeepSeek-V3.1",
+        "Qwen/Qwen3.6-35B-A3B"
       ],
-      "payload_files": 183,
+      "payload_files": 173,
       "payload_bytes": 204437808,
       "installation_versions": {
-        "accelerate": "1.10.1", "datasets": "3.6.0", "jittor": null, "jittor-compat": null,
-        "jittor-ms-swift": null, "modelscope": "1.40.3", "ms-swift": "4.5.2", "numpy": "1.26.4",
-        "peft": "0.17.1", "torch": "2.7.1", "torch-npu": "2.7.1.post2", "transformers": "4.57.6",
-        "trl": "0.26.2", "huggingface-hub": "0.36.2", "tokenizers": "0.22.2", "pyarrow": "19.0.1", "msgspec": "0.19.0"
+        "accelerate": "1.10.1",
+        "datasets": "3.6.0",
+        "jittor": null,
+        "jittor-compat": null,
+        "jittor-ms-swift": null,
+        "modelscope": "1.40.3",
+        "ms-swift": "4.5.2",
+        "numpy": "1.26.4",
+        "peft": "0.17.1",
+        "torch": "2.7.1",
+        "torch-npu": "2.7.1.post2",
+        "transformers": "4.57.6",
+        "trl": "0.26.2",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.22.2",
+        "pyarrow": "19.0.1",
+        "msgspec": "0.19.0"
       },
       "artifacts_sha256": {
         "progress": "7abbd0f5c1c765a33f10035d007df92dc766f86e905ece645c45a2178c950aa7",
@@ -35,9 +54,49 @@
         "submission": "e40632b3100b7ca8c4947a3fd9a7a4aa8fd8c588035e57f2024ee86b295c3e22",
         "batch": "d60dd190d35f0617b21f86c9428dbd8b7eb3c6ae525161997e5d426b7c91280f"
       },
-      "live_inputs": ["http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png"],
+      "live_inputs": [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png"
+      ],
       "source_history_limit": "The v23 generator asserted before/after Swift source equality; only completion's single 532-file map was retained. No separate before source map exists.",
-      "scope": "Processor preparation provenance only; live Hub metadata and the original MiniMax URL remain live; no original test, numerical or device acceptance."
+      "scope": "Processor preparation provenance only; live Hub metadata and the original MiniMax URL remain live; no original test, numerical or device acceptance.",
+      "model_payloads": {
+        "deepseek-ai/DeepSeek-V4-Flash-0731": {
+          "files": 27,
+          "bytes": 12128941
+        },
+        "moonshotai/Kimi-K3": {
+          "files": 25,
+          "bytes": 62903887
+        },
+        "meta-models/Muse-Glimmer-30B": {
+          "files": 13,
+          "bytes": 28396238
+        },
+        "deepseek-ai/DeepSeek-V2.5-1210": {
+          "files": 11,
+          "bytes": 7392341
+        },
+        "Qwen/Qwen2.5-Math-RM-72B": {
+          "files": 13,
+          "bytes": 11660251
+        },
+        "MiniMax/MiniMax-Text-01": {
+          "files": 23,
+          "bytes": 20602028
+        },
+        "MiniMax/MiniMax-VL-01": {
+          "files": 32,
+          "bytes": 21361770
+        },
+        "deepseek-ai/DeepSeek-V3.1": {
+          "files": 15,
+          "bytes": 16907589
+        },
+        "Qwen/Qwen3.6-35B-A3B": {
+          "files": 14,
+          "bytes": 23084763
+        }
+      }
     }
   }
 }

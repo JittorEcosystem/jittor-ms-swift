@@ -46,6 +46,8 @@ def processor_fixture(tmp_path,monkeypatch):
         rows.append(dict(model=name,status='downloaded',download_model=False,requested_revision=None,
             source=profile['source_commit'],sdk_api=profile['sdk_api'],started_at='fixture-start',finished_at='fixture-end',
             candidate_device_support=False,snapshot_path=str(snapshot.resolve()),files=files))
+    profile['model_payloads']={row['model']:{'files':len(row['files']),
+        'bytes':sum(value['bytes'] for value in row['files'].values())} for row in rows}
     profile.update(payload_files=sum(len(row['files']) for row in rows),
         payload_bytes=sum(value['bytes'] for row in rows for value in row['files'].values()))
     evidence=tmp_path/'originals';evidence.mkdir()

@@ -121,6 +121,9 @@ def _models(documents,profile):
                      value['bytes']>=0 and type(value['sha256']) is str and re.fullmatch('[0-9a-f]{64}',value['sha256']),
                      'invalid payload identity')
             total_bytes+=value['bytes'];total_files+=1
+        _require(profile.get('model_payloads',{}).get(row['model'])==
+                 {'files':len(files),'bytes':sum(value['bytes'] for value in files.values())},
+                 'per-model payload count or capacity differs')
         table.append({'model':row['model'],'snapshot_path':str(snapshot),'files':files})
     _require(total_files==profile['payload_files'] and total_bytes==profile['payload_bytes'],'payload count or capacity differs')
     return table

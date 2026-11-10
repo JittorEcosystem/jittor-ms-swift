@@ -14,8 +14,12 @@ from _processor_fixture import processor_fixture,save
 def test_production_profile_locks_real_batch_and_sdk_without_server_paths():
     value=json.loads(processor.PROFILE_LOCK.read_bytes())['profiles']['swift-processors-7768-v1']
     assert value['source_commit']=='4e1143b530770784a3dbd8806e31ad6a3d2a1ec9'
-    assert value['job']==7768 and len(value['models'])==9 and value['payload_files']==183
+    assert value['job']==7768 and len(value['models'])==9 and value['payload_files']==173
     assert value['payload_bytes']==204437808 and value['installation_versions']['trl']=='0.26.2'
+    assert list(value['model_payloads'])==value['models']
+    assert [entry['files'] for entry in value['model_payloads'].values()]==[27,25,13,11,13,23,32,15,14]
+    assert sum(entry['files'] for entry in value['model_payloads'].values())==value['payload_files']
+    assert sum(entry['bytes'] for entry in value['model_payloads'].values())==value['payload_bytes']
     assert len(value['artifacts_sha256'])==8
     assert value['sdk_source_sha256']==upstream_inventory.expected_payload()[value['sdk_source']]
     assert '/home/' not in json.dumps(value)
@@ -123,3 +127,15 @@ def test_envelope_creation_never_overwrites_history_or_writes_into_models(tmp_pa
     with pytest.raises(ValueError,match='snapshots or installations'):
         processor.create_envelope(item.profile_id,item.artifacts,Path(item.rows[0]['snapshot_path'])/'new.json')
     assert old=={name:path.read_bytes() for name,path in item.artifacts.items()}
+
+
+@pytest.mark.parametrize('field',['files','bytes'])
+def test_reviewed_per_model_counts_cannot_be_substituted_by_matching_total(tmp_path,monkeypatch,field):
+    item=processor_fixture(tmp_path,monkeypatch)
+    first,second=item.profile['models'][:2]
+    item.profile['model_payloads'][first][field]+=1
+    item.profile['model_payloads'][second][field]-=1
+    assert sum(v[field] for v in item.profile['model_payloads'].values())==item.profile['payload_files' if field=='files' else 'payload_bytes']
+    save(processor.PROFILE_LOCK,dict(schema_version=1,profiles={item.profile_id:item.profile}))
+    result=asset_access.snapshot(item.manifest)
+    assert not result['verified'] and 'per-model' in result['errors'][0]['error']

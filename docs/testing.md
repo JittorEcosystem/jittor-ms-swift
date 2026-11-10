@@ -74,7 +74,9 @@ launcher 与 worker 均在执行前后核验声明缓存根下的文件哈希，
 
 processor-only 输入使用显式 `input_receipts` 项 `{ "kind": "processor-only-v1", "path": "/external/envelope.json", "sha256": "..." }`；省略 kind 或显式 `dataset` 保留原 dataset 契约。`tools/processor_inputs.py` 将保留的原始记录组织为新的 observer-derived envelope，不调用 SDK，也不改写准备历史。经审阅的 profile 固定 progress、completion、安装前后、生成器、终态、提交记录及 batch 八份原件哈希、producer 来源、完整模型名单和 SDK 身份。未知 kind/profile、证据变化、准备失败或未完成、非空 policy events、安装差异、模型/路径/哈希矛盾及不可变载荷缺失均拒绝；同时重开原安装元数据和完整 Swift 源码，TRL 保持0.26.2。
 
-首个 `swift-processors-7768-v1` profile 覆盖九个真实 `safe_snapshot_download(download_model=False)` snapshot，共183文件、204437808字节，包括 tokenizer/configuration、远程 Python 代码及 encoding golden，没有 `.bin` 或 `.safetensors` 权重载荷。全部原载荷均须不可变，并与完整 snapshot 盘点一致；仅精确的 `.msc`/`.mvn` 和 lock 缓存记账文件可变，仍保留完整缓存前后事实和差异。原183文件本身不含这些记账文件。v23 生成器实际断言过 Swift 源码前后相等，但只保留 completion 中的一份532文件 map；观察器不补造独立历史 before-map。实时 Hub 元数据及原 MiniMax 猫图 URL 仍属实时输入。准备回执不证明后续全部在线输入不可变，不授予原测试、数值或设备支持；CI host fixture 只用临时文件，不依赖服务器路径、模型或框架。
+首个 `swift-processors-7768-v1` profile 覆盖九个真实 `safe_snapshot_download(download_model=False)` snapshot，共173文件、204437808字节，包括 tokenizer/configuration、远程 Python 代码及 encoding golden，没有 `.bin` 或 `.safetensors` 权重载荷。全部原载荷均须不可变，并与完整 snapshot 盘点一致；仅精确的 `.msc`/`.mvn` 和 lock 缓存记账文件可变，仍保留完整缓存前后事实和差异。原173文件本身不含这些记账文件。v23 生成器实际断言过 Swift 源码前后相等，但只保留 completion 中的一份532文件 map；观察器不补造独立历史 before-map。实时 Hub 元数据及原 MiniMax 猫图 URL 仍属实时输入。准备回执不证明后续全部在线输入不可变，不授予原测试、数值或设备支持；CI host fixture 只用临时文件，不依赖服务器路径、模型或框架。
+
+该 profile 在原准备计算节点的文件系统命名空间重新打开安装身份，路径、device、inode、时间及内容全部严格相等；其他客户端的 `st_dev` 差异也不会被过滤或改写。跨节点当前安装匹配未经证明时必须拒绝。
 
 ## 固定训练协议（从主仓迁入）
 
