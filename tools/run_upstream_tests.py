@@ -12,6 +12,7 @@ from upstream_inventory import ROOT, SNAPSHOT, LIBRARY, check
 from worker_process import run_worker
 from test_materializer import materialize_tests, verify_materialized_assets, check_sources
 import asset_access
+import argument_inputs
 
 def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
@@ -50,13 +51,15 @@ def measurement_sources(binding):
         elif binding.get('integration_source_sha256') != {}:
             raise ValueError('Native selection has a nonempty integration inventory')
         result[integration_tool] = hashlib.sha256((ROOT/integration_tool).read_bytes()).hexdigest()
-    for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json'):
+    for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json', ROOT/'tools/argument_inputs.py', ROOT/'support/argument-input-profiles.json'):
         result[source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
     return result
 
 
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
-            allow_network_assets=False, asset_manifest=None, profile=None):
+            allow_network_assets=False, asset_manifest=None, profile=None, argument_state=None):
+    if argument_state is not None:
+        argument_state = str(Path(argument_state).resolve())
     path = Path(evidence).resolve()
     if path.exists() or path == ROOT or ROOT in path.parents:
         raise ValueError('Evidence must be a new external file')
@@ -64,6 +67,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     if collect_only:
         record['kind'] = 'official-collection'
     record.update(backend=backend, device=device, requested_unit_profile=profile,
+                  requested_argument_state=argument_state,
                   seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
     record['execution_configuration'] = {name:os.environ.get(name) for name in
@@ -82,6 +86,12 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         record['unit_profile'] = binding
         record['unit_profile_after'] = binding
         record['execution_configuration']['unit_profile'] = binding
+        if argument_state is not None:
+            if collect_only:
+                raise ValueError('Argument state is for original constructor execution, not collection')
+            inputs = argument_inputs.capture(argument_state,backend,device,nodes,binding,default_device)
+            record['argument_state_before'] = argument_inputs.verify_materialized(Path.cwd(),inputs)
+            record['execution_configuration']['argument_state_input'] = record['argument_state_before']
         record['asset_access_policy_before'] = asset_access.policy(allow_network_assets,asset_manifest)
         record['execution_configuration']['asset_access_policy'] = record['asset_access_policy_before']
         if allow_network_assets:
@@ -163,6 +173,19 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             record.update(error=str(error), error_type=type(error).__name__, exit_code=1)
         if tracer is not None:
             record['node_placement'] = tracer.placements
+        if argument_state is not None:
+            try:
+                inputs = argument_inputs.capture(argument_state,backend,device,nodes,
+                                                record.get('unit_profile'),default_device)
+                record['argument_state_after'] = argument_inputs.verify_materialized(Path.cwd(),inputs)
+                if record['argument_state_before'] != record['argument_state_after']:
+                    raise ValueError('Original argument input changed during execution')
+            except Exception as failure:
+                asset_error = failure
+                record.setdefault('argument_state_errors',[]).append({'error_type':type(failure).__name__,'error':str(failure)})
+                record['exit_code'] = 1
+                if error is None:
+                    record.update(error=str(failure),error_type=type(failure).__name__)
         try:
             record['asset_access_policy_after'] = asset_access.policy(allow_network_assets,asset_manifest)
             if allow_network_assets:
@@ -233,12 +256,15 @@ def main():
     p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
     p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
     p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
+    p.add_argument('--argument-state', type=Path, help='Reviewed genuine SDK argument-only state for the complete Native Megatron smoke file; contains no weights')
     p.add_argument('--output', type=Path, required=True, help='New external evidence JSON; never overwritten')
     args = p.parse_args()
     if args.timeout <= 0:
         p.error('--timeout must be positive')
     if bool(args.allow_network_assets) != bool(args.asset_manifest):
         p.error('--allow-network-assets and --asset-manifest must be used together')
+    if args.argument_state is not None and args.collect_only:
+        p.error('--argument-state requires original constructor execution, not collection')
     nodes = selection(args.suite, args.node, args.all_official_tests)
     if args.output.exists() or ROOT == args.output.resolve() or ROOT in args.output.resolve().parents:
         p.error('Output must be a new file outside the repository')
@@ -267,11 +293,16 @@ def main():
     input_assets = {}
     expected_policy = None
     expected_profile = None
+    argument_state = {}
+    expected_argument = None
     try:
         from unit_profiles import resolve
         if args.profile is not None and (args.suite or args.all_official_tests):
             raise ValueError('Unit profile requires explicit complete file selection')
         _, expected_profile = resolve(json.loads((ROOT/'compatibility.json').read_text()), args.profile, nodes, backend=args.backend)
+        if args.argument_state is not None:
+            expected_argument = argument_inputs.capture(args.argument_state,args.backend,args.device,
+                                                       nodes,expected_profile,args.default_device)
         expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env)
         if args.allow_network_assets:
             input_assets['before'] = asset_access.snapshot(args.asset_manifest)
@@ -280,16 +311,28 @@ def main():
         with tempfile.TemporaryDirectory(prefix='swift-official-') as directory:
             work = Path(directory)
             materialization['before'] = materialize_tests(work,nodes)
+            if expected_argument is not None:
+                argument_state['before'] = argument_inputs.materialize(work,expected_argument)
             env['PYTHONPATH'] = os.pathsep.join(filter(None,[env.get('PYTHONPATH'),str(ROOT/'tools'),str(work)]))
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
                        args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
             if args.profile is not None:
                 options.append(args.profile)
+            if args.argument_state is not None:
+                if args.profile is None:
+                    options.append(None)
+                options.append(str(args.argument_state.resolve()))
             launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                 env=env,cwd=work,timeout=args.timeout)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
             materialization['after'] = verify_materialized_assets(work,nodes,expected=materialization['before'])
+            if expected_argument is not None:
+                current = argument_inputs.capture(args.argument_state,args.backend,args.device,
+                                                  nodes,expected_profile,args.default_device)
+                argument_state['after'] = argument_inputs.verify_materialized(work,current)
+                if argument_state['after'] != argument_state['before']:
+                    raise ValueError('Argument state changed between parent preparation and closure')
     except subprocess.TimeoutExpired:
         code, launch_error_type = 124, 'TimeoutExpired'
         launch_error = 'Official test worker exceeded its declared wall-clock limit'
@@ -306,6 +349,7 @@ def main():
                 launch_error = launch_error or 'External input manifest failed after worker execution'
     record = {'kind':'official-collection' if args.collect_only else 'official-tests',
               'backend':args.backend,'device':args.device,'requested_unit_profile':args.profile,'collected':[],'reports':[],
+              'requested_argument_state':str(args.argument_state.resolve()) if args.argument_state else None,
               'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
     record['file_collection'] = {node.split('::',1)[0]:{'collection_outcome':'not_completed',
         'collected_nodes':0,'execution':'not_executed'} for node in nodes}
@@ -334,6 +378,12 @@ def main():
                     record['exit_code'] = code
                     record.setdefault('worker_receipt_error',
                                       'Successful worker receipt contradicts input access policy evidence')
+                try:
+                    child['launcher_argument_state'] = argument_state
+                    argument_inputs.verify_record(child,argument_state.get('before'))
+                except (ValueError,OSError,KeyError,TypeError) as error:
+                    code = code or 1
+                    record.update(exit_code=code,worker_receipt_error=str(error))
         except (ValueError, OSError) as error:
             code = code or 1
             record.update(exit_code=code,worker_receipt_error=str(error))
@@ -346,6 +396,7 @@ def main():
     record['launcher_asset_access_policy'] = expected_policy
     record['launcher_network_assets'] = input_assets
     record['test_materialization'] = materialization
+    record['launcher_argument_state'] = argument_state
     if launch is not None:
         record['worker_process_exit_code'] = launch['worker_process_exit_code']
         record['process_control'] = launch['process_control']

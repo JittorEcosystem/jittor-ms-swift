@@ -94,6 +94,17 @@ profile 保留原 backend/device 接口及 Core C1来源/硬件守卫；processo
 
 此配置不保证20个方法体可达：新进程空 CUDA/ASCEND masks 下，TorchNPU availability 为 false，Swift 跳过 MindSpeed adaptor；真实 Bridge 的无条件 TE import 可能先使原 Megatron 类四 skip。Ray 的函数内 Megatron 导入还可能原样 early-return；原 checkpoint 路径、Message 与 Python3.11 asyncio.coroutine 问题均不补造或改写。unset mask 不等于空 mask，晚改 mask 不消除缓存；若以后需要可见NPU依赖，必须另行分配真实资源并保留副作用。该 profile 不限定 CPU，仍使用显式 device 选择和实际硬件守卫；CPU 全隐藏与 Native Ascend 原生 MindSpeed adaptor 路径各需独立实证，CPU 原 skip 不能推为 Megatron 不可执行。真实 checkpoint 是否需要转换须依据原异常另行核查，不创建空目录或替代输入。此源码/host 配置不增加 adapter、模型、训练、数值或设备支持，旧失败和冻结配方历史保持原身份。
 
+**真实参数状态输入。** 原完整 Megatron 参数 smoke 文件可显式增加 `--argument-state "$ARGUMENT_STATE_MANIFEST"`，仅适用于 Native `torch`、`ascend`、`optional-native-megatron-ray`、完整 `tests/megatron/test_megatron_args.py`，且不接受 collection、节点子集或默认设备覆盖。`support/argument-input-profiles.json` 的 `megatron-argument-state-7882-v1` 锁定一次真实 `MegatronSftArguments(...).save_args()` 生产：15份原始来源文件、完整安装身份、532份 Swift 源码、实际作业终态与进程收尾、两份906字节配置及原37,856字节 `args.json`。外部 schema1 manifest 的 kind 为 `genuine-megatron-argument-input-v1`，包含该 `profile_id`、完整 `artifacts` 的绝对路径/SHA256，以及 `argument_file` 的绝对路径/SHA256；不能通过修改 manifest 中的哈希替换受审生产文件。
+
+```bash
+"$NATIVE_PYTHON" tools/run_upstream_tests.py --backend torch --device ascend \
+  --profile optional-native-megatron-ray \
+  --node tests/megatron/test_megatron_args.py \
+  --argument-state "$ARGUMENT_STATE_MANIFEST" --output "$STATE/original-megatron-args.json"
+```
+
+协调者须保留真实生产环境与全部原收据，并先正规分配 NPU、配置 CANN；工具不会伪造安装版本或设备。launcher 在临时测试目录旁只复制 SDK 原字节 `args.json`，worker 与 raw auditor 重开原生产、安装、配置及参数来源，校验父子进程一致的输入前后收据。目录 `Qwen2-7B-Instruct-mcore` 的拼写来自原测试，但输入明确只是参数状态，**没有 MCore 权重，不是训练 checkpoint**；不执行模型转换或补写参数字段，也不能用于训练文件。原四个方法及断言全部保留；原 `sequence_parallel_size` 字段不一致等失败仍必须如实返回。参数输入验证与 host 检查不代表原测试通过或新增设备支持，默认配方和其他历史输入规则保持各自范围。
+
 ## 固定训练协议（从主仓迁入）
 
 完整数值协议由本仓 `tools/training/` 和 `tools/run_training_protocol.py` 维护；不依赖主仓测试目录，也不复制测速入口。`benchmark.py` 仍负责测速；本协议检查同权重、种子 0/7/19、完整请求梯度和三步参数轨迹。

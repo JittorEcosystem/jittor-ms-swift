@@ -59,7 +59,7 @@ def test_source_failure_still_writes_a_new_external_failure_record(tmp_path, mon
     assert set(record['measurement_source_sha256']) == {
         'tools/run_upstream_tests.py','tools/runtime_context.py','tools/runtime_projection.py','tools/device_runtime.py',
         'tools/unit_evidence.py','tools/unit_recipe.py','tools/worker_process.py','tools/posix_worker.py',
-        'tools/test_materializer.py','tools/asset_access.py','tools/processor_inputs.py','support/processor-input-profiles.json','tools/unit_profiles.py','support/unit-profiles.json','upstream/test-assets.json','upstream/snapshot/LICENSE',
+        'tools/test_materializer.py','tools/asset_access.py','tools/processor_inputs.py','support/processor-input-profiles.json','tools/unit_profiles.py','support/unit-profiles.json','tools/argument_inputs.py','support/argument-input-profiles.json','upstream/test-assets.json','upstream/snapshot/LICENSE',
         'upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_colocate.yaml',
         'upstream/test-assets/examples/ray/gkd/rollout_colocate_teacher_standalone.yaml',
         'upstream/test-assets/examples/ray/gkd/rollout_separate_teacher_colocate.yaml'}

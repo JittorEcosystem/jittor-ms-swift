@@ -397,6 +397,8 @@ def audit_run(record, expected_test_sources=None):
     try:
         from unit_profiles import verify_record
         unit_profile = verify_record(record)
+        from argument_inputs import verify_record as verify_argument_record
+        argument_state = verify_argument_record(record)
         if unit_profile is not None:
             from runtime_context import installation_receipt_valid
             _require(installation_receipt_valid(record), 'Unit profile installation identity is invalid')
@@ -421,7 +423,7 @@ def audit_run(record, expected_test_sources=None):
     return {'schema_version':1, 'kind':'official-test-trace-audit', 'audit_status':'integrity_verified',
             'backend':record['backend'], 'device':record['device'], 'upstream_commit':record['upstream_commit'],
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,
-            'fallback_check':fallback, 'unit_profile':unit_profile,
+            'fallback_check':fallback, 'unit_profile':unit_profile, 'argument_state_input':argument_state,
             'node_count':len(nodes), 'device_eligible_node_count':sum(node['eligible_for_device_claim'] for node in nodes.values()),
             'nodes':nodes, 'device_support_granted':False,
             'auditor_sha256':_file_sha(__file__),
