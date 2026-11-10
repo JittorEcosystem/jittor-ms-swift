@@ -140,6 +140,13 @@ def snapshot(manifest, expected=None):
                     or actual['bytes'] != item['bytes'] or actual['sha256'] != item['sha256']):
                 raise ValueError('Immutable input file changed or is missing: ' + relative.as_posix())
         for item in data['input_receipts']:
+            kind=item.get('kind','dataset')
+            if kind=='processor-only-v1':
+                from processor_inputs import validate
+                result['input_receipts'].append(validate(item,roots,result['cache_files'],data['immutable_files']))
+                continue
+            if kind!='dataset':
+                raise ValueError('Unknown input preparation receipt kind')
             receipt = _external(item['path'])
             digest, original = _json_file(receipt)
             if digest != item['sha256']:

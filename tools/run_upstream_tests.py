@@ -168,7 +168,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             if error is None:
                 record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py'):
+        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json'):
             if source.is_file():
                 record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
             else:
