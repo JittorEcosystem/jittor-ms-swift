@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "profiles": {
     "modern-processor-only": {
       "recipe_versions": {
@@ -68,7 +68,73 @@
         "module": "jittor_ms_swift_modern_unit_recipe",
         "version": "0.1.0",
         "source_root": "recipes/modern-processor"
-      }
+      },
+      "allowed_backends": [
+        "torch",
+        "jittor"
+      ]
+    },
+    "optional-native-megatron-ray": {
+      "allowed_backends": [
+        "torch"
+      ],
+      "integration": null,
+      "recipe_versions": {
+        "ms-swift": "4.5.2",
+        "transformers": "4.57.6",
+        "peft": "0.17.1",
+        "accelerate": "1.10.1",
+        "trl": "0.26.2",
+        "msgspec": "0.19.0",
+        "numpy": "1.26.0",
+        "pyarrow": "19.0.1",
+        "datasets": "3.6.0"
+      },
+      "extra_versions": {
+        "mindspeed": "0.16.0",
+        "megatron-core": "0.16.0",
+        "mcore-bridge": "1.6.3",
+        "ray": "2.60.0",
+        "triton-ascend": "3.2.0",
+        "huggingface-hub": "0.36.2",
+        "torch": "2.7.1",
+        "torch-npu": "2.7.1.post2",
+        "pyyaml": "6.0.3",
+        "modelscope": "1.40.3"
+      },
+      "files": {
+        "tests/megatron/test_megatron_args.py": {
+          "sha256": "d1074bacf29e4265e008cb025d8abdcb09c94c74e5aa403c20aced15384b878f",
+          "nodes": [
+            "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_import",
+            "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_sft_args_construction",
+            "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_rlhf_args_construction",
+            "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_base_args_fields"
+          ]
+        },
+        "tests/megatron/test_ray_gkd.py": {
+          "sha256": "a2d4c43ef0b2e2aa0bb58f1e7da1d4a57a55f3918dfeda29aaaf17bdd86e956b",
+          "nodes": [
+            "tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad",
+            "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+            "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+            "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+            "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target",
+            "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+            "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+            "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+            "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+            "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+            "tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels",
+            "tests/megatron/test_ray_gkd.py::test_example_yaml_config_contracts",
+            "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+            "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+            "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises",
+            "tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler"
+          ]
+        }
+      },
+      "purpose": "Explicit Native PyTorch optional-dependency observation of two complete pinned official files. Preserve original failures/skips/early returns; no Core/candidate, training or device support is established."
     }
   }
 }

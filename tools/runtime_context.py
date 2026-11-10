@@ -426,7 +426,7 @@ def runtime(backend, device, library, version, record=None, profile=None, select
     config = json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text())
     record.update(backend=backend, device=device, library=library, requested_library_version=version)
     from unit_profiles import resolve
-    config, selected_profile = resolve(config, profile, selected_nodes)
+    config, selected_profile = resolve(config, profile, selected_nodes, backend=backend)
     if profile is not None:
         import copy
         record['unit_profile'] = copy.deepcopy(selected_profile)
@@ -462,7 +462,7 @@ def runtime(backend, device, library, version, record=None, profile=None, select
                         bind_import(config, record['unit_profile_integration_after'])
                         if record['unit_profile_integration_after'] != record['unit_profile_integration_before']:
                             raise RuntimeError('Selected integration payload changed during execution')
-                    _, after_profile = resolve(json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text()), profile, selected_nodes)
+                    _, after_profile = resolve(json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_text()), profile, selected_nodes, backend=backend)
                     record['unit_profile_after'] = after_profile
                     if after_profile != selected_profile or record.get('unit_profile') != selected_profile:
                         raise RuntimeError('Unit profile declaration or receipt changed')

@@ -16,7 +16,7 @@ def check_recipe(artifacts):
     from unit_integration import _requirements, source_inventory
     compat=json.loads((ROOT/'compatibility.json').read_bytes())
     declaration=json.loads((ROOT/'support/unit-profiles.json').read_bytes())['profiles']['modern-processor-only']
-    config,_=resolve(compat,'modern-processor-only',list(declaration['files']))
+    config,_=resolve(compat,'modern-processor-only',list(declaration['files']),backend='jittor')
     selection=config['_unit_integration'];root=ROOT/selection['source_root']
     project=tomllib.loads((root/'pyproject.toml').read_text(encoding='utf-8'))['project']
     if artifacts is None:return

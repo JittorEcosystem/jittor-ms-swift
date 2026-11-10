@@ -38,7 +38,7 @@ def write_record(site, owner, module):
 
 @pytest.fixture
 def installed_recipe(tmp_path, monkeypatch):
-    config, binding = profiles.resolve(CONFIG, NAME, [FILES[0]])
+    config, binding = profiles.resolve(CONFIG, NAME, [FILES[0]], backend="jittor")
     site = tmp_path/'site'
     versions = dict(config['recipe_versions'], **config['_unit_extra_versions'],
                     **{'jittor':'2.0.2', 'jittor-compat':'2.0.2', config['package']:config['version']})
@@ -175,7 +175,7 @@ def test_old_real_integration_requires_dist_still_conflicts_with_modern_recipe(i
 
 @pytest.mark.parametrize('root', ['../outside', '/outside', 'recipes/../../outside', 'recipes\\outside', 'C:/outside'])
 def test_declared_source_root_cannot_escape_checkout(root):
-    config, _ = profiles.resolve(CONFIG, NAME, [FILES[0]])
+    config, _ = profiles.resolve(CONFIG, NAME, [FILES[0]], backend="jittor")
     value = dict(config['_unit_integration'], source_root=root)
     with pytest.raises(ValueError, match='contained recipe'):
         integration.source_inventory(value)

@@ -39,6 +39,22 @@ def seed_value(value):
         raise argparse.ArgumentTypeError('seed must fit PYTHONHASHSEED and NumPy: 0 through 2**32-1')
     return value
 
+def measurement_sources(binding):
+    """Measure the actual workflow; Native null integration has no payload."""
+    result = {}
+    if isinstance(binding, dict):
+        from unit_integration import source_inventory, SOURCE as integration_tool
+        integration = binding['declaration']['integration']
+        if integration is not None:
+            result.update(source_inventory(integration))
+        elif binding.get('integration_source_sha256') != {}:
+            raise ValueError('Native selection has a nonempty integration inventory')
+        result[integration_tool] = hashlib.sha256((ROOT/integration_tool).read_bytes()).hexdigest()
+    for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json'):
+        result[source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
+    return result
+
+
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
             allow_network_assets=False, asset_manifest=None, profile=None):
     path = Path(evidence).resolve()
@@ -47,7 +63,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     record = {'kind': 'official-tests', 'exit_code': 1, 'collected': [], 'reports': [], 'collection_errors': []}
     if collect_only:
         record['kind'] = 'official-collection'
-    record.update(seed=seed, default_device_scope=bool(default_device),
+    record.update(backend=backend, device=device, requested_unit_profile=profile,
+                  seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
     record['execution_configuration'] = {name:os.environ.get(name) for name in
         ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES',
@@ -61,7 +78,7 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
     os.environ.update(asset_access.offline_environment(allow_network_assets))
     try:
         from unit_profiles import resolve
-        _, binding = resolve(json.loads((ROOT/'compatibility.json').read_text()), profile, nodes)
+        _, binding = resolve(json.loads((ROOT/'compatibility.json').read_text()), profile, nodes, backend=backend)
         record['unit_profile'] = binding
         record['unit_profile_after'] = binding
         record['execution_configuration']['unit_profile'] = binding
@@ -175,15 +192,14 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                 record.update(error=str(failure),error_type=type(failure).__name__)
         record['measurement_source_sha256'] = {}
         binding = record.get('unit_profile')
-        if isinstance(binding, dict) and 'integration_source_sha256' in binding:
-            from unit_integration import source_inventory, SOURCE as integration_tool
-            record['measurement_source_sha256'].update(source_inventory(binding['declaration']['integration']))
-            record['measurement_source_sha256'][integration_tool] = hashlib.sha256((ROOT/integration_tool).read_bytes()).hexdigest()
-        for source in (Path(__file__), ROOT/'tools/runtime_context.py', ROOT/'tools/runtime_projection.py', ROOT/'tools/device_runtime.py', ROOT/'tools/unit_evidence.py', ROOT/'tools/unit_recipe.py', ROOT/'tools/worker_process.py', ROOT/'tools/posix_worker.py', ROOT/'tools/test_materializer.py', ROOT/'tools/asset_access.py', ROOT/'tools/processor_inputs.py', ROOT/'support/processor-input-profiles.json', ROOT/'tools/unit_profiles.py', ROOT/'support/unit-profiles.json'):
-            if source.is_file():
-                record['measurement_source_sha256'][source.relative_to(ROOT).as_posix()] = hashlib.sha256(source.read_bytes()).hexdigest()
-            else:
-                record.setdefault('missing_measurement_sources', []).append(str(source))
+        try:
+            record['measurement_source_sha256'] = measurement_sources(binding)
+        except Exception as failure:
+            asset_error = asset_error or failure
+            record.setdefault('measurement_source_errors', []).append({'error_type':type(failure).__name__, 'error':str(failure)})
+            record['exit_code'] = 1
+            if error is None and not record.get('error'):
+                record.update(error=str(failure), error_type=type(failure).__name__)
         try:
             sources=check_sources()['source_sha256']
             if record.get('test_asset_sources_after',{}).get('source_sha256',sources) != sources:
@@ -255,7 +271,7 @@ def main():
         from unit_profiles import resolve
         if args.profile is not None and (args.suite or args.all_official_tests):
             raise ValueError('Unit profile requires explicit complete file selection')
-        _, expected_profile = resolve(json.loads((ROOT/'compatibility.json').read_text()), args.profile, nodes)
+        _, expected_profile = resolve(json.loads((ROOT/'compatibility.json').read_text()), args.profile, nodes, backend=args.backend)
         expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env)
         if args.allow_network_assets:
             input_assets['before'] = asset_access.snapshot(args.asset_manifest)
@@ -289,7 +305,7 @@ def main():
                 launch_error_type = launch_error_type or 'ValueError'
                 launch_error = launch_error or 'External input manifest failed after worker execution'
     record = {'kind':'official-collection' if args.collect_only else 'official-tests',
-              'backend':args.backend,'device':args.device,'collected':[],'reports':[],
+              'backend':args.backend,'device':args.device,'requested_unit_profile':args.profile,'collected':[],'reports':[],
               'collection_errors':[],'selected_nodes':nodes,'exit_code':code or 1}
     record['file_collection'] = {node.split('::',1)[0]:{'collection_outcome':'not_completed',
         'collected_nodes':0,'execution':'not_executed'} for node in nodes}

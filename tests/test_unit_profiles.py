@@ -26,7 +26,7 @@ def measurements():
 
 def test_default_is_an_owned_unchanged_recipe_and_modern_changes_only_declared_versions():
  cfg,binding=profiles.resolve(CONFIG);assert cfg==CONFIG and cfg is not CONFIG and binding is None
- modern,binding=profiles.resolve(CONFIG,NAME,FILES)
+ modern,binding=profiles.resolve(CONFIG,NAME,FILES,backend="torch")
  assert modern['recipe_versions']==dict(CONFIG['recipe_versions'],transformers='5.15.1',peft='0.19.1')
  assert modern['_unit_extra_versions']=={'huggingface-hub':'1.5.0'}
  assert CONFIG['recipe_versions']['transformers']=='4.57.6' and CONFIG['recipe_versions']['trl']=='0.26.2'
@@ -35,12 +35,12 @@ def test_default_is_an_owned_unchanged_recipe_and_modern_changes_only_declared_v
 
 @pytest.mark.parametrize('name,nodes', [('unknown',FILES),(NAME,[FILES[0]+'::test_text']),(NAME,['tests/utils/test_rewards.py']),(NAME,FILES+FILES[:1]),(NAME,[])])
 def test_unknown_subsets_other_files_and_duplicates_are_rejected(name,nodes):
- with pytest.raises(ValueError):profiles.resolve(CONFIG,name,nodes)
+ with pytest.raises(ValueError):profiles.resolve(CONFIG,name,nodes,backend="torch")
 
 
 @pytest.fixture
 def modern_installation(tmp_path,monkeypatch):
- config,binding=profiles.resolve(CONFIG,NAME,[FILES[0]])
+ config,binding=profiles.resolve(CONFIG,NAME,[FILES[0]],backend="torch")
  versions=dict(config['recipe_versions'],**config['_unit_extra_versions']);versions.update(torch='2.7.1')
  paths={n:distribution(tmp_path/'site',n,v) for n,v in versions.items()}
  monkeypatch.syspath_prepend(str(tmp_path/'site'))
@@ -127,7 +127,7 @@ def test_profile_declaration_change_does_not_accept_resigned_hash(tmp_path,monke
  changed=json.loads(original);changed['profiles'][NAME]['recipe_versions']['trl']='0.27.0'
  (root/profiles.DECLARATION).write_text(json.dumps(changed))
  monkeypatch.setattr(profiles,'ROOT',root)
- with pytest.raises(ValueError,match='source guard'):profiles.resolve(CONFIG,NAME,FILES)
+ with pytest.raises(ValueError,match='source guard'):profiles.resolve(CONFIG,NAME,FILES,backend="torch")
 
 
 def test_legacy_raw_receipt_keeps_its_original_gate():

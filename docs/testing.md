@@ -88,6 +88,12 @@ profile 保留原 backend/device 接口及 Core C1来源/硬件守卫；processo
 
 任务协调者须在无 Jittor、无旧 `jittor-ms-swift` 父依赖的全新前缀中先正常安装真实 Core/compat C1，再正常安装新 recipe wheel、现代依赖和所需 vision 包，并执行完整 pip check；当前只交付源码与 host/包检查，未安装此前缀或授予运行支持。显式现代 candidate 即使处理 CPU 输入，也必须通过原 C1 VCS/RECORD、26源码和本地 bundle 来源守卫；来源选择不改变实际 Tensor device。旧集成包的 TF4.57.6/PEFT0.17.1 Requires-Dist 冲突仍拒绝，不篡改元数据、忽略依赖或复用旧环境。原 profile 证据保留其冻结声明与工具，不迁移到新源码。
 
+可选 Megatron/Ray 原单测使用 schema2 显式配方 `--profile optional-native-megatron-ray`，仅允许 `--backend torch`；launcher、worker、runtime 和 raw auditor 在工具导入任何 candidate 框架前核对同一 `allowed_backends`。该配方的 `integration=null` 表示真实 Native SDK，无需安装 Core 或 candidate recipe；收尾保留空 integration 载荷清单及完整工具/声明测量，原异常与安装前后事实仍落失败回执。modern profile 继续允许 torch/jittor，并保留实际 integration/RECORD/Requires-Dist/C1 来源约束；默认九配方完全不变。
+
+该可选配方只将 NumPy 固定为1.26.0，以满足真实 MindSpeed0.16.0 的 numpy<=1.26.0；其余默认八包及 TRL0.26.2不变，额外精确版本见 `support/unit-profiles.json`。仅接受 `tests/megatron/test_megatron_args.py` 四个原 unittest 方法及 `tests/megatron/test_ray_gkd.py` 十六个原函数的完整文件选择，逐文件或合选均可，禁止节点子集、suite/all111、未知 backend/profile 或任意版本覆盖。声明锁定原文件SHA与 qualified IDs；实际 unittest 顺序可以不同，但节点集合/数量/重复检查必须完整。三份原 YAML 与许可证由既有 materializer 原字节提供。
+
+此配置不保证20个方法体可达：新进程空 CUDA/ASCEND masks 下，TorchNPU availability 为 false，Swift 跳过 MindSpeed adaptor；真实 Bridge 的无条件 TE import 可能先使原 Megatron 类四 skip。Ray 的函数内 Megatron 导入还可能原样 early-return；原 checkpoint 路径、Message 与 Python3.11 asyncio.coroutine 问题均不补造或改写。unset mask 不等于空 mask，晚改 mask 不消除缓存；若以后需要可见NPU依赖，必须另行分配真实资源并保留副作用。该 profile 不限定 CPU，仍使用显式 device 选择和实际硬件守卫；CPU 全隐藏与 Native Ascend 原生 MindSpeed adaptor 路径各需独立实证，CPU 原 skip 不能推为 Megatron 不可执行。真实 checkpoint 是否需要转换须依据原异常另行核查，不创建空目录或替代输入。此源码/host 配置不增加 adapter、模型、训练、数值或设备支持，旧失败和冻结配方历史保持原身份。
+
 ## 固定训练协议（从主仓迁入）
 
 完整数值协议由本仓 `tools/training/` 和 `tools/run_training_protocol.py` 维护；不依赖主仓测试目录，也不复制测速入口。`benchmark.py` 仍负责测速；本协议检查同权重、种子 0/7/19、完整请求梯度和三步参数轨迹。
