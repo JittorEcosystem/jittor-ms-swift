@@ -36,6 +36,8 @@ candidate 保留框架启动前、bootstrap 边界和退出时的完整文件系
 
 验收要求每个节点完整 setup/call/teardown 真实通过、独立 oracle、数值断言审查以及双方逐节点张量驻留 trace。通用官方 runner 现按节点采集实际测试张量、来源、生命周期与进程范围，JSONL 原始 trace 和摘要均写入仓外。它不创建节点探针，不强制同步，不观测不透明的 C++ 临时值；未物化张量、纯主机节点及未完整观测的 worker 不会生成设备通过资格。详见[support 记录](../support/README.md)。
 
+观察器在完整写入、flush 和关闭 trace 后，以固定1MiB分块计算原文件 SHA256，再发布节点回执；文件大小不再决定哈希步骤的内存分配。全部原始行、顺序、观测数和哈希语义保持不变，不采样、不限制观测数、不缓存 Tensor 值。读取或关闭失败仍禁止发布成功回执；原始 trace 中的 passed 生命周期不能替代缺失的 worker 回执或独立审计。大文件哈希的 host 回归不授予模型、设备或整库验收。
+
 Ascend 使用 `--device ascend`，实际 Tensor device 为 `npu`，Jittor 构建与 dispatch 后端为 `acl`。在调度器分配的设备上显式设置 `ASCEND_RT_VISIBLE_DEVICES`（`srun` 可提供 `SLURM_STEP_GPUS`，不能假定 `SLURM_JOB_GPUS` 存在），加载已核验的 CANN 环境；两侧均记录真实板卡序列号、PCIe、原生扩展或安装回执及执行前后设备身份。`--default-device` 显式配置官方默认 Tensor 工厂到目标设备，显式 CPU 输入仍保持 CPU；记录 seed 和该作用域，不修改上游源码或将纯主机测试冒充 NPU 计算。
 
 当前配套 Transformers 固定为4.57.6，TRL 固定为0.26.2。固定 Swift 的 NPU patch 模块直接导入 `transformers.models.qwen3_vl_moe`，旧4.56.2配方会在原生参考侧产生收集错误；版本升级后的导入检查只证明该依赖断点已解除。探针先记录已物化 Tensor 的物理驻留，再执行标量 `.item()` 读回；测试观察器不读回 Tensor，仅缓存源码路径解析，并在节点结束时复核来源与路径绑定。全部文件使用 pytest importlib 导入模式，避免不同目录中的同名官方模块互相覆盖。
