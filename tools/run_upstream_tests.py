@@ -13,6 +13,7 @@ from worker_process import run_worker
 from test_materializer import materialize_tests, verify_materialized_assets, check_sources
 import asset_access
 import argument_inputs
+import generated_outputs
 
 def selection(suite, node, all_official=False):
     suites = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites']
@@ -271,6 +272,9 @@ def main():
     worker_output = args.output.resolve().with_suffix('.worker.json')
     if worker_output.exists():
         p.error('Worker receipt already exists; choose a new output prefix')
+    retained_outputs = args.output.resolve().with_suffix('.outputs')
+    if generated_outputs.expected_outputs(nodes) and retained_outputs.exists():
+        p.error('Generated diagnostic directory already exists; choose a new output prefix')
     if args.suite:
         suite = json.loads((ROOT / 'support/upstream-suites.json').read_text())['suites'][args.suite]
         if args.device != suite['device']:
@@ -295,6 +299,7 @@ def main():
     expected_profile = None
     argument_state = {}
     expected_argument = None
+    output_retention = None
     try:
         from unit_profiles import resolve
         if args.profile is not None and (args.suite or args.all_official_tests):
@@ -323,8 +328,11 @@ def main():
                 if args.profile is None:
                     options.append(None)
                 options.append(str(args.argument_state.resolve()))
-            launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
-                                env=env,cwd=work,timeout=args.timeout)
+            try:
+                launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
+                                    env=env,cwd=work,timeout=args.timeout)
+            finally:
+                output_retention = generated_outputs.capture(work,retained_outputs,nodes)
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
             materialization['after'] = verify_materialized_assets(work,nodes,expected=materialization['before'])
             if expected_argument is not None:
@@ -397,6 +405,7 @@ def main():
     record['launcher_network_assets'] = input_assets
     record['test_materialization'] = materialization
     record['launcher_argument_state'] = argument_state
+    record['generated_outputs'] = output_retention
     if launch is not None:
         record['worker_process_exit_code'] = launch['worker_process_exit_code']
         record['process_control'] = launch['process_control']
