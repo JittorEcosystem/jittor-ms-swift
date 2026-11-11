@@ -1,5 +1,12 @@
 """Filesystem projection provenance host contracts; never device evidence."""
 import copy
+import base64
+import csv
+import hashlib
+import io
+import json
+from importlib.metadata import PathDistribution
+from pathlib import Path
 import shutil
 import sys
 from types import SimpleNamespace
@@ -28,6 +35,47 @@ def test_exact_owned_runtime_copy_is_separate_from_unchanged_installed_torch(tmp
     assert record['installation_discovery']['after']['torch']['version']=='2.11.0'
     assert record['runtime_metadata_projection']['distribution_identity']['version']=='2.11.0'
     assert runtime.installation_receipt_valid(record)
+
+
+def test_archive_projection_reopens_the_locked_installation_and_rejects_scope_or_receipt_changes(tmp_path,monkeypatch):
+    from protocol_runtime import _distribution_identity
+    from unit_recipe import default_framework_archives
+
+    item=projection_fixture(tmp_path,monkeypatch);state={}
+    config=json.loads((Path(__file__).resolve().parents[1]/'compatibility.json').read_bytes())
+    pin=config['framework_source_commit']
+    record=item.record
+    record.update(framework_source_commit=pin,compat_source_commit=pin)
+    for name,archive in default_framework_archives(pin).items():
+        old=record['framework_identity'][name]
+        directory=Path(old['metadata_directory'])
+        direct={'url':archive['url'],'archive_info':{'hashes':{'sha256':archive['sha256']}}}
+        if archive['subdirectory'] is not None:
+            direct['subdirectory']=archive['subdirectory']
+        payload=json.dumps(direct).encode()
+        path=directory/'direct_url.json'
+        path.write_bytes(payload)
+        relative=path.relative_to(item.site).as_posix()
+        receipt=directory/'RECORD'
+        rows=list(csv.reader(io.StringIO(receipt.read_text())))
+        digest=base64.urlsafe_b64encode(hashlib.sha256(payload).digest()).rstrip(b'=').decode()
+        row,=(row for row in rows if row[0]==relative)
+        row[1:]=['sha256='+digest,str(len(payload))]
+        stream=io.StringIO();csv.writer(stream,lineterminator='\n').writerows(rows)
+        receipt.write_bytes(stream.getvalue().encode())
+        record['framework_identity'][name]=_distribution_identity(
+            name,old['module_file'],pin,dist=PathDistribution(directory),expected_archive=archive)
+    with runtime._installation_guard(item.config,record,('torch',),state):
+        bind(item,state)
+    assert record['installation_identity_verified'] and runtime.installation_receipt_valid(record)
+    scoped=copy.deepcopy(record);scoped['framework_source_profile']={'id':'local-source'}
+    assert not projection.receipt_valid(scoped)
+    forged=copy.deepcopy(record);forged['framework_identity']['jittor-compat']['source_archive']['sha256']='0'*64
+    assert not projection.receipt_valid(forged)
+    owner=Path(record['framework_identity']['jittor-compat']['metadata_directory'])
+    direct=json.loads((owner/'direct_url.json').read_bytes());direct['subdirectory']='unrelated'
+    (owner/'direct_url.json').write_bytes(json.dumps(direct).encode())
+    assert not projection.receipt_valid(record)
 
 
 @pytest.mark.parametrize('field',['installation_discovery','installation_bootstrap_discovery',

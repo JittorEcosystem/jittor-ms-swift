@@ -91,10 +91,20 @@ def _owner(record):
     _require(_facts(directory/'RECORD')['sha256']==owner.get('record_sha256'),'owner RECORD changed')
     dist=PathDistribution(directory)
     _require((dist.metadata.get('Name') or '').lower().replace('_','-')=='jittor-compat','owner distribution differs')
-    direct=json.loads(dist.read_text('direct_url.json') or '{}')
-    _require(direct.get('vcs_info',{}).get('commit_id')==pin,'owner VCS pin differs')
     module=Path(owner.get('module_file','')).resolve(strict=True)
     _require(module==Path(dist.locate_file('jittor/compat/__init__.py')).resolve(strict=True),'owner import binding differs')
+    if 'source_archive' in owner:
+        from training.protocol_runtime import _distribution_identity
+        from unit_recipe import default_framework_archives
+        archive=default_framework_archives(pin).get('jittor-compat')
+        _require(archive is not None and owner['source_archive']==archive
+                 and record.get('framework_source_profile') is None and record.get('unit_profile') is None,
+                 'owner archive is outside the locked default unit recipe')
+        _require(_distribution_identity('jittor-compat',module,pin,dist=dist,expected_archive=archive)==owner,
+                 'owner archive installation receipt differs')
+    else:
+        direct=json.loads(dist.read_text('direct_url.json') or '{}')
+        _require(direct.get('vcs_info',{}).get('commit_id')==pin,'owner VCS pin differs')
     payload=(directory/'RECORD').read_bytes()
     _require(hashlib.sha256(payload).hexdigest()==owner['record_sha256'],'owner RECORD read changed')
     entries={}
