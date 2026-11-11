@@ -45,13 +45,15 @@ def _endpoint(value):
             'configuration_sha256':hashlib.sha256(value.encode()).hexdigest()}
 
 
-def policy(allow=False, manifest=None, environ=None):
+def policy(allow=False, manifest=None, environ=None, sealed_input_manifest=None):
     env = os.environ if environ is None else environ
+    if sealed_input_manifest is not None and (allow or manifest is not None):
+        raise ValueError('Sealed local inputs require offline mode and cannot share a live asset manifest')
     if bool(manifest) != bool(allow):
-        raise ValueError('--allow-network-assets requires --asset-manifest; offline mode takes no manifest')
+        raise ValueError('--allow-network-assets requires --asset-manifest; offline mode uses only a sealed input manifest')
     domain = env.get('MODELSCOPE_DOMAIN') or 'www.modelscope.cn'
     modelscope = domain if '://' in domain else 'https://' + domain
-    return {'allow_network_assets':allow,
+    result = {'allow_network_assets':allow,
             'offline_flags':{name:env.get(name) for name in OFFLINE_FLAGS},
             'endpoints':{
                 'huggingface':_endpoint(env.get('HF_ENDPOINT') or 'https://huggingface.co'),
@@ -59,14 +61,28 @@ def policy(allow=False, manifest=None, environ=None):
             'asset_manifest_path':str(Path(manifest).resolve()) if manifest else None,
             'network_scope':'live SDK Hub metadata, redirects and asset requests; no point-in-time remote content guarantee' if allow else 'SDK offline mode; no online input acceptance',
             'device_support_granted':False}
+    if sealed_input_manifest is not None:
+        result['sealed_input_manifest_path'] = str(Path(sealed_input_manifest).resolve())
+        result['sealed_input_scope'] = 'offline receipt-bound model snapshots copied as regular files under original model IDs'
+    return result
 
 
 def valid_policy(value):
     try:
-        return (type(value) is dict and type(value['allow_network_assets']) is bool
+        if type(value) is not dict:
+            return False
+        sealed = value.get('sealed_input_manifest_path')
+        if sealed is not None and (value['allow_network_assets'] is not False
+                                   or value.get('asset_manifest_path') is not None
+                                   or value.get('sealed_input_scope') != 'offline receipt-bound model snapshots copied as regular files under original model IDs'):
+            return False
+        if 'sealed_input_scope' in value and sealed is None:
+            return False
+        return (type(value['allow_network_assets']) is bool
                 and value['offline_flags'] == offline_environment(value['allow_network_assets'])
                 and value['device_support_granted'] is False
-                and bool(value['asset_manifest_path']) == value['allow_network_assets'])
+                and bool(value['asset_manifest_path']) == value['allow_network_assets']
+                and (sealed is None or type(sealed) is str and bool(sealed)))
     except (KeyError, TypeError, ValueError):
         return False
 
@@ -133,6 +149,150 @@ def _cache_aliases(root):
             if alias.is_symlink():
                 aliases[alias] = _directory_alias(alias, root)
     return aliases
+
+
+def _model_snapshot_receipt(item, roots, cache_files, immutable_files):
+    """Bind an official full snapshot receipt to cache bytes and its literal ID."""
+    if type(item.get('model')) is not str or '/' not in item['model']:
+        raise ValueError('Model snapshot receipt requires an exact model ID')
+    model_path = PurePosixPath(item['model'])
+    if (model_path.is_absolute() or any(part in ('', '.', '..') for part in model_path.parts)
+            or '\\' in item['model'] or ':' in item['model']):
+        raise ValueError('Unsafe original ModelScope ID')
+    revision = item.get('requested_revision')
+    if type(revision) is not str or not revision or revision.startswith('/') or '\\' in revision or ':' in revision:
+        raise ValueError('Model snapshot revision must be an explicit relative revision')
+    index = item.get('root')
+    relative_text = item.get('snapshot_relative_path', '')
+    relative = PurePosixPath(relative_text)
+    root_snapshot = relative_text == '.'
+    if (type(index) is not int or not 0 <= index < len(roots) or (not relative.parts and not root_snapshot)
+            or relative.is_absolute() or '..' in relative.parts or '\\' in relative_text
+            or ':' in item['snapshot_relative_path']):
+        raise ValueError('Model snapshot must bind one exact root-relative snapshot path')
+    snapshot_path = roots[index] if root_snapshot else roots[index]/relative
+    if snapshot_path.resolve(strict=True) != snapshot_path or not snapshot_path.is_dir():
+        raise ValueError('Model snapshot path must be a physical directory under its declared cache root')
+    receipt = _external(item['receipt_path'])
+    digest, original = _json_file(receipt)
+    if digest != item.get('receipt_sha256'):
+        raise ValueError('Original ModelScope snapshot receipt changed')
+    if (original.get('model') != item['model']
+            or original.get('requested_revision') != revision
+            or 'ModelScope official snapshot_download' not in original.get('source', '')
+            or Path(original.get('resolved_snapshot_path', '')).resolve(strict=True) != snapshot_path):
+        raise ValueError('Official ModelScope snapshot receipt identity differs from manifest')
+    source_files = original.get('files')
+    if type(source_files) is not dict or not source_files:
+        raise ValueError('Official ModelScope receipt has no complete file inventory')
+    expected_immutable = {}
+    for name, facts in source_files.items():
+        suffix = PurePosixPath(name)
+        if (not name or suffix.is_absolute() or '..' in suffix.parts or '\\' in name or ':' in name
+                or type(facts) is not dict or type(facts.get('bytes')) is not int or facts['bytes'] < 0
+                or type(facts.get('sha256')) is not str or re.fullmatch('[0-9a-f]{64}', facts['sha256']) is None):
+            raise ValueError('Official ModelScope file receipt is invalid: ' + str(name))
+        cache_name = suffix.as_posix() if root_snapshot else (relative/suffix).as_posix()
+        cache_facts = cache_files.get(str(index)+'/'+cache_name)
+        identity = {'bytes':facts['bytes'], 'sha256':facts['sha256']}
+        if (cache_facts is None or cache_facts['bytes'] != identity['bytes']
+                or cache_facts['sha256'] != identity['sha256']):
+            raise ValueError('Cached model bytes do not match official receipt: '+cache_name)
+        expected_immutable[cache_name] = identity
+    declared = {entry['path']:{'bytes':entry.get('bytes'),'sha256':entry.get('sha256')}
+                for entry in immutable_files if entry.get('root') == index
+                and (root_snapshot or PurePosixPath(entry.get('path','')).is_relative_to(relative))}
+    if declared != expected_immutable:
+        raise ValueError('Model snapshot immutable file map must exactly equal its full official receipt')
+    if item.get('file_count') != len(expected_immutable):
+        raise ValueError('Model snapshot file count differs from official receipt')
+    return {'kind':'model-snapshot-v1', 'model':item['model'], 'requested_revision':revision,
+            'receipt_path':str(receipt), 'receipt_sha256':digest, 'root':index,
+            'snapshot_relative_path':relative.as_posix(), 'snapshot_path':str(snapshot_path),
+            'file_count':len(expected_immutable), 'files':dict(sorted(source_files.items()))}
+
+
+def _swift_safe_snapshot_receipt(item, roots, cache_files, immutable_files):
+    """Bind the retained legacy Swift safe_snapshot_download progress record.
+
+    This is deliberately distinct from the newer standalone ModelScope receipt:
+    it preserves the actual producer API/source fields and never rewrites them.
+    """
+    model = item.get('model')
+    if type(model) is not str or '/' not in model:
+        raise ValueError('Swift snapshot receipt requires an exact model ID')
+    model_path = PurePosixPath(model)
+    if (model_path.is_absolute() or any(part in ('', '.', '..') for part in model_path.parts)
+            or '\\' in model or ':' in model):
+        raise ValueError('Unsafe original ModelScope ID')
+    index = item.get('root')
+    relative_text = item.get('snapshot_relative_path', '')
+    relative = PurePosixPath(relative_text)
+    root_snapshot = relative_text == '.'
+    if (type(index) is not int or not 0 <= index < len(roots) or (not relative.parts and not root_snapshot)
+            or relative.is_absolute() or '..' in relative.parts or '\\' in relative_text
+            or ':' in relative_text):
+        raise ValueError('Swift snapshot must bind one exact root-relative snapshot path')
+    snapshot_path = roots[index] if root_snapshot else roots[index]/relative
+    if snapshot_path.resolve(strict=True) != snapshot_path or not snapshot_path.is_dir():
+        raise ValueError('Swift model snapshot path must be a physical directory under its declared cache root')
+    receipt_path = _external(item['receipt_path'])
+    receipt_sha, original = _json_file(receipt_path)
+    if receipt_sha != item.get('receipt_sha256'):
+        raise ValueError('Original Swift processor acquisition record changed')
+    if type(original.get('models')) is not list:
+        raise ValueError('Historical Swift acquisition record has no models list')
+    matches = [row for row in original['models'] if type(row) is dict and row.get('model') == model]
+    if len(matches) != 1:
+        raise ValueError('Historical Swift acquisition record must contain exactly one requested model')
+    row = matches[0]
+    expected_api = 'Unchanged swift.utils.safe_snapshot_download(model,download_model=False)'
+    if (row.get('status') != 'downloaded' or row.get('download_model') is not False
+            or row.get('requested_revision') is not None
+            or row.get('sdk_api') != expected_api
+            or row.get('candidate_device_support') is not False
+            or type(row.get('source')) is not str
+            or re.fullmatch('[0-9a-f]{40}', row['source']) is None
+            or not row.get('started_at') or not row.get('finished_at')
+            or row.get('snapshot_path') != str(snapshot_path)):
+        raise ValueError('Historical Swift acquisition identity or processor-only scope differs')
+    if original.get('device_support_granted') is not False:
+        raise ValueError('Historical Swift acquisition record grants device support')
+    files = row.get('files')
+    if type(files) is not dict or not files:
+        raise ValueError('Historical Swift acquisition has no complete file inventory')
+    expected_immutable = {}
+    forbidden_suffixes = {'.bin','.safetensors','.pt','.pth','.ckpt','.onnx','.gguf'}
+    for name, facts in files.items():
+        suffix = PurePosixPath(name)
+        if (not name or suffix.as_posix() != name or suffix.is_absolute()
+                or any(part in ('', '.', '..') for part in suffix.parts)
+                or '\\' in name or ':' in name or suffix.suffix.lower() in forbidden_suffixes
+                or type(facts) is not dict or set(facts) != {'bytes','sha256'}
+                or type(facts.get('bytes')) is not int or facts['bytes'] < 0
+                or type(facts.get('sha256')) is not str
+                or re.fullmatch('[0-9a-f]{64}', facts['sha256']) is None):
+            raise ValueError('Historical Swift processor file inventory is invalid or contains weights: '+str(name))
+        cache_name = suffix.as_posix() if root_snapshot else (relative/suffix).as_posix()
+        cache_facts = cache_files.get(str(index)+'/'+cache_name)
+        if (cache_facts is None or cache_facts['bytes'] != facts['bytes']
+                or cache_facts['sha256'] != facts['sha256']):
+            raise ValueError('Cached Swift processor bytes do not match historical acquisition: '+cache_name)
+        expected_immutable[cache_name] = {'bytes':facts['bytes'],'sha256':facts['sha256']}
+    declared = {entry['path']:{'bytes':entry.get('bytes'),'sha256':entry.get('sha256')}
+                for entry in immutable_files if entry.get('root') == index
+                and (root_snapshot or PurePosixPath(entry.get('path','')).is_relative_to(relative))}
+    if declared != expected_immutable:
+        raise ValueError('Swift snapshot immutable file map must exactly equal its historical acquisition')
+    if item.get('file_count') != len(expected_immutable):
+        raise ValueError('Swift snapshot file count differs from historical acquisition')
+    if original.get('status') not in (None, 'passed'):
+        raise ValueError('Historical Swift processor acquisition did not complete successfully')
+    return {'kind':'swift-safe-snapshot-v1', 'model':model, 'requested_revision':None,
+            'receipt_path':str(receipt_path), 'receipt_sha256':receipt_sha, 'root':index,
+            'snapshot_relative_path':relative.as_posix(), 'snapshot_path':str(snapshot_path),
+            'source_commit':row['source'], 'sdk_api':row['sdk_api'],
+            'file_count':len(expected_immutable), 'files':dict(sorted(files.items()))}
 
 
 def snapshot(manifest, expected=None):
@@ -204,11 +364,32 @@ def snapshot(manifest, expected=None):
             if (actual is None or type(item['bytes']) is not int or item['bytes'] < 0
                     or actual['bytes'] != item['bytes'] or actual['sha256'] != item['sha256']):
                 raise ValueError('Immutable input file changed or is missing: ' + relative.as_posix())
+        model_receipts = []
+        swift_safe_snapshot_seen = False
         for item in data['input_receipts']:
             kind=item.get('kind','dataset')
             if kind=='processor-only-v1':
                 from processor_inputs import validate
                 result['input_receipts'].append(validate(item,roots,result['cache_files'],data['immutable_files']))
+                continue
+            if kind == 'model-snapshot-v1':
+                if swift_safe_snapshot_seen:
+                    raise ValueError('Sealed model manifest cannot mix historical Swift and official snapshot receipt categories')
+                model_receipt = _model_snapshot_receipt(item, roots, result['cache_files'], data['immutable_files'])
+                model_receipts.append(model_receipt)
+                result['input_receipts'].append({key:model_receipt[key] for key in
+                    ('kind','model','requested_revision','receipt_path','receipt_sha256','root',
+                     'snapshot_relative_path','snapshot_path','file_count')})
+                continue
+            if kind == 'swift-safe-snapshot-v1':
+                if len(data['input_receipts']) != 1:
+                    raise ValueError('Historical Swift snapshot manifest cannot mix receipt categories')
+                swift_safe_snapshot_seen = True
+                model_receipt = _swift_safe_snapshot_receipt(item, roots, result['cache_files'], data['immutable_files'])
+                model_receipts.append(model_receipt)
+                result['input_receipts'].append({key:model_receipt[key] for key in
+                    ('kind','model','requested_revision','receipt_path','receipt_sha256','root',
+                     'snapshot_relative_path','snapshot_path','source_commit','sdk_api','file_count')})
                 continue
             if kind!='dataset':
                 raise ValueError('Unknown input preparation receipt kind')
@@ -223,8 +404,9 @@ def snapshot(manifest, expected=None):
                     raise ValueError('Input preparation identity contradicts manifest: ' + key)
             result['input_receipts'].append({'path':str(receipt),'sha256':digest,
                 **{key:item[key] for key in ('dataset','rows','content_sha256')}})
+        result['model_snapshots'] = model_receipts
         if expected is not None:
-            for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy'):
+            for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy','model_snapshots'):
                 if result.get(key) != expected.get(key):
                     raise ValueError('Input identity changed: ' + key)
         result['verified'] = True
@@ -324,8 +506,111 @@ def working_directory_inventory(directory, asset_snapshot, expected=None):
             'files':dict(sorted(actual.items()))}
 
 
+def model_working_directory_inventory(directory, sealed_snapshot, expected=None):
+    """Verify regular-file copies of sealed snapshots at their unchanged IDs."""
+    requested = Path(directory).expanduser().absolute()
+    if requested.is_symlink():
+        raise ValueError('Sealed model working directory cannot be a symlink')
+    path = _external(directory)
+    if requested != path or not path.is_dir() or sealed_snapshot.get('verified') is not True:
+        raise ValueError('Sealed model working directory requires a physical directory and verified manifest')
+    models = sealed_snapshot.get('model_snapshots')
+    if type(models) is not list or not models:
+        raise ValueError('Sealed manifest has no verified model snapshots')
+    bound = {}
+    source_paths = {}
+    prefixes = []
+    for model in models:
+        prefix = PurePosixPath(model['model'])
+        if any(prefix == prior or prior in prefix.parents or prefix in prior.parents for prior in prefixes):
+            raise ValueError('Model ID working-directory prefixes overlap')
+        prefixes.append(prefix)
+        for relative, facts in model['files'].items():
+            name = (prefix/PurePosixPath(relative)).as_posix()
+            if name in bound:
+                raise ValueError('Model IDs produce a duplicate working-directory path')
+            bound[name] = {'bytes':facts['bytes'], 'sha256':facts['sha256']}
+            source_paths[name] = Path(model['snapshot_path'])/PurePosixPath(relative)
+
+    def regular_file(relative, facts):
+        candidate = path/PurePosixPath(relative)
+        if (not candidate.is_relative_to(path) or candidate.is_symlink() or not candidate.is_file()
+                or candidate.resolve(strict=True) != candidate):
+            raise ValueError('Sealed model working-directory file is missing or not a regular file: '+relative)
+        actual = _file(candidate)
+        found = {'bytes':actual['bytes'], 'sha256':actual['sha256']}
+        if found != facts:
+            raise ValueError('Sealed model working-directory bytes differ from receipt: '+relative)
+        source = source_paths[relative]
+        source_stat, staged_stat = source.stat(), candidate.stat()
+        if (source.resolve(strict=True) != source or not source.is_file()
+                or (source_stat.st_dev,source_stat.st_ino) == (staged_stat.st_dev,staged_stat.st_ino)):
+            raise ValueError('Sealed model file must be an independent regular copy, not a hardlink: '+relative)
+        return found
+
+    for folder, directories, names in os.walk(path, followlinks=False):
+        parent = Path(folder)
+        if parent.is_symlink() or parent.resolve(strict=True) != parent:
+            raise ValueError('Sealed model working directory contains a symlink')
+        if any((parent/name).is_symlink() for name in directories+names):
+            raise ValueError('Sealed model working directory contains a symlink')
+
+    def check_model_subtrees():
+        for prefix in prefixes:
+            base = path.joinpath(*prefix.parts)
+            if not base.is_dir() or base.is_symlink():
+                raise ValueError('Original ModelScope ID directory is not materialized: '+prefix.as_posix())
+            found, found_dirs = set(), set()
+            for folder, directories, names in os.walk(base, followlinks=False):
+                parent = Path(folder)
+                found_dirs.update((parent/name).relative_to(path).as_posix() for name in directories)
+                for name in names:
+                    item = parent/name
+                    if item.is_symlink() or not item.is_file():
+                        raise ValueError('Model ID subtree contains a non-regular file')
+                    found.add(item.relative_to(path).as_posix())
+            wanted = {name for name in bound if PurePosixPath(name).is_relative_to(prefix)}
+            wanted_dirs = {parent.as_posix() for name in wanted for parent in PurePosixPath(name).parents
+                           if parent != prefix and parent.is_relative_to(prefix)}
+            if found != wanted or found_dirs != wanted_dirs:
+                raise ValueError('Model ID subtree differs from its complete snapshot receipt: '+prefix.as_posix())
+
+    if expected is None:
+        actual = {}
+        all_files, all_directories = set(), set()
+        for folder, directories, names in os.walk(path, followlinks=False):
+            parent = Path(folder)
+            all_directories.update((parent/name).relative_to(path).as_posix() for name in directories)
+            for name in names:
+                item = parent/name
+                if item.is_symlink() or not item.is_file():
+                    raise ValueError('Sealed model working directory contains a non-regular file')
+                all_files.add(item.relative_to(path).as_posix())
+        for relative, facts in bound.items():
+            actual[relative] = regular_file(relative, facts)
+        if all_files != set(bound):
+            raise ValueError('Sealed model working directory contains files outside receipt-bound model IDs')
+        required_directories = {parent.as_posix() for name in bound for parent in PurePosixPath(name).parents
+                                if parent.as_posix() != '.'}
+        if all_directories != required_directories:
+            raise ValueError('Sealed model working directory contains empty or unbound directories')
+        if actual != bound:
+            raise ValueError('Materialized model files differ from the complete sealed snapshot map')
+    else:
+        if (expected.get('path') != str(path) or expected.get('models') != sorted(model['model'] for model in models)
+                or expected.get('files') != bound):
+            raise ValueError('Sealed model working-directory identity differs from its initial receipt')
+        for relative, facts in bound.items():
+            regular_file(relative, facts)
+    check_model_subtrees()
+    return {'path':str(path), 'models':sorted(model['model'] for model in models),
+            'files':dict(sorted(bound.items()))}
+
+
 def verify_working_directory_record(record):
     """Verify parent/worker CWD and complete local-input hash receipts."""
+    if record.get('launcher_sealed_inputs') is not None:
+        return verify_model_working_directory_record(record)
     parent = record.get('launcher_working_directory')
     worker = record.get('working_directory')
     if parent is None and worker is None:
@@ -386,6 +671,52 @@ def verify_working_directory_record(record):
             'device_support_granted':False}
 
 
+def verify_model_working_directory_record(record):
+    """Reopen offline model receipts and independently audit the staged CWD files."""
+    policy = record.get('launcher_asset_access_policy')
+    if not valid_policy(policy) or policy.get('allow_network_assets') is not False:
+        raise ValueError('Sealed model working directory requires strict offline asset policy')
+    manifest_path = _external(policy['sealed_input_manifest_path'])
+    parent = record.get('launcher_working_directory')
+    worker = record.get('working_directory')
+    launcher_assets = record.get('launcher_sealed_inputs')
+    if (type(parent) is not dict or type(worker) is not dict or type(launcher_assets) is not dict
+            or type(launcher_assets.get('before')) is not dict or type(launcher_assets.get('after')) is not dict):
+        raise ValueError('Sealed model working-directory evidence is incomplete')
+    before, after = launcher_assets['before'], launcher_assets['after']
+    worker_before, worker_after = record.get('sealed_inputs_before'), record.get('sealed_inputs_after')
+    if (type(worker_before) is not dict or type(worker_after) is not dict
+            or not valid_policy(record.get('asset_access_policy_before'))
+            or record.get('asset_access_policy_before') != policy
+            or record.get('asset_access_policy_after') != policy):
+        raise ValueError('Worker sealed-input policy evidence differs from launcher')
+    stable = ('manifest_path','manifest_sha256','cache_roots','input_receipts',
+              'directory_alias_policy','cache_directory_aliases','model_snapshots')
+    for value in (before, after, worker_before, worker_after):
+        if value.get('verified') is not True or value.get('manifest_path') != str(manifest_path):
+            raise ValueError('Sealed model input inventory is not verified')
+    for left, right in ((before, after), (worker_before, worker_after),
+                        (before, worker_before), (after, worker_after)):
+        if any(left.get(key) != right.get(key) for key in stable):
+            raise ValueError('Sealed model input identity changed across launcher and worker')
+    if before.get('changes') != {'added':[],'removed':[],'modified':[]} or after.get('changes') != {'added':[],'removed':[],'modified':[]}:
+        raise ValueError('Sealed model cache changed during the official test')
+    if (parent.get('path') != worker.get('path') or parent.get('before') != worker.get('before')
+            or parent.get('after') != worker.get('after') or parent.get('before') != parent.get('after')):
+        raise ValueError('Launcher and worker sealed model CWD receipts differ')
+    if parent['before'].get('path') != parent.get('path'):
+        raise ValueError('Sealed model working-directory identity differs from its outer receipt')
+    current = snapshot(manifest_path, before)
+    if current.get('verified') is not True or any(current.get(key) != before.get(key) for key in stable):
+        raise ValueError('Sealed model cache no longer matches its launcher receipt')
+    audited = model_working_directory_inventory(parent['path'], current, expected=parent['before'])
+    if audited != parent['before']:
+        raise ValueError('Sealed model working-directory files no longer match their receipt')
+    return {'path':parent['path'], 'models':parent['before']['models'],
+            'file_count':len(parent['before']['files']), 'files':parent['before']['files'],
+            'source_manifest_sha256':current['manifest_sha256'], 'device_support_granted':False}
+
+
 def _alias_receipt_valid(value):
     """Validate historical alias facts without rereading mutable cache contents."""
     policy = value.get('directory_alias_policy')
@@ -426,7 +757,8 @@ def _alias_receipt_valid(value):
         return False
 
 
-def receipt_valid(record, expected_policy, expected_inputs=None, expected_after=None):
+def receipt_valid(record, expected_policy, expected_inputs=None, expected_after=None,
+                  expected_sealed_before=None, expected_sealed_after=None):
     if not valid_policy(expected_policy):
         return False
     if record.get('asset_access_policy_before') != expected_policy or record.get('asset_access_policy_after') != expected_policy:
@@ -438,6 +770,18 @@ def receipt_valid(record, expected_policy, expected_inputs=None, expected_after=
                 and all(before.get(key) == after.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy'))
                 and (expected_inputs is None or all(before.get(key) == expected_inputs.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy','cache_directory_aliases')))
                 and (expected_after is None or all(after.get(key) == expected_after.get(key) for key in ('manifest_path','manifest_sha256','cache_roots','input_receipts','directory_alias_policy','cache_directory_aliases'))))
+    if expected_policy.get('sealed_input_manifest_path') is not None:
+        before, after = record.get('sealed_inputs_before',{}), record.get('sealed_inputs_after',{})
+        stable = ('manifest_path','manifest_sha256','cache_roots','input_receipts',
+                  'directory_alias_policy','cache_directory_aliases','model_snapshots')
+        if (before.get('verified') is not True or after.get('verified') is not True
+                or before.get('changes') != {'added':[],'removed':[],'modified':[]}
+                or after.get('changes') != {'added':[],'removed':[],'modified':[]}
+                or any(before.get(key) != after.get(key) for key in stable)
+                or before.get('manifest_path') != expected_policy['sealed_input_manifest_path']
+                or (expected_sealed_before is not None and any(before.get(key) != expected_sealed_before.get(key) for key in stable))
+                or (expected_sealed_after is not None and any(after.get(key) != expected_sealed_after.get(key) for key in stable))):
+            return False
     return True
 
 

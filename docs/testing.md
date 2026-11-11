@@ -76,6 +76,8 @@ python tools/check_unit_evidence.py --input "$STATE/official-jittor.json" --outp
 
 需要测试从相对路径加载已准备输入时，可显式提供 `--working-directory "$STATE/project"`。该目录必须已存在、位于仓外，并作为 `cache_roots` 中的一个完整根列入同一 `--asset-manifest`；其中每个现有文件必须由该根下的文件哈希绑定。此选项要求同时开启 `--allow-network-assets`，拒绝目录或父路径符号链接、未绑定文件、空目录、`tests/`、`pytest.ini`、许可证或官方测试资源冲突。runner 将原有官方测试及所需资源材料化到这个目录并以它作为实际 worker/pytest CWD；成功后不清理或覆盖用户输入。父进程、worker 与 raw auditor 均核对实际 CWD 及原输入完整文件哈希前后一致。未指定此选项时，原有隔离临时目录行为不变。该选项只提供经清单绑定的相对输入可见性，不授予设备支持。
 
+已缓存的 ModelScope 模型可离线使用 `--sealed-input-manifest "$STATE/model-inputs.json" --working-directory "$STATE/model-cwd"`。清单可绑定完整的 `model-snapshot-v1` 记录，或历史 Swift `safe_snapshot_download(model,download_model=False)` 进度记录 `swift-safe-snapshot-v1`；后者保留原始进度 JSON 与 SHA，不冒充独立 ModelScope 下载回执。两种记录都要求当前物理缓存与完整文件哈希一致，拒绝模型权重和未经绑定的文件。将独立普通文件复制到原测试使用的精确模型 ID 目录；执行前后均复核缓存及工作目录文件。离线清单不能与实时资产模式组合，也不接受符号链接或硬链接。
+
 
 已有缓存中的目录符号链接默认仍被拒绝。可在仓外清单中显式声明 `"directory_alias_policy": "internal-targets-v1"`，盘点 SDK 已创建的根内别名；本工具不创建、移动或复制链接。每个目标必须是同一声明根内的真实目录，并通过普通目录路径完整遍历，文件仅按真实路径盘点一次；不可变文件继续声明真实载荷相对路径。外部目标（即使由另一根覆盖）、循环、断链、未遍历目标及盘点中改向均失败。先记录全部别名，再读取文件，最后复核原链接文字、device/inode/mode/大小/mtime/ctime 与目标身份；前后别名增删改保留为独立 `directory_alias_changes`，不隐藏文件差异。
 

@@ -60,7 +60,7 @@ def measurement_sources(binding):
 
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
             allow_network_assets=False, asset_manifest=None, profile=None, argument_state=None,
-            working_directory_inputs=None):
+            working_directory_inputs=None, sealed_input_manifest=None):
     if argument_state is not None:
         argument_state = str(Path(argument_state).resolve())
     path = Path(evidence).resolve()
@@ -95,17 +95,26 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
             inputs = argument_inputs.capture(argument_state,backend,device,nodes,binding,default_device)
             record['argument_state_before'] = argument_inputs.verify_materialized(Path.cwd(),inputs)
             record['execution_configuration']['argument_state_input'] = record['argument_state_before']
-        record['asset_access_policy_before'] = asset_access.policy(allow_network_assets,asset_manifest)
+        record['asset_access_policy_before'] = asset_access.policy(
+            allow_network_assets,asset_manifest,sealed_input_manifest=sealed_input_manifest)
         record['execution_configuration']['asset_access_policy'] = record['asset_access_policy_before']
         if allow_network_assets:
             record['network_assets_before'] = asset_access.snapshot(asset_manifest)
             if not record['network_assets_before']['verified']:
                 raise ValueError('External input manifest failed before execution')
+        if sealed_input_manifest is not None:
+            record['sealed_inputs_before'] = asset_access.snapshot(sealed_input_manifest)
+            if not record['sealed_inputs_before']['verified']:
+                raise ValueError('Offline sealed input manifest failed before execution')
         if working_directory_inputs is not None:
-            if not allow_network_assets:
-                raise ValueError('External test working directory requires --allow-network-assets')
-            actual = asset_access.working_directory_inventory(Path.cwd(),record['network_assets_before'],
-                                                              expected=working_directory_inputs)
+            if allow_network_assets:
+                actual = asset_access.working_directory_inventory(
+                    Path.cwd(),record['network_assets_before'],expected=working_directory_inputs)
+            elif sealed_input_manifest is not None:
+                actual = asset_access.model_working_directory_inventory(
+                    Path.cwd(),record['sealed_inputs_before'],expected=working_directory_inputs)
+            else:
+                raise ValueError('External test working directory requires a live or sealed input manifest')
             record['working_directory'] = dict(actual,before=actual,after=None)
         from runtime_context import runtime
         from device_runtime import tensor_device
@@ -196,13 +205,21 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                 if error is None:
                     record.update(error=str(failure),error_type=type(failure).__name__)
         try:
-            record['asset_access_policy_after'] = asset_access.policy(allow_network_assets,asset_manifest)
+            record['asset_access_policy_after'] = asset_access.policy(
+                allow_network_assets,asset_manifest,sealed_input_manifest=sealed_input_manifest)
             if allow_network_assets:
                 record['network_assets_after'] = asset_access.snapshot(asset_manifest,record.get('network_assets_before'))
+            if sealed_input_manifest is not None:
+                record['sealed_inputs_after'] = asset_access.snapshot(
+                    sealed_input_manifest,record.get('sealed_inputs_before'))
             if working_directory_inputs is not None:
                 try:
-                    actual = asset_access.working_directory_inventory(
-                        Path.cwd(),record.get('network_assets_after',{}),expected=working_directory_inputs)
+                    if allow_network_assets:
+                        actual = asset_access.working_directory_inventory(
+                            Path.cwd(),record.get('network_assets_after',{}),expected=working_directory_inputs)
+                    else:
+                        actual = asset_access.model_working_directory_inventory(
+                            Path.cwd(),record.get('sealed_inputs_after',{}),expected=working_directory_inputs)
                     record['working_directory']['after'] = actual
                     if record['working_directory']['before'] != actual:
                         raise ValueError('External test working-directory input changed during execution')
@@ -279,8 +296,10 @@ def main():
     p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
     p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
     p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
+    p.add_argument('--sealed-input-manifest', type=Path,
+                   help='External schema1 official model-snapshot receipts for offline literal-ID inputs; cannot enable network access')
     p.add_argument('--working-directory', type=Path,
-                   help='Use an existing external directory that is an exact manifest cache root; all pre-existing files must be bound by that manifest')
+                   help='Use an existing external directory bound either as a live manifest cache root or as the exact original-ID copies in an offline sealed model manifest')
     p.add_argument('--argument-state', type=Path, help='Reviewed genuine SDK argument-only state for the complete Native Megatron smoke file; contains no weights')
     p.add_argument('--output', type=Path, required=True, help='New external evidence JSON; never overwritten')
     args = p.parse_args()
@@ -288,6 +307,10 @@ def main():
         p.error('--timeout must be positive')
     if bool(args.allow_network_assets) != bool(args.asset_manifest):
         p.error('--allow-network-assets and --asset-manifest must be used together')
+    if args.sealed_input_manifest is not None and (args.allow_network_assets or args.asset_manifest):
+        p.error('--sealed-input-manifest is offline-only and cannot be combined with live asset access')
+    if args.sealed_input_manifest is not None and args.working_directory is None:
+        p.error('--sealed-input-manifest requires --working-directory with original model-ID directories')
     if args.argument_state is not None and args.collect_only:
         p.error('--argument-state requires original constructor execution, not collection')
     nodes = selection(args.suite, args.node, args.all_official_tests)
@@ -319,6 +342,7 @@ def main():
     launch = None
     materialization = {}
     input_assets = {}
+    sealed_assets = {}
     launcher_working_directory = None
     expected_policy = None
     expected_profile = None
@@ -333,17 +357,26 @@ def main():
         if args.argument_state is not None:
             expected_argument = argument_inputs.capture(args.argument_state,args.backend,args.device,
                                                        nodes,expected_profile,args.default_device)
-        expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env)
+        expected_policy = asset_access.policy(args.allow_network_assets,args.asset_manifest,env,
+                                              sealed_input_manifest=args.sealed_input_manifest)
         if args.allow_network_assets:
             input_assets['before'] = asset_access.snapshot(args.asset_manifest)
             if not input_assets['before']['verified']:
                 raise ValueError('External input manifest failed before worker launch')
+        if args.sealed_input_manifest is not None:
+            sealed_assets['before'] = asset_access.snapshot(args.sealed_input_manifest)
+            if not sealed_assets['before']['verified']:
+                raise ValueError('Offline sealed input manifest failed before worker launch')
         working_directory_inputs = None
         if args.working_directory is not None:
-            if not args.allow_network_assets:
-                raise ValueError('--working-directory requires --allow-network-assets and --asset-manifest')
-            working_directory_inputs = asset_access.working_directory_inventory(
-                args.working_directory,input_assets['before'])
+            if args.allow_network_assets:
+                working_directory_inputs = asset_access.working_directory_inventory(
+                    args.working_directory,input_assets['before'])
+            elif args.sealed_input_manifest is not None:
+                working_directory_inputs = asset_access.model_working_directory_inventory(
+                    args.working_directory,sealed_assets['before'])
+            else:
+                raise ValueError('--working-directory requires --allow-network-assets and --asset-manifest, or --sealed-input-manifest')
             launcher_working_directory = dict(working_directory_inputs,
                 before=working_directory_inputs,after=None)
             directory_context = nullcontext(working_directory_inputs['path'])
@@ -359,12 +392,14 @@ def main():
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
                        args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
-            if args.profile is not None or args.argument_state is not None or working_directory_inputs is not None:
+            if args.profile is not None or args.argument_state is not None or working_directory_inputs is not None or args.sealed_input_manifest is not None:
                 options.append(args.profile)
-            if args.argument_state is not None or working_directory_inputs is not None:
+            if args.argument_state is not None or working_directory_inputs is not None or args.sealed_input_manifest is not None:
                 options.append(str(args.argument_state.resolve()) if args.argument_state else None)
-            if working_directory_inputs is not None:
+            if working_directory_inputs is not None or args.sealed_input_manifest is not None:
                 options.append(working_directory_inputs)
+            if args.sealed_input_manifest is not None:
+                options.append(str(args.sealed_input_manifest.resolve()))
             try:
                 launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                     env=env,cwd=work,timeout=args.timeout)
@@ -373,9 +408,16 @@ def main():
             code, launch_error, launch_error_type = launch['returncode'], launch['error'], launch['error_type']
             materialization['after'] = verify_materialized_assets(work,nodes,expected=materialization['before'])
             if working_directory_inputs is not None:
-                launcher_working_directory['after'] = asset_access.working_directory_inventory(
-                    work,input_assets.get('after') or asset_access.snapshot(args.asset_manifest,input_assets.get('before')),
-                    expected=working_directory_inputs)
+                if args.allow_network_assets:
+                    after_snapshot = input_assets.get('after') or asset_access.snapshot(args.asset_manifest,input_assets.get('before'))
+                    after_inputs = asset_access.working_directory_inventory(
+                        work,after_snapshot,expected=working_directory_inputs)
+                else:
+                    sealed_assets['after'] = asset_access.snapshot(
+                        args.sealed_input_manifest,sealed_assets.get('before'))
+                    after_inputs = asset_access.model_working_directory_inventory(
+                        work,sealed_assets['after'],expected=working_directory_inputs)
+                launcher_working_directory['after'] = after_inputs
                 if launcher_working_directory['before'] != launcher_working_directory['after']:
                     raise ValueError('External test working-directory input changed during execution')
             if expected_argument is not None:
@@ -398,6 +440,9 @@ def main():
                 code = code or 1
                 launch_error_type = launch_error_type or 'ValueError'
                 launch_error = launch_error or 'External input manifest failed after worker execution'
+        if args.sealed_input_manifest is not None and 'after' not in sealed_assets:
+            sealed_assets['after'] = asset_access.snapshot(
+                args.sealed_input_manifest,sealed_assets.get('before'))
     record = {'kind':'official-collection' if args.collect_only else 'official-tests',
               'backend':args.backend,'device':args.device,'requested_unit_profile':args.profile,'collected':[],'reports':[],
               'requested_argument_state':str(args.argument_state.resolve()) if args.argument_state else None,
@@ -424,7 +469,8 @@ def main():
                                   'Successful worker receipt contradicts installation identity evidence')
                 else:
                     verify_record(child,expected_profile)
-                if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before'),input_assets.get('after')):
+                if not asset_access.receipt_valid(child,expected_policy,input_assets.get('before'),input_assets.get('after'),
+                        sealed_assets.get('before'),sealed_assets.get('after')):
                     code = code or 1
                     record['exit_code'] = code
                     record.setdefault('worker_receipt_error',
@@ -446,6 +492,8 @@ def main():
     record['launcher_exit_code'] = code
     record['launcher_asset_access_policy'] = expected_policy
     record['launcher_network_assets'] = input_assets
+    if args.sealed_input_manifest is not None:
+        record['launcher_sealed_inputs'] = sealed_assets
     if launcher_working_directory is not None:
         record['launcher_working_directory'] = launcher_working_directory
     record['test_materialization'] = materialization
