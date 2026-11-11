@@ -373,8 +373,11 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
             if record['framework_source_commit'] != declared or record['compat_source_commit'] != declared or record['jittor_version'] != config['framework_version'] or record['compat_version'] != config['compat_version'] or record['integration_version'] != config['version']:
                 raise RuntimeError('Candidate framework/compat/integration source or version differs from the fixed recipe')
             from training.protocol_runtime import _distribution_identity
+            from unit_recipe import default_framework_archives
             import jittor.compat as compat
-            record['framework_identity'] = {name:_distribution_identity(name, module.__file__, declared)
+            archives = default_framework_archives(declared) if framework_profile is None else {}
+            record['framework_identity'] = {name:_distribution_identity(
+                name, module.__file__, declared, expected_archive=archives.get(name))
                 for name, module in (('jittor', jt), ('jittor-compat', compat))}
             if framework_profile:
                 from unit_recipe import validate_installed_changes

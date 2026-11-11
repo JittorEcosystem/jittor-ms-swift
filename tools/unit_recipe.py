@@ -8,6 +8,30 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def default_framework_archives(pin, root=ROOT):
+    """Return the archive identities admitted by the default official unit recipe."""
+    path = Path(root) / 'support/default-framework-archive.json'
+    if not path.is_file():
+        return {}
+    lock = json.loads(path.read_bytes())
+    if not isinstance(lock, dict):
+        raise ValueError('Invalid default framework archive lock')
+    commit = lock.get('framework_source_commit')
+    digest = lock.get('archive_sha256')
+    if (type(lock.get('schema_version')) is not int or lock['schema_version'] != 1
+            or lock.get('scope') != 'default-official-unit-recipe'
+            or not isinstance(commit, str) or re.fullmatch('[0-9a-f]{40}', commit) is None
+            or not isinstance(digest, str) or re.fullmatch('[0-9a-f]{64}', digest) is None):
+        raise ValueError('Invalid default framework archive lock')
+    if commit != pin:
+        return {}
+    url = 'https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/' + commit
+    return {
+        name: dict(url=url, sha256=digest, subdirectory=subdirectory)
+        for name, subdirectory in (('jittor', None), ('jittor-compat', 'compat'))
+    }
+
+
 def candidate_recipe(config, device, root=ROOT):
     result=copy.deepcopy(config)
     if device!='ascend':

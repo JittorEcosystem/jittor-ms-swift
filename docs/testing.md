@@ -18,11 +18,13 @@ python tools/run_upstream_tests.py --backend torch --device cpu --suite sampler-
 
 运行器核对实际 Swift 完整文件集合和配套版本，前后均检查；不能用同版本号、测试目录副本或 PyTorch 自己对自己冒充 Jittor。原始 JSON 用新外部文件保存，拒绝覆盖。
 
+默认官方单测配方接受 `pyproject.toml` 声明的固定 Core 和 compat 归档。运行器核对精确 URL、compat 子目录、[归档锁](../support/default-framework-archive.json)中的 SHA-256、实际导入文件的归属和安装 RECORD；审计器会从原安装重新核对身份。训练协议和本地源码配方仍要求真实 Git 安装的固定提交。归档校验只证明来源与安装身份，不授予数值或设备支持。
+
 `runtime_context.runtime` 在框架启动前和全部正常/异常退出时记录 `recipe_versions_before/after` 与 `installation_identity_before/after`。范围包括原九项配方、Torch/NPU/core/compat、集成包及 ModelScope、MathVerify、HFHub、tokenizers 等指定依赖；缺失的可选包保留为 `None`。身份包含实际安装根目录、metadata 目录及 METADATA、RECORD、direct_url 等文件的安全摘要和文件绑定，不输出原始 direct_url。相同版本的文件替换、目录变化、依赖新增/消失或读取失败也会拒绝通过；无关宿主包导致的 site-packages 目录时间变化不算漂移。退出复核保留已收集报告、`pytest_exit_code` 和原始异常，另记守卫错误；即使 pytest 全部通过，安装身份变化仍产生失败回执。父进程要求每个声明成功的当前 worker 都有完整且自洽的安装身份守卫；完全缺少这些字段也不能通过。该检查不替代完整源码/RECORD 归属、数值和设备证据，也不能为被强制杀死而无法完成退出复核的进程补齐证据。
 
 安装快照直接调用标准库 `MetadataPathFinder`，通过目录形式的 `PathDistribution` 读取真实文件，绕过第三方 metadata finder。compat shim 可以公开不同的 Torch 版本，而不替换物理安装的 Torch 分发。守卫保留实际 `sys.path` 优先级及全部匹配的物理候选，包括重复与被遮蔽的安装；任何已记录候选变化仍失败。前后搜索路径单独留痕，无匹配元数据的无关路径新增不虚构安装漂移。物理元数据缺失时，即使虚拟 finder 提供该包也仍记缺失。目录形式 dist-info/egg-info 保留既有完整文件、root、inode 和哈希核验；归档或虚拟元数据不能替代该身份。本改动只修正观察来源，不改变框架公开 metadata 语义。
 
-candidate 保留框架启动前、bootstrap 边界和退出时的完整文件系统 raw 发现记录；可比较的 `installation_identity_*` 继续表示原始 installed scope。仅在固定框架 VCS/RECORD 归属核验完成、原 pytest 收集开始之前，才可将唯一的 Core 生成 Torch 运行时投影单独记录。观察器将 active InstallContext、registry、原生 owner 与已加载且有源码归属的 activation reader 绑定；精确的 runtime/site 目录须位于原安装根之外。部署入口、METADATA、top_level 字节须等于这些特定 RECORD 所有的 Core 资源，其他 metadata 文件须缺失。该清单由观察器推导，不冒称 Core 生成 manifest，也不写入 Core 资源或发行元数据。
+candidate 保留框架启动前、bootstrap 边界和退出时的完整文件系统 raw 发现记录；可比较的 `installation_identity_*` 继续表示原始 installed scope。仅在固定框架来源和 RECORD 归属核验完成、原 pytest 收集开始之前，才可将唯一的 Core 生成 Torch 运行时投影单独记录。观察器将 active InstallContext、registry、原生 owner 与已加载且有源码归属的 activation reader 绑定；精确的 runtime/site 目录须位于原安装根之外。部署入口、METADATA、top_level 字节须等于这些特定 RECORD 所有的 Core 资源，其他 metadata 文件须缺失。该清单由观察器推导，不冒称 Core 生成 manifest，也不写入 Core 资源或发行元数据。
 
 退出及成功回执校验再次核对 raw 投影和完整源码、复制文件、root、inode 绑定。bootstrap 期间真实安装变化、任一原始重复候选变化、未知同名路径、额外 RECORD、复制文件替换、源码或资源变化、清单篡改及 raw/来源证据缺失都会拒绝通过。Native 没有投影例外；bootstrap 缺少充分来源证明时不会过滤未知 metadata。此观察边界不改变公开 metadata 语义，也不授予设备或数值支持。
 

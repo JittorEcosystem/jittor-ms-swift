@@ -408,6 +408,16 @@ def audit_run(record, expected_test_sources=None):
         if unit_profile is not None:
             from runtime_context import installation_receipt_valid
             _require(installation_receipt_valid(record), 'Unit profile installation identity is invalid')
+        framework = record.get('framework_identity')
+        if isinstance(framework, dict) and any(
+                isinstance(value, dict) and 'source_archive' in value for value in framework.values()):
+            from training.protocol_runtime import validate_framework_identity
+            from unit_recipe import default_framework_archives
+            pin = record.get('framework_source_commit')
+            archives = default_framework_archives(pin)
+            _require(record['backend'] == 'jittor' and record.get('framework_source_profile') is None
+                     and bool(archives), 'Framework archive requires the locked default Jittor unit recipe')
+            validate_framework_identity(framework, pin, expected_archives=archives)
     except (ValueError, OSError, KeyError, TypeError) as failure:
         raise EvidenceAuditError(str(failure)) from failure
     launch = _launcher(record)

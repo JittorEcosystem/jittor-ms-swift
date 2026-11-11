@@ -13,12 +13,29 @@ ROOT = Path(__file__).resolve().parents[2]
 PYTHON = os.environ.get('JITTOR_CANDIDATE_PYTHON', sys.executable)
 REAL_TORCH_PYTHON = os.environ.get('REAL_TORCH_PYTHON', '')
 
-def _distribution_identity(name, module_file, pin, *, dist=None):
+def _distribution_identity(name, module_file, pin, *, dist=None, expected_archive=None):
     dist = metadata.distribution(name) if dist is None else dist
     direct = json.loads(dist.read_text('direct_url.json') or '{}')
-    commit = direct.get('vcs_info', {}).get('commit_id')
+    if not isinstance(direct, dict):
+        raise ValueError('Invalid framework installation provenance: ' + name)
+    vcs = direct.get('vcs_info')
+    commit = vcs.get('commit_id') if isinstance(vcs, dict) else None
+    source_archive = None
+    if commit == pin and ('archive_info' in direct or 'dir_info' in direct):
+        raise ValueError('Conflicting framework installation provenance: ' + name)
     if commit != pin:
-        raise ValueError('Protocol requires a VCS installation at the pinned framework commit: ' + name)
+        if expected_archive is None or 'vcs_info' in direct or 'dir_info' in direct:
+            raise ValueError('Protocol requires a VCS installation at the pinned framework commit: ' + name)
+        archive = direct.get('archive_info')
+        hashes = archive.get('hashes') if isinstance(archive, dict) else None
+        if (not isinstance(hashes, dict)
+                or hashes.get('sha256') != expected_archive['sha256']
+                or ('hash' in archive and archive['hash'] != 'sha256=' + expected_archive['sha256'])
+                or direct.get('url') != expected_archive['url']
+                or direct.get('subdirectory') != expected_archive['subdirectory']):
+            raise ValueError('Installed framework archive differs from the locked default recipe: ' + name)
+        source_archive = dict(expected_archive)
+        commit = pin
     owned = 'jittor/__init__.py' if name == 'jittor' else 'jittor/compat/__init__.py'
     if Path(dist.locate_file(owned)).resolve() != Path(module_file).resolve():
         raise ValueError('Imported framework module is not owned by its distribution: ' + name)
@@ -37,10 +54,13 @@ def _distribution_identity(name, module_file, pin, *, dist=None):
     receipt = Path(dist._path) / 'RECORD'
     if not receipt.is_file():
         raise ValueError('Missing installed framework RECORD: ' + name)
-    return dict(version=dist.version, commit=commit, files_sha256=files,
-                module_file=str(Path(module_file).resolve()),
-                metadata_directory=str(Path(dist._path).resolve()),
-                record_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+    identity = dict(version=dist.version, commit=commit, files_sha256=files,
+                    module_file=str(Path(module_file).resolve()),
+                    metadata_directory=str(Path(dist._path).resolve()),
+                    record_sha256=hashlib.sha256(receipt.read_bytes()).hexdigest())
+    if source_archive is not None:
+        identity['source_archive'] = source_archive
+    return identity
 
 def framework_source_pin(root, baseline):
     payload = subprocess.check_output(
@@ -48,7 +68,7 @@ def framework_source_pin(root, baseline):
     return json.loads(payload)['framework_source_commit']
 
 
-def validate_framework_identity(value, pin):
+def validate_framework_identity(value, pin, *, expected_archives=None):
     """Recheck the worker's actual installed receipts from the controller.
 
     The controller must retain access to the candidate environment. A claimed
@@ -66,7 +86,8 @@ def validate_framework_identity(value, pin):
         dist = metadata.PathDistribution(directory)
         if (dist.metadata.get('Name') or '').lower().replace('_', '-') != name:
             raise ValueError('Candidate framework distribution name differs: ' + name)
-        actual = _distribution_identity(name, module, pin, dist=dist)
+        actual = _distribution_identity(name, module, pin, dist=dist,
+                                        expected_archive=(expected_archives or {}).get(name))
         if captured != actual:
             raise ValueError('Captured framework identity differs from installed receipt: ' + name)
 
