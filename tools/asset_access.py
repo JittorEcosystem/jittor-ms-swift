@@ -302,7 +302,9 @@ def snapshot(manifest, expected=None):
     when a test or the validation itself fails. Callers must require verified.
     """
     result = {'verified':False, 'errors':[], 'cache_files':{}, 'input_receipts':[],
-              'directory_alias_policy':None, 'cache_directory_aliases':{}}
+              'directory_alias_policy':None, 'cache_directory_aliases':{},
+              'changes':{'added':[],'removed':[],'modified':[]},
+              'directory_alias_changes':{'added':[],'removed':[],'modified':[]}}
     try:
         path = _external(manifest)
         result['manifest_path'] = str(path)

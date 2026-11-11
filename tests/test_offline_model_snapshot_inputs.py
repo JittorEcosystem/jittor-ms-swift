@@ -176,6 +176,55 @@ def test_historical_swift_receipt_binds_exact_weight_free_11_file_copy(tmp_path)
     assert verify_materialized_assets(work,['tests/llm/test_template.py'],expected=original)==original
 
 
+def test_sealed_launcher_worker_and_official_audit_accept_canonical_unchanged_deltas(tmp_path):
+    """Exercise the actual launcher/worker sealed-input record shape through the maintained auditor."""
+    from check_unit_evidence import EvidenceAuditError, audit_run
+    from test_unit_evidence import observe
+
+    manifest,_,_,work=historical_swift_fixture(tmp_path)
+    sealed_before=access.snapshot(manifest)
+    assert sealed_before['verified'] is True
+    empty={'added':[],'removed':[],'modified':[]}
+    assert sealed_before['changes']==empty
+    assert sealed_before['directory_alias_changes']==empty
+    working=access.model_working_directory_inventory(work,sealed_before)
+    sealed_after=access.snapshot(manifest,sealed_before)
+    assert sealed_after['verified'] is True
+    assert sealed_after['changes']==empty
+    assert sealed_after['directory_alias_changes']==empty
+    assert sealed_after['manifest_sha256']==sealed_before['manifest_sha256']
+
+    policy=access.policy(False,sealed_input_manifest=manifest,
+                         environ=access.offline_environment(False))
+    placement,_,source=observe(tmp_path,'answer = 42\nassert answer == 42',platform='cpu',candidate=False)
+    nodeid='tests/test_observed.py::test_case'
+    launcher_cwd=dict(working,before=working,after=working)
+    worker_cwd=dict(working,before=working,after=working)
+    run={'kind':'official-tests','backend':'torch','device':'cpu','pid':placement['pid'],
+         'upstream_commit':'a'*40,'exit_code':0,'collected':[nodeid],'collection_errors':[],
+         'reports':[{'nodeid':nodeid,**phase} for phase in placement['lifecycle']],
+         'node_placement':{nodeid:placement},
+         'asset_access_policy_before':policy,'asset_access_policy_after':policy,
+         'launcher_asset_access_policy':policy,
+         'launcher_sealed_inputs':{'before':sealed_before,'after':sealed_after},
+         'sealed_inputs_before':sealed_before,'sealed_inputs_after':sealed_after,
+         'launcher_working_directory':launcher_cwd,'working_directory':worker_cwd}
+    expected={source.relative_to(tmp_path/'official').as_posix():hashlib.sha256(source.read_bytes()).hexdigest()}
+
+    audited=audit_run(run,expected)
+    assert audited['audit_status']=='integrity_verified'
+    assert audited['input_working_directory']['file_count']==11
+    assert audited['device_support_granted'] is False
+
+    # The old missing/None baseline delta must still fail closed; only the
+    # canonical empty before-and-after representation is accepted.
+    broken=json.loads(json.dumps(run))
+    broken['sealed_inputs_before']['changes']=None
+    broken['launcher_sealed_inputs']['before']['changes']=None
+    with pytest.raises(EvidenceAuditError,match='Sealed model cache changed during the official test'):
+        audit_run(broken,expected)
+
+
 def test_historical_swift_receipt_rejects_source_mutation_weights_and_mixed_categories(tmp_path):
     manifest,progress,_,_=historical_swift_fixture(tmp_path)
     data=json.loads(manifest.read_text(encoding='utf-8'))
