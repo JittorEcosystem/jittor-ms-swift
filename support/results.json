@@ -88,13 +88,13 @@
     "tests/_processor_fixture.py": "bfddacbedaad5bfa94b5c4d31ec2b937a518663dd1a0a26c9d83d97c7cfa7f45",
     "tests/test_processor_inputs.py": "80bbeef457c7a4e53da61a2d35ecc78fd2008aa6db9cd060c137ef4b064cdeb9",
     "support/processor-input-profiles.json": "1abfa22bd4e33b7ec26b8e846656985a6521722fa49dea48de997556f10b67d7",
-    "support/ascend-unit-recipe.json": "905d04a8592f1a7c89a7b5a9fe06ac354476861bafd1fd5ad3d62f166e4eb036",
+    "support/ascend-unit-recipe.json": "665f37394525d5d8ea26e714a8a6619afd2edaa6d14c013f7a7b840a5a102a9c",
     "tools/unit_profiles.py": "0989bb83121f37a6550ad4ed2924dc8cc68042d37362df68a82cd9ae4d41d074",
     "support/unit-profiles.json": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148",
     "tests/test_unit_profiles.py": "f17f9173661e77d676593078b7436a93ed6d8ad966e038df27fd3f63782146bb",
     "tests/test_unit_evidence_hash.py": "c3563f7fb8aed7505706a523f77619679f0fed9dbac96be3c0e060ae2843a1e4",
     "tools/unit_integration.py": "a8c0d97c2d0e6693d2f33cd42464f1f3344340051eec2e65bfb61c68566e4369",
-    "tests/test_unit_integration.py": "762806fa8f6d4914be658f4d4e6b562df73e479df4ad93e276140b20e869c11f",
+    "tests/test_unit_integration.py": "4f2ac225fc2ef467c04604d5ccf8e2699c11acbe385f8091a939ab42c87e1bbe",
     "recipes/modern-processor/LICENSE.txt": "8b18f18c9c43b17e6e2bcdefc8df9d423c12e6769d5d13cf6a46fed31e7e1666",
     "recipes/modern-processor/MANIFEST.in": "08e6711a5c88f981988d1125c428ba133c7d4c8c93028a5ea01f7561269b15df",
     "recipes/modern-processor/pyproject.toml": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c",
@@ -3743,6 +3743,32 @@
           }
         }
       }
+    },
+    {
+      "status": "host_validation_passed",
+      "passed": 835,
+      "skipped": 13,
+      "device_execution": false,
+      "host_validation_runs": {
+        "linux-aarch64": {
+          "passed": 835,
+          "skipped": 13,
+          "failed": 0,
+          "device_execution": false,
+          "python": "3.11.17",
+          "source_commit": "6788383f46e7b5e89f79f4573b3279b50a232e67",
+          "source_clean": true,
+          "actual_slurm_job": 8430,
+          "terminal_sha256": "b19a134f95e65526341460d228f2403cddd62800d6708925717ce6f349d59e4f",
+          "raw_log_sha256": "3eeb676f6aa4c019e0bd545dfbe7c9d9c9c0bfce6e67ea20ebda13b3a982439a",
+          "raw_log_reference": "external:unit-evidence-path-cache-v1/host-measurement-job-8430/host-tests.log",
+          "artifacts_sha256_manifest": "9be7f9c35fba355221cf35c5aa3577137be628e0684a007b711b53787f4395bc",
+          "workflow_changes_sha256": {
+            "tools/unit_evidence.py": "8e918272778e5ebcfd4ef23dc6eb525c2fcb624178ae021ae7cc9f61292e4a8e",
+            "tests/test_unit_evidence.py": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012"
+          }
+        }
+      }
     }
   ],
   "cuda_server_results_20261109": {
@@ -3768,16 +3794,16 @@
       "failed": 0,
       "device_execution": false,
       "python": "3.11.17",
-      "source_commit": "6788383f46e7b5e89f79f4573b3279b50a232e67",
+      "source_commit": "6e15a83e638579b8fcb00366ab3da0350654de76",
       "source_clean": true,
-      "actual_slurm_job": 8430,
-      "terminal_sha256": "b19a134f95e65526341460d228f2403cddd62800d6708925717ce6f349d59e4f",
-      "raw_log_sha256": "3eeb676f6aa4c019e0bd545dfbe7c9d9c9c0bfce6e67ea20ebda13b3a982439a",
-      "raw_log_reference": "external:unit-evidence-path-cache-v1/host-measurement-job-8430/host-tests.log",
-      "artifacts_sha256_manifest": "9be7f9c35fba355221cf35c5aa3577137be628e0684a007b711b53787f4395bc",
+      "actual_slurm_job": 8470,
+      "terminal_sha256": "e3798eaf4528317b4bbae46dad5584d5e2d0d30c4346d9590641f19c33970cd0",
+      "raw_log_sha256": "18af46058f7d58748f5eedf872bd944603a8f5d8a726c158d55bb94c10d9e051",
+      "raw_log_reference": "external:c1-composite-normal-install-v1/host-job-8470/host-tests.log",
+      "artifacts_sha256_manifest": "2cd5f3ac4ece0b4dc644d4be62bf1d71778903d52076e39ce9563eef497f9354",
       "workflow_changes_sha256": {
-        "tools/unit_evidence.py": "8e918272778e5ebcfd4ef23dc6eb525c2fcb624178ae021ae7cc9f61292e4a8e",
-        "tests/test_unit_evidence.py": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012"
+        "support/ascend-unit-recipe.json": "665f37394525d5d8ea26e714a8a6619afd2edaa6d14c013f7a7b840a5a102a9c",
+        "tests/test_unit_integration.py": "4f2ac225fc2ef467c04604d5ccf8e2699c11acbe385f8091a939ab42c87e1bbe"
       }
     }
   }
