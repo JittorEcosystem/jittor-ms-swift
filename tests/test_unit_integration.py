@@ -89,14 +89,14 @@ def test_true_recipe_record_payload_and_inert_module_bind_without_sdk(installed_
     assert installed_recipe.config['module'] in sys.modules
 
 
-def test_modern_cpu_selector_still_requires_c1_source_profile(installed_recipe):
+def test_modern_cpu_selector_uses_pinned_ascend_source_profile(installed_recipe):
     run_candidate(installed_recipe)
     device, cfg, profile = installed_recipe.bodies[0]
     declared = json.loads((ROOT/'support/ascend-unit-recipe.json').read_bytes())
     assert device == 'cpu'
     assert cfg['framework_source_commit'] == declared['framework_source_commit']
-    assert profile['profile'] == declared and len(declared['changed_files_sha256']) == 26
-    assert declared['framework_source_commit'] == 'c1b450fd6f5527ff263213940bc27b496c225a2f'
+    assert profile['profile'] == declared and len(declared['changed_files_sha256']) == 31
+    assert declared['framework_source_commit'] == 'd8aa8030cfabe019c3a11857384971086cb8a796'
 
 
 @pytest.mark.parametrize('fault', ['payload', 'record-hash', 'metadata-deps', 'legacy-inherited', 'shadow-module'])

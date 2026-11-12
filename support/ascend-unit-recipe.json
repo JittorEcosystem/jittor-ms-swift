@@ -5,12 +5,12 @@
   "scope": "official-unit-tests",
   "local_source_required": true,
   "base_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-  "framework_source_commit": "c1b450fd6f5527ff263213940bc27b496c225a2f",
+  "framework_source_commit": "d8aa8030cfabe019c3a11857384971086cb8a796",
   "source_bundle": {
     "distribution": "local-git-delta-bundle",
-    "artifact": "external:npu-unit-tests/torchvision-fork-c1b450f-preparation/torchvision-fork-c1b450f-delta.bundle",
+    "artifact": "external:npu-unit-tests/c1-composite-normal-install-v1/swift-ascend-composite-d8aa803-delta.bundle",
     "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "3b3ca9b6e45ca680d4de4d4dace864017223016a431128bcb7b212e29938e15f"
+    "sha256": "e3a73e31a6ae972bca49359947e46a5d10941a6f6374a3cecc59dcbcb8679980"
   },
   "changed_files_sha256": {
     "MANIFEST.in": "fd027097259572b67a3528fdce3538b78309e138b623f6725d00b756026f6377",
@@ -23,15 +23,20 @@
     "compat/tests/torch/test_npu_default_device.py": "139ddd6c8292777b030053d84bffa422bfe056aea1478b0f93813c2459915409",
     "compat/tests/torch/test_shared_memory_contract.py": "71e1d9a2ede7be8c069ad974d7fb8436bbc57a5cef5d6c75c0b3ed8b77aee9f9",
     "compat/tests/torch/test_torchvision_pil_contract.py": "284f742b461aa09cedc00a63fd263c08e368e672b5958e1978b4a3b75e636c9c",
+    "compat/torch/amp.py": "a486c60be7e6797e6564635cd653008ef2ae5023cfd24c01544f790720f1ecab",
+    "compat/torch/grad_scaler.py": "51dea6b058e3693bb52d84ac7bba8dd649d5b5d556fc95a5e9f7cd5a56897fcd",
     "compat/torch/installers/core.py": "54166101c0a4653d7c2dbbf5038e3cba373514e454c7613f5453a07e687dcff2",
+    "compat/torch/installers/cuda/api.py": "f01e83117f49c6bf32f8490c078681584ff17fa9e0cd11146dbdcbb5688d7e28",
     "compat/torch/installers/cuda/bindings.py": "c67c24882a2c11d3edbaa241be6f10a0e6c06ba5aec74f7da9c0fa5426a0572f",
+    "compat/torch/installers/npu.py": "cae04300d9f33a1770ea88361e318384e9fdadeab78d24fa329d65bb8435f7db",
     "compat/torch/installers/tensor/method_api.py": "bf7828bb8954a85acce78d4f16904dc56544d0645ceb80d08b6e12033fa8cbe0",
     "compat/torch/installers/tensor/methods.py": "be01fb3c584d67127bc3c304619200a575afb5a23e4708893feb69bc2695221b",
-    "compat/torch/installers/utilities.py": "f322584b420c3dfdf7ff6a7c9fb8a6618000e837cacb1de8efd035e1cde5ee15",
+    "compat/torch/installers/utilities.py": "1db3cb654b79dd9fabc73b1dec01582d3986ee9695549f80c23384a2cb6a0ee0",
     "compat/torch/shared_memory.py": "ee62d304b1644cc4abdfcf6482585162f6c0a5a5346d3e5b9ae21d274ccb9932",
     "compat/torch/testing_comparison.py": "1bfff02966102753ab4aa447f3e67c6de7461e94df701ecefaeceb4520e7653b",
     "docs/compatibility/principles.en.md": "a3530ca5e10eab4bf4af12708b52d2e5074facebbc2024c9a027d6c8ddeacb6c",
     "docs/compatibility/principles.md": "c9b195870a80ee6c03b9435fbdbb3b45b15887dd435c09e86eec1a3144da8a76",
+    "python/jittor/nn/functional/matrix.py": "23d2b041ea79aceee419b25034882dca95b0c96758555037c332d7d29cc7a10e",
     "src/core/exec_runner.cc": "6b5bbca0aa59be0a05c5ad9bb56c2854f74f08197be714335ac86d8f99a83a68",
     "src/core/shared_storage.cc": "694f7ef0109c17e4ca18977e5e9868d6bf92be322ba399b946b9aea208e6733e",
     "src/core/var_holder.cc": "5514ae1d0ce52b439922f493844c4dbb5ecfe6a1a9086b84e4869cfd7a53e9a9",
@@ -40,5 +45,5 @@
     "src/mem/allocator/shared_memory_allocator.cc": "4f71c2d65b5a48620ef019a65efacfa82759a8e47297b2289f6f1eb3000eb59e",
     "src/mem/allocator/shared_memory_allocator.h": "d9ad3d2ed597ae1f8d1022275c434fec2c8e14d5b7320eabae04e56b048838fb"
   },
-  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required."
+  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required."
 }
