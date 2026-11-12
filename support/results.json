@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "host_validation_passed",
-  "passed": 834,
+  "passed": 835,
   "skipped": 13,
   "device_execution": false,
   "runtime_runs": {},
@@ -39,7 +39,7 @@
     "tests/test_swift_training_scorecard.py": "1ce5c7555232dbb264f6078e2eb82d8c9e3fe98586b63c48ba96d9aad3a3bbee",
     "tests/test_task_priority.py": "a213e364b363487b8ce053f238e7b142e6bbd1524f629757c2180131af8c653c",
     "tests/test_training_tools.py": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
-    "tests/test_unit_evidence.py": "3ff7549c90335ea4bde994038a4753d6b660f96e4c71f69301e7a3dcf80c94cb",
+    "tests/test_unit_evidence.py": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012",
     "tests/test_unit_recipe.py": "3017aaf90935d66ccc6fbf31970346d5eef84e86c36aa11dee04d3b55aeadf07",
     "tests/test_validation_report.py": "3b4c5eac5be8481c9de145ab2d20305f5ea91a32702c9a5c9ee0147adc567236",
     "tests/test_worker_process.py": "70e8d99715e24f44ac6e9e4a4c035c6849739d7c84ac018b5f7fc834d3c0f58f",
@@ -68,7 +68,7 @@
     "tools/training/component_measure.py": "f8497b7e8e47143494a4510bc3d4d406a90413169eb18fe11790a7bc2ab99435",
     "tools/training/protocol_runtime.py": "63055293d28578dfa8242a99f71d91d6ffd562c1441690c9cce6c48577515a0e",
     "tools/training/swift_training_probe.py": "4bf3952adc2d7062c18ef50cf9c11125ba1e03e87f4e8ca3c971046f6133e234",
-    "tools/unit_evidence.py": "2bd074b09c3e9ced2b732e40b992447ad9815908bbd32e1b19142a4cdd63b83d",
+    "tools/unit_evidence.py": "8e918272778e5ebcfd4ef23dc6eb525c2fcb624178ae021ae7cc9f61292e4a8e",
     "tools/unit_recipe.py": "bdc94dc3843ee51a3e621be5eb65f6659e3cdbd9dd8c090f315f8599c1595529",
     "tools/upstream_inventory.py": "7634634893a96bebeb12e0a817786eff993962ab033d6dbe42bac221f708617b",
     "tools/validation_report.py": "7dd1c28e42de39eb1b1ee1a508f2f484097ed84a88d1e3f9c47f743463877361",
@@ -3716,6 +3716,33 @@
           "raw_log_reference": "external:ce49-sealed-input-host-package-job-8226/full-host-pytest.log"
         }
       }
+    },
+    {
+      "status": "host_validation_passed",
+      "passed": 834,
+      "skipped": 13,
+      "device_execution": false,
+      "host_validation_runs": {
+        "linux-aarch64": {
+          "passed": 834,
+          "skipped": 13,
+          "failed": 0,
+          "device_execution": false,
+          "python": "3.11.17",
+          "source_commit": "9e73826e66e57f561112dda3f8d68085c72f087b",
+          "source_clean": true,
+          "actual_slurm_job": 8404,
+          "terminal_sha256": "b5767ee4909bb4a43c99a0bd7074e178b07a6df3b0fc59b30b26f5a9b6bdd086",
+          "raw_log_sha256": "413e1b513e0f95b4dc6f87b5c0ad46fd41836875b48cf370de62ecccbe4c83ba",
+          "raw_log_reference": "external:local-model-alias-evidence-v1/host-measurement-job-8404/host-tests.log",
+          "artifacts_sha256_manifest": "f79c05d6e3cc35886f6252dc1bd37b2c28b5460af6c8aa398c6aaad84d34dc85",
+          "workflow_changes_sha256": {
+            "tools/asset_access.py": "68ebf25efa6450061ee8830e9958ff5e3dd3222f3d79375e2eff9794dc1b7e93",
+            "tools/run_upstream_tests.py": "d315d1d1c900d67d842dd1aaae332536915ae6777091cd8c0dadb558b95cbc78",
+            "tests/test_local_model_alias_inputs.py": "88fb11bfe0c771256c1d4a2085efb74e4a982951302b086f907811b5e7cdcf9e"
+          }
+        }
+      }
     }
   ],
   "cuda_server_results_20261109": {
@@ -3736,22 +3763,21 @@
   },
   "host_validation_runs": {
     "linux-aarch64": {
-      "passed": 834,
+      "passed": 835,
       "skipped": 13,
       "failed": 0,
       "device_execution": false,
       "python": "3.11.17",
-      "source_commit": "9e73826e66e57f561112dda3f8d68085c72f087b",
+      "source_commit": "6788383f46e7b5e89f79f4573b3279b50a232e67",
       "source_clean": true,
-      "actual_slurm_job": 8404,
-      "terminal_sha256": "b5767ee4909bb4a43c99a0bd7074e178b07a6df3b0fc59b30b26f5a9b6bdd086",
-      "raw_log_sha256": "413e1b513e0f95b4dc6f87b5c0ad46fd41836875b48cf370de62ecccbe4c83ba",
-      "raw_log_reference": "external:local-model-alias-evidence-v1/host-measurement-job-8404/host-tests.log",
-      "artifacts_sha256_manifest": "f79c05d6e3cc35886f6252dc1bd37b2c28b5460af6c8aa398c6aaad84d34dc85",
+      "actual_slurm_job": 8430,
+      "terminal_sha256": "b19a134f95e65526341460d228f2403cddd62800d6708925717ce6f349d59e4f",
+      "raw_log_sha256": "3eeb676f6aa4c019e0bd545dfbe7c9d9c9c0bfce6e67ea20ebda13b3a982439a",
+      "raw_log_reference": "external:unit-evidence-path-cache-v1/host-measurement-job-8430/host-tests.log",
+      "artifacts_sha256_manifest": "9be7f9c35fba355221cf35c5aa3577137be628e0684a007b711b53787f4395bc",
       "workflow_changes_sha256": {
-        "tools/asset_access.py": "68ebf25efa6450061ee8830e9958ff5e3dd3222f3d79375e2eff9794dc1b7e93",
-        "tools/run_upstream_tests.py": "d315d1d1c900d67d842dd1aaae332536915ae6777091cd8c0dadb558b95cbc78",
-        "tests/test_local_model_alias_inputs.py": "88fb11bfe0c771256c1d4a2085efb74e4a982951302b086f907811b5e7cdcf9e"
+        "tools/unit_evidence.py": "8e918272778e5ebcfd4ef23dc6eb525c2fcb624178ae021ae7cc9f61292e4a8e",
+        "tests/test_unit_evidence.py": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012"
       }
     }
   }
