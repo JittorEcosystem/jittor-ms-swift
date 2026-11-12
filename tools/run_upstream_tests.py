@@ -297,7 +297,7 @@ def main():
     p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
     p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
     p.add_argument('--sealed-input-manifest', type=Path,
-                   help='External schema1 official model-snapshot receipts for offline literal-ID inputs; cannot enable network access')
+                   help='External schema1 model snapshots or verified local aliases for offline literal-ID inputs')
     p.add_argument('--working-directory', type=Path,
                    help='Use an existing external directory bound either as a live manifest cache root or as the exact original-ID copies in an offline sealed model manifest')
     p.add_argument('--argument-state', type=Path, help='Reviewed genuine SDK argument-only state for the complete Native Megatron smoke file; contains no weights')

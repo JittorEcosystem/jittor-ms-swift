@@ -295,6 +295,124 @@ def _swift_safe_snapshot_receipt(item, roots, cache_files, immutable_files):
             'file_count':len(expected_immutable), 'files':dict(sorted(files.items()))}
 
 
+def _local_model_alias_receipt(item, roots, cache_files, immutable_files):
+    """Bind a local alias copy to a historical file-only donor inventory.
+
+    This receipt makes no download claim. It verifies the original donor
+    manifest, its selected root/path entries, the donor bytes, and the private
+    exact-ID copy independently.
+    """
+    model = item.get('model')
+    if (type(model) is not str or model.endswith('//') or '\\' in model or ':' in model
+            or model.startswith('/')):
+        raise ValueError('Local model alias requires one exact relative literal model ID')
+    model_text = model[:-1] if model.endswith('/') else model
+    model_path = PurePosixPath(model_text)
+    if (len(model_path.parts) < 2 or model_path.as_posix() != model_text
+            or '..' in model_path.parts):
+        raise ValueError('Unsafe local model alias')
+    if item.get('resolution') != 'preexisting-local-directory' or item.get('downloaded') is not False:
+        raise ValueError('Local model alias must explicitly record local resolution without download')
+
+    target_root = item.get('root')
+    if (type(target_root) is not int or not 0 <= target_root < len(roots)
+            or item.get('snapshot_relative_path') != model_text):
+        raise ValueError('Local model alias path must equal its literal model ID')
+    target_snapshot = roots[target_root]/model_path
+    if target_snapshot.resolve(strict=True) != target_snapshot or not target_snapshot.is_dir():
+        raise ValueError('Local model alias directory must be a physical path under its declared root')
+
+    donor_manifest_path = _external(item.get('donor_manifest_path', ''))
+    donor_digest, donor_manifest = _json_file(donor_manifest_path)
+    if donor_digest != item.get('donor_manifest_sha256'):
+        raise ValueError('Historical donor manifest changed')
+    if type(donor_manifest.get('schema_version')) is not int or donor_manifest['schema_version'] != 1:
+        raise ValueError('Historical donor manifest must use schema1')
+    donor_roots = donor_manifest.get('cache_roots')
+    donor_root_index = item.get('donor_root')
+    if (type(donor_roots) is not list or type(donor_root_index) is not int
+            or not 0 <= donor_root_index < len(donor_roots)
+            or item.get('donor_relative_path') != model_text):
+        raise ValueError('Donor root/path must bind the same exact model alias')
+    donor_root = _external(donor_roots[donor_root_index])
+    donor_snapshot = donor_root/model_path
+    if donor_snapshot.resolve(strict=True) != donor_snapshot or not donor_snapshot.is_dir():
+        raise ValueError('Historical donor alias must be a physical directory under its declared root')
+
+    source_rows = [entry for entry in donor_manifest.get('immutable_files', [])
+                   if type(entry) is dict and entry.get('root') == donor_root_index
+                   and type(entry.get('path')) is str
+                   and PurePosixPath(entry['path']).is_relative_to(model_path)]
+    donor_files = {}
+    for entry in source_rows:
+        source_name = entry['path']
+        source_path = PurePosixPath(source_name)
+        if (source_path.is_absolute() or source_path.as_posix() != source_name
+                or any(part in ('', '.', '..') for part in source_path.parts)
+                or '\\' in source_name or ':' in source_name):
+            raise ValueError('Donor manifest alias file path is unsafe')
+        relative = source_path.relative_to(model_path).as_posix()
+        facts = {'bytes':entry.get('bytes'), 'sha256':entry.get('sha256')}
+        if (not relative or relative == '.' or type(facts['bytes']) is not int or facts['bytes'] < 0
+                or type(facts['sha256']) is not str
+                or re.fullmatch('[0-9a-f]{64}', facts['sha256']) is None or relative in donor_files):
+            raise ValueError('Donor manifest has an invalid or duplicate alias file entry')
+        donor_files[relative] = facts
+    if (not donor_files or type(item.get('file_count')) is not int
+            or len(donor_files) != item['file_count']):
+        raise ValueError('Donor manifest does not bind the declared alias file count')
+
+    expected_directories = {parent.as_posix() for name in donor_files
+                            for parent in PurePosixPath(name).parents if parent.as_posix() != '.'}
+
+    def check_directory(directory, target_index=None):
+        found, found_directories = set(), set()
+        for folder, directories, names in os.walk(directory, followlinks=False):
+            parent = Path(folder)
+            if parent.resolve(strict=True) != parent:
+                raise ValueError('Local model alias contains an aliased directory')
+            if any((parent/name).is_symlink() for name in directories+names):
+                raise ValueError('Local model alias contains a symlink')
+            found_directories.update((parent/name).relative_to(directory).as_posix()
+                                     for name in directories)
+            for name in names:
+                candidate = parent/name
+                file_stat = candidate.stat(follow_symlinks=False)
+                if not stat.S_ISREG(file_stat.st_mode):
+                    raise ValueError('Local model alias contains a non-file entry')
+                relative = candidate.relative_to(directory).as_posix()
+                if target_index is None:
+                    actual = _file(candidate)
+                else:
+                    if file_stat.st_nlink != 1:
+                        raise ValueError('Private local model alias file must be an independent regular copy')
+                    cache_name = (model_path/relative).as_posix()
+                    actual = cache_files.get(f'{target_index}/{cache_name}', {})
+                expected = donor_files.get(relative)
+                if expected is None or any(actual.get(key) != value for key, value in expected.items()):
+                    raise ValueError('Local model alias bytes differ from its donor inventory: '+relative)
+                found.add(relative)
+        if found != donor_files.keys() or found_directories != expected_directories:
+            raise ValueError('Local model alias layout differs from its donor inventory')
+
+    check_directory(donor_snapshot)
+    check_directory(target_snapshot, target_root)
+    target_immutable = {(model_path/name).as_posix():facts for name, facts in donor_files.items()}
+    declared = {entry['path']:{'bytes':entry.get('bytes'),'sha256':entry.get('sha256')}
+                for entry in immutable_files if entry.get('root') == target_root
+                and PurePosixPath(entry.get('path','')).is_relative_to(model_path)}
+    if declared != target_immutable:
+        raise ValueError('Private alias immutable map must exactly equal the donor file map')
+
+    return {'kind':'local-model-alias-v1', 'model':model, 'requested_revision':None,
+            'resolution':'preexisting-local-directory', 'downloaded':False,
+            'receipt_path':str(donor_manifest_path), 'receipt_sha256':donor_digest,
+            'root':target_root, 'snapshot_relative_path':model_text,
+            'snapshot_path':str(target_snapshot), 'source_snapshot_path':str(donor_snapshot),
+            'donor_root':donor_root_index, 'donor_relative_path':model_text,
+            'file_count':len(donor_files), 'files':dict(sorted(donor_files.items()))}
+
+
 def snapshot(manifest, expected=None):
     """Read all declared roots, required file bytes and original input receipts.
 
@@ -392,6 +510,17 @@ def snapshot(manifest, expected=None):
                 result['input_receipts'].append({key:model_receipt[key] for key in
                     ('kind','model','requested_revision','receipt_path','receipt_sha256','root',
                      'snapshot_relative_path','snapshot_path','source_commit','sdk_api','file_count')})
+                continue
+            if kind == 'local-model-alias-v1':
+                if len(data['input_receipts']) != 1:
+                    raise ValueError('Local model alias manifest cannot mix receipt categories')
+                model_receipt = _local_model_alias_receipt(
+                    item, roots, result['cache_files'], data['immutable_files'])
+                model_receipts.append(model_receipt)
+                result['input_receipts'].append({key:model_receipt[key] for key in
+                    ('kind','model','requested_revision','resolution','downloaded','receipt_path',
+                     'receipt_sha256','root','snapshot_relative_path','snapshot_path',
+                     'source_snapshot_path','donor_root','donor_relative_path','file_count')})
                 continue
             if kind!='dataset':
                 raise ValueError('Unknown input preparation receipt kind')
@@ -532,7 +661,8 @@ def model_working_directory_inventory(directory, sealed_snapshot, expected=None)
             if name in bound:
                 raise ValueError('Model IDs produce a duplicate working-directory path')
             bound[name] = {'bytes':facts['bytes'], 'sha256':facts['sha256']}
-            source_paths[name] = Path(model['snapshot_path'])/PurePosixPath(relative)
+            source_root = model.get('source_snapshot_path', model['snapshot_path'])
+            source_paths[name] = Path(source_root)/PurePosixPath(relative)
 
     def regular_file(relative, facts):
         candidate = path/PurePosixPath(relative)
