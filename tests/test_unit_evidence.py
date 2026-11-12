@@ -307,6 +307,33 @@ def test_large_import_metadata_retains_late_tensor_mutations_and_scalar_subclass
     assert {id(value) for value in observer._walk(root)}=={id(first),id(third)}
 
 
+def test_initializer_path_cache_reuses_containment_and_reads_live_contents(tmp_path, monkeypatch):
+    root = tmp_path / "official"
+    root.mkdir()
+    initializer = root / "fixture.py"
+    text = "class Payload:\n    def __init__(self, tensor):\n        self.tensor = tensor\n"
+    initializer.write_text(text, encoding="utf-8")
+    namespace = {"__name__": "ordinary_fixture"}
+    exec(compile(text, str(initializer), "exec"), namespace)
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root)
+    original = unit_evidence._under
+    checked = []
+
+    def count_containment(path, parent):
+        checked.append((path, parent))
+        return original(path, parent)
+
+    monkeypatch.setattr(unit_evidence, "_under", count_containment)
+    first, second = FixtureTensor(), FixtureTensor()
+    first_payload, second_payload = namespace["Payload"](first), namespace["Payload"](second)
+    assert list(observer._walk([first_payload, second_payload])) == [second, first]
+    first_payload.tensor = second
+    assert list(observer._walk(first_payload)) == [second]
+    assert checked == [(initializer.resolve(), root.resolve())]
+    assert observer._resolved_paths[str(initializer)] == initializer.resolve()
+
+
 def test_metadata_scalars_do_not_enter_attribute_or_backend_inspection(tmp_path,monkeypatch):
     torch,jt=fixture_backend()
     observer=NodeEvidence(torch,jt,'cpu',tmp_path/'traces',tmp_path/'official')

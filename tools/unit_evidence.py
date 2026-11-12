@@ -104,6 +104,7 @@ class NodeEvidence:
         self._owner_pid = os.getpid()
         self._profile_callback = self._profile
         self._resolved_paths = {}
+        self._initializer_source_eligibility = {}
         self._frame_eligibility = {}
 
     def _source(self, nodeid):
@@ -152,6 +153,7 @@ class NodeEvidence:
         if nodeid in self.placements:
             raise ValueError("A node trace cannot be overwritten: " + nodeid)
         self._resolved_paths = {}
+        self._initializer_source_eligibility = {}
         self._frame_eligibility = {}
         source = self._source(nodeid)
         self.trace_root.mkdir(parents=True, exist_ok=True)
@@ -239,7 +241,14 @@ class NodeEvidence:
         initializer = vars(type(value)).get("__init__")
         code = getattr(initializer, "__code__", None)
         if not allowed and code is not None and not code.co_filename.startswith("<"):
-            allowed = _under(self._resolved_path(code.co_filename), self.test_root)
+            # A class's initializer code filename is immutable. Resolve and
+            # check containment once per filename rather than repeating the
+            # parent-chain membership test for every object of that class.
+            filename = code.co_filename
+            if filename not in self._initializer_source_eligibility:
+                self._initializer_source_eligibility[filename] = _under(
+                    self._resolved_path(filename), self.test_root)
+            allowed = self._initializer_source_eligibility[filename]
         if allowed:
             try:
                 attributes = object.__getattribute__(value, "__dict__")
