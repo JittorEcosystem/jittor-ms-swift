@@ -12,6 +12,7 @@
     "compat/tests/torch/test_multiprocessing_fork_runtime.py": "73b16b961dd02e46d74a9e6993cdabbb93a12a0faecac5e6de54f36471e358c0",
     "compat/tests/torch/test_npu_default_device.py": "139ddd6c8292777b030053d84bffa422bfe056aea1478b0f93813c2459915409",
     "compat/tests/torch/test_shared_memory_contract.py": "71e1d9a2ede7be8c069ad974d7fb8436bbc57a5cef5d6c75c0b3ed8b77aee9f9",
+    "compat/tests/torch/test_torch_compat_attention.py": "910cad24b6dd8588ee0b39056635f63e3a46b6a99bb13c794ea5074452e4d5a2",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
     "compat/tests/torch/test_torch_module_method_owner_fidelity.py": "374226be2caa7d1d0b724cfb0509bd47ae967d6f1e6a1ff95eeb368c166df321",
     "compat/tests/torch/test_torchvision_pil_contract.py": "284f742b461aa09cedc00a63fd263c08e368e672b5958e1978b4a3b75e636c9c",
@@ -21,6 +22,7 @@
     "compat/torch/installers/cuda/api.py": "996d37c73ad51f29b510e1d8749fa503a898afee3a1fcf5d4012ad23905133f2",
     "compat/torch/installers/cuda/bindings.py": "7046fcd483e3b49de210f741c46846aadb8516a84a097889e5cebf7003130720",
     "compat/torch/installers/data.py": "76393553930a13300700ed557b1940050e84983a022ab9c28a6e7dbae94d3224",
+    "compat/torch/installers/nn/attention.py": "347e0a05400c769fbfa701aed25cbce3637cf6e4d13155d8122eb34690a65f96",
     "compat/torch/installers/nn/module_methods.py": "4ebce1af284aa47de0282e20fe3b4f1334439f96a6a66b3b4c7cd7f304103768",
     "compat/torch/installers/npu.py": "ab9bc6832fb8fdb5fa5bd6c550c8fb85d18bbc047916415bcf3190c2d716d428",
     "compat/torch/installers/tensor/method_api.py": "656bd7153c2ffaa8f1aa2205fb335a1a8964a36b876f0ec59e063cb9dc6a40e0",
@@ -45,16 +47,16 @@
     "tests/backends/acl/test_acl_torch_compat.py": "1ceae562606da03851c577fb8fee36ed172fb35b5c9bd9c432d2f29111808188"
   },
   "device": "ascend",
-  "framework_source_commit": "e93ff3d4c8ba221cfe16a7c79a00301135011db8",
-  "id": "ascend-scalar-autograd-v1",
+  "framework_source_commit": "ac34955ad683b810d9fb8c2cda481811df20f7ac",
+  "id": "ascend-sdpa-autocast-v1",
   "local_source_required": true,
-  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required. The checkpoint RNG facade reuses the native ACL per-device stream. Trainer checkpoints can capture the native ACL generator state through torch.npu.random or the legacy CUDA device alias.",
+  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required. The checkpoint RNG facade reuses the native ACL per-device stream. Trainer checkpoints can capture the native ACL generator state through torch.npu.random or the legacy CUDA device alias. The Torch NPU autocast boundary applies the configured lower-precision dtype to eligible scaled-dot-product attention operands.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-scalar-autograd-profile-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-sdpa-autocast-core-v1.bundle",
     "distribution": "local-git-delta-bundle",
-    "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "4a972e151fdc3fbb2e5591c757a644d4d0fcf55539ac5accd77df0b3713f7519"
+    "prerequisite_commit": "e93ff3d4c8ba221cfe16a7c79a00301135011db8",
+    "sha256": "a0c18978199cff9c67ffd22ceabbe563987100da5de6511ac979344d3eefefbd"
   }
 }
