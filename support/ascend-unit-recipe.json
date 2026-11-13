@@ -54,9 +54,9 @@
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-sdpa-autocast-core-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-sdpa-autocast-profile-v1.bundle",
     "distribution": "local-git-delta-bundle",
-    "prerequisite_commit": "e93ff3d4c8ba221cfe16a7c79a00301135011db8",
-    "sha256": "a0c18978199cff9c67ffd22ceabbe563987100da5de6511ac979344d3eefefbd"
+    "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "sha256": "85cb945d3a983cb4255253afdd9760a2c245292889d9e5761acd4a122241e590"
   }
 }
