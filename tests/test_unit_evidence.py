@@ -57,10 +57,10 @@ def source_fixture(tmp_path, body):
     return root, path, namespace["test_case"]
 
 
-def observe(tmp_path, body, *, platform="cpu", candidate=False, reports=True):
+def observe(tmp_path, body, *, platform="cpu", candidate=False, reports=True, test_frames_only=False):
     root, path, workload = source_fixture(tmp_path, body)
     torch, jt = fixture_backend(candidate)
-    observer = NodeEvidence(torch, jt, platform, tmp_path / "traces", root)
+    observer = NodeEvidence(torch, jt, platform, tmp_path / "traces", root, test_frames_only=test_frames_only)
     nodeid = "tests/test_observed.py::test_case"
     observer.start(nodeid)
     workload()
@@ -96,6 +96,29 @@ def test_trace_binds_actual_locals_source_lifecycle_and_complete_hash(tmp_path):
     assert sum(r["event"] == "tensor_observation" for r in rows) == record["tensor_observations"]
     assert observer.placements["tests/test_observed.py::test_case"] == record
     assert all(r["pid"] == record["pid"] for r in rows)
+
+
+@pytest.mark.parametrize("test_frames_only", [False, True])
+def test_test_frame_scope_filters_framework_tensors_and_retains_lifecycle(tmp_path, test_frames_only):
+    root, source, workload = source_fixture(tmp_path, "x = framework_tensor()\nassert x.numel() == 2")
+    framework = tmp_path / "framework.py"
+    exec(compile("def framework_tensor():\n    return FixtureTensor()\n", str(framework), "exec"),
+         {"FixtureTensor": FixtureTensor, "__name__": "torch"}, workload.__globals__)
+    torch, jt = fixture_backend()
+    observer = NodeEvidence(torch, jt, "cpu", tmp_path / "traces", root, test_frames_only=test_frames_only)
+    nodeid = "tests/test_observed.py::test_case"
+    observer.start(nodeid)
+    workload()
+    phases = [{"nodeid": nodeid, "when": phase, "outcome": "passed"} for phase in ("setup", "call", "teardown")]
+    placement = observer.finish(nodeid, phases)
+    events = raw(placement)
+    sources = {row["source"] for row in events if row["event"] == "tensor_observation"}
+    assert sources == ({str(source)} if test_frames_only else {str(source), str(framework)})
+    assert placement["lifecycle_complete"]
+    assert placement["qualifying_tensor_observations"] > 0
+    assert bool(placement["tensors_observed"]) is not test_frames_only
+    assert placement["device_pass_eligible"] is not test_frames_only
+    assert placement.get("tensor_trace_scope") == events[0].get("tensor_trace_scope")
 
 
 def test_candidate_acl_requires_var_physical_residency_and_real_dispatch(tmp_path):

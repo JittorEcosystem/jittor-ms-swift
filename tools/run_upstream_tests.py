@@ -60,7 +60,7 @@ def measurement_sources(binding):
 
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
             allow_network_assets=False, asset_manifest=None, profile=None, argument_state=None,
-            working_directory_inputs=None, sealed_input_manifest=None):
+            working_directory_inputs=None, sealed_input_manifest=None, test_frames_only=False):
     if argument_state is not None:
         argument_state = str(Path(argument_state).resolve())
     path = Path(evidence).resolve()
@@ -73,6 +73,9 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                   requested_argument_state=argument_state,
                   seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
+    if test_frames_only:
+        from unit_evidence import TEST_FRAME_SCOPE
+        record['tensor_trace_scope'] = TEST_FRAME_SCOPE
     record['execution_configuration'] = {name:os.environ.get(name) for name in
         ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES',
          'JT_NO_SIGNAL_HANDLER','PYTHONFAULTHANDLER')}
@@ -161,7 +164,8 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         runtime_args = {'profile':profile, 'selected_nodes':nodes} if profile is not None else {}
         with runtime(backend, device, LIBRARY, lock['version'], identity, **runtime_args) as (active_torch, jt, identity):
             record.update(identity)
-            tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests')
+            tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests',
+                                  test_frames_only=test_frames_only)
             previous_device = active_torch.get_default_device() if default_device else None
             if default_device:
                 active_torch.set_default_device(tensor_device(device))
@@ -294,6 +298,8 @@ def main():
     p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
     p.add_argument('--seed', type=seed_value, default=0)
     p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
+    p.add_argument('--test-frame-trace', action='store_true',
+                   help='Trace tensor observations in the original test frames only, with no device qualification')
     p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
     p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
     p.add_argument('--sealed-input-manifest', type=Path,
@@ -392,14 +398,9 @@ def main():
             worker = 'from run_upstream_tests import execute; import sys,json; raise SystemExit(execute(*json.loads(sys.argv[1])))'
             options = [args.backend, args.device, str(worker_output), nodes, args.collect_only, args.default_device, args.seed,
                        args.allow_network_assets,str(args.asset_manifest.resolve()) if args.asset_manifest else None]
-            if args.profile is not None or args.argument_state is not None or working_directory_inputs is not None or args.sealed_input_manifest is not None:
-                options.append(args.profile)
-            if args.argument_state is not None or working_directory_inputs is not None or args.sealed_input_manifest is not None:
-                options.append(str(args.argument_state.resolve()) if args.argument_state else None)
-            if working_directory_inputs is not None or args.sealed_input_manifest is not None:
-                options.append(working_directory_inputs)
-            if args.sealed_input_manifest is not None:
-                options.append(str(args.sealed_input_manifest.resolve()))
+            options.extend([args.profile, str(args.argument_state.resolve()) if args.argument_state else None,
+                            working_directory_inputs, str(args.sealed_input_manifest.resolve()) if args.sealed_input_manifest else None,
+                            args.test_frame_trace])
             try:
                 launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                     env=env,cwd=work,timeout=args.timeout)

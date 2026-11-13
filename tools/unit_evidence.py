@@ -40,6 +40,7 @@ _ATOMIC_TYPES = frozenset((str, bytes, bytearray, int, float, complex, bool, typ
 # are explicitly flushed so partial runs retain their completed phases.
 _TRACE_BUFFER_BYTES = 64 * 1024
 _FLUSH_EVENTS = frozenset(("node_start", "lifecycle", "node_finish", "observation_error"))
+TEST_FRAME_SCOPE = "test_frames"
 
 
 def _under(path, root):
@@ -99,7 +100,7 @@ class NodeEvidence:
     converted into positive device placement evidence.
     """
 
-    def __init__(self, torch, jt, device, trace_root, test_root):
+    def __init__(self, torch, jt, device, trace_root, test_root, *, test_frames_only=False):
         if device not in ("cpu", "cuda", "rocm", "ascend", "npu"):
             raise ValueError("Unknown evidence platform: " + str(device))
         if not isinstance(getattr(torch, "Tensor", None), type):
@@ -113,6 +114,7 @@ class NodeEvidence:
         self._expected_location = "cpu" if self.device == "cpu" else "device"
         self.trace_root = Path(trace_root).expanduser().resolve()
         self.test_root = Path(test_root).expanduser().resolve()
+        self._test_frames_only = test_frames_only
         if _under(self.trace_root, ROOT) or _under(self.trace_root, self.test_root):
             raise ValueError("Raw traces must remain outside the source and test trees")
         self.placements = {}
@@ -193,13 +195,18 @@ class NodeEvidence:
         self._previous_profile = sys.getprofile()
         self._previous_thread_profile = threading.getprofile()
         try:
+            scope = ("Python-visible locals and returns in the selected test file; framework calls and "
+                     "opaque native temporaries are outside this tensor observation scope"
+                     if self._test_frames_only else
+                     "Python-visible test/framework frame locals, returns, builtin containers and module parameters/buffers; opaque native temporaries are not observed")
             self._write("node_start", platform=self.device, source=str(source),
                         source_sha256=self._source_hashes[str(source)],
                         owner_thread=self._owner_thread,
                         existing_threads=sorted(self._initial_threads),
                         existing_child_pids=sorted(self._initial_children),
                         synchronization="none; observation does not evaluate or synchronize tensors",
-                        observation_scope="Python-visible test/framework frame locals, returns, builtin containers and module parameters/buffers; opaque native temporaries are not observed")
+                        observation_scope=scope,
+                        **({"tensor_trace_scope": TEST_FRAME_SCOPE} if self._test_frames_only else {}))
         except BaseException:
             try:
                 self._close_trace()
@@ -235,9 +242,12 @@ class NodeEvidence:
         key = (filename, module, self.test_root, _FRAME_MODULES)
         if key not in self._frame_eligibility:
             path = self._resolved_path(filename)
-            self._frame_eligibility[key] = (any(module == name or module.startswith(name + ".")
-                                                for name in _FRAME_MODULES)
-                                            or _under(path, self.test_root))
+            if self._test_frames_only:
+                self._frame_eligibility[key] = path == self._source_path
+            else:
+                self._frame_eligibility[key] = (any(module == name or module.startswith(name + ".")
+                                                    for name in _FRAME_MODULES)
+                                                or _under(path, self.test_root))
         return self._frame_eligibility[key]
 
     def _object_values(self, value):
@@ -457,8 +467,10 @@ class NodeEvidence:
         worker_scope = "unobserved_workers" if workers else "single_process"
         lifecycle_complete = ({r["when"] for r in self._lifecycle} == {"setup", "call", "teardown"}
                               and all(r["outcome"] == "passed" and not r["wasxfail"] for r in self._lifecycle))
-        eligible = bool(self._qualifying and not self._errors and not self._foreign_accelerators and not workers)
-        record = {"device": self.device, "tensors_observed": self._qualifying if not self._errors and not self._foreign_accelerators else 0,
+        observed = (self._qualifying if not self._errors and not self._foreign_accelerators
+                    and not self._test_frames_only else 0)
+        eligible = bool(observed and not workers)
+        record = {"device": self.device, "tensors_observed": observed,
                   "qualifying_tensor_observations": self._qualifying,
                   "tensor_observations": self._observations,
                   "counting": "qualifying tensor observations, not unique allocations",
@@ -474,5 +486,7 @@ class NodeEvidence:
                   "host_only_or_no_qualifying_tensor": not bool(self._qualifying),
                   "synchronization": "none; no tensor evaluation or synchronization added by observation",
                   "trace_path": str(self._trace_path)}
+        if self._test_frames_only:
+            record["tensor_trace_scope"] = TEST_FRAME_SCOPE
         self._write("node_finish", placement=record)
         return record

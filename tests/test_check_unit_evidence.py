@@ -15,16 +15,19 @@ NODE = 'tests/test_observed.py::test_case'
 SOURCE = NODE.split('::')[0]
 
 
-def evidence(tmp_path, backend='jittor', body=None, closed=False):
+def evidence(tmp_path, backend='jittor', body=None, closed=False, test_frames_only=False):
     if body is None:
         body = "host = FixtureTensor()\ndevice = FixtureTensor('npu:0', 'device', 'acl')\nassert host is not device"
-    placement, _, source = observe(tmp_path, body, platform='ascend', candidate=backend == 'jittor')
+    placement, _, source = observe(tmp_path, body, platform='ascend', candidate=backend == 'jittor',
+                                  test_frames_only=test_frames_only)
     run = {'kind':'official-tests', 'backend':backend, 'device':'ascend', 'pid':placement['pid'],
            'upstream_commit':'a'*40, 'exit_code':0, 'collected':[NODE], 'collection_errors':[],
            'reports':[{'nodeid':NODE, **phase} for phase in placement['lifecycle']],
            'node_placement':{NODE:placement}}
     if backend == 'jittor':
         run.update(fallback_before=0, fallback_after=0)
+    if test_frames_only:
+        run['tensor_trace_scope'] = 'test_frames'
     expected = {SOURCE:hashlib.sha256(source.read_bytes()).hexdigest()}
     if closed:
         close_launcher(run, tmp_path/'worker.json')
@@ -78,6 +81,31 @@ def test_direct_legacy_record_has_no_current_ascend_launch_qualification(tmp_pat
     assert result['launch_closure']['verified'] is False
     assert result['nodes'][NODE]['eligible_for_device_claim'] is False
     assert result['device_eligible_node_count'] == 0
+
+
+def test_test_frame_scope_closes_execution_without_device_qualification(tmp_path):
+    run, expected, _ = evidence(tmp_path, closed=True, test_frames_only=True)
+    result = audit_run(run, expected)
+    assert result['tensor_trace_scope'] == 'test_frames'
+    assert result['execution_passed'] and result['launch_closure']['verified']
+    assert result['device_eligible_node_count'] == 0
+    assert result['nodes'][NODE]['placement_eligible'] is False
+
+
+@pytest.mark.parametrize('mutation', ['header', 'placement', 'foreign_frame'])
+def test_rejects_contradictory_test_frame_trace_scope(tmp_path, mutation):
+    run, expected, _ = evidence(tmp_path, test_frames_only=True)
+    changed = rows(run)
+    if mutation == 'header':
+        changed[0].pop('tensor_trace_scope')
+    elif mutation == 'placement':
+        run['node_placement'][NODE].pop('tensor_trace_scope')
+    else:
+        row = next(row for row in changed if row['event'] == 'tensor_observation')
+        row['source'] += '.other'
+    replace_rows(run, changed, update_embedded=True)
+    with pytest.raises(EvidenceAuditError, match='trace scope'):
+        audit_run(run, expected)
 
 
 @pytest.mark.parametrize('body,qualifies', [

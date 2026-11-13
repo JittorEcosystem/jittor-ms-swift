@@ -23,6 +23,7 @@ _WORLD_NAMES = {'WORLD_SIZE', 'OMPI_COMM_WORLD_SIZE', 'PMI_SIZE', 'SLURM_NTASKS'
 _TERMINAL_ERRORS = {'ProfilerReplaced', 'ThreadProfilerReplaced'}
 _SPAWN_EVENTS = {'subprocess.Popen', 'os.fork', 'os.forkpty', 'os.posix_spawn'}
 _DEVICE_PATTERN = re.compile(r'[a-z][a-z0-9_]*(?::\d+)?')
+_TEST_FRAME_SCOPE = 'test_frames'
 _LAUNCH_FIELDS = {'launcher_unit_profile', 'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt',
                   'missing_worker_receipt', 'worker_receipt_error', 'launcher_error'}
 
@@ -217,6 +218,8 @@ def _audit_node(nodeid, placement, record, expected):
     name = _test_file(nodeid)
     _require(name in expected, 'Node source is absent from the fixed official test inventory: ' + name)
     _require(type(placement) is dict and placement.get('device') == record['device'], 'Node platform differs from its run')
+    scope = record.get('tensor_trace_scope')
+    _equal(placement.get('tensor_trace_scope'), scope, 'Node tensor trace scope differs from its run')
     _require(_digest(placement.get('trace_sha256')) and type(placement.get('trace_path')) is str,
              'Node has no immutable raw trace reference')
     path = Path(placement['trace_path'])
@@ -255,6 +258,7 @@ def _audit_node(nodeid, placement, record, expected):
                 _require(event == 'node_start', 'Raw trace has no node_start header')
                 header = row
                 _equal(row.get('platform'), record['device'], 'Raw header platform differs')
+                _equal(row.get('tensor_trace_scope'), scope, 'Raw header tensor trace scope differs')
                 _require(row.get('owner_thread') == tid and type(row.get('owner_thread')) is int,
                          'Header owner thread differs')
                 _require(_source_suffix(row.get('source'), name) and row.get('source_sha256') == expected[name]
@@ -267,6 +271,8 @@ def _audit_node(nodeid, placement, record, expected):
             else:
                 _require(clock >= header['time_ns'], 'Raw event predates node_start')
             if event == 'tensor_observation':
+                if scope == _TEST_FRAME_SCOPE:
+                    _require(row.get('source') == header['source'], 'Tensor row exceeds the test-frame trace scope')
                 tensor_count += 1
                 _require(type(row.get('observation_index')) is int and row['observation_index'] == tensor_count,
                          'Tensor observation index is missing, duplicated or out of order')
@@ -350,9 +356,9 @@ def _audit_node(nodeid, placement, record, expected):
     _equal(placement.get('lifecycle_complete'), complete, 'Lifecycle completeness flag contradicts raw reports')
     root_phases = [_lifecycle(report) for report in record['reports'] if report['nodeid'] == nodeid]
     _equal(phases, root_phases, 'Run lifecycle differs from raw node lifecycle')
-    observed_count = qualifying if not errors and not foreign else 0
+    observed_count = qualifying if not errors and not foreign and scope is None else 0
     _equal(placement.get('tensors_observed'), observed_count, 'Positive placement count contradicts physical/error evidence')
-    eligible = bool(qualifying and not errors and not foreign and not workers)
+    eligible = bool(observed_count and not workers)
     _equal(placement.get('placement_eligible'), eligible, 'Placement eligibility contradicts raw evidence')
     _equal(placement.get('device_pass_eligible'), bool(eligible and complete), 'Device-pass flag contradicts raw lifecycle/placement')
     return {'trace_integrity_verified':True, 'trace_path':str(path), 'trace_sha256':digest.hexdigest(),
@@ -377,6 +383,8 @@ def audit_run(record, expected_test_sources=None):
              and type(record.get('device')) is str and record['device'] in _PLATFORMS,
              'Missing actual run backend/platform')
     _require(type(record.get('exit_code')) is int and _integer(record.get('pid'), 1), 'Invalid run process/exit identity')
+    _require('tensor_trace_scope' not in record or record['tensor_trace_scope'] == _TEST_FRAME_SCOPE,
+             'Unknown tensor trace scope')
     _require(type(record.get('upstream_commit')) is str and re.fullmatch('[0-9a-f]{40}', record['upstream_commit']) is not None,
              'Missing fixed upstream commit')
     if expected_test_sources is None:
@@ -445,6 +453,7 @@ def audit_run(record, expected_test_sources=None):
     for node in nodes.values():
         node['eligible_for_device_claim'] = bool(node['node_device_pass_eligible'] and execution_passed and launch_passed)
     return {'schema_version':1, 'kind':'official-test-trace-audit', 'audit_status':'integrity_verified',
+            **({'tensor_trace_scope':_TEST_FRAME_SCOPE} if 'tensor_trace_scope' in record else {}),
             'backend':record['backend'], 'device':record['device'], 'upstream_commit':record['upstream_commit'],
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,
             'fallback_check':fallback, 'unit_profile':unit_profile, 'argument_state_input':argument_state,
