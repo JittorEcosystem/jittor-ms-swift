@@ -3,6 +3,7 @@
   "changed_files_sha256": {
     "MANIFEST.in": "fd027097259572b67a3528fdce3538b78309e138b623f6725d00b756026f6377",
     "backends/acl/kernels/neural.py": "86df612cacc5e4298f2b4ab0ed0871687acbd49efbb0091382647251a3a989e3",
+    "backends/acl/kernels/ops/matmul_op.py": "a8c2ebd45d84c450e7bb15b787b08c0cfed17ef497a349115039b62b12cd1236",
     "compat/shim/resources/stubs/torchvision/__init__.py": "499bae2552f72dd3c0f82957ff47fb417cd234ab3928ee12180c976a0e1457d7",
     "compat/tests/structure/test_shared_memory_fork_registration.py": "29e339204d297046ec3cd37137457b8d50306bdb30bb97a37f696b81c29d784b",
     "compat/tests/torch/test_activation_checkpoint.py": "89b8055149a5b7911ae8bf8bb657d6d68e64434156b5628af38ba0d605439bc5",
@@ -37,11 +38,12 @@
     "src/core/var_holder.h": "1201ad3ef0cce6d4985616d5eb9b976e762884d8dd1ca01776c6a708bbd0e557",
     "src/mem/allocator.cc": "ac380b2eba12909dd1bc2d8375ec51cc36c2f970049dd1b867f91aec547a7d52",
     "src/mem/allocator/shared_memory_allocator.cc": "4f71c2d65b5a48620ef019a65efacfa82759a8e47297b2289f6f1eb3000eb59e",
-    "src/mem/allocator/shared_memory_allocator.h": "d9ad3d2ed597ae1f8d1022275c434fec2c8e14d5b7320eabae04e56b048838fb"
+    "src/mem/allocator/shared_memory_allocator.h": "d9ad3d2ed597ae1f8d1022275c434fec2c8e14d5b7320eabae04e56b048838fb",
+    "tests/backends/acl/test_acl_torch_compat.py": "e9b65d291cd384579a7693ca5751f41e5a13f0d4e1315b85fa362c0150bc9629"
   },
   "device": "ascend",
-  "framework_source_commit": "df173296d2894223c12b7e9bb8d5d990d6be1125",
-  "id": "ascend-local-unit-tests-semantics",
+  "framework_source_commit": "ae3ee79e5fab66d7fb593d675fc3ce98a4a89d00",
+  "id": "ascend-matmul-amp-v1",
   "local_source_required": true,
   "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required. The checkpoint RNG facade reuses the native ACL per-device stream.",
   "schema_version": 1,
@@ -50,6 +52,6 @@
     "artifact": "external:npu-unit-tests/c1-composite-normal-install-v1/swift-ascend-composite-d8aa803-delta.bundle",
     "distribution": "local-git-delta-bundle",
     "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "f909a822b2169ee0340cc64d075b421b7b54e93f52a7f6b1758c41c25a7f053b"
+    "sha256": "28e4bb83cfd08dd15735ebd43e2f4e206b40d83b802c237cc898cdbfdd05be31"
   }
 }
