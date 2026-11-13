@@ -21,6 +21,11 @@ import types
 import unittest
 import weakref
 
+try:
+    import orjson as _orjson
+except ImportError:
+    _orjson = None
+
 
 ROOT = Path(__file__).resolve().parents[1]
 _ACTIVE = weakref.WeakSet()
@@ -70,6 +75,17 @@ def _children():
     return set()
 
 
+def _serialize_trace_row(row):
+    # The measurement itself still comes from the original observer on every
+    # callback. Only tensor-row JSON whitespace changes on the fast path.
+    if _orjson is not None and row.get("event") == "tensor_observation":
+        try:
+            return _orjson.dumps(row, option=_orjson.OPT_SORT_KEYS | _orjson.OPT_APPEND_NEWLINE)
+        except _orjson.JSONEncodeError:
+            pass
+    return (json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n").encode("utf-8")
+
+
 class NodeEvidence:
     """Collect one node at a time around its complete pytest lifecycle.
 
@@ -93,6 +109,8 @@ class NodeEvidence:
         self.torch, self.jt = torch, jt
         self.device = "ascend" if device == "npu" else device
         self.tensor_kind = {"ascend": "npu", "rocm": "cuda"}.get(self.device, self.device)
+        self._expected_backend = "acl" if self.device == "ascend" else self.device
+        self._expected_location = "cpu" if self.device == "cpu" else "device"
         self.trace_root = Path(trace_root).expanduser().resolve()
         self.test_root = Path(test_root).expanduser().resolve()
         if _under(self.trace_root, ROOT) or _under(self.trace_root, self.test_root):
@@ -127,7 +145,7 @@ class NodeEvidence:
             if self._trace_error is not None:
                 raise RuntimeError("Node trace previously failed") from self._trace_error
             try:
-                line = json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n"
+                line = _serialize_trace_row(row)
                 if self._stream.write(line) != len(line):
                     raise OSError("Incomplete node trace write")
                 if event in _FLUSH_EVENTS:
@@ -158,7 +176,7 @@ class NodeEvidence:
         source = self._source(nodeid)
         self.trace_root.mkdir(parents=True, exist_ok=True)
         path = self.trace_root / (hashlib.sha256(nodeid.encode("utf-8")).hexdigest() + ".jsonl")
-        stream = path.open("x", encoding="utf-8", newline="\n", buffering=_TRACE_BUFFER_BYTES)
+        stream = path.open("xb", buffering=_TRACE_BUFFER_BYTES)
         self._owner_pid, self._owner_thread = os.getpid(), threading.get_ident()
         self._node, self._source_path, self._trace_path = nodeid, source, path
         self._stream = stream
@@ -274,8 +292,9 @@ class NodeEvidence:
                 # Import scanners keep large source-line/name lists in locals.
                 # Avoid revisiting each scalar as an object on every event,
                 # while inspecting the current contents anew after mutations.
-                stack.extend(child for child in self._object_values(current)
-                             if type(child) not in _ATOMIC_TYPES)
+                children = self._object_values(current)
+                if children:
+                    stack.extend([child for child in children if type(child) not in _ATOMIC_TYPES])
 
     def _tensor(self, value):
         device = str(value.device)
@@ -294,9 +313,8 @@ class NodeEvidence:
             backend = raw_backend
             row.update(physical_location=physical, dispatch_backend=backend,
                        dispatch_backend_raw=raw_backend, dispatch_device=int(index))
-            expected_backend = {"ascend": "acl", "rocm": "rocm"}.get(self.device, self.device)
-            expected_location = "cpu" if self.device == "cpu" else "device"
-            qualifying = kind == self.tensor_kind and backend == expected_backend and physical == expected_location
+            qualifying = (kind == self.tensor_kind and backend == self._expected_backend
+                          and physical == self._expected_location)
             row["placement_state"] = ("unmaterialized" if physical == "none" else
                                       "requested_device" if qualifying else
                                       "host_boundary" if kind == "cpu" and self.tensor_kind != "cpu" else
@@ -345,17 +363,20 @@ class NodeEvidence:
         if event not in ("call", "return", "c_return") or not self._eligible(frame):
             return
         path = self._resolved_path(frame.f_code.co_filename)
-        if str(path) not in self._source_hashes and path.is_file():
-            self._source_hashes[str(path)] = _sha(path)
+        source = str(path)
+        source_hash = self._source_hashes.get(source)
+        if source_hash is None and path.is_file():
+            source_hash = self._source_hashes[source] = _sha(path)
         values = list(frame.f_locals.values())
         if event == "return":
             values.append(arg)
         # Each tensor is written once per profiler event, even if referenced by
         # several locals. Observations across different events are all retained.
+        origin = None
         for value in self._walk(values):
-            origin = {"profile_event": event, "source": str(path),
-                      "source_sha256": self._source_hashes.get(str(path)),
-                      "function": frame.f_code.co_qualname, "line": frame.f_lineno}
+            if origin is None:
+                origin = {"profile_event": event, "source": source, "source_sha256": source_hash,
+                          "function": frame.f_code.co_qualname, "line": frame.f_lineno}
             try:
                 tensor = self._tensor(value)
             except _METADATA_ERRORS as error:

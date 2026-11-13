@@ -55,7 +55,7 @@ def observer(tmp_path, monkeypatch):
 
     def open_trace(path, mode='r', *args, **kwargs):
         stream = original(path, mode, *args, **kwargs)
-        if path.parent == trace and mode == 'x':
+        if path.parent == trace and mode == 'xb':
             assert kwargs['buffering'] == 64 * 1024
             wrapped = Stream(stream)
             opened.append(wrapped)
@@ -71,20 +71,20 @@ def observer(tmp_path, monkeypatch):
 
 def test_block_buffer_retains_every_unicode_line_in_exact_write_order(tmp_path, monkeypatch):
     item, stream, workload = observer(tmp_path, monkeypatch)
-    assert json.loads(item._trace_path.read_text())['event'] == 'node_start'
+    assert json.loads(item._trace_path.read_bytes())['event'] == 'node_start'
     workload()
     for index in range(1000):
         item._write('fixture', index=index, value='完整 JSON 行 ' + 'x' * 140)
     assert stream.flushes == 1
     item.record_lifecycle(NODE, 'setup', 'passed')
-    visible = [json.loads(line) for line in item._trace_path.read_text().splitlines()]
+    visible = [json.loads(line) for line in item._trace_path.read_bytes().splitlines()]
     assert visible[-1]['event'] == 'lifecycle'
     assert [row['index'] for row in visible if row['event'] == 'fixture'] == list(range(1000))
     item.record_lifecycle(NODE, 'call', 'passed')
     item.record_lifecycle(NODE, 'teardown', 'passed')
     record = item.finish(NODE)
     payload = Path(record['trace_path']).read_bytes()
-    assert payload == ''.join(stream.lines).encode('utf-8')
+    assert payload == b''.join(stream.lines)
     assert len(payload.splitlines()) == record['trace_events']
     assert record['trace_sha256'] == hashlib.sha256(payload).hexdigest()
     assert stream.closes == 1
@@ -106,7 +106,7 @@ def test_concurrent_writes_remain_complete_and_in_stream_order(tmp_path, monkeyp
         thread.join()
     record = item.finish(NODE)
     payload = Path(record['trace_path']).read_bytes()
-    assert payload == ''.join(stream.lines).encode()
+    assert payload == b''.join(stream.lines)
     rows = [json.loads(line) for line in payload.splitlines()]
     events = [row for row in rows if row['event'] == 'fixture']
     assert len(events) == 300
@@ -155,7 +155,7 @@ def test_start_flush_failure_closes_and_leaves_no_active_observer(tmp_path, monk
 
     def failed(path, mode='r', *args, **kwargs):
         stream = original(path, mode, *args, **kwargs)
-        if mode == 'x':
+        if mode == 'xb':
             stream = Stream(stream)
             stream.failure = 'flush'
             opened.append(stream)

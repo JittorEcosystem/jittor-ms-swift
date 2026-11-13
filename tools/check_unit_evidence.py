@@ -22,6 +22,7 @@ _PLATFORMS = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}
 _WORLD_NAMES = {'WORLD_SIZE', 'OMPI_COMM_WORLD_SIZE', 'PMI_SIZE', 'SLURM_NTASKS'}
 _TERMINAL_ERRORS = {'ProfilerReplaced', 'ThreadProfilerReplaced'}
 _SPAWN_EVENTS = {'subprocess.Popen', 'os.fork', 'os.forkpty', 'os.posix_spawn'}
+_DEVICE_PATTERN = re.compile(r'[a-z][a-z0-9_]*(?::\d+)?')
 _LAUNCH_FIELDS = {'launcher_unit_profile', 'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt',
                   'missing_worker_receipt', 'worker_receipt_error', 'launcher_error'}
 
@@ -52,13 +53,17 @@ def _canonical(value):
 
 def _equal(actual, expected, message):
     # JSON's bool/int distinction matters; Python's True == 1 is insufficient.
+    if type(actual) is str and type(expected) is str:
+        _require(actual == expected, message)
+        return
     _require(_canonical(actual) == _canonical(expected), message)
 
 
 def _pairs(pairs):
     result = {}
     for key, value in pairs:
-        _require(key not in result, 'Duplicate JSON object key: ' + key)
+        if key in result:
+            raise EvidenceAuditError('Duplicate JSON object key: ' + key)
         result[key] = value
     return result
 
@@ -114,7 +119,7 @@ def _lifecycle(report):
 
 
 def _device(value):
-    _require(type(value) is str and re.fullmatch(r'[a-z][a-z0-9_]*(?::\d+)?', value) is not None,
+    _require(type(value) is str and _DEVICE_PATTERN.fullmatch(value) is not None,
              'Invalid observed tensor device')
     kind, _, index = value.partition(':')
     return kind, int(index) if index else None
@@ -126,7 +131,10 @@ def _tensor(row, backend, platform, sources):
     source, digest = row.get('source'), row.get('source_sha256')
     _require(type(source) is str and source, 'Tensor observation has no source')
     if row['source_bound']:
-        _require(_digest(digest) and sources.get(source) == digest, 'Tensor source digest differs from the source receipt')
+        # The source map was validated before opening the trace. Require the
+        # same string on every row, including rows for a source not in the map.
+        _require(type(digest) is str and sources.get(source) == digest,
+                 'Tensor source digest differs from the source receipt')
     else:
         _require(digest is None and source not in sources, 'Unbound tensor source contradicts its digest')
     _require(row.get('profile_event') in ('call', 'return', 'c_return'), 'Unexpected tensor profiler event')
