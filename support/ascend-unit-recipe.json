@@ -5,12 +5,12 @@
   "scope": "official-unit-tests",
   "local_source_required": true,
   "base_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-  "framework_source_commit": "d8aa8030cfabe019c3a11857384971086cb8a796",
+  "framework_source_commit": "91716252d054075158c1036f7cf1fd550782958b",
   "source_bundle": {
     "distribution": "local-git-delta-bundle",
     "artifact": "external:npu-unit-tests/c1-composite-normal-install-v1/swift-ascend-composite-d8aa803-delta.bundle",
     "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "e3a73e31a6ae972bca49359947e46a5d10941a6f6374a3cecc59dcbcb8679980"
+    "sha256": "bedafb17d1351d2873c0d983641ce022dc907d26cf6b937eb995af963ccd7e1e"
   },
   "changed_files_sha256": {
     "MANIFEST.in": "fd027097259572b67a3528fdce3538b78309e138b623f6725d00b756026f6377",
@@ -28,7 +28,7 @@
     "compat/torch/installers/core.py": "54166101c0a4653d7c2dbbf5038e3cba373514e454c7613f5453a07e687dcff2",
     "compat/torch/installers/cuda/api.py": "f01e83117f49c6bf32f8490c078681584ff17fa9e0cd11146dbdcbb5688d7e28",
     "compat/torch/installers/cuda/bindings.py": "c67c24882a2c11d3edbaa241be6f10a0e6c06ba5aec74f7da9c0fa5426a0572f",
-    "compat/torch/installers/npu.py": "cae04300d9f33a1770ea88361e318384e9fdadeab78d24fa329d65bb8435f7db",
+    "compat/torch/installers/npu.py": "6b86ee3e20b9d8e17d0916fc8397363cb4f47d33817aa745da021f2bd897adac",
     "compat/torch/installers/tensor/method_api.py": "bf7828bb8954a85acce78d4f16904dc56544d0645ceb80d08b6e12033fa8cbe0",
     "compat/torch/installers/tensor/methods.py": "be01fb3c584d67127bc3c304619200a575afb5a23e4708893feb69bc2695221b",
     "compat/torch/installers/utilities.py": "1db3cb654b79dd9fabc73b1dec01582d3986ee9695549f80c23384a2cb6a0ee0",
@@ -43,7 +43,9 @@
     "src/core/var_holder.h": "47e9aac8bb25122384d6a7e038193cb28d22eba8a4fcf1f34af519a4274df25b",
     "src/mem/allocator.cc": "ac380b2eba12909dd1bc2d8375ec51cc36c2f970049dd1b867f91aec547a7d52",
     "src/mem/allocator/shared_memory_allocator.cc": "4f71c2d65b5a48620ef019a65efacfa82759a8e47297b2289f6f1eb3000eb59e",
-    "src/mem/allocator/shared_memory_allocator.h": "d9ad3d2ed597ae1f8d1022275c434fec2c8e14d5b7320eabae04e56b048838fb"
+    "src/mem/allocator/shared_memory_allocator.h": "d9ad3d2ed597ae1f8d1022275c434fec2c8e14d5b7320eabae04e56b048838fb",
+    "compat/tests/torch/test_activation_checkpoint.py": "89b8055149a5b7911ae8bf8bb657d6d68e64434156b5628af38ba0d605439bc5",
+    "compat/torch/installers/data.py": "76393553930a13300700ed557b1940050e84983a022ab9c28a6e7dbae94d3224"
   },
-  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required."
+  "purpose": "Correct the public default NPU device query, preserve ACL half-precision log_softmax dtype, align dense assert_close contracts, and provide bounded POSIX CPU shared storage with fd IPC and multiprocessing child initialization. Public PIL conversion uses the Torch frontend, preserving dtype, pixel, copy and default-device contracts. Optional multiprocess after-fork registration loads lazily and deduplicates per backend/PID, preserving the stdlib boundary. First CPU sharing requires nonempty contiguous exclusive storage; inherited private ACL pinned buffers without child mappings remain unsupported. NPU sharing is a no-op. The composite source adds Ascend seed routing, dynamic NPU loss scaling and real-valued attention adjoints. This source configuration alone grants no installation, unit-test or hardware acceptance; actual execution evidence is required. The checkpoint RNG facade reuses the native ACL per-device stream."
 }
