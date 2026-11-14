@@ -173,9 +173,11 @@ def test_changed_source_is_a_recorded_evidence_failure(tmp_path):
     assert any(error["error_type"] == "SourceChanged" for error in record["observation_errors"])
 
 
-def test_subprocess_and_thread_scope_are_not_reported_as_single_process(tmp_path):
+@pytest.mark.parametrize('test_frames_only', [False, True])
+def test_subprocess_and_thread_scope_are_not_reported_as_single_process(tmp_path, test_frames_only):
     record, _, _ = observe(tmp_path,
-                           "thread = threading.Thread(target=lambda: None)\nthread.start()\nthread.join()\nsubprocess.run([sys.executable, '-c', 'pass'], check=True)\nx = FixtureTensor()\nassert x.numel() == 2")
+                           "thread = threading.Thread(target=lambda: None)\nthread.start()\nthread.join()\nsubprocess.run([sys.executable, '-c', 'pass'], check=True)\nx = FixtureTensor()\nassert x.numel() == 2",
+                           test_frames_only=test_frames_only)
     assert record["worker_scope"] == "unobserved_workers"
     assert "subprocess.Popen" in record["spawn_events"]
     assert len(record["threads"]) > 1
@@ -198,7 +200,8 @@ def test_node_trace_refuses_overwrite_or_escape(tmp_path):
         NodeEvidence(torch, jt, "cpu", root / "traces", root)
 
 
-def test_existing_profiler_is_restored_and_still_receives_events(tmp_path):
+@pytest.mark.parametrize('test_frames_only', [False, True])
+def test_existing_profiler_is_restored_and_still_receives_events(tmp_path, test_frames_only):
     calls = []
     previous = sys.getprofile()
 
@@ -208,7 +211,7 @@ def test_existing_profiler_is_restored_and_still_receives_events(tmp_path):
 
     sys.setprofile(tracker)
     try:
-        record, _, _ = observe(tmp_path, "x = FixtureTensor()\nassert x.numel() == 2")
+        record, _, _ = observe(tmp_path, "x = FixtureTensor()\nassert x.numel() == 2", test_frames_only=test_frames_only)
         assert sys.getprofile() is tracker
         assert "call" in calls and "return" in calls
         assert "no tensor evaluation" in record["synchronization"]
@@ -257,9 +260,11 @@ def test_worker_running_past_teardown_cannot_write_after_trace_finish(tmp_path):
     assert hashlib.sha256(Path(record["trace_path"]).read_bytes()).hexdigest() == digest
 
 
-def test_raw_thread_launch_is_retained_even_if_it_finishes_before_teardown(tmp_path):
+@pytest.mark.parametrize('test_frames_only', [False, True])
+def test_raw_thread_launch_is_retained_even_if_it_finishes_before_teardown(tmp_path, test_frames_only):
     record, _, _ = observe(tmp_path,
-                           "done = threading.Event()\n_thread.start_new_thread(done.set, ())\nassert done.wait(5)\nx = FixtureTensor()")
+                           "done = threading.Event()\n_thread.start_new_thread(done.set, ())\nassert done.wait(5)\nx = FixtureTensor()",
+                           test_frames_only=test_frames_only)
     assert record["thread_spawn_events"] > 0
     assert record["worker_scope"] == "unobserved_workers"
     assert record["placement_eligible"] is False

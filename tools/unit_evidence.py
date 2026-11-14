@@ -123,6 +123,7 @@ class NodeEvidence:
         self._lock = threading.RLock()
         self._owner_pid = os.getpid()
         self._profile_callback = self._profile
+        self._test_frame_callback = self._profile_test_frame
         self._resolved_paths = {}
         self._initializer_source_eligibility = {}
         self._frame_eligibility = {}
@@ -216,8 +217,11 @@ class NodeEvidence:
         _install_audit()
         _ACTIVE.add(self)
         self._capturing = True
-        threading.setprofile(self._profile_callback)
-        sys.setprofile(self._profile_callback)
+        callback = self._test_frame_callback if self._test_frames_only else self._profile_callback
+        self._active_callback = callback
+        self._test_frame_filename_matches = {str(source): True}
+        threading.setprofile(callback)
+        sys.setprofile(callback)
 
     def _spawn(self, event):
         with self._lock:
@@ -360,6 +364,28 @@ class NodeEvidence:
             if self._capturing:
                 self._observe_profile(frame, event, arg, tid)
 
+    def _profile_test_frame(self, frame, event, arg):
+        if not self._capturing or self._previous_profile is not None or self._previous_thread_profile is not None:
+            self._profile(frame, event, arg)
+            return
+        tid = threading.get_ident()
+        if tid not in self._seen_threads:
+            self._profile(frame, event, arg)
+            return
+        if event == 'c_call':
+            if getattr(arg, '__module__', None) == '_thread' and getattr(arg, '__name__', None) == 'start_new_thread':
+                self._profile(frame, event, arg)
+            return
+        if event not in ('call', 'return', 'c_return'):
+            return
+        filename = frame.f_code.co_filename
+        eligible = self._test_frame_filename_matches.get(filename)
+        if eligible is None:
+            eligible = self._test_frame_filename_matches[filename] = (
+                not filename.startswith('<') and self._resolved_path(filename) == self._source_path)
+        if eligible:
+            self._profile(frame, event, arg)
+
     def _observe_profile(self, frame, event, arg, tid):
         if tid not in self._seen_threads:
             self._seen_threads.add(tid)
@@ -416,8 +442,8 @@ class NodeEvidence:
     def finish(self, nodeid, reports=None):
         if nodeid != self._node or os.getpid() != self._owner_pid:
             raise ValueError("Only the owning process can finish the active node")
-        profile_replaced = sys.getprofile() is not self._profile_callback
-        thread_profile_replaced = threading.getprofile() is not self._profile_callback
+        profile_replaced = sys.getprofile() is not self._active_callback
+        thread_profile_replaced = threading.getprofile() is not self._active_callback
         if profile_replaced:
             self._errors.append({"error_type": "ProfilerReplaced", "message": "Test replaced the node profiler"})
         if thread_profile_replaced:
