@@ -9,24 +9,25 @@
     "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
+    "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
     "compat/torch/installers/npu.py": "6dd7d707b6d66a7acf76591da950d3f5a3f170ed7055a59a5b744b0b72251ba0",
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "8a9396d613acf06cb08597cf619f21757a9f38e77422f538826a43702af33b2e"
+    "tests/backends/acl/test_acl_torch_compat.py": "2fd97d659b19da4efd729c27702a5e6d55cdade0c5b829fb5833246d8febcb9e"
   },
   "device": "ascend",
-  "framework_source_commit": "676ba4ff495607a311853484e3a1e0380ba06a41",
-  "id": "ascend-native-memory-v1",
+  "framework_source_commit": "90c626d55ce0981d23857d3214b4fd2512cf26dc",
+  "id": "ascend-cross-entropy-placement-v1",
   "local_source_required": true,
-  "purpose": "Measure native per-device memory reporting and run packed Swift training with automatic NPU placement.",
+  "purpose": "Validate class-index loss placement during model-parallel Ascend training.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-native-memory-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-cross-entropy-placement-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
-    "sha256": "a84a134f43c0f6861faa51759b27b7c88ecf860ddff6acbec995c955abe7747e",
+    "sha256": "9e216b7eedb89ddb1bbb2ef02cc3adb1d8fc488e9f061e6196b7f3262fdf02cb",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
