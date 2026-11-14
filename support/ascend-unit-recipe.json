@@ -30,7 +30,7 @@
   "scope": "official-unit-tests",
   "source_bundle": {
     "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-sdpa-placement-source-v1.bundle",
-    "distribution": "local-git-delta-bundle",
+    "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "602a1d821f36af4492f3e984a1de8d99f6b63801",
     "sha256": "a37fa29ed6c59f45d43220f3f6fcdd03e331a9936ff8dee3bef71788ae7dd09b",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
