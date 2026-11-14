@@ -300,9 +300,9 @@
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-parameter-copy-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-parameter-copy-v1-full.bundle",
     "distribution": "local-git-delta-bundle",
-    "prerequisite_commit": "8146ada88342817b65a8fb327cb49160eda07f4b",
-    "sha256": "61cd7eda6d1632f44dc4c68ce97b4fa6506ee16349485e0e4266be188aa0a3b5"
+    "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "sha256": "62da5baa8f8f670f6431e107731ebd00a8b41a79ec3a0da82926f745e70cc8ce"
   }
 }
