@@ -85,7 +85,7 @@
     "compat/torch/dataloader_workers.py": "312c0dfcf2d9ad1cc16699841fda4267424a83998c1edc3613d1ee7481d1f0af",
     "compat/torch/distributed_cli/run.py": "c85c08f470a392cf050a3c6cbc28530c576dedb46bfa99c271f32eb24829624d",
     "compat/torch/export.py": "8e7781b29874d32058ebc87f3fc0c2fa4d16ad3b78e86e217182c162c8ed5842",
-    "compat/torch/frontend.py": "f4c46882331040adb36db45775cb832e66fc4aebfe72efd85963437d29aa5428",
+    "compat/torch/frontend.py": "16eb1dbe16fd1d578638912fd26874ecf3bd911d4b775683fab37b30e682d65d",
     "compat/torch/functional.py": "554ccb53b3c9e2da7b219f655b0ad2f0b850aea203c0d52d10a246fccdeac77b",
     "compat/torch/fx/__init__.py": "5c471a1b95991c181789e9d5f63bed3cc0f66400f5f1d619eb7dc6dd4e898c6f",
     "compat/torch/fx/graph.py": "983c98d90ad4ff5a37db53f18bb537b5d94396f773d0424a41b3f0401ae0dba6",
@@ -293,16 +293,16 @@
     "src/utils/tracer.h": "f040002ff8e0e1b5ade740586ecc61621a095045ad7293f4e76ba4c5735e3705"
   },
   "device": "ascend",
-  "framework_source_commit": "8146ada88342817b65a8fb327cb49160eda07f4b",
-  "id": "ascend-vision-seed-v1",
+  "framework_source_commit": "4b7fea20ed6aca64abf3086cb64ff81dd4f5575a",
+  "id": "ascend-vision-parameter-copy-v1",
   "local_source_required": true,
-  "purpose": "Current Jittor source with native ACL device seed publication for Swift vision training.",
+  "purpose": "Bind current Ascend vision source with native seeds and leaf-preserving BF16 copies for PEFT.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-seed-profile-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-parameter-copy-v1.bundle",
     "distribution": "local-git-delta-bundle",
-    "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "d4efe6403aa5c5ed5413e6b32eb7084476454ba2295167ddad023b26ce74db88"
+    "prerequisite_commit": "8146ada88342817b65a8fb327cb49160eda07f4b",
+    "sha256": "61cd7eda6d1632f44dc4c68ce97b4fa6506ee16349485e0e4266be188aa0a3b5"
   }
 }
