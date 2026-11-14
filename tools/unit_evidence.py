@@ -41,6 +41,7 @@ _ATOMIC_TYPES = frozenset((str, bytes, bytearray, int, float, complex, bool, typ
 _TRACE_BUFFER_BYTES = 64 * 1024
 _FLUSH_EVENTS = frozenset(("node_start", "lifecycle", "node_finish", "observation_error"))
 TEST_FRAME_SCOPE = "test_frames"
+LIFECYCLE_SCOPE = "lifecycle"
 
 
 def _under(path, root):
@@ -100,7 +101,7 @@ class NodeEvidence:
     converted into positive device placement evidence.
     """
 
-    def __init__(self, torch, jt, device, trace_root, test_root, *, test_frames_only=False):
+    def __init__(self, torch, jt, device, trace_root, test_root, *, test_frames_only=False, lifecycle_only=False):
         if device not in ("cpu", "cuda", "rocm", "ascend", "npu"):
             raise ValueError("Unknown evidence platform: " + str(device))
         if not isinstance(getattr(torch, "Tensor", None), type):
@@ -115,6 +116,10 @@ class NodeEvidence:
         self.trace_root = Path(trace_root).expanduser().resolve()
         self.test_root = Path(test_root).expanduser().resolve()
         self._test_frames_only = test_frames_only
+        self._lifecycle_only = lifecycle_only
+        if test_frames_only and lifecycle_only:
+            raise ValueError("Choose one observation scope")
+        self._tensor_trace_scope = (LIFECYCLE_SCOPE if lifecycle_only else TEST_FRAME_SCOPE if test_frames_only else None)
         if _under(self.trace_root, ROOT) or _under(self.trace_root, self.test_root):
             raise ValueError("Raw traces must remain outside the source and test trees")
         self.placements = {}
@@ -196,10 +201,14 @@ class NodeEvidence:
         self._previous_profile = sys.getprofile()
         self._previous_thread_profile = threading.getprofile()
         try:
-            scope = ("Python-visible locals and returns in the selected test file; framework calls and "
-                     "opaque native temporaries are outside this tensor observation scope"
-                     if self._test_frames_only else
-                     "Python-visible test/framework frame locals, returns, builtin containers and module parameters/buffers; opaque native temporaries are not observed")
+            if self._lifecycle_only:
+                scope = "Pytest lifecycle and process-spawn audit events; no tensor or transient thread observation"
+            elif self._test_frames_only:
+                scope = ("Python-visible locals and returns in the selected test file; framework calls and "
+                         "opaque native temporaries are outside this tensor observation scope")
+            else:
+                scope = ("Python-visible test/framework frame locals, returns, builtin containers and module "
+                         "parameters/buffers; opaque native temporaries are not observed")
             self._write("node_start", platform=self.device, source=str(source),
                         source_sha256=self._source_hashes[str(source)],
                         owner_thread=self._owner_thread,
@@ -207,7 +216,7 @@ class NodeEvidence:
                         existing_child_pids=sorted(self._initial_children),
                         synchronization="none; observation does not evaluate or synchronize tensors",
                         observation_scope=scope,
-                        **({"tensor_trace_scope": TEST_FRAME_SCOPE} if self._test_frames_only else {}))
+                        **({"tensor_trace_scope": self._tensor_trace_scope} if self._tensor_trace_scope else {}))
         except BaseException:
             try:
                 self._close_trace()
@@ -217,6 +226,8 @@ class NodeEvidence:
         _install_audit()
         _ACTIVE.add(self)
         self._capturing = True
+        if self._lifecycle_only:
+            return
         callback = self._test_frame_callback if self._test_frames_only else self._profile_callback
         self._active_callback = callback
         self._test_frame_filename_matches = {str(source): True}
@@ -442,16 +453,17 @@ class NodeEvidence:
     def finish(self, nodeid, reports=None):
         if nodeid != self._node or os.getpid() != self._owner_pid:
             raise ValueError("Only the owning process can finish the active node")
-        profile_replaced = sys.getprofile() is not self._active_callback
-        thread_profile_replaced = threading.getprofile() is not self._active_callback
+        profile_replaced = not self._lifecycle_only and sys.getprofile() is not self._active_callback
+        thread_profile_replaced = not self._lifecycle_only and threading.getprofile() is not self._active_callback
         if profile_replaced:
             self._errors.append({"error_type": "ProfilerReplaced", "message": "Test replaced the node profiler"})
         if thread_profile_replaced:
             self._errors.append({"error_type": "ThreadProfilerReplaced", "message": "Test replaced the new-thread profiler"})
         with self._lock:
             self._capturing = False
-        sys.setprofile(self._previous_profile)
-        threading.setprofile(self._previous_thread_profile)
+        if not self._lifecycle_only:
+            sys.setprofile(self._previous_profile)
+            threading.setprofile(self._previous_thread_profile)
         _ACTIVE.discard(self)
         try:
             if self._trace_error is not None:
@@ -494,7 +506,7 @@ class NodeEvidence:
         lifecycle_complete = ({r["when"] for r in self._lifecycle} == {"setup", "call", "teardown"}
                               and all(r["outcome"] == "passed" and not r["wasxfail"] for r in self._lifecycle))
         observed = (self._qualifying if not self._errors and not self._foreign_accelerators
-                    and not self._test_frames_only else 0)
+                    and not self._tensor_trace_scope else 0)
         eligible = bool(observed and not workers)
         record = {"device": self.device, "tensors_observed": observed,
                   "qualifying_tensor_observations": self._qualifying,
@@ -512,7 +524,7 @@ class NodeEvidence:
                   "host_only_or_no_qualifying_tensor": not bool(self._qualifying),
                   "synchronization": "none; no tensor evaluation or synchronization added by observation",
                   "trace_path": str(self._trace_path)}
-        if self._test_frames_only:
-            record["tensor_trace_scope"] = TEST_FRAME_SCOPE
+        if self._tensor_trace_scope:
+            record["tensor_trace_scope"] = self._tensor_trace_scope
         self._write("node_finish", placement=record)
         return record

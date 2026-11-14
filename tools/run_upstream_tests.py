@@ -60,7 +60,7 @@ def measurement_sources(binding):
 
 def execute(backend, device, evidence, nodes, collect_only=False, default_device=False, seed=0,
             allow_network_assets=False, asset_manifest=None, profile=None, argument_state=None,
-            working_directory_inputs=None, sealed_input_manifest=None, test_frames_only=False):
+            working_directory_inputs=None, sealed_input_manifest=None, test_frames_only=False, lifecycle_only=False):
     if argument_state is not None:
         argument_state = str(Path(argument_state).resolve())
     path = Path(evidence).resolve()
@@ -73,9 +73,9 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
                   requested_argument_state=argument_state,
                   seed=seed, default_device_scope=bool(default_device),
                   selected_nodes=nodes, interpreter=sys.executable, pid=os.getpid())
-    if test_frames_only:
-        from unit_evidence import TEST_FRAME_SCOPE
-        record['tensor_trace_scope'] = TEST_FRAME_SCOPE
+    if test_frames_only or lifecycle_only:
+        from unit_evidence import LIFECYCLE_SCOPE, TEST_FRAME_SCOPE
+        record['tensor_trace_scope'] = LIFECYCLE_SCOPE if lifecycle_only else TEST_FRAME_SCOPE
     record['execution_configuration'] = {name:os.environ.get(name) for name in
         ('DISABLE_MULTIPROCESSING','JT_BACKEND','use_parallel_op_compiler','ASCEND_RT_VISIBLE_DEVICES',
          'JT_NO_SIGNAL_HANDLER','PYTHONFAULTHANDLER')}
@@ -164,8 +164,10 @@ def execute(backend, device, evidence, nodes, collect_only=False, default_device
         runtime_args = {'profile':profile, 'selected_nodes':nodes} if profile is not None else {}
         with runtime(backend, device, LIBRARY, lock['version'], identity, **runtime_args) as (active_torch, jt, identity):
             record.update(identity)
+            scope_options = ({'lifecycle_only': True} if lifecycle_only else
+                             {'test_frames_only': True} if test_frames_only else {})
             tracer = NodeEvidence(active_torch, jt, device, Path(evidence).with_suffix('.traces'), Path.cwd()/'tests',
-                                  test_frames_only=test_frames_only)
+                                  **scope_options)
             previous_device = active_torch.get_default_device() if default_device else None
             if default_device:
                 active_torch.set_default_device(tensor_device(device))
@@ -298,8 +300,11 @@ def main():
     p.add_argument('--default-device', action='store_true', help='Explicitly configure Torch default factories on the target device; explicit CPU inputs remain CPU')
     p.add_argument('--seed', type=seed_value, default=0)
     p.add_argument('--timeout', type=int, default=1800, help='Worker wall-clock limit in seconds; timeout remains failure evidence')
-    p.add_argument('--test-frame-trace', action='store_true',
-                   help='Trace tensor observations in the original test frames only, with no device qualification')
+    trace = p.add_mutually_exclusive_group()
+    trace.add_argument('--test-frame-trace', action='store_true',
+                       help='Trace tensor observations in the original test frames only, with no device qualification')
+    trace.add_argument('--lifecycle-trace', action='store_true',
+                       help='Record pytest and process lifecycle evidence with no tensor profiling or device qualification')
     p.add_argument('--allow-network-assets', action='store_true', help='Explicitly permit live SDK Hub metadata and input downloads; requires an external manifest')
     p.add_argument('--asset-manifest', type=Path, help='External schema1 cache/input identity manifest required in network mode')
     p.add_argument('--sealed-input-manifest', type=Path,
@@ -401,6 +406,8 @@ def main():
             options.extend([args.profile, str(args.argument_state.resolve()) if args.argument_state else None,
                             working_directory_inputs, str(args.sealed_input_manifest.resolve()) if args.sealed_input_manifest else None,
                             args.test_frame_trace])
+            if args.lifecycle_trace:
+                options.append(True)
             try:
                 launch = run_worker([sys.executable,'-u','-c',worker,json.dumps(options)],
                                     env=env,cwd=work,timeout=args.timeout)

@@ -24,6 +24,7 @@ _TERMINAL_ERRORS = {'ProfilerReplaced', 'ThreadProfilerReplaced'}
 _SPAWN_EVENTS = {'subprocess.Popen', 'os.fork', 'os.forkpty', 'os.posix_spawn'}
 _DEVICE_PATTERN = re.compile(r'[a-z][a-z0-9_]*(?::\d+)?')
 _TEST_FRAME_SCOPE = 'test_frames'
+_LIFECYCLE_SCOPE = 'lifecycle'
 _LAUNCH_FIELDS = {'launcher_unit_profile', 'launcher_exit_code', 'worker_reported_exit_code', 'worker_receipt',
                   'missing_worker_receipt', 'worker_receipt_error', 'launcher_error'}
 
@@ -271,6 +272,7 @@ def _audit_node(nodeid, placement, record, expected):
             else:
                 _require(clock >= header['time_ns'], 'Raw event predates node_start')
             if event == 'tensor_observation':
+                _require(scope != _LIFECYCLE_SCOPE, 'Lifecycle-only trace contains a tensor observation')
                 if scope == _TEST_FRAME_SCOPE:
                     _require(row.get('source') == header['source'], 'Tensor row exceeds the test-frame trace scope')
                 tensor_count += 1
@@ -286,6 +288,7 @@ def _audit_node(nodeid, placement, record, expected):
             elif event == 'lifecycle':
                 phases.append(_lifecycle(row))
             elif event == 'observation_error':
+                _require(scope != _LIFECYCLE_SCOPE, 'Lifecycle-only trace contains a tensor observation error')
                 detail = {key:value for key, value in row.items() if key not in _BASE}
                 _require(type(detail.get('error_type')) is str and type(detail.get('message')) is str,
                          'Invalid observation error')
@@ -383,7 +386,7 @@ def audit_run(record, expected_test_sources=None):
              and type(record.get('device')) is str and record['device'] in _PLATFORMS,
              'Missing actual run backend/platform')
     _require(type(record.get('exit_code')) is int and _integer(record.get('pid'), 1), 'Invalid run process/exit identity')
-    _require('tensor_trace_scope' not in record or record['tensor_trace_scope'] == _TEST_FRAME_SCOPE,
+    _require('tensor_trace_scope' not in record or record['tensor_trace_scope'] in (_TEST_FRAME_SCOPE, _LIFECYCLE_SCOPE),
              'Unknown tensor trace scope')
     _require(type(record.get('upstream_commit')) is str and re.fullmatch('[0-9a-f]{40}', record['upstream_commit']) is not None,
              'Missing fixed upstream commit')
@@ -453,7 +456,7 @@ def audit_run(record, expected_test_sources=None):
     for node in nodes.values():
         node['eligible_for_device_claim'] = bool(node['node_device_pass_eligible'] and execution_passed and launch_passed)
     return {'schema_version':1, 'kind':'official-test-trace-audit', 'audit_status':'integrity_verified',
-            **({'tensor_trace_scope':_TEST_FRAME_SCOPE} if 'tensor_trace_scope' in record else {}),
+            **({'tensor_trace_scope':record['tensor_trace_scope']} if 'tensor_trace_scope' in record else {}),
             'backend':record['backend'], 'device':record['device'], 'upstream_commit':record['upstream_commit'],
             'expected_source_mode':source_mode, 'launch_closure':launch, 'execution_passed':execution_passed,
             'fallback_check':fallback, 'unit_profile':unit_profile, 'argument_state_input':argument_state,

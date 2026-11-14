@@ -15,11 +15,11 @@ NODE = 'tests/test_observed.py::test_case'
 SOURCE = NODE.split('::')[0]
 
 
-def evidence(tmp_path, backend='jittor', body=None, closed=False, test_frames_only=False):
+def evidence(tmp_path, backend='jittor', body=None, closed=False, test_frames_only=False, lifecycle_only=False):
     if body is None:
         body = "host = FixtureTensor()\ndevice = FixtureTensor('npu:0', 'device', 'acl')\nassert host is not device"
     placement, _, source = observe(tmp_path, body, platform='ascend', candidate=backend == 'jittor',
-                                  test_frames_only=test_frames_only)
+                                  test_frames_only=test_frames_only, lifecycle_only=lifecycle_only)
     run = {'kind':'official-tests', 'backend':backend, 'device':'ascend', 'pid':placement['pid'],
            'upstream_commit':'a'*40, 'exit_code':0, 'collected':[NODE], 'collection_errors':[],
            'reports':[{'nodeid':NODE, **phase} for phase in placement['lifecycle']],
@@ -28,6 +28,8 @@ def evidence(tmp_path, backend='jittor', body=None, closed=False, test_frames_on
         run.update(fallback_before=0, fallback_after=0)
     if test_frames_only:
         run['tensor_trace_scope'] = 'test_frames'
+    if lifecycle_only:
+        run['tensor_trace_scope'] = 'lifecycle'
     expected = {SOURCE:hashlib.sha256(source.read_bytes()).hexdigest()}
     if closed:
         close_launcher(run, tmp_path/'worker.json')
@@ -90,6 +92,18 @@ def test_test_frame_scope_closes_execution_without_device_qualification(tmp_path
     assert result['execution_passed'] and result['launch_closure']['verified']
     assert result['device_eligible_node_count'] == 0
     assert result['nodes'][NODE]['placement_eligible'] is False
+
+
+def test_lifecycle_trace_closes_execution_without_a_tensor_profiler(tmp_path):
+    body = ("x = FixtureTensor('npu:0', 'device', 'acl')\n"
+            "assert sys.getprofile() is None\n"
+            "subprocess.run([sys.executable, '-c', 'pass'], check=True)")
+    run, expected, _ = evidence(tmp_path, body=body, closed=True, lifecycle_only=True)
+    result = audit_run(run, expected)
+    assert result['tensor_trace_scope'] == 'lifecycle' and result['execution_passed']
+    assert result['launch_closure']['verified'] and result['device_eligible_node_count'] == 0
+    assert run['node_placement'][NODE]['spawn_events'] == ['subprocess.Popen']
+    assert run['node_placement'][NODE]['tensor_observations'] == 0
 
 
 @pytest.mark.parametrize('mutation', ['header', 'placement', 'foreign_frame'])

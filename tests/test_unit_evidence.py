@@ -57,10 +57,12 @@ def source_fixture(tmp_path, body):
     return root, path, namespace["test_case"]
 
 
-def observe(tmp_path, body, *, platform="cpu", candidate=False, reports=True, test_frames_only=False):
+def observe(tmp_path, body, *, platform="cpu", candidate=False, reports=True, test_frames_only=False,
+            lifecycle_only=False):
     root, path, workload = source_fixture(tmp_path, body)
     torch, jt = fixture_backend(candidate)
-    observer = NodeEvidence(torch, jt, platform, tmp_path / "traces", root, test_frames_only=test_frames_only)
+    observer = NodeEvidence(torch, jt, platform, tmp_path / "traces", root, test_frames_only=test_frames_only,
+                            lifecycle_only=lifecycle_only)
     nodeid = "tests/test_observed.py::test_case"
     observer.start(nodeid)
     workload()
