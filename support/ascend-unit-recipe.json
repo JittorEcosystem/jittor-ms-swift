@@ -13,23 +13,25 @@
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
     "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
     "compat/torch/installers/npu.py": "6dd7d707b6d66a7acf76591da950d3f5a3f170ed7055a59a5b744b0b72251ba0",
+    "compat/torch/optimizer_adam.py": "b3a1643a45d0d8bba2b306b44fb3bf2069eba8a6dcab93736a04fa4b05743ac0",
+    "compat/torch/optimizers.py": "14edf14801309dee19789896adfa607de17b28849df87296bd9190851b10c21c",
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "aef9cae2919944857a76c3f8327e3203fb3503568ba763e62d7f3d176a1cc494"
+    "tests/backends/acl/test_acl_torch_compat.py": "8bbca2a182f2c6c1b88cbea419e8ae69f0f4c25130e0a858ab2d137517cf2c31"
   },
   "device": "ascend",
-  "framework_source_commit": "d3848e7dadb115f48ee25b4b4ed0ae144346c712",
-  "id": "ascend-grad-clip-v1",
+  "framework_source_commit": "c326c67c0b3277afb9df5c46fed3189543ef947f",
+  "id": "ascend-model-parallel-adamw-v1",
   "local_source_required": true,
-  "purpose": "Validate a shared gradient clipping norm across NPUs in the original packed training path.",
+  "purpose": "Validate AdamW on a single optimizer group spanning two local NPUs.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-grad-clip-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-model-parallel-adamw-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
-    "sha256": "279a10d1f05f204671d7ee0fcc54e6ea769b0abbf5e83fe8320ee658264dc88f",
+    "sha256": "16ce3a2aea5e34feea2e514d8784cf5bbd1b6846751566973ea698c16e5f27f3",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
