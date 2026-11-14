@@ -5,7 +5,7 @@
     "backends/acl/include/aclops/acl_code_attributes.h": "924fbae30869f3025f80686a8d6d85b317482c5fc4fb82b54652de0122b0b437",
     "backends/acl/kernels/native/flashattention_op_acl.cc": "8c651787ef5362eea1a0172ee75284dd35edbd28f7cbdafa21ff98429b9bf314",
     "backends/acl/kernels/ops/_attributes.py": "5b6009094c041d62a65562ba4f32e91c4938afab35ca8c31da2e52b3192a84a0",
-    "backends/acl/kernels/ops/flashattention_op.py": "fe96aaa619d86010a9a8bbad5dc4fc3e845f4dfc7df796c6541f52089503f79b",
+    "backends/acl/kernels/ops/flashattention_op.py": "fec5d23e61fa42f4fb15c83aac44ba7cf3738a94b704ef9868fcbb7f875b17f8",
     "backends/acl/kernels/ops/getitem_op.py": "d852c2007546ed7c2217e0e8356f88b8677f402ad7f7447caf0a9caaa694163d",
     "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
@@ -19,20 +19,20 @@
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "41634a520d3bf8d2b46f2386b0acd5a0d394e8064e97fb6b0782b829649217d3"
+    "tests/backends/acl/test_acl_torch_compat.py": "04a1e760b75a8d120c109740228b5095551e02d81d408d0af223fbc3ea998ac9"
   },
   "device": "ascend",
-  "framework_source_commit": "602a1d821f36af4492f3e984a1de8d99f6b63801",
-  "id": "ascend-training-rng-v1",
+  "framework_source_commit": "543a2d3315ff70f8fe470ebaa5feb77637e66cfc",
+  "id": "ascend-sdpa-placement-v1",
   "local_source_required": true,
-  "purpose": "Verify native ACL RNG snapshot and restoration during official SFT checkpointing.",
+  "purpose": "Verify placement of generated ACL SDPA inputs across local NPUs.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-training-rng-source-v1.bundle",
-    "distribution": "public-base-git-delta-bundle",
-    "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
-    "sha256": "9ddf55eaa0276946a2dde60af7492db90aaf1ba64719235e29202e1d43e4a694",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-sdpa-placement-source-v1.bundle",
+    "distribution": "local-git-delta-bundle",
+    "prerequisite_commit": "602a1d821f36af4492f3e984a1de8d99f6b63801",
+    "sha256": "a37fa29ed6c59f45d43220f3f6fcdd03e331a9936ff8dee3bef71788ae7dd09b",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
