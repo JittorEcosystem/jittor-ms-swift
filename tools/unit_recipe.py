@@ -50,10 +50,13 @@ def candidate_recipe(config, device, root=ROOT):
             or pin==profile['base_framework_source_commit']):
         raise ValueError('Ascend unit profile requires its actual local framework commit')
     bundle=profile.get('source_bundle',{})
-    if (bundle.get('distribution')!='local-git-delta-bundle'
-            or bundle.get('prerequisite_commit')!=profile['base_framework_source_commit']
-            or not isinstance(bundle.get('sha256'),str)
-            or re.fullmatch('[0-9a-f]{64}',bundle['sha256']) is None):
+    if bundle.get('distribution') == 'public-base-git-delta-bundle':
+        source_fields = ('upstream_commit', 'prerequisite_commit')
+        valid_source = all(re.fullmatch('[a-f0-9]{40}', str(bundle.get(key, ''))) for key in source_fields)
+    else:
+        valid_source = (bundle.get('distribution') == 'local-git-delta-bundle'
+                        and bundle.get('prerequisite_commit') == profile['base_framework_source_commit'])
+    if not valid_source or re.fullmatch('[a-f0-9]{64}', str(bundle.get('sha256', ''))) is None:
         raise ValueError('Missing locally distributed Ascend source-bundle identity')
     changed=profile.get('changed_files_sha256')
     if (not isinstance(changed,dict) or 'compat/torch/installers/core.py' not in changed
