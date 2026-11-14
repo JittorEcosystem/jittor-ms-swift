@@ -109,6 +109,7 @@
     "compat/torch/installers/nn/functional.py": "7529071dbd0c7b6d365fd8da4ec4cce45e6077cd1db4601359fcc5affaf41bf1",
     "compat/torch/installers/nn/module_methods.py": "3cbbc9f49cedfc87e3ad3220958c1a1695f50c97cf40f2f28ffa53b128a4c737",
     "compat/torch/installers/nn_init.py": "e8bcd3e7c1e222564e79a0ec3652fdff103b5c26b43ed1038640539b885006d4",
+    "compat/torch/installers/npu.py": "0de64e396c10ab100de0c0cc667087e2965a9fd58949e7be211a94f1a52e34f6",
     "compat/torch/installers/numerical/__init__.py": "7a18f87c235882763f94af90498cdd1a876907edfcc932ebcfbd290043a89884",
     "compat/torch/installers/numerical/distance.py": "c4e43b734c3811cfe22b3e4aa85c8f9c85596b5c22d3849aa5df10742a314e9a",
     "compat/torch/installers/numerical/elementwise.py": "c00ca156691fd1a45bd652c668588df414ef82c4d7a2a9ab210e505b2971d2b5",
@@ -292,16 +293,16 @@
     "src/utils/tracer.h": "f040002ff8e0e1b5ade740586ecc61621a095045ad7293f4e76ba4c5735e3705"
   },
   "device": "ascend",
-  "framework_source_commit": "4102ce3504e262784ed9b0472d4c90bf217aa79c",
-  "id": "ascend-vision-current-main-v1",
+  "framework_source_commit": "8146ada88342817b65a8fb327cb49160eda07f4b",
+  "id": "ascend-vision-seed-v1",
   "local_source_required": true,
-  "purpose": "Bind the fetched Jittor 2.0-refactor checkout for Ascend Conv3d and Swift vision diagnostics.",
+  "purpose": "Current Jittor source with native ACL device seed publication for Swift vision training.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-current-main-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-seed-profile-v1.bundle",
     "distribution": "local-git-delta-bundle",
     "prerequisite_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-    "sha256": "3d19c5d3e19e70b37ec526c26f0d9411f6a692a28103fdf7e3e60fd0ad9a217b"
+    "sha256": "d4efe6403aa5c5ed5413e6b32eb7084476454ba2295167ddad023b26ce74db88"
   }
 }
