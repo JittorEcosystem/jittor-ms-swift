@@ -11,27 +11,28 @@
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
     "compat/torch/grad.py": "616dede54648084a16c4fcab0abe4cf89aaff42a4c1158caa57904b4b2ca9ca8",
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
+    "compat/torch/installers/cuda/api.py": "54c778f5f54fffb22dd381fa2a8a4647e805f40b7f522f2be73b2fe1d4e83c93",
     "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
-    "compat/torch/installers/npu.py": "6dd7d707b6d66a7acf76591da950d3f5a3f170ed7055a59a5b744b0b72251ba0",
+    "compat/torch/installers/npu.py": "29f815d5c783fe76d7bfccab02a6bf2b05ae7b3335e461ec465968d695b9ed83",
     "compat/torch/optimizer_adam.py": "b3a1643a45d0d8bba2b306b44fb3bf2069eba8a6dcab93736a04fa4b05743ac0",
     "compat/torch/optimizers.py": "14edf14801309dee19789896adfa607de17b28849df87296bd9190851b10c21c",
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "8bbca2a182f2c6c1b88cbea419e8ae69f0f4c25130e0a858ab2d137517cf2c31"
+    "tests/backends/acl/test_acl_torch_compat.py": "41634a520d3bf8d2b46f2386b0acd5a0d394e8064e97fb6b0782b829649217d3"
   },
   "device": "ascend",
-  "framework_source_commit": "c326c67c0b3277afb9df5c46fed3189543ef947f",
-  "id": "ascend-model-parallel-adamw-v1",
+  "framework_source_commit": "602a1d821f36af4492f3e984a1de8d99f6b63801",
+  "id": "ascend-training-rng-v1",
   "local_source_required": true,
-  "purpose": "Validate AdamW on a single optimizer group spanning two local NPUs.",
+  "purpose": "Verify native ACL RNG snapshot and restoration during official SFT checkpointing.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-model-parallel-adamw-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-training-rng-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
-    "sha256": "16ce3a2aea5e34feea2e514d8784cf5bbd1b6846751566973ea698c16e5f27f3",
+    "sha256": "9ddf55eaa0276946a2dde60af7492db90aaf1ba64719235e29202e1d43e4a694",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
