@@ -10,6 +10,7 @@
     "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
     "compat/tests/torch/test_torch_compiler_fidelity.py": "66c27274912203b58a31aae2f3702a897445507d35c27a50c0ab5ce5bd8be9e0",
+    "compat/torch/frontend.py": "ecc1a63aea2c4b0b6b66f8e7412da38e07189e532d298f0f500de27570afd358",
     "compat/torch/grad.py": "616dede54648084a16c4fcab0abe4cf89aaff42a4c1158caa57904b4b2ca9ca8",
     "compat/torch/installers/compiler.py": "4ee7aa67bde867645cd6ff9b840e4a7c4ea3df2400cf3a06e50a01150f455e27",
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
@@ -24,17 +25,17 @@
     "tests/backends/acl/test_acl_torch_compat.py": "04a1e760b75a8d120c109740228b5095551e02d81d408d0af223fbc3ea998ac9"
   },
   "device": "ascend",
-  "framework_source_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
-  "id": "ascend-eager-jit-overload-v1",
+  "framework_source_commit": "9c01810a73178ba2b73ab97b33416674dcd25f65",
+  "id": "ascend-bf16-copy-v1",
   "local_source_required": true,
-  "purpose": "Verify eager TorchScript class declarations during the Ascend InternVL import and train path.",
+  "purpose": "Verify native Ascend BF16 parameter leaf identity through eager InternVL and PEFT module copying.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-eager-jit-overload-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-bf16-copy-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
-    "prerequisite_commit": "543a2d3315ff70f8fe470ebaa5feb77637e66cfc",
-    "sha256": "8b0083862d5c7b23947500c7c6e0472b69a412416d5a609bb7f8824d93f40728",
+    "prerequisite_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
+    "sha256": "476665366950ac6add399a62d578ad92d4f0dae07893f7ca5da5675d82ada66f",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
