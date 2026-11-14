@@ -6,29 +6,30 @@
     "backends/acl/kernels/native/flashattention_op_acl.cc": "8c651787ef5362eea1a0172ee75284dd35edbd28f7cbdafa21ff98429b9bf314",
     "backends/acl/kernels/ops/_attributes.py": "5b6009094c041d62a65562ba4f32e91c4938afab35ca8c31da2e52b3192a84a0",
     "backends/acl/kernels/ops/flashattention_op.py": "fe96aaa619d86010a9a8bbad5dc4fc3e845f4dfc7df796c6541f52089503f79b",
-    "backends/acl/kernels/ops/getitem_op.py": "5b463c246f7f86158a82b90e78861f4e106a091541c8950e5622e8a5450bc3ee",
+    "backends/acl/kernels/ops/getitem_op.py": "d852c2007546ed7c2217e0e8356f88b8677f402ad7f7447caf0a9caaa694163d",
     "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
+    "compat/torch/grad.py": "616dede54648084a16c4fcab0abe4cf89aaff42a4c1158caa57904b4b2ca9ca8",
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
     "compat/torch/installers/nn/functional.py": "0c3613dec16eda4b958486437e0d40a40da5f28958cfb82857369a17b9638947",
     "compat/torch/installers/npu.py": "6dd7d707b6d66a7acf76591da950d3f5a3f170ed7055a59a5b744b0b72251ba0",
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "eb5eff9e7de20115befff2789df68c4556ec73db35ddb3d692ee24237afc683f"
+    "tests/backends/acl/test_acl_torch_compat.py": "aef9cae2919944857a76c3f8327e3203fb3503568ba763e62d7f3d176a1cc494"
   },
   "device": "ascend",
-  "framework_source_commit": "c4c98cbb072105e2d470222b475444fb0d8d9f31",
-  "id": "ascend-slice-placement-v1",
+  "framework_source_commit": "d3848e7dadb115f48ee25b4b4ed0ae144346c712",
+  "id": "ascend-grad-clip-v1",
   "local_source_required": true,
-  "purpose": "Validate ACL slice-gradient padding placement during model-parallel checkpoint replay.",
+  "purpose": "Validate a shared gradient clipping norm across NPUs in the original packed training path.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-slice-placement-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-grad-clip-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
-    "sha256": "42f4b511d03e1127e438e2e6433f08165e459eb97532c38215e2aa05bc99fbf8",
+    "sha256": "279a10d1f05f204671d7ee0fcc54e6ea769b0abbf5e83fe8320ee658264dc88f",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
