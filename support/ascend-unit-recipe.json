@@ -1,28 +1,32 @@
 {
   "base_framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
   "changed_files_sha256": {
-    "backends/acl/kernels/native/conv_op_acl.cc": "bbad0af3f8f24676f3286063fdbd8ada543e1ccb9844a2731b20d31f3c203e02",
+    "backends/acl/include/acl_jittor.h": "81cb5f2816024b0824e5fd86df8bcd428cabb0dcaf2e4e98966bb805e521e60f",
+    "backends/acl/include/aclops/acl_code_attributes.h": "924fbae30869f3025f80686a8d6d85b317482c5fc4fb82b54652de0122b0b437",
+    "backends/acl/kernels/native/flashattention_op_acl.cc": "8c651787ef5362eea1a0172ee75284dd35edbd28f7cbdafa21ff98429b9bf314",
+    "backends/acl/kernels/ops/_attributes.py": "5b6009094c041d62a65562ba4f32e91c4938afab35ca8c31da2e52b3192a84a0",
+    "backends/acl/kernels/ops/flashattention_op.py": "fe96aaa619d86010a9a8bbad5dc4fc3e845f4dfc7df796c6541f52089503f79b",
+    "compat/tests/torch/test_npu_device_protocol.py": "9a11ebacbb02dc5ecc659a13b113fec3c7be8c948baef26167bec59795c61f3c",
     "compat/tests/torch/test_torch_compat_autograd_semantics.py": "5b6fc999836657b887b7f4f15b2013d1a5e7a250f4415c468be574b87cd9a3c5",
-    "compat/torch/frontend.py": "ecc1a63aea2c4b0b6b66f8e7412da38e07189e532d298f0f500de27570afd358",
     "compat/torch/installers/core.py": "646315f4c638fd0a207852612721b0ffec97014dd6539b5e479a48723cc8aa61",
-    "compat/torch/installers/npu.py": "1c16933b3815808f7f086b8db09209f1b169ff582864b4cec2c664cdf04a5aff",
-    "src/mem/mem_info.cc": "61e88525fcc710e873787e4831911235555b840e48b0fef0d1c93f10ed41fc83",
-    "src/mem/mem_info.h": "5c469832c56b2547d6eee9132568cd2e7c9eb12dd8e8c76fe84b5b9a03c96614",
+    "compat/torch/installers/npu.py": "6dd7d707b6d66a7acf76591da950d3f5a3f170ed7055a59a5b744b0b72251ba0",
+    "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
+    "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
-    "tests/backends/acl/test_acl_torch_compat.py": "bdb5d063398c1218c935c4b0b23517f18741c49547d5bbec708dcc97dde571ad"
+    "tests/backends/acl/test_acl_torch_compat.py": "8a9396d613acf06cb08597cf619f21757a9f38e77422f538826a43702af33b2e"
   },
   "device": "ascend",
-  "framework_source_commit": "bb99759ecfaa16d180361e573e0cc59639a62a44",
-  "id": "ascend-vision-peak-scalar-v1",
+  "framework_source_commit": "676ba4ff495607a311853484e3a1e0380ba06a41",
+  "id": "ascend-native-memory-v1",
   "local_source_required": true,
-  "purpose": "Exercise native RNG, BF16 parameter copying, reservation peaks and scalar loss resets in Swift.",
+  "purpose": "Measure native per-device memory reporting and run packed Swift training with automatic NPU placement.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-vision-peak-scalar-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-native-memory-source-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
-    "prerequisite_commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
-    "sha256": "f9ee7e60fd6cba6b64507bb2dfd88b2b52dc2853d257a4bac8f5dc920ca41915",
-    "upstream_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3"
+    "prerequisite_commit": "f4ded3298207b2d4b5401f19ad77db5f07dda8f3",
+    "sha256": "a84a134f43c0f6861faa51759b27b7c88ecf860ddff6acbec995c955abe7747e",
+    "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
