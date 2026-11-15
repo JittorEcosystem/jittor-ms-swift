@@ -19,23 +19,24 @@
     "compat/torch/installers/npu.py": "29f815d5c783fe76d7bfccab02a6bf2b05ae7b3335e461ec465968d695b9ed83",
     "compat/torch/optimizer_adam.py": "b3a1643a45d0d8bba2b306b44fb3bf2069eba8a6dcab93736a04fa4b05743ac0",
     "compat/torch/optimizers.py": "14edf14801309dee19789896adfa607de17b28849df87296bd9190851b10c21c",
+    "python/jittor/autograd/checkpoint.py": "bfd845b6f79263e5445b3a9f07c77e411a0febdd981790c9789519c241eb86d7",
     "src/mem/mem_info.cc": "0facc175e76df780509d66fa8daa524dc5e17520c1b1cd59f447b5bf9cb8f57e",
     "src/mem/mem_info.h": "5c48f06cd51d00c60d48cabed2fd65191e02d4f624a1b9c9554ca7197e1876a9",
     "src/ops/unary_op.cc": "fd79e770b1a05bb6ef0ca574be2a08aca7d8b055995798116d206dc45e17e38a",
     "tests/backends/acl/test_acl_torch_compat.py": "04a1e760b75a8d120c109740228b5095551e02d81d408d0af223fbc3ea998ac9"
   },
   "device": "ascend",
-  "framework_source_commit": "9c01810a73178ba2b73ab97b33416674dcd25f65",
-  "id": "ascend-bf16-copy-v1",
+  "framework_source_commit": "818f2c06dc745f16cd02787dd3336436c87f1c14",
+  "id": "ascend-checkpoint-release-v1",
   "local_source_required": true,
-  "purpose": "Verify native Ascend BF16 parameter leaf identity through eager InternVL and PEFT module copying.",
+  "purpose": "Validate first-order checkpoint replay without retaining each temporary graph.",
   "schema_version": 1,
   "scope": "official-unit-tests",
   "source_bundle": {
-    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-bf16-copy-source-v1.bundle",
+    "artifact": "external:npu-unit-tests/official-cpu-npu-coverage-v1/swift-ascend-checkpoint-release-public-delta-v1.bundle",
     "distribution": "public-base-git-delta-bundle",
     "prerequisite_commit": "2684e972f833ad54a32ca0089370202d0564a2bb",
-    "sha256": "476665366950ac6add399a62d578ad92d4f0dae07893f7ca5da5675d82ada66f",
+    "sha256": "aa38098e370e8cd673f7974aa5f3044d2699d922ef50a30a6fd2eed72f452ef4",
     "upstream_commit": "96fd33f3ce0b63b2049ae07db9ec658dc917bf0c"
   }
 }
