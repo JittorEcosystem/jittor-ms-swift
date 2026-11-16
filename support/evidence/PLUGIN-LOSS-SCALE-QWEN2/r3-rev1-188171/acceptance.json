@@ -1,0 +1,105 @@
+{
+  "schema": "bounded-cuda-regression-evidence-v1",
+  "task_id": "PLUGIN-LOSS-SCALE-QWEN2",
+  "accepted_scope": "one-step Qwen2-0.5B FP32 public Swift loss_scale=all LoRA regression on the exact installed runtime identity below",
+  "step": {
+    "parent_job": "188171",
+    "step_id": "36",
+    "node": "cscg-qh13",
+    "state": "COMPLETED",
+    "exit_code": 0,
+    "gpus": 1,
+    "elapsed_seconds": 29.441422,
+    "request_sha256": "2324a756763acd7b0c2152981bb9a2d14b0054c3dd026d6dd877e5a730f47989"
+  },
+  "test": {
+    "nodeid": "test_loss_scale_qwen2_cuda.py::test_public_loss_scale_all_qwen2_cuda_one_step",
+    "pytest": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0
+    },
+    "junit_sha256": "62c7103fd718325712cb4839ff999bba7153b5e4da03bc29a8d64dc5c4ab7226",
+    "pytest_log_sha256": "82d9fdc80834fe6c373539b54844c58da68f5eb35e064cfd9a0a500b66220efc"
+  },
+  "configuration": {
+    "model": "Qwen2-0.5B",
+    "precision": "FP32",
+    "loss_scale": "all",
+    "adapter": "LoRA",
+    "optimizer_steps": 1
+  },
+  "runtime": {
+    "python": "3.11.15",
+    "jittor": "2.0.2",
+    "jittor_compat": "2.0.2",
+    "jittor_ms_swift": "2.0.0.dev1",
+    "ms_swift": "4.5.2",
+    "transformers": "4.56.2",
+    "datasets": "3.6.0",
+    "pytest": "7.4.4",
+    "peft": "0.17.1",
+    "core_tree_sha256": "9b50aad827c416db48307beeb380333c726ef7803529e960e6e2923ad5c64fcb",
+    "downstream_commit": "f5c8e713d59e63499fdac6d5bab0bb50813a7f00",
+    "downstream_dirty_paths": [
+      "compatibility.json",
+      "support/training-protocol.json"
+    ],
+    "scope": "bounded actual installed combination; not current-main full runtime acceptance"
+  },
+  "source": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "public_example": "examples/train/plugins/loss_scale.sh",
+    "public_example_sha256": "1cc1b9efa4785cbcf0331e77c99798993fff9e387e292a7afa49ef4ed75671a3",
+    "test_sha256": "b48a511e3a6019e164e5454a4a7ac43e60c7199299565fe26fd4d55c1e6d3d8c",
+    "callback_sha256": "b88282af416301dbe9cdf9b298ecb8815d32d045beebb7365090f1064e6632b8"
+  },
+  "assets": {
+    "model": "Qwen2-0.5B",
+    "config_sha256": "b2388df676bbbe4f6aae6b617bdfa6e7c471c7a5b23862baae3dfbf85a5fe9ef",
+    "weights_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+    "tokenizer_sha256": "f7c9b2dba4a296b1aa76c16a34b8225c0c118978400d4bb66bff0902d702f5b8",
+    "fixed_sample_sha256": "9d08dc91615e0b52ce12442cc2ea6771a1ed38b3881391ab60bd419bda92ee1d"
+  },
+  "assertions": {
+    "real_cuda": "cuda:0",
+    "loss_scale_strategy": "all",
+    "finite_nonzero_lora_gradient": true,
+    "finite_nonzero_lora_update": true,
+    "optimizer_only_lora": true,
+    "frozen_base_unchanged": true,
+    "checkpoint_global_step": 1,
+    "checkpoint_adapter_sha256": "919a6f050f69365431592f3adbd131af078c3a0e7f2d7d9358a5c752167887c3",
+    "fallback_count_before": 0,
+    "fallback_count_after": 0
+  },
+  "caches": {
+    "jittor": {
+      "files": 1748,
+      "tree_sha256": "83dd9726d3d6876bef45d39c2facfc78a3620d39c55ba78e693d8307ac04bf11",
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+    },
+    "torch_shim": {
+      "files": 24,
+      "tree_sha256": "c4cff7c6a934d7e42b42617c9afa90f9f125971ebc49405285c59572b08da798",
+      "added": 0,
+      "changed": 0,
+      "removed": 0
+    }
+  },
+  "evidence": {
+    "terminal_receipt_sha256": "250088c46c2ce1fdce1a1bc33ce62c55a90f43e7689bc0bb927e93b0b3d92d14",
+    "train_trace_sha256": "d3ad1e8acf3bfe4c66dbadfed8b906a8cbf2ff83d6300b914163e8130efd6498",
+    "plugin_trace_sha256": "e5495c53fa24e279dca23a1b2853621cf0ed32fa6b6810f445e4a8e74534da0f",
+    "installed_identity_sha256": "7db384f60df66ad0736f3f9fdbc0bae3ff61831d5b5fe71586ee82be653cb404",
+    "fallback_sha256": "0f26154583b89881e4f908f31ee63c79ac257615ce8b8c513f94c1f6dca2e084"
+  },
+  "limitations": [
+    "No current-main full runtime claim",
+    "No other models, precision, loss_scale modes, step counts, or distributed execution covered",
+    "R2 failed run remains preserved; this does not retrain or supersede its evidence"
+  ]
+}
