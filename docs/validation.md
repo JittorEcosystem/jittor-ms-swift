@@ -989,7 +989,7 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| NVIDIA / CUDA | 旧Swift Adapter/LLaMAPro公开训练、推理与恢复脚本 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 历史 Swift Adapter/LLaMAPro 配置；另在 Qwen2-0.5B FP32 下游 Adapter 激活、保存及独立 CUDA 重载完成 8 轮限定验证（188171.142） | 下游限定验证通过；历史结果保留，完整官方配置待核 | [188171.142 原始证据边界](cuda-evidence/adapter-mro67-188171-142.md) · [可移植测试脚本](../tools/cuda_validation/adapter_mro67/README.md) | 不覆盖未改动的上游 Swift Adapter 全套测试、其他模型/精度/设备或正式 151 目录整项；历史失败保留。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
