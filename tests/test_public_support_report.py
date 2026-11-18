@@ -28,5 +28,13 @@ def test_official_unit_counts_do_not_include_example_configurations():
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
         first, examples = page.split('<a id="examples-train-tuners-lora"></a>', 1)
-        assert '| 25 | 51 | 45 | 0 | 15 |' in first
+        device = '| Device | Selected scope | Result | Evidence | Not covered |' if english else '| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |'
+        scenario = '| Test scope | Selected nodes | Device record |' if english else '| 测试场景 | 选定节点数 | 设备记录 |'
+        configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
+        assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
+        assert first.count('<a id="unit-execution-') == 7
+        assert '| NVIDIA / CUDA | 51' in first
+        assert 'L1 51, L2 45, L3 0, L4 15' in first
+        assert 'tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |' in first
+        assert 'tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |' in first
         assert 'Qwen2-0.5B' in examples

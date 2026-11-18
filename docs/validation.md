@@ -10,28 +10,85 @@
 
 ## 单测
 
-此节只统计未改动的上游官方测试用例。参数化方法按实际收集节点计数；L1–L4 有交集，不得相加。L4 为配套性能对照；历史结果不证明当前默认固定版本通过。
-
-[上游测试源码索引](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests)（源码索引，非运行证据）。
-
-| 类别 | CPU/主机用例 | CUDA L1 | CUDA L2 | CUDA L3 | CUDA L4 |
-|---|---:|---:|---:|---:|---:|
-| 消息预处理 | 7 | 0 | 0 | 0 | 0 |
-| 推理与请求限制 | 3 | 3 | 0 | 0 | 0 |
-| 教师输出与调度 | 8 | 5 | 5 | 0 | 3 |
-| 对齐损失 | 0 | 4 | 4 | 0 | 0 |
-| 训练、损失与采样 | 0 | 34 | 31 | 0 | 7 |
-| 工具计算 | 7 | 5 | 5 | 0 | 5 |
-| 合计 | 25 | 51 | 45 | 0 | 15 |
-
-CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原始运行证据留存于公开摘要之外，公开证据待补。
-
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 25 个官方主机用例；CUDA 等级不适用 | 部分验证 | 待公开 | 其他主机用例 |
-| NVIDIA / CUDA | L1 51, L2 45, L3 0, L4 15 | 部分验证 | 待公开 | 其他官方节点及当前默认固定版本 |
-| AMD / ROCm | — | 未验证 | — | — |
-| Ascend | — | 未验证 | — | — |
+| CPU / host | 25 个选定官方节点 | 部分验证 | 执行证据待公开 | 其他官方节点 |
+| NVIDIA / CUDA | 51 个选定 L1 节点 | 部分验证 | 执行证据待公开 | 其他官方节点及当前默认固定版本 |
+| AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
+| Ascend | — | 未验证 | — | 尚无选定节点 |
+
+| 测试场景 | 选定节点数 | 设备记录 |
+|---|---:|---|
+| `tests/general/test_data_preprocess.py` | 7 | CPU / host |
+| `tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |
+| `tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |
+| `tests/megatron/test_ray_gkd.py` | 8 | CPU / host |
+| `tests/megatron/test_ray_gkd.py` | 5 | NVIDIA / CUDA |
+| `tests/test_align/test_rlhf_loss.py` | 4 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py` | 34 | NVIDIA / CUDA |
+| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py` | 7 | CPU / host |
+| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py` | 5 | NVIDIA / CUDA |
+
+| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
+|---|---|---|
+| 选定官方主机节点 / CPU | 上游官方原测试；逐节点完整复现命令待核实。见[测试说明](testing.md)。 | 部分验证; 执行证据待公开 |
+| 选定官方节点 / NVIDIA CUDA | 上游官方原测试；适用时核对设备驻留及独立原生参考；逐节点完整复现命令待核实。见[测试说明](testing.md)。 | L1 51, L2 45, L3 0, L4 15; 等级有交集；公开执行证据待补 |
+
+参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
+
+[上游源码索引](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests)（源码，非运行证据）· [执行摘要](#unit-execution-summaries) · [测试说明](testing.md)
+
+<a id="unit-execution-summaries"></a>
+
+### 执行摘要
+
+<a id="unit-execution-general"></a>
+
+#### 消息预处理
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/general/test_data_preprocess.py`。
+
+选定 CPU/主机：7；CUDA L1/L2/L3/L4：0/0/0/0。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
+
+<a id="unit-execution-infer"></a>
+
+#### 推理与请求限制
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py`。
+
+选定 CPU/主机：3；CUDA L1/L2/L3/L4：3/0/0/0。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
+
+<a id="unit-execution-megatron"></a>
+
+#### 教师输出与调度
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/megatron/test_ray_gkd.py`。
+
+选定 CPU/主机：8；CUDA L1/L2/L3/L4：5/5/0/3。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
+
+<a id="unit-execution-align"></a>
+
+#### 对齐损失
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_rlhf_loss.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：4/4/0/0。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
+
+<a id="unit-execution-train"></a>
+
+#### 训练、损失与采样
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：34/31/0/7。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
+
+<a id="unit-execution-utils"></a>
+
+#### 工具计算
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py`。
+
+选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/5。公开执行证据及精确复现命令待补；源码链接不作为执行证据。
 
 <a id="examples-train-tuners-lora"></a>
 

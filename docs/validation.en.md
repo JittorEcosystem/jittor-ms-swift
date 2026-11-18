@@ -10,28 +10,85 @@ Unit tests first; then common workflows, extensions, scaling and specialized tas
 
 ## Unit tests
 
-Only unchanged official upstream test cases are counted here. Parameterized cases count by collected node; L1–L4 overlap and must not be summed. L4 counts companion performance comparisons. Historical results do not certify current default pins.
-
-[Upstream test source index](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests) (source index, not execution evidence).
-
-| Category | CPU/host cases | CUDA L1 | CUDA L2 | CUDA L3 | CUDA L4 |
-|---|---:|---:|---:|---:|---:|
-| Message preprocessing | 7 | 0 | 0 | 0 | 0 |
-| Inference and request limits | 3 | 3 | 0 | 0 | 0 |
-| Teacher outputs and scheduling | 8 | 5 | 5 | 0 | 3 |
-| Alignment loss | 0 | 4 | 4 | 0 | 0 |
-| Training, loss and sampling | 0 | 34 | 31 | 0 | 7 |
-| Utility computation | 7 | 5 | 5 | 0 | 5 |
-| Total | 25 | 51 | 45 | 0 | 15 |
-
-CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw execution evidence is retained outside this public summary; publication is pending.
-
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | 25 original host cases; CUDA levels not applicable | Partially verified | Pending publication | Other host cases |
-| NVIDIA / CUDA | L1 51, L2 45, L3 0, L4 15 | Partially verified | Pending publication | Other official nodes and current default pins |
-| AMD / ROCm | — | Unverified | — | — |
-| Ascend | — | Unverified | — | — |
+| CPU / host | 25 selected original nodes | Partially verified | Execution evidence pending publication | Other official nodes |
+| NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | Execution evidence pending publication | Other official nodes and current default pins |
+| AMD / ROCm | — | Unverified | — | No selected nodes |
+| Ascend | — | Unverified | — | No selected nodes |
+
+| Test scope | Selected nodes | Device record |
+|---|---:|---|
+| `tests/general/test_data_preprocess.py` | 7 | CPU / host |
+| `tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |
+| `tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |
+| `tests/megatron/test_ray_gkd.py` | 8 | CPU / host |
+| `tests/megatron/test_ray_gkd.py` | 5 | NVIDIA / CUDA |
+| `tests/test_align/test_rlhf_loss.py` | 4 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py` | 34 | NVIDIA / CUDA |
+| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py` | 7 | CPU / host |
+| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py` | 5 | NVIDIA / CUDA |
+
+| Configuration / device | Selection and reproducibility | State / limitation |
+|---|---|---|
+| Selected official host nodes / CPU | Original upstream tests; exact per-node reproduction command pending verification. See [testing notes](testing.en.md). | Partially verified; execution evidence pending publication |
+| Selected official nodes / NVIDIA CUDA | Original upstream tests with device trace and independent native comparison where applicable; exact per-node reproduction command pending verification. See [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 15; levels overlap; public execution evidence pending |
+
+Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
+
+[Upstream source index](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests) (source, not execution evidence) · [Execution summaries](#unit-execution-summaries) · [Testing notes](testing.en.md)
+
+<a id="unit-execution-summaries"></a>
+
+### Execution summaries
+
+<a id="unit-execution-general"></a>
+
+#### Message preprocessing
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/general/test_data_preprocess.py`.
+
+Selected CPU/host: 7; CUDA L1/L2/L3/L4: 0/0/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+
+<a id="unit-execution-infer"></a>
+
+#### Inference and request limits
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py`.
+
+Selected CPU/host: 3; CUDA L1/L2/L3/L4: 3/0/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+
+<a id="unit-execution-megatron"></a>
+
+#### Teacher outputs and scheduling
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/megatron/test_ray_gkd.py`.
+
+Selected CPU/host: 8; CUDA L1/L2/L3/L4: 5/5/0/3. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+
+<a id="unit-execution-align"></a>
+
+#### Alignment loss
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_rlhf_loss.py`.
+
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+
+<a id="unit-execution-train"></a>
+
+#### Training, loss and sampling
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`.
+
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/31/0/7. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+
+<a id="unit-execution-utils"></a>
+
+#### Utility computation
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py`.
+
+Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
 
 <a id="examples-train-tuners-lora"></a>
 
