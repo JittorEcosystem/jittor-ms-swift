@@ -1,24 +1,5 @@
 name: Host and package contracts
-on:
-  push:
-    paths:
-      - '**'
-      - '!README.md'
-      - '!README.en.md'
-      - '!docs/**/*.md'
-      - '!evidence/**/*.md'
-      - '!support/**/*.md'
-      - '!support/cuda-bounded-results-20261109.json'
-  pull_request:
-    paths:
-      - '**'
-      - '!README.md'
-      - '!README.en.md'
-      - '!docs/**/*.md'
-      - '!evidence/**/*.md'
-      - '!support/**/*.md'
-      - '!support/cuda-bounded-results-20261109.json'
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
