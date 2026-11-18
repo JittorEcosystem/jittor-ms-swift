@@ -57,7 +57,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-qlora"></a>
 
@@ -83,7 +83,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-dpo"></a>
 
@@ -94,9 +94,9 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-rm"></a>
 
@@ -109,7 +109,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-ppo"></a>
 
@@ -122,7 +122,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-gkd"></a>
 
@@ -135,7 +135,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-infer"></a>
 
@@ -146,9 +146,9 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | TinyLlama; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | TinyLlama; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-infer-vllm"></a>
 
@@ -172,7 +172,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -187,7 +187,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-eval-llm"></a>
 
@@ -211,9 +211,9 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-multimodal"></a>
 
@@ -252,7 +252,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-infer-sglang"></a>
 
@@ -328,7 +328,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -343,7 +343,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -356,7 +356,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-mpo-sh"></a>
 
@@ -382,7 +382,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-rlhf-simpo-sh"></a>
 
@@ -395,7 +395,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 2 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-eval-train-eval"></a>
 
@@ -471,7 +471,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -484,7 +484,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -497,7 +497,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -577,7 +577,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-padding-free"></a>
 
@@ -588,9 +588,9 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-predict-with-generate"></a>
 
@@ -744,7 +744,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1058,7 +1058,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-tuners-adalora"></a>
 
@@ -1082,7 +1082,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 历史通过 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1095,7 +1095,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1134,9 +1134,9 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; Prior source revision in fixed published record | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-tuners-lisa"></a>
 
@@ -1199,7 +1199,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; Prior source revision in fixed published record | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 已测配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1370,7 +1370,7 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 固定旧版记录中的选定配置; Historical Ascend reuse record | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | 历史复用需按本仓重新核验。 |
+| Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [固定旧版公开记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | 历史复用需按本仓重新核验。 |
 
 <a id="examples-train-multi-node"></a>
 
@@ -1988,214 +1988,6 @@ CUDA L1 与 L2 均为选定用例的限定结果；L3 尚无验收用例。原�
 ## Qwen3-VL 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-megatron-export-py"></a>
-
-## Megatron 模型导出
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/export.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-megatron-pt-py"></a>
-
-## Megatron 预训练
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/pt.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-megatron-rlhf-py"></a>
-
-## Megatron 偏好与强化学习训练
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/rlhf.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-megatron-sft-py"></a>
-
-## Megatron 监督微调
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/sft.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-app-py"></a>
-
-## 应用交互
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/app.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-deploy-py"></a>
-
-## 模型部署
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/deploy.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-eval-py"></a>
-
-## 模型评估
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/eval.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-export-py"></a>
-
-## 模型导出
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/export.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-infer-py"></a>
-
-## 模型推理
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/infer.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-merge-lora-py"></a>
-
-## LoRA 合并
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/merge_lora.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-pt-py"></a>
-
-## 预训练
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/pt.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-rlhf-py"></a>
-
-## 偏好与强化学习训练
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rlhf.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-rollout-py"></a>
-
-## 采样服务
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rollout.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-sample-py"></a>
-
-## 样本生成
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sample.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-sft-py"></a>
-
-## 监督微调
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sft.py)
-
-| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
-|---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-
-<a id="swift-cli-web-ui-py"></a>
-
-## 网页交互界面
-
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/web_ui.py)
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

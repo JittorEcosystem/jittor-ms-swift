@@ -57,7 +57,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-qlora"></a>
 
@@ -83,7 +83,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-dpo"></a>
 
@@ -94,9 +94,9 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-rm"></a>
 
@@ -109,7 +109,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-ppo"></a>
 
@@ -122,7 +122,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-gkd"></a>
 
@@ -135,7 +135,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-infer"></a>
 
@@ -146,9 +146,9 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | TinyLlama; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | TinyLlama; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-infer-vllm"></a>
 
@@ -172,7 +172,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -187,7 +187,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-eval-llm"></a>
 
@@ -211,9 +211,9 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-multimodal"></a>
 
@@ -252,7 +252,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-infer-sglang"></a>
 
@@ -328,7 +328,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -343,7 +343,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -356,7 +356,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-mpo-sh"></a>
 
@@ -382,7 +382,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-rlhf-simpo-sh"></a>
 
@@ -395,7 +395,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 2 configs | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-eval-train-eval"></a>
 
@@ -471,7 +471,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -484,7 +484,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -497,7 +497,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -577,7 +577,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-padding-free"></a>
 
@@ -588,9 +588,9 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-predict-with-generate"></a>
 
@@ -744,7 +744,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1058,7 +1058,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-tuners-adalora"></a>
 
@@ -1082,7 +1082,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1095,7 +1095,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1134,9 +1134,9 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; Prior source revision in fixed published record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-tuners-lisa"></a>
 
@@ -1199,7 +1199,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Prior source revision in fixed published record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1370,7 +1370,7 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
 | NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Historical Ascend reuse record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | Historical reuse needs recheck against this repository. |
 
 <a id="examples-train-multi-node"></a>
 
@@ -1988,214 +1988,6 @@ CUDA L1 and L2 are bounded selected cases; L3 has no accepted cases. The raw exe
 ## Qwen3-VL model examples
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-megatron-export-py"></a>
-
-## Megatron Export
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/export.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-megatron-pt-py"></a>
-
-## Megatron Pretraining
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/pt.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-megatron-rlhf-py"></a>
-
-## Megatron Preference and reinforcement learning
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/rlhf.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-megatron-sft-py"></a>
-
-## Megatron Supervised fine-tuning
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/_megatron/sft.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-app-py"></a>
-
-## Application interaction
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/app.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-deploy-py"></a>
-
-## Deployment
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/deploy.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-eval-py"></a>
-
-## Evaluation
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/eval.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-export-py"></a>
-
-## Export
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/export.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-infer-py"></a>
-
-## Inference
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/infer.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-merge-lora-py"></a>
-
-## LoRA merging
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/merge_lora.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-pt-py"></a>
-
-## Pretraining
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/pt.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-rlhf-py"></a>
-
-## Preference and reinforcement learning
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rlhf.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-rollout-py"></a>
-
-## Rollout service
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/rollout.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-sample-py"></a>
-
-## Sample generation
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sample.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-sft-py"></a>
-
-## Supervised fine-tuning
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/sft.py)
-
-| Device | Selected configuration / source | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
-| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
-
-<a id="swift-cli-web-ui-py"></a>
-
-## Web interface
-
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/swift/cli/web_ui.py)
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
