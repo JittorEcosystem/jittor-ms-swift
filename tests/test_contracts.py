@@ -82,7 +82,7 @@ def test_device_probe_rejects_fallback():
 @pytest.mark.parametrize('reports',[[],[dict(when='setup',outcome='passed')],[dict(when='call',outcome='skipped')],[dict(when='call',outcome='passed',wasxfail='expected')]])
 def test_skip_only_or_xfail_is_not_pass(reports):assert not run_upstream_tests.has_real_pass(reports)
 
-@pytest.mark.parametrize('node',['../tests/example.py','/tmp/example.py','tests/../../example.py'])
+@pytest.mark.parametrize('node',['../tests/example.py',os.path.sep+'example.py','tests/../../example.py'])
 def test_upstream_selection_rejects_escape(node):
     with pytest.raises(ValueError):run_upstream_tests.selection(None,[node])
 
@@ -167,12 +167,15 @@ def test_output_cannot_overwrite(tmp_path):
 def test_support_source_and_generated_pages():
     assert check_support.runtime_inventory(ROOT,'jittor_ms_swift') == json.loads((ROOT/'support/results.json').read_text())['runtime_source_sha256']
     scope=json.loads((ROOT/'support/scope.json').read_text());results=json.loads((ROOT/'support/results.json').read_text())
+    import public_support_report
+    registry,titles,lock=public_support_report.inputs()
     for english in (False,True):
-        expected=support_matrix.render(scope,results,english)
+        expected=public_support_report.support(registry,titles,lock,english)
         assert expected==(ROOT/'docs'/('support.en.md' if english else 'support.md')).read_text()
         next(row for row in scope['upstream_features'] if row['group']=='example_tasks')['limitations']='Only measured configuration.'
         assert 'Only measured configuration.' in support_matrix.render_validation(scope,results,english)
         next(row for row in scope['upstream_features'] if row['group']=='example_tasks').pop('limitations')
+    assert public_support_report.render(False)==1+len(titles)
 
 def test_package_scripts_relocate(tmp_path):
     clone=tmp_path/'arbitrary-name';clone.mkdir()
