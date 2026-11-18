@@ -989,7 +989,7 @@ Representative configurations and results by task and device.
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| NVIDIA / CUDA | adapter efficient fine-tuning; passing configuration at the recorded model, precision and source revision. Exact inputs and evidence hashes are retained in this record. | Functional/historical evidence retained; new-repository tests pending audit | [Configuration and evidence hashes](../support/accepted-configurations.json) | Limited to the model, precision, device and source revision in the retained evidence. Other configurations and the complete official test suite at the current pin are not accepted by this record. |
+| NVIDIA / CUDA | Historical Swift Adapter/LLaMAPro configurations; separately, eight bounded downstream Qwen2-0.5B FP32 Adapter activation, save and fresh CUDA reload runs (188171.142) | Bounded downstream validation passed; historical results retained, complete official configuration pending | [188171.142 evidence and limits](cuda-evidence/adapter-mro67-188171-142.md) · [portable test sources](../tools/cuda_validation/adapter_mro67/README.md) | Does not cover the unchanged upstream Swift Adapter suite, other models, precisions or devices, or a complete formal 151-task row; prior failures remain. |
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
