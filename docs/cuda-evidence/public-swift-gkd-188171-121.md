@@ -35,3 +35,7 @@ All files below were verified locally against the original receipt. Base directo
 The receipt also verifies all 20 checkpoint files and the task-local observer/test files. Earlier `188171.117` remains `FAILED 1:0`; its failure manifest SHA256 is `21939efff4f706fc2ecab44cc50347faa18327d8ac6ba0cc49777309797eaafa`. No new personal implementation commit was produced by this task-local observer repair.
 
 Coverage excludes the full upstream `test_llm`, larger models, longer training, multi-GPU, non-FP32 precision, and other GKD configurations. The formal 151-row count awaits separate row-by-row reconciliation.
+
+## Test source
+
+The [exact validated test, helpers and four-row fixture](../../tools/cuda_validation/gkd/README.md) are now included in this repository. The original CUDA step proves the original task-local bytes; relocation was not separately run.
