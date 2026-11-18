@@ -201,12 +201,7 @@ def main():
     validate(scope,results,compatibility)
     if a.update:
         (ROOT/'support/scope.json').write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
-    for english in (False,True):
-        path=ROOT/'docs'/('support.en.md' if english else 'support.md');text=render(scope,results,english)
-        if a.update:path.write_text(text)
-        elif path.read_text()!=text:raise ValueError('Stale support matrix; run --update')
-        path=ROOT/'docs'/('validation.en.md' if english else 'validation.md');text=render_validation(scope,results,english)
-        if a.update:path.write_text(text)
-        elif not path.exists() or path.read_text()!=text:raise ValueError('Stale validation ledger; run --update')
-    print('Validated support evidence and bilingual matrix')
+    from public_support_report import render as render_public
+    count = render_public(a.update)
+    print('Validated support evidence and %d public bilingual task rows' % count)
 if __name__=='__main__':main()
