@@ -111,6 +111,7 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | NVIDIA / CUDA | Qwen GKD本地冻结教师/混合loss；另有top-k/full-vocab组件 | 功能/历史成果已有；新仓测试待核 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。 |
+| NVIDIA / CUDA | 2026-11-18：Qwen2-0.5B、FP32、LoRA、离线4行，full-vocab 与 top-k16 各1步；独立CUDA checkpoint重载 | 验证通过 | [188171.121 原件与哈希](cuda-evidence/public-swift-gkd-188171-121.md) | 仅所列两个单步配置；未运行完整上游测试、较大模型或多卡训练；188171.117 失败保留。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 公开 GKD 12 步，本地冻结教师，21/21 参数改变，dataset/on-policy 分支有梯度，fallback 0。；源码：70eb1f036217de3d6703c17636d74a4519a4c802 | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | PPO新进程恢复、大模型和新配置仍需独立验证 |
 
