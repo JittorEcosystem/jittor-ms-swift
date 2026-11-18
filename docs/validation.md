@@ -124,6 +124,7 @@
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | NVIDIA / CUDA | TinyLlama/Qwen生成、KV、batch、beam、static cache和流式接口；2026-11-09补登记：公开swift infer命令（161535.257）。仅对应收据所列本地配置。 | 验证通过 | [配置与证据哈希](../support/accepted-configurations.json) | 仅登记原证据中的模型、精度、设备和源码版本；其他配置及当前固定版本的完整官方测试不由此推导通过。；本批不扩大为整目录支持；模型/精度/后端/长度及既有失败边界见26条逐项收据。 |
+| NVIDIA / CUDA | 2026-11-18：Qwen2.5-1.5B-Instruct 本地两行数据集，公开 `swift infer --val_dataset --stream true`，TransformersEngine/Jittor CUDA；188171.148 严格 pytest 1 通过、fallback 0。 | 限定验证通过 | [原始证据与16项哈希](cuda-evidence/public-swift-infer-dataset-188171-148.md) · [可移植原测试脚本](../tools/cuda_validation/swift_infer_dataset_v6/README.md) | 仅本地两行适配配置；上游远端 Qwen2-7B/Alpaca、完整原测试、其他后端与模型语义质量未验收。 |
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | Qwen3 0.6B 同请求公开推理；token 相同、106 个捕获事件数组相同、最大 logprob 差 3.58e-7；另有 batch2/top-k3/KV cache 配置。；源码：Qwen: 2fdaa978d2a955b2144e682d825b164670980e69 + 五文件 diff；sampling: b735e3ac21600c0a3cb9ae8dfe9bcb4900941c0d | 直接复用；新仓测试待核 | [复用范围、源码版本与证据索引](../support/ascend-direct-reuse.json) | 新模型、其他引擎、部署、量化导出不继承 |
 

@@ -1,0 +1,53 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4093,
+      "sha256": "ef559b823511225300f2964d3b393a26c1d1fb0848b7e20aba4be18ca32628a9"
+    },
+    "cache-manifest.json": {
+      "bytes": 511678,
+      "sha256": "57fb08bbf759937f71e39557942f406a27c91ec59cd6c1a4c20595c11b22f371"
+    },
+    "fixture.jsonl": {
+      "bytes": 165,
+      "sha256": "93fcef903596beba0709d841051593e39540760df0f47f6b0319582f5eee09e6"
+    },
+    "guard/infer_cli_child_bootstrap.py": {
+      "bytes": 3221,
+      "sha256": "642b2698464324afc042d612851573923d9a27988ade233145397f2baedf7b8a"
+    },
+    "guard/sitecustomize.py": {
+      "bytes": 13168,
+      "sha256": "90a95307ec6b6fb56ca5ddab4a4edb23f573419cd5bd854ee346a19f85f5f4ac"
+    },
+    "identity.py": {
+      "bytes": 4658,
+      "sha256": "ce9d449f828731a00d4fe1ec0c782d6640c583cbdb70e9c5d31f2efb085d46a0"
+    },
+    "junit_gate.py": {
+      "bytes": 939,
+      "sha256": "b5b23aa4a60bd4af41b1e6eaf308adb3f270dbcd3bd3bf384d0fd3b7aa6bf402"
+    },
+    "portable-gate-result.json": {
+      "bytes": 79,
+      "sha256": "3c32a6823d4d1897605c0dcab96531ebcd47db62c22588564f1e77531638adab"
+    },
+    "portable_gate.py": {
+      "bytes": 5674,
+      "sha256": "3878ed2b3b390770947e7b94f6e4a13291650e34fa397d85b58d9f1c4f407f24"
+    },
+    "run.sh": {
+      "bytes": 2733,
+      "sha256": "23145c49d099eb1cca9a57e4ecc7f056fb776529c3e46f458bc8bf505814687d"
+    },
+    "source-manifest.json": {
+      "bytes": 227085,
+      "sha256": "6ab3cd08c58b1d8fbc7f0e7dd783d234bef32a5c717b830aa981dbad7735aaa0"
+    },
+    "tests/test_public_swift_infer_local_dataset_cuda.py": {
+      "bytes": 4369,
+      "sha256": "11795b68899870ac5ba0f4e77e12752d90eb7f0d936768e5a325569dc7fea9f9"
+    }
+  },
+  "schema": 1
+}
