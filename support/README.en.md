@@ -1,6 +1,6 @@
 # Support record maintenance
 
-`tasks.json` defines official task names and order. `public-registry.json` is the sole public presentation source for the bilingual tables. It contains only device status, verified deduplicated configuration counts, model families, precision, and links to fixed prior public records. Internal execution evidence stays outside this repository. Official source links use the pinned Swift revision in `upstream/lock.json`.
+`tasks.json` defines official task names and order. `public-task-summary.json` is the sole public presentation source for the bilingual tables. It contains only device status, verified deduplicated configuration counts, model families, precision, and links to fixed prior public records. Internal execution evidence stays outside this repository. Official source links use the pinned Swift revision in `upstream/lock.json`.
 
 Update the registry first, then run `python tools/check_support.py`, `python tools/support_matrix.py --update`, and `python tools/support_matrix.py`. Scan every file to be uploaded and run the host tests. Do not edit generated pages by hand. Device cells contain only bounded status and coverage; unit coverage counts selected official nodes, while example coverage counts distinct verified configurations. Omit an unverified count.
 

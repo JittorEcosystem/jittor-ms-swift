@@ -1,10 +1,8 @@
 {
   "schema_version": 1,
   "interpretation": "Public presentation only; raw acceptance records remain outside this public summary. Historic results do not certify current default pins.",
-  "legacy_public_revision": "c8517d65cdc47284eee86c89cbb06a353071625f",
   "unit_tests": {
     "status": "partial",
-    "source_index": "https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests",
     "categories": [
       {
         "id": "general",
@@ -96,8 +94,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -112,15 +109,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -135,8 +130,7 @@
               "precision": "NF4"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-qlora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         }
       }
     },
@@ -150,15 +144,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -172,15 +164,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -194,15 +184,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -216,15 +204,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -238,15 +224,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -260,15 +244,13 @@
               "model": "TinyLlama"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -285,8 +267,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -300,15 +281,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -325,15 +304,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -350,8 +327,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-base-to-chat",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -366,15 +342,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -395,8 +369,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -412,8 +385,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -427,15 +399,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -449,15 +419,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -467,8 +435,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-mpo-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -482,15 +449,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -508,15 +473,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -530,8 +493,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -557,8 +519,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -572,8 +533,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -587,8 +547,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -608,8 +567,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-cached-dataset",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -623,8 +581,7 @@
               "model": "Qwen2.5-1.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-early-stop",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -638,8 +595,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-new-special-tokens",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -653,15 +609,13 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -671,15 +625,13 @@
           "status": "historical",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -693,8 +645,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-predict-with-generate",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -707,8 +658,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-streaming",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -734,8 +684,7 @@
               "model": "InternLM2 reward"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reward-model",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -756,8 +705,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-liger",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         }
       }
     },
@@ -767,8 +715,7 @@
           "status": "historical",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -821,8 +768,7 @@
               "model": "InternLM2 reward"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-reward-model-py",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -854,8 +800,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full-dft-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -873,8 +818,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -889,15 +833,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -911,8 +853,7 @@
               "model": "Qwen2.5-1.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adalora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -922,8 +863,7 @@
           "status": "historical",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -933,8 +873,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -949,8 +888,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -965,8 +903,7 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-dora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -981,15 +918,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -1003,8 +938,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lisa",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -1018,8 +952,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-llamapro",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -1036,8 +969,7 @@
               "model": "Qwen2-0.5B"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -1047,8 +979,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune",
-          "source_revision": "Prior source revision in fixed published record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -1058,8 +989,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -1069,8 +999,7 @@
           "status": "tested",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -1115,15 +1044,13 @@
               "precision": "FP32"
             }
           ],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu",
-          "source_revision": "https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e"
+          "source_version": "earlier-swift"
         },
         "ascend": {
           "status": "pending",
           "config_count": null,
           "configurations": [],
-          "evidence_url": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu",
-          "source_revision": "Historical Ascend reuse record"
+          "source_version": "prior-record"
         }
       }
     },
@@ -1269,54 +1196,6 @@
       "devices": {}
     },
     "examples/models/qwen3_vl": {
-      "devices": {}
-    },
-    "swift/cli/_megatron/export.py": {
-      "devices": {}
-    },
-    "swift/cli/_megatron/pt.py": {
-      "devices": {}
-    },
-    "swift/cli/_megatron/rlhf.py": {
-      "devices": {}
-    },
-    "swift/cli/_megatron/sft.py": {
-      "devices": {}
-    },
-    "swift/cli/app.py": {
-      "devices": {}
-    },
-    "swift/cli/deploy.py": {
-      "devices": {}
-    },
-    "swift/cli/eval.py": {
-      "devices": {}
-    },
-    "swift/cli/export.py": {
-      "devices": {}
-    },
-    "swift/cli/infer.py": {
-      "devices": {}
-    },
-    "swift/cli/merge_lora.py": {
-      "devices": {}
-    },
-    "swift/cli/pt.py": {
-      "devices": {}
-    },
-    "swift/cli/rlhf.py": {
-      "devices": {}
-    },
-    "swift/cli/rollout.py": {
-      "devices": {}
-    },
-    "swift/cli/sample.py": {
-      "devices": {}
-    },
-    "swift/cli/sft.py": {
-      "devices": {}
-    },
-    "swift/cli/web_ui.py": {
       "devices": {}
     }
   }

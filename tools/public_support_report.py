@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 DEVICES = ('cuda', 'rocm', 'ascend')
 ALL_DEVICES = ('cpu',) + DEVICES
 NAMES = {'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}
@@ -23,25 +24,25 @@ def anchor(value):
     return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
 
 def inputs():
-    registry=json.loads((ROOT/'support/public-registry.json').read_text())
-    titles=json.loads((ROOT/'support/tasks.json').read_text())
+    registry=json.loads((ROOT/'support/public-task-summary.json').read_text())
+    all_titles=json.loads((ROOT/'support/tasks.json').read_text())
+    scope=json.loads((ROOT/'support/scope.json').read_text())
     lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    from validation_report import make_tasks
+    discovered=make_tasks(scope,lock,all_titles)
+    titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry.get('legacy_public_revision')!='c8517d65cdc47284eee86c89cbb06a353071625f':
-        raise ValueError('Prior public evidence revision changed')
-    if registry['unit_tests']['status']!='partial' or not registry['unit_tests']['source_index'].startswith('https://github.com/modelscope/ms-swift/tree/'):
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories'}:
         raise ValueError('Invalid official unit inventory')
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for record in row['devices'].values():
-            if set(record)!={'status','config_count','configurations','evidence_url','source_revision'}:raise ValueError('Non-whitelisted public field')
+            if set(record)!={'status','config_count','configurations','source_version'}:raise ValueError('Non-whitelisted public field')
             if record['status'] not in LABELS or record['status']=='partial':raise ValueError('Invalid task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical')):
                 raise ValueError('Unverified count')
-            if not record['evidence_url'].startswith('https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+registry['legacy_public_revision']+'/docs/validation.md#'):
-                raise ValueError('Evidence must point to fixed published revision')
             for config in record['configurations']:
                 if not set(config)<= {'model','precision'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
@@ -49,13 +50,7 @@ def inputs():
                     raise ValueError('Unknown public model family')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
-            allowed_revisions={
-                'https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2',
-                'https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e',
-                'Prior source revision in fixed published record',
-                'Historical Ascend reuse record',
-            }
-            if record['source_revision'] not in allowed_revisions:
+            if record['source_version'] not in ('pinned-swift','earlier-swift','prior-record'):
                 raise ValueError('Unknown public source revision')
     return registry,titles,lock
 
@@ -100,7 +95,7 @@ def support(registry,titles,lock,english):
 def unit_lines(registry,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
     lines=[('Only unchanged official upstream test cases are counted here. Parameterized cases count by collected node; L1–L4 overlap and must not be summed. L4 counts companion performance comparisons. Historical results do not certify current default pins.' if english else '此节只统计未改动的上游官方测试用例。参数化方法按实际收集节点计数；L1–L4 有交集，不得相加。L4 为配套性能对照；历史结果不证明当前默认固定版本通过。'),'',
-           ('[Upstream test source index]('+unit['source_index']+') (source index, not execution evidence).' if english else '[上游测试源码索引]('+unit['source_index']+')（源码索引，非运行证据）。'),'',
+        ('[Upstream test source index](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests) (source index, not execution evidence).' if english else '[上游测试源码索引](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests)（源码索引，非运行证据）。'),'',
            '| '+('Category | CPU/host cases | CUDA L1 | CUDA L2 | CUDA L3 | CUDA L4' if english else '类别 | CPU/主机用例 | CUDA L1 | CUDA L2 | CUDA L3 | CUDA L4')+' |','|---|---:|---:|---:|---:|---:|']
     for cat in unit['categories']:
         lines.append('| '+cat['en' if english else 'zh']+' | '+str(cat['cpu_host'])+' | '+' | '.join(str(cat['cuda'][l]) for l in ('L1','L2','L3','L4'))+' |')
@@ -133,11 +128,15 @@ def validation(registry,titles,lock,english):
             configs=record['configurations']
             selections=', '.join(c['model']+((' '+c['precision']) if c.get('precision') else '') for c in configs)
             if not selections:selections='Selected configuration in fixed prior record' if english else '固定旧版记录中的选定配置'
-            revision=record['source_revision']
-            if revision.startswith('https://github.com/modelscope/ms-swift/commit/'):
-                revision='['+('Swift source revision' if english else 'Swift 源码版本')+']('+revision+')'
+            version=record['source_version']
+            if version=='pinned-swift':
+                revision='['+('Swift source revision' if english else 'Swift 源码版本')+'](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)'
+            elif version=='earlier-swift':
+                revision='['+('Swift source revision' if english else 'Swift 源码版本')+'](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e)'
+            else:
+                revision=('Source revision in fixed prior record' if english else '源码版本见固定旧版记录')
             selected=selections+'; '+revision
-            evidence='['+('Fixed prior public record' if english else '固定旧版公开记录')+']('+record['evidence_url']+')'
+            evidence='['+('Fixed prior public record' if english else '固定旧版公开记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
             if record['status']=='failed':boundary=('Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted.' if english else '最新适配回归失败；旧版保留既有结果及失败，不提升通过状态。')
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
