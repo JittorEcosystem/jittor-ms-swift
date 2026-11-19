@@ -361,7 +361,7 @@
     "examples/deploy/lora": {
       "devices": {
         "cuda": {
-          "status": "failed",
+          "status": "partial",
           "config_count": null,
           "configurations": [
             {
@@ -669,7 +669,18 @@
       "devices": {}
     },
     "examples/deploy/embedding": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/reranker": {
       "devices": {}
