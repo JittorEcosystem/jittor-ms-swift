@@ -1395,12 +1395,12 @@
 
 ## BERT 分类推理
 
-[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py)
+[官方示例](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](cuda-evidence/bert-infer-r14-192338.md) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 

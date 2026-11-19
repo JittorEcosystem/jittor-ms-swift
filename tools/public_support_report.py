@@ -10,6 +10,9 @@ from public_task_details import load_details, field as detail_field
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
+BERT_TASK = 'examples/infer/demo_bert.py'
+BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
+BERT_EVIDENCE = 'cuda-evidence/bert-infer-r14-192338.md'
 DEVICES = ('cuda', 'rocm', 'ascend')
 ALL_DEVICES = ('cpu',) + DEVICES
 NAMES = {'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}
@@ -37,6 +40,7 @@ LABELS = {
     'failed': ('回归失败','Regression failed'),
     'unverified': ('未验证','Unverified'),
     'partial': ('部分验证','Partially verified'),
+    'bounded': ('限定验证','Bounded validation'),
 }
 CURRENT_PIN_BOUNDED = {
     'examples/eval/train_eval',
@@ -68,15 +72,17 @@ def inputs():
         for device,record in row['devices'].items():
             if set(record)!={'status','config_count','configurations','source_version'}:raise ValueError('Non-whitelisted public field')
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
+            if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
+                raise ValueError('Unreviewed bounded task status')
             if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
-            if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical')):
+            if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
                 raise ValueError('Unverified count')
             for config in record['configurations']:
                 if not set(config)<= {'model','precision'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama'}:
                     raise ValueError('Unknown public model family')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
@@ -105,6 +111,7 @@ def status(record,english):
     return text
 
 def task_url(key,lock):
+    if key==BERT_TASK:return BERT_SOURCE
     kind='blob' if key.endswith(('.py','.sh')) else 'tree'
     return lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key
 
@@ -176,6 +183,12 @@ def validation(registry,titles,lock,english):
             record=registry['tasks'][key]['devices'].get(dev)
             if not record:
                 lines.append('| '+NAMES[dev]+' | '+('No accepted selected configuration' if english else '尚无已验收选定配置')+' | '+status(None,english)+' | — | '+('No device-wide claim' if english else '不作设备整体通过声明')+' |')
+                continue
+            if dev=='cuda' and key==BERT_TASK:
+                selected=('BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime' if english else 'BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2')
+                evidence='['+('BERT r14 fixed-configuration evidence' if english else 'BERT r14 固定配置证据')+']('+BERT_EVIDENCE+')'
+                boundary=('L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified.' if english else 'L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。')
+                lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
                 continue
             configs=record['configurations']
             selections=', '.join(c['model']+((' '+c['precision']) if c.get('precision') else '') for c in configs)
