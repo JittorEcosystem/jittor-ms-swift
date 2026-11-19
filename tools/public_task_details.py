@@ -71,6 +71,22 @@ ENGLISH = {
         'JUnit 1 passed, 0 failed, 0 skipped; fallback 0',
         'Bounded adapted L1/L2/L3; L4 unverified',
         'Original Math-1.5B/Numina/80GB recipe and multi-GPU untested'),
+    'pretrain-qwen-fp16-scaler': (
+        'Qwen2-0.5B', 'Four public Q/A rows, FP32 weights with FP16 autocast; eight optimizer attempts',
+        'FP16', 'Swift 3a2aced / 4.5.2; Jittor 2.0.2; tested core/compat versions pending',
+        'Three actual overflow skips followed by five nonzero LoRA updates and independent CUDA checkpoint reload; independent numerical oracle pending',
+        'tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload; full original CLI pending',
+        'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1/L3; L2/L4 unverified',
+        'Original upstream pretraining node was not directly run; relocated repository script not yet GPU revalidated; other models, precisions and multi-GPU untested'),
+    'deploy-infer-batch': (
+        'Qwen2.5-1.5B', 'Two independent HTTP POST /infer/ requests, eight completion tokens each; stream=true returned expected HTTP 400',
+        'FP32', 'Swift ff512877; tested core/compat versions pending',
+        'Two nonempty responses with distinct IDs; no independent native numerical oracle',
+        'test_public_swift_deploy_infer_batch_endpoint_cuda; direct official swift/cli/deploy.py to deploy_main; complete original CLI pending',
+        'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1; L2/L3/L4 unverified',
+        'Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved'),
 }
 
 
@@ -89,14 +105,19 @@ def load_details(task_keys):
         seen.add(row['id'])
         if row['id'] not in ENGLISH or len(ENGLISH[row['id']]) != len(FIELDS):
             raise ValueError('Missing English summary')
-        if row['source'] != ('https://github.com/JittorEcosystem/jittor-ms-swift/blob/'
-                             'c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#'
-                             + re.sub('[^a-z0-9]+', '-', row['task'].lower()).strip('-')):
+        old = ('https://github.com/JittorEcosystem/jittor-ms-swift/blob/'
+               'c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#'
+               + re.sub('[^a-z0-9]+', '-', row['task'].lower()).strip('-'))
+        public_blob = re.fullmatch(
+            r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
+            row['source'])
+        if row['source'] != old and not public_blob:
             raise ValueError('Unexpected public provenance')
         for field in FIELDS:
             value = row[field]
+            path_match = re.search(r'(?<!\w)/[A-Za-z_][\w.-]*/', value) if isinstance(value, str) else None
             if (not isinstance(value, str) or not value or
-                    re.search(r'(?<!\w)/[A-Za-z_][\w.-]*/', value) or
+                    (path_match and path_match.group(0) != '/infer/') or
                     re.search(r'(?<!\d)\d{5,7}\.\d{1,4}(?!\d)', value) or
                     re.search(r'(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])', value)):
                 raise ValueError('Non-public task detail')

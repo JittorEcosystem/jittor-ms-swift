@@ -217,7 +217,7 @@ def validation(registry,titles,lock,english):
                           ('Reference and tolerance: ' if english else '对照与容差：')+detail_field(row,'reference',english)+'.', '',
                           ('Actual tool / command boundary: ' if english else '实际工具 / 命令边界：')+detail_field(row,'tool',english)+'.', '',
                           ('Limit: ' if english else '限制：')+detail_field(row,'limit',english)+'.', '',
-                          '['+('Fixed earlier public task record' if english else '固定旧版公开任务记录')+']('+row['source']+'). '+
+                          '['+(('Already-public batch report' if english else '已公开批次报告') if '/git/blobs/' in row['source'] else ('Fixed earlier public task record' if english else '固定旧版公开任务记录'))+']('+row['source']+'). '+
                           ('The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.' if english else '原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。'), '']
     lines.extend(execution_lines(english))
     return '\n'.join(lines)+'\n'

@@ -322,7 +322,7 @@
 
 限制：未直接运行原上游 GKD 节点；不覆盖 vLLM、远端数据或正式整项验收.
 
-[固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6785e93feeb7502341719a6b116c7e8493091495). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer"></a>
 
@@ -361,7 +361,7 @@
 
 限制：未直接完成上游远端 Qwen2-7B/Alpaca 节点、其他后端或模型语义质量.
 
-[固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/469ca552d839f140a2fb8854defcf4f897915b8d). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-vllm"></a>
 
@@ -385,7 +385,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy); 批次明细待补 | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy)<br>[另行适配批次: deploy-infer-batch](#adaptation-execution-deploy-infer-batch) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -393,11 +393,27 @@
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| `deploy-infer-batch` | Qwen2.5-1.5B, HTTP POST /infer/ 两个独立请求；每个 8 completion tokens；stream=true 返回预期 HTTP 400, FP32, Swift ff512877；实跑 core/compat 版本待公开 | 两响应非空且 ID 不同；无独立原生数值参考 | L1 限定适配；L2/L3/L4 未验证; 未覆盖外层 swift 分发器、流式生成、服务并发、其他引擎或答案质量；先前失败仍保留 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) |
+| `deploy-infer-batch` | test_public_swift_deploy_infer_batch_endpoint_cuda；直接运行官方 swift/cli/deploy.py → deploy_main，完整原始 CLI 待公开 | 严格 pytest 1 通过、0 失败、0 跳过；fallback 0; [批次摘要](#adaptation-execution-deploy-infer-batch) |
+
+<a id="adaptation-execution-deploy-infer-batch"></a>
+
+### 选定适配批次：deploy-infer-batch
+
+实际选定结果：严格 pytest 1 通过、0 失败、0 跳过；fallback 0. L1 限定适配；L2/L3/L4 未验证.
+
+配置：Qwen2.5-1.5B; HTTP POST /infer/ 两个独立请求；每个 8 completion tokens；stream=true 返回预期 HTTP 400; FP32; Swift ff512877；实跑 core/compat 版本待公开.
+
+对照与容差：两响应非空且 ID 不同；无独立原生数值参考.
+
+实际工具 / 命令边界：test_public_swift_deploy_infer_batch_endpoint_cuda；直接运行官方 swift/cli/deploy.py → deploy_main，完整原始 CLI 待公开.
+
+限制：未覆盖外层 swift 分发器、流式生成、服务并发、其他引擎或答案质量；先前失败仍保留.
+
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6c3b44b6729c90f0e49b050bae3a1b8f74f10524). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-export-merge-lora-sh"></a>
 
@@ -444,7 +460,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain)<br>[另行适配批次: pretrain-qwen-one-step](#adaptation-execution-pretrain-qwen-one-step) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; 源码版本见固定旧版记录 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain)<br>[另行适配批次: pretrain-qwen-one-step](#adaptation-execution-pretrain-qwen-one-step)<br>[另行适配批次: pretrain-qwen-fp16-scaler](#adaptation-execution-pretrain-qwen-fp16-scaler) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -453,10 +469,12 @@
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
 | `pretrain-qwen-one-step` | Qwen2-0.5B, 四条本地数据，单次优化器更新，78 个全 token 标签, FP32, Swift 3a2aced / 4.5.2；Jittor/compat 实跑版本待公开 | 有限非零 LoRA 梯度与更新、冻结底座、独立 CUDA checkpoint 重载；数值参考待补 | L1/L3 限定适配；L2/L4 未验证; 未运行原大模型、BF16、多卡或远端数据；不等于官方原节点通过 |
+| `pretrain-qwen-fp16-scaler` | Qwen2-0.5B, 四条公开问答，FP32 权重与 FP16 autocast；八次优化尝试, FP16, Swift 3a2aced / 4.5.2；Jittor 2.0.2；实跑 core/compat 版本待公开 | 三次真实溢出跳过后五次非零 LoRA 更新及独立 CUDA checkpoint 重载；独立数值参考待补 | L1/L3 限定适配；L2/L4 未验证; 未直接运行原上游预训练节点；迁入本仓脚本尚未重新 GPU 验证，其他模型、精度及多卡未覆盖 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `pretrain-qwen-one-step` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_one_step_cuda_checkpoint_reload；完整实跑 CLI 待公开 | 严格 pytest 1 通过、0 失败、0 跳过；fallback 0; [批次摘要](#adaptation-execution-pretrain-qwen-one-step) |
+| `pretrain-qwen-fp16-scaler` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload；完整实跑 CLI 待公开 | 严格 pytest 1 通过、0 失败、0 跳过；fallback 0; [批次摘要](#adaptation-execution-pretrain-qwen-fp16-scaler) |
 
 <a id="adaptation-execution-pretrain-qwen-one-step"></a>
 
@@ -472,7 +490,23 @@
 
 限制：未运行原大模型、BF16、多卡或远端数据；不等于官方原节点通过.
 
-[固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/3f7fb64097494a983814f16c441e61e182dd183d). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-pretrain-qwen-fp16-scaler"></a>
+
+### 选定适配批次：pretrain-qwen-fp16-scaler
+
+实际选定结果：严格 pytest 1 通过、0 失败、0 跳过；fallback 0. L1/L3 限定适配；L2/L4 未验证.
+
+配置：Qwen2-0.5B; 四条公开问答，FP32 权重与 FP16 autocast；八次优化尝试; FP16; Swift 3a2aced / 4.5.2；Jittor 2.0.2；实跑 core/compat 版本待公开.
+
+对照与容差：三次真实溢出跳过后五次非零 LoRA 更新及独立 CUDA checkpoint 重载；独立数值参考待补.
+
+实际工具 / 命令边界：tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload；完整实跑 CLI 待公开.
+
+限制：未直接运行原上游预训练节点；迁入本仓脚本尚未重新 GPU 验证，其他模型、精度及多卡未覆盖.
+
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/9bec7ce7336889dfe23e19cf419ba9f27e18388a). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-multimodal"></a>
 
@@ -1560,7 +1594,7 @@
 
 限制：未覆盖原 Math-1.5B/Numina/80GB 配方或多卡.
 
-[固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full-dft-sh). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/c83a8448128feecbdf2d4e7034a7da4b1c7589ec). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-multimodal-rlhf-kto-sh"></a>
 
@@ -1681,7 +1715,7 @@
 
 限制：未直接运行未修改的上游 Adapter/LLaMAPro 全套测试；不增加正式目录完成数.
 
-[固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+[已公开批次报告](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/79d439042d47f287ce84f7eb473b93dcfc98d615). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-tuners-boft"></a>
 

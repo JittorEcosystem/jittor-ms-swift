@@ -322,7 +322,7 @@ Actual tool / command boundary: tools/test_public_swift_gkd_cuda.py::test_public
 
 Limit: Original upstream GKD node not directly run; vLLM, remote data and whole formal task unverified.
 
-[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6785e93feeb7502341719a6b116c7e8493091495). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer"></a>
 
@@ -361,7 +361,7 @@ Actual tool / command boundary: tests/test_public_swift_infer_local_dataset_cuda
 
 Limit: Original remote Qwen2-7B/Alpaca node, other engines and answer quality untested.
 
-[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/469ca552d839f140a2fb8854defcf4f897915b8d). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-vllm"></a>
 
@@ -385,7 +385,7 @@ Limit: Original remote Qwen2-7B/Alpaca node, other engines and answer quality un
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy)<br>[Separate adapted batch: deploy-infer-batch](#adaptation-execution-deploy-infer-batch) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -393,11 +393,27 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| `deploy-infer-batch` | Qwen2.5-1.5B, Two independent HTTP POST /infer/ requests, eight completion tokens each; stream=true returned expected HTTP 400, FP32, Swift ff512877; tested core/compat versions pending | Two nonempty responses with distinct IDs; no independent native numerical oracle | Bounded adapted L1; L2/L3/L4 unverified; Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) |
+| `deploy-infer-batch` | test_public_swift_deploy_infer_batch_endpoint_cuda; direct official swift/cli/deploy.py to deploy_main; complete original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-deploy-infer-batch) |
+
+<a id="adaptation-execution-deploy-infer-batch"></a>
+
+### Selected adapted batch: deploy-infer-batch
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1; L2/L3/L4 unverified.
+
+Configuration: Qwen2.5-1.5B; Two independent HTTP POST /infer/ requests, eight completion tokens each; stream=true returned expected HTTP 400; FP32; Swift ff512877; tested core/compat versions pending.
+
+Reference and tolerance: Two nonempty responses with distinct IDs; no independent native numerical oracle.
+
+Actual tool / command boundary: test_public_swift_deploy_infer_batch_endpoint_cuda; direct official swift/cli/deploy.py to deploy_main; complete original CLI pending.
+
+Limit: Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6c3b44b6729c90f0e49b050bae3a1b8f74f10524). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-export-merge-lora-sh"></a>
 
@@ -444,7 +460,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain)<br>[Separate adapted batch: pretrain-qwen-one-step](#adaptation-execution-pretrain-qwen-one-step) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain)<br>[Separate adapted batch: pretrain-qwen-one-step](#adaptation-execution-pretrain-qwen-one-step)<br>[Separate adapted batch: pretrain-qwen-fp16-scaler](#adaptation-execution-pretrain-qwen-fp16-scaler) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -453,10 +469,12 @@ Selected configurations:
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `pretrain-qwen-one-step` | Qwen2-0.5B, Four local rows, one optimizer update, 78 full-token labels, FP32, Swift 3a2aced / 4.5.2; tested Jittor/compat versions pending | Finite nonzero LoRA gradient/update, frozen base and independent CUDA checkpoint reload; numerical oracle pending | Bounded adapted L1/L3; L2/L4 unverified; Original larger model, BF16, multi-GPU and remote data untested; original official node did not pass here |
+| `pretrain-qwen-fp16-scaler` | Qwen2-0.5B, Four public Q/A rows, FP32 weights with FP16 autocast; eight optimizer attempts, FP16, Swift 3a2aced / 4.5.2; Jittor 2.0.2; tested core/compat versions pending | Three actual overflow skips followed by five nonzero LoRA updates and independent CUDA checkpoint reload; independent numerical oracle pending | Bounded adapted L1/L3; L2/L4 unverified; Original upstream pretraining node was not directly run; relocated repository script not yet GPU revalidated; other models, precisions and multi-GPU untested |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `pretrain-qwen-one-step` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_one_step_cuda_checkpoint_reload; full original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-pretrain-qwen-one-step) |
+| `pretrain-qwen-fp16-scaler` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload; full original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-pretrain-qwen-fp16-scaler) |
 
 <a id="adaptation-execution-pretrain-qwen-one-step"></a>
 
@@ -472,7 +490,23 @@ Actual tool / command boundary: tools/test_public_swift_pretrain_cuda.py::test_p
 
 Limit: Original larger model, BF16, multi-GPU and remote data untested; original official node did not pass here.
 
-[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/3f7fb64097494a983814f16c441e61e182dd183d). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-pretrain-qwen-fp16-scaler"></a>
+
+### Selected adapted batch: pretrain-qwen-fp16-scaler
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1/L3; L2/L4 unverified.
+
+Configuration: Qwen2-0.5B; Four public Q/A rows, FP32 weights with FP16 autocast; eight optimizer attempts; FP16; Swift 3a2aced / 4.5.2; Jittor 2.0.2; tested core/compat versions pending.
+
+Reference and tolerance: Three actual overflow skips followed by five nonzero LoRA updates and independent CUDA checkpoint reload; independent numerical oracle pending.
+
+Actual tool / command boundary: tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload; full original CLI pending.
+
+Limit: Original upstream pretraining node was not directly run; relocated repository script not yet GPU revalidated; other models, precisions and multi-GPU untested.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/9bec7ce7336889dfe23e19cf419ba9f27e18388a). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-multimodal"></a>
 
@@ -1560,7 +1594,7 @@ Actual tool / command boundary: Task-local strict pytest; original node ID and c
 
 Limit: Original Math-1.5B/Numina/80GB recipe and multi-GPU untested.
 
-[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full-dft-sh). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/c83a8448128feecbdf2d4e7034a7da4b1c7589ec). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-multimodal-rlhf-kto-sh"></a>
 
@@ -1681,7 +1715,7 @@ Actual tool / command boundary: tests/test_adapter_tuner_cuda_integration.py::te
 
 Limit: Unchanged upstream Adapter/LLaMAPro suite was not directly run; formal task count unchanged.
 
-[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/79d439042d47f287ce84f7eb473b93dcfc98d615). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-tuners-boft"></a>
 

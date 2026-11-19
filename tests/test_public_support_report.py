@@ -61,7 +61,7 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 8
+    assert len(details) == 10
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
         first = page.split('<a id="examples-train-tuners-lora"></a>', 1)[0]
