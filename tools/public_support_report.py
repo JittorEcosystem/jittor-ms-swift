@@ -65,9 +65,11 @@ def inputs():
         raise ValueError('Invalid official unit inventory')
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
-        for record in row['devices'].values():
+        for device,record in row['devices'].items():
             if set(record)!={'status','config_count','configurations','source_version'}:raise ValueError('Non-whitelisted public field')
-            if record['status'] not in LABELS or record['status']=='partial':raise ValueError('Invalid task status')
+            if record['status'] not in LABELS:raise ValueError('Invalid task status')
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding')):
+                raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical')):
                 raise ValueError('Unverified count')
@@ -190,6 +192,14 @@ def validation(registry,titles,lock,english):
             batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
             evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
+            if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
+                report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
+                link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
+                evidence=(prior+'<br>' if key=='examples/deploy/lora' else '')+link
+                if key=='examples/deploy/lora':
+                    boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
+                else:
+                    boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
             if record['status']=='failed':boundary=('Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted.' if english else '最新适配回归失败；旧版保留既有结果及失败，不提升通过状态。')
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             elif record['status']=='tested':
@@ -198,7 +208,8 @@ def validation(registry,titles,lock,english):
         lines.append('')
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
-                  registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed')]
+                  (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
+                   (key=='examples/deploy/lora' and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',

@@ -618,7 +618,7 @@ Limit: Other inference engines, models, precisions and current default pins not 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Regression failed | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora); batch detail pending | Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted. |
+| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora)<br>[Bounded local evidence](cuda-evidence/lora-service-local.md) | L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1175,7 +1175,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded local evidence](cuda-evidence/embedding-service-local.md) | Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
