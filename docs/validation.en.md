@@ -12,27 +12,27 @@ Unit tests first; then common workflows, extensions, scaling and specialized tas
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU / host | 25 selected original nodes | Partially verified | Execution evidence pending publication | Other official nodes |
-| NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | Execution evidence pending publication | Other official nodes and current default pins |
+| CPU / host | 31 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
+| NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
 | Test scope | Selected nodes | Device record |
 |---|---:|---|
-| `tests/general/test_data_preprocess.py` | 7 | CPU / host |
-| `tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |
-| `tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |
-| `tests/megatron/test_ray_gkd.py` | 8 | CPU / host |
-| `tests/megatron/test_ray_gkd.py` | 5 | NVIDIA / CUDA |
-| `tests/test_align/test_rlhf_loss.py` | 4 | NVIDIA / CUDA |
-| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py` | 34 | NVIDIA / CUDA |
-| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py` | 7 | CPU / host |
-| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py` | 5 | NVIDIA / CUDA |
+| `tests/general/test_data_preprocess.py`<br>[Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit) | 14 | CPU / host |
+| `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
+| `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
+| `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
+| `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
+| `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 4 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
+| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4) | 7 | CPU / host |
+| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2) | 5 | NVIDIA / CUDA |
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
-| Selected official host nodes / CPU | Original upstream tests; exact per-node reproduction command pending verification. See [testing notes](testing.en.md). | Partially verified; execution evidence pending publication |
-| Selected official nodes / NVIDIA CUDA | Original upstream tests with device trace and independent native comparison where applicable; exact per-node reproduction command pending verification. See [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 15; levels overlap; public execution evidence pending |
+| Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 15; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -48,7 +48,7 @@ Parameterized cases count by deduplicated collected node. Levels overlap; L4 cou
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/general/test_data_preprocess.py`.
 
-Selected CPU/host: 7; CUDA L1/L2/L3/L4: 0/0/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 14; CUDA L1/L2/L3/L4: 0/0/0/0. Original Jittor/native batches: [Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-infer"></a>
 
@@ -56,7 +56,7 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 0/0/0/0. Public execution evidence and e
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py`.
 
-Selected CPU/host: 3; CUDA L1/L2/L3/L4: 3/0/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 3; CUDA L1/L2/L3/L4: 3/0/0/0. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle); [Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-megatron"></a>
 
@@ -64,7 +64,7 @@ Selected CPU/host: 3; CUDA L1/L2/L3/L4: 3/0/0/0. Public execution evidence and e
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/megatron/test_ray_gkd.py`.
 
-Selected CPU/host: 8; CUDA L1/L2/L3/L4: 5/5/0/3. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/3. Original Jittor/native batches: [Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4); [Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-align"></a>
 
@@ -72,7 +72,7 @@ Selected CPU/host: 8; CUDA L1/L2/L3/L4: 5/5/0/3. Public execution evidence and e
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_rlhf_loss.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/0. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/0. Original Jittor/native batches: [Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-train"></a>
 
@@ -80,7 +80,7 @@ Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/0. Public execution evidence and e
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/31/0/7. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/31/0/7. Original Jittor/native batches: [Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-utils"></a>
 
@@ -88,7 +88,7 @@ Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/31/0/7. Public execution evidence and
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py`.
 
-Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.
+Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="examples-train-tuners-lora"></a>
 
@@ -99,9 +99,53 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32, Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 2 configs | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | synthetic tiny Llama FP32, Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 2 configs | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora)<br>[Separate adapted batch: lora-tiny-save-reload](#adaptation-execution-lora-tiny-save-reload)<br>[Separate adapted batch: lora-qwen-neftune](#adaptation-execution-lora-qwen-neftune) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `lora-tiny-save-reload` | synthetic tiny Llama, Save and reload in an independent process; input details pending, FP32, Swift ff512877; exact tested Jittor/compat versions pending | Independent native PyTorch; 183 cross-backend arrays, maximum difference 9.54e-7; original tolerance pending | Bounded L1/L2/L3 record; performance unverified; Does not cover the complete official task, current default pins, other models or precisions; original command pending |
+| `lora-qwen-neftune` | Qwen2-0.5B, Three LoRA + NEFTune steps with matched noise, FP32, Swift ff512877; other tested versions pending | Independent same-noise comparison; 5727 checks without failure, 336 updated tensors; threshold pending | Bounded L1/L2/L3 record; performance unverified; Other noise, reload, models, precisions and multi-GPU untested; current default pins not implied |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `lora-tiny-save-reload` | Public LoRA save/reload test; original node ID and complete CLI pending | 13 checks passed for this selected configuration; [batch summary](#adaptation-execution-lora-tiny-save-reload) |
+| `lora-qwen-neftune` | Original runner, node ID and complete CLI pending | Selected three-step configuration passed; no full formal-task acceptance; [batch summary](#adaptation-execution-lora-qwen-neftune) |
+
+<a id="adaptation-execution-lora-tiny-save-reload"></a>
+
+### Selected adapted batch: lora-tiny-save-reload
+
+Actual selected result: 13 checks passed for this selected configuration. Bounded L1/L2/L3 record; performance unverified.
+
+Configuration: synthetic tiny Llama; Save and reload in an independent process; input details pending; FP32; Swift ff512877; exact tested Jittor/compat versions pending.
+
+Reference and tolerance: Independent native PyTorch; 183 cross-backend arrays, maximum difference 9.54e-7; original tolerance pending.
+
+Actual tool / command boundary: Public LoRA save/reload test; original node ID and complete CLI pending.
+
+Limit: Does not cover the complete official task, current default pins, other models or precisions; original command pending.
+
+[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-lora-qwen-neftune"></a>
+
+### Selected adapted batch: lora-qwen-neftune
+
+Actual selected result: Selected three-step configuration passed; no full formal-task acceptance. Bounded L1/L2/L3 record; performance unverified.
+
+Configuration: Qwen2-0.5B; Three LoRA + NEFTune steps with matched noise; FP32; Swift ff512877; other tested versions pending.
+
+Reference and tolerance: Independent same-noise comparison; 5727 checks without failure, 336 updated tensors; threshold pending.
+
+Actual tool / command boundary: Original runner, node ID and complete CLI pending.
+
+Limit: Other noise, reload, models, precisions and multi-GPU untested; current default pins not implied.
+
+[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-full"></a>
 
@@ -112,9 +156,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | synthetic tiny Llama FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full) |
 
 <a id="examples-train-qlora"></a>
 
@@ -125,9 +179,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B NF4; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-qlora) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B NF4; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-qlora); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B NF4; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-qlora) |
 
 <a id="examples-train-grpo"></a>
 
@@ -138,9 +202,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-grpo) |
 
 <a id="examples-train-rlhf-dpo"></a>
 
@@ -151,9 +225,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-dpo) |
 
 <a id="examples-train-rlhf-rm"></a>
 
@@ -164,9 +248,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-rm) |
 
 <a id="examples-train-rlhf-ppo"></a>
 
@@ -177,9 +271,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-ppo) |
 
 <a id="examples-train-rlhf-gkd"></a>
 
@@ -190,9 +294,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd)<br>[Separate adapted batch: gkd-qwen-two-modes](#adaptation-execution-gkd-qwen-two-modes) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `gkd-qwen-two-modes` | Qwen2-0.5B, Four offline text rows, batch 1, length 128, generation cap 32; full-vocab and top-k16 each one step, FP32, Swift ff512877; tested core/compat versions pending | Distinct teacher model; finite nonzero loss/gradient/update, frozen base and independent CUDA reload; numerical tolerance pending | Bounded adapted L1/L3; L2/L4 unverified; Original upstream GKD node not directly run; vLLM, remote data and whole formal task unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `gkd-qwen-two-modes` | tools/test_public_swift_gkd_cuda.py::test_public_swift_gkd_full_vocab_and_topk_cuda; full original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-gkd-qwen-two-modes) |
+
+<a id="adaptation-execution-gkd-qwen-two-modes"></a>
+
+### Selected adapted batch: gkd-qwen-two-modes
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1/L3; L2/L4 unverified.
+
+Configuration: Qwen2-0.5B; Four offline text rows, batch 1, length 128, generation cap 32; full-vocab and top-k16 each one step; FP32; Swift ff512877; tested core/compat versions pending.
+
+Reference and tolerance: Distinct teacher model; finite nonzero loss/gradient/update, frozen base and independent CUDA reload; numerical tolerance pending.
+
+Actual tool / command boundary: tools/test_public_swift_gkd_cuda.py::test_public_swift_gkd_full_vocab_and_topk_cuda; full original CLI pending.
+
+Limit: Original upstream GKD node not directly run; vLLM, remote data and whole formal task unverified.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6785e93feeb7502341719a6b116c7e8493091495). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer"></a>
 
@@ -203,9 +333,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | TinyLlama; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | TinyLlama; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer)<br>[Separate adapted batch: infer-local-dataset-stream](#adaptation-execution-infer-local-dataset-stream) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `infer-local-dataset-stream` | Qwen2.5-1.5B, Two local dataset rows, stream=true; Arrow user message has role/content/loss/loss_scale, FP32, Swift ff512877; tested Jittor/compat versions pending | No independent native numerical oracle; CLI and CUDA execution assertions only | Bounded adapted L1; L2/L3/L4 unverified; Original remote Qwen2-7B/Alpaca node, other engines and answer quality untested |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `infer-local-dataset-stream` | tests/test_public_swift_infer_local_dataset_cuda.py::test_public_swift_infer_stream_two_local_dataset_rows_cuda; observed swift infer --val_dataset --stream true flags; full parameters and paths pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-infer-local-dataset-stream) |
+
+<a id="adaptation-execution-infer-local-dataset-stream"></a>
+
+### Selected adapted batch: infer-local-dataset-stream
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1; L2/L3/L4 unverified.
+
+Configuration: Qwen2.5-1.5B; Two local dataset rows, stream=true; Arrow user message has role/content/loss/loss_scale; FP32; Swift ff512877; tested Jittor/compat versions pending.
+
+Reference and tolerance: No independent native numerical oracle; CLI and CUDA execution assertions only.
+
+Actual tool / command boundary: tests/test_public_swift_infer_local_dataset_cuda.py::test_public_swift_infer_stream_two_local_dataset_rows_cuda; observed swift infer --val_dataset --stream true flags; full parameters and paths pending.
+
+Limit: Original remote Qwen2-7B/Alpaca node, other engines and answer quality untested.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/469ca552d839f140a2fb8854defcf4f897915b8d). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-vllm"></a>
 
@@ -229,9 +385,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy)<br>[Separate adapted batch: deploy-infer-batch](#adaptation-execution-deploy-infer-batch) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `deploy-infer-batch` | Qwen2.5-1.5B, Two independent HTTP POST /infer/ requests, eight completion tokens each; stream=true returned expected HTTP 400, FP32, Swift ff512877; tested core/compat versions pending | Two nonempty responses with distinct IDs; no independent native numerical oracle | Bounded adapted L1; L2/L3/L4 unverified; Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `deploy-infer-batch` | test_public_swift_deploy_infer_batch_endpoint_cuda; direct official swift/cli/deploy.py to deploy_main; complete original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-deploy-infer-batch) |
+
+<a id="adaptation-execution-deploy-infer-batch"></a>
+
+### Selected adapted batch: deploy-infer-batch
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1; L2/L3/L4 unverified.
+
+Configuration: Qwen2.5-1.5B; Two independent HTTP POST /infer/ requests, eight completion tokens each; stream=true returned expected HTTP 400; FP32; Swift ff512877; tested core/compat versions pending.
+
+Reference and tolerance: Two nonempty responses with distinct IDs; no independent native numerical oracle.
+
+Actual tool / command boundary: test_public_swift_deploy_infer_batch_endpoint_cuda; direct official swift/cli/deploy.py to deploy_main; complete original CLI pending.
+
+Limit: Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6c3b44b6729c90f0e49b050bae3a1b8f74f10524). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-export-merge-lora-sh"></a>
 
@@ -242,9 +424,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) |
 
 <a id="examples-eval-llm"></a>
 
@@ -268,9 +460,53 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain)<br>[Separate adapted batch: pretrain-qwen-one-step](#adaptation-execution-pretrain-qwen-one-step)<br>[Separate adapted batch: pretrain-qwen-fp16-scaler](#adaptation-execution-pretrain-qwen-fp16-scaler) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `pretrain-qwen-one-step` | Qwen2-0.5B, Four local rows, one optimizer update, 78 full-token labels, FP32, Swift 3a2aced / 4.5.2; tested Jittor/compat versions pending | Finite nonzero LoRA gradient/update, frozen base and independent CUDA checkpoint reload; numerical oracle pending | Bounded adapted L1/L3; L2/L4 unverified; Original larger model, BF16, multi-GPU and remote data untested; original official node did not pass here |
+| `pretrain-qwen-fp16-scaler` | Qwen2-0.5B, Four public Q/A rows, FP32 weights with FP16 autocast; eight optimizer attempts, FP16, Swift 3a2aced / 4.5.2; Jittor 2.0.2; tested core/compat versions pending | Three actual overflow skips followed by five nonzero LoRA updates and independent CUDA checkpoint reload; independent numerical oracle pending | Bounded adapted L1/L3; L2/L4 unverified; Original upstream pretraining node was not directly run; relocated repository script not yet GPU revalidated; other models, precisions and multi-GPU untested |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `pretrain-qwen-one-step` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_one_step_cuda_checkpoint_reload; full original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-pretrain-qwen-one-step) |
+| `pretrain-qwen-fp16-scaler` | tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload; full original CLI pending | Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-pretrain-qwen-fp16-scaler) |
+
+<a id="adaptation-execution-pretrain-qwen-one-step"></a>
+
+### Selected adapted batch: pretrain-qwen-one-step
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1/L3; L2/L4 unverified.
+
+Configuration: Qwen2-0.5B; Four local rows, one optimizer update, 78 full-token labels; FP32; Swift 3a2aced / 4.5.2; tested Jittor/compat versions pending.
+
+Reference and tolerance: Finite nonzero LoRA gradient/update, frozen base and independent CUDA checkpoint reload; numerical oracle pending.
+
+Actual tool / command boundary: tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_one_step_cuda_checkpoint_reload; full original CLI pending.
+
+Limit: Original larger model, BF16, multi-GPU and remote data untested; original official node did not pass here.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/3f7fb64097494a983814f16c441e61e182dd183d). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-pretrain-qwen-fp16-scaler"></a>
+
+### Selected adapted batch: pretrain-qwen-fp16-scaler
+
+Actual selected result: Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1/L3; L2/L4 unverified.
+
+Configuration: Qwen2-0.5B; Four public Q/A rows, FP32 weights with FP16 autocast; eight optimizer attempts; FP16; Swift 3a2aced / 4.5.2; Jittor 2.0.2; tested core/compat versions pending.
+
+Reference and tolerance: Three actual overflow skips followed by five nonzero LoRA updates and independent CUDA checkpoint reload; independent numerical oracle pending.
+
+Actual tool / command boundary: tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_fp16_default_scaler_cuda_checkpoint_reload; full original CLI pending.
+
+Limit: Original upstream pretraining node was not directly run; relocated repository script not yet GPU revalidated; other models, precisions and multi-GPU untested.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/9bec7ce7336889dfe23e19cf419ba9f27e18388a). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-multimodal"></a>
 
@@ -294,9 +530,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-base-to-chat) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-base-to-chat); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-base-to-chat) |
 
 <a id="examples-infer-transformers"></a>
 
@@ -307,9 +553,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[Separate adapted batch: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `transformers-selected-fp32` | Qwen2.5-1.5B, Selected single-GPU generation and KV; input and original node ID pending, FP32, Swift ff512877; tested core/compat versions pending | 232/232 cross-backend arrays compared; original tolerance pending | Bounded L1/L2 record; training and performance not claimed; Other inference engines, models, precisions and current default pins not implied |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `transformers-selected-fp32` | Original test tool and complete command pending | Bounded FP32 inference/KV record passed; [batch summary](#adaptation-execution-transformers-selected-fp32) |
+
+<a id="adaptation-execution-transformers-selected-fp32"></a>
+
+### Selected adapted batch: transformers-selected-fp32
+
+Actual selected result: Bounded FP32 inference/KV record passed. Bounded L1/L2 record; training and performance not claimed.
+
+Configuration: Qwen2.5-1.5B; Selected single-GPU generation and KV; input and original node ID pending; FP32; Swift ff512877; tested core/compat versions pending.
+
+Reference and tolerance: 232/232 cross-backend arrays compared; original tolerance pending.
+
+Actual tool / command boundary: Original test tool and complete command pending.
+
+Limit: Other inference engines, models, precisions and current default pins not implied.
+
+[Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-sglang"></a>
 
@@ -346,9 +618,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Regression failed | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora) | Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted. |
+| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Regression failed | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora); batch detail pending | Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | synthetic tiny Llama FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora) |
 
 <a id="examples-app"></a>
 
@@ -385,9 +667,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-opsd) |
 
 <a id="examples-train-rlhf-cpo-sh"></a>
 
@@ -398,9 +690,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) |
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -411,9 +713,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-kto-sh) |
 
 <a id="examples-train-rlhf-mpo-sh"></a>
 
@@ -424,9 +736,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-mpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-mpo-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-mpo-sh) |
 
 <a id="examples-train-rlhf-orpo-sh"></a>
 
@@ -437,9 +759,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-orpo-sh) |
 
 <a id="examples-train-rlhf-simpo-sh"></a>
 
@@ -450,9 +782,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 2 configs | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 2 configs | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) |
 
 <a id="examples-eval-train-eval"></a>
 
@@ -463,9 +805,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval) |
 
 <a id="examples-eval-eval-url"></a>
 
@@ -528,9 +880,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-embedding) |
 
 <a id="examples-train-reranker"></a>
 
@@ -541,9 +903,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-reranker) |
 
 <a id="examples-train-seq-cls"></a>
 
@@ -554,9 +926,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-seq-cls) |
 
 <a id="examples-train-agent"></a>
 
@@ -593,9 +975,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-cached-dataset) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-cached-dataset); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-cached-dataset) |
 
 <a id="examples-train-early-stop"></a>
 
@@ -606,9 +998,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-early-stop) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2.5-1.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-early-stop); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-1.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-early-stop) |
 
 <a id="examples-train-new-special-tokens"></a>
 
@@ -619,9 +1021,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-new-special-tokens) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-new-special-tokens); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-new-special-tokens) |
 
 <a id="examples-train-packing"></a>
 
@@ -632,9 +1044,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-packing) |
 
 <a id="examples-train-padding-free"></a>
 
@@ -645,9 +1067,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-padding-free) |
 
 <a id="examples-train-predict-with-generate"></a>
 
@@ -658,9 +1090,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-predict-with-generate) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-predict-with-generate); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-predict-with-generate) |
 
 <a id="examples-train-rft"></a>
 
@@ -684,9 +1126,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-streaming) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-streaming); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-streaming) |
 
 <a id="examples-deploy-agent"></a>
 
@@ -749,9 +1201,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | InternLM2 reward; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reward-model) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | InternLM2 reward; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reward-model); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | InternLM2 reward; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reward-model) |
 
 <a id="examples-deploy-seq-cls"></a>
 
@@ -788,9 +1250,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-liger) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-liger); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-liger) |
 
 <a id="examples-train-moe"></a>
 
@@ -801,9 +1273,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) |
 
 <a id="examples-train-plugins"></a>
 
@@ -983,9 +1465,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | InternLM2 reward; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-reward-model-py) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | InternLM2 reward; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-reward-model-py); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | InternLM2 reward; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-reward-model-py) |
 
 <a id="examples-infer-demo-vllm-reasoning-parser-py"></a>
 
@@ -1074,9 +1566,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full-dft-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-full-dft-sh)<br>[Separate adapted batch: dft-qwen-four-step](#adaptation-execution-dft-qwen-four-step) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `dft-qwen-four-step` | Qwen2-0.5B, Public Swift full SFT, enable_dft_loss=True, four optimizer steps, BF16, Swift ff512877; tested core/compat versions pending | Four DFT branch events, maximum difference 5.22e-8; four nonzero gradients and independent checkpoint-4 reload; original tolerance pending | Bounded adapted L1/L2/L3; L4 unverified; Original Math-1.5B/Numina/80GB recipe and multi-GPU untested |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `dft-qwen-four-step` | Task-local strict pytest; original node ID and complete CLI pending | JUnit 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-dft-qwen-four-step) |
+
+<a id="adaptation-execution-dft-qwen-four-step"></a>
+
+### Selected adapted batch: dft-qwen-four-step
+
+Actual selected result: JUnit 1 passed, 0 failed, 0 skipped; fallback 0. Bounded adapted L1/L2/L3; L4 unverified.
+
+Configuration: Qwen2-0.5B; Public Swift full SFT, enable_dft_loss=True, four optimizer steps; BF16; Swift ff512877; tested core/compat versions pending.
+
+Reference and tolerance: Four DFT branch events, maximum difference 5.22e-8; four nonzero gradients and independent checkpoint-4 reload; original tolerance pending.
+
+Actual tool / command boundary: Task-local strict pytest; original node ID and complete CLI pending.
+
+Limit: Original Math-1.5B/Numina/80GB recipe and multi-GPU untested.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/c83a8448128feecbdf2d4e7034a7da4b1c7589ec). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-multimodal-rlhf-kto-sh"></a>
 
@@ -1100,9 +1618,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh) |
 
 <a id="examples-train-optimizer-muonclip-sh"></a>
 
@@ -1113,9 +1641,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh) |
 
 <a id="examples-train-tuners-adalora"></a>
 
@@ -1126,9 +1664,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adalora) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2.5-1.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adalora); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-1.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adalora) |
 
 <a id="examples-train-tuners-adapter"></a>
 
@@ -1139,9 +1687,35 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Historical pass | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-adapter)<br>[Separate adapted batch: adapter-qwen-downstream](#adaptation-execution-adapter-qwen-downstream) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `adapter-qwen-downstream` | Qwen2-0.5B, Local Adapter activation, save and independent CUDA reload; input data supplied separately, FP32, Swift ff512877 / 4.5.2; Jittor 2.0.2; tested core/compat identity in earlier public record | Saved adapter versus independent CUDA reload; allclose(atol=rtol=1e-5) | Bounded downstream L1/L3; independent numerical oracle and performance unverified; Unchanged upstream Adapter/LLaMAPro suite was not directly run; formal task count unchanged |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `adapter-qwen-downstream` | tests/test_adapter_tuner_cuda_integration.py::test_qwen2_adapter_activation_and_saved_state_reuse; original launcher bash run_activation_cuda.sh; complete environment and CLI pending | Eight independent runs, each 1 passed, 0 failed, 0 skipped; fallback 0; [batch summary](#adaptation-execution-adapter-qwen-downstream) |
+
+<a id="adaptation-execution-adapter-qwen-downstream"></a>
+
+### Selected adapted batch: adapter-qwen-downstream
+
+Actual selected result: Eight independent runs, each 1 passed, 0 failed, 0 skipped; fallback 0. Bounded downstream L1/L3; independent numerical oracle and performance unverified.
+
+Configuration: Qwen2-0.5B; Local Adapter activation, save and independent CUDA reload; input data supplied separately; FP32; Swift ff512877 / 4.5.2; Jittor 2.0.2; tested core/compat identity in earlier public record.
+
+Reference and tolerance: Saved adapter versus independent CUDA reload; allclose(atol=rtol=1e-5).
+
+Actual tool / command boundary: tests/test_adapter_tuner_cuda_integration.py::test_qwen2_adapter_activation_and_saved_state_reuse; original launcher bash run_activation_cuda.sh; complete environment and CLI pending.
+
+Limit: Unchanged upstream Adapter/LLaMAPro suite was not directly run; formal task count unchanged.
+
+[Already-public batch report](https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/79d439042d47f287ce84f7eb473b93dcfc98d615). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-tuners-boft"></a>
 
@@ -1152,9 +1726,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-boft) |
 
 <a id="examples-train-tuners-bone"></a>
 
@@ -1165,9 +1749,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone) |
 
 <a id="examples-train-tuners-dora"></a>
 
@@ -1178,9 +1772,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-dora) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-dora); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | synthetic tiny Llama FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-dora) |
 
 <a id="examples-train-tuners-galore"></a>
 
@@ -1191,9 +1795,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; Source revision in fixed prior record | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; Source revision in fixed prior record | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-galore) |
 
 <a id="examples-train-tuners-lisa"></a>
 
@@ -1204,9 +1818,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lisa) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lisa); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lisa) |
 
 <a id="examples-train-tuners-llamapro"></a>
 
@@ -1217,9 +1841,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-llamapro) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-llamapro); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-llamapro) |
 
 <a id="examples-train-tuners-longlora"></a>
 
@@ -1243,9 +1877,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga) |
 
 <a id="examples-train-tuners-neftune"></a>
 
@@ -1256,9 +1900,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; Source revision in fixed prior record | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-neftune) |
 
 <a id="examples-train-tuners-olora"></a>
 
@@ -1269,9 +1923,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora) |
 
 <a id="examples-train-tuners-pissa"></a>
 
@@ -1282,9 +1946,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Tested config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa) |
 
 <a id="examples-train-tuners-reft"></a>
 
@@ -1425,9 +2099,19 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
-| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Fixed prior public record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) | Historical reuse needs recheck against this repository. |
+| Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu); batch detail pending | Historical reuse needs recheck against this repository. |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multi-gpu) |
 
 <a id="examples-train-multi-node"></a>
 
@@ -2052,4 +2736,1938 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Public execution evidence and e
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+<a id="execution-results"></a>
+
+## Execution results
+
+These are reviewed public-field extracts from original official pytest receipts. Each batch is separate: retries and native references are not added to selected-node coverage. Full private logs, machine paths and internal receipt hashes are not published. `$CANDIDATE_PY` and `$ORACLE_PY` denote the actual candidate/reference interpreters; `$EVIDENCE` denotes the original output root; `$LOCAL_WRAPPER` denotes an unpublished task-local wrapper. Commands below retain the actual CLI arguments after replacing path roots and omitting shell stdout redirection. Run from the pinned Swift checkout with the matching isolated environment. The public [runner](../tools/run_upstream_tests.py) and [testing notes](testing.en.md) describe the repository entry.
+
+[Public redacted batch index](../support/public-unit-executions.json)
+
+<a id="execution-cpu-logic-candidate"></a>
+
+### Jittor · cpu-logic-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 6 | 6 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/utils/test_max_reserved_memory.py' --node 'tests/infer/test_infer_engine_limits.py' --output "$EVIDENCE/cpu-logic/candidate.json"
+```
+
+Original task launcher: `run_candidate_cpu_logic.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-cpu-logic-oracle"></a>
+
+### Independent PyTorch · cpu-logic-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 6 | 6 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_max_reserved_memory.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+- [`tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_infer_engine_limits.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/utils/test_max_reserved_memory.py' --node 'tests/infer/test_infer_engine_limits.py' --output "$EVIDENCE/cpu-logic/oracle.json"
+```
+
+Original task launcher: `run_oracle_cpu_logic.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-data-preprocess7-candidate-v1-official"></a>
+
+### Jittor · data-preprocess7-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 7 | 7 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py" --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_data_preprocess7.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-data-preprocess7-native-v1-junit"></a>
+
+### Independent PyTorch · data-preprocess7-native-v1-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU | 7 | 7 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p pretrain_native_observer "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments" "$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_data_preprocess7.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-full-sft-minimal-candidate-v1-official"></a>
+
+### Jittor · full-sft-minimal-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_full_sft_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py" --backend jittor --device cuda --node 'tests/train/test_sft.py::test_full_sft_minimal' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sft.py::test_full_sft_minimal' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-full-sft-minimal-native-v1-junit"></a>
+
+### Independent PyTorch · full-sft-minimal-native-v1-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_full_sft_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p pretrain_native_observer "$UPSTREAM/tests/train/test_sft.py::test_full_sft_minimal" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-importance-candidate"></a>
+
+### Jittor · importance-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 16 | 16 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_vllm_importance_sampling_basic.py' --output "$EVIDENCE/importance/candidate.json"
+```
+
+Original task launcher: `run_candidate_importance.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-importance-oracle"></a>
+
+### Independent PyTorch · importance-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 16 | 16 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+- [`tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_vllm_importance_sampling_basic.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_vllm_importance_sampling_basic.py' --output "$EVIDENCE/importance/oracle.json"
+```
+
+Original task launcher: `run_oracle_importance.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-lora-sft-minimal-candidate-v1-official"></a>
+
+### Jittor · lora-sft-minimal-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_lora_sft_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py" --backend jittor --device cuda --node 'tests/train/test_sft.py::test_lora_sft_minimal' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_lora_sft_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sft.py::test_lora_sft_minimal' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-lora-sft-minimal-native-v1-junit"></a>
+
+### Independent PyTorch · lora-sft-minimal-native-v1-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_lora_sft_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p pretrain_native_observer "$UPSTREAM/tests/train/test_sft.py::test_lora_sft_minimal" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_lora_sft_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-messages-host4-candidate-v1-official"></a>
+
+### Jittor · messages-host4-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash' --node 'tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_messages_host4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-messages-host4-native-v1-junit"></a>
+
+### Independent PyTorch · messages-host4-native-v1-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s "$UPSTREAM/tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash" "$UPSTREAM/tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved" "$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls" "$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_messages_host4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-multi-teacher-candidate"></a>
+
+### Jittor · multi-teacher-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output "$EVIDENCE/multi-teacher/candidate.json"
+```
+
+Original task launcher: `run_candidate_multi_teacher.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-multi-teacher-candidate-l2"></a>
+
+### Jittor · multi-teacher-candidate-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output "$EVIDENCE/multi-teacher/candidate-l2.json"
+```
+
+Original task launcher: `run_candidate_multi_teacher_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-multi-teacher-oracle"></a>
+
+### Independent PyTorch · multi-teacher-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output "$EVIDENCE/multi-teacher/oracle.json"
+```
+
+Original task launcher: `run_oracle_multi_teacher.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-multi-teacher-oracle-l2"></a>
+
+### Independent PyTorch · multi-teacher-oracle-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output "$EVIDENCE/multi-teacher/oracle-l2.json"
+```
+
+Original task launcher: `run_oracle_multi_teacher_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-candidate-v1-official"></a>
+
+### Jittor · pretrain-minimal-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 0 | 1 | 0 | 0 | 1 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Failure boundary: Original training node failed because the compatibility layer lacked a real SummaryWriter implementation.
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original command cannot be independently recovered from the retained runner.
+
+Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
+
+Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Public reproduction entry; original command is not recoverable, so equivalence is unverified:
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-candidate-v2-official"></a>
+
+### Jittor · pretrain-minimal-candidate-v2-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original command cannot be independently recovered from the retained runner.
+
+Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
+
+Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Public reproduction entry; original command is not recoverable, so equivalence is unverified:
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-candidate-v3-official"></a>
+
+### Jittor · pretrain-minimal-candidate-v3-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py" --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_pretrain_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output "$EVIDENCE/official.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-native-junit"></a>
+
+### Independent PyTorch · pretrain-minimal-native-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 1 | 0 | 1 | 0 | 0 | Unverified | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Failure boundary: Original native node failed during ModelScope model resolution.
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original command cannot be independently recovered from the retained runner.
+
+Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
+
+Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-native-v2-junit"></a>
+
+### Independent PyTorch · pretrain-minimal-native-v2-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 1 | 0 | 1 | 0 | 0 | Unverified | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Failure boundary: Original native node failed because Value.__init__ required a missing dtype argument.
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original command cannot be independently recovered from the retained runner.
+
+Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
+
+Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-pretrain-minimal-native-v3-junit"></a>
+
+### Independent PyTorch · pretrain-minimal-native-v3-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p pretrain_native_observer "$UPSTREAM/tests/train/test_pt.py::test_pretrain_minimal" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_pretrain_minimal.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-provider-messages-host3-candidate-v1-official"></a>
+
+### Jittor · provider-messages-host3-candidate-v1-official
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks' --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `run_candidate_provider_messages_host3.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-provider-messages-host3-native-v1-junit"></a>
+
+### Independent PyTorch · provider-messages-host3-native-v1-junit
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift version not recorded; native PyTorch version not recorded; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+- [`tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/general/test_data_preprocess.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -m pytest -q -s "$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks" "$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks" "$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_oracle_provider_messages_host3.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-build-cuda"></a>
+
+### Jittor · ray-gkd-candidate-build-cuda
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length' --output "$EVIDENCE/ray-gkd/candidate-build-cuda.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-cpu4"></a>
+
+### Jittor · ray-gkd-candidate-cpu4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder' --node 'tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim' --node 'tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target' --output "$EVIDENCE/ray-gkd/candidate-cpu4.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_cpu4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-cuda4"></a>
+
+### Jittor · ray-gkd-candidate-cuda4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA | 0 | 0 | 0 | 0 | 0 | 1 | Not instrumented |
+
+Software: Swift version not recorded; Jittor/compat None / None, torch API None; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Failure boundary: Runner exited before an official node was collected; this receipt does not establish an official pass.
+
+No official node was collected; the failed collection remains visible.
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output "$EVIDENCE/ray-gkd/candidate-cuda4.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_cuda4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-cuda4-l2"></a>
+
+### Jittor · ray-gkd-candidate-cuda4-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output "$EVIDENCE/ray-gkd/candidate-cuda4-l2.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_cuda4_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-cuda4-v2"></a>
+
+### Jittor · ray-gkd-candidate-cuda4-v2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output "$EVIDENCE/ray-gkd/candidate-cuda4-v2.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_cuda4_v2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-scheduler-cpu3"></a>
+
+### Jittor · ray-gkd-candidate-scheduler-cpu3
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises' --output "$EVIDENCE/ray-gkd/candidate-scheduler-cpu3.json"
+```
+
+Original task launcher: `run_candidate_ray_gkd_scheduler_cpu3.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-candidate-topk-cpu4"></a>
+
+### Jittor · ray-gkd-candidate-topk-cpu4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets' --output "$EVIDENCE/ray-gkd/candidate-topk-cpu4.json"
+```
+
+Original task launcher: `run_candidate_teacher_topk_cpu4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-assemble-cpu"></a>
+
+### Independent PyTorch · ray-gkd-oracle-assemble-cpu
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels' --output "$EVIDENCE/ray-gkd/oracle-assemble-cpu.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_assemble_cpu.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-build-cuda"></a>
+
+### Independent PyTorch · ray-gkd-oracle-build-cuda
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length' --output "$EVIDENCE/ray-gkd/oracle-build-cuda.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-cpu5"></a>
+
+### Independent PyTorch · ray-gkd-oracle-cpu5
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 5 | 4 | 1 | 0 | 0 | 1 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Failure boundary: One original padding-free collation assertion failed; four other nodes passed.
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder' --node 'tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim' --node 'tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target' --output "$EVIDENCE/ray-gkd/oracle-cpu5.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_cpu5.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-cuda4"></a>
+
+### Independent PyTorch · ray-gkd-oracle-cuda4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output "$EVIDENCE/ray-gkd/oracle-cuda4.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_cuda4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-cuda4-l2"></a>
+
+### Independent PyTorch · ray-gkd-oracle-cuda4-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output "$EVIDENCE/ray-gkd/oracle-cuda4-l2.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_cuda4_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-scheduler-cpu4"></a>
+
+### Independent PyTorch · ray-gkd-oracle-scheduler-cpu4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 4 | 3 | 1 | 0 | 0 | 1 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Failure boundary: One original scheduler node failed importing Message from the recorded Swift protocol.
+
+Complete collected official node IDs:
+
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+- [`tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/megatron/test_ray_gkd.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler' --output "$EVIDENCE/ray-gkd/oracle-scheduler-cpu4.json"
+```
+
+Original task launcher: `run_oracle_ray_gkd_scheduler_cpu4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-ray-gkd-oracle-topk-cpu4"></a>
+
+### Independent PyTorch · ray-gkd-oracle-topk-cpu4
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets' --output "$EVIDENCE/ray-gkd/oracle-topk-cpu4.json"
+```
+
+Original task launcher: `run_oracle_teacher_topk_cpu4.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlhf-loss-candidate"></a>
+
+### Jittor · rlhf-loss-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output "$EVIDENCE/rlhf-loss/candidate.json"
+```
+
+Original task launcher: `run_candidate_rlhf_loss.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlhf-loss-candidate-l2"></a>
+
+### Jittor · rlhf-loss-candidate-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output "$EVIDENCE/rlhf-loss/candidate-l2.json"
+```
+
+Original task launcher: `run_candidate_rlhf_loss_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlhf-loss-oracle"></a>
+
+### Independent PyTorch · rlhf-loss-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output "$EVIDENCE/rlhf-loss/oracle.json"
+```
+
+Original task launcher: `run_oracle_rlhf_loss.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlhf-loss-oracle-l2"></a>
+
+### Independent PyTorch · rlhf-loss-oracle-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output "$EVIDENCE/rlhf-loss/oracle-l2.json"
+```
+
+Original task launcher: `run_oracle_rlhf_loss_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlhf-loss-oracle-placement"></a>
+
+### Independent PyTorch · rlhf-loss-oracle-placement
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+- [`tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_rlhf_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]' --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]' --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]' --output "$EVIDENCE/rlhf-loss/oracle-placement.json"
+```
+
+Original task launcher: `run_oracle_rlhf_loss_placement.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlsd-candidate"></a>
+
+### Jittor · rlsd-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 7 | 7 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_clip_bounds_respected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_rlsd_reweight.py' --output "$EVIDENCE/rlsd/candidate.json"
+```
+
+Original task launcher: `run_candidate_rlsd.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlsd-candidate-l2"></a>
+
+### Jittor · rlsd-candidate-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 7 | 7 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_clip_bounds_respected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_rlsd_reweight.py' --output "$EVIDENCE/rlsd/candidate-l2.json"
+```
+
+Original task launcher: `run_candidate_rlsd_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlsd-oracle"></a>
+
+### Independent PyTorch · rlsd-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 7 | 7 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_clip_bounds_respected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_rlsd_reweight.py' --output "$EVIDENCE/rlsd/oracle.json"
+```
+
+Original task launcher: `run_oracle_rlsd.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-rlsd-oracle-l2"></a>
+
+### Independent PyTorch · rlsd-oracle-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 7 | 7 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_clip_bounds_respected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+- [`tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_rlsd_reweight.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_rlsd_reweight.py' --output "$EVIDENCE/rlsd/oracle-l2.json"
+```
+
+Original task launcher: `run_oracle_rlsd_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-candidate"></a>
+
+### Jittor · sdar-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 9 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/candidate.json"
+```
+
+Original task launcher: `run_candidate_sdar.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-candidate-l2"></a>
+
+### Jittor · sdar-candidate-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 8 | 1 | 0 | 0 | 1 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Failure boundary: Original student-gradient assertion failed: student_lp.grad was None; later corrected run is separately retained.
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/candidate-l2.json"
+```
+
+Original task launcher: `run_candidate_sdar_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-candidate-l2-v2"></a>
+
+### Jittor · sdar-candidate-l2-v2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 9 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/candidate-l2-v2.json"
+```
+
+Original task launcher: `run_candidate_sdar_l2_v2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-oracle"></a>
+
+### Independent PyTorch · sdar-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 9 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/oracle.json"
+```
+
+Original task launcher: `run_oracle_sdar.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-oracle-l2"></a>
+
+### Independent PyTorch · sdar-oracle-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 9 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/oracle-l2.json"
+```
+
+Original task launcher: `run_oracle_sdar_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-sdar-oracle-l2-v2"></a>
+
+### Independent PyTorch · sdar-oracle-l2-v2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 9 | 9 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_grad_only_through_student`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output "$EVIDENCE/sdar/oracle-l2-v2.json"
+```
+
+Original task launcher: `run_oracle_sdar_l2_v2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-teacher-advantage-candidate"></a>
+
+### Jittor · teacher-advantage-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 2 | 2 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_teacher_advantage.py' --output "$EVIDENCE/teacher-advantage/candidate.json"
+```
+
+Original task launcher: `run_candidate_teacher_advantage.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-teacher-advantage-oracle"></a>
+
+### Independent PyTorch · teacher-advantage-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 2 | 2 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_teacher_advantage.py' --output "$EVIDENCE/teacher-advantage/oracle.json"
+```
+
+Original task launcher: `run_oracle_teacher_advantage.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-teacher-advantage-oracle-l2"></a>
+
+### Independent PyTorch · teacher-advantage-oracle-l2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 2 | 2 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+- [`tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_teacher_advantage.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_teacher_advantage.py' --output "$EVIDENCE/teacher-advantage/oracle-l2.json"
+```
+
+Original task launcher: `run_oracle_teacher_advantage_l2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-candidate"></a>
+
+### Jittor · transformers-engine-candidate
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 0 | 0 | 0 | 0 | 1 | 2 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Failure boundary: Collection failed while resolving the Qwen model through ModelScope; no original node executed.
+
+No official node was collected; the failed collection remains visible.
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/candidate.json"
+```
+
+Original task launcher: `run_candidate_transformers_engine.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-candidate-v2"></a>
+
+### Jittor · transformers-engine-candidate-v2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 0 | 0 | 0 | 0 | 1 | 2 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Failure boundary: Collection failed while resolving the Qwen model through ModelScope; no original node executed.
+
+No official node was collected; the failed collection remains visible.
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/candidate-v2.json"
+```
+
+Original task launcher: `run_candidate_transformers_engine_v2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-candidate-v3"></a>
+
+### Jittor · transformers-engine-candidate-v3
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 0 | 0 | 0 | 0 | 1 | 2 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Failure boundary: Collection failed while resolving the Qwen model through ModelScope; no original node executed.
+
+No official node was collected; the failed collection remains visible.
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/candidate-v3.json"
+```
+
+Original task launcher: `run_candidate_transformers_engine_v3.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-candidate-v5"></a>
+
+### Jittor · transformers-engine-candidate-v5
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/507742d6c03fcad9a8609d078811dc5c4f7eea00).
+
+Complete collected official node IDs:
+
+- [`tests/infer/test_transformers_engine.py::test_batch_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_stream_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_single_infer_with_system`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER/run_official_with_qwen_child_observer.py" --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/candidate-v5.json"
+```
+
+Original task launcher: `run_candidate_transformers_engine_v5.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/candidate-v5.json"
+```
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-oracle"></a>
+
+### Independent PyTorch · transformers-engine-oracle
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/infer/test_transformers_engine.py::test_batch_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_stream_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_single_infer_with_system`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/oracle.json"
+```
+
+Original task launcher: `run_oracle_transformers_engine.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-transformers-engine-oracle-placement-v2"></a>
+
+### Independent PyTorch · transformers-engine-oracle-placement-v2
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/infer/test_transformers_engine.py::test_batch_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_stream_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+- [`tests/infer/test_transformers_engine.py::test_single_infer_with_system`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_transformers_engine.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/infer/test_transformers_engine.py' --output "$EVIDENCE/transformers-engine/oracle-placement-v2.json"
+```
+
+Original task launcher: `run_oracle_transformers_engine_placement_v2.sh`. Task-local launcher is not included in this public repository.
+
+Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-performance-companions"></a>
+
+### Companion performance measurements (not official pytest)
+
+The task-local benchmark scripts named below were run under separate candidate and native interpreters; they are not the repository official-test runner and are not published as a reproducible tool here.
+
+| Source test file | Task-local tool | Measured case | Candidate/native latency ratio | Peak allocation ratio | Result / boundary |
+|---|---|---|---:|---:|---|
+| `tests/utils/test_teacher_advantage.py` | `bench_teacher_advantage_l4.py` | mask_before_exp_large_finite_padding | 1.009 | 0.520 | Passed; two selected CUDA helper cases; peak equals live baseline in both cases |
+| `tests/utils/test_teacher_advantage.py` | `bench_teacher_advantage_l4.py` | ignore_nonfinite_padding | 0.890 | 0.618 | Passed; two selected CUDA helper cases; peak equals live baseline in both cases |
+| `tests/utils/test_multi_teacher.py` | `bench_multi_teacher_l4.py` | scalar_coef | 1.133 | 0.625 | Passed; three selected CUDA helper cases |
+| `tests/utils/test_multi_teacher.py` | `bench_multi_teacher_l4.py` | no_teacher | 2.353 | 1.000 | Passed; three selected CUDA helper cases |
+| `tests/utils/test_multi_teacher.py` | `bench_multi_teacher_l4.py` | zero_coef | 2.345 | 1.000 | Passed; three selected CUDA helper cases |
+| `tests/train/test_rlsd_reweight.py` | `bench_rlsd_l4_v2.py` | full | 2.873 | 0.455 | Passed; four forward branches only; backward performance remains open |
+| `tests/train/test_rlsd_reweight.py` | `bench_rlsd_l4_v2.py` | mixed | 2.944 | 0.455 | Passed; four forward branches only; backward performance remains open |
+| `tests/train/test_rlsd_reweight.py` | `bench_rlsd_l4_v2.py` | zero_lambda | 2.935 | 0.455 | Passed; four forward branches only; backward performance remains open |
+| `tests/train/test_rlsd_reweight.py` | `bench_rlsd_l4_v2.py` | negative_only | 2.180 | 0.455 | Passed; four forward branches only; backward performance remains open |
+| `tests/megatron/test_ray_gkd.py` | `bench_ray_extract_active_l4_v2.py` | bounded extract-active companion | 2.034 | 0.835 | Passed; bounded teacher extraction case only; full task remains open |
+
+These measurements are companions to selected original nodes, not additional official pytest passes or a whole-row L4 claim.
 

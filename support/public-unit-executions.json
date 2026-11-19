@@ -1,0 +1,3912 @@
+{
+  "schema_version": 1,
+  "source_kind": "verified public-field extraction of original official-test receipts",
+  "validation_pages": [
+    "docs/validation.md#execution-results",
+    "docs/validation.en.md#execution-results"
+  ],
+  "deduplication": "Batches are not additive; same original node may appear in multiple candidate/oracle or retry records.",
+  "batches": [
+    {
+      "id": "cpu-logic-candidate",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero",
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum",
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/utils/test_max_reserved_memory.py' --node 'tests/infer/test_infer_engine_limits.py' --output \"$EVIDENCE/cpu-logic/candidate.json\"",
+      "launcher": "run_candidate_cpu_logic.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-cpu-logic-candidate"
+    },
+    {
+      "id": "cpu-logic-oracle",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero",
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum",
+        "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
+        "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/utils/test_max_reserved_memory.py' --node 'tests/infer/test_infer_engine_limits.py' --output \"$EVIDENCE/cpu-logic/oracle.json\"",
+      "launcher": "run_oracle_cpu_logic.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-cpu-logic-oracle"
+    },
+    {
+      "id": "data-preprocess7-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py\" --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_data_preprocess7.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments' --node 'tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-data-preprocess7-candidate-v1-official"
+    },
+    {
+      "id": "data-preprocess7-native-v1-junit",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": null,
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments",
+        "tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p pretrain_native_observer \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_sft_dataset_encode\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_truncation_max_length\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_multi_turn_messages\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_tool_message\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_nested_tool_arguments\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestDataPreprocess::test_packing_dataset\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_data_preprocess7.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-data-preprocess7-native-v1-junit"
+    },
+    {
+      "id": "full-sft-minimal-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sft.py::test_full_sft_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_full_sft_minimal",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py\" --backend jittor --device cuda --node 'tests/train/test_sft.py::test_full_sft_minimal' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_full_sft_minimal.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sft.py::test_full_sft_minimal' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-full-sft-minimal-candidate-v1-official"
+    },
+    {
+      "id": "full-sft-minimal-native-v1-junit",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [
+        "tests/train/test_sft.py::test_full_sft_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_full_sft_minimal",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p pretrain_native_observer \"$UPSTREAM/tests/train/test_sft.py::test_full_sft_minimal\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_full_sft_minimal.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-full-sft-minimal-native-v1-junit"
+    },
+    {
+      "id": "importance-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_vllm_importance_sampling_basic.py' --output \"$EVIDENCE/importance/candidate.json\"",
+      "launcher": "run_candidate_importance.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-importance-candidate"
+    },
+    {
+      "id": "importance-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+        "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_vllm_importance_sampling_basic.py' --output \"$EVIDENCE/importance/oracle.json\"",
+      "launcher": "run_oracle_importance.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-importance-oracle"
+    },
+    {
+      "id": "lora-sft-minimal-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sft.py::test_lora_sft_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_lora_sft_minimal",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py\" --backend jittor --device cuda --node 'tests/train/test_sft.py::test_lora_sft_minimal' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_lora_sft_minimal.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sft.py::test_lora_sft_minimal' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-lora-sft-minimal-candidate-v1-official"
+    },
+    {
+      "id": "lora-sft-minimal-native-v1-junit",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [
+        "tests/train/test_sft.py::test_lora_sft_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_lora_sft_minimal",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p pretrain_native_observer \"$UPSTREAM/tests/train/test_sft.py::test_lora_sft_minimal\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_lora_sft_minimal.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-lora-sft-minimal-native-v1-junit"
+    },
+    {
+      "id": "messages-host4-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash",
+        "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash' --node 'tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_messages_host4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-messages-host4-candidate-v1-official"
+    },
+    {
+      "id": "messages-host4-native-v1-junit",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": null,
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash",
+        "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s \"$UPSTREAM/tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_messages_host4.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-messages-host4-native-v1-junit"
+    },
+    {
+      "id": "multi-teacher-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output \"$EVIDENCE/multi-teacher/candidate.json\"",
+      "launcher": "run_candidate_multi_teacher.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-multi-teacher-candidate"
+    },
+    {
+      "id": "multi-teacher-candidate-l2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output \"$EVIDENCE/multi-teacher/candidate-l2.json\"",
+      "launcher": "run_candidate_multi_teacher_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-multi-teacher-candidate-l2"
+    },
+    {
+      "id": "multi-teacher-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output \"$EVIDENCE/multi-teacher/oracle.json\"",
+      "launcher": "run_oracle_multi_teacher.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-multi-teacher-oracle"
+    },
+    {
+      "id": "multi-teacher-oracle-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+        "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef' --output \"$EVIDENCE/multi-teacher/oracle-l2.json\"",
+      "launcher": "run_oracle_multi_teacher_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-multi-teacher-oracle-l2"
+    },
+    {
+      "id": "pretrain-minimal-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": "passed",
+          "call": "failed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": null,
+      "launcher": null,
+      "command_status": "original command not independently recoverable from retained current runner; public reproduction entry only",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Original training node failed because the compatibility layer lacked a real SummaryWriter implementation.",
+      "public_summary_anchor": "execution-pretrain-minimal-candidate-v1-official"
+    },
+    {
+      "id": "pretrain-minimal-candidate-v2-official",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": null,
+      "launcher": null,
+      "command_status": "original command not independently recoverable from retained current runner; public reproduction entry only",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-pretrain-minimal-candidate-v2-official"
+    },
+    {
+      "id": "pretrain-minimal-candidate-v3-official",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER/run_official_with_pretrain_candidate_resolver.py\" --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_pretrain_minimal.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_pt.py::test_pretrain_minimal' --output \"$EVIDENCE/official.json\"",
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-pretrain-minimal-candidate-v3-official"
+    },
+    {
+      "id": "pretrain-minimal-native-junit",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": null,
+          "call": "failed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": null,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": null,
+      "launcher": null,
+      "command_status": "historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": "Original native node failed during ModelScope model resolution.",
+      "public_summary_anchor": "execution-pretrain-minimal-native-junit"
+    },
+    {
+      "id": "pretrain-minimal-native-v2-junit",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": null,
+          "call": "failed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": null,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": null,
+      "launcher": null,
+      "command_status": "historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": "Original native node failed because Value.__init__ required a missing dtype argument.",
+      "public_summary_anchor": "execution-pretrain-minimal-native-v2-junit"
+    },
+    {
+      "id": "pretrain-minimal-native-v3-junit",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p pretrain_native_observer \"$UPSTREAM/tests/train/test_pt.py::test_pretrain_minimal\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_pretrain_minimal.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-pretrain-minimal-native-v3-junit"
+    },
+    {
+      "id": "provider-messages-host3-candidate-v1-official",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks' --node 'tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks' --output \"$EVIDENCE/official.json\"",
+      "launcher": "run_candidate_provider_messages_host3.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-provider-messages-host3-candidate-v1-official"
+    },
+    {
+      "id": "provider-messages-host3-native-v1-junit",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": null,
+      "nodes": [
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks",
+        "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        },
+        {
+          "nodeid": "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s \"$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks\" \"$UPSTREAM/tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_oracle_provider_messages_host3.sh",
+      "command_status": "original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-provider-messages-host3-native-v1-junit"
+    },
+    {
+      "id": "ray-gkd-candidate-build-cuda",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length' --output \"$EVIDENCE/ray-gkd/candidate-build-cuda.json\"",
+      "launcher": "run_candidate_ray_gkd_build_cuda.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-build-cuda"
+    },
+    {
+      "id": "ray-gkd-candidate-cpu4",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+        "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+        "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder' --node 'tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim' --node 'tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target' --output \"$EVIDENCE/ray-gkd/candidate-cpu4.json\"",
+      "launcher": "run_candidate_ray_gkd_cpu4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-cpu4"
+    },
+    {
+      "id": "ray-gkd-candidate-cuda4",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": null,
+      "nodes": [],
+      "node_outcomes": [],
+      "selected_count": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 1,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "torch_version": null,
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output \"$EVIDENCE/ray-gkd/candidate-cuda4.json\"",
+      "launcher": "run_candidate_ray_gkd_cuda4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Runner exited before an official node was collected; this receipt does not establish an official pass.",
+      "public_summary_anchor": "execution-ray-gkd-candidate-cuda4"
+    },
+    {
+      "id": "ray-gkd-candidate-cuda4-l2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output \"$EVIDENCE/ray-gkd/candidate-cuda4-l2.json\"",
+      "launcher": "run_candidate_ray_gkd_cuda4_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-cuda4-l2"
+    },
+    {
+      "id": "ray-gkd-candidate-cuda4-v2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output \"$EVIDENCE/ray-gkd/candidate-cuda4-v2.json\"",
+      "launcher": "run_candidate_ray_gkd_cuda4_v2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-cuda4-v2"
+    },
+    {
+      "id": "ray-gkd-candidate-scheduler-cpu3",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises' --output \"$EVIDENCE/ray-gkd/candidate-scheduler-cpu3.json\"",
+      "launcher": "run_candidate_ray_gkd_scheduler_cpu3.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-scheduler-cpu3"
+    },
+    {
+      "id": "ray-gkd-candidate-topk-cpu4",
+      "backend": "jittor",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cpu --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets' --output \"$EVIDENCE/ray-gkd/candidate-topk-cpu4.json\"",
+      "launcher": "run_candidate_teacher_topk_cpu4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-candidate-topk-cpu4"
+    },
+    {
+      "id": "ray-gkd-oracle-assemble-cpu",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels' --output \"$EVIDENCE/ray-gkd/oracle-assemble-cpu.json\"",
+      "launcher": "run_oracle_ray_gkd_assemble_cpu.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-oracle-assemble-cpu"
+    },
+    {
+      "id": "ray-gkd-oracle-build-cuda",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length' --output \"$EVIDENCE/ray-gkd/oracle-build-cuda.json\"",
+      "launcher": "run_oracle_ray_gkd_build_cuda.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-oracle-build-cuda"
+    },
+    {
+      "id": "ray-gkd-oracle-cpu5",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad",
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+        "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+        "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad",
+          "setup": "passed",
+          "call": "failed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 5,
+      "passed": 4,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token' --node 'tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder' --node 'tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim' --node 'tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target' --output \"$EVIDENCE/ray-gkd/oracle-cpu5.json\"",
+      "launcher": "run_oracle_ray_gkd_cpu5.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "One original padding-free collation assertion failed; four other nodes passed.",
+      "public_summary_anchor": "execution-ray-gkd-oracle-cpu5"
+    },
+    {
+      "id": "ray-gkd-oracle-cuda4",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output \"$EVIDENCE/ray-gkd/oracle-cuda4.json\"",
+      "launcher": "run_oracle_ray_gkd_cuda4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-oracle-cuda4"
+    },
+    {
+      "id": "ray-gkd-oracle-cuda4-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+        "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels' --node 'tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits' --output \"$EVIDENCE/ray-gkd/oracle-cuda4-l2.json\"",
+      "launcher": "run_oracle_ray_gkd_cuda4_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-oracle-cuda4-l2"
+    },
+    {
+      "id": "ray-gkd-oracle-scheduler-cpu4",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises",
+        "tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler",
+          "setup": "passed",
+          "call": "failed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises' --node 'tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler' --output \"$EVIDENCE/ray-gkd/oracle-scheduler-cpu4.json\"",
+      "launcher": "run_oracle_ray_gkd_scheduler_cpu4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "One original scheduler node failed importing Message from the recorded Swift protocol.",
+      "public_summary_anchor": "execution-ray-gkd-oracle-scheduler-cpu4"
+    },
+    {
+      "id": "ray-gkd-oracle-topk-cpu4",
+      "backend": "torch",
+      "device": "cpu",
+      "hardware": "x86_64 / x86_64",
+      "nodes": [
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cpu --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset' --node 'tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets' --output \"$EVIDENCE/ray-gkd/oracle-topk-cpu4.json\"",
+      "launcher": "run_oracle_teacher_topk_cpu4.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-ray-gkd-oracle-topk-cpu4"
+    },
+    {
+      "id": "rlhf-loss-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output \"$EVIDENCE/rlhf-loss/candidate.json\"",
+      "launcher": "run_candidate_rlhf_loss.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlhf-loss-candidate"
+    },
+    {
+      "id": "rlhf-loss-candidate-l2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output \"$EVIDENCE/rlhf-loss/candidate-l2.json\"",
+      "launcher": "run_candidate_rlhf_loss_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlhf-loss-candidate-l2"
+    },
+    {
+      "id": "rlhf-loss-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output \"$EVIDENCE/rlhf-loss/oracle.json\"",
+      "launcher": "run_oracle_rlhf_loss.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlhf-loss-oracle"
+    },
+    {
+      "id": "rlhf-loss-oracle-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax' --output \"$EVIDENCE/rlhf-loss/oracle-l2.json\"",
+      "launcher": "run_oracle_rlhf_loss_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlhf-loss-oracle-l2"
+    },
+    {
+      "id": "rlhf-loss-oracle-placement",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+        "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]' --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]' --node 'tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]' --output \"$EVIDENCE/rlhf-loss/oracle-placement.json\"",
+      "launcher": "run_oracle_rlhf_loss_placement.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlhf-loss-oracle-placement"
+    },
+    {
+      "id": "rlsd-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+        "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+        "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+        "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+        "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+        "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_rlsd_reweight.py' --output \"$EVIDENCE/rlsd/candidate.json\"",
+      "launcher": "run_candidate_rlsd.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlsd-candidate"
+    },
+    {
+      "id": "rlsd-candidate-l2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+        "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+        "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+        "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+        "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+        "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_rlsd_reweight.py' --output \"$EVIDENCE/rlsd/candidate-l2.json\"",
+      "launcher": "run_candidate_rlsd_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlsd-candidate-l2"
+    },
+    {
+      "id": "rlsd-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+        "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+        "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+        "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+        "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+        "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_rlsd_reweight.py' --output \"$EVIDENCE/rlsd/oracle.json\"",
+      "launcher": "run_oracle_rlsd.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlsd-oracle"
+    },
+    {
+      "id": "rlsd-oracle-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+        "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+        "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+        "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+        "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+        "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+        "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_rlsd_reweight.py' --output \"$EVIDENCE/rlsd/oracle-l2.json\"",
+      "launcher": "run_oracle_rlsd_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-rlsd-oracle-l2"
+    },
+    {
+      "id": "sdar-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/candidate.json\"",
+      "launcher": "run_candidate_sdar.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-sdar-candidate"
+    },
+    {
+      "id": "sdar-candidate-l2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "failed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 8,
+      "failed": 1,
+      "skipped": 0,
+      "exit_code": 1,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/candidate-l2.json\"",
+      "launcher": "run_candidate_sdar_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Original student-gradient assertion failed: student_lp.grad was None; later corrected run is separately retained.",
+      "public_summary_anchor": "execution-sdar-candidate-l2"
+    },
+    {
+      "id": "sdar-candidate-l2-v2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/candidate-l2-v2.json\"",
+      "launcher": "run_candidate_sdar_l2_v2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-sdar-candidate-l2-v2"
+    },
+    {
+      "id": "sdar-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/oracle.json\"",
+      "launcher": "run_oracle_sdar.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-sdar-oracle"
+    },
+    {
+      "id": "sdar-oracle-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/oracle-l2.json\"",
+      "launcher": "run_oracle_sdar_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-sdar-oracle-l2"
+    },
+    {
+      "id": "sdar-oracle-l2-v2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 9,
+      "passed": 9,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/train/test_sdar_loss.py' --output \"$EVIDENCE/sdar/oracle-l2-v2.json\"",
+      "launcher": "run_oracle_sdar_l2_v2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-sdar-oracle-l2-v2"
+    },
+    {
+      "id": "teacher-advantage-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/utils/test_teacher_advantage.py' --output \"$EVIDENCE/teacher-advantage/candidate.json\"",
+      "launcher": "run_candidate_teacher_advantage.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-teacher-advantage-candidate"
+    },
+    {
+      "id": "teacher-advantage-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_teacher_advantage.py' --output \"$EVIDENCE/teacher-advantage/oracle.json\"",
+      "launcher": "run_oracle_teacher_advantage.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-teacher-advantage-oracle"
+    },
+    {
+      "id": "teacher-advantage-oracle-l2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/utils/test_teacher_advantage.py' --output \"$EVIDENCE/teacher-advantage/oracle-l2.json\"",
+      "launcher": "run_oracle_teacher_advantage_l2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-teacher-advantage-oracle-l2"
+    },
+    {
+      "id": "transformers-engine-candidate",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [],
+      "node_outcomes": [],
+      "selected_count": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 2,
+      "collection_errors": 1,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/candidate.json\"",
+      "launcher": "run_candidate_transformers_engine.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Collection failed while resolving the Qwen model through ModelScope; no original node executed.",
+      "public_summary_anchor": "execution-transformers-engine-candidate"
+    },
+    {
+      "id": "transformers-engine-candidate-v2",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [],
+      "node_outcomes": [],
+      "selected_count": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 2,
+      "collection_errors": 1,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/candidate-v2.json\"",
+      "launcher": "run_candidate_transformers_engine_v2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Collection failed while resolving the Qwen model through ModelScope; no original node executed.",
+      "public_summary_anchor": "execution-transformers-engine-candidate-v2"
+    },
+    {
+      "id": "transformers-engine-candidate-v3",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [],
+      "node_outcomes": [],
+      "selected_count": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 2,
+      "collection_errors": 1,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/candidate-v3.json\"",
+      "launcher": "run_candidate_transformers_engine_v3.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": "Collection failed while resolving the Qwen model through ModelScope; no original node executed.",
+      "public_summary_anchor": "execution-transformers-engine-candidate-v3"
+    },
+    {
+      "id": "transformers-engine-candidate-v5",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER/run_official_with_qwen_child_observer.py\" --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/candidate-v5.json\"",
+      "launcher": "run_candidate_transformers_engine_v5.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": "\"$CANDIDATE_PY\" tools/run_upstream_tests.py --backend jittor --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/candidate-v5.json\"",
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-transformers-engine-candidate-v5"
+    },
+    {
+      "id": "transformers-engine-oracle",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/oracle.json\"",
+      "launcher": "run_oracle_transformers_engine.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-transformers-engine-oracle"
+    },
+    {
+      "id": "transformers-engine-oracle-placement-v2",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "tests/infer/test_transformers_engine.py::test_single_infer_with_system"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" tools/run_upstream_tests.py --backend torch --device cuda --node 'tests/infer/test_transformers_engine.py' --output \"$EVIDENCE/transformers-engine/oracle-placement-v2.json\"",
+      "launcher": "run_oracle_transformers_engine_placement_v2.sh",
+      "command_status": "original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-transformers-engine-oracle-placement-v2"
+    }
+  ],
+  "performance": [
+    {
+      "id": "teacher-advantage",
+      "kind": "companion performance measurement, not an official pytest batch",
+      "original_test_file": "tests/utils/test_teacher_advantage.py",
+      "benchmark_tool": "bench_teacher_advantage_l4.py",
+      "passed": true,
+      "cases": [
+        {
+          "name": "mask_before_exp_large_finite_padding",
+          "latency_ratio": 1.0092693028300956,
+          "peak_ratio": 0.52
+        },
+        {
+          "name": "ignore_nonfinite_padding",
+          "latency_ratio": 0.8901326217191572,
+          "peak_ratio": 0.6176470588235294
+        }
+      ],
+      "scope": "two selected CUDA helper cases; peak equals live baseline in both cases"
+    },
+    {
+      "id": "multi-teacher",
+      "kind": "companion performance measurement, not an official pytest batch",
+      "original_test_file": "tests/utils/test_multi_teacher.py",
+      "benchmark_tool": "bench_multi_teacher_l4.py",
+      "passed": true,
+      "cases": [
+        {
+          "name": "scalar_coef",
+          "latency_ratio": 1.1333330191613493,
+          "peak_ratio": 0.6250457707799341
+        },
+        {
+          "name": "no_teacher",
+          "latency_ratio": 2.3534516694699925,
+          "peak_ratio": 1.0
+        },
+        {
+          "name": "zero_coef",
+          "latency_ratio": 2.3447981959266295,
+          "peak_ratio": 1.0
+        }
+      ],
+      "scope": "three selected CUDA helper cases"
+    },
+    {
+      "id": "rlsd",
+      "kind": "companion performance measurement, not an official pytest batch",
+      "original_test_file": "tests/train/test_rlsd_reweight.py",
+      "benchmark_tool": "bench_rlsd_l4_v2.py",
+      "passed": true,
+      "cases": [
+        {
+          "name": "full",
+          "latency_ratio": 2.8731311021414476,
+          "peak_ratio": 0.45477141588992454
+        },
+        {
+          "name": "mixed",
+          "latency_ratio": 2.9441457933162307,
+          "peak_ratio": 0.45477141588992454
+        },
+        {
+          "name": "zero_lambda",
+          "latency_ratio": 2.9347441613083167,
+          "peak_ratio": 0.45477141588992454
+        },
+        {
+          "name": "negative_only",
+          "latency_ratio": 2.18005987685703,
+          "peak_ratio": 0.45477944439513623
+        }
+      ],
+      "scope": "four forward branches only; backward performance remains open"
+    },
+    {
+      "id": "ray-gkd",
+      "kind": "companion performance measurement, not an official pytest batch",
+      "original_test_file": "tests/megatron/test_ray_gkd.py",
+      "benchmark_tool": "bench_ray_extract_active_l4_v2.py",
+      "passed": true,
+      "cases": [
+        {
+          "name": "bounded extract-active companion",
+          "latency_ratio": 2.0340829931593687,
+          "peak_ratio": 0.8352404902558913
+        }
+      ],
+      "scope": "bounded teacher extraction case only; full task remains open"
+    }
+  ]
+}

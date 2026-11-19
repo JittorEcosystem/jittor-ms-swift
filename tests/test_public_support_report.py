@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import public_support_report as report
+from public_task_details import load_details
 
 
 def test_public_pages_are_generated_and_anchored():
@@ -22,7 +23,7 @@ def test_public_pages_are_generated_and_anchored():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 25, 'L1': 51, 'L2': 45, 'L3': 0, 'L4': 15}
+        'cpu_host': 31, 'L1': 51, 'L2': 45, 'L3': 0, 'L4': 15}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -35,6 +36,40 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.count('<a id="unit-execution-') == 7
         assert '| NVIDIA / CUDA | 51' in first
         assert 'L1 51, L2 45, L3 0, L4 15' in first
-        assert 'tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |' in first
-        assert 'tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |' in first
+        assert 'tests/infer/test_transformers_engine.py`<br>' in first
+        assert 'tests/infer/test_infer_engine_limits.py`<br>' in first
         assert 'Qwen2-0.5B' in examples
+
+
+def test_original_execution_batches_are_linked_and_not_added_to_coverage():
+    data = report.load_records()
+    assert len(data['batches']) == 62
+    assert len(data['performance']) == 4
+    assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
+    assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])
+    assert any(row['command'] is None for row in data['batches'])
+    for english in (False, True):
+        page = report.validation(*report.inputs(), english)
+        assert page.count('<a id="execution-results"></a>') == 1
+        for row in data['batches']:
+            assert page.count('<a id="' + report.anchor('execution-' + row['id']) + '"></a>') == 1
+        assert 'tests/train/test_sdar_loss.py::test_grad_only_through_student' in page
+        assert 'tools/run_upstream_tests.py --backend jittor --device cuda' in page
+        assert 'performance' in page.lower() if english else '性能测量' in page
+
+
+def test_adapted_batches_stay_inside_their_formal_task():
+    registry, titles, lock = report.inputs()
+    details = load_details(set(titles))
+    assert len(details) == 10
+    for english in (False, True):
+        page = report.validation(registry, titles, lock, english)
+        first = page.split('<a id="examples-train-tuners-lora"></a>', 1)[0]
+        assert 'adaptation-execution-' not in first
+        for row in details:
+            task_start = page.index('<a id="' + report.anchor(row['task']) + '"></a>')
+            following = page.find('<a id="examples-', task_start + 1)
+            section = page[task_start:following if following != -1 else None]
+            assert section.count('<a id="adaptation-execution-' + row['id'] + '"></a>') == 1
+            assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
+        assert '188171' not in page
