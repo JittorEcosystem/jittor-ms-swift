@@ -38,6 +38,15 @@ LABELS = {
     'unverified': ('未验证','Unverified'),
     'partial': ('部分验证','Partially verified'),
 }
+CURRENT_PIN_BOUNDED = {
+    'examples/eval/train_eval',
+    'examples/train/optimizer/muon.sh',
+    'examples/train/optimizer/muonclip.sh',
+    'examples/train/tuners/bone',
+    'examples/train/tuners/lora-ga',
+    'examples/train/tuners/olora',
+    'examples/train/tuners/pissa',
+}
 
 def anchor(value):
     return re.sub('[^a-z0-9]+','-',value.lower()).strip('-')
@@ -71,6 +80,10 @@ def inputs():
                     raise ValueError('Unknown public precision')
             if record['source_version'] not in ('pinned-swift','earlier-swift','prior-record'):
                 raise ValueError('Unknown public source revision')
+    tested={task for task,row in registry['tasks'].items()
+            if row['devices'].get('cuda',{}).get('status')=='tested'}
+    if tested != CURRENT_PIN_BOUNDED:
+        raise ValueError('Current-pin bounded status differs from reviewed records')
     return registry,titles,lock
 
 def unit_totals(unit):
@@ -179,6 +192,8 @@ def validation(registry,titles,lock,english):
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
             if record['status']=='failed':boundary=('Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted.' if english else '最新适配回归失败；旧版保留既有结果及失败，不提升通过状态。')
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
+            elif record['status']=='tested':
+                boundary=('A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified.' if english else '选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
         lines.append('')
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
@@ -195,10 +210,11 @@ def validation(registry,titles,lock,english):
             else:
                 for dev,record in recorded:
                     selections=', '.join(c['model']+((' '+c['precision']) if c.get('precision') else '') for c in record['configurations'])
+                    scope=('Selected configuration on current source pins only; full L1–L4 and integrated package unverified' if english else '仅当前源码固定版本的选定配置；整套 L1–L4 与集成包全量未验收') if record['status']=='tested' else ('Earlier bounded record only; no current-default claim' if english else '仅保留旧版限定记录；不外推当前默认版本')
                     lines.append('| '+NAMES[dev]+' | '+(selections or ('Configuration pending' if english else '配置待补'))+
                                  '; '+('input and tested software identity pending' if english else '输入与实跑软件身份待补')+
                                  ' | '+('Independent reference and tolerance pending' if english else '独立对照及容差待补')+
-                                 ' | '+('Earlier bounded record only; no current-default claim' if english else '仅保留旧版限定记录；不外推当前默认版本')+' |')
+                                 ' | '+scope+' |')
             lines += ['', '| '+('Configuration | Actual tool / command | Result and evidence' if english else '配置 | 实际工具 / 命令 | 结果与证据')+' |',
                       '|---|---|---|']
             if task_details:

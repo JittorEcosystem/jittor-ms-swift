@@ -73,3 +73,19 @@ def test_adapted_batches_stay_inside_their_formal_task():
             assert section.count('<a id="adaptation-execution-' + row['id'] + '"></a>') == 1
             assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
         assert '188171' not in page
+
+
+def test_historical_cuda_labels_preserve_current_pin_bounded_rows():
+    registry, titles, lock = report.inputs()
+    statuses = {key: row['devices']['cuda']['status']
+                for key, row in registry['tasks'].items() if 'cuda' in row['devices']}
+    assert sum(value == 'historical' for value in statuses.values()) == 44
+    assert {key for key, value in statuses.items() if value == 'tested'} == report.CURRENT_PIN_BOUNDED
+    reward = registry['tasks']['examples/deploy/reward_model']['devices']['cuda']
+    assert (reward['status'], reward['config_count']) == ('historical', 1)
+    for english, label in ((False, '历史通过 · 1 配置'), (True, 'Historical pass · 1 config')):
+        matrix = report.support(registry, titles, lock, english)
+        section = matrix.split('examples/deploy/reward_model)', 1)[1].split('\n', 1)[0]
+        assert label in section
+        validation = report.validation(registry, titles, lock, english)
+        assert ('full L1–L4 suite' if english else '整套 L1–L4') in validation
