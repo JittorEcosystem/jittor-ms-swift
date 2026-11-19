@@ -208,7 +208,8 @@ def validation(registry,titles,lock,english):
         lines.append('')
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
-                  registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed')]
+                  (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
+                   (key=='examples/deploy/lora' and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
