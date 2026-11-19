@@ -82,7 +82,7 @@
     "examples/train/tuners/lora": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 2,
           "configurations": [
             {
@@ -101,7 +101,7 @@
     "examples/train/full": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -320,7 +320,7 @@
     "examples/train/base_to_chat": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -334,7 +334,7 @@
     "examples/infer/transformers": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -382,7 +382,7 @@
     "examples/train/rlhf/opsd": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": null,
           "configurations": [],
           "source_version": "prior-record"
@@ -432,7 +432,7 @@
     "examples/train/rlhf/mpo.sh": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": null,
           "configurations": [],
           "source_version": "pinned-swift"
@@ -574,7 +574,7 @@
     "examples/train/early_stop": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -588,7 +588,7 @@
     "examples/train/new_special_tokens": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -638,7 +638,7 @@
     "examples/train/predict_with_generate": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -655,7 +655,7 @@
     "examples/train/streaming": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": null,
           "configurations": [],
           "source_version": "pinned-swift"
@@ -677,7 +677,7 @@
     "examples/deploy/reward_model": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -761,7 +761,7 @@
     "examples/infer/demo_reward_model.py": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -793,7 +793,7 @@
     "examples/train/full/dft.sh": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -870,7 +870,7 @@
     "examples/train/tuners/boft": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": null,
           "configurations": [],
           "source_version": "prior-record"
@@ -895,7 +895,7 @@
     "examples/train/tuners/dora": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -931,7 +931,7 @@
     "examples/train/tuners/lisa": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -945,7 +945,7 @@
     "examples/train/tuners/llamapro": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": 1,
           "configurations": [
             {
@@ -976,7 +976,7 @@
     "examples/train/tuners/neftune": {
       "devices": {
         "cuda": {
-          "status": "tested",
+          "status": "historical",
           "config_count": null,
           "configurations": [],
           "source_version": "prior-record"
