@@ -22,7 +22,7 @@ def test_public_pages_are_generated_and_anchored():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 25, 'L1': 51, 'L2': 45, 'L3': 0, 'L4': 15}
+        'cpu_host': 31, 'L1': 51, 'L2': 45, 'L3': 0, 'L4': 15}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -35,6 +35,23 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.count('<a id="unit-execution-') == 7
         assert '| NVIDIA / CUDA | 51' in first
         assert 'L1 51, L2 45, L3 0, L4 15' in first
-        assert 'tests/infer/test_transformers_engine.py` | 3 | NVIDIA / CUDA |' in first
-        assert 'tests/infer/test_infer_engine_limits.py` | 3 | CPU / host |' in first
+        assert 'tests/infer/test_transformers_engine.py`<br>' in first
+        assert 'tests/infer/test_infer_engine_limits.py`<br>' in first
         assert 'Qwen2-0.5B' in examples
+
+
+def test_original_execution_batches_are_linked_and_not_added_to_coverage():
+    data = report.load_records()
+    assert len(data['batches']) == 62
+    assert len(data['performance']) == 4
+    assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
+    assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])
+    assert any(row['command'] is None for row in data['batches'])
+    for english in (False, True):
+        page = report.validation(*report.inputs(), english)
+        assert page.count('<a id="execution-results"></a>') == 1
+        for row in data['batches']:
+            assert page.count('<a id="' + report.anchor('execution-' + row['id']) + '"></a>') == 1
+        assert 'tests/train/test_sdar_loss.py::test_grad_only_through_student' in page
+        assert 'tools/run_upstream_tests.py --backend jittor --device cuda' in page
+        assert 'performance' in page.lower() if english else '性能测量' in page

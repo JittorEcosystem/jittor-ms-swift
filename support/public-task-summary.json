@@ -8,7 +8,7 @@
         "id": "general",
         "zh": "消息预处理",
         "en": "Message preprocessing",
-        "cpu_host": 7,
+        "cpu_host": 14,
         "cuda": {
           "L1": 0,
           "L2": 0,
@@ -32,7 +32,7 @@
         "id": "megatron",
         "zh": "教师输出与调度",
         "en": "Teacher outputs and scheduling",
-        "cpu_host": 8,
+        "cpu_host": 7,
         "cuda": {
           "L1": 5,
           "L2": 5,

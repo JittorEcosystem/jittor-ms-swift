@@ -5,6 +5,7 @@ Raw run receipts and their machine identities are intentionally outside this sou
 import json
 import re
 from pathlib import Path
+from public_unit_executions import load_records, batch_links, execution_lines
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
@@ -111,29 +112,35 @@ def support(registry,titles,lock,english):
 
 def unit_lines(registry,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
+    batches=load_records()['batches']
     lines=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
-           '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | '+('Execution evidence pending publication' if english else '执行证据待公开')+' | '+('Other official nodes' if english else '其他官方节点')+' |',
-           '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | '+('Execution evidence pending publication' if english else '执行证据待公开')+' | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
+           '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
+           '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
            '| AMD / ROCm | — | '+LABELS['unverified'][int(english)]+' | — | '+('No selected nodes' if english else '尚无选定节点')+' |',
            '| Ascend | — | '+LABELS['unverified'][int(english)]+' | — | '+('No selected nodes' if english else '尚无选定节点')+' |','',
            '| '+('Test scope | Selected nodes | Device record' if english else '测试场景 | 选定节点数 | 设备记录')+' |','|---|---:|---|']
     for cat in unit['categories']:
         if cat['cpu_host']:
             scene=unit_scene(cat['id'],'cpu')
-            lines.append('| `'+scene.replace('; ','`<br>`')+'` | '+str(cat['cpu_host'])+' | CPU / host |')
+            lines.append('| `'+scene.replace('; ','`<br>`')+'`<br>'+batch_links(batches,scene,'cpu',english)+' | '+str(cat['cpu_host'])+' | CPU / host |')
         if cat['cuda']['L1']:
             scene=unit_scene(cat['id'],'cuda')
-            lines.append('| `'+scene.replace('; ','`<br>`')+'` | '+str(cat['cuda']['L1'])+' | NVIDIA / CUDA |')
+            lines.append('| `'+scene.replace('; ','`<br>`')+'`<br>'+batch_links(batches,scene,'cuda',english)+' | '+str(cat['cuda']['L1'])+' | NVIDIA / CUDA |')
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
-    lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original upstream tests; exact per-node reproduction command pending verification. See [testing notes](testing.en.md).' if english else '上游官方原测试；逐节点完整复现命令待核实。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('execution evidence pending publication' if english else '执行证据待公开')+' |')
-    lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original upstream tests with device trace and independent native comparison where applicable; exact per-node reproduction command pending verification. See [testing notes](testing.en.md).' if english else '上游官方原测试；适用时核对设备驻留及独立原生参考；逐节点完整复现命令待核实。见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; public execution evidence pending' if english else '等级有交集；公开执行证据待补')+' |')
+    lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
+    lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md).' if english else '原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; full row open' if english else '等级有交集；整行仍未验收')+' |')
     lines+=['',('Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.' if english else '参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。'),'',
             ('[Upstream source index](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests) (source, not execution evidence) · [Execution summaries](#unit-execution-summaries) · [Testing notes](testing.en.md)' if english else '[上游源码索引](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests)（源码，非运行证据）· [执行摘要](#unit-execution-summaries) · [测试说明](testing.md)'),'',
             '<a id="unit-execution-summaries"></a>','', '### '+('Execution summaries' if english else '执行摘要'),'']
     for cat in unit['categories']:
+        group_links=[]
+        if cat['cpu_host']:
+            group_links.append(batch_links(batches,unit_scene(cat['id'],'cpu'),'cpu',english))
+        if cat['cuda']['L1']:
+            group_links.append(batch_links(batches,unit_scene(cat['id'],'cuda'),'cuda',english))
         lines+=['<a id="unit-execution-'+cat['id']+'"></a>','', '#### '+cat['en' if english else 'zh'],'',
                 ('Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: ' if english else '上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：')+'`'+UNIT_SCENES[cat['id']]+'`。' if not english else 'Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `'+UNIT_SCENES[cat['id']]+'`.','',
-                ('Selected CPU/host: ' if english else '选定 CPU/主机：')+str(cat['cpu_host'])+('; CUDA L1/L2/L3/L4: ' if english else '；CUDA L1/L2/L3/L4：')+'/'.join(str(cat['cuda'][l]) for l in ('L1','L2','L3','L4'))+('. Public execution evidence and exact reproduction command pending publication/verification; source links are not execution evidence.' if english else '。公开执行证据及精确复现命令待补；源码链接不作为执行证据。'),'']
+                ('Selected CPU/host: ' if english else '选定 CPU/主机：')+str(cat['cpu_host'])+('; CUDA L1/L2/L3/L4: ' if english else '；CUDA L1/L2/L3/L4：')+'/'.join(str(cat['cuda'][l]) for l in ('L1','L2','L3','L4'))+('. Original Jittor/native batches: ' if english else '。原始 Jittor/原生批次：')+'; '.join(group_links)+('. Raw logs retained privately; source links alone are not execution evidence.' if english else '。原始日志仓外留存；源码链接单独不构成执行证据。'),'']
     return lines
 
 def validation(registry,titles,lock,english):
@@ -169,6 +176,7 @@ def validation(registry,titles,lock,english):
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
         lines.append('')
+    lines.extend(execution_lines(english))
     return '\n'.join(lines)+'\n'
 
 def render(update=False):
