@@ -60,9 +60,11 @@ def batch_links(records, files, device, english):
     matches = [row for row in records if row['device'] == device and any(
         any(node.startswith(path + '::') for node in row['nodes']) or
         (row['command'] and path in row['command']) for path in paths)]
-    return ', '.join('[{} {}](#{})'.format(
+    return ', '.join('[{} {} · {}/{}/{}{}](#{})'.format(
         'Jittor' if row['backend'] == 'jittor' else 'PyTorch',
-        row['id'], batch_anchor(row)) for row in matches) or (
+        row['id'], row['passed'], row['failed'], row['skipped'],
+        (' · '+('collection error' if english else '收集错误')) if row['collection_errors'] else '',
+        batch_anchor(row)) for row in matches) or (
         'Pending' if english else '待补')
 
 

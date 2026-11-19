@@ -1,0 +1,109 @@
+"""Small whitelist of public, task-local adapted execution summaries."""
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
+          'result', 'levels', 'limit')
+ENGLISH = {
+    'lora-tiny-save-reload': (
+        'synthetic tiny Llama', 'Save and reload in an independent process; input details pending',
+        'FP32', 'Swift ff512877; exact tested Jittor/compat versions pending',
+        'Independent native PyTorch; 183 cross-backend arrays, maximum difference 9.54e-7; original tolerance pending',
+        'Public LoRA save/reload test; original node ID and complete CLI pending',
+        '13 checks passed for this selected configuration',
+        'Bounded L1/L2/L3 record; performance unverified',
+        'Does not cover the complete official task, current default pins, other models or precisions; original command pending'),
+    'lora-qwen-neftune': (
+        'Qwen2-0.5B', 'Three LoRA + NEFTune steps with matched noise', 'FP32',
+        'Swift ff512877; other tested versions pending',
+        'Independent same-noise comparison; 5727 checks without failure, 336 updated tensors; threshold pending',
+        'Original runner, node ID and complete CLI pending',
+        'Selected three-step configuration passed; no full formal-task acceptance',
+        'Bounded L1/L2/L3 record; performance unverified',
+        'Other noise, reload, models, precisions and multi-GPU untested; current default pins not implied'),
+    'adapter-qwen-downstream': (
+        'Qwen2-0.5B', 'Local Adapter activation, save and independent CUDA reload; input data supplied separately',
+        'FP32', 'Swift ff512877 / 4.5.2; Jittor 2.0.2; tested core/compat identity in earlier public record',
+        'Saved adapter versus independent CUDA reload; allclose(atol=rtol=1e-5)',
+        'tests/test_adapter_tuner_cuda_integration.py::test_qwen2_adapter_activation_and_saved_state_reuse; original launcher bash run_activation_cuda.sh; complete environment and CLI pending',
+        'Eight independent runs, each 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded downstream L1/L3; independent numerical oracle and performance unverified',
+        'Unchanged upstream Adapter/LLaMAPro suite was not directly run; formal task count unchanged'),
+    'infer-local-dataset-stream': (
+        'Qwen2.5-1.5B', 'Two local dataset rows, stream=true; Arrow user message has role/content/loss/loss_scale',
+        'FP32', 'Swift ff512877; tested Jittor/compat versions pending',
+        'No independent native numerical oracle; CLI and CUDA execution assertions only',
+        'tests/test_public_swift_infer_local_dataset_cuda.py::test_public_swift_infer_stream_two_local_dataset_rows_cuda; observed swift infer --val_dataset --stream true flags; full parameters and paths pending',
+        'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1; L2/L3/L4 unverified',
+        'Original remote Qwen2-7B/Alpaca node, other engines and answer quality untested'),
+    'transformers-selected-fp32': (
+        'Qwen2.5-1.5B', 'Selected single-GPU generation and KV; input and original node ID pending',
+        'FP32', 'Swift ff512877; tested core/compat versions pending',
+        '232/232 cross-backend arrays compared; original tolerance pending',
+        'Original test tool and complete command pending',
+        'Bounded FP32 inference/KV record passed',
+        'Bounded L1/L2 record; training and performance not claimed',
+        'Other inference engines, models, precisions and current default pins not implied'),
+    'pretrain-qwen-one-step': (
+        'Qwen2-0.5B', 'Four local rows, one optimizer update, 78 full-token labels',
+        'FP32', 'Swift 3a2aced / 4.5.2; tested Jittor/compat versions pending',
+        'Finite nonzero LoRA gradient/update, frozen base and independent CUDA checkpoint reload; numerical oracle pending',
+        'tools/test_public_swift_pretrain_cuda.py::test_public_swift_pretrain_one_step_cuda_checkpoint_reload; full original CLI pending',
+        'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1/L3; L2/L4 unverified',
+        'Original larger model, BF16, multi-GPU and remote data untested; original official node did not pass here'),
+    'gkd-qwen-two-modes': (
+        'Qwen2-0.5B', 'Four offline text rows, batch 1, length 128, generation cap 32; full-vocab and top-k16 each one step',
+        'FP32', 'Swift ff512877; tested core/compat versions pending',
+        'Distinct teacher model; finite nonzero loss/gradient/update, frozen base and independent CUDA reload; numerical tolerance pending',
+        'tools/test_public_swift_gkd_cuda.py::test_public_swift_gkd_full_vocab_and_topk_cuda; full original CLI pending',
+        'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1/L3; L2/L4 unverified',
+        'Original upstream GKD node not directly run; vLLM, remote data and whole formal task unverified'),
+    'dft-qwen-four-step': (
+        'Qwen2-0.5B', 'Public Swift full SFT, enable_dft_loss=True, four optimizer steps',
+        'BF16', 'Swift ff512877; tested core/compat versions pending',
+        'Four DFT branch events, maximum difference 5.22e-8; four nonzero gradients and independent checkpoint-4 reload; original tolerance pending',
+        'Task-local strict pytest; original node ID and complete CLI pending',
+        'JUnit 1 passed, 0 failed, 0 skipped; fallback 0',
+        'Bounded adapted L1/L2/L3; L4 unverified',
+        'Original Math-1.5B/Numina/80GB recipe and multi-GPU untested'),
+}
+
+
+def load_details(task_keys):
+    data = json.loads((ROOT / 'support/public-task-details.json').read_text())
+    if set(data) != {'schema_version', 'batches'} or data['schema_version'] != 1:
+        raise ValueError('Invalid public task detail registry')
+    seen = set()
+    for row in data['batches']:
+        if set(row) != {'task', 'id', 'device', 'source', *FIELDS}:
+            raise ValueError('Non-whitelisted task detail field')
+        if row['task'] not in task_keys or row['device'] != 'cuda':
+            raise ValueError('Unknown task or device')
+        if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
+            raise ValueError('Invalid or duplicate batch ID')
+        seen.add(row['id'])
+        if row['id'] not in ENGLISH or len(ENGLISH[row['id']]) != len(FIELDS):
+            raise ValueError('Missing English summary')
+        if row['source'] != ('https://github.com/JittorEcosystem/jittor-ms-swift/blob/'
+                             'c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#'
+                             + re.sub('[^a-z0-9]+', '-', row['task'].lower()).strip('-')):
+            raise ValueError('Unexpected public provenance')
+        for field in FIELDS:
+            value = row[field]
+            if (not isinstance(value, str) or not value or
+                    re.search(r'(?<!\w)/[A-Za-z_][\w.-]*/', value) or
+                    re.search(r'(?<!\d)\d{5,7}\.\d{1,4}(?!\d)', value) or
+                    re.search(r'(?<![0-9a-f])[0-9a-f]{64}(?![0-9a-f])', value)):
+                raise ValueError('Non-public task detail')
+    if seen != set(ENGLISH):
+        raise ValueError('Missing public task summary')
+    return data['batches']
+
+
+def field(row, key, english):
+    return ENGLISH[row['id']][FIELDS.index(key)] if english else row[key]

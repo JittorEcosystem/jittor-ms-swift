@@ -5,6 +5,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import public_support_report as report
+from public_task_details import load_details
 
 
 def test_public_pages_are_generated_and_anchored():
@@ -55,3 +56,20 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
         assert 'tests/train/test_sdar_loss.py::test_grad_only_through_student' in page
         assert 'tools/run_upstream_tests.py --backend jittor --device cuda' in page
         assert 'performance' in page.lower() if english else '性能测量' in page
+
+
+def test_adapted_batches_stay_inside_their_formal_task():
+    registry, titles, lock = report.inputs()
+    details = load_details(set(titles))
+    assert len(details) == 8
+    for english in (False, True):
+        page = report.validation(registry, titles, lock, english)
+        first = page.split('<a id="examples-train-tuners-lora"></a>', 1)[0]
+        assert 'adaptation-execution-' not in first
+        for row in details:
+            task_start = page.index('<a id="' + report.anchor(row['task']) + '"></a>')
+            following = page.find('<a id="examples-', task_start + 1)
+            section = page[task_start:following if following != -1 else None]
+            assert section.count('<a id="adaptation-execution-' + row['id'] + '"></a>') == 1
+            assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
+        assert '188171' not in page

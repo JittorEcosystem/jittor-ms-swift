@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 from public_unit_executions import load_records, batch_links, execution_lines
+from public_task_details import load_details, field as detail_field
 
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
@@ -150,7 +151,9 @@ def validation(registry,titles,lock,english):
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
     lines+=unit_lines(registry,english)
+    details=load_details(set(titles))
     for key,title in titles.items():
+        task_details=[row for row in details if row['task']==key]
         lines+=['<a id="'+anchor(key)+'"></a>','','## '+title['en' if english else 'zh'],'',
                 '['+('Official example' if english else '官方示例')+']('+task_url(key,lock)+')','',
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
@@ -170,12 +173,52 @@ def validation(registry,titles,lock,english):
             else:
                 revision=('Source revision in fixed prior record' if english else '源码版本见固定旧版记录')
             selected=selections+'; '+revision
-            evidence='['+('Fixed prior public record' if english else '固定旧版公开记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
+            prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
+            batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
+            evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
             if record['status']=='failed':boundary=('Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted.' if english else '最新适配回归失败；旧版保留既有结果及失败，不提升通过状态。')
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
         lines.append('')
+        recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
+                  if registry['tasks'][key]['devices'].get(dev) and
+                  registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed')]
+        if recorded:
+            lines += [('Selected configurations:' if english else '已选配置：'), '',
+                      '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
+                      '|---|---|---|---|']
+            if task_details:
+                for row in task_details:
+                    lines.append('| `'+row['id']+'` | '+', '.join(detail_field(row,k,english) for k in ('model','input','precision','version'))+
+                                 ' | '+detail_field(row,'reference',english)+' | '+detail_field(row,'levels',english)+'; '+detail_field(row,'limit',english)+' |')
+            else:
+                for dev,record in recorded:
+                    selections=', '.join(c['model']+((' '+c['precision']) if c.get('precision') else '') for c in record['configurations'])
+                    lines.append('| '+NAMES[dev]+' | '+(selections or ('Configuration pending' if english else '配置待补'))+
+                                 '; '+('input and tested software identity pending' if english else '输入与实跑软件身份待补')+
+                                 ' | '+('Independent reference and tolerance pending' if english else '独立对照及容差待补')+
+                                 ' | '+('Earlier bounded record only; no current-default claim' if english else '仅保留旧版限定记录；不外推当前默认版本')+' |')
+            lines += ['', '| '+('Configuration | Actual tool / command | Result and evidence' if english else '配置 | 实际工具 / 命令 | 结果与证据')+' |',
+                      '|---|---|---|']
+            if task_details:
+                for row in task_details:
+                    lines.append('| `'+row['id']+'` | '+detail_field(row,'tool',english)+
+                                 ' | '+detail_field(row,'result',english)+'; ['+('batch summary' if english else '批次摘要')+'](#adaptation-execution-'+row['id']+') |')
+            else:
+                lines.append('| '+('Earlier selected record' if english else '旧版选定记录')+' | '+('Actual tool, node ID and complete command pending' if english else '实际工具、nodeid 与完整命令待补')+
+                             ' | ['+('Fixed earlier public chapter' if english else '固定旧版公开章节')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+') |')
+            lines.append('')
+            for row in task_details:
+                lines += ['<a id="adaptation-execution-'+row['id']+'"></a>', '',
+                          '### '+('Selected adapted batch: ' if english else '选定适配批次：')+row['id'], '',
+                          ('Actual selected result: ' if english else '实际选定结果：')+detail_field(row,'result',english)+'. '+detail_field(row,'levels',english)+'.', '',
+                          ('Configuration: ' if english else '配置：')+'; '.join(detail_field(row,k,english) for k in ('model','input','precision','version'))+'.', '',
+                          ('Reference and tolerance: ' if english else '对照与容差：')+detail_field(row,'reference',english)+'.', '',
+                          ('Actual tool / command boundary: ' if english else '实际工具 / 命令边界：')+detail_field(row,'tool',english)+'.', '',
+                          ('Limit: ' if english else '限制：')+detail_field(row,'limit',english)+'.', '',
+                          '['+('Fixed earlier public task record' if english else '固定旧版公开任务记录')+']('+row['source']+'). '+
+                          ('The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.' if english else '原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。'), '']
     lines.extend(execution_lines(english))
     return '\n'.join(lines)+'\n'
 
