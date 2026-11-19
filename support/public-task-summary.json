@@ -755,7 +755,18 @@
       "devices": {}
     },
     "examples/infer/demo_bert.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "bounded",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "BERT"
+            }
+          ],
+          "source_version": "earlier-swift"
+        }
+      }
     },
     "examples/infer/demo_embedding.py": {
       "devices": {}

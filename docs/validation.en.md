@@ -1395,12 +1395,12 @@ Selected configurations:
 
 ## BERT classification inference
 
-[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py)
+[Official example](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](cuda-evidence/bert-infer-r14-192338.md) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 

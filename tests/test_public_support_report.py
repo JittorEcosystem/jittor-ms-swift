@@ -89,3 +89,17 @@ def test_historical_cuda_labels_preserve_current_pin_bounded_rows():
         assert label in section
         validation = report.validation(registry, titles, lock, english)
         assert ('full L1–L4 suite' if english else '整套 L1–L4') in validation
+
+def test_bert_fixed_configuration_is_bounded_and_linked():
+    registry, titles, lock = report.inputs()
+    record = registry['tasks']['examples/infer/demo_bert.py']['devices']['cuda']
+    assert (record['status'], record['config_count']) == ('bounded', 1)
+    for english, label in ((False, '限定验证 · 1 配置'), (True, 'Bounded validation · 1 config')):
+        matrix = report.support(registry, titles, lock, english)
+        ledger = report.validation(registry, titles, lock, english)
+        section = ledger.split('<a id="examples-infer-demo-bert-py"></a>', 1)[1].split('<a id="examples-infer-demo-embedding-py"></a>', 1)[0]
+        assert label in matrix and label in section
+        assert 'cuda-evidence/bert-infer-r14-192338.md' in section
+        assert '88d727951203256baa564c643c651b6f8d90fd7e' in section
+        assert 'ff512' in section
+        assert 'L1/L2' in section and 'L3' in section and 'L4' in section
