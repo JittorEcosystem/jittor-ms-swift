@@ -201,10 +201,18 @@ def validation(registry,titles,lock,english):
             else:
                 revision=('Source revision in fixed prior record' if english else '源码版本见固定旧版记录')
             selected=selections+'; '+revision
+            if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
+                selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
+            if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
+                selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
             batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
             evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
+            if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
+                boundary=('Historical status refers to earlier selected configurations. The separate current-pin batch covers only local FP32 four-step public-default CPO-SimPO (cpo_alpha=1); the earlier preflight failed. Pure cpo_alpha=0 SimPO and the original 3B/BF16/two-GPU/remote recipe remain unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。')
+            if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
+                boundary=('Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -257,7 +265,7 @@ def validation(registry,titles,lock,english):
                           ('Reference and tolerance: ' if english else '对照与容差：')+detail_field(row,'reference',english)+'.', '',
                           ('Actual tool / command boundary: ' if english else '实际工具 / 命令边界：')+detail_field(row,'tool',english)+'.', '',
                           ('Limit: ' if english else '限制：')+detail_field(row,'limit',english)+'.', '',
-                          '['+(('Already-public batch report' if english else '已公开批次报告') if '/git/blobs/' in row['source'] else ('Fixed earlier public task record' if english else '固定旧版公开任务记录'))+']('+row['source']+'). '+
+                          '['+(('Bounded local evidence' if english else '本地限定证据') if row['source'].startswith('cuda-evidence/') else (('Already-public batch report' if english else '已公开批次报告') if '/git/blobs/' in row['source'] else ('Fixed earlier public task record' if english else '固定旧版公开任务记录')))+']('+row['source']+'). '+
                           ('The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.' if english else '原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。'), '']
     lines.extend(execution_lines(english))
     return '\n'.join(lines)+'\n'

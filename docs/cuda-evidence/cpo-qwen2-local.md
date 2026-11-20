@@ -1,0 +1,16 @@
+# CPO preference training: bounded Qwen2 CUDA evidence / CPO 偏好训练：Qwen2 CUDA 限定证据
+
+This selected adaptation of [Swift CPO](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/cpo.sh) used local Qwen2-0.5B, four local preference rows, FP32, a single NVIDIA CUDA GPU, Swift `ff512877`, and Jittor/compat `507742d`. It used sigmoid CPO with LoRA rank 8, alpha 16, and `q_proj`/`v_proj` targets. The selected run trained for four optimizer steps, resuming from step 2. It does not validate the original 7B, BF16, two-GPU DeepSpeed or remote-data recipe.
+
+本项是 [Swift CPO](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/cpo.sh) 的选定配置适配：本地 Qwen2-0.5B、四条本地偏好数据、FP32、单张 NVIDIA CUDA 卡、Swift `ff512877`、Jittor/compat `507742d`。使用 sigmoid CPO，LoRA rank 8、alpha 16，目标层为 `q_proj`/`v_proj`；训练四次优化器更新，并从第二步恢复。原 7B、BF16、双卡 DeepSpeed 及远端数据配方不在验收范围。
+
+| Level / 等级 | Audited selected result / 已核对的选定结果 |
+|---|---|
+| **L1** | The public Swift CPO CLI trained on CUDA with nonzero LoRA gradients and updates; the base remained frozen and backend fallback stayed at zero. / 公开 Swift CPO CLI 在 CUDA 上训练，LoRA 梯度和更新非零；底座保持冻结，后端 fallback 为零。 |
+| **L2** | A separate native PyTorch reference replayed the captured first batch and the public CPO training state with dropout disabled. Chosen/rejected logits, loss and all 96 clipped LoRA gradients met the original `atol=0.002`, `rtol=0.01` limits. Loss absolute difference was `9.54e-6`; maximum gradient absolute difference was `1.02e-6`. / 独立原生 PyTorch 参考重放首批输入及公开 CPO 关闭 dropout 的训练状态。chosen/rejected logits、loss 与 96 个裁剪后的 LoRA 梯度均满足原 `atol=0.002`、`rtol=0.01`；loss 最大绝对差 `9.54e-6`，梯度最大绝对差 `1.02e-6`。 |
+| **L3** | Four finite training losses and nonzero updates were observed. Checkpoints at steps 2 and 4 were present; a fresh-process resume from step 2 restored the optimizer state and scheduler position, with zero fallback. / 四步损失有限且更新非零；第二、四步 checkpoint 存在，从第二步在新进程恢复了优化器状态与调度器位置，fallback 为零。 |
+| **L4** | Both public `swift rlhf` CPO CLI subprocesses, partial training and resume, exited 0 under the selected flags and assets. / 选定参数与资产下，部分训练和恢复两段公开 `swift rlhf` CPO CLI 子进程均退出 0。 |
+
+The enclosing first run exited **1** because its older independent reference used the adapter's saved `lora_dropout=0.05`, while public CPO disables dropout in the live training modules. A focused diagnostic confirmed the live modules used `p=0`; the independent reference was corrected to match that public training state without changing candidate weights, assertions or numerical limits. The corrected reference run exited **0**. Both earlier failures and their raw evidence remain retained outside this repository. This is a composite, selected-configuration conclusion: the earlier enclosing step itself did **not** pass. The complete machine-specific commands and raw logs are not public, so the source link above supplies provenance rather than a directly reproducible test command. No full-task or additional formal-pass count is claimed.
+
+最初外层运行退出码为 **1**：旧独立参考使用 adapter 配置保存的 `lora_dropout=0.05`，而公开 CPO 训练会将实际模块的 dropout 关闭。定向诊断确认实际模块为 `p=0`；独立参考随后按相同公开训练状态修正，候选权重、断言及数值阈值均未改变。修正后的参考运行退出码为 **0**。此前失败及原始证据仍留在仓外。这是选定配置的组合结论，先前的外层 step **并未** 整体通过。含机器路径的完整原命令与原始日志不公开，上述源码链接仅提供来源，不等于可直接复现的测试命令；不增加正式整项通过数。

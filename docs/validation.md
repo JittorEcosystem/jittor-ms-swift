@@ -690,7 +690,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); 批次明细待补 | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e)；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh)<br>[另行适配批次: cpo-qwen2-four-step](#adaptation-execution-cpo-qwen2-four-step) | 历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -698,11 +698,27 @@
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| `cpo-qwen2-four-step` | Qwen2-0.5B, 四条本地偏好数据；公开 CPO sigmoid CLI，先训练再恢复至四步, FP32, Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时 | 独立原生 PyTorch 对照首批输入，按公开 CPO 训练状态关闭 dropout；chosen/rejected logits、loss 和 96 个裁剪后的 LoRA 梯度满足原 atol=0.002、rtol=0.01 | 仅选定配置的 L1/L2/L3/L4 限定适配; 原 7B、BF16、双卡 DeepSpeed 和远端数据配方未测；不表示官方整项通过 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) |
+| `cpo-qwen2-four-step` | 公开 swift rlhf CPO 部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存 | 两段公开 CLI 子进程均退出 0，修正后的独立 Torch oracle 退出 0；旧 oracle 导致的外层失败仍保留；fallback 0; [批次摘要](#adaptation-execution-cpo-qwen2-four-step) |
+
+<a id="adaptation-execution-cpo-qwen2-four-step"></a>
+
+### 选定适配批次：cpo-qwen2-four-step
+
+实际选定结果：两段公开 CLI 子进程均退出 0，修正后的独立 Torch oracle 退出 0；旧 oracle 导致的外层失败仍保留；fallback 0. 仅选定配置的 L1/L2/L3/L4 限定适配.
+
+配置：Qwen2-0.5B; 四条本地偏好数据；公开 CPO sigmoid CLI，先训练再恢复至四步; FP32; Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时.
+
+对照与容差：独立原生 PyTorch 对照首批输入，按公开 CPO 训练状态关闭 dropout；chosen/rejected logits、loss 和 96 个裁剪后的 LoRA 梯度满足原 atol=0.002、rtol=0.01.
+
+实际工具 / 命令边界：公开 swift rlhf CPO 部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存.
+
+限制：原 7B、BF16、双卡 DeepSpeed 和远端数据配方未测；不表示官方整项通过.
+
+[本地限定证据](cuda-evidence/cpo-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-rlhf-kto-sh"></a>
 
@@ -782,7 +798,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 2 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh); 批次明细待补 | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e)；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次 | 历史通过 · 2 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh)<br>[另行适配批次: simpo-qwen2-four-step](#adaptation-execution-simpo-qwen2-four-step) | 历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -790,11 +806,27 @@
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B, Qwen2-0.5B FP32; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| `simpo-qwen2-four-step` | Qwen2-0.5B, 四条本地偏好数据；公开 SimPO 路由 CLI，部分训练后恢复至四步, FP32, Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时 | 独立原生 PyTorch 对照首批输入；SimPO beta2 gamma1 平均 logprob 边际损失加公开默认 cpo_alpha1 chosen NLL；logits、loss 和 96 个裁剪后 LoRA 梯度满足原 atol=0.002、rtol=0.01 | 仅选定配置的 L1/L2/L3/L4 限定适配; 纯 cpo_alpha0 SimPO 及原 3B、BF16、双卡 DeepSpeed、远端数据配方未测；不表示官方整项通过 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-simpo-sh) |
+| `simpo-qwen2-four-step` | 公开 swift rlhf SimPO 路由部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存 | 两段公开 CLI 子进程和独立 Torch oracle 均退出 0；先前预检退出 2 且保留；fallback 0; [批次摘要](#adaptation-execution-simpo-qwen2-four-step) |
+
+<a id="adaptation-execution-simpo-qwen2-four-step"></a>
+
+### 选定适配批次：simpo-qwen2-four-step
+
+实际选定结果：两段公开 CLI 子进程和独立 Torch oracle 均退出 0；先前预检退出 2 且保留；fallback 0. 仅选定配置的 L1/L2/L3/L4 限定适配.
+
+配置：Qwen2-0.5B; 四条本地偏好数据；公开 SimPO 路由 CLI，部分训练后恢复至四步; FP32; Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时.
+
+对照与容差：独立原生 PyTorch 对照首批输入；SimPO beta2 gamma1 平均 logprob 边际损失加公开默认 cpo_alpha1 chosen NLL；logits、loss 和 96 个裁剪后 LoRA 梯度满足原 atol=0.002、rtol=0.01.
+
+实际工具 / 命令边界：公开 swift rlhf SimPO 路由部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存.
+
+限制：纯 cpo_alpha0 SimPO 及原 3B、BF16、双卡 DeepSpeed、远端数据配方未测；不表示官方整项通过.
+
+[本地限定证据](cuda-evidence/simpo-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-eval-train-eval"></a>
 
