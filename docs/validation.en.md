@@ -680,7 +680,7 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2-0.5B and original Qwen2.5-1.5B BNB NF4; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 recipe evidence](cuda-evidence/quantize-bnb-qwen25-local.md) | Both selected BNB NF4 configurations have bounded L1/L2/L4 evidence; L3 does not apply. The original local-path run added model type and template flags; the other 17 official scripts remain unverified and earlier failures are retained. |
+| NVIDIA / CUDA | Local Qwen2-0.5B, original Qwen2.5-1.5B and BERT BNB NF4; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 recipe evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md) | Three selected BNB NF4 configurations have bounded L1/L2/L4 evidence; L3 does not apply. Two distinct official scripts are represented, neither executed literally; the other 16 scripts remain unverified and earlier failures are retained. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -690,11 +690,13 @@ Selected configurations:
 |---|---|---|---|
 | `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B, BNB 4-bit NF4 with double quantization, Swift ff512877 / 4.5.2; isolated Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes on CUDA: mean absolute error 0.061785 <= 0.10, relative L2 0.016716 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4; L3 does not apply to export-only workflow; Original Qwen2.5-1.5B has a separate bounded batch below; AWQ/GPTQ/FP8, other models and performance remain unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim |
 | `quantize-bnb-qwen25-nf4` | Qwen2.5-1.5B-Instruct, The original bnb.sh model and one fixed five-token input; a complete local copy of the public weights, BNB 4-bit NF4 with double quantization, Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes CUDA: mean absolute logit error 0.027776 <= 0.10, relative L2 0.011126 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4 for the original bnb.sh Qwen2.5-1.5B recipe; L3 does not apply to export-only workflow; The literal shell script was not executed unchanged; 17 other scripts in the linked directory, other models and performance remain unverified; no whole-task pass claim |
+| `quantize-bert-bnb-nf4` | Public Chinese BERT classifier and swift/test_bert LoRA adapter, Two fixed Chinese classification texts with matched tokenizer, tokens, masks and labels, BNB 4-bit NF4, Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes CUDA: maximum absolute logit error 0.004146 <= 0.08, relative L2 0.002840 <= 0.02, both labels equal | Bounded L1/L2/L4 for this BERT BNB configuration; L3 not applicable without training state; The shell script was not executed literally; only bert/bnb.sh is covered. Sixteen other scripts in the 18-script directory remain unverified; no whole-row pass claim |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `quantize-bnb-qwen2-nf4` | Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published | Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained; [batch summary](#adaptation-execution-quantize-bnb-qwen2-nf4) |
 | `quantize-bnb-qwen25-nf4` | Public swift export with the original BNB flags; explicit --model_type qwen2 --template qwen2_5 disambiguate the local model path; complete task-local runner is not published | The selected one-GPU CUDA export, persisted artifact reload and numerical comparison passed; earlier path and template preflight failures are retained; [batch summary](#adaptation-execution-quantize-bnb-qwen25-nf4) |
+| `quantize-bert-bnb-nf4` | Public swift export merged LoRA, exported with --quant_bits 4 --quant_method bnb, then swift infer; local path set seq_cls, dummy template and two labels; machine-specific runner retained privately | Selected one-GPU CUDA merge, export, persisted reload, two-text inference and native numerical comparison exited 0; fallback 0; [batch summary](#adaptation-execution-quantize-bert-bnb-nf4) |
 
 <a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
 
@@ -727,6 +729,22 @@ Actual tool / command boundary: Public swift export with the original BNB flags;
 Limit: The literal shell script was not executed unchanged; 17 other scripts in the linked directory, other models and performance remain unverified; no whole-task pass claim.
 
 [Bounded local evidence](cuda-evidence/quantize-bnb-qwen25-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-quantize-bert-bnb-nf4"></a>
+
+### Selected adapted batch: quantize-bert-bnb-nf4
+
+Actual selected result: Selected one-GPU CUDA merge, export, persisted reload, two-text inference and native numerical comparison exited 0; fallback 0. Bounded L1/L2/L4 for this BERT BNB configuration; L3 not applicable without training state.
+
+Configuration: Public Chinese BERT classifier and swift/test_bert LoRA adapter; Two fixed Chinese classification texts with matched tokenizer, tokens, masks and labels; BNB 4-bit NF4; Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3.
+
+Reference and tolerance: Independent native Torch/BitsAndBytes CUDA: maximum absolute logit error 0.004146 <= 0.08, relative L2 0.002840 <= 0.02, both labels equal.
+
+Actual tool / command boundary: Public swift export merged LoRA, exported with --quant_bits 4 --quant_method bnb, then swift infer; local path set seq_cls, dummy template and two labels; machine-specific runner retained privately.
+
+Limit: The shell script was not executed literally; only bert/bnb.sh is covered. Sixteen other scripts in the 18-script directory remain unverified; no whole-row pass claim.
+
+[Bounded local evidence](cuda-evidence/quantize-bnb-bert-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-rlhf-opsd"></a>
 

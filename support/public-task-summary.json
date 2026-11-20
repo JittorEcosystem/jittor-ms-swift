@@ -392,6 +392,14 @@
             {
               "model": "Qwen2-0.5B",
               "precision": "NF4"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "NF4"
+            },
+            {
+              "model": "BERT",
+              "precision": "NF4"
             }
           ],
           "source_version": "pinned-swift"
