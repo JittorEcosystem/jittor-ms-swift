@@ -225,6 +225,21 @@
       "levels": "此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用",
       "limit": "仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收",
       "source": "cuda-evidence/app-qwen2-loopback-local.md"
+    },
+    {
+      "task": "examples/sampler/distill",
+      "id": "sampler-distill-qwen2-local",
+      "device": "cuda",
+      "model": "本地 Qwen2 约 0.5B 因果语言模型",
+      "input": "八条本地算术样本；每条两个候选；本地教师服务，MathORM，client engine，无 Ray",
+      "precision": "教师服务 FP32；采样端有效精度待公开",
+      "version": "Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认安装栈",
+      "reference": "输出八条，逐条记录生成与 ORM 事件；无独立 PyTorch 数值对照或答案质量验证",
+      "tool": "任务局部 pytest 调用公开 Swift SamplingArguments/sampling_main/DistillSampler，并启动 swift deploy 本地教师；原完整机器专用命令仓外保留",
+      "result": "选定单卡回归 JUnit 1 通过、0 失败、0 跳过，进程退出 0，fallback 0",
+      "levels": "此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用",
+      "limit": "原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数",
+      "source": "cuda-evidence/sampler-distill-qwen2-local.md"
     }
   ]
 }

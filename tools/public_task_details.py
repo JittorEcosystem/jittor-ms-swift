@@ -119,6 +119,14 @@ ENGLISH = {
         'One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0',
         'Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference',
         'Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified'),
+    'sampler-distill-qwen2-local': (
+        'local Qwen2 approximately 0.5B causal language model', 'Eight local arithmetic rows, two candidates each; local teacher service, MathORM, client engine, no Ray',
+        'Teacher service FP32; effective sampling-side precision pending public evidence', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default installed stack not implied',
+        'Eight output rows with generation and ORM events per row; no independent PyTorch numerical reference or answer-quality check',
+        'Task-local pytest called public Swift SamplingArguments/sampling_main/DistillSampler and launched a local swift deploy teacher; full original machine-specific command retained privately',
+        'Selected one-GPU regression JUnit 1 passed, 0 failed, 0 skipped, process exit 0, fallback 0',
+        'Bounded L1/L4 for the public Swift sampling API; L2 not established; L3 not applicable to read-only sampling',
+        'Original four-GPU Ray/cloud, remote competition_math, PRM and math answer quality untested; original full example and upstream tests not executed; no full formal-task pass increment'),
     'sampler-sample-qwen2': (
         'Qwen2-0.5B', 'Two local prompts, two samples each, four JSONL rows; Transformers sampler',
         'FP32', 'Official example index ff512877; tested Swift 4.5.2; downstream source alignment with current pins pending',
@@ -156,6 +164,7 @@ def load_details(task_keys):
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
+            ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:

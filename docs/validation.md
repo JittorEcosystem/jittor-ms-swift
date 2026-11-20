@@ -1393,9 +1393,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2 约 0.5B FP32 教师、八条算术样本、MathORM/client、公开 Swift 采样 API | 部分验证 | [本地限定证据](cuda-evidence/sampler-distill-qwen2-local.md) | 仅适配后单卡 L1/L4 限定通过；缺独立 L2，只读采样 L3 不适用。原 Ray/云端/PRM 配方和当前默认安装栈未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `sampler-distill-qwen2-local` | 本地 Qwen2 约 0.5B 因果语言模型, 八条本地算术样本；每条两个候选；本地教师服务，MathORM，client engine，无 Ray, 教师服务 FP32；采样端有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认安装栈 | 输出八条，逐条记录生成与 ORM 事件；无独立 PyTorch 数值对照或答案质量验证 | 此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用; 原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `sampler-distill-qwen2-local` | 任务局部 pytest 调用公开 Swift SamplingArguments/sampling_main/DistillSampler，并启动 swift deploy 本地教师；原完整机器专用命令仓外保留 | 选定单卡回归 JUnit 1 通过、0 失败、0 跳过，进程退出 0，fallback 0; [批次摘要](#adaptation-execution-sampler-distill-qwen2-local) |
+
+<a id="adaptation-execution-sampler-distill-qwen2-local"></a>
+
+### 选定适配批次：sampler-distill-qwen2-local
+
+实际选定结果：选定单卡回归 JUnit 1 通过、0 失败、0 跳过，进程退出 0，fallback 0. 此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用.
+
+配置：本地 Qwen2 约 0.5B 因果语言模型; 八条本地算术样本；每条两个候选；本地教师服务，MathORM，client engine，无 Ray; 教师服务 FP32；采样端有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认安装栈.
+
+对照与容差：输出八条，逐条记录生成与 ORM 事件；无独立 PyTorch 数值对照或答案质量验证.
+
+实际工具 / 命令边界：任务局部 pytest 调用公开 Swift SamplingArguments/sampling_main/DistillSampler，并启动 swift deploy 本地教师；原完整机器专用命令仓外保留.
+
+限制：原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数.
+
+[本地限定证据](cuda-evidence/sampler-distill-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-sampler-sample"></a>
 

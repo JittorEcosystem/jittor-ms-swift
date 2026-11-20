@@ -1393,9 +1393,35 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Local Qwen2 ~0.5B FP32 teacher, eight arithmetic rows, MathORM/client, public Swift sampling API | Partially verified | [Bounded local evidence](cuda-evidence/sampler-distill-qwen2-local.md) | Only adapted single-GPU L1/L4 are bounded; independent L2 is absent and L3 does not apply to read-only sampling. Original Ray/cloud/PRM recipe and current default installed stack remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `sampler-distill-qwen2-local` | local Qwen2 approximately 0.5B causal language model, Eight local arithmetic rows, two candidates each; local teacher service, MathORM, client engine, no Ray, Teacher service FP32; effective sampling-side precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default installed stack not implied | Eight output rows with generation and ORM events per row; no independent PyTorch numerical reference or answer-quality check | Bounded L1/L4 for the public Swift sampling API; L2 not established; L3 not applicable to read-only sampling; Original four-GPU Ray/cloud, remote competition_math, PRM and math answer quality untested; original full example and upstream tests not executed; no full formal-task pass increment |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `sampler-distill-qwen2-local` | Task-local pytest called public Swift SamplingArguments/sampling_main/DistillSampler and launched a local swift deploy teacher; full original machine-specific command retained privately | Selected one-GPU regression JUnit 1 passed, 0 failed, 0 skipped, process exit 0, fallback 0; [batch summary](#adaptation-execution-sampler-distill-qwen2-local) |
+
+<a id="adaptation-execution-sampler-distill-qwen2-local"></a>
+
+### Selected adapted batch: sampler-distill-qwen2-local
+
+Actual selected result: Selected one-GPU regression JUnit 1 passed, 0 failed, 0 skipped, process exit 0, fallback 0. Bounded L1/L4 for the public Swift sampling API; L2 not established; L3 not applicable to read-only sampling.
+
+Configuration: local Qwen2 approximately 0.5B causal language model; Eight local arithmetic rows, two candidates each; local teacher service, MathORM, client engine, no Ray; Teacher service FP32; effective sampling-side precision pending public evidence; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default installed stack not implied.
+
+Reference and tolerance: Eight output rows with generation and ORM events per row; no independent PyTorch numerical reference or answer-quality check.
+
+Actual tool / command boundary: Task-local pytest called public Swift SamplingArguments/sampling_main/DistillSampler and launched a local swift deploy teacher; full original machine-specific command retained privately.
+
+Limit: Original four-GPU Ray/cloud, remote competition_math, PRM and math answer quality untested; original full example and upstream tests not executed; no full formal-task pass increment.
+
+[Bounded local evidence](cuda-evidence/sampler-distill-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-sampler-sample"></a>
 

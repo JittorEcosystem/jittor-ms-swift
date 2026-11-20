@@ -748,7 +748,14 @@
       "devices": {}
     },
     "examples/sampler/distill": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/sampler/sample": {
       "devices": {
