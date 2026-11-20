@@ -93,6 +93,26 @@ def test_historical_cuda_labels_preserve_reviewed_tested_rows():
         validation = report.validation(registry, titles, lock, english)
         assert ('full L1–L4 suite' if english else '整套 L1–L4') in validation
 
+def test_tested_display_label_keeps_reviewed_status_counts_and_links():
+    registry, titles, lock = report.inputs()
+    for english in (False, True):
+        page = report.support(registry, titles, lock, english)
+        for task in report.REVIEWED_TESTED_CONFIGS:
+            record = registry['tasks'][task]['devices']['cuda']
+            assert record['status'] == 'tested'
+            expected = 'Verified' if english else '已验证'
+            if record['config_count']:
+                count = record['config_count']
+                expected += (' · ' + str(count) +
+                             (' configuration' if count == 1 else ' configurations')
+                             if english else ' · ' + str(count) + ' 配置')
+            line = next(line for line in page.splitlines()
+                        if report.task_url(task, lock) in line)
+            suffix = '.en' if english else ''
+            assert '[' + expected + '](validation' + suffix + '.md#' + report.anchor(task) + ')' in line
+        assert ('Tested config' if english else '已测配置') not in page
+
+
 def test_bert_fixed_configuration_is_bounded_and_linked():
     registry, titles, lock = report.inputs()
     record = registry['tasks']['examples/infer/demo_bert.py']['devices']['cuda']

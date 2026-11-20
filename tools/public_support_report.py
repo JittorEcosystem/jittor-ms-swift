@@ -34,7 +34,7 @@ UNIT_DEVICE_SCENES = {
 def unit_scene(category, device):
     return UNIT_DEVICE_SCENES.get((category, device), UNIT_SCENES[category])
 LABELS = {
-    'tested': ('已测配置','Tested config'),
+    'tested': ('已验证','Verified'),
     'historical': ('历史通过','Historical pass'),
     'pending': ('待复验','Recheck pending'),
     'failed': ('回归失败','Regression failed'),
@@ -111,7 +111,7 @@ def status(record,english):
     text=LABELS[record['status']][int(english)]
     count=record['config_count']
     if count:
-        text+=(' · '+str(count)+(' config' if count==1 else ' configs') if english else ' · '+str(count)+' 配置')
+        text+=(' · '+str(count)+((' configuration' if count==1 else ' configurations') if record['status']=='tested' else (' config' if count==1 else ' configs')) if english else ' · '+str(count)+' 配置')
     return text
 
 def task_url(key,lock):
