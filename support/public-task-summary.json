@@ -695,9 +695,14 @@
     "examples/deploy/bert": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "BERT",
+              "precision": "BF16"
+            }
+          ],
           "source_version": "pinned-swift"
         }
       }

@@ -42,7 +42,10 @@ LABELS = {
     'partial': ('部分验证','Partially verified'),
     'bounded': ('限定验证','Bounded validation'),
 }
-CURRENT_PIN_BOUNDED = {
+REVIEWED_TESTED_CONFIGS = {
+    # The BERT service uses the pinned Swift example with a recorded task-local
+    # Jittor/compat runtime; its device row states that narrower identity.
+    'examples/deploy/bert',
     'examples/eval/train_eval',
     'examples/train/optimizer/muon.sh',
     'examples/train/optimizer/muonclip.sh',
@@ -91,8 +94,8 @@ def inputs():
                 raise ValueError('Unknown public source revision')
     tested={task for task,row in registry['tasks'].items()
             if row['devices'].get('cuda',{}).get('status')=='tested'}
-    if tested != CURRENT_PIN_BOUNDED:
-        raise ValueError('Current-pin bounded status differs from reviewed records')
+    if tested != REVIEWED_TESTED_CONFIGS:
+        raise ValueError('Tested configuration status differs from reviewed records')
     return registry,titles,lock
 
 def unit_totals(unit):
@@ -229,10 +232,10 @@ def validation(registry,titles,lock,english):
                 selected=(('Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0' if english else '本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0') if key=='examples/deploy/seq_cls' else ('Local Qwen2-0.5B FP32, selected source ff512877 and tested Swift 4.5.2' if english else '本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2'))
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
                 boundary=(('Only L1/L4 are bounded; same-runtime direct comparison is not independent PyTorch L2. Current pins and other models remain unverified.' if english else '仅 L1/L4 限定通过；同运行时直接推理对照不是独立 PyTorch L2。当前固定版本与其他模型未验证。') if key=='examples/deploy/seq_cls' else ('Only L1 is bounded; independent L2 and original public CLI L4 are not established. Original four-rank recipe remains unverified.' if english else '仅 L1 限定通过；独立 L2 和原公开 CLI L4 未建立。原四卡配方未验证。'))
-            if dev=='cuda' and key=='examples/deploy/bert' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/deploy/bert' and record['status']=='tested':
                 selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
-                boundary=('Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result.' if english else '仅两条固定中文文本经公开服务与客户端的 L1/L4 已核；独立 L2 证据待另核，L3 不适用。早期失败与其他模型不在本结果内。')
+                boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four selected BNB NF4 configurations and original Qwen2.5-1.5B GPTQ v2; '+revision if english else '四组选定 BNB NF4 配置及原 Qwen2.5-1.5B GPTQ v2；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)'
@@ -260,6 +263,8 @@ def validation(registry,titles,lock,english):
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             elif record['status']=='tested' and key=='examples/infer/demo_reranker.py' and dev=='cuda':
                 boundary=('The fixed linked example is complete for two tested CUDA configurations: the default visual function and the separately invoked text function. Each has bounded L1/L2/L4 evidence; L3 is not applicable. Task-local math attention implements the flash_attention_2 interface; native fused FA2 is unverified. A separate broader core gate failed on baseline/build prerequisites and is outside this example acceptance; other inputs and earlier failures remain visible.' if english else '固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。')
+            elif record['status']=='tested' and key=='examples/deploy/bert' and dev=='cuda':
+                pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested':
                 boundary=('A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified.' if english else '选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')

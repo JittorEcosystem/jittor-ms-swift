@@ -78,12 +78,12 @@ def test_adapted_batches_stay_inside_their_formal_task():
         assert '188171' not in page
 
 
-def test_historical_cuda_labels_preserve_current_pin_bounded_rows():
+def test_historical_cuda_labels_preserve_reviewed_tested_rows():
     registry, titles, lock = report.inputs()
     statuses = {key: row['devices']['cuda']['status']
                 for key, row in registry['tasks'].items() if 'cuda' in row['devices']}
     assert sum(value == 'historical' for value in statuses.values()) == 44
-    assert {key for key, value in statuses.items() if value == 'tested'} == report.CURRENT_PIN_BOUNDED
+    assert {key for key, value in statuses.items() if value == 'tested'} == report.REVIEWED_TESTED_CONFIGS
     reward = registry['tasks']['examples/deploy/reward_model']['devices']['cuda']
     assert (reward['status'], reward['config_count']) == ('historical', 1)
     for english, label in ((False, '历史通过 · 1 配置'), (True, 'Historical pass · 1 config')):

@@ -253,7 +253,7 @@
       "tool": "原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留",
       "result": "选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0",
       "levels": "此选定配置限定 L1/L2/L4；L2 数值证据来自同资产的独立推理批次，不是服务 HTTP logits；无状态服务的 L3 不适用",
-      "limit": "仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收",
+      "limit": "固定链接仅 server.sh 与 client.py，该已测配置的适用 L1/L2/L4 已完成；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或仓库默认 Jittor/compat 固定版本",
       "source": "cuda-evidence/bert-deploy-local.md"
     },
     {

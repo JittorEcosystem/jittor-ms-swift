@@ -1318,7 +1318,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2 | Partially verified | [Bounded local evidence](cuda-evidence/bert-deploy-local.md) | Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result. |
+| NVIDIA / CUDA | Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2 | Tested config · 1 config | [Bounded local evidence](cuda-evidence/bert-deploy-local.md) | The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1326,7 +1326,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `bert-deploy-local` | Local Chinese BERT classifier and swift/test_bert adapter, Two public Chinese texts through the original Swift BERT service and a separate InferClient process, BF16, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied | Independent native Torch 2.11 CUDA logits comparison reused the same model, adapter, tokenizer, BF16 and two texts: matching tokens, masks and labels; max absolute difference 0.01416786 under the original atol 0.08 and rtol 0.02. The service HTTP endpoint returns labels only | Bounded L1/L2/L4 for this configuration; L2 comes from a separate same-asset inference run, not HTTP logits; L3 not applicable to a stateless service; Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified |
+| `bert-deploy-local` | Local Chinese BERT classifier and swift/test_bert adapter, Two public Chinese texts through the original Swift BERT service and a separate InferClient process, BF16, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied | Independent native Torch 2.11 CUDA logits comparison reused the same model, adapter, tokenizer, BF16 and two texts: matching tokens, masks and labels; max absolute difference 0.01416786 under the original atol 0.08 and rtol 0.02. The service HTTP endpoint returns labels only | Bounded L1/L2/L4 for this configuration; L2 comes from a separate same-asset inference run, not HTTP logits; L3 not applicable to a stateless service; The fixed linked server.sh and client.py workflow is complete at this selected configuration under applicable L1/L2/L4; two earlier failures remain recorded. Other models, inputs, precisions, engines and the repository default Jittor/compat pins are unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -1344,7 +1344,7 @@ Reference and tolerance: Independent native Torch 2.11 CUDA logits comparison re
 
 Actual tool / command boundary: Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately.
 
-Limit: Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified.
+Limit: The fixed linked server.sh and client.py workflow is complete at this selected configuration under applicable L1/L2/L4; two earlier failures remain recorded. Other models, inputs, precisions, engines and the repository default Jittor/compat pins are unverified.
 
 [Bounded local evidence](cuda-evidence/bert-deploy-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
