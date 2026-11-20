@@ -249,10 +249,10 @@
       "input": "两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端",
       "precision": "BF16",
       "version": "Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈",
-      "reference": "服务返回两个预期分类标签；独立 PyTorch logits 对照的原件路径尚待总控另核，故本批不登记 L2",
+      "reference": "复用同一模型、adapter、tokenizer、BF16 和两条文本的独立 PyTorch 2.11 CUDA logits 对照；tokens、mask、标签相同；最大绝对差 0.01416786，原阈值 atol 0.08、rtol 0.02。服务 HTTP 本身只返回标签",
       "tool": "原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留",
       "result": "选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0",
-      "levels": "此选定配置限定 L1/L4；L2 待独立原件核验；无状态服务的 L3 不适用",
+      "levels": "此选定配置限定 L1/L2/L4；L2 数值证据来自同资产的独立推理批次，不是服务 HTTP logits；无状态服务的 L3 不适用",
       "limit": "仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收",
       "source": "cuda-evidence/bert-deploy-local.md"
     }

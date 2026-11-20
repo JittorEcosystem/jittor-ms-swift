@@ -5,7 +5,7 @@ This records one selected run of the [public BERT deployment example](https://gi
 | Level | Verified scope |
 |---|---|
 | L1 | Passed: the service loaded 349 model parameters on NVIDIA CUDA, served the selected requests, and reported zero measured fallback before and after. |
-| L2 | Pending independent control audit of the earlier native PyTorch logits record. Matching labels alone do not establish numerical parity. |
+| L2 | Passed for the same pinned base model, adapter, tokenizer, BF16 precision and two fixed texts: an earlier independent native PyTorch 2.11 CUDA run matched token IDs, attention masks and labels; maximum absolute logit difference was 0.01416786 under the original `atol=0.08`, `rtol=0.02`. This numerical result comes from the separate inference run; the service HTTP endpoint returned labels only. |
 | L3 | Not applicable to this stateless classification service. |
 | L4 | Passed for the selected public workflow: unchanged `server.sh` and `client.py` were exercised through a separate `InferClient` process on two fixed Chinese texts. Both expected labels were returned. |
 

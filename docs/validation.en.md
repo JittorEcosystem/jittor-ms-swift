@@ -1228,7 +1228,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `bert-deploy-local` | Local Chinese BERT classifier and swift/test_bert adapter, Two public Chinese texts through the original Swift BERT service and a separate InferClient process, BF16, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied | Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch | Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service; Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified |
+| `bert-deploy-local` | Local Chinese BERT classifier and swift/test_bert adapter, Two public Chinese texts through the original Swift BERT service and a separate InferClient process, BF16, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied | Independent native Torch 2.11 CUDA logits comparison reused the same model, adapter, tokenizer, BF16 and two texts: matching tokens, masks and labels; max absolute difference 0.01416786 under the original atol 0.08 and rtol 0.02. The service HTTP endpoint returns labels only | Bounded L1/L2/L4 for this configuration; L2 comes from a separate same-asset inference run, not HTTP logits; L3 not applicable to a stateless service; Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -1238,11 +1238,11 @@ Selected configurations:
 
 ### Selected adapted batch: bert-deploy-local
 
-Actual selected result: Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0. Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service.
+Actual selected result: Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0. Bounded L1/L2/L4 for this configuration; L2 comes from a separate same-asset inference run, not HTTP logits; L3 not applicable to a stateless service.
 
 Configuration: Local Chinese BERT classifier and swift/test_bert adapter; Two public Chinese texts through the original Swift BERT service and a separate InferClient process; BF16; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied.
 
-Reference and tolerance: Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch.
+Reference and tolerance: Independent native Torch 2.11 CUDA logits comparison reused the same model, adapter, tokenizer, BF16 and two texts: matching tokens, masks and labels; max absolute difference 0.01416786 under the original atol 0.08 and rtol 0.02. The service HTTP endpoint returns labels only.
 
 Actual tool / command boundary: Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately.
 

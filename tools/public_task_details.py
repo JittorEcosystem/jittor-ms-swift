@@ -116,10 +116,10 @@ ENGLISH = {
         'Two public Chinese texts through the original Swift BERT service and a separate InferClient process',
         'BF16',
         'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied',
-        'Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch',
+        'Independent native Torch 2.11 CUDA logits comparison reused the same model, adapter, tokenizer, BF16 and two texts: matching tokens, masks and labels; max absolute difference 0.01416786 under the original atol 0.08 and rtol 0.02. The service HTTP endpoint returns labels only',
         'Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately',
         'Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0',
-        'Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service',
+        'Bounded L1/L2/L4 for this configuration; L2 comes from a separate same-asset inference run, not HTTP logits; L3 not applicable to a stateless service',
         'Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified'),
     'app-qwen2-loopback': (
         'Qwen2-0.5B', 'One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8',
