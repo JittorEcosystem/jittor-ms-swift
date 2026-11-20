@@ -268,8 +268,23 @@
       "tool": "公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开",
       "result": "选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留",
       "levels": "限定 L1/L2/L4；仅导出，L3 不适用",
-      "limit": "原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明",
+      "limit": "原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明",
       "source": "cuda-evidence/quantize-bnb-qwen2-local.md"
+    },
+    {
+      "task": "examples/export/quantize",
+      "id": "quantize-bnb-qwen25-nf4",
+      "device": "cuda",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "input": "原 bnb.sh 模型的完整本地权重；固定五 token 输入",
+      "precision": "BNB 4-bit NF4、双重量化",
+      "version": "Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3",
+      "reference": "独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8",
+      "tool": "公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开",
+      "result": "选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留",
+      "levels": "原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用",
+      "limit": "未逐字执行原 shell 文件；所链接目录其余 17 个脚本、其他模型和性能未验证；不作整项通过声明",
+      "source": "cuda-evidence/quantize-bnb-qwen25-local.md"
     }
   ]
 }

@@ -229,8 +229,9 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result.' if english else '仅两条固定中文文本经公开服务与客户端的 L1/L4 已核；独立 L2 证据待另核，L3 不适用。早期失败与其他模型不在本结果内。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
-                evidence='['+('Bounded BNB NF4 evidence' if english else 'BNB NF4 限定证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)'
-                boundary=('Only local Qwen2-0.5B BNB NF4 export has bounded L1/L2/L4 evidence; L3 does not apply. Original Qwen2.5-1.5B and other quantizers remain unverified; earlier failures are retained.' if english else '仅本地 Qwen2-0.5B BNB NF4 导出有 L1/L2/L4 限定证据；L3 不适用。原 Qwen2.5-1.5B 与其他量化器未验证，早期失败保留。')
+                selected=('Local Qwen2-0.5B and original Qwen2.5-1.5B BNB NF4; '+revision if english else '本地 Qwen2-0.5B 与原 Qwen2.5-1.5B BNB NF4；'+revision)
+                evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 recipe evidence' if english else '原 Qwen2.5 配方证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)'
+                boundary=('Both selected BNB NF4 configurations have bounded L1/L2/L4 evidence; L3 does not apply. The original local-path run added model type and template flags; the other 17 official scripts remain unverified and earlier failures are retained.' if english else '两组选定 BNB NF4 配置有 L1/L2/L4 限定证据，L3 不适用。原配方的本地路径运行增加模型类型和模板参数；其余 17 个官方脚本未验证，早期失败保留。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'

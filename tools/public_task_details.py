@@ -153,7 +153,16 @@ ENGLISH = {
         'Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published',
         'Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained',
         'Bounded L1/L2/L4; L3 does not apply to export-only workflow',
-        'Original Qwen2.5-1.5B, AWQ/GPTQ/FP8, other models and performance unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim'),
+        'Original Qwen2.5-1.5B has a separate bounded batch below; AWQ/GPTQ/FP8, other models and performance remain unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim'),
+    'quantize-bnb-qwen25-nf4': (
+        'Qwen2.5-1.5B-Instruct', 'The original bnb.sh model and one fixed five-token input; a complete local copy of the public weights',
+        'BNB 4-bit NF4 with double quantization',
+        'Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3',
+        'Independent native Torch/BitsAndBytes CUDA: mean absolute logit error 0.027776 <= 0.10, relative L2 0.011126 <= 0.10, Top-10 overlap 10 >= 8',
+        'Public swift export with the original BNB flags; explicit --model_type qwen2 --template qwen2_5 disambiguate the local model path; complete task-local runner is not published',
+        'The selected one-GPU CUDA export, persisted artifact reload and numerical comparison passed; earlier path and template preflight failures are retained',
+        'Bounded L1/L2/L4 for the original bnb.sh Qwen2.5-1.5B recipe; L3 does not apply to export-only workflow',
+        'The literal shell script was not executed unchanged; 17 other scripts in the linked directory, other models and performance remain unverified; no whole-task pass claim'),
 }
 
 
@@ -187,6 +196,7 @@ def load_details(task_keys):
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
+            ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

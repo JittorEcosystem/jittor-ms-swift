@@ -680,7 +680,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B NF4; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [BNB NF4 限定证据](cuda-evidence/quantize-bnb-qwen2-local.md) | 仅本地 Qwen2-0.5B BNB NF4 导出有 L1/L2/L4 限定证据；L3 不适用。原 Qwen2.5-1.5B 与其他量化器未验证，早期失败保留。 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B 与原 Qwen2.5-1.5B BNB NF4；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 配方证据](cuda-evidence/quantize-bnb-qwen25-local.md) | 两组选定 BNB NF4 配置有 L1/L2/L4 限定证据，L3 不适用。原配方的本地路径运行增加模型类型和模板参数；其余 17 个官方脚本未验证，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -688,11 +688,13 @@
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8 | 限定 L1/L2/L4；仅导出，L3 不适用; 原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明 |
+| `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8 | 限定 L1/L2/L4；仅导出，L3 不适用; 原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明 |
+| `quantize-bnb-qwen25-nf4` | Qwen2.5-1.5B-Instruct, 原 bnb.sh 模型的完整本地权重；固定五 token 输入, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8 | 原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用; 未逐字执行原 shell 文件；所链接目录其余 17 个脚本、其他模型和性能未验证；不作整项通过声明 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `quantize-bnb-qwen2-nf4` | 公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen2-nf4) |
+| `quantize-bnb-qwen25-nf4` | 公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen25-nf4) |
 
 <a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
 
@@ -706,9 +708,25 @@
 
 实际工具 / 命令边界：公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开.
 
-限制：原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明.
+限制：原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明.
 
 [本地限定证据](cuda-evidence/quantize-bnb-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-bnb-qwen25-nf4"></a>
+
+### 选定适配批次：quantize-bnb-qwen25-nf4
+
+实际选定结果：选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留. 原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用.
+
+配置：Qwen2.5-1.5B-Instruct; 原 bnb.sh 模型的完整本地权重；固定五 token 输入; BNB 4-bit NF4、双重量化; Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3.
+
+对照与容差：独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8.
+
+实际工具 / 命令边界：公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开.
+
+限制：未逐字执行原 shell 文件；所链接目录其余 17 个脚本、其他模型和性能未验证；不作整项通过声明.
+
+[本地限定证据](cuda-evidence/quantize-bnb-qwen25-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-rlhf-opsd"></a>
 
