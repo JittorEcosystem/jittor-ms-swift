@@ -95,6 +95,14 @@ ENGLISH = {
         'Both public CLI subprocesses exited 0; corrected independent Torch oracle exited 0; the enclosing earlier step failed at the old oracle and remains failed; fallback 0',
         'Bounded adapted L1/L2/L3/L4 for this selected configuration only',
         'The original 7B, BF16, two-GPU DeepSpeed and remote dataset recipe is untested; this does not certify the full official task'),
+    'simpo-qwen2-four-step': (
+        'Qwen2-0.5B', 'Four local preference rows; public SimPO-routed CLI, partial run and resume to four steps',
+        'FP32', 'Swift ff512877; Jittor/compat 507742d; selected one-GPU CUDA runtime',
+        'Independent native PyTorch on the captured first batch; SimPO beta 2 gamma 1 average-logprob margin plus public-default cpo_alpha 1 chosen NLL; logits, loss and 96 clipped LoRA gradients within unchanged atol=0.002, rtol=0.01',
+        'Public swift rlhf SimPO-routed partial/resume CLI; task-local independent Torch oracle; complete original machine-specific commands are retained privately',
+        'Both public CLI subprocesses and independent Torch oracle exited 0; earlier preflight exit 2 preserved; fallback 0',
+        'Bounded adapted L1/L2/L3/L4 for this selected configuration only',
+        'Pure cpo_alpha 0 SimPO and the original 3B, BF16, two-GPU DeepSpeed and remote dataset recipe are untested; this does not certify the full official task'),
 }
 
 
@@ -119,9 +127,10 @@ def load_details(task_keys):
         public_blob = re.fullmatch(
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
-        local_evidence = (row['id'] == 'cpo-qwen2-four-step' and
-                          row['source'] == 'cuda-evidence/cpo-qwen2-local.md' and
-                          (ROOT / 'docs' / row['source']).is_file())
+        local_evidence = (row['id'], row['source']) in {
+            ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
+            ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
+        } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')
         for field in FIELDS:

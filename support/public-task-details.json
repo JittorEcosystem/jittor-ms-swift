@@ -165,6 +165,21 @@
       "levels": "仅选定配置的 L1/L2/L3/L4 限定适配",
       "limit": "原 7B、BF16、双卡 DeepSpeed 和远端数据配方未测；不表示官方整项通过",
       "source": "cuda-evidence/cpo-qwen2-local.md"
+    },
+    {
+      "task": "examples/train/rlhf/simpo.sh",
+      "id": "simpo-qwen2-four-step",
+      "device": "cuda",
+      "model": "Qwen2-0.5B",
+      "input": "四条本地偏好数据；公开 SimPO 路由 CLI，部分训练后恢复至四步",
+      "precision": "FP32",
+      "version": "Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时",
+      "reference": "独立原生 PyTorch 对照首批输入；SimPO beta2 gamma1 平均 logprob 边际损失加公开默认 cpo_alpha1 chosen NLL；logits、loss 和 96 个裁剪后 LoRA 梯度满足原 atol=0.002、rtol=0.01",
+      "tool": "公开 swift rlhf SimPO 路由部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存",
+      "result": "两段公开 CLI 子进程和独立 Torch oracle 均退出 0；先前预检退出 2 且保留；fallback 0",
+      "levels": "仅选定配置的 L1/L2/L3/L4 限定适配",
+      "limit": "纯 cpo_alpha0 SimPO 及原 3B、BF16、双卡 DeepSpeed、远端数据配方未测；不表示官方整项通过",
+      "source": "cuda-evidence/simpo-qwen2-local.md"
     }
   ]
 }
