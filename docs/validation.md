@@ -1566,13 +1566,13 @@
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 本地 Qwen2.5-1.5B-Instruct；显式指定 qwen2 模型类型和 qwen2_5 模板，仅导出 Modelfile | CPU 导出限定验证 | [CPU 导出限定证据](cuda-evidence/ollama-cpu-modelfile-local.md) | 候选端与独立原生 Torch 导出的 Modelfile 字节一致。导出未使用 CUDA；GGUF 转换、Ollama create/run、服务行为及 NVIDIA/CUDA 项均未验证。 |
+| CPU | 本地 Qwen2.5-1.5B-Instruct；显式指定 qwen2 模型类型和 qwen2_5 模板，仅导出 Modelfile | 链接内导出 case 在 CPU 通过 | [CPU 原始导出证据](cuda-evidence/ollama-cpu-modelfile-local.md) | 链接内唯一导出入口与独立原生 Torch 生成逐字节一致的 Modelfile；程序实际用卡 0。CUDA 未验证；Ollama create/run 与 GGUF 转换属于独立流程。 |
 | NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
 
-已选 CPU 限定配置：原公开 `swift export --to_ollama true` 路径使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`。候选端与独立原生 Torch Swift 导出均退出 0，所产 516 字节 Modelfile 完全一致；模型目录与输出路径由执行者提供。此前零卡资源申请拒绝及两次模板选择失败均保留于仓外原件。本批未测试 CUDA 模型计算、GGUF 转换或 Ollama 运行时。
+固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。
 
 <a id="examples-export-push-to-hub-sh"></a>
 

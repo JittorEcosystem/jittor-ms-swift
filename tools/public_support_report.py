@@ -131,6 +131,7 @@ def support(registry,titles,lock,english):
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
         lines.append('| ['+title['en' if english else 'zh']+']('+task_url(key,lock)+') | '+' | '.join(cells)+' |')
+    lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
     return '\n'.join(lines)+'\n'
 
 def unit_lines(registry,english):
@@ -184,9 +185,9 @@ def validation(registry,titles,lock,english):
             if not record:
                 if key=='examples/export/ollama.sh' and dev=='cpu':
                     selected=('Local Qwen2.5-1.5B-Instruct; Modelfile-only export with explicit qwen2 model type and qwen2_5 template' if english else '本地 Qwen2.5-1.5B-Instruct；显式指定 qwen2 模型类型和 qwen2_5 模板，仅导出 Modelfile')
-                    evidence='['+('Bounded CPU export evidence' if english else 'CPU 导出限定证据')+'](cuda-evidence/ollama-cpu-modelfile-local.md)'
-                    boundary=('Candidate and independent native Torch exports produced identical Modelfiles. The export used no CUDA; GGUF conversion, Ollama create/run, service behavior and the NVIDIA/CUDA row are unverified.' if english else '候选端与独立原生 Torch 导出的 Modelfile 字节一致。导出未使用 CUDA；GGUF 转换、Ollama create/run、服务行为及 NVIDIA/CUDA 项均未验证。')
-                    lines.append('| CPU | '+selected+' | '+('Bounded CPU export' if english else 'CPU 导出限定验证')+' | '+evidence+' | '+boundary+' |')
+                    evidence='['+('Original CPU export evidence' if english else 'CPU 原始导出证据')+'](cuda-evidence/ollama-cpu-modelfile-local.md)'
+                    boundary=('The sole linked export entrypoint produced a byte-identical Modelfile against independent native Torch; program GPUs: 0. CUDA is unverified; Ollama create/run and GGUF conversion are separate workflows.' if english else '链接内唯一导出入口与独立原生 Torch 生成逐字节一致的 Modelfile；程序实际用卡 0。CUDA 未验证；Ollama create/run 与 GGUF 转换属于独立流程。')
+                    lines.append('| CPU | '+selected+' | '+('Linked export case passed on CPU' if english else '链接内导出 case 在 CPU 通过')+' | '+evidence+' | '+boundary+' |')
                     continue
                 lines.append('| '+NAMES[dev]+' | '+('No accepted selected configuration' if english else '尚无已验收选定配置')+' | '+status(None,english)+' | — | '+('No device-wide claim' if english else '不作设备整体通过声明')+' |')
                 continue
@@ -259,7 +260,7 @@ def validation(registry,titles,lock,english):
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
                    (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
-            lines += ['', ('Selected CPU-only configuration: the original public `swift export --to_ollama true` path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The model directory and output paths are caller-provided. The earlier zero-GPU allocation refusal and two failed template-selection attempts remain recorded outside this public page. No CUDA model computation, GGUF conversion or Ollama runtime was tested.' if english else '已选 CPU 限定配置：原公开 `swift export --to_ollama true` 路径使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`。候选端与独立原生 Torch Swift 导出均退出 0，所产 516 字节 Modelfile 完全一致；模型目录与输出路径由执行者提供。此前零卡资源申请拒绝及两次模板选择失败均保留于仓外原件。本批未测试 CUDA 模型计算、GGUF 转换或 Ollama 运行时。'), '']
+            lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
