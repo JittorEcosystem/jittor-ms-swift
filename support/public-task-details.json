@@ -328,7 +328,7 @@
       "tool": "固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留",
       "result": "选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留",
       "levels": "原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用",
-      "limit": "仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；视觉模型另有独立限定记录，其他输入与完整功能行未验证",
+      "limit": "仅一组文本输入；固定文件的文本函数虽默认注释但已单独调用。flash_attention_2 接口由任务局部 math 后端适配；其他输入、原生 fused FA2 与更广 core 门不在本次验收内",
       "source": "cuda-evidence/reranker-infer-qwen3-text-local.md"
     },
     {
@@ -358,7 +358,7 @@
       "tool": "固定源码 run_qwen3_vl_reranker 函数；完整公开权重与官方图像由核验过的本地副本提供；任务局部 math attention 兼容层及机器专用启动器仓外保留",
       "result": "单卡 CUDA 视觉函数与独立原生 CUDA eager 对照均退出 0；fallback 0；早期 GQA/导入失败及 SDPA 数值超阈值失败保留",
       "levels": "原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用",
-      "limit": "仅一组图文输入；flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FlashAttention。原生 SDPA 对照曾超出 0.01 阈值，eager 对照在阈值不变下通过；其他输入与完整后端覆盖未验证，整行保持部分验证",
+      "limit": "仅一组图文输入；这是固定文件直接运行的默认函数。flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FA2。原生 SDPA 对照曾超出 0.01 阈值，独立 eager 对照在阈值不变下通过；其他输入与更广 core 门不在本次验收内",
       "source": "cuda-evidence/reranker-infer-qwen3-vl-local.md"
     }
   ]

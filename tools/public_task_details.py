@@ -153,7 +153,7 @@ ENGLISH = {
         'Pinned run_qwen3_reranker public function with verified local public weights and explicit qwen3_reranker type for path disambiguation; task-local launcher and full machine command retained privately',
         'Selected one-GPU CUDA candidate and independent CPU reference both exited zero; fallback 0; earlier startup failures retained',
         'Bounded L1/L2/L4 for the original Qwen3 text recipe; L3 not applicable without training state',
-        'One text input only; flash_attention_2 API adapted with a task-local math backend; the visual model has a separate bounded record, while other inputs and whole row remain unverified'),
+        'One text input only; the text function is commented out in the default file but was invoked separately. The flash_attention_2 API uses a task-local math backend; other inputs, native fused FA2 and broader core checks are outside this acceptance'),
     'reranker-qwen3-vl-visual': (
         'Original public Qwen3-VL-Reranker-2B weights and official image',
         'One multimodal input from the pinned run_qwen3_vl_reranker function; candidate and reference use the same tensors',
@@ -162,7 +162,7 @@ ENGLISH = {
         'Pinned run_qwen3_vl_reranker function with verified local public weights and official image; task-local math attention compatibility and machine-specific launcher retained privately',
         'One-GPU CUDA visual function and independent native CUDA eager reference both exited zero; fallback 0; earlier GQA/import and SDPA numerical failures retained',
         'Bounded L1/L2/L4 for one original Qwen3-VL visual input; L3 not applicable without training state',
-        'One multimodal input only; flash_attention_2 API adapted with task-local math backend, without a fused FlashAttention claim. A native SDPA comparison exceeded the 0.01 tolerance; eager passed without changing it. Other inputs and full backend coverage remain unverified; whole row stays partial'),
+        'One multimodal input only; this is the default function when the fixed file runs directly. The flash_attention_2 API uses a task-local math backend, without a native fused FA2 claim. A native SDPA comparison exceeded the 0.01 tolerance; independent eager passed without changing it. Other inputs and broader core checks are outside this acceptance'),
     'quantize-bnb-reward-nf4': (
         'Original public Shanghai_AI_Laboratory/internlm2-1_8b-reward weights',
         'First 1000 public alpaca-gpt4-data-zh rows with max_batch_size 16; two fixed Chinese texts for independent numerical comparison',

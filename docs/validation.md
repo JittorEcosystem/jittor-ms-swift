@@ -1715,7 +1715,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [原始文本限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>[原始视觉限定证据](cuda-evidence/reranker-infer-qwen3-vl-local.md) | 两个官方函数各一组固定输入有 L1/L2/L4 限定证据，L3 不适用。任务局部 math attention 适配 flash_attention_2 接口；原生 fused FlashAttention 与其他输入未验证。早期失败保留，整行仍为部分验证。 |
+| NVIDIA / CUDA | 原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 2 配置 | [原始文本限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>[原始视觉限定证据](cuda-evidence/reranker-infer-qwen3-vl-local.md) | 固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1723,8 +1723,8 @@
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `reranker-qwen3-text` | Qwen3-Reranker-4B 原始公开权重, 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID, FP16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照 | 独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005 | 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；视觉模型另有独立限定记录，其他输入与完整功能行未验证 |
-| `reranker-qwen3-vl-visual` | Qwen3-VL-Reranker-2B 原始公开权重及官方图像, 固定源码 run_qwen3_vl_reranker 的一组图文输入；候选与参考复用相同的多模态张量, BF16, Swift ff512877 / 4.5.2；Jittor/compat 源码 1d45b307；独立 PyTorch 2.11 CUDA eager 对照 | 独立原生 PyTorch CUDA eager 同张量打分 0.7772998800；适配侧 0.7742131352；绝对差 0.0030867457 ≤ 0.01 | 原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组图文输入；flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FlashAttention。原生 SDPA 对照曾超出 0.01 阈值，eager 对照在阈值不变下通过；其他输入与完整后端覆盖未验证，整行保持部分验证 |
+| `reranker-qwen3-text` | Qwen3-Reranker-4B 原始公开权重, 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID, FP16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照 | 独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005 | 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组文本输入；固定文件的文本函数虽默认注释但已单独调用。flash_attention_2 接口由任务局部 math 后端适配；其他输入、原生 fused FA2 与更广 core 门不在本次验收内 |
+| `reranker-qwen3-vl-visual` | Qwen3-VL-Reranker-2B 原始公开权重及官方图像, 固定源码 run_qwen3_vl_reranker 的一组图文输入；候选与参考复用相同的多模态张量, BF16, Swift ff512877 / 4.5.2；Jittor/compat 源码 1d45b307；独立 PyTorch 2.11 CUDA eager 对照 | 独立原生 PyTorch CUDA eager 同张量打分 0.7772998800；适配侧 0.7742131352；绝对差 0.0030867457 ≤ 0.01 | 原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组图文输入；这是固定文件直接运行的默认函数。flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FA2。原生 SDPA 对照曾超出 0.01 阈值，独立 eager 对照在阈值不变下通过；其他输入与更广 core 门不在本次验收内 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
@@ -1743,7 +1743,7 @@
 
 实际工具 / 命令边界：固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留.
 
-限制：仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；视觉模型另有独立限定记录，其他输入与完整功能行未验证.
+限制：仅一组文本输入；固定文件的文本函数虽默认注释但已单独调用。flash_attention_2 接口由任务局部 math 后端适配；其他输入、原生 fused FA2 与更广 core 门不在本次验收内.
 
 [本地限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
@@ -1759,7 +1759,7 @@
 
 实际工具 / 命令边界：固定源码 run_qwen3_vl_reranker 函数；完整公开权重与官方图像由核验过的本地副本提供；任务局部 math attention 兼容层及机器专用启动器仓外保留.
 
-限制：仅一组图文输入；flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FlashAttention。原生 SDPA 对照曾超出 0.01 阈值，eager 对照在阈值不变下通过；其他输入与完整后端覆盖未验证，整行保持部分验证.
+限制：仅一组图文输入；这是固定文件直接运行的默认函数。flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FA2。原生 SDPA 对照曾超出 0.01 阈值，独立 eager 对照在阈值不变下通过；其他输入与更广 core 门不在本次验收内.
 
 [本地限定证据](cuda-evidence/reranker-infer-qwen3-vl-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
