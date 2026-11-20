@@ -150,6 +150,21 @@
       "levels": "L1 限定适配；L2/L3/L4 未验证",
       "limit": "未覆盖外层 swift 分发器、流式生成、服务并发、其他引擎或答案质量；先前失败仍保留",
       "source": "https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/6c3b44b6729c90f0e49b050bae3a1b8f74f10524"
+    },
+    {
+      "task": "examples/train/rlhf/cpo.sh",
+      "id": "cpo-qwen2-four-step",
+      "device": "cuda",
+      "model": "Qwen2-0.5B",
+      "input": "四条本地偏好数据；公开 CPO sigmoid CLI，先训练再恢复至四步",
+      "precision": "FP32",
+      "version": "Swift ff512877；Jittor/compat 507742d；选定单卡 CUDA 运行时",
+      "reference": "独立原生 PyTorch 对照首批输入，按公开 CPO 训练状态关闭 dropout；chosen/rejected logits、loss 和 96 个裁剪后的 LoRA 梯度满足原 atol=0.002、rtol=0.01",
+      "tool": "公开 swift rlhf CPO 部分训练与恢复 CLI；任务局部独立 Torch oracle；含机器路径的原始完整命令仓外留存",
+      "result": "两段公开 CLI 子进程均退出 0，修正后的独立 Torch oracle 退出 0；旧 oracle 导致的外层失败仍保留；fallback 0",
+      "levels": "仅选定配置的 L1/L2/L3/L4 限定适配",
+      "limit": "原 7B、BF16、双卡 DeepSpeed 和远端数据配方未测；不表示官方整项通过",
+      "source": "cuda-evidence/cpo-qwen2-local.md"
     }
   ]
 }

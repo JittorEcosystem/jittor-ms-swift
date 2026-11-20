@@ -690,7 +690,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e); separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh)<br>[Separate adapted batch: cpo-qwen2-four-step](#adaptation-execution-cpo-qwen2-four-step) | Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -698,11 +698,27 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| `cpo-qwen2-four-step` | Qwen2-0.5B, Four local preference rows; public CPO sigmoid CLI, partial run and resume to four steps, FP32, Swift ff512877; Jittor/compat 507742d; selected one-GPU CUDA runtime | Independent native PyTorch on the captured first batch, with public CPO dropout disabled; chosen/rejected logits, loss and 96 clipped LoRA gradients within unchanged atol=0.002, rtol=0.01 | Bounded adapted L1/L2/L3/L4 for this selected configuration only; The original 7B, BF16, two-GPU DeepSpeed and remote dataset recipe is untested; this does not certify the full official task |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-cpo-sh) |
+| `cpo-qwen2-four-step` | Public swift rlhf CPO partial/resume CLI; task-local independent Torch oracle; complete original machine-specific commands are retained privately | Both public CLI subprocesses exited 0; corrected independent Torch oracle exited 0; the enclosing earlier step failed at the old oracle and remains failed; fallback 0; [batch summary](#adaptation-execution-cpo-qwen2-four-step) |
+
+<a id="adaptation-execution-cpo-qwen2-four-step"></a>
+
+### Selected adapted batch: cpo-qwen2-four-step
+
+Actual selected result: Both public CLI subprocesses exited 0; corrected independent Torch oracle exited 0; the enclosing earlier step failed at the old oracle and remains failed; fallback 0. Bounded adapted L1/L2/L3/L4 for this selected configuration only.
+
+Configuration: Qwen2-0.5B; Four local preference rows; public CPO sigmoid CLI, partial run and resume to four steps; FP32; Swift ff512877; Jittor/compat 507742d; selected one-GPU CUDA runtime.
+
+Reference and tolerance: Independent native PyTorch on the captured first batch, with public CPO dropout disabled; chosen/rejected logits, loss and 96 clipped LoRA gradients within unchanged atol=0.002, rtol=0.01.
+
+Actual tool / command boundary: Public swift rlhf CPO partial/resume CLI; task-local independent Torch oracle; complete original machine-specific commands are retained privately.
+
+Limit: The original 7B, BF16, two-GPU DeepSpeed and remote dataset recipe is untested; this does not certify the full official task.
+
+[Bounded local evidence](cuda-evidence/cpo-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-rlhf-kto-sh"></a>
 

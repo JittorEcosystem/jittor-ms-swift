@@ -87,6 +87,14 @@ ENGLISH = {
         'Strict pytest 1 passed, 0 failed, 0 skipped; fallback 0',
         'Bounded adapted L1; L2/L3/L4 unverified',
         'Outer swift dispatcher, streaming generation, server concurrency, other engines and answer quality untested; earlier failure preserved'),
+    'cpo-qwen2-four-step': (
+        'Qwen2-0.5B', 'Four local preference rows; public CPO sigmoid CLI, partial run and resume to four steps',
+        'FP32', 'Swift ff512877; Jittor/compat 507742d; selected one-GPU CUDA runtime',
+        'Independent native PyTorch on the captured first batch, with public CPO dropout disabled; chosen/rejected logits, loss and 96 clipped LoRA gradients within unchanged atol=0.002, rtol=0.01',
+        'Public swift rlhf CPO partial/resume CLI; task-local independent Torch oracle; complete original machine-specific commands are retained privately',
+        'Both public CLI subprocesses exited 0; corrected independent Torch oracle exited 0; the enclosing earlier step failed at the old oracle and remains failed; fallback 0',
+        'Bounded adapted L1/L2/L3/L4 for this selected configuration only',
+        'The original 7B, BF16, two-GPU DeepSpeed and remote dataset recipe is untested; this does not certify the full official task'),
 }
 
 
@@ -111,7 +119,10 @@ def load_details(task_keys):
         public_blob = re.fullmatch(
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
-        if row['source'] != old and not public_blob:
+        local_evidence = (row['id'] == 'cpo-qwen2-four-step' and
+                          row['source'] == 'cuda-evidence/cpo-qwen2-local.md' and
+                          (ROOT / 'docs' / row['source']).is_file())
+        if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')
         for field in FIELDS:
             value = row[field]
