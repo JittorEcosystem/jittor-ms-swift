@@ -210,6 +210,21 @@
       "levels": "L1 限定通过；L2 未建立，推理任务 L3 不适用，原公开 CLI 的 L4 未建立",
       "limit": "原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数",
       "source": "cuda-evidence/sampler-sample-qwen2-local.md"
+    },
+    {
+      "task": "examples/app",
+      "id": "app-qwen2-loopback",
+      "device": "cuda",
+      "model": "Qwen2-0.5B",
+      "input": "单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8",
+      "precision": "实跑有效精度待公开",
+      "version": "Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本",
+      "reference": "确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照",
+      "tool": "公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留",
+      "result": "单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0",
+      "levels": "此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用",
+      "limit": "仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收",
+      "source": "cuda-evidence/app-qwen2-loopback-local.md"
     }
   ]
 }

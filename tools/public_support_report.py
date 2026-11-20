@@ -74,7 +74,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/app')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -226,6 +226,10 @@ def validation(registry,titles,lock,english):
                     boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
                 else:
                     boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
+            if dev=='cuda' and key=='examples/app' and record['status']=='partial':
+                selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
+                evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
+                boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
             if record['status']=='failed':boundary=('Latest adapted regression failed; prior result and failure remain in the fixed record. No pass promoted.' if english else '最新适配回归失败；旧版保留既有结果及失败，不提升通过状态。')
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             elif record['status']=='tested':
@@ -235,7 +239,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/app') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',

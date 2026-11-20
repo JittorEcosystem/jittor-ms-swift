@@ -111,6 +111,14 @@ ENGLISH = {
         'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained',
         'Bounded L1/L4 pass; L2 not established; L3 not applicable to inference',
         'Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified'),
+    'app-qwen2-loopback': (
+        'Qwen2-0.5B', 'One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8',
+        'Tested effective precision pending public evidence', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied',
+        'Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison',
+        'Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately',
+        'One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0',
+        'Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference',
+        'Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified'),
     'sampler-sample-qwen2': (
         'Qwen2-0.5B', 'Two local prompts, two samples each, four JSONL rows; Transformers sampler',
         'FP32', 'Official example index ff512877; tested Swift 4.5.2; downstream source alignment with current pins pending',
@@ -148,6 +156,7 @@ def load_details(task_keys):
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
+            ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

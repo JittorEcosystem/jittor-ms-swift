@@ -641,9 +641,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2 | 部分验证 | [本地限定证据](cuda-evidence/app-qwen2-loopback-local.md) | 仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
+
+<a id="adaptation-execution-app-qwen2-loopback"></a>
+
+### 选定适配批次：app-qwen2-loopback
+
+实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
+
+配置：Qwen2-0.5B; 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8; 实跑有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本.
+
+对照与容差：确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照.
+
+实际工具 / 命令边界：公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留.
+
+限制：仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收.
+
+[本地限定证据](cuda-evidence/app-qwen2-loopback-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-export-quantize"></a>
 

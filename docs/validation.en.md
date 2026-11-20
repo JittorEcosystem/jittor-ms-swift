@@ -641,9 +641,35 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2 | Partially verified | [Bounded local evidence](cuda-evidence/app-qwen2-loopback-local.md) | Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `app-qwen2-loopback` | Qwen2-0.5B, One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8, Tested effective precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied | Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison | Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference; Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `app-qwen2-loopback` | Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately | One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0; [batch summary](#adaptation-execution-app-qwen2-loopback) |
+
+<a id="adaptation-execution-app-qwen2-loopback"></a>
+
+### Selected adapted batch: app-qwen2-loopback
+
+Actual selected result: One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0. Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference.
+
+Configuration: Qwen2-0.5B; One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8; Tested effective precision pending public evidence; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied.
+
+Reference and tolerance: Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison.
+
+Actual tool / command boundary: Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately.
+
+Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified.
+
+[Bounded local evidence](cuda-evidence/app-qwen2-loopback-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-export-quantize"></a>
 
