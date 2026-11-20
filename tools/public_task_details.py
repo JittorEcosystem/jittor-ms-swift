@@ -145,6 +145,15 @@ ENGLISH = {
         'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; four JSONL rows; fallback 0',
         'Bounded L1 pass; L2 not established; L3 not applicable to inference; original public CLI L4 not established',
         'Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic quality are untested; no full-task formal-pass increment'),
+    'reranker-qwen3-text': (
+        'Original public Qwen3-Reranker-4B weights',
+        'One fixed query/document from the official text function, 85 encoded tokens; local weights path only replaces remote model ID',
+        'FP16', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 507742d; independent PyTorch 2.11 CPU reference',
+        'Independent native PyTorch CPU score 0.9982008934 versus CUDA 0.9982177615; absolute difference 0.0000168681 <= 0.005',
+        'Pinned run_qwen3_reranker public function with verified local public weights and explicit qwen3_reranker type for path disambiguation; task-local launcher and full machine command retained privately',
+        'Selected one-GPU CUDA candidate and independent CPU reference both exited zero; fallback 0; earlier startup failures retained',
+        'Bounded L1/L2/L4 for the original Qwen3 text recipe; L3 not applicable without training state',
+        'One text input only; flash_attention_2 API adapted with a task-local math backend; official visual recipe, other inputs and whole row unverified'),
     'quantize-bnb-qwen2-nf4': (
         'Qwen2-0.5B', 'Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B',
         'BNB 4-bit NF4 with double quantization',
@@ -205,6 +214,7 @@ def load_details(task_keys):
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
+            ('reranker-qwen3-text', 'cuda-evidence/reranker-infer-qwen3-text-local.md'),
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
             ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),

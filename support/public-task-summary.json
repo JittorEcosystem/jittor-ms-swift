@@ -833,7 +833,19 @@
       "devices": {}
     },
     "examples/infer/demo_reranker.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen3-Reranker-4B",
+              "precision": "FP16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_reward_model.py": {
       "devices": {

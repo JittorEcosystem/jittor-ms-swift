@@ -74,7 +74,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -82,7 +82,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B'}:
                     raise ValueError('Unknown public model family')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
@@ -244,6 +244,10 @@ def validation(registry,titles,lock,english):
                     boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
                 else:
                     boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
+            if dev=='cuda' and key=='examples/infer/demo_reranker.py' and record['status']=='partial':
+                selected=('Original Qwen3-Reranker-4B text model, FP16; '+revision if english else '原始 Qwen3-Reranker-4B 文本模型，FP16；'+revision)
+                evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)'
+                boundary=('One fixed text input passed L1/L2/L4 against independent PyTorch CPU; L3 does not apply. The visual recipe, other inputs and full row remain unverified; earlier failures remain recorded.' if english else '一组固定文本输入与独立 PyTorch CPU 对照限定通过 L1/L2/L4；L3 不适用。视觉配方、其他输入与整行未验证；早期失败保留。')
             if dev=='cuda' and key=='examples/app' and record['status']=='partial':
                 selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
@@ -261,7 +265,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
         if recorded:

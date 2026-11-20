@@ -1679,9 +1679,35 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original Qwen3-Reranker-4B text model, FP16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded original text evidence](cuda-evidence/reranker-infer-qwen3-text-local.md) | One fixed text input passed L1/L2/L4 against independent PyTorch CPU; L3 does not apply. The visual recipe, other inputs and full row remain unverified; earlier failures remain recorded. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `reranker-qwen3-text` | Original public Qwen3-Reranker-4B weights, One fixed query/document from the official text function, 85 encoded tokens; local weights path only replaces remote model ID, FP16, Swift ff512877 / 4.5.2; task-local Jittor/compat 507742d; independent PyTorch 2.11 CPU reference | Independent native PyTorch CPU score 0.9982008934 versus CUDA 0.9982177615; absolute difference 0.0000168681 <= 0.005 | Bounded L1/L2/L4 for the original Qwen3 text recipe; L3 not applicable without training state; One text input only; flash_attention_2 API adapted with a task-local math backend; official visual recipe, other inputs and whole row unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `reranker-qwen3-text` | Pinned run_qwen3_reranker public function with verified local public weights and explicit qwen3_reranker type for path disambiguation; task-local launcher and full machine command retained privately | Selected one-GPU CUDA candidate and independent CPU reference both exited zero; fallback 0; earlier startup failures retained; [batch summary](#adaptation-execution-reranker-qwen3-text) |
+
+<a id="adaptation-execution-reranker-qwen3-text"></a>
+
+### Selected adapted batch: reranker-qwen3-text
+
+Actual selected result: Selected one-GPU CUDA candidate and independent CPU reference both exited zero; fallback 0; earlier startup failures retained. Bounded L1/L2/L4 for the original Qwen3 text recipe; L3 not applicable without training state.
+
+Configuration: Original public Qwen3-Reranker-4B weights; One fixed query/document from the official text function, 85 encoded tokens; local weights path only replaces remote model ID; FP16; Swift ff512877 / 4.5.2; task-local Jittor/compat 507742d; independent PyTorch 2.11 CPU reference.
+
+Reference and tolerance: Independent native PyTorch CPU score 0.9982008934 versus CUDA 0.9982177615; absolute difference 0.0000168681 <= 0.005.
+
+Actual tool / command boundary: Pinned run_qwen3_reranker public function with verified local public weights and explicit qwen3_reranker type for path disambiguation; task-local launcher and full machine command retained privately.
+
+Limit: One text input only; flash_attention_2 API adapted with a task-local math backend; official visual recipe, other inputs and whole row unverified.
+
+[Bounded local evidence](cuda-evidence/reranker-infer-qwen3-text-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-demo-reward-model-py"></a>
 

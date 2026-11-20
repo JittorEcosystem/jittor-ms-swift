@@ -1679,9 +1679,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 原始 Qwen3-Reranker-4B 文本模型，FP16；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [原始文本限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md) | 一组固定文本输入与独立 PyTorch CPU 对照限定通过 L1/L2/L4；L3 不适用。视觉配方、其他输入与整行未验证；早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `reranker-qwen3-text` | Qwen3-Reranker-4B 原始公开权重, 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID, FP16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照 | 独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005 | 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；官方视觉模型、其他输入与完整功能行未验证 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `reranker-qwen3-text` | 固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留 | 选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留; [批次摘要](#adaptation-execution-reranker-qwen3-text) |
+
+<a id="adaptation-execution-reranker-qwen3-text"></a>
+
+### 选定适配批次：reranker-qwen3-text
+
+实际选定结果：选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留. 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用.
+
+配置：Qwen3-Reranker-4B 原始公开权重; 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID; FP16; Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照.
+
+对照与容差：独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005.
+
+实际工具 / 命令边界：固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留.
+
+限制：仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；官方视觉模型、其他输入与完整功能行未验证.
+
+[本地限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-demo-reward-model-py"></a>
 

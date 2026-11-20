@@ -300,6 +300,21 @@
       "levels": "此 BERT BNB 配置限定 L1/L2/L4；无训练状态，L3 不适用",
       "limit": "原脚本未逐字执行；仅覆盖 bert/bnb.sh 这一官方例子。固定目录 18 个脚本中另外 16 个仍未验证；与既有 bnb.sh 两个选定配置分列，不作整行通过声明",
       "source": "cuda-evidence/quantize-bnb-bert-local.md"
+    },
+    {
+      "task": "examples/infer/demo_reranker.py",
+      "id": "reranker-qwen3-text",
+      "device": "cuda",
+      "model": "Qwen3-Reranker-4B 原始公开权重",
+      "input": "官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID",
+      "precision": "FP16",
+      "version": "Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照",
+      "reference": "独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005",
+      "tool": "固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留",
+      "result": "选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留",
+      "levels": "原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用",
+      "limit": "仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；官方视觉模型、其他输入与完整功能行未验证",
+      "source": "cuda-evidence/reranker-infer-qwen3-text-local.md"
     }
   ]
 }
