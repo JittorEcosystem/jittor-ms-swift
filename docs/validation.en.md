@@ -1522,10 +1522,13 @@ Limit: Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
+| CPU | Local Qwen2.5-1.5B-Instruct; Modelfile-only export with explicit qwen2 model type and qwen2_5 template | Bounded CPU export | [Bounded CPU export evidence](cuda-evidence/ollama-cpu-modelfile-local.md) | Candidate and independent native Torch exports produced identical Modelfiles. The export used no CUDA; GGUF conversion, Ollama create/run, service behavior and the NVIDIA/CUDA row are unverified. |
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Selected CPU-only configuration: the original public `swift export --to_ollama true` path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The model directory and output paths are caller-provided. The earlier zero-GPU allocation refusal and two failed template-selection attempts remain recorded outside this public page. No CUDA model computation, GGUF conversion or Ollama runtime was tested.
 
 <a id="examples-export-push-to-hub-sh"></a>
 

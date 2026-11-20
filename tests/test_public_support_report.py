@@ -106,3 +106,17 @@ def test_bert_fixed_configuration_is_bounded_and_linked():
         assert '88d727951203256baa564c643c651b6f8d90fd7e' in section
         assert 'ff512' in section
         assert 'L1/L2' in section and 'L3' in section and 'L4' in section
+
+
+def test_ollama_modelfile_record_stays_cpu_only():
+    registry, titles, lock = report.inputs()
+    for english in (False, True):
+        page = report.validation(registry, titles, lock, english)
+        section = page.split('<a id="examples-export-ollama-sh"></a>', 1)[1].split('<a id="examples-export-push-to-hub-sh"></a>', 1)[0]
+        cpu = next(line for line in section.splitlines() if line.startswith('| CPU |'))
+        cuda = next(line for line in section.splitlines() if line.startswith('| NVIDIA / CUDA |'))
+        assert 'cuda-evidence/ollama-cpu-modelfile-local.md' in cpu
+        assert ('Bounded CPU export' if english else 'CPU 导出限定验证') in cpu
+        assert ('Unverified' if english else '未验证') in cuda
+        assert 'cuda-evidence/ollama-cpu-modelfile-local.md' not in cuda
+        assert 'GGUF' in section
