@@ -103,6 +103,22 @@ ENGLISH = {
         'Both public CLI subprocesses and independent Torch oracle exited 0; earlier preflight exit 2 preserved; fallback 0',
         'Bounded adapted L1/L2/L3/L4 for this selected configuration only',
         'Pure cpo_alpha 0 SimPO and the original 3B, BF16, two-GPU DeepSpeed and remote dataset recipe are untested; this does not certify the full official task'),
+    'seq-cls-http-qwen2': (
+        'local Qwen2 sequence classifier', 'Local checkpoint-8, two labels, maximum length 64, eight sequential HTTP requests',
+        'FP32', 'Public example source 88d72795; tested Swift 4.6.0.dev0; earlier than current pins',
+        'Eight HTTP predictions matched direct inference through the same Swift TransformersEngine and checkpoint; independent native PyTorch L2 is pending',
+        'Public swift deploy health, model-list and chat-completions HTTP endpoints; task-local pytest; complete machine-specific command retained privately',
+        'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained',
+        'Bounded L1/L4 pass; L2 not established; L3 not applicable to inference',
+        'Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified'),
+    'sampler-sample-qwen2': (
+        'Qwen2-0.5B', 'Two local prompts, two samples each, four JSONL rows; Transformers sampler',
+        'FP32', 'Official example index ff512877; tested Swift 4.5.2; downstream source alignment with current pins pending',
+        'Original user text and output structure assertions; no independent native PyTorch numerical reference or generation quality check',
+        'Task-local pytest directly invoked SwiftSampling.main to VanillaSampler to TransformersEngine; not the original public shell/CLI; complete machine-specific command retained privately',
+        'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; four JSONL rows; fallback 0',
+        'Bounded L1 pass; L2 not established; L3 not applicable to inference; original public CLI L4 not established',
+        'Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic quality are untested; no full-task formal-pass increment'),
 }
 
 
@@ -130,6 +146,8 @@ def load_details(task_keys):
         local_evidence = (row['id'], row['source']) in {
             ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
+            ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
+            ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')
