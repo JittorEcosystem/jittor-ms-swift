@@ -171,7 +171,7 @@ ENGLISH = {
         'Public swift export --quant_bits 4 --quant_method bnb followed by swift infer --val_dataset <public dataset>#1000 --max_batch_size 16; complete local public model, data and derived tokenizer paths replace remote IDs; full task-local command retained privately',
         'One-GPU CUDA persisted reload, numerical comparison and public infer with 1000 valid JSONL rows exited zero; fallback 0; two earlier failures retained',
         'Bounded L1/L2/L4 for the selected reward_model/bnb.sh recipe; L3 not applicable without training state',
-        'Local tokenizer remaps seven reward special tokens to original reserved IDs without changing model weights; the shell file was not executed literally. The other 15 official scripts in the directory remain unverified; whole row stays partial'),
+        'Local tokenizer remaps seven reward special tokens to original reserved IDs without changing model weights; the shell file was not executed literally. At that batch the other 15 official scripts in the directory were unverified; whole row stays partial'),
     'quantize-bnb-qwen2-nf4': (
         'Qwen2-0.5B', 'Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B',
         'BNB 4-bit NF4 with double quantization',
@@ -189,7 +189,16 @@ ENGLISH = {
         'Public swift export with the original BNB flags; explicit --model_type qwen2 --template qwen2_5 disambiguate the local model path; complete task-local runner is not published',
         'The selected one-GPU CUDA export, persisted artifact reload and numerical comparison passed; earlier path and template preflight failures are retained',
         'Bounded L1/L2/L4 for the original bnb.sh Qwen2.5-1.5B recipe; L3 does not apply to export-only workflow',
-        'The literal shell script was not executed unchanged; 17 other scripts in the linked directory, other models and performance remain unverified; no whole-task pass claim'),
+        'The literal shell script was not executed unchanged; at that batch 17 other scripts in the linked directory were unverified; other models and performance remain unverified; no whole-task pass claim'),
+    'quantize-gptqv2-qwen25': (
+        'Qwen2.5-1.5B-Instruct', 'Original Chinese and English Alpaca CSV inputs, 500 rows each; 256 quantization samples and a fixed five-token inference input',
+        'GPTQ v2 4-bit export; BF16 persisted reload',
+        'Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch reference',
+        'Independent native Torch CUDA on the same input: mean absolute logit error 0.016019 <= 0.10, relative L2 0.006035 <= 0.10, Top-10 overlap 10 >= 8',
+        'Public swift export --quant_method gptq_v2 --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048; explicit --model_type qwen2 --template qwen2_5 for the verified local model copy; full task-local runner remains private',
+        'Selected one-GPU CUDA native and adapted exports, persisted BF16 reloads, finite logits and numerical comparison passed; earlier failed attempts retained',
+        'Bounded L1/L2/L4 for the original gptq_v2.sh model and data; L3 does not apply to export-only workflow',
+        'Literal shell script was not run unchanged; a separate FP16 reload diagnostic failed under BF16 export and is not acceptance precision. Four official scripts now have bounded evidence; the other 14 and whole-row support remain unverified'),
     'quantize-bert-bnb-nf4': (
         'Public Chinese BERT classifier and swift/test_bert LoRA adapter',
         'Two fixed Chinese classification texts with matched tokenizer, tokens, masks and labels',
@@ -199,7 +208,7 @@ ENGLISH = {
         'Public swift export merged LoRA, exported with --quant_bits 4 --quant_method bnb, then swift infer; local path set seq_cls, dummy template and two labels; machine-specific runner retained privately',
         'Selected one-GPU CUDA merge, export, persisted reload, two-text inference and native numerical comparison exited 0; fallback 0',
         'Bounded L1/L2/L4 for this BERT BNB configuration; L3 not applicable without training state',
-        'The shell script was not executed literally; only bert/bnb.sh is covered. Sixteen other scripts in the 18-script directory remain unverified; no whole-row pass claim'),
+        'The shell script was not executed literally; only bert/bnb.sh is covered. At that batch 16 other scripts in the 18-script directory were unverified; no whole-row pass claim'),
 }
 
 
@@ -236,6 +245,7 @@ def load_details(task_keys):
             ('reranker-qwen3-vl-visual', 'cuda-evidence/reranker-infer-qwen3-vl-local.md'),
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
             ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),
+            ('quantize-gptqv2-qwen25', 'cuda-evidence/quantize-gptqv2-qwen25-local.md'),
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),
             ('quantize-bnb-reward-nf4', 'cuda-evidence/quantize-bnb-reward-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
