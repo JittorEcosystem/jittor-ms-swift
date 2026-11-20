@@ -255,6 +255,21 @@
       "levels": "此选定配置限定 L1/L2/L4；L2 数值证据来自同资产的独立推理批次，不是服务 HTTP logits；无状态服务的 L3 不适用",
       "limit": "仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收",
       "source": "cuda-evidence/bert-deploy-local.md"
+    },
+    {
+      "task": "examples/export/quantize",
+      "id": "quantize-bnb-qwen2-nf4",
+      "device": "cuda",
+      "model": "Qwen2-0.5B",
+      "input": "固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型",
+      "precision": "BNB 4-bit NF4、双重量化",
+      "version": "Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3",
+      "reference": "独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8",
+      "tool": "公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开",
+      "result": "选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留",
+      "levels": "限定 L1/L2/L4；仅导出，L3 不适用",
+      "limit": "原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明",
+      "source": "cuda-evidence/quantize-bnb-qwen2-local.md"
     }
   ]
 }

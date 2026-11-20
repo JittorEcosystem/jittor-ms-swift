@@ -680,9 +680,35 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2-0.5B NF4; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded BNB NF4 evidence](cuda-evidence/quantize-bnb-qwen2-local.md) | Only local Qwen2-0.5B BNB NF4 export has bounded L1/L2/L4 evidence; L3 does not apply. Original Qwen2.5-1.5B and other quantizers remain unverified; earlier failures are retained. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B, BNB 4-bit NF4 with double quantization, Swift ff512877 / 4.5.2; isolated Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes on CUDA: mean absolute error 0.061785 <= 0.10, relative L2 0.016716 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4; L3 does not apply to export-only workflow; Original Qwen2.5-1.5B, AWQ/GPTQ/FP8, other models and performance unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `quantize-bnb-qwen2-nf4` | Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published | Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained; [batch summary](#adaptation-execution-quantize-bnb-qwen2-nf4) |
+
+<a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
+
+### Selected adapted batch: quantize-bnb-qwen2-nf4
+
+Actual selected result: Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained. Bounded L1/L2/L4; L3 does not apply to export-only workflow.
+
+Configuration: Qwen2-0.5B; Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B; BNB 4-bit NF4 with double quantization; Swift ff512877 / 4.5.2; isolated Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3.
+
+Reference and tolerance: Independent native Torch/BitsAndBytes on CUDA: mean absolute error 0.061785 <= 0.10, relative L2 0.016716 <= 0.10, Top-10 overlap 10 >= 8.
+
+Actual tool / command boundary: Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published.
+
+Limit: Original Qwen2.5-1.5B, AWQ/GPTQ/FP8, other models and performance unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim.
+
+[Bounded local evidence](cuda-evidence/quantize-bnb-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-rlhf-opsd"></a>
 

@@ -145,6 +145,15 @@ ENGLISH = {
         'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; four JSONL rows; fallback 0',
         'Bounded L1 pass; L2 not established; L3 not applicable to inference; original public CLI L4 not established',
         'Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic quality are untested; no full-task formal-pass increment'),
+    'quantize-bnb-qwen2-nf4': (
+        'Qwen2-0.5B', 'Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B',
+        'BNB 4-bit NF4 with double quantization',
+        'Swift ff512877 / 4.5.2; isolated Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3',
+        'Independent native Torch/BitsAndBytes on CUDA: mean absolute error 0.061785 <= 0.10, relative L2 0.016716 <= 0.10, Top-10 overlap 10 >= 8',
+        'Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published',
+        'Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained',
+        'Bounded L1/L2/L4; L3 does not apply to export-only workflow',
+        'Original Qwen2.5-1.5B, AWQ/GPTQ/FP8, other models and performance unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim'),
 }
 
 
@@ -177,6 +186,7 @@ def load_details(task_keys):
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
+            ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

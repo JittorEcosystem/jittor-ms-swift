@@ -384,7 +384,19 @@
       }
     },
     "examples/export/quantize": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "NF4"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/rlhf/opsd": {
       "devices": {

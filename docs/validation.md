@@ -680,9 +680,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-0.5B NF4; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [BNB NF4 限定证据](cuda-evidence/quantize-bnb-qwen2-local.md) | 仅本地 Qwen2-0.5B BNB NF4 导出有 L1/L2/L4 限定证据；L3 不适用。原 Qwen2.5-1.5B 与其他量化器未验证，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8 | 限定 L1/L2/L4；仅导出，L3 不适用; 原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `quantize-bnb-qwen2-nf4` | 公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen2-nf4) |
+
+<a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
+
+### 选定适配批次：quantize-bnb-qwen2-nf4
+
+实际选定结果：选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留. 限定 L1/L2/L4；仅导出，L3 不适用.
+
+配置：Qwen2-0.5B; 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型; BNB 4-bit NF4、双重量化; Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3.
+
+对照与容差：独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8.
+
+实际工具 / 命令边界：公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开.
+
+限制：原 Qwen2.5-1.5B、AWQ/GPTQ/FP8、其他模型与性能未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明.
+
+[本地限定证据](cuda-evidence/quantize-bnb-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-rlhf-opsd"></a>
 

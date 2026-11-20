@@ -74,7 +74,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -228,6 +228,9 @@ def validation(registry,titles,lock,english):
                 selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result.' if english else '仅两条固定中文文本经公开服务与客户端的 L1/L4 已核；独立 L2 证据待另核，L3 不适用。早期失败与其他模型不在本结果内。')
+            if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
+                evidence='['+('Bounded BNB NF4 evidence' if english else 'BNB NF4 限定证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)'
+                boundary=('Only local Qwen2-0.5B BNB NF4 export has bounded L1/L2/L4 evidence; L3 does not apply. Original Qwen2.5-1.5B and other quantizers remain unverified; earlier failures are retained.' if english else '仅本地 Qwen2-0.5B BNB NF4 导出有 L1/L2/L4 限定证据；L3 不适用。原 Qwen2.5-1.5B 与其他量化器未验证，早期失败保留。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -253,7 +256,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('Selected CPU-only configuration: the original public `swift export --to_ollama true` path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The model directory and output paths are caller-provided. The earlier zero-GPU allocation refusal and two failed template-selection attempts remain recorded outside this public page. No CUDA model computation, GGUF conversion or Ollama runtime was tested.' if english else '已选 CPU 限定配置：原公开 `swift export --to_ollama true` 路径使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --output_dir $OUTPUT_DIR`。候选端与独立原生 Torch Swift 导出均退出 0，所产 516 字节 Modelfile 完全一致；模型目录与输出路径由执行者提供。此前零卡资源申请拒绝及两次模板选择失败均保留于仓外原件。本批未测试 CUDA 模型计算、GGUF 转换或 Ollama 运行时。'), '']
         if recorded:
