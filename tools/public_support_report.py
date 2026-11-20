@@ -245,9 +245,9 @@ def validation(registry,titles,lock,english):
                 else:
                     boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
             if dev=='cuda' and key=='examples/infer/demo_reranker.py' and record['status']=='partial':
-                selected=('Original Qwen3-Reranker-4B text model, FP16; '+revision if english else '原始 Qwen3-Reranker-4B 文本模型，FP16；'+revision)
-                evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)'
-                boundary=('One fixed text input passed L1/L2/L4 against independent PyTorch CPU; L3 does not apply. The visual recipe, other inputs and full row remain unverified; earlier failures remain recorded.' if english else '一组固定文本输入与独立 PyTorch CPU 对照限定通过 L1/L2/L4；L3 不适用。视觉配方、其他输入与整行未验证；早期失败保留。')
+                selected=('Original Qwen3 text FP16 and Qwen3-VL visual BF16 models; '+revision if english else '原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；'+revision)
+                evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>['+('Bounded original visual evidence' if english else '原始视觉限定证据')+'](cuda-evidence/reranker-infer-qwen3-vl-local.md)'
+                boundary=('One fixed input for each of the two official functions has bounded L1/L2/L4 evidence; L3 does not apply. Task-local math attention replaces the flash_attention_2 interface; native fused FlashAttention and other inputs remain unverified. Earlier failures are retained; the row stays partial.' if english else '两个官方函数各一组固定输入有 L1/L2/L4 限定证据，L3 不适用。任务局部 math attention 适配 flash_attention_2 接口；原生 fused FlashAttention 与其他输入未验证。早期失败保留，整行仍为部分验证。')
             if dev=='cuda' and key=='examples/app' and record['status']=='partial':
                 selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'

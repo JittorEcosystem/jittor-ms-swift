@@ -313,7 +313,7 @@
       "tool": "固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留",
       "result": "选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留",
       "levels": "原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用",
-      "limit": "仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；官方视觉模型、其他输入与完整功能行未验证",
+      "limit": "仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；视觉模型另有独立限定记录，其他输入与完整功能行未验证",
       "source": "cuda-evidence/reranker-infer-qwen3-text-local.md"
     },
     {
@@ -330,6 +330,21 @@
       "levels": "此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用",
       "limit": "仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。目录其余 15 个官方脚本仍未验证，整行保持部分验证",
       "source": "cuda-evidence/quantize-bnb-reward-local.md"
+    },
+    {
+      "task": "examples/infer/demo_reranker.py",
+      "id": "reranker-qwen3-vl-visual",
+      "device": "cuda",
+      "model": "Qwen3-VL-Reranker-2B 原始公开权重及官方图像",
+      "input": "固定源码 run_qwen3_vl_reranker 的一组图文输入；候选与参考复用相同的多模态张量",
+      "precision": "BF16",
+      "version": "Swift ff512877 / 4.5.2；Jittor/compat 源码 1d45b307；独立 PyTorch 2.11 CUDA eager 对照",
+      "reference": "独立原生 PyTorch CUDA eager 同张量打分 0.7772998800；适配侧 0.7742131352；绝对差 0.0030867457 ≤ 0.01",
+      "tool": "固定源码 run_qwen3_vl_reranker 函数；完整公开权重与官方图像由核验过的本地副本提供；任务局部 math attention 兼容层及机器专用启动器仓外保留",
+      "result": "单卡 CUDA 视觉函数与独立原生 CUDA eager 对照均退出 0；fallback 0；早期 GQA/导入失败及 SDPA 数值超阈值失败保留",
+      "levels": "原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用",
+      "limit": "仅一组图文输入；flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FlashAttention。原生 SDPA 对照曾超出 0.01 阈值，eager 对照在阈值不变下通过；其他输入与完整后端覆盖未验证，整行保持部分验证",
+      "source": "cuda-evidence/reranker-infer-qwen3-vl-local.md"
     }
   ]
 }
