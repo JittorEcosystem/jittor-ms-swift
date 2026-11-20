@@ -1220,9 +1220,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2 | 部分验证 | [本地限定证据](cuda-evidence/bert-deploy-local.md) | 仅两条固定中文文本经公开服务与客户端的 L1/L4 已核；独立 L2 证据待另核，L3 不适用。早期失败与其他模型不在本结果内。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `bert-deploy-local` | BERT 中文分类模型与 swift/test_bert adapter, 两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端, BF16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈 | 服务返回两个预期分类标签；独立 PyTorch logits 对照的原件路径尚待总控另核，故本批不登记 L2 | 此选定配置限定 L1/L4；L2 待独立原件核验；无状态服务的 L3 不适用; 仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `bert-deploy-local` | 原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留 | 选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0; [批次摘要](#adaptation-execution-bert-deploy-local) |
+
+<a id="adaptation-execution-bert-deploy-local"></a>
+
+### 选定适配批次：bert-deploy-local
+
+实际选定结果：选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0. 此选定配置限定 L1/L4；L2 待独立原件核验；无状态服务的 L3 不适用.
+
+配置：BERT 中文分类模型与 swift/test_bert adapter; 两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端; BF16; Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈.
+
+对照与容差：服务返回两个预期分类标签；独立 PyTorch logits 对照的原件路径尚待总控另核，故本批不登记 L2.
+
+实际工具 / 命令边界：原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留.
+
+限制：仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收.
+
+[本地限定证据](cuda-evidence/bert-deploy-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-deploy-embedding"></a>
 

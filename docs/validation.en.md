@@ -1220,9 +1220,35 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2 | Partially verified | [Bounded local evidence](cuda-evidence/bert-deploy-local.md) | Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `bert-deploy-local` | Local Chinese BERT classifier and swift/test_bert adapter, Two public Chinese texts through the original Swift BERT service and a separate InferClient process, BF16, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied | Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch | Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service; Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `bert-deploy-local` | Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately | Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0; [batch summary](#adaptation-execution-bert-deploy-local) |
+
+<a id="adaptation-execution-bert-deploy-local"></a>
+
+### Selected adapted batch: bert-deploy-local
+
+Actual selected result: Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0. Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service.
+
+Configuration: Local Chinese BERT classifier and swift/test_bert adapter; Two public Chinese texts through the original Swift BERT service and a separate InferClient process; BF16; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied.
+
+Reference and tolerance: Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch.
+
+Actual tool / command boundary: Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately.
+
+Limit: Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified.
+
+[Bounded local evidence](cuda-evidence/bert-deploy-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-deploy-embedding"></a>
 

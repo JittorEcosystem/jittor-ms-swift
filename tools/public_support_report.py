@@ -74,7 +74,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -218,6 +218,10 @@ def validation(registry,titles,lock,english):
                 selected=(('Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0' if english else '本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0') if key=='examples/deploy/seq_cls' else ('Local Qwen2-0.5B FP32, selected source ff512877 and tested Swift 4.5.2' if english else '本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2'))
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
                 boundary=(('Only L1/L4 are bounded; same-runtime direct comparison is not independent PyTorch L2. Current pins and other models remain unverified.' if english else '仅 L1/L4 限定通过；同运行时直接推理对照不是独立 PyTorch L2。当前固定版本与其他模型未验证。') if key=='examples/deploy/seq_cls' else ('Only L1 is bounded; independent L2 and original public CLI L4 are not established. Original four-rank recipe remains unverified.' if english else '仅 L1 限定通过；独立 L2 和原公开 CLI L4 未建立。原四卡配方未验证。'))
+            if dev=='cuda' and key=='examples/deploy/bert' and record['status']=='partial':
+                selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
+                evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
+                boundary=('Only two fixed Chinese texts through the public service and client are verified for L1/L4; independent L2 evidence awaits separate audit, and L3 does not apply. Earlier failed attempts and other models remain outside this result.' if english else '仅两条固定中文文本经公开服务与客户端的 L1/L4 已核；独立 L2 证据待另核，L3 不适用。早期失败与其他模型不在本结果内。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -243,7 +247,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',

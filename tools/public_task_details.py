@@ -111,6 +111,16 @@ ENGLISH = {
         'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained',
         'Bounded L1/L4 pass; L2 not established; L3 not applicable to inference',
         'Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified'),
+    'bert-deploy-local': (
+        'Local Chinese BERT classifier and swift/test_bert adapter',
+        'Two public Chinese texts through the original Swift BERT service and a separate InferClient process',
+        'BF16',
+        'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2; repository default installed stack not implied',
+        'Service returned two expected classification labels; the path to the separate native PyTorch logits reference awaits independent control audit, so L2 is not recorded for this batch',
+        'Original server.sh and client.py; task-local test_public_bert_deploy_cuda.py::test_public_bert_cli_http; full machine-specific command retained privately',
+        'Selected one-GPU CUDA regression: JUnit 1 passed, 0 failed, 0 skipped; exit 0; fallback 0',
+        'Bounded L1/L4 for this configuration; L2 awaits independent raw-evidence audit; L3 not applicable to a stateless service',
+        'Only the local BERT model, selected adapter, BF16 and two texts; two earlier failures remain recorded; other models, inputs, precisions, engines and full-task acceptance unverified'),
     'app-qwen2-loopback': (
         'Qwen2-0.5B', 'One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8',
         'Tested effective precision pending public evidence', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied',
@@ -160,6 +170,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('bert-deploy-local', 'cuda-evidence/bert-deploy-local.md'),
             ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),

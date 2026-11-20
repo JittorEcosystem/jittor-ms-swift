@@ -240,6 +240,21 @@
       "levels": "此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用",
       "limit": "原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数",
       "source": "cuda-evidence/sampler-distill-qwen2-local.md"
+    },
+    {
+      "task": "examples/deploy/bert",
+      "id": "bert-deploy-local",
+      "device": "cuda",
+      "model": "BERT 中文分类模型与 swift/test_bert adapter",
+      "input": "两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端",
+      "precision": "BF16",
+      "version": "Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈",
+      "reference": "服务返回两个预期分类标签；独立 PyTorch logits 对照的原件路径尚待总控另核，故本批不登记 L2",
+      "tool": "原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留",
+      "result": "选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0",
+      "levels": "此选定配置限定 L1/L4；L2 待独立原件核验；无状态服务的 L3 不适用",
+      "limit": "仅本地 BERT 模型、指定 adapter、BF16 和两条文本；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或整项验收",
+      "source": "cuda-evidence/bert-deploy-local.md"
     }
   ]
 }
