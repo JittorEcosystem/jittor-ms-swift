@@ -130,7 +130,10 @@ def support(registry,titles,lock,english):
         for dev in DEVICES:
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
-        lines.append('| ['+title['en' if english else 'zh']+']('+task_url(key,lock)+') | '+' | '.join(cells)+' |')
+        task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
+        if key=='examples/export/ollama.sh':
+            task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
+        lines.append('| '+task_cell+' | '+' | '.join(cells)+' |')
     lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
     return '\n'.join(lines)+'\n'
 
