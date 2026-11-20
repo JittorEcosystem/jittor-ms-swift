@@ -680,7 +680,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 本地 Qwen2-0.5B、原 Qwen2.5-1.5B 与 BERT BNB NF4；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 配方证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md) | 三组选定 BNB NF4 配置有 L1/L2/L4 限定证据，L3 不适用。对应两个不同官方脚本，均未逐字执行；其余 16 个脚本未验证，早期失败保留。 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B、原 Qwen2.5-1.5B、BERT 与 InternLM2 奖励模型 BNB NF4；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 配方证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md) | 四组选定 BNB NF4 配置有 L1/L2/L4 限定证据，L3 不适用。对应三个不同官方脚本，均未逐字执行；其余 15 个脚本未验证，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -691,12 +691,14 @@
 | `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8 | 限定 L1/L2/L4；仅导出，L3 不适用; 原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明 |
 | `quantize-bnb-qwen25-nf4` | Qwen2.5-1.5B-Instruct, 原 bnb.sh 模型的完整本地权重；固定五 token 输入, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8 | 原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用; 未逐字执行原 shell 文件；所链接目录其余 17 个脚本、其他模型和性能未验证；不作整项通过声明 |
 | `quantize-bert-bnb-nf4` | 公开中文 BERT 分类模型与 swift/test_bert LoRA adapter, 同一 tokenizer 的两条固定中文分类文本；原生与适配侧 token、mask、标签一致, BNB 4-bit NF4, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA：logits 最大绝对差 0.004146 ≤ 0.08，相对 L2 0.002840 ≤ 0.02，两条标签一致 | 此 BERT BNB 配置限定 L1/L2/L4；无训练状态，L3 不适用; 原脚本未逐字执行；仅覆盖 bert/bnb.sh 这一官方例子。固定目录 18 个脚本中另外 16 个仍未验证；与既有 bnb.sh 两个选定配置分列，不作整行通过声明 |
+| `quantize-bnb-reward-nf4` | Shanghai_AI_Laboratory/internlm2-1_8b-reward 原始公开权重, 原示例 alpaca-gpt4-data-zh 前 1000 行与 max_batch_size 16；两条固定中文文本用于独立数值对照, BNB int4 NF4, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；独立原生 Torch/BitsAndBytes CUDA | 相同两条文本的独立原生 Torch 分数；最大绝对差 0.000434 ≤ 0.08，相对 L2 0.002523 ≤ 0.02，排序一致 | 此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用; 仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。目录其余 15 个官方脚本仍未验证，整行保持部分验证 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `quantize-bnb-qwen2-nf4` | 公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen2-nf4) |
 | `quantize-bnb-qwen25-nf4` | 公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen25-nf4) |
 | `quantize-bert-bnb-nf4` | 公开 swift export 先合并 LoRA、再以 --quant_bits 4 --quant_method bnb 导出，最后 swift infer；本地路径明确指定 seq_cls、dummy 模板和双标签；完整机器专用运行器仓外保留 | 选定单卡 CUDA 合并、导出、持久化重载、双文本推理和原生数值对照均退出 0；fallback 0; [批次摘要](#adaptation-execution-quantize-bert-bnb-nf4) |
+| `quantize-bnb-reward-nf4` | 公开 swift export --quant_bits 4 --quant_method bnb，随后 swift infer --val_dataset <公开数据集>#1000 --max_batch_size 16；本地完整公开模型、数据及派生 tokenizer 路径替代远端 ID；任务局部完整命令仓外保留 | 单卡 CUDA 候选持久化重载、数值对照和公开 infer 1000 条有效 JSONL 均退出 0；fallback 0；前两次失败保留; [批次摘要](#adaptation-execution-quantize-bnb-reward-nf4) |
 
 <a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
 
@@ -745,6 +747,22 @@
 限制：原脚本未逐字执行；仅覆盖 bert/bnb.sh 这一官方例子。固定目录 18 个脚本中另外 16 个仍未验证；与既有 bnb.sh 两个选定配置分列，不作整行通过声明.
 
 [本地限定证据](cuda-evidence/quantize-bnb-bert-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-bnb-reward-nf4"></a>
+
+### 选定适配批次：quantize-bnb-reward-nf4
+
+实际选定结果：单卡 CUDA 候选持久化重载、数值对照和公开 infer 1000 条有效 JSONL 均退出 0；fallback 0；前两次失败保留. 此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用.
+
+配置：Shanghai_AI_Laboratory/internlm2-1_8b-reward 原始公开权重; 原示例 alpaca-gpt4-data-zh 前 1000 行与 max_batch_size 16；两条固定中文文本用于独立数值对照; BNB int4 NF4; Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；独立原生 Torch/BitsAndBytes CUDA.
+
+对照与容差：相同两条文本的独立原生 Torch 分数；最大绝对差 0.000434 ≤ 0.08，相对 L2 0.002523 ≤ 0.02，排序一致.
+
+实际工具 / 命令边界：公开 swift export --quant_bits 4 --quant_method bnb，随后 swift infer --val_dataset <公开数据集>#1000 --max_batch_size 16；本地完整公开模型、数据及派生 tokenizer 路径替代远端 ID；任务局部完整命令仓外保留.
+
+限制：仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。目录其余 15 个官方脚本仍未验证，整行保持部分验证.
+
+[本地限定证据](cuda-evidence/quantize-bnb-reward-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-rlhf-opsd"></a>
 

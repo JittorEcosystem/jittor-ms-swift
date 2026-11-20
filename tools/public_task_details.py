@@ -154,6 +154,15 @@ ENGLISH = {
         'Selected one-GPU CUDA candidate and independent CPU reference both exited zero; fallback 0; earlier startup failures retained',
         'Bounded L1/L2/L4 for the original Qwen3 text recipe; L3 not applicable without training state',
         'One text input only; flash_attention_2 API adapted with a task-local math backend; official visual recipe, other inputs and whole row unverified'),
+    'quantize-bnb-reward-nf4': (
+        'Original public Shanghai_AI_Laboratory/internlm2-1_8b-reward weights',
+        'First 1000 public alpaca-gpt4-data-zh rows with max_batch_size 16; two fixed Chinese texts for independent numerical comparison',
+        'BNB int4 NF4', 'Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; independent native Torch/BitsAndBytes CUDA',
+        'Independent native Torch scores on the same two texts: maximum absolute difference 0.000434 <= 0.08, relative L2 0.002523 <= 0.02, ranking unchanged',
+        'Public swift export --quant_bits 4 --quant_method bnb followed by swift infer --val_dataset <public dataset>#1000 --max_batch_size 16; complete local public model, data and derived tokenizer paths replace remote IDs; full task-local command retained privately',
+        'One-GPU CUDA persisted reload, numerical comparison and public infer with 1000 valid JSONL rows exited zero; fallback 0; two earlier failures retained',
+        'Bounded L1/L2/L4 for the selected reward_model/bnb.sh recipe; L3 not applicable without training state',
+        'Local tokenizer remaps seven reward special tokens to original reserved IDs without changing model weights; the shell file was not executed literally. The other 15 official scripts in the directory remain unverified; whole row stays partial'),
     'quantize-bnb-qwen2-nf4': (
         'Qwen2-0.5B', 'Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B',
         'BNB 4-bit NF4 with double quantization',
@@ -218,6 +227,7 @@ def load_details(task_keys):
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
             ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),
+            ('quantize-bnb-reward-nf4', 'cuda-evidence/quantize-bnb-reward-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

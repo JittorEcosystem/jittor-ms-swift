@@ -315,6 +315,21 @@
       "levels": "原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用",
       "limit": "仅一组文本输入；flash_attention_2 接口由任务局部 math 后端适配；官方视觉模型、其他输入与完整功能行未验证",
       "source": "cuda-evidence/reranker-infer-qwen3-text-local.md"
+    },
+    {
+      "task": "examples/export/quantize",
+      "id": "quantize-bnb-reward-nf4",
+      "device": "cuda",
+      "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward 原始公开权重",
+      "input": "原示例 alpaca-gpt4-data-zh 前 1000 行与 max_batch_size 16；两条固定中文文本用于独立数值对照",
+      "precision": "BNB int4 NF4",
+      "version": "Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；独立原生 Torch/BitsAndBytes CUDA",
+      "reference": "相同两条文本的独立原生 Torch 分数；最大绝对差 0.000434 ≤ 0.08，相对 L2 0.002523 ≤ 0.02，排序一致",
+      "tool": "公开 swift export --quant_bits 4 --quant_method bnb，随后 swift infer --val_dataset <公开数据集>#1000 --max_batch_size 16；本地完整公开模型、数据及派生 tokenizer 路径替代远端 ID；任务局部完整命令仓外保留",
+      "result": "单卡 CUDA 候选持久化重载、数值对照和公开 infer 1000 条有效 JSONL 均退出 0；fallback 0；前两次失败保留",
+      "levels": "此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用",
+      "limit": "仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。目录其余 15 个官方脚本仍未验证，整行保持部分验证",
+      "source": "cuda-evidence/quantize-bnb-reward-local.md"
     }
   ]
 }
