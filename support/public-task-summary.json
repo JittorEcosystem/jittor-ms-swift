@@ -700,7 +700,14 @@
       }
     },
     "examples/deploy/seq_cls": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "earlier-swift"
+        }
+      }
     },
     "examples/train/flash_attention_3": {
       "devices": {}
@@ -737,7 +744,14 @@
       "devices": {}
     },
     "examples/sampler/sample": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/custom": {
       "devices": {}

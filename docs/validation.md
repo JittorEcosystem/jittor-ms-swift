@@ -1256,9 +1256,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0 | 部分验证 | [本地限定证据](cuda-evidence/seq-cls-http-qwen2-local.md) | 仅 L1/L4 限定通过；同运行时直接推理对照不是独立 PyTorch L2。当前固定版本与其他模型未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `seq-cls-http-qwen2` | local Qwen2 sequence classifier, 本地 checkpoint-8、两标签、长度上限 64、八个顺序 HTTP 请求, FP32, 公开示例源码 88d72795；实跑 Swift 4.6.0.dev0；早于当前固定版本 | 八个 HTTP 分类值与同一 Swift TransformersEngine、同一 checkpoint 的直接推理一致；独立原生 PyTorch L2 尚无 | L1/L4 限定通过；L2 未建立，推理任务 L3 不适用; 不覆盖当前默认固定版本、原配方、外部入口、vLLM、其他模型或分类准确率 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `seq-cls-http-qwen2` | 公开 swift deploy 的 health、model-list 和 chat-completions HTTP 端点；任务局部 pytest；机器专属完整命令仓外留存 | 选定配置 1 通过、0 失败、0 跳过、退出码 0；fallback 0；原失败保留; [批次摘要](#adaptation-execution-seq-cls-http-qwen2) |
+
+<a id="adaptation-execution-seq-cls-http-qwen2"></a>
+
+### 选定适配批次：seq-cls-http-qwen2
+
+实际选定结果：选定配置 1 通过、0 失败、0 跳过、退出码 0；fallback 0；原失败保留. L1/L4 限定通过；L2 未建立，推理任务 L3 不适用.
+
+配置：local Qwen2 sequence classifier; 本地 checkpoint-8、两标签、长度上限 64、八个顺序 HTTP 请求; FP32; 公开示例源码 88d72795；实跑 Swift 4.6.0.dev0；早于当前固定版本.
+
+对照与容差：八个 HTTP 分类值与同一 Swift TransformersEngine、同一 checkpoint 的直接推理一致；独立原生 PyTorch L2 尚无.
+
+实际工具 / 命令边界：公开 swift deploy 的 health、model-list 和 chat-completions HTTP 端点；任务局部 pytest；机器专属完整命令仓外留存.
+
+限制：不覆盖当前默认固定版本、原配方、外部入口、vLLM、其他模型或分类准确率.
+
+[本地限定证据](cuda-evidence/seq-cls-http-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-flash-attention-3"></a>
 
@@ -1354,9 +1380,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2 | 部分验证 | [本地限定证据](cuda-evidence/sampler-sample-qwen2-local.md) | 仅 L1 限定通过；独立 L2 和原公开 CLI L4 未建立。原四卡配方未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `sampler-sample-qwen2` | Qwen2-0.5B, 两条本地提示、每条两次采样、共四条 JSONL 输出；Transformers sampler, FP32, 官方示例索引 ff512877；实跑 Swift 4.5.2；下游源码与当前固定版本的对应关系待复验 | 原用户文本和输出结构断言；无独立原生 PyTorch 数值参考，生成质量未评价 | L1 限定通过；L2 未建立，推理任务 L3 不适用，原公开 CLI 的 L4 未建立; 原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `sampler-sample-qwen2` | 任务局部 pytest 直接调用 SwiftSampling.main → VanillaSampler → TransformersEngine；非原公开 shell/CLI；机器专属完整命令仓外留存 | 选定配置 1 通过、0 失败、0 跳过、退出码 0；四条 JSONL 输出；fallback 0; [批次摘要](#adaptation-execution-sampler-sample-qwen2) |
+
+<a id="adaptation-execution-sampler-sample-qwen2"></a>
+
+### 选定适配批次：sampler-sample-qwen2
+
+实际选定结果：选定配置 1 通过、0 失败、0 跳过、退出码 0；四条 JSONL 输出；fallback 0. L1 限定通过；L2 未建立，推理任务 L3 不适用，原公开 CLI 的 L4 未建立.
+
+配置：Qwen2-0.5B; 两条本地提示、每条两次采样、共四条 JSONL 输出；Transformers sampler; FP32; 官方示例索引 ff512877；实跑 Swift 4.5.2；下游源码与当前固定版本的对应关系待复验.
+
+对照与容差：原用户文本和输出结构断言；无独立原生 PyTorch 数值参考，生成质量未评价.
+
+实际工具 / 命令边界：任务局部 pytest 直接调用 SwiftSampling.main → VanillaSampler → TransformersEngine；非原公开 shell/CLI；机器专属完整命令仓外留存.
+
+限制：原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数.
+
+[本地限定证据](cuda-evidence/sampler-sample-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-custom"></a>
 

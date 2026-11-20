@@ -180,6 +180,36 @@
       "levels": "仅选定配置的 L1/L2/L3/L4 限定适配",
       "limit": "纯 cpo_alpha0 SimPO 及原 3B、BF16、双卡 DeepSpeed、远端数据配方未测；不表示官方整项通过",
       "source": "cuda-evidence/simpo-qwen2-local.md"
+    },
+    {
+      "task": "examples/deploy/seq_cls",
+      "id": "seq-cls-http-qwen2",
+      "device": "cuda",
+      "model": "local Qwen2 sequence classifier",
+      "input": "本地 checkpoint-8、两标签、长度上限 64、八个顺序 HTTP 请求",
+      "precision": "FP32",
+      "version": "公开示例源码 88d72795；实跑 Swift 4.6.0.dev0；早于当前固定版本",
+      "reference": "八个 HTTP 分类值与同一 Swift TransformersEngine、同一 checkpoint 的直接推理一致；独立原生 PyTorch L2 尚无",
+      "tool": "公开 swift deploy 的 health、model-list 和 chat-completions HTTP 端点；任务局部 pytest；机器专属完整命令仓外留存",
+      "result": "选定配置 1 通过、0 失败、0 跳过、退出码 0；fallback 0；原失败保留",
+      "levels": "L1/L4 限定通过；L2 未建立，推理任务 L3 不适用",
+      "limit": "不覆盖当前默认固定版本、原配方、外部入口、vLLM、其他模型或分类准确率",
+      "source": "cuda-evidence/seq-cls-http-qwen2-local.md"
+    },
+    {
+      "task": "examples/sampler/sample",
+      "id": "sampler-sample-qwen2",
+      "device": "cuda",
+      "model": "Qwen2-0.5B",
+      "input": "两条本地提示、每条两次采样、共四条 JSONL 输出；Transformers sampler",
+      "precision": "FP32",
+      "version": "官方示例索引 ff512877；实跑 Swift 4.5.2；下游源码与当前固定版本的对应关系待复验",
+      "reference": "原用户文本和输出结构断言；无独立原生 PyTorch 数值参考，生成质量未评价",
+      "tool": "任务局部 pytest 直接调用 SwiftSampling.main → VanillaSampler → TransformersEngine；非原公开 shell/CLI；机器专属完整命令仓外留存",
+      "result": "选定配置 1 通过、0 失败、0 跳过、退出码 0；四条 JSONL 输出；fallback 0",
+      "levels": "L1 限定通过；L2 未建立，推理任务 L3 不适用，原公开 CLI 的 L4 未建立",
+      "limit": "原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数",
+      "source": "cuda-evidence/sampler-sample-qwen2-local.md"
     }
   ]
 }

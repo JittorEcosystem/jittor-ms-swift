@@ -74,7 +74,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -213,6 +213,11 @@ def validation(registry,titles,lock,english):
                 boundary=('Historical status refers to earlier selected configurations. The separate current-pin batch covers only local FP32 four-step public-default CPO-SimPO (cpo_alpha=1); the earlier preflight failed. Pure cpo_alpha=0 SimPO and the original 3B/BF16/two-GPU/remote recipe remain unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 boundary=('Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。')
+            if dev=='cuda' and key in ('examples/deploy/seq_cls','examples/sampler/sample') and record['status']=='partial':
+                report='seq-cls-http-qwen2-local.md' if key=='examples/deploy/seq_cls' else 'sampler-sample-qwen2-local.md'
+                selected=(('Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0' if english else '本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0') if key=='examples/deploy/seq_cls' else ('Local Qwen2-0.5B FP32, selected source ff512877 and tested Swift 4.5.2' if english else '本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2'))
+                evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
+                boundary=(('Only L1/L4 are bounded; same-runtime direct comparison is not independent PyTorch L2. Current pins and other models remain unverified.' if english else '仅 L1/L4 限定通过；同运行时直接推理对照不是独立 PyTorch L2。当前固定版本与其他模型未验证。') if key=='examples/deploy/seq_cls' else ('Only L1 is bounded; independent L2 and original public CLI L4 are not established. Original four-rank recipe remains unverified.' if english else '仅 L1 限定通过；独立 L2 和原公开 CLI L4 未建立。原四卡配方未验证。'))
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -230,7 +235,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key=='examples/deploy/lora' and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if recorded:
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
