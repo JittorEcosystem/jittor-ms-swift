@@ -1594,10 +1594,36 @@
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| CPU | 原 dataset.py 使用 swift/stsb ModelScope 数据，共 5749 行 | 原例 CPU 限定通过 | [原例 CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md) | 原数据集入口退出 0，全部行与单独加载的固定对照一致；强制 Hugging Face 路径失败。链接内其余七例未验证。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [CUDA 限定证据](cuda-evidence/custom-qwen2-local.md)<br>[原例 CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md) | 替代 Qwen2 训练配置限定 L1–L4 通过；原 dataset.py 在 CPU 运行通过；链接内其余七例仍未验证。后续 SmolLM2 回归失败保留，不作整行通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `custom-qwen2-bounded` | 本地替代 Qwen2-0.5B, 任务局部自定义模型、数据集和模板；训练三步、checkpoint 重载及恢复两步, FP32, Swift ff512877 / 4.5.2；任务局部运行时，不代表仓库默认固定版本 | 独立原生对照，dropout 掩码一致；loss/logits 原阈值 0.005、两组梯度 0.02，实测最大缩放误差 3.03e-6 | 替代配置限定 L1/L2/L3/L4 通过；不代表八个原例任一原配方; 原 dataset.py 另有 CPU 通过；其余七个原例未验证；先前及后续失败保留 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `custom-qwen2-bounded` | 公开 Swift sft CLI 经任务局部运行器；严格节点 test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda；机器专用完整命令仓外保留 | 选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；独立进程重载通过; [批次摘要](#adaptation-execution-custom-qwen2-bounded) |
+
+<a id="adaptation-execution-custom-qwen2-bounded"></a>
+
+### 选定适配批次：custom-qwen2-bounded
+
+实际选定结果：选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；独立进程重载通过. 替代配置限定 L1/L2/L3/L4 通过；不代表八个原例任一原配方.
+
+配置：本地替代 Qwen2-0.5B; 任务局部自定义模型、数据集和模板；训练三步、checkpoint 重载及恢复两步; FP32; Swift ff512877 / 4.5.2；任务局部运行时，不代表仓库默认固定版本.
+
+对照与容差：独立原生对照，dropout 掩码一致；loss/logits 原阈值 0.005、两组梯度 0.02，实测最大缩放误差 3.03e-6.
+
+实际工具 / 命令边界：公开 Swift sft CLI 经任务局部运行器；严格节点 test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda；机器专用完整命令仓外保留.
+
+限制：原 dataset.py 另有 CPU 通过；其余七个原例未验证；先前及后续失败保留.
+
+[本地限定证据](cuda-evidence/custom-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-ascend-activation-cpu-offload"></a>
 
@@ -1650,9 +1676,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [CUDA 限定证据](cuda-evidence/agent-demo-qwen25-local.md) | 本地 Qwen2.5-1.5B 直接 infer 与 infer_stream 限定 L1/L4 通过；独立数值 L2 未证实，既有 L2 尝试仍未解决；L3 不适用。原大模型及服务配置未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `agent-demo-qwen25-direct` | 本地替代 Qwen2.5-1.5B-Instruct, 固定北京天气工具请求与回复；infer 和 infer_stream 两个函数, FP32, 官方 Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2 和 core 507742d | 断言工具名、参数及本地结果；缺独立原生 logits 数值对照，L2 未闭环 | L1/L4 限定通过；L2 待补；纯推理 L3 不适用; 原较大模型、HTTP 服务、真实外部工具和其他地点未验证；先前 L2 缺口保留 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `agent-demo-qwen25-direct` | 固定 demo_agent.py 直接函数，经任务局部 test_agent_demo_local.py::test_agent_weather_tool_both_modes；机器专用命令仓外保留 | 选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；四次工具交互; [批次摘要](#adaptation-execution-agent-demo-qwen25-direct) |
+
+<a id="adaptation-execution-agent-demo-qwen25-direct"></a>
+
+### 选定适配批次：agent-demo-qwen25-direct
+
+实际选定结果：选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；四次工具交互. L1/L4 限定通过；L2 待补；纯推理 L3 不适用.
+
+配置：本地替代 Qwen2.5-1.5B-Instruct; 固定北京天气工具请求与回复；infer 和 infer_stream 两个函数; FP32; 官方 Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2 和 core 507742d.
+
+对照与容差：断言工具名、参数及本地结果；缺独立原生 logits 数值对照，L2 未闭环.
+
+实际工具 / 命令边界：固定 demo_agent.py 直接函数，经任务局部 test_agent_demo_local.py::test_agent_weather_tool_both_modes；机器专用命令仓外保留.
+
+限制：原较大模型、HTTP 服务、真实外部工具和其他地点未验证；先前 L2 缺口保留.
+
+[本地限定证据](cuda-evidence/agent-demo-qwen25-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-demo-bert-py"></a>
 
@@ -1676,9 +1728,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 部分验证 | [CUDA 限定证据](cuda-evidence/embedding-infer-qwen2-local.md) | 仅替代 Qwen2 权重的文本函数限定 L1/L4 通过；零差对照复用了同一 Swift 引擎，独立原生 L2 待补；L3 不适用，原 Qwen3 与默认视觉分支未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `embedding-infer-qwen2-text` | 本地 Qwen2-0.5B 嵌入 checkpoint，替代原 Qwen3-Embedding-4B, 两条固定公开文本调用 run_qwen3_emb；两条有限 896 维向量, FP32 eager；原示例为 FP16 和 flash_attention_2, 公开示例文件与固定 ff512877 一致，但实际安装 Swift 源码为较早的 88d72795；任务局部运行时 | 新引擎重复与同一 Swift TransformersEngine 直接对照零差，rtol 1e-5、atol 1e-6；缺独立原生 PyTorch L2 | L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用; 原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `embedding-infer-qwen2-text` | 公开 run_qwen3_emb 函数，经任务局部 test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda；机器专用命令仓外保留 | 选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；仅同引擎一致性; [批次摘要](#adaptation-execution-embedding-infer-qwen2-text) |
+
+<a id="adaptation-execution-embedding-infer-qwen2-text"></a>
+
+### 选定适配批次：embedding-infer-qwen2-text
+
+实际选定结果：选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；仅同引擎一致性. L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用.
+
+配置：本地 Qwen2-0.5B 嵌入 checkpoint，替代原 Qwen3-Embedding-4B; 两条固定公开文本调用 run_qwen3_emb；两条有限 896 维向量; FP32 eager；原示例为 FP16 和 flash_attention_2; 公开示例文件与固定 ff512877 一致，但实际安装 Swift 源码为较早的 88d72795；任务局部运行时.
+
+对照与容差：新引擎重复与同一 Swift TransformersEngine 直接对照零差，rtol 1e-5、atol 1e-6；缺独立原生 PyTorch L2.
+
+实际工具 / 命令边界：公开 run_qwen3_emb 函数，经任务局部 test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda；机器专用命令仓外保留.
+
+限制：原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量.
+
+[本地限定证据](cuda-evidence/embedding-infer-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-demo-grounding-py"></a>
 

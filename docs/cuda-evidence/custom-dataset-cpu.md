@@ -1,0 +1,5 @@
+# Original custom dataset example: CPU result
+
+The fixed support link is the [Swift `examples/custom` directory](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/custom). Its original `dataset.py` entry ran on CPU with the public `swift/stsb` ModelScope dataset. The command was `python examples/custom/dataset.py` in a task-local environment; the program used **zero GPUs** and exited 0.
+
+All 5,749 loaded rows matched a separately loaded fixed-revision `SetFit/stsb` counterpart, including the expected text and label columns. This is CPU data-path and row-equality evidence only; CUDA L1, training-state L3 and CUDA workflow L4 do not apply to this case. A forced Hugging Face route using the original `swift/stsb` identifier failed because that identifier is not an available Hugging Face dataset; the default ModelScope route passed. The other seven original examples, including the original model training and checkpoint inference, remain unverified. Raw logs and local asset identifiers remain private.

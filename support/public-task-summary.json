@@ -800,7 +800,19 @@
       }
     },
     "examples/custom": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/ascend/activation_cpu_offload": {
       "devices": {}
@@ -812,7 +824,19 @@
       "devices": {}
     },
     "examples/infer/demo_agent.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_bert.py": {
       "devices": {
@@ -829,7 +853,19 @@
       }
     },
     "examples/infer/demo_embedding.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "earlier-swift"
+        }
+      }
     },
     "examples/infer/demo_grounding.py": {
       "devices": {}
