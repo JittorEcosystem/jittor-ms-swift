@@ -641,9 +641,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2 | 部分验证 | [本地限定证据](cuda-evidence/app-qwen2-loopback-local.md) | 仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
+
+<a id="adaptation-execution-app-qwen2-loopback"></a>
+
+### 选定适配批次：app-qwen2-loopback
+
+实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
+
+配置：Qwen2-0.5B; 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8; 实跑有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本.
+
+对照与容差：确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照.
+
+实际工具 / 命令边界：公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留.
+
+限制：仅本地 Qwen2-0.5B 流式交互；Qwen2.5 后续尝试在服务前失败，受拒执行请求仍未获准；不覆盖外部接入、其他模型或整项验收.
+
+[本地限定证据](cuda-evidence/app-qwen2-loopback-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-export-quantize"></a>
 
@@ -654,9 +680,107 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 四组选定 BNB NF4 配置及原 Qwen2.5-1.5B GPTQ v2；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md) | 五组选定配置有 L1/L2/L4 限定证据，L3 不适用。对应四个不同官方脚本，均未逐字执行；其余 14 个脚本未验证，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8 | 限定 L1/L2/L4；仅导出，L3 不适用; 原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明 |
+| `quantize-bnb-qwen25-nf4` | Qwen2.5-1.5B-Instruct, 原 bnb.sh 模型的完整本地权重；固定五 token 输入, BNB 4-bit NF4、双重量化, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8 | 原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用; 未逐字执行原 shell 文件；此批当时所链接目录其余 17 个脚本未验证；其他模型和性能未验证；不作整项通过声明 |
+| `quantize-gptqv2-qwen25` | Qwen2.5-1.5B-Instruct 原公开模型的完整本地副本, 原中英 Alpaca CSV 各 500 行；量化采样 256、batch 1、max_length 2048；重载用固定五 token 输入, GPTQ v2 4-bit 导出；持久化产物以 BF16 重载, Swift ff512877 / 4.5.2；任务局部 Jittor 源码提交 31181733；独立原生 Torch CUDA 对照 | 同输入独立原生 Torch CUDA：logits 平均绝对差 0.016019 ≤ 0.10、相对 L2 0.006035 ≤ 0.10、Top-10 重合 10 ≥ 8 | 原 gptq_v2.sh 模型和数据的限定 L1/L2/L4；仅导出，L3 不适用; 原 shell 未逐字执行；另行 FP16 重载诊断在 BF16 导出下失败，不是验收精度。固定目录四个脚本已有限定证据，其余 14 个及整行尚未验证 |
+| `quantize-bert-bnb-nf4` | 公开中文 BERT 分类模型与 swift/test_bert LoRA adapter, 同一 tokenizer 的两条固定中文分类文本；原生与适配侧 token、mask、标签一致, BNB 4-bit NF4, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3 | 独立原生 Torch/BitsAndBytes CUDA：logits 最大绝对差 0.004146 ≤ 0.08，相对 L2 0.002840 ≤ 0.02，两条标签一致 | 此 BERT BNB 配置限定 L1/L2/L4；无训练状态，L3 不适用; 原脚本未逐字执行；仅覆盖 bert/bnb.sh 这一官方例子。此批当时固定目录 18 个脚本中另外 16 个仍未验证；与既有 bnb.sh 两个选定配置分列，不作整行通过声明 |
+| `quantize-bnb-reward-nf4` | Shanghai_AI_Laboratory/internlm2-1_8b-reward 原始公开权重, 原示例 alpaca-gpt4-data-zh 前 1000 行与 max_batch_size 16；两条固定中文文本用于独立数值对照, BNB int4 NF4, Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；独立原生 Torch/BitsAndBytes CUDA | 相同两条文本的独立原生 Torch 分数；最大绝对差 0.000434 ≤ 0.08，相对 L2 0.002523 ≤ 0.02，排序一致 | 此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用; 仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。此批当时目录其余 15 个官方脚本仍未验证，整行保持部分验证 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `quantize-bnb-qwen2-nf4` | 公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen2-nf4) |
+| `quantize-bnb-qwen25-nf4` | 公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开 | 选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留; [批次摘要](#adaptation-execution-quantize-bnb-qwen25-nf4) |
+| `quantize-gptqv2-qwen25` | 公开 swift export --quant_method gptq_v2 --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048；完整本地模型副本另指定 --model_type qwen2 --template qwen2_5；完整任务局部运行器仓外保留 | 选定单卡 CUDA 原生与适配侧导出、BF16 持久化重载和数值对照通过，151936 个 logits 均有限；早期失败保留; [批次摘要](#adaptation-execution-quantize-gptqv2-qwen25) |
+| `quantize-bert-bnb-nf4` | 公开 swift export 先合并 LoRA、再以 --quant_bits 4 --quant_method bnb 导出，最后 swift infer；本地路径明确指定 seq_cls、dummy 模板和双标签；完整机器专用运行器仓外保留 | 选定单卡 CUDA 合并、导出、持久化重载、双文本推理和原生数值对照均退出 0；fallback 0; [批次摘要](#adaptation-execution-quantize-bert-bnb-nf4) |
+| `quantize-bnb-reward-nf4` | 公开 swift export --quant_bits 4 --quant_method bnb，随后 swift infer --val_dataset <公开数据集>#1000 --max_batch_size 16；本地完整公开模型、数据及派生 tokenizer 路径替代远端 ID；任务局部完整命令仓外保留 | 单卡 CUDA 候选持久化重载、数值对照和公开 infer 1000 条有效 JSONL 均退出 0；fallback 0；前两次失败保留; [批次摘要](#adaptation-execution-quantize-bnb-reward-nf4) |
+
+<a id="adaptation-execution-quantize-bnb-qwen2-nf4"></a>
+
+### 选定适配批次：quantize-bnb-qwen2-nf4
+
+实际选定结果：选定单卡 CUDA 导出、持久化重载与数值对照通过；结构测试 1409 通过、4 跳过；早期失败保留. 限定 L1/L2/L4；仅导出，L3 不适用.
+
+配置：Qwen2-0.5B; 固定五 token 输入；本地完整模型替代原 Qwen2.5-1.5B 指针模型; BNB 4-bit NF4、双重量化; Swift ff512877 / 4.5.2；Jittor 独立适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3.
+
+对照与容差：独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.061785 ≤ 0.10，相对 L2 0.016716 ≤ 0.10，Top-10 重合 10 ≥ 8.
+
+实际工具 / 命令边界：公开 swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true；模型及输出目录由调用方指定；完整任务局部运行器未公开.
+
+限制：原 Qwen2.5-1.5B 另有下方限定批次；AWQ/GPTQ/FP8、其他模型与性能仍未验证；原生与适配侧 BNB/Triton 版本不同；不作整项通过声明.
+
+[本地限定证据](cuda-evidence/quantize-bnb-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-bnb-qwen25-nf4"></a>
+
+### 选定适配批次：quantize-bnb-qwen25-nf4
+
+实际选定结果：选定单卡 CUDA 导出、持久化重载与数值对照通过；早期路径及模板预检失败保留. 原 bnb.sh Qwen2.5-1.5B 配方限定 L1/L2/L4；仅导出，L3 不适用.
+
+配置：Qwen2.5-1.5B-Instruct; 原 bnb.sh 模型的完整本地权重；固定五 token 输入; BNB 4-bit NF4、双重量化; Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3.
+
+对照与容差：独立原生 Torch/BitsAndBytes CUDA；平均绝对误差 0.027776 ≤ 0.10，相对 L2 0.011126 ≤ 0.10，Top-10 重合 10 ≥ 8.
+
+实际工具 / 命令边界：公开 swift export 保留原 BNB 量化参数；本地模型路径另加 --model_type qwen2 --template qwen2_5 消除注册歧义；完整任务局部运行器未公开.
+
+限制：未逐字执行原 shell 文件；此批当时所链接目录其余 17 个脚本未验证；其他模型和性能未验证；不作整项通过声明.
+
+[本地限定证据](cuda-evidence/quantize-bnb-qwen25-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-gptqv2-qwen25"></a>
+
+### 选定适配批次：quantize-gptqv2-qwen25
+
+实际选定结果：选定单卡 CUDA 原生与适配侧导出、BF16 持久化重载和数值对照通过，151936 个 logits 均有限；早期失败保留. 原 gptq_v2.sh 模型和数据的限定 L1/L2/L4；仅导出，L3 不适用.
+
+配置：Qwen2.5-1.5B-Instruct 原公开模型的完整本地副本; 原中英 Alpaca CSV 各 500 行；量化采样 256、batch 1、max_length 2048；重载用固定五 token 输入; GPTQ v2 4-bit 导出；持久化产物以 BF16 重载; Swift ff512877 / 4.5.2；任务局部 Jittor 源码提交 31181733；独立原生 Torch CUDA 对照.
+
+对照与容差：同输入独立原生 Torch CUDA：logits 平均绝对差 0.016019 ≤ 0.10、相对 L2 0.006035 ≤ 0.10、Top-10 重合 10 ≥ 8.
+
+实际工具 / 命令边界：公开 swift export --quant_method gptq_v2 --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048；完整本地模型副本另指定 --model_type qwen2 --template qwen2_5；完整任务局部运行器仓外保留.
+
+限制：原 shell 未逐字执行；另行 FP16 重载诊断在 BF16 导出下失败，不是验收精度。固定目录四个脚本已有限定证据，其余 14 个及整行尚未验证.
+
+[本地限定证据](cuda-evidence/quantize-gptqv2-qwen25-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-bert-bnb-nf4"></a>
+
+### 选定适配批次：quantize-bert-bnb-nf4
+
+实际选定结果：选定单卡 CUDA 合并、导出、持久化重载、双文本推理和原生数值对照均退出 0；fallback 0. 此 BERT BNB 配置限定 L1/L2/L4；无训练状态，L3 不适用.
+
+配置：公开中文 BERT 分类模型与 swift/test_bert LoRA adapter; 同一 tokenizer 的两条固定中文分类文本；原生与适配侧 token、mask、标签一致; BNB 4-bit NF4; Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；原生 Torch 2.11 与 BNB 0.50.2，适配侧 BNB 0.43.3.
+
+对照与容差：独立原生 Torch/BitsAndBytes CUDA：logits 最大绝对差 0.004146 ≤ 0.08，相对 L2 0.002840 ≤ 0.02，两条标签一致.
+
+实际工具 / 命令边界：公开 swift export 先合并 LoRA、再以 --quant_bits 4 --quant_method bnb 导出，最后 swift infer；本地路径明确指定 seq_cls、dummy 模板和双标签；完整机器专用运行器仓外保留.
+
+限制：原脚本未逐字执行；仅覆盖 bert/bnb.sh 这一官方例子。此批当时固定目录 18 个脚本中另外 16 个仍未验证；与既有 bnb.sh 两个选定配置分列，不作整行通过声明.
+
+[本地限定证据](cuda-evidence/quantize-bnb-bert-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-quantize-bnb-reward-nf4"></a>
+
+### 选定适配批次：quantize-bnb-reward-nf4
+
+实际选定结果：单卡 CUDA 候选持久化重载、数值对照和公开 infer 1000 条有效 JSONL 均退出 0；fallback 0；前两次失败保留. 此 reward_model/bnb.sh 选定配方限定 L1/L2/L4；无训练状态，L3 不适用.
+
+配置：Shanghai_AI_Laboratory/internlm2-1_8b-reward 原始公开权重; 原示例 alpaca-gpt4-data-zh 前 1000 行与 max_batch_size 16；两条固定中文文本用于独立数值对照; BNB int4 NF4; Swift ff512877 / 4.5.2；Jittor 适配提交 1b215ccc；独立原生 Torch/BitsAndBytes CUDA.
+
+对照与容差：相同两条文本的独立原生 Torch 分数；最大绝对差 0.000434 ≤ 0.08，相对 L2 0.002523 ≤ 0.02，排序一致.
+
+实际工具 / 命令边界：公开 swift export --quant_bits 4 --quant_method bnb，随后 swift infer --val_dataset <公开数据集>#1000 --max_batch_size 16；本地完整公开模型、数据及派生 tokenizer 路径替代远端 ID；任务局部完整命令仓外保留.
+
+限制：仅原奖励模型 BNB 脚本；本地 tokenizer 将七个奖励特殊 token 映射至原保留 ID，模型权重未改；脚本未逐字执行。此批当时目录其余 15 个官方脚本仍未验证，整行保持部分验证.
+
+[本地限定证据](cuda-evidence/quantize-bnb-reward-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-rlhf-opsd"></a>
 
@@ -837,7 +961,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1194,9 +1318,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2 | 已验证 · 1 配置 | [本地限定证据](cuda-evidence/bert-deploy-local.md) | 固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `bert-deploy-local` | BERT 中文分类模型与 swift/test_bert adapter, 两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端, BF16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈 | 复用同一模型、adapter、tokenizer、BF16 和两条文本的独立 PyTorch 2.11 CUDA logits 对照；tokens、mask、标签相同；最大绝对差 0.01416786，原阈值 atol 0.08、rtol 0.02。服务 HTTP 本身只返回标签 | 此选定配置限定 L1/L2/L4；L2 数值证据来自同资产的独立推理批次，不是服务 HTTP logits；无状态服务的 L3 不适用; 固定链接仅 server.sh 与 client.py，该已测配置的适用 L1/L2/L4 已完成；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或仓库默认 Jittor/compat 固定版本 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `bert-deploy-local` | 原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留 | 选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0; [批次摘要](#adaptation-execution-bert-deploy-local) |
+
+<a id="adaptation-execution-bert-deploy-local"></a>
+
+### 选定适配批次：bert-deploy-local
+
+实际选定结果：选定单卡 CUDA 回归 JUnit 1 通过、0 失败、0 跳过；退出 0；fallback 0. 此选定配置限定 L1/L2/L4；L2 数值证据来自同资产的独立推理批次，不是服务 HTTP logits；无状态服务的 L3 不适用.
+
+配置：BERT 中文分类模型与 swift/test_bert adapter; 两条公开中文文本，经原始 Swift BERT 服务和独立 InferClient 客户端; BF16; Swift ff512877 / 4.5.2；任务局部 Jittor/compat 2.0.2；不外推仓库默认安装栈.
+
+对照与容差：复用同一模型、adapter、tokenizer、BF16 和两条文本的独立 PyTorch 2.11 CUDA logits 对照；tokens、mask、标签相同；最大绝对差 0.01416786，原阈值 atol 0.08、rtol 0.02。服务 HTTP 本身只返回标签.
+
+实际工具 / 命令边界：原始 server.sh 与 client.py；任务局部 test_public_bert_deploy_cuda.py::test_public_bert_cli_http；机器专用完整命令仓外保留.
+
+限制：固定链接仅 server.sh 与 client.py，该已测配置的适用 L1/L2/L4 已完成；早期两次失败保留；不覆盖其他模型、输入、精度、服务引擎或仓库默认 Jittor/compat 固定版本.
+
+[本地限定证据](cuda-evidence/bert-deploy-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-deploy-embedding"></a>
 
@@ -1367,9 +1517,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 本地 Qwen2 约 0.5B FP32 教师、八条算术样本、MathORM/client、公开 Swift 采样 API | 部分验证 | [本地限定证据](cuda-evidence/sampler-distill-qwen2-local.md) | 仅适配后单卡 L1/L4 限定通过；缺独立 L2，只读采样 L3 不适用。原 Ray/云端/PRM 配方和当前默认安装栈未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `sampler-distill-qwen2-local` | 本地 Qwen2 约 0.5B 因果语言模型, 八条本地算术样本；每条两个候选；本地教师服务，MathORM，client engine，无 Ray, 教师服务 FP32；采样端有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认安装栈 | 输出八条，逐条记录生成与 ORM 事件；无独立 PyTorch 数值对照或答案质量验证 | 此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用; 原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `sampler-distill-qwen2-local` | 任务局部 pytest 调用公开 Swift SamplingArguments/sampling_main/DistillSampler，并启动 swift deploy 本地教师；原完整机器专用命令仓外保留 | 选定单卡回归 JUnit 1 通过、0 失败、0 跳过，进程退出 0，fallback 0; [批次摘要](#adaptation-execution-sampler-distill-qwen2-local) |
+
+<a id="adaptation-execution-sampler-distill-qwen2-local"></a>
+
+### 选定适配批次：sampler-distill-qwen2-local
+
+实际选定结果：选定单卡回归 JUnit 1 通过、0 失败、0 跳过，进程退出 0，fallback 0. 此选定配置限定 L1/L4（公开 Swift 采样 API）；L2 未建立；L3 对只读采样不适用.
+
+配置：本地 Qwen2 约 0.5B 因果语言模型; 八条本地算术样本；每条两个候选；本地教师服务，MathORM，client engine，无 Ray; 教师服务 FP32；采样端有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认安装栈.
+
+对照与容差：输出八条，逐条记录生成与 ORM 事件；无独立 PyTorch 数值对照或答案质量验证.
+
+实际工具 / 命令边界：任务局部 pytest 调用公开 Swift SamplingArguments/sampling_main/DistillSampler，并启动 swift deploy 本地教师；原完整机器专用命令仓外保留.
+
+限制：原 Ray/云端四卡、远端 competition_math、PRM 与数学答案质量未验证；未执行原示例全流程或原上游测试，不增加正式整项通过数.
+
+[本地限定证据](cuda-evidence/sampler-distill-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-sampler-sample"></a>
 
@@ -1444,10 +1620,13 @@
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| CPU | 本地 Qwen2.5-1.5B-Instruct；显式指定 qwen2 模型类型和 qwen2_5 模板，仅导出 Modelfile | 链接内导出 case 在 CPU 通过 | [CPU 原始导出证据](cuda-evidence/ollama-cpu-modelfile-local.md) | 链接内唯一导出入口与独立原生 Torch 生成逐字节一致的 Modelfile；程序实际用卡 0。CUDA 未验证；Ollama create/run 与 GGUF 转换属于独立流程。 |
 | NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。
 
 <a id="examples-export-push-to-hub-sh"></a>
 
@@ -1536,9 +1715,53 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 2 配置 | [原始文本限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>[原始视觉限定证据](cuda-evidence/reranker-infer-qwen3-vl-local.md) | 固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `reranker-qwen3-text` | Qwen3-Reranker-4B 原始公开权重, 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID, FP16, Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照 | 独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005 | 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组文本输入；固定文件的文本函数虽默认注释但已单独调用。flash_attention_2 接口由任务局部 math 后端适配；其他输入、原生 fused FA2 与更广 core 门不在本次验收内 |
+| `reranker-qwen3-vl-visual` | Qwen3-VL-Reranker-2B 原始公开权重及官方图像, 固定源码 run_qwen3_vl_reranker 的一组图文输入；候选与参考复用相同的多模态张量, BF16, Swift ff512877 / 4.5.2；Jittor/compat 源码 1d45b307；独立 PyTorch 2.11 CUDA eager 对照 | 独立原生 PyTorch CUDA eager 同张量打分 0.7772998800；适配侧 0.7742131352；绝对差 0.0030867457 ≤ 0.01 | 原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用; 仅一组图文输入；这是固定文件直接运行的默认函数。flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FA2。原生 SDPA 对照曾超出 0.01 阈值，独立 eager 对照在阈值不变下通过；其他输入与更广 core 门不在本次验收内 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `reranker-qwen3-text` | 固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留 | 选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留; [批次摘要](#adaptation-execution-reranker-qwen3-text) |
+| `reranker-qwen3-vl-visual` | 固定源码 run_qwen3_vl_reranker 函数；完整公开权重与官方图像由核验过的本地副本提供；任务局部 math attention 兼容层及机器专用启动器仓外保留 | 单卡 CUDA 视觉函数与独立原生 CUDA eager 对照均退出 0；fallback 0；早期 GQA/导入失败及 SDPA 数值超阈值失败保留; [批次摘要](#adaptation-execution-reranker-qwen3-vl-visual) |
+
+<a id="adaptation-execution-reranker-qwen3-text"></a>
+
+### 选定适配批次：reranker-qwen3-text
+
+实际选定结果：选定单卡 CUDA 候选与独立 CPU 对照均退出 0；fallback 0；早期启动失败保留. 原始 Qwen3 文本配方限定 L1/L2/L4；推理无训练状态，L3 不适用.
+
+配置：Qwen3-Reranker-4B 原始公开权重; 官方文本函数的一组固定 query/document，85 个编码 token；本地权重路径仅替代远端模型 ID; FP16; Swift ff512877 / 4.5.2；任务局部 Jittor/compat 507742d；独立 PyTorch 2.11 CPU 对照.
+
+对照与容差：独立原生 PyTorch CPU 同输入打分 0.9982008934；CUDA 0.9982177615；绝对差 0.0000168681 ≤ 0.005.
+
+实际工具 / 命令边界：固定源码 run_qwen3_reranker 函数；使用核验过的本地公开模型权重及显式 qwen3_reranker 类型消除本地路径歧义；任务局部启动器与完整机器命令仓外保留.
+
+限制：仅一组文本输入；固定文件的文本函数虽默认注释但已单独调用。flash_attention_2 接口由任务局部 math 后端适配；其他输入、原生 fused FA2 与更广 core 门不在本次验收内.
+
+[本地限定证据](cuda-evidence/reranker-infer-qwen3-text-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-reranker-qwen3-vl-visual"></a>
+
+### 选定适配批次：reranker-qwen3-vl-visual
+
+实际选定结果：单卡 CUDA 视觉函数与独立原生 CUDA eager 对照均退出 0；fallback 0；早期 GQA/导入失败及 SDPA 数值超阈值失败保留. 原始 Qwen3-VL 视觉配方的一组图文输入限定 L1/L2/L4；推理无训练状态，L3 不适用.
+
+配置：Qwen3-VL-Reranker-2B 原始公开权重及官方图像; 固定源码 run_qwen3_vl_reranker 的一组图文输入；候选与参考复用相同的多模态张量; BF16; Swift ff512877 / 4.5.2；Jittor/compat 源码 1d45b307；独立 PyTorch 2.11 CUDA eager 对照.
+
+对照与容差：独立原生 PyTorch CUDA eager 同张量打分 0.7772998800；适配侧 0.7742131352；绝对差 0.0030867457 ≤ 0.01.
+
+实际工具 / 命令边界：固定源码 run_qwen3_vl_reranker 函数；完整公开权重与官方图像由核验过的本地副本提供；任务局部 math attention 兼容层及机器专用启动器仓外保留.
+
+限制：仅一组图文输入；这是固定文件直接运行的默认函数。flash_attention_2 接口由任务局部 math 后端适配，不证明原生 fused FA2。原生 SDPA 对照曾超出 0.01 阈值，独立 eager 对照在阈值不变下通过；其他输入与更广 core 门不在本次验收内.
+
+[本地限定证据](cuda-evidence/reranker-infer-qwen3-vl-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-demo-reward-model-py"></a>
 
@@ -1702,7 +1925,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1725,7 +1948,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -1833,7 +2056,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1961,7 +2184,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2007,7 +2230,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2030,7 +2253,7 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定旧版记录中的选定配置; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已测配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
+| NVIDIA / CUDA | 固定旧版记录中的选定配置; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa); 批次明细待补 | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 

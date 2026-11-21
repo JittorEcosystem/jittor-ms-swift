@@ -374,10 +374,37 @@
       }
     },
     "examples/app": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/export/quantize": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "NF4"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "NF4"
+            },
+            {
+              "model": "BERT",
+              "precision": "NF4"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/rlhf/opsd": {
       "devices": {
@@ -666,7 +693,19 @@
       "devices": {}
     },
     "examples/deploy/bert": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "BERT",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/embedding": {
       "devices": {
@@ -741,7 +780,14 @@
       "devices": {}
     },
     "examples/sampler/distill": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/sampler/sample": {
       "devices": {
@@ -792,7 +838,23 @@
       "devices": {}
     },
     "examples/infer/demo_reranker.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {
+              "model": "Qwen3-Reranker-4B",
+              "precision": "FP16"
+            },
+            {
+              "model": "Qwen3-VL-Reranker-2B",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_reward_model.py": {
       "devices": {

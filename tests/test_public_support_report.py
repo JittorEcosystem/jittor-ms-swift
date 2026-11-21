@@ -61,7 +61,7 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 10
+    assert len(details) == 24
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
         first = page.split('<a id="examples-train-tuners-lora"></a>', 1)[0]
@@ -71,16 +71,19 @@ def test_adapted_batches_stay_inside_their_formal_task():
             following = page.find('<a id="examples-', task_start + 1)
             section = page[task_start:following if following != -1 else None]
             assert section.count('<a id="adaptation-execution-' + row['id'] + '"></a>') == 1
-            assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
+            if row['id'] in {'seq-cls-http-qwen2', 'sampler-sample-qwen2', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual'}:
+                assert '[batch summary](#adaptation-execution-' + row['id'] + ')' in section if english else '[批次摘要](#adaptation-execution-' + row['id'] + ')' in section
+            else:
+                assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
         assert '188171' not in page
 
 
-def test_historical_cuda_labels_preserve_current_pin_bounded_rows():
+def test_historical_cuda_labels_preserve_reviewed_tested_rows():
     registry, titles, lock = report.inputs()
     statuses = {key: row['devices']['cuda']['status']
                 for key, row in registry['tasks'].items() if 'cuda' in row['devices']}
     assert sum(value == 'historical' for value in statuses.values()) == 44
-    assert {key for key, value in statuses.items() if value == 'tested'} == report.CURRENT_PIN_BOUNDED
+    assert {key for key, value in statuses.items() if value == 'tested'} == report.REVIEWED_TESTED_CONFIGS
     reward = registry['tasks']['examples/deploy/reward_model']['devices']['cuda']
     assert (reward['status'], reward['config_count']) == ('historical', 1)
     for english, label in ((False, '历史通过 · 1 配置'), (True, 'Historical pass · 1 config')):
@@ -89,6 +92,26 @@ def test_historical_cuda_labels_preserve_current_pin_bounded_rows():
         assert label in section
         validation = report.validation(registry, titles, lock, english)
         assert ('full L1–L4 suite' if english else '整套 L1–L4') in validation
+
+def test_tested_display_label_keeps_reviewed_status_counts_and_links():
+    registry, titles, lock = report.inputs()
+    for english in (False, True):
+        page = report.support(registry, titles, lock, english)
+        for task in report.REVIEWED_TESTED_CONFIGS:
+            record = registry['tasks'][task]['devices']['cuda']
+            assert record['status'] == 'tested'
+            expected = 'Verified' if english else '已验证'
+            if record['config_count']:
+                count = record['config_count']
+                expected += (' · ' + str(count) +
+                             (' configuration' if count == 1 else ' configurations')
+                             if english else ' · ' + str(count) + ' 配置')
+            line = next(line for line in page.splitlines()
+                        if report.task_url(task, lock) in line)
+            suffix = '.en' if english else ''
+            assert '[' + expected + '](validation' + suffix + '.md#' + report.anchor(task) + ')' in line
+        assert ('Tested config' if english else '已测配置') not in page
+
 
 def test_bert_fixed_configuration_is_bounded_and_linked():
     registry, titles, lock = report.inputs()
@@ -103,3 +126,18 @@ def test_bert_fixed_configuration_is_bounded_and_linked():
         assert '88d727951203256baa564c643c651b6f8d90fd7e' in section
         assert 'ff512' in section
         assert 'L1/L2' in section and 'L3' in section and 'L4' in section
+
+
+def test_ollama_modelfile_record_stays_cpu_only():
+    registry, titles, lock = report.inputs()
+    for english in (False, True):
+        page = report.validation(registry, titles, lock, english)
+        section = page.split('<a id="examples-export-ollama-sh"></a>', 1)[1].split('<a id="examples-export-push-to-hub-sh"></a>', 1)[0]
+        cpu = next(line for line in section.splitlines() if line.startswith('| CPU |'))
+        cuda = next(line for line in section.splitlines() if line.startswith('| NVIDIA / CUDA |'))
+        assert 'cuda-evidence/ollama-cpu-modelfile-local.md' in cpu
+        assert ('Linked export case passed on CPU' if english else '链接内导出 case 在 CPU 通过') in cpu
+        assert ('Unverified' if english else '未验证') in cuda
+        assert 'cuda-evidence/ollama-cpu-modelfile-local.md' not in cuda
+        assert ('program GPUs: 0' if english else '程序实际用卡 0') in cpu
+        assert 'GGUF' in section
