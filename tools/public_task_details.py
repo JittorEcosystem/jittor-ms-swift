@@ -7,6 +7,14 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'eval-url-gsm8k-qwen25-l2': (
+        'Qwen2.5-0.5B-Instruct', 'Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template',
+        'BF16', 'Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA',
+        'Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01',
+        'Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository',
+        'Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0',
+        'Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison',
+        'The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins'),
     'lora-tiny-save-reload': (
         'synthetic tiny Llama', 'Save and reload in an independent process; input details pending',
         'FP32', 'Swift ff512877; exact tested Jittor/compat versions pending',
@@ -254,6 +262,7 @@ def load_details(task_keys):
             ('quantize-gptqv2-qwen25', 'cuda-evidence/quantize-gptqv2-qwen25-local.md'),
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),
             ('quantize-bnb-reward-nf4', 'cuda-evidence/quantize-bnb-reward-local.md'),
+            ('eval-url-gsm8k-qwen25-l2', 'cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

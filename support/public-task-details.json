@@ -405,6 +405,21 @@
       "levels": "L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用",
       "limit": "原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量",
       "source": "cuda-evidence/embedding-infer-qwen2-local.md"
+    },
+    {
+      "task": "examples/eval/eval_url",
+      "id": "eval-url-gsm8k-qwen25-l2",
+      "device": "cuda",
+      "model": "Qwen2.5-0.5B-Instruct",
+      "input": "两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码",
+      "precision": "BF16",
+      "version": "选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA",
+      "reference": "独立原生 PyTorch 使用相同 token IDs、attention mask 与权重；两条输入的全部 logits 和每个位置 argmax 完全相同，原容差 atol=rtol=0.01 不变",
+      "tool": "任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存",
+      "result": "候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0",
+      "levels": "仅两条选定输入的限定 L2；只读推理对照 L3 不适用",
+      "limit": "完整官方 eval.sh 与 demo.py ARC 流程仍未闭环；早期失败保留，不证明支持整行或默认 core/compat 固定版本通过",
+      "source": "cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md"
     }
   ]
 }

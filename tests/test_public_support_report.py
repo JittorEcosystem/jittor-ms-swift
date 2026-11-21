@@ -61,7 +61,7 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 27
+    assert len(details) == 28
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
         first = page.split('<a id="examples-train-tuners-lora"></a>', 1)[0]
@@ -71,7 +71,7 @@ def test_adapted_batches_stay_inside_their_formal_task():
             following = page.find('<a id="examples-', task_start + 1)
             section = page[task_start:following if following != -1 else None]
             assert section.count('<a id="adaptation-execution-' + row['id'] + '"></a>') == 1
-            if row['id'] in {'seq-cls-http-qwen2', 'sampler-sample-qwen2', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text'}:
+            if row['id'] in {'seq-cls-http-qwen2', 'sampler-sample-qwen2', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text', 'eval-url-gsm8k-qwen25-l2'}:
                 assert '[batch summary](#adaptation-execution-' + row['id'] + ')' in section if english else '[批次摘要](#adaptation-execution-' + row['id'] + ')' in section
             else:
                 assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section

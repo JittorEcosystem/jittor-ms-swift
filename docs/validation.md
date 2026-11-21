@@ -984,9 +984,35 @@
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-0.5B-Instruct BF16；两条固定公开 GSM8K 提示；选定 Swift ff512877 | 部分验证 | [限定 L2 证据](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md) | 仅两条固定提示的独立原生 PyTorch CUDA logits 与 argmax 对照通过。官方 demo.py ARC 流程及整目录仍未完成，早期失败保留；不外推当前默认 core/compat。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, 两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码, BF16, 选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA | 独立原生 PyTorch 使用相同 token IDs、attention mask 与权重；两条输入的全部 logits 和每个位置 argmax 完全相同，原容差 atol=rtol=0.01 不变 | 仅两条选定输入的限定 L2；只读推理对照 L3 不适用; 完整官方 eval.sh 与 demo.py ARC 流程仍未闭环；早期失败保留，不证明支持整行或默认 core/compat 固定版本通过 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `eval-url-gsm8k-qwen25-l2` | 任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存 | 候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0; [批次摘要](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
+
+<a id="adaptation-execution-eval-url-gsm8k-qwen25-l2"></a>
+
+### 选定适配批次：eval-url-gsm8k-qwen25-l2
+
+实际选定结果：候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0. 仅两条选定输入的限定 L2；只读推理对照 L3 不适用.
+
+配置：Qwen2.5-0.5B-Instruct; 两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码; BF16; 选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA.
+
+对照与容差：独立原生 PyTorch 使用相同 token IDs、attention mask 与权重；两条输入的全部 logits 和每个位置 argmax 完全相同，原容差 atol=rtol=0.01 不变.
+
+实际工具 / 命令边界：任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存.
+
+限制：完整官方 eval.sh 与 demo.py ARC 流程仍未闭环；早期失败保留，不证明支持整行或默认 core/compat 固定版本通过.
+
+[本地限定证据](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-eval-vlm"></a>
 
