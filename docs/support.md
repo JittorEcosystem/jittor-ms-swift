@@ -6,6 +6,8 @@
 
 设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。
 
+CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。逐任务证据复核前，现有设备格与计数不变；见[测试规则](testing.md#cuda-acceptance-v2)。
+
 [验证记录](validation.md) · [测试与验收规则](testing.md)
 
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |

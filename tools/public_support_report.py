@@ -125,6 +125,7 @@ def support(registry,titles,lock,english):
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.' if english else '设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。'),'',
+           ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Existing device cells and counts are unchanged until task evidence is reviewed; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。逐任务证据复核前，现有设备格与计数不变；见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
@@ -178,6 +179,7 @@ def validation(registry,titles,lock,english):
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
+           ('CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. No task status is promoted from the policy change alone. See [v2 rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在原记录中。仅改变规则不提升任务状态。见[v2 规则](testing.md#cuda-acceptance-v2)。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
     lines+=unit_lines(registry,english)

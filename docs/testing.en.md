@@ -49,6 +49,27 @@ changed installation is rejected rather than accepted from JSON claims alone.
 
 ## Acceptance criteria
 
+<a id="cuda-acceptance-v2"></a>
+
+### CUDA adaptation acceptance v2
+
+CUDA-ACCEPTANCE-V2-20261122 assesses existing adaptations on four separate dimensions: **functional workflow** (real device, public API, valid output, no undeclared fallback), **numerical task quality** (task-specific tolerances and quality metrics frozen before measurement), **training and resume** (applicable multi-step updates, state and fresh-process recovery), and **performance** (warmup, synchronization, matched-scale baseline speed and peak memory). Record each as pass, partial, failed, blocked, not run or justified not applicable. Unmeasured performance does not support a speedup claim.
+
+Bitwise equality or matching floating-point SHA is not a universal gate for outputs, gradients, attention intermediates or cross-framework optimizer trajectories. Freeze inputs, mappings, valid domains, error formulas, samples and thresholds first; then inspect elementwise errors, local outliers and task metrics. Token IDs, labels, masks, shapes, dtype, device, frozen parameters, protocol semantics, required ordering and lossless same-implementation save/reload remain strict. New NaN/Inf in a valid domain is disallowed. Detection boxes need not have zero coordinate error, generated text need not match word for word, and a short text or a few tokens cannot establish quantization quality.
+
+Preserve the original assertions, outcomes, failures and logs of upstream tests. Record the v2 assessment separately; it does not turn a failed upstream test into a pass. Reassess existing outputs and checkpoints offline only when source, model, configuration and device identities match. Mark missing evidence partial and freeze the budget before any additional measurement. A substitute model or one tested configuration cannot cover other applicable examples in the fixed link.
+
+**Testing L4 in the table below means synchronized performance acceptance.** “L4 workflow” in earlier adaptation receipts is a different namespace and grants no performance result.
+
+These are budgets for future quality review, **not measured passes**. Freeze samples and thresholds before examining held-out results. If independent-reference variation exceeds a budget, the result remains insufficient evidence.
+
+| Task | Quality gate for review |
+|---|---|
+| Visual grounding | Keep the original official input and freeze about 30 held-out image/text cases. Check classes and object counts with one-to-one matching. On the original input, require IoU ≥ 0.95 for each matched box and absolute coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). On the extended set, require median IoU ≥ 0.95 and IoU ≥ 0.90 for at least 95% of matches; report missed, duplicate and invalid responses separately rather than measuring only successful matches. |
+| BERT GPTQ export | Freeze hundreds of classification samples and compare unquantized, native-quantized and adapted-quantized references. Allow at most a 1 percentage point accuracy drop against native quantization; report sampling uncertainty, independent reload and artifact integrity. If the sample cannot resolve that budget, record partial. |
+| Language-model quantization | Compare three-way NLL/PPL on a frozen corpus. Allow at most a 2% relative PPL increase against native quantization, with configuration, independent reload and public inference verified. Short text or a few tokens gives only limited evidence. |
+| Agent tool calls | Check tool names, required arguments and contractual order in every case; normalize random IDs only where the contract permits. Freeze the task set, success-rate budget and fixed-input logits/NLL budget before granting quality pass. An unfrozen budget cannot retrospectively promote an earlier diagnostic. |
+
 **Unverified** means evidence is pending at the required depth. Host tests validate fixtures, adapters and tooling only. A bounded accepted cell covers its recorded nodes and assertions.
 
 | Level | Required evidence |

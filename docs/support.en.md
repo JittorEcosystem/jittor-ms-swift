@@ -6,6 +6,8 @@ Unit tests first; then common workflows, extensions, scaling and specialized tas
 
 Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.
 
+CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Existing device cells and counts are unchanged until task evidence is reviewed; see [testing rules](testing.en.md#cuda-acceptance-v2).
+
 [Validation records](validation.en.md) · [Testing and acceptance rules](testing.en.md)
 
 | Task | NVIDIA / CUDA | AMD / ROCm | Ascend |

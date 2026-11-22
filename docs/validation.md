@@ -4,6 +4,8 @@
 
 单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。
 
+CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在原记录中。仅改变规则不提升任务状态。见[v2 规则](testing.md#cuda-acceptance-v2)。
+
 [支持范围](support.md) · [测试说明](testing.md)
 
 <a id="unit-tests"></a>
