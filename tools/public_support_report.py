@@ -55,6 +55,7 @@ REVIEWED_TESTED_CONFIGS = {
     'examples/train/tuners/pissa',
     'examples/infer/demo_reranker.py',
     'examples/infer/demo_grounding.py',
+    'examples/deploy/seq_cls',
 }
 
 def anchor(value):
@@ -87,7 +88,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
@@ -226,6 +227,8 @@ def validation(registry,titles,lock,english):
             selected=selections+'; '+revision
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
+            if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
+                selected=('Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision' if english else '本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
@@ -234,6 +237,9 @@ def validation(registry,titles,lock,english):
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
                 boundary=('Historical status refers to earlier selected configurations. The separate current-pin batch covers only local FP32 four-step public-default CPO-SimPO (cpo_alpha=1); the earlier preflight failed. Pure cpo_alpha=0 SimPO and the original 3B/BF16/two-GPU/remote recipe remain unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。')
+            if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
+                evidence='['+('Current fixed-link evidence' if english else '当前固定链接证据')+'](cuda-evidence/seq-cls-official-qwen2-local.md)<br>'+batch_evidence
+                boundary=('Both linked server.sh and client.py entrypoints passed for the same local FP32 checkpoint and fixed messages: L1, independent native Torch LAST-position L2, and workflow L4; inference L3 does not apply. The adapter selects Triton attention and NO_COMPILATION only when defaults are implicit. Earlier unadapted and different-pooling failures remain; other checkpoints, pooling semantics and default integrated runtime are not certified.' if english else '同一本地 FP32 checkpoint 与固定消息下，链接内 server.sh、client.py 两入口均完成 L1、独立原生 Torch LAST 位置 L2 和工作流 L4；推理 L3 不适用。适配层仅在默认选项未显式指定时选择 Triton 注意力及 NO_COMPILATION。旧未适配及不同池化失败保留；其他 checkpoint、池化语义与默认集成运行时未认证。')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 boundary=('Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key in ('examples/deploy/seq_cls','examples/sampler/sample') and record['status']=='partial':
@@ -291,6 +297,8 @@ def validation(registry,titles,lock,english):
                 boundary=('The fixed linked example is complete for two tested CUDA configurations: the default visual function and the separately invoked text function. Each has bounded L1/L2/L4 evidence; L3 is not applicable. Task-local math attention implements the flash_attention_2 interface; native fused FA2 is unverified. A separate broader core gate failed on baseline/build prerequisites and is outside this example acceptance; other inputs and earlier failures remain visible.' if english else '固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。')
             elif record['status']=='tested' and key=='examples/infer/demo_grounding.py' and dev=='cuda':
                 pass  # The fixed original image is bounded by its task-local runtime above.
+            elif record['status']=='tested' and key=='examples/deploy/seq_cls' and dev=='cuda':
+                pass  # The two fixed linked entrypoints are bounded by their local checkpoint above.
             elif record['status']=='tested' and key=='examples/deploy/bert' and dev=='cuda':
                 pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested':

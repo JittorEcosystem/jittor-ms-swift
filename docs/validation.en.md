@@ -1434,7 +1434,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0 | Partially verified | [Bounded local evidence](cuda-evidence/seq-cls-http-qwen2-local.md) | Only L1/L4 are bounded; same-runtime direct comparison is not independent PyTorch L2. Current pins and other models remain unverified. |
+| NVIDIA / CUDA | Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision | Verified · 1 configuration | [Current fixed-link evidence](cuda-evidence/seq-cls-official-qwen2-local.md)<br>[Separate adapted batch: seq-cls-http-qwen2](#adaptation-execution-seq-cls-http-qwen2)<br>[Separate adapted batch: seq-cls-official-qwen2](#adaptation-execution-seq-cls-official-qwen2) | Both linked server.sh and client.py entrypoints passed for the same local FP32 checkpoint and fixed messages: L1, independent native Torch LAST-position L2, and workflow L4; inference L3 does not apply. The adapter selects Triton attention and NO_COMPILATION only when defaults are implicit. Earlier unadapted and different-pooling failures remain; other checkpoints, pooling semantics and default integrated runtime are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1443,10 +1443,12 @@ Selected configurations:
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `seq-cls-http-qwen2` | local Qwen2 sequence classifier, Local checkpoint-8, two labels, maximum length 64, eight sequential HTTP requests, FP32, Public example source 88d72795; tested Swift 4.6.0.dev0; earlier than current pins | Eight HTTP predictions matched direct inference through the same Swift TransformersEngine and checkpoint; independent native PyTorch L2 is pending | Bounded L1/L4 pass; L2 not established; L3 not applicable to inference; Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified |
+| `seq-cls-official-qwen2` | Local Qwen2 sequence-classification checkpoint with two labels, The fixed public server.sh and client.py entrypoints, each with the original messages and only the checkpoint placeholder resolved, FP32 CUDA, Pinned official Swift ff512877; task-local Jittor adapter revision aebf8f4 on the personal source branch; vLLM V1 | Independent native PyTorch CUDA on the same checkpoint and actual token IDs, using the vLLM LAST pooling position: both entrypoints have maximum absolute logit difference 0.0218987 <= 0.05, relative L2 0.00425415 <= 0.02, and the same label 1 | Fixed linked workflow: L1, independent numerical L2, and legacy workflow L4 passed; inference L3 not applicable; public performance not measured; Only this checkpoint, FP32, messages and task-local runtime. Earlier unadapted FlexAttention/FX failure and mismatched default non-PAD pooling comparison remain failures; other checkpoints, explicit backend choices and repository default integrated runtime are unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `seq-cls-http-qwen2` | Public swift deploy health, model-list and chat-completions HTTP endpoints; task-local pytest; complete machine-specific command retained privately | Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained; [batch summary](#adaptation-execution-seq-cls-http-qwen2) |
+| `seq-cls-official-qwen2` | Original swift deploy server.sh and original client.py run_deploy entrypoints; only the checkpoint placeholder resolves to a local model directory; machine-specific orchestration is retained privately | Both fixed linked entrypoints exited 0 on one CUDA GPU; 2 passed, 0 failed, 0 skipped; fallback stayed 0; [batch summary](#adaptation-execution-seq-cls-official-qwen2) |
 
 <a id="adaptation-execution-seq-cls-http-qwen2"></a>
 
@@ -1463,6 +1465,22 @@ Actual tool / command boundary: Public swift deploy health, model-list and chat-
 Limit: Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified.
 
 [Bounded local evidence](cuda-evidence/seq-cls-http-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-seq-cls-official-qwen2"></a>
+
+### Selected adapted batch: seq-cls-official-qwen2
+
+Actual selected result: Both fixed linked entrypoints exited 0 on one CUDA GPU; 2 passed, 0 failed, 0 skipped; fallback stayed 0. Fixed linked workflow: L1, independent numerical L2, and legacy workflow L4 passed; inference L3 not applicable; public performance not measured.
+
+Configuration: Local Qwen2 sequence-classification checkpoint with two labels; The fixed public server.sh and client.py entrypoints, each with the original messages and only the checkpoint placeholder resolved; FP32 CUDA; Pinned official Swift ff512877; task-local Jittor adapter revision aebf8f4 on the personal source branch; vLLM V1.
+
+Reference and tolerance: Independent native PyTorch CUDA on the same checkpoint and actual token IDs, using the vLLM LAST pooling position: both entrypoints have maximum absolute logit difference 0.0218987 <= 0.05, relative L2 0.00425415 <= 0.02, and the same label 1.
+
+Actual tool / command boundary: Original swift deploy server.sh and original client.py run_deploy entrypoints; only the checkpoint placeholder resolves to a local model directory; machine-specific orchestration is retained privately.
+
+Limit: Only this checkpoint, FP32, messages and task-local runtime. Earlier unadapted FlexAttention/FX failure and mismatched default non-PAD pooling comparison remain failures; other checkpoints, explicit backend choices and repository default integrated runtime are unverified.
+
+[Bounded local evidence](cuda-evidence/seq-cls-official-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-flash-attention-3"></a>
 

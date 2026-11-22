@@ -1434,7 +1434,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0 | 部分验证 | [本地限定证据](cuda-evidence/seq-cls-http-qwen2-local.md) | 仅 L1/L4 限定通过；同运行时直接推理对照不是独立 PyTorch L2。当前固定版本与其他模型未验证。 |
+| NVIDIA / CUDA | 本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本 | 已验证 · 1 配置 | [当前固定链接证据](cuda-evidence/seq-cls-official-qwen2-local.md)<br>[另行适配批次: seq-cls-http-qwen2](#adaptation-execution-seq-cls-http-qwen2)<br>[另行适配批次: seq-cls-official-qwen2](#adaptation-execution-seq-cls-official-qwen2) | 同一本地 FP32 checkpoint 与固定消息下，链接内 server.sh、client.py 两入口均完成 L1、独立原生 Torch LAST 位置 L2 和工作流 L4；推理 L3 不适用。适配层仅在默认选项未显式指定时选择 Triton 注意力及 NO_COMPILATION。旧未适配及不同池化失败保留；其他 checkpoint、池化语义与默认集成运行时未认证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1443,10 +1443,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
 | `seq-cls-http-qwen2` | local Qwen2 sequence classifier, 本地 checkpoint-8、两标签、长度上限 64、八个顺序 HTTP 请求, FP32, 公开示例源码 88d72795；实跑 Swift 4.6.0.dev0；早于当前固定版本 | 八个 HTTP 分类值与同一 Swift TransformersEngine、同一 checkpoint 的直接推理一致；独立原生 PyTorch L2 尚无 | L1/L4 限定通过；L2 未建立，推理任务 L3 不适用; 不覆盖当前默认固定版本、原配方、外部入口、vLLM、其他模型或分类准确率 |
+| `seq-cls-official-qwen2` | 本地 Qwen2 序列分类 checkpoint，两个标签, 固定公开 server.sh 和 client.py 两入口、原消息；仅将 checkpoint 占位符解析为本地模型目录, FP32 CUDA, 固定官方 Swift ff512877；任务局部 Jittor 适配 aebf8f4 个人源码分支；vLLM V1 | 独立原生 PyTorch CUDA 使用同一 checkpoint 和实际 token ID，按 vLLM 的 LAST 位置比较：两入口 logits 最大绝对差 0.0218987 ≤ 0.05、相对 L2 0.00425415 ≤ 0.02、标签均为 1 | 固定链接工作流 L1、独立数值 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能未测; 仅此 checkpoint、FP32、消息及任务局部运行时。旧未适配 FlexAttention/FX 失败、不同默认非 PAD 池化比较失败均保留；其他 checkpoint、显式后端选择及仓库默认集成运行时未验证 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `seq-cls-http-qwen2` | 公开 swift deploy 的 health、model-list 和 chat-completions HTTP 端点；任务局部 pytest；机器专属完整命令仓外留存 | 选定配置 1 通过、0 失败、0 跳过、退出码 0；fallback 0；原失败保留; [批次摘要](#adaptation-execution-seq-cls-http-qwen2) |
+| `seq-cls-official-qwen2` | 原 swift deploy server.sh 与原 client.py run_deploy 入口；只解析 checkpoint 占位符；机器专属编排命令仓外留存 | 固定链接两入口均在单张 CUDA 卡上退出 0；2 通过、0 失败、0 跳过；fallback 始终为 0; [批次摘要](#adaptation-execution-seq-cls-official-qwen2) |
 
 <a id="adaptation-execution-seq-cls-http-qwen2"></a>
 
@@ -1463,6 +1465,22 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 限制：不覆盖当前默认固定版本、原配方、外部入口、vLLM、其他模型或分类准确率.
 
 [本地限定证据](cuda-evidence/seq-cls-http-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-seq-cls-official-qwen2"></a>
+
+### 选定适配批次：seq-cls-official-qwen2
+
+实际选定结果：固定链接两入口均在单张 CUDA 卡上退出 0；2 通过、0 失败、0 跳过；fallback 始终为 0. 固定链接工作流 L1、独立数值 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能未测.
+
+配置：本地 Qwen2 序列分类 checkpoint，两个标签; 固定公开 server.sh 和 client.py 两入口、原消息；仅将 checkpoint 占位符解析为本地模型目录; FP32 CUDA; 固定官方 Swift ff512877；任务局部 Jittor 适配 aebf8f4 个人源码分支；vLLM V1.
+
+对照与容差：独立原生 PyTorch CUDA 使用同一 checkpoint 和实际 token ID，按 vLLM 的 LAST 位置比较：两入口 logits 最大绝对差 0.0218987 ≤ 0.05、相对 L2 0.00425415 ≤ 0.02、标签均为 1.
+
+实际工具 / 命令边界：原 swift deploy server.sh 与原 client.py run_deploy 入口；只解析 checkpoint 占位符；机器专属编排命令仓外留存.
+
+限制：仅此 checkpoint、FP32、消息及任务局部运行时。旧未适配 FlexAttention/FX 失败、不同默认非 PAD 池化比较失败均保留；其他 checkpoint、显式后端选择及仓库默认集成运行时未验证.
+
+[本地限定证据](cuda-evidence/seq-cls-official-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-flash-attention-3"></a>
 

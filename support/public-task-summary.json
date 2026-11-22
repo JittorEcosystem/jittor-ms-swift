@@ -748,10 +748,15 @@
     "examples/deploy/seq_cls": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
-          "source_version": "earlier-swift"
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2 sequence classifier",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "pinned-swift"
         }
       }
     },

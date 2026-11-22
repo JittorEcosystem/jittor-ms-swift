@@ -197,6 +197,21 @@
       "source": "cuda-evidence/seq-cls-http-qwen2-local.md"
     },
     {
+      "task": "examples/deploy/seq_cls",
+      "id": "seq-cls-official-qwen2",
+      "device": "cuda",
+      "model": "本地 Qwen2 序列分类 checkpoint，两个标签",
+      "input": "固定公开 server.sh 和 client.py 两入口、原消息；仅将 checkpoint 占位符解析为本地模型目录",
+      "precision": "FP32 CUDA",
+      "version": "固定官方 Swift ff512877；任务局部 Jittor 适配 aebf8f4 个人源码分支；vLLM V1",
+      "reference": "独立原生 PyTorch CUDA 使用同一 checkpoint 和实际 token ID，按 vLLM 的 LAST 位置比较：两入口 logits 最大绝对差 0.0218987 ≤ 0.05、相对 L2 0.00425415 ≤ 0.02、标签均为 1",
+      "tool": "原 swift deploy server.sh 与原 client.py run_deploy 入口；只解析 checkpoint 占位符；机器专属编排命令仓外留存",
+      "result": "固定链接两入口均在单张 CUDA 卡上退出 0；2 通过、0 失败、0 跳过；fallback 始终为 0",
+      "levels": "固定链接工作流 L1、独立数值 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能未测",
+      "limit": "仅此 checkpoint、FP32、消息及任务局部运行时。旧未适配 FlexAttention/FX 失败、不同默认非 PAD 池化比较失败均保留；其他 checkpoint、显式后端选择及仓库默认集成运行时未验证",
+      "source": "cuda-evidence/seq-cls-official-qwen2-local.md"
+    },
+    {
       "task": "examples/sampler/sample",
       "id": "sampler-sample-qwen2",
       "device": "cuda",
