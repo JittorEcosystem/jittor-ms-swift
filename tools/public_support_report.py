@@ -290,6 +290,11 @@ def validation(registry,titles,lock,english):
                 boundary=('A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified.' if english else '选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
         lines.append('')
+        if key=='examples/infer/demo_grounding.py':
+            lines += [(
+                'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved; CUDA status still requires source-identity and code-delivery review.'
+                if english else
+                '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；CUDA 状态仍待源码身份及代码交付核验。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or

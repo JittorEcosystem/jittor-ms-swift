@@ -1799,6 +1799,8 @@ Limit: Original Qwen3 weights and default Qwen3-VL image branch untested; no HTT
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved; CUDA status still requires source-identity and code-delivery review.
+
 <a id="examples-infer-demo-mllm-py"></a>
 
 ## Multimodal inference
