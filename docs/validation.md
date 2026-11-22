@@ -425,7 +425,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| CPU | Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入 | CPU 限定用例通过 | [CPU 合并限定证据](cuda-evidence/merge-lora-simpo-cpu.md) | 程序实际用卡 0，虽分配含一张 GPU；不升级另一个历史 CUDA 配置，早先 CUDA 导出前失败保留。 |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); 批次明细待补 | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); 批次明细待补 | 历史复用需按本仓重新核验。 |
@@ -434,11 +434,27 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| `merge-lora-simpo-cpu` | Qwen2-0.5B 及四步 SimPO LoRA checkpoint, 原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；重载后的一条两 token 输入, FP32 CPU；程序实际用卡 0, 固定官方 Swift ff512877；选定本地 checkpoint 与任务局部 CPU 运行时 | adapter 与合并模型独立进程 logits 最大绝对误差 2.10e-5 ≤ 3e-4、相对误差 1.86e-5 ≤ 1e-3；top-1 相同 | CPU 合并与重载选定配置通过；不宣称 CUDA 或性能通过; 此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) |
+| `merge-lora-simpo-cpu` | 公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程重载合并模型推理 | 导出、重载及外层程序均退出 0；持久化合并产物可继续使用; [批次摘要](#adaptation-execution-merge-lora-simpo-cpu) |
+
+<a id="adaptation-execution-merge-lora-simpo-cpu"></a>
+
+### 选定适配批次：merge-lora-simpo-cpu
+
+实际选定结果：导出、重载及外层程序均退出 0；持久化合并产物可继续使用. CPU 合并与重载选定配置通过；不宣称 CUDA 或性能通过.
+
+配置：Qwen2-0.5B 及四步 SimPO LoRA checkpoint; 原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；重载后的一条两 token 输入; FP32 CPU；程序实际用卡 0; 固定官方 Swift ff512877；选定本地 checkpoint 与任务局部 CPU 运行时.
+
+对照与容差：adapter 与合并模型独立进程 logits 最大绝对误差 2.10e-5 ≤ 3e-4、相对误差 1.86e-5 ≤ 1e-3；top-1 相同.
+
+实际工具 / 命令边界：公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程重载合并模型推理.
+
+限制：此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter.
+
+[本地限定证据](cuda-evidence/merge-lora-simpo-cpu.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-eval-llm"></a>
 
@@ -581,7 +597,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[另行适配批次: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32) | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定 bert.sh BERT 分类器及两条公开输入；另保留旧版 Qwen2.5 FP32 记录 | 部分验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[另行适配批次: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32)<br>[另行适配批次: transformers-bert-official-cuda](#adaptation-execution-transformers-bert-official-cuda) | 固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -590,10 +606,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
 | `transformers-selected-fp32` | Qwen2.5-1.5B, 选定单卡生成与 KV；输入及原 nodeid 待公开, FP32, Swift ff512877；实跑 core/compat 版本待公开 | 232/232 跨后端数组对照；原容差待公开 | L1/L2 限定记录；训练及性能不适用或未验证; 不代表其他推理引擎、模型、精度或当前默认 pin |
+| `transformers-bert-official-cuda` | BERT 分类器及原 swift/test_bert adapter, 原 bert.sh 两条中文分类文本，预期标签 1、0, BF16，单张 NVIDIA CUDA GPU, 固定官方 Swift ff512877；任务局部 Jittor compat 运行时 | 原入口两标签按顺序一致；同次独立 logits 数值对照未测 | 固定 bert.sh 功能用例通过；不宣称数值 L2 或性能通过，推理训练状态不适用; 链接目录另五个脚本待测；旧版 Qwen2.5 FP32 记录单列 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `transformers-selected-fp32` | 原始测试工具与完整命令待公开 | 限定 FP32 推理/KV 记录通过; [批次摘要](#adaptation-execution-transformers-selected-fp32) |
+| `transformers-bert-official-cuda` | 原 swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512 | 公开 CLI、两次模型输出和外层程序退出 0；真实 CUDA 与零吞掉的 fallback 已核; [批次摘要](#adaptation-execution-transformers-bert-official-cuda) |
 
 <a id="adaptation-execution-transformers-selected-fp32"></a>
 
@@ -610,6 +628,22 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 限制：不代表其他推理引擎、模型、精度或当前默认 pin.
 
 [固定旧版公开任务记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-transformers-bert-official-cuda"></a>
+
+### 选定适配批次：transformers-bert-official-cuda
+
+实际选定结果：公开 CLI、两次模型输出和外层程序退出 0；真实 CUDA 与零吞掉的 fallback 已核. 固定 bert.sh 功能用例通过；不宣称数值 L2 或性能通过，推理训练状态不适用.
+
+配置：BERT 分类器及原 swift/test_bert adapter; 原 bert.sh 两条中文分类文本，预期标签 1、0; BF16，单张 NVIDIA CUDA GPU; 固定官方 Swift ff512877；任务局部 Jittor compat 运行时.
+
+对照与容差：原入口两标签按顺序一致；同次独立 logits 数值对照未测.
+
+实际工具 / 命令边界：原 swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512.
+
+限制：链接目录另五个脚本待测；旧版 Qwen2.5 FP32 记录单列.
+
+[本地限定证据](cuda-evidence/transformers-bert-official-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-infer-sglang"></a>
 

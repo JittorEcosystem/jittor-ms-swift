@@ -425,7 +425,7 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
+| CPU | Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input | Bounded CPU case passed | [Bounded CPU merge evidence](cuda-evidence/merge-lora-simpo-cpu.md) | Program GPUs: 0, although the allocation included one. This does not update the separate historical CUDA configuration; the earlier pre-export CUDA failure remains. |
 | NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
@@ -434,11 +434,27 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| `merge-lora-simpo-cpu` | Qwen2-0.5B with a four-step SimPO LoRA checkpoint, Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input, FP32 CPU; program GPUs zero, Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime | Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal | Selected CPU merge and reload passed; no CUDA or performance result claimed; An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) |
+| `merge-lora-simpo-cpu` | Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference | Export, reload and enclosing program exited zero; merged artifact persisted and remained usable; [batch summary](#adaptation-execution-merge-lora-simpo-cpu) |
+
+<a id="adaptation-execution-merge-lora-simpo-cpu"></a>
+
+### Selected adapted batch: merge-lora-simpo-cpu
+
+Actual selected result: Export, reload and enclosing program exited zero; merged artifact persisted and remained usable. Selected CPU merge and reload passed; no CUDA or performance result claimed.
+
+Configuration: Qwen2-0.5B with a four-step SimPO LoRA checkpoint; Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input; FP32 CPU; program GPUs zero; Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime.
+
+Reference and tolerance: Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal.
+
+Actual tool / command boundary: Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference.
+
+Limit: An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter.
+
+[Bounded local evidence](cuda-evidence/merge-lora-simpo-cpu.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-eval-llm"></a>
 
@@ -581,7 +597,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[Separate adapted batch: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Fixed bert.sh BERT classifier, two public inputs; separate earlier Qwen2.5 FP32 record | Partially verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[Separate adapted batch: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32)<br>[Separate adapted batch: transformers-bert-official-cuda](#adaptation-execution-transformers-bert-official-cuda) | The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -590,10 +606,12 @@ Selected configurations:
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `transformers-selected-fp32` | Qwen2.5-1.5B, Selected single-GPU generation and KV; input and original node ID pending, FP32, Swift ff512877; tested core/compat versions pending | 232/232 cross-backend arrays compared; original tolerance pending | Bounded L1/L2 record; training and performance not claimed; Other inference engines, models, precisions and current default pins not implied |
+| `transformers-bert-official-cuda` | BERT classifier with the original swift/test_bert adapter, Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0, BF16 model on one NVIDIA CUDA GPU, Fixed official Swift ff512877; task-local Jittor compatibility runtime | Both original labels matched in order; independent same-invocation logit parity was not measured | Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable; Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `transformers-selected-fp32` | Original test tool and complete command pending | Bounded FP32 inference/KV record passed; [batch summary](#adaptation-execution-transformers-selected-fp32) |
+| `transformers-bert-official-cuda` | Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512 | Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified; [batch summary](#adaptation-execution-transformers-bert-official-cuda) |
 
 <a id="adaptation-execution-transformers-selected-fp32"></a>
 
@@ -610,6 +628,22 @@ Actual tool / command boundary: Original test tool and complete command pending.
 Limit: Other inference engines, models, precisions and current default pins not implied.
 
 [Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-transformers-bert-official-cuda"></a>
+
+### Selected adapted batch: transformers-bert-official-cuda
+
+Actual selected result: Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified. Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable.
+
+Configuration: BERT classifier with the original swift/test_bert adapter; Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0; BF16 model on one NVIDIA CUDA GPU; Fixed official Swift ff512877; task-local Jittor compatibility runtime.
+
+Reference and tolerance: Both original labels matched in order; independent same-invocation logit parity was not measured.
+
+Actual tool / command boundary: Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512.
+
+Limit: Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate.
+
+[Bounded local evidence](cuda-evidence/transformers-bert-official-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-sglang"></a>
 

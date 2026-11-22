@@ -77,6 +77,21 @@
       "source": "https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers"
     },
     {
+      "task": "examples/infer/transformers",
+      "id": "transformers-bert-official-cuda",
+      "device": "cuda",
+      "model": "BERT 分类器及原 swift/test_bert adapter",
+      "input": "原 bert.sh 两条中文分类文本，预期标签 1、0",
+      "precision": "BF16，单张 NVIDIA CUDA GPU",
+      "version": "固定官方 Swift ff512877；任务局部 Jittor compat 运行时",
+      "reference": "原入口两标签按顺序一致；同次独立 logits 数值对照未测",
+      "tool": "原 swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512",
+      "result": "公开 CLI、两次模型输出和外层程序退出 0；真实 CUDA 与零吞掉的 fallback 已核",
+      "levels": "固定 bert.sh 功能用例通过；不宣称数值 L2 或性能通过，推理训练状态不适用",
+      "limit": "链接目录另五个脚本待测；旧版 Qwen2.5 FP32 记录单列",
+      "source": "cuda-evidence/transformers-bert-official-local.md"
+    },
+    {
       "task": "examples/train/pretrain",
       "id": "pretrain-qwen-one-step",
       "device": "cuda",
@@ -465,6 +480,21 @@
       "levels": "两个选定 CUDA 运行配置的固定链接流程通过；评估无训练状态，公开性能不声明",
       "limit": "任务局部适配 Swift 与 SGLang 补丁不代表仓库未修改默认固定栈通过；vLLM 外层 step 保留失败，SGLang 未打补丁的失败及全部原始证据仓外保留",
       "source": "cuda-evidence/eval-llm-gsm8k100-local.md"
+    },
+    {
+      "task": "examples/export/merge_lora.sh",
+      "id": "merge-lora-simpo-cpu",
+      "device": "cpu",
+      "model": "Qwen2-0.5B 及四步 SimPO LoRA checkpoint",
+      "input": "原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；重载后的一条两 token 输入",
+      "precision": "FP32 CPU；程序实际用卡 0",
+      "version": "固定官方 Swift ff512877；选定本地 checkpoint 与任务局部 CPU 运行时",
+      "reference": "adapter 与合并模型独立进程 logits 最大绝对误差 2.10e-5 ≤ 3e-4、相对误差 1.86e-5 ≤ 1e-3；top-1 相同",
+      "tool": "公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程重载合并模型推理",
+      "result": "导出、重载及外层程序均退出 0；持久化合并产物可继续使用",
+      "levels": "CPU 合并与重载选定配置通过；不宣称 CUDA 或性能通过",
+      "limit": "此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter",
+      "source": "cuda-evidence/merge-lora-simpo-cpu.md"
     }
   ]
 }

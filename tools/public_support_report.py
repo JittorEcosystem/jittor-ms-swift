@@ -81,7 +81,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -197,6 +197,12 @@ def validation(registry,titles,lock,english):
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
             if not record:
+                if key=='examples/export/merge_lora.sh' and dev=='cpu':
+                    selected=('Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input' if english else 'Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入')
+                    evidence='['+('Bounded CPU merge evidence' if english else 'CPU 合并限定证据')+'](cuda-evidence/merge-lora-simpo-cpu.md)'
+                    boundary=('Program GPUs: 0, although the allocation included one. This does not update the separate historical CUDA configuration; the earlier pre-export CUDA failure remains.' if english else '程序实际用卡 0，虽分配含一张 GPU；不升级另一个历史 CUDA 配置，早先 CUDA 导出前失败保留。')
+                    lines.append('| CPU | '+selected+' | '+('Bounded CPU case passed' if english else 'CPU 限定用例通过')+' | '+evidence+' | '+boundary+' |')
+                    continue
                 if key=='examples/custom' and dev=='cpu':
                     selected=('Original dataset.py with swift/stsb ModelScope data, 5,749 rows' if english else '原 dataset.py 使用 swift/stsb ModelScope 数据，共 5749 行')
                     evidence='['+('Original CPU dataset evidence' if english else '原例 CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
@@ -234,6 +240,8 @@ def validation(registry,titles,lock,english):
                 selected=('Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision' if english else '本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本')
             if dev=='cuda' and key=='examples/eval/llm' and record['status']=='tested':
                 selected=('Fixed ff512877 vllm.sh and sglang.sh; Qwen2.5-1.5B-Instruct BF16, OpenCompass GSM8K 100; tested adapted Swift runtime and isolated SGLang 0.5.9 patch' if english else '固定 ff512877 的 vllm.sh 与 sglang.sh；Qwen2.5-1.5B-Instruct BF16、OpenCompass GSM8K 100 条；实跑适配 Swift 运行时及隔离 SGLang 0.5.9 补丁')
+            if dev=='cuda' and key=='examples/infer/transformers' and record['status']=='partial':
+                selected=('Fixed bert.sh BERT classifier, two public inputs; separate earlier Qwen2.5 FP32 record' if english else '固定 bert.sh BERT 分类器及两条公开输入；另保留旧版 Qwen2.5 FP32 记录')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
@@ -296,6 +304,8 @@ def validation(registry,titles,lock,english):
             if dev=='cuda' and key=='examples/infer/demo_agent.py' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
                 boundary=('Local Qwen2.5-1.5B direct infer and infer_stream passed L1/L4. Independent numerical L2 remains unproved; an earlier L2 attempt remains unresolved. L3 does not apply. Original larger-model/server configurations are unverified.' if english else '本地 Qwen2.5-1.5B 直接 infer 与 infer_stream 限定 L1/L4 通过；独立数值 L2 未证实，既有 L2 尝试仍未解决；L3 不适用。原大模型及服务配置未验证。')
+            if dev=='cuda' and key=='examples/infer/transformers' and record['status']=='partial':
+                boundary=('The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh.' if english else '固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。')
             if dev=='cuda' and key=='examples/infer/demo_embedding.py' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/embedding-infer-qwen2-local.md)'
                 boundary=('Only the text function with a substitute Qwen2 checkpoint passed L1/L4. The exact-output comparison reused the same Swift engine, so independent native L2 is pending. L3 does not apply; original Qwen3 and default visual branch are unverified.' if english else '仅替代 Qwen2 权重的文本函数限定 L1/L4 通过；零差对照复用了同一 Swift 引擎，独立原生 L2 待补；L3 不适用，原 Qwen3 与默认视觉分支未验证。')
@@ -323,7 +333,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
         if recorded:

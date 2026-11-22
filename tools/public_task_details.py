@@ -7,6 +7,26 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'transformers-bert-official-cuda': (
+        'BERT classifier with the original swift/test_bert adapter',
+        'Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0',
+        'BF16 model on one NVIDIA CUDA GPU',
+        'Fixed official Swift ff512877; task-local Jittor compatibility runtime',
+        'Both original labels matched in order; independent same-invocation logit parity was not measured',
+        'Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512',
+        'Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified',
+        'Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable',
+        'Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate'),
+    'merge-lora-simpo-cpu': (
+        'Qwen2-0.5B with a four-step SimPO LoRA checkpoint',
+        'Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input',
+        'FP32 CPU; program GPUs zero',
+        'Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime',
+        'Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal',
+        'Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference',
+        'Export, reload and enclosing program exited zero; merged artifact persisted and remained usable',
+        'Selected CPU merge and reload passed; no CUDA or performance result claimed',
+        'An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter'),
     'eval-llm-gsm8k100-two-backends': (
         'Qwen/Qwen2.5-1.5B-Instruct',
         'OpenCompass GSM8K, 100 predictions per backend',
@@ -261,7 +281,9 @@ def load_details(task_keys):
     for row in data['batches']:
         if set(row) != {'task', 'id', 'device', 'source', *FIELDS}:
             raise ValueError('Non-whitelisted task detail field')
-        if row['task'] not in task_keys or row['device'] != 'cuda':
+        if row['task'] not in task_keys or not (row['device'] == 'cuda' or
+                (row['task'], row['id'], row['device']) ==
+                ('examples/export/merge_lora.sh', 'merge-lora-simpo-cpu', 'cpu')):
             raise ValueError('Unknown task or device')
         if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
             raise ValueError('Invalid or duplicate batch ID')
@@ -275,6 +297,8 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('transformers-bert-official-cuda', 'cuda-evidence/transformers-bert-official-local.md'),
+            ('merge-lora-simpo-cpu', 'cuda-evidence/merge-lora-simpo-cpu.md'),
             ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),
             ('bert-deploy-local', 'cuda-evidence/bert-deploy-local.md'),
             ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
