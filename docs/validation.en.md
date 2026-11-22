@@ -430,6 +430,12 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/export/merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) | [Bounded result](cuda-evidence/merge-lora-simpo-cuda.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -487,6 +493,13 @@ Limit: Only the selected local checkpoint and input were checked. Prior cache-gu
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/eval/llm/vllm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/llm/vllm.sh) | [Bounded result](cuda-evidence/eval-llm-gsm8k100-local.md) |
+| [`examples/eval/llm/sglang.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/llm/sglang.sh) | [Bounded result](cuda-evidence/eval-llm-gsm8k100-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -619,6 +632,12 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/transformers/bert.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/transformers/bert.sh) | [Bounded result](cuda-evidence/transformers-bert-official-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -763,6 +782,20 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | NVIDIA / CUDA | Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[Original Qwen2.5 GPTQ evidence](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[Reward GPTQ evidence](cuda-evidence/quantize-gptq-reward-local.md) | Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-bert-local.md) |
+| [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25-local.md) |
+| [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
+| [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
+| [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
+| [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
+
+The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.
 
 Selected configurations:
 
@@ -1464,6 +1497,16 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | [Bounded result](cuda-evidence/bert-deploy-local.md) |
+| [`examples/deploy/bert/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/client.py) | [Bounded result](cuda-evidence/bert-deploy-local.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
+
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -1551,6 +1594,16 @@ Selected configurations:
 | NVIDIA / CUDA | Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision | Verified · 1 configuration | [Current fixed-link evidence](cuda-evidence/seq-cls-official-qwen2-local.md)<br>[Separate adapted batch: seq-cls-http-qwen2](#adaptation-execution-seq-cls-http-qwen2)<br>[Separate adapted batch: seq-cls-official-qwen2](#adaptation-execution-seq-cls-official-qwen2) | Both linked server.sh and client.py entrypoints passed for the same local FP32 checkpoint and fixed messages: L1, independent native Torch LAST-position L2, and workflow L4; inference L3 does not apply. The adapter selects Triton attention and NO_COMPILATION only when defaults are implicit. Earlier unadapted and different-pooling failures remain; other checkpoints, pooling semantics and default integrated runtime are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | [Bounded result](cuda-evidence/seq-cls-official-qwen2-local.md) |
+| [`examples/deploy/seq_cls/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/client.py) | [Bounded result](cuda-evidence/seq-cls-official-qwen2-local.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
 
 Selected configurations:
 
@@ -1879,6 +1932,12 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [Bounded result](cuda-evidence/bert-infer-r14-192338.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## Embedding inference
@@ -1933,6 +1992,12 @@ Limit: Original Qwen3 weights and default Qwen3-VL image branch untested; no HTT
 
 The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_grounding.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_grounding.py) | [Bounded result](cuda-evidence/grounding-animal-qwen25-vl-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -1985,6 +2050,12 @@ Limit: Only this original image, model and adapter on task-local patched runtime
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_reranker.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reranker.py) | [Bounded result](cuda-evidence/reranker-infer-qwen3-vl-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |

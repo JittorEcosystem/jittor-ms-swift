@@ -31,6 +31,36 @@ UNIT_DEVICE_SCENES = {
     ('utils','cuda'): 'tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py',
 }
 
+# Links to results already public on main. Each entry is one selected official
+# entrypoint, not a new run or a claim that every recipe under a directory passed.
+PUBLISHED_OFFICIAL_CASES = {
+    'examples/infer/demo_grounding.py': [('examples/infer/demo_grounding.py', 'grounding-animal-qwen25-vl-local.md')],
+    'examples/infer/demo_reranker.py': [('examples/infer/demo_reranker.py', 'reranker-infer-qwen3-vl-local.md')],
+    'examples/infer/transformers': [('examples/infer/transformers/bert.sh', 'transformers-bert-official-local.md')],
+    'examples/deploy/bert': [
+        ('examples/deploy/bert/server.sh', 'bert-deploy-local.md'),
+        ('examples/deploy/bert/client.py', 'bert-deploy-local.md'),
+    ],
+    'examples/deploy/seq_cls': [
+        ('examples/deploy/seq_cls/server.sh', 'seq-cls-official-qwen2-local.md'),
+        ('examples/deploy/seq_cls/client.py', 'seq-cls-official-qwen2-local.md'),
+    ],
+    'examples/export/merge_lora.sh': [('examples/export/merge_lora.sh', 'merge-lora-simpo-cuda.md')],
+    'examples/eval/llm': [
+        ('examples/eval/llm/vllm.sh', 'eval-llm-gsm8k100-local.md'),
+        ('examples/eval/llm/sglang.sh', 'eval-llm-gsm8k100-local.md'),
+    ],
+    'examples/export/quantize': [
+        ('examples/export/quantize/bert/bnb.sh', 'quantize-bnb-bert-local.md'),
+        ('examples/export/quantize/bnb.sh', 'quantize-bnb-qwen25-local.md'),
+        ('examples/export/quantize/gptq.sh', 'quantize-gptq-qwen25-local.md'),
+        ('examples/export/quantize/gptq_v2.sh', 'quantize-gptqv2-qwen25-local.md'),
+        ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
+        ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
+    ],
+    'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14-192338.md')],
+}
+
 def unit_scene(category, device):
     return UNIT_DEVICE_SCENES.get((category, device), UNIT_SCENES[category])
 LABELS = {
@@ -337,6 +367,17 @@ def validation(registry,titles,lock,english):
                 'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.'
                 if english else
                 '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部源码交付及限定结果见下文。'), '']
+        if key in PUBLISHED_OFFICIAL_CASES:
+            lines += ['', ('Previously published selected entrypoint evidence (bounded to each linked configuration):' if english else '已公开的选定入口证据（各自仅限链接中的配置）：'), '',
+                      '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
+            for script, evidence_page in PUBLISHED_OFFICIAL_CASES[key]:
+                revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
+                source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
+                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/'+evidence_page+') |')
+            if key == 'examples/export/quantize':
+                lines += ['', ('The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.' if english else '已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。'), '']
+            elif key in ('examples/deploy/bert', 'examples/deploy/seq_cls'):
+                lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
