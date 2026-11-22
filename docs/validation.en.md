@@ -426,7 +426,7 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input | Bounded CPU case passed | [Bounded CPU merge evidence](cuda-evidence/merge-lora-simpo-cpu.md) | Program GPUs: 0, although the allocation included one. This does not update the separate historical CUDA configuration; the earlier pre-export CUDA failure remains. |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Fixed merge_lora.sh; local Qwen2-0.5B SimPO checkpoint-4, FP32 eager, actual CUDA export and fresh reload | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh)<br>[Separate adapted batch: merge-lora-simpo-cuda](#adaptation-execution-merge-lora-simpo-cuda) | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -435,10 +435,12 @@ Selected configurations:
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `merge-lora-simpo-cpu` | Qwen2-0.5B with a four-step SimPO LoRA checkpoint, Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input, FP32 CPU; program GPUs zero, Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime | Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal | Selected CPU merge and reload passed; no CUDA or performance result claimed; An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter |
+| `merge-lora-simpo-cuda` | Qwen2-0.5B with a four-step SimPO LoRA checkpoint, Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input, FP32 eager, one NVIDIA CUDA GPU used by the program, Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime | Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal | Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured; Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `merge-lora-simpo-cpu` | Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference | Export, reload and enclosing program exited zero; merged artifact persisted and remained usable; [batch summary](#adaptation-execution-merge-lora-simpo-cpu) |
+| `merge-lora-simpo-cuda` | Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference | Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero; [batch summary](#adaptation-execution-merge-lora-simpo-cuda) |
 
 <a id="adaptation-execution-merge-lora-simpo-cpu"></a>
 
@@ -455,6 +457,22 @@ Actual tool / command boundary: Public swift export --adapters $ADAPTER_DIR --me
 Limit: An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter.
 
 [Bounded local evidence](cuda-evidence/merge-lora-simpo-cpu.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-merge-lora-simpo-cuda"></a>
+
+### Selected adapted batch: merge-lora-simpo-cuda
+
+Actual selected result: Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero. Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured.
+
+Configuration: Qwen2-0.5B with a four-step SimPO LoRA checkpoint; Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input; FP32 eager, one NVIDIA CUDA GPU used by the program; Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime.
+
+Reference and tolerance: Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal.
+
+Actual tool / command boundary: Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference.
+
+Limit: Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain.
+
+[Bounded local evidence](cuda-evidence/merge-lora-simpo-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-eval-llm"></a>
 
@@ -1821,7 +1839,7 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](cuda-evidence/bert-infer-r14-192338.md) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
+| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 

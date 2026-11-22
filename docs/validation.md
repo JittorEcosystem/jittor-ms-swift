@@ -426,7 +426,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入 | CPU 限定用例通过 | [CPU 合并限定证据](cuda-evidence/merge-lora-simpo-cpu.md) | 程序实际用卡 0，虽分配含一张 GPU；不升级另一个历史 CUDA 配置，早先 CUDA 导出前失败保留。 |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); 批次明细待补 | 仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。 |
+| NVIDIA / CUDA | 固定 merge_lora.sh；本地 Qwen2-0.5B SimPO checkpoint-4、FP32 eager，实际 CUDA 导出与独立重载 | 已验证 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh)<br>[另行适配批次: merge-lora-simpo-cuda](#adaptation-execution-merge-lora-simpo-cuda) | 选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
@@ -435,10 +435,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
 | `merge-lora-simpo-cpu` | Qwen2-0.5B 及四步 SimPO LoRA checkpoint, 原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；重载后的一条两 token 输入, FP32 CPU；程序实际用卡 0, 固定官方 Swift ff512877；选定本地 checkpoint 与任务局部 CPU 运行时 | adapter 与合并模型独立进程 logits 最大绝对误差 2.10e-5 ≤ 3e-4、相对误差 1.86e-5 ≤ 1e-3；top-1 相同 | CPU 合并与重载选定配置通过；不宣称 CUDA 或性能通过; 此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter |
+| `merge-lora-simpo-cuda` | Qwen2-0.5B 及四步 SimPO LoRA checkpoint, 原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；独立进程重载后的一条两 token 输入, FP32 eager；程序实际使用一张 NVIDIA CUDA GPU, 固定官方 Swift ff512877；任务隔离 Jittor/compat core 507742d | adapter 与合并模型 CUDA logits 最大绝对误差 2.22e-5 ≤ 3e-4、相对误差 2.11e-5 ≤ 1e-3；top-1 相同 | 固定链接选定 CUDA 合并用例通过；训练状态不适用，性能未测; 仅覆盖选定本地 checkpoint 与输入；此前缓存门失败、单列 CPU 结果和旧版 CUDA 历史记录均保留 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `merge-lora-simpo-cpu` | 公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程重载合并模型推理 | 导出、重载及外层程序均退出 0；持久化合并产物可继续使用; [批次摘要](#adaptation-execution-merge-lora-simpo-cpu) |
+| `merge-lora-simpo-cuda` | 公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程 CUDA 重载与推理 | 导出、CUDA 重载及外层程序均退出 0；合并产物可继续使用，CUDA 张量和参数已核，fallback 保持 0; [批次摘要](#adaptation-execution-merge-lora-simpo-cuda) |
 
 <a id="adaptation-execution-merge-lora-simpo-cpu"></a>
 
@@ -455,6 +457,22 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 限制：此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter.
 
 [本地限定证据](cuda-evidence/merge-lora-simpo-cpu.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-merge-lora-simpo-cuda"></a>
+
+### 选定适配批次：merge-lora-simpo-cuda
+
+实际选定结果：导出、CUDA 重载及外层程序均退出 0；合并产物可继续使用，CUDA 张量和参数已核，fallback 保持 0. 固定链接选定 CUDA 合并用例通过；训练状态不适用，性能未测.
+
+配置：Qwen2-0.5B 及四步 SimPO LoRA checkpoint; 原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；独立进程重载后的一条两 token 输入; FP32 eager；程序实际使用一张 NVIDIA CUDA GPU; 固定官方 Swift ff512877；任务隔离 Jittor/compat core 507742d.
+
+对照与容差：adapter 与合并模型 CUDA logits 最大绝对误差 2.22e-5 ≤ 3e-4、相对误差 2.11e-5 ≤ 1e-3；top-1 相同.
+
+实际工具 / 命令边界：公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程 CUDA 重载与推理.
+
+限制：仅覆盖选定本地 checkpoint 与输入；此前缓存门失败、单列 CPU 结果和旧版 CUDA 历史记录均保留.
+
+[本地限定证据](cuda-evidence/merge-lora-simpo-cuda.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-eval-llm"></a>
 
@@ -1821,7 +1839,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](cuda-evidence/bert-infer-r14-192338.md) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
+| NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 

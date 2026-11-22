@@ -1,4 +1,5 @@
 """Public matrix preserves scope boundaries without copying execution receipts."""
+import re
 import sys
 from pathlib import Path
 
@@ -61,7 +62,7 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 33
+    assert len(details) == 34
     assert any(row['id'] == 'transformers-bert-official-cuda' and row['task'] == 'examples/infer/transformers' and row['device'] == 'cuda' for row in details)
     assert any(row['id'] == 'merge-lora-simpo-cpu' and row['task'] == 'examples/export/merge_lora.sh' and row['device'] == 'cpu' for row in details)
     for english in (False, True):
@@ -77,14 +78,14 @@ def test_adapted_batches_stay_inside_their_formal_task():
                 assert '[batch summary](#adaptation-execution-' + row['id'] + ')' in section if english else '[批次摘要](#adaptation-execution-' + row['id'] + ')' in section
             else:
                 assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
-        assert '188171' not in page
+        assert not re.search(r'\b1[89]\d{4,6}(?:\.\d+)?\b', page)
 
 
 def test_historical_cuda_labels_preserve_reviewed_tested_rows():
     registry, titles, lock = report.inputs()
     statuses = {key: row['devices']['cuda']['status']
                 for key, row in registry['tasks'].items() if 'cuda' in row['devices']}
-    assert sum(value == 'historical' for value in statuses.values()) == 43
+    assert sum(value == 'historical' for value in statuses.values()) == 42
     assert statuses['examples/infer/transformers'] == 'partial'
     assert {key for key, value in statuses.items() if value == 'tested'} == report.REVIEWED_TESTED_CONFIGS
     reward = registry['tasks']['examples/deploy/reward_model']['devices']['cuda']
@@ -125,7 +126,7 @@ def test_bert_fixed_configuration_is_bounded_and_linked():
         ledger = report.validation(registry, titles, lock, english)
         section = ledger.split('<a id="examples-infer-demo-bert-py"></a>', 1)[1].split('<a id="examples-infer-demo-embedding-py"></a>', 1)[0]
         assert label in matrix and label in section
-        assert 'cuda-evidence/bert-infer-r14-192338.md' in section
+        assert report.BERT_EVIDENCE in section
         assert '88d727951203256baa564c643c651b6f8d90fd7e' in section
         assert 'ff512' in section
         assert 'L1/L2' in section and 'L3' in section and 'L4' in section

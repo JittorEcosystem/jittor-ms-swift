@@ -495,6 +495,21 @@
       "levels": "CPU 合并与重载选定配置通过；不宣称 CUDA 或性能通过",
       "limit": "此前 CUDA 尝试在导出前失败；历史 CUDA 配置使用另一源码和 adapter",
       "source": "cuda-evidence/merge-lora-simpo-cpu.md"
+    },
+    {
+      "task": "examples/export/merge_lora.sh",
+      "id": "merge-lora-simpo-cuda",
+      "device": "cuda",
+      "model": "Qwen2-0.5B 及四步 SimPO LoRA checkpoint",
+      "input": "原 merge_lora.sh 合并导出，仅解析 checkpoint 占位符；独立进程重载后的一条两 token 输入",
+      "precision": "FP32 eager；程序实际使用一张 NVIDIA CUDA GPU",
+      "version": "固定官方 Swift ff512877；任务隔离 Jittor/compat core 507742d",
+      "reference": "adapter 与合并模型 CUDA logits 最大绝对误差 2.22e-5 ≤ 3e-4、相对误差 2.11e-5 ≤ 1e-3；top-1 相同",
+      "tool": "公开 swift export --adapters $ADAPTER_DIR --merge_lora true，随后独立进程 CUDA 重载与推理",
+      "result": "导出、CUDA 重载及外层程序均退出 0；合并产物可继续使用，CUDA 张量和参数已核，fallback 保持 0",
+      "levels": "固定链接选定 CUDA 合并用例通过；训练状态不适用，性能未测",
+      "limit": "仅覆盖选定本地 checkpoint 与输入；此前缓存门失败、单列 CPU 结果和旧版 CUDA 历史记录均保留",
+      "source": "cuda-evidence/merge-lora-simpo-cuda.md"
     }
   ]
 }

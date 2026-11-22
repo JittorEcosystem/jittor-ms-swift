@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'merge-lora-simpo-cuda': (
+        'Qwen2-0.5B with a four-step SimPO LoRA checkpoint',
+        'Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input',
+        'FP32 eager, one NVIDIA CUDA GPU used by the program',
+        'Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime',
+        'Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal',
+        'Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference',
+        'Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero',
+        'Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured',
+        'Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain'),
     'transformers-bert-official-cuda': (
         'BERT classifier with the original swift/test_bert adapter',
         'Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0',
@@ -297,6 +307,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
             ('transformers-bert-official-cuda', 'cuda-evidence/transformers-bert-official-local.md'),
             ('merge-lora-simpo-cpu', 'cuda-evidence/merge-lora-simpo-cpu.md'),
             ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),

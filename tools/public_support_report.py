@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
-BERT_EVIDENCE = 'cuda-evidence/bert-infer-r14-192338.md'
+BERT_EVIDENCE = 'https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py'
 DEVICES = ('cuda', 'rocm', 'ascend')
 ALL_DEVICES = ('cpu',) + DEVICES
 NAMES = {'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}
@@ -43,6 +43,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 REVIEWED_TESTED_CONFIGS = {
+    'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
     'examples/deploy/bert',
@@ -236,6 +237,8 @@ def validation(registry,titles,lock,english):
             selected=selections+'; '+revision
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
+            if dev=='cuda' and key=='examples/export/merge_lora.sh' and record['status']=='tested':
+                selected=('Fixed merge_lora.sh; local Qwen2-0.5B SimPO checkpoint-4, FP32 eager, actual CUDA export and fresh reload' if english else '固定 merge_lora.sh；本地 Qwen2-0.5B SimPO checkpoint-4、FP32 eager，实际 CUDA 导出与独立重载')
             if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
                 selected=('Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision' if english else '本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本')
             if dev=='cuda' and key=='examples/eval/llm' and record['status']=='tested':
@@ -248,6 +251,8 @@ def validation(registry,titles,lock,english):
             batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
             evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
+            if dev=='cuda' and key=='examples/export/merge_lora.sh' and record['status']=='tested':
+                boundary=('The selected fixed-link CUDA case passed. The prior cache-guard failures, distinct CPU pass and earlier historical CUDA configuration remain separate; other adapters, models and performance are unverified.' if english else '固定链接选定 CUDA 用例通过。此前缓存门失败、独立 CPU 通过和旧版 CUDA 历史配置均单列保留；其他 adapter、模型及性能未验证。')
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
                 boundary=('Historical status refers to earlier selected configurations. The separate current-pin batch covers only local FP32 four-step public-default CPO-SimPO (cpo_alpha=1); the earlier preflight failed. Pure cpo_alpha=0 SimPO and the original 3B/BF16/two-GPU/remote recipe remain unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':

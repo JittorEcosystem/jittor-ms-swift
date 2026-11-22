@@ -274,14 +274,15 @@
     "examples/export/merge_lora.sh": {
       "devices": {
         "cuda": {
-          "status": "historical",
+          "status": "tested",
           "config_count": 1,
           "configurations": [
             {
-              "model": "Qwen2-0.5B"
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
             }
           ],
-          "source_version": "earlier-swift"
+          "source_version": "pinned-swift"
         },
         "ascend": {
           "status": "pending",

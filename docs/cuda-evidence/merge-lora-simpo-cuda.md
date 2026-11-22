@@ -1,0 +1,7 @@
+# LoRA merge: selected CUDA export and reload
+
+The fixed [Swift `merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) calls `swift export --adapters <checkpoint> --merge_lora true`. This run resolved the checkpoint placeholder to a local four-step SimPO LoRA checkpoint for Qwen2-0.5B. It used the fixed Swift revision with a task-isolated Jittor and compatibility runtime at core revision 507742d, FP32 eager, on one NVIDIA CUDA GPU.
+
+The public export completed and wrote merged weights. A separate process reloaded the merged model on CUDA; both its parameters and the adapter model's inference tensors were on `cuda:0`. The merged artifact was usable without the live adapter file. On one fixed two-token input, all-sequence logits from the adapter and merged model had maximum absolute error 2.22e-5 and maximum relative error 2.11e-5, below the declared 3e-4 and 1e-3 tolerances. Top-one predictions matched. Export, reload and enclosing program exited zero, with no detected backend fallback.
+
+This validates the selected fixed-link CUDA merge configuration and input. It does not establish other models, adapters or performance. Training state is not applicable to export. The earlier cache-integrity and isolated-cache startup failures remain failures; a separate CPU merge pass and an older CUDA historical configuration retain their own scope. Raw logs and private execution identifiers remain outside this repository.
