@@ -450,6 +450,21 @@
       "levels": "固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明",
       "limit": "仅限这张原图、原模型与 adapter 的任务局部修复运行时；两份个人源码分支已交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片",
       "source": "cuda-evidence/grounding-animal-qwen25-vl-local.md"
+    },
+    {
+      "task": "examples/eval/llm",
+      "id": "eval-llm-gsm8k100-two-backends",
+      "device": "cuda",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "input": "OpenCompass GSM8K，每个后端 100 条预测",
+      "precision": "BF16，两个后端分别使用一张 NVIDIA CUDA 卡",
+      "version": "固定官方脚本来自 Swift ff512877；实跑为另一个任务局部适配 Swift 快照；SGLang 后端另用隔离 0.5.9 依赖补丁",
+      "reference": "两条公开流程分别产出 100 条预测及 59.00 可读准确率；逐 token 对齐和额外样本分析不是固定脚本要求",
+      "tool": "固定 vllm.sh 与 sglang.sh 分别调用 swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k；本地资产映射和运行时准备见证据页",
+      "result": "vLLM 的 Swift 子进程退出 0，外层回执因数字字符串解析失败；隔离补丁后的 SGLang 流程退出 0、fallback 0。两者各产出 100 条与 59.00 指标，原失败保留",
+      "levels": "两个选定 CUDA 运行配置的固定链接流程通过；评估无训练状态，公开性能不声明",
+      "limit": "任务局部适配 Swift 与 SGLang 补丁不代表仓库未修改默认固定栈通过；vLLM 外层 step 保留失败，SGLang 未打补丁的失败及全部原始证据仓外保留",
+      "source": "cuda-evidence/eval-llm-gsm8k100-local.md"
     }
   ]
 }

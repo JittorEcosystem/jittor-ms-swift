@@ -449,9 +449,35 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Fixed ff512877 vllm.sh and sglang.sh; Qwen2.5-1.5B-Instruct BF16, OpenCompass GSM8K 100; tested adapted Swift runtime and isolated SGLang 0.5.9 patch | Verified · 2 configurations | [Fixed-script CUDA evidence](cuda-evidence/eval-llm-gsm8k100-local.md) | Both linked scripts completed 100 GSM8K predictions and a readable 59.00 score in their selected CUDA configurations. The vLLM Swift child exited zero, but its enclosing receipt failed while parsing a numeric string; the SGLang result requires the documented isolated 0.5.9 patch and the unpatched failure remains. The tested adapted Swift runtime does not certify the unchanged ff512877 runtime or the repository default stack. Exact-token parity and extra 1,319-sample analysis are outside this fixed example. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | Qwen/Qwen2.5-1.5B-Instruct, OpenCompass GSM8K, 100 predictions per backend, BF16, one NVIDIA CUDA GPU per backend, Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend | Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts. | Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim; The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page | vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.; [batch summary](#adaptation-execution-eval-llm-gsm8k100-two-backends) |
+
+<a id="adaptation-execution-eval-llm-gsm8k100-two-backends"></a>
+
+### Selected adapted batch: eval-llm-gsm8k100-two-backends
+
+Actual selected result: vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.. Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim.
+
+Configuration: Qwen/Qwen2.5-1.5B-Instruct; OpenCompass GSM8K, 100 predictions per backend; BF16, one NVIDIA CUDA GPU per backend; Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend.
+
+Reference and tolerance: Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts..
+
+Actual tool / command boundary: Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page.
+
+Limit: The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately.
+
+[Bounded local evidence](cuda-evidence/eval-llm-gsm8k100-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-pretrain"></a>
 

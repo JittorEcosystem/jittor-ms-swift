@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'eval-llm-gsm8k100-two-backends': (
+        'Qwen/Qwen2.5-1.5B-Instruct',
+        'OpenCompass GSM8K, 100 predictions per backend',
+        'BF16, one NVIDIA CUDA GPU per backend',
+        'Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend',
+        'Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts.',
+        'Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page',
+        'vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.',
+        'Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim',
+        'The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately'),
     'grounding-animal-qwen25-vl': (
         'Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter',
         'Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image',
@@ -285,6 +295,7 @@ def load_details(task_keys):
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),
             ('quantize-bnb-reward-nf4', 'cuda-evidence/quantize-bnb-reward-local.md'),
             ('eval-url-gsm8k-qwen25-l2', 'cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md'),
+            ('eval-llm-gsm8k100-two-backends', 'cuda-evidence/eval-llm-gsm8k100-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

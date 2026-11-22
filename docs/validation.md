@@ -449,9 +449,35 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 固定 ff512877 的 vllm.sh 与 sglang.sh；Qwen2.5-1.5B-Instruct BF16、OpenCompass GSM8K 100 条；实跑适配 Swift 运行时及隔离 SGLang 0.5.9 补丁 | 已验证 · 2 配置 | [固定脚本 CUDA 证据](cuda-evidence/eval-llm-gsm8k100-local.md) | 两条固定脚本在各自选定 CUDA 配置下均完成 100 条 GSM8K 预测和可读 59.00 指标。vLLM 的 Swift 子进程退出 0，但外层回执因数字字符串解析而失败；SGLang 结果依赖所述隔离 0.5.9 补丁，未打补丁的失败保留。实跑适配 Swift 运行时不认证未改的 ff512877 运行时或仓库默认集成栈。逐 token 对齐与额外 1319 条分析不属于固定原例。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | Qwen/Qwen2.5-1.5B-Instruct, OpenCompass GSM8K，每个后端 100 条预测, BF16，两个后端分别使用一张 NVIDIA CUDA 卡, 固定官方脚本来自 Swift ff512877；实跑为另一个任务局部适配 Swift 快照；SGLang 后端另用隔离 0.5.9 依赖补丁 | 两条公开流程分别产出 100 条预测及 59.00 可读准确率；逐 token 对齐和额外样本分析不是固定脚本要求 | 两个选定 CUDA 运行配置的固定链接流程通过；评估无训练状态，公开性能不声明; 任务局部适配 Swift 与 SGLang 补丁不代表仓库未修改默认固定栈通过；vLLM 外层 step 保留失败，SGLang 未打补丁的失败及全部原始证据仓外保留 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | 固定 vllm.sh 与 sglang.sh 分别调用 swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k；本地资产映射和运行时准备见证据页 | vLLM 的 Swift 子进程退出 0，外层回执因数字字符串解析失败；隔离补丁后的 SGLang 流程退出 0、fallback 0。两者各产出 100 条与 59.00 指标，原失败保留; [批次摘要](#adaptation-execution-eval-llm-gsm8k100-two-backends) |
+
+<a id="adaptation-execution-eval-llm-gsm8k100-two-backends"></a>
+
+### 选定适配批次：eval-llm-gsm8k100-two-backends
+
+实际选定结果：vLLM 的 Swift 子进程退出 0，外层回执因数字字符串解析失败；隔离补丁后的 SGLang 流程退出 0、fallback 0。两者各产出 100 条与 59.00 指标，原失败保留. 两个选定 CUDA 运行配置的固定链接流程通过；评估无训练状态，公开性能不声明.
+
+配置：Qwen/Qwen2.5-1.5B-Instruct; OpenCompass GSM8K，每个后端 100 条预测; BF16，两个后端分别使用一张 NVIDIA CUDA 卡; 固定官方脚本来自 Swift ff512877；实跑为另一个任务局部适配 Swift 快照；SGLang 后端另用隔离 0.5.9 依赖补丁.
+
+对照与容差：两条公开流程分别产出 100 条预测及 59.00 可读准确率；逐 token 对齐和额外样本分析不是固定脚本要求.
+
+实际工具 / 命令边界：固定 vllm.sh 与 sglang.sh 分别调用 swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k；本地资产映射和运行时准备见证据页.
+
+限制：任务局部适配 Swift 与 SGLang 补丁不代表仓库未修改默认固定栈通过；vLLM 外层 step 保留失败，SGLang 未打补丁的失败及全部原始证据仓外保留.
+
+[本地限定证据](cuda-evidence/eval-llm-gsm8k100-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-pretrain"></a>
 

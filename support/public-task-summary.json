@@ -292,7 +292,25 @@
       }
     },
     "examples/eval/llm": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16",
+              "backend": "vllm"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16",
+              "backend": "sglang"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/pretrain": {
       "devices": {

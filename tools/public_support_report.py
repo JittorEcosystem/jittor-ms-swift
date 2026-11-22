@@ -56,6 +56,7 @@ REVIEWED_TESTED_CONFIGS = {
     'examples/infer/demo_reranker.py',
     'examples/infer/demo_grounding.py',
     'examples/deploy/seq_cls',
+    'examples/eval/llm',
 }
 
 def anchor(value):
@@ -86,10 +87,12 @@ def inputs():
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
                 raise ValueError('Unverified count')
             for config in record['configurations']:
-                if not set(config)<= {'model','precision'} or not config.get('model'):
+                if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
                 if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
                     raise ValueError('Unknown public model family')
+                if config.get('backend') not in (None,'vllm','sglang'):
+                    raise ValueError('Unknown public backend')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
             if record['source_version'] not in ('pinned-swift','earlier-swift','prior-record'):
@@ -229,6 +232,8 @@ def validation(registry,titles,lock,english):
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
                 selected=('Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision' if english else '本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本')
+            if dev=='cuda' and key=='examples/eval/llm' and record['status']=='tested':
+                selected=('Fixed ff512877 vllm.sh and sglang.sh; Qwen2.5-1.5B-Instruct BF16, OpenCompass GSM8K 100; tested adapted Swift runtime and isolated SGLang 0.5.9 patch' if english else '固定 ff512877 的 vllm.sh 与 sglang.sh；Qwen2.5-1.5B-Instruct BF16、OpenCompass GSM8K 100 条；实跑适配 Swift 运行时及隔离 SGLang 0.5.9 补丁')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
@@ -240,6 +245,9 @@ def validation(registry,titles,lock,english):
             if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
                 evidence='['+('Current fixed-link evidence' if english else '当前固定链接证据')+'](cuda-evidence/seq-cls-official-qwen2-local.md)<br>'+batch_evidence
                 boundary=('Both linked server.sh and client.py entrypoints passed for the same local FP32 checkpoint and fixed messages: L1, independent native Torch LAST-position L2, and workflow L4; inference L3 does not apply. The adapter selects Triton attention and NO_COMPILATION only when defaults are implicit. Earlier unadapted and different-pooling failures remain; other checkpoints, pooling semantics and default integrated runtime are not certified.' if english else '同一本地 FP32 checkpoint 与固定消息下，链接内 server.sh、client.py 两入口均完成 L1、独立原生 Torch LAST 位置 L2 和工作流 L4；推理 L3 不适用。适配层仅在默认选项未显式指定时选择 Triton 注意力及 NO_COMPILATION。旧未适配及不同池化失败保留；其他 checkpoint、池化语义与默认集成运行时未认证。')
+            if dev=='cuda' and key=='examples/eval/llm' and record['status']=='tested':
+                evidence='['+('Fixed-script CUDA evidence' if english else '固定脚本 CUDA 证据')+'](cuda-evidence/eval-llm-gsm8k100-local.md)'
+                boundary=('Both linked scripts completed 100 GSM8K predictions and a readable 59.00 score in their selected CUDA configurations. The vLLM Swift child exited zero, but its enclosing receipt failed while parsing a numeric string; the SGLang result requires the documented isolated 0.5.9 patch and the unpatched failure remains. The tested adapted Swift runtime does not certify the unchanged ff512877 runtime or the repository default stack. Exact-token parity and extra 1,319-sample analysis are outside this fixed example.' if english else '两条固定脚本在各自选定 CUDA 配置下均完成 100 条 GSM8K 预测和可读 59.00 指标。vLLM 的 Swift 子进程退出 0，但外层回执因数字字符串解析而失败；SGLang 结果依赖所述隔离 0.5.9 补丁，未打补丁的失败保留。实跑适配 Swift 运行时不认证未改的 ff512877 运行时或仓库默认集成栈。逐 token 对齐与额外 1319 条分析不属于固定原例。')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 boundary=('Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key in ('examples/deploy/seq_cls','examples/sampler/sample') and record['status']=='partial':
@@ -299,6 +307,8 @@ def validation(registry,titles,lock,english):
                 pass  # The fixed original image is bounded by its task-local runtime above.
             elif record['status']=='tested' and key=='examples/deploy/seq_cls' and dev=='cuda':
                 pass  # The two fixed linked entrypoints are bounded by their local checkpoint above.
+            elif record['status']=='tested' and key=='examples/eval/llm' and dev=='cuda':
+                pass  # Task-local Swift and patched SGLang identities are stated above.
             elif record['status']=='tested' and key=='examples/deploy/bert' and dev=='cuda':
                 pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested':
