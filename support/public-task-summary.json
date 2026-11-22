@@ -748,7 +748,17 @@
       }
     },
     "examples/deploy/reranker": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {"model": "BAAI/bge-reranker-v2-m3", "precision": "FP32", "backend": "vllm"},
+            {"model": "Qwen3-Reranker-0.6B", "precision": "BF16", "backend": "vllm"}
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/reward_model": {
       "devices": {
@@ -863,6 +873,10 @@
             {
               "model": "Qwen2.5-1.5B",
               "precision": "FP32"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16"
             }
           ],
           "source_version": "pinned-swift"

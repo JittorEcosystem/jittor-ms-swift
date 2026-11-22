@@ -59,6 +59,12 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14-192338.md')],
+    'examples/infer/demo_agent.py': [('examples/infer/demo_agent.py', 'agent-demo-official-default-bf16.md', 'infer')],
+    'examples/deploy/reranker': [
+        ('examples/deploy/reranker/server.sh', 'reranker-service-original-local.md', 'server.sh'),
+        ('examples/deploy/reranker/client.py', 'reranker-service-original-local.md', 'client.py'),
+        ('examples/deploy/reranker/client_generative.py', 'reranker-service-original-local.md', 'client_generative.py'),
+    ],
 }
 
 def unit_scene(category, device):
@@ -112,7 +118,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -120,7 +126,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -172,6 +178,10 @@ def support(registry,titles,lock,english):
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             if key=='examples/export/quantize' and dev=='cuda' and registry['tasks'][key]['devices'].get(dev,{}).get('status')=='partial':
                 value='Partially verified · 6/18 cases' if english else '部分验证 · 6/18 例'
+            if key=='examples/infer/demo_agent.py' and dev=='cuda':
+                value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
+            if key=='examples/deploy/reranker' and dev=='cuda':
+                value='Partially verified · 3 entrypoints / 2 configurations' if english else '部分验证 · 3 入口 / 2 配置'
             cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
@@ -339,8 +349,13 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/custom-qwen2-local.md)<br>['+('Original CPU dataset evidence' if english else '原例 CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
                 boundary=('A substitute Qwen2 training configuration passed L1–L4. The original dataset.py ran on CPU; the other seven linked examples remain unverified. Later SmolLM2 regressions failed and remain open. No full-row pass.' if english else '替代 Qwen2 训练配置限定 L1–L4 通过；原 dataset.py 在 CPU 运行通过；链接内其余七例仍未验证。后续 SmolLM2 回归失败保留，不作整行通过。')
             if dev=='cuda' and key=='examples/infer/demo_agent.py' and record['status']=='partial':
-                evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
-                boundary=('Local Qwen2.5-1.5B direct infer and infer_stream passed L1/L4. Independent numerical L2 remains unproved; an earlier L2 attempt remains unresolved. L3 does not apply. Original larger-model/server configurations are unverified.' if english else '本地 Qwen2.5-1.5B 直接 infer 与 infer_stream 限定 L1/L4 通过；独立数值 L2 未证实，既有 L2 尝试仍未解决；L3 不适用。原大模型及服务配置未验证。')
+                selected=('Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; '+revision if english else 'Qwen2.5-1.5B BF16 官方默认 infer/infer_stream；旧 FP32 本地配置另计；'+revision)
+                evidence='['+('Official BF16 functional evidence' if english else '官方 BF16 功能证据')+'](cuda-evidence/agent-demo-official-default-bf16.md)<br>['+('Earlier FP32 evidence' if english else '早期 FP32 证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
+                boundary=('The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified.' if english else '官方默认 infer 与 infer_stream 分支在选定 CUDA 配置下功能断言通过、无 fallback。额外独立数值诊断单列失败，不作 L2 通过；L3 不适用，公开性能未测。Jittor 修复已交个人分支；其他模型及集成默认固定版本未验证。')
+            if dev=='cuda' and key=='examples/deploy/reranker' and record['status']=='partial':
+                selected=('Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; '+revision if english else '原 BGE FP32 与 Qwen3-Reranker-0.6B BF16、Torch/vLLM CUDA、三个原入口；'+revision)
+                evidence='['+('Original service entrypoint evidence' if english else '原服务入口证据')+'](cuda-evidence/reranker-service-original-local.md)'
+                boundary=('Three fixed-link scripts passed in two selected configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured.' if english else '固定链接内三脚本在两组选定配置下通过，并有独立原生分数对照。必要 Swift 补丁仅经本地实跑，个人远端交付未核实；不宣称 Jittor core 或集成默认固定版本通过。早期失败保留，公开性能未测。')
             if dev=='cuda' and key=='examples/infer/transformers' and record['status'] in ('partial','historical'):
                 boundary=('The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh.' if english else '固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。')
             if dev=='cuda' and key=='examples/infer/demo_embedding.py' and record['status']=='partial':
@@ -370,10 +385,14 @@ def validation(registry,titles,lock,english):
         if key in PUBLISHED_OFFICIAL_CASES:
             lines += ['', ('Previously published selected entrypoint evidence (bounded to each linked configuration):' if english else '已公开的选定入口证据（各自仅限链接中的配置）：'), '',
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
-            for script, evidence_page in PUBLISHED_OFFICIAL_CASES[key]:
+            for item in PUBLISHED_OFFICIAL_CASES[key]:
+                script, evidence_page = item[:2]
+                fragment = '#' + anchor(item[2]) if len(item) == 3 else ''
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
-                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/'+evidence_page+') |')
+                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/'+evidence_page+fragment+') |')
+            if key=='examples/infer/demo_agent.py':
+                lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
                 lines += ['', ('The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.' if english else '已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。'), '']
             elif key in ('examples/deploy/bert', 'examples/deploy/seq_cls'):
@@ -381,7 +400,7 @@ def validation(registry,titles,lock,english):
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
         if recorded:

@@ -1555,9 +1555,27 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Original service entrypoint evidence](cuda-evidence/reranker-service-original-local.md) | Three fixed-link scripts passed in two selected configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | [Bounded result](cuda-evidence/reranker-service-original-local.md#server-sh) |
+| [`examples/deploy/reranker/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/client.py) | [Bounded result](cuda-evidence/reranker-service-original-local.md#client-py) |
+| [`examples/deploy/reranker/client_generative.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/client_generative.py) | [Bounded result](cuda-evidence/reranker-service-original-local.md#client-generative-py) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reranker) |
 
 <a id="examples-deploy-reward-model"></a>
 
@@ -1889,10 +1907,17 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded CUDA evidence](cuda-evidence/agent-demo-qwen25-local.md) | Local Qwen2.5-1.5B direct infer and infer_stream passed L1/L4. Independent numerical L2 remains unproved; an earlier L2 attempt remains unresolved. L3 does not apply. Original larger-model/server configurations are unverified. |
+| NVIDIA / CUDA | Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Official BF16 functional evidence](cuda-evidence/agent-demo-official-default-bf16.md)<br>[Earlier FP32 evidence](cuda-evidence/agent-demo-qwen25-local.md) | The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer) |
+| `infer_stream` (`demo_agent.py` branch) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
