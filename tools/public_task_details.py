@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'grounding-animal-qwen25-vl': (
+        'Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter',
+        'Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image',
+        'BF16 CUDA',
+        'Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; Jittor personal branch delivered; Swift personal branch delivery pending',
+        'Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side)',
+        'Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately',
+        'Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. The Swift loader fix is not yet delivered to a remote personal branch. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass',
+        'Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed',
+        'Only this original image, model and adapter on task-local patched runtime. The Swift loader personal branch is not yet delivered; earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified'),
     'eval-url-gsm8k-qwen25-l2': (
         'Qwen2.5-0.5B-Instruct', 'Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template',
         'BF16', 'Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA',
@@ -245,6 +255,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),
             ('bert-deploy-local', 'cuda-evidence/bert-deploy-local.md'),
             ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),

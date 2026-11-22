@@ -78,7 +78,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url')):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -86,7 +86,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','TinyLlama','synthetic tiny Llama','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
@@ -256,6 +256,10 @@ def validation(registry,titles,lock,english):
                     boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
                 else:
                     boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
+            if dev=='cuda' and key=='examples/infer/demo_grounding.py' and record['status']=='partial':
+                selected=('Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; '+revision if english else '原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；'+revision)
+                evidence='['+('Official single-image evidence' if english else '官方单图证据')+'](cuda-evidence/grounding-animal-qwen25-vl-local.md)'
+                boundary=('The fixed linked animal.png example ran successfully for this task-local CUDA configuration: L1, geometric L2 and workflow L4; L3 is not applicable. The Swift loader fix still needs publication to its personal source branch before code delivery is complete. The exact-output failure and the cancelled optional extension remain preserved. The task-local Swift loader and Jittor fixes are not repository default pins; no other image, model or public performance claim.' if english else '固定链接的 animal.png 原例在这一组任务局部 CUDA 配置下实跑通过：L1、几何 L2 及工作流 L4；L3 不适用。Swift loader 修复尚未推送个人源码分支，代码交付待完成。旧逐位输出失败与已停止的可选扩展保留。任务局部 Swift loader 与 Jittor 修复不代表仓库默认固定版本；不外推其他图片、模型或公开性能。')
             if dev=='cuda' and key=='examples/infer/demo_reranker.py' and record['status']=='tested':
                 selected=('Original Qwen3 text FP16 and Qwen3-VL visual BF16 models; '+revision if english else '原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；'+revision)
                 evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>['+('Bounded original visual evidence' if english else '原始视觉限定证据')+'](cuda-evidence/reranker-infer-qwen3-vl-local.md)'
@@ -292,13 +296,13 @@ def validation(registry,titles,lock,english):
         lines.append('')
         if key=='examples/infer/demo_grounding.py':
             lines += [(
-                'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved; CUDA status still requires source-identity and code-delivery review.'
+                'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The tested task-local source and bounded result are recorded below; Swift source delivery remains open.'
                 if english else
-                '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；CUDA 状态仍待源码身份及代码交付核验。'), '']
+                '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部实跑源码及限定结果见下文；Swift 源码交付待完成。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or
-                   (key in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
+                   (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
         if recorded:

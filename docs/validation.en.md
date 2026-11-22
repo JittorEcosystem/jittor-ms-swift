@@ -1795,11 +1795,37 @@ Limit: Original Qwen3 weights and default Qwen3-VL image branch untested; no HTT
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Official single-image evidence](cuda-evidence/grounding-animal-qwen25-vl-local.md) | The fixed linked animal.png example ran successfully for this task-local CUDA configuration: L1, geometric L2 and workflow L4; L3 is not applicable. The Swift loader fix still needs publication to its personal source branch before code delivery is complete. The exact-output failure and the cancelled optional extension remain preserved. The task-local Swift loader and Jittor fixes are not repository default pins; no other image, model or public performance claim. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved; CUDA status still requires source-identity and code-delivery review.
+The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The tested task-local source and bounded result are recorded below; Swift source delivery remains open.
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `grounding-animal-qwen25-vl` | Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter, Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image, BF16 CUDA, Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; Jittor personal branch delivered; Swift personal branch delivery pending | Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side) | Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed; Only this original image, model and adapter on task-local patched runtime. The Swift loader personal branch is not yet delivered; earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `grounding-animal-qwen25-vl` | Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately | Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. The Swift loader fix is not yet delivered to a remote personal branch. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass; [batch summary](#adaptation-execution-grounding-animal-qwen25-vl) |
+
+<a id="adaptation-execution-grounding-animal-qwen25-vl"></a>
+
+### Selected adapted batch: grounding-animal-qwen25-vl
+
+Actual selected result: Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. The Swift loader fix is not yet delivered to a remote personal branch. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass. Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed.
+
+Configuration: Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter; Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image; BF16 CUDA; Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; Jittor personal branch delivered; Swift personal branch delivery pending.
+
+Reference and tolerance: Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side).
+
+Actual tool / command boundary: Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately.
+
+Limit: Only this original image, model and adapter on task-local patched runtime. The Swift loader personal branch is not yet delivered; earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified.
+
+[Bounded local evidence](cuda-evidence/grounding-animal-qwen25-vl-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-demo-mllm-py"></a>
 
