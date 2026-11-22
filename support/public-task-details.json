@@ -428,12 +428,12 @@
       "model": "Qwen2.5-VL-7B-Instruct 与 swift/test_grounding adapter",
       "input": "原始 animal.png，Task: Object Detection；1036×756 图像中四个 sheep 框",
       "precision": "BF16 CUDA",
-      "version": "固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；Jittor 个人分支已交付，Swift 个人分支待交付",
+      "version": "固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；两份个人源码分支已交付",
       "reference": "同原模型、adapter 和原图的独立原生 PyTorch；四框一一匹配，最小 IoU 0.9954、最大坐标差 1 像素；门槛 IoU ≥ 0.95，坐标误差 ≤ max(2 像素，边长 0.2%)",
       "tool": "任务局部 runner 用一张 CUDA 卡执行未修改的 examples/infer/demo_grounding.py；带机器路径的原启动器仓外保留",
-      "result": "完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0；Swift loader 修复尚未远端交付。另一可选扩展在单图阶段完成后停止，其外层退出不计通过",
+      "result": "完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0。另一可选扩展在单图阶段完成后停止，其外层退出不计通过",
       "levels": "固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明",
-      "limit": "仅限这张原图、原模型与 adapter 的任务局部修复运行时；Swift loader 个人分支待交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片",
+      "limit": "仅限这张原图、原模型与 adapter 的任务局部修复运行时；两份个人源码分支已交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片",
       "source": "cuda-evidence/grounding-animal-qwen25-vl-local.md"
     }
   ]

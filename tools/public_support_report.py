@@ -54,6 +54,7 @@ REVIEWED_TESTED_CONFIGS = {
     'examples/train/tuners/olora',
     'examples/train/tuners/pissa',
     'examples/infer/demo_reranker.py',
+    'examples/infer/demo_grounding.py',
 }
 
 def anchor(value):
@@ -256,10 +257,10 @@ def validation(registry,titles,lock,english):
                     boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
                 else:
                     boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
-            if dev=='cuda' and key=='examples/infer/demo_grounding.py' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/infer/demo_grounding.py' and record['status']=='tested':
                 selected=('Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; '+revision if english else '原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；'+revision)
                 evidence='['+('Official single-image evidence' if english else '官方单图证据')+'](cuda-evidence/grounding-animal-qwen25-vl-local.md)'
-                boundary=('The fixed linked animal.png example ran successfully for this task-local CUDA configuration: L1, geometric L2 and workflow L4; L3 is not applicable. The Swift loader fix still needs publication to its personal source branch before code delivery is complete. The exact-output failure and the cancelled optional extension remain preserved. The task-local Swift loader and Jittor fixes are not repository default pins; no other image, model or public performance claim.' if english else '固定链接的 animal.png 原例在这一组任务局部 CUDA 配置下实跑通过：L1、几何 L2 及工作流 L4；L3 不适用。Swift loader 修复尚未推送个人源码分支，代码交付待完成。旧逐位输出失败与已停止的可选扩展保留。任务局部 Swift loader 与 Jittor 修复不代表仓库默认固定版本；不外推其他图片、模型或公开性能。')
+                boundary=('The fixed linked animal.png example ran successfully for this task-local CUDA configuration: L1, geometric L2 and workflow L4; L3 is not applicable. The Swift loader and Jittor fixes are delivered to their personal source branches. The exact-output failure and the cancelled optional extension remain preserved. The task-local Swift loader and Jittor fixes are not repository default pins; no other image, model or public performance claim.' if english else '固定链接的 animal.png 原例在这一组任务局部 CUDA 配置下实跑通过：L1、几何 L2 及工作流 L4；L3 不适用。Swift loader 与 Jittor 修复均已交付各自个人源码分支。旧逐位输出失败与已停止的可选扩展保留。任务局部 Swift loader 与 Jittor 修复不代表仓库默认固定版本；不外推其他图片、模型或公开性能。')
             if dev=='cuda' and key=='examples/infer/demo_reranker.py' and record['status']=='tested':
                 selected=('Original Qwen3 text FP16 and Qwen3-VL visual BF16 models; '+revision if english else '原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；'+revision)
                 evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>['+('Bounded original visual evidence' if english else '原始视觉限定证据')+'](cuda-evidence/reranker-infer-qwen3-vl-local.md)'
@@ -288,6 +289,8 @@ def validation(registry,titles,lock,english):
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             elif record['status']=='tested' and key=='examples/infer/demo_reranker.py' and dev=='cuda':
                 boundary=('The fixed linked example is complete for two tested CUDA configurations: the default visual function and the separately invoked text function. Each has bounded L1/L2/L4 evidence; L3 is not applicable. Task-local math attention implements the flash_attention_2 interface; native fused FA2 is unverified. A separate broader core gate failed on baseline/build prerequisites and is outside this example acceptance; other inputs and earlier failures remain visible.' if english else '固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。')
+            elif record['status']=='tested' and key=='examples/infer/demo_grounding.py' and dev=='cuda':
+                pass  # The fixed original image is bounded by its task-local runtime above.
             elif record['status']=='tested' and key=='examples/deploy/bert' and dev=='cuda':
                 pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested':
@@ -296,9 +299,9 @@ def validation(registry,titles,lock,english):
         lines.append('')
         if key=='examples/infer/demo_grounding.py':
             lines += [(
-                'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The tested task-local source and bounded result are recorded below; Swift source delivery remains open.'
+                'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.'
                 if english else
-                '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部实跑源码及限定结果见下文；Swift 源码交付待完成。'), '']
+                '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部源码交付及限定结果见下文。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
                   (registry['tasks'][key]['devices'][dev]['status'] in ('tested','historical','failed') or

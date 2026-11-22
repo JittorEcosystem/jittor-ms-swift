@@ -877,8 +877,8 @@
     "examples/infer/demo_grounding.py": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2.5-VL-7B-Instruct",

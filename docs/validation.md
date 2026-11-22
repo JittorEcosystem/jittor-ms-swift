@@ -1795,35 +1795,35 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [官方单图证据](cuda-evidence/grounding-animal-qwen25-vl-local.md) | 固定链接的 animal.png 原例在这一组任务局部 CUDA 配置下实跑通过：L1、几何 L2 及工作流 L4；L3 不适用。Swift loader 修复尚未推送个人源码分支，代码交付待完成。旧逐位输出失败与已停止的可选扩展保留。任务局部 Swift loader 与 Jittor 修复不代表仓库默认固定版本；不外推其他图片、模型或公开性能。 |
+| NVIDIA / CUDA | 原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [官方单图证据](cuda-evidence/grounding-animal-qwen25-vl-local.md) | 固定链接的 animal.png 原例在这一组任务局部 CUDA 配置下实跑通过：L1、几何 L2 及工作流 L4；L3 不适用。Swift loader 与 Jittor 修复均已交付各自个人源码分支。旧逐位输出失败与已停止的可选扩展保留。任务局部 Swift loader 与 Jittor 修复不代表仓库默认固定版本；不外推其他图片、模型或公开性能。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
-固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部实跑源码及限定结果见下文；Swift 源码交付待完成。
+固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部源码交付及限定结果见下文。
 
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `grounding-animal-qwen25-vl` | Qwen2.5-VL-7B-Instruct 与 swift/test_grounding adapter, 原始 animal.png，Task: Object Detection；1036×756 图像中四个 sheep 框, BF16 CUDA, 固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；Jittor 个人分支已交付，Swift 个人分支待交付 | 同原模型、adapter 和原图的独立原生 PyTorch；四框一一匹配，最小 IoU 0.9954、最大坐标差 1 像素；门槛 IoU ≥ 0.95，坐标误差 ≤ max(2 像素，边长 0.2%) | 固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明; 仅限这张原图、原模型与 adapter 的任务局部修复运行时；Swift loader 个人分支待交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片 |
+| `grounding-animal-qwen25-vl` | Qwen2.5-VL-7B-Instruct 与 swift/test_grounding adapter, 原始 animal.png，Task: Object Detection；1036×756 图像中四个 sheep 框, BF16 CUDA, 固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；两份个人源码分支已交付 | 同原模型、adapter 和原图的独立原生 PyTorch；四框一一匹配，最小 IoU 0.9954、最大坐标差 1 像素；门槛 IoU ≥ 0.95，坐标误差 ≤ max(2 像素，边长 0.2%) | 固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明; 仅限这张原图、原模型与 adapter 的任务局部修复运行时；两份个人源码分支已交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| `grounding-animal-qwen25-vl` | 任务局部 runner 用一张 CUDA 卡执行未修改的 examples/infer/demo_grounding.py；带机器路径的原启动器仓外保留 | 完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0；Swift loader 修复尚未远端交付。另一可选扩展在单图阶段完成后停止，其外层退出不计通过; [批次摘要](#adaptation-execution-grounding-animal-qwen25-vl) |
+| `grounding-animal-qwen25-vl` | 任务局部 runner 用一张 CUDA 卡执行未修改的 examples/infer/demo_grounding.py；带机器路径的原启动器仓外保留 | 完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0。另一可选扩展在单图阶段完成后停止，其外层退出不计通过; [批次摘要](#adaptation-execution-grounding-animal-qwen25-vl) |
 
 <a id="adaptation-execution-grounding-animal-qwen25-vl"></a>
 
 ### 选定适配批次：grounding-animal-qwen25-vl
 
-实际选定结果：完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0；Swift loader 修复尚未远端交付。另一可选扩展在单图阶段完成后停止，其外层退出不计通过. 固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明.
+实际选定结果：完整官方 CUDA 运行退出 0，四框与图像断言通过、fallback 0。另一可选扩展在单图阶段完成后停止，其外层退出不计通过. 固定链接原例 L1、几何 L2、旧工作流 L4 通过；推理 L3 不适用；公开性能不声明.
 
-配置：Qwen2.5-VL-7B-Instruct 与 swift/test_grounding adapter; 原始 animal.png，Task: Object Detection；1036×756 图像中四个 sheep 框; BF16 CUDA; 固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；Jittor 个人分支已交付，Swift 个人分支待交付.
+配置：Qwen2.5-VL-7B-Instruct 与 swift/test_grounding adapter; 原始 animal.png，Task: Object Detection；1036×756 图像中四个 sheep 框; BF16 CUDA; 固定官方 Swift ff512877；任务局部 Swift adapter loader 与 Jittor Conv3d 默认 dtype 修复；两份个人源码分支已交付.
 
 对照与容差：同原模型、adapter 和原图的独立原生 PyTorch；四框一一匹配，最小 IoU 0.9954、最大坐标差 1 像素；门槛 IoU ≥ 0.95，坐标误差 ≤ max(2 像素，边长 0.2%).
 
 实际工具 / 命令边界：任务局部 runner 用一张 CUDA 卡执行未修改的 examples/infer/demo_grounding.py；带机器路径的原启动器仓外保留.
 
-限制：仅限这张原图、原模型与 adapter 的任务局部修复运行时；Swift loader 个人分支待交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片.
+限制：仅限这张原图、原模型与 adapter 的任务局部修复运行时；两份个人源码分支已交付。旧逐位失败及可选扩展终止保留；不外推默认运行时或其他图片.
 
 [本地限定证据](cuda-evidence/grounding-animal-qwen25-vl-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
