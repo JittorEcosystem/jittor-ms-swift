@@ -4,7 +4,7 @@
 
 Unit tests first; then common workflows, extensions, scaling and specialized tasks.
 
-CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. No task status is promoted from the policy change alone. See [v2 rules](testing.en.md#cuda-acceptance-v2).
+CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. Acceptance follows each fixed upstream example and explicitly requested configuration; optional extensions do not block completion. No task status is promoted from the policy change alone. See [testing rules](testing.en.md#cuda-acceptance-v2).
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
