@@ -353,16 +353,12 @@
     "examples/infer/transformers": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "historical",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2.5-1.5B",
               "precision": "FP32"
-            },
-            {
-              "model": "BERT",
-              "precision": "BF16"
             }
           ],
           "source_version": "pinned-swift"

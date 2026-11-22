@@ -85,8 +85,8 @@ def test_historical_cuda_labels_preserve_reviewed_tested_rows():
     registry, titles, lock = report.inputs()
     statuses = {key: row['devices']['cuda']['status']
                 for key, row in registry['tasks'].items() if 'cuda' in row['devices']}
-    assert sum(value == 'historical' for value in statuses.values()) == 42
-    assert statuses['examples/infer/transformers'] == 'partial'
+    assert sum(value == 'historical' for value in statuses.values()) == 43
+    assert statuses['examples/infer/transformers'] == 'historical'
     assert {key for key, value in statuses.items() if value == 'tested'} == report.REVIEWED_TESTED_CONFIGS
     reward = registry['tasks']['examples/deploy/reward_model']['devices']['cuda']
     assert (reward['status'], reward['config_count']) == ('historical', 1)

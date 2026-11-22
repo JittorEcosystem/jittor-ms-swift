@@ -615,7 +615,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 固定 bert.sh BERT 分类器及两条公开输入；另保留旧版 Qwen2.5 FP32 记录 | 部分验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[另行适配批次: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32)<br>[另行适配批次: transformers-bert-official-cuda](#adaptation-execution-transformers-bert-official-cuda) | 固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。 |
+| NVIDIA / CUDA | 旧版 Qwen2.5-1.5B FP32 配置；另有固定 bert.sh 的两条公开输入 CUDA 用例 | 历史通过 · 1 配置 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[另行适配批次: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32)<br>[另行适配批次: transformers-bert-official-cuda](#adaptation-execution-transformers-bert-official-cuda) | 固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); 批次明细待补 | 历史复用需按本仓重新核验。 |
 

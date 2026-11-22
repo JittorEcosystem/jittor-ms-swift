@@ -243,8 +243,8 @@ def validation(registry,titles,lock,english):
                 selected=('Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision' if english else '本地 Qwen2 序列分类 checkpoint、FP32、固定 Swift ff512877；任务局部 Jittor 适配版本')
             if dev=='cuda' and key=='examples/eval/llm' and record['status']=='tested':
                 selected=('Fixed ff512877 vllm.sh and sglang.sh; Qwen2.5-1.5B-Instruct BF16, OpenCompass GSM8K 100; tested adapted Swift runtime and isolated SGLang 0.5.9 patch' if english else '固定 ff512877 的 vllm.sh 与 sglang.sh；Qwen2.5-1.5B-Instruct BF16、OpenCompass GSM8K 100 条；实跑适配 Swift 运行时及隔离 SGLang 0.5.9 补丁')
-            if dev=='cuda' and key=='examples/infer/transformers' and record['status']=='partial':
-                selected=('Fixed bert.sh BERT classifier, two public inputs; separate earlier Qwen2.5 FP32 record' if english else '固定 bert.sh BERT 分类器及两条公开输入；另保留旧版 Qwen2.5 FP32 记录')
+            if dev=='cuda' and key=='examples/infer/transformers' and record['status'] in ('partial','historical'):
+                selected=('Earlier Qwen2.5-1.5B FP32 configuration; separate fixed bert.sh CUDA case with two public inputs' if english else '旧版 Qwen2.5-1.5B FP32 配置；另有固定 bert.sh 的两条公开输入 CUDA 用例')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 selected+=('; separate selected Qwen2-0.5B FP32 batch on Swift ff512877 and Jittor/compat 507742d' if english else '；另有 Swift ff512877、Jittor/compat 507742d 的 Qwen2-0.5B FP32 选定批次')
             prior='['+('Earlier selected record' if english else '旧版选定记录')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+')'
@@ -309,7 +309,7 @@ def validation(registry,titles,lock,english):
             if dev=='cuda' and key=='examples/infer/demo_agent.py' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
                 boundary=('Local Qwen2.5-1.5B direct infer and infer_stream passed L1/L4. Independent numerical L2 remains unproved; an earlier L2 attempt remains unresolved. L3 does not apply. Original larger-model/server configurations are unverified.' if english else '本地 Qwen2.5-1.5B 直接 infer 与 infer_stream 限定 L1/L4 通过；独立数值 L2 未证实，既有 L2 尝试仍未解决；L3 不适用。原大模型及服务配置未验证。')
-            if dev=='cuda' and key=='examples/infer/transformers' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/infer/transformers' and record['status'] in ('partial','historical'):
                 boundary=('The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh.' if english else '固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。')
             if dev=='cuda' and key=='examples/infer/demo_embedding.py' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/embedding-infer-qwen2-local.md)'
