@@ -1555,7 +1555,7 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Original service entrypoint evidence](cuda-evidence/reranker-service-original-local.md) | Three fixed-link scripts passed in two selected configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured. |
+| NVIDIA / CUDA | Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 2 configurations | [Original service entrypoint evidence](cuda-evidence/reranker-service-original-local.md) | All three fixed-link official entrypoints passed in two selected CUDA configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1571,7 +1571,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|

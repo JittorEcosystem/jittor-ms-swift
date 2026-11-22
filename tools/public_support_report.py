@@ -83,6 +83,7 @@ REVIEWED_TESTED_CONFIGS = {
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
     'examples/deploy/bert',
+    'examples/deploy/reranker',
     'examples/eval/train_eval',
     'examples/train/optimizer/muon.sh',
     'examples/train/optimizer/muonclip.sh',
@@ -180,8 +181,6 @@ def support(registry,titles,lock,english):
                 value='Partially verified · 6/18 cases' if english else '部分验证 · 6/18 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
-            if key=='examples/deploy/reranker' and dev=='cuda':
-                value='Partially verified · 3 entrypoints / 2 configurations' if english else '部分验证 · 3 入口 / 2 配置'
             cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
@@ -352,10 +351,10 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; '+revision if english else 'Qwen2.5-1.5B BF16 官方默认 infer/infer_stream；旧 FP32 本地配置另计；'+revision)
                 evidence='['+('Official BF16 functional evidence' if english else '官方 BF16 功能证据')+'](cuda-evidence/agent-demo-official-default-bf16.md)<br>['+('Earlier FP32 evidence' if english else '早期 FP32 证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
                 boundary=('The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified.' if english else '官方默认 infer 与 infer_stream 分支在选定 CUDA 配置下功能断言通过、无 fallback。额外独立数值诊断单列失败，不作 L2 通过；L3 不适用，公开性能未测。Jittor 修复已交个人分支；其他模型及集成默认固定版本未验证。')
-            if dev=='cuda' and key=='examples/deploy/reranker' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/deploy/reranker' and record['status']=='tested':
                 selected=('Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; '+revision if english else '原 BGE FP32 与 Qwen3-Reranker-0.6B BF16、Torch/vLLM CUDA、三个原入口；'+revision)
                 evidence='['+('Original service entrypoint evidence' if english else '原服务入口证据')+'](cuda-evidence/reranker-service-original-local.md)'
-                boundary=('Three fixed-link scripts passed in two selected configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured.' if english else '固定链接内三脚本在两组选定配置下通过，并有独立原生分数对照。必要 Swift 补丁仅经本地实跑，个人远端交付未核实；不宣称 Jittor core 或集成默认固定版本通过。早期失败保留，公开性能未测。')
+                boundary=('All three fixed-link official entrypoints passed in two selected CUDA configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured.' if english else '固定链接内三个官方入口在两组已测 CUDA 配置下全部完成功能验收，并有独立原生分数对照。必要 Swift 补丁仅经本地实跑，个人远端交付未核实；不宣称 Jittor core 或集成默认固定版本通过。早期失败保留，公开性能未测。')
             if dev=='cuda' and key=='examples/infer/transformers' and record['status'] in ('partial','historical'):
                 boundary=('The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh.' if english else '固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。')
             if dev=='cuda' and key=='examples/infer/demo_embedding.py' and record['status']=='partial':
@@ -373,6 +372,8 @@ def validation(registry,titles,lock,english):
                 pass  # Task-local Swift and patched SGLang identities are stated above.
             elif record['status']=='tested' and key=='examples/deploy/bert' and dev=='cuda':
                 pass  # The task-specific boundary above preserves its local runtime.
+            elif record['status']=='tested' and key=='examples/deploy/reranker' and dev=='cuda':
+                pass  # Three original entrypoints are complete for the selected local runtime.
             elif record['status']=='tested':
                 boundary=('A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified.' if english else '选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
