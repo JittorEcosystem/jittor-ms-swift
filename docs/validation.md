@@ -695,6 +695,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#sglang-inference)
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy 推理
@@ -1176,6 +1178,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#vlm-evaluation)
+
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## 多模态 DPO 训练
@@ -1283,6 +1287,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#agent-training)
 
 <a id="examples-train-think-model"></a>
 
@@ -1739,6 +1745,8 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#phi4-plugins)
+
 <a id="examples-sampler-distill"></a>
 
 ## 蒸馏数据采样
@@ -1962,7 +1970,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [限定结果](cuda-evidence/bert-infer-r14-192338.md) |
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [限定结果](cuda-evidence/bert-infer-r14.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## 向量嵌入推理
@@ -2061,6 +2069,8 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#multimodal-inference)
 
 <a id="examples-infer-demo-reranker-py"></a>
 
@@ -3132,6 +3142,8 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#self-cognition)
 
 <a id="examples-notebook-qwen2-5-vl-grounding"></a>
 

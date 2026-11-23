@@ -695,6 +695,8 @@ Limit: Five other scripts in the linked directory remain unverified; prior Qwen2
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#sglang-inference)
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy inference
@@ -1176,6 +1178,8 @@ Limit: The full official eval.sh and demo.py ARC workflows remain open; earlier 
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#vlm-evaluation)
+
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## Multimodal DPO training
@@ -1283,6 +1287,8 @@ Selected configurations:
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#agent-training)
 
 <a id="examples-train-think-model"></a>
 
@@ -1739,6 +1745,8 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#phi4-plugins)
+
 <a id="examples-sampler-distill"></a>
 
 ## Distillation data sampling
@@ -1962,7 +1970,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [Bounded result](cuda-evidence/bert-infer-r14-192338.md) |
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [Bounded result](cuda-evidence/bert-infer-r14.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## Embedding inference
@@ -2061,6 +2069,8 @@ Limit: Only this original image, model and adapter on task-local patched runtime
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#multimodal-inference)
 
 <a id="examples-infer-demo-reranker-py"></a>
 
@@ -3132,6 +3142,8 @@ Selected configurations:
 | NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#self-cognition)
 
 <a id="examples-notebook-qwen2-5-vl-grounding"></a>
 
