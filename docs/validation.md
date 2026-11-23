@@ -697,6 +697,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#sglang-inference)
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [限定结果](cuda-evidence/sglang-official-demo-v8.md) |
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy 推理
