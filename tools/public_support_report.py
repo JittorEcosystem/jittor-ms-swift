@@ -67,6 +67,7 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
+    'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
     'examples/infer/demo_agent.py': [('examples/infer/demo_agent.py', 'agent-demo-official-default-bf16.md', 'infer')],
     'examples/deploy/reranker': [
         ('examples/deploy/reranker/server.sh', 'reranker-service-original-local.md', 'server.sh'),

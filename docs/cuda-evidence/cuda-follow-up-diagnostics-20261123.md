@@ -17,8 +17,10 @@ These records cover selected attempts observed on 2026-11-23. A Slurm allocation
 ## SGLang inference / SGLang 推理
 
 - Scope / 范围: `examples/infer/sglang/demo.sh`, frozen v6 with a prebuilt kernel.
-- CUDA step `199525.0` was allocated one GPU and ended `FAILED 86:0`. An earlier v4 receipt records a cuSPARSE error. The v6 exit alone does not establish the same cause.
-- v6 单卡步骤实际分配了 GPU，最终退出码为 `86:0`。v4 回执留有 cuSPARSE 首错，v6 根因和官方 demo 结果仍待核验。
+- CUDA step `199525.0` was allocated one GPU and ended `FAILED 86:0`. An earlier v4 receipt records a cuSPARSE error. The v6 log reports a missing prebuilt kernel at a previous job’s node-local path.
+- v6 单卡步骤实际分配了 GPU，最终退出码为 `86:0`。v4 回执留有 cuSPARSE 首错，v6 日志显示前一作业的节点本地目录缺少预编译 kernel。
+
+- Follow-up / 后续：[v8 single-GPU functional pass / 单卡功能通过](sglang-official-demo-v8.md).
 
 <a id="phi4-plugins"></a>
 

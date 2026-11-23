@@ -697,6 +697,12 @@ Limit: Five other scripts in the linked directory remain unverified; prior Qwen2
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#sglang-inference)
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [Bounded result](cuda-evidence/sglang-official-demo-v8.md) |
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy inference
