@@ -1,0 +1,265 @@
+diff --git a/compat/shim/resources/stubs/torchvision/__init__.py b/compat/shim/resources/stubs/torchvision/__init__.py
+index c86ec61ff..c29687740 100644
+--- a/compat/shim/resources/stubs/torchvision/__init__.py
++++ b/compat/shim/resources/stubs/torchvision/__init__.py
+@@ -71,7 +71,7 @@ def _to_tensor(pic):
+     return _jt.array(arr.copy())
+ 
+ def _resize(img, size, interpolation="bilinear", antialias=True, **k):
+-    # img: CHW (or NCHW) Var. size: int or (h,w). Route through jittor interpolate.
++    # img: (..., C, H, W) Var. Route each frame through Jittor interpolate.
+     interp = getattr(interpolation, "value", interpolation)
+     interp = str(interp).lower()
+     mode = {"bilinear": "bilinear", "bicubic": "bicubic", "nearest": "nearest",
+@@ -83,7 +83,8 @@ def _resize(img, size, interpolation="bilinear", antialias=True, **k):
+         else:      nh, nw = int(round(size * h / w)), size
+     else:
+         nh, nw = int(size[0]), int(size[1])
+-    x = img if img.ndim == 4 else img.unsqueeze(0)
++    leading = tuple(img.shape[:-2])
++    x = img if img.ndim == 4 else img.reshape((-1, *img.shape[-3:]))
+     was_uint8 = "uint8" in _jittor_dtype_name(x.dtype)
+     xf = x.float32()
+     align = False if mode in ("bilinear", "bicubic") else None
+@@ -95,7 +96,7 @@ def _resize(img, size, interpolation="bilinear", antialias=True, **k):
+         y = _nn.interpolate(xf, size=(nh, nw), mode="bilinear", align_corners=False)
+     if was_uint8:
+         y = y.round().clamp(0, 255).uint8()
+-    return y if img.ndim == 4 else y.squeeze(0)
++    return y if img.ndim == 4 else y.reshape((*leading, nh, nw))
+ 
+ def _normalize(img, mean, std, inplace=False, **k):
+     m = _jt.array(mean).reshape((-1, 1, 1)).float32()
+diff --git a/compat/torch/installers/nn/functional.py b/compat/torch/installers/nn/functional.py
+index 92255375f..a7f809251 100644
+--- a/compat/torch/installers/nn/functional.py
++++ b/compat/torch/installers/nn/functional.py
+@@ -74,7 +74,7 @@ def _poisson_nll(input, target, log_input=True, full=False, size_average=None,
+ 
+ from ...context import get_install_context
+ from types import MappingProxyType
+-from .loss_modules import LOSS_CLASSES, PixelShuffle, PixelUnshuffle
++from .loss_modules import LOSS_CLASSES, CosineSimilarity, PixelShuffle, PixelUnshuffle
+ from .extra_api import _adapt_extra
+ 
+ def _softmax(input, dim=-1, _stacklevel=3, dtype=None):
+@@ -313,7 +313,7 @@ def _install_functional(ctx):
+     if not hasattr(F, "pixel_unshuffle"):
+         F.pixel_unshuffle = _pixel_unshuffle
+         g.pixel_unshuffle = _pixel_unshuffle
+-    for template in (PixelShuffle, PixelUnshuffle):
++    for template in (CosineSimilarity, PixelShuffle, PixelUnshuffle):
+         if not hasattr(nn, template.__name__):
+             setattr(nn, template.__name__, _adapt_extra(template, ctx.registry))
+     # F.logsigmoid (DPO/preference losses), F.gumbel_softmax (discrete/MoE sampling).
+diff --git a/compat/torch/installers/nn/loss_modules.py b/compat/torch/installers/nn/loss_modules.py
+index c826e2fdb..52c63b4d8 100644
+--- a/compat/torch/installers/nn/loss_modules.py
++++ b/compat/torch/installers/nn/loss_modules.py
+@@ -54,6 +54,19 @@ class NLLLoss(_FunctionalLoss):
+     argument_order = ("weight", "size_average", "ignore_index")
+ 
+ 
++class CosineSimilarity(Module):
++    """Compute cosine similarity along a dimension."""
++
++    def __init__(self, dim=1, eps=1e-8):
++        super().__init__()
++        self.dim = dim
++        self.eps = eps
++
++    def execute(self, x1, x2):
++        functional = get_install_context(jt).target_namespace.nn.functional
++        return functional.cosine_similarity(x1, x2, dim=self.dim, eps=self.eps)
++
++
+ class PixelShuffle(Module):
+     def __init__(self, factor):
+         super().__init__()
+diff --git a/compat/torch/installers/tensor/method_api.py b/compat/torch/installers/tensor/method_api.py
+index d47b45267..8b0bb72a2 100644
+--- a/compat/torch/installers/tensor/method_api.py
++++ b/compat/torch/installers/tensor/method_api.py
+@@ -333,8 +333,18 @@ def _clamp(input, min=None, max=None, min_v=None, max_v=None):
+ 
+ 
+ def _torch_ne(input, other):
+-    a = input if isinstance(input, _NativeVar) else _owner.jt.array(input)
+-    b = other if isinstance(other, _NativeVar) else _owner.jt.array(other)
++    if isinstance(input, _NativeVar):
++        a = input
++    elif isinstance(other, _NativeVar):
++        with _new_scope(other, other.device):
++            a = _owner.jt.array(input)
++    else:
++        a = _owner.jt.array(input)
++    if isinstance(other, _NativeVar):
++        b = other
++    else:
++        with _new_scope(a, a.device):
++            b = _owner.jt.array(other)
+     if _jittor_dtype_name(a.dtype) == "bool":
+         a = a.int32()
+     if isinstance(b, _NativeVar) and _jittor_dtype_name(b.dtype) == "bool":
+@@ -1334,7 +1344,10 @@ def _true_division(self, other, opname):
+         use_wide = sd.startswith("float") and src_dt != "float64" and not acl_active
+         calc_dt = wide if use_wide else tgt
+         a = self if src_dt == calc_dt else self.cast(calc_dt)
+-        b = _owner.jt.array(other, dtype=calc_dt) if use_wide else other
++        b = other
++        if use_wide:
++            with _new_scope(a, a.device):
++                b = _owner.jt.array(other, dtype=calc_dt)
+         out = _binary_native(opname, a, b)
+         if isinstance(out, _NativeVar) and _jittor_dtype_name(out.dtype) != tgt:
+             out = out.cast(tgt)
+@@ -1363,6 +1376,8 @@ def _tensor_mul(self, other):
+ 
+ 
+ def _tensor_rmul(self, other):
++    if isinstance(other, str):
++        return NotImplemented  # Let Python repeat the string via Tensor.__index__.
+     return _promoting_binary(self, other, '__rmul__', True)
+ 
+ 
+@@ -1472,6 +1487,25 @@ def _api_normal(self, mean=0.0, std=1.0, generator=None):
+     return _ip(self, _owner.jt.normal(float(mean), float(std), self.shape).cast(_jittor_dtype_name(self.dtype)))
+ 
+ 
++def _api_exponential(self, lambd=1.0, *, generator=None):
++    from ..nn_init import _assign
++
++    rate = float(lambd)
++    if not rate > 0.0:
++        raise RuntimeError("exponential_ expects a positive rate")
++    dtype = _jittor_dtype_name(self.dtype)
++    if dtype not in ("float16", "bfloat16", "float32", "float64"):
++        raise RuntimeError("exponential_ expects a floating point tensor")
++    torch = get_install_context(_owner.jt).target_namespace
++    calc_dtype = torch.float64 if dtype == "float64" else torch.float32
++    u = torch.rand(tuple(self.shape), dtype=calc_dtype, device=self.device,
++                   generator=generator)
++    # Clamp endpoints against backend-specific uniform generator rounding.
++    eps = torch.finfo(calc_dtype).eps
++    samples = -torch.log1p(-u.clamp(min=eps, max=1.0 - eps)) / rate
++    return _assign(self, samples.cast(dtype))
++
++
+ def _api_uniform(self, a=0.0, b=1.0, generator=None):
+     return _ip(self, (_owner.jt.rand(self.shape) * (b - a) + a).cast(_jittor_dtype_name(self.dtype)))
+ 
+diff --git a/compat/torch/installers/tensor/methods.py b/compat/torch/installers/tensor/methods.py
+index 9ed0eeadd..16d54f22f 100644
+--- a/compat/torch/installers/tensor/methods.py
++++ b/compat/torch/installers/tensor/methods.py
+@@ -19,6 +19,7 @@ from .method_api import (
+     _api_nonzero,
+     _api_normal,
+     _api_uniform,
++    _api_exponential,
+     _api_tolist,
+     _api_contiguous,
+     _api_argwhere,
+@@ -235,6 +236,7 @@ def _install_tensor_methods(g, Var, _DTYPE_OBJS=None):
+         Var.argwhere = _api_argwhere_alias
+     Var.normal_ = _api_normal
+     Var.uniform_ = _api_uniform
++    Var.exponential_ = _api_exponential
+ 
+     # torch tensors are hashable by identity (they define __eq__ elementwise but
+     # keep an id-based __hash__). jittor's Var defines __eq__ and so becomes
+diff --git a/python/jittor/ops/concatenation.py b/python/jittor/ops/concatenation.py
+index c2dfd94c4..87753437c 100644
+--- a/python/jittor/ops/concatenation.py
++++ b/python/jittor/ops/concatenation.py
+@@ -95,8 +95,17 @@ def _empty_where_the_inputs_are(x, shape, dtype):
+     jt = _jt()
+     core = jt.core
+     device_id = int(x.device_id)
+-    if ((int(x.placement_backend) < 0 or core._current_tensor_placement() is not None)
+-            and (device_id < 0 or device_id == int(jt.current_device()))):
++    backend = int(x.placement_backend)
++    if backend >= 0:
++        placement = (backend, max(device_id, 0))
++        if core._current_tensor_placement() == placement:
++            return jt.empty(shape, dtype=dtype)
++        token = core._set_tensor_placement(*placement)
++        try:
++            return jt.empty(shape, dtype=dtype)
++        finally:
++            core._reset_tensor_placement(token)
++    if device_id < 0 or device_id == int(jt.current_device()):
+         return jt.empty(shape, dtype=dtype)
+     with _allocate_where_the_inputs_are(x):
+         return jt.empty(shape, dtype=dtype)
+diff --git a/python/jittor/ops/shape_transforms.py b/python/jittor/ops/shape_transforms.py
+index dc01900ec..8fcda4723 100644
+--- a/python/jittor/ops/shape_transforms.py
++++ b/python/jittor/ops/shape_transforms.py
+@@ -88,7 +88,7 @@ def chunk(x, chunks, dim=0):
+     res = []
+     if l <= chunks:
+         for i in range(l):
+-            res.append(x[(slice(None,),)*dim+([i,],)])
++            res.append(x[(slice(None),) * dim + (slice(i, i + 1),)])
+     else:
+         # ceil(l/chunks) per chunk, last may be shorter -- matches torch.chunk.
+         # NB: iterate by start offset, not `range(chunks-1)`; the latter left `i`
+diff --git a/src/runtime/device.cc b/src/runtime/device.cc
+index be2f34895..5ae401ba5 100644
+--- a/src/runtime/device.cc
++++ b/src/runtime/device.cc
+@@ -6,6 +6,7 @@
+ // ***************************************************************
+ #include "runtime/device.h"
+ #include "runtime/backend.h"
++#include "runtime/init.h"
+ 
+ namespace jittor {
+ 
+@@ -60,7 +61,9 @@ void setter_use_cuda(const int& old_value, const int& requested) {
+ #else
+     USER_CHECK(value == 0) << "No CUDA found.";
+ #endif
+-    if (old_value != value) {
++    // The environment setter also runs during shared-library loading.
++    // No graph can be pending before the core module is initialized.
++    if (old_value != value && runtime_init_complete()) {
+         // Pending graphs were prepared for the old backend. The generated
+         // setter rolls back to this value if submission throws.
+         runtime_device_state().use_cuda = old_value;
+diff --git a/src/runtime/init.cc b/src/runtime/init.cc
+index 47ab1d262..5c9517ac9 100644
+--- a/src/runtime/init.cc
++++ b/src/runtime/init.cc
+@@ -94,6 +94,10 @@ static void init_device_architectures() {
+ #endif
+ }
+ 
++static bool init_complete = false;
++
++bool runtime_init_complete() { return init_complete; }
++
+ void init() {
+     // init default_random_engine
+     set_seed(time(0));
+@@ -118,6 +122,7 @@ void init() {
+     LOGv << "sizeof(Node)" << sizeof(Node);
+     LOGv << "sizeof(Var)" << sizeof(Var);
+     LOGv << "sizeof(Op)" << sizeof(Op);
++    init_complete = true;
+ }
+ 
+ void set_seed(int seed) {
+diff --git a/src/runtime/init.h b/src/runtime/init.h
+index 5000bfb4a..721e1cbb9 100644
+--- a/src/runtime/init.h
++++ b/src/runtime/init.h
+@@ -13,6 +13,7 @@ namespace jittor {
+ typedef void (*set_seed_callback)(int);
+ 
+ void init();
++bool runtime_init_complete();
+ 
+ /**
+ Sets the seed of jittor random number generator. Also see @jittor.set_global_seed.
