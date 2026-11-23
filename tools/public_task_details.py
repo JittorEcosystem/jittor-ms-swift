@@ -7,6 +7,64 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'merge-lora-simpo-cuda': (
+        'Qwen2-0.5B with a four-step SimPO LoRA checkpoint',
+        'Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input',
+        'FP32 eager, one NVIDIA CUDA GPU used by the program',
+        'Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime',
+        'Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal',
+        'Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference',
+        'Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero',
+        'Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured',
+        'Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain'),
+    'transformers-bert-official-cuda': (
+        'BERT classifier with the original swift/test_bert adapter',
+        'Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0',
+        'BF16 model on one NVIDIA CUDA GPU',
+        'Fixed official Swift ff512877; task-local Jittor compatibility runtime',
+        'Both original labels matched in order; independent same-invocation logit parity was not measured',
+        'Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512',
+        'Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified',
+        'Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable',
+        'Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate'),
+    'merge-lora-simpo-cpu': (
+        'Qwen2-0.5B with a four-step SimPO LoRA checkpoint',
+        'Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input',
+        'FP32 CPU; program GPUs zero',
+        'Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime',
+        'Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal',
+        'Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference',
+        'Export, reload and enclosing program exited zero; merged artifact persisted and remained usable',
+        'Selected CPU merge and reload passed; no CUDA or performance result claimed',
+        'An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter'),
+    'eval-llm-gsm8k100-two-backends': (
+        'Qwen/Qwen2.5-1.5B-Instruct',
+        'OpenCompass GSM8K, 100 predictions per backend',
+        'BF16, one NVIDIA CUDA GPU per backend',
+        'Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend',
+        'Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts.',
+        'Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page',
+        'vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.',
+        'Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim',
+        'The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately'),
+    'grounding-animal-qwen25-vl': (
+        'Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter',
+        'Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image',
+        'BF16 CUDA',
+        'Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; both personal source branches delivered',
+        'Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side)',
+        'Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately',
+        'Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass',
+        'Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed',
+        'Only this original image, model and adapter on task-local patched runtime. earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified'),
+    'eval-url-gsm8k-qwen25-l2': (
+        'Qwen2.5-0.5B-Instruct', 'Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template',
+        'BF16', 'Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA',
+        'Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01',
+        'Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository',
+        'Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0',
+        'Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison',
+        'The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins'),
     'lora-tiny-save-reload': (
         'synthetic tiny Llama', 'Save and reload in an independent process; input details pending',
         'FP32', 'Swift ff512877; exact tested Jittor/compat versions pending',
@@ -111,6 +169,16 @@ ENGLISH = {
         'Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained',
         'Bounded L1/L4 pass; L2 not established; L3 not applicable to inference',
         'Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified'),
+    'seq-cls-official-qwen2': (
+        'Local Qwen2 sequence-classification checkpoint with two labels',
+        'The fixed public server.sh and client.py entrypoints, each with the original messages and only the checkpoint placeholder resolved',
+        'FP32 CUDA',
+        'Pinned official Swift ff512877; task-local Jittor adapter revision aebf8f4 on the personal source branch; vLLM V1',
+        'Independent native PyTorch CUDA on the same checkpoint and actual token IDs, using the vLLM LAST pooling position: both entrypoints have maximum absolute logit difference 0.0218987 <= 0.05, relative L2 0.00425415 <= 0.02, and the same label 1',
+        'Original swift deploy server.sh and original client.py run_deploy entrypoints; only the checkpoint placeholder resolves to a local model directory; machine-specific orchestration is retained privately',
+        'Both fixed linked entrypoints exited 0 on one CUDA GPU; 2 passed, 0 failed, 0 skipped; fallback stayed 0',
+        'Fixed linked workflow: L1, independent numerical L2, and legacy workflow L4 passed; inference L3 not applicable; public performance not measured',
+        'Only this checkpoint, FP32, messages and task-local runtime. Earlier unadapted FlexAttention/FX failure and mismatched default non-PAD pooling comparison remain failures; other checkpoints, explicit backend choices and repository default integrated runtime are unverified'),
     'bert-deploy-local': (
         'Local Chinese BERT classifier and swift/test_bert adapter',
         'Two public Chinese texts through the original Swift BERT service and a separate InferClient process',
@@ -163,6 +231,9 @@ ENGLISH = {
         'One-GPU CUDA visual function and independent native CUDA eager reference both exited zero; fallback 0; earlier GQA/import and SDPA numerical failures retained',
         'Bounded L1/L2/L4 for one original Qwen3-VL visual input; L3 not applicable without training state',
         'One multimodal input only; this is the default function when the fixed file runs directly. The flash_attention_2 API uses a task-local math backend, without a native fused FA2 claim. A native SDPA comparison exceeded the 0.01 tolerance; independent eager passed without changing it. Other inputs and broader core checks are outside this acceptance'),
+    'custom-qwen2-bounded': ('Qwen2-0.5B local substitute', 'Task-local custom model, dataset and template; three training updates, checkpoint reload and two resumed updates', 'FP32', 'Swift ff512877 / 4.5.2; task-local runtime, not repository default pins', 'Independent native comparison with matched dropout: loss and logits under 0.005, two gradients under 0.02; observed scaled errors at most 3.03e-6', 'Public Swift sft CLI via a task-local runner; strict test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda; machine-specific command private', 'One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; fresh-process reload passed', 'Substitute configuration L1/L2/L3/L4 passed; not an original official recipe', 'Original dataset.py passed separately on CPU; seven other official cases remain unverified. Earlier and later failures retained'),
+    'agent-demo-qwen25-direct': ('Local Qwen2.5-1.5B-Instruct substitute', 'Fixed Beijing weather-tool request and response; infer and infer_stream functions', 'FP32', 'Official Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 and core 507742d', 'Tool name, arguments and local response asserted; independent native numerical logits absent; L2 open', 'Pinned demo_agent.py direct functions via task-local test_agent_demo_local.py::test_agent_weather_tool_both_modes; full machine command private', 'One selected CUDA test passed, zero failed or skipped, exit 0, fallback 0; four tool interactions', 'L1/L4 bounded pass; L2 pending; L3 not applicable to inference-only function', 'Original larger model, HTTP deployment, live tools and other locations unverified; earlier L2 gap retained'),
+    'embedding-infer-qwen2-text': ('Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B', 'Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings', 'FP32 eager; original example FP16 and flash_attention_2', 'Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime', 'Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent', 'Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private', 'One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only', 'L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function', 'Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim'),
     'quantize-bnb-reward-nf4': (
         'Original public Shanghai_AI_Laboratory/internlm2-1_8b-reward weights',
         'First 1000 public alpaca-gpt4-data-zh rows with max_batch_size 16; two fixed Chinese texts for independent numerical comparison',
@@ -199,6 +270,26 @@ ENGLISH = {
         'Selected one-GPU CUDA native and adapted exports, persisted BF16 reloads, finite logits and numerical comparison passed; earlier failed attempts retained',
         'Bounded L1/L2/L4 for the original gptq_v2.sh model and data; L3 does not apply to export-only workflow',
         'Literal shell script was not run unchanged; a separate FP16 reload diagnostic failed under BF16 export and is not acceptance precision. Four official scripts now have bounded evidence; the other 14 and whole-row support remain unverified'),
+    'quantize-gptq-qwen25': (
+        'Complete local copy of the original public Qwen2.5-1.5B-Instruct model',
+        'Original Chinese and English Alpaca calibration data, 500 rows each; 256 samples, batch 1, max_length 2048; same fixed five-token reload input',
+        'GPTQ 4-bit export with persisted BF16 reload',
+        'Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA',
+        'Same-input independent native Torch CUDA: mean absolute logit error 0.015472 <= 0.10, relative L2 0.005839 <= 0.10, Top-10 overlap 10 >= 8',
+        'Public swift export --quant_method gptq --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048; explicit --model_type qwen2 --template qwen2_5 for the verified local model copy; complete task-local runner retained privately',
+        'Selected one-GPU CUDA native and adapted exports and persisted BF16 reloads exited 0; all 151936 logits on each side were finite and the numerical comparison passed',
+        'Bounded L1/L2/legacy workflow L4 for the original gptq.sh recipe; export-only L3 does not apply; public performance unmeasured',
+        'Literal shell script was not run unchanged; earlier post-export disk-quota failure and separate FP16 reload diagnostic failure are retained, while FP16 was not the acceptance precision. No whole-row pass'),
+    'quantize-gptq-reward': (
+        'Original public InternLM2-1.8B reward weights',
+        'Original Chinese and English Alpaca calibration data, 1000 rows each, plus 1000 Chinese validation rows; same token IDs on two fixed Chinese reference inputs',
+        'Reward-model GPTQ 4-bit; max_length 2048 and inference max_batch_size 16',
+        'Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA',
+        'Same-input independent native Torch CUDA: maximum absolute score error 0.000881 <= 0.08, relative L2 0.013053 <= 0.02, and matching ranking',
+        'Public swift export --quant_method gptq --quant_bits 4 --max_length 2048 followed by swift infer --max_batch_size 16; verified local copies replace the original public data IDs; complete task-local runner retained privately',
+        'Selected one-GPU CUDA native and adapted exports, persisted reloads and inference exited 0; 1000 valid Chinese-validation JSONL rows and the independent score comparison passed',
+        'Bounded L1/L2/legacy workflow L4 for the original reward_model/gptq.sh recipe; no training state, so L3 does not apply; public performance unmeasured',
+        'Original remote-ID shell was not run literally; seven tokenizer metadata IDs were corrected in the task-local view. Earlier reward BNB parser and out-of-range failures remain; other scripts and whole-row support are unverified'),
     'quantize-bert-bnb-nf4': (
         'Public Chinese BERT classifier and swift/test_bert LoRA adapter',
         'Two fixed Chinese classification texts with matched tokenizer, tokens, masks and labels',
@@ -220,7 +311,9 @@ def load_details(task_keys):
     for row in data['batches']:
         if set(row) != {'task', 'id', 'device', 'source', *FIELDS}:
             raise ValueError('Non-whitelisted task detail field')
-        if row['task'] not in task_keys or row['device'] != 'cuda':
+        if row['task'] not in task_keys or not (row['device'] == 'cuda' or
+                (row['task'], row['id'], row['device']) ==
+                ('examples/export/merge_lora.sh', 'merge-lora-simpo-cpu', 'cpu')):
             raise ValueError('Unknown task or device')
         if not re.fullmatch(r'[a-z0-9-]+', row['id']) or row['id'] in seen:
             raise ValueError('Invalid or duplicate batch ID')
@@ -234,20 +327,32 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
+            ('transformers-bert-official-cuda', 'cuda-evidence/transformers-bert-official-local.md'),
+            ('merge-lora-simpo-cpu', 'cuda-evidence/merge-lora-simpo-cpu.md'),
+            ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),
             ('bert-deploy-local', 'cuda-evidence/bert-deploy-local.md'),
             ('cpo-qwen2-four-step', 'cuda-evidence/cpo-qwen2-local.md'),
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
+            ('seq-cls-official-qwen2', 'cuda-evidence/seq-cls-official-qwen2-local.md'),
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),
             ('reranker-qwen3-text', 'cuda-evidence/reranker-infer-qwen3-text-local.md'),
             ('reranker-qwen3-vl-visual', 'cuda-evidence/reranker-infer-qwen3-vl-local.md'),
+            ('custom-qwen2-bounded', 'cuda-evidence/custom-qwen2-local.md'),
+            ('agent-demo-qwen25-direct', 'cuda-evidence/agent-demo-qwen25-local.md'),
+            ('embedding-infer-qwen2-text', 'cuda-evidence/embedding-infer-qwen2-local.md'),
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
             ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),
             ('quantize-gptqv2-qwen25', 'cuda-evidence/quantize-gptqv2-qwen25-local.md'),
+            ('quantize-gptq-qwen25', 'cuda-evidence/quantize-gptq-qwen25-local.md'),
+            ('quantize-gptq-reward', 'cuda-evidence/quantize-gptq-reward-local.md'),
             ('quantize-bert-bnb-nf4', 'cuda-evidence/quantize-bnb-bert-local.md'),
             ('quantize-bnb-reward-nf4', 'cuda-evidence/quantize-bnb-reward-local.md'),
+            ('eval-url-gsm8k-qwen25-l2', 'cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md'),
+            ('eval-llm-gsm8k100-two-backends', 'cuda-evidence/eval-llm-gsm8k100-local.md'),
         } and (ROOT / 'docs' / row['source']).is_file()
         if row['source'] != old and not public_blob and not local_evidence:
             raise ValueError('Unexpected public provenance')

@@ -1,0 +1,7 @@
+# Custom model, dataset and template: bounded Qwen2 CUDA result
+
+The fixed support link is the [Swift `examples/custom` directory](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/custom). This result covers a **task-local substitute** Qwen2-0.5B FP32 configuration, not the eight original recipes in that directory. The public Swift `sft` CLI used a registered custom model, dataset and template.
+
+One strict single-GPU CUDA pytest passed (0 failed, 0 skipped; process exit 0; backend fallback 0). L1 executed three finite optimizer updates. L2 compared matched-dropout loss, logits and two gradients with an independent native reference: scaled errors were at most 3.03e-6, beneath the unchanged loss/logit limit 0.005 and gradient limit 0.02. L3 checked a frozen base, checkpoints after steps 1 and 3, a separate-process CUDA reload, and two resumed updates with optimizer and scheduler agreement at 1e-5. L4 executed the public Swift training CLI through the task-local custom registration.
+
+The original `dataset.py` CPU case is recorded [separately](custom-dataset-cpu.md). The other seven original examples are not established by this substitute. Earlier L2 and cache/lease failures, as well as later SmolLM2 regression failures, remain unresolved evidence; none is converted into a pass here. The machine-specific command and raw logs remain private. This report does not certify the repository default framework pins or the entire support row.

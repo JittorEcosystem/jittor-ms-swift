@@ -1,0 +1,58 @@
+--- a/sglang/srt/sampling/sampling_batch_info.py
++++ b/sglang/srt/sampling/sampling_batch_info.py
+@@ -47,6 +47,7 @@
+     # Penalizer
+     penalizer_orchestrator: Optional[penaltylib.BatchedPenalizerOrchestrator] = None
+     acc_linear_penalties: torch.Tensor = None  # Used in the overlap mode
++    acc_repetition_scales: Optional[torch.Tensor] = None  # Exact prompt+output token state
+ 
+     # Whether any request has custom logit processor
+     has_custom_logit_processor: bool = False
+@@ -221,7 +222,34 @@
+         # Move the mask to the device if needed
+         self.vocab_mask = first_grammar.move_vocab_mask(self.vocab_mask, self.device)
+ 
++    def _refresh_repetition_scales(self):
++        """HF-style multiplicative penalty on all prompt and generated token IDs."""
++        orchestrator = self.penalizer_orchestrator
++        if orchestrator is None:
++            return
++        reqs = orchestrator.reqs()
++        assert len(reqs) == len(self.temperatures)
++        scales = None
++        for row, req in enumerate(reqs):
++            penalty = float(req.sampling_params.repetition_penalty)
++            assert 0.0 < penalty <= 2.0
++            if penalty == 1.0:
++                continue
++            if scales is None:
++                scales = torch.ones(
++                    (len(reqs), self.vocab_size), dtype=torch.float32,
++                    device=self.temperatures.device)
++            seen = set(req.origin_input_ids)
++            seen.update(req.output_ids)
++            assert all(isinstance(token, int) and 0 <= token < self.vocab_size for token in seen)
++            if seen:
++                indices = torch.tensor(sorted(seen), dtype=torch.long,
++                                       device=self.temperatures.device)
++                scales[row, indices] = penalty
++        self.acc_repetition_scales = scales
++
+     def update_penalties(self):
++        self._refresh_repetition_scales()
+         if self.penalizer_orchestrator.is_required:
+             self.acc_linear_penalties = torch.zeros(
+                 (len(self.temperatures), self.vocab_size),
+@@ -233,6 +261,12 @@
+             self.acc_linear_penalties = None
+ 
+     def apply_logits_bias(self, logits: torch.Tensor):
++        if self.penalizer_orchestrator is not None:
++            self._refresh_repetition_scales()
++        if self.acc_repetition_scales is not None:
++            scales = self.acc_repetition_scales
++            assert scales.shape == logits.shape
++            logits.copy_(torch.where(logits < 0, logits * scales, logits / scales))
+         if self.acc_linear_penalties is not None:
+             # Used in the overlap mode
+             logits.add_(self.acc_linear_penalties)

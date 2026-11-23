@@ -1,0 +1,7 @@
+# Transformers BERT: one fixed CUDA example
+
+The fixed [Swift Transformers inference directory](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/transformers) contains six official scripts. This record covers only `bert.sh`. Its public command is `CUDA_VISIBLE_DEVICES=0 swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512`; the local asset path resolved the same named adapter. The run used the fixed Swift source, its public BERT classification base and adapter, and the script's two Chinese inputs.
+
+The original CLI and runner exited zero on one NVIDIA CUDA GPU. The model-loading process reported CUDA available and no swallowed fallback; a separate lightweight startup probe did not load the model. The two original labels were **1, 0**, matching the expected labels in order. The output and process-start checks passed. This establishes functional execution and representative classification semantics for this fixed case. Training state does not apply. No independent same-invocation logit parity or performance result is claimed.
+
+The earlier selected Qwen2.5 FP32 record is separate. `batch_ddp.sh`, `lora.sh`, `mllm_device_map.sh`, `prm.sh` and `reward_model.sh` still require their own official-entry evidence; this directory is not fully verified. Raw logs, machine identities, allocation identifiers and internal file hashes remain private.

@@ -274,14 +274,15 @@
     "examples/export/merge_lora.sh": {
       "devices": {
         "cuda": {
-          "status": "historical",
+          "status": "tested",
           "config_count": 1,
           "configurations": [
             {
-              "model": "Qwen2-0.5B"
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
             }
           ],
-          "source_version": "earlier-swift"
+          "source_version": "pinned-swift"
         },
         "ascend": {
           "status": "pending",
@@ -292,7 +293,25 @@
       }
     },
     "examples/eval/llm": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16",
+              "backend": "vllm"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16",
+              "backend": "sglang"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/pretrain": {
       "devices": {
@@ -525,7 +544,14 @@
       }
     },
     "examples/eval/eval_url": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/eval/vlm": {
       "devices": {}
@@ -722,7 +748,17 @@
       }
     },
     "examples/deploy/reranker": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {"model": "BAAI/bge-reranker-v2-m3", "precision": "FP32", "backend": "vllm"},
+            {"model": "Qwen3-Reranker-0.6B", "precision": "BF16", "backend": "vllm"}
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/reward_model": {
       "devices": {
@@ -741,10 +777,15 @@
     "examples/deploy/seq_cls": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
-          "source_version": "earlier-swift"
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2 sequence classifier",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "pinned-swift"
         }
       }
     },
@@ -800,7 +841,19 @@
       }
     },
     "examples/custom": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/ascend/activation_cpu_offload": {
       "devices": {}
@@ -812,7 +865,23 @@
       "devices": {}
     },
     "examples/infer/demo_agent.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "FP32"
+            },
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_bert.py": {
       "devices": {
@@ -829,10 +898,34 @@
       }
     },
     "examples/infer/demo_embedding.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2-0.5B",
+              "precision": "FP32"
+            }
+          ],
+          "source_version": "earlier-swift"
+        }
+      }
     },
     "examples/infer/demo_grounding.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2.5-VL-7B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_mllm.py": {
       "devices": {}

@@ -4,6 +4,8 @@
 
 Unit tests first; then common workflows, extensions, scaling and specialized tasks.
 
+CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. Acceptance follows each fixed upstream example and explicitly requested configuration; optional extensions do not block completion. No task status is promoted from the policy change alone. See [testing rules](testing.en.md#cuda-acceptance-v2).
+
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
 <a id="unit-tests"></a>
@@ -423,20 +425,60 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| CPU | Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input | Bounded CPU case passed | [Bounded CPU merge evidence](cuda-evidence/merge-lora-simpo-cpu.md) | Program GPUs: 0, although the allocation included one. This does not update the separate historical CUDA configuration; the earlier pre-export CUDA failure remains. |
+| NVIDIA / CUDA | Fixed merge_lora.sh; local Qwen2-0.5B SimPO checkpoint-4, FP32 eager, actual CUDA export and fresh reload | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh)<br>[Separate adapted batch: merge-lora-simpo-cuda](#adaptation-execution-merge-lora-simpo-cuda) | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/export/merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) | [Bounded result](cuda-evidence/merge-lora-simpo-cuda.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| `merge-lora-simpo-cpu` | Qwen2-0.5B with a four-step SimPO LoRA checkpoint, Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input, FP32 CPU; program GPUs zero, Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime | Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal | Selected CPU merge and reload passed; no CUDA or performance result claimed; An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter |
+| `merge-lora-simpo-cuda` | Qwen2-0.5B with a four-step SimPO LoRA checkpoint, Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input, FP32 eager, one NVIDIA CUDA GPU used by the program, Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime | Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal | Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured; Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh) |
+| `merge-lora-simpo-cpu` | Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference | Export, reload and enclosing program exited zero; merged artifact persisted and remained usable; [batch summary](#adaptation-execution-merge-lora-simpo-cpu) |
+| `merge-lora-simpo-cuda` | Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference | Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero; [batch summary](#adaptation-execution-merge-lora-simpo-cuda) |
+
+<a id="adaptation-execution-merge-lora-simpo-cpu"></a>
+
+### Selected adapted batch: merge-lora-simpo-cpu
+
+Actual selected result: Export, reload and enclosing program exited zero; merged artifact persisted and remained usable. Selected CPU merge and reload passed; no CUDA or performance result claimed.
+
+Configuration: Qwen2-0.5B with a four-step SimPO LoRA checkpoint; Original merge_lora.sh export with checkpoint placeholder resolved; one two-token reload input; FP32 CPU; program GPUs zero; Fixed official Swift ff512877; selected local checkpoint and task-local CPU runtime.
+
+Reference and tolerance: Adapter versus merged fresh-process logits: maximum absolute error 2.10e-5 <= 3e-4, maximum relative error 1.86e-5 <= 1e-3; top-one equal.
+
+Actual tool / command boundary: Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process merged-model inference.
+
+Limit: An earlier CUDA attempt failed before export; the historical CUDA configuration uses different source and adapter.
+
+[Bounded local evidence](cuda-evidence/merge-lora-simpo-cpu.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-merge-lora-simpo-cuda"></a>
+
+### Selected adapted batch: merge-lora-simpo-cuda
+
+Actual selected result: Export, CUDA reload and enclosing program exited zero; merged artifact persisted, CUDA tensors and parameters were observed, fallback stayed zero. Selected fixed-link CUDA merge case passed; training state not applicable and performance not measured.
+
+Configuration: Qwen2-0.5B with a four-step SimPO LoRA checkpoint; Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input; FP32 eager, one NVIDIA CUDA GPU used by the program; Fixed official Swift ff512877; Jittor and compatibility core 507742d in an isolated task runtime.
+
+Reference and tolerance: Adapter versus merged CUDA logits: maximum absolute error 2.22e-5 <= 3e-4, maximum relative error 2.11e-5 <= 1e-3; top-one equal.
+
+Actual tool / command boundary: Public swift export --adapters $ADAPTER_DIR --merge_lora true, then fresh-process CUDA reload and inference.
+
+Limit: Only the selected local checkpoint and input were checked. Prior cache-guard failures and separate CPU and historical CUDA records remain.
+
+[Bounded local evidence](cuda-evidence/merge-lora-simpo-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-eval-llm"></a>
 
@@ -447,9 +489,42 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Fixed ff512877 vllm.sh and sglang.sh; Qwen2.5-1.5B-Instruct BF16, OpenCompass GSM8K 100; tested adapted Swift runtime and isolated SGLang 0.5.9 patch | Verified · 2 configurations | [Fixed-script CUDA evidence](cuda-evidence/eval-llm-gsm8k100-local.md) | Both linked scripts completed 100 GSM8K predictions and a readable 59.00 score in their selected CUDA configurations. The vLLM Swift child exited zero, but its enclosing receipt failed while parsing a numeric string; the SGLang result requires the documented isolated 0.5.9 patch and the unpatched failure remains. The tested adapted Swift runtime does not certify the unchanged ff512877 runtime or the repository default stack. Exact-token parity and extra 1,319-sample analysis are outside this fixed example. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/eval/llm/vllm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/llm/vllm.sh) | [Bounded result](cuda-evidence/eval-llm-gsm8k100-local.md) |
+| [`examples/eval/llm/sglang.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/llm/sglang.sh) | [Bounded result](cuda-evidence/eval-llm-gsm8k100-local.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | Qwen/Qwen2.5-1.5B-Instruct, OpenCompass GSM8K, 100 predictions per backend, BF16, one NVIDIA CUDA GPU per backend, Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend | Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts. | Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim; The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `eval-llm-gsm8k100-two-backends` | Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page | vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.; [batch summary](#adaptation-execution-eval-llm-gsm8k100-two-backends) |
+
+<a id="adaptation-execution-eval-llm-gsm8k100-two-backends"></a>
+
+### Selected adapted batch: eval-llm-gsm8k100-two-backends
+
+Actual selected result: vLLM Swift child exited zero; its enclosing receipt failed at a numeric-string parser. Patched SGLang workflow exited zero with fallback 0. Both generated 100 predictions and readable metrics; earlier unpatched failure retained.. Fixed linked workflows pass at these two selected CUDA runtime configurations; no training state applies; no public performance claim.
+
+Configuration: Qwen/Qwen2.5-1.5B-Instruct; OpenCompass GSM8K, 100 predictions per backend; BF16, one NVIDIA CUDA GPU per backend; Unchanged official scripts at Swift ff512877; tested task-local adapted Swift snapshot; isolated SGLang 0.5.9 dependency patch for that backend.
+
+Reference and tolerance: Each public workflow produced 100 predictions and an accuracy of 59.00. Exact-token parity and extra sample analysis are outside the fixed scripts..
+
+Actual tool / command boundary: Original vllm.sh and sglang.sh each invoke swift eval --model Qwen/Qwen2.5-1.5B-Instruct --eval_backend OpenCompass --infer_backend BACKEND --eval_limit 100 --eval_dataset gsm8k; local asset resolution and runtime preparation are described in the evidence page.
+
+Limit: The adapted Swift runtime and SGLang dependency patch are not unchanged repository default pins. The vLLM enclosing step remains failed; earlier SGLang failures and all raw evidence remain preserved privately.
+
+[Bounded local evidence](cuda-evidence/eval-llm-gsm8k100-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-pretrain"></a>
 
@@ -553,19 +628,27 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[Separate adapted batch: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32) | Prior bounded result only; current default pins, other models, precisions and topology remain unverified. |
+| NVIDIA / CUDA | Earlier Qwen2.5-1.5B FP32 configuration; separate fixed bert.sh CUDA case with two public inputs | Historical pass · 1 config | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers)<br>[Separate adapted batch: transformers-selected-fp32](#adaptation-execution-transformers-selected-fp32)<br>[Separate adapted batch: transformers-bert-official-cuda](#adaptation-execution-transformers-bert-official-cuda) | The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/transformers/bert.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/transformers/bert.sh) | [Bounded result](cuda-evidence/transformers-bert-official-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `transformers-selected-fp32` | Qwen2.5-1.5B, Selected single-GPU generation and KV; input and original node ID pending, FP32, Swift ff512877; tested core/compat versions pending | 232/232 cross-backend arrays compared; original tolerance pending | Bounded L1/L2 record; training and performance not claimed; Other inference engines, models, precisions and current default pins not implied |
+| `transformers-bert-official-cuda` | BERT classifier with the original swift/test_bert adapter, Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0, BF16 model on one NVIDIA CUDA GPU, Fixed official Swift ff512877; task-local Jittor compatibility runtime | Both original labels matched in order; independent same-invocation logit parity was not measured | Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable; Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `transformers-selected-fp32` | Original test tool and complete command pending | Bounded FP32 inference/KV record passed; [batch summary](#adaptation-execution-transformers-selected-fp32) |
+| `transformers-bert-official-cuda` | Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512 | Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified; [batch summary](#adaptation-execution-transformers-bert-official-cuda) |
 
 <a id="adaptation-execution-transformers-selected-fp32"></a>
 
@@ -582,6 +665,22 @@ Actual tool / command boundary: Original test tool and complete command pending.
 Limit: Other inference engines, models, precisions and current default pins not implied.
 
 [Fixed earlier public task record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-transformers). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-transformers-bert-official-cuda"></a>
+
+### Selected adapted batch: transformers-bert-official-cuda
+
+Actual selected result: Public CLI, two model outputs and runner exited zero; actual CUDA and no swallowed fallback verified. Fixed bert.sh functional case passed; numerical L2 and performance not claimed, inference training state not applicable.
+
+Configuration: BERT classifier with the original swift/test_bert adapter; Original bert.sh inputs: two Chinese classification strings; expected labels 1, 0; BF16 model on one NVIDIA CUDA GPU; Fixed official Swift ff512877; task-local Jittor compatibility runtime.
+
+Reference and tolerance: Both original labels matched in order; independent same-invocation logit parity was not measured.
+
+Actual tool / command boundary: Original swift infer --adapters swift/test_bert --truncation_strategy right --max_length 512.
+
+Limit: Five other scripts in the linked directory remain unverified; prior Qwen2.5 FP32 record is separate.
+
+[Bounded local evidence](cuda-evidence/transformers-bert-official-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-sglang"></a>
 
@@ -680,9 +779,23 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Four selected BNB NF4 configurations and original Qwen2.5-1.5B GPTQ v2; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md) | Five selected configurations have bounded L1/L2/L4 evidence; L3 does not apply. Four distinct official scripts are represented, none executed literally; the other 14 scripts remain unverified and earlier failures are retained. |
+| NVIDIA / CUDA | Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[Original Qwen2.5 GPTQ evidence](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[Reward GPTQ evidence](cuda-evidence/quantize-gptq-reward-local.md) | Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-bert-local.md) |
+| [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25-local.md) |
+| [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
+| [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
+| [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
+| [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
+
+The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.
 
 Selected configurations:
 
@@ -691,6 +804,8 @@ Selected configurations:
 | `quantize-bnb-qwen2-nf4` | Qwen2-0.5B, Fixed five-token input; complete local model replaces the pointer-only original Qwen2.5-1.5B, BNB 4-bit NF4 with double quantization, Swift ff512877 / 4.5.2; isolated Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes on CUDA: mean absolute error 0.061785 <= 0.10, relative L2 0.016716 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4; L3 does not apply to export-only workflow; Original Qwen2.5-1.5B has a separate bounded batch below; AWQ/GPTQ/FP8, other models and performance remain unverified; native and adapted BNB/Triton versions differ; no whole-task pass claim |
 | `quantize-bnb-qwen25-nf4` | Qwen2.5-1.5B-Instruct, The original bnb.sh model and one fixed five-token input; a complete local copy of the public weights, BNB 4-bit NF4 with double quantization, Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes CUDA: mean absolute logit error 0.027776 <= 0.10, relative L2 0.011126 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4 for the original bnb.sh Qwen2.5-1.5B recipe; L3 does not apply to export-only workflow; The literal shell script was not executed unchanged; at that batch 17 other scripts in the linked directory were unverified; other models and performance remain unverified; no whole-task pass claim |
 | `quantize-gptqv2-qwen25` | Qwen2.5-1.5B-Instruct, Original Chinese and English Alpaca CSV inputs, 500 rows each; 256 quantization samples and a fixed five-token inference input, GPTQ v2 4-bit export; BF16 persisted reload, Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch reference | Independent native Torch CUDA on the same input: mean absolute logit error 0.016019 <= 0.10, relative L2 0.006035 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/L4 for the original gptq_v2.sh model and data; L3 does not apply to export-only workflow; Literal shell script was not run unchanged; a separate FP16 reload diagnostic failed under BF16 export and is not acceptance precision. Four official scripts now have bounded evidence; the other 14 and whole-row support remain unverified |
+| `quantize-gptq-qwen25` | Complete local copy of the original public Qwen2.5-1.5B-Instruct model, Original Chinese and English Alpaca calibration data, 500 rows each; 256 samples, batch 1, max_length 2048; same fixed five-token reload input, GPTQ 4-bit export with persisted BF16 reload, Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA | Same-input independent native Torch CUDA: mean absolute logit error 0.015472 <= 0.10, relative L2 0.005839 <= 0.10, Top-10 overlap 10 >= 8 | Bounded L1/L2/legacy workflow L4 for the original gptq.sh recipe; export-only L3 does not apply; public performance unmeasured; Literal shell script was not run unchanged; earlier post-export disk-quota failure and separate FP16 reload diagnostic failure are retained, while FP16 was not the acceptance precision. No whole-row pass |
+| `quantize-gptq-reward` | Original public InternLM2-1.8B reward weights, Original Chinese and English Alpaca calibration data, 1000 rows each, plus 1000 Chinese validation rows; same token IDs on two fixed Chinese reference inputs, Reward-model GPTQ 4-bit; max_length 2048 and inference max_batch_size 16, Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA | Same-input independent native Torch CUDA: maximum absolute score error 0.000881 <= 0.08, relative L2 0.013053 <= 0.02, and matching ranking | Bounded L1/L2/legacy workflow L4 for the original reward_model/gptq.sh recipe; no training state, so L3 does not apply; public performance unmeasured; Original remote-ID shell was not run literally; seven tokenizer metadata IDs were corrected in the task-local view. Earlier reward BNB parser and out-of-range failures remain; other scripts and whole-row support are unverified |
 | `quantize-bert-bnb-nf4` | Public Chinese BERT classifier and swift/test_bert LoRA adapter, Two fixed Chinese classification texts with matched tokenizer, tokens, masks and labels, BNB 4-bit NF4, Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; native Torch 2.11 with BNB 0.50.2, adapted BNB 0.43.3 | Independent native Torch/BitsAndBytes CUDA: maximum absolute logit error 0.004146 <= 0.08, relative L2 0.002840 <= 0.02, both labels equal | Bounded L1/L2/L4 for this BERT BNB configuration; L3 not applicable without training state; The shell script was not executed literally; only bert/bnb.sh is covered. At that batch 16 other scripts in the 18-script directory were unverified; no whole-row pass claim |
 | `quantize-bnb-reward-nf4` | Original public Shanghai_AI_Laboratory/internlm2-1_8b-reward weights, First 1000 public alpaca-gpt4-data-zh rows with max_batch_size 16; two fixed Chinese texts for independent numerical comparison, BNB int4 NF4, Swift ff512877 / 4.5.2; Jittor adaptation commit 1b215ccc; independent native Torch/BitsAndBytes CUDA | Independent native Torch scores on the same two texts: maximum absolute difference 0.000434 <= 0.08, relative L2 0.002523 <= 0.02, ranking unchanged | Bounded L1/L2/L4 for the selected reward_model/bnb.sh recipe; L3 not applicable without training state; Local tokenizer remaps seven reward special tokens to original reserved IDs without changing model weights; the shell file was not executed literally. At that batch the other 15 official scripts in the directory were unverified; whole row stays partial |
 
@@ -699,6 +814,8 @@ Selected configurations:
 | `quantize-bnb-qwen2-nf4` | Public swift export --quant_method bnb --quant_bits 4 --bnb_4bit_quant_type nf4 --bnb_4bit_use_double_quant true; caller supplies model and output directories; full task-local runner is not published | Selected one-GPU CUDA export, persisted reload and numerical comparison passed; structure tests 1409 passed, 4 skipped; earlier failures retained; [batch summary](#adaptation-execution-quantize-bnb-qwen2-nf4) |
 | `quantize-bnb-qwen25-nf4` | Public swift export with the original BNB flags; explicit --model_type qwen2 --template qwen2_5 disambiguate the local model path; complete task-local runner is not published | The selected one-GPU CUDA export, persisted artifact reload and numerical comparison passed; earlier path and template preflight failures are retained; [batch summary](#adaptation-execution-quantize-bnb-qwen25-nf4) |
 | `quantize-gptqv2-qwen25` | Public swift export --quant_method gptq_v2 --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048; explicit --model_type qwen2 --template qwen2_5 for the verified local model copy; full task-local runner remains private | Selected one-GPU CUDA native and adapted exports, persisted BF16 reloads, finite logits and numerical comparison passed; earlier failed attempts retained; [batch summary](#adaptation-execution-quantize-gptqv2-qwen25) |
+| `quantize-gptq-qwen25` | Public swift export --quant_method gptq --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048; explicit --model_type qwen2 --template qwen2_5 for the verified local model copy; complete task-local runner retained privately | Selected one-GPU CUDA native and adapted exports and persisted BF16 reloads exited 0; all 151936 logits on each side were finite and the numerical comparison passed; [batch summary](#adaptation-execution-quantize-gptq-qwen25) |
+| `quantize-gptq-reward` | Public swift export --quant_method gptq --quant_bits 4 --max_length 2048 followed by swift infer --max_batch_size 16; verified local copies replace the original public data IDs; complete task-local runner retained privately | Selected one-GPU CUDA native and adapted exports, persisted reloads and inference exited 0; 1000 valid Chinese-validation JSONL rows and the independent score comparison passed; [batch summary](#adaptation-execution-quantize-gptq-reward) |
 | `quantize-bert-bnb-nf4` | Public swift export merged LoRA, exported with --quant_bits 4 --quant_method bnb, then swift infer; local path set seq_cls, dummy template and two labels; machine-specific runner retained privately | Selected one-GPU CUDA merge, export, persisted reload, two-text inference and native numerical comparison exited 0; fallback 0; [batch summary](#adaptation-execution-quantize-bert-bnb-nf4) |
 | `quantize-bnb-reward-nf4` | Public swift export --quant_bits 4 --quant_method bnb followed by swift infer --val_dataset <public dataset>#1000 --max_batch_size 16; complete local public model, data and derived tokenizer paths replace remote IDs; full task-local command retained privately | One-GPU CUDA persisted reload, numerical comparison and public infer with 1000 valid JSONL rows exited zero; fallback 0; two earlier failures retained; [batch summary](#adaptation-execution-quantize-bnb-reward-nf4) |
 
@@ -749,6 +866,38 @@ Actual tool / command boundary: Public swift export --quant_method gptq_v2 --qua
 Limit: Literal shell script was not run unchanged; a separate FP16 reload diagnostic failed under BF16 export and is not acceptance precision. Four official scripts now have bounded evidence; the other 14 and whole-row support remain unverified.
 
 [Bounded local evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-quantize-gptq-qwen25"></a>
+
+### Selected adapted batch: quantize-gptq-qwen25
+
+Actual selected result: Selected one-GPU CUDA native and adapted exports and persisted BF16 reloads exited 0; all 151936 logits on each side were finite and the numerical comparison passed. Bounded L1/L2/legacy workflow L4 for the original gptq.sh recipe; export-only L3 does not apply; public performance unmeasured.
+
+Configuration: Complete local copy of the original public Qwen2.5-1.5B-Instruct model; Original Chinese and English Alpaca calibration data, 500 rows each; 256 samples, batch 1, max_length 2048; same fixed five-token reload input; GPTQ 4-bit export with persisted BF16 reload; Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA.
+
+Reference and tolerance: Same-input independent native Torch CUDA: mean absolute logit error 0.015472 <= 0.10, relative L2 0.005839 <= 0.10, Top-10 overlap 10 >= 8.
+
+Actual tool / command boundary: Public swift export --quant_method gptq --quant_bits 4 --quant_n_samples 256 --quant_batch_size 1 --max_length 2048; explicit --model_type qwen2 --template qwen2_5 for the verified local model copy; complete task-local runner retained privately.
+
+Limit: Literal shell script was not run unchanged; earlier post-export disk-quota failure and separate FP16 reload diagnostic failure are retained, while FP16 was not the acceptance precision. No whole-row pass.
+
+[Bounded local evidence](cuda-evidence/quantize-gptq-qwen25-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-quantize-gptq-reward"></a>
+
+### Selected adapted batch: quantize-gptq-reward
+
+Actual selected result: Selected one-GPU CUDA native and adapted exports, persisted reloads and inference exited 0; 1000 valid Chinese-validation JSONL rows and the independent score comparison passed. Bounded L1/L2/legacy workflow L4 for the original reward_model/gptq.sh recipe; no training state, so L3 does not apply; public performance unmeasured.
+
+Configuration: Original public InternLM2-1.8B reward weights; Original Chinese and English Alpaca calibration data, 1000 rows each, plus 1000 Chinese validation rows; same token IDs on two fixed Chinese reference inputs; Reward-model GPTQ 4-bit; max_length 2048 and inference max_batch_size 16; Fixed Swift ff512877 / 4.5.2; isolated Jittor source commit 31181733; independent native Torch CUDA.
+
+Reference and tolerance: Same-input independent native Torch CUDA: maximum absolute score error 0.000881 <= 0.08, relative L2 0.013053 <= 0.02, and matching ranking.
+
+Actual tool / command boundary: Public swift export --quant_method gptq --quant_bits 4 --max_length 2048 followed by swift infer --max_batch_size 16; verified local copies replace the original public data IDs; complete task-local runner retained privately.
+
+Limit: Original remote-ID shell was not run literally; seven tokenizer metadata IDs were corrected in the task-local view. Earlier reward BNB parser and out-of-range failures remain; other scripts and whole-row support are unverified.
+
+[Bounded local evidence](cuda-evidence/quantize-gptq-reward-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="adaptation-execution-quantize-bert-bnb-nf4"></a>
 
@@ -984,9 +1133,35 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-0.5B-Instruct BF16; two fixed public GSM8K prompts; selected Swift ff512877 | Partially verified | [Bounded L2 evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md) | Independent native PyTorch CUDA logits and argmax passed for two fixed prompts only. The official demo.py ARC workflow and full directory remain open; earlier failures are retained. No current default core/compat claim. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template, BF16, Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA | Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01 | Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison; The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `eval-url-gsm8k-qwen25-l2` | Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository | Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0; [batch summary](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
+
+<a id="adaptation-execution-eval-url-gsm8k-qwen25-l2"></a>
+
+### Selected adapted batch: eval-url-gsm8k-qwen25-l2
+
+Actual selected result: Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison.
+
+Configuration: Qwen2.5-0.5B-Instruct; Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template; BF16; Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA.
+
+Reference and tolerance: Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01.
+
+Actual tool / command boundary: Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository.
+
+Limit: The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins.
+
+[Bounded local evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-eval-vlm"></a>
 
@@ -1322,6 +1497,16 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | [Bounded result](cuda-evidence/bert-deploy-local.md) |
+| [`examples/deploy/bert/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/client.py) | [Bounded result](cuda-evidence/bert-deploy-local.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
+
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -1370,9 +1555,27 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 2 configurations | [Original service entrypoint evidence](cuda-evidence/reranker-service-original-local.md) | All three fixed-link official entrypoints passed in two selected CUDA configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | [Bounded result](cuda-evidence/reranker-service-original-local.md#server-sh) |
+| [`examples/deploy/reranker/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/client.py) | [Bounded result](cuda-evidence/reranker-service-original-local.md#client-py) |
+| [`examples/deploy/reranker/client_generative.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/client_generative.py) | [Bounded result](cuda-evidence/reranker-service-original-local.md#client-generative-py) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-reranker) |
 
 <a id="examples-deploy-reward-model"></a>
 
@@ -1406,19 +1609,31 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0 | Partially verified | [Bounded local evidence](cuda-evidence/seq-cls-http-qwen2-local.md) | Only L1/L4 are bounded; same-runtime direct comparison is not independent PyTorch L2. Current pins and other models remain unverified. |
+| NVIDIA / CUDA | Local Qwen2 sequence-classification checkpoint, FP32, fixed Swift ff512877; task-local Jittor adapter revision | Verified · 1 configuration | [Current fixed-link evidence](cuda-evidence/seq-cls-official-qwen2-local.md)<br>[Separate adapted batch: seq-cls-http-qwen2](#adaptation-execution-seq-cls-http-qwen2)<br>[Separate adapted batch: seq-cls-official-qwen2](#adaptation-execution-seq-cls-official-qwen2) | Both linked server.sh and client.py entrypoints passed for the same local FP32 checkpoint and fixed messages: L1, independent native Torch LAST-position L2, and workflow L4; inference L3 does not apply. The adapter selects Triton attention and NO_COMPILATION only when defaults are implicit. Earlier unadapted and different-pooling failures remain; other checkpoints, pooling semantics and default integrated runtime are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | [Bounded result](cuda-evidence/seq-cls-official-qwen2-local.md) |
+| [`examples/deploy/seq_cls/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/client.py) | [Bounded result](cuda-evidence/seq-cls-official-qwen2-local.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
 
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `seq-cls-http-qwen2` | local Qwen2 sequence classifier, Local checkpoint-8, two labels, maximum length 64, eight sequential HTTP requests, FP32, Public example source 88d72795; tested Swift 4.6.0.dev0; earlier than current pins | Eight HTTP predictions matched direct inference through the same Swift TransformersEngine and checkpoint; independent native PyTorch L2 is pending | Bounded L1/L4 pass; L2 not established; L3 not applicable to inference; Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified |
+| `seq-cls-official-qwen2` | Local Qwen2 sequence-classification checkpoint with two labels, The fixed public server.sh and client.py entrypoints, each with the original messages and only the checkpoint placeholder resolved, FP32 CUDA, Pinned official Swift ff512877; task-local Jittor adapter revision aebf8f4 on the personal source branch; vLLM V1 | Independent native PyTorch CUDA on the same checkpoint and actual token IDs, using the vLLM LAST pooling position: both entrypoints have maximum absolute logit difference 0.0218987 <= 0.05, relative L2 0.00425415 <= 0.02, and the same label 1 | Fixed linked workflow: L1, independent numerical L2, and legacy workflow L4 passed; inference L3 not applicable; public performance not measured; Only this checkpoint, FP32, messages and task-local runtime. Earlier unadapted FlexAttention/FX failure and mismatched default non-PAD pooling comparison remain failures; other checkpoints, explicit backend choices and repository default integrated runtime are unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `seq-cls-http-qwen2` | Public swift deploy health, model-list and chat-completions HTTP endpoints; task-local pytest; complete machine-specific command retained privately | Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; fallback 0; earlier failure retained; [batch summary](#adaptation-execution-seq-cls-http-qwen2) |
+| `seq-cls-official-qwen2` | Original swift deploy server.sh and original client.py run_deploy entrypoints; only the checkpoint placeholder resolves to a local model directory; machine-specific orchestration is retained privately | Both fixed linked entrypoints exited 0 on one CUDA GPU; 2 passed, 0 failed, 0 skipped; fallback stayed 0; [batch summary](#adaptation-execution-seq-cls-official-qwen2) |
 
 <a id="adaptation-execution-seq-cls-http-qwen2"></a>
 
@@ -1435,6 +1650,22 @@ Actual tool / command boundary: Public swift deploy health, model-list and chat-
 Limit: Current default pins, original recipe, external ingress, vLLM, other models and classification accuracy are unverified.
 
 [Bounded local evidence](cuda-evidence/seq-cls-http-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-seq-cls-official-qwen2"></a>
+
+### Selected adapted batch: seq-cls-official-qwen2
+
+Actual selected result: Both fixed linked entrypoints exited 0 on one CUDA GPU; 2 passed, 0 failed, 0 skipped; fallback stayed 0. Fixed linked workflow: L1, independent numerical L2, and legacy workflow L4 passed; inference L3 not applicable; public performance not measured.
+
+Configuration: Local Qwen2 sequence-classification checkpoint with two labels; The fixed public server.sh and client.py entrypoints, each with the original messages and only the checkpoint placeholder resolved; FP32 CUDA; Pinned official Swift ff512877; task-local Jittor adapter revision aebf8f4 on the personal source branch; vLLM V1.
+
+Reference and tolerance: Independent native PyTorch CUDA on the same checkpoint and actual token IDs, using the vLLM LAST pooling position: both entrypoints have maximum absolute logit difference 0.0218987 <= 0.05, relative L2 0.00425415 <= 0.02, and the same label 1.
+
+Actual tool / command boundary: Original swift deploy server.sh and original client.py run_deploy entrypoints; only the checkpoint placeholder resolves to a local model directory; machine-specific orchestration is retained privately.
+
+Limit: Only this checkpoint, FP32, messages and task-local runtime. Earlier unadapted FlexAttention/FX failure and mismatched default non-PAD pooling comparison remain failures; other checkpoints, explicit backend choices and repository default integrated runtime are unverified.
+
+[Bounded local evidence](cuda-evidence/seq-cls-official-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-flash-attention-3"></a>
 
@@ -1594,10 +1825,36 @@ Limit: Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| CPU | Original dataset.py with swift/stsb ModelScope data, 5,749 rows | Selected original CPU case passed | [Original CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md) | The original dataset entry exited zero and all rows matched a separately loaded fixed counterpart. The forced Hugging Face route failed. Other seven linked examples remain unverified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded CUDA evidence](cuda-evidence/custom-qwen2-local.md)<br>[Original CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md) | A substitute Qwen2 training configuration passed L1–L4. The original dataset.py ran on CPU; the other seven linked examples remain unverified. Later SmolLM2 regressions failed and remain open. No full-row pass. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `custom-qwen2-bounded` | Qwen2-0.5B local substitute, Task-local custom model, dataset and template; three training updates, checkpoint reload and two resumed updates, FP32, Swift ff512877 / 4.5.2; task-local runtime, not repository default pins | Independent native comparison with matched dropout: loss and logits under 0.005, two gradients under 0.02; observed scaled errors at most 3.03e-6 | Substitute configuration L1/L2/L3/L4 passed; not an original official recipe; Original dataset.py passed separately on CPU; seven other official cases remain unverified. Earlier and later failures retained |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `custom-qwen2-bounded` | Public Swift sft CLI via a task-local runner; strict test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda; machine-specific command private | One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; fresh-process reload passed; [batch summary](#adaptation-execution-custom-qwen2-bounded) |
+
+<a id="adaptation-execution-custom-qwen2-bounded"></a>
+
+### Selected adapted batch: custom-qwen2-bounded
+
+Actual selected result: One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; fresh-process reload passed. Substitute configuration L1/L2/L3/L4 passed; not an original official recipe.
+
+Configuration: Qwen2-0.5B local substitute; Task-local custom model, dataset and template; three training updates, checkpoint reload and two resumed updates; FP32; Swift ff512877 / 4.5.2; task-local runtime, not repository default pins.
+
+Reference and tolerance: Independent native comparison with matched dropout: loss and logits under 0.005, two gradients under 0.02; observed scaled errors at most 3.03e-6.
+
+Actual tool / command boundary: Public Swift sft CLI via a task-local runner; strict test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda; machine-specific command private.
+
+Limit: Original dataset.py passed separately on CPU; seven other official cases remain unverified. Earlier and later failures retained.
+
+[Bounded local evidence](cuda-evidence/custom-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-ascend-activation-cpu-offload"></a>
 
@@ -1650,9 +1907,42 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Official BF16 functional evidence](cuda-evidence/agent-demo-official-default-bf16.md)<br>[Earlier FP32 evidence](cuda-evidence/agent-demo-qwen25-local.md) | The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer) |
+| `infer_stream` (`demo_agent.py` branch) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `agent-demo-qwen25-direct` | Local Qwen2.5-1.5B-Instruct substitute, Fixed Beijing weather-tool request and response; infer and infer_stream functions, FP32, Official Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 and core 507742d | Tool name, arguments and local response asserted; independent native numerical logits absent; L2 open | L1/L4 bounded pass; L2 pending; L3 not applicable to inference-only function; Original larger model, HTTP deployment, live tools and other locations unverified; earlier L2 gap retained |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `agent-demo-qwen25-direct` | Pinned demo_agent.py direct functions via task-local test_agent_demo_local.py::test_agent_weather_tool_both_modes; full machine command private | One selected CUDA test passed, zero failed or skipped, exit 0, fallback 0; four tool interactions; [batch summary](#adaptation-execution-agent-demo-qwen25-direct) |
+
+<a id="adaptation-execution-agent-demo-qwen25-direct"></a>
+
+### Selected adapted batch: agent-demo-qwen25-direct
+
+Actual selected result: One selected CUDA test passed, zero failed or skipped, exit 0, fallback 0; four tool interactions. L1/L4 bounded pass; L2 pending; L3 not applicable to inference-only function.
+
+Configuration: Local Qwen2.5-1.5B-Instruct substitute; Fixed Beijing weather-tool request and response; infer and infer_stream functions; FP32; Official Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 and core 507742d.
+
+Reference and tolerance: Tool name, arguments and local response asserted; independent native numerical logits absent; L2 open.
+
+Actual tool / command boundary: Pinned demo_agent.py direct functions via task-local test_agent_demo_local.py::test_agent_weather_tool_both_modes; full machine command private.
+
+Limit: Original larger model, HTTP deployment, live tools and other locations unverified; earlier L2 gap retained.
+
+[Bounded local evidence](cuda-evidence/agent-demo-qwen25-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-demo-bert-py"></a>
 
@@ -1663,10 +1953,16 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](cuda-evidence/bert-infer-r14-192338.md) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
+| NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py) | [Bounded result](cuda-evidence/bert-infer-r14-192338.md) |
 <a id="examples-infer-demo-embedding-py"></a>
 
 ## Embedding inference
@@ -1676,9 +1972,35 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Partially verified | [Bounded CUDA evidence](cuda-evidence/embedding-infer-qwen2-local.md) | Only the text function with a substitute Qwen2 checkpoint passed L1/L4. The exact-output comparison reused the same Swift engine, so independent native L2 is pending. L3 does not apply; original Qwen3 and default visual branch are unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `embedding-infer-qwen2-text` | Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B, Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings, FP32 eager; original example FP16 and flash_attention_2, Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime | Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent | L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function; Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `embedding-infer-qwen2-text` | Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private | One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only; [batch summary](#adaptation-execution-embedding-infer-qwen2-text) |
+
+<a id="adaptation-execution-embedding-infer-qwen2-text"></a>
+
+### Selected adapted batch: embedding-infer-qwen2-text
+
+Actual selected result: One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only. L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function.
+
+Configuration: Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B; Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings; FP32 eager; original example FP16 and flash_attention_2; Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime.
+
+Reference and tolerance: Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent.
+
+Actual tool / command boundary: Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private.
+
+Limit: Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim.
+
+[Bounded local evidence](cuda-evidence/embedding-infer-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-demo-grounding-py"></a>
 
@@ -1689,9 +2011,43 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Official single-image evidence](cuda-evidence/grounding-animal-qwen25-vl-local.md) | The fixed linked animal.png example ran successfully for this task-local CUDA configuration: L1, geometric L2 and workflow L4; L3 is not applicable. The Swift loader and Jittor fixes are delivered to their personal source branches. The exact-output failure and the cancelled optional extension remain preserved. The task-local Swift loader and Jittor fixes are not repository default pins; no other image, model or public performance claim. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_grounding.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_grounding.py) | [Bounded result](cuda-evidence/grounding-animal-qwen25-vl-local.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `grounding-animal-qwen25-vl` | Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter, Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image, BF16 CUDA, Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; both personal source branches delivered | Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side) | Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed; Only this original image, model and adapter on task-local patched runtime. earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `grounding-animal-qwen25-vl` | Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately | Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass; [batch summary](#adaptation-execution-grounding-animal-qwen25-vl) |
+
+<a id="adaptation-execution-grounding-animal-qwen25-vl"></a>
+
+### Selected adapted batch: grounding-animal-qwen25-vl
+
+Actual selected result: Completed original CUDA invocation exited 0; four boxes and image assertions passed, fallback 0. A separate optional extension was stopped after its original-image stage; its outer exit is not counted as a pass. Fixed linked example: L1 and geometric L2 passed, inference L3 not applicable, legacy workflow L4 passed; public performance not claimed.
+
+Configuration: Qwen2.5-VL-7B-Instruct with swift/test_grounding adapter; Original animal.png, Task: Object Detection; four sheep boxes in a 1036×756 image; BF16 CUDA; Pinned official Swift ff512877 with a task-local Swift adapter-loader fix and Jittor Conv3d dtype fix; both personal source branches delivered.
+
+Reference and tolerance: Independent native PyTorch on the same original model, adapter and image; four matched sheep boxes, minimum IoU 0.9954 and maximum coordinate difference 1 pixel; required IoU ≥ 0.95 and error ≤ max(2 pixels, 0.2% of side).
+
+Actual tool / command boundary: Original unmodified examples/infer/demo_grounding.py under a task-local runner with one CUDA GPU; exact machine-specific launcher retained privately.
+
+Limit: Only this original image, model and adapter on task-local patched runtime. earlier exact-output failure and stopped optional extension remain visible; repository default runtime and other images are unverified.
+
+[Bounded local evidence](cuda-evidence/grounding-animal-qwen25-vl-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-infer-demo-mllm-py"></a>
 
@@ -1719,6 +2075,12 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_reranker.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reranker.py) | [Bounded result](cuda-evidence/reranker-infer-qwen3-vl-local.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
