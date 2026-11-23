@@ -12,6 +12,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
+CUDA_FOLLOW_UP_DIAGNOSTICS = {
+    'examples/train/agent': 'agent-training',
+    'examples/infer/sglang': 'sglang-inference',
+    'examples/train/plugins': 'phi4-plugins',
+    'examples/infer/demo_mllm.py': 'multimodal-inference',
+    'examples/eval/vlm': 'vlm-evaluation',
+    'examples/notebook/qwen2_5-self-cognition': 'self-cognition',
+}
 BERT_EVIDENCE = 'https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py'
 DEVICES = ('cuda', 'rocm', 'ascend')
 ALL_DEVICES = ('cpu',) + DEVICES
@@ -58,7 +66,7 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],
-    'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14-192338.md')],
+    'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/demo_agent.py': [('examples/infer/demo_agent.py', 'agent-demo-official-default-bf16.md', 'infer')],
     'examples/deploy/reranker': [
         ('examples/deploy/reranker/server.sh', 'reranker-service-original-local.md', 'server.sh'),
@@ -378,6 +386,10 @@ def validation(registry,titles,lock,english):
                 boundary=('A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified.' if english else '选定配置在当前 Jittor/compat/Swift 三项源码固定版本下有通过记录；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。')
             lines.append('| '+NAMES[dev]+' | '+selected+' | '+status(record,english)+' | '+evidence+' | '+boundary+' |')
         lines.append('')
+        diagnostic_section = CUDA_FOLLOW_UP_DIAGNOSTICS.get(key)
+        if diagnostic_section:
+            label = 'CUDA diagnostic evidence' if english else 'CUDA 诊断证据'
+            lines += [f'[{label}](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#{diagnostic_section})', '']
         if key=='examples/infer/demo_grounding.py':
             lines += [(
                 'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.'
