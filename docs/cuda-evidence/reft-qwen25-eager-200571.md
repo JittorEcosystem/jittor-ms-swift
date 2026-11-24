@@ -24,3 +24,7 @@ The epoch audit matched input IDs, labels, attention masks and optimizer steps f
 | Jittor 微批记录 / Jittor microbatch records | `ecc99abad2f774417800e769c5044c0d80f125964bbccb016ca7d1ce60169359` |
 | 检查点加载和生成记录 / Reload and generation log | `85772a7a07eb65cfb8082dcac17e939f9e6a786b1b7db18327a86274c381e2f2` |
 | 28 个干预文件清单 / Manifest of 28 intervention files | `1883d979c9e0bc82b71af32dc2cc936da472e85ac4d36c8a2993dea78361cbe4` |
+
+[运行插件和比较工具](reft-qwen25-eager-200571/)随证据发布。Python 插件与该 Step 的冻结源码逐字节一致。两个 `swift` 包装器仅将模型路径和解释器改为环境变量 `REFT_MODEL_DIR`、`REFT_RUN_PYTHON`，并从包装器目录定位插件。原始运行还依赖任务的 Swift 迁移环境和外部数据。运行材料不包含模型、数据、原生初始化夹具或集群日志。
+
+The [run plugins and comparison tools](reft-qwen25-eager-200571/) accompany this record. The Python plugins match the frozen step sources byte for byte. The two `swift` wrappers resolve plugins relative to their directory and accept the model path and interpreter through `REFT_MODEL_DIR` and `REFT_RUN_PYTHON`. The original run also used a task-specific Swift migration environment and external assets. These materials omit weights, datasets, the native initialization fixture and cluster logs.

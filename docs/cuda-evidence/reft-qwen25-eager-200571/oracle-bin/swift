@@ -1,0 +1,12 @@
+#!/usr/bin/env python3
+import os
+from pathlib import Path
+import sys
+root = Path(__file__).resolve().parents[1]
+a=sys.argv[1:]
+assert a[0]=="sft" and a[a.index("--model")+1]=="Qwen/Qwen2.5-7B-Instruct" and a[a.index("--dataset")+1]=="swift/self-cognition#1000"
+a[a.index("--model")+1]=os.environ["REFT_MODEL_DIR"]
+a[a.index("--dataset")+1]="t04_official_self_cognition#1000"
+a+=["--model_type","qwen2","--template","qwen","--reft_layer_key","model.layers","--external_plugins",str(root / "native_dataset.py"),"--output_dir",os.environ["REFT_EPOCH_OUTPUT"],"--report_to","none","--dataloader_num_workers","0","--attn_impl","eager","--dataset_shuffle","false","--train_dataloader_shuffle","false"]
+python=os.environ["REFT_RUN_PYTHON"]
+os.execv(python,[python,"-u","-m","swift.cli.main",*a])
