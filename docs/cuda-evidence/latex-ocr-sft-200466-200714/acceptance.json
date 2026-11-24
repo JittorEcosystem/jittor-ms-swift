@@ -1,0 +1,1 @@
+{"task": "ocr", "step": 1250, "max_steps": 1250, "eval_loss": 0.0073785739950835705, "lora_tensors": 392, "adapter_sha256": "eb12bcfbd972984f9b5148690ebaa82566b49a9ec0f3ccb45277170c7024d094", "step_id": "200714.0", "node": "cscg-qh10", "gpus": 1, "resumed_from_step": 900}
