@@ -1,0 +1,1 @@
+{"task": "caption", "step": 1245, "max_steps": 1245, "eval_loss": 1.4506843090057373, "lora_tensors": 392, "adapter_sha256": "20e7bead6248fcdc70032993d9247eb819f14a96133da736de0068f7266260c8", "step_id": "200716.0", "node": "cscg-qh10", "gpus": 1, "resumed_from_step": 100}

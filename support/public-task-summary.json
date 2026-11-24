@@ -1026,7 +1026,19 @@
       }
     },
     "examples/train/multimodal/caption.sh": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2.5-VL-7B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/multimodal/grounding.sh": {
       "devices": {}

@@ -1,0 +1,10 @@
+{
+  "official_path": "examples/train/multimodal/caption.sh",
+  "sha256": "b7d7e4543490e0112bca068b82378691e6d2fbe16a021faa53c8132eb6cbb109",
+  "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "dataset": "modelscope/coco_2014_caption:validation#20000",
+  "official_gpu_count": 1,
+  "swift_source": "fe53f8a2b03f8507533dff1a57ec619ac2283e5b",
+  "jittor_source": "50aeb8624a18d48a659603ea9cf16c9243ee02fa",
+  "transformers_trainer_sha256": "dc7e47aece2a8da60ef4cf795ed7b03b0e04c3018ca274c9f4f0ba952713af95"
+}

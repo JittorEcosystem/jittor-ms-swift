@@ -44,6 +44,7 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/train/multimodal/caption.sh': [('examples/train/multimodal/caption.sh', 'coco-caption-sft-200507-200716.md')],
     'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
     'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
     'examples/train/multimodal/video.sh': [('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')],
@@ -106,6 +107,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/train/multimodal/caption.sh',
     'examples/eval/vlm',
     'examples/infer/demo_vllm_reasoning_parser.py',
     'examples/train/multimodal/audio.sh',
@@ -388,6 +390,10 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation' if english else 'Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/aishell-audio-sft-200465-200735.md)'
                 boundary=('All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。')
+            if dev=='cuda' and key=='examples/train/multimodal/caption.sh' and record['status']=='tested':
+                selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, COCO 2014 captions' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、COCO 2014 图像描述')
+                evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/coco-caption-sft-200507-200716.md)'
+                boundary=('All 1,245 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,245 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
             if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='tested':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/latex-ocr-sft-200466-200714.md)'
