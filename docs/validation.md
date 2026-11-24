@@ -2251,9 +2251,11 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、两张 RTX 4090、VideoChatGPT、ZeRO-2 | 部分验证 | [双卡训练证据](cuda-evidence/videochatgpt-sft-200387-200715.md) | 验收 199 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')])
 
 <a id="examples-train-full-dft-sh"></a>
 

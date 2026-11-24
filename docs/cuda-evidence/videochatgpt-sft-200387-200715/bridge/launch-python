@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+bridge_dir=$(cd "$(dirname "$0")" && pwd)
+if [[ "${1:-}" != -m || "${2:-}" != torch.distributed.run ]]; then
+    exec "${JT_VIDEO_JITTOR_PYTHON:?}" "$@"
+fi
+export JT_VIDEO_WORKER_PYTHONPATH="$PYTHONPATH"
+export JT_VIDEO_WORKER_DEVICES="$CUDA_VISIBLE_DEVICES"
+export PYTHON_EXEC="$bridge_dir/worker-python"
+exec env -u PYTHONPATH JITTOR_TORCH_SHIM=0 CUDA_VISIBLE_DEVICES= "${JT_VIDEO_ORACLE_PYTHON:?}" "$@"

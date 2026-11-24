@@ -1,0 +1,32 @@
+--- a/transformers/trainer.py
++++ b/transformers/trainer.py
+@@ -2609,12 +2609,14 @@
+ 
+             step = -1
+             epoch_iterator = iter(epoch_dataloader)
+-            # We chunkify the epoch iterator into gradient accumulation steps `n` batches
+-            remainder = steps_in_epoch % args.gradient_accumulation_steps
++            # Keep the original epoch length for progress, but group only
++            # batches still available after restoring the sampler cursor.
++            remaining_steps_in_epoch = steps_in_epoch - steps_skipped
++            remainder = remaining_steps_in_epoch % args.gradient_accumulation_steps
+             if remainder == 0:
+                 remainder = args.gradient_accumulation_steps
+             update_step = -1
+-            total_updates = steps_in_epoch // args.gradient_accumulation_steps + int(
++            total_updates = remaining_steps_in_epoch // args.gradient_accumulation_steps + int(
+                 remainder < args.gradient_accumulation_steps
+             )
+             for _ in range(total_updates):
+@@ -2626,7 +2628,10 @@
+                 self.current_gradient_accumulation_steps = len(batch_samples)
+                 for i, inputs in enumerate(batch_samples):
+                     step += 1
+-                    do_sync_step = (step + 1) % args.gradient_accumulation_steps == 0 or (step + 1) == steps_in_epoch
++                    do_sync_step = (
++                        (step + 1) % args.gradient_accumulation_steps == 0
++                        or (step + 1) == remaining_steps_in_epoch
++                    )
+                     # Since we perform prefetching, we need to manually set sync_gradients
+                     self.accelerator.gradient_state._set_sync_gradients(do_sync_step)
+ 
