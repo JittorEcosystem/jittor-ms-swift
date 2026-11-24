@@ -73,7 +73,7 @@ PUBLISHED_OFFICIAL_CASES = {
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/demo_vllm_reasoning_parser.py': [('examples/infer/demo_vllm_reasoning_parser.py', 'qwen3-reasoning-parser-200537.md')],
     'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
-    'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
+    'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-201194.md'), ('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
     'examples/eval/vlm': [
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
@@ -366,7 +366,7 @@ def validation(registry,titles,lock,english):
                 boundary=('Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays.' if english else '两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。')
             if dev=='cuda' and key=='examples/train/tuners/reft' and record['status']=='partial':
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
-                evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-qwen25-eager-200571.md)'
+                evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'
                 boundary=('All 63 updates and checkpoint reload passed against native PyTorch with the task-specific runtime patches. Default repository pins remain unverified.' if english else '任务专用补丁配置下，63 次更新和 checkpoint 重载均通过原生 PyTorch 对照。仓库默认固定版本仍待验证。')
             if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='partial':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')

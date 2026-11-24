@@ -1,0 +1,151 @@
+diff --git a/compat/torch/installers/nn/orthogonal.py b/compat/torch/installers/nn/orthogonal.py
+new file mode 100644
+--- /dev/null
++++ b/compat/torch/installers/nn/orthogonal.py
+@@ -0,0 +1,69 @@
++"""Householder parametrization for tall, real matrices."""
++
++from functools import lru_cache
++
++
++@lru_cache(maxsize=32)
++def _parameterized_type(module_type, name):
++    def read(module):
++        return getattr(module.parametrizations, name)()
++
++    return type("Parametrized" + module_type.__name__, (module_type,),
++                {name: property(read)})
++
++
++def orthogonal(torch, module, name, orthogonal_map, use_trivialization):
++    weight = getattr(module, name)
++    if (weight.ndim != 2 or weight.shape[0] <= weight.shape[1]
++            or not weight.is_floating_point()
++            or orthogonal_map not in (None, "householder")
++            or not use_trivialization):
++        raise NotImplementedError(
++            "orthogonal parametrization supports tall real Householder "
++            "matrices with dynamic trivialization"
++        )
++
++    rows, cols = weight.shape
++    with torch.no_grad():
++        # Initialization runs once. Use host QR so it works without a
++        # CUDA LAPACK dependency and leave training on the original device.
++        host = weight.detach().cpu()
++        wide = host.float() if host.dtype in (torch.float16, torch.bfloat16) else host
++        remainder = torch.randn(rows, rows - cols, device=wide.device, dtype=wide.dtype)
++        basis, triangular = torch.linalg.qr(torch.cat([wide, remainder], dim=1))
++        basis = (basis * triangular.diagonal().sign().unsqueeze(0)).to(
++            device=weight.device, dtype=weight.dtype)
++        original = -torch.eye(rows, cols, dtype=weight.dtype, device=weight.device)
++
++    class Householder(torch.nn.Module):
++        def __init__(self):
++            super().__init__()
++            self.register_buffer("base", basis)
++
++        def forward(self, raw):
++            identity = torch.eye(rows, cols, device=raw.device, dtype=raw.dtype)
++            lower = raw.tril(diagonal=-1)
++            reflected = identity
++            for column in reversed(range(cols)):
++                vector = lower[:, column:column + 1] + identity[:, column:column + 1]
++                tau = 2.0 / vector.square().sum()
++                reflected = reflected - tau * vector * (vector * reflected).sum(dim=0, keepdim=True)
++            signs = raw.diagonal(dim1=-2, dim2=-1).detach().int().to(raw.dtype)
++            return self.base @ (reflected * signs.unsqueeze(0))
++
++    class ParametrizationList(torch.nn.ModuleList):
++        def forward(self):
++            return self[0](self.original)
++
++    parametrizations = getattr(module, "parametrizations", None)
++    if parametrizations is None:
++        parametrizations = torch.nn.ModuleDict()
++        module.parametrizations = parametrizations
++    if name in parametrizations:
++        raise ValueError("parameter is already parametrized: " + name)
++    parametrization = ParametrizationList([Householder()])
++    parametrization.original = torch.nn.Parameter(original, requires_grad=weight.requires_grad)
++    parametrizations[name] = parametrization
++    delattr(module, name)
++    module.__class__ = _parameterized_type(type(module), name)
++    return module
+diff --git a/compat/torch/installers/nn/extra_api.py b/compat/torch/installers/nn/extra_api.py
+--- a/compat/torch/installers/nn/extra_api.py
++++ b/compat/torch/installers/nn/extra_api.py
+@@ -7,6 +7,7 @@
+ import copy as _copy
+ import copy as _copy2
+ import types as _types_nn_private
++from operator import index as _index
+ from ...context import get_install_context
+ from ...types import _dtype_to_str
+ from ...tensor_state import latest_optimizer
+@@ -776,12 +777,21 @@
+                          mode=mode, align_corners=align_corners)
+ 
+ 
++def _linear_feature_count(value):
++    if isinstance(value, jt.Var):
++        if value.numel() != 1 or _dtype_to_str(value.dtype) not in (
++                "uint8", "int8", "int16", "int32", "int64"):
++            raise TypeError("Linear features must be integer dimensions")
++    return _index(value)
++
++
+ def linear_init(self, in_features, out_features, bias=True,
+                 device=None, dtype=None):
+     _context = get_install_context(jt)
+     _torch_target = _context.target_namespace
+     native_linear_init = _context.state["nn_extra_native"]['native_linear_init']
+-    native_linear_init(self, in_features, out_features, bias)
++    native_linear_init(self, _linear_feature_count(in_features),
++                       _linear_feature_count(out_features), bias)
+     target_dtype = dtype if dtype is not None else _torch_target.get_default_dtype()
+     self.to(device=device, dtype=target_dtype)
+ 
+@@ -843,8 +853,12 @@
+     return type(module)
+ 
+ 
+-def _api_parametrizations_orthogonal(module, *a, **k):
+-    return module
++def _api_parametrizations_orthogonal(module, name="weight", orthogonal_map=None,
++                                    *, use_trivialization=True):
++    from .orthogonal import orthogonal
++
++    return orthogonal(get_install_context(jt).target_namespace, module, name,
++                      orthogonal_map, use_trivialization)
+ 
+ 
+ def _api_prune_is_pruned(module):
+diff --git a/backends/cuda/kernels/nn/cudnn_attention_cuda.py b/backends/cuda/kernels/nn/cudnn_attention_cuda.py
+--- a/backends/cuda/kernels/nn/cudnn_attention_cuda.py
++++ b/backends/cuda/kernels/nn/cudnn_attention_cuda.py
+@@ -95,6 +95,8 @@
+                 if get_library_ops("cudnn") is None:
+                     _state["library"] = None
+                 else:
++                    from jittor.build import compiler
++                    compiler.preload_cuda_library("nvrtc", required=True)
+                     _state["library"] = _build(frontend)
+         library = _state["library"]
+     if library is not None and not _state.get("checked"):
+diff --git a/python/jittor/build/utils/cuda_wheel.py b/python/jittor/build/utils/cuda_wheel.py
+--- a/python/jittor/build/utils/cuda_wheel.py
++++ b/python/jittor/build/utils/cuda_wheel.py
+@@ -317,6 +317,12 @@
+ class Cuda13WheelStack(CudaWheelStack):
+     cuda_version = "13.0"
+     component_specs = CUDA13_COMPONENTS
++
++    def find_library(self, name, component=None):
++        if component is None and name in ("nvrtc", "nvrtc-builtins"):
++            # CUDA 13 NVRTC wheels install into the shared toolkit prefix.
++            component = "cuda_runtime"
++        return super().find_library(name, component)
+ 
+     def include_dirs(self, component=None):
+         paths = super(Cuda13WheelStack, self).include_dirs(component)
