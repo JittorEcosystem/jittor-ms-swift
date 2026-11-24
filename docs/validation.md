@@ -3151,12 +3151,21 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-3B-Instruct BF16；单张 RTX 4090；Jittor/compat 候选版 `7d190460`；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [候选版 CUDA 证据](../support/evidence/self-cognition-qwen25-candidate-cuda.md) | 四个官方入口均在候选版通过：两条 94 步 LoRA 训练均有非零更新，随后重载各自的 checkpoint 并完成代表性推理。原生 PyTorch CUDA 完成相同流程。仓库默认 Jittor/compat 固定版本和参数级 L2 仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
 [CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#self-cognition)
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/notebook/qwen2_5-self-cognition/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/sft.sh) | [限定结果](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.sh) | [限定结果](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb) | [限定结果](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.ipynb) | [限定结果](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
 <a id="examples-notebook-qwen2-5-vl-grounding"></a>
 
 ## 视觉定位 Notebook

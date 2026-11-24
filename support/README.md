@@ -10,6 +10,7 @@
 
 ## 既有公开记录索引
 
+- [Qwen2.5 自我认知候选版 CUDA 记录](evidence/self-cognition-qwen25-candidate-cuda.md)
 - [新增特殊 token 的 SFT 限定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/CUDA-23-new-special-tokens.md)
 - [缓存数据集限定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)
 - [模型生成数据采样限定索引](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)
