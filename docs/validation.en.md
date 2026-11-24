@@ -1180,7 +1180,7 @@ Limit: The full official eval.sh and demo.py ARC workflows remain open; earlier 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM eager, RealWorldQA 100 | Partially verified | [Selected CUDA evaluation evidence](cuda-evidence/realworldqa-vllm-eager-200113.md) | Official prediction and exact-match scoring completed (67/100). Independent PyTorch parity, default compilation, video and performance are unverified; training does not apply. |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE and eager, RealWorldQA 100 | Partially verified | [Selected CUDA evaluation evidence](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | Official prediction and exact-match scoring completed (68/100 PIECEWISE, 67/100 eager). PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1191,7 +1191,8 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [Bounded result](cuda-evidence/realworldqa-vllm-eager-200113.md) |
+| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [Bounded result](cuda-evidence/realworldqa-vllm-piecewise-200504.md#vllm-piecewise) |
+| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [Bounded result](cuda-evidence/realworldqa-vllm-eager-200113.md#vllm-eager) |
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## Multimodal DPO training

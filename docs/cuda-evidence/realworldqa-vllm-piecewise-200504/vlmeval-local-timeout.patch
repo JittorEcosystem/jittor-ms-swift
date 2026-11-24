@@ -1,0 +1,20 @@
+--- a/vlmeval/api/gpt.py
++++ b/vlmeval/api/gpt.py
+@@ -213,9 +213,16 @@
+         else:
+             payload['max_tokens'] = max_tokens
+ 
++        timeout = self.timeout * 1.1
++        local_timeout = os.environ.get("JT_VLMEVAL_LOCAL_READ_TIMEOUT")
++        if local_timeout:
++            from urllib.parse import urlsplit
++
++            if urlsplit(self.api_base).hostname in ("127.0.0.1", "::1", "localhost"):
++                timeout = (10.0, max(timeout, float(local_timeout)))
+         response = requests.post(
+             self.api_base,
+-            headers=headers, data=json.dumps(payload), timeout=self.timeout * 1.1)
++            headers=headers, data=json.dumps(payload), timeout=timeout)
+         ret_code = response.status_code
+         ret_code = 0 if (200 <= int(ret_code) < 300) else ret_code
+         answer = self.fail_msg

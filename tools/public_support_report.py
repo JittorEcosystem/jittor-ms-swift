@@ -70,7 +70,10 @@ PUBLISHED_OFFICIAL_CASES = {
     ],
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
-    'examples/eval/vlm': [('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md')],
+    'examples/eval/vlm': [
+        ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
+        ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
+    ],
     SELF_COGNITION_TASK: [
         (f'{SELF_COGNITION_TASK}/{name}', SELF_COGNITION_EVIDENCE)
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb')
@@ -354,9 +357,9 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
                 boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
             if dev=='cuda' and key=='examples/eval/vlm' and record['status']=='partial':
-                selected=('Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM eager, RealWorldQA 100' if english else 'Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM eager、RealWorldQA 100 样本')
-                evidence='['+('Selected CUDA evaluation evidence' if english else '单卡 CUDA 评估证据')+'](cuda-evidence/realworldqa-vllm-eager-200113.md)'
-                boundary=('Official prediction and exact-match scoring completed (67/100). Independent PyTorch parity, default compilation, video and performance are unverified; training does not apply.' if english else '官方预测与精确匹配评分完成（67/100）。独立 PyTorch 数值对照、默认编译、视频及性能未验证；训练不适用。')
+                selected=('Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE and eager, RealWorldQA 100' if english else 'Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE 与 eager、RealWorldQA 100 样本')
+                evidence='['+('Selected CUDA evaluation evidence' if english else '单卡 CUDA 评估证据')+'](cuda-evidence/realworldqa-vllm-piecewise-200504.md)'
+                boundary=('Official prediction and exact-match scoring completed (68/100 PIECEWISE, 67/100 eager). PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image.' if english else '官方预测与精确匹配评分完成（PIECEWISE 68/100，eager 67/100）。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。')
             if dev=='cuda' and key==SELF_COGNITION_TASK and record['status']=='tested':
                 selected=(selections+'; single RTX 4090; tested Jittor/compat pin `4b92e2e`; '+revision
                           if english else selections+'；单张 RTX 4090；实测 Jittor/compat 固定版本 `4b92e2e`；'+revision)

@@ -1180,7 +1180,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM eager、RealWorldQA 100 样本 | 部分验证 | [单卡 CUDA 评估证据](cuda-evidence/realworldqa-vllm-eager-200113.md) | 官方预测与精确匹配评分完成（67/100）。独立 PyTorch 数值对照、默认编译、视频及性能未验证；训练不适用。 |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE 与 eager、RealWorldQA 100 样本 | 部分验证 | [单卡 CUDA 评估证据](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | 官方预测与精确匹配评分完成（PIECEWISE 68/100，eager 67/100）。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1191,7 +1191,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [限定结果](cuda-evidence/realworldqa-vllm-eager-200113.md) |
+| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [限定结果](cuda-evidence/realworldqa-vllm-piecewise-200504.md#vllm-piecewise) |
+| [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [限定结果](cuda-evidence/realworldqa-vllm-eager-200113.md#vllm-eager) |
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## 多模态 DPO 训练
