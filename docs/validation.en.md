@@ -2199,9 +2199,11 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation | Partially verified | [Single-GPU training evidence](cuda-evidence/aishell-audio-sft-200465-200735.md) | All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')])
 
 <a id="examples-train-multimodal-caption-sh"></a>
 

@@ -1,0 +1,1 @@
+{"task": "audio", "step": 1241, "max_steps": 1241, "eval_loss": 0.04692855477333069, "lora_tensors": 448, "adapter_sha256": "f50665a50d29c238e4ca587295f61ac37926b32f84d1447e52b2ed9feb3634af", "step_id": "200735.0", "node": "cscg-qh13", "gpus": 1, "resumed_from_step": 400}

@@ -1,0 +1,51 @@
+diff --git a/adapters/jittor_adapters/transformers.py b/adapters/jittor_adapters/transformers.py
+index cb66e085f..4b7b77ea8 100644
+--- a/adapters/jittor_adapters/transformers.py
++++ b/adapters/jittor_adapters/transformers.py
+@@ -1,15 +1,16 @@
+ """Keep native torch_npu discovery out of the independent Jittor frontend."""
+ from functools import lru_cache
++from importlib import import_module
+ import inspect
+ 
+ from ._common import require_version, required_patch, replace, replace_bound_aliases, UnsupportedAdapterVersion
+ 
+-SUPPORTED_VERSIONS = frozenset(("4.56.2", "5.5.3"))
++SUPPORTED_VERSIONS = frozenset(("4.48.3", "4.56.2", "5.5.3"))
+ 
+ 
+ @required_patch
+ def patch_import_utils(module):
+-    require_version("transformers", SUPPORTED_VERSIONS)
++    version = require_version("transformers", SUPPORTED_VERSIONS)
+     original = vars(module).get("is_torch_npu_available")
+     if not callable(original) or "check_device" not in inspect.signature(original).parameters:
+         raise UnsupportedAdapterVersion("Transformers NPU probe signature changed")
+@@ -24,6 +25,27 @@ def patch_import_utils(module):
+     guarded._jittor_original_probe = original
+     replace(module, "is_torch_npu_available", guarded, original)
+     replace_bound_aliases("transformers", "is_torch_npu_available", original, guarded)
++    if version == "4.48.3":
++        flash_probe = vars(module).get("is_flash_attn_2_available")
++        if not callable(flash_probe) or inspect.signature(flash_probe).parameters:
++            raise UnsupportedAdapterVersion("Transformers FlashAttention probe signature changed")
++
++        @lru_cache()
++        def flash_available():
++            # This release imports bert_padding eagerly whenever the probe
++            # succeeds. A package that lacks it cannot expose that interface.
++            if not flash_probe():
++                return False
++            try:
++                padding = import_module("flash_attn.bert_padding")
++            except ImportError:
++                return False
++            return all(callable(getattr(padding, name, None)) for name in (
++                "index_first_axis", "pad_input", "unpad_input",
++            ))
++
++        replace(module, "is_flash_attn_2_available", flash_available, flash_probe)
++        replace_bound_aliases("transformers", "is_flash_attn_2_available", flash_probe, flash_available)
+     return True
+ 
+ 

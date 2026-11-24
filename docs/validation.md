@@ -2199,9 +2199,11 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation | 部分验证 | [单卡训练证据](cuda-evidence/aishell-audio-sft-200465-200735.md) | 验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')])
 
 <a id="examples-train-multimodal-caption-sh"></a>
 
