@@ -1180,7 +1180,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE 与 eager、RealWorldQA 100 样本 | 部分验证 | [单卡 CUDA 评估证据](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | 官方预测与精确匹配评分完成（PIECEWISE 68/100，eager 67/100）。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。 |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE、RealWorldQA 100 样本 | 已验证 · 1 配置 | [单卡 CUDA 评估证据](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | 官方预测与精确匹配评分完成，答对 68/100。另有 eager 对照记录为 67/100。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1193,6 +1193,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 |---|---|
 | [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [限定结果](cuda-evidence/realworldqa-vllm-piecewise-200504.md#vllm-piecewise) |
 | [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [限定结果](cuda-evidence/realworldqa-vllm-eager-200113.md#vllm-eager) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-vlm) |
+
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## 多模态 DPO 训练
@@ -2180,7 +2190,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 部分验证 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-200537.md) | 两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。 |
+| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-200537.md) | 两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2190,6 +2200,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 官方入口 | 已公开结果 |
 |---|---|
 | [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [限定结果](cuda-evidence/qwen3-reasoning-parser-200537.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen3-8B BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-vllm-reasoning-parser-py) |
+
 <a id="examples-train-multimodal-audio-sh"></a>
 
 ## 音频模型微调
@@ -2199,9 +2219,25 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation | 已验证 · 1 配置 | [单卡训练证据](cuda-evidence/aishell-audio-sft-200465-200735.md) | 验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/multimodal/audio.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/audio.sh) | [限定结果](cuda-evidence/aishell-audio-sft-200465-200735.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-audio-sh) |
 
 <a id="examples-train-multimodal-caption-sh"></a>
 
@@ -2238,11 +2274,25 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR | 部分验证 | [单卡训练证据](cuda-evidence/latex-ocr-sft-200466-200714.md) | 验收 1,250 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR | 已验证 · 1 配置 | [单卡训练证据](cuda-evidence/latex-ocr-sft-200466-200714.md) | 验收 1,250 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
-[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')])
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | [限定结果](cuda-evidence/latex-ocr-sft-200466-200714.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-ocr-sh) |
 
 <a id="examples-train-multimodal-video-sh"></a>
 
@@ -2253,11 +2303,25 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、两张 RTX 4090、VideoChatGPT、ZeRO-2 | 部分验证 | [双卡训练证据](cuda-evidence/videochatgpt-sft-200387-200715.md) | 验收 199 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、两张 RTX 4090、VideoChatGPT、ZeRO-2 | 已验证 · 1 配置 | [双卡训练证据](cuda-evidence/videochatgpt-sft-200387-200715.md) | 验收 199 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
-[CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')])
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/multimodal/video.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/video.sh) | [限定结果](cuda-evidence/videochatgpt-sft-200387-200715.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-video-sh) |
 
 <a id="examples-train-full-dft-sh"></a>
 

@@ -1,0 +1,11 @@
+{
+  "official_path": "examples/train/multimodal/audio.sh",
+  "sha256": "79842ec6baeb45cb716349f80386873b6c3b34705d08969a61733b0677bd4395",
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "dataset": "speech_asr/speech_asr_aishell1_trainsets:validation#20000",
+  "official_gpu_count": 1,
+  "swift_source": "4dabd90cc9d2409e562c656a2cffb93729e1c0de",
+  "jittor_source": "50aeb8624a18d48a659603ea9cf16c9243ee02fa",
+  "adapter_source": "ecb2f1c37381f2f31e858720ef76cc2f964f9fe0",
+  "transformers_trainer_sha256": "51de60b81e64f77f62604eedd55d8133aca5e88a15fcd30ca441d00c27f4db3d"
+}

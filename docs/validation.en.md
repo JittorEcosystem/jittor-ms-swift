@@ -1180,7 +1180,7 @@ Limit: The full official eval.sh and demo.py ARC workflows remain open; earlier 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE and eager, RealWorldQA 100 | Partially verified | [Selected CUDA evaluation evidence](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | Official prediction and exact-match scoring completed (68/100 PIECEWISE, 67/100 eager). PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image. |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE, RealWorldQA 100 | Verified · 1 configuration | [Selected CUDA evaluation evidence](cuda-evidence/realworldqa-vllm-piecewise-200504.md) | Official prediction and exact-match scoring completed at 68/100. A separate eager baseline reached 67/100. PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1193,6 +1193,16 @@ Previously published selected entrypoint evidence (bounded to each linked config
 |---|---|
 | [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [Bounded result](cuda-evidence/realworldqa-vllm-piecewise-200504.md#vllm-piecewise) |
 | [`examples/eval/vlm/eval.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/eval/vlm/eval.sh) | [Bounded result](cuda-evidence/realworldqa-vllm-eager-200113.md#vllm-eager) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-vlm) |
+
 <a id="examples-train-multimodal-rlhf-dpo"></a>
 
 ## Multimodal DPO training
@@ -2180,7 +2190,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Partially verified | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-200537.md) | Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays. |
+| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Verified · 1 configuration | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-200537.md) | Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2190,6 +2200,16 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Official entrypoint | Published result |
 |---|---|
 | [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [Bounded result](cuda-evidence/qwen3-reasoning-parser-200537.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen3-8B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-vllm-reasoning-parser-py) |
+
 <a id="examples-train-multimodal-audio-sh"></a>
 
 ## Audio-model fine-tuning
@@ -2199,9 +2219,25 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/aishell-audio-sft-200465-200735.md) | All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/audio.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/audio.sh) | [Bounded result](cuda-evidence/aishell-audio-sft-200465-200735.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2-Audio-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-audio-sh) |
 
 <a id="examples-train-multimodal-caption-sh"></a>
 
@@ -2238,11 +2274,25 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR | Partially verified | [Single-GPU training evidence](cuda-evidence/latex-ocr-sft-200466-200714.md) | All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/latex-ocr-sft-200466-200714.md) | All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')])
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | [Bounded result](cuda-evidence/latex-ocr-sft-200466-200714.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-ocr-sh) |
 
 <a id="examples-train-multimodal-video-sh"></a>
 
@@ -2253,11 +2303,25 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, VideoChatGPT, ZeRO-2 | Partially verified | [Dual-GPU training evidence](cuda-evidence/videochatgpt-sft-200387-200715.md) | All 199 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, VideoChatGPT, ZeRO-2 | Verified · 1 configuration | [Dual-GPU training evidence](cuda-evidence/videochatgpt-sft-200387-200715.md) | All 199 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')])
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/video.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/video.sh) | [Bounded result](cuda-evidence/videochatgpt-sft-200387-200715.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-video-sh) |
 
 <a id="examples-train-full-dft-sh"></a>
 
