@@ -2671,10 +2671,16 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention | Partially verified | [Full-epoch CUDA evidence](cuda-evidence/reft-qwen25-eager-200571.md) | All 63 updates and checkpoint reload passed against native PyTorch with the task-specific runtime patches. Default repository pins remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/tuners/reft/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/reft/train.sh) | [Bounded result](cuda-evidence/reft-qwen25-eager-200571.md) |
 <a id="examples-train-tuners-unsloth"></a>
 
 ## unsloth efficient fine-tuning

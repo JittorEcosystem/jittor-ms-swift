@@ -2671,10 +2671,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention | 部分验证 | [完整轮次 CUDA 证据](cuda-evidence/reft-qwen25-eager-200571.md) | 任务专用补丁配置下，63 次更新和 checkpoint 重载均通过原生 PyTorch 对照。仓库默认固定版本仍待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/tuners/reft/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/reft/train.sh) | [限定结果](cuda-evidence/reft-qwen25-eager-200571.md) |
 <a id="examples-train-tuners-unsloth"></a>
 
 ## unsloth 高效微调

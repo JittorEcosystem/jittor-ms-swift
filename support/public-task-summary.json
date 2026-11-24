@@ -1245,7 +1245,19 @@
       }
     },
     "examples/train/tuners/reft": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2.5-7B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/tuners/unsloth": {
       "devices": {}
