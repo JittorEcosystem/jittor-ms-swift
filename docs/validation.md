@@ -2675,6 +2675,12 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/tuners/reft/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/reft/train.sh) | [限定结果](cuda-evidence/reft-qwen25-eager-200571.md) |
 <a id="examples-train-tuners-unsloth"></a>
 
 ## unsloth 高效微调

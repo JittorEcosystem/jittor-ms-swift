@@ -73,6 +73,7 @@ PUBLISHED_OFFICIAL_CASES = {
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/demo_vllm_reasoning_parser.py': [('examples/infer/demo_vllm_reasoning_parser.py', 'qwen3-reasoning-parser-200537.md')],
     'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
+    'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
     'examples/eval/vlm': [
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
