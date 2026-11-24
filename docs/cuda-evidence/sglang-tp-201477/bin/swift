@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import sys
+
+if __name__ == "__main__":
+    mask = os.environ["SGLANG_TP_SLURM_MASK"]
+    assert len(mask.split(",")) == 2
+    os.environ["CUDA_VISIBLE_DEVICES"] = mask
+
+from tp_bootstrap import enable_tp
+
+if __name__ in ("__main__", "__mp_main__"):
+    enable_tp()
+
+if __name__ == "__main__":
+    from swift.dataset.dataset.llm import AlpacaZhPreprocessor
+    from swift.dataset.register import DatasetMeta, register_dataset
+    from swift.pipelines import infer_main
+    from swift.infer_engine.sglang_engine import SglangEngine
+
+    prepare_server_args = SglangEngine._prepare_server_args
+
+    def prepare_with_rank_logs(engine, kwargs):
+        engine.log_level = "info"
+        return prepare_server_args(engine, kwargs)
+
+    SglangEngine._prepare_server_args = prepare_with_rank_logs
+
+    args = sys.argv[1:]
+    assert args.pop(0) == "infer"
+    dataset = Path(os.environ["SGLANG_TP_DATA"]).resolve(strict=True)
+    model = Path(os.environ["SGLANG_TP_MODEL"]).resolve(strict=True)
+    for key, expected, replacement in (
+        ("--model", "Qwen/Qwen3-8B", str(model)),
+        ("--val_dataset", "AI-ModelScope/alpaca-gpt4-data-zh#2000", f"{dataset}#2000"),
+    ):
+        pos = args.index(key) + 1
+        assert args[pos] == expected, (key, args[pos])
+        args[pos] = replacement
+    for key, expected in (
+        ("--infer_backend", "sglang"),
+        ("--sglang_context_length", "8192"),
+        ("--sglang_tp_size", "2"),
+        ("--max_new_tokens", "2048"),
+        ("--write_batch_size", "1000"),
+    ):
+        assert args[args.index(key) + 1] == expected, key
+    register_dataset(DatasetMeta(dataset_path=str(dataset), preprocess_func=AlpacaZhPreprocessor()))
+    args.extend(("--result_path", os.environ["SGLANG_TP_RESULTS"]))
+    Path(os.environ["SGLANG_TP_ARGUMENTS"]).write_text(json.dumps(args, indent=2))
+    infer_main(args)

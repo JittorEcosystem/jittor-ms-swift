@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'sglang-tp-201477': (
+        'Qwen3-8B',
+        '2000 Chinese Alpaca GPT-4 validation requests, 8192-token context, 2048-token generation limit',
+        'BF16 on two RTX 4090 GPUs',
+        'Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6',
+        'Native PyTorch two-GPU control, with 2000 nonempty replies per backend and identical ordered inputs and labels',
+        'Build and check the SM89 kernel in the same Slurm step, then run the official tp.sh',
+        'Both TP ranks completed, Jittor returned 2000 nonempty responses and the step exited zero',
+        'Selected CUDA two-GPU TP workflow and input equality passed',
+        'Scope is the adapted run. Sampled text equality and performance have separate validation scopes'),
     'sglang-demo-201406': (
         'Qwen2.5-1.5B-Instruct',
         'Official interactive Who are you? prompt with streaming and a 2048-token limit',
@@ -339,6 +349,7 @@ def load_details(task_keys):
         local_evidence = (row['id'], row['source']) in {
             ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
             ('sglang-demo-201406', 'cuda-evidence/sglang-demo-201406.md'),
+            ('sglang-tp-201477', 'cuda-evidence/sglang-tp-201477.md'),
             ('transformers-bert-official-cuda', 'cuda-evidence/transformers-bert-official-local.md'),
             ('merge-lora-simpo-cpu', 'cuda-evidence/merge-lora-simpo-cpu.md'),
             ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),

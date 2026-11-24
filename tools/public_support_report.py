@@ -73,7 +73,10 @@ PUBLISHED_OFFICIAL_CASES = {
     ],
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/demo_vllm_reasoning_parser.py': [('examples/infer/demo_vllm_reasoning_parser.py', 'qwen3-reasoning-parser-200537.md')],
-    'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-demo-201406.md')],
+    'examples/infer/sglang': [
+        ('examples/infer/sglang/demo.sh', 'sglang-demo-201406.md'),
+        ('examples/infer/sglang/tp.sh', 'sglang-tp-201477.md'),
+    ],
     'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-201194.md'), ('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
     'examples/eval/vlm': [
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
@@ -374,9 +377,9 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Selected CUDA parser evidence' if english else '单卡 CUDA 解析证据')+'](cuda-evidence/qwen3-reasoning-parser-200537.md)'
                 boundary=('Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays.' if english else '两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。')
             if dev=='cuda' and key=='examples/infer/sglang' and record['status']=='tested':
-                selected=('Original Qwen2.5-1.5B-Instruct BF16, one RTX 4090, official streaming demo' if english else '原始 Qwen2.5-1.5B-Instruct BF16、单张 RTX 4090、官方流式 demo')
-                evidence='['+('Jittor CUDA demo evidence' if english else 'Jittor CUDA demo 证据')+'](cuda-evidence/sglang-demo-201406.md)'
-                boundary=('The task-local Jittor shim ran the official single-GPU demo and returned a streamed response. The native PyTorch baseline is linked in the evidence. Dual-GPU TP and default dependency pins have separate acceptance scopes.' if english else '任务专用 Jittor shim 实跑官方单卡 demo 并生成流式回复。证据页链接原生 PyTorch 对照。双卡 TP 和仓库默认依赖有独立验收范围。')
+                selected=('Original Qwen2.5-1.5B-Instruct single-GPU demo and Qwen3-8B two-GPU TP, BF16' if english else '原始 Qwen2.5-1.5B-Instruct 单卡 demo 与 Qwen3-8B 双卡 TP，BF16')
+                evidence='['+('Jittor CUDA demo evidence' if english else 'Jittor CUDA demo 证据')+'](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md)'
+                boundary=('The adapted demo returned streamed text. The adapted two-GPU TP returned 2000 nonempty responses on the same ordered inputs as the native control. The evidence records both runtime configurations.' if english else '适配后的单卡 demo 返回流式回复。双卡 TP 生成 2000 条非空回复，输入顺序与原生对照一致。证据页记录两组实跑配置。')
             if dev=='cuda' and key=='examples/train/tuners/reft' and record['status']=='partial':
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
                 evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'
@@ -445,7 +448,7 @@ def validation(registry,titles,lock,english):
             elif record['status']=='tested' and key in VERIFIED_OFFICIAL_CUDA_WORKFLOWS and dev=='cuda':
                 pass  # Each row already gives the tested source scope and remaining checks.
             elif record['status']=='tested' and key=='examples/infer/sglang' and dev=='cuda':
-                pass  # Keep the single-GPU demo boundary recorded above.
+                pass  # Retain the two task-specific boundaries above.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
