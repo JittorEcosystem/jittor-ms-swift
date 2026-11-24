@@ -691,7 +691,7 @@ Limit: Five other scripts in the linked directory remain unverified; prior Qwen2
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original Qwen2.5-1.5B-Instruct BF16, one RTX 4090, official streaming demo | Verified · 1 configuration | [Jittor CUDA demo evidence](cuda-evidence/sglang-demo-201406.md) | The task-local Jittor shim ran the official single-GPU demo and returned a streamed response. The native PyTorch baseline is linked in the evidence. Dual-GPU TP and default dependency pins have separate acceptance scopes. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -702,7 +702,33 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [Bounded result](cuda-evidence/sglang-official-demo-v8.md) |
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [Bounded result](cuda-evidence/sglang-demo-201406.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `sglang-demo-201406` | Qwen2.5-1.5B-Instruct, Official interactive Who are you? prompt with streaming and a 2048-token limit, BF16 on one RTX 4090, Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6 | Single-GPU native PyTorch control, with a nonempty streamed reply in each functional run | Selected CUDA streaming workflow passed functional acceptance; Scope is the adapted single-GPU configuration. TP, default pins and performance have separate validation scopes |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `sglang-demo-201406` | Build and check the SM89 kernel in the same Slurm step, then run the official demo.sh | The formal single-GPU step completed with a nonempty streamed reply from the original model and exit 0; [batch summary](#adaptation-execution-sglang-demo-201406) |
+
+<a id="adaptation-execution-sglang-demo-201406"></a>
+
+### Selected adapted batch: sglang-demo-201406
+
+Actual selected result: The formal single-GPU step completed with a nonempty streamed reply from the original model and exit 0. Selected CUDA streaming workflow passed functional acceptance.
+
+Configuration: Qwen2.5-1.5B-Instruct; Official interactive Who are you? prompt with streaming and a 2048-token limit; BF16 on one RTX 4090; Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6.
+
+Reference and tolerance: Single-GPU native PyTorch control, with a nonempty streamed reply in each functional run.
+
+Actual tool / command boundary: Build and check the SM89 kernel in the same Slurm step, then run the official demo.sh.
+
+Limit: Scope is the adapted single-GPU configuration. TP, default pins and performance have separate validation scopes.
+
+[Bounded local evidence](cuda-evidence/sglang-demo-201406.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy inference

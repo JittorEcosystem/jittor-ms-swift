@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'sglang-demo-201406': (
+        'Qwen2.5-1.5B-Instruct',
+        'Official interactive Who are you? prompt with streaming and a 2048-token limit',
+        'BF16 on one RTX 4090',
+        'Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6',
+        'Single-GPU native PyTorch control, with a nonempty streamed reply in each functional run',
+        'Build and check the SM89 kernel in the same Slurm step, then run the official demo.sh',
+        'The formal single-GPU step completed with a nonempty streamed reply from the original model and exit 0',
+        'Selected CUDA streaming workflow passed functional acceptance',
+        'Scope is the adapted single-GPU configuration. TP, default pins and performance have separate validation scopes'),
     'merge-lora-simpo-cuda': (
         'Qwen2-0.5B with a four-step SimPO LoRA checkpoint',
         'Original merge_lora.sh export with checkpoint placeholder resolved; one two-token fresh-reload input',
@@ -328,6 +338,7 @@ def load_details(task_keys):
             row['source'])
         local_evidence = (row['id'], row['source']) in {
             ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
+            ('sglang-demo-201406', 'cuda-evidence/sglang-demo-201406.md'),
             ('transformers-bert-official-cuda', 'cuda-evidence/transformers-bert-official-local.md'),
             ('merge-lora-simpo-cpu', 'cuda-evidence/merge-lora-simpo-cpu.md'),
             ('grounding-animal-qwen25-vl', 'cuda-evidence/grounding-animal-qwen25-vl-local.md'),

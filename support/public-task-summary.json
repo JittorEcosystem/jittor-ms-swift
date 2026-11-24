@@ -372,7 +372,20 @@
       }
     },
     "examples/infer/sglang": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16",
+              "backend": "sglang"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/lmdeploy": {
       "devices": {}

@@ -691,7 +691,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 原始 Qwen2.5-1.5B-Instruct BF16、单张 RTX 4090、官方流式 demo | 已验证 · 1 配置 | [Jittor CUDA demo 证据](cuda-evidence/sglang-demo-201406.md) | 任务专用 Jittor shim 实跑官方单卡 demo 并生成流式回复。证据页链接原生 PyTorch 对照。双卡 TP 和仓库默认依赖有独立验收范围。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -702,7 +702,33 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [限定结果](cuda-evidence/sglang-official-demo-v8.md) |
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [限定结果](cuda-evidence/sglang-demo-201406.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `sglang-demo-201406` | Qwen2.5-1.5B-Instruct, 官方交互请求 Who are you?，流式输出，上限 2048 token, BF16，单张 RTX 4090, Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6 | 单卡原生 PyTorch 对照，两次均生成非空流式回复，功能验收 | 选定 CUDA 流式工作流功能通过; 仅覆盖这组单卡适配配置，TP、默认依赖和性能各有独立验证范围 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `sglang-demo-201406` | 同 Step 构建并校验 SM89 kernel，运行官方 demo.sh | 正式单卡 Step 完成，原模型生成非空流式回复，退出码 0; [批次摘要](#adaptation-execution-sglang-demo-201406) |
+
+<a id="adaptation-execution-sglang-demo-201406"></a>
+
+### 选定适配批次：sglang-demo-201406
+
+实际选定结果：正式单卡 Step 完成，原模型生成非空流式回复，退出码 0. 选定 CUDA 流式工作流功能通过.
+
+配置：Qwen2.5-1.5B-Instruct; 官方交互请求 Who are you?，流式输出，上限 2048 token; BF16，单张 RTX 4090; Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6.
+
+对照与容差：单卡原生 PyTorch 对照，两次均生成非空流式回复，功能验收.
+
+实际工具 / 命令边界：同 Step 构建并校验 SM89 kernel，运行官方 demo.sh.
+
+限制：仅覆盖这组单卡适配配置，TP、默认依赖和性能各有独立验证范围.
+
+[本地限定证据](cuda-evidence/sglang-demo-201406.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy 推理
