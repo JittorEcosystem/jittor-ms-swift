@@ -3151,12 +3151,21 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-3B-Instruct BF16; single RTX 4090; Jittor/compat candidate `7d190460`; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Candidate CUDA evidence](../support/evidence/self-cognition-qwen25-candidate-cuda.md) | All four official entrypoints passed on the candidate: two 94-step LoRA runs with nonzero updates, followed by checkpoint reload and representative inference. Native PyTorch CUDA completed the same workflows. The repository default Jittor/compat pins and parameter-level L2 remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#self-cognition)
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/notebook/qwen2_5-self-cognition/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/sft.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
 <a id="examples-notebook-qwen2-5-vl-grounding"></a>
 
 ## Visual grounding notebook

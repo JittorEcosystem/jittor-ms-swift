@@ -1337,7 +1337,19 @@
       "devices": {}
     },
     "examples/notebook/qwen2_5-self-cognition": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2.5-3B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/notebook/qwen2_5-vl-grounding": {
       "devices": {}

@@ -11,6 +11,8 @@ from public_task_details import load_details, field as detail_field
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
+SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
+SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-candidate-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
 CUDA_FOLLOW_UP_DIAGNOSTICS = {
     'examples/train/agent': 'agent-training',
@@ -18,7 +20,7 @@ CUDA_FOLLOW_UP_DIAGNOSTICS = {
     'examples/train/plugins': 'phi4-plugins',
     'examples/infer/demo_mllm.py': 'multimodal-inference',
     'examples/eval/vlm': 'vlm-evaluation',
-    'examples/notebook/qwen2_5-self-cognition': 'self-cognition',
+    SELF_COGNITION_TASK: 'self-cognition',
 }
 BERT_EVIDENCE = 'https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py'
 DEVICES = ('cuda', 'rocm', 'ascend')
@@ -69,6 +71,10 @@ PUBLISHED_OFFICIAL_CASES = {
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
     'examples/eval/vlm': [('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md')],
+    SELF_COGNITION_TASK: [
+        (f'{SELF_COGNITION_TASK}/{name}', SELF_COGNITION_EVIDENCE)
+        for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb')
+    ],
     'examples/infer/demo_agent.py': [('examples/infer/demo_agent.py', 'agent-demo-official-default-bf16.md', 'infer')],
     'examples/deploy/reranker': [
         ('examples/deploy/reranker/server.sh', 'reranker-service-original-local.md', 'server.sh'),
@@ -129,7 +135,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/eval/vlm')):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/eval/vlm',SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -137,7 +143,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -350,6 +356,13 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM eager, RealWorldQA 100' if english else 'Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM eager、RealWorldQA 100 样本')
                 evidence='['+('Selected CUDA evaluation evidence' if english else '单卡 CUDA 评估证据')+'](cuda-evidence/realworldqa-vllm-eager-200113.md)'
                 boundary=('Official prediction and exact-match scoring completed (67/100). Independent PyTorch parity, default compilation, video and performance are unverified; training does not apply.' if english else '官方预测与精确匹配评分完成（67/100）。独立 PyTorch 数值对照、默认编译、视频及性能未验证；训练不适用。')
+            if dev=='cuda' and key==SELF_COGNITION_TASK and record['status']=='partial':
+                selected=(selections+'; single RTX 4090; Jittor/compat candidate `7d190460`; '+revision
+                          if english else selections+'；单张 RTX 4090；Jittor/compat 候选版 `7d190460`；'+revision)
+                label='Candidate CUDA evidence' if english else '候选版 CUDA 证据'
+                evidence=f'[{label}]({SELF_COGNITION_EVIDENCE})'
+                boundary=('All four official entrypoints passed on the candidate: two 94-step LoRA runs with nonzero updates, followed by checkpoint reload and representative inference. Native PyTorch CUDA completed the same workflows. The repository default Jittor/compat pins and parameter-level L2 remain unverified.'
+                          if english else '四个官方入口均在候选版通过：两条 94 步 LoRA 训练均有非零更新，随后重载各自的 checkpoint 并完成代表性推理。原生 PyTorch CUDA 完成相同流程。仓库默认 Jittor/compat 固定版本和参数级 L2 仍未验证。')
             if dev=='cuda' and key=='examples/eval/eval_url' and record['status']=='partial':
                 selected=('Qwen2.5-0.5B-Instruct BF16; two fixed public GSM8K prompts; selected Swift ff512877' if english else 'Qwen2.5-0.5B-Instruct BF16；两条固定公开 GSM8K 提示；选定 Swift ff512877')
                 evidence='['+('Bounded L2 evidence' if english else '限定 L2 证据')+'](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md)'
@@ -409,7 +422,8 @@ def validation(registry,titles,lock,english):
                 fragment = '#' + anchor(item[2]) if len(item) == 3 else ''
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
-                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/'+evidence_page+fragment+') |')
+                evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
+                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+']('+evidence_link+fragment+') |')
             if key=='examples/infer/demo_agent.py':
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
