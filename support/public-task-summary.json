@@ -556,8 +556,8 @@
     "examples/eval/vlm": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2.5-VL-3B-Instruct",
@@ -979,8 +979,8 @@
     "examples/infer/demo_vllm_reasoning_parser.py": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen3-8B",
@@ -995,8 +995,8 @@
     "examples/train/multimodal/audio.sh": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2-Audio-7B-Instruct",
@@ -1031,8 +1031,8 @@
     "examples/train/multimodal/video.sh": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2.5-VL-7B-Instruct",

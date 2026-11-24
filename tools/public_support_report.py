@@ -102,8 +102,14 @@ LABELS = {
     'partial': ('部分验证','Partially verified'),
     'bounded': ('限定验证','Bounded validation'),
 }
-REVIEWED_TESTED_CONFIGS = {
+VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/eval/vlm',
+    'examples/infer/demo_vllm_reasoning_parser.py',
+    'examples/train/multimodal/audio.sh',
+    'examples/train/multimodal/video.sh',
     'examples/train/multimodal/ocr.sh',
+}
+REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
@@ -145,7 +151,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/eval/vlm','examples/infer/demo_vllm_reasoning_parser.py','examples/train/multimodal/audio.sh','examples/train/multimodal/video.sh','examples/train/tuners/reft',SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -362,7 +368,7 @@ def validation(registry,titles,lock,english):
                 selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
                 boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
-            if dev=='cuda' and key=='examples/infer/demo_vllm_reasoning_parser.py' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/infer/demo_vllm_reasoning_parser.py' and record['status']=='tested':
                 selected=('Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts' if english else 'Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示')
                 evidence='['+('Selected CUDA parser evidence' if english else '单卡 CUDA 解析证据')+'](cuda-evidence/qwen3-reasoning-parser-200537.md)'
                 boundary=('Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays.' if english else '两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。')
@@ -370,7 +376,7 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
                 evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'
                 boundary=('All 63 updates and checkpoint reload passed against native PyTorch with the task-specific runtime patches. Default repository pins remain unverified.' if english else '任务专用补丁配置下，63 次更新和 checkpoint 重载均通过原生 PyTorch 对照。仓库默认固定版本仍待验证。')
-            if dev=='cuda' and key=='examples/train/multimodal/audio.sh' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/train/multimodal/audio.sh' and record['status']=='tested':
                 selected=('Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation' if english else 'Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/aishell-audio-sft-200465-200735.md)'
                 boundary=('All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。')
@@ -378,14 +384,14 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/latex-ocr-sft-200466-200714.md)'
                 boundary=('All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,250 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
-            if dev=='cuda' and key=='examples/train/multimodal/video.sh' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/train/multimodal/video.sh' and record['status']=='tested':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, VideoChatGPT, ZeRO-2' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、两张 RTX 4090、VideoChatGPT、ZeRO-2')
                 evidence='['+('Dual-GPU training evidence' if english else '双卡训练证据')+'](cuda-evidence/videochatgpt-sft-200387-200715.md)'
                 boundary=('All 199 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 199 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
-            if dev=='cuda' and key=='examples/eval/vlm' and record['status']=='partial':
-                selected=('Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE and eager, RealWorldQA 100' if english else 'Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE 与 eager、RealWorldQA 100 样本')
+            if dev=='cuda' and key=='examples/eval/vlm' and record['status']=='tested':
+                selected=('Qwen2.5-VL-3B-Instruct BF16, single RTX 4090, vLLM PIECEWISE, RealWorldQA 100' if english else 'Qwen2.5-VL-3B-Instruct BF16、单张 RTX 4090、vLLM PIECEWISE、RealWorldQA 100 样本')
                 evidence='['+('Selected CUDA evaluation evidence' if english else '单卡 CUDA 评估证据')+'](cuda-evidence/realworldqa-vllm-piecewise-200504.md)'
-                boundary=('Official prediction and exact-match scoring completed (68/100 PIECEWISE, 67/100 eager). PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image.' if english else '官方预测与精确匹配评分完成（PIECEWISE 68/100，eager 67/100）。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。')
+                boundary=('Official prediction and exact-match scoring completed at 68/100. A separate eager baseline reached 67/100. PIECEWISE used 280 Jittor CUDA Graph replays. Independent native parity covers one image.' if english else '官方预测与精确匹配评分完成，答对 68/100。另有 eager 对照记录为 67/100。PIECEWISE 实测 280 次 Jittor CUDA Graph 重放，独立原生对照覆盖一张图。')
             if dev=='cuda' and key==SELF_COGNITION_TASK and record['status']=='tested':
                 selected=(selections+'; single RTX 4090; tested Jittor/compat pin `4b92e2e`; '+revision
                           if english else selections+'；单张 RTX 4090；实测 Jittor/compat 固定版本 `4b92e2e`；'+revision)
@@ -431,8 +437,8 @@ def validation(registry,titles,lock,english):
                 pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested' and key=='examples/deploy/reranker' and dev=='cuda':
                 pass  # Three original entrypoints are complete for the selected local runtime.
-            elif record['status']=='tested' and key=='examples/train/multimodal/ocr.sh' and dev=='cuda':
-                pass  # The exact official CUDA training configuration and its limits are stated above.
+            elif record['status']=='tested' and key in VERIFIED_OFFICIAL_CUDA_WORKFLOWS and dev=='cuda':
+                pass  # Each row already gives the tested source scope and remaining checks.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
