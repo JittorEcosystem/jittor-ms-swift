@@ -2203,8 +2203,12 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')])
 
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/audio.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/audio.sh) | [Bounded result](cuda-evidence/aishell-audio-sft-200465-200735.md) |
 <a id="examples-train-multimodal-caption-sh"></a>
 
 ## Image-captioning fine-tuning
@@ -2240,11 +2244,25 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR | Partially verified | [Single-GPU training evidence](cuda-evidence/latex-ocr-sft-200466-200714.md) | All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/latex-ocr-sft-200466-200714.md) | All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')])
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | [Bounded result](cuda-evidence/latex-ocr-sft-200466-200714.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-ocr-sh) |
 
 <a id="examples-train-multimodal-video-sh"></a>
 
@@ -2259,8 +2277,12 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
-[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')])
 
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/video.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/video.sh) | [Bounded result](cuda-evidence/videochatgpt-sft-200387-200715.md) |
 <a id="examples-train-full-dft-sh"></a>
 
 ## Dynamic fine-tuning (DFT)

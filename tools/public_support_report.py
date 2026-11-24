@@ -16,9 +16,6 @@ SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cud
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
 CUDA_FOLLOW_UP_DIAGNOSTICS = {
     'examples/train/agent': 'agent-training',
-    'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
-    'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
-    'examples/train/multimodal/video.sh': [('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')],
     'examples/infer/sglang': 'sglang-inference',
     'examples/train/plugins': 'phi4-plugins',
     'examples/infer/demo_mllm.py': 'multimodal-inference',
@@ -47,6 +44,9 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
+    'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
+    'examples/train/multimodal/video.sh': [('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')],
     'examples/infer/demo_grounding.py': [('examples/infer/demo_grounding.py', 'grounding-animal-qwen25-vl-local.md')],
     'examples/infer/demo_reranker.py': [('examples/infer/demo_reranker.py', 'reranker-infer-qwen3-vl-local.md')],
     'examples/infer/transformers': [('examples/infer/transformers/bert.sh', 'transformers-bert-official-local.md')],
@@ -103,6 +103,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 REVIEWED_TESTED_CONFIGS = {
+    'examples/train/multimodal/ocr.sh',
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
@@ -144,7 +145,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/eval/vlm','examples/infer/demo_vllm_reasoning_parser.py','examples/train/multimodal/audio.sh','examples/train/multimodal/ocr.sh','examples/train/multimodal/video.sh','examples/train/tuners/reft',SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/eval/vlm','examples/infer/demo_vllm_reasoning_parser.py','examples/train/multimodal/audio.sh','examples/train/multimodal/video.sh','examples/train/tuners/reft',SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -373,7 +374,7 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation' if english else 'Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/aishell-audio-sft-200465-200735.md)'
                 boundary=('All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。')
-            if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='partial':
+            if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='tested':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/latex-ocr-sft-200466-200714.md)'
                 boundary=('All 1,250 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,250 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
@@ -430,6 +431,8 @@ def validation(registry,titles,lock,english):
                 pass  # The task-specific boundary above preserves its local runtime.
             elif record['status']=='tested' and key=='examples/deploy/reranker' and dev=='cuda':
                 pass  # Three original entrypoints are complete for the selected local runtime.
+            elif record['status']=='tested' and key=='examples/train/multimodal/ocr.sh' and dev=='cuda':
+                pass  # The exact official CUDA training configuration and its limits are stated above.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
