@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+set -euo pipefail
+exec "${JT_VIDEO_JITTOR_PYTHON:?}" -c 'import os, sys; sys.executable = os.environ["JT_SWIFT_LAUNCHER"]; from swift.cli.main import cli_main; cli_main()' "$@"

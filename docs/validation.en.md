@@ -2251,9 +2251,11 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, VideoChatGPT, ZeRO-2 | Partially verified | [Dual-GPU training evidence](cuda-evidence/videochatgpt-sft-200387-200715.md) | All 199 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+[CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#[('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')])
 
 <a id="examples-train-full-dft-sh"></a>
 
