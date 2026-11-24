@@ -147,23 +147,23 @@ def test_ollama_modelfile_record_stays_cpu_only():
         assert 'GGUF' in section
 
 
-def test_self_cognition_support_links_to_all_four_candidate_results():
+def test_self_cognition_support_links_to_all_four_default_installation_results():
     registry, titles, lock = report.inputs()
     task = 'examples/notebook/qwen2_5-self-cognition'
     task_anchor = report.anchor(task)
-    evidence = '../support/evidence/self-cognition-qwen25-candidate-cuda.md'
+    evidence = '../support/evidence/self-cognition-qwen25-default-cuda.md'
     assert (ROOT / 'docs' / evidence).is_file()
     assert set(registry['tasks'][task]['devices']) == {'cuda'}
     for english in (False, True):
-        label = 'Partially verified' if english else '部分验证'
+        label = 'Verified' if english else '已验证'
         suffix = '.en' if english else ''
         matrix = report.support(registry, titles, lock, english)
         task_row = next(line for line in matrix.splitlines() if report.task_url(task, lock) in line)
         assert f'[{label}](validation{suffix}.md#{task_anchor})' in task_row.split('|')[2]
         ledger = report.validation(registry, titles, lock, english)
         section = ledger.split(f'<a id="{task_anchor}"></a>', 1)[1].split('<a id="examples-', 1)[0]
-        assert '7d190460' in section and '94' in section
-        assert 'default Jittor/compat pins' in section if english else '默认 Jittor/compat 固定版本' in section
+        assert '4b92e2e' in section and '94' in section
+        assert 'default installation' in section if english else '默认安装版本' in section
         assert section.count(f']({evidence})') == 5
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb'):
             assert f'/blob/{lock["commit"]}/{task}/{name})' in section

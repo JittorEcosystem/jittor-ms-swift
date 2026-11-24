@@ -1,0 +1,42 @@
+diff --git a/swift/arguments/eval_args.py b/swift/arguments/eval_args.py
+index 64c692b6..809a4d68 100644
+--- a/swift/arguments/eval_args.py
++++ b/swift/arguments/eval_args.py
+@@ -79,21 +79,23 @@ class EvalArguments(DeployArguments):
+ 
+     @staticmethod
+     def list_eval_dataset(eval_backend=None):
+-        from evalscope.api.registry import BENCHMARK_REGISTRY
+-        from evalscope.backend.opencompass import OpenCompassBackendManager
+         from evalscope.constants import EvalBackend
+-        res = {
+-            EvalBackend.NATIVE: list(sorted(BENCHMARK_REGISTRY.keys())),
+-            EvalBackend.OPEN_COMPASS: sorted(OpenCompassBackendManager.list_datasets()),
+-        }
+-        try:
+-            from evalscope.backend.vlm_eval_kit import VLMEvalKitBackendManager
+-            vlm_datasets = VLMEvalKitBackendManager.list_supported_datasets()
+-            res[EvalBackend.VLM_EVAL_KIT] = sorted(vlm_datasets)
+-        except ImportError:
+-            # fix cv2 import error
+-            if eval_backend == 'VLMEvalKit':
+-                raise
++        res = {}
++        if eval_backend is None or eval_backend == EvalBackend.NATIVE:
++            from evalscope.api.registry import BENCHMARK_REGISTRY
++            res[EvalBackend.NATIVE] = sorted(BENCHMARK_REGISTRY.keys())
++        if eval_backend is None or eval_backend == EvalBackend.OPEN_COMPASS:
++            from evalscope.backend.opencompass import OpenCompassBackendManager
++            res[EvalBackend.OPEN_COMPASS] = sorted(OpenCompassBackendManager.list_datasets())
++        if eval_backend is None or eval_backend == EvalBackend.VLM_EVAL_KIT:
++            try:
++                from evalscope.backend.vlm_eval_kit import VLMEvalKitBackendManager
++                vlm_datasets = VLMEvalKitBackendManager.list_supported_datasets()
++                res[EvalBackend.VLM_EVAL_KIT] = sorted(vlm_datasets)
++            except ImportError:
++                # fix cv2 import error
++                if eval_backend == EvalBackend.VLM_EVAL_KIT:
++                    raise
+         return res
+ 
+     def _init_eval_dataset(self):

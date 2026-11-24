@@ -1,0 +1,44 @@
+--- a/vllm/compilation/decorators.py
++++ b/vllm/compilation/decorators.py
+@@ -201,6 +201,15 @@
+         old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+         self.vllm_config = vllm_config
+         enable_compile = enable_if is None or enable_if(vllm_config)
++        observed = getattr(type(self).forward, "_jittor_fx_lowered", False)
++        if observed and vllm_config.compilation_config.level == CompilationLevel.PIECEWISE:
++            if not enable_compile or vllm_config.model_config.enforce_eager:
++                raise RuntimeError("Jittor decoder adapter requires vLLM piecewise compilation")
++            self.do_not_compile = False
++            self._jittor_decoder_compiled_callable = self.forward
++            compilation_counter.num_models_seen += 1
++            return
++
+         # for CompilationLevel.DYNAMO_AS_IS , the upper level model runner
+         # will handle the compilation, so we don't need to do anything here.
+         self.do_not_compile = \
+@@ -221,6 +230,9 @@
+         # torch.compiler.is_compiling() means we are inside the compilation
+         # e.g. TPU has the compilation logic in model runner, so we don't
+         # need to compile the model inside.
++        jittor_compiled = self.__dict__.get("_jittor_decoder_compiled_callable")
++        if jittor_compiled is not None:
++            return jittor_compiled(*args, **kwargs)
+         if self.do_not_compile or torch.compiler.is_compiling():
+             return self.forward(*args, **kwargs)
+ 
+--- a/vllm/platforms/cuda.py
++++ b/vllm/platforms/cuda.py
+@@ -187,6 +187,13 @@
+         from vllm.config import CUDAGraphMode
+ 
+         compilation_config = vllm_config.compilation_config
++        if os.environ.get("JT_VLLM_OBSERVED_COMPILE") == "1":
++            if not getattr(torch, "owner", None) or model_config.enforce_eager:
++                raise RuntimeError("Observed decoder mode requires the Jittor vLLM frontend and compilation enabled")
++            # Jittor records pure decoder regions itself. The vLLM runner's
++            # outer capture would freeze the attention/KV dispatch between them.
++            compilation_config.cudagraph_mode = CUDAGraphMode.NONE
++
+         if (envs.VLLM_ALL2ALL_BACKEND == "deepep_high_throughput"
+                 and parallel_config.data_parallel_size > 1
+                 and compilation_config.cudagraph_mode != CUDAGraphMode.NONE):

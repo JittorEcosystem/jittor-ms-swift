@@ -977,7 +977,20 @@
       }
     },
     "examples/infer/demo_vllm_reasoning_parser.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen3-8B",
+              "precision": "BF16",
+              "backend": "vllm"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/multimodal/audio.sh": {
       "devices": {}
@@ -1339,7 +1352,7 @@
     "examples/notebook/qwen2_5-self-cognition": {
       "devices": {
         "cuda": {
-          "status": "partial",
+          "status": "tested",
           "config_count": null,
           "configurations": [
             {

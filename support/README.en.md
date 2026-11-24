@@ -12,6 +12,7 @@ Hardware promotion requires complete upstream source hashes on both sides, compa
 
 ## Previously published records
 
+- [Qwen2.5 self-cognition default-installation CUDA record](evidence/self-cognition-qwen25-default-cuda.md)
 - [Qwen2.5 self-cognition candidate CUDA record](evidence/self-cognition-qwen25-candidate-cuda.md)
 - [Bounded new special token SFT record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/CUDA-23-new-special-tokens.md)
 - [Bounded cached dataset record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)

@@ -1,0 +1,154 @@
+--- a/vllm/compilation/decorators.py
++++ b/vllm/compilation/decorators.py
+@@ -201,6 +201,15 @@
+         old_init(self, vllm_config=vllm_config, prefix=prefix, **kwargs)
+         self.vllm_config = vllm_config
+         enable_compile = enable_if is None or enable_if(vllm_config)
++        observed = getattr(type(self).forward, "_jittor_fx_lowered", False)
++        if observed and vllm_config.compilation_config.level == CompilationLevel.PIECEWISE:
++            if not enable_compile or vllm_config.model_config.enforce_eager:
++                raise RuntimeError("Jittor decoder adapter requires vLLM piecewise compilation")
++            self.do_not_compile = False
++            self._jittor_decoder_compiled_callable = self.forward
++            compilation_counter.num_models_seen += 1
++            return
++
+         # for CompilationLevel.DYNAMO_AS_IS , the upper level model runner
+         # will handle the compilation, so we don't need to do anything here.
+         self.do_not_compile = \
+@@ -221,6 +230,9 @@
+         # torch.compiler.is_compiling() means we are inside the compilation
+         # e.g. TPU has the compilation logic in model runner, so we don't
+         # need to compile the model inside.
++        jittor_compiled = self.__dict__.get("_jittor_decoder_compiled_callable")
++        if jittor_compiled is not None:
++            return jittor_compiled(*args, **kwargs)
+         if self.do_not_compile or torch.compiler.is_compiling():
+             return self.forward(*args, **kwargs)
+ 
+--- /dev/null
++++ b/vllm/model_executor/models/jittor_observed_decoder.py
+@@ -0,0 +1,93 @@
++"""Wire the observed decoder into the official evaluation's vLLM worker."""
++import json
++import os
++from pathlib import Path
++from types import SimpleNamespace
++
++import torch
++import jittor
++from jittor.compat.torch.installers.compile_graph_capture import DecoderRegionCapture
++from vllm.config import CompilationLevel
++from vllm.forward_context import get_forward_context
++from jittor.compat.torch.installers.compile_graph_runtime import (
++    bind_placeholder_sources, bind_vllm_decoder, bind_vllm_rotary_effects,
++    bind_single_cuda_device_effect,
++)
++
++
++def install(model_class):
++    graph_file = Path(os.environ["JT_VLLM_FULL_FX_GRAPH"])
++    event_log = Path(os.environ["JT_VLLM_FULL_FX_EVENTS"])
++    assert torch.owner is jittor and jittor.flags.use_cuda == 1
++    assert jittor.flags.auto_graph_replay == 0
++    assert torch.cuda.is_available() and torch.cuda.device_count() == 1
++    program = json.loads(graph_file.read_text())
++    assert program["vllm"] == "0.11.0" and len(program["nodes"]) == 3514
++    resolve = bind_placeholder_sources(program)
++    total = {"forward": 0, "attention": 0, "pure_regions": 0, "profile_attention": 0, "decode_attention": 0, "rotary": 0}
++
++    bind_rotary = bind_vllm_rotary_effects(program, torch)
++
++    def rotary_effect(node):
++        invoke = bind_rotary(node)
++        def run(**kwargs):
++            invoke(**kwargs)
++            total["rotary"] += 1
++        return run
++
++    mlp_start = "output_parallel_2"
++    mlp_end = "x_16"
++    captures = DecoderRegionCapture(torch, capacity=2, max_token_rows=2)
++
++    def run_pure(partition, region, args):
++        total["pure_regions"] += 1
++        if partition.nodes[0] != mlp_start or get_forward_context().attn_metadata is None:
++            return region(*args)
++        return captures(partition, region, args)
++
++    attention = torch.ops.vllm.unified_attention_with_output
++
++    def checked_attention(query, key, value, output, layer_name, *args, **kwargs):
++        from vllm.forward_context import get_forward_context
++        context = get_forward_context()
++        assert layer_name in context.no_compile_layers
++        assert all(x.device.type == "cuda" for x in (query, key, value, output))
++        total["attention"] += 1
++        total["profile_attention" if context.attn_metadata is None else "decode_attention"] += 1
++        return attention(query, key, value, output, layer_name, *args, **kwargs)
++
++    frontend = SimpleNamespace(
++        nn=torch.nn, cat=torch.cat, chunk=torch.chunk, empty_like=torch.empty_like,
++        rsqrt=torch.rsqrt, zeros=torch.zeros, device=torch.device, bfloat16=torch.bfloat16,
++        float32=torch.float32, int64=torch.int64,
++        ops=SimpleNamespace(vllm=SimpleNamespace(unified_attention_with_output=checked_attention)),
++    )
++    execute = bind_vllm_decoder(
++        program, frontend, lambda target: bind_single_cuda_device_effect(torch, target),
++        rotary_effect, run_pure, split_before=(mlp_start, mlp_end),
++    )
++
++    def recorded_forward(self, input_ids, positions, intermediate_tensors=None, inputs_embeds=None):
++        assert not self.do_not_compile
++        assert self.vllm_config.compilation_config.level == CompilationLevel.PIECEWISE
++        assert "_jittor_decoder_compiled_callable" in self.__dict__
++        assert intermediate_tensors is None and inputs_embeds is not None
++        assert self.config.hidden_size == 2048
++        assert self.start_layer == 0 and self.end_layer == 36
++        assert self.quant_config is None and not self.aux_hidden_state_layers
++        assert positions.ndim == 2 and positions.shape[0] == 3
++        assert inputs_embeds.ndim == 2 and inputs_embeds.shape == (positions.shape[1], 2048)
++        assert inputs_embeds.device.type == positions.device.type == "cuda"
++        previous = total.copy()
++        result, = execute(*resolve({"self": self, "inputs_embeds": inputs_embeds, "positions": positions}))
++        assert total["attention"] - previous["attention"] == 36
++        assert total["pure_regions"] - previous["pure_regions"] == 113
++        assert total["rotary"] - previous["rotary"] == 72
++        assert result.device.type == "cuda" and tuple(result.shape) == (positions.shape[1], 2048)
++        total["forward"] += 1
++        with event_log.open("a", encoding="utf-8") as stream:
++            stream.write(json.dumps({"tokens": positions.shape[1], "region_cuda_graph_replays": captures.replays, "capture_refusals": captures.refusals, **total})+"\n")
++        return result
++
++    recorded_forward._jittor_fx_lowered = True
++    model_class.forward = recorded_forward
+--- a/vllm/model_executor/models/qwen2.py
++++ b/vllm/model_executor/models/qwen2.py
+@@ -521,3 +521,11 @@
+                            if self.config.tie_word_embeddings else None),
+         )
+         return loader.load_weights(weights)
++
++
++# Opt-in verified-model graph execution for the official evaluation run.
++import os as _jittor_os
++
++if _jittor_os.environ.get("JT_VLLM_FULL_FX_GRAPH"):
++    from .jittor_observed_decoder import install as _install_jittor_observed_decoder
++    _install_jittor_observed_decoder(Qwen2Model)
+--- a/vllm/platforms/cuda.py
++++ b/vllm/platforms/cuda.py
+@@ -187,6 +187,13 @@
+         from vllm.config import CUDAGraphMode
+ 
+         compilation_config = vllm_config.compilation_config
++        if model_config is not None and os.environ.get("JT_VLLM_OBSERVED_COMPILE") == "1":
++            if not getattr(torch, "owner", None) or model_config.enforce_eager:
++                raise RuntimeError("Observed decoder mode requires the Jittor vLLM frontend and compilation enabled")
++            # Jittor records pure decoder regions itself. The vLLM runner's
++            # outer capture would freeze the attention/KV dispatch between them.
++            compilation_config.cudagraph_mode = CUDAGraphMode.NONE
++
+         if (envs.VLLM_ALL2ALL_BACKEND == "deepep_high_throughput"
+                 and parallel_config.data_parallel_size > 1
+                 and compilation_config.cudagraph_mode != CUDAGraphMode.NONE):
