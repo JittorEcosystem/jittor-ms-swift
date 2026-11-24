@@ -2180,10 +2180,16 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Partially verified | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-200537.md) | Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [Bounded result](cuda-evidence/qwen3-reasoning-parser-200537.md) |
 <a id="examples-train-multimodal-audio-sh"></a>
 
 ## Audio-model fine-tuning
