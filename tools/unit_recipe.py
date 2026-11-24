@@ -32,6 +32,62 @@ def default_framework_archives(pin, root=ROOT):
     }
 
 
+def _public_base_compatibility(root, config, profile, profile_sha256):
+    relative = 'support/ascend-unit-public-base-compatibility.json'
+    path = Path(root) / relative
+    if not path.is_file() or path.is_symlink():
+        raise ValueError('Ascend local unit profile does not extend the declared public recipe')
+    payload = path.read_bytes()
+    lock = json.loads(payload)
+    independent_bundle = profile['source_bundle']
+    expected = {
+        'schema_version': 1,
+        'scope': 'independent-ascend-public-base-compatibility',
+        'public_framework_source_commit': config['framework_source_commit'],
+        'original_default_framework_source_commit': profile['base_framework_source_commit'],
+        'vendor_framework_source_commit': profile['framework_source_commit'],
+        'swift_upstream_commit': config.get('upstream_commit'),
+        'ascend_unit_recipe_sha256': profile_sha256,
+        'source_bundle': independent_bundle,
+    }
+    if (not isinstance(lock, dict) or type(lock.get('schema_version')) is not int
+            or independent_bundle.get('distribution') != 'public-base-git-delta-bundle'
+            or any(lock.get(key) != value for key, value in expected.items())):
+        raise ValueError('Ascend public-base compatibility lock differs from the selected source')
+    evidence_scope = {
+        'selected_vendor_recipe_only': True,
+        'public_default_installation_or_device_acceptance_claimed': False,
+        'public_vendor_core_equivalence_claimed': False,
+        'historical_results_promoted': False,
+    }
+    audit = lock.get('source_audit')
+    if (any(lock.get(key) is not value for key, value in evidence_scope.items())
+            or not isinstance(audit, dict)
+            or re.fullmatch(r'[a-z0-9-]+/[a-z0-9-]+\.json', str(audit.get('artifact', ''))) is None
+            or re.fullmatch('[0-9a-f]{64}', str(audit.get('sha256', ''))) is None):
+        raise ValueError('Missing bounded Ascend public-base source audit')
+
+    review = lock.get('source_review')
+    tree_fields = ('public_framework_tree', 'original_default_framework_tree', 'vendor_framework_tree',
+                   'vendor_parent_commit', 'original_default_and_vendor_merge_base', 'integrated_sdk_base',
+                   'authenticated_sdk_main')
+    pins = ('public_framework_source_commit', 'original_default_framework_source_commit',
+            'vendor_framework_source_commit', 'swift_upstream_commit')
+    if (not isinstance(review, dict)
+            or any(re.fullmatch('[0-9a-f]{40}', str(lock[key])) is None for key in pins)
+            or any(re.fullmatch('[0-9a-f]{40}', str(review.get(key, ''))) is None for key in tree_fields)
+            or review.get('public_framework_parent_commit') != lock['original_default_framework_source_commit']
+            or review.get('vendor_bundle_prerequisite_is_ancestor') is not True
+            or review.get('original_default_is_vendor_ancestor') is not False
+            or review.get('vendor_is_original_default_ancestor') is not False):
+        raise ValueError('Invalid independent Ascend public-base source review')
+    changed = review.get('public_default_changed_paths')
+    if (not isinstance(changed, list) or not changed
+            or any(not isinstance(value, str) or not value.startswith('src/') for value in changed)):
+        raise ValueError('Missing reviewed public core changes')
+    return {'lock': lock, 'path': relative, 'sha256': hashlib.sha256(payload).hexdigest()}
+
+
 def candidate_recipe(config, device, root=ROOT):
     result=copy.deepcopy(config)
     if device!='ascend':
@@ -42,8 +98,7 @@ def candidate_recipe(config, device, root=ROOT):
     if (profile.get('schema_version')!=1 or profile.get('device')!='ascend'
             or profile.get('scope')!='official-unit-tests'
             or not isinstance(profile.get('id'),str) or not profile['id']
-            or profile.get('local_source_required') is not True
-            or profile.get('base_framework_source_commit')!=config['framework_source_commit']):
+            or profile.get('local_source_required') is not True):
         raise ValueError('Ascend local unit profile does not extend the declared public recipe')
     pin=profile.get('framework_source_commit')
     if (not isinstance(pin,str) or re.fullmatch('[0-9a-f]{40}',pin) is None
@@ -64,9 +119,12 @@ def candidate_recipe(config, device, root=ROOT):
                    or '..' in name.split('/') or not isinstance(digest,str)
                    or re.fullmatch('[0-9a-f]{64}',digest) is None for name,digest in changed.items())):
         raise ValueError('Missing relative source-file hashes for the local Ascend change')
-    result['framework_source_commit']=pin
-    return result,{'profile':profile,'path':'support/ascend-unit-recipe.json',
-                   'sha256':hashlib.sha256(payload).hexdigest()}
+    receipt = {'profile': profile, 'path': 'support/ascend-unit-recipe.json',
+               'sha256': hashlib.sha256(payload).hexdigest()}
+    if profile.get('base_framework_source_commit') != config['framework_source_commit']:
+        receipt['public_base_compatibility'] = _public_base_compatibility(root, config, profile, receipt['sha256'])
+    result['framework_source_commit'] = pin
+    return result, receipt
 
 
 def validate_installed_changes(provenance, identities):

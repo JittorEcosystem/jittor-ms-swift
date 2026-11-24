@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
   "scope": "default-official-unit-recipe",
-  "framework_source_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
-  "archive_sha256": "e3750690f5f4fa70d9e3fe8b3b6869ccc7dc5fdaa9cf358642d048ef6a874d60"
+  "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "archive_sha256": "d45864521f6107b634eb11f19f9d74a6bd8a87a02bd8d092e72f74fb08349989"
 }

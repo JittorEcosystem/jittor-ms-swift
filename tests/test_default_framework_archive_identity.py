@@ -17,8 +17,9 @@ from protocol_runtime import _distribution_identity, validate_framework_identity
 from unit_recipe import default_framework_archives
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '507742d6c03fcad9a8609d078811dc5c4f7eea00'
+PIN = '4b92e2e735942dc234b80c2c058a1092a4bfe7fb'
 CORE_URL = f'https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/{PIN}'
+ARCHIVE_SHA256 = 'd45864521f6107b634eb11f19f9d74a6bd8a87a02bd8d092e72f74fb08349989'
 
 
 def _digest(data):
@@ -64,12 +65,9 @@ def test_default_archive_lock_exposes_only_exact_pinned_core_and_compat():
     archives = default_framework_archives(PIN, root=ROOT)
     assert set(archives) == {'jittor', 'jittor-compat'}
     assert archives['jittor'] == {
-        'url': CORE_URL, 'sha256': archives['jittor']['sha256'], 'subdirectory': None}
+        'url': CORE_URL, 'sha256': ARCHIVE_SHA256, 'subdirectory': None}
     assert archives['jittor-compat'] == {
-        'url': CORE_URL, 'sha256': archives['jittor-compat']['sha256'], 'subdirectory': 'compat'}
-    for item in archives.values():
-        assert len(item['sha256']) == 64
-        assert all(c in '0123456789abcdef' for c in item['sha256'])
+        'url': CORE_URL, 'sha256': ARCHIVE_SHA256, 'subdirectory': 'compat'}
     assert default_framework_archives('0' * 40, root=ROOT) == {}
 
 

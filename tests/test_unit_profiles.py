@@ -182,7 +182,7 @@ def test_launcher_transports_profile_and_rejects_an_unbound_success(modern_insta
  from _installation_receipts import host_installation_receipt
  import asset_access
  def worker(command,output,kwargs):
-  options=json.loads(command[-1]);assert options[-1]==NAME and options[3]==[FILES[0]]
+  options=json.loads(command[-1]);assert options[9]==NAME and options[3]==[FILES[0]]
   r=host_installation_receipt(tmp_path) if missing else receipt(modern_installation)
   policy=asset_access.policy(environ=kwargs['env']);r.update(exit_code=0,asset_access_policy_before=policy,asset_access_policy_after=policy)
   output.write_text(json.dumps(r),encoding='utf-8');return SimpleNamespace(returncode=0)
