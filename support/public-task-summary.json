@@ -1002,7 +1002,19 @@
       "devices": {}
     },
     "examples/train/multimodal/ocr.sh": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [
+            {
+              "model": "Qwen2.5-VL-7B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/multimodal/video.sh": {
       "devices": {
