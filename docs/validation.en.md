@@ -426,7 +426,7 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input | Bounded CPU case passed | [Bounded CPU merge evidence](cuda-evidence/merge-lora-simpo-cpu.md) | Program GPUs: 0, although the allocation included one. This does not update the separate historical CUDA configuration; the earlier pre-export CUDA failure remains. |
-| NVIDIA / CUDA | Fixed merge_lora.sh; local Qwen2-0.5B SimPO checkpoint-4, FP32 eager, actual CUDA export and fresh reload | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh)<br>[Separate adapted batch: merge-lora-simpo-cuda](#adaptation-execution-merge-lora-simpo-cuda) | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Fixed merge_lora.sh; local Qwen2-0.5B SimPO checkpoint-4, FP32 eager, actual CUDA export and fresh reload | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh)<br>[Separate adapted batch: merge-lora-simpo-cuda](#adaptation-execution-merge-lora-simpo-cuda) | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-export-merge-lora-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -1118,7 +1118,7 @@ Limit: Pure cpo_alpha 0 SimPO and the original 3B, BF16, two-GPU DeepSpeed and r
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-eval-train-eval); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1126,7 +1126,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -1589,7 +1589,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | BAAI/bge-reranker-v2-m3 FP32, Qwen3-Reranker-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2309,7 +2309,7 @@ Limit: Original Math-1.5B/Numina/80GB recipe and multi-GPU untested.
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muon-sh); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2317,7 +2317,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2332,7 +2332,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-optimizer-muonclip-sh); batch detail pending | Historical reuse needs recheck against this repository. |
 
@@ -2340,7 +2340,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2440,7 +2440,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-bone); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2448,7 +2448,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2568,7 +2568,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-lora-ga); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2576,7 +2576,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Qwen2-0.5B; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2614,7 +2614,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-olora); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2622,7 +2622,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2637,7 +2637,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa); batch detail pending | A selected configuration passed on the current Jittor/compat/Swift source pins. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
+| NVIDIA / CUDA | Selected configuration in fixed prior record; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-tuners-pissa); batch detail pending | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2645,7 +2645,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on current source pins only; full L1–L4 and integrated package unverified |
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -3151,7 +3151,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-3B-Instruct BF16; single RTX 4090; Jittor/compat candidate `7d190460`; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Candidate CUDA evidence](../support/evidence/self-cognition-qwen25-candidate-cuda.md) | All four official entrypoints passed on the candidate: two 94-step LoRA runs with nonzero updates, followed by checkpoint reload and representative inference. Native PyTorch CUDA completed the same workflows. The repository default Jittor/compat pins and parameter-level L2 remain unverified. |
+| NVIDIA / CUDA | Qwen2.5-3B-Instruct BF16; single RTX 4090; tested Jittor/compat pin `4b92e2e`; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified | [Default-installation CUDA evidence](../support/evidence/self-cognition-qwen25-default-cuda.md) | All four official entrypoints passed on the default installation at the recorded pins. Both 94-step LoRA runs produced nonzero updates and their checkpoints reloaded for the original inference prompts. Parameter-level L2 and performance remain unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -3162,10 +3162,10 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/notebook/qwen2_5-self-cognition/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/sft.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
-| [`examples/notebook/qwen2_5-self-cognition/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
-| [`examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
-| [`examples/notebook/qwen2_5-self-cognition/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-candidate-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/sft.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-default-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.sh) | [Bounded result](../support/evidence/self-cognition-qwen25-default-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/self-cognition-sft.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-default-cuda.md) |
+| [`examples/notebook/qwen2_5-self-cognition/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-self-cognition/infer.ipynb) | [Bounded result](../support/evidence/self-cognition-qwen25-default-cuda.md) |
 <a id="examples-notebook-qwen2-5-vl-grounding"></a>
 
 ## Visual grounding notebook

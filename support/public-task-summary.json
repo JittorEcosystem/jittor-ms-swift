@@ -1339,7 +1339,7 @@
     "examples/notebook/qwen2_5-self-cognition": {
       "devices": {
         "cuda": {
-          "status": "partial",
+          "status": "tested",
           "config_count": null,
           "configurations": [
             {
