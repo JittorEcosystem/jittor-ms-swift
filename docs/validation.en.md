@@ -842,7 +842,7 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[Original Qwen2.5 GPTQ evidence](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[Reward GPTQ evidence](cuda-evidence/quantize-gptq-reward-local.md) | Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured. |
+| NVIDIA / CUDA | Four BNB NF4 configurations, three GPTQ configurations and the official Qwen2.5-3B FP8 example; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[Original Qwen2.5 GPTQ evidence](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[Reward GPTQ evidence](cuda-evidence/quantize-gptq-reward-local.md)<br>[Official Qwen2.5 FP8 evidence](cuda-evidence/quantize-fp8-qwen25-local.md) | Eight configurations have bounded L1/L2/L4 evidence across seven of the 18 fixed scripts. The FP8 run executed the original shell file. The earlier BNB and GPTQ runs used equivalent adapted commands. Eleven scripts remain unverified. Export-only L3 is inapplicable. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -853,12 +853,13 @@ Previously published selected entrypoint evidence (bounded to each linked config
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-bert-local.md) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen25-local.md) |
+| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen25-local.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
-The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.
+The FP8 run executed the original shell file. See the evidence for the commands and scope of each result.
 
 Selected configurations:
 

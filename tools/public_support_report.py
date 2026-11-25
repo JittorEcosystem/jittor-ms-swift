@@ -71,6 +71,7 @@ PUBLISHED_OFFICIAL_CASES = {
     'examples/export/quantize': [
         ('examples/export/quantize/bert/bnb.sh', 'quantize-bnb-bert-local.md'),
         ('examples/export/quantize/bnb.sh', 'quantize-bnb-qwen25-local.md'),
+        ('examples/export/quantize/fp8.sh', 'quantize-fp8-qwen25-local.md'),
         ('examples/export/quantize/gptq.sh', 'quantize-gptq-qwen25-local.md'),
         ('examples/export/quantize/gptq_v2.sh', 'quantize-gptqv2-qwen25-local.md'),
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
@@ -221,7 +222,7 @@ def support(registry,titles,lock,english):
         for dev in DEVICES:
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             if key=='examples/export/quantize' and dev=='cuda' and registry['tasks'][key]['devices'].get(dev,{}).get('status')=='partial':
-                value='Partially verified · 6/18 cases' if english else '部分验证 · 6/18 例'
+                value='Partially verified · 7/18 cases' if english else '部分验证 · 7/18 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
             target = anchor(key)
@@ -362,9 +363,10 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
-                selected=('Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); '+revision if english else '四组选定 BNB NF4 配置及三组 GPTQ 配置（Qwen2.5 GPTQ v2、Qwen2.5 GPTQ、InternLM2 奖励模型 GPTQ）；'+revision)
+                selected=('Four BNB NF4 configurations, three GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、三组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'
-                boundary=('Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured.' if english else '七组选定配置有 L1/L2/旧工作流 L4 限定证据；仅导出的 L3 不适用。固定链接 18 个脚本中六个由同配方适配命令覆盖，并非逐字执行 shell。其余 12 个脚本未验证；此前 BERT GPTQ 与 FP8 失败仍是失败，公开性能未测。')
+                evidence+='<br>['+('Official Qwen2.5 FP8 evidence' if english else '官方 Qwen2.5 FP8 证据')+'](cuda-evidence/quantize-fp8-qwen25-local.md)'
+                boundary=('Eight configurations have bounded L1/L2/L4 evidence across seven of the 18 fixed scripts. The FP8 run executed the original shell file. The earlier BNB and GPTQ runs used equivalent adapted commands. Eleven scripts remain unverified. Export-only L3 is inapplicable.' if english else '八组配置有 L1/L2/L4 限定证据，覆盖固定目录 18 个脚本中的 7 个。FP8 实际执行原 shell；早期 BNB 和 GPTQ 使用等效适配命令。其余 11 个脚本未验证。仅导出的 L3 不适用。')
             if dev=='cuda' and key=='examples/deploy/lora' and record['status']=='tested':
                 selected=('Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090' if english else 'Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090')
                 evidence=('['+('Official three-route CUDA evidence' if english else '官方三路 CUDA 证据')+'](cuda-evidence/lora-deploy-201829.md)<br>['+('Earlier Transformers evidence' if english else '早期 Transformers 证据')+'](cuda-evidence/lora-service-local.md)')
@@ -498,7 +500,7 @@ def validation(registry,titles,lock,english):
             if key=='examples/infer/demo_agent.py':
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
-                lines += ['', ('The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.' if english else '已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。'), '']
+                lines += ['', ('The FP8 run executed the original shell file. See the evidence for the commands and scope of each result.' if english else 'FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。'), '']
             elif key in ('examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
