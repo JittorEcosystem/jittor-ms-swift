@@ -857,6 +857,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen25-local.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [Bounded result](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
+| [`examples/export/quantize/mllm/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen35-local.md) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
