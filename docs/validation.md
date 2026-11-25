@@ -842,7 +842,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 四组 BNB NF4、三组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[原 Qwen2.5 GPTQ 证据](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[奖励模型 GPTQ 证据](cuda-evidence/quantize-gptq-reward-local.md)<br>[官方 Qwen2.5 FP8 证据](cuda-evidence/quantize-fp8-qwen25-local.md) | 八组配置有 L1/L2/L4 限定证据，覆盖固定目录 18 个脚本中的 7 个。FP8 实际执行原 shell；早期 BNB 和 GPTQ 使用等效适配命令。其余 11 个脚本未验证。仅导出的 L3 不适用。 |
+| NVIDIA / CUDA | 四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[原 Qwen2.5 GPTQ 证据](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[奖励模型 GPTQ 证据](cuda-evidence/quantize-gptq-reward-local.md)<br>[官方 Qwen2.5 FP8 证据](cuda-evidence/quantize-fp8-qwen25-local.md)<br>[官方 BERT GPTQ cuDNN 证据](cuda-evidence/quantize-gptq-bert-local.md) | 九组配置有范围限定的证据，覆盖固定目录 18 个脚本中的 8 个。Qwen2.5 FP8 和 BERT GPTQ 实际运行原 shell，BERT 证据限于双方使用 cuDNN SDPA 的配置。早期 BNB 和 GPTQ 使用等效适配命令。其余 10 个脚本未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -852,6 +852,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 官方入口 | 已公开结果 |
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-bert-local.md) |
+| [`examples/export/quantize/bert/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-bert-local.md#cudnn-sdpa) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen25-local.md) |
 | [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [限定结果](cuda-evidence/quantize-fp8-qwen25-local.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-qwen25-local.md) |
