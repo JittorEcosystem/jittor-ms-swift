@@ -691,7 +691,7 @@ Limit: Five other scripts in the linked directory remain unverified; prior Qwen2
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Original Qwen2.5-1.5B-Instruct single-GPU demo and Qwen3-8B two-GPU TP, BF16 | Verified · 2 configurations | [Jittor CUDA demo evidence](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md) | The adapted demo returned streamed text. The adapted two-GPU TP returned 2000 nonempty responses on the same ordered inputs as the native control. The evidence records both runtime configurations. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -702,7 +702,52 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [Bounded result](cuda-evidence/sglang-official-demo-v8.md) |
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [Bounded result](cuda-evidence/sglang-demo-201406.md) |
+| [`examples/infer/sglang/tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/tp.sh) | [Bounded result](cuda-evidence/sglang-tp-201477.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `sglang-demo-201406` | Qwen2.5-1.5B-Instruct, Official interactive Who are you? prompt with streaming and a 2048-token limit, BF16 on one RTX 4090, Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6 | Single-GPU native PyTorch control, with a nonempty streamed reply in each functional run | Selected CUDA streaming workflow passed functional acceptance; Scope is the adapted single-GPU configuration. TP, default pins and performance have separate validation scopes |
+| `sglang-tp-201477` | Qwen3-8B, 2000 Chinese Alpaca GPT-4 validation requests, 8192-token context, 2048-token generation limit, BF16 on two RTX 4090 GPUs, Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6 | Native PyTorch two-GPU control, with 2000 nonempty replies per backend and identical ordered inputs and labels | Selected CUDA two-GPU TP workflow and input equality passed; Scope is the adapted run. Sampled text equality and performance have separate validation scopes |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `sglang-demo-201406` | Build and check the SM89 kernel in the same Slurm step, then run the official demo.sh | The formal single-GPU step completed with a nonempty streamed reply from the original model and exit 0; [batch summary](#adaptation-execution-sglang-demo-201406) |
+| `sglang-tp-201477` | Build and check the SM89 kernel in the same Slurm step, then run the official tp.sh | Both TP ranks completed, Jittor returned 2000 nonempty responses and the step exited zero; [batch summary](#adaptation-execution-sglang-tp-201477) |
+
+<a id="adaptation-execution-sglang-demo-201406"></a>
+
+### Selected adapted batch: sglang-demo-201406
+
+Actual selected result: The formal single-GPU step completed with a nonempty streamed reply from the original model and exit 0. Selected CUDA streaming workflow passed functional acceptance.
+
+Configuration: Qwen2.5-1.5B-Instruct; Official interactive Who are you? prompt with streaming and a 2048-token limit; BF16 on one RTX 4090; Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6.
+
+Reference and tolerance: Single-GPU native PyTorch control, with a nonempty streamed reply in each functional run.
+
+Actual tool / command boundary: Build and check the SM89 kernel in the same Slurm step, then run the official demo.sh.
+
+Limit: Scope is the adapted single-GPU configuration. TP, default pins and performance have separate validation scopes.
+
+[Bounded local evidence](cuda-evidence/sglang-demo-201406.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-sglang-tp-201477"></a>
+
+### Selected adapted batch: sglang-tp-201477
+
+Actual selected result: Both TP ranks completed, Jittor returned 2000 nonempty responses and the step exited zero. Selected CUDA two-GPU TP workflow and input equality passed.
+
+Configuration: Qwen3-8B; 2000 Chinese Alpaca GPT-4 validation requests, 8192-token context, 2048-token generation limit; BF16 on two RTX 4090 GPUs; Swift ff512877, Jittor and compatibility runtime 2.0.2 with CUDA 13.0, SGLang 0.4.6.
+
+Reference and tolerance: Native PyTorch two-GPU control, with 2000 nonempty replies per backend and identical ordered inputs and labels.
+
+Actual tool / command boundary: Build and check the SM89 kernel in the same Slurm step, then run the official tp.sh.
+
+Limit: Scope is the adapted run. Sampled text equality and performance have separate validation scopes.
+
+[Bounded local evidence](cuda-evidence/sglang-tp-201477.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy inference
@@ -725,15 +770,25 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora)<br>[Bounded local evidence](cuda-evidence/lora-service-local.md) | L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open. |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090 | Verified · 1 configuration | [Official three-route CUDA evidence](cuda-evidence/lora-deploy-201829.md)<br>[Earlier Transformers evidence](cuda-evidence/lora-service-local.md) | The official server and client passed all three routes against a native PyTorch baseline at a 32,768-token context limit. Verification covers model routing and generated responses with a task-local runtime patch. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | [Bounded result](cuda-evidence/lora-deploy-201829.md) |
+| [`examples/deploy/lora/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/client.py) | [Bounded result](cuda-evidence/lora-deploy-201829.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
 
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | synthetic tiny Llama FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -2248,9 +2303,25 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, COCO 2014 captions | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/coco-caption-sft-200507-200716.md) | All 1,245 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/caption.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh) | [Bounded result](cuda-evidence/coco-caption-sft-200507-200716.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-caption-sh) |
 
 <a id="examples-train-multimodal-grounding-sh"></a>
 

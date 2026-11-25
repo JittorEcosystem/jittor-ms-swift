@@ -44,6 +44,11 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/deploy/lora': [
+        ('examples/deploy/lora/server.sh', 'lora-deploy-201829.md'),
+        ('examples/deploy/lora/client.py', 'lora-deploy-201829.md'),
+    ],
+    'examples/train/multimodal/caption.sh': [('examples/train/multimodal/caption.sh', 'coco-caption-sft-200507-200716.md')],
     'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
     'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
     'examples/train/multimodal/video.sh': [('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')],
@@ -73,7 +78,10 @@ PUBLISHED_OFFICIAL_CASES = {
     ],
     'examples/infer/demo_bert.py': [('examples/infer/demo_bert.py', 'bert-infer-r14.md')],
     'examples/infer/demo_vllm_reasoning_parser.py': [('examples/infer/demo_vllm_reasoning_parser.py', 'qwen3-reasoning-parser-200537.md')],
-    'examples/infer/sglang': [('examples/infer/sglang/demo.sh', 'sglang-official-demo-v8.md')],
+    'examples/infer/sglang': [
+        ('examples/infer/sglang/demo.sh', 'sglang-demo-201406.md'),
+        ('examples/infer/sglang/tp.sh', 'sglang-tp-201477.md'),
+    ],
     'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-201194.md'), ('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
     'examples/eval/vlm': [
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
@@ -103,6 +111,8 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/deploy/lora',
+    'examples/train/multimodal/caption.sh',
     'examples/eval/vlm',
     'examples/infer/demo_vllm_reasoning_parser.py',
     'examples/train/multimodal/audio.sh',
@@ -124,6 +134,7 @@ REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
     'examples/train/tuners/pissa',
     'examples/infer/demo_reranker.py',
     'examples/infer/demo_grounding.py',
+    'examples/infer/sglang',
     'examples/deploy/seq_cls',
     'examples/eval/llm',
     SELF_COGNITION_TASK,
@@ -349,6 +360,10 @@ def validation(registry,titles,lock,english):
                 selected=('Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); '+revision if english else '四组选定 BNB NF4 配置及三组 GPTQ 配置（Qwen2.5 GPTQ v2、Qwen2.5 GPTQ、InternLM2 奖励模型 GPTQ）；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'
                 boundary=('Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured.' if english else '七组选定配置有 L1/L2/旧工作流 L4 限定证据；仅导出的 L3 不适用。固定链接 18 个脚本中六个由同配方适配命令覆盖，并非逐字执行 shell。其余 12 个脚本未验证；此前 BERT GPTQ 与 FP8 失败仍是失败，公开性能未测。')
+            if dev=='cuda' and key=='examples/deploy/lora' and record['status']=='tested':
+                selected=('Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090' if english else 'Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090')
+                evidence=('['+('Official three-route CUDA evidence' if english else '官方三路 CUDA 证据')+'](cuda-evidence/lora-deploy-201829.md)<br>['+('Earlier Transformers evidence' if english else '早期 Transformers 证据')+'](cuda-evidence/lora-service-local.md)')
+                boundary=('The official server and client passed all three routes against a native PyTorch baseline at a 32,768-token context limit. Verification covers model routing and generated responses with a task-local runtime patch.' if english else '在 32768 token 上下文配置下，官方服务端和客户端的三条路由通过独立 PyTorch 对照。记录覆盖模型路由、生成响应及任务局部运行时补丁。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -372,6 +387,10 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts' if english else 'Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示')
                 evidence='['+('Selected CUDA parser evidence' if english else '单卡 CUDA 解析证据')+'](cuda-evidence/qwen3-reasoning-parser-200537.md)'
                 boundary=('Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays.' if english else '两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。')
+            if dev=='cuda' and key=='examples/infer/sglang' and record['status']=='tested':
+                selected=('Original Qwen2.5-1.5B-Instruct single-GPU demo and Qwen3-8B two-GPU TP, BF16' if english else '原始 Qwen2.5-1.5B-Instruct 单卡 demo 与 Qwen3-8B 双卡 TP，BF16')
+                evidence='['+('Jittor CUDA demo evidence' if english else 'Jittor CUDA demo 证据')+'](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md)'
+                boundary=('The adapted demo returned streamed text. The adapted two-GPU TP returned 2000 nonempty responses on the same ordered inputs as the native control. The evidence records both runtime configurations.' if english else '适配后的单卡 demo 返回流式回复。双卡 TP 生成 2000 条非空回复，输入顺序与原生对照一致。证据页记录两组实跑配置。')
             if dev=='cuda' and key=='examples/train/tuners/reft' and record['status']=='partial':
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
                 evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'
@@ -380,6 +399,10 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation' if english else 'Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/aishell-audio-sft-200465-200735.md)'
                 boundary=('All 1,241 steps, final evaluation of 143 rows and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,241 步训练、143 条最终评估样本与完整检查点。独立参数级数值对照未测。')
+            if dev=='cuda' and key=='examples/train/multimodal/caption.sh' and record['status']=='tested':
+                selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, COCO 2014 captions' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、COCO 2014 图像描述')
+                evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/coco-caption-sft-200507-200716.md)'
+                boundary=('All 1,245 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,245 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
             if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='tested':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/latex-ocr-sft-200466-200714.md)'
@@ -439,6 +462,8 @@ def validation(registry,titles,lock,english):
                 pass  # Three original entrypoints are complete for the selected local runtime.
             elif record['status']=='tested' and key in VERIFIED_OFFICIAL_CUDA_WORKFLOWS and dev=='cuda':
                 pass  # Each row already gives the tested source scope and remaining checks.
+            elif record['status']=='tested' and key=='examples/infer/sglang' and dev=='cuda':
+                pass  # Retain the two task-specific boundaries above.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
@@ -468,7 +493,7 @@ def validation(registry,titles,lock,english):
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
                 lines += ['', ('The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.' if english else '已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。'), '']
-            elif key in ('examples/deploy/bert', 'examples/deploy/seq_cls'):
+            elif key in ('examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and

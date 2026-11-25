@@ -691,7 +691,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 原始 Qwen2.5-1.5B-Instruct 单卡 demo 与 Qwen3-8B 双卡 TP，BF16 | 已验证 · 2 配置 | [Jittor CUDA demo 证据](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md) | 适配后的单卡 demo 返回流式回复。双卡 TP 生成 2000 条非空回复，输入顺序与原生对照一致。证据页记录两组实跑配置。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -702,7 +702,52 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [限定结果](cuda-evidence/sglang-official-demo-v8.md) |
+| [`examples/infer/sglang/demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/demo.sh) | [限定结果](cuda-evidence/sglang-demo-201406.md) |
+| [`examples/infer/sglang/tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/tp.sh) | [限定结果](cuda-evidence/sglang-tp-201477.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `sglang-demo-201406` | Qwen2.5-1.5B-Instruct, 官方交互请求 Who are you?，流式输出，上限 2048 token, BF16，单张 RTX 4090, Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6 | 单卡原生 PyTorch 对照，两次均生成非空流式回复，功能验收 | 选定 CUDA 流式工作流功能通过; 仅覆盖这组单卡适配配置，TP、默认依赖和性能各有独立验证范围 |
+| `sglang-tp-201477` | Qwen3-8B, Alpaca GPT-4 中文验证集 2000 条，8192 上下文，2048 生成上限, BF16，两张 RTX 4090, Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6 | 原生 PyTorch 双卡对照，两边各 2000 条非空回复，输入顺序与标签逐条一致 | 选定 CUDA 双卡 TP 工作流与输入一致性通过; 覆盖该适配配置，采样文本一致性和性能各有独立验证范围 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `sglang-demo-201406` | 同 Step 构建并校验 SM89 kernel，运行官方 demo.sh | 正式单卡 Step 完成，原模型生成非空流式回复，退出码 0; [批次摘要](#adaptation-execution-sglang-demo-201406) |
+| `sglang-tp-201477` | 同 Step 构建并校验 SM89 kernel，执行官方 tp.sh | 双 TP rank 完成，Jittor 生成 2000 条非空回复，退出码 0; [批次摘要](#adaptation-execution-sglang-tp-201477) |
+
+<a id="adaptation-execution-sglang-demo-201406"></a>
+
+### 选定适配批次：sglang-demo-201406
+
+实际选定结果：正式单卡 Step 完成，原模型生成非空流式回复，退出码 0. 选定 CUDA 流式工作流功能通过.
+
+配置：Qwen2.5-1.5B-Instruct; 官方交互请求 Who are you?，流式输出，上限 2048 token; BF16，单张 RTX 4090; Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6.
+
+对照与容差：单卡原生 PyTorch 对照，两次均生成非空流式回复，功能验收.
+
+实际工具 / 命令边界：同 Step 构建并校验 SM89 kernel，运行官方 demo.sh.
+
+限制：仅覆盖这组单卡适配配置，TP、默认依赖和性能各有独立验证范围.
+
+[本地限定证据](cuda-evidence/sglang-demo-201406.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-sglang-tp-201477"></a>
+
+### 选定适配批次：sglang-tp-201477
+
+实际选定结果：双 TP rank 完成，Jittor 生成 2000 条非空回复，退出码 0. 选定 CUDA 双卡 TP 工作流与输入一致性通过.
+
+配置：Qwen3-8B; Alpaca GPT-4 中文验证集 2000 条，8192 上下文，2048 生成上限; BF16，两张 RTX 4090; Swift ff512877，Jittor/compat 2.0.2 + CUDA 13.0，SGLang 0.4.6.
+
+对照与容差：原生 PyTorch 双卡对照，两边各 2000 条非空回复，输入顺序与标签逐条一致.
+
+实际工具 / 命令边界：同 Step 构建并校验 SM89 kernel，执行官方 tp.sh.
+
+限制：覆盖该适配配置，采样文本一致性和性能各有独立验证范围.
+
+[本地限定证据](cuda-evidence/sglang-tp-201477.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
 <a id="examples-infer-lmdeploy"></a>
 
 ## LMDeploy 推理
@@ -725,15 +770,25 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora)<br>[本地限定证据](cuda-evidence/lora-service-local.md) | L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090 | 已验证 · 1 配置 | [官方三路 CUDA 证据](cuda-evidence/lora-deploy-201829.md)<br>[早期 Transformers 证据](cuda-evidence/lora-service-local.md) | 在 32768 token 上下文配置下，官方服务端和客户端的三条路由通过独立 PyTorch 对照。记录覆盖模型路由、生成响应及任务局部运行时补丁。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | [限定结果](cuda-evidence/lora-deploy-201829.md) |
+| [`examples/deploy/lora/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/client.py) | [限定结果](cuda-evidence/lora-deploy-201829.md) |
+
+server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。
 
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | synthetic tiny Llama FP32; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
@@ -2248,9 +2303,25 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、COCO 2014 图像描述 | 已验证 · 1 配置 | [单卡训练证据](cuda-evidence/coco-caption-sft-200507-200716.md) | 验收 1,245 步训练、最终评估与完整检查点。独立参数级数值对照未测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/multimodal/caption.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh) | [限定结果](cuda-evidence/coco-caption-sft-200507-200716.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-multimodal-caption-sh) |
 
 <a id="examples-train-multimodal-grounding-sh"></a>
 

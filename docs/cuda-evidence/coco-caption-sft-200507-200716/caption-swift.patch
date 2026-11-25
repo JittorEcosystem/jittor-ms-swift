@@ -1,0 +1,24 @@
+diff --git a/swift/hub/hub.py b/swift/hub/hub.py
+index 91ca8e32..ecae4559 100644
+--- a/swift/hub/hub.py
++++ b/swift/hub/hub.py
+@@ -289,6 +289,19 @@ class MSHub(HubOperation):
+                      download_mode: Literal['force_redownload', 'reuse_dataset_if_exists'] = 'reuse_dataset_if_exists',
+                      token: Optional[str] = None,
+                      **kwargs):
++        if dataset_id == 'modelscope/coco_2014_caption' and os.environ.get('SWIFT_COCO2014_CAPTION_BUILDER'):
++            import hashlib
++            from pathlib import Path
++
++            from datasets import load_dataset
++
++            builder = Path(os.environ['SWIFT_COCO2014_CAPTION_BUILDER'])
++            expected = '2e3f18dde5ba3989e38561da0f0c056710959810d0d9d338e2b4b11b089bf359'
++            if hashlib.sha256(builder.read_bytes()).hexdigest() != expected:
++                raise ValueError('COCO 2014 Caption builder does not match the reviewed ModelScope source')
++            return load_dataset(
++                str(builder), name=subset_name, split=split, streaming=streaming,
++                download_mode=download_mode, trust_remote_code=True)
+         from modelscope import MsDataset
+         cls.try_login(token)
+         if revision is None or revision == 'main':
