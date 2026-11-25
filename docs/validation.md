@@ -842,7 +842,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 四组选定 BNB NF4 配置及三组 GPTQ 配置（Qwen2.5 GPTQ v2、Qwen2.5 GPTQ、InternLM2 奖励模型 GPTQ）；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[原 Qwen2.5 GPTQ 证据](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[奖励模型 GPTQ 证据](cuda-evidence/quantize-gptq-reward-local.md) | 七组选定配置有 L1/L2/旧工作流 L4 限定证据；仅导出的 L3 不适用。固定链接 18 个脚本中六个由同配方适配命令覆盖，并非逐字执行 shell。其余 12 个脚本未验证；此前 BERT GPTQ 与 FP8 失败仍是失败，公开性能未测。 |
+| NVIDIA / CUDA | 四组 BNB NF4、三组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[原 Qwen2.5 GPTQ 证据](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[奖励模型 GPTQ 证据](cuda-evidence/quantize-gptq-reward-local.md)<br>[官方 Qwen2.5 FP8 证据](cuda-evidence/quantize-fp8-qwen25-local.md) | 八组配置有 L1/L2/L4 限定证据，覆盖固定目录 18 个脚本中的 7 个。FP8 实际执行原 shell；早期 BNB 和 GPTQ 使用等效适配命令。其余 11 个脚本未验证。仅导出的 L3 不适用。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -853,12 +853,13 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 |---|---|
 | [`examples/export/quantize/bert/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bert/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-bert-local.md) |
 | [`examples/export/quantize/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen25-local.md) |
+| [`examples/export/quantize/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/fp8.sh) | [限定结果](cuda-evidence/quantize-fp8-qwen25-local.md) |
 | [`examples/export/quantize/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-qwen25-local.md) |
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [限定结果](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-reward-local.md) |
 
-已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。
+FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 
 已选配置：
 
@@ -2245,7 +2246,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-201834.md) | 两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，CUDA Graph 重放 7,902 次。 |
+| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡回执 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [复现入口](../tools/task_qwen3_reasoning_parser/run.sh) | 两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，交付入口 run.sh 的 CUDA Graph 重放 8,598 次。默认安装及性能未覆盖。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2259,11 +2260,27 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen3-8B BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+| `qwen3-reasoning-parser-201895` | Qwen3-8B, 官方非流式数值比较与流式加法请求，显式启用 thinking, BF16，单张 RTX 4090, Swift ff512877，vLLM 0.11.0，Jittor 77f8514f7 | 独立原生 PyTorch 2.8.0 与 vLLM 0.11.0；核对最终答案、推理通道和结束语义 | 功能与任务质量通过；无状态推理，训练恢复不适用；性能未测; 限该单卡配方和任务局部版本，默认安装及其他配置未验证 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-vllm-reasoning-parser-py) |
+| `qwen3-reasoning-parser-201895` | 新仓 run.sh 原样运行官方脚本；复现入口和依赖准备见证据页 | 两条原始请求通过，退出码 0，算子后端回退 0，CUDA Graph 重放 8,598 次; [批次摘要](#adaptation-execution-qwen3-reasoning-parser-201895) |
+
+<a id="adaptation-execution-qwen3-reasoning-parser-201895"></a>
+
+### 选定适配批次：qwen3-reasoning-parser-201895
+
+实际选定结果：两条原始请求通过，退出码 0，算子后端回退 0，CUDA Graph 重放 8,598 次. 功能与任务质量通过；无状态推理，训练恢复不适用；性能未测.
+
+配置：Qwen3-8B; 官方非流式数值比较与流式加法请求，显式启用 thinking; BF16，单张 RTX 4090; Swift ff512877，vLLM 0.11.0，Jittor 77f8514f7.
+
+对照与容差：独立原生 PyTorch 2.8.0 与 vLLM 0.11.0；核对最终答案、推理通道和结束语义.
+
+实际工具 / 命令边界：新仓 run.sh 原样运行官方脚本；复现入口和依赖准备见证据页.
+
+限制：限该单卡配方和任务局部版本，默认安装及其他配置未验证.
+
+[本地限定证据](cuda-evidence/qwen3-reasoning-parser-201895.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-multimodal-audio-sh"></a>
 

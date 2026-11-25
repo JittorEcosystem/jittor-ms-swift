@@ -7,6 +7,16 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'qwen3-reasoning-parser-201895': (
+        'Qwen3-8B',
+        'Original non-streaming comparison and streaming addition prompts with thinking enabled',
+        'BF16 on one RTX 4090',
+        'Swift ff512877, vLLM 0.11.0, Jittor 77f8514f7',
+        'Independent native PyTorch 2.8.0 and vLLM 0.11.0, checking answers, reasoning channels and completion',
+        'Published run.sh executed the unchanged official script; see the evidence page for the recipe',
+        'Both prompts passed, exit 0, zero operator backend fallbacks and 8,598 CUDA Graph replays',
+        'Workflow and task quality passed. Training and resume do not apply to stateless inference. Performance unmeasured',
+        'Scope is the selected single-GPU recipe and task-local versions. Default installation and other configurations remain unverified'),
     'sglang-tp-201477': (
         'Qwen3-8B',
         '2000 Chinese Alpaca GPT-4 validation requests, 8192-token context, 2048-token generation limit',
@@ -347,6 +357,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('qwen3-reasoning-parser-201895', 'cuda-evidence/qwen3-reasoning-parser-201895.json'),
             ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
             ('sglang-demo-201406', 'cuda-evidence/sglang-demo-201406.md'),
             ('sglang-tp-201477', 'cuda-evidence/sglang-tp-201477.md'),

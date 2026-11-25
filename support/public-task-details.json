@@ -542,6 +542,21 @@
       "source": "cuda-evidence/merge-lora-simpo-cuda.md"
     },
     {
+      "task": "examples/infer/demo_vllm_reasoning_parser.py",
+      "id": "qwen3-reasoning-parser-201895",
+      "device": "cuda",
+      "model": "Qwen3-8B",
+      "input": "官方非流式数值比较与流式加法请求，显式启用 thinking",
+      "precision": "BF16，单张 RTX 4090",
+      "version": "Swift ff512877，vLLM 0.11.0，Jittor 77f8514f7",
+      "reference": "独立原生 PyTorch 2.8.0 与 vLLM 0.11.0；核对最终答案、推理通道和结束语义",
+      "tool": "新仓 run.sh 原样运行官方脚本；复现入口和依赖准备见证据页",
+      "result": "两条原始请求通过，退出码 0，算子后端回退 0，CUDA Graph 重放 8,598 次",
+      "levels": "功能与任务质量通过；无状态推理，训练恢复不适用；性能未测",
+      "limit": "限该单卡配方和任务局部版本，默认安装及其他配置未验证",
+      "source": "cuda-evidence/qwen3-reasoning-parser-201895.json"
+    },
+    {
       "task": "examples/infer/sglang",
       "id": "sglang-demo-201406",
       "device": "cuda",
