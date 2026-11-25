@@ -2245,7 +2245,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-201834.md) | 两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，CUDA Graph 重放 7,902 次。 |
+| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡回执 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [复现入口](../tools/task_qwen3_reasoning_parser/run.sh) | 两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，交付入口 run.sh 的 CUDA Graph 重放 8,598 次。默认安装及性能未覆盖。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2259,11 +2259,27 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen3-8B BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+| `qwen3-reasoning-parser-201895` | Qwen3-8B, 官方非流式数值比较与流式加法请求，显式启用 thinking, BF16，单张 RTX 4090, Swift ff512877，vLLM 0.11.0，Jittor 77f8514f7 | 独立原生 PyTorch 2.8.0 与 vLLM 0.11.0；核对最终答案、推理通道和结束语义 | 功能与任务质量通过；无状态推理，训练恢复不适用；性能未测; 限该单卡配方和任务局部版本，默认安装及其他配置未验证 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-vllm-reasoning-parser-py) |
+| `qwen3-reasoning-parser-201895` | 新仓 run.sh 原样运行官方脚本；复现入口和依赖准备见证据页 | 两条原始请求通过，退出码 0，算子后端回退 0，CUDA Graph 重放 8,598 次; [批次摘要](#adaptation-execution-qwen3-reasoning-parser-201895) |
+
+<a id="adaptation-execution-qwen3-reasoning-parser-201895"></a>
+
+### 选定适配批次：qwen3-reasoning-parser-201895
+
+实际选定结果：两条原始请求通过，退出码 0，算子后端回退 0，CUDA Graph 重放 8,598 次. 功能与任务质量通过；无状态推理，训练恢复不适用；性能未测.
+
+配置：Qwen3-8B; 官方非流式数值比较与流式加法请求，显式启用 thinking; BF16，单张 RTX 4090; Swift ff512877，vLLM 0.11.0，Jittor 77f8514f7.
+
+对照与容差：独立原生 PyTorch 2.8.0 与 vLLM 0.11.0；核对最终答案、推理通道和结束语义.
+
+实际工具 / 命令边界：新仓 run.sh 原样运行官方脚本；复现入口和依赖准备见证据页.
+
+限制：限该单卡配方和任务局部版本，默认安装及其他配置未验证.
+
+[本地限定证据](cuda-evidence/qwen3-reasoning-parser-201895.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-multimodal-audio-sh"></a>
 
