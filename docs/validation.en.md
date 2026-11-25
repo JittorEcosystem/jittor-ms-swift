@@ -2245,7 +2245,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Verified · 1 configuration | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-201834.md) | Both original requests passed against an independent native vLLM run. The Jittor task-local adapter recorded zero backend fallbacks and 7,902 CUDA Graph replays. |
+| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Verified · 1 configuration | [GPU receipt 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [Reproduction](../tools/task_qwen3_reasoning_parser/run.sh) | Both original requests passed against an independent native vLLM run. The Jittor task-local adapter recorded zero backend fallbacks and 8,598 CUDA Graph replays with the delivered run.sh. Default installation and performance are outside this result. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2259,11 +2259,27 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | Qwen3-8B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+| `qwen3-reasoning-parser-201895` | Qwen3-8B, Original non-streaming comparison and streaming addition prompts with thinking enabled, BF16 on one RTX 4090, Swift ff512877, vLLM 0.11.0, Jittor 77f8514f7 | Independent native PyTorch 2.8.0 and vLLM 0.11.0, checking answers, reasoning channels and completion | Workflow and task quality passed. Training and resume do not apply to stateless inference. Performance unmeasured; Scope is the selected single-GPU recipe and task-local versions. Default installation and other configurations remain unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-vllm-reasoning-parser-py) |
+| `qwen3-reasoning-parser-201895` | Published run.sh executed the unchanged official script; see the evidence page for the recipe | Both prompts passed, exit 0, zero operator backend fallbacks and 8,598 CUDA Graph replays; [batch summary](#adaptation-execution-qwen3-reasoning-parser-201895) |
+
+<a id="adaptation-execution-qwen3-reasoning-parser-201895"></a>
+
+### Selected adapted batch: qwen3-reasoning-parser-201895
+
+Actual selected result: Both prompts passed, exit 0, zero operator backend fallbacks and 8,598 CUDA Graph replays. Workflow and task quality passed. Training and resume do not apply to stateless inference. Performance unmeasured.
+
+Configuration: Qwen3-8B; Original non-streaming comparison and streaming addition prompts with thinking enabled; BF16 on one RTX 4090; Swift ff512877, vLLM 0.11.0, Jittor 77f8514f7.
+
+Reference and tolerance: Independent native PyTorch 2.8.0 and vLLM 0.11.0, checking answers, reasoning channels and completion.
+
+Actual tool / command boundary: Published run.sh executed the unchanged official script; see the evidence page for the recipe.
+
+Limit: Scope is the selected single-GPU recipe and task-local versions. Default installation and other configurations remain unverified.
+
+[Bounded local evidence](cuda-evidence/qwen3-reasoning-parser-201895.json). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-multimodal-audio-sh"></a>
 

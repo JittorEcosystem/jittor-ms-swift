@@ -224,7 +224,12 @@ def support(registry,titles,lock,english):
                 value='Partially verified · 6/18 cases' if english else '部分验证 · 6/18 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
-            cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
+            target = anchor(key)
+            if (key == 'examples/infer/demo_vllm_reasoning_parser.py' and dev == 'cuda'
+                    and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'tested'):
+                value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
+                target = 'adaptation-execution-qwen3-reasoning-parser-201895'
+            cells.append('['+value+'](validation'+suffix+'.md#'+target+')')
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
             task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
@@ -385,8 +390,9 @@ def validation(registry,titles,lock,english):
                 boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
             if dev=='cuda' and key=='examples/infer/demo_vllm_reasoning_parser.py' and record['status']=='tested':
                 selected=('Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts' if english else 'Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示')
-                evidence='['+('Selected CUDA parser evidence' if english else '单卡 CUDA 解析证据')+'](cuda-evidence/qwen3-reasoning-parser-201834.md)'
-                boundary=('Both original requests passed against an independent native vLLM run. The Jittor task-local adapter recorded zero backend fallbacks and 7,902 CUDA Graph replays.' if english else '两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，CUDA Graph 重放 7,902 次。')
+                evidence=('[GPU receipt 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [Reproduction](../tools/task_qwen3_reasoning_parser/run.sh)'
+                          if english else '[单卡回执 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [复现入口](../tools/task_qwen3_reasoning_parser/run.sh)')
+                boundary=('Both original requests passed against an independent native vLLM run. The Jittor task-local adapter recorded zero backend fallbacks and 8,598 CUDA Graph replays with the delivered run.sh. Default installation and performance are outside this result.' if english else '两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，交付入口 run.sh 的 CUDA Graph 重放 8,598 次。默认安装及性能未覆盖。')
             if dev=='cuda' and key=='examples/infer/sglang' and record['status']=='tested':
                 selected=('Original Qwen2.5-1.5B-Instruct single-GPU demo and Qwen3-8B two-GPU TP, BF16' if english else '原始 Qwen2.5-1.5B-Instruct 单卡 demo 与 Qwen3-8B 双卡 TP，BF16')
                 evidence='['+('Jittor CUDA demo evidence' if english else 'Jittor CUDA demo 证据')+'](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md)'
