@@ -25,3 +25,11 @@ The sampler uses vLLM's Torch API implementation when FlashInfer is unavailable.
 4. The recipe enables thinking and sets the context to 16,384 tokens, the batch limit to 2,048 tokens and the sequence limit to four. It preserves the official model, prompts, temperature 0.7 and 8,192-token request limit.
 
 中文复现步骤。先准备 Python 3.11、单卡 CUDA、官方 vLLM wheel、表中指定的 Jittor 提交及应用 eval 导入补丁后的 Swift 源码。填入上述五个绝对路径，在单卡分配内运行 `run.sh`。模型和原例程均作哈希检查，原始日志写入仓外。原生对照在独立环境运行 `native.py`，然后用 `compare.py` 核验两份日志。该配方的 thinking 与容量限制是明确的单卡配置，仓库默认安装及其他模型、版本和设备不在本次验收范围内。
+
+## Delivered entry verification / 交付入口复测
+
+The published runner from downstream commit `4681c7e1aceac85e404b48b156d96872545792f7` ran unchanged on one RTX 4090. Slurm step `201895.0` completed in 22 minutes 8 seconds with exit code 0. Both output channels and answers passed against the preserved native reference `201791.0`. This run recorded 2,874 decoder forwards, 8,598 CUDA Graph replays, zero Jittor backend fallbacks and five passing process audits.
+
+新仓交付提交中的 `run.sh` 原样在一张 RTX 4090 上完成端到端复测。作业 `201895.0` 耗时 22 分 8 秒，退出码为 0。两条请求的返回通道和答案均通过复用的原生对照 `201791.0`。实测 2,874 次解码前向、8,598 次 CUDA Graph 重放、Jittor 算子后端回退 0，5 个进程审计均通过。
+
+[End-to-end receipt and 19 original artifact hashes / 端到端回执与 19 份原始产物哈希](qwen3-reasoning-parser-201895.json).

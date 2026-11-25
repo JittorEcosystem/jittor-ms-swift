@@ -1,0 +1,77 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "downstream_tested_commit": "4681c7e1aceac85e404b48b156d96872545792f7",
+  "jittor_commit": "77f8514f7f355cf436d64ea531a37791dc9f29fd",
+  "workflow": {
+    "entry": "tools/task_qwen3_reasoning_parser/run.sh",
+    "entry_sha256": "dd1115aa3f9e5aff287f5703ba09feca6a7052f10149e6dabec3a6be070e322d",
+    "step": "201895.0",
+    "elapsed_seconds": 1328,
+    "status": "pass",
+    "exit_code": 0,
+    "gpus": 1,
+    "device": "NVIDIA GeForce RTX 4090, 24564 MiB, 580.178.04",
+    "process_audits": 5
+  },
+  "native_reference_step": "201791.0",
+  "comparison": {
+    "jittor": {
+      "nonstream_reasoning": true,
+      "nonstream_answer": true,
+      "nonstream_stop": true,
+      "stream_reasoning": true,
+      "stream_answer": true,
+      "content_has_no_thinking_tags": true,
+      "stream_complete": true
+    },
+    "native": {
+      "nonstream_reasoning": true,
+      "nonstream_answer": true,
+      "nonstream_stop": true,
+      "stream_reasoning": true,
+      "stream_answer": true,
+      "content_has_no_thinking_tags": true,
+      "stream_complete": true
+    }
+  },
+  "runtime": {
+    "forward": 2874,
+    "attention": 103464,
+    "pure_regions": 106338,
+    "profile_attention": 72,
+    "decode_attention": 103392,
+    "region_cuda_graph_replays": 8598,
+    "backend_fallback_count": 0,
+    "original_sha256": "91a9cedc6c4c81e615e3ca38cfd3470d4c2712ca77c1bc0d15ca277a005f42a1",
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 2048
+  },
+  "delivery_inputs_sha256": {
+    "tools/task_qwen3_reasoning_parser/run.sh": "dd1115aa3f9e5aff287f5703ba09feca6a7052f10149e6dabec3a6be070e322d",
+    "tools/task_qwen3_reasoning_parser/entry.py": "11ee5f9726c0b681afa4a90ae9bf820625dec8bcc7752d97fa980752fcba3f4d",
+    "tools/task_qwen3_reasoning_parser/compare.py": "42f418319ebe7a2ecd8f17197843076d0b90000d77afbed55b36899c406190fe",
+    "tools/task_qwen3_reasoning_parser/model.sha256": "5beb88e8528ede1fb3af84d501410d59b13e6d85cd02b41ac0d0711c209f1e90",
+    "tools/task_qwen3_reasoning_parser/qwen3-fx-graph.json.gz": "a9465dead6c2a598dbcbf5e8555fbc05c1ce40bcbcba187b2e59d148d022df4b"
+  },
+  "raw_artifact_sha256": {
+    "comparison.json": "bfddc960915b11c5b203afb07fc8356399392842ad91debc4ae06a657cb16aca",
+    "delivery-inputs.sha256": "e208e9557afbbf927e8174dbdff1068b468170ee3b51dda22790492032603fa2",
+    "downstream-commit.txt": "45368871df1b448271540d404fa958421cc1498c1e0484d2e559b8656145770e",
+    "entry.log": "5e915463ca17112dda85a4eff9cb9da0d4e1e8d6fd00c8b0e70141d60d620c6d",
+    "exit.txt": "945b7f3aae5b6729e63680e6eb83decba96b333a4702b40477d2ab344f985995",
+    "recipe/acceptance.json": "e940fb320061e5962fdbf21ada04512f4f967fe826a228553f3f6868067424d8",
+    "recipe/adapter-prepare.log": "8580516032bccff0481f1fd6d6f1d91c25fa1eb9378b23695693d542c467d427",
+    "recipe/compiled-parser-worker.json": "998de2c52f5084560de8768bde5d53555e79ca5e51a2b60d1770a974bfaf699d",
+    "recipe/device.txt": "b8a985c2d6171aa4bd0d1979f3638ea997656c4ff96e3a71d732360ebb8b1d4c",
+    "recipe/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "recipe/official-parser-compat-diagnostics.json": "5a4f7efe39c825cf1d320b52fb7792a7acd3fbc8634f2b4a5a9725d28ce8f82c",
+    "recipe/official-parser.log": "1af38c9cec1f9270f01765422e31c3f14a1af81b4658a0755aae851f49305483",
+    "recipe/official-parser-process-start-audit-1652447.json": "7e3e88e99057ad613de75d7742572ad35c9c208f2ebfcd1f432bbe57d07d4406",
+    "recipe/official-parser-process-start-audit-1652465.json": "8367e8bf0901daf97cecd36aa47d89f012f300109a583e998bd0cb5f2bd135bd",
+    "recipe/official-parser-process-start-audit-1652703.json": "be76c6d447a3b2906abfa2e039dd5cb93ebe2e4165cb9554cfa34bb81e0b782e",
+    "recipe/official-parser-process-start-audit-1664635.json": "e093bef67933cb6d462ee4d188a0a9cc60dd4365f80e5b3c1fe48e4490466dc3",
+    "recipe/official-parser-process-start-audit-1665301.json": "8039d512778d52b28a2d9607f8312e0ee1ee42b4a8147c2364ff030928076932",
+    "recipe/regions.jsonl": "54cca3d56c579d7ae44f2d86faf431ce22a88ef0b2395e73cdbde14868c5ca02",
+    "staging-path.txt": "fdcd7c190250f63ccca99d3069295780ef0edf135424eca116424aa544f601af"
+  }
+}
