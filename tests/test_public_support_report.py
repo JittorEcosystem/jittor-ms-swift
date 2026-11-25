@@ -117,7 +117,14 @@ def test_tested_display_label_keeps_reviewed_status_counts_and_links():
             line = next(line for line in page.splitlines()
                         if report.task_url(task, lock) in line)
             suffix = '.en' if english else ''
-            assert '[' + expected + '](validation' + suffix + '.md#' + report.anchor(task) + ')' in line
+            target = report.anchor(task)
+            if task == 'examples/infer/demo_vllm_reasoning_parser.py':
+                assert record['config_count'] == 1
+                expected = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
+                target = 'adaptation-execution-qwen3-reasoning-parser-201895'
+                validation = report.validation(registry, titles, lock, english)
+                assert f'<a id="{target}"></a>' in validation
+            assert f'[{expected}](validation{suffix}.md#{target})' in line.split('|')[2]
         assert ('Tested config' if english else '已测配置') not in page
 
 

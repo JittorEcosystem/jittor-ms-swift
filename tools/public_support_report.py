@@ -224,7 +224,12 @@ def support(registry,titles,lock,english):
                 value='Partially verified · 6/18 cases' if english else '部分验证 · 6/18 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
-            cells.append('['+value+'](validation'+suffix+'.md#'+anchor(key)+')')
+            target = anchor(key)
+            if (key == 'examples/infer/demo_vllm_reasoning_parser.py' and dev == 'cuda'
+                    and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'tested'):
+                value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
+                target = 'adaptation-execution-qwen3-reasoning-parser-201895'
+            cells.append('['+value+'](validation'+suffix+'.md#'+target+')')
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
             task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
