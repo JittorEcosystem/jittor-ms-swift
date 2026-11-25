@@ -2245,7 +2245,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Verified · 1 configuration | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-200537.md) | Both original assertions passed, with zero fallbacks across five process audits and 6,756 Jittor CUDA Graph replays. |
+| NVIDIA / CUDA | Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts | Verified · 1 configuration | [Selected CUDA parser evidence](cuda-evidence/qwen3-reasoning-parser-201834.md) | Both original requests passed against an independent native vLLM run. The Jittor task-local adapter recorded zero backend fallbacks and 7,902 CUDA Graph replays. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2254,7 +2254,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [Bounded result](cuda-evidence/qwen3-reasoning-parser-200537.md) |
+| [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [Bounded result](cuda-evidence/qwen3-reasoning-parser-201834.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |

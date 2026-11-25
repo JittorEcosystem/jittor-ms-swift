@@ -2245,7 +2245,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-200537.md) | 两条原始请求通过断言，5 个进程审计零回退，实测 6,756 次 Jittor CUDA Graph 重放。 |
+| NVIDIA / CUDA | Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示 | 已验证 · 1 配置 | [单卡 CUDA 解析证据](cuda-evidence/qwen3-reasoning-parser-201834.md) | 两条原始请求通过独立原生 vLLM 对照。任务局部 Jittor adapter 实测后端回退为零，CUDA Graph 重放 7,902 次。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2254,7 +2254,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [限定结果](cuda-evidence/qwen3-reasoning-parser-200537.md) |
+| [`examples/infer/demo_vllm_reasoning_parser.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_vllm_reasoning_parser.py) | [限定结果](cuda-evidence/qwen3-reasoning-parser-201834.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
