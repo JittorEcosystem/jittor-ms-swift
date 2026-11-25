@@ -770,15 +770,25 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora)<br>[本地限定证据](cuda-evidence/lora-service-local.md) | L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090 | 已验证 · 1 配置 | [官方三路 CUDA 证据](cuda-evidence/lora-deploy-201829.md)<br>[早期 Transformers 证据](cuda-evidence/lora-service-local.md) | 在 32768 token 上下文配置下，官方服务端和客户端的三条路由通过独立 PyTorch 对照。记录覆盖模型路由、生成响应及任务局部运行时补丁。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | [限定结果](cuda-evidence/lora-deploy-201829.md) |
+| [`examples/deploy/lora/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/client.py) | [限定结果](cuda-evidence/lora-deploy-201829.md) |
+
+server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。
 
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| NVIDIA / CUDA | synthetic tiny Llama FP32; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅保留旧版限定记录；不外推当前默认版本 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|

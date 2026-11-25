@@ -770,15 +770,25 @@ Limit: Scope is the adapted run. Sampled text equality and performance have sepa
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | synthetic tiny Llama FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-lora)<br>[Bounded local evidence](cuda-evidence/lora-service-local.md) | L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open. |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090 | Verified · 1 configuration | [Official three-route CUDA evidence](cuda-evidence/lora-deploy-201829.md)<br>[Earlier Transformers evidence](cuda-evidence/lora-service-local.md) | The official server and client passed all three routes against a native PyTorch baseline at a 32,768-token context limit. Verification covers model routing and generated responses with a task-local runtime patch. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | [Bounded result](cuda-evidence/lora-deploy-201829.md) |
+| [`examples/deploy/lora/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/client.py) | [Bounded result](cuda-evidence/lora-deploy-201829.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
 
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| NVIDIA / CUDA | synthetic tiny Llama FP32; input and tested software identity pending | Independent reference and tolerance pending | Earlier bounded record only; no current-default claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|

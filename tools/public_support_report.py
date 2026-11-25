@@ -44,6 +44,10 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/deploy/lora': [
+        ('examples/deploy/lora/server.sh', 'lora-deploy-201829.md'),
+        ('examples/deploy/lora/client.py', 'lora-deploy-201829.md'),
+    ],
     'examples/train/multimodal/caption.sh': [('examples/train/multimodal/caption.sh', 'coco-caption-sft-200507-200716.md')],
     'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
     'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
@@ -107,6 +111,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/deploy/lora',
     'examples/train/multimodal/caption.sh',
     'examples/eval/vlm',
     'examples/infer/demo_vllm_reasoning_parser.py',
@@ -355,6 +360,10 @@ def validation(registry,titles,lock,english):
                 selected=('Four selected BNB NF4 configurations and three GPTQ configurations (Qwen2.5 GPTQ v2, Qwen2.5 GPTQ, InternLM2 reward GPTQ); '+revision if english else '四组选定 BNB NF4 配置及三组 GPTQ 配置（Qwen2.5 GPTQ v2、Qwen2.5 GPTQ、InternLM2 奖励模型 GPTQ）；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'
                 boundary=('Seven selected configurations have bounded L1/L2/legacy workflow L4 evidence; export-only L3 does not apply. Six of 18 distinct fixed-link scripts are represented by adapted equivalent commands, not literal shell execution. Twelve scripts remain unverified. Earlier BERT GPTQ and FP8 failures remain failures; public performance is unmeasured.' if english else '七组选定配置有 L1/L2/旧工作流 L4 限定证据；仅导出的 L3 不适用。固定链接 18 个脚本中六个由同配方适配命令覆盖，并非逐字执行 shell。其余 12 个脚本未验证；此前 BERT GPTQ 与 FP8 失败仍是失败，公开性能未测。')
+            if dev=='cuda' and key=='examples/deploy/lora' and record['status']=='tested':
+                selected=('Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090' if english else 'Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090')
+                evidence=('['+('Official three-route CUDA evidence' if english else '官方三路 CUDA 证据')+'](cuda-evidence/lora-deploy-201829.md)<br>['+('Earlier Transformers evidence' if english else '早期 Transformers 证据')+'](cuda-evidence/lora-service-local.md)')
+                boundary=('The official server and client passed all three routes against a native PyTorch baseline at a 32,768-token context limit. Verification covers model routing and generated responses with a task-local runtime patch.' if english else '在 32768 token 上下文配置下，官方服务端和客户端的三条路由通过独立 PyTorch 对照。记录覆盖模型路由、生成响应及任务局部运行时补丁。')
             if dev=='cuda' and key in ('examples/deploy/lora','examples/deploy/embedding') and record['status']=='partial':
                 report='lora-service-local.md' if key=='examples/deploy/lora' else 'embedding-service-local.md'
                 link='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/'+report+')'
@@ -484,7 +493,7 @@ def validation(registry,titles,lock,english):
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
                 lines += ['', ('The published adapted quantization commands did not execute the shell files verbatim; see each result for its exact scope.' if english else '已公开的量化适配命令未逐字执行原 shell，实际范围见各证据页。'), '']
-            elif key in ('examples/deploy/bert', 'examples/deploy/seq_cls'):
+            elif key in ('examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and

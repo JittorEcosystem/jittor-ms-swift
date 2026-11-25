@@ -1,0 +1,9 @@
+--- a/jittor/compat/triton/backend.py
++++ b/jittor/compat/triton/backend.py
+@@ -1267,4 +1267,5 @@
+               "num_buffers_warp_spec", "num_consumer_groups",
+               "reg_dec_producer", "reg_inc_consumer",
+               "launch_cooperative_grid", "launch_pdl", "profile_scratch"):
+-        kwargs.pop(m, None)
++        if m not in python_signature.parameters:
++            kwargs.pop(m, None)

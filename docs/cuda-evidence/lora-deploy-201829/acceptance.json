@@ -1,0 +1,99 @@
+{
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "077a6aff06a7d75066ecc3abe12ce0d673873603",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "context_limit": 32768,
+  "client_max_tokens": 512,
+  "temperature": 0,
+  "scripts_sha256": {
+    "client.py": "5bc722d4890245d77cebb5b947fb8c16bcd148ef25d5781605728e0f2c09daec",
+    "server.sh": "99a450d1983a25a4d1ee96222dc430e7605caa6e362badc4220eb57c4a87ac34"
+  },
+  "adapter_files_sha256": {
+    "assets/test_lora2/adapter_config.json": "2324ccf60f666d00ea40bb503aa807b57e7fc0f9630e10a8d49a670dfda2ed71",
+    "assets/test_lora2/adapter_model.safetensors": "1cc77792081b0194aa209af590ae15c9fc743ec73eefa2efdc459931d5614d83",
+    "assets/test_lora2/args.json": "edf20a9200bbc9bd0fcc8adabd6627c210b928a0cee619922735af2af7d466a0",
+    "assets/test_lora/adapter_config.json": "42818911b1e52515ea20a31cd9f175f86453887c964185df3194913297daf0d7",
+    "assets/test_lora/adapter_model.safetensors": "7890077220254e5bbfc62c8dcc91a95db89ef135ca644b0918208d403b1fac50",
+    "assets/test_lora/args.json": "9ca9de694ae9fd28477cac3cde19398d6b752f8c062d97ed51e0649bdef07c3c"
+  },
+  "runs": {
+    "native": {
+      "step_id": "201777.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:03:15",
+      "routes": [
+        "Qwen2.5-7B-Instruct",
+        "lora1",
+        "lora2"
+      ],
+      "successful_requests": 3
+    },
+    "jittor": {
+      "step_id": "201829.0",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "elapsed": "00:01:41",
+      "routes": [
+        "Qwen2.5-7B-Instruct",
+        "lora1",
+        "lora2"
+      ],
+      "successful_requests": 3
+    }
+  },
+  "native_versions": {
+    "torch": "2.11.0+cu130",
+    "vllm": "0.21.0"
+  },
+  "jittor_versions": {
+    "jittor": "2.0.2",
+    "jittor-compat": "2.0.2",
+    "jittor-vllm": "2.0.0.dev6",
+    "vllm": "0.29.0",
+    "transformers": "5.13.0",
+    "peft": "0.19.1"
+  },
+  "worker": [
+    {
+      "route": "lora1",
+      "device": "cuda:0",
+      "frontend": "jittor",
+      "parameter_count": 7615616512,
+      "parameters_are_jittor_vars": true,
+      "fallback_count": 0,
+      "fallback_baseline": 0,
+      "model_class": "vllm.model_executor.models.qwen2.Qwen2ForCausalLM",
+      "start_method": "spawn"
+    },
+    {
+      "route": "base",
+      "device": "cuda:0",
+      "frontend": "jittor",
+      "parameter_count": 7615616512,
+      "parameters_are_jittor_vars": true,
+      "fallback_count": 0,
+      "fallback_baseline": 0,
+      "model_class": "vllm.model_executor.models.qwen2.Qwen2ForCausalLM",
+      "start_method": "spawn"
+    },
+    {
+      "route": "lora2",
+      "device": "cuda:0",
+      "frontend": "jittor",
+      "parameter_count": 7615616512,
+      "parameters_are_jittor_vars": true,
+      "fallback_count": 0,
+      "fallback_baseline": 0,
+      "model_class": "vllm.model_executor.models.qwen2.Qwen2ForCausalLM",
+      "start_method": "spawn"
+    }
+  ],
+  "exact_response_match": {
+    "lora1-response": false,
+    "response": false,
+    "lora2-response": false
+  }
+}

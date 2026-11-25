@@ -398,12 +398,13 @@
     "examples/deploy/lora": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 1,
           "configurations": [
             {
-              "model": "synthetic tiny Llama",
-              "precision": "FP32"
+              "model": "Qwen2.5-7B-Instruct",
+              "precision": "BF16",
+              "backend": "vllm"
             }
           ],
           "source_version": "pinned-swift"
