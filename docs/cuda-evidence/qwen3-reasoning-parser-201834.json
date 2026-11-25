@@ -1,0 +1,90 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor_commit": "77f8514f7f355cf436d64ea531a37791dc9f29fd",
+  "swift_candidate_commit": "4dabd90cc9d2409e562c656a2cffb93729e1c0de",
+  "configuration": {
+    "model": "Qwen/Qwen3-8B",
+    "dtype": "BF16",
+    "device": "NVIDIA RTX 4090",
+    "gpus": 1,
+    "vllm": "0.11.0",
+    "thinking": true,
+    "max_model_len": 16384,
+    "max_num_batched_tokens": 2048,
+    "max_num_seqs": 4,
+    "gpu_memory_utilization": 0.9,
+    "temperature": 0.7,
+    "max_tokens": 8192
+  },
+  "jittor": {
+    "step": "201834.0",
+    "exit_code": 0,
+    "result": "pass",
+    "process_audits": 5,
+    "runtime": {
+      "forward": 2642,
+      "attention": 95112,
+      "pure_regions": 97754,
+      "profile_attention": 72,
+      "decode_attention": 95040,
+      "region_cuda_graph_replays": 7902,
+      "backend_fallback_count": 0,
+      "original_sha256": "91a9cedc6c4c81e615e3ca38cfd3470d4c2712ca77c1bc0d15ca277a005f42a1",
+      "max_model_len": 16384,
+      "max_num_batched_tokens": 2048
+    }
+  },
+  "native": {
+    "step": "201791.0",
+    "exit_code": 0,
+    "torch": "2.8.0+cu128",
+    "vllm": "0.11.0"
+  },
+  "model_file_hashes_match": true,
+  "comparison": {
+    "jittor": {
+      "nonstream_reasoning": true,
+      "nonstream_answer": true,
+      "nonstream_stop": true,
+      "stream_reasoning": true,
+      "stream_answer": true,
+      "content_has_no_thinking_tags": true,
+      "stream_complete": true
+    },
+    "native": {
+      "nonstream_reasoning": true,
+      "nonstream_answer": true,
+      "nonstream_stop": true,
+      "stream_reasoning": true,
+      "stream_answer": true,
+      "content_has_no_thinking_tags": true,
+      "stream_complete": true
+    }
+  },
+  "acceptance_v2": {
+    "workflow": "pass",
+    "task_quality": "pass (two original requests and parser semantics)",
+    "training_resume": "not_applicable (stateless inference)",
+    "performance": "not_measured (no performance requirement or claim)"
+  },
+  "prior_runs": {
+    "200485.0": "missing reasoning deltas and nonzero process-start diagnostics",
+    "200506.0": "checker failed stream final answer and startup diagnostics nonzero",
+    "200537.0": "original example passed in an earlier task-local runtime"
+  },
+  "artifact_sha256": {
+    "jittor": {
+      "official-parser.log": "b91a1b451355168ae7c47fba64c7b3a1f652428f0e983afa9e3d31a6ba4f6003",
+      "acceptance.json": "6d298733f4499b38bab1ebe108301bac7e2f825a8d9ef64842bf1e6948abfb69",
+      "compiled-parser-worker.json": "c08afc71e7e52b9e8d6ff630ab644b983a856600e3c23b032d168d2091f04eb7",
+      "raw.sha256": "0d03acb8b49ae63a8c1fed807de241ae328020febe3564a31c287d31c9446284",
+      "regions.jsonl": "182100ddff7ae201f0a5ce2cfae9cb73796b915e3fa2fbfcae7644698c7f65e4",
+      "model-proof.log": "37767632b949f0990fc504c3b491fdd49dc58c8f539ba0fc485f44a846c591da"
+    },
+    "native": {
+      "official-parser.log": "d34c8791c0929898134a99ce7d9f7e36f29a9d0244c4b6818c9ee7ffe2969f18",
+      "raw.sha256": "e0a60805d03a1a3f9d58284d1983e6d1abd91f5fef68075303e70b850a8e3b64",
+      "model-proof.log": "37767632b949f0990fc504c3b491fdd49dc58c8f539ba0fc485f44a846c591da"
+    }
+  }
+}
