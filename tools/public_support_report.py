@@ -49,6 +49,7 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/deploy/lora/client.py', 'lora-deploy-201829.md'),
     ],
     'examples/train/multimodal/caption.sh': [('examples/train/multimodal/caption.sh', 'coco-caption-sft-200507-200716.md')],
+    'examples/train/multimodal/grounding.sh': [('examples/train/multimodal/grounding.sh', 'coco-grounding-sft-201264-201650.md')],
     'examples/train/multimodal/audio.sh': [('examples/train/multimodal/audio.sh', 'aishell-audio-sft-200465-200735.md')],
     'examples/train/multimodal/ocr.sh': [('examples/train/multimodal/ocr.sh', 'latex-ocr-sft-200466-200714.md')],
     'examples/train/multimodal/video.sh': [('examples/train/multimodal/video.sh', 'videochatgpt-sft-200387-200715.md')],
@@ -77,6 +78,8 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/gptq_v2.sh', 'quantize-gptqv2-qwen25-local.md'),
         ('examples/export/quantize/mllm/bnb.sh', 'quantize-bnb-qwen25vl-local.md'),
         ('examples/export/quantize/mllm/fp8.sh', 'quantize-fp8-qwen35-local.md'),
+        ('examples/export/quantize/mllm/gptq.sh', 'quantize-gptq-qwen25vl-local.md', 'Decord'),
+        ('examples/export/quantize/mllm/awq.sh', 'quantize-awq-qwen25vl-local.md', 'Decord, FP16'),
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],
@@ -117,6 +120,7 @@ LABELS = {
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/deploy/lora',
     'examples/train/multimodal/caption.sh',
+    'examples/train/multimodal/grounding.sh',
     'examples/eval/vlm',
     'examples/infer/demo_vllm_reasoning_parser.py',
     'examples/train/multimodal/audio.sh',
@@ -174,7 +178,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -415,6 +419,10 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, COCO 2014 captions' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、COCO 2014 图像描述')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/coco-caption-sft-200507-200716.md)'
                 boundary=('All 1,245 steps, final evaluation and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,245 步训练、最终评估与完整检查点。独立参数级数值对照未测。')
+            if dev=='cuda' and key=='examples/train/multimodal/grounding.sh' and record['status']=='tested':
+                selected=('Qwen2-VL-7B-Instruct BF16 LoRA, one RTX 4090, COCO visual grounding' if english else 'Qwen2-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、COCO 视觉定位')
+                evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/coco-grounding-sft-201264-201650.md)'
+                boundary=('All 1,238 steps, final evaluation of 200 rows and full checkpoint verified. Independent parameter-level parity is unmeasured.' if english else '验收 1,238 步训练、200 条最终评估样本与完整检查点。独立参数级数值对照未测。')
             if dev=='cuda' and key=='examples/train/multimodal/ocr.sh' and record['status']=='tested':
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, one RTX 4090, handwritten LaTeX OCR' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、单张 RTX 4090、手写 LaTeX OCR')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/latex-ocr-sft-200466-200714.md)'
