@@ -1,0 +1,28 @@
+{
+  "script": "examples/export/quantize/moe/bnb.sh",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor_commit": "670b479873ff9177b9bb3b045d6b196252017ccc",
+  "model": "Qwen/Qwen3-30B-A3B",
+  "partition": "s1",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "native_export_step": "205695.0",
+  "jittor_export_step": "206262.0",
+  "jittor_export_reserved_bytes": 21767389184,
+  "cross_load_step": "206341.0",
+  "matching_checkpoint_entries": 112227,
+  "expert_nf4_groups": 18432,
+  "reload_step": "206471.0",
+  "reload_exit_code": 0,
+  "reload_attention": "cuDNN SDPA",
+  "reload_gemm": "BitsAndBytes CUDA dequantize plus linear",
+  "jittor_expert_sync": true,
+  "native_reload_reserved_bytes": 24777850880,
+  "jittor_reload_reserved_bytes": 21081620480,
+  "finite_logits": 303872,
+  "comparison": [
+    {"mae": 0.07625807821750641, "relative_l2": 0.019604435190558434, "top1_match": true, "top10_overlap": 10},
+    {"mae": 0.09076523780822754, "relative_l2": 0.027730511501431465, "top1_match": true, "top10_overlap": 10}
+  ],
+  "status": "passed"
+}
