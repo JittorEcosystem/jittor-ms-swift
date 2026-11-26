@@ -82,6 +82,7 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/mllm/awq.sh', 'quantize-awq-qwen25vl-local.md', 'Decord, FP16'),
         ('examples/export/quantize/moe/bnb.sh', 'quantize-bnb-qwen3-moe-local.md', 'cuDNN SDPA, dequant-linear, expert sync'),
         ('examples/export/quantize/moe/fp8.sh', 'quantize-fp8-qwen3-moe-local.md', 'Dual RTX 4090, cuDNN SDPA, expert sync'),
+        ('examples/export/quantize/omni/gptq.sh', 'quantize-gptq-qwen25omni-local.md', 'Dual RTX 4090 export, Decord, single-GPU reload'),
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],

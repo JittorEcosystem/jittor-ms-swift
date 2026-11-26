@@ -1,0 +1,55 @@
+{
+  "device_map": {
+    "thinker.audio_tower": 0,
+    "thinker.visual": 0,
+    "thinker.model.embed_tokens": 0,
+    "thinker.model.rotary_emb": 0,
+    "thinker.model.norm": 1,
+    "thinker.lm_head": 1,
+    "talker": "cpu",
+    "token2wav": "cpu",
+    "thinker.model.layers.0": 0,
+    "thinker.model.layers.1": 0,
+    "thinker.model.layers.2": 0,
+    "thinker.model.layers.3": 0,
+    "thinker.model.layers.4": 0,
+    "thinker.model.layers.5": 0,
+    "thinker.model.layers.6": 0,
+    "thinker.model.layers.7": 0,
+    "thinker.model.layers.8": 0,
+    "thinker.model.layers.9": 0,
+    "thinker.model.layers.10": 0,
+    "thinker.model.layers.11": 1,
+    "thinker.model.layers.12": 1,
+    "thinker.model.layers.13": 1,
+    "thinker.model.layers.14": 1,
+    "thinker.model.layers.15": 1,
+    "thinker.model.layers.16": 1,
+    "thinker.model.layers.17": 1,
+    "thinker.model.layers.18": 1,
+    "thinker.model.layers.19": 1,
+    "thinker.model.layers.20": 1,
+    "thinker.model.layers.21": 1,
+    "thinker.model.layers.22": 1,
+    "thinker.model.layers.23": 1,
+    "thinker.model.layers.24": 1,
+    "thinker.model.layers.25": 1,
+    "thinker.model.layers.26": 1,
+    "thinker.model.layers.27": 1
+  },
+  "layer_split": 11,
+  "tensors": 2448,
+  "resident_bytes": [
+    8849660928,
+    9013966848
+  ],
+  "auxiliary_cpu_bytes": 4498925696,
+  "peak_budget_bytes": [
+    23800257536,
+    23964563456
+  ],
+  "reload_device_map": {
+    "": 0
+  },
+  "initial_free_mib_per_gpu": 23500
+}

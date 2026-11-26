@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "script": "examples/export/quantize/omni/gptq.sh",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor_commit": "670b479873ff9177b9bb3b045d6b196252017ccc",
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "transformers": "4.56.2",
+  "optimum": "1.26.1",
+  "gptqmodel": "2.2.0",
+  "partition": "s1",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "export_gpu_count": 2,
+  "reload_gpu_count": 1,
+  "initial_free_mib_per_gpu": 24080,
+  "datasets": [
+    "AI-ModelScope/alpaca-gpt4-data-zh#500",
+    "AI-ModelScope/alpaca-gpt4-data-en#500",
+    "modelscope/coco_2014_caption:validation#500",
+    "swift/VideoChatGPT:Generic#500"
+  ],
+  "calibration_samples": 256,
+  "calibration_batch_size": 1,
+  "max_length": 2048,
+  "decoder_layers": 28,
+  "quant_bits": 4,
+  "video_reader": "Decord",
+  "native_export_step": "206752.0",
+  "native_export_peak_reserved_bytes": [19021168640, 18486394880],
+  "native_reload_step": "206790.0",
+  "native_reload_peak_reserved_bytes": 12144607232,
+  "jittor_layer_steps": ["207317.0", "207329.0"],
+  "jittor_quantize_peak_reserved_bytes": [22217228288, 21575499776],
+  "jittor_save_step": "207348.0",
+  "artifact_bytes": 12723424587,
+  "packed_groups": {"qweight": 196, "qzeros": 196, "scales": 196, "g_idx": 196},
+  "cross_native_reload_step": "207349.0",
+  "cross_native_comparison": [
+    {"modality": "image", "mae": 0.009328095242381096, "relative_l2": 0.005183605942875147, "top1_match": true, "top10_overlap": 10},
+    {"modality": "audio", "mae": 0.010020893067121506, "relative_l2": 0.005478035192936659, "top1_match": true, "top10_overlap": 9}
+  ],
+  "jittor_reload_step": "207350.0",
+  "jittor_reload_exit_code": 0,
+  "jittor_reload_peak_reserved_bytes": 12175015936,
+  "backend_fallback_count": 0,
+  "finite_logits": 304128,
+  "comparison": [
+    {"modality": "image", "mae": 0.009164617396891117, "relative_l2": 0.005117175634950399, "top1_match": true, "top10_overlap": 10},
+    {"modality": "audio", "mae": 0.009285902604460716, "relative_l2": 0.0051545859314501286, "top1_match": true, "top10_overlap": 9}
+  ]
+}
