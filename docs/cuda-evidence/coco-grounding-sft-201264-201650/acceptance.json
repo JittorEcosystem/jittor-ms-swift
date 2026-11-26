@@ -1,0 +1,1 @@
+{"task": "grounding", "step": 1238, "max_steps": 1238, "eval_loss": 0.6484522819519043, "lora_tensors": 392, "adapter_sha256": "193c4b2c85026b88aeacb4fdd3d165c13d1bc37c6f72207577338d36e39a4f88", "step_id": "201650.0", "node": "cscg-qh10", "gpus": 1, "resumed_from_step": 100}

@@ -1,0 +1,10 @@
+{
+  "official_path": "examples/train/multimodal/grounding.sh",
+  "sha256": "4a367e1dca5c69e85a09a03ee6ac8c4ab574e2731a2dded24f843a581f7bf7e5",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "dataset": "AI-ModelScope/coco#20000",
+  "official_gpu_count": 1,
+  "swift_source": "4dabd90cc9d2409e562c656a2cffb93729e1c0de",
+  "jittor_source": "7618a88e060654c9f3a2797185749eb6a3015e90",
+  "transformers_trainer_sha256": "dc7e47aece2a8da60ef4cf795ed7b03b0e04c3018ca274c9f4f0ba952713af95"
+}

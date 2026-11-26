@@ -1,0 +1,698 @@
+diff --git a/compat/torch/_dataloader_ipc.py b/compat/torch/_dataloader_ipc.py
+index 13434414c..58d7c6c54 100644
+--- a/compat/torch/_dataloader_ipc.py
++++ b/compat/torch/_dataloader_ipc.py
+@@ -1,5 +1,7 @@
+ """CPU batch transport. Receiving a frame never constructs backend tensors."""
+ import array
++import io
++import sys
+ import mmap
+ import os
+ import pickle
+@@ -24,10 +26,37 @@ class Frame:
+         return cloudpickle.loads(self.memory[:self.metadata_size], buffers=views)
+ 
+ 
+-def send_frame(channel, kind, index, value, pool=None):
++def _import_worker_torch():
++    import torch
++    from .namespace import TorchNamespace
++
++    if not isinstance(torch, TorchNamespace):
++        raise TypeError("DataLoader tensor workers require the Jittor Torch namespace")
++    return torch
++
++
++def _reduce_torch_namespace(namespace):
++    if sys.modules.get("torch") is not namespace:
++        raise TypeError("Cannot send an unpublished Torch namespace to a DataLoader worker")
++    return _import_worker_torch, ()
++
++
++def _pickle_worker_payload(value, buffers):
+     import cloudpickle
++    from .namespace import TorchNamespace
++
++    class WorkerPickler(cloudpickle.CloudPickler):
++        dispatch_table = dict(cloudpickle.CloudPickler.dispatch_table)
++        dispatch_table[TorchNamespace] = _reduce_torch_namespace
++
++    stream = io.BytesIO()
++    WorkerPickler(stream, protocol=5, buffer_callback=buffers.append).dump(value)
++    return stream.getvalue()
++
++
++def send_frame(channel, kind, index, value, pool=None):
+     buffers = []
+-    metadata = cloudpickle.dumps(value, protocol=5, buffer_callback=buffers.append)
++    metadata = _pickle_worker_payload(value, buffers)
+     offsets = []
+     total = (len(metadata) + 63) // 64 * 64
+     for buffer in buffers:
+diff --git a/compat/torch/dataloader_workers.py b/compat/torch/dataloader_workers.py
+index b2d65670a..fe6089007 100644
+--- a/compat/torch/dataloader_workers.py
++++ b/compat/torch/dataloader_workers.py
+@@ -1,6 +1,7 @@
+ """Ordered CPU process prefetch for batches that contain frontend tensors."""
+ import importlib
+ import os
++import pickle
+ import queue
+ import socket
+ import subprocess
+@@ -53,6 +54,10 @@ def _worker_environment():
+     return env
+ 
+ 
++class WorkerConfigurationNotPicklable(Exception):
++    """A worker rejected its configuration before sampler work began."""
++
++
+ class ProcessPrefetch:
+     def __init__(self, loader, indices, seed):
+         self.indices = indices
+@@ -83,7 +88,10 @@ class ProcessPrefetch:
+                                      batch_size=loader.batch_size, _iterable_dataset=False,
+                                      num_workers=loader.num_workers, worker_init_fn=loader.worker_init_fn,
+                                      worker_id=worker_id, seed=seed + worker_id)
+-                send_frame(parent, 'initialize', None, configuration)
++                try:
++                    send_frame(parent, 'initialize', None, configuration)
++                except pickle.PicklingError as error:
++                    raise WorkerConfigurationNotPicklable(str(error)) from error
+                 threading.Thread(target=self._receive, args=(actor,), daemon=True,
+                                  name='jt-loader-io-%d' % worker_id).start()
+             self._fill()
+diff --git a/compat/torch/installers/data.py b/compat/torch/installers/data.py
+index 84e679e03..1dcb9985a 100644
+--- a/compat/torch/installers/data.py
++++ b/compat/torch/installers/data.py
+@@ -539,14 +539,20 @@ class _MultiProcessingDataLoaderIter(_BaseDataLoaderIter):
+             raise
+         batch = self._fetch(batch_indices)
+         if _contains_jittor_var(batch):
+-            from ..dataloader_workers import ProcessPrefetch, supports_process_batch
++            from ..dataloader_workers import (
++                ProcessPrefetch, WorkerConfigurationNotPicklable, supports_process_batch,
++            )
+             context = self._loader.multiprocessing_context
+             method = context.get_start_method() if hasattr(context, 'get_start_method') else context
+             if (not self._loader._iterable_dataset and method in (None, 'spawn')
+                     and supports_process_batch(batch)):
+-                self._process_pool = ProcessPrefetch(self._loader, self._batch_iter, self._base_seed)
+-                self._serial = False
+-                return batch
++                try:
++                    self._process_pool = ProcessPrefetch(self._loader, self._batch_iter, self._base_seed)
++                except WorkerConfigurationNotPicklable as error:
++                    swallowed("DataLoader worker initialization", error)
++                else:
++                    self._serial = False
++                    return batch
+             self._serial = True
+             _stub_policy_data.degraded(
+                 "torch.utils.data.DataLoader(num_workers>0)",
+diff --git a/compat/torch/installers/tensor/method_api.py b/compat/torch/installers/tensor/method_api.py
+index 3a784262d..ca9371b11 100644
+--- a/compat/torch/installers/tensor/method_api.py
++++ b/compat/torch/installers/tensor/method_api.py
+@@ -736,6 +736,8 @@ def _nonzero(self, as_tuple=False, **kw):
+             return (flat.reshape(-1),)
+         return flat[:, :0]
+     idx = _native_nonzero(self)
++    # Torch exposes nonzero's exact output length before returning.
++    idx.sync()
+     if not as_tuple:
+         return idx
+     # idx is (N, ndim); split into one 1-D index Var per dimension. For a
+@@ -968,7 +970,25 @@ def _torch_getitem(self, slices):
+     _context = get_install_context(_owner.jt)
+     _native = _context.state["tensor_native_api"]
+     _orig_getitem = _native['_orig_getitem']
++    indices = slices if isinstance(slices, tuple) else (slices,)
++    tensor_device = self.device
++    if tensor_device.type == "cuda" and any(isinstance(index, _NativeVar) for index in indices):
++        # Torch advanced indexing accepts CPU indices into a CUDA tensor.
++        # Transfer only these indices and keep cross-GPU checks in the native op.
++        indices = tuple(
++            index.to(tensor_device)
++            if isinstance(index, _NativeVar) and index.device.type == "cpu" else index
++            for index in indices
++        )
++        slices = indices if isinstance(slices, tuple) else indices[0]
+     out = _orig_getitem(self, slices)
++    if isinstance(out, _NativeVar) and any(
++        isinstance(index, _NativeVar) and _jittor_dtype_name(index.dtype) in ("bool", "uint8")
++        for index in indices
++    ):
++        # A mask makes the result length data-dependent. Resolve it before
++        # callers combine this result with a second advanced index.
++        out.sync()
+     if isinstance(out, _NativeVar) and _owner._var_has_cpu_residency_hint(self):
+         out = _owner._mark_cpu_like(out, self)
+     # The core owns basic-index views and flattens them to their root.
+diff --git a/python/jittor/_core/module.py b/python/jittor/_core/module.py
+index efa4ca4f0..fbdf55f1d 100644
+--- a/python/jittor/_core/module.py
++++ b/python/jittor/_core/module.py
+@@ -2,6 +2,7 @@
+ from typing import List, Tuple
+ from collections import OrderedDict
+ from collections.abc import MutableMapping
++import inspect
+ import weakref
+ import itertools
+ import numpy as np
+@@ -1019,10 +1020,15 @@ Returns a handle that removes both halves.
+         Module._in_extra_repr = True
+         try:
+             ss = []
+-            n = len(self.__init__.__code__.co_varnames)
+-            if self.__init__.__defaults__ is not None:
+-                n -= len(self.__init__.__defaults__)
+-            for i, k in enumerate(self.__init__.__code__.co_varnames[1:]):
++            initializer = self.__init__
++            initializer = inspect.unwrap(getattr(initializer, "__func__", initializer))
++            code = getattr(initializer, "__code__", None)
++            if code is None:
++                return ""
++            n = len(code.co_varnames)
++            if initializer.__defaults__ is not None:
++                n -= len(initializer.__defaults__)
++            for i, k in enumerate(code.co_varnames[1:]):
+                 v = getattr(self, k) if hasattr(self, k) else None
+                 if isinstance(v, Var): v = v.peek()
+                 s = f"{k}={v}" if i >= n else str(v)
+diff --git a/python/jittor/_runtime/graph_replay.py b/python/jittor/_runtime/graph_replay.py
+index 5014da8cc..22e63a9d3 100644
+--- a/python/jittor/_runtime/graph_replay.py
++++ b/python/jittor/_runtime/graph_replay.py
+@@ -948,9 +948,15 @@ class GraphReplay:
+             # nothing pending underneath it.
+             argument_state = (_signature(args, kwargs), _host_state((args, kwargs)))
+             working = _WorkingSet()
++            readbacks = _core._host_readback_count()
+             with _capture_barriers() as barriers, _no_auto(), jt.no_grad():
+                 result = self._module(*args, **kwargs)
+                 _sync_result(result)
++            if _core._host_readback_count() != readbacks:
++                self._refused = ("the warm-up read a value back to the host, so its "
++                                 "path depends on tensor values and cannot be replayed")
++                self.stats["rebuilt"] += 1
++                return result
+             if barriers:
+                 self._refused = "the warm-up contains an opaque operation: " + barriers[0]
+                 self.stats["rebuilt"] += 1
+diff --git a/python/jittor/autograd/checkpoint.py b/python/jittor/autograd/checkpoint.py
+index 4b474d813..eb2f5a17e 100644
+--- a/python/jittor/autograd/checkpoint.py
++++ b/python/jittor/autograd/checkpoint.py
+@@ -101,7 +101,7 @@ class _Rematerialize(Function):
+             if self.preserve_rng_state:
+                 _rng_restore(self.rng_before)
+             with _rematerialization_scope(), jt.enable_grad(), jt.flag_scope(
+-                auto_graph_replay=0, **self.amp_flags
++                auto_graph_replay=0, auto_flush_ops=0, **self.amp_flags
+             ), self.context_fn(), self.capture.replay(leaves) as fn:
+                 args, kwargs = unflatten(self.capture.spec, leaves)
+                 outputs = fn(*args, **kwargs)
+diff --git a/python/jittor/ops/indexing.py b/python/jittor/ops/indexing.py
+index 37ed60942..48647e31f 100644
+--- a/python/jittor/ops/indexing.py
++++ b/python/jittor/ops/indexing.py
+@@ -76,6 +76,17 @@ def _native_bool_coordinates(slices):
+     jt = _jt if _jt is not None else _jittor()
+     if isinstance(slices, jt.Var) and _jittor_dtype_name(slices.dtype) == "bool":
+         return tuple(slices.where())
++    if isinstance(slices, tuple):
++        normalized = []
++        for item in slices:
++            dtype = _jittor_dtype_name(item.dtype) if isinstance(item, jt.Var) else None
++            if dtype == "uint8":
++                normalized.extend((item != 0).where())
++            elif dtype == "bool":
++                normalized.extend(item.where())
++            else:
++                normalized.append(item)
++        return tuple(normalized)
+     return slices
+ 
+ 
+@@ -432,16 +443,6 @@ def setitem(x, slices, value):
+                 value = jt.broadcast(value, x.shape)
+                 return x.assign(slices.ternary(value, x))
+         slices = slices.where()
+-    elif isinstance(slices, tuple):
+-        normalized = []
+-        for item in slices:
+-            if isinstance(item, jt.Var) and _jittor_dtype_name(item.dtype) == "uint8":
+-                normalized.extend((item != 0).where())
+-            elif isinstance(item, jt.Var) and _jittor_dtype_name(item.dtype) == "bool":
+-                normalized.extend(item.where())
+-            else:
+-                normalized.append(item)
+-        slices = tuple(normalized)
+     result = x.setitem(slices, value)
+     return x.assign(result)
+ 
+diff --git a/python/jittor/ops/shape_transforms.py b/python/jittor/ops/shape_transforms.py
+index 158f3ca92..f9044fa23 100644
+--- a/python/jittor/ops/shape_transforms.py
++++ b/python/jittor/ops/shape_transforms.py
+@@ -1,6 +1,7 @@
+ """Tensor repetition, chunking, and broadcast shape transforms."""
+ 
+ from collections.abc import Sequence
++from operator import index
+ 
+ import numpy as np
+ 
+@@ -31,6 +32,7 @@ def repeat(x, *shape):
+     '''
+     if len(shape) == 1 and isinstance(shape[0], Sequence):
+         shape = shape[0]
++    shape = tuple(index(size) for size in shape)
+     if all(size == 1 for size in shape):
+         result = x.clone()
+         if len(shape) > x.ndim:
+@@ -127,7 +129,7 @@ Example::
+     import jittor as jt
+     if len(shape) == 1 and isinstance(shape[0], (tuple,list,jt.NanoVector)):
+         shape = shape[0]
+-    shape = list(shape)
++    shape = [index(size) for size in shape]
+     offset = len(shape) - len(x.shape)
+     for i in range(len(x.shape)):
+         if shape[offset + i] == -1:
+diff --git a/src/core/var.cc b/src/core/var.cc
+index beb3fc369..4e958c040 100644
+--- a/src/core/var.cc
++++ b/src/core/var.cc
+@@ -300,8 +300,7 @@ void Var::set_storage_strides(NanoVector strides) {
+     set_storage_strides(expanded);
+ }
+ 
+-bool Var::alloc(Allocator* allocator) {
+-    if (mem_ptr) return true;
++bool Var::try_alloc_shared() {
+     if (auto* x = share_src) {
+         // x->allocator used to be dereferenced unconditionally: sharing with a
+         // var that has not been allocated yet (nothing forces the source to be
+@@ -331,6 +330,11 @@ bool Var::alloc(Allocator* allocator) {
+         USER_CHECK(size == 0 || (is_contiguous() && (!input() || !input()->is_storage_view())))
+             << "Allocator cannot represent shared strided storage";
+     }
++    return false;
++}
++
++bool Var::alloc(Allocator* allocator) {
++    if (mem_ptr || try_alloc_shared()) return true;
+     {
+         StepTraceVarScope trace_var(this);
+         mem_ptr = allocator->alloc(storage_span_bytes(), allocation);
+diff --git a/src/core/var.h b/src/core/var.h
+index 98396de8c..e8a0bd935 100644
+--- a/src/core/var.h
++++ b/src/core/var.h
+@@ -184,6 +184,7 @@ struct Var : Node {
+     string to_string();
+     int64 numel();
+     void set_shape(NanoVector shape);
++    bool try_alloc_shared();
+     bool alloc(Allocator* allocator);
+     inline void share_with(Var* x, size_t offset = 0) {
+         CHECK_EXIST;
+diff --git a/src/mem/allocator.cc b/src/mem/allocator.cc
+index 98e23473d..9560bd38d 100644
+--- a/src/mem/allocator.cc
++++ b/src/mem/allocator.cc
+@@ -317,6 +317,7 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+         size_t old_allocation;
+         char* base;
+         size_t total;
++        size_t pin_bytes;
+         {
+             // The whole decision is taken under the lock: no member may join,
+             // leave or change storage between collecting the ring and
+@@ -386,7 +387,8 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+             // `_update` frees a var's memory directly and a holder rebind
+             // drops the last reference -- so the two releases at commit and on
+             // retry below are what let the block go.
+-            CHECK(old_allocator->share_with(var->storage_span_bytes(), old_allocation))
++            pin_bytes = var->storage_span_bytes();
++            CHECK(old_allocator->share_with(pin_bytes, old_allocation))
+                 << "allocator" << old_allocator->name()
+                 << "cannot pin a share group for migration";
+         }
+@@ -395,7 +397,10 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+         // GIL while it waits for the device, and a writer that holds the GIL on
+         // its way out of a freed alias takes the ring lock in
+         // `share_group_unlink`; holding the ring lock here is that inversion.
+-        Allocation a(allocator, total);
++        Allocation source_pin(base, old_allocation, pin_bytes, old_allocator);
++        Allocation a = save_mem && to_gpu
++            ? allocate_swap_device_block(allocator, total)
++            : Allocation(allocator, total);
+         backend_copy(a.ptr, allocation_device(allocator), base,
+                      allocation_device(old_allocator), total);
+ 
+@@ -436,9 +441,7 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+             }
+         }
+         if (!alive || !valid || members.size() < 2) {
+-            // Drop the pin and, unless the group is simply gone, let the next
+-            // iteration collect whatever the ring is now.
+-            old_allocator->free(base, var->storage_span_bytes(), old_allocation);
++            // Unless the group is gone, collect the current ring on retry.
+             if (!alive) return false;
+             if (!valid) continue;
+             // Only one span is left: nothing is aliased any more.
+@@ -459,15 +462,15 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+                    "group would silently unshare it";
+         for (size_t i=0; i<members.size(); i++) {
+             auto* v = members[i];
++            if (save_mem) unregister_swap(v);
+             v->mem_ptr = (char*)a.ptr + offsets[i];
+             v->storage_offset_bytes = offsets[i];
+             v->allocation = a.allocation;
+             v->allocator = allocator;
++            if (save_mem) registe_swap(v);
+         }
+         for (size_t i=0; i<members.size(); i++)
+             old_allocator->free(base + offsets[i], members[i]->storage_span_bytes(), old_allocation);
+-        // Drop the copy's pin on the old block.
+-        old_allocator->free(base, var->storage_span_bytes(), old_allocation);
+         a.ptr = nullptr;
+         return true;
+     }
+@@ -483,7 +486,21 @@ void migrate_to_cpu(Var* var, Allocator* allocator) {
+         migrate_empty_var(var, allocator);
+         return;
+     }
++    #ifdef HAS_ACCELERATOR
++    // An aliased var can only move together with the rest of its group; if it
++    // turns out not to be aliased after all, migrate_group says so and the
++    // plain path below runs instead (see migrate_group).
++    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
++        && var->mem_ptr && var->allocator->is_cuda()
++        && (var->allocator == &delay_free || !use_cuda_managed_allocator)
++        && migrate_group(var, allocator, false))
++        return;
++    #endif
+     if (save_mem) {
++        // Readback needs host-accessible storage, including externally owned
++        // CPU batches. A host-to-host reallocation would evict a live alias.
++        if (var->mem_ptr && var->allocator && !var->allocator->is_cuda())
++            return;
+         if (swap_timestamp != var->tflag) {
+             TraversalEpoch epoch("migrate_to_cpu");
+             swap_timestamp = epoch.stamp;
+@@ -495,14 +512,6 @@ void migrate_to_cpu(Var* var, Allocator* allocator) {
+         return;
+     }
+     #ifdef HAS_ACCELERATOR
+-    // An aliased var can only move together with the rest of its group; if it
+-    // turns out not to be aliased after all, migrate_group says so and the
+-    // plain path below runs instead (see migrate_group).
+-    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
+-        && var->mem_ptr && var->allocator->is_cuda()
+-        && (var->allocator == &delay_free || !use_cuda_managed_allocator)
+-        && migrate_group(var, allocator, false))
+-        return;
+     if (var->allocator == &delay_free) {
+         var->allocator = allocator;
+         delay_free.migrate_to_cpu(
+@@ -537,6 +546,10 @@ void migrate_to_gpu(Var* var, Allocator* allocator) {
+         migrate_empty_var(var, allocator);
+         return;
+     }
++    // aliased: all or nothing (see migrate_group)
++    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
++        && var->mem_ptr && migrate_group(var, allocator, true))
++        return;
+     if (save_mem) {
+         if (swap_timestamp != var->tflag) {
+             TraversalEpoch epoch("migrate_to_gpu");
+@@ -548,10 +561,6 @@ void migrate_to_gpu(Var* var, Allocator* allocator) {
+         move_with_swap(var, allocator, true);
+         return;
+     }
+-    // aliased: all or nothing (see migrate_group)
+-    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
+-        && var->mem_ptr && migrate_group(var, allocator, true))
+-        return;
+     Allocation a(allocator, var->storage_span_bytes());
+     // Upload onto the pool's own device: a cache hit inside the pool skips
+     // cudaMalloc, so the current device is not guaranteed to be right here.
+diff --git a/src/mem/swap.cc b/src/mem/swap.cc
+index a6b32b37e..ba6497524 100644
+--- a/src/mem/swap.cc
++++ b/src/mem/swap.cc
+@@ -55,12 +55,18 @@ struct Swap {
+ };
+ 
+ unordered_map<Allocator*, Swap> swaps;
++struct SwapRegistration {
++    Allocator* allocator;
++    int64 bytes;
++};
++static unordered_map<Var*, SwapRegistration> registrations;
++
+ 
+ // Swap-out is allocator bookkeeping: the flags, alias links and sizes come
+ // from the Var/Allocator, and the swap file path is built here. A failure is
+ // environment or framework state, never a caller-supplied value, so these
+ // checks stay ASSERT/CHECK.
+-void swap_to_disk(Var* x, Swap& swap) {
++void swap_to_disk(Var* x) {
+     swap_total += x->storage_span_bytes();
+     ASSERT(!x->flag(VarFlags::_is_swapped));
+     // "search share_with" on swap.h's TODO list: a var that is a sub-range of
+@@ -100,9 +106,7 @@ void swap_to_disk(Var* x, Swap& swap) {
+         CHECK(res==1) << "failed to write swap file" << path << res << x->storage_span_bytes() << x;
+         fclose(fd); 
+     }
+-    auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-    ASSERT(iter != swap.lived.end());
+-    swap.lived.erase(iter);
++    unregister_swap(x);
+     x->allocator->free(x->mem_ptr, x->storage_span_bytes(), x->allocation);
+     x->mem_ptr = nullptr;
+     x->allocator = nullptr;
+@@ -110,39 +114,73 @@ void swap_to_disk(Var* x, Swap& swap) {
+     x->set_flag(VarFlags::_is_swapped);
+ }
+ 
++// Alias-group migration allocates one whole block, without a destination Var.
++// Keep the same active-input and alias guards as ordinary Var allocations.
++static void evict_device_storage(Allocator* allocator, size_t bytes, bool pressure) {
++    const auto over_budget = [&] {
++        return device_mem_limit >= 0 &&
++            allocator->used_memory + allocator->unused_memory + bytes > size_t(device_mem_limit);
++    };
++    if (!pressure && !over_budget()) return;
++    allocator->gc();
++    auto& lived = swaps[allocator].lived;
++    for (auto it = lived.begin(); it != lived.end() && (pressure || over_budget());) {
++        auto* var = (it++)->second;
++        if (var->tflag == swap_timestamp || var->share_next)
++            continue;
++        if (!move_with_swap(var, cpu_allocator, false))
++            swap_to_disk(var);
++        if (!pressure)
++            allocator->gc();
++    }
++    if (pressure)
++        allocator->gc();
++}
++
++Allocation allocate_swap_device_block(Allocator* allocator, size_t bytes) {
++    evict_device_storage(allocator, bytes, false);
++    try {
++        return Allocation(allocator, bytes);
++    } catch (const DeviceOutOfMemoryError&) {
++        LOGi << "Retrying a physical device OOM for alias-group migration" << bytes;
++        evict_device_storage(allocator, bytes, true);
++        return Allocation(allocator, bytes);
++    }
++}
++
+ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+ 
+     auto& swap = swaps[allocator];
+-    // "allocator is set" used to mean either of two things: already allocated,
+-    // or a pending share_with whose Var* was parked in that field. Both skip
+-    // the limit/swap machinery below, so both are spelled out here.
+-    if (x->mem_ptr || x->is_sharing()) {
+-        // shared memory, no need alloc
+-        if (x->alloc(allocator)) {
+-            swap.lived[{x->storage_span_bytes(), x->id}] = x;
+-            return true;
+-        }
++    // An unsuccessful alias attempt must use the same budget and retry
++    // path as any other fresh device allocation.
++    if (x->mem_ptr || x->try_alloc_shared()) {
++        registe_swap(x);
++        return true;
+     }
+     bool is_cpu = !allocator->is_cuda();
+     int64 limit = is_cpu ? cpu_mem_limit : device_mem_limit;
+     if (limit < 0) limit = 1ll<<60;
+     if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() > limit)
+         allocator->gc();
++    // Optional GPU-to-host eviction must respect the host allowance. A
++    // declined host placement leaves the source intact for disk swapping.
++    if (!force && is_cpu && allocator->used_memory + x->storage_span_bytes() > limit)
++        return false;
+     if (force && allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() > limit) {
+         auto iter = swap.lived.upper_bound({x->storage_span_bytes(), -1});
+         auto unused_target = allocator->unused_memory + x->storage_span_bytes();
+         while (iter != swap.lived.end()) {
+             auto* var = iter->second;
+             iter++;
+-            if (var->tflag == swap_timestamp)
++            if (var->tflag == swap_timestamp || var->share_next)
+                 continue;
+             ASSERT(var->mem_ptr) << var->exist() << (void*)var << iter->first << (display_memory_info(), 1);
+             if (!is_cpu) {
+                 // try move to cpu
+                 if (!move_with_swap(var, cpu_allocator, false))
+-                    swap_to_disk(var, swap);
++                    swap_to_disk(var);
+             } else
+-                swap_to_disk(var, swap);
++                swap_to_disk(var);
+             if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() <= limit || allocator->unused_memory >= unused_target) break;
+         }
+         // if still no space, swap other smaller var
+@@ -152,15 +190,15 @@ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+             while (iter != swap.lived.end()) {
+                 auto var = iter->second;
+                 iter = iter==swap.lived.begin() ? swap.lived.end() : std::prev(iter);
+-                if (var->tflag == swap_timestamp)
++                if (var->tflag == swap_timestamp || var->share_next)
+                     continue;
+                 ASSERT(var->mem_ptr) << x << var;
+                 if (!is_cpu) {
+                     // try move to cpu
+                     if (!move_with_swap(var, cpu_allocator, false))
+-                        swap_to_disk(var, swap);
++                        swap_to_disk(var);
+                 } else
+-                    swap_to_disk(var, swap);
++                    swap_to_disk(var);
+                 allocator->gc();
+                 if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() <= limit || allocator->unused_memory >= unused_target) break;
+             }
+@@ -170,24 +208,36 @@ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+             }
+         }
+     }
+-    if (x->alloc(allocator)) {
+-        swap.lived[{x->storage_span_bytes(), x->id}] = x;
+-        return true;
++    try {
++        if (!x->alloc(allocator)) return false;
++    } catch (const DeviceOutOfMemoryError&) {
++        if (!force || is_cpu) throw;
++        // The soft budget can be satisfied by fragments that cannot serve a
++        // real device request. Evict remaining eligible storage before
++        // retrying, while keeping this operation's inputs and aliases live.
++        LOGi << "Retrying a physical device OOM after swapping eligible storage" << x->storage_span_bytes();
++        for (auto iter = swap.lived.begin(); iter != swap.lived.end();) {
++            auto* var = (iter++)->second;
++            if (var->tflag == swap_timestamp || var->share_next)
++                continue;
++            if (!move_with_swap(var, cpu_allocator, false))
++                swap_to_disk(var);
++        }
++        allocator->gc();
++        if (!x->alloc(allocator)) return false;
+     }
+-    return false;
++    registe_swap(x);
++    return true;
+ }
+ 
+ void free_with_swap(Var* x) {
++    unregister_swap(x);
+     if (x->flag(VarFlags::_is_swapped)) {
+         string path = swap_file_path(x);
+         if (remove(path.c_str()) != 0)
+             LOGe << "failed to remove swap file" << path << x->shape << x->dtype();
+     } else {
+         if (!x->mem_ptr) return;
+-        auto& swap = swaps[x->allocator];
+-        auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-        if (iter != swap.lived.end())
+-            swap.lived.erase(iter);
+         x->allocator->free(x->mem_ptr, x->storage_span_bytes(), x->allocation);
+         x->mem_ptr = nullptr;
+         x->allocator = nullptr;
+@@ -201,6 +251,8 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+     // the alias for the rest (see migrate_group in mem/allocator.cc)
+     ASSERT(!x->share_next) << "cannot move an aliased var with swap" << x;
+     swap_total += x->storage_span_bytes();
++    CHECK(!x->mem_ptr || x->allocator) << "swap source has no allocation owner";
++    unregister_swap(x);
+     Allocation allocation(x->mem_ptr, x->allocation, x->storage_span_bytes(), x->allocator);
+     x->mem_ptr = nullptr;
+     x->allocator = nullptr;
+@@ -211,6 +263,7 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+         x->allocation = allocation.allocation;
+         allocation.ptr = nullptr;
+         allocation.allocation = 0;
++        registe_swap(x);
+         return false;
+     }
+     if (x->flag(VarFlags::_is_swapped)) {
+@@ -250,18 +303,22 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+         backend_copy(x->mem_ptr, allocation_device(x->allocator), allocation.ptr,
+                      allocation_device(allocation.allocator), x->storage_span_bytes());
+     }
+-    if (allocation.ptr) {
+-        auto& swap = swaps[allocation.allocator];
+-        auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-        if (iter != swap.lived.end())
+-            swap.lived.erase(iter);
+-    }
+     return true;
+ }
+ 
++void unregister_swap(Var* x) {
++    auto old = registrations.find(x);
++    if (old == registrations.end()) return;
++    swaps.at(old->second.allocator).lived.erase({old->second.bytes, x->id});
++    registrations.erase(old);
++}
++
+ void registe_swap(Var* x) {
+-    auto& swap = swaps[x->allocator];
+-    swap.lived[{x->storage_span_bytes(), x->id}] = x;
++    unregister_swap(x);
++    if (!x->mem_ptr || !x->allocator) return;
++    const auto bytes = x->storage_span_bytes();
++    swaps[x->allocator].lived[{bytes, x->id}] = x;
++    registrations.emplace(x, SwapRegistration{x->allocator, bytes});
+ }
+ 
+ }
+diff --git a/src/mem/swap.h b/src/mem/swap.h
+index b31aa1408..f7e6f71dd 100644
+--- a/src/mem/swap.h
++++ b/src/mem/swap.h
+@@ -94,10 +94,12 @@ extern int64 swap_total;
+ DECLARE_FLAG(int64, cpu_mem_limit);
+ DECLARE_FLAG(int64, device_mem_limit);
+ 
++Allocation allocate_swap_device_block(Allocator* allocator, size_t bytes);
+ bool alloc_with_swap(Var* x, Allocator* allocator, bool force);
+ void free_with_swap(Var* x);
+ bool move_with_swap(Var* x, Allocator* allocator, bool force);
+ void registe_swap(Var* x);
++void unregister_swap(Var* x);
+ 
+ inline void check_and_swap_out(Var* x, Allocator* allocator) {
+     if (x->flag(VarFlags::_is_swapped))
