@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+task_dir=$(cd "$(dirname "$0")" && pwd)
+export CUDA_VISIBLE_DEVICES="${MOE_ALLOCATED_DEVICES:?Set to the two GPUs visible in the Slurm step before running the official script}"
+exec python "$task_dir/strict_run.py" "$task_dir/fp8_scoped_export.py" "$@"

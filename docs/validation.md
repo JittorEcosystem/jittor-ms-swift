@@ -862,6 +862,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | [`examples/export/quantize/mllm/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-qwen25vl-local.md#decord) |
 | [`examples/export/quantize/mllm/awq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/awq.sh) | [限定结果](cuda-evidence/quantize-awq-qwen25vl-local.md#decord-fp16) |
 | [`examples/export/quantize/moe/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/moe/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen3-moe-local.md#cudnn-sdpa-dequant-linear-expert-sync) |
+| [`examples/export/quantize/moe/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/moe/fp8.sh) | [限定结果](cuda-evidence/quantize-fp8-qwen3-moe-local.md#dual-rtx-4090-cudnn-sdpa-expert-sync) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-reward-local.md) |
 

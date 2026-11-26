@@ -1,0 +1,9 @@
+{
+  "gpu_count": 2,
+  "initial_free_mib_per_gpu": 23500,
+  "fp8_resident_bytes": [15587270656, 15587274752],
+  "estimated_export_peak_bytes": [22357059632, 22357063728],
+  "quantized_weight_groups": [9312, 9312],
+  "max_raw_tensor_bytes": 622329856,
+  "max_raw_shard_bytes": 3999975472
+}
