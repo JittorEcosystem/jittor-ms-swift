@@ -78,6 +78,7 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/gptq_v2.sh', 'quantize-gptqv2-qwen25-local.md'),
         ('examples/export/quantize/mllm/bnb.sh', 'quantize-bnb-qwen25vl-local.md'),
         ('examples/export/quantize/mllm/fp8.sh', 'quantize-fp8-qwen35-local.md'),
+        ('examples/export/quantize/mllm/gptq.sh', 'quantize-gptq-qwen25vl-local.md', 'Decord'),
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],

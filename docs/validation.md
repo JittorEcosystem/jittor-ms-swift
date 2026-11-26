@@ -859,6 +859,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | [`examples/export/quantize/gptq_v2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/gptq_v2.sh) | [限定结果](cuda-evidence/quantize-gptqv2-qwen25-local.md) |
 | [`examples/export/quantize/mllm/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-qwen25vl-local.md) |
 | [`examples/export/quantize/mllm/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/fp8.sh) | [限定结果](cuda-evidence/quantize-fp8-qwen35-local.md) |
+| [`examples/export/quantize/mllm/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-qwen25vl-local.md#decord) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-reward-local.md) |
 

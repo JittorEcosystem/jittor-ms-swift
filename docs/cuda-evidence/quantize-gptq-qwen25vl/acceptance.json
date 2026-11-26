@@ -1,0 +1,61 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script": "examples/export/quantize/mllm/gptq.sh",
+  "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gptqmodel": "2.2.0",
+  "optimum": "1.26.1",
+  "transformers": "4.56.2",
+  "video_decoder": "decord",
+  "native_torch": "2.11.0+cu130",
+  "native_step": "203698.0",
+  "native_step_accounting": "Allocation timed out after native export and two successful reloads. The native process was retaining the allocation for the candidate.",
+  "small_tensor_jittor_step": "203698.3",
+  "jittor_step": "203890.0",
+  "jittor_step_exit_code": "0:0",
+  "jittor_source_commit": "0c44ee21947ce33888ca91da31d2e067d2145adc",
+  "source_files_sha256_verified": 64,
+  "official_export_and_reload_status": "passed",
+  "cuda_memory_free_mib_at_start": 24080,
+  "native_export_peak_reserved_bytes": 11702108160,
+  "native_reload_peak_reserved_bytes": 3615490048,
+  "jittor_export_peak_reserved_bytes": 15442378752,
+  "jittor_reload_peak_reserved_bytes": 3621781504,
+  "calibration_samples": 256,
+  "calibration_batch_size": 1,
+  "max_sequence_length": 2048,
+  "max_video_frames": 12,
+  "packed_tensor_counts": {
+    "qweight": 252,
+    "qzeros": 252,
+    "scales": 252,
+    "g_idx": 252
+  },
+  "small_tensor_max_absolute_error": {
+    "weights": 0,
+    "scales": 0,
+    "zeros": 0,
+    "groups": 0,
+    "output": 0
+  },
+  "image_size": [
+    112,
+    112
+  ],
+  "visual_grid": [
+    1,
+    8,
+    8
+  ],
+  "finite_logits": 151936,
+  "comparison": {
+    "mean_absolute_error": 0.010718700475990772,
+    "mean_absolute_error_limit": 0.1,
+    "relative_l2": 0.004726593382656574,
+    "relative_l2_limit": 0.1,
+    "top1_match": true,
+    "top10_overlap": 10,
+    "top10_overlap_minimum": 8,
+    "jittor_fallback_count": 0
+  }
+}
