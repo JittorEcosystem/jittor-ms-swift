@@ -47,6 +47,7 @@ UNIT_DEVICE_SCENES = {
 PUBLISHED_OFFICIAL_CASES = {
     AGENT_TRAIN_TASK: [
         ('examples/train/agent/loss_scale/train.sh', 'agent-hermes-lora-cuda.md'),
+        ('examples/train/agent/loss_scale/infer_lora.py', 'agent-hermes-lora-cuda.md', 'Official LoRA inference / 官方 LoRA 推理'),
     ],
     'examples/train/plugins/loss_scale.sh': [('examples/train/plugins/loss_scale.sh', 'loss-scale-205134-205214.md')],
     'examples/train/plugins/tuner_phi4_mm.sh': [('examples/train/plugins/tuner_phi4_mm.sh', 'phi4-tuner-cuda13.md')],
@@ -396,7 +397,7 @@ def validation(registry,titles,lock,english):
             if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
                 selected = ('Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090' if english else 'Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090') + '; ' + revision
                 evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'
-                boundary = ('Bounded training completed with real CUDA gradients and checkpoint updates. Full two-epoch training, matched per-batch gradients, resume and other scripts are pending.' if english else '限定训练完成，取得实际 CUDA 梯度及 checkpoint 权重更新。完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
+                boundary = ('Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified.' if english else '三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'

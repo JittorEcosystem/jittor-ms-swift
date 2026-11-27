@@ -1371,7 +1371,7 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [Hermes LoRA 单卡证据](cuda-evidence/agent-hermes-lora-cuda.md) | 限定训练完成，取得实际 CUDA 梯度及 checkpoint 权重更新。完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。 |
+| NVIDIA / CUDA | Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [Hermes LoRA 单卡证据](cuda-evidence/agent-hermes-lora-cuda.md) | 三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1383,6 +1383,7 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 | 官方入口 | 已公开结果 |
 |---|---|
 | [`examples/train/agent/loss_scale/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/train.sh) | [限定结果](cuda-evidence/agent-hermes-lora-cuda.md) |
+| [`examples/train/agent/loss_scale/infer_lora.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/infer_lora.py) | [限定结果](cuda-evidence/agent-hermes-lora-cuda.md#official-lora-inference-lora) |
 <a id="examples-train-think-model"></a>
 
 ## 推理模型微调

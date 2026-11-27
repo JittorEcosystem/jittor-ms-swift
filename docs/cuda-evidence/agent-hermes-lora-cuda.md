@@ -20,3 +20,11 @@ The native reference used PyTorch 2.11.0+cu130. Both used Transformers 4.56.2, L
 Earlier candidate attempts exposed missing gradients with threaded data prefetch, and a CUDA OOM in the Liger RoPE backward path after switching to serial loading. The threaded attempt exited successfully but its 252 LoRA B tensors stayed zero. The accepted three-update training run passed with the runtime settings above. These are bounded workflow and aggregate evaluation results. Matched per-batch gradients and optimizer trajectories, restart, the two-epoch recipe and performance were not certified.
 
 候选端早期实跑发现线程预取会干扰梯度模式。切换到串行加载后，首轮在 Liger RoPE 反向路径触发 CUDA OOM。线程版虽正常退出，但 252 个 LoRA B 张量全为零。应用上述运行设置后，三步训练及保存通过。此证据覆盖限定工作流和总体评估指标。逐批配对梯度及优化器轨迹、断点续训、完整两轮训练和性能尚待验证。
+
+<a id="official-lora-inference"></a>
+
+## Official LoRA inference / 官方 LoRA 推理
+
+Each runtime launched the fixed [`loss_scale/infer_lora.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/infer_lora.py) in a fresh process with its own `checkpoint-3`. The launcher resolved the adapter placeholder to the checkpoint and left the model, requests, weather tool response, and ordinary and streaming calls intact. Both processes exited zero. Both entrypoints in each runtime generated an initial answer and a continuation with 32°C and 50% humidity after the script supplied the tool result. Jittor also emitted the sunny condition in both continuations. Both runtimes returned no structured tool call before the script injected the tool result. The result establishes checkpoint reload and the bounded two-turn workflow. Tool-call quality and text or per-token parity remain unverified.
+
+两侧均在独立进程启动固定 `loss_scale/infer_lora.py`，分别重载各自生成的 `checkpoint-3`。启动器只将 adapter 占位符改为产物路径，保留模型、请求、天气工具回复、普通调用及流式调用。双方均退出 0。各自两种调用都生成首答，并在脚本注入工具回复后生成含 32°C 和 50% 湿度的续答。Jittor 两次续答也包含晴天条件。双方首答均未生成结构化工具调用。该结果覆盖 checkpoint 重载和限定两轮工作流。主动工具调用质量、逐字输出和逐 token 对齐尚未验证。

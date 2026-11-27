@@ -36,9 +36,10 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
         assert f'[{label}](validation{suffix}.md#examples-train-agent)' in row
         page = report.validation(registry, titles, lock, english)
         section = page.split('<a id="examples-train-agent"></a>', 1)[1].split('<a id="examples-', 1)[0]
-        for source, evidence, *_ in cases:
+        for source, evidence, *heading in cases:
+            fragment = '#' + report.anchor(heading[0]) if heading else ''
             assert f'`{source}`' in section
-            assert f'(cuda-evidence/{evidence})' in section
+            assert f'(cuda-evidence/{evidence}{fragment})' in section
 
 
 def test_official_unit_counts_do_not_include_example_configurations():
