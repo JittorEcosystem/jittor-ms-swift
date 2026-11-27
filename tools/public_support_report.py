@@ -11,13 +11,14 @@ from public_task_details import load_details, field as detail_field
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
+AGENT_TRAIN_TASK = 'examples/train/agent'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
 CUDA_FOLLOW_UP_DIAGNOSTICS = {
-    'examples/train/agent': 'agent-training',
+    AGENT_TRAIN_TASK: 'agent-training',
     'examples/infer/sglang': 'sglang-inference',
-    'examples/train/plugins': 'phi4-plugins',
+    'examples/train/plugins/tuner_phi4_mm.sh': 'phi4-plugins',
     'examples/infer/demo_mllm.py': 'multimodal-inference',
     'examples/eval/vlm': 'vlm-evaluation',
     SELF_COGNITION_TASK: 'self-cognition',
@@ -44,6 +45,12 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    AGENT_TRAIN_TASK: [
+        ('examples/train/agent/loss_scale/train.sh', 'agent-hermes-lora-cuda.md'),
+        ('examples/train/agent/loss_scale/infer_lora.py', 'agent-hermes-lora-cuda.md', 'Official LoRA inference / 官方 LoRA 推理'),
+    ],
+    'examples/train/plugins/loss_scale.sh': [('examples/train/plugins/loss_scale.sh', 'loss-scale-205134-205214.md')],
+    'examples/train/plugins/tuner_phi4_mm.sh': [('examples/train/plugins/tuner_phi4_mm.sh', 'phi4-tuner-cuda13.md')],
     'examples/deploy/lora': [
         ('examples/deploy/lora/server.sh', 'lora-deploy-201829.md'),
         ('examples/deploy/lora/client.py', 'lora-deploy-201829.md'),
@@ -81,6 +88,8 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/export/quantize/mllm/gptq.sh', 'quantize-gptq-qwen25vl-local.md', 'Decord'),
         ('examples/export/quantize/mllm/awq.sh', 'quantize-awq-qwen25vl-local.md', 'Decord, FP16'),
         ('examples/export/quantize/moe/bnb.sh', 'quantize-bnb-qwen3-moe-local.md', 'cuDNN SDPA, dequant-linear, expert sync'),
+        ('examples/export/quantize/moe/fp8.sh', 'quantize-fp8-qwen3-moe-local.md', 'Dual RTX 4090, cuDNN SDPA, expert sync'),
+        ('examples/export/quantize/omni/gptq.sh', 'quantize-gptq-qwen25omni-local.md', 'Dual RTX 4090 export, Decord, single-GPU reload'),
         ('examples/export/quantize/reward_model/bnb.sh', 'quantize-bnb-reward-local.md'),
         ('examples/export/quantize/reward_model/gptq.sh', 'quantize-gptq-reward-local.md'),
     ],
@@ -119,6 +128,8 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/train/plugins/loss_scale.sh',
+    'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/deploy/lora',
     'examples/train/multimodal/caption.sh',
     'examples/train/multimodal/grounding.sh',
@@ -171,7 +182,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',AGENT_TRAIN_TASK,SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -179,7 +190,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -230,7 +241,12 @@ def support(registry,titles,lock,english):
         for dev in DEVICES:
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             if key=='examples/export/quantize' and dev=='cuda' and registry['tasks'][key]['devices'].get(dev,{}).get('status')=='partial':
-                value='Partially verified · 8/18 cases' if english else '部分验证 · 8/18 例'
+                verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
+                coverage = f'{verified}/18'
+                value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
+            if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
+                verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
+                value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
             target = anchor(key)
@@ -295,6 +311,9 @@ def validation(registry,titles,lock,english):
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
+            if dev=='cpu' and key in (
+                    'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
+                continue
             if not record:
                 if key=='examples/export/merge_lora.sh' and dev=='cpu':
                     selected=('Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input' if english else 'Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入')
@@ -349,6 +368,11 @@ def validation(registry,titles,lock,english):
             batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
             evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
+            if dev=='cuda' and record['status']=='tested' and key in (
+                    'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
+                report = PUBLISHED_OFFICIAL_CASES[key][0][1]
+                evidence = '['+('CUDA acceptance evidence' if english else 'CUDA 验收证据')+'](cuda-evidence/'+report+')'
+                boundary = ('The original training recipe, independent PyTorch comparison, and fresh-process resume passed on one RTX 4090 with the task-local source patches.' if english else '单张 RTX 4090 使用任务局部源码补丁，原配方训练、独立 PyTorch 对照和新进程续训均通过。')
             if dev=='cuda' and key=='examples/export/merge_lora.sh' and record['status']=='tested':
                 boundary=('The selected fixed-link CUDA case passed. The prior cache-guard failures, distinct CPU pass and earlier historical CUDA configuration remain separate; other adapters, models and performance are unverified.' if english else '固定链接选定 CUDA 用例通过。此前缓存门失败、独立 CPU 通过和旧版 CUDA 历史配置均单列保留；其他 adapter、模型及性能未验证。')
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
@@ -370,6 +394,10 @@ def validation(registry,titles,lock,english):
                 selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
+            if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
+                selected = ('Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090' if english else 'Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090') + '; ' + revision
+                evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'
+                boundary = ('Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified.' if english else '三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'

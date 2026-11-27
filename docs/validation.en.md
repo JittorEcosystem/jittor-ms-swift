@@ -862,6 +862,8 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | [`examples/export/quantize/mllm/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25vl-local.md#decord) |
 | [`examples/export/quantize/mllm/awq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/mllm/awq.sh) | [Bounded result](cuda-evidence/quantize-awq-qwen25vl-local.md#decord-fp16) |
 | [`examples/export/quantize/moe/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/moe/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-qwen3-moe-local.md#cudnn-sdpa-dequant-linear-expert-sync) |
+| [`examples/export/quantize/moe/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/moe/fp8.sh) | [Bounded result](cuda-evidence/quantize-fp8-qwen3-moe-local.md#dual-rtx-4090-cudnn-sdpa-expert-sync) |
+| [`examples/export/quantize/omni/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/omni/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-qwen25omni-local.md#dual-rtx-4090-export-decord-single-gpu-reload) |
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
@@ -1369,12 +1371,19 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Hermes LoRA CUDA evidence](cuda-evidence/agent-hermes-lora-cuda.md) | Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#agent-training)
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/agent/loss_scale/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/train.sh) | [Bounded result](cuda-evidence/agent-hermes-lora-cuda.md) |
+| [`examples/train/agent/loss_scale/infer_lora.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/infer_lora.py) | [Bounded result](cuda-evidence/agent-hermes-lora-cuda.md#official-lora-inference-lora) |
 <a id="examples-train-think-model"></a>
 
 ## Reasoning-model fine-tuning
@@ -1817,20 +1826,95 @@ Selected configurations:
 |---|---|---|
 | Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) |
 
-<a id="examples-train-plugins"></a>
+<a id="examples-train-plugins-loss-scale-sh"></a>
 
-## Training plugin extensions
+## Custom loss scale training
 
-[Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins)
+[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/loss_scale.sh)
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [CUDA acceptance evidence](cuda-evidence/loss-scale-205134-205214.md) | The original training recipe, independent PyTorch comparison, and fresh-process resume passed on one RTX 4090 with the task-local source patches. |
+| AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
+| Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/plugins/loss_scale.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/loss_scale.sh) | [Bounded result](cuda-evidence/loss-scale-205134-205214.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `loss-scale-cuda` | Qwen2.5-7B-Instruct, swift/self-cognition#1000, LoRA rank 8 and 16 microbatches per update, BF16 on one RTX 4090, Swift ff512877, Jittor cb4804ae with the task patch | Independent PyTorch with frozen tolerances for 16 losses, 392 gradients and 392 updates | Training, numerical and resume gates passed with timing and peak memory recorded; Scope covers the selected single-GPU configuration |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `loss-scale-cuda` | Pinned loss_scale.sh and fresh-process resume | All 63 steps completed with zero CUDA fallbacks; [batch summary](#adaptation-execution-loss-scale-cuda) |
+
+<a id="adaptation-execution-loss-scale-cuda"></a>
+
+### Selected adapted batch: loss-scale-cuda
+
+Actual selected result: All 63 steps completed with zero CUDA fallbacks. Training, numerical and resume gates passed with timing and peak memory recorded.
+
+Configuration: Qwen2.5-7B-Instruct; swift/self-cognition#1000, LoRA rank 8 and 16 microbatches per update; BF16 on one RTX 4090; Swift ff512877, Jittor cb4804ae with the task patch.
+
+Reference and tolerance: Independent PyTorch with frozen tolerances for 16 losses, 392 gradients and 392 updates.
+
+Actual tool / command boundary: Pinned loss_scale.sh and fresh-process resume.
+
+Limit: Scope covers the selected single-GPU configuration.
+
+[Bounded local evidence](cuda-evidence/loss-scale-205134-205214.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="examples-train-plugins-tuner-phi4-mm-sh"></a>
+
+## Phi-4 multimodal custom tuner training
+
+[Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/tuner_phi4_mm.sh)
+
+| Device | Selected configuration / source | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| NVIDIA / CUDA | Phi-4-multimodal-instruct BF16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [CUDA acceptance evidence](cuda-evidence/phi4-tuner-cuda13.md) | The original training recipe, independent PyTorch comparison, and fresh-process resume passed on one RTX 4090 with the task-local source patches. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#phi4-plugins)
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/plugins/tuner_phi4_mm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/tuner_phi4_mm.sh) | [Bounded result](cuda-evidence/phi4-tuner-cuda13.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `phi4-tuner-cuda` | Phi-4-multimodal-instruct, Official handwritten LaTeX OCR, DummyTuner, 16 microbatches per update, four workers, BF16 on one RTX 4090, Swift ff512877, Jittor 01d73a11 with the task patch, CUDA 13 | Independent PyTorch with frozen tolerances for 32 gradients, 32 AdamW updates and final evaluation | Training, numerical and resume gates passed with timing and peak memory recorded; Scope covers the selected single-GPU configuration |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `phi4-tuner-cuda` | Pinned tuner_phi4_mm.sh continued from checkpoint 200 | Step 1249 completed with zero CUDA fallbacks; [batch summary](#adaptation-execution-phi4-tuner-cuda) |
+
+<a id="adaptation-execution-phi4-tuner-cuda"></a>
+
+### Selected adapted batch: phi4-tuner-cuda
+
+Actual selected result: Step 1249 completed with zero CUDA fallbacks. Training, numerical and resume gates passed with timing and peak memory recorded.
+
+Configuration: Phi-4-multimodal-instruct; Official handwritten LaTeX OCR, DummyTuner, 16 microbatches per update, four workers; BF16 on one RTX 4090; Swift ff512877, Jittor 01d73a11 with the task patch, CUDA 13.
+
+Reference and tolerance: Independent PyTorch with frozen tolerances for 32 gradients, 32 AdamW updates and final evaluation.
+
+Actual tool / command boundary: Pinned tuner_phi4_mm.sh continued from checkpoint 200.
+
+Limit: Scope covers the selected single-GPU configuration.
+
+[Bounded local evidence](cuda-evidence/phi4-tuner-cuda13.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-sampler-distill"></a>
 

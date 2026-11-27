@@ -1,0 +1,96 @@
+{
+  "schema": "jittor-ms-swift.phi4.cuda-probes.v1",
+  "slurm_step": "207323.0",
+  "scope": "Standalone RTX 4090 probes completed before the separate training and resume phases",
+  "candidate_patch_sha256": "c374e95646905a25cb86f3bc27ec00244ce406064362a4ae395bf2b62b8be573",
+  "gradient_clip": {
+    "dtype": "float32",
+    "elements": 369098752,
+    "norm_native": 11.085604667663574,
+    "norm_jittor": 11.085604667663574,
+    "gradient_tensors_exact": 32,
+    "peak_allocated_bytes_native": 1476433920,
+    "peak_allocated_bytes_jittor": 1660948992
+  },
+  "staging_reclaim": {
+    "initial_reserved": 0,
+    "before_gc": 806354944,
+    "after_gc": 1048576,
+    "released_bytes": 805306368
+  },
+  "bf16_cast_argmax": {
+    "native": {
+      "rows": 782,
+      "classes": 200064,
+      "argmax_peak_allocated_delta": 625806848,
+      "versions_and_nan_pass": true
+    },
+    "jittor": {
+      "rows": 782,
+      "classes": 200064,
+      "argmax_peak_allocated_delta": 6656,
+      "versions_and_nan_pass": true
+    }
+  },
+  "wide_cross_entropy": {
+    "native": {
+      "loss": 9520.9853515625,
+      "shape": [
+        781,
+        200064
+      ],
+      "retained_dtype": "torch.float32",
+      "peak_bytes": 2814508032
+    },
+    "jittor": {
+      "loss": 9520.9853515625,
+      "shape": [
+        781,
+        200064
+      ],
+      "retained_dtype": "torch.float32",
+      "peak_bytes": 2502407680
+    }
+  },
+  "checkpoint_save": {
+    "native": {
+      "peak_allocated_delta": 0,
+      "sha256": "ceada78ea8d4fdc946ddb6ddec819f865f9266c6bfac4004fd06543766c03f97",
+      "bytes": 100663456,
+      "device_identity_pass": true
+    },
+    "jittor": {
+      "peak_allocated_delta": 0,
+      "sha256": "921ad0ece39a6248bf0f394836c6657f15239902f3b3c1963ee0e91cafecf33c",
+      "bytes": 100663456,
+      "device_identity_pass": true
+    }
+  },
+  "slice_backward": {
+    "native": {
+      "shape": [
+        1,
+        829,
+        200064
+      ],
+      "in_slice_exact": true,
+      "outside_slice_zero": true,
+      "peak_allocated_delta": 663412224
+    },
+    "jittor": {
+      "shape": [
+        1,
+        829,
+        200064
+      ],
+      "in_slice_exact": true,
+      "outside_slice_zero": true,
+      "peak_allocated_delta": 1327497216
+    }
+  },
+  "cuda_segment_reuse": {
+    "large_segment_trapped_bytes": 0,
+    "peak_allocated": 3407872000,
+    "fallback_count": 0
+  }
+}

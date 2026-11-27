@@ -1,0 +1,35 @@
+{
+  "source": "CUDA-ACCEPTANCE-V2-20261122 and matched Phi-4 BF16 gradient comparator",
+  "purpose": "Frozen protocol for subsequent official acceptance; 202587 is a diagnostic run.",
+  "identity": [
+    "official assets and BF16 preset",
+    "one RTX 4090",
+    "same 16 microbatches, weights, label mask, loss scale, dropout masks",
+    "identical trainable/frozen mapping",
+    "zero fallbacks"
+  ],
+  "metrics": {
+    "microbatch_loss": {
+      "atol": 0.005,
+      "rtol": 0.01
+    },
+    "supervised_logits": {
+      "relative_l2_max": 0.03,
+      "check_argmax_and_cross_entropy": "report per-token and flag supervised outliers"
+    },
+    "trainable_gradients": {
+      "per_parameter_relative_l2_max": 0.1,
+      "per_parameter_cosine_min": 0.99,
+      "element_max_abs": 0.002,
+      "absolute_l2_guard_for_reference_near_zero": 1e-06
+    },
+    "updates": {
+      "per_parameter_relative_l2_max": 0.1,
+      "per_parameter_cosine_min": 0.99,
+      "element_max_abs_in_learning_rate_units": 1.0,
+      "absolute_l2_guard_for_reference_near_zero": 1e-06
+    }
+  },
+  "checkpoint": "same-backend contiguous vs fresh resumption retains exact saved state identity and matches the corresponding continued RNG, batches, gradients and updates",
+  "failure_rule": "Relative metrics use float64 norm of difference divided by norm of reference and independent cosine. Reference norm at or below absolute L2 guard uses that absolute guard. All other listed gates apply per parameter. Do not promote diagnostics with a missing applicable comparison."
+}

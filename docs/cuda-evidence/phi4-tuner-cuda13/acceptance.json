@@ -1,0 +1,51 @@
+{
+  "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+  "official_entry": "examples/train/plugins/tuner_phi4_mm.sh",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script_sha256": "feddd1d8fe5194a1602c24cefb1bb64f2ba855148033b58a323da0c6a951",
+  "jittor_base": "01d73a11c96e563519a03492720544fbce0eea33",
+  "jittor_patch_sha256": "c374e95646905a25cb86f3bc27ec00244ce406064362a4ae395bf2b62b8be573",
+  "swift_patch_sha256": "6bc1d21367ec1ea02b21c1fdef65c1cf325474b02cec42db105277215a7198f9",
+  "native_job": "202580.0",
+  "native_exit": "0:0",
+  "continuation_job": "207339.0",
+  "continuation_exit": "0:0",
+  "checkpoint_200_source_job": "207091.0",
+  "initial_global_step": 200,
+  "final_global_step": 1249,
+  "gpu": "RTX 4090",
+  "gpu_count": 1,
+  "host_memory_limit_gib": 120,
+  "dataloader_workers": 4,
+  "host_memory_sample_peak_bytes": 91570774016,
+  "quality": {
+    "native": {
+      "eval_loss": 0.01889472,
+      "eval_token_acc": 0.98987342,
+      "train_loss": 0.01444535,
+      "train_runtime_seconds": 7166.157,
+      "peak_memory_gib": 22.93
+    },
+    "jittor": {
+      "eval_loss": 0.01505868,
+      "eval_token_acc": 0.99493671,
+      "train_loss": 0.00645844,
+      "train_runtime_seconds": 17236.2837,
+      "peak_memory_gib": 21.51
+    },
+    "steps": 1249,
+    "zero_cuda_fallback": true,
+    "quality_pass": true
+  },
+  "budgets": {
+    "eval_loss_additive": 0.005,
+    "eval_token_accuracy_drop": 0.01
+  },
+  "cuda_flash_attention": "flashattn_jittor_official",
+  "evidence_manifest_sha256": "020220f5b2824e780119a9d71477e2826ee1cf93876a983f206ccbbc23478be3",
+  "final_checkpoint_manifest_sha256": "1dc7d07972066f1e9f0ce1ed761d2f8e7602857ce7b78893f69195e2ce16b3d6",
+  "timing_steps_800_to_1200": {
+    "native_s_per_step": 5.7075,
+    "jittor_s_per_step": 14.875
+  }
+}

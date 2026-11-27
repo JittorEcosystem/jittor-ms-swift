@@ -1,0 +1,98 @@
+{
+  "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+  "official_source": "examples/train/plugins/loss_scale.sh",
+  "official_swift_revision": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script_sha256": "1cc1b9efa4785cbcf0331e77c99798993fff9e387e292a7afa49ef4ed75671a3",
+  "effective_swift_tree": "20377e8449ed24d9082cb8df87da56729639c5ee",
+  "jittor_base_revision": "cb4804ae17084e3c49189c0235773f64ab6b170f",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_snapshot": "077a6aff06a7d75066ecc3abe12ce0d673873603",
+  "dataset": "swift/self-cognition#1000",
+  "dtype": "BF16",
+  "device": "NVIDIA GeForce RTX 4090",
+  "native_full_job": 202011,
+  "paired_single_step_job": 205134,
+  "jittor_full_and_resume_job": 205214,
+  "jittor_full_exit": 0,
+  "gradient_accumulation_steps": 16,
+  "paired_single_step": {
+    "loss_pass": true,
+    "max_loss_abs": 2.9802322387695312e-08,
+    "identical_dropout_calls": 6272,
+    "identical_microbatches": 16,
+    "tensors": {
+      "gradient": {
+        "tensor_count": 392,
+        "failed_count": 0,
+        "sign_mismatches": 0,
+        "max_element_absolute_error": 4.536123014986515e-07,
+        "max_relative_l2": 1.2487328750206024e-05,
+        "min_cosine": 0.9999999999220354
+      },
+      "update": {
+        "tensor_count": 392,
+        "failed_count": 0,
+        "sign_mismatches": 0,
+        "max_element_absolute_error": 1.862645149230957e-09,
+        "max_relative_l2": 0.00343764029563191,
+        "min_cosine": 0.9999951015078758
+      }
+    }
+  },
+  "full_epoch": {
+    "steps": 63,
+    "epoch": 1.0,
+    "fallbacks": 0,
+    "native": {
+      "train_loss": 0.79590823,
+      "token_acc": 0.89905592,
+      "train_runtime": 230.3821,
+      "memory(GiB)": 15.16,
+      "train_samples_per_second": 4.341,
+      "warm_seconds_per_step_10_to_60": 3.5995353999999997
+    },
+    "jittor": {
+      "train_loss": 0.79757252,
+      "token_acc": 0.89687727,
+      "train_runtime": 1056.2587,
+      "memory(GiB)": 18.16,
+      "train_samples_per_second": 0.947,
+      "warm_seconds_per_step_10_to_60": 9.055210600000002
+    },
+    "loss_delta": 0.0016642900000000127,
+    "token_accuracy_delta": -0.0021786500000000597,
+    "warm_runtime_ratio": 2.5156609377976955
+  },
+  "fresh_process_resume": {
+    "first_offset_difference": null,
+    "first_forward_loss_difference": null,
+    "microbatch_differences": [],
+    "update_match": {
+      "adapters": true,
+      "optimizer": true,
+      "scheduler": true
+    },
+    "gradient_differences": {
+      "continuous": {},
+      "resumed_repeat": {}
+    }
+  },
+  "checkpoint_63": {
+    "adapter_config.json": "419d9c2f4713c4828e7932731560f7fa20b4c50221a82063db15fbd59fa8b01b",
+    "adapter_model.safetensors": "6bdfb3b6e0026625d5182a738b8a4ac97d8e88d3bebb54b88118a31b7ed87052",
+    "additional_config.json": "c7799462ebedae6557ffad31566029e2d2f958b7b40e46e972cf901bcaf45733",
+    "args.json": "295974236647b44c8a66aabf8d939a7422607f2dc4d8709e98934d63f893986f",
+    "optimizer.pt": "b2be3303f018619fd7eda7a1d60078b5a0d9bb7925f324c6ff56504f53c51524",
+    "README.md": "5122c51878e7988cb23e5f28ce449e535156d74f849e708d0fa49b4d568535ac",
+    "rng_state.pth": "ecaf507636088ab388a975433ccd362854a43825e1537c6c2df1dd9bf1dac586",
+    "scheduler.pt": "899e9386ed6200c3bbf732c4ac1c2cf6a480dd19d82335584560850dc8cc8476",
+    "trainer_state.json": "4f8aa9e1e068332cb240f78787a854a060a1a43cdac9063ff3f226a49e5ec105",
+    "training_args.bin": "3cc8288b87aee1afd84857589618244e4f44382ab22e5c71155c0dc62c5578ac"
+  },
+  "raw_manifest_sha256": "4673214a6214f0e316b7e7648c9f57b8184ea018c0e31c2443ef78f8cd9f2110",
+  "reproduction_file_sha256": {
+    "jittor.patch": "6b5c630e6761fb3d63061e5166c3900a32ace503293b22b4debbf9352bf3e0e3",
+    "numeric-contract.json": "d1ee6b96634151e5ece15b8ead5156d26279ea38e90a49630b59cddca3fe9073",
+    "swift.patch": "ddec455faeaf0e419cdada784d5370e341afb554efd65c25b6c27283651a4cec"
+  }
+}
