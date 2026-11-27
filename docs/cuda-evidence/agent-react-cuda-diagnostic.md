@@ -1,0 +1,16 @@
+# Agent ReAct CUDA memory diagnostics / Agent ReAct CUDA 显存诊断
+
+The fixed [DeepSeek ReAct example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/deepseek_r1.sh) used the original DeepSeek-R1-Distill-Qwen-1.5B checkpoint, BF16 full fine-tuning, the function-calling dataset, ReAct token loss weights, FlashAttention, packing and the 8,192-token limit. Each attempt was bounded to three optimizer updates. The devices were RTX 4090 GPUs with 24 GiB each.
+
+固定 DeepSeek ReAct 原例使用 DeepSeek-R1-Distill-Qwen-1.5B 权重、BF16 全参微调、工具调用数据集、ReAct token 损失权重、FlashAttention、packing 和 8,192 token 上限。每次复测限定三个优化步，使用单卡 24 GiB 的 RTX 4090。
+
+| Runtime / 运行时 | Result / 结果 |
+|---|---|
+| Native PyTorch, 1 GPU / 原生 PyTorch 单卡 | The original loss path hit CUDA OOM during the second update, including with expandable allocator segments. Chunking the per-token cross-entropy into 128-row groups completed three updates, evaluation and checkpoint saving at a reported peak of 22.96 GiB. The CUDA fixture matched the original loss and had a maximum BF16 gradient difference of 0.00000763. / 原交叉熵路径在第二步触发 OOM，启用可扩展显存段后仍失败。逐 token 交叉熵按 128 行分块后，三步、评估和保存通过，报告峰值 22.96 GiB。CUDA 小张量 loss 与原公式一致，BF16 梯度最大差为 0.00000763。 |
+| Jittor, 1 GPU / Jittor 单卡 | The chunked loss fixture passed and official CUDA variable-length BF16 FlashAttention produced finite, nonzero Q/K/V gradients after restoring ATen `sum_out`. Preserving BF16 model logits and using a per-tensor global norm eliminated large FP32 temporaries. Two training updates completed. The third ran out of memory allocating the BF16 logits gradient, even after allocator cleanup. / 分块损失小张量通过。补齐 ATen `sum_out` 后，官方变长 BF16 FlashAttention 的 Q/K/V 梯度有限且非零。保留 BF16 logits 并按张量归约全局梯度范数后，消除了大块 FP32 临时分配，完成两步。即使回收空闲缓存，第三步仍无法分配 BF16 logits 梯度。 |
+| Native PyTorch, 2 GPUs, ZeRO-2 / 原生 PyTorch 双卡 ZeRO-2 | With four accumulation microbatches per rank, the global update still used eight microbatches. Three updates, evaluation and checkpoint saving succeeded. Swift reported a 21.21 GiB peak. / 每个 rank 累积四个微批，全局每次更新仍使用八个微批。三步、评估和保存通过，Swift 报告峰值 21.21 GiB。 |
+| Jittor, 2 GPUs, ZeRO-2 / Jittor 双卡 ZeRO-2 | Both NCCL ranks initialized. Deferring state linkage until each AdamW partition had a real state allowed the first update to complete. The second update hit OOM in variable-length FlashAttention backward. Reducing the communication buckets and reclaiming allocator cache left the same failing 24 MiB allocation with only 5 MiB free. / 两个 NCCL rank 均初始化。延后状态链接至所有 AdamW 分片实际拥有状态后，首步成功。第二步在变长 FlashAttention 反向触发 OOM。缩小通信桶并回收缓存后仍在同一处失败，申请 24 MiB 时仅余 5 MiB。 |
+
+ReAct is pending on Jittor CUDA. The native checkpoints, kernel checks and incomplete training runs do not establish workflow acceptance. Within the same directory, [Qwen2.5 full fine-tuning](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/qwen2_5.sh) specifies 35 GiB on one GPU, and [GLM-4](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/glm4.sh) specifies four 80 GiB GPUs. Both original configurations are pending larger-memory hardware.
+
+ReAct 在 Jittor CUDA 上仍待验。原生 checkpoint、kernel 检查和未完成的训练都不能计入工作流通过。同目录的 Qwen2.5 全参原例标注单卡 35 GiB，GLM-4 原例标注四张 80 GiB 卡。两条原配置均待更大显存的硬件。

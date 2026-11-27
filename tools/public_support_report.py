@@ -397,6 +397,7 @@ def validation(registry,titles,lock,english):
             if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
                 selected = ('Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090' if english else 'Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090') + '; ' + revision
                 evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'
+                evidence += '<br>[' + ('ReAct GPU memory diagnostics' if english else 'ReAct 显存诊断') + '](cuda-evidence/agent-react-cuda-diagnostic.md)'
                 boundary = ('Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified.' if english else '三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
