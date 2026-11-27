@@ -1,0 +1,19 @@
+{
+  "bf16": {
+    "enabled": "auto"
+  },
+  "fp16": {
+    "enabled": false
+  },
+  "zero_optimization": {
+    "stage": 2,
+    "contiguous_gradients": true,
+    "overlap_comm": false,
+    "reduce_bucket_size": 1000000,
+    "allgather_bucket_size": 1000000
+  },
+  "gradient_clipping": "auto",
+  "gradient_accumulation_steps": "auto",
+  "train_micro_batch_size_per_gpu": "auto",
+  "train_batch_size": "auto"
+}

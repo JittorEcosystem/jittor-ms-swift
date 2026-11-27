@@ -1,0 +1,17 @@
+--- a/compat/torch/grad.py
++++ b/compat/torch/grad.py
+@@ -140,6 +140,14 @@
+             x = g.abs() if "complex" in _jittor_dtype_name(g.dtype) else g
+             nonempty.append((_across((x != 0).sum(), "max") != 0).reshape((1,)))
+         total = jt.concat(nonempty).sum().cast(acc_dtype)
++    elif p == 2.0 and sum(int(g.numel()) for g in grads) > 64 * 1024 * 1024:
++        # Avoid allocating a model-sized FP32 workspace for full fine-tuning.
++        squared_norms = []
++        for g in grads:
++            x = g.abs() if "complex" in _jittor_dtype_name(g.dtype) else g
++            x = x.cast(acc_dtype)
++            squared_norms.append((x * x).sum().reshape((1,)))
++        total = jt.sqrt(_across(jt.concat(squared_norms).sum(), "sum"))
+     else:
+         parts = []
+         for g in grads:

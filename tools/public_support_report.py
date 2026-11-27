@@ -46,6 +46,7 @@ UNIT_DEVICE_SCENES = {
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
     AGENT_TRAIN_TASK: [
+        ('examples/train/agent/deepseek_r1.sh', 'agent-react-four-cuda.md'),
         ('examples/train/agent/loss_scale/train.sh', 'agent-hermes-lora-cuda.md'),
         ('examples/train/agent/loss_scale/infer_lora.py', 'agent-hermes-lora-cuda.md', 'Official LoRA inference / 官方 LoRA 推理'),
     ],
@@ -395,10 +396,11 @@ def validation(registry,titles,lock,english):
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
             if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
-                selected = ('Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090' if english else 'Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090') + '; ' + revision
+                selected = ('Qwen2.5-3B Hermes LoRA on one GPU and DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2 on four GPUs, BF16, three updates each' if english else '单卡 Qwen2.5-3B Hermes LoRA 与四卡 DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2，BF16，各三个优化步') + '; ' + revision
                 evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'
+                evidence += '<br>[' + ('Four-GPU ReAct validation' if english else 'ReAct 四卡验收') + '](cuda-evidence/agent-react-four-cuda.md)'
                 evidence += '<br>[' + ('ReAct GPU memory diagnostics' if english else 'ReAct 显存诊断') + '](cuda-evidence/agent-react-cuda-diagnostic.md)'
-                boundary = ('Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified.' if english else '三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
+                boundary = ('Hermes training and both LoRA inference modes passed. Four-GPU ReAct completed three updates, evaluation and saving with zero backend fallbacks. Qwen2.5 full and GLM-4 remain pending hardware. Full training, resume and matched per-batch trajectories are unverified.' if english else 'Hermes 训练与两种 LoRA 推理通过。四卡 ReAct 完成三步、评估和保存，后端 fallback 为零。Qwen2.5 全参及 GLM-4 待硬件，完整训练、续训及逐批配对轨迹待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'
