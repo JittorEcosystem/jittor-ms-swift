@@ -1,0 +1,13 @@
+--- a/backends/cuda/runtime/driver.cc
++++ b/backends/cuda/runtime/driver.cc
+@@ -535,6 +535,10 @@
+             if (source.index != device) accelerator_peer(source.index, device);
+             auto stream = backend_stream(target, BackendStreamKind::Copy);
+             backend_side_stream_wait_default(BackendStreamKind::Copy, device, source.index);
++            // The destination allocator may recycle a block whose previous
++            // users are still queued on the destination compute stream.
++            if (source.index != device)
++                backend_side_stream_wait_default(BackendStreamKind::Copy, device, device);
+             copy_async(dst, target, src, source, size, stream);
+             backend_default_stream_wait_side(BackendStreamKind::Copy, device, device);
+             if (source.index != device)

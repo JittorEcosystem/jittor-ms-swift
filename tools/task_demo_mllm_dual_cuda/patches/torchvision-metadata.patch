@@ -1,0 +1,68 @@
+diff --git a/compat/MANIFEST.in b/compat/MANIFEST.in
+index 770e5cb..9b9976f 100644
+--- a/compat/MANIFEST.in
++++ b/compat/MANIFEST.in
+@@ -36,6 +36,8 @@ include shim/resources/stubs/torchvision/__init__.py
+ include shim/resources/torch/__init__.py
+ include shim/resources/torch_dist_info/METADATA
+ include shim/resources/torch_dist_info/top_level.txt
++include shim/resources/torchvision_dist_info/METADATA
++include shim/resources/torchvision_dist_info/top_level.txt
+ prune build
+ prune dist
+ prune tests
+diff --git a/compat/shim/deploy.py b/compat/shim/deploy.py
+index 43f2f46..47d3431 100644
+--- a/compat/shim/deploy.py
++++ b/compat/shim/deploy.py
+@@ -177,24 +177,15 @@ def _plan(target, resource_root=None):
+         top_level,
+         _destination(target, version_dir, "top_level.txt"),
+     ))
+-    flash_root = os.path.join(root, "flash_attn_dist_info")
+-    flash_meta = _required_source_file(
+-        os.path.join(flash_root, "METADATA"), "flash-attn metadata")
+-    flash_top_level = _required_source_file(
+-        os.path.join(flash_root, "top_level.txt"),
+-        "flash-attn top-level metadata",
+-    )
+-    flash_version_dir = "flash_attn-%s.dist-info" % _safe_component(
+-        _metadata_version(flash_meta, "flash-attn metadata"), "version"
+-    )
+-    ops.append((
+-        flash_meta,
+-        _destination(target, flash_version_dir, "METADATA"),
+-    ))
+-    ops.append((
+-        flash_top_level,
+-        _destination(target, flash_version_dir, "top_level.txt"),
+-    ))
++    for package in ("flash_attn", "torchvision"):
++        metadata_root = os.path.join(root, f"{package}_dist_info")
++        metadata = os.path.join(metadata_root, "METADATA")
++        label = f"{package} metadata"
++        version = _safe_component(_metadata_version(metadata, label), "version")
++        directory = f"{package}-{version}.dist-info"
++        for filename in ("METADATA", "top_level.txt"):
++            source = _required_source_file(os.path.join(metadata_root, filename), label)
++            ops.append((source, _destination(target, directory, filename)))
+ 
+     destinations = [destination for _source, destination in ops]
+     if len(destinations) != len(set(destinations)):
+diff --git a/compat/shim/resources/torchvision_dist_info/METADATA b/compat/shim/resources/torchvision_dist_info/METADATA
+new file mode 100644
+index 0000000..3ce4e8f
+--- /dev/null
++++ b/compat/shim/resources/torchvision_dist_info/METADATA
+@@ -0,0 +1,4 @@
++Metadata-Version: 2.1
++Name: torchvision
++Version: 2.11.0
++Summary: Torchvision API facade provided by Jittor compatibility
+diff --git a/compat/shim/resources/torchvision_dist_info/top_level.txt b/compat/shim/resources/torchvision_dist_info/top_level.txt
+new file mode 100644
+index 0000000..e35531e
+--- /dev/null
++++ b/compat/shim/resources/torchvision_dist_info/top_level.txt
+@@ -0,0 +1 @@
++torchvision
