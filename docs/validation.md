@@ -1371,7 +1371,7 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [Hermes LoRA 单卡证据](cuda-evidence/agent-hermes-lora-cuda.md)<br>[ReAct 显存诊断](cuda-evidence/agent-react-cuda-diagnostic.md) | 三个训练步取得实际 CUDA 梯度，checkpoint 重载及两种推理通过。主动工具调用质量、完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。 |
+| NVIDIA / CUDA | 单卡 Qwen2.5-3B Hermes LoRA 与四卡 DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2，BF16，各三个优化步; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [Hermes LoRA 单卡证据](cuda-evidence/agent-hermes-lora-cuda.md)<br>[ReAct 四卡验收](cuda-evidence/agent-react-four-cuda.md)<br>[ReAct 显存诊断](cuda-evidence/agent-react-cuda-diagnostic.md) | Hermes 训练与两种 LoRA 推理通过。四卡 ReAct 完成三步、评估和保存，后端 fallback 为零。Qwen2.5 全参及 GLM-4 待硬件，完整训练、续训及逐批配对轨迹待验。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -1382,6 +1382,7 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 
 | 官方入口 | 已公开结果 |
 |---|---|
+| [`examples/train/agent/deepseek_r1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/deepseek_r1.sh) | [限定结果](cuda-evidence/agent-react-four-cuda.md) |
 | [`examples/train/agent/loss_scale/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/train.sh) | [限定结果](cuda-evidence/agent-hermes-lora-cuda.md) |
 | [`examples/train/agent/loss_scale/infer_lora.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/infer_lora.py) | [限定结果](cuda-evidence/agent-hermes-lora-cuda.md#official-lora-inference-lora) |
 <a id="examples-train-think-model"></a>

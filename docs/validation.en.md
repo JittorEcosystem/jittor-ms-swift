@@ -1371,7 +1371,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Hermes LoRA CUDA evidence](cuda-evidence/agent-hermes-lora-cuda.md)<br>[ReAct GPU memory diagnostics](cuda-evidence/agent-react-cuda-diagnostic.md) | Three training updates with CUDA gradients, checkpoint reload and both inference modes passed. Tool-call quality, full two-epoch training, matched per-batch gradients, resume and the other scripts remain unverified. |
+| NVIDIA / CUDA | Qwen2.5-3B Hermes LoRA on one GPU and DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2 on four GPUs, BF16, three updates each; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Hermes LoRA CUDA evidence](cuda-evidence/agent-hermes-lora-cuda.md)<br>[Four-GPU ReAct validation](cuda-evidence/agent-react-four-cuda.md)<br>[ReAct GPU memory diagnostics](cuda-evidence/agent-react-cuda-diagnostic.md) | Hermes training and both LoRA inference modes passed. Four-GPU ReAct completed three updates, evaluation and saving with zero backend fallbacks. Qwen2.5 full and GLM-4 remain pending hardware. Full training, resume and matched per-batch trajectories are unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1382,6 +1382,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
+| [`examples/train/agent/deepseek_r1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/deepseek_r1.sh) | [Bounded result](cuda-evidence/agent-react-four-cuda.md) |
 | [`examples/train/agent/loss_scale/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/train.sh) | [Bounded result](cuda-evidence/agent-hermes-lora-cuda.md) |
 | [`examples/train/agent/loss_scale/infer_lora.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/infer_lora.py) | [Bounded result](cuda-evidence/agent-hermes-lora-cuda.md#official-lora-inference-lora) |
 <a id="examples-train-think-model"></a>

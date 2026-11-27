@@ -1,0 +1,46 @@
+diff --git a/compat/shim/cpp_extension/include/torch/extension.h b/compat/shim/cpp_extension/include/torch/extension.h
+index 329420f93..e5deffb0d 100644
+--- a/compat/shim/cpp_extension/include/torch/extension.h
++++ b/compat/shim/cpp_extension/include/torch/extension.h
+@@ -338,9 +338,7 @@ Tensor argsort(const Tensor& self, int64_t dim = -1, bool descending = false);
+ std::tuple<Tensor, Tensor> sort(const Tensor& self, int64_t dim = -1, bool descending = false);
+ Tensor index_select(const Tensor& self, int64_t dim, const Tensor& index);
+ inline Tensor reshape(const Tensor& self, IntArrayRef shape) { return self.reshape(shape); }
+-inline void sum_out(Tensor&, const Tensor&, IntArrayRef) {
+-    throw std::runtime_error("at::sum_out is not implemented in the Jittor torch shim");
+-}
++void sum_out(Tensor& out, const Tensor& self, IntArrayRef dims);
+ // at::_unique(self, sorted=true, return_inverse=false) -> (unique_values, inverse_indices)
+ std::tuple<Tensor, Tensor> _unique(const Tensor& self, bool sorted = true, bool return_inverse = false);
+ 
+diff --git a/compat/shim/cpp_extension/src/jtorch_aten.cu b/compat/shim/cpp_extension/src/jtorch_aten.cu
+index 76e026ece..a0f1f7a08 100644
+--- a/compat/shim/cpp_extension/src/jtorch_aten.cu
++++ b/compat/shim/cpp_extension/src/jtorch_aten.cu
+@@ -22,6 +22,7 @@
+ #include "core/var_holder.h"
+ #include "core/executor.h"
+ #include "ops/op_register.h"
++#include "ops/reduce_op.h"
+ #include "mem/allocator.h"
+ #include "runtime/device.h"
+ #include "bindings/pyjt/py_obj_holder.h"
+@@ -307,6 +308,18 @@ static jittor::NanoVector to_nv(const std::vector<int64_t>& s) {
+ }
+ static jittor::NanoVector to_nv(const IntArrayRef& s) { return to_nv(s.v); }
+ 
++void sum_out(Tensor& out, const Tensor& self, IntArrayRef dims) {
++    if (!self.defined() || !self._vh() || !self._vh()->var)
++        throw std::runtime_error("at::sum_out received an undefined input tensor");
++    static auto make_reduce = jittor::get_op_info("reduce")
++        .get_constructor<jittor::VarPtr, jittor::Var*, jittor::NanoString,
++                         jittor::NanoVector, bool>();
++    if (!make_reduce)
++        throw std::runtime_error("at::sum_out could not resolve Jittor reduce op");
++    auto result = make_reduce(self._vh()->var, jittor::ns_add, to_nv(dims), false);
++    out = detail::adopt(new jittor::VarHolder(std::move(result)), true);
++}
++
+ // --------- Var construction via jittor's "empty" op -------------------------
+ // jittor's "empty" allocates per the global use_cuda flag (=> GPU here). For a
+ // CPU-resident tensor (torch::empty(..., device=kCPU) or empty_like(cpu_tensor))
