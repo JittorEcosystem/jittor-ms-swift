@@ -232,7 +232,9 @@ def support(registry,titles,lock,english):
         for dev in DEVICES:
             value=status(registry['tasks'][key]['devices'].get(dev),english)
             if key=='examples/export/quantize' and dev=='cuda' and registry['tasks'][key]['devices'].get(dev,{}).get('status')=='partial':
-                value='Partially verified · 8/18 cases' if english else '部分验证 · 8/18 例'
+                verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
+                coverage = f'{verified}/18'
+                value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
             target = anchor(key)
