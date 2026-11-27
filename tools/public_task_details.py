@@ -7,6 +7,26 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'phi4-tuner-cuda': (
+        'Phi-4-multimodal-instruct',
+        'Official handwritten LaTeX OCR, DummyTuner, 16 microbatches per update, four workers',
+        'BF16 on one RTX 4090',
+        'Swift ff512877, Jittor 01d73a11 with the task patch, CUDA 13',
+        'Independent PyTorch with frozen tolerances for 32 gradients, 32 AdamW updates and final evaluation',
+        'Pinned tuner_phi4_mm.sh continued from checkpoint 200',
+        'Step 1249 completed with zero CUDA fallbacks',
+        'Training, numerical and resume gates passed with timing and peak memory recorded',
+        'Scope covers the selected single-GPU configuration'),
+    'loss-scale-cuda': (
+        'Qwen2.5-7B-Instruct',
+        'swift/self-cognition#1000, LoRA rank 8 and 16 microbatches per update',
+        'BF16 on one RTX 4090',
+        'Swift ff512877, Jittor cb4804ae with the task patch',
+        'Independent PyTorch with frozen tolerances for 16 losses, 392 gradients and 392 updates',
+        'Pinned loss_scale.sh and fresh-process resume',
+        'All 63 steps completed with zero CUDA fallbacks',
+        'Training, numerical and resume gates passed with timing and peak memory recorded',
+        'Scope covers the selected single-GPU configuration'),
     'qwen3-reasoning-parser-201895': (
         'Qwen3-8B',
         'Original non-streaming comparison and streaming addition prompts with thinking enabled',
@@ -357,6 +377,8 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('phi4-tuner-cuda', 'cuda-evidence/phi4-tuner-cuda13.md'),
+            ('loss-scale-cuda', 'cuda-evidence/loss-scale-205134-205214.md'),
             ('qwen3-reasoning-parser-201895', 'cuda-evidence/qwen3-reasoning-parser-201895.json'),
             ('merge-lora-simpo-cuda', 'cuda-evidence/merge-lora-simpo-cuda.md'),
             ('sglang-demo-201406', 'cuda-evidence/sglang-demo-201406.md'),

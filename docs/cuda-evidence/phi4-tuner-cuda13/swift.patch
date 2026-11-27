@@ -1,0 +1,72 @@
+diff --git a/swift/template/base.py b/swift/template/base.py
+index 3df77b97b..561c41e54 100644
+--- a/swift/template/base.py
++++ b/swift/template/base.py
+@@ -162,6 +162,14 @@ class Template(ProcessorMixin):
+         if processor is not None:
+             self.init_processor(processor)
+ 
++    def __getstate__(self):
++        state = self.__dict__.copy()
++        # Forward hooks belong to the training process. DataLoader workers
++        # only encode samples and must not serialize the prepared model.
++        state['_handles'] = []
++        state['_deepspeed_initialize'] = None
++        return state
++
+     def _get_enable_thinking(self, inputs=None):
+         enable_thinking = None if inputs is None else inputs.chat_template_kwargs.get('enable_thinking')
+         if enable_thinking is None:
+diff --git a/swift/tuner_plugin/dummy.py b/swift/tuner_plugin/dummy.py
+index be748f269..ef0fe5c67 100644
+--- a/swift/tuner_plugin/dummy.py
++++ b/swift/tuner_plugin/dummy.py
+@@ -1,5 +1,8 @@
+ # Copyright (c) ModelScope Contributors. All rights reserved.
+ import torch
++from pathlib import Path
++from safetensors.torch import load_file
++from transformers.modeling_utils import load_sharded_checkpoint
+ from typing import TYPE_CHECKING
+ 
+ from .base import PeftTuner
+@@ -13,3 +16,39 @@ class DummyTuner(PeftTuner):
+     @staticmethod
+     def prepare_model(args: 'SftArguments', model: torch.nn.Module) -> torch.nn.Module:
+         return model
++
++    @staticmethod
++    def from_pretrained(model: torch.nn.Module, model_id: str, **kwargs) -> torch.nn.Module:
++        is_trainable = kwargs.pop('is_trainable', False)
++        if kwargs:
++            raise TypeError(f'Unsupported DummyTuner load arguments: {sorted(kwargs)}')
++        folder = Path(model_id)
++        weights = folder / 'model.safetensors'
++        index = folder / 'model.safetensors.index.json'
++        if weights.is_file():
++            state = load_file(str(weights), device='cpu')
++            missing_head = 'lm_head.weight' not in state and 'model.embed_tokens.weight' in state
++            if missing_head:
++                tied = model.get_output_embeddings().weight is model.get_input_embeddings().weight
++                if not (model.config.tie_word_embeddings and tied):
++                    raise RuntimeError('DummyTuner checkpoint omits an untied output head')
++                state['lm_head.weight'] = state['model.embed_tokens.weight']
++            model.load_state_dict(state, strict=True)
++        elif index.is_file():
++            result = load_sharded_checkpoint(model, str(folder), strict=False, prefer_safe=True)
++            missing = set(result.missing_keys)
++            if missing == {'lm_head.weight'}:
++                tied = model.get_output_embeddings().weight is model.get_input_embeddings().weight
++                if not (model.config.tie_word_embeddings and tied):
++                    raise RuntimeError('DummyTuner checkpoint omits an untied output head')
++                missing.clear()
++            if missing or result.unexpected_keys:
++                raise RuntimeError(f'DummyTuner checkpoint key mismatch: missing={sorted(missing)}, '
++                                   f'unexpected={sorted(result.unexpected_keys)}')
++        else:
++            raise FileNotFoundError(f'DummyTuner full-model weights not found: {weights} or {index}')
++        # The identity tuner retains the model loader's selective trainable mask.
++        # Only an inference load should freeze it.
++        if not is_trainable:
++            model.requires_grad_(False)
++        return model

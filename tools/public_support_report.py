@@ -17,7 +17,7 @@ BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564
 CUDA_FOLLOW_UP_DIAGNOSTICS = {
     'examples/train/agent': 'agent-training',
     'examples/infer/sglang': 'sglang-inference',
-    'examples/train/plugins': 'phi4-plugins',
+    'examples/train/plugins/tuner_phi4_mm.sh': 'phi4-plugins',
     'examples/infer/demo_mllm.py': 'multimodal-inference',
     'examples/eval/vlm': 'vlm-evaluation',
     SELF_COGNITION_TASK: 'self-cognition',
@@ -44,6 +44,8 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/train/plugins/loss_scale.sh': [('examples/train/plugins/loss_scale.sh', 'loss-scale-205134-205214.md')],
+    'examples/train/plugins/tuner_phi4_mm.sh': [('examples/train/plugins/tuner_phi4_mm.sh', 'phi4-tuner-cuda13.md')],
     'examples/deploy/lora': [
         ('examples/deploy/lora/server.sh', 'lora-deploy-201829.md'),
         ('examples/deploy/lora/client.py', 'lora-deploy-201829.md'),
@@ -121,6 +123,8 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    'examples/train/plugins/loss_scale.sh',
+    'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/deploy/lora',
     'examples/train/multimodal/caption.sh',
     'examples/train/multimodal/grounding.sh',
@@ -181,7 +185,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -299,6 +303,9 @@ def validation(registry,titles,lock,english):
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
+            if dev=='cpu' and key in (
+                    'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
+                continue
             if not record:
                 if key=='examples/export/merge_lora.sh' and dev=='cpu':
                     selected=('Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input' if english else 'Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入')
@@ -353,6 +360,11 @@ def validation(registry,titles,lock,english):
             batch_evidence='<br>'.join('['+('Separate adapted batch' if english else '另行适配批次')+': '+row['id']+'](#adaptation-execution-'+row['id']+')' for row in task_details if row['device']==dev)
             evidence=prior+(('<br>'+batch_evidence) if batch_evidence else ('; '+('batch detail pending' if english else '批次明细待补')))
             boundary=('Prior bounded result only; current default pins, other models, precisions and topology remain unverified.' if english else '仅保留既有限定结果；当前默认固定版本、其他模型、精度与拓扑仍待验证。')
+            if dev=='cuda' and record['status']=='tested' and key in (
+                    'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
+                report = PUBLISHED_OFFICIAL_CASES[key][0][1]
+                evidence = '['+('CUDA acceptance evidence' if english else 'CUDA 验收证据')+'](cuda-evidence/'+report+')'
+                boundary = ('The original training recipe, independent PyTorch comparison, and fresh-process resume passed on one RTX 4090 with the task-local source patches.' if english else '单张 RTX 4090 使用任务局部源码补丁，原配方训练、独立 PyTorch 对照和新进程续训均通过。')
             if dev=='cuda' and key=='examples/export/merge_lora.sh' and record['status']=='tested':
                 boundary=('The selected fixed-link CUDA case passed. The prior cache-guard failures, distinct CPU pass and earlier historical CUDA configuration remain separate; other adapters, models and performance are unverified.' if english else '固定链接选定 CUDA 用例通过。此前缓存门失败、独立 CPU 通过和旧版 CUDA 历史配置均单列保留；其他 adapter、模型及性能未验证。')
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':

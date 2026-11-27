@@ -1,0 +1,1254 @@
+diff --git a/backends/cuda/kernels/cublas/lt_linear_cuda.py b/backends/cuda/kernels/cublas/lt_linear_cuda.py
+index b82f7b043..728db528f 100644
+--- a/backends/cuda/kernels/cublas/lt_linear_cuda.py
++++ b/backends/cuda/kernels/cublas/lt_linear_cuda.py
+@@ -301,12 +301,117 @@ def _supports(x, weight, bias, *args, **kwargs):
+     return rows * int(weight.shape[0]) * int(weight.shape[1]) >= (1 << 18)
+ 
+ 
++class _TorchBFloat16LinearBias(jt.Function):
++    """Use the fused Torch-style forward and preserve the usual linear VJP."""
++
++    def execute(self, x, weight, bias):
++        self.x_shape = x.shape
++        self.weight = None if x.is_stop_grad() else weight
++        self.x = None if weight.is_stop_grad() else x
++        self.wants_bias_grad = not bias.is_stop_grad()
++        cin, cout = int(weight.shape[1]), int(weight.shape[0])
++        rows = _rows_of(x)
++        return jt.code(x.shape[:-1] + (cout,), "bfloat16", [x, weight, bias],
++                       cuda_header=_HEADER,
++                       cuda_src=_source(rows, cin, cout, "bfloat16", torch_heuristic=True))
++
++    def grad(self, gradient):
++        with jt.flag_scope(amp_reg=0):
++            rows_g = gradient.reshape((-1, gradient.shape[-1]))
++            dx = (jt.nn.matmul(rows_g, self.weight).reshape(self.x_shape)
++                  if self.weight is not None else None)
++            dw = (jt.nn.matmul(rows_g.transpose(0, 1), self.x.reshape((rows_g.shape[0], -1)))
++                  if self.x is not None else None)
++            db = rows_g.float32().sum(0).cast("bfloat16") if self.wants_bias_grad else None
++        return dx, dw, db
++
++
++def torch_bfloat16_linear_bias(x, weight, bias):
++    if _rows_of(x) == 0 or min(weight.shape) <= 1:
++        return None
++    return _TorchBFloat16LinearBias()(x.contiguous(), weight.contiguous(), bias.contiguous())
++
++
+ @functools.lru_cache(maxsize=256)
+-def _source(rows, cin, cout, dtype):
++def _source(rows, cin, cout, dtype, *, torch_heuristic=False):
+     # The one place the element type enters the kernel. The accumulate is
+     # float32 for both -- `cublas_gemm_mode`'s choice for float16 -- so alpha
+     # and beta stay floats either way.
+     ct, kt = _LT_TYPES[dtype]
++    workspace_bytes = (1 << 20) if torch_heuristic else _WORKSPACE
++    if torch_heuristic:
++        choose = """
++        cublasLtMatmulHeuristicResult_t candidate = {};
++        int found = 0;
++        const auto status = cublasLtMatmulAlgoGetHeuristic(
++            lt, op, la, lb, lc, lc, pref, 1, &candidate, &found);
++        if (status == CUBLAS_STATUS_SUCCESS && found == 1) {
++            choice.algo = candidate.algo;
++            choice.workspace = candidate.workspaceSize;
++            choice.usable = true;
++        }
++        """
++        fallback = """
++        cublasHandle_t h = jt_blas_handle();
++        CHECK(cublasSetStream(h, cudaStreamPerThread) == CUBLAS_STATUS_SUCCESS);
++        for (int i = 0; i < rows; ++i) {
++            CHECK(cudaMemcpyAsync(out0_p + i * cout, in2_p, cout * sizeof(*out0_p),
++                                  cudaMemcpyDeviceToDevice, cudaStreamPerThread) == cudaSuccess);
++        }
++        const float bias_beta = 1.0f;
++        CHECK(cublasGemmEx(h, CUBLAS_OP_T, CUBLAS_OP_N, cout, rows, cin, &alpha,
++                           in1_p, CUDA_R_16BF, cin, in0_p, CUDA_R_16BF, cin, &bias_beta,
++                           out0_p, CUDA_R_16BF, cout, CUBLAS_COMPUTE_32F,
++                           CUBLAS_GEMM_DEFAULT_TENSOR_OP) == CUBLAS_STATUS_SUCCESS);
++        """
++    else:
++        choose = """
++        cublasLtMatmulHeuristicResult_t cand[%d];
++        int found = 0;
++        cublasLtMatmulAlgoGetHeuristic(lt, op, la, lb, lc, lc, pref,
++                                       %d, cand, &found);
++        cudaEvent_t beg, end;
++        cudaEventCreate(&beg); cudaEventCreate(&end);
++        float best = 1e30f;
++        for (int c = 0; c < found; c++) {
++            auto once = [&]() {
++                // Explicit stream: jittor runs on `cudaStreamPerThread`, which
++                // does not synchronise with the legacy default stream.
++                return cublasLtMatmul(lt, op, &alpha, in1_p, la, in0_p, lb, &beta,
++                                      out0_p, lc, out0_p, lc, &cand[c].algo,
++                                      ws, wsize, cudaStreamPerThread);
++            };
++            if (once() != CUBLAS_STATUS_SUCCESS) continue;
++            cudaDeviceSynchronize();
++            cudaEventRecord(beg, cudaStreamPerThread);
++            for (int r = 0; r < 3; r++) once();
++            cudaEventRecord(end, cudaStreamPerThread);
++            if (cudaEventSynchronize(end) != cudaSuccess) continue;
++            float ms = 0.0f;
++            cudaEventElapsedTime(&ms, beg, end);
++            if (ms > 0.0f && ms < best) {
++                best = ms;
++                choice.algo = cand[c].algo;
++                choice.workspace = cand[c].workspaceSize;
++                choice.usable = true;
++            }
++        }
++        cudaEventDestroy(beg); cudaEventDestroy(end);
++        """ % (_CANDIDATES, _CANDIDATES)
++        fallback = """
++        // Nothing cuBLASLt offered was usable. The portable GEMM plus a bias
++        // add is still correct, so do that rather than answer with garbage.
++        // The handle is hoisted: creating and destroying one per call here
++        // turned a 17 s decode into a 48 s one, so a route that has fallen
++        // back must at least not pay for that on every layer.
++        cublasHandle_t h = jt_blas_handle();
++        cublasGemmEx(h, CUBLAS_OP_T, CUBLAS_OP_N, cout, rows, cin, &alpha,
++                     in1_p, %s, cin, in0_p, %s, cin, &beta,
++                     out0_p, %s, cout,
++                     compute, CUBLAS_GEMM_DEFAULT);
++        int total = rows * cout;
++        jt_lt_add_bias<%s><<<(total + 255) / 256, 256>>>(out0_p, in2_p, total, cout);
++        """ % (ct, ct, ct, kt)
+     return f"""
+     const int rows = {rows}, cin = {cin}, cout = {cout};
+     const float alpha = 1.0f, beta = 0.0f;
+@@ -362,44 +467,14 @@ def _source(rows, cin, cout, dtype):
+     JtLtChoice& choice = choices[slot];
+     if (!choice.ready) {{
+         choice.ready = true;
+-        JtLtWorkspace probe({_WORKSPACE});
++        JtLtWorkspace probe({workspace_bytes});
+         void* ws = probe.ptr;
+-        size_t wsize = ws ? (size_t){_WORKSPACE} : 0;
++        size_t wsize = ws ? (size_t){workspace_bytes} : 0;
+         cublasLtMatmulPreference_t pref = nullptr;
+         cublasLtMatmulPreferenceCreate(&pref);
+         cublasLtMatmulPreferenceSetAttribute(
+             pref, CUBLASLT_MATMUL_PREF_MAX_WORKSPACE_BYTES, &wsize, sizeof(wsize));
+-        cublasLtMatmulHeuristicResult_t cand[{_CANDIDATES}];
+-        int found = 0;
+-        cublasLtMatmulAlgoGetHeuristic(lt, op, la, lb, lc, lc, pref,
+-                                       {_CANDIDATES}, cand, &found);
+-        cudaEvent_t beg, end;
+-        cudaEventCreate(&beg); cudaEventCreate(&end);
+-        float best = 1e30f;
+-        for (int c = 0; c < found; c++) {{
+-            auto once = [&]() {{
+-                // Explicit stream: jittor runs on `cudaStreamPerThread`, which
+-                // does not synchronise with the legacy default stream.
+-                return cublasLtMatmul(lt, op, &alpha, in1_p, la, in0_p, lb, &beta,
+-                                      out0_p, lc, out0_p, lc, &cand[c].algo,
+-                                      ws, wsize, cudaStreamPerThread);
+-            }};
+-            if (once() != CUBLAS_STATUS_SUCCESS) continue;
+-            cudaDeviceSynchronize();
+-            cudaEventRecord(beg, cudaStreamPerThread);
+-            for (int r = 0; r < 3; r++) once();
+-            cudaEventRecord(end, cudaStreamPerThread);
+-            if (cudaEventSynchronize(end) != cudaSuccess) continue;
+-            float ms = 0.0f;
+-            cudaEventElapsedTime(&ms, beg, end);
+-            if (ms > 0.0f && ms < best) {{
+-                best = ms;
+-                choice.algo = cand[c].algo;
+-                choice.workspace = cand[c].workspaceSize;
+-                choice.usable = true;
+-            }}
+-        }}
+-        cudaEventDestroy(beg); cudaEventDestroy(end);
++        {choose}
+         cublasLtMatmulPreferenceDestroy(pref);
+     }}
+ 
+@@ -410,19 +485,7 @@ def _source(rows, cin, cout, dtype):
+                        workspace.ptr, workspace.ptr ? choice.workspace : 0,
+                        cudaStreamPerThread);
+     }} else {{
+-        // Nothing cuBLASLt offered was usable. The portable GEMM plus a bias
+-        // add is still correct, so do that rather than answer with garbage.
+-        // The handle is hoisted: creating and destroying one per call here
+-        // turned a 17 s decode into a 48 s one, so a route that has fallen
+-        // back must at least not pay for that on every layer.
+-        cublasHandle_t h = jt_blas_handle();
+-        cublasGemmEx(h, CUBLAS_OP_T, CUBLAS_OP_N, cout, rows, cin, &alpha,
+-                     in1_p, {ct}, cin, in0_p, {ct}, cin, &beta,
+-                     out0_p, {ct}, cout,
+-                     compute, CUBLAS_GEMM_DEFAULT);
+-        int total = rows * cout;
+-        jt_lt_add_bias<{kt}><<<(total + 255) / 256, 256>>>(out0_p, in2_p, total, cout);
+-    }}
++        {fallback}    }}
+     """
+ 
+ 
+diff --git a/backends/cuda/kernels/misc/tensor_ops.py b/backends/cuda/kernels/misc/tensor_ops.py
+index 07070da3e..483b423cc 100644
+--- a/backends/cuda/kernels/misc/tensor_ops.py
++++ b/backends/cuda/kernels/misc/tensor_ops.py
+@@ -2,6 +2,7 @@
+ 
+ import jittor as jt
+ import numpy as np
++from jittor._core.dtypes import dtype_name
+ 
+ from .topk_cuda import supports_wide_topk, wide_topk_cuda
+ 
+@@ -12,6 +13,161 @@ from jittor._core.flags import _output_requires_grad, _stop_grad_outputs
+ 
+ register_kernel("tensor.topk", "cuda", wide_topk_cuda, supports=supports_wide_topk)
+ 
++
++@optional_kernel("tensor.bf16_last_argmax", "cuda", dtypes=("bfloat16",))
++def _bf16_last_argmax_cuda(x):
++    rows = x.numel() // x.shape[-1]
++    return jt.code(
++        (rows,), "int64", [x.reshape((rows, x.shape[-1]))],
++        cuda_src=r"""
++        __device__ static bool better(float next, int ni, float best, int bi) {
++            bool nnan = isnan(next), bnan = isnan(best);
++            if (nnan != bnan) return nnan;
++            return (nnan || next == best) ? ni < bi : next > best;
++        }
++        __global__ static void argmax_bf16(const in0_type* x, out0_type* out, int cols) {
++            __shared__ float values[256];
++            __shared__ int indices[256];
++            const int t = threadIdx.x;
++            const in0_type* row = x + static_cast<long long>(blockIdx.x) * cols;
++            float best = -INFINITY;
++            int index = cols;
++            for (int col = t; col < cols; col += blockDim.x) {
++                float next = static_cast<float>(row[col]);
++                if (better(next, col, best, index)) { best = next; index = col; }
++            }
++            values[t] = best;
++            indices[t] = index;
++            __syncthreads();
++            for (int step = 128; step > 0; step >>= 1) {
++                if (t < step && better(values[t + step], indices[t + step], values[t], indices[t])) {
++                    values[t] = values[t + step];
++                    indices[t] = indices[t + step];
++                }
++                __syncthreads();
++            }
++            if (t == 0) out[blockIdx.x] = indices[0];
++        }
++        argmax_bf16<<<out0_shape0, 256>>>(in0_p, out0_p, in0_shape1);
++        CHECK(0 == cudaGetLastError());
++        """,
++    ).reshape(x.shape[:-1])
++
++
++def _wide_cuda_cross_entropy_layout(x):
++    # Keep the ordinary implementation for small or strided rows.
++    return x.ndim == 2 and x.shape[0] > 0 and x.shape[1] >= 16384 and x.shape[1] % 4 == 0 and x.is_contiguous()
++
++
++def _cross_entropy_wide_logsum_cuda(x, top):
++    return jt.code(
++        (x.shape[0],), x.dtype, [x, top],
++        cuda_src=r"""
++        __global__ static void wide_logsum(const float* x, const float* top, float* out, int columns) {
++            __shared__ float warp_sum[32];
++            const float* row = x + static_cast<long long>(blockIdx.x) * columns;
++            const float maximum = top[blockIdx.x];
++            const int vector_end = columns - columns % 4096;
++            float sum = 0.0f;
++            for (int i = 4 * threadIdx.x; i < vector_end; i += 4096) {
++                #pragma unroll
++                for (int c = 0; c < 4; ++c) sum += expf(row[i + c] - maximum);
++            }
++            for (int i = vector_end + threadIdx.x; i < columns; i += 1024)
++                sum += expf(row[i] - maximum);
++            for (int step = 16; step > 0; step >>= 1)
++                sum += __shfl_down_sync(0xffffffffu, sum, step);
++            int lane = threadIdx.x & 31;
++            if (lane == 0) warp_sum[threadIdx.x / 32] = sum;
++            __syncthreads();
++            if (threadIdx.x < 32) {
++                sum = warp_sum[lane];
++                for (int step = 16; step > 0; step >>= 1)
++                    sum += __shfl_down_sync(0xffffffffu, sum, step);
++                if (lane == 0) out[blockIdx.x] = logf(sum);
++            }
++        }
++        wide_logsum<<<in0_shape0, 1024>>>(in0_p, in1_p, out0_p, in0_shape1);
++        CHECK(0 == cudaGetLastError());
++        """,
++    )
++
++
++def _supports_cross_entropy_wide_grad(x, top, logsum, scale, safe):
++    # A differentiable backward (including native jt.grad) keeps the existing
++    # compositional expression. This provider handles Torch's first-order mode.
++    from sys import modules
++    autograd = modules.get("jittor.compat.torch.autograd")
++    return (autograd is not None and autograd._backward_create_graph.get() is False
++            and _wide_cuda_cross_entropy_layout(x)
++            and all(dtype_name(t.dtype) == "float32" for t in (x, top, logsum, scale))
++            and dtype_name(safe.dtype) in ("int32", "int64"))
++
++
++@optional_kernel("nn.cross_entropy_row_grad", "cuda", dtypes=("float32", "int32", "int64"),
++                 supports=_supports_cross_entropy_wide_grad)
++def _cross_entropy_wide_grad_cuda(x, top, logsum, scale, safe):
++    return jt.code(
++        x.shape, x.dtype, [x, top, logsum, scale, safe],
++        cuda_src=r"""
++        __global__ static void wide_dx(const float* x, const float* top, const float* logsum,
++                                      const float* scale, const in4_type* target,
++                                      float* out, int columns) {
++            int row = blockIdx.x;
++            float weight = scale[row];
++            int index = target[row];
++            long long base = static_cast<long long>(row) * columns;
++            for (int col = threadIdx.x; col < columns; col += 256) {
++                float logp = (x[base + col] - top[row]) - logsum[row];
++                float label = col == index ? -weight : 0.0f;
++                out[base + col] = fmaf(expf(logp), weight, label);
++            }
++        }
++        wide_dx<<<in0_shape0, 256>>>(in0_p, in1_p, in2_p, in3_p, in4_p, out0_p, in0_shape1);
++        CHECK(0 == cudaGetLastError());
++        """,
++    )
++
++
++@optional_kernel("nn.cross_entropy_row_logsum", "cuda", dtypes=("float32",),
++                 supports=lambda x, top: x.ndim == 2 and x.shape[0] > 0
++                 and x.shape[1] >= 4096)
++def _cross_entropy_row_logsum_cuda(x, top):
++    if _wide_cuda_cross_entropy_layout(x):
++        return _cross_entropy_wide_logsum_cuda(x, top)
++    # One block owns each row. Fixed per-thread traversal and a shared
++    # reduction tree avoid unordered floating-point atomic accumulation.
++    return jt.code(
++        (x.shape[0],), x.dtype, [x, top],
++        cuda_header=r"""
++        #include <stdint.h>
++        __global__ void cross_entropy_row_logsum(
++                const float* logits, const float* maxima, float* output,
++                int64_t columns) {
++            __shared__ float partial[256];
++            const int row = blockIdx.x;
++            const int lane = threadIdx.x;
++            const float maximum = maxima[row];
++            const float* input = logits + int64_t(row) * columns;
++            float sum = 0.0f;
++            for (int64_t column = lane; column < columns; column += blockDim.x)
++                sum += expf(input[column] - maximum);
++            partial[lane] = sum;
++            __syncthreads();
++            for (int stride = blockDim.x / 2; stride > 0; stride /= 2) {
++                if (lane < stride)
++                    partial[lane] += partial[lane + stride];
++                __syncthreads();
++            }
++            if (lane == 0)
++                output[row] = logf(partial[0]);
++        }
++        """,
++        cuda_src=r"""
++        cross_entropy_row_logsum<<<in0_shape0, 256>>>(in0_p, in1_p, out0_p, in0_shape1);
++        """,
++    )
++
+ _CUDA_CODE_BACKENDS = ("cuda", "rocm_legacy", "corex_legacy")
+ 
+ 
+diff --git a/backends/cuda/kernels/nn/layer_norm_cuda.py b/backends/cuda/kernels/nn/layer_norm_cuda.py
+index e8b8ad5d6..d41366365 100644
+--- a/backends/cuda/kernels/nn/layer_norm_cuda.py
++++ b/backends/cuda/kernels/nn/layer_norm_cuda.py
+@@ -472,3 +472,84 @@ def _affine_source(hidden, eps_value, warp):
+         return (_warp_rows_source(hidden, eps_value, affine)
+                 + _warp_rows_launch(hidden, "in0_p, in1_p, in2_p, out0_p"))
+     return _block_rows_source(eps_value, hidden)
++
++
++def _supports_bfloat16_affine_layer_norm(x, normalized_shape, weight, bias, eps, **kwargs):
++    if (_output_requires_grad(x, weight, bias) or len(normalized_shape) != 1
++            or not isinstance(weight, jt.Var) or not isinstance(bias, jt.Var)
++            or not x.ndim or x.numel() == 0):
++        return False
++    hidden = int(normalized_shape[0])
++    return (128 <= hidden <= 4096 and hidden % 4 == 0 and x.shape[-1] == hidden
++            and tuple(weight.shape) == tuple(bias.shape) == (hidden,)
++            and x.is_contiguous() and weight.is_contiguous() and bias.is_contiguous())
++
++
++@optional_kernel("nn.layer_norm.inference", "cuda", dtypes=("bfloat16",),
++                 supports=_supports_bfloat16_affine_layer_norm, priority=20)
++def _bfloat16_affine_layer_norm_cuda(x, normalized_shape, weight, bias, eps, **kwargs):
++    # A fused affine epilogue and four warp Welford reductions preserve
++    # the BF16 output rounding without a materialized FP32 activation.
++    return _stop_grad_outputs(jt.code(
++        x.shape, x.dtype, [x, weight, bias],
++        cuda_header=r"""
++        struct LayerNormMoment { float mean; float m2; float count; };
++        __device__ static LayerNormMoment merge_moments(LayerNormMoment lower, LayerNormMoment upper) {
++            float count = lower.count + upper.count;
++            if (count == 0.f) return {0.f, 0.f, 0.f};
++            float inv_count = 1.f / count;
++            float lower_weight = lower.count * inv_count;
++            float upper_weight = upper.count * inv_count;
++            float delta = lower.mean - upper.mean;
++            float mean = fmaf(upper_weight, upper.mean, lower_weight * lower.mean);
++            float m2 = fmaf(delta * delta * upper.count, lower_weight, upper.m2 + lower.m2);
++            return {mean, m2, count};
++        }
++        """,
++        cuda_src=f"""
++        __global__ static void affine_layer_norm(
++                const in0_type* x, const in1_type* weight, const in2_type* bias,
++                out0_type* y, int width) {{
++            __shared__ LayerNormMoment warps[4];
++            int lane = threadIdx.x & 31;
++            int warp = threadIdx.x >> 5;
++            long long base = static_cast<long long>(blockIdx.x) * width;
++            LayerNormMoment local{{0.f, 0.f, 0.f}};
++            for (int start = 4 * threadIdx.x; start < width; start += 512) {{
++                #pragma unroll
++                for (int i = 0; i < 4; ++i) {{
++                    float sample = float(x[base + start + i]);
++                    float delta = sample - local.mean;
++                    local.count += 1.f;
++                    local.mean = fmaf(delta, 1.f / local.count, local.mean);
++                    local.m2 = fmaf(delta, sample - local.mean, local.m2);
++                }}
++            }}
++            for (int step = 16; step > 0; step >>= 1) {{
++                LayerNormMoment peer{{
++                    __shfl_down_sync(0xffffffffu, local.mean, step),
++                    __shfl_down_sync(0xffffffffu, local.m2, step),
++                    __shfl_down_sync(0xffffffffu, local.count, step)}};
++                local = merge_moments(local, peer);
++            }}
++            if (lane == 0) warps[warp] = local;
++            __syncthreads();
++            if (threadIdx.x == 0) {{
++                LayerNormMoment even = merge_moments(warps[0], warps[2]);
++                LayerNormMoment odd = merge_moments(warps[1], warps[3]);
++                LayerNormMoment all = merge_moments(even, odd);
++                warps[0] = {{all.mean, rsqrtf(all.m2 / float(width) + {float(eps):.9e}f), all.count}};
++            }}
++            __syncthreads();
++            float mean = warps[0].mean;
++            float inv_std = warps[0].m2;
++            for (int column = threadIdx.x; column < width; column += 128) {{
++                float normalized = (float(x[base + column]) - mean) * inv_std;
++                y[base + column] = out0_type(fmaf(float(weight[column]), normalized, float(bias[column])));
++            }}
++        }}
++        affine_layer_norm<<<in0->num / {int(normalized_shape[0])}, 128>>>(
++            in0_p, in1_p, in2_p, out0_p, {int(normalized_shape[0])});
++        CHECK(0 == cudaGetLastError());
++        """,
++    ))
+diff --git a/backends/cuda/kernels/nn/rms_norm_training_cuda.py b/backends/cuda/kernels/nn/rms_norm_training_cuda.py
+index 6807a81f7..0267c6690 100644
+--- a/backends/cuda/kernels/nn/rms_norm_training_cuda.py
++++ b/backends/cuda/kernels/nn/rms_norm_training_cuda.py
+@@ -350,3 +350,130 @@ def _supports_rms_norm_training(x, gamma, epsilon=1e-6):
+ def _rms_norm_training_cuda(x, gamma, epsilon=1e-6):
+     cls = _rms_norm_training_cuda_cls(int(x.shape[-1]), float(epsilon))
+     return cls.apply(x, gamma)
++
++
++def _frozen_bf16_row_source(hidden, threads, epsilon, backward):
++    """Use four FP32 accumulators per lane before reducing a contiguous row."""
++    reduction = f"""
++    __device__ static float reduce_lane(float sum, float* partial) {{
++        int lane = threadIdx.x;
++        partial[lane] = sum;
++        for (int offset = {threads} / 2; offset >= 32; offset >>= 1) {{
++            __syncthreads();
++            if (lane < offset) partial[lane] = sum = __fadd_rn(sum, partial[lane + offset]);
++        }}
++        if (lane < 32)
++            for (int offset = 16; offset > 0; offset >>= 1)
++                sum = __fadd_rn(sum, __shfl_down_sync(0xffffffffu, sum, offset));
++        return sum;
++    }}
++    """
++    if backward:
++        arguments = "const in0_type* dy, const in1_type* x, const in2_type* gamma, const float* saved, out0_type* dx"
++        square_or_product = (
++            "float g = float(out0_type(__fmul_rn(float(dy[i]), float(gamma[column])))); "
++            "float term = __fmul_rn(g, float(x[i]));"
++        )
++        prepare = f"""
++        float r = saved[blockIdx.x];
++        if (threadIdx.x == 0) {{
++            float r3 = __fmul_rn(__fmul_rn(r, r), r);
++            float dmean = __fmul_rn(__fmul_rn(-0.5f, sum), r3);
++            row_scale = __fmul_rn(dmean, 1.0f / {hidden});
++        }}
++        """
++        write = """
++        float g = float(out0_type(__fmul_rn(float(dy[i]), float(gamma[column]))));
++        float direct = __fmul_rn(g, r);
++        float indirect = __fmul_rn(__fmul_rn(2.0f, float(x[i])), row_scale);
++        dx[i] = out0_type(__fadd_rn(direct, indirect));
++        """
++    else:
++        arguments = "const in0_type* x, const in1_type* gamma, out0_type* y, float* saved"
++        square_or_product = "float v = float(x[i]); float term = __fmul_rn(v, v);"
++        prepare = f"""
++        if (threadIdx.x == 0) {{
++            float variance = __fmul_rn(sum, 1.0f / {hidden});
++            row_scale = rsqrtf(__fadd_rn(variance, {epsilon:.9e}f));
++            saved[blockIdx.x] = row_scale;
++        }}
++        """
++        write = """
++        float normalized = float(out0_type(__fmul_rn(float(x[i]), row_scale)));
++        y[i] = out0_type(__fmul_rn(normalized, float(gamma[column])));
++        """
++    return reduction + f"""
++    __global__ static void frozen_rms_row({arguments}) {{
++        __shared__ float partial[{threads}];
++        __shared__ float row_scale;
++        int base = blockIdx.x * {hidden};
++        float lane_sum[4] = {{0.f, 0.f, 0.f, 0.f}};
++        for (int start = threadIdx.x * 4; start < {hidden}; start += {threads * 4}) {{
++            #pragma unroll
++            for (int lane = 0; lane < 4; ++lane) {{
++                int column = start + lane;
++                int i = base + column;
++                {square_or_product}
++                lane_sum[lane] = __fadd_rn(lane_sum[lane], term);
++            }}
++        }}
++        float sum = reduce_lane(((lane_sum[0] + lane_sum[1]) + lane_sum[2]) + lane_sum[3], partial);
++        {prepare}
++        __syncthreads();
++        for (int column = threadIdx.x; column < {hidden}; column += {threads}) {{
++            int i = base + column;
++            {write}
++        }}
++    }}
++    """
++
++
++@lru_cache(maxsize=64)
++def _frozen_bf16_rms_cls(hidden, epsilon, threads):
++    class FrozenBF16RMS(jt.Function):
++        def execute(self, x, gamma):
++            rows = x.numel() // hidden
++            y, rstd = jt.code(
++                [x.shape, (rows,)], [x.dtype, "float32"], [x, gamma],
++                cuda_src=_frozen_bf16_row_source(hidden, threads, epsilon, False) + f"""
++                frozen_rms_row<<<{rows}, {threads}>>>(in0_p, in1_p, out0_p, out1_p);
++                CHECK(0 == cudaGetLastError());
++                """)
++            self.saved = x, gamma, rstd
++            return y
++
++        def grad(self, dy):
++            x, gamma, rstd = self.saved
++            dx = jt.code(
++                x.shape, x.dtype, [dy, x, gamma, rstd],
++                cuda_src=_frozen_bf16_row_source(hidden, threads, epsilon, True) + f"""
++                frozen_rms_row<<<{x.numel() // hidden}, {threads}>>>(in0_p, in1_p, in2_p, in3_p, out0_p);
++                CHECK(0 == cudaGetLastError());
++                """)
++            return dx, None
++
++    return FrozenBF16RMS
++
++
++def _frozen_bf16_ordered_layout(x, gamma):
++    hidden = int(x.shape[-1])
++    return hidden >= 128 and hidden % 128 == 0 and x.is_contiguous() and gamma.is_contiguous()
++
++
++def _supports_rounded_frozen_rms(x, gamma, epsilon=1e-6):
++    return (not _output_requires_grad(gamma) and x.ndim > 0
++            and all(size > 0 for size in x.shape)
++            and x.shape[-1] <= 4096 and tuple(gamma.shape) == (x.shape[-1],)
++            and math.isfinite(epsilon) and epsilon > 0.0
++            and _frozen_bf16_ordered_layout(x, gamma))
++
++
++@optional_kernel("nn.rms_norm.rounded_frozen_bfloat16", "cuda", dtypes=("bfloat16",),
++                 supports=_supports_rounded_frozen_rms)
++def rounded_frozen_bf16_rms_norm_cuda(x, gamma, epsilon=1e-6):
++    hidden = int(x.shape[-1])
++    rows = int(x.numel()) // hidden
++    rows_per_block = min(16, 1 << (rows.bit_length() - 1))
++    vector_groups = 1 << ((hidden // 4).bit_length() - 1)
++    threads = min(512 // rows_per_block, vector_groups)
++    return _frozen_bf16_rms_cls(hidden, float(epsilon), threads).apply(x, gamma)
+diff --git a/backends/cuda/kernels/nn/silu_cuda.py b/backends/cuda/kernels/nn/silu_cuda.py
+index 87386eee3..4c62bef44 100644
+--- a/backends/cuda/kernels/nn/silu_cuda.py
++++ b/backends/cuda/kernels/nn/silu_cuda.py
+@@ -23,3 +23,29 @@ def _silu_no_grad_cuda(x, inplace=False):
+         int blocks = (int)std::min((n + 255) / 256, 65535LL);
+         jt_silu_forward<<<blocks, 256>>>(in0_p, out0_p, n);
+         ''').stop_grad()
++
++def _supports_narrow_silu_backward(x, dy):
++    from sys import modules
++    autograd = modules.get("jittor.compat.torch.autograd")
++    return (autograd is not None and autograd._backward_create_graph.get() is False
++            and x.dtype == dy.dtype and x.shape == dy.shape and x.numel() > 0
++            and x.is_contiguous() and dy.is_contiguous())
++
++
++@optional_kernel("nn.silu.narrow_backward", "cuda", dtypes=("float16", "bfloat16"),
++                 supports=_supports_narrow_silu_backward)
++def _silu_narrow_backward_cuda(x, dy):
++    return jt.code(x.shape, x.dtype, [x, dy], cuda_src=r"""
++        __global__ static void narrow_silu_backward(
++                const in0_type* x, const in1_type* dy, out0_type* dx, long long count) {
++            for (long long i = blockIdx.x * blockDim.x + threadIdx.x;
++                 i < count; i += gridDim.x * blockDim.x) {
++                float value = float(x[i]);
++                float sigmoid = 1.f / (1.f + expf(-value));
++                float tail = fmaf(value, 1.f - sigmoid, 1.f);
++                dx[i] = out0_type((float(dy[i]) * sigmoid) * tail);
++            }
++        }
++        narrow_silu_backward<<<(in0->num + 255) / 256, 256>>>(in0_p, in1_p, out0_p, in0->num);
++        CHECK(0 == cudaGetLastError());
++    """)
+diff --git a/compat/shim/backends/flash_attention/official_build.py b/compat/shim/backends/flash_attention/official_build.py
+index ff2271fd2..e01d865eb 100644
+--- a/compat/shim/backends/flash_attention/official_build.py
++++ b/compat/shim/backends/flash_attention/official_build.py
+@@ -49,7 +49,7 @@ def _official_packed_build_dir(root: pathlib.Path) -> str:
+         _facade.swallowed("shim/backends/flash_attention.py _official_packed_build_dir: head = subprocess.check_output(", exc)
+     digest_key += "|head_dims=" + ",".join(_facade._official_head_dims(root))
+     digest_key += "|dtypes=" + ",".join(_facade._official_dtypes())
+-    digest_key += "|direct_packed_forward=7"
++    digest_key += "|direct_packed_forward=8"
+     digest = _facade.hashlib.sha256(digest_key.encode("utf-8")).hexdigest()[:16]
+     return _facade._default_build_root("flashattn_jittor", "official_flash_attn_packed", digest)
+ 
+diff --git a/compat/shim/backends/flash_attention/official_codegen.py b/compat/shim/backends/flash_attention/official_codegen.py
+index 905a91383..b7df8dfc4 100644
+--- a/compat/shim/backends/flash_attention/official_codegen.py
++++ b/compat/shim/backends/flash_attention/official_codegen.py
+@@ -197,9 +197,9 @@ static void jt_fill_params(
+     if (window_size_left >= seqlen_k) { window_size_left = -1; }
+     if (window_size_right >= seqlen_k) { window_size_right = -1; }
+     if (is_causal) { window_size_right = 0; }
++    params.is_causal = window_size_left < 0 && window_size_right == 0;
+     if (window_size_left < 0 && window_size_right >= 0) { window_size_left = seqlen_k; }
+     if (window_size_left >= 0 && window_size_right < 0) { window_size_right = seqlen_k; }
+-    params.is_causal = window_size_left < 0 && window_size_right == 0;
+     params.window_size_left = window_size_left;
+     params.window_size_right = window_size_right;
+     params.is_seqlens_k_cumulative = true;
+@@ -242,9 +242,9 @@ static void jt_raw_dense_fwd(
+     if (wl >= n) wl = -1;
+     if (wr >= n) wr = -1;
+     if (causal) wr = 0;
++    p.is_causal = wl < 0 && wr == 0;
+     if (wl < 0 && wr >= 0) wl = n;
+     if (wl >= 0 && wr < 0) wr = n;
+-    p.is_causal = wl < 0 && wr == 0;
+     p.window_size_left = wl; p.window_size_right = wr;
+     p.is_seqlens_k_cumulative = true;
+     p.num_splits = 1;
+diff --git a/compat/torch/grad.py b/compat/torch/grad.py
+index 345d290a0..3d594c9c7 100644
+--- a/compat/torch/grad.py
++++ b/compat/torch/grad.py
+@@ -140,6 +140,15 @@ def _get_total_norm_device(grads, norm_type=2.0, error_if_nonfinite=False,
+             x = g.abs() if "complex" in _jittor_dtype_name(g.dtype) else g
+             nonempty.append((_across((x != 0).sum(), "max") != 0).reshape((1,)))
+         total = jt.concat(nonempty).sum().cast(acc_dtype)
++    elif p == 2.0 and jt.flags.use_cuda:
++        # Reduce each gradient before combining results so clipping does not
++        # allocate a flat buffer the size of the entire gradient set.
++        squares = []
++        for g in grads:
++            x = g.abs() if "complex" in _jittor_dtype_name(g.dtype) else g
++            x = x.cast(acc_dtype)
++            squares.append((x * x).sum().reshape((1,)))
++        total = jt.sqrt(_across(jt.concat(squares).sum(), "sum"))
+     else:
+         parts = []
+         for g in grads:
+@@ -196,14 +205,7 @@ def _clip_grads_with_norm_device(grads, max_norm, total_norm):
+ 
+ def _clip_grad_norm_device(grads, max_norm, norm_type=2.0,
+                            error_if_nonfinite=False, shard_reduce=False):
+-    """Clip a list of gradient Vars without a host-side coefficient branch.
+-
+-    A per-gradient reduction is mathematically equivalent for finite p-norms,
+-    but it creates one small CUDA reduction per parameter tensor. Transformers
+-    commonly have hundreds of tensors, making those launches much more costly
+-    than the single flat reduction used here. The device coefficient removes
+-    the per-step D2H sync previously caused by ``total.item()``.
+-    """
++    """Clip gradient Vars using a device-side scaling coefficient."""
+     grads = [g for g in grads if isinstance(g, jt.Var)]
+     total = _get_total_norm_device(grads, norm_type, error_if_nonfinite,
+                                    shard_reduce=shard_reduce)
+diff --git a/compat/torch/installers/cuda/bindings.py b/compat/torch/installers/cuda/bindings.py
+index 05de05fcb..ad6b3c243 100644
+--- a/compat/torch/installers/cuda/bindings.py
++++ b/compat/torch/installers/cuda/bindings.py
+@@ -425,6 +425,12 @@ def _install_cuda(g, registry=None):
+     if not isinstance(getattr(cudnn, "rnn", None), _PrecisionBackend):
+         cudnn.rnn = _PrecisionBackend("cudnn", "torch.backends.cudnn.rnn")
+     cudnn._jittor_cudnn_init = False
++    if jt.compiler.is_cuda:
++        runtime_cudnn = getattr(jt, "cudnn", None)
++        if runtime_cudnn is not None and runtime_cudnn.get_benchmark() < 0:
++            # The native Jittor sentinel enables autotuning. Torch defaults
++            # to heuristic selection until the caller enables benchmark.
++            cudnn.benchmark = False
+     cuda_backend = _modules.get("torch.backends.cuda")
+     if cuda_backend is None:
+         cuda_backend = _types.ModuleType("torch.backends.cuda")
+diff --git a/compat/torch/installers/nn/extra_api.py b/compat/torch/installers/nn/extra_api.py
+index 7fc1e5bff..dfe8b538e 100644
+--- a/compat/torch/installers/nn/extra_api.py
++++ b/compat/torch/installers/nn/extra_api.py
+@@ -866,13 +866,48 @@ def _adaptive_max_pool2d(input, output_size, return_indices=False):
+     return (out, None) if return_indices else out
+ 
+ 
++def _cuda_bf16_linear_bias(input, weight, bias):
++    """Keep the accumulator in FP32 on Torch's BF16 CUDA linear path."""
++    from jittor._core.dtypes import dtype_name
++    from jittor._runtime.dispatch import select_kernel
++
++    if not all(isinstance(value, jt.Var) and dtype_name(value.dtype) == "bfloat16"
++               and value.device.type == "cuda" for value in (input, weight, bias)):
++        return None
++    if (input.ndim < 1 or weight.ndim != 2 or bias.ndim != 1
++            or input.shape[-1] != weight.shape[1] or bias.shape[0] != weight.shape[0]):
++        return None
++    kernel = select_kernel("linear_bias_accumulator", input, weight, bias)
++    from jittor.backends.cuda.kernels.cublas.lt_linear_cuda import (
++        _linear_bias_accumulator, torch_bfloat16_linear_bias,
++    )
++
++    if kernel is _linear_bias_accumulator:
++        matmul = get_install_context(jt).target_namespace.backends.cuda.matmul
++        reduction = matmul.allow_bf16_reduced_precision_reduction
++        if reduction is True or reduction == (True, True):
++            result = torch_bfloat16_linear_bias(input, weight, bias)
++            if result is not None:
++                return result
++    return None if kernel is None else kernel(input, weight, bias)
++
++
++def linear_execute(self, input):
++    accumulated = _cuda_bf16_linear_bias(input, self.weight, self.bias)
++    if accumulated is not None:
++        return accumulated
++    context = get_install_context(jt)
++    return context.state["nn_extra_native"]["native_linear_execute"](self, input)
++
++
+ def _linear(input, weight, bias=None):
+     _context = get_install_context(jt)
+     _jt_linear = _context.state["nn_extra_native"]['_jt_linear']
+     if hasattr(weight, "ndim") and weight.ndim == 1:
+         out = (input * weight).sum(-1)
+         return out if bias is None else out + bias
+-    return _jt_linear(input, weight, bias)
++    accumulated = _cuda_bf16_linear_bias(input, weight, bias)
++    return _jt_linear(input, weight, bias) if accumulated is None else accumulated
+ 
+ 
+ def _upsample_bilinear(input, size=None, scale_factor=None):
+diff --git a/compat/torch/installers/nn/extras.py b/compat/torch/installers/nn/extras.py
+index 016cd9ce3..91052d60d 100644
+--- a/compat/torch/installers/nn/extras.py
++++ b/compat/torch/installers/nn/extras.py
+@@ -615,6 +615,8 @@ def _install_nn_extras(nn, registry=None):
+     linear_cls = getattr(nn, "Linear", None)
+     if linear_cls is not None and not getattr(linear_cls, "_torch_dtype_patched", False):
+         native_linear_init = linear_cls.__init__
++        native_linear_execute = linear_cls.execute
++        linear_cls.execute = _extra_api.linear_execute
+ 
+ 
+         linear_cls.__init__ = linear_init
+@@ -633,6 +635,7 @@ def _install_nn_extras(nn, registry=None):
+         "dropout_initializers": MappingProxyType(_dropout_initializers),
+         "_jt_linear": locals().get("_jt_linear"),
+         "native_linear_init": locals().get("native_linear_init"),
++        "native_linear_execute": locals().get("native_linear_execute"),
+         "native_embedding_init": locals().get("native_embedding_init"),
+     })
+ 
+diff --git a/compat/torch/installers/nn/functional.py b/compat/torch/installers/nn/functional.py
+index c054eaf60..9064e72b1 100644
+--- a/compat/torch/installers/nn/functional.py
++++ b/compat/torch/installers/nn/functional.py
+@@ -207,8 +207,10 @@ def _cross_entropy(input, target, weight=None, size_average=None,
+     C = int(input.shape[1]) if input.ndim >= 2 else int(input.shape[-1])
+     if not label_smoothing:
+         ii = -100 if ignore_index is None else ignore_index
+-        return _jt_ce(input, target, weight=weight, ignore_index=ii,
+-                      reduction=reduction)
++        from ...amp import _autocast_fp32_call
++
++        return _autocast_fp32_call(_jt_ce, input, target, weight=weight,
++                                   ignore_index=ii, reduction=reduction)
+     target = _checked_class_target(target, C, ignore_index)
+     if input.ndim > 2:                  # (N,C,d...) -> (M,C)
+         perm = [0] + list(range(2, input.ndim)) + [1]
+diff --git a/compat/torch/installers/nn/module_methods.py b/compat/torch/installers/nn/module_methods.py
+index 9043eab2c..4ce798c3a 100644
+--- a/compat/torch/installers/nn/module_methods.py
++++ b/compat/torch/installers/nn/module_methods.py
+@@ -9,7 +9,9 @@ import os
+ import jittor as jt
+ from jittor import nn
+ from jittor.nn.backends import hooks as _backend_hooks
+-from jittor.backends.cuda.kernels.nn.rms_norm_training_cuda import _rms_norm_training_cuda
++from jittor.backends.cuda.kernels.nn.rms_norm_training_cuda import (
++    _rms_norm_training_cuda, rounded_frozen_bf16_rms_norm_cuda,
++)
+ from jittor.backends.cuda.kernels.nn.rms_norm_cuda import _rms_norm_cuda, _rms_norm_source
+ from ...context import registry_for
+ from ...fidelity import Fidelity, register_fidelity
+@@ -156,6 +158,10 @@ def _standard_rms_norm(self, args, kwargs):
+     if _jittor_dtype_name(value.dtype) != _jittor_dtype_name(weight.dtype):
+         return None
+     epsilon = self.__dict__["variance_epsilon"]
++    if cls_name == "Phi4MMRMSNorm":
++        rounded = rounded_frozen_bf16_rms_norm_cuda(value, weight, epsilon)
++        if rounded is not None:
++            return rounded
+     pytorch_order = _acl_bfloat16_rms_norm(value, weight, epsilon)
+     if pytorch_order is not None:
+         return pytorch_order
+diff --git a/compat/torch/installers/tensor/method_api.py b/compat/torch/installers/tensor/method_api.py
+index 3a784262d..af1ebbb7f 100644
+--- a/compat/torch/installers/tensor/method_api.py
++++ b/compat/torch/installers/tensor/method_api.py
+@@ -1256,6 +1256,11 @@ def _var_numpy(self, *args, **kwargs):
+     _context = get_install_context(_owner.jt)
+     _native = _context.state["tensor_native_api"]
+     _native_numpy = _native['_native_numpy']
++    if self.location() == "none":
++        # Read only this tensor and its dependency graph. A weak sync also
++        # evaluates independent live holders, including full model outputs
++        # when the caller only needs their already-reduced indices.
++        self.sync(device_sync=False, weak_sync=False)
+     out = _native_numpy(self, *args, **kwargs)
+     if getattr(self, "_torch_0d", False) and getattr(out, "size", 0) == 1:
+         return out.reshape(())
+@@ -2037,6 +2042,15 @@ def _true_division(self, other, opname):
+         # UNet2D step on a part whose double rate is 1/64.
+         calc_dt = "float32" if src_dt in ("float16", "bfloat16") else tgt
+         a = self if src_dt == calc_dt else self.cast(calc_dt)
++
++        if (opname == "__truediv__" and src_dt == "float32" and type(other) is int
++                and other != 0 and _owner.jt.core.dispatch_context([self])[0] == "cuda"):
++            # ATen CUDA multiplies by the rounded FP32 reciprocal of a host
++            # scalar divisor. Direct division can differ by one ULP.
++            divisor = float(_owner.np.float32(other))
++            with _owner.jt.no_grad():
++                reciprocal = _owner.jt.array(1.0 / divisor, dtype=calc_dt).stop_grad()
++            return _binary_native("__mul__", a, reciprocal)
+         if sd.startswith("float") or isinstance(other, _owner.np.generic):
+             with _owner.jt.no_grad():
+                 b = _owner.jt.array(other, dtype=calc_dt)
+@@ -2816,7 +2830,13 @@ def _cast_half(self):
+ 
+ 
+ def _cast_float(self):
+-    return _cast_if_needed(self, 'float32')
++    out = _cast_if_needed(self, 'float32')
++    if (self.is_cuda and _jittor_dtype_name(self.dtype) == "bfloat16"
++            and self.ndim >= 2 and self.numel() >= (1 << 24)):
++        # Widening BF16 preserves the ordering exactly. Keep the provenance
++        # for index-only consumers while ordinary readers keep the FP32 Var.
++        out._torch_bf16_widening = (self, self._version, out._version)
++    return out
+ 
+ 
+ def _cast_double(self):
+diff --git a/compat/torch/installers/tensor/reductions.py b/compat/torch/installers/tensor/reductions.py
+index 7abf462c0..300fe4ced 100644
+--- a/compat/torch/installers/tensor/reductions.py
++++ b/compat/torch/installers/tensor/reductions.py
+@@ -62,6 +62,17 @@ def argmax(input, dim=None, keepdim=False, keepdims=None, axis=None):
+         dim = axis
+     if keepdims is not None:
+         keepdim = keepdims
++    widening = getattr(input, "_torch_bf16_widening", None)
++    if widening is not None:
++        narrow, narrow_version, wide_version = widening
++        if (dim in (-1, narrow.ndim - 1) and narrow.is_contiguous()
++                and narrow._version == narrow_version and input._version == wide_version
++                and narrow.shape == input.shape and narrow.device == input.device):
++            from jittor._runtime.dispatch import try_dispatch
++
++            result = try_dispatch("tensor.bf16_last_argmax", narrow)
++            if result is not None:
++                return result.unsqueeze(-1) if keepdim else result
+     if dim is None:
+         return _owner._reduce_index(_owner._NATIVE_ARGMAX(input.reshape(-1), 0))
+     try:
+diff --git a/compat/torch/serialization/portable.py b/compat/torch/serialization/portable.py
+index 928df86e0..f928a5d70 100644
+--- a/compat/torch/serialization/portable.py
++++ b/compat/torch/serialization/portable.py
+@@ -117,6 +117,14 @@ def _snapshot_tensors(obj):
+         # until some later `sync_all`, leaving its capture slot empty.
+         operands = [tensor.contiguous() for tensor in snapshot.tensors]
+         jt.sync(operands, device_sync=False, weak_sync=False)
++        if any(tensor.is_cuda for tensor in operands):
++            # The asynchronous fetch uses a second device allocation for
++            # every operand until its host callback. Checkpoint shards can
++            # contain several GiB, so read the materialized tensors directly
++            # to owning host arrays. Native CUDA numpy reads keep the source
++            # and its aliases on the device.
++            return {id(tensor): operand.numpy()
++                    for tensor, operand in zip(snapshot.tensors, operands)}
+         # Fetch copies to host without moving the source sharing group.
+         callback_done = _Event()
+         captured_arrays = None
+diff --git a/python/jittor/nn/functional/activation.py b/python/jittor/nn/functional/activation.py
+index 014c6446c..2e07415a9 100644
+--- a/python/jittor/nn/functional/activation.py
++++ b/python/jittor/nn/functional/activation.py
+@@ -305,8 +305,16 @@ def gelu(x, approximate='none'):
+     if fast is not None:
+         return fast
+     if approximate == 'tanh':
+-        _sqrt_2_over_pi = 0.7978845608028654
+-        return 0.5*x*(1+jt.tanh(_sqrt_2_over_pi*(x+0.044715*(x*x*x))))
++        sqrt_2_over_pi = 0.7978845608028654
++        dtype = _jittor_dtype_name(x.dtype)
++        if dtype in ('float16', 'bfloat16'):
++            # The approximation, including tanh, uses FP32 opmath. Narrowing
++            # tanh early can turn the entire negative tail into zeros.
++            with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++                wide = x.float32()
++                inner = sqrt_2_over_pi * (wide + 0.044715 * (wide * wide * wide))
++                return (0.5 * wide * (1 + jt.tanh(inner))).cast(dtype)
++        return 0.5 * x * (1 + jt.tanh(sqrt_2_over_pi * (x + 0.044715 * (x * x * x))))
+     elif approximate == 'none':
+         # Keep the exact GELU kernel in the tensor's compute dtype. Dividing a
+         # float32 Var by a Python float intentionally uses a float64 intermediate
+@@ -336,6 +344,24 @@ def sigmoid(x):
+     return jt.sigmoid(x)
+ 
+ 
++class _NarrowSiLU(jt.Function):
++    def execute(self, x):
++        self.x = x
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            wide = x.float32()
++            return (wide * wide.sigmoid()).cast(x.dtype)
++
++    def grad(self, grad_output):
++        fast = try_dispatch("nn.silu.narrow_backward", self.x, grad_output)
++        if fast is not None:
++            return fast
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            wide = self.x.float32()
++            sigmoid = wide.sigmoid()
++            tail = 1 + wide * (1 - sigmoid)
++            return ((grad_output.float32() * sigmoid) * tail).cast(self.x.dtype)
++
++
+ def silu(x, inplace=False):     # inplace: accepted for torch/mmcv compat, ignored
+     r''' Applies the element-wise function:
+ 
+@@ -366,13 +392,9 @@ def silu(x, inplace=False):     # inplace: accepted for torch/mmcv compat, ignor
+     if fast is not None:
+         return fast
+     if _jittor_dtype_name(x.dtype) in ("float16", "bfloat16"):
+-        # SiLU rounds once at its public boundary. A narrow sigmoid followed
+-        # by a narrow multiply adds a rounding step absent from the opmath
+-        # implementation. Keep native AD connected through the widening cast.
+-        dtype = x.dtype
+-        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
+-            wide = x.float32()
+-            return (wide * wide.sigmoid()).cast(dtype)
++        # Round once per pass. The analytic VJP keeps the FP32 operation
++        # order used by the CUDA SiLU backward kernel.
++        return _NarrowSiLU()(x)
+     return x * x.sigmoid()
+ 
+ 
+diff --git a/python/jittor/nn/functional/loss.py b/python/jittor/nn/functional/loss.py
+index f6baff7fc..e426f0801 100644
+--- a/python/jittor/nn/functional/loss.py
++++ b/python/jittor/nn/functional/loss.py
+@@ -99,20 +99,32 @@ class _CrossEntropyRows(jt.Function):
+         # Keep the normalization in shifted coordinates. Adding top back
+         # before subtracting a target logit loses log(sum(exp)) for large
+         # common offsets, corrupting both the loss and exp(x - lse) in grad.
+-        shifted = x - top
+-        logsum = shifted.exp().sum([1], keepdims=True).log().reshape((rows,))
++        logsum = try_dispatch("nn.cross_entropy_row_logsum", x, top) if context.backend == "cuda" else None
++        if logsum is None:
++            shifted = x - top
++            logsum = shifted.exp().sum([1], keepdims=True).log().reshape((rows,))
+         picked = x.reindex([rows], ["i0", "@e0(i0)"], extras=[safe])
+         # Retain only per-row normalization values beside the original logits;
+         # recompute the shift in the fused backward instead of saving [N, C].
+         self.saved = (x, safe, top, logsum, target_weight)
++        self.forward_amp_reg = int(jt.flags.amp_reg)
+         # Gather before shifting the target: sharing `shifted` between the
+         # reduction and gather would materialize another full [N, C] tensor.
+         return (logsum - (picked - top.reshape((rows,)))) * target_weight
+ 
+     def grad(self, dloss):
++        # Autocast applies to the forward. Backward scalar and row
++        # arithmetic uses the precision selected by that forward.
++        with jt.flag_scope(amp_reg=self.forward_amp_reg):
++            return self._row_grad(dloss)
++
++    def _row_grad(self, dloss):
+         # Not cleared: a retain_graph backward may call grad() again.
+         x, safe, top, logsum, target_weight = self.saved
+         scale = dloss * target_weight
++        dx = try_dispatch("nn.cross_entropy_row_grad", x, top, logsum, scale, safe)
++        if dx is not None:
++            return (dx.cast(self.narrow_dtype) if self.narrow_dtype is not None else dx), None, None
+         # `scale` at each row's target column and 0 elsewhere, built by the
+         # reindex itself -- a one-hot from `index(1) == target` would
+         # materialise an [N, C] index grid first.
+diff --git a/src/core/grad.cc b/src/core/grad.cc
+index 37997306b..859ac513f 100644
+--- a/src/core/grad.cc
++++ b/src/core/grad.cc
+@@ -8,6 +8,7 @@
+ #include "bindings/pyjt/py_converter.h"
+ #include "core/grad.h"
+ #include "runtime/launch_diagnostics.h"
++#include "runtime/dispatch_context.h"
+ #include "core/var.h"
+ #include "core/op.h"
+ #include "core/graph.h"
+@@ -444,6 +445,19 @@ vector<VarPtr> grad(
+             outgoing.push_back(move(snapshot));
+         }
+ 
++        // The Torch ready queue prefers newer consumers. Preserve that order
++        // for BF16 fan-out, where changing the association can round each
++        // element differently even when every incoming gradient is identical.
++        if (outgoing.size() > 2 && var->dtype() == ns_bfloat16
++                && autograd_policy.stop_outputs_when_inputs_stopped
++                && autograd_policy.preserve_requires_grad_on_assignment
++                && query_dispatch_context({var}).backend == "cuda") {
++            std::stable_sort(outgoing.begin(), outgoing.end(),
++                [](const GradOpSnapshot& a, const GradOpSnapshot& b) {
++                    return a.op->id > b.op->id;
++                });
++        }
++
+         auto& grad = grads[i];
+         #ifdef PREVENT_LARGE_FUSED_OP
+         int gsum = 0;
+diff --git a/src/mem/allocator.cc b/src/mem/allocator.cc
+index 98e23473d..7771bcb18 100644
+--- a/src/mem/allocator.cc
++++ b/src/mem/allocator.cc
+@@ -282,6 +282,13 @@ void gc_all() {
+         for (auto& kv : allocators) all.push_back(kv.second.get());
+     }
+     for (auto* allocator : all) allocator->gc();
++#ifdef HAS_ACCELERATOR
++    // Array upload and fetch staging use these static pools rather than the
++    // regular allocator registry. Release their idle segments on the same
++    // pressure path so a finished transfer cannot starve a training tensor.
++    cuda_dual_device_allocator.gc();
++    cuda_dual_host_allocator.gc();
++#endif
+ }
+ 
+ static void migrate_empty_var(Var* var, Allocator* allocator) {
+diff --git a/src/mem/allocator/cuda_dual_allocator.cc b/src/mem/allocator/cuda_dual_allocator.cc
+index aa7f590c6..8a1d8e3c5 100644
+--- a/src/mem/allocator/cuda_dual_allocator.cc
++++ b/src/mem/allocator/cuda_dual_allocator.cc
+@@ -13,7 +13,7 @@ namespace jittor {
+ 
+ // Select raw pools without probing a driver during static initialization.
+ SFRLAllocator cuda_dual_host_allocator(
+-    backend_ops(accelerator_backend_id()).allocator(0, BackendMemoryKind::Pinned), 0.3, 1<<28);
++    backend_ops(accelerator_backend_id()).allocator(0, BackendMemoryKind::Pinned), 0.3, 1<<28, size_t(512) << 20);
+ SFRLAllocator cuda_dual_device_allocator(
+     backend_ops(accelerator_backend_id()).allocator(0, BackendMemoryKind::Device), 0.3, 1<<28);
+ CudaDualAllocator cuda_dual_allocator;
+diff --git a/src/mem/allocator/sfrl_allocator.cc b/src/mem/allocator/sfrl_allocator.cc
+index 8393759cd..41ee1534d 100644
+--- a/src/mem/allocator/sfrl_allocator.cc
++++ b/src/mem/allocator/sfrl_allocator.cc
+@@ -331,9 +331,20 @@ size_t CachingBlockPool::insert_occupied(CachingBlock* block) {
+     return id;
+ }
+ 
+-CachingBlock* CachingBlockPool::pop_block(size_t size) {
++// Keep large device allocations independently releasable. Large logits and
++// workspaces vary from batch to batch; their cached segments must not be
++// subdivided into storage for unrelated, potentially long-lived tensors.
++constexpr size_t PROTECTED_SEGMENT_SIZE = size_t(128) << 20;
++constexpr size_t PROTECTED_SEGMENT_SLACK = size_t(20) << 20;
++
++CachingBlock* CachingBlockPool::pop_block(size_t size, bool protect_large_segments) {
+     auto temp = CachingBlock(size, 0);
+     auto it = blocks.lower_bound(get_key(&temp));
++    if (protect_large_segments) {
++        while (it != blocks.end() && it->second->origin_size >= PROTECTED_SEGMENT_SIZE &&
++               (size < PROTECTED_SEGMENT_SIZE || it->second->size - size > PROTECTED_SEGMENT_SLACK))
++            ++it;
++    }
+     CachingBlock* block = nullptr;
+     if (it != blocks.end()) {
+         block = it->second;
+@@ -558,26 +569,9 @@ void* SFRLAllocator::alloc(size_t size, size_t& allocation) {
+     size = align_size(size + padding);
+     ++alloc_count;
+     CachingBlockPool* blocks = get_blocks(size);
+-    //search cached block
+-    CachingBlock* block = blocks->pop_block(size);
+-    // A whole cached segment much larger than this request can be returned
+-    // before it is split. Otherwise a small live allocation pins the large
+-    // tail, which the OOM retry cannot return to the device. Keep this policy
+-    // to large CUDA segments; graph arenas must keep their recorded addresses.
+-    if (block && is_cuda() && !retain_free_segments && capture_held_frees == nullptr &&
+-        !block->prev && !block->next && block->size >= (size_t(512) << 20) &&
+-        block->size - size >= (size_t(256) << 20)) {
+-        const size_t released = block->size;
+-        underlying->free((void*)block->memory_ptr, released, block->allocation);
+-        if (PREDICT_BRANCH_NOT_TAKEN(memory_history_mode))
+-            memory_history_segment(mha_segment_free, device(), block->memory_ptr, released);
+-        note_segment_released(device(), block);
+-        unused_memory -= released;
+-        note_device_reserve(device(), -(int64)released);
+-        step_trace_mem(stm_reserve, device(), -(int64)released, this, 0);
+-        delete block;
+-        block = nullptr;
+-    }
++    const bool protect_large_segments =
++        is_cuda() && !retain_free_segments && capture_held_frees == nullptr;
++    CachingBlock* block = blocks->pop_block(size, protect_large_segments);
+     //alloc from GPU
+     if (block == nullptr) {
+         try_free_this_allocator();
+@@ -614,7 +608,8 @@ void* SFRLAllocator::alloc(size_t size, size_t& allocation) {
+         unused_memory -= block->size;
+         note_inactive_split(device(), block, -1);
+     }
+-    if (should_split(block, size)) {
++    if ((!protect_large_segments || block->origin_size < PROTECTED_SEGMENT_SIZE) &&
++        should_split(block, size)) {
+         CachingBlock* rest = new CachingBlock(block->size - size, block->origin_size,
+             get_blocks(block->size - size), static_cast<char*>(block->memory_ptr) + size);
+         rest->allocation = block->allocation;   // same underlying segment
+@@ -679,6 +674,11 @@ void SFRLAllocator::free(void* mem_ptr, size_t size, const size_t& allocation) {
+         block->freed_at = alloc_count;
+         block->blocks = get_blocks(block->size);
+         block->blocks->insert(block);
++        if (idle_cap && unused_memory > int64(idle_cap)) {
++            release_cached(large_blocks, unused_memory - int64(idle_cap / 2));
++            if (unused_memory > int64(idle_cap))
++                release_cached(small_blocks, unused_memory - int64(idle_cap / 2));
++        }
+     } else {
+         --block->share_times;
+     }
+diff --git a/src/mem/allocator/sfrl_allocator.h b/src/mem/allocator/sfrl_allocator.h
+index b1d6d3d7a..7059bfa76 100644
+--- a/src/mem/allocator/sfrl_allocator.h
++++ b/src/mem/allocator/sfrl_allocator.h
+@@ -110,7 +110,7 @@ struct CachingBlockPool {
+     CachingBlockPool();
+     ~CachingBlockPool();
+     // return a block whose size >= input size and delete it from pool, return nullptr if no block is found.
+-    CachingBlock* pop_block(size_t size);
++    CachingBlock* pop_block(size_t size, bool protect_large_segments);
+     // insert a block, id of this block will be obtanined in this function.
+     void insert(CachingBlock* block);
+     // delete a block from pool and recycle id.
+@@ -144,6 +144,7 @@ struct SFRLAllocator : Allocator {
+     // The default allocators therefore reclaim only on OOM retry and jt.gc();
+     // the dual staging pools opt in with free_ratio=0.3.
+     float free_ratio, min_free_size;
++    size_t idle_cap = 0;
+     // One lock per allocator instance: a single global lock made every CPU
+     // allocation wait behind every GPU allocation. Recursive because the OOM
+     // retry path calls gc_all(), which comes back into this instance's gc().
+@@ -177,8 +178,9 @@ struct SFRLAllocator : Allocator {
+         large_blocks.ids = &id_space;
+         sfrl_allocators.push_front(this); iter = sfrl_allocators.begin();
+     }
+-    inline SFRLAllocator(Allocator* underlying, float free_ratio = 1, float min_free_size=0) : SFRLAllocator(free_ratio, min_free_size) {
++    inline SFRLAllocator(Allocator* underlying, float free_ratio = 1, float min_free_size=0, size_t max_idle=0) : SFRLAllocator(free_ratio, min_free_size) {
+         setup(underlying);
++        idle_cap = max_idle;
+     }
+     ~SFRLAllocator();
+     // apply the reclaim policy above to this allocator; caller holds the lock.
+diff --git a/src/ops/composite/getitem_op.cc b/src/ops/composite/getitem_op.cc
+index c179b6722..a4ed080cc 100644
+--- a/src/ops/composite/getitem_op.cc
++++ b/src/ops/composite/getitem_op.cc
+@@ -10,6 +10,7 @@
+ #include "ops/composite/getitem_op.h"
+ #include "ops/composite/index_bounds.h"
+ #include "ops/op_register.h"
++#include "runtime/device.h"
+ #ifndef JIT
+ #include "utils/stack_vector.h"
+ #endif
+@@ -23,6 +24,7 @@ static auto make_number = op_constructor<VarPtr, float, Var*>("number");
+ static auto make_unary = op_constructor<VarPtr, Var*, NanoString>("unary");
+ static auto make_empty = op_constructor<VarPtr, NanoVector, NanoString>("empty");
+ static auto make_setitem = op_constructor<VarPtr, Var*, VarSlices&&, Var*, NanoString>("setitem");
++static auto make_reindex = op_constructor<VarPtr, Var*, NanoVector, vector<string>&&, float64, vector<string>&&, vector<Var*>&&>("reindex");
+ 
+ GetitemOp::GetitemOp(Var* x, VarSlices&& slices)
+     : vs(move(slices)) {
+@@ -282,6 +284,34 @@ void GetitemOp::infer_shape() {
+ VarPtr GetitemOp::grad(Var* out, Var* dout, Var* v, int v_index) {
+     if (v_index)
+         return nullptr;
++    // A unit-stride slice has an injective inverse. Read the incoming
++    // gradient directly and emit zero outside the slice, so no full-sized
++    // zeros tensor lives alongside the scatter result.
++    if (storage_view && v->size >= (64 << 20) &&
++        dout->shape.size() == v->shape.size() &&
++        construction_target_backend(v) == BackendId::Cuda) {
++        vector<string> indexes;
++        indexes.reserve(v->shape.size());
++        bool basic_slice = true;
++        for (int dim = 0; dim < v->shape.size(); ++dim) {
++            auto index = "i" + S(dim);
++            const int vid = i_to_vs[dim];
++            if (vid >= 0) {
++                const auto& slice = vs.slices[vid];
++                if (!slice.is_slice() || slice.slice.step != 1) {
++                    basic_slice = false;
++                    break;
++                }
++                index += "-" + S(slice.slice.start);
++            }
++            indexes.push_back(move(index));
++        }
++        if (basic_slice) {
++            VarPtr value = dout;
++            if (value->dtype() != v->dtype()) value = make_unary(value, v->dtype());
++            return make_reindex(value, v->shape, move(indexes), 0.0, {}, {});
++        }
++    }
+     auto zeros = make_number(0, v);
+     // TODO: maybe add here?
+     // need analysis the overlap attr os var slices

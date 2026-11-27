@@ -585,6 +585,36 @@
       "levels": "选定 CUDA 双卡 TP 工作流与输入一致性通过",
       "limit": "覆盖该适配配置，采样文本一致性和性能各有独立验证范围",
       "source": "cuda-evidence/sglang-tp-201477.md"
+    },
+    {
+      "task": "examples/train/plugins/loss_scale.sh",
+      "id": "loss-scale-cuda",
+      "device": "cuda",
+      "source": "cuda-evidence/loss-scale-205134-205214.md",
+      "model": "Qwen2.5-7B-Instruct",
+      "input": "swift/self-cognition#1000，LoRA rank 8，16 次梯度累积",
+      "precision": "BF16，单张 RTX 4090",
+      "version": "Swift ff512877，Jittor cb4804ae 及任务补丁",
+      "reference": "独立 PyTorch，16 个 loss、392 个梯度与 392 个更新按冻结容差验收",
+      "tool": "固定 loss_scale.sh 与新进程续训",
+      "result": "完整 63 步，CUDA fallback 为 0",
+      "levels": "训练、数值和续训通过，记录速度和显存",
+      "limit": "覆盖登记的单卡配置"
+    },
+    {
+      "task": "examples/train/plugins/tuner_phi4_mm.sh",
+      "id": "phi4-tuner-cuda",
+      "device": "cuda",
+      "source": "cuda-evidence/phi4-tuner-cuda13.md",
+      "model": "Phi-4-multimodal-instruct",
+      "input": "官方手写 LaTeX OCR，DummyTuner，16 次梯度累积，4 个 worker",
+      "precision": "BF16，单张 RTX 4090",
+      "version": "Swift ff512877，Jittor 01d73a11 及任务补丁，CUDA 13",
+      "reference": "独立 PyTorch，32 个梯度与 32 个 AdamW 更新，最终评估按冻结容差验收",
+      "tool": "固定 tuner_phi4_mm.sh，从 checkpoint-200 续训",
+      "result": "完成第 1249 步，CUDA fallback 为 0",
+      "levels": "训练、数值和续训通过，记录速度和显存",
+      "limit": "覆盖登记的单卡配置"
     }
   ]
 }

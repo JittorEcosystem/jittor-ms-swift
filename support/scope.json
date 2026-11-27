@@ -5732,18 +5732,38 @@
       },
       "test_nodes": [],
       "runtime_evidence": {},
-      "id": "official:example_tasks:examples/train/plugins",
+      "id": "official:example_tasks:examples/train/plugins/loss_scale.sh",
       "group": "example_tasks",
-      "category": "official_example_directory",
-      "description_zh": "训练插件扩展",
-      "description_en": "Training plugin extensions",
-      "task_path": "examples/train/plugins",
+      "category": "official_example_script",
+      "description_zh": "自定义损失缩放训练",
+      "description_en": "Custom loss scale training",
+      "task_path": "examples/train/plugins/loss_scale.sh",
       "sources": [
-        "examples/train/plugins/loss_scale.sh",
+        "examples/train/plugins/loss_scale.sh"
+      ],
+      "discovery_ids": [
+        "examples/train/plugins/loss_scale.sh"
+      ]
+    },
+    {
+      "backends": {
+        "cpu": "unverified",
+        "cuda": "unverified",
+        "rocm": "unverified",
+        "ascend": "unverified"
+      },
+      "test_nodes": [],
+      "runtime_evidence": {},
+      "id": "official:example_tasks:examples/train/plugins/tuner_phi4_mm.sh",
+      "group": "example_tasks",
+      "category": "official_example_script",
+      "description_zh": "Phi-4 多模态自定义调优器训练",
+      "description_en": "Phi-4 multimodal custom tuner training",
+      "task_path": "examples/train/plugins/tuner_phi4_mm.sh",
+      "sources": [
         "examples/train/plugins/tuner_phi4_mm.sh"
       ],
       "discovery_ids": [
-        "examples/train/plugins/loss_scale.sh",
         "examples/train/plugins/tuner_phi4_mm.sh"
       ]
     },

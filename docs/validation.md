@@ -1819,20 +1819,95 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 |---|---|---|
 | 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-moe) |
 
-<a id="examples-train-plugins"></a>
+<a id="examples-train-plugins-loss-scale-sh"></a>
 
-## 训练插件扩展
+## 自定义损失缩放训练
 
-[官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins)
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/loss_scale.sh)
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [CUDA 验收证据](cuda-evidence/loss-scale-205134-205214.md) | 单张 RTX 4090 使用任务局部源码补丁，原配方训练、独立 PyTorch 对照和新进程续训均通过。 |
+| AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/plugins/loss_scale.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/loss_scale.sh) | [限定结果](cuda-evidence/loss-scale-205134-205214.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `loss-scale-cuda` | Qwen2.5-7B-Instruct, swift/self-cognition#1000，LoRA rank 8，16 次梯度累积, BF16，单张 RTX 4090, Swift ff512877，Jittor cb4804ae 及任务补丁 | 独立 PyTorch，16 个 loss、392 个梯度与 392 个更新按冻结容差验收 | 训练、数值和续训通过，记录速度和显存; 覆盖登记的单卡配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `loss-scale-cuda` | 固定 loss_scale.sh 与新进程续训 | 完整 63 步，CUDA fallback 为 0; [批次摘要](#adaptation-execution-loss-scale-cuda) |
+
+<a id="adaptation-execution-loss-scale-cuda"></a>
+
+### 选定适配批次：loss-scale-cuda
+
+实际选定结果：完整 63 步，CUDA fallback 为 0. 训练、数值和续训通过，记录速度和显存.
+
+配置：Qwen2.5-7B-Instruct; swift/self-cognition#1000，LoRA rank 8，16 次梯度累积; BF16，单张 RTX 4090; Swift ff512877，Jittor cb4804ae 及任务补丁.
+
+对照与容差：独立 PyTorch，16 个 loss、392 个梯度与 392 个更新按冻结容差验收.
+
+实际工具 / 命令边界：固定 loss_scale.sh 与新进程续训.
+
+限制：覆盖登记的单卡配置.
+
+[本地限定证据](cuda-evidence/loss-scale-205134-205214.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="examples-train-plugins-tuner-phi4-mm-sh"></a>
+
+## Phi-4 多模态自定义调优器训练
+
+[官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/tuner_phi4_mm.sh)
+
+| 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| NVIDIA / CUDA | Phi-4-multimodal-instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [CUDA 验收证据](cuda-evidence/phi4-tuner-cuda13.md) | 单张 RTX 4090 使用任务局部源码补丁，原配方训练、独立 PyTorch 对照和新进程续训均通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
 [CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#phi4-plugins)
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/plugins/tuner_phi4_mm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/plugins/tuner_phi4_mm.sh) | [限定结果](cuda-evidence/phi4-tuner-cuda13.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `phi4-tuner-cuda` | Phi-4-multimodal-instruct, 官方手写 LaTeX OCR，DummyTuner，16 次梯度累积，4 个 worker, BF16，单张 RTX 4090, Swift ff512877，Jittor 01d73a11 及任务补丁，CUDA 13 | 独立 PyTorch，32 个梯度与 32 个 AdamW 更新，最终评估按冻结容差验收 | 训练、数值和续训通过，记录速度和显存; 覆盖登记的单卡配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `phi4-tuner-cuda` | 固定 tuner_phi4_mm.sh，从 checkpoint-200 续训 | 完成第 1249 步，CUDA fallback 为 0; [批次摘要](#adaptation-execution-phi4-tuner-cuda) |
+
+<a id="adaptation-execution-phi4-tuner-cuda"></a>
+
+### 选定适配批次：phi4-tuner-cuda
+
+实际选定结果：完成第 1249 步，CUDA fallback 为 0. 训练、数值和续训通过，记录速度和显存.
+
+配置：Phi-4-multimodal-instruct; 官方手写 LaTeX OCR，DummyTuner，16 次梯度累积，4 个 worker; BF16，单张 RTX 4090; Swift ff512877，Jittor 01d73a11 及任务补丁，CUDA 13.
+
+对照与容差：独立 PyTorch，32 个梯度与 32 个 AdamW 更新，最终评估按冻结容差验收.
+
+实际工具 / 命令边界：固定 tuner_phi4_mm.sh，从 checkpoint-200 续训.
+
+限制：覆盖登记的单卡配置.
+
+[本地限定证据](cuda-evidence/phi4-tuner-cuda13.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-sampler-distill"></a>
 

@@ -1,0 +1,18 @@
+{
+  "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+  "job_id": 206746,
+  "deterministic_flash_attention_backward": true,
+  "initial_weights_match": true,
+  "reference_loss": 0.008522629737854004,
+  "candidate_loss": 0.008522629737854004,
+  "sampled_logits_relative_l2": 0.0,
+  "gradient_tensor_count": 32,
+  "max_gradient_relative_l2": 0.0,
+  "parameter_update_count": 32,
+  "max_update_relative_l2": 1.1624340123999484e-06,
+  "max_update_absolute_error": 3.725290298461914e-09,
+  "native_default_replay_failed_updates": 28,
+  "candidate_patch_sha256": "5c099e93916c1813817623ca7edf38af31712a87ab3656de68b314e76777c4d2",
+  "native_default_replay_job_id": 206012,
+  "native_reference_job_id": 206012
+}
