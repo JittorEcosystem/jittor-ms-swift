@@ -12,7 +12,7 @@ These records cover selected attempts observed on 2026-11-23. A Slurm allocation
 - Jobs `199520`, `199522`, and `199528` each had one GPU allocated and ended with `FAILED 88:0`. The `199522.0` accounting record ended `FAILED 6:0` and did not list a GPU in its own allocation. These allocations do not establish that the official training step ran.
 - 三个作业各获配一张 GPU，均以 `FAILED 88:0` 结束。`199522.0` 以 `FAILED 6:0` 结束，步骤自身的资源记录未列 GPU。本批无官方训练通过证据。复测前需核清启动失败原因。
 
-- Follow-up / 后续：[bounded Hermes LoRA training / Hermes LoRA 限定训练](agent-hermes-lora-cuda.md).
+- Follow-up / 后续：[bounded Hermes LoRA training / Hermes LoRA 限定训练](agent-hermes-lora-cuda.md). [ReAct GPU memory diagnostics / ReAct 显存诊断](agent-react-cuda-diagnostic.md).
 
 <a id="sglang-inference"></a>
 
