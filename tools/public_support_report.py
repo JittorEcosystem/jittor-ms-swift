@@ -45,6 +45,7 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    'examples/train/multimodal/rlhf/dpo': [('examples/train/multimodal/rlhf/dpo/lora.sh', 'multimodal-dpo-lora-205724-208492.md')],
     AGENT_TRAIN_TASK: [
         ('examples/train/agent/deepseek_r1.sh', 'agent-react-four-cuda.md'),
         ('examples/train/agent/loss_scale/train.sh', 'agent-hermes-lora-cuda.md'),
@@ -183,7 +184,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',AGENT_TRAIN_TASK,SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -439,6 +440,10 @@ def validation(registry,titles,lock,english):
                 selected=('Original Qwen2.5-1.5B-Instruct single-GPU demo and Qwen3-8B two-GPU TP, BF16' if english else '原始 Qwen2.5-1.5B-Instruct 单卡 demo 与 Qwen3-8B 双卡 TP，BF16')
                 evidence='['+('Jittor CUDA demo evidence' if english else 'Jittor CUDA demo 证据')+'](cuda-evidence/sglang-demo-201406.md)<br>[TP](cuda-evidence/sglang-tp-201477.md)'
                 boundary=('The adapted demo returned streamed text. The adapted two-GPU TP returned 2000 nonempty responses on the same ordered inputs as the native control. The evidence records both runtime configurations.' if english else '适配后的单卡 demo 返回流式回复。双卡 TP 生成 2000 条非空回复，输入顺序与原生对照一致。证据页记录两组实跑配置。')
+            if dev=='cuda' and key=='examples/train/multimodal/rlhf/dpo' and record['status']=='partial':
+                selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, ZeRO-2, RLAIF-V' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、双张 RTX 4090、ZeRO-2、RLAIF-V')
+                evidence='['+('Official LoRA training evidence' if english else '官方 LoRA 训练证据')+'](cuda-evidence/multimodal-dpo-lora-205724-208492.md)'
+                boundary=('Official lora.sh completed 1,238 updates and final evaluation with a verified two-rank checkpoint and resume. The official four-GPU full.sh awaits validation.' if english else '官方 lora.sh 完成 1,238 步、最终评估和双卡续训与检查点验收。官方四卡 full.sh 待验证。')
             if dev=='cuda' and key=='examples/train/tuners/reft' and record['status']=='partial':
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
                 evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'

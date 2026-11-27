@@ -1276,10 +1276,16 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, ZeRO-2, RLAIF-V | Partially verified | [Official LoRA training evidence](cuda-evidence/multimodal-dpo-lora-205724-208492.md) | Official lora.sh completed 1,238 updates and final evaluation with a verified two-rank checkpoint and resume. The official four-GPU full.sh awaits validation. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/multimodal/rlhf/dpo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/rlhf/dpo/lora.sh) | [Bounded result](cuda-evidence/multimodal-dpo-lora-205724-208492.md) |
 <a id="examples-train-multimodal-rlhf-gkd"></a>
 
 ## Multimodal GKD distillation

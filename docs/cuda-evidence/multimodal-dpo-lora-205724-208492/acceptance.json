@@ -1,0 +1,22 @@
+{
+  "official_path": "examples/train/multimodal/rlhf/dpo/lora.sh",
+  "official_sha256": "ff1229c5ef89a8920dea47c8a8c788eb7a8ccebe7168abdd1008398d95c36579",
+  "jittor_commit": "d95dc452b83a47efc16fc74ab61361d294adbeae",
+  "initial_step": "205724.0",
+  "resumed_step": "208492.0",
+  "resumed_from_optimizer_step": 1200,
+  "node": "cscg-qh09",
+  "gpu_model": "NVIDIA GeForce RTX 4090",
+  "gpus": 2,
+  "exit_code": "0:0",
+  "global_step": 1238,
+  "max_steps": 1238,
+  "eval_samples": 200,
+  "eval_loss": 0.80975341796875,
+  "eval_preference_accuracy": 0.559999942779541,
+  "lora_tensors": 392,
+  "checkpoint_files": 16,
+  "adapter_sha256": "e2f006f1a8857c3e271af375dbb7880da9adaf913e1e981ba97c6f64b92391b7",
+  "resume_history_prefix_rows": 253,
+  "final_history_rows": 261
+}

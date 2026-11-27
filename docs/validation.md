@@ -1276,10 +1276,16 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16 LoRA、双张 RTX 4090、ZeRO-2、RLAIF-V | 部分验证 | [官方 LoRA 训练证据](cuda-evidence/multimodal-dpo-lora-205724-208492.md) | 官方 lora.sh 完成 1,238 步、最终评估和双卡续训与检查点验收。官方四卡 full.sh 待验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/multimodal/rlhf/dpo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/rlhf/dpo/lora.sh) | [限定结果](cuda-evidence/multimodal-dpo-lora-205724-208492.md) |
 <a id="examples-train-multimodal-rlhf-gkd"></a>
 
 ## 多模态 GKD 蒸馏
