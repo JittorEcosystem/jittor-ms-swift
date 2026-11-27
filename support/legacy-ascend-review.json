@@ -2998,7 +2998,7 @@
       "current_repository_acceptance": false
     },
     {
-      "path": "examples/train/plugins",
+      "path": "examples/train/plugins/loss_scale.sh",
       "name": {
         "zh": "训练插件扩展",
         "en": "Training plugin extensions"
@@ -3010,12 +3010,37 @@
       "evidence_ids": [],
       "audit": {
         "state": "reviewed",
-        "rationale": "external_plugins 多用于观察器与恢复诊断，不是官方自定义 optimizer/loss 插件示例的验收。",
+        "rationale": "原插件目录审阅未找到可绑定的 loss_scale 官方入口运行证据。",
         "terms": [
           "(?<![a-z0-9])plugins(?![a-z0-9])"
         ],
         "official_sources": [
-          "examples/train/plugins/loss_scale.sh",
+          "examples/train/plugins/loss_scale.sh"
+        ],
+        "exact_mentions": 0,
+        "path_matches": 0,
+        "content_matches": 223
+      },
+      "current_repository_acceptance": false
+    },
+    {
+      "path": "examples/train/plugins/tuner_phi4_mm.sh",
+      "name": {
+        "zh": "训练插件扩展",
+        "en": "Training plugin extensions"
+      },
+      "state": "no_evidence",
+      "completed": "已检索报告正文、运行目录、官方入口及别名，未找到可绑定的该流程运行结果。",
+      "remaining": "需补该具体官方入口的配置与结果证据；这里只报告已检查范围内未找到，不断言从未做过。",
+      "record_ids": [],
+      "evidence_ids": [],
+      "audit": {
+        "state": "reviewed",
+        "rationale": "原插件目录审阅未找到可绑定的 tuner_phi4_mm 官方入口运行证据。",
+        "terms": [
+          "(?<![a-z0-9])plugins(?![a-z0-9])"
+        ],
+        "official_sources": [
           "examples/train/plugins/tuner_phi4_mm.sh"
         ],
         "exact_mentions": 0,
@@ -5728,7 +5753,7 @@
     "partial": 8,
     "complete": 20,
     "blocked": 12,
-    "no_evidence": 111
+    "no_evidence": 112
   },
   "unit_test": {
     "state": "partial",

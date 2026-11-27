@@ -219,9 +219,13 @@
     "zh": "MoE 模型训练",
     "en": "MoE model training"
   },
-  "examples/train/plugins": {
-    "zh": "训练插件扩展",
-    "en": "Training plugin extensions"
+  "examples/train/plugins/loss_scale.sh": {
+    "zh": "自定义损失缩放训练",
+    "en": "Custom loss scale training"
+  },
+  "examples/train/plugins/tuner_phi4_mm.sh": {
+    "zh": "Phi-4 多模态自定义调优器训练",
+    "en": "Phi-4 multimodal custom tuner training"
   },
   "examples/sampler/distill": {
     "zh": "蒸馏数据采样",

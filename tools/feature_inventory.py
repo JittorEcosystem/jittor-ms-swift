@@ -76,7 +76,6 @@ TASK_ROOTS = (
     'examples/train/new_special_tokens',
     'examples/train/packing',
     'examples/train/padding_free',
-    'examples/train/plugins',
     'examples/train/predict_with_generate',
     'examples/train/pretrain',
     'examples/train/qlora',
@@ -148,6 +147,8 @@ ALIASES = {
 # Exact matches prevent new workflows from silently entering an umbrella task.
 # Independent algorithms with no upstream task directory use their real script.
 FLAT_TASKS = {
+    'examples/train/plugins/loss_scale.sh',
+    'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/train/rlhf/cpo.sh',
     'examples/train/rlhf/kto.sh',
     'examples/train/rlhf/mpo.sh',

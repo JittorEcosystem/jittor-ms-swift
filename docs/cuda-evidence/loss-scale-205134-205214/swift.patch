@@ -1,0 +1,58 @@
+diff --git a/swift/loss/causal_lm.py b/swift/loss/causal_lm.py
+index 62f802c09..78ac52dfd 100644
+--- a/swift/loss/causal_lm.py
++++ b/swift/loss/causal_lm.py
+@@ -7,6 +7,8 @@ class CustomCrossEntropyLoss(BaseLoss):
+     def __call__(self, outputs, labels, *, num_items_in_batch=None, loss_scale=None, **kwargs):
+         from swift.trainers import per_token_loss_func
+         token_loss = per_token_loss_func(outputs, labels)
++        if loss_scale is not None:
++            token_loss = token_loss * loss_scale
+         if num_items_in_batch is None:
+             num_items_in_batch = (labels[:, 1:] != -100).sum()
+         return token_loss.sum() / num_items_in_batch
+diff --git a/swift/loss/mapping.py b/swift/loss/mapping.py
+index 7f1233ac5..c17503bc9 100644
+--- a/swift/loss/mapping.py
++++ b/swift/loss/mapping.py
+@@ -5,6 +5,7 @@ from .reranker import ListwiseRerankerLoss, PointwiseRerankerLoss
+ 
+ loss_map = {
+     'cross_entropy': CustomCrossEntropyLoss,  # examples
++    'loss_scale': CustomCrossEntropyLoss,  # legacy examples/train/plugins/loss_scale.sh
+     # embedding
+     'cosine_similarity': CosineSimilarityLoss,
+     'contrastive': ContrastiveLoss,
+diff --git a/tests/loss_scale/test_legacy_loss_type.py b/tests/loss_scale/test_legacy_loss_type.py
+new file mode 100644
+index 000000000..d7e1bbc8c
+--- /dev/null
++++ b/tests/loss_scale/test_legacy_loss_type.py
+@@ -0,0 +1,27 @@
++from types import SimpleNamespace
++
++import torch
++import torch.nn.functional as F
++
++from swift.loss import loss_map
++
++
++def test_public_loss_scale_type_keeps_token_weights_and_gradients():
++    assert loss_map['loss_scale'] is loss_map['cross_entropy']
++    labels = torch.tensor([[-100, 1, 2, 3]])
++    weights = torch.tensor([[1.0, 2.0, 0.5, 0.0]])
++    shifted_weights = torch.roll(weights, shifts=-1, dims=-1).reshape(-1)
++    logits = torch.tensor([[[0.1, 1.2, -0.3, 0.0, 0.2],
++                            [0.3, -0.4, 0.8, 0.2, 0.1],
++                            [0.7, 0.1, -0.2, 0.4, 0.0],
++                            [0.0, 0.2, 0.1, -0.1, 0.3]]], requires_grad=True)
++    actual = loss_map['loss_scale'](None, object())(
++        SimpleNamespace(logits=logits), labels, loss_scale=shifted_weights)
++    shifted_labels = torch.roll(labels, shifts=-1, dims=-1).reshape(-1)
++    reference = (F.cross_entropy(logits.float().reshape(-1, 5), shifted_labels,
++                                 ignore_index=-100, reduction='none') * shifted_weights).sum() / 3
++    assert torch.allclose(actual, reference, atol=0, rtol=0)
++    actual_grad = torch.autograd.grad(actual, logits, retain_graph=True)[0]
++    reference_grad = torch.autograd.grad(reference, logits)[0]
++    assert torch.allclose(actual_grad, reference_grad, atol=0, rtol=0)
++    assert actual_grad[0, 2].abs().sum() == 0  # zero weighted token

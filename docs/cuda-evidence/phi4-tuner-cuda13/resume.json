@@ -1,0 +1,14 @@
+{
+  "slurm_step": "207323.0",
+  "parameter_load_sample_identity": true,
+  "initial_step": 2,
+  "final_step": 3,
+  "restored_optimizer_states": 256,
+  "restored_scheduler_epoch": 2,
+  "comparison_relative_l2_budget": 0.1,
+  "comparison_maximum_absolute_budget": 1e-06,
+  "comparison_tensors": 48,
+  "max_relative_l2": 0.02012801081633606,
+  "max_absolute_error": 2.224877243861556e-05,
+  "zero_cuda_fallback": true
+}

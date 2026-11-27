@@ -19,7 +19,7 @@ def test_legacy_ascend_map_is_reproducible_and_covers_official_example_tasks():
     data = mapping()
     tasks = json.loads((ROOT / "support/tasks.json").read_text())
     expected = [path for path in tasks if path.startswith("examples/")]
-    assert data["official_example_task_count"] == len(expected) == 151
+    assert data["official_example_task_count"] == len(expected) == 152
     assert [row["path"] for row in data["task_rows"]] == expected
     assert data["cli_navigation_rows_excluded"] == 16
     assert sum(data["counts"].values()) == len(expected)
