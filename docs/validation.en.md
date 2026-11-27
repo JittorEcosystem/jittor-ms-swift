@@ -1371,12 +1371,18 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Hermes LoRA CUDA evidence](cuda-evidence/agent-hermes-lora-cuda.md) | Bounded training completed with real CUDA gradients and checkpoint updates. Full two-epoch training, matched per-batch gradients, resume and other scripts are pending. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#agent-training)
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/agent/loss_scale/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/agent/loss_scale/train.sh) | [Bounded result](cuda-evidence/agent-hermes-lora-cuda.md) |
 <a id="examples-train-think-model"></a>
 
 ## Reasoning-model fine-tuning

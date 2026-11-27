@@ -11,11 +11,12 @@ from public_task_details import load_details, field as detail_field
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
+AGENT_TRAIN_TASK = 'examples/train/agent'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
 CUDA_FOLLOW_UP_DIAGNOSTICS = {
-    'examples/train/agent': 'agent-training',
+    AGENT_TRAIN_TASK: 'agent-training',
     'examples/infer/sglang': 'sglang-inference',
     'examples/train/plugins/tuner_phi4_mm.sh': 'phi4-plugins',
     'examples/infer/demo_mllm.py': 'multimodal-inference',
@@ -44,6 +45,9 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    AGENT_TRAIN_TASK: [
+        ('examples/train/agent/loss_scale/train.sh', 'agent-hermes-lora-cuda.md'),
+    ],
     'examples/train/plugins/loss_scale.sh': [('examples/train/plugins/loss_scale.sh', 'loss-scale-205134-205214.md')],
     'examples/train/plugins/tuner_phi4_mm.sh': [('examples/train/plugins/tuner_phi4_mm.sh', 'phi4-tuner-cuda13.md')],
     'examples/deploy/lora': [
@@ -177,7 +181,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft',AGENT_TRAIN_TASK,SELF_COGNITION_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -239,6 +243,9 @@ def support(registry,titles,lock,english):
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 coverage = f'{verified}/18'
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
+            if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
+                verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
+                value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
             if key=='examples/infer/demo_agent.py' and dev=='cuda':
                 value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
             target = anchor(key)
@@ -386,6 +393,10 @@ def validation(registry,titles,lock,english):
                 selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
+            if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
+                selected = ('Qwen2.5-3B BF16, Hermes LoRA, three optimizer updates, one RTX 4090' if english else 'Qwen2.5-3B BF16、Hermes LoRA、三个优化步、单张 RTX 4090') + '; ' + revision
+                evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'
+                boundary = ('Bounded training completed with real CUDA gradients and checkpoint updates. Full two-epoch training, matched per-batch gradients, resume and other scripts are pending.' if english else '限定训练完成，取得实际 CUDA 梯度及 checkpoint 权重更新。完整两轮训练、逐批配对梯度、断点续训及其余脚本待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
                 selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
                 evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'

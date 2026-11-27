@@ -21,6 +21,26 @@ def test_public_pages_are_generated_and_anchored():
             assert validation.count('<a id="' + report.anchor(task) + '"></a>') == 1
 
 
+
+def test_agent_cuda_coverage_matches_published_entrypoints():
+    registry, titles, lock = report.inputs()
+    task = report.AGENT_TRAIN_TASK
+    cases = report.PUBLISHED_OFFICIAL_CASES[task]
+    count = len({case[0] for case in cases})
+    for english in (False, True):
+        matrix = report.support(registry, titles, lock, english)
+        row = next(line for line in matrix.splitlines()
+                   if report.task_url(task, lock) in line)
+        suffix = '.en' if english else ''
+        label = f'Partially verified · {count}/5 cases' if english else f'部分验证 · {count}/5 例'
+        assert f'[{label}](validation{suffix}.md#examples-train-agent)' in row
+        page = report.validation(registry, titles, lock, english)
+        section = page.split('<a id="examples-train-agent"></a>', 1)[1].split('<a id="examples-', 1)[0]
+        for source, evidence, *_ in cases:
+            assert f'`{source}`' in section
+            assert f'(cuda-evidence/{evidence})' in section
+
+
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
