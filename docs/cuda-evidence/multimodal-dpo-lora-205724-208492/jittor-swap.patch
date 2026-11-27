@@ -1,0 +1,448 @@
+diff --git a/backends/cuda/runtime/driver.cc b/backends/cuda/runtime/driver.cc
+index 7138e66db..c6a0bc8ce 100644
+--- a/backends/cuda/runtime/driver.cc
++++ b/backends/cuda/runtime/driver.cc
+@@ -200,6 +200,8 @@ void* raw_allocate(int device, BackendMemoryKind kind, size_t size) {
+             auto error = cudaMalloc(&ptr, size);
+             if (error != cudaSuccess) {
+                 cudaGetLastError();
++                check(error == cudaErrorMemoryAllocation ? cudaSuccess : error,
++                      "cudaMalloc(&ptr, size)", __FILE__, __LINE__);
+                 if (!cuda_device_allocator_managed_fallback) {
+                     // "cudaMalloc failed" on its own tells the reader nothing
+                     // they can act on: not how much was asked for, not how much
+@@ -227,7 +229,7 @@ void* raw_allocate(int device, BackendMemoryKind kind, size_t size) {
+                           "batch size, or set auto_flush_ops=0 to let the whole "
+                           "graph be scheduled at once, which frees intermediates "
+                           "earlier.";
+-                    throw std::runtime_error(
++                    throw DeviceOutOfMemoryError(
+                         "out of memory on the accelerator: could not allocate " +
+                         readable_bytes(size) + " (" + S(size) + " bytes)" + where +
+                         ". CUDA said: " + cudaGetErrorString(error) + ". " + advice);
+diff --git a/src/core/var.cc b/src/core/var.cc
+index 7f554ec0e..f5458cff0 100644
+--- a/src/core/var.cc
++++ b/src/core/var.cc
+@@ -291,8 +291,7 @@ void Var::set_storage_strides(NanoVector strides) {
+     set_storage_strides(expanded);
+ }
+ 
+-bool Var::alloc(Allocator* allocator) {
+-    if (mem_ptr) return true;
++bool Var::try_alloc_shared() {
+     if (auto* x = share_src) {
+         // x->allocator used to be dereferenced unconditionally: sharing with a
+         // var that has not been allocated yet (nothing forces the source to be
+@@ -322,6 +321,11 @@ bool Var::alloc(Allocator* allocator) {
+         USER_CHECK(size == 0 || (is_contiguous() && (!input() || !input()->is_storage_view())))
+             << "Allocator cannot represent shared strided storage";
+     }
++    return false;
++}
++
++bool Var::alloc(Allocator* allocator) {
++    if (mem_ptr || try_alloc_shared()) return true;
+     {
+         StepTraceVarScope trace_var(this);
+         mem_ptr = allocator->alloc(storage_span_bytes(), allocation);
+diff --git a/src/core/var.h b/src/core/var.h
+index 9e62b928b..d4a6b621d 100644
+--- a/src/core/var.h
++++ b/src/core/var.h
+@@ -167,6 +167,7 @@ struct Var : Node {
+     string to_string();
+     int64 numel();
+     void set_shape(NanoVector shape);
++    bool try_alloc_shared();
+     bool alloc(Allocator* allocator);
+     inline void share_with(Var* x, size_t offset = 0) {
+         CHECK_EXIST;
+diff --git a/src/mem/allocator.cc b/src/mem/allocator.cc
+index 2b756e291..13f106546 100644
+--- a/src/mem/allocator.cc
++++ b/src/mem/allocator.cc
+@@ -311,6 +311,7 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+         size_t old_allocation;
+         char* base;
+         size_t total;
++        size_t pin_bytes;
+         {
+             // The whole decision is taken under the lock: no member may join,
+             // leave or change storage between collecting the ring and
+@@ -380,7 +381,8 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+             // `_update` frees a var's memory directly and a holder rebind
+             // drops the last reference -- so the two releases at commit and on
+             // retry below are what let the block go.
+-            CHECK(old_allocator->share_with(var->storage_span_bytes(), old_allocation))
++            pin_bytes = var->storage_span_bytes();
++            CHECK(old_allocator->share_with(pin_bytes, old_allocation))
+                 << "allocator" << old_allocator->name()
+                 << "cannot pin a share group for migration";
+         }
+@@ -389,7 +391,10 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+         // GIL while it waits for the device, and a writer that holds the GIL on
+         // its way out of a freed alias takes the ring lock in
+         // `share_group_unlink`; holding the ring lock here is that inversion.
+-        Allocation a(allocator, total);
++        Allocation source_pin(base, old_allocation, pin_bytes, old_allocator);
++        Allocation a = save_mem && to_gpu
++            ? allocate_swap_device_block(allocator, total)
++            : Allocation(allocator, total);
+         backend_copy(a.ptr, allocation_device(allocator), base,
+                      allocation_device(old_allocator), total);
+ 
+@@ -430,9 +435,7 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+             }
+         }
+         if (!alive || !valid || members.size() < 2) {
+-            // Drop the pin and, unless the group is simply gone, let the next
+-            // iteration collect whatever the ring is now.
+-            old_allocator->free(base, var->storage_span_bytes(), old_allocation);
++            // Unless the group is gone, collect the current ring on retry.
+             if (!alive) return false;
+             if (!valid) continue;
+             // Only one span is left: nothing is aliased any more.
+@@ -453,15 +456,15 @@ static bool migrate_group(Var* var, Allocator* allocator, bool to_gpu) {
+                    "group would silently unshare it";
+         for (size_t i=0; i<members.size(); i++) {
+             auto* v = members[i];
++            if (save_mem) unregister_swap(v);
+             v->mem_ptr = (char*)a.ptr + offsets[i];
+             v->storage_offset_bytes = offsets[i];
+             v->allocation = a.allocation;
+             v->allocator = allocator;
++            if (save_mem) registe_swap(v);
+         }
+         for (size_t i=0; i<members.size(); i++)
+             old_allocator->free(base + offsets[i], members[i]->storage_span_bytes(), old_allocation);
+-        // Drop the copy's pin on the old block.
+-        old_allocator->free(base, var->storage_span_bytes(), old_allocation);
+         a.ptr = nullptr;
+         return true;
+     }
+@@ -477,7 +480,21 @@ void migrate_to_cpu(Var* var, Allocator* allocator) {
+         migrate_empty_var(var, allocator);
+         return;
+     }
++    #ifdef HAS_ACCELERATOR
++    // An aliased var can only move together with the rest of its group; if it
++    // turns out not to be aliased after all, migrate_group says so and the
++    // plain path below runs instead (see migrate_group).
++    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
++        && var->mem_ptr && var->allocator->is_cuda()
++        && (var->allocator == &delay_free || !use_cuda_managed_allocator)
++        && migrate_group(var, allocator, false))
++        return;
++    #endif
+     if (save_mem) {
++        // Readback needs host-accessible storage, including externally owned
++        // CPU batches. A host-to-host reallocation would evict a live alias.
++        if (var->mem_ptr && var->allocator && !var->allocator->is_cuda())
++            return;
+         if (swap_timestamp != var->tflag) {
+             TraversalEpoch epoch("migrate_to_cpu");
+             swap_timestamp = epoch.stamp;
+@@ -489,14 +506,6 @@ void migrate_to_cpu(Var* var, Allocator* allocator) {
+         return;
+     }
+     #ifdef HAS_ACCELERATOR
+-    // An aliased var can only move together with the rest of its group; if it
+-    // turns out not to be aliased after all, migrate_group says so and the
+-    // plain path below runs instead (see migrate_group).
+-    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
+-        && var->mem_ptr && var->allocator->is_cuda()
+-        && (var->allocator == &delay_free || !use_cuda_managed_allocator)
+-        && migrate_group(var, allocator, false))
+-        return;
+     if (var->allocator == &delay_free) {
+         var->allocator = allocator;
+         delay_free.migrate_to_cpu(
+@@ -531,6 +540,10 @@ void migrate_to_gpu(Var* var, Allocator* allocator) {
+         migrate_empty_var(var, allocator);
+         return;
+     }
++    // aliased: all or nothing (see migrate_group)
++    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
++        && var->mem_ptr && migrate_group(var, allocator, true))
++        return;
+     if (save_mem) {
+         if (swap_timestamp != var->tflag) {
+             TraversalEpoch epoch("migrate_to_gpu");
+@@ -542,10 +555,6 @@ void migrate_to_gpu(Var* var, Allocator* allocator) {
+         move_with_swap(var, allocator, true);
+         return;
+     }
+-    // aliased: all or nothing (see migrate_group)
+-    if (PREDICT_BRANCH_NOT_TAKEN(var->share_next != nullptr)
+-        && var->mem_ptr && migrate_group(var, allocator, true))
+-        return;
+     Allocation a(allocator, var->storage_span_bytes());
+     // Upload onto the pool's own device: a cache hit inside the pool skips
+     // cudaMalloc, so the current device is not guaranteed to be right here.
+diff --git a/src/mem/swap.cc b/src/mem/swap.cc
+index a6b32b37e..ba6497524 100644
+--- a/src/mem/swap.cc
++++ b/src/mem/swap.cc
+@@ -55,12 +55,18 @@ struct Swap {
+ };
+ 
+ unordered_map<Allocator*, Swap> swaps;
++struct SwapRegistration {
++    Allocator* allocator;
++    int64 bytes;
++};
++static unordered_map<Var*, SwapRegistration> registrations;
++
+ 
+ // Swap-out is allocator bookkeeping: the flags, alias links and sizes come
+ // from the Var/Allocator, and the swap file path is built here. A failure is
+ // environment or framework state, never a caller-supplied value, so these
+ // checks stay ASSERT/CHECK.
+-void swap_to_disk(Var* x, Swap& swap) {
++void swap_to_disk(Var* x) {
+     swap_total += x->storage_span_bytes();
+     ASSERT(!x->flag(VarFlags::_is_swapped));
+     // "search share_with" on swap.h's TODO list: a var that is a sub-range of
+@@ -100,9 +106,7 @@ void swap_to_disk(Var* x, Swap& swap) {
+         CHECK(res==1) << "failed to write swap file" << path << res << x->storage_span_bytes() << x;
+         fclose(fd); 
+     }
+-    auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-    ASSERT(iter != swap.lived.end());
+-    swap.lived.erase(iter);
++    unregister_swap(x);
+     x->allocator->free(x->mem_ptr, x->storage_span_bytes(), x->allocation);
+     x->mem_ptr = nullptr;
+     x->allocator = nullptr;
+@@ -110,39 +114,73 @@ void swap_to_disk(Var* x, Swap& swap) {
+     x->set_flag(VarFlags::_is_swapped);
+ }
+ 
++// Alias-group migration allocates one whole block, without a destination Var.
++// Keep the same active-input and alias guards as ordinary Var allocations.
++static void evict_device_storage(Allocator* allocator, size_t bytes, bool pressure) {
++    const auto over_budget = [&] {
++        return device_mem_limit >= 0 &&
++            allocator->used_memory + allocator->unused_memory + bytes > size_t(device_mem_limit);
++    };
++    if (!pressure && !over_budget()) return;
++    allocator->gc();
++    auto& lived = swaps[allocator].lived;
++    for (auto it = lived.begin(); it != lived.end() && (pressure || over_budget());) {
++        auto* var = (it++)->second;
++        if (var->tflag == swap_timestamp || var->share_next)
++            continue;
++        if (!move_with_swap(var, cpu_allocator, false))
++            swap_to_disk(var);
++        if (!pressure)
++            allocator->gc();
++    }
++    if (pressure)
++        allocator->gc();
++}
++
++Allocation allocate_swap_device_block(Allocator* allocator, size_t bytes) {
++    evict_device_storage(allocator, bytes, false);
++    try {
++        return Allocation(allocator, bytes);
++    } catch (const DeviceOutOfMemoryError&) {
++        LOGi << "Retrying a physical device OOM for alias-group migration" << bytes;
++        evict_device_storage(allocator, bytes, true);
++        return Allocation(allocator, bytes);
++    }
++}
++
+ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+ 
+     auto& swap = swaps[allocator];
+-    // "allocator is set" used to mean either of two things: already allocated,
+-    // or a pending share_with whose Var* was parked in that field. Both skip
+-    // the limit/swap machinery below, so both are spelled out here.
+-    if (x->mem_ptr || x->is_sharing()) {
+-        // shared memory, no need alloc
+-        if (x->alloc(allocator)) {
+-            swap.lived[{x->storage_span_bytes(), x->id}] = x;
+-            return true;
+-        }
++    // An unsuccessful alias attempt must use the same budget and retry
++    // path as any other fresh device allocation.
++    if (x->mem_ptr || x->try_alloc_shared()) {
++        registe_swap(x);
++        return true;
+     }
+     bool is_cpu = !allocator->is_cuda();
+     int64 limit = is_cpu ? cpu_mem_limit : device_mem_limit;
+     if (limit < 0) limit = 1ll<<60;
+     if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() > limit)
+         allocator->gc();
++    // Optional GPU-to-host eviction must respect the host allowance. A
++    // declined host placement leaves the source intact for disk swapping.
++    if (!force && is_cpu && allocator->used_memory + x->storage_span_bytes() > limit)
++        return false;
+     if (force && allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() > limit) {
+         auto iter = swap.lived.upper_bound({x->storage_span_bytes(), -1});
+         auto unused_target = allocator->unused_memory + x->storage_span_bytes();
+         while (iter != swap.lived.end()) {
+             auto* var = iter->second;
+             iter++;
+-            if (var->tflag == swap_timestamp)
++            if (var->tflag == swap_timestamp || var->share_next)
+                 continue;
+             ASSERT(var->mem_ptr) << var->exist() << (void*)var << iter->first << (display_memory_info(), 1);
+             if (!is_cpu) {
+                 // try move to cpu
+                 if (!move_with_swap(var, cpu_allocator, false))
+-                    swap_to_disk(var, swap);
++                    swap_to_disk(var);
+             } else
+-                swap_to_disk(var, swap);
++                swap_to_disk(var);
+             if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() <= limit || allocator->unused_memory >= unused_target) break;
+         }
+         // if still no space, swap other smaller var
+@@ -152,15 +190,15 @@ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+             while (iter != swap.lived.end()) {
+                 auto var = iter->second;
+                 iter = iter==swap.lived.begin() ? swap.lived.end() : std::prev(iter);
+-                if (var->tflag == swap_timestamp)
++                if (var->tflag == swap_timestamp || var->share_next)
+                     continue;
+                 ASSERT(var->mem_ptr) << x << var;
+                 if (!is_cpu) {
+                     // try move to cpu
+                     if (!move_with_swap(var, cpu_allocator, false))
+-                        swap_to_disk(var, swap);
++                        swap_to_disk(var);
+                 } else
+-                    swap_to_disk(var, swap);
++                    swap_to_disk(var);
+                 allocator->gc();
+                 if (allocator->used_memory + allocator->unused_memory + x->storage_span_bytes() <= limit || allocator->unused_memory >= unused_target) break;
+             }
+@@ -170,24 +208,36 @@ bool alloc_with_swap(Var* x, Allocator* allocator, bool force) {
+             }
+         }
+     }
+-    if (x->alloc(allocator)) {
+-        swap.lived[{x->storage_span_bytes(), x->id}] = x;
+-        return true;
++    try {
++        if (!x->alloc(allocator)) return false;
++    } catch (const DeviceOutOfMemoryError&) {
++        if (!force || is_cpu) throw;
++        // The soft budget can be satisfied by fragments that cannot serve a
++        // real device request. Evict remaining eligible storage before
++        // retrying, while keeping this operation's inputs and aliases live.
++        LOGi << "Retrying a physical device OOM after swapping eligible storage" << x->storage_span_bytes();
++        for (auto iter = swap.lived.begin(); iter != swap.lived.end();) {
++            auto* var = (iter++)->second;
++            if (var->tflag == swap_timestamp || var->share_next)
++                continue;
++            if (!move_with_swap(var, cpu_allocator, false))
++                swap_to_disk(var);
++        }
++        allocator->gc();
++        if (!x->alloc(allocator)) return false;
+     }
+-    return false;
++    registe_swap(x);
++    return true;
+ }
+ 
+ void free_with_swap(Var* x) {
++    unregister_swap(x);
+     if (x->flag(VarFlags::_is_swapped)) {
+         string path = swap_file_path(x);
+         if (remove(path.c_str()) != 0)
+             LOGe << "failed to remove swap file" << path << x->shape << x->dtype();
+     } else {
+         if (!x->mem_ptr) return;
+-        auto& swap = swaps[x->allocator];
+-        auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-        if (iter != swap.lived.end())
+-            swap.lived.erase(iter);
+         x->allocator->free(x->mem_ptr, x->storage_span_bytes(), x->allocation);
+         x->mem_ptr = nullptr;
+         x->allocator = nullptr;
+@@ -201,6 +251,8 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+     // the alias for the rest (see migrate_group in mem/allocator.cc)
+     ASSERT(!x->share_next) << "cannot move an aliased var with swap" << x;
+     swap_total += x->storage_span_bytes();
++    CHECK(!x->mem_ptr || x->allocator) << "swap source has no allocation owner";
++    unregister_swap(x);
+     Allocation allocation(x->mem_ptr, x->allocation, x->storage_span_bytes(), x->allocator);
+     x->mem_ptr = nullptr;
+     x->allocator = nullptr;
+@@ -211,6 +263,7 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+         x->allocation = allocation.allocation;
+         allocation.ptr = nullptr;
+         allocation.allocation = 0;
++        registe_swap(x);
+         return false;
+     }
+     if (x->flag(VarFlags::_is_swapped)) {
+@@ -250,18 +303,22 @@ bool move_with_swap(Var* x, Allocator* allocator, bool force) {
+         backend_copy(x->mem_ptr, allocation_device(x->allocator), allocation.ptr,
+                      allocation_device(allocation.allocator), x->storage_span_bytes());
+     }
+-    if (allocation.ptr) {
+-        auto& swap = swaps[allocation.allocator];
+-        auto iter = swap.lived.find({x->storage_span_bytes(), x->id});
+-        if (iter != swap.lived.end())
+-            swap.lived.erase(iter);
+-    }
+     return true;
+ }
+ 
++void unregister_swap(Var* x) {
++    auto old = registrations.find(x);
++    if (old == registrations.end()) return;
++    swaps.at(old->second.allocator).lived.erase({old->second.bytes, x->id});
++    registrations.erase(old);
++}
++
+ void registe_swap(Var* x) {
+-    auto& swap = swaps[x->allocator];
+-    swap.lived[{x->storage_span_bytes(), x->id}] = x;
++    unregister_swap(x);
++    if (!x->mem_ptr || !x->allocator) return;
++    const auto bytes = x->storage_span_bytes();
++    swaps[x->allocator].lived[{bytes, x->id}] = x;
++    registrations.emplace(x, SwapRegistration{x->allocator, bytes});
+ }
+ 
+ }
+diff --git a/src/mem/swap.h b/src/mem/swap.h
+index b31aa1408..f7e6f71dd 100644
+--- a/src/mem/swap.h
++++ b/src/mem/swap.h
+@@ -94,10 +94,12 @@ extern int64 swap_total;
+ DECLARE_FLAG(int64, cpu_mem_limit);
+ DECLARE_FLAG(int64, device_mem_limit);
+ 
++Allocation allocate_swap_device_block(Allocator* allocator, size_t bytes);
+ bool alloc_with_swap(Var* x, Allocator* allocator, bool force);
+ void free_with_swap(Var* x);
+ bool move_with_swap(Var* x, Allocator* allocator, bool force);
+ void registe_swap(Var* x);
++void unregister_swap(Var* x);
+ 
+ inline void check_and_swap_out(Var* x, Allocator* allocator) {
+     if (x->flag(VarFlags::_is_swapped))
+diff --git a/src/utils/log.h b/src/utils/log.h
+index c5b89b1d2..6f5447bfd 100644
+--- a/src/utils/log.h
++++ b/src/utils/log.h
+@@ -256,6 +256,11 @@ struct UserLinAlgError : UserError {
+     using UserError::UserError;
+ };
+ 
++// Raised for an actual CUDA device allocation failure so swap can retry.
++struct DeviceOutOfMemoryError : JittorError {
++    using JittorError::JittorError;
++};
++
+ struct InternalInvariantError : JittorError {
+     using JittorError::JittorError;
+ };
