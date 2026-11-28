@@ -1400,9 +1400,27 @@ FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 单张 RTX 4090，原 Qwen3-8B 和 DeepSeek-R1-0528-Qwen3-8B，BF16 LoRA，2048 token | 已验证 · 3 配置 | [CUDA 训练证据](cuda-evidence/think-model-cuda.md) | 选定配置按其证据所登记的 Jittor/compat/Swift 版本通过；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/train/think_model/qwen3_demo1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/qwen3_demo1.sh) | [限定结果](cuda-evidence/think-model-cuda.md) |
+| [`examples/train/think_model/qwen3_demo2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/qwen3_demo2.sh) | [限定结果](cuda-evidence/think-model-cuda.md) |
+| [`examples/train/think_model/deepseek_r1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/deepseek_r1.sh) | [限定结果](cuda-evidence/think-model-cuda.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | 配置待补; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-think-model) |
 
 <a id="examples-train-cached-dataset"></a>
 
