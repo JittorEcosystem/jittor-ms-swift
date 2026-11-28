@@ -1400,9 +1400,27 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Single RTX 4090, original Qwen3-8B and DeepSeek-R1-0528-Qwen3-8B, BF16 LoRA, 2048 tokens | Verified · 3 configurations | [CUDA training evidence](cuda-evidence/think-model-cuda.md) | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/train/think_model/qwen3_demo1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/qwen3_demo1.sh) | [Bounded result](cuda-evidence/think-model-cuda.md) |
+| [`examples/train/think_model/qwen3_demo2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/qwen3_demo2.sh) | [Bounded result](cuda-evidence/think-model-cuda.md) |
+| [`examples/train/think_model/deepseek_r1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/think_model/deepseek_r1.sh) | [Bounded result](cuda-evidence/think-model-cuda.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Configuration pending; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-think-model) |
 
 <a id="examples-train-cached-dataset"></a>
 

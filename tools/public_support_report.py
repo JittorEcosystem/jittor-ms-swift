@@ -14,6 +14,7 @@ BERT_TASK = 'examples/infer/demo_bert.py'
 MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 AGENT_TRAIN_TASK = 'examples/train/agent'
+THINK_MODEL_TASK = 'examples/train/think_model'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
@@ -47,6 +48,10 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    THINK_MODEL_TASK: [
+        (f"{THINK_MODEL_TASK}/{recipe}.sh", "think-model-cuda.md")
+        for recipe in ("qwen3_demo1", "qwen3_demo2", "deepseek_r1")
+    ],
     MLLM_TASK: [(MLLM_TASK, MLLM_EVIDENCE + '.md')],
     'examples/train/multimodal/rlhf/dpo': [('examples/train/multimodal/rlhf/dpo/lora.sh', 'multimodal-dpo-lora-205724-208492.md')],
     AGENT_TRAIN_TASK: [
@@ -146,6 +151,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    THINK_MODEL_TASK,
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
@@ -250,6 +256,8 @@ def support(registry,titles,lock,english):
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 coverage = f'{verified}/18'
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
+            if key == THINK_MODEL_TASK and dev == 'cuda':
+                value = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
             if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
@@ -402,6 +410,10 @@ def validation(registry,titles,lock,english):
                 selected=('Local BERT classifier and adapter, BF16; tested Swift 4.5.2 with task-local Jittor/compat 2.0.2' if english else '本地 BERT 分类模型与 adapter，BF16；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/bert-deploy-local.md)'
                 boundary=('The fixed linked server.sh and client.py workflow is complete for this one tested CUDA configuration: L1/L4 service and client, plus independent same-asset CUDA L2 logits; L3 does not apply. The task-local runtime does not certify the repository default Jittor/compat pins. Other assets, inputs and earlier failures remain outside this result.' if english else '固定链接的 server.sh 与 client.py 流程在这一组已测 CUDA 配置下完成：服务与客户端 L1/L4，加同资产独立 CUDA logits L2；L3 不适用。任务局部运行时不代表仓库默认 Jittor/compat 固定版本通过；其他资产、输入及早期失败仍留在范围外。')
+            if dev == 'cuda' and key == THINK_MODEL_TASK and record['status'] == 'tested':
+                selected = ('Single RTX 4090, original Qwen3-8B and DeepSeek-R1-0528-Qwen3-8B, BF16 LoRA, 2048 tokens' if english else '单张 RTX 4090，原 Qwen3-8B 和 DeepSeek-R1-0528-Qwen3-8B，BF16 LoRA，2048 token')
+                evidence = '[' + ('CUDA training evidence' if english else 'CUDA 训练证据') + '](cuda-evidence/think-model-cuda.md)'
+                boundary = ('All three scripts completed three updates, evaluation and adapter saving against PyTorch. Full-epoch training and resume are outside this evidence.' if english else '三个脚本均完成三次更新、评估与 adapter 保存，且有 PyTorch 对照。证据范围限于三步验收。')
             if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
                 selected = ('Qwen2.5-3B Hermes LoRA on one GPU and DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2 on four GPUs, BF16, three updates each' if english else '单卡 Qwen2.5-3B Hermes LoRA 与四卡 DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2，BF16，各三个优化步') + '; ' + revision
                 evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'

@@ -659,7 +659,14 @@
       }
     },
     "examples/train/think_model": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 3,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/cached_dataset": {
       "devices": {
