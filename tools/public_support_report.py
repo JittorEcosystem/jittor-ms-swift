@@ -256,8 +256,6 @@ def support(registry,titles,lock,english):
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 coverage = f'{verified}/18'
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
-            if key == THINK_MODEL_TASK and dev == 'cuda':
-                value = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
             if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
