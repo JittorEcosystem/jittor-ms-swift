@@ -2241,12 +2241,27 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-Omni-7B BF16、两张 RTX 4090、Transformers FlashAttention 2、默认音频批量及两种流式写法 | 已验证 · 1 配置 | [双卡回执 208861.0](cuda-evidence/demo-mllm-dual-cuda-208861.json) · [复现入口](../tools/task_demo_mllm_dual_cuda/run.sh) | 1,000 条有序请求及两种流式写法均通过独立 PyTorch 对照，各阶段均有两张卡实际执行模型层。验证范围限于记录的任务局部运行时和音频输入路径。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
 [CUDA 诊断证据](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#multimodal-inference)
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/infer/demo_mllm.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_mllm.py) | [限定结果](cuda-evidence/demo-mllm-dual-cuda-208861.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-Omni-7B BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-mllm-py) |
 
 <a id="examples-infer-demo-reranker-py"></a>
 

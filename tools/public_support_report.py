@@ -11,6 +11,8 @@ from public_task_details import load_details, field as detail_field
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
+MLLM_TASK = 'examples/infer/demo_mllm.py'
+MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 AGENT_TRAIN_TASK = 'examples/train/agent'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
@@ -19,7 +21,7 @@ CUDA_FOLLOW_UP_DIAGNOSTICS = {
     AGENT_TRAIN_TASK: 'agent-training',
     'examples/infer/sglang': 'sglang-inference',
     'examples/train/plugins/tuner_phi4_mm.sh': 'phi4-plugins',
-    'examples/infer/demo_mllm.py': 'multimodal-inference',
+    MLLM_TASK: 'multimodal-inference',
     'examples/eval/vlm': 'vlm-evaluation',
     SELF_COGNITION_TASK: 'self-cognition',
 }
@@ -45,6 +47,7 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    MLLM_TASK: [(MLLM_TASK, MLLM_EVIDENCE + '.md')],
     'examples/train/multimodal/rlhf/dpo': [('examples/train/multimodal/rlhf/dpo/lora.sh', 'multimodal-dpo-lora-205724-208492.md')],
     AGENT_TRAIN_TASK: [
         ('examples/train/agent/deepseek_r1.sh', 'agent-react-four-cuda.md'),
@@ -130,6 +133,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    MLLM_TASK,
     'examples/train/plugins/loss_scale.sh',
     'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/deploy/lora',
@@ -192,7 +196,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -313,6 +317,8 @@ def validation(registry,titles,lock,english):
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
+            if dev == 'cpu' and key == MLLM_TASK and record is None:
+                continue
             if dev=='cpu' and key in (
                     'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
                 continue
@@ -431,6 +437,13 @@ def validation(registry,titles,lock,english):
                 selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
                 boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
+            if dev == 'cuda' and key == MLLM_TASK and record['status'] == 'tested':
+                selected = ('Qwen2.5-Omni-7B BF16, two RTX 4090 GPUs, Transformers FlashAttention 2, default audio batch and both streaming formats' if english
+                            else 'Qwen2.5-Omni-7B BF16、两张 RTX 4090、Transformers FlashAttention 2、默认音频批量及两种流式写法')
+                evidence = ('[Dual-GPU receipt 208861.0](cuda-evidence/{}.json) · [Reproduction](../tools/task_demo_mllm_dual_cuda/run.sh)' if english
+                            else '[双卡回执 208861.0](cuda-evidence/{}.json) · [复现入口](../tools/task_demo_mllm_dual_cuda/run.sh)').format(MLLM_EVIDENCE)
+                boundary = ('The 1,000 ordered requests and both streaming forms passed against independent PyTorch. Both GPUs executed model layers in every phase. Coverage is limited to the recorded task-local runtime and audio input path.' if english
+                            else '1,000 条有序请求及两种流式写法均通过独立 PyTorch 对照，各阶段均有两张卡实际执行模型层。验证范围限于记录的任务局部运行时和音频输入路径。')
             if dev=='cuda' and key=='examples/infer/demo_vllm_reasoning_parser.py' and record['status']=='tested':
                 selected=('Qwen3-8B BF16, single RTX 4090, vLLM PIECEWISE, original non-streaming and streaming prompts' if english else 'Qwen3-8B BF16、单张 RTX 4090、vLLM PIECEWISE、原始非流式与流式提示')
                 evidence=('[GPU receipt 201895.0](cuda-evidence/qwen3-reasoning-parser-201895.json) · [Reproduction](../tools/task_qwen3_reasoning_parser/run.sh)'

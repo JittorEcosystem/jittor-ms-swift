@@ -2241,12 +2241,27 @@ Limit: Only this original image, model and adapter on task-local patched runtime
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-Omni-7B BF16, two RTX 4090 GPUs, Transformers FlashAttention 2, default audio batch and both streaming formats | Verified · 1 configuration | [Dual-GPU receipt 208861.0](cuda-evidence/demo-mllm-dual-cuda-208861.json) · [Reproduction](../tools/task_demo_mllm_dual_cuda/run.sh) | The 1,000 ordered requests and both streaming forms passed against independent PyTorch. Both GPUs executed model layers in every phase. Coverage is limited to the recorded task-local runtime and audio input path. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 [CUDA diagnostic evidence](cuda-evidence/cuda-follow-up-diagnostics-20261123.md#multimodal-inference)
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_mllm.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_mllm.py) | [Bounded result](cuda-evidence/demo-mllm-dual-cuda-208861.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen2.5-Omni-7B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer-demo-mllm-py) |
 
 <a id="examples-infer-demo-reranker-py"></a>
 

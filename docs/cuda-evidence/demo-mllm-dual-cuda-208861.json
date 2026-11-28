@@ -1,0 +1,384 @@
+{
+  "script": "examples/infer/demo_mllm.py",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script_sha256": "d7fdbeff50ea781d7919be2a889e8a6fb85e06e3741a4f2cea7ef92f7443d8c5",
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "precision": "BF16",
+  "cuda_devices": [
+    "RTX 4090",
+    "RTX 4090"
+  ],
+  "cuda_toolkit": "13.0.88",
+  "jittor_base": "b5daf8da0e06a63a0617f893727810cc3c357681",
+  "jittor_version": "2.0.2",
+  "transformers_version": "4.55.2",
+  "native_torch": "2.11.0+cu130",
+  "flash_attention_native_version": "2.8.3",
+  "flash_attention_source": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+  "dataset": "speech_asr/speech_asr_aishell1_trainsets:validation#1000",
+  "seed": 42,
+  "batch_size": 64,
+  "generation_max_tokens": 512,
+  "generation_temperature": 0,
+  "validation_csv_sha256": "8ffada3891f783e2228031a14aaf2c6a14c09f766bb024ec52ddcad80dcf1130",
+  "validation_audio_sha256": "800d1415f776e859724239fb099bc8a48f25fab6f634edadadf4fcfc1a4c20a7",
+  "weather_audio_sha256": "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c",
+  "runtime_patches_sha256": {
+    "aten-storage-stride.patch": "42592c9f6892f7d6c50d72ad371122ad9a67dc654616aa7ebf67debe0ef86a85",
+    "concat-placement.patch": "65ac5f00ccc1e52dfdd12b4ef59bdbf97b6c4316e55f6f20089399336e03886f",
+    "cuda13-cub-where.patch": "5c378a0eb752fabca617ac4c03b10488ca4443d019311bcfaf757bec2eb57f13",
+    "fx-pytree.patch": "84116adec3661e36f21ee498e3bba5c19ae41baaca9ae579e11a8df52420a0f9",
+    "peer-copy-order.patch": "fb12491f1a45a800ec36becc5f1f068056af9bb016395801968e71688473d70d",
+    "torchvision-metadata.patch": "a8aeebc327fc4a881a6bb8455f73e1d4096f09b9d0449c7fb7e44accf0cfdf9a"
+  },
+  "native": {
+    "slurm_step": "207828.0",
+    "exit": "0:0",
+    "raw_receipt_sha256": "25a6243d1b6a5c1f647923440b11483a9d0c72516ac8980e73115911306d1496",
+    "placement": {
+      "thinker.audio_tower": "0",
+      "thinker.visual": "0",
+      "thinker.model.embed_tokens": "0",
+      "thinker.model.layers.0": "0",
+      "thinker.model.layers.1": "0",
+      "thinker.model.layers.2": "0",
+      "thinker.model.layers.3": "0",
+      "thinker.model.layers.4": "0",
+      "thinker.model.layers.5": "0",
+      "thinker.model.layers.6": "0",
+      "thinker.model.layers.7": "0",
+      "thinker.model.layers.8": "0",
+      "thinker.model.layers.9": "0",
+      "thinker.model.layers.10": "0",
+      "thinker.model.layers.11": "0",
+      "thinker.model.layers.12": "0",
+      "thinker.model.layers.13": "0",
+      "thinker.model.layers.14": "0",
+      "thinker.model.layers.15": "0",
+      "thinker.model.layers.16": "1",
+      "thinker.model.layers.17": "1",
+      "thinker.model.layers.18": "1",
+      "thinker.model.layers.19": "1",
+      "thinker.model.layers.20": "1",
+      "thinker.model.layers.21": "1",
+      "thinker.model.layers.22": "1",
+      "thinker.model.layers.23": "1",
+      "thinker.model.layers.24": "1",
+      "thinker.model.layers.25": "1",
+      "thinker.model.layers.26": "1",
+      "thinker.model.layers.27": "1",
+      "thinker.model.norm": "1",
+      "thinker.model.rotary_emb": "1",
+      "thinker.lm_head": "1",
+      "talker": "1",
+      "token2wav": "1"
+    },
+    "phases": [
+      {
+        "mode": "batch",
+        "input_order_sha256": "c793c6cf42648a107af4c7eacf86050f5bbf20c7feccdba4341464fcb2fea934",
+        "finish_reasons": {
+          "stop": 1000
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 13776,
+          "cuda:1": 3444
+        },
+        "peak_cuda_allocated_bytes": [
+          18188624384,
+          17619342336
+        ],
+        "empty_responses": 0,
+        "samples": 1000
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "7786ca21b72eb6cdedd8d5a31bc76041edb73638eb8f622fa5811382f0733874",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          18188624384,
+          17619342336
+        ],
+        "weather_transcription_match": true
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "ffca38901edbf700327ef773f8942a54b078c4320d18c83b2f7b2a82c082722c",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          18188624384,
+          17619342336
+        ],
+        "weather_transcription_match": true
+      }
+    ]
+  },
+  "candidate": {
+    "slurm_step": "208861.0",
+    "exit": "0:0",
+    "raw_receipt_sha256": "c8f72174807359a75701d2ad52a8703215fa1b1f7e3f8cb930e7773a26be6dd2",
+    "placement": {
+      "thinker.audio_tower": "0",
+      "thinker.visual": "0",
+      "thinker.model.embed_tokens": "0",
+      "thinker.model.layers.0": "0",
+      "thinker.model.layers.1": "0",
+      "thinker.model.layers.2": "0",
+      "thinker.model.layers.3": "0",
+      "thinker.model.layers.4": "0",
+      "thinker.model.layers.5": "0",
+      "thinker.model.layers.6": "0",
+      "thinker.model.layers.7": "0",
+      "thinker.model.layers.8": "0",
+      "thinker.model.layers.9": "0",
+      "thinker.model.layers.10": "0",
+      "thinker.model.layers.11": "0",
+      "thinker.model.layers.12": "0",
+      "thinker.model.layers.13": "0",
+      "thinker.model.layers.14": "0",
+      "thinker.model.layers.15": "0",
+      "thinker.model.layers.16": "1",
+      "thinker.model.layers.17": "1",
+      "thinker.model.layers.18": "1",
+      "thinker.model.layers.19": "1",
+      "thinker.model.layers.20": "1",
+      "thinker.model.layers.21": "1",
+      "thinker.model.layers.22": "1",
+      "thinker.model.layers.23": "1",
+      "thinker.model.layers.24": "1",
+      "thinker.model.layers.25": "1",
+      "thinker.model.layers.26": "1",
+      "thinker.model.layers.27": "1",
+      "thinker.model.norm": "1",
+      "thinker.model.rotary_emb": "1",
+      "thinker.lm_head": "1",
+      "talker": "1",
+      "token2wav": "1"
+    },
+    "phases": [
+      {
+        "mode": "batch",
+        "input_order_sha256": "c793c6cf42648a107af4c7eacf86050f5bbf20c7feccdba4341464fcb2fea934",
+        "finish_reasons": {
+          "stop": 1000
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 13824,
+          "cuda:1": 3456
+        },
+        "peak_cuda_allocated_bytes": [
+          18207164416,
+          17609775104
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "empty_responses": 0,
+        "samples": 1000
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "7786ca21b72eb6cdedd8d5a31bc76041edb73638eb8f622fa5811382f0733874",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          18207164416,
+          17609775104
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "weather_transcription_match": true
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "ffca38901edbf700327ef773f8942a54b078c4320d18c83b2f7b2a82c082722c",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          18207164416,
+          17609775104
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "weather_transcription_match": true
+      }
+    ]
+  },
+  "tail_candidate": {
+    "slurm_step": "208861.0",
+    "exit": "0:0",
+    "raw_receipt_sha256": "2b329e57ca15f941bd3d7be01a05f0b9966ef187cdc45a4c195805cc7ceb1c9e",
+    "placement": {
+      "thinker.audio_tower": "0",
+      "thinker.visual": "0",
+      "thinker.model.embed_tokens": "0",
+      "thinker.model.layers.0": "0",
+      "thinker.model.layers.1": "0",
+      "thinker.model.layers.2": "0",
+      "thinker.model.layers.3": "0",
+      "thinker.model.layers.4": "0",
+      "thinker.model.layers.5": "0",
+      "thinker.model.layers.6": "0",
+      "thinker.model.layers.7": "0",
+      "thinker.model.layers.8": "0",
+      "thinker.model.layers.9": "0",
+      "thinker.model.layers.10": "0",
+      "thinker.model.layers.11": "0",
+      "thinker.model.layers.12": "0",
+      "thinker.model.layers.13": "0",
+      "thinker.model.layers.14": "0",
+      "thinker.model.layers.15": "0",
+      "thinker.model.layers.16": "1",
+      "thinker.model.layers.17": "1",
+      "thinker.model.layers.18": "1",
+      "thinker.model.layers.19": "1",
+      "thinker.model.layers.20": "1",
+      "thinker.model.layers.21": "1",
+      "thinker.model.layers.22": "1",
+      "thinker.model.layers.23": "1",
+      "thinker.model.layers.24": "1",
+      "thinker.model.layers.25": "1",
+      "thinker.model.layers.26": "1",
+      "thinker.model.layers.27": "1",
+      "thinker.model.norm": "1",
+      "thinker.model.rotary_emb": "1",
+      "thinker.lm_head": "1",
+      "talker": "1",
+      "token2wav": "1"
+    },
+    "phases": [
+      {
+        "mode": "batch",
+        "input_order_sha256": "31d0bbb85f73ce55c526e91fd0ef82786e664d7fea9ed87b93a3faa4fe0cba18",
+        "finish_reasons": {
+          "stop": 40
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 864,
+          "cuda:1": 216
+        },
+        "peak_cuda_allocated_bytes": [
+          14677304320,
+          14299420672
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "empty_responses": 0,
+        "samples": 40
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "7786ca21b72eb6cdedd8d5a31bc76041edb73638eb8f622fa5811382f0733874",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          14677304320,
+          14299420672
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "weather_transcription_match": true
+      },
+      {
+        "mode": "stream",
+        "input_order_sha256": "ffca38901edbf700327ef773f8942a54b078c4320d18c83b2f7b2a82c082722c",
+        "finish_reasons": {
+          "stop": 1
+        },
+        "layer_outputs_by_device": {
+          "cuda:0": 768,
+          "cuda:1": 192
+        },
+        "peak_cuda_allocated_bytes": [
+          14677304320,
+          14299420672
+        ],
+        "backend_fallback_count": 0,
+        "attention_backend": "flashattn_jittor_official",
+        "weather_transcription_match": true
+      }
+    ]
+  },
+  "dense_attention": {
+    "absolute_tolerance": 0.006,
+    "relative_tolerance": 0.02,
+    "errors": [
+      {
+        "device": 0,
+        "query": 78,
+        "key": 78,
+        "max_absolute_error": 0.0009765625
+      },
+      {
+        "device": 0,
+        "query": 1,
+        "key": 79,
+        "max_absolute_error": 0.0
+      },
+      {
+        "device": 1,
+        "query": 78,
+        "key": 78,
+        "max_absolute_error": 0.0009765625
+      },
+      {
+        "device": 1,
+        "query": 1,
+        "key": 79,
+        "max_absolute_error": 0.0
+      }
+    ]
+  },
+  "tail_acceptance": {
+    "samples": 40,
+    "native_cer": 0.04961832061068702,
+    "jittor_cer": 0.04961832061068702,
+    "cer_additive_budget": 0.01,
+    "stream_reference_edit_rates": [
+      0.0,
+      0.0
+    ],
+    "stream_edit_rate_budget": 0.05,
+    "input_identity": true,
+    "both_gpus_per_phase": true
+  },
+  "acceptance": {
+    "samples": 1000,
+    "native_cer": 0.029097554118639304,
+    "jittor_cer": 0.03029238122012932,
+    "cer_additive_budget": 0.01,
+    "stream_reference_edit_rates": [
+      0.0,
+      0.0
+    ],
+    "stream_edit_rate_budget": 0.05,
+    "input_identity": true,
+    "both_gpus_per_phase": true
+  }
+}

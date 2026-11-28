@@ -1014,7 +1014,19 @@
       }
     },
     "examples/infer/demo_mllm.py": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2.5-Omni-7B",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/infer/demo_reranker.py": {
       "devices": {
