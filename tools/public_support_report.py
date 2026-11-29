@@ -16,6 +16,8 @@ MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 VLLM_INFER_TASK = 'examples/infer/vllm'
 AGENT_TRAIN_TASK = 'examples/train/agent'
 THINK_MODEL_TASK = 'examples/train/think_model'
+QWEN3_VL_TASK = 'examples/models/qwen3_vl'
+QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
@@ -49,6 +51,10 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    QWEN3_VL_TASK: [
+        (f'{QWEN3_VL_TASK}/mixed.sh', QWEN3_VL_EVIDENCE, 'mixed'),
+        (f'{QWEN3_VL_TASK}/zero3.sh', QWEN3_VL_EVIDENCE, 'zero3'),
+    ],
     VLLM_INFER_TASK: [(f'{VLLM_INFER_TASK}/{script}.sh', 'official-vllm-cuda.md')
                       for script in ('mllm_tp', 'dp_tp', 'mllm_ddp')],
     THINK_MODEL_TASK: [
@@ -197,7 +203,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -261,6 +267,8 @@ def support(registry,titles,lock,english):
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
             if key == THINK_MODEL_TASK and dev == 'cuda':
                 value = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
+            if key == QWEN3_VL_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
+                value = 'Partially verified · 2/5 scripts' if english else '部分验证 · 2/5 脚本'
             if key == VLLM_INFER_TASK and dev == 'cuda':
                 value = 'Partially verified · 3/4 scripts' if english else '部分验证 · 3/4 脚本'
             if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
@@ -419,6 +427,15 @@ def validation(registry,titles,lock,english):
                 selected = ('Single RTX 4090, original Qwen3-8B and DeepSeek-R1-0528-Qwen3-8B, BF16 LoRA, 2048 tokens' if english else '单张 RTX 4090，原 Qwen3-8B 和 DeepSeek-R1-0528-Qwen3-8B，BF16 LoRA，2048 token')
                 evidence = '[' + ('CUDA training evidence' if english else 'CUDA 训练证据') + '](cuda-evidence/think-model-cuda.md)'
                 boundary = ('All three scripts completed three updates, evaluation and adapter saving against PyTorch. Full-epoch training and resume are outside this evidence.' if english else '三个脚本均完成三次更新、评估与 adapter 保存，且有 PyTorch 对照。证据范围限于三步验收。')
+            if dev == 'cuda' and key == QWEN3_VL_TASK and record['status'] == 'partial':
+                selected = ('Qwen3-VL-4B mixed on two RTX 4090 GPUs and Qwen3-VL-30B-A3B ZeRO-3 on four, BF16 LoRA, zero candidate DataLoader workers' if english
+                            else '双 RTX 4090 的 Qwen3-VL-4B mixed 与四 RTX 4090 的 Qwen3-VL-30B-A3B ZeRO-3，BF16 LoRA，候选侧 0 个 DataLoader worker')
+                report = QWEN3_VL_EVIDENCE if english else QWEN3_VL_EVIDENCE.replace('.md', '.zh.md')
+                caption = 'CUDA receipts' if english else 'CUDA 验收回执'
+                reproduction = 'Reproduction' if english else '复现入口'
+                evidence = f'[{caption}](cuda-evidence/{report}) · [{reproduction}](../tools/task_qwen3_vl_cuda/run.sh)'
+                boundary = ('273 and 625 updates completed with independent PyTorch comparisons and checkpoint saving. Mixed retained packing and disabled asynchronous execution. ZeRO-3 used CPU parameter-shard offload. The other three scripts, resume and performance remain unverified.' if english
+                            else '分别完成 273 与 625 步、独立 PyTorch 对照及检查点保存。mixed 保留 packing 并关闭异步执行。ZeRO-3 将参数分片存放在主机内存。其余三个脚本、训练恢复及性能待验。')
             if dev == 'cuda' and key == VLLM_INFER_TASK and record['status'] == 'partial':
                 selected = ('Qwen2.5-VL-3B TP=2, Qwen2.5-7B DP=2 × TP=2, Qwen2.5-Omni-7B DP=2' if english else 'Qwen2.5-VL-3B 双卡 TP、Qwen2.5-7B 四卡 DP×TP、Qwen2.5-Omni-7B 双卡 DP')
                 evidence = '[' + ('CUDA evidence' if english else 'CUDA 验收证据') + '](cuda-evidence/official-vllm-cuda.md)'
@@ -575,6 +592,8 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
+                if key == QWEN3_VL_TASK and not english:
+                    evidence_page = evidence_page.replace('.md', '.zh.md')
                 fragment = '#' + anchor(item[2]) if len(item) == 3 else ''
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script

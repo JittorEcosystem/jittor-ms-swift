@@ -3759,10 +3759,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 双 RTX 4090 的 Qwen3-VL-4B mixed 与四 RTX 4090 的 Qwen3-VL-30B-A3B ZeRO-3，BF16 LoRA，候选侧 0 个 DataLoader worker | 部分验证 | [CUDA 验收回执](cuda-evidence/qwen3-vl-training-4090.zh.md) · [复现入口](../tools/task_qwen3_vl_cuda/run.sh) | 分别完成 273 与 625 步、独立 PyTorch 对照及检查点保存。mixed 保留 packing 并关闭异步执行。ZeRO-3 将参数分片存放在主机内存。其余三个脚本、训练恢复及性能待验。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/qwen3_vl/mixed.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mixed.sh) | [限定结果](cuda-evidence/qwen3-vl-training-4090.zh.md#mixed) |
+| [`examples/models/qwen3_vl/zero3.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/zero3.sh) | [限定结果](cuda-evidence/qwen3-vl-training-4090.zh.md#zero3) |
 <a id="execution-results"></a>
 
 ## 执行结果

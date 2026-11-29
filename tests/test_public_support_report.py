@@ -143,6 +143,9 @@ def test_tested_display_label_keeps_reviewed_status_counts_and_links():
                         if report.task_url(task, lock) in line)
             suffix = '.en' if english else ''
             target = report.anchor(task)
+            if task == report.THINK_MODEL_TASK:
+                assert record['config_count'] == 3
+                expected = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
             if task == 'examples/infer/demo_vllm_reasoning_parser.py':
                 assert record['config_count'] == 1
                 expected = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
@@ -203,3 +206,18 @@ def test_self_cognition_support_links_to_all_four_default_installation_results()
         assert section.count(f']({evidence})') == 5
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb'):
             assert f'/blob/{lock["commit"]}/{task}/{name})' in section
+
+
+def test_qwen3_vl_cuda_coverage_links_only_two_verified_scripts():
+    registry, titles, lock = report.inputs()
+    for english, label in ((False, '部分验证 · 2/5 脚本'), (True, 'Partially verified · 2/5 scripts')):
+        page = report.support(registry, titles, lock, english)
+        suffix = '.en' if english else ''
+        anchor = report.anchor(report.QWEN3_VL_TASK)
+        assert f'[{label}](validation{suffix}.md#{anchor})' in page
+        cases = report.PUBLISHED_OFFICIAL_CASES[report.QWEN3_VL_TASK]
+        assert {path.rsplit('/', 1)[1] for path, *_ in cases} == {'mixed.sh', 'zero3.sh'}
+        validation = report.validation(registry, titles, lock, english)
+        evidence = 'qwen3-vl-training-4090.md' if english else 'qwen3-vl-training-4090.zh.md'
+        assert f'cuda-evidence/{evidence}#mixed' in validation
+        assert f'cuda-evidence/{evidence}#zero3' in validation
