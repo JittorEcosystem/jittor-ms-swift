@@ -195,11 +195,18 @@ def _installation_guard(config, record, required=(), state=None):
         yield
     finally:
         primary = sys.exc_info()[1]
+        spawn_error = None
+        try:
+            runtime_projection.close_spawn_path_isolation(record, state.get('spawn_isolation'))
+        except Exception as failure:
+            spawn_error = failure
+            record.setdefault('runtime_guard_errors', []).append({
+                'guard': 'runtime_spawn_path_isolation', 'error_type': type(failure).__name__})
         record['installation_search_path_after'] = _installation_search_path()
         after, after_errors = installation_snapshot(names)
         record_changed = record.get('installation_discovery',{}).get('before') != state['before']
         record['installation_discovery'] = {'before':copy.deepcopy(state['before']),'after':after}
-        projection_error = None
+        projection_error = spawn_error
         proof = state.get('projection')
         if proof is not None:
             try:
@@ -263,6 +270,7 @@ def _bind_runtime_projection(record,state,owners):
     record['installation_bootstrap_identity'] = copy.deepcopy(installed)
     if errors or installed != before:
         raise RuntimeError('Installation metadata changed during framework bootstrap')
+    state['spawn_isolation'] = runtime_projection.bind_spawn_path_isolation(record, proof, owners)
 
 def _source_matches(direct_url, commit):
     if not direct_url:

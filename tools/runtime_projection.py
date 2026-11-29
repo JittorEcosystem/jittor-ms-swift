@@ -234,6 +234,105 @@ def validate_manifest(record, proof):
              and proof.get('activation')==dict(phase='active',runtime_root=str(runtime),shim_site=str(site)),'missing activation evidence')
 
 
+def bind_spawn_path_isolation(record, proof, owners):
+    """Keep a parent's verified disposable projection out of spawn bootstrap.
+
+    Spawn copies sys.path before the new interpreter enters its own runtime.
+    Only the exact already source/RECORD/activation-bound generated site is
+    removed from that copy. The parent and all original installations stay
+    untouched; the child must establish its own projection through the normal
+    installation guard.
+    """
+    if proof is None:
+        return None
+    import multiprocessing.spawn as spawn
+    validate_manifest(record, proof)
+    _require(proof['process_owner']['pid'] == os.getpid(), 'spawn isolation is outside its parent process')
+    site = Path(proof['site_root']['resolved_path'])
+    original = spawn.get_preparation_data
+    _require(isinstance(original, types.FunctionType)
+             and original.__module__ == 'multiprocessing.spawn'
+             and Path(original.__code__.co_filename).resolve() == Path(spawn.__file__).resolve(),
+             'spawn preparation function is not the standard-library owner')
+    audit = dict(schema='verified-runtime-projection-spawn-path-isolation-v1',
+                 parent_pid=os.getpid(), site_root=copy.deepcopy(proof['site_root']),
+                 projection_stable_identity_sha256=proof['stable_identity_sha256'],
+                 events=[], restored=False)
+    record['runtime_spawn_path_isolation'] = copy.deepcopy(audit)
+
+    def isolated_preparation(name):
+        _require(record.get('runtime_spawn_path_isolation') == audit, 'spawn isolation ledger changed')
+        validate_manifest(record, proof)
+        actual = capture(record, *owners)
+        _require(actual is not None and stable_identity(actual) == stable_identity(proof)
+                 and record.get('runtime_metadata_projection') == proof,
+                 'spawn projection source or activation changed')
+        data = original(name)
+        paths = data.get('sys_path')
+        _require(type(paths) is list and all(type(path) is str for path in paths),
+                 'spawn preparation has no exact string path inventory')
+        cwd = data.get('dir')
+        _require(type(cwd) is str and Path(cwd).is_absolute(), 'spawn preparation has no absolute working directory')
+        removed = [index for index, path in enumerate(paths)
+                   if (Path(cwd) / path).resolve() == site]
+        filtered = [path for index, path in enumerate(paths) if index not in removed]
+        event = dict(parent_pid=os.getpid(), process_name=name,
+                     parent_cwd=cwd,
+                     original_sys_path=copy.deepcopy(paths), child_sys_path=copy.deepcopy(filtered),
+                     removed_indices=removed)
+        audit['events'].append(event)
+        record['runtime_spawn_path_isolation'] = copy.deepcopy(audit)
+        return dict(data, sys_path=filtered)
+
+    spawn.get_preparation_data = isolated_preparation
+    return dict(original=original, wrapper=isolated_preparation, audit=audit)
+
+
+def close_spawn_path_isolation(record, binding):
+    """Restore the standard-library function on every original runtime exit."""
+    if binding is None:
+        return
+    import multiprocessing.spawn as spawn
+    try:
+        _require(spawn.get_preparation_data is binding['wrapper'], 'spawn preparation hook changed')
+        _require(record.get('runtime_spawn_path_isolation') == binding['audit'], 'spawn isolation ledger changed')
+    finally:
+        spawn.get_preparation_data = binding['original']
+    binding['audit']['restored'] = True
+    record['runtime_spawn_path_isolation'] = copy.deepcopy(binding['audit'])
+
+
+def spawn_path_isolation_valid(record):
+    """Recheck the exact removed rows, retaining historical projection receipts."""
+    audit = record.get('runtime_spawn_path_isolation')
+    if audit is None:
+        return True
+    proof = record.get('runtime_metadata_projection')
+    try:
+        _require(audit['schema'] == 'verified-runtime-projection-spawn-path-isolation-v1'
+                 and audit['restored'] is True and audit['parent_pid'] == proof['process_owner']['pid']
+                 and audit['site_root'] == proof['site_root']
+                 and audit['projection_stable_identity_sha256'] == proof['stable_identity_sha256'],
+                 'spawn isolation ownership differs')
+        site = Path(proof['site_root']['resolved_path'])
+        for event in audit['events']:
+            paths = event['original_sys_path']
+            cwd = event['parent_cwd']
+            _require(type(paths) is list and all(type(path) is str for path in paths)
+                     and type(cwd) is str and Path(cwd).is_absolute()
+                     and event['parent_pid'] == audit['parent_pid'], 'spawn original path inventory differs')
+            removed = event['removed_indices']
+            _require(removed == sorted(set(removed))
+                     and all(type(index) is int and 0 <= index < len(paths) for index in removed)
+                     and removed == [index for index, path in enumerate(paths)
+                                     if (Path(cwd) / path).resolve() == site]
+                     and event['child_sys_path'] == [path for index, path in enumerate(paths) if index not in removed],
+                     'spawn path removal is outside the exact verified projection')
+        return True
+    except (KeyError, TypeError, ValueError, OSError):
+        return False
+
+
 def installed_scope(raw, proof):
     """Remove only the exact fully bound generated Torch candidate."""
     if proof is None:
@@ -267,6 +366,7 @@ def validate_original_roots(raw, proof):
 
 def receipt_valid(record):
     try:
+        _require(spawn_path_isolation_valid(record), 'spawn isolation receipt differs')
         raw=record.get('installation_discovery')
         _require(type(raw) is dict and set(raw)=={'before','after'},'missing complete filesystem discovery')
         proof=record.get('runtime_metadata_projection')
