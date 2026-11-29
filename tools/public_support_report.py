@@ -13,6 +13,7 @@ PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
 MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
+VLLM_INFER_TASK = 'examples/infer/vllm'
 AGENT_TRAIN_TASK = 'examples/train/agent'
 THINK_MODEL_TASK = 'examples/train/think_model'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
@@ -48,6 +49,8 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    VLLM_INFER_TASK: [(f'{VLLM_INFER_TASK}/{script}.sh', 'official-vllm-cuda.md')
+                      for script in ('mllm_tp', 'dp_tp', 'mllm_ddp')],
     THINK_MODEL_TASK: [
         (f"{THINK_MODEL_TASK}/{recipe}.sh", "think-model-cuda.md")
         for recipe in ("qwen3_demo1", "qwen3_demo2", "deepseek_r1")
@@ -194,7 +197,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
@@ -258,6 +261,8 @@ def support(registry,titles,lock,english):
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
             if key == THINK_MODEL_TASK and dev == 'cuda':
                 value = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
+            if key == VLLM_INFER_TASK and dev == 'cuda':
+                value = 'Partially verified · 3/4 scripts' if english else '部分验证 · 3/4 脚本'
             if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
@@ -414,6 +419,10 @@ def validation(registry,titles,lock,english):
                 selected = ('Single RTX 4090, original Qwen3-8B and DeepSeek-R1-0528-Qwen3-8B, BF16 LoRA, 2048 tokens' if english else '单张 RTX 4090，原 Qwen3-8B 和 DeepSeek-R1-0528-Qwen3-8B，BF16 LoRA，2048 token')
                 evidence = '[' + ('CUDA training evidence' if english else 'CUDA 训练证据') + '](cuda-evidence/think-model-cuda.md)'
                 boundary = ('All three scripts completed three updates, evaluation and adapter saving against PyTorch. Full-epoch training and resume are outside this evidence.' if english else '三个脚本均完成三次更新、评估与 adapter 保存，且有 PyTorch 对照。证据范围限于三步验收。')
+            if dev == 'cuda' and key == VLLM_INFER_TASK and record['status'] == 'partial':
+                selected = ('Qwen2.5-VL-3B TP=2, Qwen2.5-7B DP=2 × TP=2, Qwen2.5-Omni-7B DP=2' if english else 'Qwen2.5-VL-3B 双卡 TP、Qwen2.5-7B 四卡 DP×TP、Qwen2.5-Omni-7B 双卡 DP')
+                evidence = '[' + ('CUDA evidence' if english else 'CUDA 验收证据') + '](cuda-evidence/official-vllm-cuda.md)'
+                boundary = ('Four matched requests per script. Full dataset and MTP remain unverified.' if english else '每个脚本对照四条请求。全量数据和 MTP 待验。')
             if dev == 'cuda' and key == AGENT_TRAIN_TASK and record['status'] == 'partial':
                 selected = ('Qwen2.5-3B Hermes LoRA on one GPU and DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2 on four GPUs, BF16, three updates each' if english else '单卡 Qwen2.5-3B Hermes LoRA 与四卡 DeepSeek-R1-Distill-Qwen-1.5B ReAct ZeRO-2，BF16，各三个优化步') + '; ' + revision
                 evidence = '[' + ('Hermes LoRA CUDA evidence' if english else 'Hermes LoRA 单卡证据') + '](cuda-evidence/agent-hermes-lora-cuda.md)'

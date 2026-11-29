@@ -374,10 +374,18 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-VL-3B 双卡 TP、Qwen2.5-7B 四卡 DP×TP、Qwen2.5-Omni-7B 双卡 DP | 部分验证 | [CUDA 验收证据](cuda-evidence/official-vllm-cuda.md) | 每个脚本对照四条请求。全量数据和 MTP 待验。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/infer/vllm/mllm_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mllm_tp.sh) | [限定结果](cuda-evidence/official-vllm-cuda.md) |
+| [`examples/infer/vllm/dp_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/dp_tp.sh) | [限定结果](cuda-evidence/official-vllm-cuda.md) |
+| [`examples/infer/vllm/mllm_ddp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mllm_ddp.sh) | [限定结果](cuda-evidence/official-vllm-cuda.md) |
 <a id="examples-deploy"></a>
 
 ## 模型服务部署

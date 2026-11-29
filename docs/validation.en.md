@@ -374,10 +374,18 @@ Limit: Original remote Qwen2-7B/Alpaca node, other engines and answer quality un
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-VL-3B TP=2, Qwen2.5-7B DP=2 × TP=2, Qwen2.5-Omni-7B DP=2 | Partially verified | [CUDA evidence](cuda-evidence/official-vllm-cuda.md) | Four matched requests per script. Full dataset and MTP remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/vllm/mllm_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mllm_tp.sh) | [Bounded result](cuda-evidence/official-vllm-cuda.md) |
+| [`examples/infer/vllm/dp_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/dp_tp.sh) | [Bounded result](cuda-evidence/official-vllm-cuda.md) |
+| [`examples/infer/vllm/mllm_ddp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mllm_ddp.sh) | [Bounded result](cuda-evidence/official-vllm-cuda.md) |
 <a id="examples-deploy"></a>
 
 ## Model serving
