@@ -850,10 +850,12 @@ Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before se
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Local Qwen2 evidence](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[Original Qwen2.5 BNB evidence](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB evidence](cuda-evidence/quantize-bnb-bert-local.md)<br>[Reward BNB evidence](cuda-evidence/quantize-bnb-reward-local.md)<br>[Original Qwen2.5 GPTQ v2 evidence](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[Original Qwen2.5 GPTQ evidence](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[Reward GPTQ evidence](cuda-evidence/quantize-gptq-reward-local.md)<br>[Official Qwen2.5 FP8 evidence](cuda-evidence/quantize-fp8-qwen25-local.md)<br>[Official BERT GPTQ cuDNN evidence](cuda-evidence/quantize-gptq-bert-local.md) | Nine configurations have bounded evidence across eight of the 18 fixed scripts. The original Qwen2.5 FP8 and BERT GPTQ shell files ran unchanged. BERT evidence is limited to matched cuDNN SDPA. Earlier BNB and GPTQ runs used equivalent adapted commands. Ten scripts remain unverified. |
+| NVIDIA / CUDA | BNB NF4, GPTQ, FP8 and AWQ; see script-specific configurations below; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Published entrypoint evidence](#quantization-entrypoint-evidence) | Published CUDA results cover 15/18 pinned scripts in the recorded configurations. Missing accepted CUDA evidence: `awq.sh`, `moe/awq.sh`, `moe/gptq.sh`. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+<a id="quantization-entrypoint-evidence"></a>
 
 Previously published selected entrypoint evidence (bounded to each linked configuration):
 
@@ -875,7 +877,7 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [Bounded result](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [Bounded result](cuda-evidence/quantize-gptq-reward-local.md) |
 
-The FP8 run executed the original shell file. See the evidence for the commands and scope of each result.
+See each evidence page for the commands, runtime configuration and scope of its result.
 
 Selected configurations:
 
@@ -1675,10 +1677,15 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded local evidence](cuda-evidence/embedding-service-local.md) | Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified. |
+| NVIDIA / CUDA | Local Qwen2-0.5B, one RTX 4090, 24 ordered HTTP embedding requests; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified · 1 config | [Bounded local evidence](cuda-evidence/embedding-service-local.md) | One local configuration passed against independent CPU PyTorch with zero fallback. Both fixed Qwen3-Embedding-0.6B entrypoints below remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+| Official entrypoint | Default model / backend | NVIDIA CUDA result |
+|---|---|---|
+| [`server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | Qwen/Qwen3-Embedding-0.6B / SGLang | Unverified |
+| [`client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/client.py) | Qwen/Qwen3-Embedding-0.6B / vLLM | Unverified |
 <a id="examples-deploy-reranker"></a>
 
 ## Reranker serving
