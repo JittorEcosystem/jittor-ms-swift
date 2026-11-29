@@ -1,0 +1,15 @@
+--- a/swift/model/models/qwen.py
++++ b/swift/model/models/qwen.py
+@@ -1076,10 +1076,12 @@
+             **kwargs,
+         )
+ 
++        router_fields = {'router_logits': outputs.router_logits} if is_moe else {}
+         return output_cls(
+             last_hidden_state=outputs.last_hidden_state,
+             past_key_values=outputs.past_key_values,
+             rope_deltas=self.rope_deltas,
++            **router_fields,
+         )
+ 
+     model.origin_forward = model.forward

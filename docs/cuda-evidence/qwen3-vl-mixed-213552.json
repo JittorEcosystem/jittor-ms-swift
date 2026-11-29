@@ -1,0 +1,105 @@
+{
+  "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script": "examples/models/qwen3_vl/mixed.sh",
+  "jobs": {
+    "jittor": 213552,
+    "pytorch": 209777
+  },
+  "completed_steps": 273,
+  "exit_codes": {
+    "jittor": 0,
+    "pytorch": 0
+  },
+  "candidate_dataloader_workers": 0,
+  "candidate_dataset_num_proc": 1,
+  "rtx_4090_devices": {
+    "0": {
+      "peak_used_mib": 22820,
+      "max_utilization_percent": 100
+    },
+    "1": {
+      "peak_used_mib": 21487,
+      "max_utilization_percent": 100
+    }
+  },
+  "final": {
+    "pytorch": {
+      "eval_loss": 1.32120383,
+      "eval_token_acc": 0.65893005,
+      "train_loss": 1.30640426,
+      "train_runtime": 872.398
+    },
+    "jittor": {
+      "eval_loss": 1.32185555,
+      "eval_token_acc": 0.65759102,
+      "train_loss": 1.30461963,
+      "train_runtime": 12811.0666
+    }
+  },
+  "matched_metrics": {
+    "loss": {
+      "matched_steps": 55,
+      "reference_only_steps": [],
+      "candidate_only_steps": [],
+      "max_absolute_delta": 0.2165818214416504,
+      "last_matched_step": 270,
+      "reference_last": 1.259858989715576,
+      "candidate_last": 1.3965492248535156
+    },
+    "grad_norm": {
+      "matched_steps": 55,
+      "reference_only_steps": [],
+      "candidate_only_steps": [],
+      "max_absolute_delta": 0.5562164783477783,
+      "last_matched_step": 270,
+      "reference_last": 0.3710823059082031,
+      "candidate_last": 0.6575643420219421
+    },
+    "eval_loss": {
+      "matched_steps": 3,
+      "reference_only_steps": [],
+      "candidate_only_steps": [],
+      "max_absolute_delta": 0.003165125846862793,
+      "last_matched_step": 273,
+      "reference_last": 1.3212038278579712,
+      "candidate_last": 1.3218555450439453
+    },
+    "token_acc": {
+      "matched_steps": 55,
+      "reference_only_steps": [],
+      "candidate_only_steps": [],
+      "max_absolute_delta": 0.05702443358606735,
+      "last_matched_step": 270,
+      "reference_last": 0.6705676516329705,
+      "candidate_last": 0.6449493702148679
+    },
+    "eval_token_acc": {
+      "matched_steps": 3,
+      "reference_only_steps": [],
+      "candidate_only_steps": [],
+      "max_absolute_delta": 0.0022954791812791475,
+      "last_matched_step": 273,
+      "reference_last": 0.6589300516482816,
+      "candidate_last": 0.6575910221258687
+    }
+  },
+  "final_checkpoint": {
+    "lora_tensors_matched_and_finite": 504,
+    "optimizer_shards": 2,
+    "adapter_relative_l2": 1.4138349108123118
+  },
+  "sha256": {
+    "jittor_trainer": "5684126d6f7cf94141f1d8497b24071b6aeb161e1e3e85ea90eeb416268e4a28",
+    "pytorch_trainer": "484a342fd8dc0bcaade7754923efd70a020b6636e8266b85a2aa8d05052c6b45",
+    "jittor_final_checkpoint": "e893c43362d806636f639c04c5e36dba15ee394a53d4e420489d4ad04442a22f",
+    "comparison": "5bf538949dbe03e6614e92e7520b27c8d6b12a3bd8955aa3df106f6cad50b2d7"
+  },
+  "packing": true,
+  "async_execution": false,
+  "gradient_norm_from_step_10": {
+    "maximum": 2.376612663269043,
+    "step_25": 0.4025946855545044,
+    "step_58": 0.36845067143440247,
+    "logged_steps": 264
+  }
+}

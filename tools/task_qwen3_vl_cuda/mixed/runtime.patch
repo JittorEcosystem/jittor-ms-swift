@@ -1,0 +1,572 @@
+--- a/jittor/_core/function.py
++++ b/jittor/_core/function.py
+@@ -224,6 +224,13 @@
+         ret = self.grad(*new_args)
+         if not isinstance(ret, Sequence):
+             ret = (ret,)
++        expected = len(self.input_mask)
++        if len(ret) > expected:
++            if any(value is not None for value in ret[expected:]):
++                raise RuntimeError(
++                    f"{type(self).__name__} backward returned {len(ret)} gradients for "
++                    f"{expected} inputs with non-None extra results")
++            ret = ret[:expected]
+         new_ret = []
+         for i, r in enumerate(ret):
+             j = self.input_mask[i]
+--- a/jittor/_core/module.py
++++ b/jittor/_core/module.py
+@@ -761,7 +761,9 @@
+         hooks[key] = (func, info)
+         if prepend:
+             hooks.move_to_end(key, last=False)
+-        return _RemovableHandle(lambda: hooks.pop(key, None))
++        handle = _RemovableHandle(lambda: hooks.pop(key, None))
++        handle.id = key
++        return handle
+ 
+     def _run_forward_hooks(self, hooks, args, kw, ret):
+         for func, info in hooks:
+--- a/jittor/autograd/checkpoint.py
++++ b/jittor/autograd/checkpoint.py
+@@ -74,6 +74,12 @@
+             raise RuntimeError("checkpoint input or captured parameter was modified before backward")
+         leaves = []
+         for value, enabled in zip(self.capture.values, self.needs_grad):
++            # ZeRO manages storage and hooks on the original Parameter.
++            # A detached holder loses partition metadata and cannot replay
++            # the owning module's forward gather/release hooks.
++            if hasattr(value, "ds_status") and hasattr(value, "ds_id"):
++                leaves.append(value)
++                continue
+             # Parameter operations normally return plain frontend Tensors.
+             # A functional parameter binding must retain its actual subtype,
+             # without invoking a constructor or copying hooks/runtime caches.
+@@ -107,7 +113,9 @@
+                 indices = [i for i, enabled in enumerate(self.needs_grad) if enabled]
+                 # Missing (unused) captures are ordinary zero derivatives, not
+                 # parameters to accumulate into as a side effect of this VJP.
+-                computed = jt.core.grad_optional(loss, [leaves[i] for i in indices], True)
++                # This replay graph is rebuilt for every invocation, so its
++                # one VJP can release saved intermediates when it is consumed.
++                computed = jt.core.grad_optional(loss, [leaves[i] for i in indices], False)
+                 result = [None] * len(leaves)
+                 for index, gradient in zip(indices, computed):
+                     if gradient is not None:
+--- a/jittor/backends/comm/nccl/inc/nccl_wrapper.h
++++ b/jittor/backends/comm/nccl/inc/nccl_wrapper.h
+@@ -33,6 +33,7 @@
+ // nccl_dtype() below takes a NanoString; in the JT_NCCL_NO_MPI build we do not
+ // pull in mpi_wrapper.h, so include it here rather than rely on that path.
+ #include "type/nano_string.h"
++#include "core/var_holder.h"
+ #include "runtime/device.h"
+ #include "runtime/cuda_streams.h"
+ 
+@@ -157,6 +158,8 @@
+ // @pyjt(nccl_process_group_rank)
+ int nccl_process_group_rank(int group_id=0);
+ ncclComm_t nccl_process_group_comm(int group_id=0);
++// @pyjt(nccl_all_gather_into)
++void nccl_all_gather_into(VarHolder* output, VarHolder* input, int group_id=0);
+ 
+ /**
+ Build this rank's NCCL communicator. Call once, after `import jittor` has
+--- a/jittor/backends/comm/nccl/src/nccl_wrapper.cc
++++ b/jittor/backends/comm/nccl/src/nccl_wrapper.cc
+@@ -11,6 +11,7 @@
+ #include "nccl_wrapper.h"
+ #include "stream_compat.h"
+ #include "core/var.h"
++#include "core/var_holder.h"
+ #include "mem/allocator.h"
+ #include "runtime/collective_dtype.h"
+ #include "runtime/file_rendezvous.h"
+@@ -109,6 +110,37 @@
+         }
+     }
+     return cuda_side_stream(CUDA_COMMUNICATION_STREAM, device);
++}
++
++void nccl_all_gather_into(VarHolder* output, VarHolder* input, int group_id) {
++    auto* src = input->var;
++    auto* dst = output->var;
++    int count = nccl_process_group_size(group_id);
++    int rank = nccl_process_group_rank(group_id);
++    USER_CHECK(rank >= 0 && count > 0 && src->dtype() == dst->dtype() &&
++               src->is_contiguous() && dst->is_contiguous() &&
++               dst->num == src->num * int64_t(count))
++        << "nccl_all_gather_into requires matching contiguous input/output and group";
++    if (!src->num) return;
++    output->check_inplace_autograd();
++    preserve_step_readers({output});
++    input->sync(false, false);
++    output->sync(false, false);
++    int device = current_device();
++    USER_CHECK(src->device_id == device && dst->device_id == device &&
++               src->allocator && src->allocator->is_cuda() &&
++               dst->allocator && dst->allocator->is_cuda())
++        << "nccl_all_gather_into buffers must be on the communicator CUDA device";
++    auto send = reinterpret_cast<uintptr_t>(src->mem_ptr);
++    auto recv = reinterpret_cast<uintptr_t>(dst->mem_ptr);
++    bool intersects = send < recv + dst->size && recv < send + src->size;
++    USER_CHECK(!intersects || send == recv + size_t(rank) * src->size)
++        << "nccl_all_gather_into only permits overlap with the rank's own slice";
++    output->record_inplace_write();
++    auto stream = nccl_stream_begin();
++    checkCudaErrors(ncclAllGather(src->mem_ptr, dst->mem_ptr, src->num,
++                                nccl_dtype(src->dtype()), nccl_process_group_comm(group_id), stream));
++    nccl_stream_end(src, dst);
+ }
+ 
+ void nccl_stream_end(Var* x, Var* y) {
+--- a/jittor/backends/cuda/kernels/cub/cub_where_op.cc
++++ b/jittor/backends/cuda/kernels/cub/cub_where_op.cc
+@@ -17,8 +17,8 @@
+ #include "helper_cuda.h"
+ #include <assert.h>
+ #include <cub/cub.cuh>
+-#include <thrust/device_vector.h>
+-#include <thrust/transform.h>
++#include <thrust/iterator/counting_iterator.h>
++#include <thrust/iterator/transform_iterator.h>
+ #endif
+ 
+ namespace jittor {
+@@ -91,8 +91,8 @@
+     
+     To* out_temp = outs[0]->ptr<To>();
+ 
+-    cub::CountingInputIterator<To> counting_itr(0);
+-    cub::TransformInputIterator<bool, NonZeroOp<Ti>, Ti*> itr(cond->ptr<Ti>(), NonZeroOp<Ti>());
++    auto counting_itr = thrust::make_counting_iterator(To(0));
++    auto itr = thrust::make_transform_iterator(cond->ptr<Ti>(), NonZeroOp<Ti>());
+     temp_storage_bytes = 0;
+     checkCudaErrors(cub::DeviceSelect::Flagged(nullptr, temp_storage_bytes, counting_itr, itr, out_temp, (To*)num_nonzeros, N));
+     temp_storage = runtime_executor().temp_allocator->alloc(temp_storage_bytes, temp_storage_allocation);
+--- a/jittor/compat/shim/backends/flash_attention/official_build.py
++++ b/jittor/compat/shim/backends/flash_attention/official_build.py
+@@ -1,6 +1,7 @@
+ """FlashAttention official build implementation."""
+ from __future__ import annotations
+ from jittor._core.dtypes import dtype_name as _jittor_dtype_name
++import fcntl
+ import pathlib
+ from types import ModuleType
+ from typing import List, Optional, Tuple
+@@ -263,6 +264,17 @@
+     if not _facade._ensure_official_cutlass(root):
+         return None
+     build_dir = _facade._official_build_dir(root)
++
++    # Ranks share the same source, object, and extension paths. Hold the
++    # lock through both compilation and import so a peer never sees a
++    # partially overwritten object or library.
++    pathlib.Path(build_dir).mkdir(parents=True, exist_ok=True)
++    with (pathlib.Path(build_dir) / ".official-build.lock").open("a") as lock:
++        fcntl.flock(lock, fcntl.LOCK_EX)
++        return _compile_official_flash_attention(_facade, root, build_dir)
++
++
++def _compile_official_flash_attention(_facade, root: pathlib.Path, build_dir: str) -> Optional[ModuleType]:
+     sources = _facade._official_sources(root)
+     sources.append(_facade._official_stub_source(build_dir, root))
+     include_dirs = [
+--- a/jittor/compat/shim/cpp_extension/include/torch/extension.h
++++ b/jittor/compat/shim/cpp_extension/include/torch/extension.h
+@@ -338,9 +338,7 @@
+ std::tuple<Tensor, Tensor> sort(const Tensor& self, int64_t dim = -1, bool descending = false);
+ Tensor index_select(const Tensor& self, int64_t dim, const Tensor& index);
+ inline Tensor reshape(const Tensor& self, IntArrayRef shape) { return self.reshape(shape); }
+-inline void sum_out(Tensor&, const Tensor&, IntArrayRef) {
+-    throw std::runtime_error("at::sum_out is not implemented in the Jittor torch shim");
+-}
++void sum_out(Tensor& out, const Tensor& input, IntArrayRef dims);
+ // at::_unique(self, sorted=true, return_inverse=false) -> (unique_values, inverse_indices)
+ std::tuple<Tensor, Tensor> _unique(const Tensor& self, bool sorted = true, bool return_inverse = false);
+ 
+--- a/jittor/compat/shim/cpp_extension/src/jtorch_aten.cu
++++ b/jittor/compat/shim/cpp_extension/src/jtorch_aten.cu
+@@ -3,6 +3,7 @@
+ // it never drags float3/int3 into extension TUs.
+ #include <cuda_runtime.h>
+ #include <cuda_bf16.h>
++#include <cuda_fp16.h>
+ #include <algorithm>
+ #include <cmath>
+ #include <cstring>
+@@ -28,6 +29,7 @@
+ #include "bindings/pyjt/py_converter.h"
+ 
+ #include <torch/extension.h>   // interface (forward-declares jittor::VarHolder)
++#include <c10/cuda/CUDAGuard.h>
+ 
+ namespace jtorch {
+ 
+@@ -1341,6 +1343,67 @@
+     return _tensor_from_host_same_device(out.get(), self, self._vh()->var->shape, ScalarType::Bool);
+ }
+ 
++template <typename T>
++__global__ void sum_out_axis(T* dst, const T* src, int64_t count,
++                             int64_t reduction, int64_t inner) {
++    for (int64_t i = int64_t(blockIdx.x) * blockDim.x + threadIdx.x;
++         i < count; i += int64_t(gridDim.x) * blockDim.x) {
++        const int64_t start = (i / inner) * reduction * inner + (i % inner);
++        float total = 0.0f;
++        for (int64_t r = 0; r < reduction; ++r)
++            total += static_cast<float>(src[start + r * inner]);
++        dst[i] = static_cast<T>(total);
++    }
++}
++
++template <typename T>
++static void launch_sum_out(Tensor& out, const Tensor& input, int64_t reduction,
++                           int64_t inner, int blocks, cudaStream_t stream) {
++    const auto* src = input.data_ptr<T>();
++    auto* dst = out.data_ptr<T>();
++    if (src == dst)
++        throw std::runtime_error("jtorch::sum_out requires non-aliasing input and output");
++    sum_out_axis<<<blocks, 256, 0, stream>>>(dst, src, out.numel(), reduction, inner);
++}
++
++void sum_out(Tensor& out, const Tensor& input, IntArrayRef dims) {
++    if (dims.size() != 1 || !input.is_cuda() || !out.is_cuda() ||
++        input.get_device() != out.get_device() || input.scalar_type() != out.scalar_type())
++        throw std::runtime_error("jtorch::sum_out requires one CUDA axis and matching devices and dtypes");
++    int64_t axis = dims[0];
++    if (axis < 0) axis += input.dim();
++    if (axis < 0 || axis >= input.dim())
++        throw std::runtime_error("jtorch::sum_out axis is out of range");
++    auto expected = input.sizes().vec();
++    const int64_t reduction = expected[axis];
++    int64_t inner = 1;
++    for (int64_t d = axis + 1; d < input.dim(); ++d)
++        inner *= expected[d];
++    expected.erase(expected.begin() + axis);
++    if (out.sizes().vec() != expected)
++        throw std::runtime_error("jtorch::sum_out output shape does not match the reduction");
++    if (out.numel() == 0) return;
++
++    const c10::cuda::CUDAGuard guard(input.device());
++    const auto stream = c10::cuda::getCurrentCUDAStream().stream();
++    const int blocks = (int)std::min<int64_t>(65535, (out.numel() + 255) / 256);
++    switch (input.scalar_type()) {
++        case ScalarType::BFloat16:
++            launch_sum_out<__nv_bfloat16>(out, input, reduction, inner, blocks, stream);
++            break;
++        case ScalarType::Half:
++            launch_sum_out<__half>(out, input, reduction, inner, blocks, stream);
++            break;
++        case ScalarType::Float:
++            launch_sum_out<float>(out, input, reduction, inner, blocks, stream);
++            break;
++        default:
++            throw std::runtime_error("jtorch::sum_out supports BF16, FP16 and FP32 CUDA tensors");
++    }
++    const auto status = cudaPeekAtLastError();
++    if (status != cudaSuccess) throw std::runtime_error(cudaGetErrorString(status));
++}
++
+ // --------- Tensor method-form ops (wired on first real use) -----------------
+ Tensor Tensor::cumsum(int64_t dim) const { return jtorch::cumsum(*this, dim); }
+ std::tuple<Tensor, Tensor> Tensor::sort(int64_t dim, bool descending) const {
+--- a/jittor/compat/shim/resources/stubs/flash_attn/__init__.py
++++ b/jittor/compat/shim/resources/stubs/flash_attn/__init__.py
+@@ -227,8 +227,10 @@
+                            dropout_p=0.0, softmax_scale=None, causal=False,
+                            *args, **kwargs):
+     """q,k,v: [total, H, C]; cu_seqlens_*: [B+1] int32. -> [total, H, Cv]."""
+-    out = _call_native(
+-        "flash_attn_varlen_func", q, k, v, cu_seqlens_q, cu_seqlens_k,
++    # The native extension bridge describes borrowed storage with dense strides.
++    native_q, native_k, native_v = (tensor.contiguous() for tensor in (q, k, v))
++    out = _call_native(
++        "flash_attn_varlen_func", native_q, native_k, native_v, cu_seqlens_q, cu_seqlens_k,
+         max_seqlen_q, max_seqlen_k, dropout_p, softmax_scale, causal,
+         *args, **kwargs)
+     if out is not None:
+--- a/jittor/compat/torch/installers/core.py
++++ b/jittor/compat/torch/installers/core.py
+@@ -574,6 +574,64 @@
+         out = jt.zeros((n,), dtype=jt.int64)
+         src = jt.ones((x.shape[0],), dtype=jt.int64)
+     return out.scatter_add(0, x, src)
++
++
++class _FrozenGroupedMM(jt.Function):
++    """Assemble each input-gradient row once for frozen expert weights."""
++
++    def execute(self, rows, weights, groups, transposed):
++        self.groups = groups
++        self.transposed = transposed
++        # ZeRO replaces the parameter holder's data during partitioning.
++        # Keep the forward value represented by this tape input.
++        self.weights = weights.detach()
++        return _grouped_mm_rows(rows, weights, groups, transposed)
++
++    def grad(self, output_grad):
++        input_grad = _grouped_mm_rows(
++            output_grad, self.weights, self.groups, not self.transposed)
++        return input_grad, None, None, None
++
++
++def _grouped_mm_rows(rows, weights, groups, transposed):
++    matmul = jt.nn.matmul_transpose if transposed else jt.matmul
++    return jt.concat([
++        matmul(rows[begin:end], weights[expert])
++        for expert, begin, end in groups
++    ], dim=0)
++
++
++def _grouped_mm(mat_a, mat_b, *, offs=None, bias=None, out_dtype=None):
++    """Multiply row groups by their expert weights using native matmul."""
++    if mat_a.ndim != 2 or mat_b.ndim != 3 or bias is not None:
++        raise NotImplementedError("grouped_mm supports 2D inputs and 3D expert weights without bias")
++    if (offs is None or offs.ndim != 1 or _jittor_dtype_name(offs.dtype) != "int32"
++            or offs.numel() != mat_b.shape[0] or offs.numel() == 0):
++        raise ValueError("grouped_mm requires one int32 end offset per expert")
++    if (mat_a.shape[1] != mat_b.shape[1] or mat_a.dtype != mat_b.dtype
++            or (out_dtype is not None and out_dtype != mat_a.dtype)):
++        raise ValueError("grouped_mm requires matching contraction dimensions and dtypes")
++    if mat_a.device != mat_b.device or mat_a.device != offs.device:
++        raise ValueError("grouped_mm operands and offsets must share a device")
++
++    # Offsets are routing metadata. Each group value and its gradient stay on
++    # the operand device, including when an expert received no tokens.
++    ends = offs.tolist()
++    starts = [0, *ends[:-1]]
++    if ends[-1] != mat_a.shape[0] or any(end < start for start, end in zip(starts, ends)):
++        raise ValueError("grouped_mm requires ordered offsets covering all input rows")
++    groups = [(expert, start, end)
++              for expert, (start, end) in enumerate(zip(starts, ends)) if end > start]
++    if not groups:
++        return jt.matmul(mat_a, mat_b[0])
++    # Indexing a transposed 3D view would materialize every expert at once.
++    # Recover the original storage layout and transpose only the matrix multiply.
++    transposed = (not mat_b.requires_grad and mat_b.stride(-2) == 1
++                  and mat_b.stride(-1) == mat_b.shape[-2])
++    weights = mat_b.transpose(-2, -1) if transposed else mat_b
++    if mat_a.requires_grad and not mat_b.requires_grad and not jt.flags.no_grad:
++        return _FrozenGroupedMM.apply(mat_a, weights, groups, transposed)
++    return _grouped_mm_rows(mat_a, weights, groups, transposed)
+ 
+ 
+ def segment_reduce(data, reduce="sum", *, lengths=None, **kw):
+@@ -1175,6 +1233,7 @@
+     "norm": norm,
+     "where": where,
+     "bincount": bincount,
++    "_grouped_mm": _grouped_mm,
+     "segment_reduce": segment_reduce,
+     "is_autocast_enabled": is_autocast_enabled,
+     "set_autocast_enabled": set_autocast_enabled,
+@@ -1232,6 +1291,7 @@
+     "set_rng_state": "restores the native CPU generator seed and exact stream position; foreign or legacy seed-only states are refused",
+     "norm": "existing Torch norm adapter; out and extra keyword semantics are not implemented",
+     "where": "existing one- or three-argument selection; out is not implemented",
++    "_grouped_mm": "native matmul decomposition for 2D token rows and 3D expert weights with full coverage",
+     "bincount": "native scatter-add implementation; existing flatten/minlength behavior retained",
+     "segment_reduce": "lengths-based dim-0 reduction only; additional keyword semantics are not implemented",
+     "finfo": "NumPy limits plus declared metadata-only low-precision specs; this does not enable their computation",
+--- a/jittor/compat/torch/installers/distributed.py
++++ b/jittor/compat/torch/installers/distributed.py
+@@ -565,6 +565,16 @@
+ def _all_gather_into_tensor(output_tensor, input_tensor, group=None,
+                             async_op=False):
+     size = _require_supported_group(group)
++    if (size > 1 and input_tensor.is_cuda and output_tensor.is_cuda
++            and input_tensor._storage_is_contiguous() and output_tensor._storage_is_contiguous()):
++        active = _process_group.get_default_group() if group is None else group
++        if active._collective_backend() == "nccl":
++            library = jt.compile_extern.get_library("nccl")
++            gather_into = getattr(library, "nccl_all_gather_into", None)
++            if gather_into is not None:
++                with jt.no_grad():
++                    gather_into(output_tensor, input_tensor, active._collective_handle() or 0)
++                return _collective_result(output_tensor, async_op, issued=True)
+     gathered = (
+         input_tensor.reshape((-1,)) if size == 1
+         else _native_all_gather_flat(input_tensor, group=group)
+--- a/jittor/compat/torch/installers/tensor/__init__.py
++++ b/jittor/compat/torch/installers/tensor/__init__.py
+@@ -769,6 +769,25 @@
+         while t.ndim > min_nd and t.shape[0] == 1:
+             t = t.squeeze(0)
+         fixed.append(t)
++    if (out is not None and dim in (0, -1) and out.ndim == 1 and out.is_cuda
++            and out._storage_is_contiguous()
++            and out.numel() == _builtins.sum(value.numel() for value in fixed)
++            and all(value.ndim == 1 and value.device == out.device and value.dtype == out.dtype
++                    and value._storage_is_contiguous() for value in fixed)
++            and (jt.flags.no_grad or not (out.requires_grad or any(value.requires_grad for value in fixed)))):
++        # ZeRO packs CUDA shards into a preallocated partition view. A temporary
++        # concat of the same size is unnecessary once disjointness is checked.
++        jt.sync([*fixed, out], False, False)
++        start = out._mem_ptr_now
++        end = start + out.nbytes
++        if all(value._mem_ptr_now + value.nbytes <= start or value._mem_ptr_now >= end
++               for value in fixed):
++            cursor = 0
++            with jt.no_grad():
++                for value in fixed:
++                    out.narrow(0, cursor, value.numel())._copy_into(value, sync_src=False)
++                    cursor += value.numel()
++            return out
+     out_var = _jt_concat(fixed, dim)
+     # jittor's concat downcasts a uniform uint8 input to int8 (e.g. mask-rcnn-c4
+     # builds a uint8 pos_inds mask via torch.cat of uint8 ones/zeros). torch keeps
+--- a/jittor/compat/torch/installers/tensor/autograd_api.py
++++ b/jittor/compat/torch/installers/tensor/autograd_api.py
+@@ -11,7 +11,16 @@
+ 
+ def _initial_leaf_gradient(parameter, gradient):
+     """Apply AccumulateGrad's dense layout contract without changing AD edges."""
+-    sizes, strides = tuple(parameter.shape), parameter.stride()
++    sizes = tuple(parameter.shape)
++    partition = getattr(parameter, "ds_tensor", None)
++    original_shape = getattr(parameter, "ds_shape", None)
++    if (sizes == (0,) and partition is not None and original_shape is not None
++            and tuple(gradient.shape) == tuple(original_shape)):
++        # ZeRO released the gathered storage before AccumulateGrad. Its
++        # reduction hook consumes the full logical gradient, not the empty
++        # parameter's temporary storage shape.
++        return gradient.contiguous()
++    strides = parameter.stride()
+     extent = 1
+     dense = True
+     for axis in sorted(range(len(sizes)), key=lambda i: strides[i]):
+--- a/jittor/compat/torch/installers/tensor/methods.py
++++ b/jittor/compat/torch/installers/tensor/methods.py
+@@ -1,4 +1,7 @@
+ """Torch tensor methods ownership."""
++from collections.abc import Sequence
++from operator import index
++
+ from ...fidelity import Fidelity, register_api_bindings, register_fidelity
+ from jittor._core.dtypes import dtype_name as _jittor_dtype_name
+ 
+@@ -170,27 +173,19 @@
+                              selector_state, getitem_selector_state)
+ 
+ 
+-def _install_expand_shape_adapter(Var):
+-    """Accept scalar tensor dimensions in ``Tensor.expand`` shape arguments.
+-
+-    PyTorch permits a 0-D tensor (and SymInt-like scalar) as a dimension. A
+-    Jittor ``broadcast`` call receives a Python shape vector and therefore
+-    needs those values materialized as integers. Shape conversion is metadata
+-    handling; the expanded tensor remains a native view on its original
+-    device.
+-    """
+-    native = getattr(Var, "expand", None)
++def _install_shape_adapter(Var, name, convert, sequence_type=(tuple, list)):
++    """Normalize Torch dimensions before passing them to Jittor's shape operators."""
++    native = getattr(Var, name, None)
+     if native is None or getattr(native, "_torch_shape_adapter", False):
+         return
+ 
+-    def expand(self, *shape):
+-        if len(shape) == 1 and isinstance(shape[0], (tuple, list)):
++    def with_integer_shape(self, *shape):
++        if len(shape) == 1 and isinstance(shape[0], sequence_type):
+             shape = tuple(shape[0])
+-        normalized = tuple(int(value) for value in shape)
+-        return native(self, *normalized)
+-
+-    expand._torch_shape_adapter = True
+-    Var.expand = expand
++        return native(self, *(convert(value) for value in shape))
++
++    with_integer_shape._torch_shape_adapter = True
++    setattr(Var, name, with_integer_shape)
+ 
+ 
+ def _bind_native_binary(jt, natives, mark_cpu_like):
+@@ -218,7 +213,17 @@
+     _owner = _import_module(__package__)
+     _bind_native_fast_paths(_owner.jt)
+     _NativeVar = _owner.jt.Var
+-    _install_expand_shape_adapter(Var)
++    def repeat_count(value):
++        if isinstance(value, bool):
++            raise TypeError("repeat counts must be integers, not bool")
++        if isinstance(value, _NativeVar):
++            dtype = _jittor_dtype_name(value.dtype)
++            if value.numel() != 1 or not dtype.startswith(("int", "uint")):
++                raise TypeError("repeat count tensors must contain one integer")
++        return index(value)
++
++    _install_shape_adapter(Var, "expand", int)
++    _install_shape_adapter(Var, "repeat", repeat_count, Sequence)
+     _native_operators = {name: getattr(Var, name, None) for name in _BINARY_APIS}
+     _bind_native_binary(_owner.jt, _native_operators, _owner._mark_cpu_like)
+ 
+--- a/jittor/compat/torch/optimizer_state.py
++++ b/jittor/compat/torch/optimizer_state.py
+@@ -206,10 +206,15 @@
+                 **present(), "step": float(steps[i])})
+         return default
+     def __getitem__(self, param):
+-        r = self.get(param, None)
+-        if r is None:
+-            raise KeyError(param)
+-        return r
++        state = self.get(param)
++        if state is not None:
++            return state
++        group, _ = self._find(param)
++        if group is None:
++            raise KeyError(param)
++        # Torch's defaultdict exposes empty state before the first update.
++        # DeepSpeed reads it while preparing the first gradient partition.
++        return _ParamState(self, param, {})
+     def __setitem__(self, param, d):
+         pg, i = self._find(param)
+         if pg is None:
+--- a/jittor/ops/random.py
++++ b/jittor/ops/random.py
+@@ -223,6 +223,9 @@
+         raise RuntimeError(f"bins must be > 0, but got {bins}")
+     bin_length = (max - min) / bins
+     histc = jt.floor((input[jt.logical_and(input >= min, input < max)] - min) / bin_length).int().reshape(-1)
+-    hist = jt.ones_like(histc).float().reindex_reduce("add", [bins,], ["@e0(i0)"], extras=[histc])
++    # Derive the reduction values from the indices so their placement stays
++    # identical, including when the Torch frontend defaults factories to CPU.
++    counts = histc.float32() * 0.0 + 1.0
++    hist = counts.reindex_reduce("add", [bins,], ["@e0(i0)"], extras=[histc])
+     hist[-1] += input[input == max].shape[0]
+     return hist
+--- a/jittor/src/core/event_queue.cc
++++ b/jittor/src/core/event_queue.cc
+@@ -17,8 +17,9 @@
+         Func todo;
+         {
+             std::unique_lock<std::mutex> l(self->mtx);
+-            self->cv.wait(l);
++            self->cv.wait(l, [self] { return self->ready; });
+             todo = self->todo;
++            self->ready = false;
+         }
+         if (!todo) break;
+         todo();
+--- a/jittor/src/core/event_queue.h
++++ b/jittor/src/core/event_queue.h
+@@ -21,7 +21,8 @@
+     std::mutex mtx;
+ 
+     struct Worker {
+-        Func todo;
++        Func todo = nullptr;
++        bool ready = false;
+         std::condition_variable cv;
+         std::mutex mtx;
+         std::thread thread;
+@@ -36,6 +37,7 @@
+             {
+                 std::lock_guard<std::mutex> l(mtx);
+                 todo = func;
++                ready = true;
+             }
+             cv.notify_one();
+         }
