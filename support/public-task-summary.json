@@ -802,7 +802,7 @@
       "devices": {
         "cuda": {
           "status": "partial",
-          "config_count": null,
+          "config_count": 1,
           "configurations": [
             {
               "model": "Qwen2-0.5B"
