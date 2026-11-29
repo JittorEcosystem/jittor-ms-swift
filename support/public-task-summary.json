@@ -255,7 +255,14 @@
       }
     },
     "examples/infer/vllm": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy": {
       "devices": {

@@ -3,6 +3,7 @@ import builtins
 import copy
 from contextlib import contextmanager
 import hashlib
+import inspect
 import json
 from pathlib import Path
 import shutil
@@ -221,7 +222,9 @@ def test_native_launcher_transports_full_scope_and_validates_real_metadata(nativ
     import asset_access
     def worker(command, output, kwargs):
         options = json.loads(command[-1])
-        assert options[0] == 'torch' and options[3] == FILES and options[-1] == NAME
+        arguments = inspect.signature(runner.execute).bind(*options).arguments
+        assert arguments['backend'] == 'torch' and arguments['nodes'] == FILES
+        assert arguments['profile'] == NAME
         r = receipt(native_installation)
         policy = asset_access.policy(environ=kwargs['env'])
         r.update(host_contract_fixture=True, asset_access_policy_before=policy, asset_access_policy_after=policy)

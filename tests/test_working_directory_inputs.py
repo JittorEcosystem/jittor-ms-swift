@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 import copy
 import hashlib
+import inspect
 import json
 from pathlib import Path
 from types import SimpleNamespace
@@ -40,7 +41,9 @@ def test_explicit_working_directory_is_the_worker_cwd_and_keeps_inputs(tmp_path,
         '--allow-network-assets','--asset-manifest',str(manifest),'--working-directory',str(root),
         '--output',str(output)])
     def worker(command,**kwargs):
-        options=json.loads(command[-1]);inputs=options[-1];cwd=Path(kwargs['cwd'])
+        options=json.loads(command[-1])
+        arguments=inspect.signature(runner.execute).bind(*options).arguments
+        inputs=arguments['working_directory_inputs'];cwd=Path(kwargs['cwd'])
         assert cwd==root and (cwd/fixture.relative_to(root)).read_bytes()==fixture.read_bytes()
         assert (cwd/RAY_NODE).is_file() and (cwd/'pytest.ini').is_file()
         assert (cwd/RAY_ASSET).is_file()

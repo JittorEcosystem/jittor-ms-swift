@@ -117,7 +117,7 @@ def installation_snapshot(names):
     payloads. Existing source/RECORD ownership and device checks remain required.
     """
     # Do not call unrelated meta-path finder hooks, even for invalidation.
-    MetadataPathFinder.invalidate_caches()
+    MetadataPathFinder().invalidate_caches()
     search_path = _installation_search_path()
     identities, errors = {}, {}
     for name in names:
@@ -316,6 +316,25 @@ def _audio_input_scope(record):
 
 
 @contextmanager
+def _janus_device_scope(record, device):
+    """Explicit private Janus CPU adapter; disabled calls do not import SDK."""
+    selector = os.environ.get('JITTOR_SWIFT_JANUS_DEVICE_ALLOCATIONS', '0')
+    if selector == '0':
+        yield
+        return
+    if selector != '1':
+        raise ValueError('JITTOR_SWIFT_JANUS_DEVICE_ALLOCATIONS must be unset, 0 or 1; got ' + repr(selector))
+    if device != 'cpu':
+        raise ValueError('Janus device allocation input adapter currently admits only CPU')
+    from jittor_ms_swift.janus_inputs import janus_device_allocations
+    with janus_device_allocations(device=device) as frontend:
+        frontend['selector'] = {'environment': 'JITTOR_SWIFT_JANUS_DEVICE_ALLOCATIONS', 'value': selector}
+        frontend['module'] = 'jittor_ms_swift.janus_inputs'
+        record['janus_device_frontend'] = frontend
+        yield
+
+
+@contextmanager
 def _runtime_body(backend, device, library, version, config, framework_profile, record):
     device = platform_device(device)
     import torch
@@ -408,7 +427,7 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
                 from unit_recipe import validate_installed_changes
                 validate_installed_changes(framework_profile, record['framework_identity'])
         try:
-            with _audio_input_scope(record):
+            with _audio_input_scope(record), _janus_device_scope(record, device):
                 yield torch, jt, record
         finally:
             primary = sys.exc_info()[1]

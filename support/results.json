@@ -7,7 +7,8 @@
   "runtime_runs": {},
   "runtime_source_sha256": {
     "jittor_ms_swift/__init__.py": "96ac4a99690ab00b5685dbfbf2eee3724b929ca68f649c46535ecb2646090b2d",
-    "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567"
+    "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567",
+    "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
   },
   "test_fixture_sha256": {
     "upstream/snapshot/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
@@ -3832,6 +3833,27 @@
       "historical_host_and_device_evidence_retagged": false,
       "new_device_or_model_claim": false,
       "scope": "Current source listing only. Original host evidence remains at its recorded source and raw references. Current Host run is independently recorded; no device or full model result is transferred."
+    },
+    {
+      "at": "2026-11-29T18:51:39.772637+00:00",
+      "kind": "additive-explicit-optin-Janus-input-interface-source-listing",
+      "previous_runtime_source_sha256": {
+        "jittor_ms_swift/__init__.py": "96ac4a99690ab00b5685dbfbf2eee3724b929ca68f649c46535ecb2646090b2d",
+        "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567"
+      },
+      "current_runtime_source_sha256": {
+        "jittor_ms_swift/__init__.py": "96ac4a99690ab00b5685dbfbf2eee3724b929ca68f649c46535ecb2646090b2d",
+        "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567",
+        "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
+      },
+      "prior_results_original": {
+        "path": "/home/cgq/.cache/codex-ms-swift-cpu-resume-20261123-evening-v1/jittor-lab/_state/Janus-additive-current-source-inventory-20261130-v1/historical-support-results-before-Janus-source-listing.json",
+        "sha256": "2051f700bb62b0c3c37b7880881eb762ee4655c90c39e1669584c5555557fe0d",
+        "bytes": 319292
+      },
+      "historical_host_and_device_evidence_retagged": false,
+      "new_device_or_model_claim": false,
+      "scope": "Current source listing only. All original execution results retain their actual source pins and raw references."
     }
   ]
 }

@@ -1,6 +1,7 @@
 """External cache/policy host fixtures; no SDK, framework or device execution."""
 from contextlib import contextmanager
 import hashlib
+import inspect
 import json
 import os
 from pathlib import Path
@@ -121,7 +122,10 @@ def test_parent_passes_explicit_selection_and_actual_policy_to_worker(tmp_path,m
         '--allow-network-assets','--asset-manifest',str(path),'--output',str(output)])
 
     def worker(command,**kwargs):
-        options=json.loads(command[-1]);assert options[-2:]==[True,str(path.resolve())]
+        options=json.loads(command[-1])
+        arguments=inspect.signature(runner.execute).bind(*options).arguments
+        assert arguments['allow_network_assets'] is True
+        assert arguments['asset_manifest']==str(path.resolve())
         assert all(kwargs['env'][name]=='0' for name in access.OFFLINE_FLAGS)
         policy=access.policy(True,path,kwargs['env'])
         before=access.snapshot(path)

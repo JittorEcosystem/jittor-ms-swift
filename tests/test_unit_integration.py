@@ -92,11 +92,21 @@ def test_true_recipe_record_payload_and_inert_module_bind_without_sdk(installed_
 def test_modern_cpu_selector_uses_pinned_ascend_source_profile(installed_recipe):
     run_candidate(installed_recipe)
     device, cfg, profile = installed_recipe.bodies[0]
-    declared = json.loads((ROOT/'support/ascend-unit-recipe.json').read_bytes())
+    relative = 'support/ascend-unit-recipe.json'
+    payload = (ROOT/relative).read_bytes()
+    declared = json.loads(payload)
     assert device == 'cpu'
     assert cfg['framework_source_commit'] == declared['framework_source_commit']
-    assert profile['profile'] == declared and len(declared['changed_files_sha256']) == 31
-    assert declared['framework_source_commit'] == 'd8aa8030cfabe019c3a11857384971086cb8a796'
+    assert profile['profile'] == declared
+    assert profile['path'] == relative
+    assert profile['sha256'] == hashlib.sha256(payload).hexdigest()
+    lock_relative = 'support/ascend-unit-public-base-compatibility.json'
+    lock_payload = (ROOT/lock_relative).read_bytes()
+    lock = json.loads(lock_payload)
+    assert profile['public_base_compatibility'] == {
+        'lock': lock, 'path': lock_relative, 'sha256': hashlib.sha256(lock_payload).hexdigest()}
+    assert declared['framework_source_commit'] == lock['vendor_framework_source_commit']
+    assert profile['sha256'] == lock['ascend_unit_recipe_sha256']
 
 
 @pytest.mark.parametrize('fault', ['payload', 'record-hash', 'metadata-deps', 'legacy-inherited', 'shadow-module'])
