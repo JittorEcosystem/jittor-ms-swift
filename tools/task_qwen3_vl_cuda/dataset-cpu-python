@@ -1,0 +1,31 @@
+#!/bin/bash
+set -euo pipefail
+gpu_cache=${JITTOR_HOME:-}
+for key in ${!JT_NCCL_@} ${!JT_HCCL_@}; do unset "$key"; done
+unset RANK LOCAL_RANK WORLD_SIZE LOCAL_WORLD_SIZE GROUP_RANK GROUP_WORLD_SIZE MASTER_ADDR MASTER_PORT
+unset JT_BACKEND JITTOR_USE_CUDA JITTOR_DIST_RENDEZVOUS_DIR JITTOR_LAUNCHER_EXTERNAL_STORE JITTOR_LAUNCHER_RUN_ID
+export JITTOR_HOME="$RUN_ROOT/worker-jittor-cache" JITTOR_TORCH_RUNTIME_ROOT="$RUN_ROOT/worker-jittor-runtime"
+export nvcc_path="" JT_BUILD_NVCC_PATH="" JTCUDA_AUTO_INSTALL=0
+export CUDA_VISIBLE_DEVICES='' JT_USE_CUDA=0
+IFS=: read -r -a libraries <<< "${LD_LIBRARY_PATH:-}"
+worker_libs=()
+for library in "${libraries[@]}"; do
+    if [[ -n "$library" && ( -z "$gpu_cache" || "$library" != "$gpu_cache/"* ) ]]; then
+        worker_libs+=("$library")
+    fi
+done
+export LD_LIBRARY_PATH=$(IFS=:; printf '%s' "${worker_libs[*]}")
+# The rank-generated sitecustomize contains absolute CUDA-core preload paths.
+IFS=: read -r -a modules <<< "${PYTHONPATH:-}"
+worker_modules=()
+for module in "${modules[@]}"; do
+    if [[ -n "$module" && "$module" != "$RUN_ROOT/cache/jittor/torch-shim/"* && "$module" != "$RUN_ROOT/mixed-jittor-shim" && "$module" != "$RUN_ROOT/event-queue-core" ]]; then
+        worker_modules+=("$module")
+    fi
+done
+export PYTHONPATH=$(IFS=:; printf '%s' "${worker_modules[*]}")
+unset JITTOR_TORCH_EXTENSIONS_DIR JITTOR_TORCH_SHIM_CHOSE_NCCL
+unset JITTOR_TORCH_SHIM JITTOR_TORCH_PROJECT_ROOT
+export JITTOR_TORCH_SHIM=1
+export PYTHONPATH="$RUN_ROOT/mixed-jittor-shim:$RUN_ROOT/event-queue-core:$PYTHONPATH"
+exec "$TRAINING_PYTHON" "$@"

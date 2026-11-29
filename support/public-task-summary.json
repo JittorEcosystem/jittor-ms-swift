@@ -1596,7 +1596,14 @@
       "devices": {}
     },
     "examples/models/qwen3_vl": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "partial",
+          "config_count": null,
+          "configurations": [],
+          "source_version": "pinned-swift"
+        }
+      }
     }
   }
 }

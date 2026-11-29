@@ -3759,10 +3759,17 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen3-VL-4B mixed on two RTX 4090 GPUs and Qwen3-VL-30B-A3B ZeRO-3 on four, BF16 LoRA, zero candidate DataLoader workers | Partially verified | [CUDA receipts](cuda-evidence/qwen3-vl-training-4090.md) · [Reproduction](../tools/task_qwen3_vl_cuda/run.sh) | 273 and 625 updates completed with independent PyTorch comparisons and checkpoint saving. Mixed retained packing and disabled asynchronous execution. ZeRO-3 used CPU parameter-shard offload. The other three scripts, resume and performance remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/models/qwen3_vl/mixed.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mixed.sh) | [Bounded result](cuda-evidence/qwen3-vl-training-4090.md#mixed) |
+| [`examples/models/qwen3_vl/zero3.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/zero3.sh) | [Bounded result](cuda-evidence/qwen3-vl-training-4090.md#zero3) |
 <a id="execution-results"></a>
 
 ## Execution results
