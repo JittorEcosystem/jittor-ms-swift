@@ -299,6 +299,23 @@ def synchronize(torch, jt, device):
         torch.npu.synchronize()
 
 @contextmanager
+def _audio_input_scope(record):
+    """Explicit SDK input adapter; disabled calls do not import the SDK."""
+    selector = os.environ.get('JITTOR_SWIFT_AUDIO_INPUTS', '0')
+    if selector == '0':
+        yield
+        return
+    if selector != '1':
+        raise ValueError('JITTOR_SWIFT_AUDIO_INPUTS must be unset, 0 or 1; got ' + repr(selector))
+    from jittor_ms_swift.audio_inputs import qwen2_audio_processor_inputs
+    with qwen2_audio_processor_inputs() as frontend:
+        frontend['selector'] = {'environment': 'JITTOR_SWIFT_AUDIO_INPUTS', 'value': selector}
+        frontend['module'] = 'jittor_ms_swift.audio_inputs'
+        record['audio_token_frontend'] = frontend
+        yield
+
+
+@contextmanager
 def _runtime_body(backend, device, library, version, config, framework_profile, record):
     device = platform_device(device)
     import torch
@@ -391,7 +408,8 @@ def _runtime_body(backend, device, library, version, config, framework_profile, 
                 from unit_recipe import validate_installed_changes
                 validate_installed_changes(framework_profile, record['framework_identity'])
         try:
-            yield torch, jt, record
+            with _audio_input_scope(record):
+                yield torch, jt, record
         finally:
             primary = sys.exc_info()[1]
             try:
