@@ -1615,9 +1615,45 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16、vLLM、Hermes、8192 token 上下文、单张 RTX 4090 | 已验证 · 1 配置 | [CUDA 验收回执](cuda-evidence/agent-deploy-214691.md) · [复现入口](../tools/task_agent_deploy_cuda/run.sh) | 非流式和流式均完成两轮 HTTP 工具调用并通过独立原生 PyTorch 对照。Jittor CUDA worker 四次请求回退均为零。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/deploy/agent/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/agent/server.sh) | [限定结果](cuda-evidence/agent-deploy-214691.md) |
+| [`examples/deploy/agent/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/agent/client.py) | [限定结果](cuda-evidence/agent-deploy-214691.md) |
+
+server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `agent-deploy-214691` | Qwen2.5-7B-Instruct, 官方北京天气问题，Hermes，8192 token 上下文，流式和非流式各两次请求, BF16，单张 RTX 4090, Swift ff512877；Jittor 与 compat 2.0.2；jittor-vLLM 2.0.0.dev6；vLLM 0.29.0 | 独立 PyTorch 2.11.0 与 vLLM 0.21.0；工具名和参数完全相同，最终天气数据相同 | 所测 HTTP 工作流与语义对照通过；无状态推理无需训练恢复; 限所测工具调用和单卡配置；不含 logits、并发、性能或默认安装栈 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `agent-deploy-214691` | 原始 server.sh 和复现入口中的结构化工具往返客户端；原生另跑官方 client.py | 两套后端进程退出 0；Jittor 的四次请求均由同一 CUDA worker 完成，回退为零; [批次摘要](#adaptation-execution-agent-deploy-214691) |
+
+<a id="adaptation-execution-agent-deploy-214691"></a>
+
+### 选定适配批次：agent-deploy-214691
+
+实际选定结果：两套后端进程退出 0；Jittor 的四次请求均由同一 CUDA worker 完成，回退为零. 所测 HTTP 工作流与语义对照通过；无状态推理无需训练恢复.
+
+配置：Qwen2.5-7B-Instruct; 官方北京天气问题，Hermes，8192 token 上下文，流式和非流式各两次请求; BF16，单张 RTX 4090; Swift ff512877；Jittor 与 compat 2.0.2；jittor-vLLM 2.0.0.dev6；vLLM 0.29.0.
+
+对照与容差：独立 PyTorch 2.11.0 与 vLLM 0.21.0；工具名和参数完全相同，最终天气数据相同.
+
+实际工具 / 命令边界：原始 server.sh 和复现入口中的结构化工具往返客户端；原生另跑官方 client.py.
+
+限制：限所测工具调用和单卡配置；不含 logits、并发、性能或默认安装栈.
+
+[本地限定证据](cuda-evidence/agent-deploy-214691.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-deploy-bert"></a>
 

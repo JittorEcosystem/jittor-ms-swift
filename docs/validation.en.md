@@ -1615,9 +1615,45 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16, vLLM, Hermes, 8192-token context, one RTX 4090 | Verified · 1 configuration | [CUDA receipt](cuda-evidence/agent-deploy-214691.md) · [Reproduction](../tools/task_agent_deploy_cuda/run.sh) | Both HTTP response modes completed two-request tool round trips against independent native PyTorch. The Jittor CUDA worker recorded zero fallbacks on all four requests. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/deploy/agent/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/agent/server.sh) | [Bounded result](cuda-evidence/agent-deploy-214691.md) |
+| [`examples/deploy/agent/client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/agent/client.py) | [Bounded result](cuda-evidence/agent-deploy-214691.md) |
+
+The server and client entrypoints share one tested service configuration; they do not add two configuration passes.
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `agent-deploy-214691` | Qwen2.5-7B-Instruct, Official Beijing weather prompt, Hermes, 8192-token context, two requests per response mode, BF16 on one RTX 4090, Swift ff512877, Jittor and compat 2.0.2, jittor-vLLM 2.0.0.dev6, vLLM 0.29.0 | Independent PyTorch 2.11.0 and vLLM 0.21.0; identical tool and arguments, matching weather facts | The selected HTTP workflow and semantic comparison passed; training and resume do not apply to stateless inference; Limited to this single-GPU tool-call configuration; logits, concurrency, performance and default pins remain unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `agent-deploy-214691` | Pinned server.sh and the published structured tool round-trip client; native also executed the original client.py | Both processes exited zero; one Jittor CUDA worker processed all four candidate requests with zero fallbacks; [batch summary](#adaptation-execution-agent-deploy-214691) |
+
+<a id="adaptation-execution-agent-deploy-214691"></a>
+
+### Selected adapted batch: agent-deploy-214691
+
+Actual selected result: Both processes exited zero; one Jittor CUDA worker processed all four candidate requests with zero fallbacks. The selected HTTP workflow and semantic comparison passed; training and resume do not apply to stateless inference.
+
+Configuration: Qwen2.5-7B-Instruct; Official Beijing weather prompt, Hermes, 8192-token context, two requests per response mode; BF16 on one RTX 4090; Swift ff512877, Jittor and compat 2.0.2, jittor-vLLM 2.0.0.dev6, vLLM 0.29.0.
+
+Reference and tolerance: Independent PyTorch 2.11.0 and vLLM 0.21.0; identical tool and arguments, matching weather facts.
+
+Actual tool / command boundary: Pinned server.sh and the published structured tool round-trip client; native also executed the original client.py.
+
+Limit: Limited to this single-GPU tool-call configuration; logits, concurrency, performance and default pins remain unverified.
+
+[Bounded local evidence](cuda-evidence/agent-deploy-214691.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-deploy-bert"></a>
 

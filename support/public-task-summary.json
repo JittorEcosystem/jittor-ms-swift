@@ -781,7 +781,20 @@
       }
     },
     "examples/deploy/agent": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2.5-7B-Instruct",
+              "precision": "BF16",
+              "backend": "vllm"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/bert": {
       "devices": {
