@@ -11,6 +11,8 @@ from public_task_details import load_details, field as detail_field
 ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
+EMBEDDING_SERVICE_TASK = 'examples/deploy/embedding'
+QUANTIZE_TASK = 'examples/export/quantize'
 MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 VLLM_INFER_TASK = 'examples/infer/vllm'
@@ -206,7 +208,10 @@ def inputs():
             if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
-            if count is not None and (type(count) is not int or count<1 or record['status'] not in ('tested','historical','bounded')):
+            counted_partial = (task == EMBEDDING_SERVICE_TASK and device == 'cuda'
+                               and record['status'] == 'partial' and count == len(record['configurations']))
+            if count is not None and (type(count) is not int or count < 1 or
+                                      (record['status'] not in ('tested','historical','bounded') and not counted_partial)):
                 raise ValueError('Unverified count')
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
@@ -246,6 +251,16 @@ def task_url(key,lock):
     kind='blob' if key.endswith(('.py','.sh')) else 'tree'
     return lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key
 
+def quantization_coverage():
+    inventory = json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text())
+    official = {path for path in inventory if path.startswith(QUANTIZE_TASK + '/') and path.endswith('.sh')}
+    published = {path for path, *_ in PUBLISHED_OFFICIAL_CASES[QUANTIZE_TASK]}
+    if not published <= official:
+        raise ValueError('Published quantization scripts differ from the pinned inventory')
+    pending = sorted(path[len(QUANTIZE_TASK) + 1:] for path in official - published)
+    return len(published), len(official), pending
+
+
 def support(registry,titles,lock,english):
     suffix='.en' if english else ''
     total=unit_totals(registry['unit_tests'])
@@ -261,9 +276,9 @@ def support(registry,titles,lock,english):
         cells=[]
         for dev in DEVICES:
             value=status(registry['tasks'][key]['devices'].get(dev),english)
-            if key=='examples/export/quantize' and dev=='cuda' and registry['tasks'][key]['devices'].get(dev,{}).get('status')=='partial':
-                verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
-                coverage = f'{verified}/18'
+            if key == QUANTIZE_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
+                verified, total, _ = quantization_coverage()
+                coverage = f'{verified}/{total}'
                 value = f'Partially verified · {coverage} cases' if english else f'部分验证 · {coverage} 例'
             if key == THINK_MODEL_TASK and dev == 'cuda':
                 value = 'Verified · 3/3 scripts' if english else '已验证 · 3/3 脚本'
@@ -447,11 +462,13 @@ def validation(registry,titles,lock,english):
                 evidence += '<br>[' + ('ReAct GPU memory diagnostics' if english else 'ReAct 显存诊断') + '](cuda-evidence/agent-react-cuda-diagnostic.md)'
                 boundary = ('Hermes training and both LoRA inference modes passed. Four-GPU ReAct completed three updates, evaluation and saving with zero backend fallbacks. Qwen2.5 full and GLM-4 remain pending hardware. Full training, resume and matched per-batch trajectories are unverified.' if english else 'Hermes 训练与两种 LoRA 推理通过。四卡 ReAct 完成三步、评估和保存，后端 fallback 为零。Qwen2.5 全参及 GLM-4 待硬件，完整训练、续训及逐批配对轨迹待验。')
             if dev=='cuda' and key=='examples/export/quantize' and record['status']=='partial':
-                selected=('Four BNB NF4 configurations, four GPTQ configurations and the official Qwen2.5-3B FP8 example; '+revision if english else '四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；'+revision)
-                evidence='['+('Local Qwen2 evidence' if english else '本地 Qwen2 证据')+'](cuda-evidence/quantize-bnb-qwen2-local.md)<br>['+('Original Qwen2.5 BNB evidence' if english else '原 Qwen2.5 BNB 证据')+'](cuda-evidence/quantize-bnb-qwen25-local.md)<br>['+('BERT BNB evidence' if english else 'BERT BNB 证据')+'](cuda-evidence/quantize-bnb-bert-local.md)<br>['+('Reward BNB evidence' if english else '奖励模型 BNB 证据')+'](cuda-evidence/quantize-bnb-reward-local.md)<br>['+('Original Qwen2.5 GPTQ v2 evidence' if english else '原 Qwen2.5 GPTQ v2 证据')+'](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>['+('Original Qwen2.5 GPTQ evidence' if english else '原 Qwen2.5 GPTQ 证据')+'](cuda-evidence/quantize-gptq-qwen25-local.md)<br>['+('Reward GPTQ evidence' if english else '奖励模型 GPTQ 证据')+'](cuda-evidence/quantize-gptq-reward-local.md)'
-                evidence+='<br>['+('Official Qwen2.5 FP8 evidence' if english else '官方 Qwen2.5 FP8 证据')+'](cuda-evidence/quantize-fp8-qwen25-local.md)'
-                evidence+='<br>['+('Official BERT GPTQ cuDNN evidence' if english else '官方 BERT GPTQ cuDNN 证据')+'](cuda-evidence/quantize-gptq-bert-local.md)'
-                boundary=('Nine configurations have bounded evidence across eight of the 18 fixed scripts. The original Qwen2.5 FP8 and BERT GPTQ shell files ran unchanged. BERT evidence is limited to matched cuDNN SDPA. Earlier BNB and GPTQ runs used equivalent adapted commands. Ten scripts remain unverified.' if english else '九组配置有范围限定的证据，覆盖固定目录 18 个脚本中的 8 个。Qwen2.5 FP8 和 BERT GPTQ 实际运行原 shell，BERT 证据限于双方使用 cuDNN SDPA 的配置。早期 BNB 和 GPTQ 使用等效适配命令。其余 10 个脚本未验证。')
+                selected = ('BNB NF4, GPTQ, FP8 and AWQ; see script-specific configurations below; ' if english
+                            else 'BNB NF4、GPTQ、FP8 和 AWQ；各脚本配置见下表；') + revision
+                evidence = '[' + ('Published entrypoint evidence' if english else '已公开入口证据') + '](#quantization-entrypoint-evidence)'
+                verified, total, pending = quantization_coverage()
+                pending_scripts = ', '.join(f'`{path}`' for path in pending)
+                boundary = (f'Published CUDA results cover {verified}/{total} pinned scripts in the recorded configurations. Missing accepted CUDA evidence: {pending_scripts}.'
+                            if english else f'已公开的 CUDA 结果按各自配置覆盖固定目录 {verified}/{total} 个脚本。缺少 CUDA 通过证据：{pending_scripts}。')
             if dev=='cuda' and key=='examples/deploy/lora' and record['status']=='tested':
                 selected=('Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090' if english else 'Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090')
                 evidence=('['+('Official three-route CUDA evidence' if english else '官方三路 CUDA 证据')+'](cuda-evidence/lora-deploy-201829.md)<br>['+('Earlier Transformers evidence' if english else '早期 Transformers 证据')+'](cuda-evidence/lora-service-local.md)')
@@ -463,7 +480,10 @@ def validation(registry,titles,lock,english):
                 if key=='examples/deploy/lora':
                     boundary=('L1/L4 and L2 have different effective runtimes; earlier failures and the original recipe remain open.' if english else 'L1/L4 与 L2 的有效运行时不同；早期失败和原配方仍未闭环。')
                 else:
-                    boundary=('Only local Qwen2-0.5B with an independent PyTorch CPU reference; the original model and other workflows remain unverified.' if english else '仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。')
+                    selected = ('Local Qwen2-0.5B, one RTX 4090, 24 ordered HTTP embedding requests; ' if english
+                                else '本地 Qwen2-0.5B、单张 RTX 4090、24 条按序 HTTP 嵌入请求；') + revision
+                    boundary = ('One local configuration passed against independent CPU PyTorch with zero fallback. Both fixed Qwen3-Embedding-0.6B entrypoints below remain unverified.' if english
+                                else '1 组本地配置通过独立 CPU PyTorch 对照，fallback 为 0。下列两个采用 Qwen3-Embedding-0.6B 的固定入口尚无通过证据。')
             if dev=='cuda' and key=='examples/infer/demo_grounding.py' and record['status']=='tested':
                 selected=('Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; '+revision if english else '原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；'+revision)
                 evidence='['+('Official single-image evidence' if english else '官方单图证据')+'](cuda-evidence/grounding-animal-qwen25-vl-local.md)'
@@ -587,6 +607,14 @@ def validation(registry,titles,lock,english):
                 'The fixed upstream example uses only `animal.png`. Review the original CUDA output with class and object-count checks, one-to-one box matching, IoU ≥ 0.95 and coordinate error ≤ max(2 pixels, 0.2% of the corresponding side). The roughly 30-image extension is optional material, not a completion requirement. Earlier strict-output failures and extension logs remain preserved. The delivered task-local source and bounded result are recorded below.'
                 if english else
                 '固定上游示例仅使用 `animal.png` 单图。原例 CUDA 输出按类别、目标数、一对一框匹配、IoU ≥ 0.95 和坐标误差 ≤ max(2 像素，对应边长的 0.2%) 复核。约 30 图扩展仅为可选材料，不是结项条件。旧严格输出失败和扩展日志保留；任务局部源码交付及限定结果见下文。'), '']
+        if key == EMBEDDING_SERVICE_TASK:
+            lines += ['', ('| Official entrypoint | Default model / backend | NVIDIA CUDA result |' if english
+                           else '| 官方入口 | 默认模型 / 后端 | NVIDIA CUDA 结果 |'), '|---|---|---|']
+            for script, backend in (('server.sh', 'SGLang'), ('client.py', 'vLLM')):
+                url = f"{lock['repository']}/blob/{lock['commit']}/{key}/{script}"
+                lines.append(f'| [`{script}`]({url}) | Qwen/Qwen3-Embedding-0.6B / {backend} | {status(None, english)} |')
+        if key == QUANTIZE_TASK:
+            lines += ['', '<a id="quantization-entrypoint-evidence"></a>']
         if key in PUBLISHED_OFFICIAL_CASES:
             lines += ['', ('Previously published selected entrypoint evidence (bounded to each linked configuration):' if english else '已公开的选定入口证据（各自仅限链接中的配置）：'), '',
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
@@ -602,7 +630,7 @@ def validation(registry,titles,lock,english):
             if key=='examples/infer/demo_agent.py':
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
-                lines += ['', ('The FP8 run executed the original shell file. See the evidence for the commands and scope of each result.' if english else 'FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。'), '']
+                lines += ['', ('See each evidence page for the commands, runtime configuration and scope of its result.' if english else '各脚本的运行命令、配置和验收范围见对应证据页。'), '']
             elif key in ('examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES

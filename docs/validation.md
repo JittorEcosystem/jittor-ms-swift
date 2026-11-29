@@ -850,10 +850,12 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 四组 BNB NF4、四组 GPTQ，以及官方 Qwen2.5-3B FP8 示例；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地 Qwen2 证据](cuda-evidence/quantize-bnb-qwen2-local.md)<br>[原 Qwen2.5 BNB 证据](cuda-evidence/quantize-bnb-qwen25-local.md)<br>[BERT BNB 证据](cuda-evidence/quantize-bnb-bert-local.md)<br>[奖励模型 BNB 证据](cuda-evidence/quantize-bnb-reward-local.md)<br>[原 Qwen2.5 GPTQ v2 证据](cuda-evidence/quantize-gptqv2-qwen25-local.md)<br>[原 Qwen2.5 GPTQ 证据](cuda-evidence/quantize-gptq-qwen25-local.md)<br>[奖励模型 GPTQ 证据](cuda-evidence/quantize-gptq-reward-local.md)<br>[官方 Qwen2.5 FP8 证据](cuda-evidence/quantize-fp8-qwen25-local.md)<br>[官方 BERT GPTQ cuDNN 证据](cuda-evidence/quantize-gptq-bert-local.md) | 九组配置有范围限定的证据，覆盖固定目录 18 个脚本中的 8 个。Qwen2.5 FP8 和 BERT GPTQ 实际运行原 shell，BERT 证据限于双方使用 cuDNN SDPA 的配置。早期 BNB 和 GPTQ 使用等效适配命令。其余 10 个脚本未验证。 |
+| NVIDIA / CUDA | BNB NF4、GPTQ、FP8 和 AWQ；各脚本配置见下表；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [已公开入口证据](#quantization-entrypoint-evidence) | 已公开的 CUDA 结果按各自配置覆盖固定目录 15/18 个脚本。缺少 CUDA 通过证据：`awq.sh`, `moe/awq.sh`, `moe/gptq.sh`。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+<a id="quantization-entrypoint-evidence"></a>
 
 已公开的选定入口证据（各自仅限链接中的配置）：
 
@@ -875,7 +877,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | [`examples/export/quantize/reward_model/bnb.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/bnb.sh) | [限定结果](cuda-evidence/quantize-bnb-reward-local.md) |
 | [`examples/export/quantize/reward_model/gptq.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/quantize/reward_model/gptq.sh) | [限定结果](cuda-evidence/quantize-gptq-reward-local.md) |
 
-FP8 实际执行原 shell。各次运行的命令与适用范围见证据页。
+各脚本的运行命令、配置和验收范围见对应证据页。
 
 已选配置：
 
@@ -1675,10 +1677,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [本地限定证据](cuda-evidence/embedding-service-local.md) | 仅限本地 Qwen2-0.5B 与独立 PyTorch CPU 对照；原模型及其他工作流未验证。 |
+| NVIDIA / CUDA | 本地 Qwen2-0.5B、单张 RTX 4090、24 条按序 HTTP 嵌入请求；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 · 1 配置 | [本地限定证据](cuda-evidence/embedding-service-local.md) | 1 组本地配置通过独立 CPU PyTorch 对照，fallback 为 0。下列两个采用 Qwen3-Embedding-0.6B 的固定入口尚无通过证据。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+| 官方入口 | 默认模型 / 后端 | NVIDIA CUDA 结果 |
+|---|---|---|
+| [`server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | Qwen/Qwen3-Embedding-0.6B / SGLang | 未验证 |
+| [`client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/client.py) | Qwen/Qwen3-Embedding-0.6B / vLLM | 未验证 |
 <a id="examples-deploy-reranker"></a>
 
 ## 重排序服务
