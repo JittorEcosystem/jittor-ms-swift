@@ -300,6 +300,10 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+| Selected CUDA run |
+|---|
+| [One update each for full-vocabulary and top-k distillation](cuda-evidence/public-swift-gkd-188171-121.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -339,6 +343,10 @@ Limit: Original upstream GKD node not directly run; vLLM, remote data and whole 
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+| Selected CUDA run |
+|---|
+| [Two-row streamed dataset inference](cuda-evidence/public-swift-infer-dataset-188171-148.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -399,6 +407,10 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+| Selected CUDA run |
+|---|
+| [Public Transformers batch endpoint with two completions](cuda-evidence/public-swift-infer-batch-188171-82.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -547,6 +559,10 @@ Limit: The adapted Swift runtime and SGLang dependency patch are not unchanged r
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | Selected configuration in fixed prior record; Source revision in fixed prior record | Recheck pending | [Earlier selected record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain); batch detail pending | Historical reuse needs recheck against this repository. |
 
+
+| Selected CUDA run |
+|---|
+| [Eight FP16 optimizer attempts and checkpoint reload](cuda-evidence/public-swift-pretrain-188171-134.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
@@ -2631,6 +2647,10 @@ Selected configurations:
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+| Selected CUDA run |
+|---|
+| [Four BF16 optimizer updates on local Qwen2-0.5B](cuda-evidence/boft-dft-four-step-188171-74.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |

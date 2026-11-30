@@ -107,7 +107,10 @@ def test_adapted_batches_stay_inside_their_formal_task():
                     assert '(../tools/task_qwen3_reasoning_parser/run.sh)' in section
             else:
                 assert '[Separate adapted batch: ' + row['id'] + ']' in section if english else '[另行适配批次: ' + row['id'] + ']' in section
-        assert not re.search(r'\b1[89]\d{4,6}(?:\.\d+)?\b', page)
+        # Existing public evidence filenames can contain scheduler IDs.
+        # Keep IDs out of the rendered summary text.
+        visible_page = re.sub(r'(?<=\])\(cuda-evidence/[^)]+\)', '', page)
+        assert not re.search(r'\b1[89]\d{4,6}(?:\.\d+)?\b', visible_page)
 
 
 def test_historical_cuda_labels_preserve_reviewed_tested_rows():

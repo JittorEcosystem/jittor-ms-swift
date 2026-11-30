@@ -300,6 +300,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-rlhf-gkd); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
+
+| 选定 CUDA 运行 |
+|---|
+| [全词表与 top-k 蒸馏各一次更新](cuda-evidence/public-swift-gkd-188171-121.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
@@ -339,6 +343,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-infer); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
+
+| 选定 CUDA 运行 |
+|---|
+| [两条本地数据流式推理](cuda-evidence/public-swift-infer-dataset-188171-148.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
@@ -399,6 +407,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+| 选定 CUDA 运行 |
+|---|
+| [Transformers 公开批量接口返回两条结果](cuda-evidence/public-swift-infer-batch-188171-82.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
@@ -547,6 +559,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 固定旧版记录中的选定配置; 源码版本见固定旧版记录 | 待复验 | [旧版选定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-train-pretrain); 批次明细待补 | 历史复用需按本仓重新核验。 |
 
+
+| 选定 CUDA 运行 |
+|---|
+| [八次 FP16 优化尝试及检查点重载](cuda-evidence/public-swift-pretrain-188171-134.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
@@ -2631,6 +2647,10 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+| 选定 CUDA 运行 |
+|---|
+| [本地 Qwen2-0.5B 的四步 BF16 更新](cuda-evidence/boft-dft-four-step-188171-74.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |

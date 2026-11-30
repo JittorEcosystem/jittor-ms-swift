@@ -150,6 +150,24 @@ PUBLISHED_OFFICIAL_CASES = {
     ],
 }
 
+ADAPTED_CUDA_CASES = {
+    'examples/infer': (
+        ('Two-row streamed dataset inference', '两条本地数据流式推理', 'public-swift-infer-dataset-188171-148.md'),
+    ),
+    'examples/deploy': (
+        ('Public Transformers batch endpoint with two completions', 'Transformers 公开批量接口返回两条结果', 'public-swift-infer-batch-188171-82.md'),
+    ),
+    'examples/train/pretrain': (
+        ('Eight FP16 optimizer attempts and checkpoint reload', '八次 FP16 优化尝试及检查点重载', 'public-swift-pretrain-188171-134.md'),
+    ),
+    'examples/train/rlhf/gkd': (
+        ('One update each for full-vocabulary and top-k distillation', '全词表与 top-k 蒸馏各一次更新', 'public-swift-gkd-188171-121.md'),
+    ),
+    'examples/train/full/dft.sh': (
+        ('Four BF16 optimizer updates on local Qwen2-0.5B', '本地 Qwen2-0.5B 的四步 BF16 更新', 'boft-dft-four-step-188171-74.md'),
+    ),
+}
+
 def unit_scene(category, device):
     return UNIT_DEVICE_SCENES.get((category, device), UNIT_SCENES[category])
 LABELS = {
@@ -655,6 +673,12 @@ def validation(registry,titles,lock,english):
                 lines.append(f'| [`{script}`]({url}) | Qwen/Qwen3-Embedding-0.6B / {backend} | [{result}]({evidence}) |')
         if key == QUANTIZE_TASK:
             lines += ['', '<a id="quantization-entrypoint-evidence"></a>']
+        if key in ADAPTED_CUDA_CASES:
+            label = 'Selected CUDA run' if english else '选定 CUDA 运行'
+            lines += ['', f'| {label} |', '|---|']
+            for en, zh, page in ADAPTED_CUDA_CASES[key]:
+                description = en if english else zh
+                lines.append(f'| [{description}](cuda-evidence/{page}) |')
         if key in PUBLISHED_OFFICIAL_CASES:
             lines += ['', ('Previously published selected entrypoint evidence (bounded to each linked configuration):' if english else '已公开的选定入口证据（各自仅限链接中的配置）：'), '',
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
