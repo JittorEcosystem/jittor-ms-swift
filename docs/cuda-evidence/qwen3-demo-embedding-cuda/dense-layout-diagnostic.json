@@ -1,0 +1,51 @@
+{
+  "qkv_shapes": [
+    [
+      1,
+      27,
+      32,
+      128
+    ],
+    [
+      1,
+      27,
+      8,
+      128
+    ],
+    [
+      1,
+      27,
+      8,
+      128
+    ]
+  ],
+  "qkv_dtype": "torch.float16",
+  "native_qkv_strides": [
+    "(110592, 4096, 128, 1)",
+    "(27648, 128, 3456, 1)",
+    "(27648, 128, 3456, 1)"
+  ],
+  "jittor_qkv_strides": [
+    "(110592, 128, 3456, 1)",
+    "(27648, 128, 3456, 1)",
+    "(27648, 1024, 128, 1)"
+  ],
+  "native_options": {
+    "causal": "True",
+    "softmax_scale": "0.08838834764831845",
+    "dropout_p": "0.0",
+    "deterministic": "False"
+  },
+  "jittor_options": {
+    "causal": "True",
+    "softmax_scale": "0.08838834764831845",
+    "dropout_p": "0.0"
+  },
+  "qkv_max_abs_error": {
+    "q": 0.0009765625,
+    "k": 0.0009765625,
+    "v": 0.0
+  },
+  "original_dense_output_max_abs_error": 0.426544189453125,
+  "contiguous_dense_output_max_abs_error": 3.0517578125e-05
+}

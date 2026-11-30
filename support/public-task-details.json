@@ -468,6 +468,36 @@
     },
     {
       "task": "examples/infer/demo_embedding.py",
+      "id": "qwen3-demo-embedding-vl",
+      "device": "cuda",
+      "model": "Qwen3-VL-Embedding-2B",
+      "input": "原默认文本与原 JPEG 图文输入，两条 2048 维向量",
+      "precision": "BF16、FlashAttention 2、单张 RTX 4090",
+      "version": "固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13",
+      "reference": "独立原生 PyTorch CUDA，cosine 0.999321, max abs 0.003174, score abs 0.008539",
+      "tool": "固定 demo_embedding.py 的 run_qwen3_vl_emb 入口，作业信息见验收证据",
+      "result": "单卡 CUDA 退出 0，向量和原始点积断言均通过",
+      "levels": "L1、L2、L4 通过，无状态推理 L3 不适用",
+      "limit": "覆盖登记的原始输入、模型、精度和任务局部运行时",
+      "source": "cuda-evidence/qwen3-demo-embedding-cuda.md"
+    },
+    {
+      "task": "examples/infer/demo_embedding.py",
+      "id": "qwen3-demo-embedding-text",
+      "device": "cuda",
+      "model": "Qwen3-Embedding-4B",
+      "input": "原北京首都查询与对应文本，两条 2560 维向量",
+      "precision": "FP16、FlashAttention 2、单张 RTX 4090",
+      "version": "固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13",
+      "reference": "独立原生 PyTorch CUDA，cosine 0.999997, max abs 0.000427, score abs 0.000600",
+      "tool": "固定 demo_embedding.py 的 run_qwen3_emb 入口，作业信息见验收证据",
+      "result": "单卡 CUDA 退出 0，向量和原始点积断言均通过",
+      "levels": "L1、L2、L4 通过，无状态推理 L3 不适用",
+      "limit": "覆盖登记的原始输入、模型、精度和任务局部运行时",
+      "source": "cuda-evidence/qwen3-demo-embedding-cuda.md"
+    },
+    {
+      "task": "examples/infer/demo_embedding.py",
       "id": "embedding-infer-qwen2-text",
       "device": "cuda",
       "model": "本地 Qwen2-0.5B 嵌入 checkpoint，替代原 Qwen3-Embedding-4B",
@@ -478,7 +508,7 @@
       "tool": "公开 run_qwen3_emb 函数，经任务局部 test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda；机器专用命令仓外保留",
       "result": "选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；仅同引擎一致性",
       "levels": "L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用",
-      "limit": "原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量",
+      "limit": "该历史批次采用替代权重，覆盖本地文本函数及同引擎一致性",
       "source": "cuda-evidence/embedding-infer-qwen2-local.md"
     },
     {

@@ -1,0 +1,19 @@
+{
+  "dtype": "torch.bfloat16",
+  "attention": "flash_attention_2",
+  "vectors": [
+    {
+      "dimension": 2048,
+      "cosine": 0.9997993507309451,
+      "max_abs_error": 0.0015869140625
+    },
+    {
+      "dimension": 2048,
+      "cosine": 0.999320634087691,
+      "max_abs_error": 0.003173828125
+    }
+  ],
+  "pytorch_score": 0.713466465473175,
+  "jittor_score": 0.7220050692558289,
+  "score_abs_error": 0.008538603782653809
+}
