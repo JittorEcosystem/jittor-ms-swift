@@ -814,11 +814,18 @@
     "examples/deploy/embedding": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": 1,
+          "status": "tested",
+          "config_count": 2,
           "configurations": [
             {
-              "model": "Qwen2-0.5B"
+              "model": "Qwen3-Embedding-0.6B",
+              "precision": "BF16",
+              "backend": "sglang"
+            },
+            {
+              "model": "Qwen3-Embedding-0.6B",
+              "precision": "BF16",
+              "backend": "vllm"
             }
           ],
           "source_version": "pinned-swift"

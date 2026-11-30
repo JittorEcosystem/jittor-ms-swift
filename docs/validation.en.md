@@ -1713,15 +1713,25 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2-0.5B, one RTX 4090, 24 ordered HTTP embedding requests; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified · 1 config | [Bounded local evidence](cuda-evidence/embedding-service-local.md) | One local configuration passed against independent CPU PyTorch with zero fallback. Both fixed Qwen3-Embedding-0.6B entrypoints below remain unverified. |
+| NVIDIA / CUDA | Qwen3-Embedding-0.6B BF16, one RTX 4090, SGLang and vLLM eager | Verified · 2 configurations | [Official CUDA embedding evidence](cuda-evidence/qwen3-embedding-service-214851-214945.md)<br>[Earlier local evidence](cuda-evidence/embedding-service-local.md) | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
 
 | Official entrypoint | Default model / backend | NVIDIA CUDA result |
 |---|---|---|
-| [`server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | Qwen/Qwen3-Embedding-0.6B / SGLang | Unverified |
-| [`client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/client.py) | Qwen/Qwen3-Embedding-0.6B / vLLM | Unverified |
+| [`server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | Qwen/Qwen3-Embedding-0.6B / SGLang | [Verified](cuda-evidence/qwen3-embedding-service-214851-214945.md) |
+| [`client.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/client.py) | Qwen/Qwen3-Embedding-0.6B / vLLM | [Verified](cuda-evidence/qwen3-embedding-service-214851-214945.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen3-Embedding-0.6B BF16, Qwen3-Embedding-0.6B BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-deploy-embedding) |
+
 <a id="examples-deploy-reranker"></a>
 
 ## Reranker serving
