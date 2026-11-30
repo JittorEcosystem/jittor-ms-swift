@@ -1,0 +1,41 @@
+{
+  "model": "Qwen/Qwen3-Embedding-0.6B",
+  "oracle": "PyTorch 2.11.0+cu130 CPU FP32",
+  "runs": [
+    {
+      "step": "214851.0",
+      "node": "cscg-qh06",
+      "gpus": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "exit_code": "0:0",
+      "backend": "sglang",
+      "version": "0.4.6",
+      "entrypoint": "server.sh",
+      "script_sha256": "2cb8db83f57688a08eb3bedcb3d61b68a05eb87fdaaaf9ab683ea5512bb78e22",
+      "dimensions": 1024,
+      "cosine": [
+        0.9998877644538879,
+        0.9999036192893982
+      ],
+      "max_abs": [
+        0.0020560771226882935,
+        0.0018344037234783173
+      ]
+    },
+    {
+      "step": "214945.0",
+      "node": "cscg-qh10",
+      "gpus": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "exit_code": "0:0",
+      "backend": "vllm",
+      "version": "0.11.0",
+      "entrypoint": "client.py",
+      "script_sha256": "a5db3c5a4382508e1eaf30471622f0c6d7a72b2f849df9551ee4381c45cd6010",
+      "dimensions": 1024,
+      "cosine_after_normalization": 0.999897054745393,
+      "max_abs_after_normalization": 0.001781048545436828,
+      "raw_norm": 112.13243410964574
+    }
+  ]
+}

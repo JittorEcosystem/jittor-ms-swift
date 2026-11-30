@@ -175,6 +175,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    EMBEDDING_SERVICE_TASK,
     THINK_MODEL_TASK,
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
@@ -229,7 +230,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -505,6 +506,10 @@ def validation(registry,titles,lock,english):
                                 else '本地 Qwen2-0.5B、单张 RTX 4090、24 条按序 HTTP 嵌入请求；') + revision
                     boundary = ('One local configuration passed against independent CPU PyTorch with zero fallback. Both fixed Qwen3-Embedding-0.6B entrypoints below remain unverified.' if english
                                 else '1 组本地配置通过独立 CPU PyTorch 对照，fallback 为 0。下列两个采用 Qwen3-Embedding-0.6B 的固定入口尚无通过证据。')
+            if dev=='cuda' and key==EMBEDDING_SERVICE_TASK and record['status']=='tested':
+                selected=('Qwen3-Embedding-0.6B BF16, one RTX 4090, SGLang and vLLM eager' if english else 'Qwen3-Embedding-0.6B BF16、单张 RTX 4090、SGLang 与 vLLM eager')
+                evidence=('[Official CUDA embedding evidence](cuda-evidence/qwen3-embedding-service-214851-214945.md)<br>[Earlier local evidence](cuda-evidence/embedding-service-local.md)' if english else '[官方嵌入 CUDA 证据](cuda-evidence/qwen3-embedding-service-214851-214945.md)<br>[早期本地证据](cuda-evidence/embedding-service-local.md)')
+                boundary=('Official server and client passed with the recorded adapters and a normalized-vector CPU PyTorch reference. SGLang list requests dispatch in order, and vLLM returns raw pooled vectors.' if english else '官方服务端和客户端通过实测适配及原生 CPU PyTorch 归一化向量对照。SGLang 列表按序处理，vLLM 返回原始池化向量。')
             if dev=='cuda' and key=='examples/infer/demo_grounding.py' and record['status']=='tested':
                 selected=('Original Qwen2.5-VL-7B-Instruct, swift/test_grounding adapter, BF16, animal.png; '+revision if english else '原始 Qwen2.5-VL-7B-Instruct、swift/test_grounding adapter、BF16、animal.png；'+revision)
                 evidence='['+('Official single-image evidence' if english else '官方单图证据')+'](cuda-evidence/grounding-animal-qwen25-vl-local.md)'
@@ -638,7 +643,9 @@ def validation(registry,titles,lock,english):
                            else '| 官方入口 | 默认模型 / 后端 | NVIDIA CUDA 结果 |'), '|---|---|---|']
             for script, backend in (('server.sh', 'SGLang'), ('client.py', 'vLLM')):
                 url = f"{lock['repository']}/blob/{lock['commit']}/{key}/{script}"
-                lines.append(f'| [`{script}`]({url}) | Qwen/Qwen3-Embedding-0.6B / {backend} | {status(None, english)} |')
+                result = 'Verified' if english else '已验证'
+                evidence = 'cuda-evidence/qwen3-embedding-service-214851-214945.md'
+                lines.append(f'| [`{script}`]({url}) | Qwen/Qwen3-Embedding-0.6B / {backend} | [{result}]({evidence}) |')
         if key == QUANTIZE_TASK:
             lines += ['', '<a id="quantization-entrypoint-evidence"></a>']
         if key in PUBLISHED_OFFICIAL_CASES:
