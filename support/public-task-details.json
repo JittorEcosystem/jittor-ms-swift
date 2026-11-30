@@ -675,6 +675,36 @@
       "result": "完成第 1249 步，CUDA fallback 为 0",
       "levels": "训练、数值和续训通过，记录速度和显存",
       "limit": "覆盖登记的单卡配置"
+    },
+    {
+      "task": "examples/infer/lmdeploy",
+      "id": "lmdeploy-official-batch-ddp",
+      "device": "cuda",
+      "model": "Qwen2.5-1.5B-Instruct",
+      "input": "官方中文 Alpaca 数据 1,000 条",
+      "precision": "BF16，四张 RTX 4090，DDP",
+      "version": "Swift ff512877，LMDeploy 0.9.2.post1，任务局部 Jittor 2.0.2",
+      "reference": "原生 CUDA 核对输入顺序，独立 PyTorch CUDA 首 token 4/4 一致",
+      "tool": "固定 batch_ddp.sh 和单独的固定首 token 探针",
+      "result": "原生与候选均生成 1,000 条结果",
+      "levels": "选定 CUDA 推理完成，覆盖原输入与产物",
+      "limit": "覆盖登记的模型、输入、拓扑与 TurboMind 后端",
+      "source": "cuda-evidence/lmdeploy-official-cuda.md"
+    },
+    {
+      "task": "examples/infer/lmdeploy",
+      "id": "lmdeploy-official-mllm-tp",
+      "device": "cuda",
+      "model": "InternVL2.5-1B",
+      "input": "官方 CAPTCHA 图像 1,000 张，原图文提示",
+      "precision": "FP16，双 RTX 4090，TP",
+      "version": "Swift ff512877，LMDeploy 0.8.0，任务局部 Jittor 2.0.2",
+      "reference": "原生 PyTorch CUDA 视觉编码及 TurboMind 基线，原图像顺序与预处理数值对照",
+      "tool": "固定 mllm_tp.sh 和 CPU 预处理探针",
+      "result": "原生与候选均生成 1,000 条结果",
+      "levels": "选定 CUDA 推理完成，覆盖原输入与产物",
+      "limit": "覆盖登记的模型、输入及拓扑，Jittor 视觉编码与原生 TurboMind 生成分进程运行",
+      "source": "cuda-evidence/lmdeploy-official-cuda.md"
     }
   ]
 }

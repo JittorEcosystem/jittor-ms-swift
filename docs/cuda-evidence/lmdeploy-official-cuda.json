@@ -1,0 +1,126 @@
+{
+  "ms_swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "transformers": "4.56.2",
+  "candidate_jittor": "2.0.2",
+  "candidate_cuda_toolkit": "13.0.88",
+  "runtime_bundle_sha256": "e01e2bf9193c3b8d017694cb43b6de5adb25d5a21c50c96ce4bf504624222631",
+  "steps": {
+    "216014.0": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh04",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 4
+    },
+    "216085.0": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh08",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 4
+    },
+    "216257.0": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh06",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 2
+    },
+    "216277.0": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh04",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 1
+    },
+    "216521.0": {
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "node": "cscg-qh06",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "gpus": 2
+    }
+  },
+  "text": {
+    "script": "examples/infer/lmdeploy/batch_ddp.sh",
+    "script_sha256": "fb819965db6bc4ba874d58ce5b095db766d20387eaf0e0092b0c889382c316a2",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "config_sha256": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "weights_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+    "dataset": "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+    "native_pytorch": "2.7.1+cu126",
+    "lmdeploy": "0.9.2.post1",
+    "precision": "bfloat16",
+    "native_step": "216014.0",
+    "candidate_step": "216085.0",
+    "predictions_sha256": {
+      "native": "dc2c95e7d2175c9b9756dc4cfee0689f5dfab58d1012b98e743a9c94b4fdbb85",
+      "candidate": "4ae217450c54071d73a811275897995243a85793b66ba201e166304b45675e69"
+    },
+    "coverage": {
+      "requests": 1000,
+      "input_order_match": true,
+      "input_sha256": "a66259d0c61957ca2eb794ce63471b1607525e64aa672d766c7d3b56d8fc753c",
+      "exact_response_matches": 31
+    }
+  },
+  "text_first_token": {
+    "matched": 4,
+    "token_ids": [
+      100662,
+      44991,
+      113359,
+      101940
+    ],
+    "independent_pytorch_cuda_probe_step": "216207.0",
+    "independent_pytorch_artifact_status": "probe output saved before a later harness assertion failed",
+    "comparison_step": "216277.0",
+    "returned_tokens_per_turbomind_response": 2,
+    "same_turbomind_max_absolute_logprob_difference": 0.0,
+    "independent_pytorch_first_token_max_absolute_logprob_difference": 0.33173760771751404
+  },
+  "vision": {
+    "script": "examples/infer/lmdeploy/mllm_tp.sh",
+    "script_sha256": "c220ec4a9adfc6993645726b3970045470795b7ebe0719ae17d112d01e32f6ec",
+    "model": "OpenGVLab/InternVL2_5-1B",
+    "config_sha256": "7e35f990b9383800fac0383daf804e9243c45d88d93221a60fdb2d42a46e75dc",
+    "weights_sha256": "8d5575f96a88f9048a2a054267f4a1523ec6d3dc36ed57e39e612306dec72dc3",
+    "dataset": "AI-ModelScope/captcha-images#1000",
+    "native_pytorch": "2.6.0+cu126",
+    "torchvision": "0.21.0+cu126",
+    "timm": "0.9.16",
+    "lmdeploy": "0.8.0",
+    "precision": "float16 vision encoder",
+    "tensor_parallel": 2,
+    "vision_batch_size": 8,
+    "candidate_pipeline": "Jittor CUDA vision subprocess, native TurboMind decoder",
+    "native_step": "216257.0",
+    "candidate_step": "216521.0",
+    "predictions_sha256": {
+      "native": "d0852e732babd8f86c43a92095f61733f98f2adf3725da7859191a44b292ffee",
+      "candidate": "01fd829afa67222895381ed5e5cd2a4be4b0504c70af3039a1ec68d27a279ae3"
+    },
+    "coverage": {
+      "requests": 1000,
+      "image_input_order_match": true,
+      "input_sha256": "e78927f2c9e2655bf32219413e8b03923d012324c39e5cfab97d7ee09fa13c06",
+      "exact_response_matches": 28,
+      "native_label_matches": 2,
+      "jittor_label_matches": 3,
+      "native_label_boundary_matches": 802,
+      "jittor_label_boundary_matches": 780
+    },
+    "preprocessing": {
+      "official_images": 4,
+      "tiles": 20,
+      "shape": [
+        20,
+        3,
+        448,
+        448
+      ],
+      "maximum_absolute_error": 0.0,
+      "equal": true
+    }
+  }
+}
