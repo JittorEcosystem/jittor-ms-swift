@@ -272,6 +272,21 @@
       "source": "cuda-evidence/sampler-distill-qwen2-local.md"
     },
     {
+      "task": "examples/deploy/agent",
+      "id": "agent-deploy-214691",
+      "device": "cuda",
+      "model": "Qwen2.5-7B-Instruct",
+      "input": "官方北京天气问题，Hermes，8192 token 上下文，流式和非流式各两次请求",
+      "precision": "BF16，单张 RTX 4090",
+      "version": "Swift ff512877；Jittor 与 compat 2.0.2；jittor-vLLM 2.0.0.dev6；vLLM 0.29.0",
+      "reference": "独立 PyTorch 2.11.0 与 vLLM 0.21.0；工具名和参数完全相同，最终天气数据相同",
+      "tool": "原始 server.sh 和复现入口中的结构化工具往返客户端；原生另跑官方 client.py",
+      "result": "两套后端进程退出 0；Jittor 的四次请求均由同一 CUDA worker 完成，回退为零",
+      "levels": "所测 HTTP 工作流与语义对照通过；无状态推理无需训练恢复",
+      "limit": "限所测工具调用和单卡配置；不含 logits、并发、性能或默认安装栈",
+      "source": "cuda-evidence/agent-deploy-214691.md"
+    },
+    {
       "task": "examples/deploy/bert",
       "id": "bert-deploy-local",
       "device": "cuda",

@@ -1,0 +1,189 @@
+{
+  "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "server": "examples/deploy/agent/server.sh",
+  "client_source": "examples/deploy/agent/client.py",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "modelscope_revision": "077a6aff06a7d75066ecc3abe12ce0d673873603",
+  "precision": "BF16",
+  "device": "1 × NVIDIA GeForce RTX 4090",
+  "agent_template": "hermes",
+  "context_length": 8192,
+  "server_max_new_tokens": 2048,
+  "client_max_tokens": 512,
+  "temperature": 0,
+  "round_trip_fixture": {
+    "temperature": 32,
+    "condition": "Sunny",
+    "humidity": 50
+  },
+  "jittor_core_and_compat_source": "2e46cfc373953940817450afa7354f696419bef2",
+  "jittor_kv_cache_memory_bytes": 1946157056,
+  "runs": {
+    "native": {
+      "slurm_step": "214654.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "2.11.0+cu130 0.21.0 NVIDIA GeForce RTX 4090",
+      "gpu_samples": 131,
+      "sampled_peak_used_mib": 21762,
+      "sampled_max_utilization_percent": 100,
+      "response": {
+        "model": "Qwen2.5-7B-Instruct",
+        "round_trips": {
+          "non_stream": {
+            "tool_call": {
+              "id": "toolcall-226184d2e88349118ea9c57ddf4bd1ee",
+              "function": {
+                "arguments": "{\"location\": \"Beijing, China\", \"unit\": \"celsius\"}",
+                "name": "get_current_weather"
+              },
+              "type": "function"
+            },
+            "tool_finish": "stop",
+            "answer": "Today in Beijing, the temperature is 32 degrees Celsius, and the condition is sunny with a humidity of 50%. Enjoy the weather!",
+            "finish": "stop"
+          },
+          "stream": {
+            "tool_call": {
+              "id": "toolcall-b34162d1799a47a1a66368252e024b6b",
+              "type": "function",
+              "function": {
+                "name": "get_current_weather",
+                "arguments": "{\"location\": \"Beijing, China\", \"unit\": \"celsius\"}"
+              }
+            },
+            "tool_finish": "stop",
+            "answer": "Today in Beijing, the temperature is 32 degrees Celsius, and the condition is sunny with a humidity of 50%. Enjoy the weather!",
+            "finish": "stop"
+          }
+        }
+      },
+      "official_client_exit_code": 0
+    },
+    "jittor": {
+      "slurm_step": "214691.batch",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "runtime": "2.11.0 0.29.0 NVIDIA GeForce RTX 4090",
+      "gpu_samples": 114,
+      "sampled_peak_used_mib": 18330,
+      "sampled_max_utilization_percent": 27,
+      "response": {
+        "model": "Qwen2.5-7B-Instruct",
+        "round_trips": {
+          "non_stream": {
+            "tool_call": {
+              "id": "toolcall-c265ca8f58cb4bea8ecad1bdf3c23482",
+              "function": {
+                "arguments": "{\"location\": \"Beijing, China\", \"unit\": \"celsius\"}",
+                "name": "get_current_weather"
+              },
+              "type": "function"
+            },
+            "tool_finish": "stop",
+            "answer": "Today in Beijing, the temperature is 32 degrees Celsius, and the condition is Sunny with a humidity of 50%.",
+            "finish": "stop"
+          },
+          "stream": {
+            "tool_call": {
+              "id": "toolcall-f625b212d80d4fe29d8618cdb2e35467",
+              "type": "function",
+              "function": {
+                "name": "get_current_weather",
+                "arguments": "{\"location\": \"Beijing, China\", \"unit\": \"celsius\"}"
+              }
+            },
+            "tool_finish": "stop",
+            "answer": "Today in Beijing, the temperature is 32 degrees Celsius, and the condition is Sunny with a humidity of 50%.",
+            "finish": "stop"
+          }
+        }
+      },
+      "worker_versions": {
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "jittor-vllm": "2.0.0.dev6",
+        "vllm": "0.29.0",
+        "transformers": "5.13.0"
+      },
+      "worker_after_each_request": [
+        {
+          "stream": false,
+          "pid": 1066732,
+          "guard_pid": 1066732,
+          "parent_pid": 1063924,
+          "frontend": "jittor",
+          "device": "cuda:0",
+          "parameter_count": 7615616512,
+          "parameters_are_jittor_vars": true,
+          "fallback_baseline": 0,
+          "fallback_count": 0
+        },
+        {
+          "stream": false,
+          "pid": 1066732,
+          "guard_pid": 1066732,
+          "parent_pid": 1063924,
+          "frontend": "jittor",
+          "device": "cuda:0",
+          "parameter_count": 7615616512,
+          "parameters_are_jittor_vars": true,
+          "fallback_baseline": 0,
+          "fallback_count": 0
+        },
+        {
+          "stream": true,
+          "pid": 1066732,
+          "guard_pid": 1066732,
+          "parent_pid": 1063924,
+          "frontend": "jittor",
+          "device": "cuda:0",
+          "parameter_count": 7615616512,
+          "parameters_are_jittor_vars": true,
+          "fallback_baseline": 0,
+          "fallback_count": 0
+        },
+        {
+          "stream": true,
+          "pid": 1066732,
+          "guard_pid": 1066732,
+          "parent_pid": 1063924,
+          "frontend": "jittor",
+          "device": "cuda:0",
+          "parameter_count": 7615616512,
+          "parameters_are_jittor_vars": true,
+          "fallback_baseline": 0,
+          "fallback_count": 0
+        }
+      ]
+    }
+  },
+  "semantic_comparison": {
+    "non_stream": {
+      "function": "get_current_weather",
+      "native_arguments": {
+        "location": "Beijing, China",
+        "unit": "celsius"
+      },
+      "jittor_arguments": {
+        "location": "Beijing, China",
+        "unit": "celsius"
+      },
+      "identical_arguments": true,
+      "identical_final_text": false
+    },
+    "stream": {
+      "function": "get_current_weather",
+      "native_arguments": {
+        "location": "Beijing, China",
+        "unit": "celsius"
+      },
+      "jittor_arguments": {
+        "location": "Beijing, China",
+        "unit": "celsius"
+      },
+      "identical_arguments": true,
+      "identical_final_text": false
+    }
+  }
+}

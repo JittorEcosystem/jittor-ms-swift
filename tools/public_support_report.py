@@ -17,6 +17,8 @@ MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 VLLM_INFER_TASK = 'examples/infer/vllm'
 AGENT_TRAIN_TASK = 'examples/train/agent'
+AGENT_DEPLOY_TASK = 'examples/deploy/agent'
+AGENT_DEPLOY_EVIDENCE = 'agent-deploy-214691.md'
 THINK_MODEL_TASK = 'examples/train/think_model'
 QWEN3_VL_TASK = 'examples/models/qwen3_vl'
 QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
@@ -53,6 +55,10 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    AGENT_DEPLOY_TASK: [
+        (f'{AGENT_DEPLOY_TASK}/server.sh', AGENT_DEPLOY_EVIDENCE),
+        (f'{AGENT_DEPLOY_TASK}/client.py', AGENT_DEPLOY_EVIDENCE),
+    ],
     QWEN3_VL_TASK: [
         (f'{QWEN3_VL_TASK}/mixed.sh', QWEN3_VL_EVIDENCE, 'mixed'),
         (f'{QWEN3_VL_TASK}/zero3.sh', QWEN3_VL_EVIDENCE, 'zero3'),
@@ -149,6 +155,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    AGENT_DEPLOY_TASK,
     MLLM_TASK,
     'examples/train/plugins/loss_scale.sh',
     'examples/train/plugins/tuner_phi4_mm.sh',
@@ -469,6 +476,14 @@ def validation(registry,titles,lock,english):
                 pending_scripts = ', '.join(f'`{path}`' for path in pending)
                 boundary = (f'Published CUDA results cover {verified}/{total} pinned scripts in the recorded configurations. Missing accepted CUDA evidence: {pending_scripts}.'
                             if english else f'已公开的 CUDA 结果按各自配置覆盖固定目录 {verified}/{total} 个脚本。缺少 CUDA 通过证据：{pending_scripts}。')
+            if dev == 'cuda' and key == AGENT_DEPLOY_TASK and record['status'] == 'tested':
+                selected = ('Qwen2.5-7B-Instruct BF16, vLLM, Hermes, 8192-token context, one RTX 4090' if english
+                            else 'Qwen2.5-7B-Instruct BF16、vLLM、Hermes、8192 token 上下文、单张 RTX 4090')
+                caption = 'CUDA receipt' if english else 'CUDA 验收回执'
+                reproduction = 'Reproduction' if english else '复现入口'
+                evidence = f'[{caption}](cuda-evidence/{AGENT_DEPLOY_EVIDENCE}) · [{reproduction}](../tools/task_agent_deploy_cuda/run.sh)'
+                boundary = ('Both HTTP response modes completed two-request tool round trips against independent native PyTorch. The Jittor CUDA worker recorded zero fallbacks on all four requests.' if english
+                            else '非流式和流式均完成两轮 HTTP 工具调用并通过独立原生 PyTorch 对照。Jittor CUDA worker 四次请求回退均为零。')
             if dev=='cuda' and key=='examples/deploy/lora' and record['status']=='tested':
                 selected=('Qwen2.5-7B-Instruct BF16, two official LoRA adapters, vLLM, one RTX 4090' if english else 'Qwen2.5-7B-Instruct BF16、两个官方 LoRA 适配器、vLLM、单张 RTX 4090')
                 evidence=('['+('Official three-route CUDA evidence' if english else '官方三路 CUDA 证据')+'](cuda-evidence/lora-deploy-201829.md)<br>['+('Earlier Transformers evidence' if english else '早期 Transformers 证据')+'](cuda-evidence/lora-service-local.md)')
@@ -631,7 +646,7 @@ def validation(registry,titles,lock,english):
                 lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
             if key == 'examples/export/quantize':
                 lines += ['', ('See each evidence page for the commands, runtime configuration and scope of its result.' if english else '各脚本的运行命令、配置和验收范围见对应证据页。'), '']
-            elif key in ('examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
+            elif key in (AGENT_DEPLOY_TASK, 'examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):
                 lines += ['', ('The server and client entrypoints share one tested service configuration; they do not add two configuration passes.' if english else 'server 与 client 入口共享同一组已测服务配置，不累计为两组配置通过。'), '']
         recorded=[(dev,registry['tasks'][key]['devices'].get(dev)) for dev in DEVICES
                   if registry['tasks'][key]['devices'].get(dev) and
