@@ -1,0 +1,40 @@
+--- a/modeling_intern_vit.py
++++ b/modeling_intern_vit.py
+@@ -152,6 +152,9 @@
+         self.position_embedding = nn.Parameter(torch.randn(1, self.num_positions, self.embed_dim))
+ 
+     def _get_pos_embed(self, pos_embed, H, W):
++        # A same-size bicubic resize is the identity on the learned grid.
++        if H == W == self.image_size // self.patch_size:
++            return pos_embed
+         target_dtype = pos_embed.dtype
+         pos_embed = pos_embed.float().reshape(
+             1, self.image_size // self.patch_size, self.image_size // self.patch_size, -1).permute(0, 3, 1, 2)
+@@ -164,12 +167,21 @@
+         patch_embeds = self.patch_embedding(pixel_values)  # shape = [*, channel, width, height]
+         batch_size, _, height, width = patch_embeds.shape
+         patch_embeds = patch_embeds.flatten(2).transpose(1, 2)
+-        class_embeds = self.class_embedding.expand(batch_size, 1, -1).to(target_dtype)
+-        embeddings = torch.cat([class_embeds, patch_embeds], dim=1)
+-        position_embedding = torch.cat([
+-            self.position_embedding[:, :1, :],
+-            self._get_pos_embed(self.position_embedding[:, 1:, :], height, width)
+-        ], dim=1)
++        patch_embeds.sync()
++        vision_device = f'cuda:{patch_embeds.device_id}'
++        class_embeds = self.class_embedding.expand(batch_size, 1, -1).to(device=vision_device, dtype=target_dtype)
++        class_embeds.sync()
++        embeddings = torch.empty(
++            (batch_size, 1 + height * width, self.embed_dim),
++            device=vision_device, dtype=target_dtype)
++        embeddings[:, :1, :] = class_embeds
++        embeddings[:, 1:, :] = patch_embeds
++        positions = self.position_embedding.to(device=vision_device)
++        position_embedding = torch.empty(
++            (1, 1 + height * width, self.embed_dim),
++            device=vision_device, dtype=positions.dtype)
++        position_embedding[:, :1, :] = positions[:, :1, :]
++        position_embedding[:, 1:, :] = self._get_pos_embed(positions[:, 1:, :], height, width)
+         embeddings = embeddings + position_embedding.to(target_dtype)
+         return embeddings
+ 

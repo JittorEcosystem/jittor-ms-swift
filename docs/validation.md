@@ -781,9 +781,60 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-1.5B BF16, InternVL2.5-1B FP16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 2 配置 | [LMDeploy 官方 CUDA 验收](cuda-evidence/lmdeploy-official-cuda.md)<br>[另行适配批次: lmdeploy-official-batch-ddp](#adaptation-execution-lmdeploy-official-batch-ddp)<br>[另行适配批次: lmdeploy-official-mllm-tp](#adaptation-execution-lmdeploy-official-mllm-tp) | 两个固定脚本均完成 1,000 条原始输入，顺序与原生 CUDA 基线一致。文本首 token 与独立 PyTorch CUDA 一致。图文候选由独立 Jittor CUDA 进程编码，原生 TurboMind 执行双卡生成。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/infer/lmdeploy/batch_ddp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/lmdeploy/batch_ddp.sh) | [已验证](cuda-evidence/lmdeploy-official-cuda.md#batch-ddp) |
+| [`examples/infer/lmdeploy/mllm_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/lmdeploy/mllm_tp.sh) | [已验证](cuda-evidence/lmdeploy-official-cuda.md#mllm-tp) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `lmdeploy-official-batch-ddp` | Qwen2.5-1.5B-Instruct, 官方中文 Alpaca 数据 1,000 条, BF16，四张 RTX 4090，DDP, Swift ff512877，LMDeploy 0.9.2.post1，任务局部 Jittor 2.0.2 | 原生 CUDA 核对输入顺序，独立 PyTorch CUDA 首 token 4/4 一致 | 选定 CUDA 推理完成，覆盖原输入与产物; 覆盖登记的模型、输入、拓扑与 TurboMind 后端 |
+| `lmdeploy-official-mllm-tp` | InternVL2.5-1B, 官方 CAPTCHA 图像 1,000 张，原图文提示, FP16，双 RTX 4090，TP, Swift ff512877，LMDeploy 0.8.0，任务局部 Jittor 2.0.2 | 原生 PyTorch CUDA 视觉编码及 TurboMind 基线，原图像顺序与预处理数值对照 | 选定 CUDA 推理完成，覆盖原输入与产物; 覆盖登记的模型、输入及拓扑，Jittor 视觉编码与原生 TurboMind 生成分进程运行 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `lmdeploy-official-batch-ddp` | 固定 batch_ddp.sh 和单独的固定首 token 探针 | 原生与候选均生成 1,000 条结果; [批次摘要](#adaptation-execution-lmdeploy-official-batch-ddp) |
+| `lmdeploy-official-mllm-tp` | 固定 mllm_tp.sh 和 CPU 预处理探针 | 原生与候选均生成 1,000 条结果; [批次摘要](#adaptation-execution-lmdeploy-official-mllm-tp) |
+
+<a id="adaptation-execution-lmdeploy-official-batch-ddp"></a>
+
+### 选定适配批次：lmdeploy-official-batch-ddp
+
+实际选定结果：原生与候选均生成 1,000 条结果. 选定 CUDA 推理完成，覆盖原输入与产物.
+
+配置：Qwen2.5-1.5B-Instruct; 官方中文 Alpaca 数据 1,000 条; BF16，四张 RTX 4090，DDP; Swift ff512877，LMDeploy 0.9.2.post1，任务局部 Jittor 2.0.2.
+
+对照与容差：原生 CUDA 核对输入顺序，独立 PyTorch CUDA 首 token 4/4 一致.
+
+实际工具 / 命令边界：固定 batch_ddp.sh 和单独的固定首 token 探针.
+
+限制：覆盖登记的模型、输入、拓扑与 TurboMind 后端.
+
+[本地限定证据](cuda-evidence/lmdeploy-official-cuda.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-lmdeploy-official-mllm-tp"></a>
+
+### 选定适配批次：lmdeploy-official-mllm-tp
+
+实际选定结果：原生与候选均生成 1,000 条结果. 选定 CUDA 推理完成，覆盖原输入与产物.
+
+配置：InternVL2.5-1B; 官方 CAPTCHA 图像 1,000 张，原图文提示; FP16，双 RTX 4090，TP; Swift ff512877，LMDeploy 0.8.0，任务局部 Jittor 2.0.2.
+
+对照与容差：原生 PyTorch CUDA 视觉编码及 TurboMind 基线，原图像顺序与预处理数值对照.
+
+实际工具 / 命令边界：固定 mllm_tp.sh 和 CPU 预处理探针.
+
+限制：覆盖登记的模型、输入及拓扑，Jittor 视觉编码与原生 TurboMind 生成分进程运行.
+
+[本地限定证据](cuda-evidence/lmdeploy-official-cuda.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-deploy-lora"></a>
 

@@ -400,7 +400,23 @@
       }
     },
     "examples/infer/lmdeploy": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {
+              "model": "Qwen2.5-1.5B",
+              "precision": "BF16"
+            },
+            {
+              "model": "InternVL2.5-1B",
+              "precision": "FP16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/deploy/lora": {
       "devices": {

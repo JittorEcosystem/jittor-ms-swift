@@ -12,6 +12,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIOR_REVISION = 'c8517d65cdc47284eee86c89cbb06a353071625f'
 BERT_TASK = 'examples/infer/demo_bert.py'
 EMBEDDING_SERVICE_TASK = 'examples/deploy/embedding'
+LMDEPLOY_TASK = 'examples/infer/lmdeploy'
+LMDEPLOY_EVIDENCE = 'lmdeploy-official-cuda.md'
 EMBEDDING_INFER_TASK = 'examples/infer/demo_embedding.py'
 EMBEDDING_INFER_EVIDENCE = 'qwen3-demo-embedding-cuda.md'
 QUANTIZE_TASK = 'examples/export/quantize'
@@ -62,6 +64,8 @@ UNIT_DEVICE_SCENES = {
 # Links to results already public on main. Each entry is one selected official
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
+    LMDEPLOY_TASK: [(f'{LMDEPLOY_TASK}/{script}', 'lmdeploy-official-cuda.en.md', section)
+                    for script, section in (('batch_ddp.sh', 'batch-ddp'), ('mllm_tp.sh', 'mllm-tp'))],
     EMBEDDING_INFER_TASK: [(EMBEDDING_INFER_TASK, EMBEDDING_INFER_EVIDENCE)],
     PADDLE_OCR_TASK: [(f'{PADDLE_OCR_TASK}/train.sh', PADDLE_OCR_EVIDENCE + '.en.md')],
     AGENT_DEPLOY_TASK: [
@@ -202,6 +206,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    LMDEPLOY_TASK,
     EMBEDDING_INFER_TASK,
     EMBEDDING_SERVICE_TASK,
     AGENT_INFER_TASK,
@@ -259,7 +264,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -642,6 +647,10 @@ def validation(registry,titles,lock,english):
                 boundary=('All three fixed-link official entrypoints passed in two selected CUDA configurations with independent native score comparisons. The necessary Swift patch was tested locally but its personal remote delivery is unverified; Jittor core and integrated default pins are not certified. Earlier failures remain; public performance was not measured.' if english else '固定链接内三个官方入口在两组已测 CUDA 配置下全部完成功能验收，并有独立原生分数对照。必要 Swift 补丁仅经本地实跑，个人远端交付未核实；不宣称 Jittor core 或集成默认固定版本通过。早期失败保留，公开性能未测。')
             if dev=='cuda' and key=='examples/infer/transformers' and record['status'] in ('partial','historical'):
                 boundary=('The fixed bert.sh CUDA functional case passed with labels 1,0. The earlier Qwen2.5 FP32 record remains historical. Five other linked scripts lack current official-entry evidence; numerical L2 and performance are not claimed for bert.sh.' if english else '固定 bert.sh CUDA 功能用例以标签 1、0 通过；旧版 Qwen2.5 FP32 记录仍为历史证据。目录另五个脚本尚缺当前官方入口证据；bert.sh 不宣称数值 L2 或性能通过。')
+            if dev == 'cuda' and key == LMDEPLOY_TASK and record['status'] == 'tested':
+                label = 'Official LMDeploy CUDA evidence' if english else 'LMDeploy 官方 CUDA 验收'
+                page = 'lmdeploy-official-cuda.en.md' if english else LMDEPLOY_EVIDENCE
+                evidence = f'[{label}](cuda-evidence/{page})<br>' + batch_evidence
             if dev == 'cuda' and key == EMBEDDING_INFER_TASK and record['status'] == 'tested':
                 label = 'Original CUDA embedding evidence' if english else '原版嵌入 CUDA 验收证据'
                 evidence = f'[{label}](cuda-evidence/{EMBEDDING_INFER_EVIDENCE})<br>' + batch_evidence
@@ -652,6 +661,9 @@ def validation(registry,titles,lock,english):
             elif record['status']=='pending':boundary=('Historical reuse needs recheck against this repository.' if english else '历史复用需按本仓重新核验。')
             elif record['status']=='tested' and key=='examples/infer/demo_reranker.py' and dev=='cuda':
                 boundary=('The fixed linked example is complete for two tested CUDA configurations: the default visual function and the separately invoked text function. Each has bounded L1/L2/L4 evidence; L3 is not applicable. Task-local math attention implements the flash_attention_2 interface; native fused FA2 is unverified. A separate broader core gate failed on baseline/build prerequisites and is outside this example acceptance; other inputs and earlier failures remain visible.' if english else '固定链接用例完成（两组已测 CUDA 配置）：默认视觉函数及单独调用的文本函数各有 L1/L2/L4 限定证据，推理 L3 不适用。任务局部 math attention 适配 flash_attention_2 接口，原生 fused FA2 未验。独立的更广 core 门因基线或构建前提失败，不属于此用例验收；其他输入未覆盖，早期失败保留。')
+            elif record['status'] == 'tested' and key == LMDEPLOY_TASK and dev == 'cuda':
+                boundary = ('Both fixed scripts completed 1,000 original inputs in the same order as the native CUDA baselines. The text probe matched independent PyTorch CUDA first tokens. The multimodal candidate runs Jittor CUDA vision encoding in a separate process and uses native TurboMind for TP=2 generation.'
+                            if english else '两个固定脚本均完成 1,000 条原始输入，顺序与原生 CUDA 基线一致。文本首 token 与独立 PyTorch CUDA 一致。图文候选由独立 Jittor CUDA 进程编码，原生 TurboMind 执行双卡生成。')
             elif record['status'] == 'tested' and key == EMBEDDING_INFER_TASK and dev == 'cuda':
                 boundary = ('Both original branches passed on one RTX 4090 each with FlashAttention 2 and independent CUDA PyTorch vector and score comparisons. The result covers the recorded task-local runtime.'
                             if english else '两个原版分支分别在单张 RTX 4090 上通过 FlashAttention 2 推理及独立 CUDA PyTorch 向量与得分对照，范围为所登记的任务局部运行时。')
@@ -705,7 +717,7 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
-                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK) and not english:
+                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, LMDEPLOY_TASK) and not english:
                     evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
@@ -713,7 +725,7 @@ def validation(registry,titles,lock,english):
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK) else (
+                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, LMDEPLOY_TASK) else (
                     'Bounded result' if english else '限定结果')
                 lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
             if key == AGENT_INFER_TASK:

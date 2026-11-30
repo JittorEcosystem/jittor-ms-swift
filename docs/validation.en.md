@@ -781,9 +781,60 @@ Limit: Scope is the adapted run. Sampled text equality and performance have sepa
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-1.5B BF16, InternVL2.5-1B FP16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 2 configurations | [Official LMDeploy CUDA evidence](cuda-evidence/lmdeploy-official-cuda.en.md)<br>[Separate adapted batch: lmdeploy-official-batch-ddp](#adaptation-execution-lmdeploy-official-batch-ddp)<br>[Separate adapted batch: lmdeploy-official-mllm-tp](#adaptation-execution-lmdeploy-official-mllm-tp) | Both fixed scripts completed 1,000 original inputs in the same order as the native CUDA baselines. The text probe matched independent PyTorch CUDA first tokens. The multimodal candidate runs Jittor CUDA vision encoding in a separate process and uses native TurboMind for TP=2 generation. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/lmdeploy/batch_ddp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/lmdeploy/batch_ddp.sh) | [Verified](cuda-evidence/lmdeploy-official-cuda.en.md#batch-ddp) |
+| [`examples/infer/lmdeploy/mllm_tp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/lmdeploy/mllm_tp.sh) | [Verified](cuda-evidence/lmdeploy-official-cuda.en.md#mllm-tp) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `lmdeploy-official-batch-ddp` | Qwen2.5-1.5B-Instruct, 1,000 original Chinese Alpaca inputs, BF16, four RTX 4090 GPUs, DDP, Pinned Swift ff512877, LMDeploy 0.9.2.post1, task-local Jittor 2.0.2 | Native CUDA input order comparison and 4 of 4 independent PyTorch CUDA first-token matches | Selected CUDA inference passed with source inputs and complete outputs; Scope covers the recorded model, inputs, topology and TurboMind backend |
+| `lmdeploy-official-mllm-tp` | InternVL2.5-1B, 1,000 original CAPTCHA images with their original prompts, FP16, two RTX 4090 GPUs, TP, Pinned Swift ff512877, LMDeploy 0.8.0, task-local Jittor 2.0.2 | Native PyTorch CUDA vision encoder and TurboMind baseline with image order and preprocessing comparison | Selected CUDA inference passed with source inputs and complete outputs; Jittor vision encoding and native TurboMind generation run in separate processes |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `lmdeploy-official-batch-ddp` | Pinned batch_ddp.sh and separate first-token probe | Both runtimes produced 1,000 results; [batch summary](#adaptation-execution-lmdeploy-official-batch-ddp) |
+| `lmdeploy-official-mllm-tp` | Pinned mllm_tp.sh and CPU preprocessing probe | Both runtimes produced 1,000 results; [batch summary](#adaptation-execution-lmdeploy-official-mllm-tp) |
+
+<a id="adaptation-execution-lmdeploy-official-batch-ddp"></a>
+
+### Selected adapted batch: lmdeploy-official-batch-ddp
+
+Actual selected result: Both runtimes produced 1,000 results. Selected CUDA inference passed with source inputs and complete outputs.
+
+Configuration: Qwen2.5-1.5B-Instruct; 1,000 original Chinese Alpaca inputs; BF16, four RTX 4090 GPUs, DDP; Pinned Swift ff512877, LMDeploy 0.9.2.post1, task-local Jittor 2.0.2.
+
+Reference and tolerance: Native CUDA input order comparison and 4 of 4 independent PyTorch CUDA first-token matches.
+
+Actual tool / command boundary: Pinned batch_ddp.sh and separate first-token probe.
+
+Limit: Scope covers the recorded model, inputs, topology and TurboMind backend.
+
+[Bounded local evidence](cuda-evidence/lmdeploy-official-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-lmdeploy-official-mllm-tp"></a>
+
+### Selected adapted batch: lmdeploy-official-mllm-tp
+
+Actual selected result: Both runtimes produced 1,000 results. Selected CUDA inference passed with source inputs and complete outputs.
+
+Configuration: InternVL2.5-1B; 1,000 original CAPTCHA images with their original prompts; FP16, two RTX 4090 GPUs, TP; Pinned Swift ff512877, LMDeploy 0.8.0, task-local Jittor 2.0.2.
+
+Reference and tolerance: Native PyTorch CUDA vision encoder and TurboMind baseline with image order and preprocessing comparison.
+
+Actual tool / command boundary: Pinned mllm_tp.sh and CPU preprocessing probe.
+
+Limit: Jittor vision encoding and native TurboMind generation run in separate processes.
+
+[Bounded local evidence](cuda-evidence/lmdeploy-official-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-deploy-lora"></a>
 

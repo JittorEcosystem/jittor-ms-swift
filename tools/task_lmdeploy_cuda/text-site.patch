@@ -1,0 +1,30 @@
+--- a/lmdeploy/turbomind/turbomind.py
++++ b/lmdeploy/turbomind/turbomind.py
+@@ -33,7 +33,13 @@
+ # TODO: find another way import _turbomind
+ lmdeploy_dir = osp.split(lmdeploy.__file__)[0]
+ sys.path.append(osp.join(lmdeploy_dir, 'lib'))
+-import _turbomind as _tm  # noqa: E402
++from os import RTLD_DEEPBIND as _rtld_deepbind
++_turbomind_flags = sys.getdlopenflags()
++try:
++    sys.setdlopenflags(_turbomind_flags | _rtld_deepbind)
++    import _turbomind as _tm
++finally:
++    sys.setdlopenflags(_turbomind_flags)
+ 
+ logger = get_logger('lmdeploy')
+ 
+@@ -63,7 +69,11 @@
+     for k, v in tm_dict.items():
+         if v.type == _tm.DataType.TYPE_UINT32:
+             v = v.view(_tm.DataType.TYPE_INT32)
+-        ret[k] = torch.from_dlpack(v)
++        if 'jittor' in sys.modules:
++            from jittor import from_dlpack
++            ret[k] = from_dlpack(v)
++        else:
++            ret[k] = torch.from_dlpack(v)
+ 
+     return ret
+ 

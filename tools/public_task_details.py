@@ -7,6 +7,28 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'lmdeploy-official-batch-ddp': (
+        'Qwen2.5-1.5B-Instruct',
+        '1,000 original Chinese Alpaca inputs',
+        'BF16, four RTX 4090 GPUs, DDP',
+        'Pinned Swift ff512877, LMDeploy 0.9.2.post1, task-local Jittor 2.0.2',
+        'Native CUDA input order comparison and 4 of 4 independent PyTorch CUDA first-token matches',
+        'Pinned batch_ddp.sh and separate first-token probe',
+        'Both runtimes produced 1,000 results',
+        'Selected CUDA inference passed with source inputs and complete outputs',
+        'Scope covers the recorded model, inputs, topology and TurboMind backend',
+    ),
+    'lmdeploy-official-mllm-tp': (
+        'InternVL2.5-1B',
+        '1,000 original CAPTCHA images with their original prompts',
+        'FP16, two RTX 4090 GPUs, TP',
+        'Pinned Swift ff512877, LMDeploy 0.8.0, task-local Jittor 2.0.2',
+        'Native PyTorch CUDA vision encoder and TurboMind baseline with image order and preprocessing comparison',
+        'Pinned mllm_tp.sh and CPU preprocessing probe',
+        'Both runtimes produced 1,000 results',
+        'Selected CUDA inference passed with source inputs and complete outputs',
+        'Jittor vision encoding and native TurboMind generation run in separate processes',
+    ),
     'qwen3-demo-embedding-vl': (
         'Qwen3-VL-Embedding-2B',
         'Original text and text-with-JPEG requests, two 2048-dimensional embeddings',
@@ -420,6 +442,8 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('lmdeploy-official-batch-ddp', 'cuda-evidence/lmdeploy-official-cuda.md'),
+            ('lmdeploy-official-mllm-tp', 'cuda-evidence/lmdeploy-official-cuda.md'),
             ('paddleocr-vl16-215899', 'cuda-evidence/paddleocr-vl16-215899.json'),
             ('phi4-tuner-cuda', 'cuda-evidence/phi4-tuner-cuda13.md'),
             ('loss-scale-cuda', 'cuda-evidence/loss-scale-205134-205214.md'),
