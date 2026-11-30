@@ -16,6 +16,8 @@ QUANTIZE_TASK = 'examples/export/quantize'
 MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 VLLM_INFER_TASK = 'examples/infer/vllm'
+AGENT_INFER_TASK = 'examples/infer/demo_agent.py'
+AGENT_INFER_EVIDENCE = 'agent-demo-bf16-parity'
 AGENT_TRAIN_TASK = 'examples/train/agent'
 REFT_TASK = 'examples/train/tuners/reft'
 AGENT_DEPLOY_TASK = 'examples/deploy/agent'
@@ -140,7 +142,7 @@ PUBLISHED_OFFICIAL_CASES = {
         (f'{SELF_COGNITION_TASK}/{name}', SELF_COGNITION_EVIDENCE)
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb')
     ],
-    'examples/infer/demo_agent.py': [('examples/infer/demo_agent.py', 'agent-demo-official-default-bf16.md', 'infer')],
+    AGENT_INFER_TASK: [(AGENT_INFER_TASK, AGENT_INFER_EVIDENCE + '.en.md', 'infer')],
     'examples/deploy/reranker': [
         ('examples/deploy/reranker/server.sh', 'reranker-service-original-local.md', 'server.sh'),
         ('examples/deploy/reranker/client.py', 'reranker-service-original-local.md', 'client.py'),
@@ -176,6 +178,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
     EMBEDDING_SERVICE_TASK,
+    AGENT_INFER_TASK,
     THINK_MODEL_TASK,
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
@@ -303,8 +306,6 @@ def support(registry,titles,lock,english):
             if key == AGENT_TRAIN_TASK and dev == 'cuda' and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'partial':
                 verified = len({script for script, *_ in PUBLISHED_OFFICIAL_CASES[key]})
                 value = f'Partially verified · {verified}/5 cases' if english else f'部分验证 · {verified}/5 例'
-            if key=='examples/infer/demo_agent.py' and dev=='cuda':
-                value='Partially verified · 2 configurations' if english else '部分验证 · 2 配置'
             target = anchor(key)
             if (key == 'examples/infer/demo_vllm_reasoning_parser.py' and dev == 'cuda'
                     and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'tested'):
@@ -592,10 +593,16 @@ def validation(registry,titles,lock,english):
             if dev=='cuda' and key=='examples/custom' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/custom-qwen2-local.md)<br>['+('Original CPU dataset evidence' if english else '原例 CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
                 boundary=('A substitute Qwen2 training configuration passed L1–L4. The original dataset.py ran on CPU; the other seven linked examples remain unverified. Later SmolLM2 regressions failed and remain open. No full-row pass.' if english else '替代 Qwen2 训练配置限定 L1–L4 通过；原 dataset.py 在 CPU 运行通过；链接内其余七例仍未验证。后续 SmolLM2 回归失败保留，不作整行通过。')
-            if dev=='cuda' and key=='examples/infer/demo_agent.py' and record['status']=='partial':
-                selected=('Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; '+revision if english else 'Qwen2.5-1.5B BF16 官方默认 infer/infer_stream；旧 FP32 本地配置另计；'+revision)
-                evidence='['+('Official BF16 functional evidence' if english else '官方 BF16 功能证据')+'](cuda-evidence/agent-demo-official-default-bf16.md)<br>['+('Earlier FP32 evidence' if english else '早期 FP32 证据')+'](cuda-evidence/agent-demo-qwen25-local.md)'
-                boundary=('The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified.' if english else '官方默认 infer 与 infer_stream 分支在选定 CUDA 配置下功能断言通过、无 fallback。额外独立数值诊断单列失败，不作 L2 通过；L3 不适用，公开性能未测。Jittor 修复已交个人分支；其他模型及集成默认固定版本未验证。')
+            if dev == 'cuda' and key == AGENT_INFER_TASK and record['status'] == 'tested':
+                selected = ('Qwen2.5-1.5B-Instruct BF16, TransformersEngine, one RTX 4090'
+                            if english else 'Qwen2.5-1.5B-Instruct BF16、TransformersEngine、单张 RTX 4090')
+                label = 'Agent inference CUDA evidence' if english else 'Agent 推理 CUDA 证据'
+                page = AGENT_INFER_EVIDENCE + ('.en.md' if english else '.md')
+                evidence = f'[{label}](cuda-evidence/{page})'
+                boundary = ('Both default branches passed on the tested Jittor build with zero fallback. '
+                            'Independent PyTorch CUDA comparison covered 211 positions with zero argmax mismatches.'
+                            if english else '两条默认分支在已测 Jittor 构建上通过，CUDA fallback 为 0。'
+                            '独立 PyTorch CUDA 对照覆盖 211 个位置，最高分 token 全部一致。')
             if dev=='cuda' and key=='examples/deploy/reranker' and record['status']=='tested':
                 selected=('Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; '+revision if english else '原 BGE FP32 与 Qwen3-Reranker-0.6B BF16、Torch/vLLM CUDA、三个原入口；'+revision)
                 evidence='['+('Original service entrypoint evidence' if english else '原服务入口证据')+'](cuda-evidence/reranker-service-original-local.md)'
@@ -653,15 +660,21 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
+                if key == AGENT_INFER_TASK and not english:
+                    evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
                 fragment = '#' + anchor(item[2]) if len(item) == 3 else ''
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                lines.append('| [`'+script+'`]('+source_url+') | ['+('Bounded result' if english else '限定结果')+']('+evidence_link+fragment+') |')
-            if key=='examples/infer/demo_agent.py':
-                lines.append('| `infer_stream` (`demo_agent.py` branch) | ['+('Bounded result' if english else '限定结果')+'](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |')
+                label = ('Verified' if english else '已验证') if key == AGENT_INFER_TASK else (
+                    'Bounded result' if english else '限定结果')
+                lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
+            if key == AGENT_INFER_TASK:
+                label = 'Verified' if english else '已验证'
+                page = AGENT_INFER_EVIDENCE + ('.en.md' if english else '.md')
+                lines.append(f'| `infer_stream` (`demo_agent.py`) | [{label}](cuda-evidence/{page}#infer-stream) |')
             if key == 'examples/export/quantize':
                 lines += ['', ('See each evidence page for the commands, runtime configuration and scope of its result.' if english else '各脚本的运行命令、配置和验收范围见对应证据页。'), '']
             elif key in (AGENT_DEPLOY_TASK, 'examples/deploy/bert', 'examples/deploy/lora', 'examples/deploy/seq_cls'):

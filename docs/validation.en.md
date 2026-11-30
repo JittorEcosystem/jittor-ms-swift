@@ -2170,7 +2170,7 @@ The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-1.5B BF16 official default infer/infer_stream; earlier FP32 local configuration separate; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Official BF16 functional evidence](cuda-evidence/agent-demo-official-default-bf16.md)<br>[Earlier FP32 evidence](cuda-evidence/agent-demo-qwen25-local.md) | The official default infer and infer_stream branches passed selected CUDA functional assertions with no fallback. Optional independent numerical diagnostics failed separately and are not L2 passes; L3 does not apply and public performance is unmeasured. The Jittor fix is delivered on a personal branch; other models and integrated default pins are unverified. |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct BF16, TransformersEngine, one RTX 4090 | Verified · 1 configuration | [Agent inference CUDA evidence](cuda-evidence/agent-demo-bf16-parity.en.md) | A selected configuration passed on the Jittor/compat/Swift source pins recorded in its evidence. This covers only the recorded scope; the full L1–L4 suite and integrated package are not certified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2179,8 +2179,8 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Official entrypoint | Published result |
 |---|---|
-| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer) |
-| `infer_stream` (`demo_agent.py` branch) | [Bounded result](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |
+| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [Verified](cuda-evidence/agent-demo-bf16-parity.en.md#infer) |
+| `infer_stream` (`demo_agent.py`) | [Verified](cuda-evidence/agent-demo-bf16-parity.en.md#infer-stream) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |

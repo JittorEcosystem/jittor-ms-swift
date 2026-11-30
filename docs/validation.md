@@ -2170,7 +2170,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-1.5B BF16 官方默认 infer/infer_stream；旧 FP32 本地配置另计；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [官方 BF16 功能证据](cuda-evidence/agent-demo-official-default-bf16.md)<br>[早期 FP32 证据](cuda-evidence/agent-demo-qwen25-local.md) | 官方默认 infer 与 infer_stream 分支在选定 CUDA 配置下功能断言通过、无 fallback。额外独立数值诊断单列失败，不作 L2 通过；L3 不适用，公开性能未测。Jittor 修复已交个人分支；其他模型及集成默认固定版本未验证。 |
+| NVIDIA / CUDA | Qwen2.5-1.5B-Instruct BF16、TransformersEngine、单张 RTX 4090 | 已验证 · 1 配置 | [Agent 推理 CUDA 证据](cuda-evidence/agent-demo-bf16-parity.md) | 选定配置按其证据所登记的 Jittor/compat/Swift 版本通过；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2179,8 +2179,8 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 官方入口 | 已公开结果 |
 |---|---|
-| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [限定结果](cuda-evidence/agent-demo-official-default-bf16.md#infer) |
-| `infer_stream` (`demo_agent.py` branch) | [限定结果](cuda-evidence/agent-demo-official-default-bf16.md#infer-stream) |
+| [`examples/infer/demo_agent.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_agent.py) | [已验证](cuda-evidence/agent-demo-bf16-parity.md#infer) |
+| `infer_stream` (`demo_agent.py`) | [已验证](cuda-evidence/agent-demo-bf16-parity.md#infer-stream) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
