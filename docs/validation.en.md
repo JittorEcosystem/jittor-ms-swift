@@ -2251,19 +2251,61 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | Partially verified | [Bounded CUDA evidence](cuda-evidence/embedding-infer-qwen2-local.md) | Only the text function with a substitute Qwen2 checkpoint passed L1/L4. The exact-output comparison reused the same Swift engine, so independent native L2 is pending. L3 does not apply; original Qwen3 and default visual branch are unverified. |
+| NVIDIA / CUDA | Qwen3-VL-Embedding-2B BF16, Qwen3-Embedding-4B FP16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 2 configurations | [Original CUDA embedding evidence](cuda-evidence/qwen3-demo-embedding-cuda.md)<br>[Separate adapted batch: qwen3-demo-embedding-vl](#adaptation-execution-qwen3-demo-embedding-vl)<br>[Separate adapted batch: qwen3-demo-embedding-text](#adaptation-execution-qwen3-demo-embedding-text)<br>[Separate adapted batch: embedding-infer-qwen2-text](#adaptation-execution-embedding-infer-qwen2-text) | Both original branches passed on one RTX 4090 each with FlashAttention 2 and independent CUDA PyTorch vector and score comparisons. The result covers the recorded task-local runtime. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/infer/demo_embedding.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_embedding.py) | [Bounded result](cuda-evidence/qwen3-demo-embedding-cuda.md) |
 Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `embedding-infer-qwen2-text` | Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B, Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings, FP32 eager; original example FP16 and flash_attention_2, Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime | Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent | L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function; Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim |
+| `qwen3-demo-embedding-vl` | Qwen3-VL-Embedding-2B, Original text and text-with-JPEG requests, two 2048-dimensional embeddings, BF16, FlashAttention 2, one RTX 4090, Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13 | Independent native PyTorch CUDA, cosine 0.999321, max abs 0.003174, score abs 0.008539 | L1, L2 and L4 passed. L3 is inapplicable to stateless inference; Scope covers the recorded original inputs, model, precision and task-local runtime |
+| `qwen3-demo-embedding-text` | Qwen3-Embedding-4B, Original capital-of-China query and passage, two 2560-dimensional embeddings, FP16, FlashAttention 2, one RTX 4090, Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13 | Independent native PyTorch CUDA, cosine 0.999997, max abs 0.000427, score abs 0.000600 | L1, L2 and L4 passed. L3 is inapplicable to stateless inference; Scope covers the recorded original inputs, model, precision and task-local runtime |
+| `embedding-infer-qwen2-text` | Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B, Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings, FP32 eager; original example FP16 and flash_attention_2, Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime | Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent | L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function; The historical batch covers the substituted local checkpoint and same-engine consistency |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
+| `qwen3-demo-embedding-vl` | Pinned demo_embedding.py entry run_qwen3_vl_emb. Execution details in the linked evidence | Single-GPU CUDA exited zero with the vector and original dot-product assertions passed; [batch summary](#adaptation-execution-qwen3-demo-embedding-vl) |
+| `qwen3-demo-embedding-text` | Pinned demo_embedding.py entry run_qwen3_emb. Execution details in the linked evidence | Single-GPU CUDA exited zero with the vector and original dot-product assertions passed; [batch summary](#adaptation-execution-qwen3-demo-embedding-text) |
 | `embedding-infer-qwen2-text` | Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private | One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only; [batch summary](#adaptation-execution-embedding-infer-qwen2-text) |
+
+<a id="adaptation-execution-qwen3-demo-embedding-vl"></a>
+
+### Selected adapted batch: qwen3-demo-embedding-vl
+
+Actual selected result: Single-GPU CUDA exited zero with the vector and original dot-product assertions passed. L1, L2 and L4 passed. L3 is inapplicable to stateless inference.
+
+Configuration: Qwen3-VL-Embedding-2B; Original text and text-with-JPEG requests, two 2048-dimensional embeddings; BF16, FlashAttention 2, one RTX 4090; Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13.
+
+Reference and tolerance: Independent native PyTorch CUDA, cosine 0.999321, max abs 0.003174, score abs 0.008539.
+
+Actual tool / command boundary: Pinned demo_embedding.py entry run_qwen3_vl_emb. Execution details in the linked evidence.
+
+Limit: Scope covers the recorded original inputs, model, precision and task-local runtime.
+
+[Bounded local evidence](cuda-evidence/qwen3-demo-embedding-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-qwen3-demo-embedding-text"></a>
+
+### Selected adapted batch: qwen3-demo-embedding-text
+
+Actual selected result: Single-GPU CUDA exited zero with the vector and original dot-product assertions passed. L1, L2 and L4 passed. L3 is inapplicable to stateless inference.
+
+Configuration: Qwen3-Embedding-4B; Original capital-of-China query and passage, two 2560-dimensional embeddings; FP16, FlashAttention 2, one RTX 4090; Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13.
+
+Reference and tolerance: Independent native PyTorch CUDA, cosine 0.999997, max abs 0.000427, score abs 0.000600.
+
+Actual tool / command boundary: Pinned demo_embedding.py entry run_qwen3_emb. Execution details in the linked evidence.
+
+Limit: Scope covers the recorded original inputs, model, precision and task-local runtime.
+
+[Bounded local evidence](cuda-evidence/qwen3-demo-embedding-cuda.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="adaptation-execution-embedding-infer-qwen2-text"></a>
 
@@ -2277,7 +2319,7 @@ Reference and tolerance: Fresh-engine and direct same-Swift-TransformersEngine c
 
 Actual tool / command boundary: Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private.
 
-Limit: Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim.
+Limit: The historical batch covers the substituted local checkpoint and same-engine consistency.
 
 [Bounded local evidence](cuda-evidence/embedding-infer-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 

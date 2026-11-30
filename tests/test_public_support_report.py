@@ -83,7 +83,10 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 42
+    assert len(details) == 44
+    assert {row['id'] for row in details
+            if row['task'] == report.EMBEDDING_INFER_TASK and row['device'] == 'cuda'} == {
+                'embedding-infer-qwen2-text', 'qwen3-demo-embedding-vl', 'qwen3-demo-embedding-text'}
     assert any(row['id'] == 'transformers-bert-official-cuda' and row['task'] == 'examples/infer/transformers' and row['device'] == 'cuda' for row in details)
     assert any(row['id'] == 'merge-lora-simpo-cpu' and row['task'] == 'examples/export/merge_lora.sh' and row['device'] == 'cpu' for row in details)
     for english in (False, True):

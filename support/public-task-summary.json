@@ -1016,15 +1016,19 @@
     "examples/infer/demo_embedding.py": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
+          "status": "tested",
+          "config_count": 2,
           "configurations": [
             {
-              "model": "Qwen2-0.5B",
-              "precision": "FP32"
+              "model": "Qwen3-VL-Embedding-2B",
+              "precision": "BF16"
+            },
+            {
+              "model": "Qwen3-Embedding-4B",
+              "precision": "FP16"
             }
           ],
-          "source_version": "earlier-swift"
+          "source_version": "pinned-swift"
         }
       }
     },

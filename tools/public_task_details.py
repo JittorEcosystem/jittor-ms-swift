@@ -7,6 +7,28 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'qwen3-demo-embedding-vl': (
+        'Qwen3-VL-Embedding-2B',
+        'Original text and text-with-JPEG requests, two 2048-dimensional embeddings',
+        'BF16, FlashAttention 2, one RTX 4090',
+        'Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13',
+        'Independent native PyTorch CUDA, cosine 0.999321, max abs 0.003174, score abs 0.008539',
+        'Pinned demo_embedding.py entry run_qwen3_vl_emb. Execution details in the linked evidence',
+        'Single-GPU CUDA exited zero with the vector and original dot-product assertions passed',
+        'L1, L2 and L4 passed. L3 is inapplicable to stateless inference',
+        'Scope covers the recorded original inputs, model, precision and task-local runtime',
+    ),
+    'qwen3-demo-embedding-text': (
+        'Qwen3-Embedding-4B',
+        'Original capital-of-China query and passage, two 2560-dimensional embeddings',
+        'FP16, FlashAttention 2, one RTX 4090',
+        'Pinned Swift ff512877, Transformers 4.57.6, task-local Jittor 2.0.2, CUDA 13',
+        'Independent native PyTorch CUDA, cosine 0.999997, max abs 0.000427, score abs 0.000600',
+        'Pinned demo_embedding.py entry run_qwen3_emb. Execution details in the linked evidence',
+        'Single-GPU CUDA exited zero with the vector and original dot-product assertions passed',
+        'L1, L2 and L4 passed. L3 is inapplicable to stateless inference',
+        'Scope covers the recorded original inputs, model, precision and task-local runtime',
+    ),
     'phi4-tuner-cuda': (
         'Phi-4-multimodal-instruct',
         'Official handwritten LaTeX OCR, DummyTuner, 16 microbatches per update, four workers',
@@ -294,7 +316,7 @@ ENGLISH = {
         'One multimodal input only; this is the default function when the fixed file runs directly. The flash_attention_2 API uses a task-local math backend, without a native fused FA2 claim. A native SDPA comparison exceeded the 0.01 tolerance; independent eager passed without changing it. Other inputs and broader core checks are outside this acceptance'),
     'custom-qwen2-bounded': ('Qwen2-0.5B local substitute', 'Task-local custom model, dataset and template; three training updates, checkpoint reload and two resumed updates', 'FP32', 'Swift ff512877 / 4.5.2; task-local runtime, not repository default pins', 'Independent native comparison with matched dropout: loss and logits under 0.005, two gradients under 0.02; observed scaled errors at most 3.03e-6', 'Public Swift sft CLI via a task-local runner; strict test_public_custom_cuda.py::test_custom_public_cli_checkpoint_cuda; machine-specific command private', 'One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; fresh-process reload passed', 'Substitute configuration L1/L2/L3/L4 passed; not an original official recipe', 'Original dataset.py passed separately on CPU; seven other official cases remain unverified. Earlier and later failures retained'),
     'agent-demo-qwen25-direct': ('Local Qwen2.5-1.5B-Instruct substitute', 'Fixed Beijing weather-tool request and response; infer and infer_stream functions', 'FP32', 'Official Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 and core 507742d', 'Tool name, arguments and local response asserted; independent native numerical logits absent; L2 open', 'Pinned demo_agent.py direct functions via task-local test_agent_demo_local.py::test_agent_weather_tool_both_modes; full machine command private', 'One selected CUDA test passed, zero failed or skipped, exit 0, fallback 0; four tool interactions', 'L1/L4 bounded pass; L2 pending; L3 not applicable to inference-only function', 'Original larger model, HTTP deployment, live tools and other locations unverified; earlier L2 gap retained'),
-    'embedding-infer-qwen2-text': ('Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B', 'Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings', 'FP32 eager; original example FP16 and flash_attention_2', 'Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime', 'Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent', 'Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private', 'One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only', 'L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function', 'Original Qwen3 weights and default Qwen3-VL image branch untested; no HTTP service or semantic-quality claim'),
+    'embedding-infer-qwen2-text': ('Qwen2-0.5B local embedding checkpoint substituted for original Qwen3-Embedding-4B', 'Two fixed public text inputs through run_qwen3_emb; two finite 896-dimensional embeddings', 'FP32 eager; original example FP16 and flash_attention_2', 'Public demo file matches ff512877, but tested installed Swift source is earlier 88d72795; task-local runtime', 'Fresh-engine and direct same-Swift-TransformersEngine comparisons had zero difference at rtol 1e-5, atol 1e-6; independent native PyTorch L2 absent', 'Public run_qwen3_emb via task-local test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda; full machine command private', 'One selected CUDA test passed, zero failed or skipped, exit 0 and fallback 0; same-engine consistency only', 'L1/L4 bounded pass; independent L2 pending; L3 not applicable to inference-only function', 'The historical batch covers the substituted local checkpoint and same-engine consistency'),
     'quantize-bnb-reward-nf4': (
         'Original public Shanghai_AI_Laboratory/internlm2-1_8b-reward weights',
         'First 1000 public alpaca-gpt4-data-zh rows with max_batch_size 16; two fixed Chinese texts for independent numerical comparison',
@@ -410,6 +432,8 @@ def load_details(task_keys):
             ('reranker-qwen3-vl-visual', 'cuda-evidence/reranker-infer-qwen3-vl-local.md'),
             ('custom-qwen2-bounded', 'cuda-evidence/custom-qwen2-local.md'),
             ('agent-demo-qwen25-direct', 'cuda-evidence/agent-demo-qwen25-local.md'),
+            ('qwen3-demo-embedding-vl', 'cuda-evidence/qwen3-demo-embedding-cuda.md'),
+            ('qwen3-demo-embedding-text', 'cuda-evidence/qwen3-demo-embedding-cuda.md'),
             ('embedding-infer-qwen2-text', 'cuda-evidence/embedding-infer-qwen2-local.md'),
             ('quantize-bnb-qwen2-nf4', 'cuda-evidence/quantize-bnb-qwen2-local.md'),
             ('quantize-bnb-qwen25-nf4', 'cuda-evidence/quantize-bnb-qwen25-local.md'),

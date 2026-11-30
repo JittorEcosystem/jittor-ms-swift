@@ -2251,19 +2251,61 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/88d727951203256baa564c643c651b6f8d90fd7e) | 部分验证 | [CUDA 限定证据](cuda-evidence/embedding-infer-qwen2-local.md) | 仅替代 Qwen2 权重的文本函数限定 L1/L4 通过；零差对照复用了同一 Swift 引擎，独立原生 L2 待补；L3 不适用，原 Qwen3 与默认视觉分支未验证。 |
+| NVIDIA / CUDA | Qwen3-VL-Embedding-2B BF16, Qwen3-Embedding-4B FP16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 2 配置 | [原版嵌入 CUDA 验收证据](cuda-evidence/qwen3-demo-embedding-cuda.md)<br>[另行适配批次: qwen3-demo-embedding-vl](#adaptation-execution-qwen3-demo-embedding-vl)<br>[另行适配批次: qwen3-demo-embedding-text](#adaptation-execution-qwen3-demo-embedding-text)<br>[另行适配批次: embedding-infer-qwen2-text](#adaptation-execution-embedding-infer-qwen2-text) | 两个原版分支分别在单张 RTX 4090 上通过 FlashAttention 2 推理及独立 CUDA PyTorch 向量与得分对照，范围为所登记的任务局部运行时。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/infer/demo_embedding.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_embedding.py) | [限定结果](cuda-evidence/qwen3-demo-embedding-cuda.md) |
 已选配置：
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `embedding-infer-qwen2-text` | 本地 Qwen2-0.5B 嵌入 checkpoint，替代原 Qwen3-Embedding-4B, 两条固定公开文本调用 run_qwen3_emb；两条有限 896 维向量, FP32 eager；原示例为 FP16 和 flash_attention_2, 公开示例文件与固定 ff512877 一致，但实际安装 Swift 源码为较早的 88d72795；任务局部运行时 | 新引擎重复与同一 Swift TransformersEngine 直接对照零差，rtol 1e-5、atol 1e-6；缺独立原生 PyTorch L2 | L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用; 原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量 |
+| `qwen3-demo-embedding-vl` | Qwen3-VL-Embedding-2B, 原默认文本与原 JPEG 图文输入，两条 2048 维向量, BF16、FlashAttention 2、单张 RTX 4090, 固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13 | 独立原生 PyTorch CUDA，cosine 0.999321, max abs 0.003174, score abs 0.008539 | L1、L2、L4 通过，无状态推理 L3 不适用; 覆盖登记的原始输入、模型、精度和任务局部运行时 |
+| `qwen3-demo-embedding-text` | Qwen3-Embedding-4B, 原北京首都查询与对应文本，两条 2560 维向量, FP16、FlashAttention 2、单张 RTX 4090, 固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13 | 独立原生 PyTorch CUDA，cosine 0.999997, max abs 0.000427, score abs 0.000600 | L1、L2、L4 通过，无状态推理 L3 不适用; 覆盖登记的原始输入、模型、精度和任务局部运行时 |
+| `embedding-infer-qwen2-text` | 本地 Qwen2-0.5B 嵌入 checkpoint，替代原 Qwen3-Embedding-4B, 两条固定公开文本调用 run_qwen3_emb；两条有限 896 维向量, FP32 eager；原示例为 FP16 和 flash_attention_2, 公开示例文件与固定 ff512877 一致，但实际安装 Swift 源码为较早的 88d72795；任务局部运行时 | 新引擎重复与同一 Swift TransformersEngine 直接对照零差，rtol 1e-5、atol 1e-6；缺独立原生 PyTorch L2 | L1/L4 限定通过；独立 L2 待补；纯推理 L3 不适用; 该历史批次采用替代权重，覆盖本地文本函数及同引擎一致性 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
+| `qwen3-demo-embedding-vl` | 固定 demo_embedding.py 的 run_qwen3_vl_emb 入口，作业信息见验收证据 | 单卡 CUDA 退出 0，向量和原始点积断言均通过; [批次摘要](#adaptation-execution-qwen3-demo-embedding-vl) |
+| `qwen3-demo-embedding-text` | 固定 demo_embedding.py 的 run_qwen3_emb 入口，作业信息见验收证据 | 单卡 CUDA 退出 0，向量和原始点积断言均通过; [批次摘要](#adaptation-execution-qwen3-demo-embedding-text) |
 | `embedding-infer-qwen2-text` | 公开 run_qwen3_emb 函数，经任务局部 test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda；机器专用命令仓外保留 | 选定单卡 CUDA 1 通过、0 失败、0 跳过、退出 0、fallback 0；仅同引擎一致性; [批次摘要](#adaptation-execution-embedding-infer-qwen2-text) |
+
+<a id="adaptation-execution-qwen3-demo-embedding-vl"></a>
+
+### 选定适配批次：qwen3-demo-embedding-vl
+
+实际选定结果：单卡 CUDA 退出 0，向量和原始点积断言均通过. L1、L2、L4 通过，无状态推理 L3 不适用.
+
+配置：Qwen3-VL-Embedding-2B; 原默认文本与原 JPEG 图文输入，两条 2048 维向量; BF16、FlashAttention 2、单张 RTX 4090; 固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13.
+
+对照与容差：独立原生 PyTorch CUDA，cosine 0.999321, max abs 0.003174, score abs 0.008539.
+
+实际工具 / 命令边界：固定 demo_embedding.py 的 run_qwen3_vl_emb 入口，作业信息见验收证据.
+
+限制：覆盖登记的原始输入、模型、精度和任务局部运行时.
+
+[本地限定证据](cuda-evidence/qwen3-demo-embedding-cuda.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-qwen3-demo-embedding-text"></a>
+
+### 选定适配批次：qwen3-demo-embedding-text
+
+实际选定结果：单卡 CUDA 退出 0，向量和原始点积断言均通过. L1、L2、L4 通过，无状态推理 L3 不适用.
+
+配置：Qwen3-Embedding-4B; 原北京首都查询与对应文本，两条 2560 维向量; FP16、FlashAttention 2、单张 RTX 4090; 固定 Swift ff512877，Transformers 4.57.6，任务局部 Jittor 2.0.2，CUDA 13.
+
+对照与容差：独立原生 PyTorch CUDA，cosine 0.999997, max abs 0.000427, score abs 0.000600.
+
+实际工具 / 命令边界：固定 demo_embedding.py 的 run_qwen3_emb 入口，作业信息见验收证据.
+
+限制：覆盖登记的原始输入、模型、精度和任务局部运行时.
+
+[本地限定证据](cuda-evidence/qwen3-demo-embedding-cuda.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="adaptation-execution-embedding-infer-qwen2-text"></a>
 
@@ -2277,7 +2319,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 实际工具 / 命令边界：公开 run_qwen3_emb 函数，经任务局部 test_demo_embedding_public.py::test_public_demo_embedding_text_entry_cuda；机器专用命令仓外保留.
 
-限制：原 Qwen3 权重和默认 Qwen3-VL 图像分支未验证；不代表 HTTP 服务或语义质量.
+限制：该历史批次采用替代权重，覆盖本地文本函数及同引擎一致性.
 
 [本地限定证据](cuda-evidence/embedding-infer-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 

@@ -1,0 +1,75 @@
+{
+  "vl": {
+    "dtype": "torch.bfloat16",
+    "attention": "flash_attention_2",
+    "vectors": [
+      {
+        "dimension": 2048,
+        "cosine": 0.9997993507309451,
+        "max_abs_error": 0.0015869140625
+      },
+      {
+        "dimension": 2048,
+        "cosine": 0.999320634087691,
+        "max_abs_error": 0.003173828125
+      }
+    ],
+    "pytorch_score": 0.713466465473175,
+    "jittor_score": 0.7220050692558289,
+    "score_abs_error": 0.008538603782653809,
+    "step": "215378.0",
+    "node": "cscg-qh15",
+    "gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "exit_code": "0:0",
+    "model": "Qwen/Qwen3-VL-Embedding-2B",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "script_sha256": "796be1b797e6cd416d67e9cbb9eaf6b6a0df0efc9077f5bfafb3f9a1d55031fd",
+    "runtime_bundle_sha256": "e01e2bf9193c3b8d017694cb43b6de5adb25d5a21c50c96ce4bf504624222631",
+    "parameter_dtypes": {
+      "torch.bfloat16": 625
+    },
+    "native_torch": "2.11.0+cu130",
+    "jittor_torch": "2.0.2",
+    "transformers": "4.57.6",
+    "native_artifact_sha256": "4c3c0ba433a12dbfb5356c98bcd82712ba30046a1a6df4f65d9f3046c0864fb9",
+    "jittor_artifact_sha256": "b2d3d79a36bf15d2d3ccb923a8698294b40abee43c88f6b3d977bbaaebb0332b",
+    "image_sha256": "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+  },
+  "text": {
+    "dtype": "torch.float16",
+    "attention": "flash_attention_2",
+    "vectors": [
+      {
+        "dimension": 2560,
+        "cosine": 0.999996508433172,
+        "max_abs_error": 0.00042724609375
+      },
+      {
+        "dimension": 2560,
+        "cosine": 0.9999977363572139,
+        "max_abs_error": 0.000213623046875
+      }
+    ],
+    "pytorch_score": 0.7535708546638489,
+    "jittor_score": 0.7541709542274475,
+    "score_abs_error": 0.0006000995635986328,
+    "step": "215379.0",
+    "node": "cscg-qh15",
+    "gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "exit_code": "0:0",
+    "model": "Qwen/Qwen3-Embedding-4B",
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "script_sha256": "796be1b797e6cd416d67e9cbb9eaf6b6a0df0efc9077f5bfafb3f9a1d55031fd",
+    "runtime_bundle_sha256": "e01e2bf9193c3b8d017694cb43b6de5adb25d5a21c50c96ce4bf504624222631",
+    "parameter_dtypes": {
+      "torch.float16": 398
+    },
+    "native_torch": "2.11.0+cu130",
+    "jittor_torch": "2.0.2",
+    "transformers": "4.57.6",
+    "native_artifact_sha256": "6c4447d99462b76903147830ca24aa418bd4ca359e380744884dc9258bcf86c0",
+    "jittor_artifact_sha256": "67ef061e65e57f19d8e630208902f02ecef77875fc90021cf07d3e9c4ad26305"
+  }
+}
