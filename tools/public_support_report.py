@@ -17,6 +17,7 @@ MLLM_TASK = 'examples/infer/demo_mllm.py'
 MLLM_EVIDENCE = 'demo-mllm-dual-cuda-208861'
 VLLM_INFER_TASK = 'examples/infer/vllm'
 AGENT_TRAIN_TASK = 'examples/train/agent'
+REFT_TASK = 'examples/train/tuners/reft'
 AGENT_DEPLOY_TASK = 'examples/deploy/agent'
 AGENT_DEPLOY_EVIDENCE = 'agent-deploy-214691.md'
 THINK_MODEL_TASK = 'examples/train/think_model'
@@ -126,7 +127,11 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/infer/sglang/demo.sh', 'sglang-demo-201406.md'),
         ('examples/infer/sglang/tp.sh', 'sglang-tp-201477.md'),
     ],
-    'examples/train/tuners/reft': [('examples/train/tuners/reft/train.sh', 'reft-201194.md'), ('examples/train/tuners/reft/train.sh', 'reft-qwen25-eager-200571.md')],
+    REFT_TASK: [
+        (f'{REFT_TASK}/train.sh', 'reft-201194.md'),
+        (f'{REFT_TASK}/train.sh', 'reft-resume-214806.md'),
+        (f'{REFT_TASK}/train.sh', 'reft-qwen25-eager-200571.md'),
+    ],
     'examples/eval/vlm': [
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
@@ -155,6 +160,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    REFT_TASK,
     AGENT_DEPLOY_TASK,
     MLLM_TASK,
     'examples/train/plugins/loss_scale.sh',
@@ -530,10 +536,15 @@ def validation(registry,titles,lock,english):
                 selected=('Qwen2.5-VL-7B-Instruct BF16 LoRA, two RTX 4090 GPUs, ZeRO-2, RLAIF-V' if english else 'Qwen2.5-VL-7B-Instruct BF16 LoRA、双张 RTX 4090、ZeRO-2、RLAIF-V')
                 evidence='['+('Official LoRA training evidence' if english else '官方 LoRA 训练证据')+'](cuda-evidence/multimodal-dpo-lora-205724-208492.md)'
                 boundary=('Official lora.sh completed 1,238 updates and final evaluation with a verified two-rank checkpoint and resume. The official four-GPU full.sh awaits validation.' if english else '官方 lora.sh 完成 1,238 步、最终评估和双卡续训与检查点验收。官方四卡 full.sh 待验证。')
-            if dev=='cuda' and key=='examples/train/tuners/reft' and record['status']=='partial':
+            if dev == 'cuda' and key == REFT_TASK and record['status'] == 'tested':
                 selected=('Qwen2.5-7B-Instruct BF16, one RTX 4090, 28 rank-4 LoReFT interventions, eager attention' if english else 'Qwen2.5-7B-Instruct BF16、单张 RTX 4090、28 层 rank-4 LoReFT 干预、eager attention')
-                evidence='['+('Full-epoch CUDA evidence' if english else '完整轮次 CUDA 证据')+'](cuda-evidence/reft-201194.md)'
-                boundary=('All 63 updates and checkpoint reload passed against native PyTorch with the task-specific runtime patches. Default repository pins remain unverified.' if english else '任务专用补丁配置下，63 次更新和 checkpoint 重载均通过原生 PyTorch 对照。仓库默认固定版本仍待验证。')
+                full = 'Full-epoch receipt' if english else '完整轮次回执'
+                resumed = 'Resume receipt' if english else '续训回执'
+                reproduce = 'Reproduction' if english else '复现入口'
+                evidence = (f'[{full}](cuda-evidence/reft-201194.md) · [{resumed}](cuda-evidence/reft-resume-214806.md)'
+                            f' · [{reproduce}](../tools/task_reft_cuda/run.sh)')
+                boundary = ('63 updates, fresh adapter reload and exact step-1 state restoration passed on the patched stack. Resumed loss met the PyTorch tolerance. The stricter same-backend diagnostic and unpatched default stack remain open.' if english
+                            else '补丁栈通过 63 次更新、独立 adapter 重载及第 1 步状态精确恢复。续训 loss 通过 PyTorch 对照阈值。同后端严格诊断和未打补丁的默认栈仍待解决。')
             if dev=='cuda' and key=='examples/train/multimodal/audio.sh' and record['status']=='tested':
                 selected=('Qwen2-Audio-7B-Instruct BF16 LoRA, one RTX 4090, AISHELL-1 validation' if english else 'Qwen2-Audio-7B-Instruct BF16 LoRA、单张 RTX 4090、AISHELL-1 validation')
                 evidence='['+('Single-GPU training evidence' if english else '单卡训练证据')+'](cuda-evidence/aishell-audio-sft-200465-200735.md)'
@@ -654,7 +665,7 @@ def validation(registry,titles,lock,english):
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
-        if recorded and key!=SELF_COGNITION_TASK:
+        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
                       '|---|---|---|---|']
