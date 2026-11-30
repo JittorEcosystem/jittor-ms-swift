@@ -1,0 +1,58 @@
+{
+  "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_entrypoint": "examples/train/tuners/reft/train.sh",
+  "hardware": "1 RTX 4090",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "model_revision": "077a6aff06a7d75066ecc3abe12ce0d673873603",
+  "dataset": "swift/self-cognition#1000",
+  "dataset_sha256": "e7b66784f02361cfa0ad4635dae12c0f810d197c22ac89a4b7837195dc4b7b23",
+  "jittor": {
+    "source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "version": "2.0.2",
+    "compat": "2.0.2",
+    "task_patch": "reft-201194/jittor.patch"
+  },
+  "full_epoch": {
+    "step": "201194.0",
+    "status": "COMPLETED",
+    "exit_code": "0:0",
+    "optimizer_updates": 63,
+    "matched_microbatches": 1000,
+    "max_absolute_loss_difference": 0.0169945061,
+    "fresh_process_adapter_reload": true
+  },
+  "resume": {
+    "native": "214754.0",
+    "jittor_uninterrupted": "214783.0",
+    "jittor_audited_resume": "214806.0",
+    "jittor_audited_resume_exit_code": "0:0",
+    "checkpoint_step": 1,
+    "final_step": 2,
+    "exact_rotation_and_intervention_boundary_layers": 28,
+    "exact_optimizer_slots": 84,
+    "exact_scheduler_state": true,
+    "optimizer_uses_original_householder_coordinates": true,
+    "cuda_backend_fallback_policy": "error",
+    "householder_internal_accumulation": "float64",
+    "comparison": {
+      "matched_microbatches": 16,
+      "native_parity_atol": 0.02,
+      "native_parity_rtol": 0.02,
+      "max_absolute_loss_difference_vs_native": {
+        "jittor_full": 0.01585814356803894,
+        "jittor_resumed": 0.018130868673324585
+      },
+      "jittor_continuous_vs_resume_loss_max_abs": 0.005681812763214111,
+      "stricter_same_backend_threshold": 0.002,
+      "stricter_same_backend_threshold_passed": false
+    }
+  },
+  "source_digests_sha256": {
+    "jittor-full-214783.microbatches.boundary.json": "c7133667167c00fbe8f766a0b4df243e42d595b8f876026c3955ea4b9278bebe",
+    "jittor-full-214783.microbatches.jsonl": "38824afdec37fa3ba336fc9e0de68ad348352fd69af87348eaae76e6296666f1",
+    "jittor-verified-214806.microbatches.boundary.json": "c7133667167c00fbe8f766a0b4df243e42d595b8f876026c3955ea4b9278bebe",
+    "jittor-verified-214806.microbatches.jsonl": "3f8d656688d4e21cdc4963e93f294c26140e4085911117700d231e8d1469234f",
+    "native-full-214754.microbatches.jsonl": "90083058e5f85736b6deb5808a8f5e8dcd0d04158da25bb204c01457e42ada9e",
+    "native-resumed-214754.microbatches.jsonl": "47adc281e406648ae874be95688e638a2b59e57612607f12a62dcc40ebe7b253"
+  }
+}

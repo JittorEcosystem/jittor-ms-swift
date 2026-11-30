@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+import os
+import sys
+
+args = sys.argv[1:]
+assert args[0] == "sft"
+for flag, expected, local in (
+    ("--model", "Qwen/Qwen2.5-7B-Instruct", os.environ["REFT_MODEL_DIR"]),
+    ("--dataset", "swift/self-cognition#1000", "t04_official_self_cognition#1000"),
+):
+    idx = args.index(flag) + 1
+    assert args[idx] == expected
+    args[idx] = local
+args += ["--model_type", "qwen2", "--template", "qwen2_5", "--reft_layer_key", "model.layers", "--output_dir", os.environ["REFT_OUTPUT"],
+         "--attn_impl", "eager", "--dataloader_num_workers", "0",
+         "--dataset_shuffle", "false", "--train_dataloader_shuffle", "false",
+         "--external_plugins", os.environ["REFT_DATASET_AUDIT"], os.environ["REFT_ROTATION_AUDIT"]]
+args += ["--max_steps", "2", "--save_steps", "1", "--logging_steps", "1"]
+if "REFT_RESUME_FROM" in os.environ:
+    args += ["--resume_from_checkpoint", os.environ["REFT_RESUME_FROM"]]
+os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["REFT_GPU_MASK"]
+python = os.environ["REFT_RUN_PYTHON"]
+os.execv(python, [python, "-u", "-m", "swift.cli.main", *args])
