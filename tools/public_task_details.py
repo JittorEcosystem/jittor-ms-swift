@@ -29,6 +29,16 @@ ENGLISH = {
         'L1, L2 and L4 passed. L3 is inapplicable to stateless inference',
         'Scope covers the recorded original inputs, model, precision and task-local runtime',
     ),
+    'paddleocr-vl16-215899': (
+        'PaddleOCR-VL-1.6',
+        'Official handwritten LaTeX OCR subset of 2,000 examples, padding-free batches and four workers',
+        'BF16 LoRA on one RTX 4090',
+        'Swift ff512877, Transformers 5.2.0, Jittor 2.0.2 and the task compatibility patch',
+        'PyTorch job 215005 completed the same recipe; final eval loss 0.200090 versus 0.200255',
+        'Pinned train.sh through the published PaddleOCR runner',
+        'Job 215899 completed all 125 updates and three evaluations with zero fallbacks',
+        'Selected workflow, task quality, multi-step updates and final checkpoint passed',
+        'Fresh-process resume and synchronized performance were unmeasured'),
     'phi4-tuner-cuda': (
         'Phi-4-multimodal-instruct',
         'Official handwritten LaTeX OCR, DummyTuner, 16 microbatches per update, four workers',
@@ -410,6 +420,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('paddleocr-vl16-215899', 'cuda-evidence/paddleocr-vl16-215899.json'),
             ('phi4-tuner-cuda', 'cuda-evidence/phi4-tuner-cuda13.md'),
             ('loss-scale-cuda', 'cuda-evidence/loss-scale-205134-205214.md'),
             ('qwen3-reasoning-parser-201895', 'cuda-evidence/qwen3-reasoning-parser-201895.json'),

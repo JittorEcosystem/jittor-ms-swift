@@ -1,0 +1,273 @@
+--- a/jittor/compat/shim/backends/flash_attention/adapter.py
++++ b/jittor/compat/shim/backends/flash_attention/adapter.py
+@@ -252,10 +252,16 @@
+         wl, wr = _facade._window_size_pair(kwargs.get("window_size", window_size))
+         if softmax_scale is None:
+             softmax_scale = q.shape[-1] ** -0.5
++        if causal:
++            # The native CUDA bridge consumes physical QKV strides. Materialize
++            # Jittor transpose/slice views before exporting the borrowed pointers.
++            q, k, v = (value.contiguous() for value in (q, k, v))
++            for value in (q, k, v):
++                value.sync()
+         needs_grad = _grad_enabled(q, k, v)
+         dropout = float(dropout_p or 0.0)
+         _check_dropout_backward(q, dropout, needs_grad)
+-        if (packed_low_level is not None and not needs_grad and dropout == 0.0
++        if (packed_low_level is not None and not causal and not needs_grad and dropout == 0.0
+                 and not return_attn_probs):
+             return packed_low_level.fwd(q, k, v, float(softmax_scale), bool(causal), wl, wr)
+         if needs_grad:
+@@ -275,7 +281,7 @@
+                                   causal=False, window_size=(-1, -1), softcap=0.0,
+                                   alibi_slopes=None, deterministic=False,
+                                   return_attn_probs=False, *args, **kwargs):
+-        if (packed_low_level is not None and _facade._native_supported_dtype(qkv)
++        if (packed_low_level is not None and not causal and _facade._native_supported_dtype(qkv)
+                 and not _grad_enabled(qkv) and float(dropout_p or 0.0) == 0.0
+                 and not return_attn_probs):
+             _check_args(dropout_p, softcap, alibi_slopes, return_attn_probs)
+@@ -298,7 +304,7 @@
+                                  causal=False, window_size=(-1, -1), softcap=0.0,
+                                  alibi_slopes=None, deterministic=False,
+                                  return_attn_probs=False, *args, **kwargs):
+-        if (packed_low_level is not None and _facade._native_supported_dtype(q)
++        if (packed_low_level is not None and not causal and _facade._native_supported_dtype(q)
+                 and _facade._native_supported_dtype(kv) and not _grad_enabled(q, kv)
+                 and float(dropout_p or 0.0) == 0.0 and not return_attn_probs):
+             _check_args(dropout_p, softcap, alibi_slopes, return_attn_probs)
+@@ -350,7 +356,7 @@
+         _check_dropout_backward(q, dropout, needs_grad)
+         simple_varlen = (seqused_k is None and leftpad_k is None
+                          and block_table is None and alibi_slopes is None)
+-        if (packed_low_level is not None and simple_varlen and not needs_grad
++        if (packed_low_level is not None and not causal and simple_varlen and not needs_grad
+                 and dropout == 0.0 and not return_attn_probs):
+             return packed_low_level.varlen_fwd(
+                 q, k, v, cu_seqlens_q, cu_seqlens_k,
+@@ -386,7 +392,7 @@
+                                          softcap=0.0, alibi_slopes=None,
+                                          deterministic=False,
+                                          return_attn_probs=False, *args, **kwargs):
+-        if (packed_low_level is not None and _facade._native_supported_dtype(qkv)
++        if (packed_low_level is not None and not causal and _facade._native_supported_dtype(qkv)
+                 and not _grad_enabled(qkv) and float(dropout_p or 0.0) == 0.0
+                 and not return_attn_probs):
+             _check_args(dropout_p, softcap, alibi_slopes, return_attn_probs)
+@@ -415,7 +421,7 @@
+                                         softcap=0.0, alibi_slopes=None,
+                                         deterministic=False,
+                                         return_attn_probs=False, *args, **kwargs):
+-        if (packed_low_level is not None and _facade._native_supported_dtype(q)
++        if (packed_low_level is not None and not causal and _facade._native_supported_dtype(q)
+                 and _facade._native_supported_dtype(kv) and not _grad_enabled(q, kv)
+                 and float(dropout_p or 0.0) == 0.0 and not return_attn_probs):
+             _check_args(dropout_p, softcap, alibi_slopes, return_attn_probs)
+--- a/jittor/compat/torch/installers/core.py
++++ b/jittor/compat/torch/installers/core.py
+@@ -103,7 +103,9 @@
+     ctx.registry.publish("torch", g)
+     g.torch = g
+     ctx.registry.publish("torch.torch", g)
+-    ctx.registry.publish("torch.types", make_torch_types_module())
++    types_module = make_torch_types_module()
++    types_module._dtype = dtype
++    ctx.registry.publish("torch.types", types_module)
+
+     # Escape hatch for the APIs this layer refuses to fake.  See
+     # jittor/compat/stub_policy.py; JITTOR_TORCH_ALLOW_STUB=1 does the same.
+@@ -175,6 +177,25 @@
+     g.SymInt = SymInt
+     g.SymFloat = SymFloat
+     g.SymBool = SymBool
++
++    def check_with(error_type, cond, message=None):
++        if not isinstance(cond, (bool, SymBool)):
++            raise TypeError(f"cond must be a bool, but got {type(cond)}")
++        if cond:
++            return
++        if not issubclass(error_type, Exception) or issubclass(error_type, Warning):
++            raise AssertionError(f"error_type must be an Exception and not a Warning: {error_type}")
++        if message is not None and not callable(message):
++            raise TypeError("message must be a callable")
++        raise error_type(str(message()) if message is not None else "Expected cond to be True, but got False.")
++
++    def check_tensor_all_with(error_type, cond, message=None):
++        if not isinstance(cond, jt.Var) or _dtype_to_str(cond.dtype) != "bool":
++            raise TypeError("cond must be a bool tensor")
++        check_with(error_type, bool(cond.all().item()), message)
++
++    g._check_with = check_with
++    g._check_tensor_all_with = check_tensor_all_with
+     g.GradScaler = _GradScaler        # picked up by torch.amp/torch.cuda.amp in the shim
+     try:
+         import jittor.nn as _jt_nn_top
+--- a/jittor/compat/torch/installers/data.py
++++ b/jittor/compat/torch/installers/data.py
+@@ -405,6 +405,10 @@
+         self._prefetch = max(1, int(prefetch if prefetch else 2))
+         self._timeout = float(loader.timeout or 0) or None
+         self._pending = _collections_data.deque()
++        self._prefetch_raw = getattr(loader.dataset, "_jittor_prefetch_raw_batch", None)
++        self._form_batch = getattr(loader.dataset, "_jittor_form_prefetched_batch", None)
++        if (self._prefetch_raw is None) != (self._form_batch is None):
++            raise TypeError("raw prefetch requires both dataset callbacks")
+         base_seed = 0
+         try:
+             base_seed = int(jt.get_seed())
+@@ -440,7 +444,8 @@
+                 batch_indices = next(self._batch_iter)
+             except StopIteration:
+                 return
+-            self._pending.append(self._pool.submit(self._fetch, batch_indices))
++            fetch = self._fetch if self._prefetch_raw is None else self._prefetch_raw
++            self._pending.append(self._pool.submit(fetch, batch_indices))
+
+     def __next__(self):
+         if not self._pending:
+@@ -455,6 +460,10 @@
+                 "DataLoader timed out after %s seconds waiting for a "
+                 "worker batch" % self._timeout)
+         self._fill()
++        if self._form_batch is not None:
++            values = self._form_batch(batch)
++            return self._loader.collate_fn(
++                values[0] if self._loader.batch_size is None else values)
+         return batch
+
+     def _shutdown(self):
+--- a/jittor/compat/torch/installers/nn/functional.py
++++ b/jittor/compat/torch/installers/nn/functional.py
+@@ -105,9 +105,23 @@
+     if input is None:
+         input = _kw.pop("X")
+     ac = False if align_corners is None else align_corners
+-    return _jt_interpolate(input, size=size,
+-                           scale_factor=scale_factor, mode=mode,
+-                           align_corners=ac)
++    def index_size(value):
++        if isinstance(value, jt.Var):
++            kind = _dtype_to_str(value.dtype)
++            if value.numel() != 1 or not kind.startswith(("int", "uint")):
++                raise TypeError("interpolate size must contain scalar integers")
++            return int(value.item())
++        return value
++
++    if isinstance(size, (tuple, list)):
++        size = tuple(index_size(value) for value in size)
++    else:
++        size = index_size(size)
++    result = _jt_interpolate(input, size=size,
++                             scale_factor=scale_factor, mode=mode,
++                             align_corners=ac)
++    # Torch preserves the input dtype even when sampling accumulates in float32.
++    return result if result.dtype == input.dtype else result.to(input.dtype)
+
+
+ def _cross_entropy(input, target, weight=None, size_average=None,
+--- a/jittor/compat/torch/nn_frontend.py
++++ b/jittor/compat/torch/nn_frontend.py
+@@ -124,6 +124,9 @@
+         self.owner = owner
+         self.native = native
+         self.original = native.__init__
++        typed_layers = (owner.backend.nn.Conv2d, owner.backend.nn.LayerNorm)
++        self.dtype_signature = (inspect.signature(self.original)
++                                if native in typed_layers else None)
+         self.__wrapped__ = self.original
+         self.__name__ = "__init__"
+
+@@ -150,7 +153,14 @@
+             previous = vars(module).get("_native_parameter_construction")
+             object.__setattr__(module, "_native_parameter_construction", True)
+             try:
+-                self.original(module, *args, **kwargs)
++                if self.dtype_signature is None:
++                    self.original(module, *args, **kwargs)
++                else:
++                    from .frontend import _default_tensor_dtype
++                    bound = self.dtype_signature.bind(module, *args, **kwargs)
++                    if bound.arguments.get("dtype") is None:
++                        bound.arguments["dtype"] = _default_tensor_dtype(owner.backend)
++                    self.original(*bound.args, **bound.kwargs)
+                 if padding_mode is not None:
+                     # torch layers expose what they were built with.
+                     object.__setattr__(module, "padding_mode", padding_mode)
+--- a/jittor/nn/functional/embedding.py
++++ b/jittor/nn/functional/embedding.py
+@@ -55,8 +55,8 @@
+             weight.stop_grad()
+     result = weight[input]
+     if padding_idx is not None:
+-        keep = (input != padding_idx).unsqueeze(-1).float32()
+-        result = result * keep + (result * (1.0 - keep)).stop_grad()
++        keep = (input != padding_idx).unsqueeze(-1)
++        result = jt.ternary(keep, result, result.detach())
+     return result
+
+
+--- a/jittor/nn/functional/padding.py
++++ b/jittor/nn/functional/padding.py
+@@ -44,6 +44,9 @@
+             if result is not None:
+                 return result
+
++    # Reindex requires a concrete input size. Resolve the selected elements
++    # before building the pad indices; sync does not detach the input.
++    x.sync()
+     out_dims = []
+     out_shape = []
+     for index, size, before, after in zip(range(x.ndim), x.shape, left, right):
+--- a/jittor/nn/modules/convolution.py
++++ b/jittor/nn/modules/convolution.py
+@@ -3,6 +3,7 @@
+ import math
+
+ import jittor as jt
++from jittor._core.dtypes import dtype_name
+ from jittor.misc import _pair
+ from jittor.nn.functional.convolution import same_padding_pairs
+
+@@ -143,13 +144,15 @@
+         self.is_depthwise_conv = self.groups == self.out_channels and self.groups == self.in_channels
+         Kh, Kw = self.kernel_size
+
+-        self.weight = jt.nn.init.invariant_uniform([out_channels, in_channels//groups, Kh, Kw], dtype="float")
++        dtype = dtype_name(dtype) if dtype is not None else "float32"
++        self.weight = jt.nn.init.invariant_uniform(
++            [out_channels, in_channels // groups, Kh, Kw], dtype=dtype)
+         if bias:
+             fan=1
+             for i in self.weight.shape[1:]:
+                 fan *= i
+             bound = 1 / math.sqrt(fan)
+-            self.bias = jt.nn.init.uniform([out_channels], dtype="float", low=-bound, high=bound)
++            self.bias = jt.nn.init.uniform([out_channels], dtype=dtype, low=-bound, high=bound)
+         else:
+             self.bias = None
+
+--- a/jittor/nn/modules/normalization.py
++++ b/jittor/nn/modules/normalization.py
+@@ -1,6 +1,7 @@
+ """Stateful normalization modules."""
+
+ import jittor as jt
++from jittor._core.dtypes import dtype_name as _jittor_dtype_name
+ from jittor import Module, init
+
+ from ..functional.normalization import (
+@@ -183,11 +184,12 @@
+         self.normalized_shape = tuple(normalized_shape)
+         self.eps = eps
+         self.elementwise_affine = elementwise_affine
++        dtype = _jittor_dtype_name(dtype) if dtype is not None else "float32"
+         self.weight = (
+-            _constant_parameter(normalized_shape, "float32", 1.0) if elementwise_affine else 1.0
++            _constant_parameter(normalized_shape, dtype, 1.0) if elementwise_affine else 1.0
+         )
+         self.bias = (
+-            _constant_parameter(normalized_shape, "float32", 0.0)
++            _constant_parameter(normalized_shape, dtype, 0.0)
+             if elementwise_affine and bias
+             else 0.0
+         )

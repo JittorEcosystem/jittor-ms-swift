@@ -3809,10 +3809,41 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | PaddleOCR-VL-1.6 BF16 LoRA, handwritten LaTeX OCR, one RTX 4090; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/paddleocr-vl16-215899.en.md) | Official configuration completed 125 updates and three evaluations, with 252 LoRA updates and zero fallbacks. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/models/paddle_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/paddle_ocr/train.sh) | [Verified](cuda-evidence/paddleocr-vl16-215899.en.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `paddleocr-vl16-215899` | PaddleOCR-VL-1.6, Official handwritten LaTeX OCR subset of 2,000 examples, padding-free batches and four workers, BF16 LoRA on one RTX 4090, Swift ff512877, Transformers 5.2.0, Jittor 2.0.2 and the task compatibility patch | PyTorch job 215005 completed the same recipe; final eval loss 0.200090 versus 0.200255 | Selected workflow, task quality, multi-step updates and final checkpoint passed; Fresh-process resume and synchronized performance were unmeasured |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `paddleocr-vl16-215899` | Pinned train.sh through the published PaddleOCR runner | Job 215899 completed all 125 updates and three evaluations with zero fallbacks; [batch summary](#adaptation-execution-paddleocr-vl16-215899) |
+
+<a id="adaptation-execution-paddleocr-vl16-215899"></a>
+
+### Selected adapted batch: paddleocr-vl16-215899
+
+Actual selected result: Job 215899 completed all 125 updates and three evaluations with zero fallbacks. Selected workflow, task quality, multi-step updates and final checkpoint passed.
+
+Configuration: PaddleOCR-VL-1.6; Official handwritten LaTeX OCR subset of 2,000 examples, padding-free batches and four workers; BF16 LoRA on one RTX 4090; Swift ff512877, Transformers 5.2.0, Jittor 2.0.2 and the task compatibility patch.
+
+Reference and tolerance: PyTorch job 215005 completed the same recipe; final eval loss 0.200090 versus 0.200255.
+
+Actual tool / command boundary: Pinned train.sh through the published PaddleOCR runner.
+
+Limit: Fresh-process resume and synchronized performance were unmeasured.
+
+[Bounded local evidence](cuda-evidence/paddleocr-vl16-215899.json). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-models-qwen3-5"></a>
 

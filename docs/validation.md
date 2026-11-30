@@ -3809,10 +3809,41 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | PaddleOCR-VL-1.6 BF16 LoRA、LaTeX OCR 手写子集、单张 RTX 4090；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [单卡训练证据](cuda-evidence/paddleocr-vl16-215899.md) | 官方配置完成 125 次更新及三次评估，252 个 LoRA 参数实际更新，fallback 为 0。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/paddle_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/paddle_ocr/train.sh) | [已验证](cuda-evidence/paddleocr-vl16-215899.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `paddleocr-vl16-215899` | PaddleOCR-VL-1.6, 官方 LaTeX OCR 手写子集共 2000 条，使用 padding-free 批次和 4 个 worker, 单张 RTX 4090，BF16 LoRA, Swift ff512877、Transformers 5.2.0、Jittor 2.0.2 与任务兼容补丁 | PyTorch 作业 215005 完成相同配方，最终 eval loss 分别为 0.200090 和 0.200255 | 选定配置的流程、任务质量、多步更新和末次 checkpoint 保存通过; 独立进程恢复和同步性能未测 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `paddleocr-vl16-215899` | 通过 PaddleOCR 复现入口调用固定版本的 train.sh | 作业 215899 完成 125 次更新和三次评估，fallback 为 0; [批次摘要](#adaptation-execution-paddleocr-vl16-215899) |
+
+<a id="adaptation-execution-paddleocr-vl16-215899"></a>
+
+### 选定适配批次：paddleocr-vl16-215899
+
+实际选定结果：作业 215899 完成 125 次更新和三次评估，fallback 为 0. 选定配置的流程、任务质量、多步更新和末次 checkpoint 保存通过.
+
+配置：PaddleOCR-VL-1.6; 官方 LaTeX OCR 手写子集共 2000 条，使用 padding-free 批次和 4 个 worker; 单张 RTX 4090，BF16 LoRA; Swift ff512877、Transformers 5.2.0、Jittor 2.0.2 与任务兼容补丁.
+
+对照与容差：PyTorch 作业 215005 完成相同配方，最终 eval loss 分别为 0.200090 和 0.200255.
+
+实际工具 / 命令边界：通过 PaddleOCR 复现入口调用固定版本的 train.sh.
+
+限制：独立进程恢复和同步性能未测.
+
+[本地限定证据](cuda-evidence/paddleocr-vl16-215899.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-qwen3-5"></a>
 
