@@ -27,6 +27,8 @@ AGENT_DEPLOY_EVIDENCE = 'agent-deploy-214691.md'
 THINK_MODEL_TASK = 'examples/train/think_model'
 QWEN3_VL_TASK = 'examples/models/qwen3_vl'
 QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
+PADDLE_OCR_TASK = 'examples/models/paddle_ocr'
+PADDLE_OCR_EVIDENCE = 'paddleocr-vl16-215899'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
@@ -61,6 +63,7 @@ UNIT_DEVICE_SCENES = {
 # entrypoint, not a new run or a claim that every recipe under a directory passed.
 PUBLISHED_OFFICIAL_CASES = {
     EMBEDDING_INFER_TASK: [(EMBEDDING_INFER_TASK, EMBEDDING_INFER_EVIDENCE)],
+    PADDLE_OCR_TASK: [(f'{PADDLE_OCR_TASK}/train.sh', PADDLE_OCR_EVIDENCE + '.en.md')],
     AGENT_DEPLOY_TASK: [
         (f'{AGENT_DEPLOY_TASK}/server.sh', AGENT_DEPLOY_EVIDENCE),
         (f'{AGENT_DEPLOY_TASK}/client.py', AGENT_DEPLOY_EVIDENCE),
@@ -183,6 +186,7 @@ LABELS = {
     'bounded': ('限定验证','Bounded validation'),
 }
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
+    PADDLE_OCR_TASK,
     REFT_TASK,
     AGENT_DEPLOY_TASK,
     MLLM_TASK,
@@ -255,7 +259,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang'):
                     raise ValueError('Unknown public backend')
@@ -390,7 +394,7 @@ def validation(registry,titles,lock,english):
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
-            if dev == 'cpu' and key == MLLM_TASK and record is None:
+            if dev == 'cpu' and key in (MLLM_TASK, PADDLE_OCR_TASK) and record is None:
                 continue
             if dev=='cpu' and key in (
                     'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
@@ -625,6 +629,13 @@ def validation(registry,titles,lock,english):
                             'Independent PyTorch CUDA comparison covered 211 positions with zero argmax mismatches.'
                             if english else '两条默认分支在已测 Jittor 构建上通过，CUDA fallback 为 0。'
                             '独立 PyTorch CUDA 对照覆盖 211 个位置，最高分 token 全部一致。')
+            if dev == 'cuda' and key == PADDLE_OCR_TASK and record['status'] == 'tested':
+                selected = ('PaddleOCR-VL-1.6 BF16 LoRA, handwritten LaTeX OCR, one RTX 4090; ' + revision
+                            if english else 'PaddleOCR-VL-1.6 BF16 LoRA、LaTeX OCR 手写子集、单张 RTX 4090；' + revision)
+                page = PADDLE_OCR_EVIDENCE + ('.en.md' if english else '.md')
+                evidence = ('[Single-GPU training evidence]' if english else '[单卡训练证据]') + f'(cuda-evidence/{page})'
+                boundary = ('Official configuration completed 125 updates and three evaluations, with 252 LoRA updates and zero fallbacks.'
+                            if english else '官方配置完成 125 次更新及三次评估，252 个 LoRA 参数实际更新，fallback 为 0。')
             if dev=='cuda' and key=='examples/deploy/reranker' and record['status']=='tested':
                 selected=('Original BGE FP32 and Qwen3-Reranker-0.6B BF16, Torch/vLLM CUDA, three original entrypoints; '+revision if english else '原 BGE FP32 与 Qwen3-Reranker-0.6B BF16、Torch/vLLM CUDA、三个原入口；'+revision)
                 evidence='['+('Original service entrypoint evidence' if english else '原服务入口证据')+'](cuda-evidence/reranker-service-original-local.md)'
@@ -694,7 +705,7 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
-                if key == AGENT_INFER_TASK and not english:
+                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK) and not english:
                     evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
@@ -702,7 +713,7 @@ def validation(registry,titles,lock,english):
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key == AGENT_INFER_TASK else (
+                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK) else (
                     'Bounded result' if english else '限定结果')
                 lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
             if key == AGENT_INFER_TASK:

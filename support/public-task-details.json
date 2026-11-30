@@ -2,6 +2,21 @@
   "schema_version": 1,
   "batches": [
     {
+      "task": "examples/models/paddle_ocr",
+      "id": "paddleocr-vl16-215899",
+      "device": "cuda",
+      "source": "cuda-evidence/paddleocr-vl16-215899.json",
+      "model": "PaddleOCR-VL-1.6",
+      "input": "官方 LaTeX OCR 手写子集共 2000 条，使用 padding-free 批次和 4 个 worker",
+      "precision": "单张 RTX 4090，BF16 LoRA",
+      "version": "Swift ff512877、Transformers 5.2.0、Jittor 2.0.2 与任务兼容补丁",
+      "reference": "PyTorch 作业 215005 完成相同配方，最终 eval loss 分别为 0.200090 和 0.200255",
+      "tool": "通过 PaddleOCR 复现入口调用固定版本的 train.sh",
+      "result": "作业 215899 完成 125 次更新和三次评估，fallback 为 0",
+      "levels": "选定配置的流程、任务质量、多步更新和末次 checkpoint 保存通过",
+      "limit": "独立进程恢复和同步性能未测"
+    },
+    {
       "task": "examples/train/tuners/lora",
       "id": "lora-tiny-save-reload",
       "device": "cuda",

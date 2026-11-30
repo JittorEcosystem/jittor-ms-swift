@@ -1,0 +1,375 @@
+{
+  "upstream_revision": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "upstream_entrypoint": "examples/models/paddle_ocr/train.sh",
+  "model": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "dataset": "AI-ModelScope/LaTeX_OCR:human_handwrite#2000",
+  "configuration": {
+    "device": "NVIDIA GeForce RTX 4090",
+    "gpus": 1,
+    "dtype": "BF16",
+    "adapter": "LoRA",
+    "attention": "FlashAttention 2",
+    "padding_free": true,
+    "packing": false,
+    "dataloader_workers": 4,
+    "max_length": 4096,
+    "train_batch_size": 16,
+    "eval_batch_size": 16
+  },
+  "pytorch": {
+    "slurm_job_id": 215005,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "pytorch": "2.11.0+cu130",
+    "transformers": "5.2.0",
+    "flash_attn": "2.8.3",
+    "train_seconds": 39.96,
+    "sampled_peak_mib": 5464
+  },
+  "jittor": {
+    "slurm_job_id": 215899,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "core_revision": "fa124604ffbca11ec2236b647d0725621d5b1298",
+    "compat_revision": "f82913e38fbf0487e64a898449a75e1021e520c4",
+    "flash_attention_revision": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+    "transformers": "5.2.0",
+    "peft": "0.18.1",
+    "train_seconds": 1021,
+    "sampled_peak_mib": 4651,
+    "fallback_count": 0,
+    "updated_lora_tensors": 252,
+    "checkpoint_125_sha256": {
+      "adapter_model.safetensors": "41b20e6c52819f5fe4697ed6c4751c214fb613b801a470d3cf93da70646d1ba6",
+      "adapter_config.json": "22bb8ed5195f4db9fdd0d9f707a8ccefc87b10dbed546e937edb3b4c78fe259f",
+      "trainer_state.json": "fc5e3a6fbda832b37c6bff054bc63fb9bc9a95e89d722155c5004cc50d26d817"
+    }
+  },
+  "metrics": {
+    "completed_steps": 125,
+    "matched_train_metric_steps": 26,
+    "training": [
+      {
+        "step": 1,
+        "pytorch": {
+          "loss": 2.8364176750183105,
+          "grad_norm": 25.38885498046875
+        },
+        "jittor": {
+          "loss": 2.8545453548431396,
+          "grad_norm": 24.59328842163086
+        }
+      },
+      {
+        "step": 5,
+        "pytorch": {
+          "loss": 2.608168840408325,
+          "grad_norm": 17.035139083862305
+        },
+        "jittor": {
+          "loss": 2.6428027153015137,
+          "grad_norm": 18.059040069580078
+        }
+      },
+      {
+        "step": 10,
+        "pytorch": {
+          "loss": 1.8795211791992188,
+          "grad_norm": 8.239201545715332
+        },
+        "jittor": {
+          "loss": 1.944241714477539,
+          "grad_norm": 9.481098175048828
+        }
+      },
+      {
+        "step": 15,
+        "pytorch": {
+          "loss": 1.5672751426696778,
+          "grad_norm": 8.08266830444336
+        },
+        "jittor": {
+          "loss": 1.6259580612182618,
+          "grad_norm": 7.970739841461182
+        }
+      },
+      {
+        "step": 20,
+        "pytorch": {
+          "loss": 1.3597464561462402,
+          "grad_norm": 6.660763740539551
+        },
+        "jittor": {
+          "loss": 1.3570709228515625,
+          "grad_norm": 6.0928955078125
+        }
+      },
+      {
+        "step": 25,
+        "pytorch": {
+          "loss": 1.143702507019043,
+          "grad_norm": 6.622422695159912
+        },
+        "jittor": {
+          "loss": 1.1132600784301758,
+          "grad_norm": 6.407113552093506
+        }
+      },
+      {
+        "step": 30,
+        "pytorch": {
+          "loss": 0.9697690010070801,
+          "grad_norm": 7.557076454162598
+        },
+        "jittor": {
+          "loss": 1.000549602508545,
+          "grad_norm": 6.386142730712891
+        }
+      },
+      {
+        "step": 35,
+        "pytorch": {
+          "loss": 0.8512449264526367,
+          "grad_norm": 7.399874210357666
+        },
+        "jittor": {
+          "loss": 0.8331503868103027,
+          "grad_norm": 8.126421928405762
+        }
+      },
+      {
+        "step": 40,
+        "pytorch": {
+          "loss": 0.6744601249694824,
+          "grad_norm": 7.670381546020508
+        },
+        "jittor": {
+          "loss": 0.7287429809570313,
+          "grad_norm": 7.674921035766602
+        }
+      },
+      {
+        "step": 45,
+        "pytorch": {
+          "loss": 0.5579073429107666,
+          "grad_norm": 5.686817646026611
+        },
+        "jittor": {
+          "loss": 0.621380090713501,
+          "grad_norm": 6.319404602050781
+        }
+      },
+      {
+        "step": 50,
+        "pytorch": {
+          "loss": 0.5107738971710205,
+          "grad_norm": 10.805974960327148
+        },
+        "jittor": {
+          "loss": 0.5218645095825195,
+          "grad_norm": 7.033115863800049
+        }
+      },
+      {
+        "step": 55,
+        "pytorch": {
+          "loss": 0.4436164379119873,
+          "grad_norm": 11.137273788452148
+        },
+        "jittor": {
+          "loss": 0.4350272178649902,
+          "grad_norm": 6.048282146453857
+        }
+      },
+      {
+        "step": 60,
+        "pytorch": {
+          "loss": 0.34479188919067383,
+          "grad_norm": 9.699873924255371
+        },
+        "jittor": {
+          "loss": 0.41716737747192384,
+          "grad_norm": 6.944584846496582
+        }
+      },
+      {
+        "step": 65,
+        "pytorch": {
+          "loss": 0.35727505683898925,
+          "grad_norm": 8.030220985412598
+        },
+        "jittor": {
+          "loss": 0.3502451658248901,
+          "grad_norm": 4.413169860839844
+        }
+      },
+      {
+        "step": 70,
+        "pytorch": {
+          "loss": 0.2969722509384155,
+          "grad_norm": 6.320991516113281
+        },
+        "jittor": {
+          "loss": 0.3101696491241455,
+          "grad_norm": 6.956067085266113
+        }
+      },
+      {
+        "step": 75,
+        "pytorch": {
+          "loss": 0.3000933647155762,
+          "grad_norm": 7.346295356750488
+        },
+        "jittor": {
+          "loss": 0.2555948257446289,
+          "grad_norm": 7.134623050689697
+        }
+      },
+      {
+        "step": 80,
+        "pytorch": {
+          "loss": 0.218697452545166,
+          "grad_norm": 4.8113579750061035
+        },
+        "jittor": {
+          "loss": 0.28383920192718504,
+          "grad_norm": 6.227803707122803
+        }
+      },
+      {
+        "step": 85,
+        "pytorch": {
+          "loss": 0.2579787015914917,
+          "grad_norm": 4.261822700500488
+        },
+        "jittor": {
+          "loss": 0.2485353946685791,
+          "grad_norm": 3.9431419372558594
+        }
+      },
+      {
+        "step": 90,
+        "pytorch": {
+          "loss": 0.2725177526473999,
+          "grad_norm": 5.558129787445068
+        },
+        "jittor": {
+          "loss": 0.23163583278656005,
+          "grad_norm": 6.905823230743408
+        }
+      },
+      {
+        "step": 95,
+        "pytorch": {
+          "loss": 0.22967944145202637,
+          "grad_norm": 3.9400055408477783
+        },
+        "jittor": {
+          "loss": 0.217901611328125,
+          "grad_norm": 4.276688575744629
+        }
+      },
+      {
+        "step": 100,
+        "pytorch": {
+          "loss": 0.1897951364517212,
+          "grad_norm": 8.227741241455078
+        },
+        "jittor": {
+          "loss": 0.2759435176849365,
+          "grad_norm": 5.944494724273682
+        }
+      },
+      {
+        "step": 105,
+        "pytorch": {
+          "loss": 0.21848082542419434,
+          "grad_norm": 5.246236801147461
+        },
+        "jittor": {
+          "loss": 0.20980966091156006,
+          "grad_norm": 5.222737789154053
+        }
+      },
+      {
+        "step": 110,
+        "pytorch": {
+          "loss": 0.20937421321868896,
+          "grad_norm": 4.564822196960449
+        },
+        "jittor": {
+          "loss": 0.2386021614074707,
+          "grad_norm": 10.473029136657715
+        }
+      },
+      {
+        "step": 115,
+        "pytorch": {
+          "loss": 0.21362779140472413,
+          "grad_norm": 4.98709774017334
+        },
+        "jittor": {
+          "loss": 0.22607061862945557,
+          "grad_norm": 4.639082908630371
+        }
+      },
+      {
+        "step": 120,
+        "pytorch": {
+          "loss": 0.21007771492004396,
+          "grad_norm": 4.244966983795166
+        },
+        "jittor": {
+          "loss": 0.22713944911956788,
+          "grad_norm": 4.178164005279541
+        }
+      },
+      {
+        "step": 125,
+        "pytorch": {
+          "loss": 0.1542172908782959,
+          "grad_norm": 3.2081611156463623
+        },
+        "jittor": {
+          "loss": 0.17264693975448608,
+          "grad_norm": 2.5046310424804688
+        }
+      }
+    ],
+    "evaluation": [
+      {
+        "step": 50,
+        "pytorch": {
+          "loss": 0.4746518135070801,
+          "token_accuracy": 0.8571428571428571
+        },
+        "jittor": {
+          "loss": 0.5663265585899353,
+          "token_accuracy": 0.8239795918367347
+        }
+      },
+      {
+        "step": 100,
+        "pytorch": {
+          "loss": 0.21914798021316528,
+          "token_accuracy": 0.9209183673469388
+        },
+        "jittor": {
+          "loss": 0.21301020681858063,
+          "token_accuracy": 0.9362244897959183
+        }
+      },
+      {
+        "step": 125,
+        "pytorch": {
+          "loss": 0.20008958876132965,
+          "token_accuracy": 0.9336734693877551
+        },
+        "jittor": {
+          "loss": 0.20025509595870972,
+          "token_accuracy": 0.9362244897959183
+        }
+      }
+    ]
+  }
+}

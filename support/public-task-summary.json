@@ -1601,7 +1601,19 @@
       "devices": {}
     },
     "examples/models/paddle_ocr": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "PaddleOCR-VL-1.6",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/qwen3_5": {
       "devices": {}
