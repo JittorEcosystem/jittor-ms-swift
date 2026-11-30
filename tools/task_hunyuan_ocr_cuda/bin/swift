@@ -1,0 +1,19 @@
+#!/usr/bin/env python
+"""Pass the pinned official CLI arguments through to the selected Python."""
+
+import os
+from pathlib import Path
+import sys
+
+args = sys.argv[1:]
+assert args[:1] == ["sft"]
+model_index = args.index("--model") + 1
+assert args[model_index] == "Tencent-Hunyuan/HunyuanOCR"
+args[model_index] = os.environ["HUNYUAN_MODEL_DIR"]
+args[args.index("--output_dir") + 1] = str(Path(os.environ["HUNYUAN_OUTPUT"]) / "output")
+os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["HUNYUAN_ALLOCATED_GPU"]
+plugin = os.environ.get("HUNYUAN_EXTERNAL_PLUGIN")
+if plugin:
+    args.extend(["--external_plugins", plugin])
+interpreter = os.environ["HUNYUAN_PYTHON"]
+os.execv(interpreter, [interpreter, "-u", "-m", "swift.cli.main", *args])

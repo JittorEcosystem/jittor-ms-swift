@@ -1,0 +1,76 @@
+--- a/jittor/nn/functional/interpolation.py
++++ b/jittor/nn/functional/interpolation.py
+@@ -101,5 +101,5 @@
+ # TODO: tf_mode to another function
+-def resize(img, size, mode="nearest", align_corners=False, tf_mode=False):
++def resize(img, size, mode="nearest", align_corners=False, tf_mode=False, *, coordinate_scales=None):
+     if img.dim() != 4:
+         raise ValueError("Input shape must be `(N, C, H, W)`!")
+     n, c, h, w = img.shape
+@@ -111,7 +111,9 @@
+         )
+     if mode not in ("nearest", "bilinear", "bicubic", "area"):
+         raise ValueError("unsupported interpolation mode: {}".format(mode))
+-    fast = try_dispatch("nn.resize", img, (H, W), mode, align_corners, tf_mode)
++    fast = None
++    if coordinate_scales is None:
++        fast = try_dispatch("nn.resize", img, (H, W), mode, align_corners, tf_mode)
+     if fast is not None:
+         return fast
+     # A channels-last input is sampled from its NHWC storage and answered in
+@@ -155,8 +157,12 @@
+         x = hid * (h - 1) / max(1, H - 1)
+         y = wid * (w - 1) / max(1, W - 1)
+     elif mode == "bicubic":
+-        x = (hid + 0.5) * h / H - 0.5
+-        y = (wid + 0.5) * w / W - 0.5
++        if coordinate_scales is None:
++            x = (hid + 0.5) * h / H - 0.5
++            y = (wid + 0.5) * w / W - 0.5
++        else:
++            x = (hid + 0.5) / coordinate_scales[0] - 0.5
++            y = (wid + 0.5) / coordinate_scales[1] - 0.5
+     elif mode == "nearest":
+         x = hid * h / H
+         y = wid * w / W
+@@ -186,7 +192,10 @@
+         )
+         return adaptive_output.reduce("sum", [4, 5]) / pixel_count[None, None, ...]
+     else:
+-        if tf_mode:
++        if coordinate_scales is not None:
++            x = ((hid + 0.5) / coordinate_scales[0] - 0.5).clamp(0, h - 1)
++            y = ((wid + 0.5) / coordinate_scales[1] - 0.5).clamp(0, w - 1)
++        elif tf_mode:
+             x = hid * h / H
+             if H > h:
+                 x = x.clamp(0, h - 1)
+--- a/jittor/compat/torch/installers/nn/functional.py
++++ b/jittor/compat/torch/installers/nn/functional.py
+@@ -117,8 +117,23 @@
+         size = tuple(index_size(value) for value in size)
+     else:
+         size = index_size(size)
+-    result = _jt_interpolate(input, size=size,
+-                             scale_factor=scale_factor, mode=mode,
+-                             align_corners=ac)
++    if isinstance(scale_factor, (tuple, list)) and input.ndim == 4 and mode in ("bilinear", "bicubic"):
++        import math
++        from jittor.nn.functional.interpolation import resize
++
++        if size is not None or len(scale_factor) != 2:
++            raise ValueError("expected only two spatial scale factors")
++        scales = tuple(float(scale) for scale in scale_factor)
++        if any(not math.isfinite(scale) or scale <= 0 for scale in scales):
++            raise ValueError("scale factors must be finite and positive")
++        if antialias:
++            raise NotImplementedError("antialiased interpolation with per-axis scales")
++        size = tuple(math.floor(length * scale) for length, scale in zip(input.shape[-2:], scales))
++        result = resize(input, size, mode, ac,
++                        coordinate_scales=None if recompute_scale_factor else scales)
++    else:
++        result = _jt_interpolate(input, size=size,
++                                 scale_factor=scale_factor, mode=mode,
++                                 align_corners=ac)
+     # Torch preserves the input dtype even when sampling accumulates in float32.
+     return result if result.dtype == input.dtype else result.to(input.dtype)

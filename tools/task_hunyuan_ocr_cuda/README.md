@@ -1,0 +1,11 @@
+# Hunyuan-OCR on one RTX 4090
+
+Run the pinned official `examples/models/hunyuan_ocr/train.sh` once with native PyTorch and once with Jittor. The runner checks the model files, uses the Transformers checkout requested by the official script, and preserves the allocated GPU mask. The runner uses the official model, dataset, LoRA settings, and batch sizes, with four DataLoader workers and one epoch. On Jittor, the workers fetch raw examples while the training thread performs tensor encoding and collation.
+
+1. Set `SWIFT_SOURCE` to the official MS-Swift checkout at `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` and `HUNYUAN_TRANSFORMERS_SOURCE` to Transformers at `82a06db03535c49aa987719ed0746a76093b1ec4`. Set `HUNYUAN_MODEL_DIR` to the verified `Tencent-Hunyuan/HunyuanOCR` snapshot. All paths must be absolute. The LaTeX OCR dataset must be accessible through the official dataset loader.
+2. Prepare the selected Python environment with MS-Swift training dependencies, PEFT 0.18.1 and Tokenizers 0.22.2. The native environment uses PyTorch 2.11.0+cu130, torchvision 0.26.0+cu130, and FlashAttention 2.8.3. The Jittor environment uses the commits in [stage_runtime.py](../task_qwen3_vl_cuda/stage_runtime.py), CUDA 13, and the pinned FlashAttention source with its Cutlass submodule recorded in [run.sh](run.sh). Set `CUDA_HOME`, `HUNYUAN_CUDA_RUNTIME_LIB` and `JITTOR_FLASH_ATTN_JITTOR_SRC` for Jittor.
+3. In a one-GPU allocation, set `HUNYUAN_PYTHON` to the native Python executable and `HUNYUAN_OUTPUT` to a new absolute directory outside the checkout. Run `bash tools/task_hunyuan_ocr_cuda/run.sh native`. Repeat with the Jittor Python, a new output directory, and `bash tools/task_hunyuan_ocr_cuda/run.sh jittor`.
+
+The Jittor runner stages the compatibility changes in temporary storage. The scoped vision path processes the frozen, mask-free eager attention in query chunks, with the entire key and value sequence available to each chunk. The runtime receipt reports CUDA placement, optimizer steps, LoRA changes, and fallback count.
+
+Run `python tools/task_hunyuan_ocr_cuda/compare.py NATIVE/trainer_state.json JITTOR/trainer_state.json JITTOR/training-runtime.json` to compare all logged training and evaluation steps. The measurement scope is the selected one-GPU training workflow.

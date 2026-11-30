@@ -2,6 +2,21 @@
   "schema_version": 1,
   "batches": [
     {
+      "task": "examples/models/hunyuan_ocr",
+      "id": "hunyuan-ocr-216655",
+      "device": "cuda",
+      "source": "cuda-evidence/hunyuan-ocr-216655.json",
+      "model": "Tencent-Hunyuan/HunyuanOCR",
+      "input": "官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条，4 个 worker",
+      "precision": "单张 RTX 4090，BF16 LoRA",
+      "version": "Swift ff512877、Transformers 82a06db、Jittor 2.0.2 与任务兼容补丁",
+      "reference": "独立 PyTorch 复现相同训练配方，最终 eval loss 分别为 0.231417 和 0.177356",
+      "tool": "通过 Hunyuan-OCR 复现入口调用固定版本的 train.sh",
+      "result": "完成 1,250 次更新、25 次评估和末次 checkpoint 保存，fallback 为 0",
+      "levels": "选定配置的训练流程、任务指标、多步更新和保存",
+      "limit": "覆盖所列单卡配置。逐 LoRA 张量梯度值和独立进程恢复未测"
+    },
+    {
       "task": "examples/models/paddle_ocr",
       "id": "paddleocr-vl16-215899",
       "device": "cuda",

@@ -1596,7 +1596,19 @@
       "devices": {}
     },
     "examples/models/hunyuan_ocr": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "HunyuanOCR",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/internvl3": {
       "devices": {}

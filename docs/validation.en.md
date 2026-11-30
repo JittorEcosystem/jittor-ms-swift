@@ -3769,10 +3769,41 @@ Previously published selected entrypoint evidence (bounded to each linked config
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | HunyuanOCR BF16 LoRA, handwritten LaTeX OCR, one RTX 4090; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Single-GPU training evidence](cuda-evidence/hunyuan-ocr-216655.en.md) | The official configuration completed 1,250 updates, 25 evaluations, and the final checkpoint with zero fallbacks. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/models/hunyuan_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/hunyuan_ocr/train.sh) | [Verified](cuda-evidence/hunyuan-ocr-216655.en.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `hunyuan-ocr-216655` | Tencent-Hunyuan/HunyuanOCR, Official handwritten LaTeX OCR, 19,987 training and 13 evaluation examples, four workers, BF16 LoRA on one RTX 4090, Swift ff512877, Transformers 82a06db, Jittor 2.0.2 and task compatibility patches | Independent PyTorch ran the same recipe; final eval loss 0.231417 versus 0.177356 | Selected training workflow, task metrics, multi-step updates, and checkpoint save; Scope is the recorded single-GPU recipe. Per-LoRA-tensor gradient values and fresh-process resume were unmeasured |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `hunyuan-ocr-216655` | Pinned train.sh through the Hunyuan-OCR runner | Completed 1,250 updates, 25 evaluations, and the final checkpoint with zero fallbacks; [batch summary](#adaptation-execution-hunyuan-ocr-216655) |
+
+<a id="adaptation-execution-hunyuan-ocr-216655"></a>
+
+### Selected adapted batch: hunyuan-ocr-216655
+
+Actual selected result: Completed 1,250 updates, 25 evaluations, and the final checkpoint with zero fallbacks. Selected training workflow, task metrics, multi-step updates, and checkpoint save.
+
+Configuration: Tencent-Hunyuan/HunyuanOCR; Official handwritten LaTeX OCR, 19,987 training and 13 evaluation examples, four workers; BF16 LoRA on one RTX 4090; Swift ff512877, Transformers 82a06db, Jittor 2.0.2 and task compatibility patches.
+
+Reference and tolerance: Independent PyTorch ran the same recipe; final eval loss 0.231417 versus 0.177356.
+
+Actual tool / command boundary: Pinned train.sh through the Hunyuan-OCR runner.
+
+Limit: Scope is the recorded single-GPU recipe. Per-LoRA-tensor gradient values and fresh-process resume were unmeasured.
+
+[Bounded local evidence](cuda-evidence/hunyuan-ocr-216655.json). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-models-internvl3"></a>
 
