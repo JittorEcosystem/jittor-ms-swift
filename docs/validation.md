@@ -3769,10 +3769,41 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | HunyuanOCR BF16 LoRA、LaTeX OCR 手写子集、单张 RTX 4090；[Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [单卡训练证据](cuda-evidence/hunyuan-ocr-216655.md) | 官方配置完成 1,250 次更新、25 次评估并保存末次 checkpoint，fallback 为 0。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/hunyuan_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/hunyuan_ocr/train.sh) | [已验证](cuda-evidence/hunyuan-ocr-216655.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `hunyuan-ocr-216655` | Tencent-Hunyuan/HunyuanOCR, 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条，4 个 worker, 单张 RTX 4090，BF16 LoRA, Swift ff512877、Transformers 82a06db、Jittor 2.0.2 与任务兼容补丁 | 独立 PyTorch 复现相同训练配方，最终 eval loss 分别为 0.231417 和 0.177356 | 选定配置的训练流程、任务指标、多步更新和保存; 覆盖所列单卡配置。逐 LoRA 张量梯度值和独立进程恢复未测 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `hunyuan-ocr-216655` | 通过 Hunyuan-OCR 复现入口调用固定版本的 train.sh | 完成 1,250 次更新、25 次评估和末次 checkpoint 保存，fallback 为 0; [批次摘要](#adaptation-execution-hunyuan-ocr-216655) |
+
+<a id="adaptation-execution-hunyuan-ocr-216655"></a>
+
+### 选定适配批次：hunyuan-ocr-216655
+
+实际选定结果：完成 1,250 次更新、25 次评估和末次 checkpoint 保存，fallback 为 0. 选定配置的训练流程、任务指标、多步更新和保存.
+
+配置：Tencent-Hunyuan/HunyuanOCR; 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条，4 个 worker; 单张 RTX 4090，BF16 LoRA; Swift ff512877、Transformers 82a06db、Jittor 2.0.2 与任务兼容补丁.
+
+对照与容差：独立 PyTorch 复现相同训练配方，最终 eval loss 分别为 0.231417 和 0.177356.
+
+实际工具 / 命令边界：通过 Hunyuan-OCR 复现入口调用固定版本的 train.sh.
+
+限制：覆盖所列单卡配置。逐 LoRA 张量梯度值和独立进程恢复未测.
+
+[本地限定证据](cuda-evidence/hunyuan-ocr-216655.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-internvl3"></a>
 

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+[[ $# == 2 && $1 == install && $2 == "git+https://github.com/huggingface/transformers@$HUNYUAN_TRANSFORMERS_PIN" ]]
+test -r "$HUNYUAN_TRANSFORMERS_SOURCE/src/transformers/__init__.py"

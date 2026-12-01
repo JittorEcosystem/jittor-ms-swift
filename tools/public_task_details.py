@@ -51,6 +51,16 @@ ENGLISH = {
         'L1, L2 and L4 passed. L3 is inapplicable to stateless inference',
         'Scope covers the recorded original inputs, model, precision and task-local runtime',
     ),
+    'hunyuan-ocr-216655': (
+        'Tencent-Hunyuan/HunyuanOCR',
+        'Official handwritten LaTeX OCR, 19,987 training and 13 evaluation examples, four workers',
+        'BF16 LoRA on one RTX 4090',
+        'Swift ff512877, Transformers 82a06db, Jittor 2.0.2 and task compatibility patches',
+        'Independent PyTorch ran the same recipe; final eval loss 0.231417 versus 0.177356',
+        'Pinned train.sh through the Hunyuan-OCR runner',
+        'Completed 1,250 updates, 25 evaluations, and the final checkpoint with zero fallbacks',
+        'Selected training workflow, task metrics, multi-step updates, and checkpoint save',
+        'Scope is the recorded single-GPU recipe. Per-LoRA-tensor gradient values and fresh-process resume were unmeasured'),
     'paddleocr-vl16-215899': (
         'PaddleOCR-VL-1.6',
         'Official handwritten LaTeX OCR subset of 2,000 examples, padding-free batches and four workers',
@@ -444,6 +454,7 @@ def load_details(task_keys):
         local_evidence = (row['id'], row['source']) in {
             ('lmdeploy-official-batch-ddp', 'cuda-evidence/lmdeploy-official-cuda.md'),
             ('lmdeploy-official-mllm-tp', 'cuda-evidence/lmdeploy-official-cuda.md'),
+            ('hunyuan-ocr-216655', 'cuda-evidence/hunyuan-ocr-216655.json'),
             ('paddleocr-vl16-215899', 'cuda-evidence/paddleocr-vl16-215899.json'),
             ('phi4-tuner-cuda', 'cuda-evidence/phi4-tuner-cuda13.md'),
             ('loss-scale-cuda', 'cuda-evidence/loss-scale-205134-205214.md'),
