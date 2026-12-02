@@ -1,0 +1,7 @@
+# Swift app loopback on CUDA
+
+The earlier Qwen2-0.5B case exercised a local HTTP streaming service through the public Swift app CLI and measured zero fallback.
+
+The pinned `base_url/demo.py` later ran its original Qwen2.5-1.5B-Instruct model, streaming mode, and 2048-token generation limit. Native PyTorch step `229192.0` and Jittor step `229376.0` each completed one Gradio chat on a single RTX 4090 and exited successfully. Both produced identical reply text for the same prompt. They used different vLLM versions. The Jittor run used a task-local runtime and eager scheduling. This is functional evidence for that chat. Worker fallback counters, logit comparison, and the remaining app entrypoints are pending.
+
+[中文证据](app-qwen2-loopback-local.md)
