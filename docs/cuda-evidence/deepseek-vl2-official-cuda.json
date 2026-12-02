@@ -1,0 +1,141 @@
+{
+  "status": "passed",
+  "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "script": "examples/models/deepseek_vl2/train.sh",
+  "script_sha256": "f3c40d1f82a1f2a20de431ee0f76694943a22157615a636e3c422c3eb3a25797",
+  "model_source_commit": "ef9f91e2b6426536b83294c11742c27be66361b1",
+  "model": "deepseek-ai/deepseek-vl2-tiny",
+  "model_config_sha256": "377e10dceb803d9a843d9825d1aa7cba8121c2b825888c632ecf807d0834ce97",
+  "model_weights_sha256": "cc1e5047280253e224b299677bea16b7960c2436ec676d28911ebd9de3bb0074",
+  "device": "NVIDIA RTX 4090",
+  "native_pytorch": "2.11.0+cu130",
+  "jittor": "2.0.2",
+  "transformers": "4.41.2",
+  "peft": "0.11.1",
+  "dataset": "AI-ModelScope/LaTeX_OCR:human_handwrite#20000",
+  "steps": [
+    {
+      "step_id": "221762.0",
+      "node": "cscg-qh06",
+      "gpus": 1,
+      "exit_code": "0:0"
+    },
+    {
+      "step_id": "223822.0",
+      "node": "cscg-qh09",
+      "gpus": 1,
+      "exit_code": "0:0"
+    },
+    {
+      "step_id": "223823.0",
+      "node": "cscg-qh09",
+      "gpus": 1,
+      "exit_code": "1:0"
+    },
+    {
+      "step_id": "231253.0",
+      "node": "cscg-qh06",
+      "gpus": 1,
+      "exit_code": "0:0"
+    }
+  ],
+  "parity": {
+    "microbatches": 48,
+    "steps": [
+      {
+        "gradient_norm": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.0028931009583175182,
+          "median_relative_difference": 0.0,
+          "relative_l2_difference": 0.08451132946348994
+        },
+        "update": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.0,
+          "median_relative_difference": 0.0,
+          "relative_l2_difference": 0.0
+        },
+        "signed_gradients": {
+          "sampled_values": 70272,
+          "cosine": 0.9799940266481361
+        },
+        "signed_updates": {
+          "sampled_values": 70272,
+          "cosine": null
+        }
+      },
+      {
+        "gradient_norm": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.0014808671548962593,
+          "median_relative_difference": 0.0,
+          "relative_l2_difference": 0.07079998456316126
+        },
+        "update": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.0003689744626171887,
+          "median_relative_difference": 0.0,
+          "relative_l2_difference": 0.034886292714158204
+        },
+        "signed_gradients": {
+          "sampled_values": 70272,
+          "cosine": 0.9722100470899131
+        },
+        "signed_updates": {
+          "sampled_values": 70272,
+          "cosine": 0.9016532269833988
+        }
+      },
+      {
+        "gradient_norm": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.002538189757615328,
+          "median_relative_difference": 0.024707931825893484,
+          "relative_l2_difference": 0.08625158609798131
+        },
+        "update": {
+          "tensors": 4392,
+          "maximum_absolute_difference": 0.0001326875644735992,
+          "median_relative_difference": 0.023032512404773307,
+          "relative_l2_difference": 0.041796349530655
+        },
+        "signed_gradients": {
+          "sampled_values": 70272,
+          "cosine": 0.9781530611884891
+        },
+        "signed_updates": {
+          "sampled_values": 70272,
+          "cosine": 0.9142652249122961
+        }
+      }
+    ],
+    "native_loss": [
+      0.26669853925704956,
+      0.1831018179655075,
+      0.23884734511375427
+    ],
+    "jittor_loss": [
+      0.26187607645988464,
+      0.1793135553598404,
+      0.23687177896499634
+    ]
+  },
+  "full": {
+    "step_id": "223823.0",
+    "combined_step_exit_code": "1:0",
+    "combined_step_failed_phase": "independent reload, stopping-mask dtype",
+    "training_completed": true,
+    "reload_step_id": "231253.0",
+    "reload_exit_code": "0:0",
+    "updates": 1249,
+    "epoch": 0.9998499024365838,
+    "evaluation_count": 25,
+    "final_eval_loss": 0.035083502531051636,
+    "final_eval_step": 1249,
+    "reload_samples": 8,
+    "artifact_sha256": {
+      "validated-training-adapter.tar": "ba95f9b99e0fdd95ac048f0a00a74592f22442f4db730ff34da8b2a9e67080dc",
+      "reload-predictions.jsonl": "20aa6416a0f1c8ddd40b2f0cc2cdf5feaff97213c13d63a040948483faee01fe"
+    }
+  }
+}

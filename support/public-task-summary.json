@@ -1602,7 +1602,19 @@
       "devices": {}
     },
     "examples/models/deepseek_vl2": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "DeepSeek-VL2 Tiny",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/gemma4": {
       "devices": {}

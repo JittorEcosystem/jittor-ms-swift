@@ -3761,9 +3761,41 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | DeepSeek-VL2 Tiny BF16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [DeepSeek-VL2 CUDA evidence](cuda-evidence/deepseek-vl2-official-cuda.en.md) | One RTX 4090, official handwritten LaTeX OCR LoRA configuration. Three-step PyTorch CUDA comparison, complete training and independent reload passed. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/models/deepseek_vl2/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_vl2/train.sh) | [Verified](cuda-evidence/deepseek-vl2-official-cuda.en.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `deepseek-vl2-official-cuda` | deepseek-ai/deepseek-vl2-tiny, Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation examples, BF16 LoRA on one RTX 4090, Swift ff512877, Transformers 4.41.2, PEFT 0.11.1 and task-local Jittor 2.0.2 | Independent PyTorch CUDA comparison for three steps, matching input digests for 48 microbatches | Training workflow, short numerical comparison, evaluation and artifact reload; The candidate collates batches serially on the training thread. Scope covers the recorded single-GPU configuration |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `deepseek-vl2-official-cuda` | Pinned train.sh, step-by-step numerical comparison and independent reload | Completed 1,249 updates and returned eight image predictions after checkpoint reload; [batch summary](#adaptation-execution-deepseek-vl2-official-cuda) |
+
+<a id="adaptation-execution-deepseek-vl2-official-cuda"></a>
+
+### Selected adapted batch: deepseek-vl2-official-cuda
+
+Actual selected result: Completed 1,249 updates and returned eight image predictions after checkpoint reload. Training workflow, short numerical comparison, evaluation and artifact reload.
+
+Configuration: deepseek-ai/deepseek-vl2-tiny; Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation examples; BF16 LoRA on one RTX 4090; Swift ff512877, Transformers 4.41.2, PEFT 0.11.1 and task-local Jittor 2.0.2.
+
+Reference and tolerance: Independent PyTorch CUDA comparison for three steps, matching input digests for 48 microbatches.
+
+Actual tool / command boundary: Pinned train.sh, step-by-step numerical comparison and independent reload.
+
+Limit: The candidate collates batches serially on the training thread. Scope covers the recorded single-GPU configuration.
+
+[Bounded local evidence](cuda-evidence/deepseek-vl2-official-cuda.json). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-models-gemma4"></a>
 

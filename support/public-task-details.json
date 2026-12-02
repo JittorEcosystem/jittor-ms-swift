@@ -750,6 +750,21 @@
       "result": "两次优化器更新、模型和优化器分片读回、独立进程续训通过，两个 rank 后端回退为零",
       "levels": "选定双卡配置的功能、数值对照、训练和恢复通过",
       "limit": "证据限于两步和任务局部运行时，整轮训练及性能未验收"
+    },
+    {
+      "task": "examples/models/deepseek_vl2",
+      "id": "deepseek-vl2-official-cuda",
+      "device": "cuda",
+      "source": "cuda-evidence/deepseek-vl2-official-cuda.json",
+      "model": "deepseek-ai/deepseek-vl2-tiny",
+      "input": "官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条",
+      "precision": "单张 RTX 4090，BF16 LoRA",
+      "version": "Swift ff512877，Transformers 4.41.2，PEFT 0.11.1，任务局部 Jittor 2.0.2",
+      "reference": "独立 PyTorch CUDA 三步对照，48 个微批次输入摘要一致",
+      "tool": "固定版本 train.sh、逐步数值对照和独立进程重载",
+      "result": "完成 1,249 次更新，最终 checkpoint 重载生成 8 条图文预测",
+      "levels": "训练流程、短程数值对照、评估和产物重载",
+      "limit": "候选在训练线程顺序整理批次，覆盖登记的单卡训练配置"
     }
   ]
 }
