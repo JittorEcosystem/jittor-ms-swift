@@ -3761,9 +3761,41 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | DeepSeek-VL2 Tiny BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [DeepSeek-VL2 CUDA 验收证据](cuda-evidence/deepseek-vl2-official-cuda.md) | 单张 RTX 4090，官方 LaTeX OCR 手写子集 LoRA 配置。三步原生对照、完整训练与独立重载通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/deepseek_vl2/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_vl2/train.sh) | [已验证](cuda-evidence/deepseek-vl2-official-cuda.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `deepseek-vl2-official-cuda` | deepseek-ai/deepseek-vl2-tiny, 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条, 单张 RTX 4090，BF16 LoRA, Swift ff512877，Transformers 4.41.2，PEFT 0.11.1，任务局部 Jittor 2.0.2 | 独立 PyTorch CUDA 三步对照，48 个微批次输入摘要一致 | 训练流程、短程数值对照、评估和产物重载; 候选在训练线程顺序整理批次，覆盖登记的单卡训练配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `deepseek-vl2-official-cuda` | 固定版本 train.sh、逐步数值对照和独立进程重载 | 完成 1,249 次更新，最终 checkpoint 重载生成 8 条图文预测; [批次摘要](#adaptation-execution-deepseek-vl2-official-cuda) |
+
+<a id="adaptation-execution-deepseek-vl2-official-cuda"></a>
+
+### 选定适配批次：deepseek-vl2-official-cuda
+
+实际选定结果：完成 1,249 次更新，最终 checkpoint 重载生成 8 条图文预测. 训练流程、短程数值对照、评估和产物重载.
+
+配置：deepseek-ai/deepseek-vl2-tiny; 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条; 单张 RTX 4090，BF16 LoRA; Swift ff512877，Transformers 4.41.2，PEFT 0.11.1，任务局部 Jittor 2.0.2.
+
+对照与容差：独立 PyTorch CUDA 三步对照，48 个微批次输入摘要一致.
+
+实际工具 / 命令边界：固定版本 train.sh、逐步数值对照和独立进程重载.
+
+限制：候选在训练线程顺序整理批次，覆盖登记的单卡训练配置.
+
+[本地限定证据](cuda-evidence/deepseek-vl2-official-cuda.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-gemma4"></a>
 

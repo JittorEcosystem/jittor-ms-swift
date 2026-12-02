@@ -83,7 +83,9 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 50
+    assert len(details) == 51
+    assert any(row['id'] == 'deepseek-vl2-official-cuda' and row['device'] == 'cuda'
+               and row['task'] == 'examples/models/deepseek_vl2' for row in details)
     assert {row['id'] for row in details
             if row['task'] == report.LMDEPLOY_TASK and row['device'] == 'cuda'} == {
                 'lmdeploy-official-batch-ddp', 'lmdeploy-official-mllm-tp'}
@@ -107,12 +109,15 @@ def test_adapted_batches_stay_inside_their_formal_task():
                 evidence = 'activation-cpu-offload-qwen3-8b' + ('.en.md' if english else '.md')
                 assert '(cuda-evidence/' + evidence + ')' in section
                 assert 'Verified · 1 configuration' in section if english else '已验证 · 1 配置' in section
-            elif row['id'] in {'hunyuan-ocr-216655', 'paddleocr-vl16-215899', 'loss-scale-cuda', 'phi4-tuner-cuda', 'seq-cls-http-qwen2', 'seq-cls-official-qwen2', 'sampler-sample-qwen2', 'sampler-sample-official-231143', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'agent-deploy-214691', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-gptq-qwen25', 'quantize-gptq-reward', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text', 'eval-url-gsm8k-qwen25-l2', 'grounding-animal-qwen25-vl', 'eval-llm-gsm8k100-two-backends', 'transformers-bert-official-cuda', 'merge-lora-simpo-cpu', 'sglang-demo-201406', 'sglang-tp-201477', 'qwen3-reasoning-parser-201895'}:
+            elif row['id'] in {'deepseek-vl2-official-cuda', 'hunyuan-ocr-216655', 'paddleocr-vl16-215899', 'loss-scale-cuda', 'phi4-tuner-cuda', 'seq-cls-http-qwen2', 'seq-cls-official-qwen2', 'sampler-sample-qwen2', 'sampler-sample-official-231143', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'agent-deploy-214691', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-gptq-qwen25', 'quantize-gptq-reward', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text', 'eval-url-gsm8k-qwen25-l2', 'grounding-animal-qwen25-vl', 'eval-llm-gsm8k100-two-backends', 'transformers-bert-official-cuda', 'merge-lora-simpo-cpu', 'sglang-demo-201406', 'sglang-tp-201477', 'qwen3-reasoning-parser-201895'}:
                 assert '[batch summary](#adaptation-execution-' + row['id'] + ')' in section if english else '[批次摘要](#adaptation-execution-' + row['id'] + ')' in section
                 if row['id'] in {'loss-scale-cuda', 'phi4-tuner-cuda'}:
                     assert row['task'].startswith('examples/train/plugins/')
                     assert '(' + row['source'] + ')' in section
                     assert '| CPU |' not in section
+                if row['id'] == 'deepseek-vl2-official-cuda':
+                    assert 'examples/models/deepseek_vl2/train.sh' in section
+                    assert '(cuda-evidence/deepseek-vl2-official-cuda.json)' in section
                 if row['id'] == 'hunyuan-ocr-216655':
                     assert row['task'] == 'examples/models/hunyuan_ocr'
                     assert 'examples/models/hunyuan_ocr/train.sh' in section

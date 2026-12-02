@@ -7,6 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'deepseek-vl2-official-cuda': (
+        'deepseek-ai/deepseek-vl2-tiny',
+        'Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation examples',
+        'BF16 LoRA on one RTX 4090',
+        'Swift ff512877, Transformers 4.41.2, PEFT 0.11.1 and task-local Jittor 2.0.2',
+        'Independent PyTorch CUDA comparison for three steps, matching input digests for 48 microbatches',
+        'Pinned train.sh, step-by-step numerical comparison and independent reload',
+        'Completed 1,249 updates and returned eight image predictions after checkpoint reload',
+        'Training workflow, short numerical comparison, evaluation and artifact reload',
+        'The candidate collates batches serially on the training thread. Scope covers the recorded single-GPU configuration',
+    ),
     'activation-offload-qwen3-8b': (
         'Qwen3-8B',
         'Original Chinese Alpaca data, 32 microbatches per rank, maximum length 4096',
@@ -472,6 +483,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('deepseek-vl2-official-cuda', 'cuda-evidence/deepseek-vl2-official-cuda.json'),
             ('activation-offload-qwen3-8b', 'cuda-evidence/activation-cpu-offload-qwen3-8b.md'),
             ('lmdeploy-official-batch-ddp', 'cuda-evidence/lmdeploy-official-cuda.md'),
             ('lmdeploy-official-mllm-tp', 'cuda-evidence/lmdeploy-official-cuda.md'),
