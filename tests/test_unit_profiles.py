@@ -27,9 +27,9 @@ def measurements():
 def test_default_is_an_owned_unchanged_recipe_and_modern_changes_only_declared_versions():
  cfg,binding=profiles.resolve(CONFIG);assert cfg==CONFIG and cfg is not CONFIG and binding is None
  modern,binding=profiles.resolve(CONFIG,NAME,FILES,backend="torch")
- assert modern['recipe_versions']==dict(CONFIG['recipe_versions'],transformers='5.15.1',peft='0.19.1')
+ assert modern['recipe_versions']==dict(CONFIG['recipe_versions'],transformers='5.15.1',peft='0.19.1',numpy='1.26.4')
  assert modern['_unit_extra_versions']=={'huggingface-hub':'1.5.0'}
- assert CONFIG['recipe_versions']['transformers']=='4.57.6' and CONFIG['recipe_versions']['trl']=='0.26.2'
+ assert CONFIG['recipe_versions']['transformers']=='4.57.6' and CONFIG['recipe_versions']['trl']=='0.26.2' and CONFIG['recipe_versions']['numpy']=='2.2.2' and modern['recipe_versions']['numpy']=='1.26.4'
  assert sum(len(v['nodes']) for v in binding['declaration']['files'].values())==24
 
 

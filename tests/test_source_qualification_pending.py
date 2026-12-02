@@ -6,7 +6,7 @@ import pytest
 import check_support
 
 
-def _pending_fixture(tmp_path):
+def _pending_fixture(tmp_path, errors=None):
     root = tmp_path
     support = root / "support"
     support.mkdir()
@@ -16,7 +16,8 @@ def _pending_fixture(tmp_path):
     archive.write_bytes(results_bytes)
 
     stdout = root / "pytest.stdout"
-    stdout_bytes = b"3 failed, 920 passed, 13 skipped in 97.45s"
+    suffix = b", 57 errors" if errors is not None else b""
+    stdout_bytes = b"3 failed, 920 passed, 13 skipped" + suffix + b" in 97.45s"
     stdout.write_bytes(stdout_bytes)
     process = {
         "schema": "Native-RM-genuine-install-owned-subprocess-observation-v1",
@@ -58,6 +59,7 @@ def _pending_fixture(tmp_path):
             "passed": 920,
             "failed": 3,
             "skipped": 13,
+            **({"errors": errors} if errors is not None else {}),
             "receipt_path": str(process_path),
             "receipt_sha256": hashlib.sha256(process_bytes).hexdigest(),
             "stdout_path": str(stdout),
@@ -76,6 +78,15 @@ def _validate(root, result, results_bytes):
 def test_pending_bridge_accepts_only_explicit_pending_fixture(tmp_path):
     root, result, results_bytes, _, _, _ = _pending_fixture(tmp_path)
     assert _validate(root, result, results_bytes)["status"] == "pending"
+
+
+def test_pending_bridge_binds_optional_pytest_error_count(tmp_path):
+    root, result, results_bytes, pending, _, _ = _pending_fixture(tmp_path, errors=57)
+    assert _validate(root, result, results_bytes)["last_actual_attempt"]["errors"] == 57
+    pending["last_actual_attempt"]["errors"] = 56
+    (root / "support/source-qualification.json").write_text(json.dumps(pending))
+    with pytest.raises(ValueError, match="summary"):
+        _validate(root, result, results_bytes)
 
 
 def test_pending_bridge_rejects_changed_historical_archive(tmp_path):

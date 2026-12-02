@@ -13,7 +13,7 @@ dependencies = [
   "jittor==2.0.2", "jittor-compat==2.0.2",
   "ms-swift @ https://codeload.github.com/modelscope/ms-swift/tar.gz/ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "transformers==5.15.1", "peft==0.19.1", "accelerate==1.10.1", "trl==0.26.2",
-  "msgspec==0.19.0", "numpy==2.2.2", "pyarrow==19.0.1", "datasets==3.6.0",
+  "msgspec==0.19.0", "numpy==1.26.4", "pyarrow==19.0.1", "datasets==3.6.0",
   "huggingface-hub==1.5.0",
 ]
 

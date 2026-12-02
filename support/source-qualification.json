@@ -23,41 +23,33 @@
   },
   "current_source": {
     "capture_state": "precommit_snapshot",
-    "parent_commit": "7dd44e28282ac08f8bb96d5ab13e65d14616cd57",
-    "worktree_branch": "codex/awq-cpu-numpy222-pending-v2",
-    "worktree_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/sdk-worktree-cpu-AWQ-numpy222-pending-v2-20261203-v1",
-    "tracked_diff_sha256": "a5e39e144f840679b544e482a7fdb318b80d84f8f55f6d7d81b0961b56c8f67c",
+    "parent_commit": "010f6e1a87ddac8f09c481513b04f2750ef8802e",
+    "worktree_branch": "codex/awq-cpu-numpy222-pending-v3",
+    "worktree_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/sdk-worktree-cpu-AWQ-numpy222-pending-v3-20261203-v1",
+    "self_reference": "support/source-qualification.json excluded to avoid recursive hashing",
     "changed_files": {
       "recipes/modern-processor/pyproject.toml": {
-        "parent_sha256": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c",
-        "current_sha256": "43a54a3e58072034454ef2ccd133d72cc0e5f1fee6e916509b1b0764885a6320"
+        "parent_sha256": "43a54a3e58072034454ef2ccd133d72cc0e5f1fee6e916509b1b0764885a6320",
+        "current_sha256": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c"
       },
       "support/unit-profiles.json": {
-        "parent_sha256": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148",
-        "current_sha256": "de31ba8defdfa16f4fe7dfa8f750b96c80ffe41ca8f46123f46e0c93b0677341"
-      },
-      "tests/test_contracts.py": {
-        "parent_sha256": "21730dd70dde8574e956565efea58415b448be584b8bcd1cb9664de887d52499",
-        "current_sha256": "a75e8dd7c6433c42c58a3c516bb1bcb7e4915e3aa99decd57d53aae83e7768bb"
-      },
-      "tests/test_training_tools.py": {
-        "parent_sha256": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
-        "current_sha256": "f8414170766d06f83cfbe84f540ca6b370ceb5ebf0b15db473bdb28028d94eb2"
-      },
-      "tools/check_support.py": {
-        "parent_sha256": "f37f6adb24deb06d7eb67b45df646379f435c9a4fe4a8e9ef396383aa8572b49",
-        "current_sha256": "a71b565cccc8d756daf1a7e52862d485707cdafd1b0407932c693b290c5c013d"
-      },
-      "tools/provision_training.py": {
-        "parent_sha256": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
-        "current_sha256": "2c890ae107a3a3d75ff4e309ce5d6878370bc6f0eaa7b292ed1aceed65de02ef"
+        "parent_sha256": "de31ba8defdfa16f4fe7dfa8f750b96c80ffe41ca8f46123f46e0c93b0677341",
+        "current_sha256": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148"
       },
       "tests/test_source_qualification_pending.py": {
-        "parent_sha256": null,
-        "current_sha256": "14069f53c9c3e6e0565db0a4d3992748bb3aae5968bac04c742662ed0d42c562"
+        "parent_sha256": "14069f53c9c3e6e0565db0a4d3992748bb3aae5968bac04c742662ed0d42c562",
+        "current_sha256": "c789793f50a29e2d93dfe2b391d559c8c7e062b1cf1a6efa5ccc22f6b008005e"
+      },
+      "tests/test_unit_profiles.py": {
+        "parent_sha256": "a485c1bc7a4adc6e7256529a0d9c5a0efcd70ceb76095a07a994c2bfba68d568",
+        "current_sha256": "334a28031d81b2d3d5bdbd3df19965c0c036d46c9231ae266ac316cec675f0e4"
+      },
+      "tools/check_support.py": {
+        "parent_sha256": "a71b565cccc8d756daf1a7e52862d485707cdafd1b0407932c693b290c5c013d",
+        "current_sha256": "726514c1c69fb47301e2816d8c201a9226a7a0b99ca7e5d844cc5fb211186f4e"
       }
     },
-    "self_reference": "support/source-qualification.json excluded to avoid recursive hashing"
+    "tracked_diff_sha256": "6a6c381719d7c9b8bb08d598d78c3f41ac70d13269269534c561a238114a0d97"
   },
   "current_runtime_source_sha256": {
     "jittor_ms_swift/__init__.py": "c19dc6e69b4ffb57e20cbfb8107bd5c328f05163c49f29f6907e38b8df991add",
@@ -134,21 +126,13 @@
       "historical_sha256": "665f37394525d5d8ea26e714a8a6619afd2edaa6d14c013f7a7b840a5a102a9c",
       "current_sha256": "e26ed28e23f1b4cc8f1f415dd10d90eb03e75f413cea05424c85507d57e45912"
     },
-    "support/unit-profiles.json": {
-      "historical_sha256": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148",
-      "current_sha256": "de31ba8defdfa16f4fe7dfa8f750b96c80ffe41ca8f46123f46e0c93b0677341"
-    },
     "tests/test_unit_profiles.py": {
       "historical_sha256": "f17f9173661e77d676593078b7436a93ed6d8ad966e038df27fd3f63782146bb",
-      "current_sha256": "a485c1bc7a4adc6e7256529a0d9c5a0efcd70ceb76095a07a994c2bfba68d568"
+      "current_sha256": "334a28031d81b2d3d5bdbd3df19965c0c036d46c9231ae266ac316cec675f0e4"
     },
     "tests/test_unit_integration.py": {
       "historical_sha256": "4f2ac225fc2ef467c04604d5ccf8e2699c11acbe385f8091a939ab42c87e1bbe",
       "current_sha256": "76f34b9086b7f63a2b4346e39b5a843a50b09d6aecb3d3fedd1a2c84b06bc29a"
-    },
-    "recipes/modern-processor/pyproject.toml": {
-      "historical_sha256": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c",
-      "current_sha256": "43a54a3e58072034454ef2ccd133d72cc0e5f1fee6e916509b1b0764885a6320"
     },
     "tests/test_optional_unit_profile.py": {
       "historical_sha256": "402cae47d9b97e8903e2a5b10437da8a70dc6271dc992e75294997d3a809d291",
@@ -171,15 +155,16 @@
   },
   "last_actual_attempt": {
     "status": "failed",
-    "source_commit": "7dd44e28282ac08f8bb96d5ab13e65d14616cd57",
+    "source_commit": "010f6e1a87ddac8f09c481513b04f2750ef8802e",
     "actual_exit": 1,
-    "passed": 920,
-    "failed": 3,
+    "passed": 805,
+    "failed": 68,
     "skipped": 13,
-    "receipt_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-AWQ-SDK7dd-host-and-package-20261203-v1/host-pytest/actual-process.json",
-    "receipt_sha256": "f29801b0ef34dc37805ac8afd582a4f247d93a226362938d747a0e92749ad2f2",
-    "stdout_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-AWQ-SDK7dd-host-and-package-20261203-v1/host-pytest/stdout",
-    "stdout_sha256": "b5814ddac1e33ecc86c6280ad1cb9857116dbfd9beed5deb9322df0ccd9c93cd"
+    "errors": 57,
+    "receipt_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-SDK010f-host-and-package-20261203-v1/host-pytest/actual-process.json",
+    "receipt_sha256": "81ad5c585f93df52f0a6380eca2f02c8149d0f8c00bb29dd98045703e64e3af9",
+    "stdout_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-SDK010f-host-and-package-20261203-v1/host-pytest/stdout",
+    "stdout_sha256": "1b166abca54f56f5e662f81e6bda771e3098f70e2fbe4a323f5b21da8b57823f"
   },
   "historical_evidence_reused_for_new_source": false,
   "next_gate": "Root source review, then fresh complete host and normal wheel/sdist qualification bound to the committed source identity; preserve all prior failures."

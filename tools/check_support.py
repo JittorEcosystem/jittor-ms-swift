@@ -65,10 +65,15 @@ def _pending_source(root, result, result_bytes, current_runtime):
             or process_stdout.get("sha256") != attempt.get("stdout_sha256")
             or process_stdout.get("bytes") != stdout_path.stat().st_size):
         raise ValueError("Failed process proof does not bind natural exit and stdout identity")
-    match = re.search(r"(\d+) failed, (\d+) passed, (\d+) skipped in ", stdout_path.read_text())
-    summary = tuple(map(int, match.groups())) if match else None
+    match = re.search(
+        r"(\d+) failed, (\d+) passed, (\d+) skipped(?:, (\d+) errors)? in ",
+        stdout_path.read_text())
+    summary = tuple(map(int, match.groups()[:3])) if match else None
+    observed_errors = int(match.group(4)) if match and match.group(4) is not None else None
     if (summary != (attempt.get("failed"), attempt.get("passed"), attempt.get("skipped"))
-            or type(attempt.get("failed")) is not int or attempt["failed"] <= 0):
+            or observed_errors != attempt.get("errors")
+            or type(attempt.get("failed")) is not int or attempt["failed"] <= 0
+            or ("errors" in attempt and type(attempt["errors"]) is not int)):
         raise ValueError("Actual failed host stdout summary differs from its marker")
     return pending
 
@@ -132,8 +137,9 @@ def main():
     if pending_path.is_file():
         pending = json.loads(pending_path.read_text())
         attempt = pending['last_actual_attempt']
-        print('Validated %d support rows against preserved history; current source qualification is PENDING; last source attempt FAILED (%d passed, %d failed, %d skipped)' % (
-            count, attempt['passed'], attempt['failed'], attempt['skipped']))
+        suffix = ', %d errors' % attempt['errors'] if 'errors' in attempt else ''
+        print('Validated %d support rows against preserved history; current source qualification is PENDING; last source attempt FAILED (%d passed, %d failed, %d skipped%s)' % (
+            count, attempt['passed'], attempt['failed'], attempt['skipped'], suffix))
     else:
         print('Validated %d support cases and their evidence' % count)
 if __name__ == '__main__':
