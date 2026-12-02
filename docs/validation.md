@@ -886,17 +886,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 覆盖本地回环及两个官方 vLLM 应用入口。其他应用入口、logits 数值对照和新作业的 worker 回退计数待验 |
+| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 覆盖本地回环及三个官方 vLLM 应用入口。其他应用入口、logits 数值对照和新作业的 worker 回退计数待验 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py 和 llm/vllm.sh 均在 PyTorch 与 Jittor 的单卡 vLLM 对照中得到一致的聊天回复; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
+| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh 和 llm/vllm.sh 均在 PyTorch 与 Jittor 的单卡 vLLM 对照中得到一致的聊天回复; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
 
 <a id="adaptation-execution-app-qwen2-loopback"></a>
 
 ### 选定适配批次：app-qwen2-loopback
 
-实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py 和 llm/vllm.sh 均在 PyTorch 与 Jittor 的单卡 vLLM 对照中得到一致的聊天回复. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
+实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh 和 llm/vllm.sh 均在 PyTorch 与 Jittor 的单卡 vLLM 对照中得到一致的聊天回复. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
 
 配置：Qwen2-0.5B; 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8; 实跑有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本.
 
@@ -904,7 +904,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 实际工具 / 命令边界：公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留.
 
-限制：覆盖本地回环及两个官方 vLLM 应用入口。其他应用入口、logits 数值对照和新作业的 worker 回退计数待验.
+限制：覆盖本地回环及三个官方 vLLM 应用入口。其他应用入口、logits 数值对照和新作业的 worker 回退计数待验.
 
 [本地限定证据](cuda-evidence/app-qwen2-loopback-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
