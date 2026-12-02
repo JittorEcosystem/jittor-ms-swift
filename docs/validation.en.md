@@ -3207,9 +3207,35 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16 LoRA, 1,000 examples, one RTX 4090 | Verified · 1 configuration | [Official Unsloth comparison](cuda-evidence/unsloth-official-231655.en.md) | The fixed-input first update was compared with PyTorch. Full training finished 63 updates with nonzero LoRA weight changes and zero backend fallback. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `unsloth-official-231655` | Qwen2.5-7B-Instruct, 1,000 swift/self-cognition examples, LoRA rank 8, gradient accumulation 16, one epoch, BF16, Swift ff512877; Unsloth 2026.8.20; Unsloth Zoo 2026.11.13; one RTX 4090 | On 16 identical microbatches the losses were 3.14469 and 3.12559, with a maximum absolute microbatch loss difference of 0.00256 | CUDA training, identical-input comparison, optimizer updates, and the official training workflow passed; Scope is the recorded eager BF16 dense LoRA configuration. Quantization, MoE, and Inductor are unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `unsloth-official-231655` | The official Unsloth train.sh with a task-local compatibility environment | Both completed 63 updates and epoch 1.0. Jittor recorded finite loss, nonzero gradients, updated LoRA weights, and zero backend fallback; [batch summary](#adaptation-execution-unsloth-official-231655) |
+
+<a id="adaptation-execution-unsloth-official-231655"></a>
+
+### Selected adapted batch: unsloth-official-231655
+
+Actual selected result: Both completed 63 updates and epoch 1.0. Jittor recorded finite loss, nonzero gradients, updated LoRA weights, and zero backend fallback. CUDA training, identical-input comparison, optimizer updates, and the official training workflow passed.
+
+Configuration: Qwen2.5-7B-Instruct; 1,000 swift/self-cognition examples, LoRA rank 8, gradient accumulation 16, one epoch; BF16; Swift ff512877; Unsloth 2026.8.20; Unsloth Zoo 2026.11.13; one RTX 4090.
+
+Reference and tolerance: On 16 identical microbatches the losses were 3.14469 and 3.12559, with a maximum absolute microbatch loss difference of 0.00256.
+
+Actual tool / command boundary: The official Unsloth train.sh with a task-local compatibility environment.
+
+Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, MoE, and Inductor are unverified.
+
+[Bounded local evidence](cuda-evidence/unsloth-official-231655.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-train-grpo-internal-gspo-sh"></a>
 
