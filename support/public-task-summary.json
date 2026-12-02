@@ -975,9 +975,9 @@
     "examples/sampler/sample": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [{"model": "Qwen2.5-VL-3B-Instruct", "backend": "vllm"}],
           "source_version": "pinned-swift"
         }
       }

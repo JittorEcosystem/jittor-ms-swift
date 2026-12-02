@@ -203,6 +203,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/deploy/lora',
     'examples/app',
+    'examples/sampler/sample',
     'examples/train/multimodal/caption.sh',
     'examples/train/multimodal/grounding.sh',
     'examples/eval/vlm',
@@ -488,6 +489,13 @@ def validation(registry,titles,lock,english):
                 boundary=('Both linked scripts completed 100 GSM8K predictions and a readable 59.00 score in their selected CUDA configurations. The vLLM Swift child exited zero, but its enclosing receipt failed while parsing a numeric string; the SGLang result requires the documented isolated 0.5.9 patch and the unpatched failure remains. The tested adapted Swift runtime does not certify the unchanged ff512877 runtime or the repository default stack. Exact-token parity and extra 1,319-sample analysis are outside this fixed example.' if english else '两条固定脚本在各自选定 CUDA 配置下均完成 100 条 GSM8K 预测和可读 59.00 指标。vLLM 的 Swift 子进程退出 0，但外层回执因数字字符串解析而失败；SGLang 结果依赖所述隔离 0.5.9 补丁，未打补丁的失败保留。实跑适配 Swift 运行时不认证未改的 ff512877 运行时或仓库默认集成栈。逐 token 对齐与额外 1319 条分析不属于固定原例。')
             if dev=='cuda' and key=='examples/train/rlhf/cpo.sh':
                 boundary=('Historical status refers to the earlier selected configuration. The separate current-pin batch covers only local FP32 four-step CPO; the earlier enclosing step failed at its old oracle. Original 7B/BF16/two-GPU/remote recipe remains unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步 CPO，先前外层 step 曾在旧 oracle 失败。原 7B/BF16/双卡/远端配方仍未验证。')
+            if dev == 'cuda' and key == 'examples/sampler/sample' and record['status'] == 'tested':
+                selected = ('Qwen2.5-VL-3B-Instruct, original Math ORM and Qwen2.5-Math-PRM-7B, four RTX 4090 GPUs' if english
+                            else 'Qwen2.5-VL-3B-Instruct、原 Math ORM 与 Qwen2.5-Math-PRM-7B、四张 RTX 4090')
+                page = 'sampler-sample-official-231143' + ('.en.md' if english else '.md')
+                evidence = ('[Official sampling comparison]' if english else '[官方采样对照]') + '(cuda-evidence/' + page + ')'
+                boundary = ('PyTorch and Jittor completed the official sampling workflow. Jittor verified all 64 candidates and both reward stages. Numerical parity was not assessed.' if english
+                            else 'PyTorch 与 Jittor 均完成官方采样流程。Jittor 验证了 64 个候选和两种评分，数值等价性未评估。')
             if dev=='cuda' and key in ('examples/deploy/seq_cls','examples/sampler/sample') and record['status']=='partial':
                 report='seq-cls-http-qwen2-local.md' if key=='examples/deploy/seq_cls' else 'sampler-sample-qwen2-local.md'
                 selected=(('Local Qwen2 FP32, public example source 88d72795 and tested Swift 4.6.0.dev0' if english else '本地 Qwen2 FP32，公开示例源码 88d72795、实跑 Swift 4.6.0.dev0') if key=='examples/deploy/seq_cls' else ('Local Qwen2-0.5B FP32, selected source ff512877 and tested Swift 4.5.2' if english else '本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2'))
