@@ -2194,10 +2194,35 @@ Limit: Original dataset.py passed separately on CPU; seven other official cases 
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Dual RTX 4090, original Qwen3-8B, BF16 LoRA, FSDP2, 4096-token limit | Verified · 1 configuration | [CUDA validation evidence](cuda-evidence/activation-cpu-offload-qwen3-8b.en.md) | Two optimizer steps passed with the same batches as native PyTorch, sharded model and optimizer readback, and fresh-process resume. Evidence covers the selected two-step configuration with its task-local runtime. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `activation-offload-qwen3-8b` | Qwen3-8B, Original Chinese Alpaca data, 32 microbatches per rank, maximum length 4096, Dual RTX 4090, BF16 LoRA rank 8, FSDP2, Swift ff512877 and task-local Jittor f9f543e78 | Independent PyTorch CUDA with identical input fingerprints. The two loss differences were 0.105% and 0.018%, within the 1% tolerance | Functional, numerical, training, and resume checks passed for the selected dual-GPU configuration; Scope covers two steps on the task-local runtime. Full-epoch training and performance acceptance are outside this evidence |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `activation-offload-qwen3-8b` | Pinned train.sh through the task runner, with sharded checkpoint readback and fresh-process resume | Two optimizer steps, exact model and optimizer shard readback, and fresh-process resume passed with zero backend fallback on both ranks; [batch summary](#adaptation-execution-activation-offload-qwen3-8b) |
+
+<a id="adaptation-execution-activation-offload-qwen3-8b"></a>
+
+### Selected adapted batch: activation-offload-qwen3-8b
+
+Actual selected result: Two optimizer steps, exact model and optimizer shard readback, and fresh-process resume passed with zero backend fallback on both ranks. Functional, numerical, training, and resume checks passed for the selected dual-GPU configuration.
+
+Configuration: Qwen3-8B; Original Chinese Alpaca data, 32 microbatches per rank, maximum length 4096; Dual RTX 4090, BF16 LoRA rank 8, FSDP2; Swift ff512877 and task-local Jittor f9f543e78.
+
+Reference and tolerance: Independent PyTorch CUDA with identical input fingerprints. The two loss differences were 0.105% and 0.018%, within the 1% tolerance.
+
+Actual tool / command boundary: Pinned train.sh through the task runner, with sharded checkpoint readback and fresh-process resume.
+
+Limit: Scope covers two steps on the task-local runtime. Full-epoch training and performance acceptance are outside this evidence.
+
+[Bounded local evidence](cuda-evidence/activation-cpu-offload-qwen3-8b.en.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-export-ollama-sh"></a>
 

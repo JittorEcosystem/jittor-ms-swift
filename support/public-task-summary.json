@@ -992,7 +992,19 @@
       }
     },
     "examples/ascend/activation_cpu_offload": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen3-8B",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/export/ollama.sh": {
       "devices": {}

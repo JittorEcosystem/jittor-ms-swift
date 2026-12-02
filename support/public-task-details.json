@@ -720,6 +720,21 @@
       "levels": "选定 CUDA 推理完成，覆盖原输入与产物",
       "limit": "覆盖登记的模型、输入及拓扑，Jittor 视觉编码与原生 TurboMind 生成分进程运行",
       "source": "cuda-evidence/lmdeploy-official-cuda.md"
+    },
+    {
+      "task": "examples/ascend/activation_cpu_offload",
+      "id": "activation-offload-qwen3-8b",
+      "device": "cuda",
+      "source": "cuda-evidence/activation-cpu-offload-qwen3-8b.md",
+      "model": "Qwen3-8B",
+      "input": "中文 Alpaca 原数据、双 rank 各 32 个微批次、最大长度 4096",
+      "precision": "双 RTX 4090，BF16 LoRA rank 8，FSDP2",
+      "version": "Swift ff512877，任务局部 Jittor f9f543e78",
+      "reference": "独立 PyTorch CUDA，同批输入指纹一致，两步 loss 相对差约 0.105% 和 0.018%，均在 1% 容差内",
+      "tool": "固定 train.sh，以独立运行器执行官方配方并核对分片读回及新进程续训",
+      "result": "两次优化器更新、模型和优化器分片读回、独立进程续训通过，两个 rank 后端回退为零",
+      "levels": "选定双卡配置的功能、数值对照、训练和恢复通过",
+      "limit": "证据限于两步和任务局部运行时，整轮训练及性能未验收"
     }
   ]
 }
