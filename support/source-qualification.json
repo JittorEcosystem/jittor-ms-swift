@@ -1,0 +1,186 @@
+{
+  "schema": "jittor-ms-swift-source-qualification-v1",
+  "status": "pending",
+  "scope": "private CPU NumPy 2.2.2 recipe declaration and source qualification; not device, model or official-node acceptance",
+  "historical_results_sha256": "92e95454a12fffe023133b64ba80060accd5813162b8d0fd12a7a5852490d292",
+  "historical_results_archive": {
+    "path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-AWQ-private-NumPy222-source-qualification-20261203-v1/historical-support-results-7dd.json",
+    "sha256": "92e95454a12fffe023133b64ba80060accd5813162b8d0fd12a7a5852490d292",
+    "bytes": 320781
+  },
+  "historical_host_summary": {
+    "source_commit": "6e15a83e638579b8fcb00366ab3da0350654de76",
+    "passed": 835,
+    "failed": 0,
+    "skipped": 13,
+    "device_execution": false,
+    "source_role": "historical result only"
+  },
+  "historical_runtime_source_sha256": {
+    "jittor_ms_swift/__init__.py": "96ac4a99690ab00b5685dbfbf2eee3724b929ca68f649c46535ecb2646090b2d",
+    "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567",
+    "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
+  },
+  "current_source": {
+    "capture_state": "precommit_snapshot",
+    "parent_commit": "7dd44e28282ac08f8bb96d5ab13e65d14616cd57",
+    "worktree_branch": "codex/awq-cpu-numpy222-pending-v2",
+    "worktree_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/sdk-worktree-cpu-AWQ-numpy222-pending-v2-20261203-v1",
+    "tracked_diff_sha256": "a5e39e144f840679b544e482a7fdb318b80d84f8f55f6d7d81b0961b56c8f67c",
+    "changed_files": {
+      "recipes/modern-processor/pyproject.toml": {
+        "parent_sha256": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c",
+        "current_sha256": "43a54a3e58072034454ef2ccd133d72cc0e5f1fee6e916509b1b0764885a6320"
+      },
+      "support/unit-profiles.json": {
+        "parent_sha256": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148",
+        "current_sha256": "de31ba8defdfa16f4fe7dfa8f750b96c80ffe41ca8f46123f46e0c93b0677341"
+      },
+      "tests/test_contracts.py": {
+        "parent_sha256": "21730dd70dde8574e956565efea58415b448be584b8bcd1cb9664de887d52499",
+        "current_sha256": "a75e8dd7c6433c42c58a3c516bb1bcb7e4915e3aa99decd57d53aae83e7768bb"
+      },
+      "tests/test_training_tools.py": {
+        "parent_sha256": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
+        "current_sha256": "f8414170766d06f83cfbe84f540ca6b370ceb5ebf0b15db473bdb28028d94eb2"
+      },
+      "tools/check_support.py": {
+        "parent_sha256": "f37f6adb24deb06d7eb67b45df646379f435c9a4fe4a8e9ef396383aa8572b49",
+        "current_sha256": "a71b565cccc8d756daf1a7e52862d485707cdafd1b0407932c693b290c5c013d"
+      },
+      "tools/provision_training.py": {
+        "parent_sha256": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
+        "current_sha256": "2c890ae107a3a3d75ff4e309ce5d6878370bc6f0eaa7b292ed1aceed65de02ef"
+      },
+      "tests/test_source_qualification_pending.py": {
+        "parent_sha256": null,
+        "current_sha256": "14069f53c9c3e6e0565db0a4d3992748bb3aae5968bac04c742662ed0d42c562"
+      }
+    },
+    "self_reference": "support/source-qualification.json excluded to avoid recursive hashing"
+  },
+  "current_runtime_source_sha256": {
+    "jittor_ms_swift/__init__.py": "c19dc6e69b4ffb57e20cbfb8107bd5c328f05163c49f29f6907e38b8df991add",
+    "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567",
+    "jittor_ms_swift/awq_jittor_cpu.py": "b8b678b84b3a8fc76a8769de2eda1d677dab8bf1c4da783d22bd5985952cf404",
+    "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
+  },
+  "workflow_source_updates": {
+    "pyproject.toml": {
+      "historical_sha256": "7f42e101770d858eae2c08289eb49c43478faa058b8b448df2db54e98b10142b",
+      "current_sha256": "3c5accaa9dbe99d3468d1d8f55d2f9bc70bdfdd4d14283d9af664f215d1f7519"
+    },
+    "tests/test_check_unit_evidence.py": {
+      "historical_sha256": "f6ef970db02f6a3a832d8bfa9768229be1e023b611a6e47bd0641a690b2ada28",
+      "current_sha256": "ba568ee06051aaf2ae7fe17db776974d55dc5e0400af5f067284195be4fc30fe"
+    },
+    "tests/test_training_tools.py": {
+      "historical_sha256": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
+      "current_sha256": "f8414170766d06f83cfbe84f540ca6b370ceb5ebf0b15db473bdb28028d94eb2"
+    },
+    "tests/test_unit_evidence.py": {
+      "historical_sha256": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012",
+      "current_sha256": "8503f3494616c5ebafa389ddf74aa632dde059cb10a402cacb26256f8289fbe1"
+    },
+    "tests/test_unit_recipe.py": {
+      "historical_sha256": "3017aaf90935d66ccc6fbf31970346d5eef84e86c36aa11dee04d3b55aeadf07",
+      "current_sha256": "2797964189b313c6f8e245c11ed1ce32f4a013feace9885a708259b673055d47"
+    },
+    "tools/check_unit_evidence.py": {
+      "historical_sha256": "e4fc2277589898533d911b4b80a124cd58acbd12b54fdc1b89bad3a2392f0d62",
+      "current_sha256": "86457c111409d8b4c080c3b9b9e33dea75fb605fa4fbe369fd1aec53db111b47"
+    },
+    "tools/feature_inventory.py": {
+      "historical_sha256": "f9917f1690a6a6c806b89c80d37b75667127f51679df5f443dcb79b0b8c22a99",
+      "current_sha256": "a172464285d6a1211b9942f904326051ec544a337afbc0da41c792e18eba2816"
+    },
+    "tools/provision_training.py": {
+      "historical_sha256": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
+      "current_sha256": "2c890ae107a3a3d75ff4e309ce5d6878370bc6f0eaa7b292ed1aceed65de02ef"
+    },
+    "tools/run_upstream_tests.py": {
+      "historical_sha256": "d315d1d1c900d67d842dd1aaae332536915ae6777091cd8c0dadb558b95cbc78",
+      "current_sha256": "35d13bdd7d800207204e353c986fee3833d0577f69657b74648fc3ba738113d1"
+    },
+    "tools/runtime_context.py": {
+      "historical_sha256": "1cbb7b36e1d38d016e98475218289ada4519bce8f28bce026f6c74d078fb11da",
+      "current_sha256": "4489232bdf9ba76d5a962fa07c24538bb7c9959ae78d4dea99e72991096e51f6"
+    },
+    "tools/task_sources.py": {
+      "historical_sha256": "a48f61054ac6963832b2e5c79a22022c2d2eec0d64e1cd1d6c730d0bd957f2a5",
+      "current_sha256": "f3ae3979c963dfe0c9b3f22ad60ee36509c0ca576a500900c688538a29bc01b1"
+    },
+    "tools/unit_evidence.py": {
+      "historical_sha256": "8e918272778e5ebcfd4ef23dc6eb525c2fcb624178ae021ae7cc9f61292e4a8e",
+      "current_sha256": "a255db65b74de9e15bd087ff25d6cdcff4da971bda4d86e0405dacf2f831faf7"
+    },
+    "tools/unit_recipe.py": {
+      "historical_sha256": "bdc94dc3843ee51a3e621be5eb65f6659e3cdbd9dd8c090f315f8599c1595529",
+      "current_sha256": "7e2168d39ee0bd74a17bf301a194d8c59db4ca5827ae62d7de8440ed46944b9f"
+    },
+    "tests/test_unit_evidence_buffer.py": {
+      "historical_sha256": "445f35faf1c7dbaf55d2ae767f153cd3bc2b04b0250aa17833363015104a7368",
+      "current_sha256": "0eb23ef224b079c11bb333059d2c74446690073459f75dfc7c0171736d8a0d86"
+    },
+    "tests/test_asset_access.py": {
+      "historical_sha256": "d6d0595858107288f534e7cccd6db17fb0b968d0bddd6137c5de809dd4c3cde3",
+      "current_sha256": "e7a3377567d11b9cf84d4a74837b2220bf66970438f1e1e547b7e1df82a1ed1a"
+    },
+    "tools/runtime_projection.py": {
+      "historical_sha256": "6448ee03254b85174a2eb72a2091372aba9a16d7cc3848c3caa8d7627a51531b",
+      "current_sha256": "9c1fe23dad0553a15673dc666d845e0b4e3e7a1895f9159087abe2cbf61107f7"
+    },
+    "support/ascend-unit-recipe.json": {
+      "historical_sha256": "665f37394525d5d8ea26e714a8a6619afd2edaa6d14c013f7a7b840a5a102a9c",
+      "current_sha256": "e26ed28e23f1b4cc8f1f415dd10d90eb03e75f413cea05424c85507d57e45912"
+    },
+    "support/unit-profiles.json": {
+      "historical_sha256": "e21bb656d9f6432c1cf732f7f437a157d40698aa6f239ac8b266caee92a41148",
+      "current_sha256": "de31ba8defdfa16f4fe7dfa8f750b96c80ffe41ca8f46123f46e0c93b0677341"
+    },
+    "tests/test_unit_profiles.py": {
+      "historical_sha256": "f17f9173661e77d676593078b7436a93ed6d8ad966e038df27fd3f63782146bb",
+      "current_sha256": "a485c1bc7a4adc6e7256529a0d9c5a0efcd70ceb76095a07a994c2bfba68d568"
+    },
+    "tests/test_unit_integration.py": {
+      "historical_sha256": "4f2ac225fc2ef467c04604d5ccf8e2699c11acbe385f8091a939ab42c87e1bbe",
+      "current_sha256": "76f34b9086b7f63a2b4346e39b5a843a50b09d6aecb3d3fedd1a2c84b06bc29a"
+    },
+    "recipes/modern-processor/pyproject.toml": {
+      "historical_sha256": "e9dbf95a75bcbb7ed700d8cc0abc5b2f27743ca5e2464cb283b5edfc9359584c",
+      "current_sha256": "43a54a3e58072034454ef2ccd133d72cc0e5f1fee6e916509b1b0764885a6320"
+    },
+    "tests/test_optional_unit_profile.py": {
+      "historical_sha256": "402cae47d9b97e8903e2a5b10437da8a70dc6271dc992e75294997d3a809d291",
+      "current_sha256": "eabc00d5aa55e83cb7aefbafa0b1f3ece2365ba6505a962d49803b6b53e22d40"
+    },
+    "support/default-framework-archive.json": {
+      "historical_sha256": "cf334595eb8f7faee75626855bc69af513dd756028c53a5bb35e3321a4232dff",
+      "current_sha256": "b05628fe35756bb605f245345def553c27d1af33e3ecb5aea82676ea671a69de"
+    },
+    "tests/test_default_framework_archive_identity.py": {
+      "historical_sha256": "0f6d2db60c0c3ee8b01cb9213d4328707d7bd13b8a0d11203c1a535aa7e2a60e",
+      "current_sha256": "83e86cc9a12ed129c84c272b09f93c99adc6b36cc4a869c612910aae5dfcd3f5"
+    }
+  },
+  "current_source_qualification": {
+    "status": "pending",
+    "verified_passes": 0,
+    "current_attempt": null,
+    "zero_failures_claimed": false
+  },
+  "last_actual_attempt": {
+    "status": "failed",
+    "source_commit": "7dd44e28282ac08f8bb96d5ab13e65d14616cd57",
+    "actual_exit": 1,
+    "passed": 920,
+    "failed": 3,
+    "skipped": 13,
+    "receipt_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-AWQ-SDK7dd-host-and-package-20261203-v1/host-pytest/actual-process.json",
+    "receipt_sha256": "f29801b0ef34dc37805ac8afd582a4f247d93a226362938d747a0e92749ad2f2",
+    "stdout_path": "/data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-CPU-AWQ-SDK7dd-host-and-package-20261203-v1/host-pytest/stdout",
+    "stdout_sha256": "b5814ddac1e33ecc86c6280ad1cb9857116dbfd9beed5deb9322df0ccd9c93cd"
+  },
+  "historical_evidence_reused_for_new_source": false,
+  "next_gate": "Root source review, then fresh complete host and normal wheel/sdist qualification bound to the committed source identity; preserve all prior failures."
+}

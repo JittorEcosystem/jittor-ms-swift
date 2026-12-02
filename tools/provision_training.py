@@ -123,7 +123,7 @@ def stage_build_source(source, build):
     if not build.exists():
         shutil.copytree(source, build, symlinks=True, ignore=shutil.ignore_patterns('.git'))
 TORCH = '2.11.0+cpu'
-DEPENDENCIES = ('numpy==1.26.4', 'accelerate==1.10.1', 'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0', 'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'datasets==3.6.0', 'pyarrow==19.0.1', 'modelscope==1.33.0', 'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3', 'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1', 'trl==0.26.2', 'msgspec==0.19.0', 'transformers==4.57.6', 'peft==0.17.1')
+DEPENDENCIES = ('numpy==2.2.2', 'accelerate==1.10.1', 'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0', 'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'datasets==3.6.0', 'pyarrow==19.0.1', 'modelscope==1.33.0', 'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3', 'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1', 'trl==0.26.2', 'msgspec==0.19.0', 'transformers==4.57.6', 'peft==0.17.1')
 RUNTIME_SETUPTOOLS = 'setuptools==80.9.0'
 
 
@@ -148,7 +148,7 @@ def main(argv=None):
     for interpreter in (candidate,oracle,controller):commands.run(args.python,'-m','venv',interpreter.parents[1])
     cached=['--find-links',external(args.wheel_cache)] if args.wheel_cache else []
     for interpreter in (oracle,controller):
-        commands.run(interpreter,'-m','pip','install',*cached,RUNTIME_SETUPTOOLS,'wheel==0.45.1','build==1.2.2.post1','pytest==7.4.4','numpy==1.26.4')
+        commands.run(interpreter,'-m','pip','install',*cached,RUNTIME_SETUPTOOLS,'wheel==0.45.1','build==1.2.2.post1','pytest==7.4.4','numpy==2.2.2')
     source=state/'upstream'/lock['library']
     checkout(commands,source,lock['upstream_repository']+'.git',lock['upstream_commit'],args.source_cache)
     sys.path.insert(0,str(ROOT/'tools/training'))

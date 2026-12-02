@@ -165,8 +165,19 @@ def test_output_cannot_overwrite(tmp_path):
     with pytest.raises(ValueError):benchmark.external_new(path)
 
 def test_support_source_and_generated_pages():
-    assert check_support.runtime_inventory(ROOT,'jittor_ms_swift') == json.loads((ROOT/'support/results.json').read_text())['runtime_source_sha256']
-    scope=json.loads((ROOT/'support/scope.json').read_text());results=json.loads((ROOT/'support/results.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    pending_path=ROOT/'support/source-qualification.json'
+    if pending_path.is_file():
+        result_bytes=(ROOT/'support/results.json').read_bytes()
+        pending=json.loads(pending_path.read_text())
+        assert pending['status']=='pending'
+        assert check_support._pending_source(
+            ROOT, results, result_bytes, check_support.runtime_inventory(ROOT,'jittor_ms_swift')) is not None
+        assert pending['historical_runtime_source_sha256']==results['runtime_source_sha256']
+        assert check_support.runtime_inventory(ROOT,'jittor_ms_swift')==pending['current_runtime_source_sha256']
+    else:
+        assert check_support.runtime_inventory(ROOT,'jittor_ms_swift') == results['runtime_source_sha256']
+    scope=json.loads((ROOT/'support/scope.json').read_text())
     import public_support_report
     registry,titles,lock=public_support_report.inputs()
     for english in (False,True):
