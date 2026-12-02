@@ -878,7 +878,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2 | 部分验证 | [本地限定证据](cuda-evidence/app-qwen2-loopback-local.md) | 仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。 |
+| NVIDIA / CUDA | 五个固定版 Swift 应用脚本，各自在单张 RTX 4090 上使用 vLLM 或 SGLang | 已验证 · 5 配置 | [CUDA 应用对照](cuda-evidence/app-qwen2-loopback-local.md) | 五个入口各完成一次 Gradio 交互，PyTorch 与 Jittor 回复一致。图文入口使用一张图片。验证范围为记录中的运行时设置和输入。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -886,17 +886,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 覆盖本地回环及四个官方应用入口。图文应用入口、logits 数值对照和新作业的 worker 回退计数待验 |
+| `app-qwen2-loopback` | Qwen2-0.5B, 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8, 实跑有效精度待公开, Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本 | 确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照 | 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用; 五个官方入口各验证一个输入，图文应用包含一张图片。视频、最大图文输入、logits 和 worker 回退计数待验证 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh、llm/vllm.sh 和 llm/sglang.sh 均在 PyTorch 与 Jittor 的单卡对照中得到一致的聊天回复; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
+| `app-qwen2-loopback` | 公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留 | 单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；五个固定版应用入口均在 PyTorch 与 Jittor 的单卡对照中得到一致的 Gradio 聊天回复; [批次摘要](#adaptation-execution-app-qwen2-loopback) |
 
 <a id="adaptation-execution-app-qwen2-loopback"></a>
 
 ### 选定适配批次：app-qwen2-loopback
 
-实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh、llm/vllm.sh 和 llm/sglang.sh 均在 PyTorch 与 Jittor 的单卡对照中得到一致的聊天回复. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
+实际选定结果：单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；五个固定版应用入口均在 PyTorch 与 Jittor 的单卡对照中得到一致的 Gradio 聊天回复. 此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用.
 
 配置：Qwen2-0.5B; 单条本地提示；公开 swift app --base_url 接入本地流式服务；max_new_tokens=8; 实跑有效精度待公开; Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本.
 
@@ -904,7 +904,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 实际工具 / 命令边界：公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留.
 
-限制：覆盖本地回环及四个官方应用入口。图文应用入口、logits 数值对照和新作业的 worker 回退计数待验.
+限制：五个官方入口各验证一个输入，图文应用包含一张图片。视频、最大图文输入、logits 和 worker 回退计数待验证.
 
 [本地限定证据](cuda-evidence/app-qwen2-loopback-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 

@@ -878,7 +878,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2 | Partially verified | [Bounded local evidence](cuda-evidence/app-qwen2-loopback-local.md) | Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified. |
+| NVIDIA / CUDA | Five pinned Swift app scripts on one RTX 4090 per run with vLLM or SGLang | Verified · 5 configurations | [CUDA app comparison](cuda-evidence/app-qwen2-loopback-local.en.md) | Each entrypoint completed one Gradio interaction with the same reply in PyTorch and Jittor. The multimodal case used one image. The evidence covers the recorded runtime settings and payloads. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -886,17 +886,17 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `app-qwen2-loopback` | Qwen2-0.5B, One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8, Tested effective precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied | Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison | Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference; Covers local HTTP streaming plus four pinned app entrypoints. The multimodal app, numerical logits, and worker fallback counters for the new runs remain pending |
+| `app-qwen2-loopback` | Qwen2-0.5B, One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8, Tested effective precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied | Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison | Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference; Covers one input per pinned entrypoint, including one image for the multimodal app. Video, maximum-size multimodal inputs, logits and worker fallback counts remain unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| `app-qwen2-loopback` | Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately | One local Gradio HTTP loopback passed with zero fallback. The pinned base_url Python, base_url shell, vLLM text app, and SGLang text app scripts each produced matching replies across native and Jittor single-GPU runs; [batch summary](#adaptation-execution-app-qwen2-loopback) |
+| `app-qwen2-loopback` | Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately | The earlier local loopback recorded zero fallback. The five pinned app entrypoints produced matching Gradio replies in independent native and Jittor single-GPU runs; [batch summary](#adaptation-execution-app-qwen2-loopback) |
 
 <a id="adaptation-execution-app-qwen2-loopback"></a>
 
 ### Selected adapted batch: app-qwen2-loopback
 
-Actual selected result: One local Gradio HTTP loopback passed with zero fallback. The pinned base_url Python, base_url shell, vLLM text app, and SGLang text app scripts each produced matching replies across native and Jittor single-GPU runs. Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference.
+Actual selected result: The earlier local loopback recorded zero fallback. The five pinned app entrypoints produced matching Gradio replies in independent native and Jittor single-GPU runs. Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference.
 
 Configuration: Qwen2-0.5B; One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8; Tested effective precision pending public evidence; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied.
 
@@ -904,7 +904,7 @@ Reference and tolerance: Nonempty streaming response, server-side CUDA and fallb
 
 Actual tool / command boundary: Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately.
 
-Limit: Covers local HTTP streaming plus four pinned app entrypoints. The multimodal app, numerical logits, and worker fallback counters for the new runs remain pending.
+Limit: Covers one input per pinned entrypoint, including one image for the multimodal app. Video, maximum-size multimodal inputs, logits and worker fallback counts remain unverified.
 
 [Bounded local evidence](cuda-evidence/app-qwen2-loopback-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 

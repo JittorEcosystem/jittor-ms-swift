@@ -30,4 +30,10 @@ A separate Qwen2.5 app attempt failed before the service started. Its rejected f
 
 固定版 `llm/sglang.sh` 保留 Qwen2.5-7B-Instruct、流式模式和脚本推理参数。PyTorch `229817.0` 与 Jittor `230097.0` 都在单张 RTX 4090 上从源码构建并校验 SM89 kernel，然后通过 Gradio 向本地 SGLang 服务发送同一条提示，均返回 `Hello!` 并正常退出。Jittor 使用已验过的稠密模型算子路径。此次记录覆盖一次对话及回复一致性。
 
+## 官方图文应用
+
+固定版 `mllm.sh` 保留 Qwen2.5-VL-7B-Instruct、8192 token 上下文、2048 token 生成上限及图片和视频数量上限。PyTorch `230568.0` 与 Jittor `231091.0` 各使用一张 RTX 4090，上传同一张 256×256 白底红方块图片后均回答 `Red`，并正常退出。Jittor 通过模块补丁注册修复 mRoPE 位置索引写入 NumPy 缓冲区时的 int64 类型转换。两端都跳过合成图文负载的启动显存探测，本次覆盖真实单图请求。先前纯红色图片的 PyTorch 对照答成 `White`，该结果未计入通过。
+
+图文作业将 [兼容模块目录](../../tools/task_app_cuda) 加入 `PYTHONPATH`，由 Jittor 在 vLLM 导入 mRoPE 模块时注册转换逻辑。
+
 [English evidence](app-qwen2-loopback-local.en.md)
