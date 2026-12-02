@@ -26,4 +26,8 @@ A separate Qwen2.5 app attempt failed before the service started. Its rejected f
 
 官方 `base_url/demo.sh` 的模型占位符填入 Qwen2.5-1.5B-Instruct，连接脚本指定的 `127.0.0.1:8000/v1`，保持流式和 2048 token 生成上限。PyTorch `229813.0` 和 Jittor `229823.0` 均在单张 RTX 4090 上完成真实 Gradio 交互，对相同提示均返回 `Hello! How can I assist you today?`。
 
+## 官方 SGLang 文本应用
+
+固定版 `llm/sglang.sh` 保留 Qwen2.5-7B-Instruct、流式模式和脚本推理参数。PyTorch `229817.0` 与 Jittor `230097.0` 都在单张 RTX 4090 上从源码构建并校验 SM89 kernel，然后通过 Gradio 向本地 SGLang 服务发送同一条提示，均返回 `Hello!` 并正常退出。Jittor 使用已验过的稠密模型算子路径。此次记录覆盖一次对话及回复一致性。
+
 [English evidence](app-qwen2-loopback-local.en.md)

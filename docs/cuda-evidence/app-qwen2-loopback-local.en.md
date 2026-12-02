@@ -12,4 +12,8 @@ The pinned `llm/vllm.sh` kept Qwen2.5-7B-Instruct, the 8,192-token context limit
 
 The pinned `base_url/demo.sh` populated its model placeholder with Qwen2.5-1.5B-Instruct and connected to the script's `127.0.0.1:8000/v1` endpoint. It retained streaming and the 2,048-token generation limit. PyTorch step `229813.0` and Jittor step `229823.0` each completed a real Gradio interaction on one RTX 4090. Both returned `Hello! How can I assist you today?` to the same prompt.
 
+## Official SGLang text app
+
+The pinned `llm/sglang.sh` kept Qwen2.5-7B-Instruct, streaming, and the script's inference parameters. PyTorch step `229817.0` and Jittor step `230097.0` each built and checked the SM89 kernel on one RTX 4090. Both sent the same Gradio prompt to the local SGLang service, returned `Hello!`, and exited successfully. The Jittor run reused the validated dense-model operator path. This evidence covers one chat and reply agreement.
+
 [中文证据](app-qwen2-loopback-local.md)

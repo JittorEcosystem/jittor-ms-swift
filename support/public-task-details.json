@@ -281,9 +281,9 @@
       "version": "Swift ff512877 / 4.5.2；Jittor/compat 2.0.2 任务局部运行时；不外推当前默认固定版本",
       "reference": "确认非空流式响应与服务端 CUDA、fallback 0；无独立 PyTorch 数值对照",
       "tool": "公开 swift app --base_url；任务局部 test_swift_app_local::test_swift_app_loopback_chat；原完整机器专用命令仓外保留",
-      "result": "单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh 和 llm/vllm.sh 均在 PyTorch 与 Jittor 的单卡 vLLM 对照中得到一致的聊天回复",
+      "result": "单次本地 Gradio/HTTP 回环：JUnit 1 通过、0 失败、0 跳过；进程退出 0；fallback 0；固定版 base_url/demo.py、base_url/demo.sh、llm/vllm.sh 和 llm/sglang.sh 均在 PyTorch 与 Jittor 的单卡对照中得到一致的聊天回复",
       "levels": "此选定配置限定 L1/L4；L2 未建立；推理项 L3 不适用",
-      "limit": "覆盖本地回环及三个官方 vLLM 应用入口。其他应用入口、logits 数值对照和新作业的 worker 回退计数待验",
+      "limit": "覆盖本地回环及四个官方应用入口。图文应用入口、logits 数值对照和新作业的 worker 回退计数待验",
       "source": "cuda-evidence/app-qwen2-loopback-local.md"
     },
     {
