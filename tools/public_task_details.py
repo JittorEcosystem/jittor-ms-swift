@@ -187,9 +187,9 @@ ENGLISH = {
         'BF16', 'Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA',
         'Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01',
         'Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository',
-        'Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0',
+        'Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. A separate official eval.sh run served all 100 GSM8K requests at 42.0% accuracy with zero server fallback',
         'Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison',
-        'The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins'),
+        'The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open'),
     'lora-tiny-save-reload': (
         'synthetic tiny Llama', 'Save and reload in an independent process; input details pending',
         'FP32', 'Swift ff512877; exact tested Jittor/compat versions pending',

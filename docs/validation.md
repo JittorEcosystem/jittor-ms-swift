@@ -1290,17 +1290,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
-| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, 两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码, BF16, 选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA | 独立原生 PyTorch 使用相同 token IDs、attention mask 与权重；两条输入的全部 logits 和每个位置 argmax 完全相同，原容差 atol=rtol=0.01 不变 | 仅两条选定输入的限定 L2；只读推理对照 L3 不适用; 完整官方 eval.sh 与 demo.py ARC 流程仍未闭环；早期失败保留，不证明支持整行或默认 core/compat 固定版本通过 |
+| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, 两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码, BF16, 选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA | 独立原生 PyTorch 使用相同 token IDs、attention mask 与权重；两条输入的全部 logits 和每个位置 argmax 完全相同，原容差 atol=rtol=0.01 不变 | 仅两条选定输入的限定 L2；只读推理对照 L3 不适用; 两条输入有独立数值对照，GSM8K 100 条有流程证据；官方 demo.py 的 vLLM ARC 仍待验收 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
-| `eval-url-gsm8k-qwen25-l2` | 任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存 | 候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0; [批次摘要](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
+| `eval-url-gsm8k-qwen25-l2` | 任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存 | 候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0；官方 eval.sh 独立流程完成 GSM8K 100 条，准确率 42.0%，服务端零回退; [批次摘要](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
 
 <a id="adaptation-execution-eval-url-gsm8k-qwen25-l2"></a>
 
 ### 选定适配批次：eval-url-gsm8k-qwen25-l2
 
-实际选定结果：候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0. 仅两条选定输入的限定 L2；只读推理对照 L3 不适用.
+实际选定结果：候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0；官方 eval.sh 独立流程完成 GSM8K 100 条，准确率 42.0%，服务端零回退. 仅两条选定输入的限定 L2；只读推理对照 L3 不适用.
 
 配置：Qwen2.5-0.5B-Instruct; 两条固定公开 GSM8K 提示，Swift qwen2_5 模板编码; BF16; 选定 Swift ff512877 / 4.5.2；任务局部 Jittor core/compat，不代表仓库默认固定版本；独立原生 PyTorch 2.11 CUDA.
 
@@ -1308,7 +1308,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 实际工具 / 命令边界：任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存.
 
-限制：完整官方 eval.sh 与 demo.py ARC 流程仍未闭环；早期失败保留，不证明支持整行或默认 core/compat 固定版本通过.
+限制：两条输入有独立数值对照，GSM8K 100 条有流程证据；官方 demo.py 的 vLLM ARC 仍待验收.
 
 [本地限定证据](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 

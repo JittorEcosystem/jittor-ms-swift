@@ -1290,17 +1290,17 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template, BF16, Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA | Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01 | Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison; The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins |
+| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template, BF16, Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA | Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01 | Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison; The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| `eval-url-gsm8k-qwen25-l2` | Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository | Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0; [batch summary](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
+| `eval-url-gsm8k-qwen25-l2` | Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository | Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. A separate official eval.sh run served all 100 GSM8K requests at 42.0% accuracy with zero server fallback; [batch summary](#adaptation-execution-eval-url-gsm8k-qwen25-l2) |
 
 <a id="adaptation-execution-eval-url-gsm8k-qwen25-l2"></a>
 
 ### Selected adapted batch: eval-url-gsm8k-qwen25-l2
 
-Actual selected result: Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison.
+Actual selected result: Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. A separate official eval.sh run served all 100 GSM8K requests at 42.0% accuracy with zero server fallback. Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison.
 
 Configuration: Qwen2.5-0.5B-Instruct; Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template; BF16; Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA.
 
@@ -1308,7 +1308,7 @@ Reference and tolerance: Independent native PyTorch on the same token IDs, atten
 
 Actual tool / command boundary: Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository.
 
-Limit: The full official eval.sh and demo.py ARC workflows remain open; earlier failed attempts are preserved. This does not certify the full support row or default core/compat pins.
+Limit: The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open.
 
 [Bounded local evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
