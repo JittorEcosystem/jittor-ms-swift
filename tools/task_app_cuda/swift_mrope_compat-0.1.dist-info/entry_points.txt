@@ -1,0 +1,2 @@
+[jittor.module_patches]
+swift_mrope_compat = swift_mrope_compat:register

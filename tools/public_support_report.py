@@ -202,6 +202,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/plugins/loss_scale.sh',
     'examples/train/plugins/tuner_phi4_mm.sh',
     'examples/deploy/lora',
+    'examples/app',
     'examples/train/multimodal/caption.sh',
     'examples/train/multimodal/grounding.sh',
     'examples/eval/vlm',
@@ -561,10 +562,13 @@ def validation(registry,titles,lock,english):
             if dev=='cuda' and key=='examples/infer/demo_reranker.py' and record['status']=='tested':
                 selected=('Original Qwen3 text FP16 and Qwen3-VL visual BF16 models; '+revision if english else '原始 Qwen3 文本 FP16 与 Qwen3-VL 视觉 BF16 模型；'+revision)
                 evidence='['+('Bounded original text evidence' if english else '原始文本限定证据')+'](cuda-evidence/reranker-infer-qwen3-text-local.md)<br>['+('Bounded original visual evidence' if english else '原始视觉限定证据')+'](cuda-evidence/reranker-infer-qwen3-vl-local.md)'
-            if dev=='cuda' and key=='examples/app' and record['status']=='partial':
-                selected=('Local Qwen2-0.5B streaming app loopback; tested Swift 4.5.2 and task-local Jittor/compat 2.0.2' if english else '本地 Qwen2-0.5B 流式应用回环；实跑 Swift 4.5.2、任务局部 Jittor/compat 2.0.2')
-                evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/app-qwen2-loopback-local.md)'
-                boundary=('Only local L1/L4 are bounded; independent L2 is absent and L3 is not applicable. A separate Qwen2.5 attempt failed before service and its denied requests remain denied; current default pins are unverified.' if english else '仅本地 L1/L4 限定通过；缺独立 L2，推理 L3 不适用。另一次 Qwen2.5 尝试在服务前失败，其受拒请求仍维持拒绝；当前默认固定版本未验证。')
+            if dev == 'cuda' and key == 'examples/app' and record['status'] == 'tested':
+                selected = ('Five pinned Swift app scripts on one RTX 4090 per run with vLLM or SGLang' if english
+                            else '五个固定版 Swift 应用脚本，各自在单张 RTX 4090 上使用 vLLM 或 SGLang')
+                page = 'app-qwen2-loopback-local' + ('.en.md' if english else '.md')
+                evidence = ('[CUDA app comparison]' if english else '[CUDA 应用对照]') + '(cuda-evidence/' + page + ')'
+                boundary = ('Each entrypoint completed one Gradio interaction with the same reply in PyTorch and Jittor. The multimodal case used one image. The evidence covers the recorded runtime settings and payloads.' if english
+                            else '五个入口各完成一次 Gradio 交互，PyTorch 与 Jittor 回复一致。图文入口使用一张图片。验证范围为记录中的运行时设置和输入。')
             if dev == 'cuda' and key == MLLM_TASK and record['status'] == 'tested':
                 selected = ('Qwen2.5-Omni-7B BF16, two RTX 4090 GPUs, Transformers FlashAttention 2, default audio batch and both streaming formats' if english
                             else 'Qwen2.5-Omni-7B BF16、两张 RTX 4090、Transformers FlashAttention 2、默认音频批量及两种流式写法')

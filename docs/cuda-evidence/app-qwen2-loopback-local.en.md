@@ -16,4 +16,10 @@ The pinned `base_url/demo.sh` populated its model placeholder with Qwen2.5-1.5B-
 
 The pinned `llm/sglang.sh` kept Qwen2.5-7B-Instruct, streaming, and the script's inference parameters. PyTorch step `229817.0` and Jittor step `230097.0` each built and checked the SM89 kernel on one RTX 4090. Both sent the same Gradio prompt to the local SGLang service, returned `Hello!`, and exited successfully. The Jittor run reused the validated dense-model operator path. This evidence covers one chat and reply agreement.
 
+## Official image-and-text app
+
+The pinned `mllm.sh` kept Qwen2.5-VL-7B-Instruct, an 8,192-token context, a 2,048-token generation limit, and the script's image and video count limits. PyTorch step `230568.0` and Jittor step `231091.0` each used one RTX 4090, received the same 256×256 white image with a red square, returned `Red`, and exited successfully. Jittor registered an mRoPE position-index int64 conversion for writes to the NumPy buffer. Both runtimes skipped synthetic multimodal memory profiling at startup. This evidence covers the actual single-image request. An earlier PyTorch trial returned `White` for a solid red image and was excluded from the pass count.
+
+The image-and-text run added the [compatibility module directory](../../tools/task_app_cuda) to `PYTHONPATH`. Jittor registered the conversion when vLLM imported mRoPE.
+
 [中文证据](app-qwen2-loopback-local.md)

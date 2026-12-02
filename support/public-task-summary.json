@@ -437,9 +437,15 @@
     "examples/app": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
+          "status": "tested",
+          "config_count": 5,
+          "configurations": [
+            {"model": "Qwen2.5-1.5B", "backend": "vllm"},
+            {"model": "Qwen2.5-1.5B", "backend": "vllm"},
+            {"model": "Qwen2.5-7B-Instruct", "backend": "vllm"},
+            {"model": "Qwen2.5-7B-Instruct", "backend": "sglang"},
+            {"model": "Qwen2.5-VL-7B-Instruct", "backend": "vllm"}
+          ],
           "source_version": "pinned-swift"
         }
       }
