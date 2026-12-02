@@ -1449,7 +1449,14 @@
       }
     },
     "examples/train/tuners/unsloth": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [{"model": "Qwen2.5-7B-Instruct", "precision": "BF16"}],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/train/grpo/internal/gspo.sh": {
       "devices": {}

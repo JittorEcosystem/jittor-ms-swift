@@ -3207,9 +3207,35 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-7B-Instruct BF16 LoRA、1,000 条数据、单张 RTX 4090 | 已验证 · 1 配置 | [官方 Unsloth 对照](cuda-evidence/unsloth-official-231655.md) | 首步使用固定输入对照 PyTorch。完整训练完成 63 步，LoRA 权重有非零更新，后端回退为 0。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `unsloth-official-231655` | Qwen2.5-7B-Instruct, swift/self-cognition 1,000 条，LoRA rank 8，梯度累积 16，训练 1 个 epoch, BF16, Swift ff512877；Unsloth 2026.8.20；Unsloth Zoo 2026.11.13；单张 RTX 4090 | 16 个相同 microbatch 的 loss 为 3.14469 和 3.12559，逐批 loss 最大绝对差 0.00256 | CUDA 训练、固定输入对照、优化器更新和官方训练工作流通过; 覆盖所记录的 eager BF16 稠密 LoRA 配置，量化、MoE 和 Inductor 未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `unsloth-official-231655` | 官方 Unsloth train.sh，经任务局部兼容环境运行 | 两端均完成 63 步与 epoch 1.0；Jittor loss 有限、梯度非零、LoRA 权重更新、后端回退 0; [批次摘要](#adaptation-execution-unsloth-official-231655) |
+
+<a id="adaptation-execution-unsloth-official-231655"></a>
+
+### 选定适配批次：unsloth-official-231655
+
+实际选定结果：两端均完成 63 步与 epoch 1.0；Jittor loss 有限、梯度非零、LoRA 权重更新、后端回退 0. CUDA 训练、固定输入对照、优化器更新和官方训练工作流通过.
+
+配置：Qwen2.5-7B-Instruct; swift/self-cognition 1,000 条，LoRA rank 8，梯度累积 16，训练 1 个 epoch; BF16; Swift ff512877；Unsloth 2026.8.20；Unsloth Zoo 2026.11.13；单张 RTX 4090.
+
+对照与容差：16 个相同 microbatch 的 loss 为 3.14469 和 3.12559，逐批 loss 最大绝对差 0.00256.
+
+实际工具 / 命令边界：官方 Unsloth train.sh，经任务局部兼容环境运行.
+
+限制：覆盖所记录的 eager BF16 稠密 LoRA 配置，量化、MoE 和 Inductor 未验收.
+
+[本地限定证据](cuda-evidence/unsloth-official-231655.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-train-grpo-internal-gspo-sh"></a>
 

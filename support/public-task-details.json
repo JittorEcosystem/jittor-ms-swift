@@ -287,6 +287,21 @@
       "source": "cuda-evidence/sampler-sample-official-231143.md"
     },
     {
+      "task": "examples/train/tuners/unsloth",
+      "id": "unsloth-official-231655",
+      "device": "cuda",
+      "model": "Qwen2.5-7B-Instruct",
+      "input": "swift/self-cognition 1,000 条，LoRA rank 8，梯度累积 16，训练 1 个 epoch",
+      "precision": "BF16",
+      "version": "Swift ff512877；Unsloth 2026.8.20；Unsloth Zoo 2026.11.13；单张 RTX 4090",
+      "reference": "16 个相同 microbatch 的 loss 为 3.14469 和 3.12559，逐批 loss 最大绝对差 0.00256",
+      "tool": "官方 Unsloth train.sh，经任务局部兼容环境运行",
+      "result": "两端均完成 63 步与 epoch 1.0；Jittor loss 有限、梯度非零、LoRA 权重更新、后端回退 0",
+      "levels": "CUDA 训练、固定输入对照、优化器更新和官方训练工作流通过",
+      "limit": "覆盖所记录的 eager BF16 稠密 LoRA 配置，量化、MoE 和 Inductor 未验收",
+      "source": "cuda-evidence/unsloth-official-231655.md"
+    },
+    {
       "task": "examples/app",
       "id": "app-qwen2-loopback",
       "device": "cuda",

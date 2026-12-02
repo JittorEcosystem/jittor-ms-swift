@@ -352,6 +352,15 @@ ENGLISH = {
         'Selected one-GPU regression JUnit 1 passed, 0 failed, 0 skipped, process exit 0, fallback 0',
         'Bounded L1/L4 for the public Swift sampling API; L2 not established; L3 not applicable to read-only sampling',
         'Original four-GPU Ray/cloud, remote competition_math, PRM and math answer quality untested; original full example and upstream tests not executed; no full formal-task pass increment'),
+    'unsloth-official-231655': (
+        'Qwen2.5-7B-Instruct',
+        '1,000 swift/self-cognition examples, LoRA rank 8, gradient accumulation 16, one epoch',
+        'BF16', 'Swift ff512877; Unsloth 2026.8.20; Unsloth Zoo 2026.11.13; one RTX 4090',
+        'On 16 identical microbatches the losses were 3.14469 and 3.12559, with a maximum absolute microbatch loss difference of 0.00256',
+        'The official Unsloth train.sh with a task-local compatibility environment',
+        'Both completed 63 updates and epoch 1.0. Jittor recorded finite loss, nonzero gradients, updated LoRA weights, and zero backend fallback',
+        'CUDA training, identical-input comparison, optimizer updates, and the official training workflow passed',
+        'Scope is the recorded eager BF16 dense LoRA configuration. Quantization, MoE, and Inductor are unverified'),
     'sampler-sample-official-231143': (
         'Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B',
         '16 competition_math questions, four candidates each, 2048 input tokens and 768 generated tokens, original Math ORM and PRM',
@@ -504,6 +513,7 @@ def load_details(task_keys):
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
             ('seq-cls-official-qwen2', 'cuda-evidence/seq-cls-official-qwen2-local.md'),
+            ('unsloth-official-231655', 'cuda-evidence/unsloth-official-231655.md'),
             ('sampler-sample-official-231143', 'cuda-evidence/sampler-sample-official-231143.md'),
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
