@@ -7,6 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'activation-offload-qwen3-8b': (
+        'Qwen3-8B',
+        'Original Chinese Alpaca data, 32 microbatches per rank, maximum length 4096',
+        'Dual RTX 4090, BF16 LoRA rank 8, FSDP2',
+        'Swift ff512877 and task-local Jittor f9f543e78',
+        'Independent PyTorch CUDA with identical input fingerprints. The two loss differences were 0.105% and 0.018%, within the 1% tolerance',
+        'Pinned train.sh through the task runner, with sharded checkpoint readback and fresh-process resume',
+        'Two optimizer steps, exact model and optimizer shard readback, and fresh-process resume passed with zero backend fallback on both ranks',
+        'Functional, numerical, training, and resume checks passed for the selected dual-GPU configuration',
+        'Scope covers two steps on the task-local runtime. Full-epoch training and performance acceptance are outside this evidence',
+    ),
     'lmdeploy-official-batch-ddp': (
         'Qwen2.5-1.5B-Instruct',
         '1,000 original Chinese Alpaca inputs',
@@ -452,6 +463,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('activation-offload-qwen3-8b', 'cuda-evidence/activation-cpu-offload-qwen3-8b.md'),
             ('lmdeploy-official-batch-ddp', 'cuda-evidence/lmdeploy-official-cuda.md'),
             ('lmdeploy-official-mllm-tp', 'cuda-evidence/lmdeploy-official-cuda.md'),
             ('hunyuan-ocr-216655', 'cuda-evidence/hunyuan-ocr-216655.json'),

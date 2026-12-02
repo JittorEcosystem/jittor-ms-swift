@@ -2194,10 +2194,35 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | 双 RTX 4090，原 Qwen3-8B，BF16 LoRA，FSDP2，最大长度 4096 | 已验证 · 1 配置 | [CUDA 验收证据](cuda-evidence/activation-cpu-offload-qwen3-8b.md) | 同批输入通过两步 PyTorch 对照、模型和优化器分片读回及独立进程续训。证据限于选定的两步配置及其任务局部运行时。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `activation-offload-qwen3-8b` | Qwen3-8B, 中文 Alpaca 原数据、双 rank 各 32 个微批次、最大长度 4096, 双 RTX 4090，BF16 LoRA rank 8，FSDP2, Swift ff512877，任务局部 Jittor f9f543e78 | 独立 PyTorch CUDA，同批输入指纹一致，两步 loss 相对差约 0.105% 和 0.018%，均在 1% 容差内 | 选定双卡配置的功能、数值对照、训练和恢复通过; 证据限于两步和任务局部运行时，整轮训练及性能未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `activation-offload-qwen3-8b` | 固定 train.sh，以独立运行器执行官方配方并核对分片读回及新进程续训 | 两次优化器更新、模型和优化器分片读回、独立进程续训通过，两个 rank 后端回退为零; [批次摘要](#adaptation-execution-activation-offload-qwen3-8b) |
+
+<a id="adaptation-execution-activation-offload-qwen3-8b"></a>
+
+### 选定适配批次：activation-offload-qwen3-8b
+
+实际选定结果：两次优化器更新、模型和优化器分片读回、独立进程续训通过，两个 rank 后端回退为零. 选定双卡配置的功能、数值对照、训练和恢复通过.
+
+配置：Qwen3-8B; 中文 Alpaca 原数据、双 rank 各 32 个微批次、最大长度 4096; 双 RTX 4090，BF16 LoRA rank 8，FSDP2; Swift ff512877，任务局部 Jittor f9f543e78.
+
+对照与容差：独立 PyTorch CUDA，同批输入指纹一致，两步 loss 相对差约 0.105% 和 0.018%，均在 1% 容差内.
+
+实际工具 / 命令边界：固定 train.sh，以独立运行器执行官方配方并核对分片读回及新进程续训.
+
+限制：证据限于两步和任务局部运行时，整轮训练及性能未验收.
+
+[本地限定证据](cuda-evidence/activation-cpu-offload-qwen3-8b.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-export-ollama-sh"></a>
 

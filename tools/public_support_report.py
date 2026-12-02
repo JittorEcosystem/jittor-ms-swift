@@ -27,6 +27,7 @@ REFT_TASK = 'examples/train/tuners/reft'
 AGENT_DEPLOY_TASK = 'examples/deploy/agent'
 AGENT_DEPLOY_EVIDENCE = 'agent-deploy-214691.md'
 THINK_MODEL_TASK = 'examples/train/think_model'
+ACTIVATION_OFFLOAD_TASK = 'examples/ascend/activation_cpu_offload'
 QWEN3_VL_TASK = 'examples/models/qwen3_vl'
 QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
 HUNYUAN_OCR_TASK = 'examples/models/hunyuan_ocr'
@@ -215,6 +216,7 @@ REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
     EMBEDDING_SERVICE_TASK,
     AGENT_INFER_TASK,
     THINK_MODEL_TASK,
+    ACTIVATION_OFFLOAD_TASK,
     'examples/export/merge_lora.sh',
     # The BERT service uses the pinned Swift example with a recorded task-local
     # Jittor/compat runtime; its device row states that narrower identity.
@@ -403,7 +405,7 @@ def validation(registry,titles,lock,english):
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
-            if dev == 'cpu' and key in (MLLM_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK) and record is None:
+            if dev == 'cpu' and key in (MLLM_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, ACTIVATION_OFFLOAD_TASK) and record is None:
                 continue
             if dev=='cpu' and key in (
                     'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
@@ -469,6 +471,12 @@ def validation(registry,titles,lock,english):
                 boundary = ('The original training recipe, independent PyTorch comparison, and fresh-process resume passed on one RTX 4090 with the task-local source patches.' if english else '单张 RTX 4090 使用任务局部源码补丁，原配方训练、独立 PyTorch 对照和新进程续训均通过。')
             if dev=='cuda' and key=='examples/export/merge_lora.sh' and record['status']=='tested':
                 boundary=('The selected fixed-link CUDA case passed. The prior cache-guard failures, distinct CPU pass and earlier historical CUDA configuration remain separate; other adapters, models and performance are unverified.' if english else '固定链接选定 CUDA 用例通过。此前缓存门失败、独立 CPU 通过和旧版 CUDA 历史配置均单列保留；其他 adapter、模型及性能未验证。')
+            if dev == 'cuda' and key == ACTIVATION_OFFLOAD_TASK and record['status'] == 'tested':
+                selected = ('Dual RTX 4090, original Qwen3-8B, BF16 LoRA, FSDP2, 4096-token limit'
+                            if english else '双 RTX 4090，原 Qwen3-8B，BF16 LoRA，FSDP2，最大长度 4096')
+                page = 'activation-cpu-offload-qwen3-8b' + ('.en.md' if english else '.md')
+                label = 'CUDA validation evidence' if english else 'CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/{page})'
             if dev=='cuda' and key=='examples/train/rlhf/simpo.sh':
                 boundary=('Historical status refers to earlier selected configurations. The separate current-pin batch covers only local FP32 four-step public-default CPO-SimPO (cpo_alpha=1); the earlier preflight failed. Pure cpo_alpha=0 SimPO and the original 3B/BF16/two-GPU/remote recipe remain unverified.' if english else '历史状态对应旧版选定配置；另行当前固定版本批次仅覆盖本地 FP32 四步、公开默认 cpo_alpha=1 的 CPO-SimPO；先前预检失败仍保留。纯 cpo_alpha=0 SimPO 与原 3B/BF16/双卡/远端配方仍未验证。')
             if dev=='cuda' and key=='examples/deploy/seq_cls' and record['status']=='tested':
@@ -693,6 +701,9 @@ def validation(registry,titles,lock,english):
                 pass  # Each row already gives the tested source scope and remaining checks.
             elif record['status']=='tested' and key=='examples/infer/sglang' and dev=='cuda':
                 pass  # Retain the two task-specific boundaries above.
+            elif record['status']=='tested' and key==ACTIVATION_OFFLOAD_TASK and dev=='cuda':
+                boundary = ('Two optimizer steps passed with the same batches as native PyTorch, sharded model and optimizer readback, and fresh-process resume. Evidence covers the selected two-step configuration with its task-local runtime.'
+                            if english else '同批输入通过两步 PyTorch 对照、模型和优化器分片读回及独立进程续训。证据限于选定的两步配置及其任务局部运行时。')
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
@@ -781,6 +792,9 @@ def validation(registry,titles,lock,english):
                              ' | ['+('Fixed earlier public chapter' if english else '固定旧版公开章节')+'](https://github.com/JittorEcosystem/jittor-ms-swift/blob/'+PRIOR_REVISION+'/docs/validation.md#'+anchor(key)+') |')
             lines.append('')
             for row in task_details:
+                detail_source = row['source']
+                if english and key == ACTIVATION_OFFLOAD_TASK:
+                    detail_source = detail_source.removesuffix('.md') + '.en.md'
                 lines += ['<a id="adaptation-execution-'+row['id']+'"></a>', '',
                           '### '+('Selected adapted batch: ' if english else '选定适配批次：')+row['id'], '',
                           ('Actual selected result: ' if english else '实际选定结果：')+detail_field(row,'result',english)+'. '+detail_field(row,'levels',english)+'.', '',
@@ -788,7 +802,7 @@ def validation(registry,titles,lock,english):
                           ('Reference and tolerance: ' if english else '对照与容差：')+detail_field(row,'reference',english)+'.', '',
                           ('Actual tool / command boundary: ' if english else '实际工具 / 命令边界：')+detail_field(row,'tool',english)+'.', '',
                           ('Limit: ' if english else '限制：')+detail_field(row,'limit',english)+'.', '',
-                          '['+(('Bounded local evidence' if english else '本地限定证据') if row['source'].startswith('cuda-evidence/') else (('Already-public batch report' if english else '已公开批次报告') if '/git/blobs/' in row['source'] else ('Fixed earlier public task record' if english else '固定旧版公开任务记录')))+']('+row['source']+'). '+
+                          '['+(('Bounded local evidence' if english else '本地限定证据') if row['source'].startswith('cuda-evidence/') else (('Already-public batch report' if english else '已公开批次报告') if '/git/blobs/' in row['source'] else ('Fixed earlier public task record' if english else '固定旧版公开任务记录')))+']('+detail_source+'). '+
                           ('The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.' if english else '原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。'), '']
     lines.extend(execution_lines(english))
     return '\n'.join(lines)+'\n'
