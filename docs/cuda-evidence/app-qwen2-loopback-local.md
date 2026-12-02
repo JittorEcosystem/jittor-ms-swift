@@ -18,4 +18,12 @@ A separate Qwen2.5 app attempt failed before the service started. Its rejected f
 
 官方 `base_url/demo.py` 使用原 Qwen2.5-1.5B-Instruct、流式模式和 2048 token 生成上限。单张 RTX 4090 的原生 PyTorch `229192.0` 与 Jittor `229376.0` 均完成真实 Gradio 聊天并正常退出。两端对相同提示返回完全一致的文本。两端使用不同的 vLLM 版本，Jittor 使用任务局部运行时与 eager 调度。该结果记录一次功能回环，worker 回退计数与 logits 数值对照待补。
 
+## 官方 vLLM 文本应用
+
+`llm/vllm.sh` 使用原 Qwen2.5-7B-Instruct、8192 token 上下文、2048 token 生成上限和流式模式。PyTorch `229672.0` 和 Jittor `229816.0` 各使用一张 RTX 4090，均正常退出。两端对 `Say hello in one short sentence.` 的 Gradio 聊天请求均返回 `Hello!`。Jittor 使用 vLLM 0.29、eager 模式和 Triton attention，PyTorch 使用 vLLM 0.21。该实验记录一次实际交互，未采集 worker 回退计数或 logits 数值对照。
+
+## 独立服务版应用
+
+官方 `base_url/demo.sh` 的模型占位符填入 Qwen2.5-1.5B-Instruct，连接脚本指定的 `127.0.0.1:8000/v1`，保持流式和 2048 token 生成上限。PyTorch `229813.0` 和 Jittor `229823.0` 均在单张 RTX 4090 上完成真实 Gradio 交互，对相同提示均返回 `Hello! How can I assist you today?`。
+
 [English evidence](app-qwen2-loopback-local.en.md)
