@@ -341,6 +341,15 @@ ENGLISH = {
         'Selected one-GPU regression JUnit 1 passed, 0 failed, 0 skipped, process exit 0, fallback 0',
         'Bounded L1/L4 for the public Swift sampling API; L2 not established; L3 not applicable to read-only sampling',
         'Original four-GPU Ray/cloud, remote competition_math, PRM and math answer quality untested; original full example and upstream tests not executed; no full formal-task pass increment'),
+    'sampler-sample-official-231143': (
+        'Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B',
+        '16 competition_math questions, four candidates each, 2048 input tokens and 768 generated tokens, original Math ORM and PRM',
+        'PRM BF16', 'Swift ff512877; four RTX 4090 GPUs; independent PyTorch and Jittor runtimes',
+        'The independent PyTorch run kept 22 preference records. Checks cover candidate and scoring counts and output structure',
+        'Official examples/sampler/sample/sample.sh, with task-local cache and vLLM compatibility code',
+        'PyTorch and Jittor exited zero. Jittor generated 64 candidates, called each scorer 16 times, and kept 23 preference records',
+        'Official generation, scoring, and output stages passed. The main process recorded zero fallback. Training is inapplicable',
+        'Same official models and dataset. Stochastic outputs and runtime version differences are recorded. Per-item numerical parity is unverified'),
     'sampler-sample-qwen2': (
         'Qwen2-0.5B', 'Two local prompts, two samples each, four JSONL rows; Transformers sampler',
         'FP32', 'Official example index ff512877; tested Swift 4.5.2; downstream source alignment with current pins pending',
@@ -483,6 +492,7 @@ def load_details(task_keys):
             ('simpo-qwen2-four-step', 'cuda-evidence/simpo-qwen2-local.md'),
             ('seq-cls-http-qwen2', 'cuda-evidence/seq-cls-http-qwen2-local.md'),
             ('seq-cls-official-qwen2', 'cuda-evidence/seq-cls-official-qwen2-local.md'),
+            ('sampler-sample-official-231143', 'cuda-evidence/sampler-sample-official-231143.md'),
             ('sampler-sample-qwen2', 'cuda-evidence/sampler-sample-qwen2-local.md'),
             ('sampler-distill-qwen2-local', 'cuda-evidence/sampler-distill-qwen2-local.md'),
             ('app-qwen2-loopback', 'cuda-evidence/app-qwen2-loopback-local.md'),

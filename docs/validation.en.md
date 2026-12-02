@@ -2117,7 +2117,7 @@ Limit: Original four-GPU Ray/cloud, remote competition_math, PRM and math answer
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Local Qwen2-0.5B FP32, selected source ff512877 and tested Swift 4.5.2 | Partially verified | [Bounded local evidence](cuda-evidence/sampler-sample-qwen2-local.md) | Only L1 is bounded; independent L2 and original public CLI L4 are not established. Original four-rank recipe remains unverified. |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct, original Math ORM and Qwen2.5-Math-PRM-7B, four RTX 4090 GPUs | Verified · 1 configuration | [Official sampling comparison](cuda-evidence/sampler-sample-official-231143.en.md) | PyTorch and Jittor completed the official sampling workflow. Jittor verified all 64 candidates and both reward stages. Numerical parity was not assessed. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2126,10 +2126,12 @@ Selected configurations:
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
 | `sampler-sample-qwen2` | Qwen2-0.5B, Two local prompts, two samples each, four JSONL rows; Transformers sampler, FP32, Official example index ff512877; tested Swift 4.5.2; downstream source alignment with current pins pending | Original user text and output structure assertions; no independent native PyTorch numerical reference or generation quality check | Bounded L1 pass; L2 not established; L3 not applicable to inference; original public CLI L4 not established; Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic quality are untested; no full-task formal-pass increment |
+| `sampler-sample-official-231143` | Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B, 16 competition_math questions, four candidates each, 2048 input tokens and 768 generated tokens, original Math ORM and PRM, PRM BF16, Swift ff512877; four RTX 4090 GPUs; independent PyTorch and Jittor runtimes | The independent PyTorch run kept 22 preference records. Checks cover candidate and scoring counts and output structure | Official generation, scoring, and output stages passed. The main process recorded zero fallback. Training is inapplicable; Same official models and dataset. Stochastic outputs and runtime version differences are recorded. Per-item numerical parity is unverified |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
 | `sampler-sample-qwen2` | Task-local pytest directly invoked SwiftSampling.main to VanillaSampler to TransformersEngine; not the original public shell/CLI; complete machine-specific command retained privately | Selected configuration: 1 passed, 0 failed, 0 skipped, exit 0; four JSONL rows; fallback 0; [batch summary](#adaptation-execution-sampler-sample-qwen2) |
+| `sampler-sample-official-231143` | Official examples/sampler/sample/sample.sh, with task-local cache and vLLM compatibility code | PyTorch and Jittor exited zero. Jittor generated 64 candidates, called each scorer 16 times, and kept 23 preference records; [batch summary](#adaptation-execution-sampler-sample-official-231143) |
 
 <a id="adaptation-execution-sampler-sample-qwen2"></a>
 
@@ -2146,6 +2148,22 @@ Actual tool / command boundary: Task-local pytest directly invoked SwiftSampling
 Limit: Original four-rank vLLM, Qwen2.5-VL-3B, remote data, PRM/ORM and semantic quality are untested; no full-task formal-pass increment.
 
 [Bounded local evidence](cuda-evidence/sampler-sample-qwen2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
+
+<a id="adaptation-execution-sampler-sample-official-231143"></a>
+
+### Selected adapted batch: sampler-sample-official-231143
+
+Actual selected result: PyTorch and Jittor exited zero. Jittor generated 64 candidates, called each scorer 16 times, and kept 23 preference records. Official generation, scoring, and output stages passed. The main process recorded zero fallback. Training is inapplicable.
+
+Configuration: Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B; 16 competition_math questions, four candidates each, 2048 input tokens and 768 generated tokens, original Math ORM and PRM; PRM BF16; Swift ff512877; four RTX 4090 GPUs; independent PyTorch and Jittor runtimes.
+
+Reference and tolerance: The independent PyTorch run kept 22 preference records. Checks cover candidate and scoring counts and output structure.
+
+Actual tool / command boundary: Official examples/sampler/sample/sample.sh, with task-local cache and vLLM compatibility code.
+
+Limit: Same official models and dataset. Stochastic outputs and runtime version differences are recorded. Per-item numerical parity is unverified.
+
+[Bounded local evidence](cuda-evidence/sampler-sample-official-231143.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-custom"></a>
 

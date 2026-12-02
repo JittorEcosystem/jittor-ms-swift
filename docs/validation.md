@@ -2117,7 +2117,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 本地 Qwen2-0.5B FP32，选定源码 ff512877、实跑 Swift 4.5.2 | 部分验证 | [本地限定证据](cuda-evidence/sampler-sample-qwen2-local.md) | 仅 L1 限定通过；独立 L2 和原公开 CLI L4 未建立。原四卡配方未验证。 |
+| NVIDIA / CUDA | Qwen2.5-VL-3B-Instruct、原 Math ORM 与 Qwen2.5-Math-PRM-7B、四张 RTX 4090 | 已验证 · 1 配置 | [官方采样对照](cuda-evidence/sampler-sample-official-231143.md) | PyTorch 与 Jittor 均完成官方采样流程。Jittor 验证了 64 个候选和两种评分，数值等价性未评估。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2126,10 +2126,12 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
 |---|---|---|---|
 | `sampler-sample-qwen2` | Qwen2-0.5B, 两条本地提示、每条两次采样、共四条 JSONL 输出；Transformers sampler, FP32, 官方示例索引 ff512877；实跑 Swift 4.5.2；下游源码与当前固定版本的对应关系待复验 | 原用户文本和输出结构断言；无独立原生 PyTorch 数值参考，生成质量未评价 | L1 限定通过；L2 未建立，推理任务 L3 不适用，原公开 CLI 的 L4 未建立; 原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数 |
+| `sampler-sample-official-231143` | Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B, competition_math 16 题，每题 4 个候选，输入上限 2048，生成上限 768，使用原 Math ORM 和 PRM, PRM BF16, Swift ff512877；四张 RTX 4090；独立 PyTorch 与 Jittor 运行时 | 独立 PyTorch 运行原配方，保留 22 条偏好记录。验收覆盖候选和评分数量及输出结构 | 官方工作流生成、评分和写出通过；主进程 fallback 为 0；训练验证不适用; 相同官方数据和模型。随机采样与运行时版本差异保留，未建立逐项数值等价性 |
 
 | 配置 | 实际工具 / 命令 | 结果与证据 |
 |---|---|---|
 | `sampler-sample-qwen2` | 任务局部 pytest 直接调用 SwiftSampling.main → VanillaSampler → TransformersEngine；非原公开 shell/CLI；机器专属完整命令仓外留存 | 选定配置 1 通过、0 失败、0 跳过、退出码 0；四条 JSONL 输出；fallback 0; [批次摘要](#adaptation-execution-sampler-sample-qwen2) |
+| `sampler-sample-official-231143` | 官方 examples/sampler/sample/sample.sh，任务局部缓存与 vLLM 兼容代码 | PyTorch 与 Jittor 均退出 0；Jittor 生成 64 个候选，ORM 和 PRM 各调用 16 次，保留 23 条偏好记录; [批次摘要](#adaptation-execution-sampler-sample-official-231143) |
 
 <a id="adaptation-execution-sampler-sample-qwen2"></a>
 
@@ -2146,6 +2148,22 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 限制：原四卡 vLLM、Qwen2.5-VL-3B、远端数据、PRM/ORM 和语义质量未测；不增加正式整项通过数.
 
 [本地限定证据](cuda-evidence/sampler-sample-qwen2-local.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
+
+<a id="adaptation-execution-sampler-sample-official-231143"></a>
+
+### 选定适配批次：sampler-sample-official-231143
+
+实际选定结果：PyTorch 与 Jittor 均退出 0；Jittor 生成 64 个候选，ORM 和 PRM 各调用 16 次，保留 23 条偏好记录. 官方工作流生成、评分和写出通过；主进程 fallback 为 0；训练验证不适用.
+
+配置：Qwen2.5-VL-3B-Instruct / Qwen2.5-Math-PRM-7B; competition_math 16 题，每题 4 个候选，输入上限 2048，生成上限 768，使用原 Math ORM 和 PRM; PRM BF16; Swift ff512877；四张 RTX 4090；独立 PyTorch 与 Jittor 运行时.
+
+对照与容差：独立 PyTorch 运行原配方，保留 22 条偏好记录。验收覆盖候选和评分数量及输出结构.
+
+实际工具 / 命令边界：官方 examples/sampler/sample/sample.sh，任务局部缓存与 vLLM 兼容代码.
+
+限制：相同官方数据和模型。随机采样与运行时版本差异保留，未建立逐项数值等价性.
+
+[本地限定证据](cuda-evidence/sampler-sample-official-231143.md). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-custom"></a>
 
