@@ -13,3 +13,9 @@ This page records one selected result for [`examples/app`](https://github.com/mo
 The task-scoped `test_swift_app_local::test_swift_app_loopback_chat` completed with one passed test, zero failures and zero skips; process exit was zero. The test runner, local asset, original machine-specific command and raw logs remain outside this public repository. The public entry point and flags are reported here to describe the exercised workflow, not as a complete portable reproduction command.
 
 A separate Qwen2.5 app attempt failed before the service started. Its rejected follow-up execution requests remain rejected. This result does not cover that model, external ingress, multiple users, model quality, other backends or full formal-task acceptance.
+
+## 固定版 vLLM 应用回环
+
+官方 `base_url/demo.py` 使用原 Qwen2.5-1.5B-Instruct、流式模式和 2048 token 生成上限。单张 RTX 4090 的原生 PyTorch `229192.0` 与 Jittor `229376.0` 均完成真实 Gradio 聊天并正常退出。两端对相同提示返回完全一致的文本。两端使用不同的 vLLM 版本，Jittor 使用任务局部运行时与 eager 调度。该结果记录一次功能回环，worker 回退计数与 logits 数值对照待补。
+
+[English evidence](app-qwen2-loopback-local.en.md)

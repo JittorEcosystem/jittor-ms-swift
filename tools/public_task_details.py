@@ -330,9 +330,9 @@ ENGLISH = {
         'Tested effective precision pending public evidence', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied',
         'Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison',
         'Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately',
-        'One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0',
+        'One local Gradio HTTP loopback passed with zero fallback. A later pinned base_url demo produced the same reply in the two single-GPU vLLM runs',
         'Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference',
-        'Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified'),
+        'Covers local HTTP streaming and one official vLLM app chat. Other app entrypoints, numerical logits, and worker fallback counters for the vLLM run remain pending'),
     'sampler-distill-qwen2-local': (
         'local Qwen2 approximately 0.5B causal language model', 'Eight local arithmetic rows, two candidates each; local teacher service, MathORM, client engine, no Ray',
         'Teacher service FP32; effective sampling-side precision pending public evidence', 'Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default installed stack not implied',

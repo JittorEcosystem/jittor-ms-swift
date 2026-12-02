@@ -886,17 +886,17 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `app-qwen2-loopback` | Qwen2-0.5B, One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8, Tested effective precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied | Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison | Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference; Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified |
+| `app-qwen2-loopback` | Qwen2-0.5B, One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8, Tested effective precision pending public evidence, Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied | Nonempty streaming response, server-side CUDA and fallback 0 established; no independent PyTorch numerical comparison | Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference; Covers local HTTP streaming and one official vLLM app chat. Other app entrypoints, numerical logits, and worker fallback counters for the vLLM run remain pending |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
-| `app-qwen2-loopback` | Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately | One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0; [batch summary](#adaptation-execution-app-qwen2-loopback) |
+| `app-qwen2-loopback` | Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately | One local Gradio HTTP loopback passed with zero fallback. A later pinned base_url demo produced the same reply in the two single-GPU vLLM runs; [batch summary](#adaptation-execution-app-qwen2-loopback) |
 
 <a id="adaptation-execution-app-qwen2-loopback"></a>
 
 ### Selected adapted batch: app-qwen2-loopback
 
-Actual selected result: One local Gradio/HTTP loopback: JUnit 1 passed, 0 failed, 0 skipped; process exit 0; fallback 0. Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference.
+Actual selected result: One local Gradio HTTP loopback passed with zero fallback. A later pinned base_url demo produced the same reply in the two single-GPU vLLM runs. Bounded L1/L4 for this selected configuration; L2 not established; L3 not applicable to inference.
 
 Configuration: Qwen2-0.5B; One local prompt; public swift app --base_url connected to a local streaming service; max_new_tokens=8; Tested effective precision pending public evidence; Swift ff512877 / 4.5.2; task-local Jittor/compat 2.0.2 runtime; current default pins not implied.
 
@@ -904,7 +904,7 @@ Reference and tolerance: Nonempty streaming response, server-side CUDA and fallb
 
 Actual tool / command boundary: Public swift app --base_url; task-local test_swift_app_local::test_swift_app_loopback_chat; full original machine-specific command retained privately.
 
-Limit: Local Qwen2-0.5B streaming only; a later Qwen2.5 attempt failed before service, and denied execution requests remain denied; external ingress, other models and full-task acceptance unverified.
+Limit: Covers local HTTP streaming and one official vLLM app chat. Other app entrypoints, numerical logits, and worker fallback counters for the vLLM run remain pending.
 
 [Bounded local evidence](cuda-evidence/app-qwen2-loopback-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
