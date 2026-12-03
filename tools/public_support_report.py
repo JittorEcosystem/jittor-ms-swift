@@ -434,9 +434,12 @@ def validation(registry,titles,lock,english):
                     lines.append('| CPU | '+selected+' | '+('Bounded CPU case passed' if english else 'CPU 限定用例通过')+' | '+evidence+' | '+boundary+' |')
                     continue
                 if key=='examples/custom' and dev=='cpu':
-                    selected=('Original dataset.py with swift/stsb ModelScope data, 5,749 rows' if english else '原 dataset.py 使用 swift/stsb ModelScope 数据，共 5749 行')
-                    evidence='['+('Original CPU dataset evidence' if english else '原例 CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
-                    boundary=('The original dataset entry exited zero and all rows matched a separately loaded fixed counterpart. The forced Hugging Face route failed. Other seven linked examples remain unverified.' if english else '原数据集入口退出 0，全部行与单独加载的固定对照一致；强制 Hugging Face 路径失败。链接内其余七例未验证。')
+                    selected=('Official dataset.py, model.py and model_hf.py' if english else '官方 dataset.py、model.py 和 model_hf.py')
+                    dataset = '['+('CPU dataset evidence' if english else 'CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
+                    model_page = 'custom-nemotron-cpu' + ('.en.md' if english else '.md')
+                    model = '['+('CPU custom model evidence' if english else 'CPU 自定义模型证据')+'](cuda-evidence/'+model_page+')'
+                    evidence = dataset+'<br>'+model
+                    boundary=('CPU verification covers three linked entrypoints. Both model entrypoints passed the original Swift/Jinja assertion.' if english else 'CPU 已验证三个入口。两个模型入口均通过原 Swift/Jinja 输出一致断言。')
                     lines.append('| CPU | '+selected+' | '+('Selected original CPU case passed' if english else '原例 CPU 限定通过')+' | '+evidence+' | '+boundary+' |')
                     continue
                 if key=='examples/export/ollama.sh' and dev=='cpu':
@@ -668,7 +671,7 @@ def validation(registry,titles,lock,english):
                 boundary=('Only adapted single-GPU L1/L4 are bounded; independent L2 is absent and L3 does not apply to read-only sampling. Original Ray/cloud/PRM recipe and current default installed stack remain unverified.' if english else '仅适配后单卡 L1/L4 限定通过；缺独立 L2，只读采样 L3 不适用。原 Ray/云端/PRM 配方和当前默认安装栈未验证。')
             if dev=='cuda' and key=='examples/custom' and record['status']=='partial':
                 evidence='['+('Bounded CUDA evidence' if english else 'CUDA 限定证据')+'](cuda-evidence/custom-qwen2-local.md)<br>['+('Original CPU dataset evidence' if english else '原例 CPU 数据集证据')+'](cuda-evidence/custom-dataset-cpu.md)'
-                boundary=('A substitute Qwen2 training configuration passed L1–L4. The original dataset.py ran on CPU; the other seven linked examples remain unverified. Later SmolLM2 regressions failed and remain open. No full-row pass.' if english else '替代 Qwen2 训练配置限定 L1–L4 通过；原 dataset.py 在 CPU 运行通过；链接内其余七例仍未验证。后续 SmolLM2 回归失败保留，不作整行通过。')
+                boundary=('A substitute Qwen2 training configuration passed L1–L4. Original CPU results are listed in the CPU row. Later SmolLM2 regressions failed and remain open. No full-row pass.' if english else '替代 Qwen2 训练配置限定 L1–L4 通过；官方入口的 CPU 结果见 CPU 行。后续 SmolLM2 回归失败保留，不作整行通过。')
             if dev == 'cuda' and key == AGENT_INFER_TASK and record['status'] == 'tested':
                 selected = ('Qwen2.5-1.5B-Instruct BF16, TransformersEngine, one RTX 4090'
                             if english else 'Qwen2.5-1.5B-Instruct BF16、TransformersEngine、单张 RTX 4090')
