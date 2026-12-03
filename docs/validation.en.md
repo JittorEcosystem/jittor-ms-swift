@@ -2173,8 +2173,8 @@ Limit: Same official models and dataset. Stochastic outputs and runtime version 
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | Original dataset.py with swift/stsb ModelScope data, 5,749 rows | Selected original CPU case passed | [Original CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md) | The original dataset entry exited zero and all rows matched a separately loaded fixed counterpart. The forced Hugging Face route failed. Other seven linked examples remain unverified. |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded CUDA evidence](cuda-evidence/custom-qwen2-local.md)<br>[Original CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md) | A substitute Qwen2 training configuration passed L1–L4. The original dataset.py ran on CPU; the other seven linked examples remain unverified. Later SmolLM2 regressions failed and remain open. No full-row pass. |
+| CPU | Official dataset.py, model.py and model_hf.py | Selected original CPU case passed | [CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md)<br>[CPU custom model evidence](cuda-evidence/custom-nemotron-cpu.en.md) | CPU verification covers three linked entrypoints. Both model entrypoints passed the original Swift/Jinja assertion. |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Partially verified | [Bounded CUDA evidence](cuda-evidence/custom-qwen2-local.md)<br>[Original CPU dataset evidence](cuda-evidence/custom-dataset-cpu.md) | A substitute Qwen2 training configuration passed L1–L4. Original CPU results are listed in the CPU row. Later SmolLM2 regressions failed and remain open. No full-row pass. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -2325,7 +2325,7 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
+| CPU | Official BERT LoRA demo, 1,000 JD examples and two public strings | Selected CPU case passed | [CPU evidence](cuda-evidence/bert-infer-login-cpu.en.md) | Linux login node, zero GPUs. Numeric comparison covers two public inputs. |
 | NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |

@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "source": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "AI-ModelScope/Nemotron-Mini-4B-Instruct",
+  "node": "cscg-qh00",
+  "gpu_count": 0,
+  "temperature": 0,
+  "max_tokens": 512,
+  "weight_tensors_exact": 324,
+  "files_sha256": {
+    "model.py": "6cda341f07b9f200a8fb56d5cd0f58abf0df7be6bca9d140bef09d3b7a2fe597",
+    "model_hf.py": "9d8225f2aab1696eb54d7573fbc0283be27ceaa1a6e203c545b70f05b2423deb",
+    "config.json": "bcb0387b9886aaadbdc959c1b95b8426ca8e28c9b3cbc69cf7002d0f42efee3d",
+    "pytorch_model.bin": "e851a12d65d56e90ed99659e7439f2b5fc080db478500ee3390f809131426854",
+    "model.safetensors": "327f6b97fb8e3da2bd9851969bf3b67bb870a0c454351388b3802bc58bad4096",
+    "tokenizer.json": "83d0648daa0467fb02ddef7ff25460321dab2fbb20c280ae0bc1ea8052f7df90"
+  },
+  "results": {
+    "model.py": {
+      "native": {
+        "log_sha256": "7688249e010dadbe23b47023e635256857cee24e31588e6037120e3f0d1ebf88",
+        "response_sha256": "0e1ffe2983f44f5e38fba97acd4c635a57f325d832783485a5fcad61cbccaf94"
+      },
+      "jittor": {
+        "log_sha256": "ec3c6f3c256efdac009689f55ddae48d09fb73995d56373a7005ddd548d97e5e",
+        "response_sha256": "ab2106da1adf1374894dece0a78bb1d58d1994a8650d094e0b1ad84693bee3fc"
+      },
+      "swift_jinja_equal_within_each_runtime": true,
+      "cross_runtime_exact_text": false
+    },
+    "model_hf.py": {
+      "native": {
+        "log_sha256": "8a76e4d6385714775d2fe24bbd9a86bbaaaf30a3c74e82357aa3839fe33647a3",
+        "response_sha256": "0e1ffe2983f44f5e38fba97acd4c635a57f325d832783485a5fcad61cbccaf94"
+      },
+      "jittor": {
+        "log_sha256": "1d569092b2b31e867b2fc0a2f19a8cd40f0ee036312c72696561541d7220bfdb",
+        "response_sha256": "ab2106da1adf1374894dece0a78bb1d58d1994a8650d094e0b1ad84693bee3fc"
+      },
+      "swift_jinja_equal_within_each_runtime": true,
+      "cross_runtime_exact_text": false
+    }
+  }
+}

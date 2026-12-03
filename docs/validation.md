@@ -2173,8 +2173,8 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 原 dataset.py 使用 swift/stsb ModelScope 数据，共 5749 行 | 原例 CPU 限定通过 | [原例 CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md) | 原数据集入口退出 0，全部行与单独加载的固定对照一致；强制 Hugging Face 路径失败。链接内其余七例未验证。 |
-| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [CUDA 限定证据](cuda-evidence/custom-qwen2-local.md)<br>[原例 CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md) | 替代 Qwen2 训练配置限定 L1–L4 通过；原 dataset.py 在 CPU 运行通过；链接内其余七例仍未验证。后续 SmolLM2 回归失败保留，不作整行通过。 |
+| CPU | 官方 dataset.py、model.py 和 model_hf.py | 原例 CPU 限定通过 | [CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md)<br>[CPU 自定义模型证据](cuda-evidence/custom-nemotron-cpu.md) | CPU 已验证三个入口。两个模型入口均通过原 Swift/Jinja 输出一致断言。 |
+| NVIDIA / CUDA | Qwen2-0.5B FP32; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [CUDA 限定证据](cuda-evidence/custom-qwen2-local.md)<br>[原例 CPU 数据集证据](cuda-evidence/custom-dataset-cpu.md) | 替代 Qwen2 训练配置限定 L1–L4 通过；官方入口的 CPU 结果见 CPU 行。后续 SmolLM2 回归失败保留，不作整行通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -2325,7 +2325,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| CPU | 官方 BERT LoRA 示例，京东评论 1,000 条及两条公开文本 | CPU 限定用例通过 | [CPU 验收证据](cuda-evidence/bert-infer-login-cpu.md) | Linux 登录节点，零 GPU。数值对照覆盖两条公开输入。 |
 | NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
