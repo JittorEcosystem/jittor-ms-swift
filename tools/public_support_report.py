@@ -418,6 +418,15 @@ def validation(registry,titles,lock,english):
                     'examples/train/plugins/loss_scale.sh', 'examples/train/plugins/tuner_phi4_mm.sh'):
                 continue
             if not record:
+                if key==BERT_TASK and dev=='cpu':
+                    selected = ('Official BERT LoRA demo, 1,000 JD examples and two public strings'
+                                if english else '官方 BERT LoRA 示例，京东评论 1,000 条及两条公开文本')
+                    evidence_page = 'bert-infer-login-cpu' + ('.en.md' if english else '.md')
+                    evidence = ('[CPU evidence]' if english else '[CPU 验收证据]') + '(cuda-evidence/' + evidence_page + ')'
+                    boundary = ('Linux login node, zero GPUs. Numeric comparison covers two public inputs.'
+                                if english else 'Linux 登录节点，零 GPU。数值对照覆盖两条公开输入。')
+                    lines.append('| CPU | '+selected+' | '+('Selected CPU case passed' if english else 'CPU 限定用例通过')+' | '+evidence+' | '+boundary+' |')
+                    continue
                 if key=='examples/export/merge_lora.sh' and dev=='cpu':
                     selected=('Qwen2-0.5B SimPO adapter; original merge export, fresh-process reload and one FP32 inference input' if english else 'Qwen2-0.5B SimPO adapter；原合并导出、独立进程重载和一条 FP32 推理输入')
                     evidence='['+('Bounded CPU merge evidence' if english else 'CPU 合并限定证据')+'](cuda-evidence/merge-lora-simpo-cpu.md)'

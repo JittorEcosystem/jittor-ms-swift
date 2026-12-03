@@ -2325,7 +2325,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| CPU | 官方 BERT LoRA 示例，京东评论 1,000 条及两条公开文本 | CPU 限定用例通过 | [CPU 验收证据](cuda-evidence/bert-infer-login-cpu.md) | Linux 登录节点，零 GPU。数值对照覆盖两条公开输入。 |
 | NVIDIA / CUDA | BERT 分类；DAMO_NLP/jd:cls#1000、种子 42、两条公开文本；原样 88d 源码运行于实际安装的 ff512 Swift 4.5.2 | 限定验证 · 1 配置 | [BERT r14 固定配置证据](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 通过；无状态推理的 L3 不适用；L4 仅限此源码/运行时组合及固定数据。其他版本、输入、模型、精度与任务全配置仍未验证。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |

@@ -1,0 +1,50 @@
+{
+  "node": "cscg-qh00",
+  "gpu_count": 0,
+  "samples": 1000,
+  "dataset": "DAMO_NLP/jd:cls#1000",
+  "seed": 42,
+  "upstream": "88d727951203256baa564c643c651b6f8d90fd7e",
+  "swift_runtime": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "labels": [
+    1,
+    0
+  ],
+  "max_abs": 0.0083092600107193,
+  "atol": 0.08,
+  "rtol": 0.02,
+  "native_logits": [
+    [
+      -1.75,
+      0.419921875
+    ],
+    [
+      0.2412109375,
+      -1.3125
+    ]
+  ],
+  "jittor_logits": [
+    [
+      -1.7480237483978271,
+      0.4195246696472168
+    ],
+    [
+      0.2495201975107193,
+      -1.3128677606582642
+    ]
+  ],
+  "public_token_ids_equal": true,
+  "public_attention_masks_equal": true,
+  "jittor_cpu_audit_fallback_count": 0,
+  "train_and_validation_sha256": [
+    "2ce877661d070433a63d4b231af0645adba715e102bcc2ab2c7df16dff79c933",
+    "7b90014a495a71418565156981e0bef3eafac3dabd8a3751b67ce583e5150af8"
+  ],
+  "artifacts_sha256": {
+    "native-retry.log": "338b6e031b0e61f6c3c84486c84cef64bcc7548d3f1df35697f8c832839ff590",
+    "jittor.log": "362a3a9fb91036cb2951cf881eede8654aff3efdb7e5fed4186d27deaf9e2a95",
+    "native-logits.json": "e04e598cc441e149b7fc678647c4efe260ee479b957561165587fefa6cbb29fa",
+    "jittor-logits.json": "4e51821a072e500ff3bc306c83b41df7d9782a5527decad2b5280ccac42ed633",
+    "cpu-logits-process-start-audit-2318263.json": "6d3120d677f6d78504bdd3d841b0d145cac96e9e218957ae3012af824230514e"
+  }
+}

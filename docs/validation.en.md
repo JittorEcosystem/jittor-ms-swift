@@ -2325,7 +2325,7 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
+| CPU | Official BERT LoRA demo, 1,000 JD examples and two public strings | Selected CPU case passed | [CPU evidence](cuda-evidence/bert-infer-login-cpu.en.md) | Linux login node, zero GPUs. Numeric comparison covers two public inputs. |
 | NVIDIA / CUDA | BERT classification; DAMO_NLP/jd:cls#1000, seed 42, two public strings; unchanged 88d source on actual installed ff512 Swift 4.5.2 runtime | Bounded validation · 1 config | [BERT r14 fixed-configuration evidence](https://github.com/JittorEcosystem/jittor-ms-swift/blob/0f4aa2ae82052a21ab981ef082721e28be71869c/docs/validation.md#examples-infer-demo-bert-py) | L1/L2 passed; L3 not applicable to stateless inference; L4 passed only for this source/runtime pair and fixed data. Other revisions, inputs, models, precisions and full-task support remain unverified. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
