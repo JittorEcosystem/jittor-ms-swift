@@ -200,7 +200,7 @@ ENGLISH = {
         'Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository',
         'Candidate, native reference and comparison exited 0; both prompts passed, zero failed or skipped; fallback 0. A separate official eval.sh run served all 100 GSM8K requests at 42.0% accuracy with zero server fallback',
         'Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison',
-        'The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open'),
+        'The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two GSM8K prompts. The companion evidence page records the full official ARC workflow.'),
     'lora-tiny-save-reload': (
         'synthetic tiny Llama', 'Save and reload in an independent process; input details pending',
         'FP32', 'Swift ff512877; exact tested Jittor/compat versions pending',

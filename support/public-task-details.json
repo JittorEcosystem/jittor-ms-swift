@@ -583,7 +583,7 @@
       "tool": "任务局部 l2_official_qwen25_r105.py 对照，由实跑 Slurm shell runner 调用；机器专属完整命令仓外留存",
       "result": "候选、原生参考与比较均退出 0；两条提示均通过，0 失败、0 跳过，fallback 0；官方 eval.sh 独立流程完成 GSM8K 100 条，准确率 42.0%，服务端零回退",
       "levels": "仅两条选定输入的限定 L2；只读推理对照 L3 不适用",
-      "limit": "两条输入有独立数值对照，GSM8K 100 条有流程证据；官方 demo.py 的 vLLM ARC 仍待验收",
+      "limit": "独立数值对照覆盖两条 GSM8K 提示。GSM8K 100 条有独立流程证据。官方 demo.py 的 ARC 全量结果见配套证据页。",
       "source": "cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md"
     },
     {
