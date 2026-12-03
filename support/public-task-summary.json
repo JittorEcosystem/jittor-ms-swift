@@ -594,9 +594,20 @@
     "examples/eval/eval_url": {
       "devices": {
         "cuda": {
-          "status": "partial",
-          "config_count": null,
-          "configurations": [],
+          "status": "tested",
+          "config_count": 2,
+          "configurations": [
+            {
+              "model": "Qwen2.5-0.5B-Instruct",
+              "precision": "BF16",
+              "backend": "transformers"
+            },
+            {
+              "model": "Qwen2.5-0.5B-Instruct",
+              "precision": "BF16",
+              "backend": "vllm"
+            }
+          ],
           "source_version": "pinned-swift"
         }
       }

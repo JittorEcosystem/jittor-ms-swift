@@ -1282,7 +1282,7 @@ Selected configurations:
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | Qwen2.5-0.5B-Instruct BF16; two fixed public GSM8K prompts; selected Swift ff512877 | Partially verified | [Bounded L2 evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md) | Independent native PyTorch CUDA logits and argmax passed for two fixed prompts only. The official demo.py ARC workflow and full directory remain open; earlier failures are retained. No current default core/compat claim. |
+| NVIDIA / CUDA | Qwen2.5-0.5B-Instruct BF16 on one RTX 4090 per workflow, Swift ff512877 | Verified · 2 configurations | [Full ARC evidence](cuda-evidence/eval-url-arc-234026.en.md) · [GSM8K workflow and L2 evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.en.md) | Both pinned entrypoints passed. eval.sh scored 42.0% on 100 GSM8K questions. demo.py scored 57.13% on all 3,548 ARC test questions. Independent native PyTorch logits parity covers two GSM8K prompts. Both workflows used task-local CUDA runtimes. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
 
@@ -1290,7 +1290,7 @@ Selected configurations:
 
 | Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
 |---|---|---|---|
-| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template, BF16, Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA | Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01 | Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison; The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open |
+| `eval-url-gsm8k-qwen25-l2` | Qwen2.5-0.5B-Instruct, Two fixed public GSM8K prompts encoded with the Swift qwen2_5 template, BF16, Selected Swift ff512877 / 4.5.2; task-local Jittor core/compat, not repository default pins; independent native PyTorch 2.11 CUDA | Independent native PyTorch on the same token IDs, attention masks and weights; all logits and argmax positions exactly matched on both prompts under unchanged atol=rtol=0.01 | Bounded L2 for two selected inputs only; L3 does not apply to inference-only comparison; The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two GSM8K prompts. The companion evidence page records the full official ARC workflow. |
 
 | Configuration | Actual tool / command | Result and evidence |
 |---|---|---|
@@ -1308,7 +1308,7 @@ Reference and tolerance: Independent native PyTorch on the same token IDs, atten
 
 Actual tool / command boundary: Task-local l2_official_qwen25_r105.py comparison via the actual Slurm shell runner; machine-specific full invocation retained outside this repository.
 
-Limit: The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two prompts. The official demo.py vLLM ARC workflow remains open.
+Limit: The GSM8K 100-request run supplies workflow evidence. Independent numerical parity covers two GSM8K prompts. The companion evidence page records the full official ARC workflow..
 
 [Bounded local evidence](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 

@@ -211,6 +211,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/tuners/unsloth',
     'examples/train/multimodal/caption.sh',
     'examples/train/multimodal/grounding.sh',
+    'examples/eval/eval_url',
     'examples/eval/vlm',
     'examples/infer/demo_vllm_reasoning_parser.py',
     'examples/train/multimodal/audio.sh',
@@ -277,9 +278,9 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny'}:
                     raise ValueError('Unknown public model family')
-                if config.get('backend') not in (None,'vllm','sglang'):
+                if config.get('backend') not in (None,'vllm','sglang','transformers'):
                     raise ValueError('Unknown public backend')
                 if config.get('precision') not in (None,'FP32','FP16','BF16','NF4'):
                     raise ValueError('Unknown public precision')
@@ -661,10 +662,16 @@ def validation(registry,titles,lock,english):
                 evidence=f'[{label}]({SELF_COGNITION_EVIDENCE})'
                 boundary=('All four official entrypoints passed on the default installation at the recorded pins. Both 94-step LoRA runs produced nonzero updates and their checkpoints reloaded for the original inference prompts. Parameter-level L2 and performance remain unmeasured.'
                           if english else '四个官方入口均在登记的默认安装版本下通过。两条 94 步 LoRA 训练均有非零更新，各自的 checkpoint 均可重载完成原始推理。参数级 L2 和性能未测。')
-            if dev=='cuda' and key=='examples/eval/eval_url' and record['status']=='partial':
-                selected=('Qwen2.5-0.5B-Instruct BF16; two fixed public GSM8K prompts; selected Swift ff512877' if english else 'Qwen2.5-0.5B-Instruct BF16；两条固定公开 GSM8K 提示；选定 Swift ff512877')
-                evidence='['+('Bounded L2 evidence' if english else '限定 L2 证据')+'](cuda-evidence/eval-url-gsm8k-qwen25-l2-local.md)'
-                boundary=('Independent native PyTorch CUDA logits and argmax passed for two fixed prompts only. The official demo.py ARC workflow and full directory remain open; earlier failures are retained. No current default core/compat claim.' if english else '仅两条固定提示的独立原生 PyTorch CUDA logits 与 argmax 对照通过。官方 demo.py ARC 流程及整目录仍未完成，早期失败保留；不外推当前默认 core/compat。')
+            if dev=='cuda' and key=='examples/eval/eval_url' and record['status']=='tested':
+                suffix = '.en.md' if english else '.md'
+                selected = ('Qwen2.5-0.5B-Instruct BF16 on one RTX 4090 per workflow, Swift ff512877'
+                            if english else 'Qwen2.5-0.5B-Instruct BF16，每个流程均用单张 RTX 4090，Swift ff512877')
+                evidence = (('[Full ARC evidence]' if english else '[ARC 全量证据]') +
+                            '(cuda-evidence/eval-url-arc-234026' + suffix + ') · ' +
+                            ('[GSM8K workflow and L2 evidence]' if english else '[GSM8K 流程与 L2 证据]') +
+                            '(cuda-evidence/eval-url-gsm8k-qwen25-l2-local' + suffix + ')')
+                boundary = ('Both pinned entrypoints passed. eval.sh scored 42.0% on 100 GSM8K questions. demo.py scored 57.13% on all 3,548 ARC test questions. Independent native PyTorch logits parity covers two GSM8K prompts. Both workflows used task-local CUDA runtimes.'
+                            if english else '两个固定入口均通过。eval.sh 完成 GSM8K 100 条，准确率 42.0%。demo.py 完成 ARC 全量 3,548 条，准确率 57.13%。独立原生 PyTorch logits 对照覆盖两条 GSM8K 提示。两个流程均使用任务局部 CUDA 运行时。')
             if dev=='cuda' and key=='examples/sampler/distill' and record['status']=='partial':
                 selected=('Local Qwen2 ~0.5B FP32 teacher, eight arithmetic rows, MathORM/client, public Swift sampling API' if english else '本地 Qwen2 约 0.5B FP32 教师、八条算术样本、MathORM/client、公开 Swift 采样 API')
                 evidence='['+('Bounded local evidence' if english else '本地限定证据')+'](cuda-evidence/sampler-distill-qwen2-local.md)'
