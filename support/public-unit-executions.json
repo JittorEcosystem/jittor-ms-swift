@@ -3815,6 +3815,86 @@
       "level_note": "Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.",
       "failure_summary": null,
       "public_summary_anchor": "execution-transformers-engine-oracle-placement-v2"
+    },
+    {
+      "id": "gptq-native-original",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA CUDA, one GPU",
+      "nodes": [
+        "tests/llm/test_template.py::TestTemplate::test_template"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/llm/test_template.py::TestTemplate::test_template",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "$ORACLE_PY -m pytest -q -s -p gptq_template_native_resolver \"$SWIFT/tests/llm/test_template.py::TestTemplate::test_template\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "task-local GPU wrapper (unpublished)",
+      "command_status": "Original unchanged pytest assertion passed through a private exact-model resolver; interpreter and output paths are withheld",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Independent native CUDA official original for the exact pinned Qwen2.5-3B GPTQ model; candidate L1 is separate and L2/L4 remain open.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-gptq-native-original"
+    },
+    {
+      "id": "gptq-jittor-original",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA CUDA, one GPU",
+      "nodes": [
+        "tests/llm/test_template.py::TestTemplate::test_template"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/llm/test_template.py::TestTemplate::test_template",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
+      "command": "$CANDIDATE_PY -m pytest -q -s -p gptq_template_candidate_resolver \"$SWIFT/tests/llm/test_template.py::TestTemplate::test_template\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "task-local GPU wrapper (unpublished)",
+      "command_status": "Original unchanged pytest assertion passed on the delivered personal Jittor source repair; interpreter, asset resolver and output paths are withheld",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "L1 for this one original: 252 quantized CUDA layers, all 74 parameters and 1117 buffers on cuda:0, four replies matched the independent native original, and five fallback checks stayed zero. Numerical logits L2 and synchronized L4 remain open.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-gptq-jittor-original"
     }
   ],
   "performance": [
@@ -3853,12 +3933,12 @@
         {
           "name": "no_teacher",
           "latency_ratio": 2.3534516694699925,
-          "peak_ratio": 1.0
+          "peak_ratio": 1
         },
         {
           "name": "zero_coef",
           "latency_ratio": 2.3447981959266295,
-          "peak_ratio": 1.0
+          "peak_ratio": 1
         }
       ],
       "scope": "three selected CUDA helper cases"
