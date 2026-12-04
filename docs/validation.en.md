@@ -14,7 +14,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU / host | 31 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
+| CPU / host | 91 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
 | NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
@@ -30,6 +30,10 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4) | 7 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2) | 5 | NVIDIA / CUDA |
+| `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
+| `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
+| `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
+| `tests/utils/test_split_str_parts_by.py`<br>[Jittor C split1 · 1/0/0](#unit-execution-c-split1) | 1 | CPU / host |
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
@@ -91,6 +95,92 @@ Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/31/0/7. Original Jittor/native batche
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py`.
 
 Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/5. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2). Raw logs retained privately; source links alone are not execution evidence.
+
+<a id="unit-execution-c-host11"></a>
+
+#### C group host utility originals (11 nodes)
+
+At upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), these unchanged originals passed independently under native PyTorch (Step `230314.0`, 11/0/0, JUnit SHA-256 `16a5113c0fbe782e001efff113b6c588ac7ffdd3c7a44958dbbbc1ff6fa37b72`) and Jittor (Step `230364.0`, 11/0/0, official JSON SHA-256 `d7dac20112666bf16bd51dbcd93da0793fe53f8fa703d8390cbf6ccd31d50112`). Every Jittor setup, call, and teardown passed. The recorded test device was CPU; parent-process fallback was 0→0. Each Slurm step allocated one GPU, but this is CPU/host evidence only and adds no CUDA L1–L4 credit. Numerical L2, training/resume L3, and realistic CUDA performance L4 are outside these original host assertions. Raw logs remain outside this repository.
+
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_orm_base_class`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_reward_is_detected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_run_async_function_in_daemon_loop`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_start_and_shutdown_event_loop_in_daemon`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardPerformance::test_async_reward_function_batch_performance`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_async_rewards.py::TestAsyncRewardPerformance::test_parallel_async_execution`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_async_rewards.py)
+- [`tests/utils/test_file_utils.py::TestFileUtils::test_copy_files`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_file_utils.py)
+- [`tests/utils/test_hub_utils.py::TestHubUtils::test_download_file_closes_response`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_hub_utils.py)
+- [`tests/utils/test_hub_utils.py::TestHubUtils::test_download_ms_file_preserves_bytes_and_closes_response`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_hub_utils.py)
+- [`tests/utils/test_io_utils.py::TestIOUtils::test_jsonl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_io_utils.py)
+- [`tests/utils/test_io_utils.py::TestIOUtils::test_jsonl2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_io_utils.py)
+
+<a id="unit-execution-c-rewards24"></a>
+
+#### C group rewards utility originals (24 nodes)
+
+At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), the unchanged originals below passed independently in native PyTorch (Step `229924.0`, 24/0/0, JUnit SHA-256 `e7653d4786c27df345b9177600cfa87406da95755411399bbb2bade0b7a5c182`) and Jittor (Step `229939.0`, 24/0/0, official JSON SHA-256 `bf79157b6dc8bdbafd034966d297b6b2f0833646e2cd2fb8b4bc0234e85407e6`). Every Jittor setup, call, and teardown passed. The test device was CPU and parent-process fallback was 0→0. Both Slurm steps allocated one GPU, but the original assertions are host-only and add no CUDA L1–L4 credit. Numerical CUDA L2, training/resume L3, and realistic CUDA performance L4 are outside this original scope. Raw logs remain outside this repository.
+
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_pure_latex_format`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_in_long_text`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_steps_with_boxed`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_wrong_answer_no_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_batch_processing_no_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_plain_number`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_latex`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_long_text_with_answer_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_complex_expression`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_solution_with_answer_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_wrong_answer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_batch_with_and_without_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_empty_solution`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_malformed_latex`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_extra_whitespace`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_answer_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_real_world_example_from_user`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_equivalent_fractions`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_different_forms_same_answer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_inline_math_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_display_math_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_latex_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathORM::test_different_values_are_rejected_when_parsing_fails`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathORM::test_identical_cleaned_values_are_accepted_when_parsing_fails`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+
+<a id="unit-execution-c-teacher24"></a>
+
+#### C group multi-teacher host originals (24 nodes)
+
+At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), native PyTorch Step `230249.0` passed 24/24 unchanged originals (JUnit SHA-256 `c2385beaaeaae3e1c0daaafe3fa5fd34a29429605ea6afe4c08cdb9e2b2f343a`). Jittor Step `230253.0` at core `507742d6` passed 20/24 and failed four streaming calls (official JSON SHA-256 `764c9b6318976a42530ecb5c3c79f83135ca29abc610304f4de8e9db081d8660`). The four unchanged streaming originals passed at fixed core `94c30181` in Step `230401.0` (4/0/0; official JSON SHA-256 `b5a21c3fe12b5471d15f05719e6d5d5a39d9f4c47a7cebfa47f4c65ecc09d723`). The earlier four failures remain recorded; this is a source-bounded result, not a claim about another default core. All selected passing runs had CPU test placement, 0→0 parent fallback, and passing setup/call/teardown. GPU allocation to Slurm steps does not confer CUDA credit; numerical CUDA L2, training/resume L3, and realistic CUDA performance L4 are outside these host originals.
+
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_empty_json_list`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_invalid_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_missing_url`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_multi_empty_tags_rejected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_multi_json`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_non_dict_entry_rejected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_none`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_overlapping_tags_rejected`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_single_url`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_tags_coerced_to_str`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_get_tag_no_tag_returns_none`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_get_tag_reads_tag_key`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_one_to_one`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_single_teacher_all_samples`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_unmatched_fails_fast`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_empty_subset_teacher_still_visited`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_multi_teacher_scatter_back`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_phase_split_concurrent_scatter`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_phase_split_non_main_no_infer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_single_teacher_one_fetch`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+<a id="unit-execution-c-split1"></a>
+
+#### C group string split host original (1 node)
+
+The unchanged [`tests/utils/test_split_str_parts_by.py::test_split_str_parts_by`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_split_str_parts_by.py) passed under native PyTorch Step `229835.0` (JUnit SHA-256 `6fb97d7984e364a458f93aef91b80e8b05c6a0126cdf5eb72ed15b181944b5f7`) and Jittor CPU Step `229915.0` (official JSON SHA-256 `b9b17d28d6c422da356304589a24579c8fabbb94984d164b0623a7008782f473`), including Jittor setup/call/teardown. This is host evidence and adds no CUDA L1–L4 credit.
 
 <a id="examples-train-tuners-lora"></a>
 
