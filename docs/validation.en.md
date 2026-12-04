@@ -14,7 +14,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU / host | 42 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
+| CPU / host | 66 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
 | NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
@@ -31,6 +31,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4) | 7 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2) | 5 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
+| `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
@@ -110,6 +111,37 @@ At upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff512
 - [`tests/utils/test_hub_utils.py::TestHubUtils::test_download_ms_file_preserves_bytes_and_closes_response`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_hub_utils.py)
 - [`tests/utils/test_io_utils.py::TestIOUtils::test_jsonl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_io_utils.py)
 - [`tests/utils/test_io_utils.py::TestIOUtils::test_jsonl2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_io_utils.py)
+
+<a id="unit-execution-c-rewards24"></a>
+
+#### C group rewards utility originals (24 nodes)
+
+At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), the unchanged originals below passed independently in native PyTorch (Step `229924.0`, 24/0/0, JUnit SHA-256 `e7653d4786c27df345b9177600cfa87406da95755411399bbb2bade0b7a5c182`) and Jittor (Step `229939.0`, 24/0/0, official JSON SHA-256 `bf79157b6dc8bdbafd034966d297b6b2f0833646e2cd2fb8b4bc0234e85407e6`). Every Jittor setup, call, and teardown passed. The test device was CPU and parent-process fallback was 0→0. Both Slurm steps allocated one GPU, but the original assertions are host-only and add no CUDA L1–L4 credit. Numerical CUDA L2, training/resume L3, and realistic CUDA performance L4 are outside this original scope. Raw logs remain outside this repository.
+
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_pure_latex_format`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_in_long_text`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_steps_with_boxed`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_wrong_answer_no_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_batch_processing_no_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_plain_number`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_latex`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_long_text_with_answer_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_complex_expression`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_solution_with_answer_tag`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_wrong_answer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_batch_with_and_without_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_empty_solution`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_malformed_latex`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_extra_whitespace`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_answer_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_real_world_example_from_user`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_equivalent_fractions`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_different_forms_same_answer`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_inline_math_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_latex_display_math_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_latex_delimiters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathORM::test_different_values_are_rejected_when_parsing_fails`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
+- [`tests/utils/test_rewards.py::TestMathORM::test_identical_cleaned_values_are_accepted_when_parsing_fails`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_rewards.py)
 
 <a id="examples-train-tuners-lora"></a>
 
