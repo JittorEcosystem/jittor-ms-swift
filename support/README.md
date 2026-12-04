@@ -21,3 +21,8 @@
 
 - [推理流错误控制流：两个原官方 CPU 节点](evidence/d-infer-stream-error-host-20261204.md)。仅覆盖冻结原断言的主机行为；其他 D 组节点与 CUDA 等级另行验收。
 - [两条 D 组原官方 CPU 节点的验证边界](../docs/validation-d-stream-error-host-20261204.md)。
+
+## 当前固定版本 B 组限定原例
+
+- [主机解析与 ARC 原官方单测公开记录](evidence/b-host-arc-original-20261204.md)：两条 B 组节点；ARC 原流程 L1 通过，输出等价 L2 失败。
+- [中文验证边界](../docs/validation-b-host-arc-20261204.md) · [English validation boundary](../docs/validation-b-host-arc-20261204.en.md)。
