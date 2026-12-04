@@ -16,3 +16,7 @@
 - [缓存数据集限定记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)
 - [模型生成数据采样限定索引](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)
 - [旧版已发布详细验证记录](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md)
+
+## 当前固定版本 D 组主机原例
+
+- [推理流错误控制流：两个原官方 CPU 节点](evidence/d-infer-stream-error-host-20261204.md)。仅覆盖冻结原断言的主机行为；其他 D 组节点与 CUDA 等级另行验收。
