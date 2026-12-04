@@ -14,7 +14,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU / host | 91 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
+| CPU / host | 96 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
 | NVIDIA / CUDA | 51 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
@@ -34,6 +34,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
 | `tests/utils/test_split_str_parts_by.py`<br>[Jittor C split1 · 1/0/0](#unit-execution-c-split1) | 1 | CPU / host |
+| `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
 
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
@@ -181,6 +182,20 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 #### C 组字符串切分主机原例（1 节点）
 
 未修改的 [`tests/utils/test_split_str_parts_by.py::test_split_str_parts_by`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_split_str_parts_by.py) 在原生 PyTorch Step `229835.0`（JUnit SHA-256 `6fb97d7984e364a458f93aef91b80e8b05c6a0126cdf5eb72ed15b181944b5f7`）及 Jittor CPU Step `229915.0`（官方 JSON SHA-256 `b9b17d28d6c422da356304589a24579c8fabbb94984d164b0623a7008782f473`）均通过，Jittor setup/call/teardown 也全通过。此处仅为主机证据，不增加 CUDA L1–L4 通过数。
+
+<a id="unit-execution-c-tuner-host5"></a>
+
+#### C 组 PEFT 与适配器主机原例（5 节点）
+
+固定上游 Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) 的以下未修改原例，每项均有独立原生 PyTorch JUnit 与 Jittor 官方运行通过，且 Jittor setup/call/teardown 全通过。候选测试设备为 CPU，父进程 fallback 0→0。Jittor Step `230417.0` 批次因 `test_save_to_peft_mix` 失败而整体失败，其中 `test_save_to_peft_param` 单节点通过；前者在固定核心 `2656f495` 的 Step `230544.0` 单独通过。旧失败继续保留。这些按源码限定的主机结果不增加 CUDA L1–L4 通过数。原例的保存/重载断言仅为有限状态检查，不代表优化器轨迹或恢复验收；原始日志仓外留存。
+
+| 未修改原例节点 | 原生 Step / JUnit SHA-256 | Jittor Step / 官方 JSON SHA-256 |
+|---|---|---|
+| [`tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py) | `230770.0` / `f047f8c3bc0ce3f3adea204131a7574331687b8464b312679e7fdc37af9737f5` | `232176.0` / `ba042cc572e58671aa5eb458b390f0582d4bb8d18ea608f68c7e891b9a64fae3` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230544.0` / `7d5a028e2566ba7b56432f95eb68032dba986b1e948d66384342d5f9c3c26bba` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230601.0` / `f87f54dc42b217ff38ffe9aa884ac5477217d772091142f76ecac325d43ce450` | `230632.0` / `67e4ef3198fa2dc74d922a49de7675590352e9d53205f9b489d4aa2972abad63` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230417.0` / `6bb0203163bd50044e6883477b187184fa4afe736ab3a067726ef703dbd565c5` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230640.0` / `11166ec21190315714213e6ce38651bedc3ab914c330e63715968151755ffd62` | `232139.0` / `6d500872946b33a20ea29b0c478d0e3bef8bfa8b7594b73023a971009265d195` |
 
 <a id="examples-train-tuners-lora"></a>
 
