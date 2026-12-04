@@ -12,7 +12,7 @@ CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验�
 
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
-| [单测](testing.md) | [部分验证 · 51 节点](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [部分验证 · 52 节点](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [LoRA 高效微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora) | [历史通过 · 2 配置](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) |
 | [全参数微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full) | [历史通过 · 1 配置](validation.md#examples-train-full) | [未验证](validation.md#examples-train-full) | [待复验](validation.md#examples-train-full) |
 | [量化 LoRA 微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora) | [历史通过 · 1 配置](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) |
