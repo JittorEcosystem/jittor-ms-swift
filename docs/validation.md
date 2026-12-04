@@ -39,7 +39,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 51, L2 45, L3 0, L4 16; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 51, L2 45, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -79,7 +79,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_rlhf_loss.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：4/4/0/0。原始 Jittor/原生批次：[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：4/4/0/4。原始 Jittor/原生批次：[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement)。原始日志仓外留存；源码链接单独不构成执行证据。
+
+这四个参数化节点的配套 L4 只覆盖 2×512×32000、float32/bfloat16、mean/sum 的同步前后向：独立 PyTorch 与 Jittor 各进行 20 次预热和 20 次测量；Jittor 延迟为原生的 1.14、1.15、2.39、2.39 倍（上限 3 倍），峰值显存为 0.21、0.21、0.20、0.14 倍（上限 2 倍），无回退。相同冻结输入的逐元素原始梯度复核中，两种精度各 32,768,000 个元素均在预设容差内，掩码、逐 token log 概率和约简输出亦吻合。此前以相消敏感的梯度总和进行比较而失败的记录保留；本次判断基于完整逐元素结果，不将旧比较改记为通过。性能基线与候选运行于不同的同型号 RTX 4090，数值复核则在同卡完成。仅计这四条路径的限定 L4，整行官方单测仍未验收；原始报告仓外留存。
 
 <a id="unit-execution-train"></a>
 
