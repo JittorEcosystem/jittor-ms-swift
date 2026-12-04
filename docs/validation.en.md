@@ -14,7 +14,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU / host | 91 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
+| CPU / host | 96 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
 | NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
@@ -34,6 +34,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
 | `tests/utils/test_split_str_parts_by.py`<br>[Jittor C split1 · 1/0/0](#unit-execution-c-split1) | 1 | CPU / host |
+| `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
@@ -181,6 +182,20 @@ At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit
 #### C group string split host original (1 node)
 
 The unchanged [`tests/utils/test_split_str_parts_by.py::test_split_str_parts_by`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_split_str_parts_by.py) passed under native PyTorch Step `229835.0` (JUnit SHA-256 `6fb97d7984e364a458f93aef91b80e8b05c6a0126cdf5eb72ed15b181944b5f7`) and Jittor CPU Step `229915.0` (official JSON SHA-256 `b9b17d28d6c422da356304589a24579c8fabbb94984d164b0623a7008782f473`), including Jittor setup/call/teardown. This is host evidence and adds no CUDA L1–L4 credit.
+
+<a id="unit-execution-c-tuner-host5"></a>
+
+#### C group PEFT and adapter host originals (5 nodes)
+
+At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), each unchanged original below passed in an independent native PyTorch JUnit and a Jittor official run, with all Jittor setup/call/teardown phases passed. Candidate test device was CPU and parent-process fallback was 0→0. Jittor Step `230417.0` failed as a batch because `test_save_to_peft_mix` failed, while `test_save_to_peft_param` passed; the former passed separately at fixed core `2656f495` in Step `230544.0`. This old failure remains part of the record. These source-bounded host outcomes add no CUDA L1–L4 credit. The original save/reload assertions are bounded state checks, not an optimizer trajectory or resume result. Raw logs remain private.
+
+| Unchanged original node | Native Step / JUnit SHA-256 | Jittor Step / official JSON SHA-256 |
+|---|---|---|
+| [`tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py) | `230770.0` / `f047f8c3bc0ce3f3adea204131a7574331687b8464b312679e7fdc37af9737f5` | `232176.0` / `ba042cc572e58671aa5eb458b390f0582d4bb8d18ea608f68c7e891b9a64fae3` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230544.0` / `7d5a028e2566ba7b56432f95eb68032dba986b1e948d66384342d5f9c3c26bba` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230601.0` / `f87f54dc42b217ff38ffe9aa884ac5477217d772091142f76ecac325d43ce450` | `230632.0` / `67e4ef3198fa2dc74d922a49de7675590352e9d53205f9b489d4aa2972abad63` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230417.0` / `6bb0203163bd50044e6883477b187184fa4afe736ab3a067726ef703dbd565c5` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230640.0` / `11166ec21190315714213e6ce38651bedc3ab914c330e63715968151755ffd62` | `232139.0` / `6d500872946b33a20ea29b0c478d0e3bef8bfa8b7594b73023a971009265d195` |
 
 <a id="examples-train-tuners-lora"></a>
 
