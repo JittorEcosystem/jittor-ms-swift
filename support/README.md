@@ -31,3 +31,8 @@
 
 - [reward GPTQ 原官方节点的独立 PyTorch 修复分支通过记录](evidence/d-export-reward-gptq-native-20261205.md)。Jittor CUDA 原例与适用等级仍待独立验收。
 - [该原例的验证边界](../docs/validation-d-export-reward-gptq-native-20261205.md)。
+
+## 当前固定版本 D 组 BERT GPTQ 原例
+
+- [BERT GPTQ 原官方节点的独立 PyTorch 与 Jittor CUDA 功能通过记录](evidence/d-export-bert-gptq-original-20261205.md)。数值 L2 和同步性能 L4 仍待独立验收。
+- [该原例的验证边界](../docs/validation-d-export-bert-gptq-original-20261205.md)。
