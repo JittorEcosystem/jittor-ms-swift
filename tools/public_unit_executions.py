@@ -25,9 +25,9 @@ FAILURE_ZH = {
 
 def load_records():
     data = json.loads((ROOT / 'support/public-unit-executions.json').read_text())
-    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 62:
+    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 64:
         raise ValueError('Unexpected official execution inventory')
-    if len({row['id'] for row in data['batches']}) != 62:
+    if len({row['id'] for row in data['batches']}) != 64:
         raise ValueError('Duplicate public execution anchor')
     allowed = {'id', 'backend', 'device', 'hardware', 'nodes', 'node_outcomes',
                'selected_count', 'passed', 'failed', 'skipped', 'exit_code',
@@ -95,6 +95,10 @@ def execution_lines(english):
                              if row['backend'] == 'jittor' else 'native PyTorch ' + (str(row['torch_version']) if row['torch_version'] else ('version not recorded' if english else '版本未记录')))
         lines += [('Software: ' if english else '实测软件：') + version + '; [Swift source](https://github.com/modelscope/ms-swift/commit/' + UPSTREAM + ')' +
                   (('; [Jittor core source](https://github.com/King-Wood-Shen/jittor/commit/' + CORE + ')') if row['core_commit'] == CORE else '') + '.', '']
+        if row['id'] == 'gptq-jittor-original':
+            lines += ['[Reviewed Jittor source repair](https://github.com/King-Wood-Shen/jittor/commit/700275e2933608dc3da6fbd6bbee648c4baf5a1d).', '']
+        if row['id'] == 'gptq-jittor-original':
+            lines += [('Exact public Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4 revision d7fdadddc1f49d915647a33696a10023602b528e; 252 quantized layers, 74 parameters and 1117 buffers were traced on CUDA. All four official replies matched the independent native original and five framework-fallback checks stayed zero. Optional AutoGPTQ compiled CUDA kernels were unavailable; numerical logits L2 and synchronized L4 remain pending.' if english else '精确公开模型 Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4 修订 d7fdadddc1f49d915647a33696a10023602b528e；252 个量化层、74 个参数和 1117 个 buffer 实际驻留 CUDA。原例四条回复与独立原生原例一致，五次框架 fallback 检查均为零。AutoGPTQ 可选编译 CUDA 核不可用；逐元素 logits L2 与同步 L4 尚待验收。'), '']
         if row['failure_summary']:
             lines += [('Failure boundary: ' if english else '失败边界：') + (row['failure_summary'] if english else FAILURE_ZH[row['id']]), '']
         if row['nodes']:
