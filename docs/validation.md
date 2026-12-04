@@ -197,6 +197,18 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230417.0` / `6bb0203163bd50044e6883477b187184fa4afe736ab3a067726ef703dbd565c5` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230640.0` / `11166ec21190315714213e6ce38651bedc3ab914c330e63715968151755ffd62` | `232139.0` / `6d500872946b33a20ea29b0c478d0e3bef8bfa8b7594b73023a971009265d195` |
 
+<a id="unit-execution-c-skips5"></a>
+
+#### C 组官方源码跳过项（5 节点）
+
+固定上游 Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) 为以下五个已收集原例标注 `@unittest.skip`；按官方 pytest 语义不执行测试体。它们保持源码可证的跳过状态，不计 CPU 或 CUDA L1–L4 通过。下列 SHA-256 已对照冻结上游源码核验；未移除装饰器，也未另行执行跳过的测试体。
+
+- [`tests/tuners/test_peft.py::TestPeft::test_lora_merge`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py): `@unittest.skip`; source SHA-256 `6a0d15056e354842027cdf617f125eced7772b645416d2032dec3f987e0d75f4`.
+- [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_on_diffusers_v1`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
+- [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_on_diffusers_v2`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
+- [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_part_mixin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
+- [`tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_diffusers_sd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_restuning.py): `@unittest.skip('swift3.0')`; source SHA-256 `090fca2eece10f4902ac0e709db258722ef5fee90a5ed5e4bcc5f16f64b17f47`.
+
 <a id="examples-train-tuners-lora"></a>
 
 ## LoRA 高效微调
