@@ -26,3 +26,8 @@
 
 - [FP8 导出原官方节点的独立 PyTorch 单卡通过记录](evidence/d-export-fp8-native-20261205.md)。Jittor CUDA 原例与适用等级仍待独立验收。
 - [该原例的验证边界](../docs/validation-d-export-fp8-native-20261205.md)。
+
+## 当前固定版本 D 组 reward GPTQ 独立基线
+
+- [reward GPTQ 原官方节点的独立 PyTorch 修复分支通过记录](evidence/d-export-reward-gptq-native-20261205.md)。Jittor CUDA 原例与适用等级仍待独立验收。
+- [该原例的验证边界](../docs/validation-d-export-reward-gptq-native-20261205.md)。
