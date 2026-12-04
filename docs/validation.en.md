@@ -39,7 +39,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 16; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -79,7 +79,9 @@ Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/3. Original Jittor/native batches:
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_rlhf_loss.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/0. Original Jittor/native batches: [Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/4. Original Jittor/native batches: [Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement). Raw logs retained privately; source links alone are not execution evidence.
+
+The companion L4 result for these four parameterized nodes covers only 2×512×32000 float32/bfloat16 mean/sum synchronized forward and backward. Independent PyTorch and Jittor each used 20 warmups and 20 measured iterations. Jittor latency was 1.14×, 1.15×, 2.39× and 2.39× native (limit 3×); peak memory was 0.21×, 0.21×, 0.20× and 0.14× native (limit 2×), with zero fallback. On the same frozen inputs, all 32,768,000 gradient elements per dtype met the declared elementwise tolerance; masks, per-token log probabilities and reduced outputs also agreed. The earlier failed comparison of cancellation-sensitive gradient sums is retained; the new assessment uses the complete elementwise arrays and does not relabel that failed comparison. Performance runs used different RTX 4090 cards of the same model, while the numerical check used one card. This credits only the four bounded L4 paths; the full official unit-test row remains open. Raw reports are retained privately.
 
 <a id="unit-execution-train"></a>
 
