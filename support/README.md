@@ -21,3 +21,8 @@
 
 - [推理流错误控制流：两个原官方 CPU 节点](evidence/d-infer-stream-error-host-20261204.md)。仅覆盖冻结原断言的主机行为；其他 D 组节点与 CUDA 等级另行验收。
 - [两条 D 组原官方 CPU 节点的验证边界](../docs/validation-d-stream-error-host-20261204.md)。
+
+## 当前固定版本 D 组 FP8 独立基线
+
+- [FP8 导出原官方节点的独立 PyTorch 单卡通过记录](evidence/d-export-fp8-native-20261205.md)。Jittor CUDA 原例与适用等级仍待独立验收。
+- [该原例的验证边界](../docs/validation-d-export-fp8-native-20261205.md)。
