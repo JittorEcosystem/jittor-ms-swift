@@ -102,6 +102,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/5。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+
+这四个原例分别为 `TestPacked::test_single_sample`、`TestPacked::test_two_samples`、`TestNonPacked::test_no_offset`、`TestNonPacked::test_with_offsets`（均属于 `tests/utils/test_assemble_teacher_topk_logprobs.py`，固定测试源码 SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`）。每项显式传入 `torch.device('cpu')`，仅断言至多两条样本、序列长度至多 9 的合成 top-k 值、索引和填充；原生 PyTorch Step `190689.58` 与 Jittor Step `190689.59` 的四项官方原例均通过，独立 CPU 对照涵盖 8 个输出张量、106 个标量及 `-Inf` mask。按[测试规则](testing.md#cuda-acceptance-v2)中同步真实规模速度、峰值内存和阈值的 L4 性能口径，四项**逐项 L4 不适用**，原例没有性能要求或性能主张；这不是性能测试通过，也不增加 CUDA 计数。两批作业虽各分配一张 GPU，原测试实际设备仍为 CPU。原始报告 SHA-256：PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`，Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`；源码/口径逐项审计仓外留存。
+
 <a id="unit-execution-c-host11"></a>
 
 #### C 组主机工具原例（11 节点）
@@ -213,6 +216,20 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | `4a165b964787125f5ffb4eba71f3ac29cdb5433f189e66307f4e878924f34756` | `239567.1` / `fba5ea5ed380cececb245ac672e848459ee33100859fe4b83a3cb109056411c8` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `f1091de68b4e8e44ee6683e6756944c0ca1bf9c68b41b9ed19ec0a921f5d8593` | `239578.1` / `05c4bbac42889258c286045ac8837fa467682ad5b06f02907ee2b95933421447` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `693e365f441ac3fceaa00b5275648acdf7f1eab748b1a5ab9f6d8a6f98cb4933` | `239587.1` / `3dd243a7261e70c3565fa934fe29780b9baf0dd6ea004ceb1ac497c17fbeeac0` |
+
+
+等级边界：`test_swift_modules_to_save` 的原断言还检查 `lora2` 选择、分类器状态保存及修改为常数 2.0 后重载一致；另两项只检查同一后端内的基线/停用/启用 logits 关系。两侧原断言已通过，但未留存同输入、同 seed 的独立跨框架原始权重或 logits 数组，故不声明通用数值 L2 对齐。三项都没有优化器轨迹；前者的保存/重载状态断言已覆盖，训练轨迹 L3 不适用，后两项 L3 不适用。它们没有真实性能规模、阈值或性能主张，L4 不适用；这些结论不改变上表的 CPU 范围结果或 CUDA 计数。
+
+<a id="unit-execution-c-bounded-peft-state-20261205"></a>
+
+#### C 组 PEFT 与状态字典原断言的设备待核项（2 节点）
+
+固定 Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) 的以下未修改官方原例，原生 PyTorch CPU 与 Jittor 各精确收集 1 节点，setup/call/teardown 均通过；Jittor 数值 Step 为 `COMPLETED 0:0`。Jittor 作业虽各分配 1 张 RTX 4090，但现有报告只有父进程 CUDA 探针与零回退，不能证明测试工作进程的模型权重、适配器参数或比较张量驻留。这里仅登记双方原断言通过，**不计入 CPU/host 99 个已选节点或 CUDA L1 51 个已选节点**，也不据此声明跨框架 L2、训练 L3 或性能 L4 通过。原始 JSON/JUnit、设备更正及先前失败记录仓外保留。
+
+| 未修改原例节点 | 原生 PyTorch CPU 原件 | Jittor 数值 Step / 官方 JSON SHA-256 | 设备证据缺口 |
+|---|---|---|---|
+| [`tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py) | Step `230804.0`，原始 JUnit SHA-256 `a95f01563cf34364f1fcffeecb92f10f70e213e6db1f5072c31a4831e11caac0` | `237936.0` / `8c29b7d78def8d797a6906e4c3b4317211ae669350f111092c5cf52feee8d905` | 未直接记录 Jittor 工作进程的参数和张量设备 |
+| [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | 官方 JSON SHA-256 `1cbf6231047330683d7d637434e156f5a982ed00056846a6645371596252ba84`，实际 0 GPU | `238180.0` / `8c29f08127e8f566fad26c5f8dc4f7b0f7b34c99089d032b2d6ead87b9934312` | 冻结 StructBERT trace 只采首个模型参数为逻辑 `cpu`，不覆盖全部参数或中间张量 |
 
 <a id="unit-execution-c-skips5"></a>
 
