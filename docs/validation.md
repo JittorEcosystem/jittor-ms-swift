@@ -220,6 +220,17 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 等级边界：`test_swift_modules_to_save` 的原断言还检查 `lora2` 选择、分类器状态保存及修改为常数 2.0 后重载一致；另两项只检查同一后端内的基线/停用/启用 logits 关系。两侧原断言已通过，但未留存同输入、同 seed 的独立跨框架原始权重或 logits 数组，故不声明通用数值 L2 对齐。三项都没有优化器轨迹；前者的保存/重载状态断言已覆盖，训练轨迹 L3 不适用，后两项 L3 不适用。它们没有真实性能规模、阈值或性能主张，L4 不适用；这些结论不改变上表的 CPU 范围结果或 CUDA 计数。
 
+<a id="unit-execution-c-bounded-peft-state-20261205"></a>
+
+#### C 组 PEFT 与状态字典原断言的设备待核项（2 节点）
+
+固定 Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) 的以下未修改官方原例，原生 PyTorch CPU 与 Jittor 各精确收集 1 节点，setup/call/teardown 均通过；Jittor 数值 Step 为 `COMPLETED 0:0`。Jittor 作业虽各分配 1 张 RTX 4090，但现有报告只有父进程 CUDA 探针与零回退，不能证明测试工作进程的模型权重、适配器参数或比较张量驻留。这里仅登记双方原断言通过，**不计入 CPU/host 99 个已选节点或 CUDA L1 51 个已选节点**，也不据此声明跨框架 L2、训练 L3 或性能 L4 通过。原始 JSON/JUnit、设备更正及先前失败记录仓外保留。
+
+| 未修改原例节点 | 原生 PyTorch CPU 原件 | Jittor 数值 Step / 官方 JSON SHA-256 | 设备证据缺口 |
+|---|---|---|---|
+| [`tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py) | Step `230804.0`，原始 JUnit SHA-256 `a95f01563cf34364f1fcffeecb92f10f70e213e6db1f5072c31a4831e11caac0` | `237936.0` / `8c29b7d78def8d797a6906e4c3b4317211ae669350f111092c5cf52feee8d905` | 未直接记录 Jittor 工作进程的参数和张量设备 |
+| [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | 官方 JSON SHA-256 `1cbf6231047330683d7d637434e156f5a982ed00056846a6645371596252ba84`，实际 0 GPU | `238180.0` / `8c29f08127e8f566fad26c5f8dc4f7b0f7b34c99089d032b2d6ead87b9934312` | 冻结 StructBERT trace 只采首个模型参数为逻辑 `cpu`，不覆盖全部参数或中间张量 |
+
 <a id="unit-execution-c-skips5"></a>
 
 #### C 组官方源码跳过项（5 节点）
