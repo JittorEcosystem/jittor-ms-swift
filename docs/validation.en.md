@@ -220,6 +220,17 @@ For pinned Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128
 
 Level boundary: the `test_swift_modules_to_save` original also checks `lora2` selection and classifier state after saving, changing it to constant 2.0 and reloading. The other two check baseline, deactivated and active logits relationships within each backend. Both original assertions passed, but matching independent cross-framework raw weights or logits with the same input and seed were not retained, so this record does not claim general numerical L2 parity. None has an optimizer trajectory; the first original's save/reload state assertion passed, while training-trajectory L3 is inapplicable, and L3 is inapplicable to the other two. There is no realistic performance size, threshold or claim, so L4 is inapplicable. These boundaries do not change the CPU-scope result or CUDA count above.
 
+<a id="unit-execution-c-bounded-peft-state-20261205"></a>
+
+#### C group PEFT and state dict original assertions with device evidence pending (2 nodes)
+
+For these unchanged official cases at Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), native PyTorch CPU and Jittor each collected exactly one node and passed setup/call/teardown; the numeric Jittor Steps ended `COMPLETED 0:0`. Each Jittor job allocated one RTX 4090, but the reports establish only a parent process CUDA probe and zero fallback. They do not establish placement of model weights, adapter parameters or compared tensors in the test worker. This records original assertion passes only: **neither node is added to the 99 selected CPU/host nodes or 51 selected CUDA L1 nodes**, and no cross framework L2, training L3 or performance L4 pass is claimed. Raw JSON/JUnit, the placement correction and earlier failures remain in the external evidence.
+
+| Unchanged official node | Native PyTorch CPU original artifact | Jittor numeric Step / official JSON SHA-256 | Device evidence gap |
+|---|---|---|---|
+| [`tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_peft.py) | Step `230804.0`, original JUnit SHA-256 `a95f01563cf34364f1fcffeecb92f10f70e213e6db1f5072c31a4831e11caac0` | `237936.0` / `8c29b7d78def8d797a6906e4c3b4317211ae669350f111092c5cf52feee8d905` | No direct test worker parameter or tensor placement trace |
+| [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | Official JSON SHA-256 `1cbf6231047330683d7d637434e156f5a982ed00056846a6645371596252ba84`, actual 0 GPUs | `238180.0` / `8c29f08127e8f566fad26c5f8dc4f7b0f7b34c99089d032b2d6ead87b9934312` | The frozen StructBERT trace samples only the first model parameter as logical `cpu`, not all parameters or intermediate tensors |
+
 <a id="unit-execution-c-skips5"></a>
 
 #### C group official source skips (5 nodes)
