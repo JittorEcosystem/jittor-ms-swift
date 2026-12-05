@@ -14,7 +14,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU / host | 96 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
+| CPU / host | 99 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
 | NVIDIA / CUDA | 51 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
@@ -35,6 +35,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
 | `tests/utils/test_split_str_parts_by.py`<br>[Jittor C split1 · 1/0/0](#unit-execution-c-split1) | 1 | CPU / host |
 | `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
+| `tests/tuners/test_extra_state_dict.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host3 · 3/0/0](#unit-execution-c-tuner-host3-20261205) | 3 | CPU / host |
 
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
@@ -200,6 +201,18 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230601.0` / `f87f54dc42b217ff38ffe9aa884ac5477217d772091142f76ecac325d43ce450` | `230632.0` / `67e4ef3198fa2dc74d922a49de7675590352e9d53205f9b489d4aa2972abad63` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230417.0` / `6bb0203163bd50044e6883477b187184fa4afe736ab3a067726ef703dbd565c5` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230640.0` / `11166ec21190315714213e6ce38651bedc3ab914c330e63715968151755ffd62` | `232139.0` / `6d500872946b33a20ea29b0c478d0e3bef8bfa8b7594b73023a971009265d195` |
+
+<a id="unit-execution-c-tuner-host3-20261205"></a>
+
+#### C 组 PEFT 与适配器 CPU 范围原例（新增 3 节点）
+
+固定 Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) 的三个未修改官方原例，各自 PyTorch CPU 官方 JSON 精确收集 1 节点且 setup/call/teardown 全通过；Jittor 官方 JSON 同样精确收集 1 节点、三阶段全通过，数值 Slurm Step 均为 `COMPLETED 0:0`。Jittor 作业各分配 1 张 RTX 4090，但模型加载及 Swift.prepare_model 前后所有已枚举命名参数均报告逻辑 `cpu`；分配 GPU 和父进程 CUDA 探针不作为测试张量 CUDA 驻留证据。本表只登记原断言的 CPU 范围结果，不增加 CUDA L1–L4 计数。原始日志和资产验签记录仓外留存。
+
+| 未修改原例节点 | 原生 PyTorch CPU 官方 JSON SHA-256 | Jittor Step / 官方 JSON SHA-256 |
+|---|---|---|
+| [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | `4a165b964787125f5ffb4eba71f3ac29cdb5433f189e66307f4e878924f34756` | `239567.1` / `fba5ea5ed380cececb245ac672e848459ee33100859fe4b83a3cb109056411c8` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `f1091de68b4e8e44ee6683e6756944c0ca1bf9c68b41b9ed19ec0a921f5d8593` | `239578.1` / `05c4bbac42889258c286045ac8837fa467682ad5b06f02907ee2b95933421447` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `693e365f441ac3fceaa00b5275648acdf7f1eab748b1a5ab9f6d8a6f98cb4933` | `239587.1` / `3dd243a7261e70c3565fa934fe29780b9baf0dd6ea004ceb1ac497c17fbeeac0` |
 
 <a id="unit-execution-c-skips5"></a>
 
