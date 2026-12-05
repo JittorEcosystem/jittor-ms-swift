@@ -14,7 +14,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU / host | 96 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
+| CPU / host | 99 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
 | NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
@@ -35,6 +35,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
 | `tests/utils/test_split_str_parts_by.py`<br>[Jittor C split1 · 1/0/0](#unit-execution-c-split1) | 1 | CPU / host |
 | `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
+| `tests/tuners/test_extra_state_dict.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host3 · 3/0/0](#unit-execution-c-tuner-host3-20261205) | 3 | CPU / host |
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
@@ -200,6 +201,18 @@ At fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commit
 | [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230601.0` / `f87f54dc42b217ff38ffe9aa884ac5477217d772091142f76ecac325d43ce450` | `230632.0` / `67e4ef3198fa2dc74d922a49de7675590352e9d53205f9b489d4aa2972abad63` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230408.0` / `20f3f91c00505b8d6dcc2d88557112950de2da0db931d0335407c856db6457d3` | `230417.0` / `6bb0203163bd50044e6883477b187184fa4afe736ab3a067726ef703dbd565c5` |
 | [`tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `230640.0` / `11166ec21190315714213e6ce38651bedc3ab914c330e63715968151755ffd62` | `232139.0` / `6d500872946b33a20ea29b0c478d0e3bef8bfa8b7594b73023a971009265d195` |
+
+<a id="unit-execution-c-tuner-host3-20261205"></a>
+
+#### C group PEFT and adapter originals, CPU scope (3 additional nodes)
+
+For pinned Swift [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), each unchanged official original below collected exactly one node in native PyTorch CPU and Jittor official JSON reports; setup, call and teardown passed on both sides. Each numeric Jittor Slurm Step finished `COMPLETED 0:0`. Although each Jittor job was allocated one RTX 4090, all enumerated named parameters at model load and before and after Swift.prepare_model reported logical `cpu`. GPU allocation and a parent-process CUDA probe do not establish test-tensor CUDA residency. These are CPU-scope original-assertion results and add no CUDA L1–L4 credit. Raw logs and asset verification remain in the private evidence archive.
+
+| Unchanged original node | Native PyTorch CPU official JSON SHA-256 | Jittor Step / official JSON SHA-256 |
+|---|---|---|
+| [`tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_extra_state_dict.py) | `4a165b964787125f5ffb4eba71f3ac29cdb5433f189e66307f4e878924f34756` | `239567.1` / `fba5ea5ed380cececb245ac672e848459ee33100859fe4b83a3cb109056411c8` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `f1091de68b4e8e44ee6683e6756944c0ca1bf9c68b41b9ed19ec0a921f5d8593` | `239578.1` / `05c4bbac42889258c286045ac8837fa467682ad5b06f02907ee2b95933421447` |
+| [`tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py) | `693e365f441ac3fceaa00b5275648acdf7f1eab748b1a5ab9f6d8a6f98cb4933` | `239587.1` / `3dd243a7261e70c3565fa934fe29780b9baf0dd6ea004ceb1ac497c17fbeeac0` |
 
 <a id="unit-execution-c-skips5"></a>
 
