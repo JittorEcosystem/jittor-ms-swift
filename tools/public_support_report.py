@@ -384,6 +384,48 @@ def support(registry,titles,lock,english):
     lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
     return '\n'.join(lines)+'\n'
 
+def accepted_unit_lines(lock, english):
+    data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
+        raise ValueError('Complete unit inventory differs from its upstream revision or groups')
+    sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    seen = set()
+    totals = [0, 0, 0, 0]
+    lines = [
+        '<a id="fully-accepted-unit-tests"></a>',
+        '',
+        '### ' + ('Fully accepted official unit tests' if english else '完整验收通过的官方单测'),
+        '',
+        ('Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. This audit covers the four worker inventories.'
+         if english else '每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，本次复核覆盖四组分工清单。'),
+        '',
+        ('| Group | CPU / host | CUDA | Fully accepted | Collected |'
+         if english else '| 组别 | CPU / host | CUDA | 完整验收通过 | 已收集 |'),
+        '|---|---:|---:|---:|---:|',
+    ]
+    for group, devices in data['groups'].items():
+        if set(devices) != {'cpu_host', 'cuda'}:
+            raise ValueError('Invalid complete unit device categories')
+        for nodes in devices.values():
+            for node in nodes:
+                source, separator, _ = node.partition('::')
+                if not separator or not source.startswith('tests/') or source not in sources or node in seen:
+                    raise ValueError('Invalid or duplicate accepted unit node: ' + node)
+                seen.add(node)
+        cpu, cuda = len(devices['cpu_host']), len(devices['cuda'])
+        count, collected = cpu + cuda, data['collected'][group]
+        if count > collected:
+            raise ValueError('Complete unit count exceeds the collected inventory')
+        values = [cpu, cuda, count, collected]
+        totals = [total + value for total, value in zip(totals, values)]
+        lines.append('| ' + group + ' | ' + ' | '.join(map(str, values)) + ' |')
+    lines.append('| **' + ('Total' if english else '合计') + '** | '
+                 + ' | '.join('**' + str(value) + '**' for value in totals) + ' |')
+    lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
+              + '](../support/accepted-unit-nodes.json)', '']
+    return lines
+
+
 def unit_lines(registry,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
     batches=load_records()['batches']
@@ -409,6 +451,7 @@ def unit_lines(registry,english):
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+    lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
     lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md).' if english else '原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; full row open' if english else '等级有交集；整行仍未验收')+' |')

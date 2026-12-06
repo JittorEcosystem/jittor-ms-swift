@@ -44,6 +44,22 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/export/test_quant.py::test_fp8` · [复核证据](../docs/validation-d-export-fp8-native-20261205.md)
 - `tests/export/test_quant.py::test_reward_model` · [复核证据](../docs/validation-d-export-reward-gptq-native-20261205.md)
 
+<a id="fully-accepted-unit-tests"></a>
+
+### 完整验收通过的官方单测
+
+每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，本次复核覆盖四组分工清单。
+
+| 组别 | CPU / host | CUDA | 完整验收通过 | 已收集 |
+|---|---:|---:|---:|---:|
+| A | 8 | 32 | 40 | 220 |
+| B | 25 | 0 | 25 | 281 |
+| C | 72 | 5 | 77 | 101 |
+| D | 5 | 0 | 5 | 32 |
+| **合计** | **110** | **37** | **147** | **634** |
+
+[去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
+
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |

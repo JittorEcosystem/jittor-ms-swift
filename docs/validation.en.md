@@ -44,6 +44,22 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/export/test_quant.py::test_fp8` · [Reviewed evidence](../docs/validation-d-export-fp8-native-20261205.md)
 - `tests/export/test_quant.py::test_reward_model` · [Reviewed evidence](../docs/validation-d-export-reward-gptq-native-20261205.md)
 
+<a id="fully-accepted-unit-tests"></a>
+
+### Fully accepted official unit tests
+
+Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. This audit covers the four worker inventories.
+
+| Group | CPU / host | CUDA | Fully accepted | Collected |
+|---|---:|---:|---:|---:|
+| A | 8 | 32 | 40 | 220 |
+| B | 25 | 0 | 25 | 281 |
+| C | 72 | 5 | 77 | 101 |
+| D | 5 | 0 | 5 | 32 |
+| **Total** | **110** | **37** | **147** | **634** |
+
+[Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
+
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
