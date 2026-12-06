@@ -1,0 +1,7 @@
+# Group D Qwen2-VL 1000-image inference: CUDA functional scope
+
+Pinned source: [MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), [`tests/infer/test_main.py::test_mllm_dataset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_main.py). The [validation detail](../../docs/validation-d-infer-mllm-dataset-original-20261207.en.md) records the configuration and evidence limits.
+
+Step `243499.0` ran the original function on one RTX 4090 at cscg-qh06/s2 with Qwen2-VL-7B-Instruct, `modelscope/coco_2014_caption:validation#1000`, and `stream=True`. Pytest reported one pass; all 1000 JSONL rows matched the frozen requests in order. Both the Slurm root job and numeric step were `COMPLETED 0:0`. All five model shards belong to pinned revision `ddf2be4f398218a8bd809b0d73c4bbe193c48f9e`.
+
+A private transport bridge supplied the frozen 8000-row raw Arrow at the Hub read boundary and verified JPEG bytes for the same image URLs at Swift's image transport boundary. The original test function, model, dataset syntax, and assertions were unchanged. The bridge recorded 1000 requests for 1000 unique URLs. This is CUDA functional L1 for the original node within that offline transport scope. It does not validate live remote dataset or image fetching on the compute node, an independent Jittor comparison, quality L2, or performance L4. Off-repository acceptance record SHA256: `2759cab3899aa1d957ab4aad1ad97b2e75980f83002c12ae49487cb77e22138d`.
