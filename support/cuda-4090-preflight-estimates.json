@@ -1,0 +1,565 @@
+{
+  "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "basis": {
+    "api": {
+      "zh": "本入口只调用服务。若端点也在同一作业，需另计端点模型、量化和并发。",
+      "en": "This entry calls a service. If the endpoint is local to the job, budget its model, quantization and concurrency separately."
+    },
+    "awqcpu": {
+      "zh": "原脚本指定 device_map=cpu，但 AWQ 校准仍可能将层和样本移到 CUDA。缺实际主机 RAM、AWQ 版本、校准层放置与峰值。",
+      "en": "The script sets device_map=cpu, but AWQ may stage layers and samples on CUDA. Need host RAM, AWQ version, calibration placement and peak."
+    },
+    "cachestages": {
+      "zh": "缓存导出、四卡 EP 训练及最终重载依次运行。计最大阶段，最终 30B 权重重载也要调整单卡映射。",
+      "en": "Caching, four-card expert training and final reload run sequentially. Size the largest phase and reshard the final 30B reload too."
+    },
+    "codec": {
+      "zh": "TTS 全参预算包含音频编码、文本和 codec。先测最长音频样本与优化器更新的峰值。",
+      "en": "Budget audio encoding, text and codecs in full TTS training. Measure the longest audio sample and an optimizer step."
+    },
+    "colocate": {
+      "zh": "训练与 rollout 共卡。保留其并行分组，核对生成上下文和切换释放，不能把两阶段峰值简单相加。",
+      "en": "Training and rollout share GPUs. Preserve groups and check context capacity and memory release at phase switches."
+    },
+    "convert": {
+      "zh": "按 30B BF16 约 56 GiB 估算分片。转换中可能同时有源与目标副本，需测权重聚合缓冲和 CPU RAM。",
+      "en": "The 30B BF16 base is about 56 GiB. Source and destination copies can coexist in conversion; measure gather buffers and host RAM."
+    },
+    "dp": {
+      "zh": "保留脚本数据并行副本数量。显存仍按单个副本及其 TP 组核算，核对目标上下文的 KV 容量。",
+      "en": "Preserve the script's data-parallel replicas. Budget each replica and its TP group, then verify KV capacity at the requested context."
+    },
+    "dpoproof": {
+      "zh": "已有两张 RTX 4090 同模型 LoRA DPO 训练记录。按报告中的视觉输入和训练范围核对。[实跑记录](cuda-evidence/multimodal-dpo-lora-205724-208492.md)",
+      "en": "The same-model LoRA DPO run used two RTX 4090s. Match the visual input and training scope in the report. [Run](cuda-evidence/multimodal-dpo-lora-205724-208492.md)"
+    },
+    "emu": {
+      "zh": "Emu3-Gen 原单卡测例的多模态生成和 KV 峰值偏高。以模型分片保留原权重，需实测图像 token 数与输出缓存。",
+      "en": "The original one-card Emu3-Gen example has a heavy multimodal generation and KV load. Shard the same weights and measure image tokens and output cache."
+    },
+    "emutrain": {
+      "zh": "用可分片的 Emu3 LoRA 配方保留 all-to-all 语义。缺专家区间及图像 token 峰值，不能从数据并行卡数直接折算。",
+      "en": "Use sharded Emu3 LoRA while retaining all-to-all semantics. Expert placement and image-token peaks are unresolved; DP count does not establish fit."
+    },
+    "ep": {
+      "zh": "按 MoE 总权重计算 30–35B BF16 约 56–65 GiB。DP 复制不缩小专家，核对专家 TP/EP、共享层与路由缓冲。",
+      "en": "Count all 30–35B MoE BF16 parameters, about 56–65 GiB. More DP replicas do not shrink experts. Check expert TP/EP, shared layers and router buffers."
+    },
+    "epbatch": {
+      "zh": "先扩大 EP 或专家 TP。30–35B BF16 权重约 56–65 GiB，再按原微批核对专家激活，必要时用梯度累积降低微批。",
+      "en": "Increase EP or expert TP first. The 30–35B BF16 weights need 56–65 GiB; profile expert activations at the original microbatch and reduce it with accumulation if needed."
+    },
+    "epfull": {
+      "zh": "Qwen1.5-MoE-A2.7B 约 14B 总参数，全参 Adam 若所有专家同时更新，静态状态就可能超 192 GiB。八卡需引入优化器卸载，并确认不是只训练少量激活专家。",
+      "en": "Qwen1.5-MoE-A2.7B has roughly 14B total parameters. Full Adam states can exceed 192 GiB when all experts are trainable. Eight cards require optimizer offload. Verify the trainable expert set."
+    },
+    "epvision": {
+      "zh": "MoE 底座按总参数分片，另量视觉激活、跨卡专家缓冲以及共享层驻留。",
+      "en": "Shard the full MoE base. Measure vision activations, distributed expert buffers and shared-layer residency."
+    },
+    "external7": {
+      "zh": "7B 全参 ZeRO-3 与 rollout 服务器要同时占卡。8 卡内方案需要训练使用 6–7 卡并给服务 1–2 卡，实测集群分配和峰值。",
+      "en": "7B full ZeRO-3 and its rollout server run concurrently. Fitting within eight requires roughly 6–7 training cards and 1–2 serving cards, subject to placement and measured peak."
+    },
+    "fa3path": {
+      "zh": "四至八卡估算适用于 Ada 可运行的 Flash 路径。若验收指定 FA3 内核，4090 提供不了所需 Hopper 路径。",
+      "en": "The four-to-eight-card estimate applies to an Ada-compatible Flash path. Requiring the FA3 kernel itself needs Hopper hardware unavailable here."
+    },
+    "fp8proof": {
+      "zh": "原 Qwen3-30B 已用双卡分层导出，Jittor 峰值预留约 15.49/14.86 GiB。[实跑记录](cuda-evidence/quantize-fp8-qwen3-moe-local.md)",
+      "en": "The original Qwen3-30B was exported by splitting layers over two cards. Jittor reported 15.49/14.86 GiB peak reserved. [Run](cuda-evidence/quantize-fp8-qwen3-moe-local.md)"
+    },
+    "fsdpquant": {
+      "zh": "FSDP QLoRA 的 72B 底座 4 位理论约 34 GiB，另含尺度、未量化层和 FSDP 聚合。需检查 quant storage dtype、模块拆分和加载峰值。",
+      "en": "The FSDP QLoRA 72B base uses roughly 34 GiB at 4 bits before scales, unquantized layers and FSDP gathers. Check storage dtype, wrapping and loading peak."
+    },
+    "gkdlogits": {
+      "zh": "八卡估算以 7–8B 学生全参、教师分片或按阶段释放为前提。确认教师权重是否复制、top-k 与全词表 logits，以及实际切换峰值。",
+      "en": "The eight-card estimate assumes full 7–8B student training and a sharded teacher or phase release. Check teacher replication, top-k versus full-vocab logits and phase peaks."
+    },
+    "gkdserver": {
+      "zh": "八卡内需给训练和独立教师服务同时分卡。14B BF16 教师光权重约 26 GiB，服务至少先按两卡 TP 规划。验证余下训练卡的学生更新峰值。",
+      "en": "Split the same eight-card budget between training and the concurrent teacher server. BF16 14B weights alone need about 26 GiB, so start at TP=2 for serving. Verify student update memory on the remainder."
+    },
+    "gptfull": {
+      "zh": "需核实 InternVL 混合 checkpoint 的真实可训练参数、专家是压缩驻留还是训练时解包，以及 FP32 主权重和优化器 dtype。",
+      "en": "Need trainable parameter counts for the hybrid InternVL checkpoint, expert residency or unpacking dtype, and optimizer/master-weight precision."
+    },
+    "gptq72": {
+      "zh": "4 位 72B 权重理论约 34 GiB，再计未量化视觉层、尺度和 GPTQ 反量化缓冲。优先试四卡分片。",
+      "en": "Theoretical 72B 4-bit weights take about 34 GiB. Add unquantized vision layers, scales and GPTQ workspace. Start with four-way sharding."
+    },
+    "hunyuanproof": {
+      "zh": "已有单卡 4090 的 HunyuanOCR 训练及重载记录，按该输入和配置复用。[实跑记录](cuda-evidence/hunyuan-ocr-216655.md)",
+      "en": "An existing one-4090 HunyuanOCR run covers training and reload. Use its inputs and configuration. [Run](cuda-evidence/hunyuan-ocr-216655.en.md)"
+    },
+    "lisa": {
+      "zh": "每次仅激活两个层，但权重完整驻留，优化器状态也可能跨切换保留。先按分片运行一整个切层周期测峰值。",
+      "en": "Only two layers activate at a time, but all weights remain resident and optimizer states may survive switches. Profile an entire switching cycle with sharding."
+    },
+    "listwise": {
+      "zh": "单卡小型编码器权重余量较大，但 batch 64 要按每条候选数和实际 padding 后长度测峰值。",
+      "en": "A small encoder leaves room on one card, but batch 64 requires measuring candidates per list and actual padded length."
+    },
+    "longlora": {
+      "zh": "8B BF16 权重约 15 GiB，10K 序列激活是主要风险。需确认 LongLoRA 注意力模式、训练参数和可用分片。",
+      "en": "The 8B BF16 weights take about 15 GiB; 10K activations dominate risk. Check LongLoRA attention mode, trainable parameters and supported sharding."
+    },
+    "longtp": {
+      "zh": "32K 序列和全参状态共同决定峰值。八卡应验证并行整除、激活重计算及序列切分。",
+      "en": "32K activations and full training states drive peak. Verify layout divisibility, recomputation and sequence sharding on eight cards."
+    },
+    "longzero": {
+      "zh": "长上下文或高微批在八卡上仍受激活与 lm_head 峰值限制。按原有效 token 数验证重计算、序列切分和保存。",
+      "en": "Long context or high microbatch can exhaust activations and lm_head memory even on eight GPUs. Verify token count, recomputation, sequence sharding and saving."
+    },
+    "lora": {
+      "zh": "LoRA 底座仍驻留，增加 DP 不降低单卡权重。按微批次测激活并保持全局批次。",
+      "en": "LoRA retains the base weights. More DP does not reduce per-card weight memory. Measure activations at the microbatch and retain global batch."
+    },
+    "muon": {
+      "zh": "缺实际 dist_muon 的矩阵分片、迭代临时缓冲和微批 16 的激活峰值。先测一次真实优化器更新，不能按 Adam 公式定卡。",
+      "en": "Need the actual dist_muon matrix sharding, iteration buffers and microbatch-16 activation peak. Probe a real optimizer step instead of assuming Adam."
+    },
+    "mxfp": {
+      "zh": "GPT-OSS 权重可能以 MXFP4 存储，训练时可能解包。确认 Ada 后端、反量化工作区和专家分片再确定卡数。",
+      "en": "GPT-OSS may store MXFP4 weights but unpack for training. Check the Ada backend, unpack workspace and expert sharding before sizing."
+    },
+    "ocr": {
+      "zh": "单卡起步，OCR 图片裁剪和视觉 token 决定峰值。两卡只在可分片或缩小单卡微批时减压。",
+      "en": "Start at one card; crop sizes and visual tokens determine the peak. A second card helps only with sharding or a smaller per-card microbatch."
+    },
+    "offload8": {
+      "zh": "30B 全参的 BF16 权重与 FP32 梯度已约 168 GiB，主权重和 Adam 状态必须充分卸载。还需 CPU RAM 和训练／rollout 切换峰值。",
+      "en": "For 30B full training, BF16 weights and FP32 gradients already need about 168 GiB. Substantially offload master weights and Adam state. Check host RAM and phase-switch peaks."
+    },
+    "omni": {
+      "zh": "需要确认是否禁用 Talker 以及音视输入峰值。冻结的视觉和音频模块也仍占用权重显存。",
+      "en": "Check whether Talker is disabled and measure audio/video input peaks. Frozen vision and audio modules still occupy weight memory."
+    },
+    "omniproof": {
+      "zh": "Omni 的文本、音频及视觉校准均计入。采用已有双卡导出作为起点，重载另测。[实跑记录](cuda-evidence/quantize-gptq-qwen25omni-local.md)",
+      "en": "Include Omni text, audio and vision calibration. Start from the recorded two-card export and check reload separately. [Run](cuda-evidence/quantize-gptq-qwen25omni-local.md)"
+    },
+    "omnizero2": {
+      "zh": "仅 [Omni 文本配置](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) 的 28 层及两套词表矩阵已约 7.6B。八卡 ZeRO-2 每 rank 的 BF16 权重加分片 FP32 主权重/Adam 矩约 24.8 GiB，尚未计视觉音频权重和梯度。",
+      "en": "The 28-layer [Omni text configuration](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) plus two vocabulary matrices has about 7.6B parameters. At eight GPUs, replicated BF16 weights and sharded FP32 master weights/Adam moments already need about 24.8 GiB/rank before vision/audio weights or gradients."
+    },
+    "paddleproof": {
+      "zh": "已有单卡 PaddleOCR-VL 适配证据，卡数按实跑而非按 16 样本微批直接推断。[实跑记录](cuda-evidence/paddleocr-vl16-215899.md)",
+      "en": "An adapted PaddleOCR-VL run used one card. The number comes from that run, not the script's microbatch of 16. [Run](cuda-evidence/paddleocr-vl16-215899.en.md)"
+    },
+    "phiproof": {
+      "zh": "单卡规划适用于固定 Phi-4 自定义 tuner 的限定流程，先按记录核对插件只训练预期参数。[实跑记录](cuda-evidence/phi4-tuner-cuda13.md)",
+      "en": "One-card planning applies to the bounded Phi-4 custom tuner. Verify which parameters the plugin trains. [Run](cuda-evidence/phi4-tuner-cuda13.md)"
+    },
+    "plugin": {
+      "zh": "文件定义奖励插件，局部 GPU 用量由调用它的 GRPO 或外部奖励服务决定。",
+      "en": "The file defines a reward plugin. GPU requirements belong to the GRPO caller or external reward server."
+    },
+    "ppozero2": {
+      "zh": "策略和价值模型各约 8B BF16，ZeRO-2 下两份完整底座同卡约 30 GiB，未计冻结奖励模型。需要共享底座或 ZeRO-3 等能分片权重的方案。",
+      "en": "Policy and value each use an approximately 8B BF16 base. With ZeRO-2 they replicate together at around 30 GiB per rank before the frozen reward model. Use weight sharding or a validated shared-base design."
+    },
+    "preference": {
+      "zh": "偏好样本成对参与前后向。核实是共享底座参考路径还是独立 checkpoint，以及序列对的实际峰值。",
+      "en": "Preference pairs enter forward/backward. Check whether the reference shares base weights or loads separately, and measure full pair peak."
+    },
+    "preferencebatch": {
+      "zh": "配对的长序列和原大微批放大激活，需要降低微批后用累积恢复批次，并测参考权重驻留。",
+      "en": "Long pairs and large original microbatches amplify activations. Try smaller microbatches with accumulation and profile reference residency."
+    },
+    "qlora": {
+      "zh": "7B 的 4 位权重约 3.3 GiB 起，单卡有空间留给尺度、未量化模块和反向。按原量化后端预检。",
+      "en": "7B 4-bit weights start around 3.3 GiB, leaving room for scales, unquantized modules and backward. Preflight the scripted backend."
+    },
+    "quant": {
+      "zh": "小底座的权重和逐层量化一般可在单卡处理。预检校准与导出后重载的峰值。",
+      "en": "The small base and layer-wise quantization are reasonable on one card. Check calibration and reload peaks."
+    },
+    "quantmoe": {
+      "zh": "按未量化 MoE 总参数计，30B 约 56 GiB、57B 约 106 GiB。需确认量化器的多卡放置及校准暂存，避免把导出位宽当作加载显存。",
+      "en": "Unquantized MoE weights are about 56 GiB for 30B and 106 GiB for 57B. Check quantizer placement and calibration buffers independently from output bit width."
+    },
+    "quantrollout": {
+      "zh": "训练为 4 位 QLoRA，验证 rollout 是否也用同一量化格式，以及生成长度上限是否能在预算内放入 KV。",
+      "en": "Training uses 4-bit QLoRA. Confirm rollout uses the same quantization and the generation ceiling fits the KV budget."
+    },
+    "quantvision": {
+      "zh": "单卡起步。量化峰值由未量化权重、校准样本的视觉 token 和额外暂存决定。",
+      "en": "Start with one card. Peak depends on unquantized weights, calibration vision tokens and staging buffers."
+    },
+    "qwen3vlproof": {
+      "zh": "已有四张 4090 的 LoRA/ZeRO-3 适配，启用主机参数分片，不能按原双卡配置推断。[实跑记录](cuda-evidence/qwen3-vl-training-4090.zh.md#zero3)",
+      "en": "The 4090 LoRA/ZeRO-3 adaptation used four cards and host parameter shards. This is the adapted run. [Run](cuda-evidence/qwen3-vl-training-4090.md#zero3)"
+    },
+    "rayco": {
+      "zh": "按引用 YAML 的共卡组去重。角色可共享 GPU，仍需验证进程切换时的模型/优化器卸载。",
+      "en": "Deduplicate colocated groups from the YAML. Roles share cards, but verify model and optimizer release across phases."
+    },
+    "raysep": {
+      "zh": "YAML 原分配为训练 4 卡和 rollout 4 卡，两组同时运行，总数 8；需预检单组峰值。",
+      "en": "The YAML reserves four cards for training and four separately for rollout, for eight total. Profile each group."
+    },
+    "rayteacher": {
+      "zh": "按 YAML 共卡计算，同时核对 9B 教师的缓存、卸载和是否和学生同峰。",
+      "en": "Use the YAML colocated layout and check the 9B teacher cache, offload and overlap with the student."
+    },
+    "reactproof": {
+      "zh": "原配方单卡及双卡有 OOM 诊断，四卡 ZeRO-2 有适配实测。[四卡记录](cuda-evidence/agent-react-four-cuda.md)",
+      "en": "Single- and two-card attempts had OOM diagnostics. The four-card ZeRO-2 adaptation was exercised. [Four-card run](cuda-evidence/agent-react-four-cuda.md)"
+    },
+    "replicatedadapter": {
+      "zh": "BF16 LoRA 的底座仍驻留，多路生成和训练激活决定单卡峰值。要改变模型分片或微批，单纯加 DP 无效。",
+      "en": "BF16 LoRA retains the base weights. Group generation and training activations drive peak. Change sharding or microbatch rather than only adding DP copies."
+    },
+    "replicatefull": {
+      "zh": "增加 DP 卡只会复制权重和梯度。优先改用 TP/ZeRO-3 或降低微批，仍需测生成和训练的峰值。",
+      "en": "More DP copies replicate weights and gradients. Use TP/ZeRO-3 or a smaller microbatch, then measure generation and training peaks."
+    },
+    "rewardzero2": {
+      "zh": "Swift 默认 LoRA，7B 底座在 ZeRO-2 rank 上复制。原 TP=1 的 rollout 预算仅 50%，容不下完整 BF16 底座。提高预算或 TP 后还缺两个奖励模型的实际放置及共卡峰值。",
+      "en": "Swift defaults to LoRA and ZeRO-2 replicates the 7B base. Original TP=1 rollout reserves 50%, below the BF16 base size. After changing budget or TP, verify placement of both reward models and the joint peak."
+    },
+    "rft": {
+      "zh": "脚本可调整模型并循环启动采样、PRM/ORM 和训练。缺实际模型组合、并发进程布局、每轮轨迹规模及阶段是否重叠。",
+      "en": "The script loops through sampling, PRM/ORM and training with configurable models. Need actual checkpoints, concurrent workers, trajectory size and phase overlap."
+    },
+    "rolloutbudget": {
+      "zh": "按脚本的 TP 和 vLLM 显存比例，原生成预算可能放不下 BF16 权重或留下足够 KV；八卡内须先提高 TP 或重新分配预算并验证共卡切换峰值。",
+      "en": "The scripted TP and vLLM fraction may not hold the BF16 model or leave enough KV. Increase TP or rebalance the budget, then measure colocated phase switches."
+    },
+    "separate": {
+      "zh": "建议卡数包含训练端和同时运行的 rollout。逐个验证端点模型、TP 和上下文预算。",
+      "en": "Includes training and concurrent rollout. Verify serving checkpoint, TP and context budget."
+    },
+    "separatefull": {
+      "zh": "范围含独立 rollout，训练需要重新分片；核对双方同时占卡、训练状态和服务端 KV。",
+      "en": "The range includes separate rollout. Reshard training and confirm concurrent GPU placement, training states and server KV."
+    },
+    "serve": {
+      "zh": "7B BF16 底座约 14 GiB，单卡剩余显存给 vLLM KV 和图捕获，先测原上下文的可用 token 数。",
+      "en": "The 7B BF16 base takes about 14 GiB. On one card measure KV capacity and graph capture at the requested context."
+    },
+    "simpozero2": {
+      "zh": "约 3.1B 全参 BF16 按 [ZeRO-2 估算](https://deepspeed.readthedocs.io/en/latest/memory.html) 计算，2 卡时模型状态约 35 GiB/卡，4 卡约 23 GiB/卡且尚未计入配对激活。6–8 卡起测。",
+      "en": "For about 3.1B full BF16 parameters, the [ZeRO-2 estimator](https://deepspeed.readthedocs.io/en/latest/memory.html) gives about 35 GiB/card at two GPUs and 23 GiB/card at four, before paired activations. Probe with six to eight cards."
+    },
+    "singlefull": {
+      "zh": "原单卡全参需额外容纳梯度和优化器。保留全参时试 ZeRO-3，并预检最长样本。",
+      "en": "The original single-card full run needs gradients and optimizer states. Keep full training and try ZeRO-3 with the longest sample."
+    },
+    "small": {
+      "zh": "小模型权重与训练状态留有单卡余量。仍需核对实际批次。",
+      "en": "Small model weights and states leave room on one card. Check the actual batch."
+    },
+    "sp": {
+      "zh": "按脚本序列并行分组做预算，显存还受原始 token 数、padding/packing 以及组内收集张量影响。",
+      "en": "Keep the sequence-parallel group. Peak still depends on raw token count, padding/packing and gathered tensors within the group."
+    },
+    "sp512": {
+      "zh": "512K 原配置 SP=8，八卡是拓扑起点。仍缺最大序列的激活、lm_head 峰值、CPU/NVMe offload 与执行时的主机 RAM。",
+      "en": "The original 512K configuration fixes SP=8, so eight cards are a topology starting point. Need maximum-length activation/lm_head peaks and actual host offload/RAM."
+    },
+    "sp64": {
+      "zh": "64K、原长序列微批使八卡也只适合作为起测。需测实际拼接长度、序列并行后的激活/输出 logits 和通信缓冲。",
+      "en": "At 64K with the original long microbatch, eight cards are only a probe point. Need actual packed lengths, activation/logit peaks and communication buffers after sequence sharding."
+    },
+    "sparseopt": {
+      "zh": "GaLore/Q-GaLore 缩减优化状态，仍保留全参权重和反向。需确认梯度是否先物化、投影工作区及量化优化器是否能随分片工作。",
+      "en": "GaLore/Q-GaLore reduce optimizer states but keep base weights and backward. Verify gradient materialization, projection workspace and sharding compatibility."
+    },
+    "spemb": {
+      "zh": "SP=4 是原组宽，原每卡大微批还要测 pooled embedding、样本级对比分数矩阵和梯度。",
+      "en": "SP=4 is the original group width. Profile pooled embeddings, sample-level contrastive scores and gradients at the large microbatch."
+    },
+    "teacher": {
+      "zh": "同时核对学生、教师或参考模型的实际分片与卸载。教师权重、logits 与长回复峰值可能主导卡数。",
+      "en": "Check placement and offload for student, teacher or reference. Teacher weights, logits and long completions may dominate."
+    },
+    "teacherargs": {
+      "zh": "原本地部署教师走独立进程，建议四至六张训练卡加一张教师卡。需测 4B 学生的更新与共卡 rollout 切换峰值。",
+      "en": "The supplied local teacher is a separate process. Try four to six training GPUs plus one teacher GPU and measure the 4B student update and colocated rollout."
+    },
+    "tokenbatch": {
+      "zh": "本脚本使用大微批和长上下文。主要风险是每 rank 激活，需缩每卡微批，并保持对比学习所需的有效负样本分组。",
+      "en": "Long context and large microbatch make per-rank activations dominant. Reduce the microbatch while preserving effective contrastive-negative groups."
+    },
+    "tpfull": {
+      "zh": "以八卡试合法的 TP/PP/DP，7–9B 的 Adam 状态约 117–151 GiB 起。确认峰值阶段和分片整除，必要时加入重计算或调整微批。",
+      "en": "Try a legal eight-GPU TP/PP/DP layout. Adam model states start around 117–151 GiB for 7–9B. Verify peak stage and sharding divisibility, using recomputation or a smaller microbatch if needed."
+    },
+    "tpheavy": {
+      "zh": "改用八卡的合法 TP/PP/DP 组合并减小每卡微批、用梯度累积恢复全局批次。按默认 Adam，7–8B 全参状态约 117–134 GiB 起。原大微批的激活可能使八卡仍不足。",
+      "en": "Try a legal eight-GPU TP/PP/DP layout and a smaller microbatch with accumulation to retain the global batch. Full Adam states start around 117–134 GiB for 7–8B. The original large microbatch may still exceed eight cards."
+    },
+    "tpheavyvision": {
+      "zh": "八卡并行并减小每卡微批。8B 全参 Adam 静态状态约 134 GiB 起，原微批 16 的视觉与长序列激活须单独测峰值。",
+      "en": "Try eight GPUs with a smaller microbatch. Full Adam states for 8B start around 134 GiB. Measure vision and long-sequence activations for the original microbatch of 16 separately."
+    },
+    "vision": {
+      "zh": "按模型权重及已列并行估算。需测实际图像 token、视觉批量和最大长度的峰值，重复副本不会拆权重。",
+      "en": "Size weights and the listed layout, then measure image tokens, vision batch and maximum length. Replicas do not shard weights."
+    },
+    "vitfull": {
+      "zh": "语言 LoRA 之外视觉塔全参更新。需实测视觉塔可训练参数、图像 token 和视觉优化器状态。",
+      "en": "The vision tower is trained fully alongside language LoRA. Measure trainable vision parameters, image tokens and vision optimizer state."
+    },
+    "vl2proof": {
+      "zh": "DeepSeek-VL2 Tiny 原模型已有单张 4090 LoRA 记录。[实跑记录](cuda-evidence/deepseek-vl2-official-cuda.md)",
+      "en": "The original DeepSeek-VL2 Tiny LoRA configuration has a one-4090 run. [Run](cuda-evidence/deepseek-vl2-official-cuda.en.md)"
+    },
+    "vllmproof": {
+      "zh": "用已有 4090 对照作起点，保留对应 DP 或 TP 形状，重新确认实际 KV 预算。[实跑记录](cuda-evidence/official-vllm-cuda.md)",
+      "en": "Start from the recorded 4090 comparison and preserve its DP or TP shape. Recheck the actual KV budget. [Run](cuda-evidence/official-vllm-cuda.md)"
+    },
+    "weight30": {
+      "zh": "30B BF16 约 56 GiB，单卡或双卡都不足以仅靠 GPU 加载完整底座。需扩大模型分片并检查训练适配器的设备映射。",
+      "en": "30B BF16 weights take about 56 GiB, beyond one or two GPUs for a GPU-only load. Increase sharding and check adapter device placement."
+    },
+    "weight72": {
+      "zh": "72B BF16 权重约 134 GiB，原双卡不能全放 GPU。八卡按层切分后仍需核对最大单卡、视觉激活和 CPU spill。",
+      "en": "72B BF16 weights take about 134 GiB and cannot fit on the original two GPUs without spill. Across eight cards, check the hottest shard, visual activations and CPU spill."
+    },
+    "weight80": {
+      "zh": "80B BF16 约 149 GiB，四卡显存总量不足。八卡均值约 18.6 GiB/卡，要检查 Transformers 能否按层分片且没有 CPU 或单卡热点。",
+      "en": "80B BF16 weights are about 149 GiB, beyond four cards. Across eight GPUs they average 18.6 GiB per card. Check actual layer placement and CPU spill or hot shards."
+    },
+    "zero2small": {
+      "zh": "按 ZeRO-2 只切优化器与梯度，权重每 rank 复制。对本脚本的小底座先测单卡权重和最长微批，再验证更新峰值。",
+      "en": "ZeRO-2 shards optimizer and gradients, not the weights. Check this smaller base's per-rank weights and longest microbatch, then measure an update."
+    },
+    "zero3full": {
+      "zh": "全参 BF16 Adam 模型状态按约 18 字节/参数估算。7–9B 在 8 卡的均值约 15–19 GiB/卡，未计逐层聚合和激活；低于约 6 卡时静态状态已很紧。",
+      "en": "Estimate about 18 bytes/parameter for full BF16 Adam states. A 7–9B model averages around 15–19 GiB/card at eight cards before layer gathers and activations. Model states alone get tight below roughly six cards."
+    },
+    "zero3grpo": {
+      "zh": "八卡估算同时考虑全参 ZeRO-3 和 vLLM。需要核对参考模型与 KV，以及 sleep/offload 是否在训练开始前释放生成缓冲。",
+      "en": "The eight-card estimate accounts for full ZeRO-3 and vLLM. Check reference weights and KV, and whether sleep/offload frees rollout buffers before training."
+    },
+    "zero3lora": {
+      "zh": "35B BF16 权重约 65 GiB，ZeRO-3 可以分片，另计逐层聚合与 LoRA 激活。四卡仅权重均值约 16 GiB/卡。",
+      "en": "35B BF16 weights take around 65 GiB and are sharded by ZeRO-3. Include layer gathers and LoRA activations. At four cards, weights alone average around 16 GiB per card."
+    },
+    "zero3small": {
+      "zh": "4B 全参 ZeRO-3 按 18 字节/参数估计约 67 GiB 总状态，四卡约 17 GiB/卡。8K 排序输入需另外测激活与层聚合。",
+      "en": "At 18 bytes per parameter, 4B full ZeRO-3 needs roughly 67 GiB of model states, or 17 GiB per card on four cards. Profile 8K ranking activations and gathers separately."
+    },
+    "zero3vision": {
+      "zh": "全参而且视觉塔不冻结。八卡需量视觉前后向与普通层聚合，建议启用脚本对应的视觉重计算。",
+      "en": "Full training also updates the vision tower. Profile vision backward and layer gathers on eight cards, using the script's vision recomputation where applicable."
+    },
+    "zerolist": {
+      "zh": "4B 全参 ZeRO-2 按 4P + 16P/N 估算，四卡约 30 GiB/卡，八卡约 22 GiB/卡。八卡也需预检候选列表的实际 token、激活和通信，超限时改 ZeRO-3。",
+      "en": "For 4B full ZeRO-2, 4P + 16P/N gives about 30 GiB/card on four and 22 GiB/card on eight. Profile actual candidate-list tokens, activations and communications; use ZeRO-3 if eight cards still overflow."
+    },
+    "zeropreference": {
+      "zh": "八卡时 7B 全参训练状态约 16 GiB/卡起，再计参考权重、配对激活和聚合缓冲。需测是否共享参考、最长样本及保存峰值。",
+      "en": "At eight cards, 7B full training states start around 16 GiB/card. Add reference weights, pair activations and gathers. Confirm reference placement, longest pair and saving."
+    }
+  },
+  "scripts": {
+    "examples/app/base_url/demo.sh": {"cards": [0], "status": "external", "basis": "api", "sha256": "50666f040cf1a90e66712c9cf4c58bd510e127c0acefdae5ae74c9896a5f7810"},
+    "examples/app/llm/vllm.sh": {"cards": [1], "status": "plan", "basis": "serve", "sha256": "ea74565b54f2ff0af6440bd564d73bd1e081716fb17b48e404a8cdda317c2dae"},
+    "examples/app/mllm.sh": {"cards": [1], "status": "watch", "basis": "vision", "sha256": "1606ca66332f5bdfed4fd971a5e795155e619df20928a9e7ad40d7c3262177d9"},
+    "examples/deploy/vllm_dp.sh": {"cards": [2], "status": "plan", "basis": "dp", "sha256": "ae2c9c77adb71b17710975c59c1819a532d572a3b36bbc11ca465e98efe46742"},
+    "examples/deploy/agent/server.sh": {"cards": [1], "status": "plan", "basis": "serve", "sha256": "420477e8119e3e9b7f2ebe48de2b8b07911d87c88cb6ccf9a9606054a367c921"},
+    "examples/deploy/reranker/server.sh": {"cards": [1], "status": "plan", "basis": "small", "sha256": "78cd6b793c05244de40f3e28f06f56c621ba300339d42de5c34ba56be628b5a8"},
+    "examples/export/quantize/awq.sh": {"cards": null, "status": "unknown", "basis": "awqcpu", "sha256": "b112fe5d4ec9966c945a515f2bf6210326da0934256f79da0f93846ff6fd3685"},
+    "examples/export/quantize/bnb.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "79138d6c3cdcf4621d9cd240c5a8db3a3bee1c769b703ca954319265202ff2d2"},
+    "examples/export/quantize/fp8.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "0102b676dc0e19fd5066117fecf7b42ab9e1345e04e8b6a95e482e922739fcdb"},
+    "examples/export/quantize/gptq.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "74d441dc0e7f2b49a1fdeb0806ac8fe2da4b29a24faf3860faf601c3e1c3ce6d"},
+    "examples/export/quantize/gptq_v2.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "993b6adea3210503d9c4667a0c47bcfb10b556d3f6e85661c0b3e1294c632346"},
+    "examples/export/quantize/mllm/awq.sh": {"cards": [1], "status": "watch", "basis": "quantvision", "sha256": "85815579c268ac6d32747d857339a29387fce4fec9ffc246f1af65886149406f"},
+    "examples/export/quantize/mllm/bnb.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "4ef6ebb72d72a482236b737361606438129eb56f6a01f0fe2ed64d555ddbadfa"},
+    "examples/export/quantize/mllm/fp8.sh": {"cards": [1], "status": "watch", "basis": "quantvision", "sha256": "492844da3ce1dd337506d25f7ad8a8ad60decdb6661ef9a07a73ccf140856187"},
+    "examples/export/quantize/mllm/gptq.sh": {"cards": [1], "status": "watch", "basis": "quantvision", "sha256": "7ec6eec836fb562a535f3d671593a31b2443a495bab759bc5e0c5dec745fba58"},
+    "examples/export/quantize/moe/awq.sh": {"cards": [4, 8], "status": "adjust", "basis": "quantmoe", "sha256": "104bec5c50dcc7e3f4f7d11f41faebb108bf49518794167b3d66a5833f7ba80c"},
+    "examples/export/quantize/moe/bnb.sh": {"cards": [2, 4], "status": "watch", "basis": "quantmoe", "sha256": "9c589c12fbb1ff07ab255c023d49c4797d448a3ec54293902e64a0de7cd3fa99"},
+    "examples/export/quantize/moe/fp8.sh": {"cards": [2], "status": "plan", "basis": "fp8proof", "sha256": "c5c0b7af894aee8f60d8c22e3243c230b3889579769e81297c7517d26ee3ac03"},
+    "examples/export/quantize/moe/gptq.sh": {"cards": [6, 8], "status": "adjust", "basis": "quantmoe", "sha256": "46e266c7058d2e2cfde87c817c61066645c3ec88bbf28a5b026c105f95236944"},
+    "examples/export/quantize/omni/gptq.sh": {"cards": [2], "status": "watch", "basis": "omniproof", "sha256": "28cf8e9538781ab73d3e22adb1a468e31ff40122e0bd98fe0b9c995fe5248347"},
+    "examples/export/quantize/reward_model/bnb.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "665ee9d69c88d38e32d9d5d8a9c7c7e7947fd82ca5872b23450d1078751d9c3c"},
+    "examples/export/quantize/reward_model/gptq.sh": {"cards": [1], "status": "plan", "basis": "quant", "sha256": "c82191c967b1ac367b317823603e54cb27cfa13af19a9ed6e8d2254d8acc1084"},
+    "examples/infer/vllm/dp_tp.sh": {"cards": [4], "status": "plan", "basis": "vllmproof", "sha256": "0b10daea6dbe52b194fb7b75755baffe8b9f63b7124cda0de32e5bfb7fd45a80"},
+    "examples/infer/vllm/mllm_ddp.sh": {"cards": [2], "status": "plan", "basis": "vllmproof", "sha256": "6a8e359cf2f772b676fd6ef55ec45970d519c26eaabe95c9a4dd101cce33b24f"},
+    "examples/infer/vllm/mllm_tp.sh": {"cards": [2], "status": "plan", "basis": "vllmproof", "sha256": "9e936b61f51181adbe283b9e1298ea50ec5121b3c4be84076bcde9410f477f6e"},
+    "examples/megatron/sft.sh": {"cards": [8], "status": "adjust", "basis": "tpheavy", "sha256": "9002bb2f2113b15fb9df3a2c02ab185b8a65ddc1be0c597423c720b72d8eb367"},
+    "examples/yaml/megatron/sft.sh": {"cards": [4, 8], "status": "watch", "basis": "ep", "sha256": "1457b5a36f1f5b82bbe40ada89bf016ddd34652332b4b41585ffe6871bfee642"},
+    "examples/megatron/embedding/qwen3_emb.sh": {"cards": [8], "status": "adjust", "basis": "tpheavy", "sha256": "9ce95e26eb4caef69e10f7bf6b9015c1cdca122b8eb730b8d0fa605b1506d06f"},
+    "examples/megatron/embedding/qwen3_vl_emb.sh": {"cards": [8], "status": "adjust", "basis": "tpheavyvision", "sha256": "e09760f083be90b3f3f6aec8d0266d81fa6f05e12c1f89b6f084a88e59a6c81e"},
+    "examples/megatron/export/full.sh": {"cards": [4, 8], "status": "watch", "basis": "convert", "sha256": "5b52c55cf897b1f42682bc6cd9d796bdf84c303adba88e2008743a7c541d3b88"},
+    "examples/megatron/export/lora.sh": {"cards": [4, 8], "status": "watch", "basis": "convert", "sha256": "378c148d03f68978c1228a7e4361ffda2b8245edabd6e2d890603aefda32e54d"},
+    "examples/megatron/grpo/dense_colocate.sh": {"cards": [4, 8], "status": "adjust", "basis": "replicatefull", "sha256": "62d0e5a3811a8bba142911d24177f19c4091be568fa330f5494fa243ba2f8058"},
+    "examples/megatron/grpo/dense_server.sh": {"cards": [5, 7], "status": "adjust", "basis": "separatefull", "sha256": "c367a5c7bdcbafc2665bbed877814da3895d3014b4f26254eaa1655f5dd99858"},
+    "examples/megatron/grpo/moe_colocate_full.sh": {"cards": [8], "status": "watch", "basis": "offload8", "sha256": "faebe5756381c54e5a5959d4c1fe71ff5c17a3d2eee26514d3f7b0953c6c7afa"},
+    "examples/megatron/grpo/moe_colocate_lora.sh": {"cards": [8], "status": "adjust", "basis": "rolloutbudget", "sha256": "05c9e9785d9c409178a613674933d28e5014565a8ed7bf7105736410aee8813d"},
+    "examples/megatron/grpo/multi_turn/frozen_lake.sh": {"cards": [2, 4], "status": "adjust", "basis": "colocate", "sha256": "01b74ee03fa93e49e6dbe1b3de744ce99b4fa7d32cc2da2111711f9f5ea2ef6d"},
+    "examples/megatron/grpo/multi_turn/frozen_lake_server.sh": {"cards": [4, 8], "status": "watch", "basis": "separate", "sha256": "c3fc721bc4e507a979a3dc363953758bdf35390d1277bd3b901888d8ab9c9266"},
+    "examples/megatron/grpo/opd_rl.sh": {"cards": [2, 4], "status": "watch", "basis": "teacher", "sha256": "e0e97fed21a789e7b77b7caa238063cf4c76e8d3984d60145f7160b70dbb514c"},
+    "examples/models/qwen3_5/mcore_grpo_moe.sh": {"cards": [8], "status": "adjust", "basis": "rolloutbudget", "sha256": "6145f7593a9ce685f36507307eab9c575b15cae71a9f8ae8b1d10d67929ae124"},
+    "examples/megatron/grpo/real.sh": {"cards": [3], "status": "plan", "basis": "separate", "sha256": "49e92ca19d365e48ce03c9c625060c284b8deb0bdac11ea003e34d9778413cc3"},
+    "examples/megatron/grpo/sapo.sh": {"cards": [4, 8], "status": "adjust", "basis": "replicatefull", "sha256": "637c38c0abacf16152826eabdad4dcbafdf90ec180ccd60b605eb003b1c5a6ad"},
+    "examples/megatron/long_text.sh": {"cards": [8], "status": "adjust", "basis": "longtp", "sha256": "8d385eb48e7c447240183c99b14fbfcc4180a37603f23b066146709c6116123b"},
+    "examples/megatron/lora/dense.sh": {"cards": [2, 4], "status": "watch", "basis": "lora", "sha256": "a3b9a515eac22424cd38793bcf2a50eb4e5b73c90b2fc1f5ead05cb9372d6128"},
+    "examples/megatron/lora/loss_scale.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "18a4774dce4502b69a7a76ae6b37e6250f36df5894a23c3da7ea2723410b6bf4"},
+    "examples/megatron/lora/moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "f5b6f07b2ebc43a6df1ac1dccfea72922e97a6edd4fdb0fa4ef1883d15906893"},
+    "examples/megatron/lora/new_special_tokens.sh": {"cards": [8], "status": "adjust", "basis": "epbatch", "sha256": "2eee9711f425e8196809b3dc7c65f0c4fb9f7704516d449fd6a713ee767a661f"},
+    "examples/megatron/mcore_bridge/full/dense.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "5660a02944125cae134dea2d5137c17de7d99d2d874948dfc1c50229e800ec0a"},
+    "examples/megatron/mcore_bridge/lora/moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "ebedd4a3fba524425fd5ca69a2bcc401bb1dc0496227fcfc61edaf3ebb344345"},
+    "examples/megatron/mcore_bridge/lora/new_special_tokens.sh": {"cards": [8], "status": "adjust", "basis": "epbatch", "sha256": "1461aa60ac21b4f96d9eb120e0764f60ab79448c6e9f52377c7e83c67906c862"},
+    "examples/megatron/mcore_bridge/lora/seq_cls.sh": {"cards": [2, 4], "status": "watch", "basis": "vision", "sha256": "67b8e1e74f6b7194b1694f2e22a495f16501db08f86da0c901bfd63b34cd582d"},
+    "examples/megatron/moe/moe.sh": {"cards": [8], "status": "adjust", "basis": "epfull", "sha256": "b8eecc0e1d9e8124f5a97d15af62a8edc0dbdd2dadaa66fb22a53b51d67dd95b"},
+    "examples/megatron/moe/qwen3_moe_offload.sh": {"cards": [8], "status": "adjust", "basis": "offload8", "sha256": "21ee5e97d3da7c4721fc6cb14ac9684dc8e8a59008a936fac66cc72b1bc4b9ce"},
+    "examples/megatron/multimodal/dense/full.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "f943fadd6b29862e4ba769112f3b925d86686f3216c30f17cecc22a6092a8b72"},
+    "examples/megatron/multimodal/dense/lora.sh": {"cards": [2, 4], "status": "adjust", "basis": "vision", "sha256": "af9d961a205ffb58e4235399e557a52f19491544dbdbab696b361f2d5a9aafe3"},
+    "examples/megatron/multimodal/lora_llm_vit_full/sft.sh": {"cards": [4, 8], "status": "watch", "basis": "vitfull", "sha256": "9d61551d4dc53dd85774f462e25cee82e87a09f4ee229bc046c381f9ae5414f9"},
+    "examples/megatron/multimodal/moe/lora.sh": {"cards": [4, 8], "status": "adjust", "basis": "epvision", "sha256": "b31df5d5d822a54d05babf8754d8b6dd1ceda079e09904d19344fa621a2a4325"},
+    "examples/megatron/multimodal/omni/dense.sh": {"cards": [8], "status": "adjust", "basis": "omni", "sha256": "b1b8952ebfa018fb7ff49f9b923797b5488912c0971383d557608ee5df77e300"},
+    "examples/megatron/multimodal/omni/moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "epvision", "sha256": "151fca02639ceea0b20f035bb99c6a1a0f7763417e187ec6dc136246979a1b73"},
+    "examples/megatron/muon.sh": {"cards": null, "status": "unknown", "basis": "muon", "sha256": "cf8ce02c97349b3fec9ad51ce9eeb26866b28823671080ef3c3b38d04ba29ef9"},
+    "examples/megatron/pretrain.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "c0e9c7d3aac8c4bd93c049567275c41871ac568c776655b7ee27c4ae93de9eb8"},
+    "examples/megatron/reranker/qwen3_reranker.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "44f84ed30e8714c667e33ac424f0c3bec389904f0672faefcf07d81ff93aee09"},
+    "examples/megatron/reranker/qwen3_vl_reranker.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "8e9db9e4a7e73abe9c6bd335dec8085aa639a3a5bd1d650e86d3a40a5de69fc5"},
+    "examples/megatron/lora/dpo.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "031985fcfce99f0f6a3d4dbe1a0f9a888390e2c69d9b2908952ba47977d93dfd"},
+    "examples/megatron/multimodal/dense/dpo.sh": {"cards": [8], "status": "adjust", "basis": "preference", "sha256": "cf2c04f2c735689095e07791406fa75bbb0edb8266088dc4ac42ee6ad084d176"},
+    "examples/megatron/rlhf/dpo/dense.sh": {"cards": [8], "status": "watch", "basis": "preferencebatch", "sha256": "06f97938129a02e599395e6c22c501e751841af925f0e8f4e8b10fe406c9fa2d"},
+    "examples/megatron/rlhf/dpo/group_by_length.sh": {"cards": [4, 8], "status": "watch", "basis": "preferencebatch", "sha256": "6439cdb38dd1ee052aceff51ed87058b788ecccbd3ef16d7267cd1f98886ef55"},
+    "examples/megatron/rlhf/dpo/packing.sh": {"cards": [4, 8], "status": "watch", "basis": "preference", "sha256": "3f7436eb33d1306fa6c610cc6f7fe9534ad8109c652e899472e391e877a3ef70"},
+    "examples/megatron/rlhf/gkd/dense.sh": {"cards": [8], "status": "watch", "basis": "teacher", "sha256": "cfb2dc91bbecb6585bd4f3129cf4e772e288d612de641a419689a46ee1d03878"},
+    "examples/megatron/rlhf/gkd/multi_turn.sh": {"cards": [2, 4], "status": "watch", "basis": "teacher", "sha256": "8631fc9030a559fc8441258b7a35fbda3e2a056aaf1463151e32466dbc2dab88"},
+    "examples/megatron/rlhf/gkd/opsd.sh": {"cards": [2, 4], "status": "adjust", "basis": "teacher", "sha256": "94ee31d8c7289dbcb328400ebb65e44c2912972d13573a33772c00a91342b191"},
+    "examples/megatron/rlhf/gkd/teacher_server.sh": {"cards": [5, 7], "status": "adjust", "basis": "teacherargs", "sha256": "100b1be536ee96c4be91bd39bbae2a27b089df91cbb2229b92724002219c4212"},
+    "examples/megatron/rlhf/kto/dense.sh": {"cards": [8], "status": "adjust", "basis": "preference", "sha256": "b9ccfb092d059748099f8c011f76a58ff3df3b9e49d8171bd70738f8d8b7647f"},
+    "examples/megatron/rlhf/kto/moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "ed81c13f1ec7a463d8b8170ed36649606f42b9363b9de7776b9b6897155d63fd"},
+    "examples/megatron/rlhf/rm/dense.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "f42a5226f41a4d43ec56decd3d8d18bcb5266c98321902f42b783490eaafacea"},
+    "examples/megatron/rlhf/rm/moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "dd65fc091482817c0a3bf580526a6d5c4d49c61c28c5afefd2157b39ac8035ea"},
+    "examples/megatron/seq_cls/full.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "267d5d23bc4a2b5c34d77e999afd828196fc1365977f687f988c2e52423ff297"},
+    "examples/megatron/seq_cls/lora/train.sh": {"cards": [4, 8], "status": "adjust", "basis": "ep", "sha256": "2de62f5a57e1d90dbda281492a854403cef0a99b26b69152566ad00c5c159d18"},
+    "examples/models/deepseek_ocr/infer.py": {"cards": [1], "status": "plan", "basis": "ocr", "sha256": "74ea6381ac03efc13364e707fe6a1d413433b54b1cfd7201c99fb74cd7c0d57d"},
+    "examples/models/deepseek_ocr/train.sh": {"cards": [1, 2], "status": "watch", "basis": "ocr", "sha256": "e44645d5eb7e33e74a22c60b0790e1307dbf16debce7cc14ed3b059f89c39e64"},
+    "examples/models/deepseek_vl2/train.sh": {"cards": [1], "status": "plan", "basis": "vl2proof", "sha256": "f3c40d1f82a1f2a20de431ee0f76694943a22157615a636e3c422c3eb3a25797"},
+    "examples/models/glm-4.6v/flash.sh": {"cards": [8], "status": "adjust", "basis": "tpfull", "sha256": "57e31c2984a3c1729aae0a155419f3302b9b6e9e72dbe3bdcf5e03ba7e7cf773"},
+    "examples/models/gpt_oss/internvl3_5_gpt.sh": {"cards": null, "status": "unknown", "basis": "gptfull", "sha256": "8d416d07d0d8211c593c8478ce643e4060df4f9ffc2aaaa12a8dffb41ed5cd1b"},
+    "examples/models/gpt_oss/mcore.sh": {"cards": [4, 8], "status": "watch", "basis": "mxfp", "sha256": "ebfb39989671a7799ea99d437173eb91a5dcac768d547ce55d420e8f8e5f3883"},
+    "examples/models/gpt_oss/train.sh": {"cards": [2, 4], "status": "watch", "basis": "mxfp", "sha256": "272079458057fe9ac1a1b241fb57fd0b403b2e2433434fc7036987263e52eab8"},
+    "examples/models/hunyuan_ocr/train.sh": {"cards": [1], "status": "plan", "basis": "hunyuanproof", "sha256": "45bba7857ddebe3fd779bc5731ad7f62851c014216dcef45b73a58321cf03df6"},
+    "examples/models/minicpmv/train.sh": {"cards": [1, 2], "status": "watch", "basis": "vision", "sha256": "e680a6355e8351ef12b8568e61212d68d391f1c4434800ed58ca4298d26738a2"},
+    "examples/models/nemotron/lora_sft_megatron.sh": {"cards": [4, 8], "status": "watch", "basis": "ep", "sha256": "00991778c556f455314e259559aa3a835f964446c18857ccf5699b98e3f4a33e"},
+    "examples/models/paddle_ocr/train.sh": {"cards": [1], "status": "plan", "basis": "paddleproof", "sha256": "b663fb75b3edfa30d0b2065e9691e6abb521e9469883162c36b00d102a1024d6"},
+    "examples/models/qwen3_5/mcore.sh": {"cards": [4, 8], "status": "watch", "basis": "epbatch", "sha256": "db5dcf2f89ec4897568cf5cb6333344c33d5764abf5fd16fe3bddef566f58183"},
+    "examples/models/qwen3_5/transformers.sh": {"cards": [4, 8], "status": "watch", "basis": "zero3lora", "sha256": "bc776379df246bc17050218aa7e56e2bc61a376a0f085ae7d98810fc8775036b"},
+    "examples/models/qwen3_next/transformers.sh": {"cards": [8], "status": "adjust", "basis": "weight80", "sha256": "2655a43afc90b1decad2c1b6ed326ccd3e7d31a497c1b1b3c7e8170badd9bd94"},
+    "examples/models/qwen3_omni/transformers.sh": {"cards": [4, 8], "status": "adjust", "basis": "weight30", "sha256": "e43e274354dd345b8d197824a2e9eefe4da83a872fecae32f7a201ea30a06615"},
+    "examples/models/qwen3_omni/zero3.sh": {"cards": [4, 8], "status": "adjust", "basis": "omni", "sha256": "9d3c61cee03d78e5ad42da721ea4cdb7719d4b12ea1890380ec41763ffa45922"},
+    "examples/models/qwen3_tts/train.sh": {"cards": [2, 4], "status": "watch", "basis": "codec", "sha256": "2e85f36abb48f148e4bd113dad5559a761e10afefd4b01422f1768a6c826136e"},
+    "examples/models/qwen3_vl/zero3.sh": {"cards": [4], "status": "plan", "basis": "qwen3vlproof", "sha256": "f5be1860b6ca332eac86284445fb051f7e982554c01fcf6f39b324ad24222dba"},
+    "examples/ray/gkd/run.sh": {"cards": [4], "status": "plan", "basis": "rayco", "sha256": "f3df6938093b547ce172b9a8745d172425fb7e6234533ca8bd74aa7d3749b854"},
+    "examples/ray/grpo/multi_turn/frozen_lake_colocate.sh": {"cards": [8], "status": "plan", "basis": "rayco", "sha256": "e98d166e6cdd34359672410ccf0030a2b8b329ac87b5615f1e54fc27bc8423c6"},
+    "examples/ray/grpo/run_colocate.sh": {"cards": [4], "status": "watch", "basis": "rayco", "sha256": "84ace4bc344a89ddddb7b3865217492e5a18fd3c1f7a3ed7a4a1a2495a5f3124"},
+    "examples/ray/grpo/run_opd.sh": {"cards": [4, 8], "status": "watch", "basis": "rayteacher", "sha256": "0b119cd28c24a66b0f78f0a1f165dd78c3f53f98c6550e85c5cc92ab4fd90f02"},
+    "examples/ray/grpo/run_separate.sh": {"cards": [8], "status": "watch", "basis": "raysep", "sha256": "2304b35f443009a2c460da1e8b4b30fd48288320d027a47385c38482bfe53a34"},
+    "examples/sampler/distill/distill.sh": {"cards": [0], "status": "external", "basis": "api", "sha256": "6c8ed034df3d58516aae028ce6e41a200e428268f387afbb449dd876d43a9316"},
+    "examples/train/agent/deepseek_r1.sh": {"cards": [4], "status": "adjust", "basis": "reactproof", "sha256": "d95fb9a18bc933bbc92b1320516aa4d7486ecefa3d54bd30bca364d5bba5d09b"},
+    "examples/train/agent/glm4.sh": {"cards": [8], "status": "adjust", "basis": "zero3full", "sha256": "51f8d1b57ad4c5162fc5ab249291d279209963240fffc3cfa3c5171a20474327"},
+    "examples/train/agent/qwen2_5.sh": {"cards": [4, 8], "status": "adjust", "basis": "singlefull", "sha256": "aa2576929913479b028359566be394a4c8c0546d8b7062a874936121a670490e"},
+    "examples/train/all_to_all/infer.sh": {"cards": [2, 4], "status": "adjust", "basis": "emu", "sha256": "31c63ac7103a395e3c3ffddeb0c7477c15004d7cc736e57cffad939e88d2a0f8"},
+    "examples/train/all_to_all/train.sh": {"cards": [4, 8], "status": "adjust", "basis": "emutrain", "sha256": "8bf6245bded47971df6c23e26752b092f9abf0e7607fafa290c6303ddb75b622"},
+    "examples/train/base_to_chat/full.sh": {"cards": [2, 4], "status": "watch", "basis": "zero2small", "sha256": "05fc67c6159926d980be24c888083c32d16fea2ed15d1b34d33be42aed51730a"},
+    "examples/train/cached_dataset/mcore.sh": {"cards": [4, 8], "status": "watch", "basis": "cachestages", "sha256": "74f96d79578d44e5b7aac80d7789026716302109d1dc1cd9933a569d44f6c414"},
+    "examples/train/cached_dataset/pretrained.sh": {"cards": [8], "status": "adjust", "basis": "zero3full", "sha256": "7dd4d9de949da47720365b97fdda00efdcfafe4a227fd2647ed444462ff81ee3"},
+    "examples/train/cached_dataset/reranker.sh": {"cards": [4, 8], "status": "watch", "basis": "zero3small", "sha256": "c693908959455e80bd0e601afe86c4b1758f2192d4c0898b6b7c49ad10d415c2"},
+    "examples/train/cached_dataset/sft.sh": {"cards": [8], "status": "adjust", "basis": "zero3full", "sha256": "8c02e2ab4e2f1af4465d3798c228e66b9fcf5e4435b9457f699aa8be4df6af8a"},
+    "examples/train/cached_dataset/vlm.sh": {"cards": null, "status": "blocked", "basis": "omnizero2", "sha256": "66a7cadb964da2bc0f4df71f1f48c078859de9343840078c24c272d4186d2acf"},
+    "examples/train/embedding/qwen3/qwen3_emb.sh": {"cards": [2, 4], "status": "watch", "basis": "tokenbatch", "sha256": "65116d807ca5134e3011b2737ebcacadfc66de4814bfa4f94b43bd46a9a05099"},
+    "examples/train/embedding/qwen3/qwen3_vl_emb.sh": {"cards": [2, 4], "status": "watch", "basis": "tokenbatch", "sha256": "4a15a50714ac2def18ba73b63b52e28628d92d6e910f3c6fbbf834e1484c7036"},
+    "examples/train/flash_attention_3/mcore.sh": {"cards": [4, 8], "status": "adjust", "basis": "fa3path", "sha256": "5ee246ce9fd8574af97041823d2b1d3c282dd9c06702b347dd7b30ab767bf0b2"},
+    "examples/train/full/dft.sh": {"cards": [4, 8], "status": "watch", "basis": "zero2small", "sha256": "3e663f894945a7cced2a0fc9031d79c8ad34ee1d8a2d875b0a548c294bbcb774"},
+    "examples/train/grpo/external/agent.sh": {"cards": [8], "status": "watch", "basis": "external7", "sha256": "5233926b5023e75fa5e0f30c2cab1312fe4a248aa7b2cdc71a7c8f0920e1e8ca"},
+    "examples/train/grpo/external/vllm_gym.sh": {"cards": [5, 8], "status": "adjust", "basis": "separatefull", "sha256": "ae784754b54a6892331e5c9ca013395a67015aba818741923bddbd18f8ef7e25"},
+    "examples/train/grpo/external/vllm_multi_turn.sh": {"cards": [3, 5], "status": "watch", "basis": "separate", "sha256": "06fee3603b9d5adb79c261e1dc65518957d455dcc2e7bb1520de1dc6f7c92c6d"},
+    "examples/train/grpo/internal/qlora.sh": {"cards": [4, 8], "status": "watch", "basis": "quantrollout", "sha256": "e775a6193d523b04b17190d4fe3afc8c45cb5bab48985d544cc168bcdcf4b2c5"},
+    "examples/train/grpo/internal/transformers.sh": {"cards": [2, 4], "status": "adjust", "basis": "replicatedadapter", "sha256": "bd34f23686fd3bdc4dea1909db1eafce0f798a1784f779d1c70857fe27a000a5"},
+    "examples/train/grpo/internal/vllm_multi_turn.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "4fa1d37f52ee1532e20abdaed0f847f6abed6dca64ace3a9051bc2fd65dfea42"},
+    "examples/train/grpo/internal/vllm_vl7b.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "876f6987a502f9400f9416b79938c6a4c6efc946f64663dafc51e6d399310163"},
+    "examples/train/grpo/opd_rl.sh": {"cards": [4, 8], "status": "watch", "basis": "teacher", "sha256": "ae77f11a21905113b6fa136c133759fef57bd00c9fd49faaa04ae8066f0bf053"},
+    "examples/train/grpo/plugin/deepeyes/deepeyes.sh": {"cards": [8], "status": "watch", "basis": "external7", "sha256": "b092a18aaa03ae796f5e3f45f6acd10429b97d5be8343c59141599a3e2a5b798"},
+    "examples/train/grpo/plugin/gsm8k/gsm8k.sh": {"cards": [4, 8], "status": "watch", "basis": "zero2small", "sha256": "255eb715224340b7ba81cde5985728b4e1fdf1cd35f40b134fb336cb01b3c24e"},
+    "examples/train/grpo/plugin/openenv/run_grpo_sudoku.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "3b65d1cccbf3de419c59aca48a23c8614572d5611dcf0107bf5271ffca025d5f"},
+    "examples/train/grpo/plugin/openenv/run_grpo_sudoku_server.sh": {"cards": [4, 6], "status": "watch", "basis": "separate", "sha256": "50331c8f56a6cb9e8ee7ad10a011491f420b3f124362413f9d34f3dde174c176"},
+    "examples/train/grpo/plugin/plugin.py": {"cards": [0], "status": "external", "basis": "plugin", "sha256": "4ea05ab233091deac722342a92f7ed2711295d04a74002543900b9b853f27073"},
+    "examples/train/grpo/plugin/run_external_reward_func.sh": {"cards": [4, 8], "status": "watch", "basis": "replicatefull", "sha256": "1414035da9ed6ad578c053c938211d8f01ec92ddddabe007bede5b9744e86d88"},
+    "examples/train/grpo/plugin/run_external_reward_model.sh": {"cards": [8], "status": "watch", "basis": "rewardzero2", "sha256": "41df7e80be32e497b2d6a38117018ae405b5d006b43aa96bbe50abc046b4f38d"},
+    "examples/train/grpo/plugin/run_external_scheduler.sh": {"cards": [8], "status": "watch", "basis": "external7", "sha256": "3865210a10c6a45941a50ea76d71459f8214f6f6a1a22cc90799136a8db6a72a"},
+    "examples/train/grpo/plugin/treepo/tree_rollout.sh": {"cards": [2, 3], "status": "watch", "basis": "separate", "sha256": "cc46c38f0de949bdef0ca2479d57b9f3880bae07cf9b14c43d304bfd5e84f611"},
+    "examples/train/grpo/qwen2_5_omni/grpo.sh": {"cards": [4, 8], "status": "watch", "basis": "omni", "sha256": "42a591da4f69432acc7cb5d7de2c0d232fa32e8d6a6e49c8d588a4169e624122"},
+    "examples/train/grpo/internal/chord.sh": {"cards": [8], "status": "watch", "basis": "rolloutbudget", "sha256": "2454b01ad3e6b8c86c739e94c571dc46e91e01fea13aaebc6359466c3572cbae"},
+    "examples/train/grpo/internal/fipo.sh": {"cards": [3, 5], "status": "adjust", "basis": "separatefull", "sha256": "fc1df9ebaac8086700a5b4fc56eafb0afa674c9e30a11a4438a5ce3e8bb1d9b1"},
+    "examples/train/grpo/internal/gspo.sh": {"cards": [8], "status": "watch", "basis": "zero3grpo", "sha256": "bac4cd43e5e59a32111db3bc5569a9180ac5805fde94f34b053e447942d91d6f"},
+    "examples/train/grpo/internal/real.sh": {"cards": [3, 5], "status": "watch", "basis": "separate", "sha256": "72412b5a415b029abb0628726d9f62022ca8c5349bce87b805b3c7e6ef822b3c"},
+    "examples/train/grpo/internal/reinforce_plus_plus.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "0f9c5aa69ecc31617b099d7b9dc1038d5e817a7f6b8500bc5c21b481028cd02c"},
+    "examples/train/grpo/internal/rloo.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "7b7bbdf2202f0b54e8e115f970b0a2a9daef0a8cfba14a725b5cd6e6667e21b9"},
+    "examples/train/grpo/internal/sapo.sh": {"cards": [4, 8], "status": "watch", "basis": "replicatefull", "sha256": "6bb75d915b8c207b7dc6ba833f5feda74745906d9b25d2e578b31fe0d70e4394"},
+    "examples/train/liger/sft.sh": {"cards": [8], "status": "adjust", "basis": "zero3full", "sha256": "0337bc749008967101cebfd82a172c9e54a24ebffe5af11f9ce2ff358d4f0995"},
+    "examples/train/moe/qwen3_moe.sh": {"cards": [4, 8], "status": "adjust", "basis": "weight30", "sha256": "99a9af346a080c7be200f2cf8c41f9f61fb3a8dd9736131ae8cb97bcecce4d3b"},
+    "examples/train/multi-gpu/device_map/train.sh": {"cards": [8], "status": "adjust", "basis": "weight72", "sha256": "006a57044edcd1e23dfafb3bce19574057e921400a50ed7cd086592eec16fe9a"},
+    "examples/train/multi-gpu/fsdp_qlora/train.sh": {"cards": [4, 8], "status": "adjust", "basis": "fsdpquant", "sha256": "c1208e985dae680119c1845caa4a2a166fbb7d04848bd7cfc4a0df4f0d2ff318"},
+    "examples/train/multimodal/lora_llm_full_vit/seq_cls.sh": {"cards": [4, 8], "status": "watch", "basis": "vitfull", "sha256": "f2c6c1bd0b6d3ede9a8e15dadf6d719dc8c792377d2e5101f46457626af989d8"},
+    "examples/train/multimodal/lora_llm_full_vit/sft.sh": {"cards": [4, 8], "status": "watch", "basis": "vitfull", "sha256": "d9135617555d5044d07e71680b4b3600d39b8c0e7ee046c400b0dc8d917ad2ec"},
+    "examples/train/multimodal/vit_gradient_checkpointing.sh": {"cards": [8], "status": "adjust", "basis": "zero3vision", "sha256": "717290fb84d835aab57c4bf05b37a05c6caeed9f79dd98579ac8318ebf66c476"},
+    "examples/train/multimodal/rlhf/dpo/full.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "45cdde4157b55c15d2989009faba1121177bfa3ebc3100b778ac16d1fe1d79d2"},
+    "examples/train/multimodal/rlhf/dpo/lora.sh": {"cards": [2], "status": "plan", "basis": "dpoproof", "sha256": "ff1229c5ef89a8920dea47c8a8c788eb7a8ccebe7168abdd1008398d95c36579"},
+    "examples/train/multimodal/rlhf/gkd/fast.sh": {"cards": [4, 8], "status": "watch", "basis": "teacher", "sha256": "ad4892492231b2f4e4ec0e8a4ddb209ba2952dd65e45c9b3e31fd70cb3d2ddb9"},
+    "examples/train/multimodal/rlhf/gkd/full.sh": {"cards": [4, 8], "status": "watch", "basis": "teacher", "sha256": "f7022d761ff3c90163b235e9f1755908f3f49d770ff2de4732467236e98bb9ed"},
+    "examples/train/multimodal/rlhf/kto.sh": {"cards": [2, 4], "status": "watch", "basis": "preference", "sha256": "9e2aeff80cf977df2f7f65d879795085273cfa7870de340c02e96d708a7c87f5"},
+    "examples/train/packing/dpo.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "72bfc386bc01c9285fd544e60c69060c8435b716f81c4d87bb4f27168c9e7dd6"},
+    "examples/train/packing/dpo_vlm.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "647b7a115bfdd1241ed2003836011167f3cc703161b29f1ba90a5849ae3ff04d"},
+    "examples/train/packing/liger_kernel.sh": {"cards": [8], "status": "watch", "basis": "longzero", "sha256": "cfe75dbaebbc84d7b029b0d752da706005bbe81e1fa032171d0efbc3f2fa7253"},
+    "examples/train/packing/qwen2_5_vl.sh": {"cards": [4, 8], "status": "watch", "basis": "vision", "sha256": "efd2e682c8ad7a19a1cace054ec95dd370272b657f2b41fb39ebeeca51293a66"},
+    "examples/train/packing/streaming.sh": {"cards": [4, 8], "status": "watch", "basis": "vision", "sha256": "b556de006cd56e5857969f0ece92013e9e00db64c9212bcca2b633f0e949760a"},
+    "examples/train/padding_free/dpo_vlm.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "aaaad4a0dbdf076a789b9f665d8501efcb22a3fa1bef53340df4d86d17d1b9aa"},
+    "examples/train/padding_free/sft.sh": {"cards": [8], "status": "watch", "basis": "longzero", "sha256": "5cc7eb9d8e6795ea7f0ffdcd0bc2bcee93f0e8588820a8263f390e29207a25fe"},
+    "examples/train/plugins/tuner_phi4_mm.sh": {"cards": [1], "status": "plan", "basis": "phiproof", "sha256": "feddd1d8fe5194a1602c24cefb1dd911b64f2ba855148033b58a323da0c6a951"},
+    "examples/train/pretrain/train.sh": {"cards": [8], "status": "adjust", "basis": "zero3full", "sha256": "241c1a787188f45dc08e7bcb05243b617c6a04714ef3d331b7b61c872b17231a"},
+    "examples/train/qlora/bnb/train.sh": {"cards": [1], "status": "plan", "basis": "qlora", "sha256": "86338bcfe9d49456bfa2f256913161f7f40070fa1e050c313afa3d34ea49f5af"},
+    "examples/train/qlora/gptq.sh": {"cards": [3, 4], "status": "adjust", "basis": "gptq72", "sha256": "d16108a062faca0c0a6c8dc0e80cf793aa6b8904d299510f073529eced3e6e0b"},
+    "examples/train/qlora/hqq.sh": {"cards": [1], "status": "plan", "basis": "qlora", "sha256": "5ad67db70e7bf52a60ae15d45b0e8286dd03ceaa0083c25e8db919d51879df1b"},
+    "examples/train/tuners/qlora/train.sh": {"cards": [1], "status": "plan", "basis": "qlora", "sha256": "2c7f4fe7721dd5131a13cb741e803297b1f6932865a9cd07f736179b0ae29103"},
+    "examples/train/reranker/train_generative_reranker.sh": {"cards": [8], "status": "watch", "basis": "zerolist", "sha256": "be4ae6b83483eec63fc38ce32973b26a0e7ad44e014f42bae7bde1a7b4ae04b0"},
+    "examples/train/reranker/train_generative_reranker_listwise.sh": {"cards": [8], "status": "watch", "basis": "zerolist", "sha256": "b5a0408ff340c060bc8c8081a5f6838c3e513061be093a8ca2710e646db4bcc2"},
+    "examples/train/reranker/train_reranker.sh": {"cards": [1], "status": "watch", "basis": "listwise", "sha256": "f9856cc55173d8e16d273fa05899179b848afe9e6df33859186da0aa4da1e798"},
+    "examples/train/reranker/train_reranker_listwise.sh": {"cards": [1], "status": "watch", "basis": "listwise", "sha256": "6bb9bd1c526f6dc42be6449db3b96182e3e63463e0d85f9dc2e59d7a0757ffc8"},
+    "examples/train/reranker/train_reranker_mm.sh": {"cards": [2, 4], "status": "watch", "basis": "vision", "sha256": "1fb8d1ea3bf239806e2e3a37dd14c58ad39c541a86de8d8a0faa092a88d31c26"},
+    "examples/train/rft/rft.py": {"cards": null, "status": "unknown", "basis": "rft", "sha256": "96640f9b5f293dccc235fd3c180ec3481560fe5c2a153f2860f546a399504b84"},
+    "examples/train/rlhf/cpo.sh": {"cards": [2], "status": "plan", "basis": "lora", "sha256": "4516c7171f714f971f90155028ed2e1f0dcc1a15c5e975812243e747cc43c46a"},
+    "examples/train/rlhf/dpo/full.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "d66f1ee7d62144b4f44587fd64cd0abf13fc357a64d822a21c1b028f9bf56cd1"},
+    "examples/train/rlhf/dpo/lora.sh": {"cards": [1, 2], "status": "watch", "basis": "preference", "sha256": "379d93613d3053832e36256829c7bcfcad2f4333d1c5b7c714c88fdc75d9e418"},
+    "examples/train/rlhf/gkd/fast.sh": {"cards": [8], "status": "watch", "basis": "gkdlogits", "sha256": "9e533b91b0f8331f8143ff2ae8f53edd59fc7f4e9bb02952833192a2dbdf6ab2"},
+    "examples/train/rlhf/gkd/full.sh": {"cards": [8], "status": "watch", "basis": "gkdlogits", "sha256": "1273ad23b1e929f8de110028771147faf31bbcb8e173b4945f669d4930ca11a6"},
+    "examples/train/rlhf/gkd/multi_turn.sh": {"cards": [4, 8], "status": "watch", "basis": "teacher", "sha256": "6c4d678174b0458fe0f144eea3bd2639a60822dfb59c320c8766b4b65d6c5218"},
+    "examples/train/rlhf/gkd/teacher_server.sh": {"cards": [5, 7], "status": "watch", "basis": "teacherargs", "sha256": "f0a369c6dc2820214acec3a25b1652d397d1317bd72545d194c5f5ba4eb41284"},
+    "examples/train/rlhf/gkd/think_model.sh": {"cards": [8], "status": "watch", "basis": "gkdlogits", "sha256": "54a1d1ba5c0ea23780858452cbf796444608dadf7c1f62f23ee297be806a3646"},
+    "examples/train/rlhf/gkd/vllm_colocate.sh": {"cards": [8], "status": "watch", "basis": "gkdlogits", "sha256": "9515bb2b6ca44b4371f78eaac14b4094deced98b8de1d05599b0ab226ed29273"},
+    "examples/train/rlhf/gkd/vllm_server.sh": {"cards": [8], "status": "watch", "basis": "gkdserver", "sha256": "7d85d33a8c1dc7c55f0f54fba86d5f950a67673b3b4fe00d0c535d78422b07e4"},
+    "examples/train/rlhf/kto.sh": {"cards": [2, 4], "status": "watch", "basis": "preference", "sha256": "55962579ecc723456389f57f8415bd64bf8cfa9ab387bd3df58b642edf066fd4"},
+    "examples/train/rlhf/mpo.sh": {"cards": [8], "status": "watch", "basis": "zeropreference", "sha256": "d3da2b2ad5e6b8b7f68e102b7068fce45e6ca0d440283824ed6b0187fd523af5"},
+    "examples/train/rlhf/opsd/opsd.sh": {"cards": [4, 8], "status": "watch", "basis": "teacher", "sha256": "6ba9f605dfacf91e94d11e4fcd58f672930728cda9f80b552f9de50e4acfe57b"},
+    "examples/train/rlhf/orpo.sh": {"cards": [2, 4], "status": "watch", "basis": "preference", "sha256": "825c5e58b9b9625da77a2f0a89b19380571dbe1943fb871d498973277b42bece"},
+    "examples/train/rlhf/ppo/lora.sh": {"cards": null, "status": "blocked", "basis": "ppozero2", "sha256": "33c103aebd33ae82f6d426bcfe1c6432b2b3e00e780e68636771a83c2a442521"},
+    "examples/train/rlhf/rm/train.sh": {"cards": [2], "status": "plan", "basis": "lora", "sha256": "8fe152c5e4092016f1f51a2a777850f8da8a6e5306a84843cf41f05e6795c9f4"},
+    "examples/train/rlhf/simpo.sh": {"cards": [6, 8], "status": "adjust", "basis": "simpozero2", "sha256": "b650060e197d947f056d8df2ad0498c9a7500cf89244bd6feec858b7f200dec1"},
+    "examples/train/seq_cls/bert/sft.sh": {"cards": [1], "status": "plan", "basis": "small", "sha256": "e9c80e9e7610fa1f58ca47ead97af8416f45fb6c87efc4128547fdc93a64a358"},
+    "examples/train/sequence_parallel/sequence_parallel.sh": {"cards": [8], "status": "watch", "basis": "sp64", "sha256": "c473880c593c36eae4b90f5e0c31e7e54fb18b12576e384424476a88f5886896"},
+    "examples/train/sequence_parallel/sequence_parallel_512k.sh": {"cards": [8], "status": "watch", "basis": "sp512", "sha256": "4d846633ef03a2f349aed462781dd6e035c6e6ec81aa51b229422d2e7a109f85"},
+    "examples/train/sequence_parallel/sequence_parallel_dpo.sh": {"cards": [4, 8], "status": "watch", "basis": "sp", "sha256": "e3a9ba5193961a339fd855a0a3f9a11c832ffaf48f30e025f79e3db766e8af6a"},
+    "examples/train/sequence_parallel/sequence_parallel_emb.sh": {"cards": [4, 8], "status": "watch", "basis": "spemb", "sha256": "f191eb06ee6549b110e21c82ae218be08e9fbffc45461b38cd83a0af03d633dc"},
+    "examples/train/sequence_parallel/sequence_parallel_grpo.sh": {"cards": [8], "status": "watch", "basis": "zero3grpo", "sha256": "aeef560d60e9122f0be8a9270e1775684fc4ea45ede4c67262a137f3d45f9926"},
+    "examples/train/sequence_parallel/sequence_parallel_qwen3_5.sh": {"cards": [8], "status": "watch", "basis": "sp64", "sha256": "b1ba6c60fd9f6a2ec174fea1b3dea1273f1a8a74c895737d6894783ebd92bad9"},
+    "examples/train/sequence_parallel/sequence_parallel_reranker.sh": {"cards": [4], "status": "plan", "basis": "sp", "sha256": "a9c82550abf83abf8071f32b35ee1843567692b20bac4debd8e5bd1e33d32cf5"},
+    "examples/train/sequence_parallel/sequence_parallel_seq_cls.sh": {"cards": [2], "status": "plan", "basis": "sp", "sha256": "c58fd47b26c27b3ea3233b346fa0835e3d79ea517bf817a3b17e6394cb3806cc"},
+    "examples/train/tuners/galore/train_galore.sh": {"cards": [4, 8], "status": "adjust", "basis": "sparseopt", "sha256": "af697493bc347e9aa0daf89a5e58adc0e5eb5565679aa93bf807613bffd438ad"},
+    "examples/train/tuners/galore/train_qgalore.sh": {"cards": [4, 8], "status": "adjust", "basis": "sparseopt", "sha256": "c3bf883b1d9fc223e65166184c29e76fc7532ff660305375705fe2bd8d26a0f0"},
+    "examples/train/tuners/lisa/train.sh": {"cards": [2, 4], "status": "adjust", "basis": "lisa", "sha256": "ec710ace9d2b94a313bcefdb14b7da3efe1570e98510ad0dfd7dfdc4c1a94dfd"},
+    "examples/train/tuners/longlora/train.sh": {"cards": [2, 4], "status": "adjust", "basis": "longlora", "sha256": "f775812adc52992642c82e329b069eb38584d2e7ed8d24b12d225447d0ffb23e"}
+  }
+}

@@ -484,6 +484,7 @@ Selected configurations:
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/train/rlhf/ppo/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/full.sh) | Insufficient hardware | Swift learns both an 8B policy and an 8B value model initialized from the reward checkpoint. Their weights, gradients, FP32 master weights and Adam moments alone conservatively total about 238 GiB, before the frozen reference and reward models. |
+| [`examples/train/rlhf/ppo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/lora.sh) | Insufficient hardware | Policy and value each use an approximately 8B BF16 base. With ZeRO-2 they replicate together at around 30 GiB per rank before the frozen reward model. Use weight sharding or a validated shared-base design. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1747,6 +1748,7 @@ Selected configurations:
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/train/cached_dataset/dpo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/dpo.sh) | Insufficient hardware | After caching, Megatron runs full DPO on Qwen3-VL-30B. The training and separate reference weights, FP32 gradient buffers, and remaining Adam states together exceed eight cards. |
+| [`examples/train/cached_dataset/vlm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/vlm.sh) | Insufficient hardware | The 28-layer [Omni text configuration](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) plus two vocabulary matrices has about 7.6B parameters. At eight GPUs, replicated BF16 weights and sharded FP32 master weights/Adam moments already need about 24.8 GiB/rank before vision/audio weights or gradients. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
