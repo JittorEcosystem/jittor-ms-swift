@@ -4352,9 +4352,41 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | MiniCPM-V-4.6 BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [MiniCPM-V CUDA 验收证据](cuda-evidence/minicpmv-official-cuda.md) | 单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/minicpmv/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/minicpmv/train.sh) | [已验证](cuda-evidence/minicpmv-official-cuda.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `minicpmv-official-cuda` | OpenBMB/MiniCPM-V-4.6, 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条, 单张 RTX 4090，BF16 LoRA, Swift ff512877，Transformers 5.7.0，PEFT 0.18.1，任务局部 Jittor 2.0.2 | 独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估 | 单卡训练流程、按步指标对照、评估及 checkpoint 恢复; 第 100 步恢复后使用专用 CUDA 深度卷积，覆盖登记配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `minicpmv-official-cuda` | 固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验 | 完成 1,250 次更新和 25 次评估，372 个 LoRA 张量发生有限且非零的变化，后端回退为零; [批次摘要](#adaptation-execution-minicpmv-official-cuda) |
+
+<a id="adaptation-execution-minicpmv-official-cuda"></a>
+
+### 选定适配批次：minicpmv-official-cuda
+
+实际选定结果：完成 1,250 次更新和 25 次评估，372 个 LoRA 张量发生有限且非零的变化，后端回退为零. 单卡训练流程、按步指标对照、评估及 checkpoint 恢复.
+
+配置：OpenBMB/MiniCPM-V-4.6; 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条; 单张 RTX 4090，BF16 LoRA; Swift ff512877，Transformers 5.7.0，PEFT 0.18.1，任务局部 Jittor 2.0.2.
+
+对照与容差：独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估.
+
+实际工具 / 命令边界：固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验.
+
+限制：第 100 步恢复后使用专用 CUDA 深度卷积，覆盖登记配置.
+
+[本地限定证据](cuda-evidence/minicpmv-official-cuda.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-nemotron"></a>
 
