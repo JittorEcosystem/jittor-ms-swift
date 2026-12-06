@@ -259,8 +259,26 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1'}:
         raise ValueError('Invalid official unit inventory')
+    batches = load_records()['batches']
+    existing_cuda = {
+        outcome['nodeid']
+        for batch in batches if batch['backend'] == 'jittor' and batch['device'] == 'cuda'
+        for outcome in batch['node_outcomes'] if outcome['call'] == 'passed'
+    }
+    pinned_sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    for record in registry['unit_tests']['additional_cuda_l1']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA unit record')
+        nodeid = record['nodeid']
+        source, separator, _ = nodeid.partition('::')
+        if not separator or not source.startswith('tests/') or source not in pinned_sources or nodeid in existing_cuda:
+            raise ValueError('Invalid or duplicate supplemental CUDA node: ' + nodeid)
+        evidence = record['evidence'].split('#', 1)[0]
+        if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
+            raise ValueError('Missing reviewed CUDA unit evidence: ' + evidence)
+        existing_cuda.add(nodeid)
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for device,record in row['devices'].items():
@@ -299,6 +317,7 @@ def unit_totals(unit):
     total={'cpu_host':sum(x['cpu_host'] for x in cats)}
     for level in ('L1','L2','L3','L4'):
         total[level]=sum(x['cuda'][level] for x in cats)
+    total['L1'] += len(unit['additional_cuda_l1'])
     return total
 
 def status(record,english):
@@ -381,6 +400,15 @@ def unit_lines(registry,english):
         if cat['cuda']['L1']:
             scene=unit_scene(cat['id'],'cuda')
             lines.append('| `'+scene.replace('; ','`<br>`')+'`<br>'+batch_links(batches,scene,'cuda',english)+' | '+str(cat['cuda']['L1'])+' | NVIDIA / CUDA |')
+    review = 'unit-review-20261206.en.md' if english else 'unit-review-20261206.md'
+    lines += ['', '[' + ('December 6 review and additional CUDA nodes' if english else '12 月 6 日复核与新增 CUDA 节点')
+              + '](../support/evidence/' + review + ')', '']
+    for record in unit['additional_cuda_l1']:
+        evidence = record['evidence']
+        if english and evidence == 'support/evidence/unit-review-20261206.md#nemotron':
+            evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
+        lines.append('- `' + record['nodeid'] + '` · ['
+                     + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
     lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md).' if english else '原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; full row open' if english else '等级有交集；整行仍未验收')+' |')

@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 99 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 51 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 56 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -37,10 +37,17 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
 | `tests/tuners/test_extra_state_dict.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host3 · 3/0/0](#unit-execution-c-tuner-host3-20261205) | 3 | CPU / host |
 
+[December 6 review and additional CUDA nodes](../support/evidence/unit-review-20261206.en.md)
+
+- `tests/llm/test_custom.py::TestCustom::test_custom_model` · [Reviewed evidence](../support/evidence/unit-review-20261206.en.md#nemotron)
+- `tests/export/test_quant.py::test_bert` · [Reviewed evidence](../docs/validation-d-export-bert-gptq-original-20261205.md)
+- `tests/export/test_quant.py::test_fp8` · [Reviewed evidence](../docs/validation-d-export-fp8-native-20261205.md)
+- `tests/export/test_quant.py::test_reward_model` · [Reviewed evidence](../docs/validation-d-export-reward-gptq-native-20261205.md)
+
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 51, L2 45, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 56, L2 45, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
