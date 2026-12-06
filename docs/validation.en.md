@@ -337,6 +337,7 @@ Limit: Other noise, reload, models, precisions and multi-GPU untested; current d
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/train/full/qwen2_5_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/qwen2_5_32b.sh) | Insufficient hardware | Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards. |
+| [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | Original GPU layout needs adjustment | For Qwen2.5-7B-Instruct full BF16 training, weights plus BF16 gradients alone exceed 24 GiB on the original single GPU. Preflight a sharded configuration. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -393,6 +394,12 @@ Selected configurations:
 |---|---|---|
 | [`examples/train/grpo/external/grpo_32b_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_32b_full.sh) | Insufficient hardware | Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards. |
 | [`examples/train/grpo/external/grpo_7b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_7b.sh) | Insufficient hardware | Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients. |
+| [`examples/train/grpo/external/moe_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/moe_full.sh) | Original GPU layout needs adjustment | The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together. |
+| [`examples/train/grpo/external/moe_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/moe_lora.sh) | Original GPU layout needs adjustment | The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together. |
+| [`examples/train/grpo/internal/moe_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/moe_full.sh) | Original GPU layout needs adjustment | The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget. |
+| [`examples/train/grpo/internal/moe_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/moe_lora.sh) | Original GPU layout needs adjustment | The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget. |
+| [`examples/train/grpo/internal/vllm_72b_4gpu.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_72b_4gpu.sh) | Original GPU layout needs adjustment | The original vLLM TP=4 divides about 134 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 55% of device memory. Increase TP and reassess the budget. |
+| [`examples/train/grpo/internal/vllm_lora_qwenvl72b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_lora_qwenvl72b.sh) | Original GPU layout needs adjustment | The original vLLM TP=4 divides about 134 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 50% of device memory. Increase TP and reassess the budget. |
 | [`examples/train/grpo/multi_node/Qwen2_5_32B_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/Qwen2_5_32B_full.sh) | Insufficient hardware | Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards. |
 | [`examples/train/grpo/multi_node/colocate_multi_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node1.sh) | Insufficient hardware | Qwen2.5-Math-7B BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients. |
 | [`examples/train/grpo/multi_node/colocate_multi_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node2.sh) | Insufficient hardware | Qwen2.5-Math-7B BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients. |
@@ -586,6 +593,15 @@ Limit: Original remote Qwen2-7B/Alpaca node, other engines and answer quality un
 ## vLLM inference
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm)
+
+
+<a id="cuda-4090-examples-infer-vllm"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/infer/vllm/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mtp.sh) | Original GPU layout needs adjustment | The original vLLM TP=4 divides about 149 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 90% of device memory. Increase TP and reassess the budget. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -928,6 +944,7 @@ Limit: Five other scripts in the linked directory remain unverified; prior Qwen2
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/infer/sglang/distill_qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/distill_qwen3_235b.sh) | Insufficient hardware | Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards. |
+| [`examples/infer/sglang/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/mtp.sh) | Insufficient hardware | [GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) has 106B parameters. The original SGLang MTP launch uses no quantization or offload. The BF16 weights alone require about 197.4 GiB. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1721,6 +1738,15 @@ Selected configurations:
 ## Cached-dataset training
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset)
+
+
+<a id="cuda-4090-examples-train-cached-dataset"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/train/cached_dataset/dpo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/dpo.sh) | Insufficient hardware | After caching, Megatron runs full DPO on Qwen3-VL-30B. The training and separate reference weights, FP32 gradient buffers, and remaining Adam states together exceed eight cards. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -3765,6 +3791,7 @@ Selected configurations:
 
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
+| [`examples/megatron/lora/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/mtp.sh) | Insufficient hardware | [GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) has 106B parameters. The unquantized BF16 base in the Megatron LoRA recipe takes about 197.4 GiB for weights alone. |
 | [`examples/megatron/lora/qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/qwen3_235b.sh) | Insufficient hardware | Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
@@ -4169,6 +4196,17 @@ Limit: The candidate collates batches serially on the training thread. Scope cov
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4)
 
+
+<a id="cuda-4090-examples-models-gemma4"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/models/gemma4/diffusion_gemma.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/diffusion_gemma.sh) | Insufficient hardware | [DiffusionGemma](https://huggingface.co/google/diffusiongemma-26B-A4B-it) has 25.2B parameters. ZeRO-2 keeps the full BF16 base on every GPU, about 46.9 GiB per card. |
+| [`examples/models/gemma4/gemma4_unified.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/gemma4_unified.sh) | Insufficient hardware | Gemma 4 Unified has about 11.95B parameters and uses lightweight input projections. Megatron full Adam training without offload uses about 200 GiB for BF16 weights, FP32 gradient buffers, master weights and moments. |
+| [`examples/models/gemma4/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/mcore.sh) | Insufficient hardware | Gemma 4 26B A4B has about 25.2B total parameters. With the roughly 0.55B vision encoder frozen, BF16 weights and two FP32 Adam moments for full language-model training already exceed eight cards. |
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -4181,6 +4219,15 @@ Limit: The candidate collates batches serially on the training thread. Scope cov
 ## GLM-4.6V model examples
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v)
+
+
+<a id="cuda-4090-examples-models-glm-4-6v"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/models/glm-4.6v/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v/mcore.sh) | Insufficient hardware | [GLM-4.6V](https://huggingface.co/zai-org/GLM-4.6V) has 106B parameters. The unquantized BF16 base in the Megatron LoRA recipe takes about 197.4 GiB for weights alone. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -4400,6 +4447,7 @@ Limit: Fresh-process resume and synchronized performance were unmeasured.
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/models/qwen3_5/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/fp8.sh) | Insufficient hardware | Transformer Engine FP8 block scaling requires Hopper or newer. |
+| [`examples/models/qwen3_5/packing.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/packing.sh) | Insufficient hardware | Qwen3.5-35B full training retains BF16 base weights, FP32 gradient buffers, and about 36% of Adam state on GPU. This exceeds eight cards even with the vision components frozen. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -4413,6 +4461,16 @@ Limit: Fresh-process resume and synchronized performance were unmeasured.
 ## Qwen3-Next model examples
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next)
+
+
+<a id="cuda-4090-examples-models-qwen3-next"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/models/qwen3_next/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mcore.sh) | Original GPU layout needs adjustment | The [model config](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json) has 48 layers and 512 experts per layer, giving about 144 GiB of BF16 expert weights. EP=4 and expert TP=1 put at least 36 GiB on each GPU. More data-parallel replicas leave the shard size unchanged. |
+| [`examples/models/qwen3_next/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mtp.sh) | Original GPU layout needs adjustment | The [model config](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json) has 48 layers and 512 experts per layer, giving about 144 GiB of BF16 expert weights. EP=4 and expert TP=1 put at least 36 GiB on each GPU. More data-parallel replicas leave the shard size unchanged. |
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|

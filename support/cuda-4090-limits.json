@@ -3,6 +3,15 @@
     "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
     "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
   },
+  "examples/infer/sglang/mtp.sh": {
+    "zh": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 为 106B。原 SGLang MTP 命令未量化或卸载，BF16 权重约 197.4 GiB，超出八卡总显存。",
+    "en": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) has 106B parameters. The original SGLang MTP launch uses no quantization or offload. The BF16 weights alone require about 197.4 GiB."
+  },
+  "examples/infer/vllm/mtp.sh": {
+    "zh": "原 vLLM TP=4，完整 BF16 权重约 149 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 90%，需增大 TP 并重算预算。",
+    "en": "The original vLLM TP=4 divides about 149 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 90% of device memory. Increase TP and reassess the budget.",
+    "repartition": true
+  },
   "examples/megatron/base_to_chat.sh": {
     "zh": "Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。",
     "en": "Qwen2.5-14B full Megatron Adam training without offload. Weights, gradients, FP32 master weights and Adam moments total at least about 209 GiB even with BF16 gradients."
@@ -39,6 +48,10 @@
     "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
     "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
   },
+  "examples/megatron/lora/mtp.sh": {
+    "zh": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。",
+    "en": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) has 106B parameters. The unquantized BF16 base in the Megatron LoRA recipe takes about 197.4 GiB for weights alone."
+  },
   "examples/megatron/lora/qwen3_235b.sh": {
     "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
     "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
@@ -71,6 +84,22 @@
     "zh": "Qwen3-30B 全参 DPO。训练权重、FP32 梯度缓冲及独立参考权重约 224 GiB，即使优化器全部卸载也超限。",
     "en": "Qwen3-30B full DPO. Training weights, FP32 gradient buffers, and the separate reference weights need about 224 GiB even with the optimizer fully offloaded."
   },
+  "examples/models/gemma4/diffusion_gemma.sh": {
+    "zh": "[DiffusionGemma](https://huggingface.co/google/diffusiongemma-26B-A4B-it)共 25.2B 参数。ZeRO-2 在每卡保留完整 BF16 底座，约 46.9 GiB/卡。",
+    "en": "[DiffusionGemma](https://huggingface.co/google/diffusiongemma-26B-A4B-it) has 25.2B parameters. ZeRO-2 keeps the full BF16 base on every GPU, about 46.9 GiB per card."
+  },
+  "examples/models/gemma4/gemma4_unified.sh": {
+    "zh": "Gemma 4 Unified 约 11.95B 参数，音视频输入使用轻量投影。原 Megatron 全参 Adam 配方无卸载，FP32 梯度缓冲、主权重、Adam 矩和 BF16 权重合计约 200 GiB。",
+    "en": "Gemma 4 Unified has about 11.95B parameters and uses lightweight input projections. Megatron full Adam training without offload uses about 200 GiB for BF16 weights, FP32 gradient buffers, master weights and moments."
+  },
+  "examples/models/gemma4/mcore.sh": {
+    "zh": "Gemma 4 26B A4B 约 25.2B 总参数。冻结约 0.55B 的视觉编码器后，语言模型仍进行全参 Adam 更新，无卸载，仅两份 FP32 优化器矩和 BF16 权重就超过八卡预算。",
+    "en": "Gemma 4 26B A4B has about 25.2B total parameters. With the roughly 0.55B vision encoder frozen, BF16 weights and two FP32 Adam moments for full language-model training already exceed eight cards."
+  },
+  "examples/models/glm-4.6v/mcore.sh": {
+    "zh": "[GLM-4.6V](https://huggingface.co/zai-org/GLM-4.6V) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。",
+    "en": "[GLM-4.6V](https://huggingface.co/zai-org/GLM-4.6V) has 106B parameters. The unquantized BF16 base in the Megatron LoRA recipe takes about 197.4 GiB for weights alone."
+  },
   "examples/models/llama4/mcore.sh": {
     "zh": "Llama 4 Scout LoRA 的底座仍须加载约 109B 总参数。原 Megatron 配方无参数卸载或量化，BF16 权重约 203 GiB。",
     "en": "Llama 4 Scout LoRA still loads the base model’s approximately 109B total parameters. With no parameter offload or quantization in this Megatron recipe, BF16 weights need about 203 GiB."
@@ -82,6 +111,20 @@
   "examples/models/qwen3_5/fp8.sh": {
     "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
     "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/models/qwen3_5/packing.sh": {
+    "zh": "Qwen3.5-35B 全参训练保留 BF16 底座、FP32 梯度缓冲，以及未卸载的约 36% Adam 状态。冻结视觉组件后仍超过 8 卡总显存。",
+    "en": "Qwen3.5-35B full training retains BF16 base weights, FP32 gradient buffers, and about 36% of Adam state on GPU. This exceeds eight cards even with the vision components frozen."
+  },
+  "examples/models/qwen3_next/mcore.sh": {
+    "zh": "[模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。",
+    "en": "The [model config](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json) has 48 layers and 512 experts per layer, giving about 144 GiB of BF16 expert weights. EP=4 and expert TP=1 put at least 36 GiB on each GPU. More data-parallel replicas leave the shard size unchanged.",
+    "repartition": true
+  },
+  "examples/models/qwen3_next/mtp.sh": {
+    "zh": "[模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。",
+    "en": "The [model config](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json) has 48 layers and 512 experts per layer, giving about 144 GiB of BF16 expert weights. EP=4 and expert TP=1 put at least 36 GiB on each GPU. More data-parallel replicas leave the shard size unchanged.",
+    "repartition": true
   },
   "examples/models/qwen3_vl/mcore.sh": {
     "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
@@ -95,6 +138,10 @@
     "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
     "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
   },
+  "examples/train/cached_dataset/dpo.sh": {
+    "zh": "缓存阶段之后，Megatron 用 Qwen3-VL-30B 做全参 DPO。训练权重、独立参考权重、FP32 梯度缓冲及未卸载的 Adam 状态同时占用 GPU，超过 8 卡。",
+    "en": "After caching, Megatron runs full DPO on Qwen3-VL-30B. The training and separate reference weights, FP32 gradient buffers, and remaining Adam states together exceed eight cards."
+  },
   "examples/train/flash_attention_3/transformers.sh": {
     "zh": "原命令显式选择 FlashAttention 3，需要 Hopper。",
     "en": "The command explicitly selects FlashAttention 3, which requires Hopper."
@@ -103,6 +150,11 @@
     "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
     "en": "Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards."
   },
+  "examples/train/full/train.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参，原单卡即使只计权重和 BF16 梯度也超过 24 GiB。需改为多卡分片后预检。",
+    "en": "For Qwen2.5-7B-Instruct full BF16 training, weights plus BF16 gradients alone exceed 24 GiB on the original single GPU. Preflight a sharded configuration.",
+    "repartition": true
+  },
   "examples/train/grpo/external/grpo_32b_full.sh": {
     "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
     "en": "Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards."
@@ -110,6 +162,36 @@
   "examples/train/grpo/external/grpo_7b.sh": {
     "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
     "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/grpo/external/moe_full.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together.",
+    "repartition": true
+  },
+  "examples/train/grpo/external/moe_lora.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/moe_full.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/moe_lora.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/vllm_72b_4gpu.sh": {
+    "zh": "原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 55%，需增大 TP 并重算预算。",
+    "en": "The original vLLM TP=4 divides about 134 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 55% of device memory. Increase TP and reassess the budget.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/vllm_lora_qwenvl72b.sh": {
+    "zh": "原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 50%，需增大 TP 并重算预算。",
+    "en": "The original vLLM TP=4 divides about 134 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 50% of device memory. Increase TP and reassess the budget.",
+    "repartition": true
   },
   "examples/train/grpo/multi_node/Qwen2_5_32B_full.sh": {
     "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
