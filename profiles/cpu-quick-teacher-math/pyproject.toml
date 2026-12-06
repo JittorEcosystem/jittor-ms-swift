@@ -12,6 +12,7 @@ dependencies = [
   "jittor-compat @ git+file:///data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-Corec540-CPU-exact-HEAD-VCS-sources-20261207-v1/core_compat@109dec4ded2b49446a10c889afc8a7a3c90796da#subdirectory=compat",
   "ms-swift @ git+file:///data6/cgq/jittor-lab/worktrees/codex-ms-swift-reward-save-tied-keys-20261206-v1@673675290bc483048fd71fa2a60a8e996d9af92c",
   "transformers==5.4.0",
+  "regex==2026.12.2",
   "peft==0.18.1",
   "accelerate==1.16.0",
   "trl==0.26.2",
