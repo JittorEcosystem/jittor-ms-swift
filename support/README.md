@@ -41,3 +41,8 @@
 
 - [SGLang engine 与交互 infer 两条原官方节点的独立 PyTorch 单卡记录](evidence/d-sglang-engine-infer-original-20261206.md)。原 stream 输入仅返回 EOS，Jittor CUDA 与适用等级另行验收。
 - [两条原例的验证边界](../docs/validation-d-sglang-engine-infer-original-20261206.md)。
+
+## 当前固定版本 B 组限定原例
+
+- [主机解析与 ARC 原官方单测公开记录](evidence/b-host-arc-original-20261204.md)：两条 B 组节点；ARC 原流程 L1 通过，输出等价 L2 失败。
+- [中文验证边界](../docs/validation-b-host-arc-20261204.md) · [English validation boundary](../docs/validation-b-host-arc-20261204.en.md)。

@@ -16,3 +16,8 @@ The first validation section counts only upstream Swift official `tests` cases. 
 - [Bounded cached dataset record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)
 - [Bounded sampler index](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)
 - [Previously published detailed validation](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.en.md)
+
+## B group bounded original tests at the current pin
+
+- [Host parser and ARC original-test record](evidence/b-host-arc-original-20261204.md): two B-owned nodes; the ARC original workflow passed L1 while output equivalence L2 failed.
+- [English validation boundary](../docs/validation-b-host-arc-20261204.en.md) · [中文验证边界](../docs/validation-b-host-arc-20261204.md).
