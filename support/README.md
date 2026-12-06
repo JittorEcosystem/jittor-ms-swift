@@ -44,3 +44,8 @@
 
 - [BERT GPTQ 原官方节点的独立 PyTorch 与 Jittor CUDA 功能通过记录](evidence/d-export-bert-gptq-original-20261205.md)。数值 L2 和同步性能 L4 仍待独立验收。
 - [该原例的验证边界](../docs/validation-d-export-bert-gptq-original-20261205.md)。
+
+## 当前固定版本 D 组 SGLang 独立基线
+
+- [SGLang engine 与交互 infer 两条原官方节点的独立 PyTorch 单卡记录](evidence/d-sglang-engine-infer-original-20261206.md)。原 stream 输入仅返回 EOS，Jittor CUDA 与适用等级另行验收。
+- [两条原例的验证边界](../docs/validation-d-sglang-engine-infer-original-20261206.md)。
