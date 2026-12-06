@@ -88,6 +88,24 @@
           "L4": 5
         }
       }
+    ],
+    "additional_cuda_l1": [
+      {
+        "nodeid": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+        "evidence": "support/evidence/unit-review-20261206.md#nemotron"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_bert",
+        "evidence": "docs/validation-d-export-bert-gptq-original-20261205.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_fp8",
+        "evidence": "docs/validation-d-export-fp8-native-20261205.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_reward_model",
+        "evidence": "docs/validation-d-export-reward-gptq-native-20261205.md"
+      }
     ]
   },
   "tasks": {
