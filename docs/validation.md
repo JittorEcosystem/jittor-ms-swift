@@ -329,6 +329,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full)
 
+
+<a id="cuda-4090-examples-train-full"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/full/qwen2_5_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/qwen2_5_32b.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -374,6 +383,22 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## GRPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo)
+
+
+<a id="cuda-4090-examples-train-grpo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/external/grpo_32b_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_32b_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/grpo/external/grpo_7b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_7b.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/multi_node/Qwen2_5_32B_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/Qwen2_5_32B_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/grpo/multi_node/colocate_multi_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node1.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/multi_node/colocate_multi_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node2.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/multi_node/server_multi_node.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/server_multi_node.sh) | 多机资源待确认 | 原部署包含两个 rollout 节点和两个训练节点，共 16 卡。需确认能否在 8 卡内重新分配两类进程并保留多机通信。 |
+| [`examples/train/grpo/multi_node/train_dlc.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/train_dlc.sh) | 多机资源待确认 | 原多机布局每节点 8 卡。需确认 DLC 能否按更少的每节点卡数联合分配，且 rollout 张量并行仍为 4。 |
+| [`examples/train/on_policy_distillation.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/on_policy_distillation.sh) | 硬件资源不足 | Qwen3-8B-Base BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 26.1 GiB，还未计梯度。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -443,6 +468,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## PPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo)
+
+
+<a id="cuda-4090-examples-train-rlhf-ppo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/rlhf/ppo/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/full.sh) | 硬件资源不足 | Swift 同时训练 8B 策略和由奖励 checkpoint 初始化的 8B 价值模型。两者的 BF16 权重、梯度、FP32 主权重及 Adam 矩保守估算已约 238 GiB，尚未计冻结的参考模型和奖励模型。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -885,6 +919,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## SGLang 推理
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang)
+
+
+<a id="cuda-4090-examples-infer-sglang"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/infer/sglang/distill_qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/distill_qwen3_235b.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -2100,6 +2143,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/flash_attention_3)
 
+
+<a id="cuda-4090-examples-train-flash-attention-3"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/flash_attention_3/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/flash_attention_3/transformers.sh) | 硬件资源不足 | 原命令显式选择 FlashAttention 3，需要 Hopper。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2135,6 +2187,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## MoE 模型训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe)
+
+
+<a id="cuda-4090-examples-train-moe"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/moe/llama4.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe/llama4.sh) | 硬件资源不足 | Llama 4 Scout BF16 LoRA + ZeRO-3，无参数卸载。约 109B 总参数，仅 BF16 权重约 203 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3544,6 +3605,22 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node)
 
+
+<a id="cuda-4090-examples-train-multi-node"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/multi-node/accelerate/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/accelerate/train_node1.sh) | 多机资源待确认 | 2 节点 × 4 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/accelerate/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/accelerate/train_node2.sh) | 多机资源待确认 | 2 节点 × 4 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/deepspeed/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/deepspeed/train.sh) | 多机资源待确认 | 原 hostfile 配置 2 节点 × 2 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/dlc/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/dlc/train.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/swift/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/swift/train_node1.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/swift/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/swift/train_node2.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/torchrun/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/torchrun/train_node1.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/torchrun/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/torchrun/train_node2.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3570,6 +3647,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron)
 
+
+<a id="cuda-4090-examples-megatron"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/multi-node/node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multi-node/node1.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
+| [`examples/megatron/multi-node/node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multi-node/node2.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3582,6 +3669,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron 稠密模型训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense)
+
+
+<a id="cuda-4090-examples-megatron-dense"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/dense/72b_offload.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense/72b_offload.sh) | 硬件资源不足 | Qwen2.5-72B 全参。CPU 接管优化器状态，GPU 仍持有 BF16 权重和梯度缓冲。即使都按 2 字节计也约 268 GiB。 |
+| [`examples/megatron/dense/qwen3_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense/qwen3_32b.sh) | 硬件资源不足 | Qwen3-32B Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 238 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3622,6 +3719,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8)
 
+
+<a id="cuda-4090-examples-megatron-fp8"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/fp8/benchmark.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/benchmark.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/llm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/llm.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/lora.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/quant.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/quant.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/vlm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/vlm.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3648,6 +3758,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora)
 
+
+<a id="cuda-4090-examples-megatron-lora"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/lora/qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/qwen3_235b.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3661,6 +3780,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/mcore_bridge)
 
+
+<a id="cuda-4090-examples-megatron-mcore-bridge"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/mcore_bridge/full/moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/mcore_bridge/full/moe.sh) | 硬件资源不足 | Qwen3-30B-A3B-Instruct-2507 Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3673,6 +3801,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron MoE 训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe)
+
+
+<a id="cuda-4090-examples-megatron-moe"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/moe/deepseek_v3.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe/deepseek_v3.sh) | 硬件资源不足 | Moonlight-16B-A3B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 238 GiB。 |
+| [`examples/megatron/moe/qwen3_moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe/qwen3_moe.sh) | 硬件资源不足 | Qwen3-30B-A3B-Base Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3725,6 +3863,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron DPO 偏好优化
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/rlhf/dpo)
+
+
+<a id="cuda-4090-examples-megatron-rlhf-dpo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/multimodal/moe/full_dpo_offload.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multimodal/moe/full_dpo_offload.sh) | 硬件资源不足 | InternVL3.5-30B 全参 DPO 同时加载策略和参考模型，视觉与对齐层冻结。未卸载的语言模型 Adam 状态加上策略、梯度缓冲及独立参考权重，超过 8 卡预算。 |
+| [`examples/megatron/rlhf/dpo/moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/rlhf/dpo/moe.sh) | 硬件资源不足 | Qwen3-30B 全参 DPO。训练权重、FP32 梯度缓冲及独立参考权重约 224 GiB，即使优化器全部卸载也超限。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3816,6 +3964,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron 对话微调
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/base_to_chat.sh)
+
+
+<a id="cuda-4090-examples-megatron-base-to-chat-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/base_to_chat.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/base_to_chat.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3931,6 +4088,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron 训练测速
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/benchmark)
+
+
+<a id="cuda-4090-examples-megatron-benchmark"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/benchmark/deepspeed.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/benchmark/deepspeed.sh) | 硬件资源不足 | Qwen2.5-14B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 45.6 GiB，还未计梯度。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4112,6 +4278,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4)
 
+
+<a id="cuda-4090-examples-models-llama4"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/llama4/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4/mcore.sh) | 硬件资源不足 | Llama 4 Scout LoRA 的底座仍须加载约 109B 总参数。原 Megatron 配方无参数卸载或量化，BF16 权重约 203 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -4137,6 +4312,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Nemotron 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/nemotron)
+
+
+<a id="cuda-4090-examples-models-nemotron"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/nemotron/lora_sft_hf.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/nemotron/lora_sft_hf.sh) | 硬件资源不足 | 30B BF16 LoRA + ZeRO-2。完整权重在每个 rank 复制，每卡仅底座权重约 56 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4208,6 +4392,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5)
 
+
+<a id="cuda-4090-examples-models-qwen3-5"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_5/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/fp8.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -4259,6 +4452,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Qwen3-VL 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl)
+
+
+<a id="cuda-4090-examples-models-qwen3-vl"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_vl/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
+| [`examples/models/qwen3_vl/mcore_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore_full.sh) | 硬件资源不足 | 30B 级 BF16 全参训练，Adam 仅卸载 20%。以 30B 估算，权重加留在 GPU 的两份 FP32 Adam 矩约 235 GiB，超过 8 卡总显存。 |
+| [`examples/models/qwen3_vl/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/transformers.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -6184,6 +6388,64 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 原任务启动脚本：`run_oracle_transformers_engine_placement_v2.sh`。任务局部启动脚本未纳入本公开仓库。
 
 命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-gptq-native-original"></a>
+
+### 独立 PyTorch · gptq-native-original
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA CUDA, one GPU | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/llm/test_template.py::TestTemplate::test_template`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/llm/test_template.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+$ORACLE_PY -m pytest -q -s -p gptq_template_native_resolver "$SWIFT/tests/llm/test_template.py::TestTemplate::test_template" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`task-local GPU wrapper (unpublished)`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-gptq-jittor-original"></a>
+
+### Jittor · gptq-jittor-original
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA CUDA, one GPU | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+[Reviewed Jittor source repair](https://github.com/King-Wood-Shen/jittor/commit/700275e2933608dc3da6fbd6bbee648c4baf5a1d).
+
+精确公开模型 Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4 修订 d7fdadddc1f49d915647a33696a10023602b528e；252 个量化层、74 个参数和 1117 个 buffer 实际驻留 CUDA。原例四条回复与独立原生原例一致，五次框架 fallback 检查均为零。AutoGPTQ 可选编译 CUDA 核不可用；逐元素 logits L2 与同步 L4 尚待验收。
+
+实际收集的完整官方 nodeid：
+
+- [`tests/llm/test_template.py::TestTemplate::test_template`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/llm/test_template.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+$CANDIDATE_PY -m pytest -q -s -p gptq_template_candidate_resolver "$SWIFT/tests/llm/test_template.py::TestTemplate::test_template" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`task-local GPU wrapper (unpublished)`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 
