@@ -1723,7 +1723,19 @@
       "devices": {}
     },
     "examples/models/minicpmv": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "MiniCPM-V-4.6",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/nemotron": {
       "devices": {}
