@@ -12,6 +12,7 @@ from upstream_inventory import ROOT
 
 
 AUDIT = ROOT / 'support/cuda-4090-audit.json'
+ESTIMATES = ROOT / 'support/cuda-4090-preflight-estimates.json'
 OPTIONS = (
     'model', 'adapters', 'teacher_model', 'ref_model', 'reward_model', 'orm_model', 'prm_model',
     'tuner_type', 'rlhf_type', 'torch_dtype', 'optimizer', 'optim', 'quant_method', 'quant_bits',
@@ -39,7 +40,12 @@ LABELS = {
     'repartition': ('原并行配置需调整', 'Original layout needs adjustment'),
     'multi_node': ('多机待确认', 'Multi-node allocation pending'),
     'candidate': ('可尝试适配', 'Adaptation candidate'),
-    'preflight': ('需显存预检', 'Memory preflight needed'),
+    'preflight': ('尚无细估', 'Detailed sizing pending'),
+    'plan': ('预计八卡内可试', 'Likely testable within eight GPUs'),
+    'adjust': ('改配置后预计可试', 'Likely testable with configuration changes'),
+    'watch': ('八卡内有起测方案，峰值待确认', 'Within-budget starting point, peak unconfirmed'),
+    'unknown': ('缺关键参数，卡数未定', 'Key sizing inputs missing'),
+    'external': ('入口无需本地 GPU', 'No local GPU for this entry'),
     'assets': ('按模型或输入确认', 'Depends on model or input'),
     'client': ('客户端或上游服务输入', 'Client or external service'),
     'retired': ('上游已弃用入口', 'Retired upstream entry'),
@@ -210,17 +216,61 @@ def preflight_note(facts, english):
     return NOTES['preflight'][english]
 
 
+def load_estimates(lock, records, limits):
+    data = json.loads(ESTIMATES.read_text())
+    if data['commit'] != lock['commit']:
+        raise ValueError('RTX 4090 estimates do not match the pinned Swift revision')
+    all_limits = {path: row for task in limits.values() for path, row in task.items()}
+    expected = {path for path, row in records.items()
+                if row['assessment'] == 'preflight'
+                and (path not in all_limits or all_limits[path].get('preflight_estimate'))}
+    if set(data['scripts']) != expected:
+        raise ValueError('RTX 4090 estimates must cover the original preflight set')
+    for path, row in data['scripts'].items():
+        if row['sha256'] != records[path]['sha256'] or row['basis'] not in data['basis']:
+            raise ValueError(f'Stale script estimate: {path}')
+        status = row['status']
+        cards = row['cards']
+        if status in ('plan', 'adjust', 'watch'):
+            if (not cards or len(cards) > 2 or cards != sorted(set(cards))
+                    or any(type(n) is not int or not 1 <= n <= 8 for n in cards)):
+                raise ValueError(f'Invalid 4090 plan: {path}')
+        elif ((status in ('blocked', 'unknown') and cards is None)
+              or (status == 'external' and cards == [0])):
+            pass
+        else:
+            raise ValueError(f'Invalid 4090 assessment: {path}')
+        if (status == 'blocked') != bool(all_limits.get(path, {}).get('preflight_estimate')):
+            raise ValueError(f'Inconsistent resource limit: {path}')
+    return data
+
+
+def estimate_cards(row, english):
+    cards = row['cards']
+    if cards is None:
+        if row['status'] == 'blocked':
+            return 'Does not fit within eight with this recipe' if english else '按当前配方，八卡仍不足'
+        return 'Undetermined' if english else '未定'
+    if len(cards) == 1:
+        return f'{cards[0]} ' + ('GPU' if cards[0] == 1 else 'GPUs') if english else f'{cards[0]} 卡'
+    return f'{cards[0]}–{cards[1]} GPUs' if english else f'{cards[0]}–{cards[1]} 卡'
+
+
 def render(titles, lock, limits, english):
     records = load(titles, lock)
+    estimates = load_estimates(lock, records, limits)
     lang = int(english)
-    def result(row, limit):
+
+    def result(path, limit):
+        if path in estimates['scripts']:
+            return estimates['scripts'][path]['status']
         if not limit:
-            return row['assessment']
+            return records[path]['assessment']
         if limit.get('pending'):
             return 'multi_node'
         return 'repartition' if limit.get('repartition') else 'blocked'
 
-    counts = Counter(result(records[path], limits.get(task, {}).get(path))
+    counts = Counter(result(path, limits.get(task, {}).get(path))
                      for task in titles for path in TASK_SOURCES[task])
     base = lock['repository'] + '/blob/' + lock['commit'] + '/'
     lines = [
@@ -239,9 +289,26 @@ def render(titles, lock, limits, english):
         '',
         ('Rebuild the source inventory with `python tools/cuda_resource_audit.py --capture /path/to/pinned-ms-swift`, then regenerate the paired pages with `python tools/support_matrix.py --update`.'
          if english else '重建清单时，先用 `python tools/cuda_resource_audit.py --capture /path/to/pinned-ms-swift` 读取固定上游，然后运行 `python tools/support_matrix.py --update` 生成中英文页面。'),
+        '',
+        ('The 202 former preflight entries now include starting GPU counts and the assumptions or missing measurements. '
+         'A range is a planning interval. Choose a valid TP/EP/PP/SP/DP combination inside it. '
+         'For BF16, weights alone take about 1.86 GiB per billion parameters. '
+         'For full Adam, use DeepSpeed ZeRO-3 model states of roughly 18 bytes per parameter plus layer gathers, '
+         'or Megatron distributed optimizer states of roughly 6 + 12/DP bytes per local model-parallel parameter. '
+         'Then budget activations, evaluation, saving and co-resident models. '
+         '[DeepSpeed](https://deepspeed.readthedocs.io/en/latest/memory.html) · '
+         '[Megatron Core](https://docs.nvidia.com/megatron/dist-optimizer) · '
+         '[vLLM KV cache](https://docs.vllm.ai/en/stable/configuration/optimization/)'
+         if english else
+         '原 202 条显存预检项已补充起测卡数、前提或缺失数据。区间用来规划，实际卡数要符合 TP/EP/PP/SP/DP 的整除约束。'
+         'BF16 权重每十亿参数约 1.86 GiB。全参 Adam 的 ZeRO-3 模型状态按约 18 字节/参数加层聚合估算。'
+         'Megatron 默认 BF16 分布式优化器按模型并行分片内每参数约 6 + 12/DP 字节估算，另计激活、评估、保存及同时驻留的模型。'
+         '[DeepSpeed](https://deepspeed.readthedocs.io/en/latest/memory.html) · '
+         '[Megatron Core](https://docs.nvidia.com/megatron/dist-optimizer) · '
+         '[vLLM KV 缓存](https://docs.vllm.ai/en/stable/configuration/optimization/)'),
         '', '| ' + ('Assessment | Scripts' if english else '适配判断 | 脚本数') + ' |', '|---|---:|',
     ]
-    lines.extend(f'| {labels[lang]} | {counts[key]} |' for key, labels in LABELS.items())
+    lines.extend(f'| {labels[lang]} | {counts[key]} |' for key, labels in LABELS.items() if counts[key])
     for task, title in titles.items():
         lines += ['', '## ' + title['en' if english else 'zh'], '',
                   '| ' + ('Script | Model and launch facts | Assessment' if english else '脚本 | 模型与启动参数 | 适配判断') + ' |',
@@ -250,8 +317,12 @@ def render(titles, lock, limits, english):
             row = records[path]
             limits_for_task = limits.get(task, {})
             limit = limits_for_task.get(path)
-            status = result(row, limit)
-            if limit:
+            status = result(path, limit)
+            estimate = estimates['scripts'].get(path)
+            if estimate:
+                note = estimates['basis'][estimate['basis']]['en' if english else 'zh']
+                note = f"**{estimate_cards(estimate, english)}**. {note}"
+            elif limit:
                 note = limit['en' if english else 'zh']
             elif status == 'preflight':
                 note = preflight_note(row['facts'], english)

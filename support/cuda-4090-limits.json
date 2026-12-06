@@ -142,6 +142,11 @@
     "zh": "缓存阶段之后，Megatron 用 Qwen3-VL-30B 做全参 DPO。训练权重、独立参考权重、FP32 梯度缓冲及未卸载的 Adam 状态同时占用 GPU，超过 8 卡。",
     "en": "After caching, Megatron runs full DPO on Qwen3-VL-30B. The training and separate reference weights, FP32 gradient buffers, and remaining Adam states together exceed eight cards."
   },
+  "examples/train/cached_dataset/vlm.sh": {
+    "zh": "仅 [Omni 文本配置](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) 的 28 层及两套词表矩阵已约 7.6B。八卡 ZeRO-2 每 rank 的 BF16 权重加分片 FP32 主权重/Adam 矩约 24.8 GiB，尚未计视觉音频权重和梯度。",
+    "en": "The 28-layer [Omni text configuration](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) plus two vocabulary matrices has about 7.6B parameters. At eight GPUs, replicated BF16 weights and sharded FP32 master weights/Adam moments already need about 24.8 GiB/rank before vision/audio weights or gradients.",
+    "preflight_estimate": true
+  },
   "examples/train/flash_attention_3/transformers.sh": {
     "zh": "原命令显式选择 FlashAttention 3，需要 Hopper。",
     "en": "The command explicitly selects FlashAttention 3, which requires Hopper."
@@ -261,5 +266,10 @@
   "examples/train/rlhf/ppo/full.sh": {
     "zh": "Swift 同时训练 8B 策略和由奖励 checkpoint 初始化的 8B 价值模型。两者的 BF16 权重、梯度、FP32 主权重及 Adam 矩保守估算已约 238 GiB，尚未计冻结的参考模型和奖励模型。",
     "en": "Swift learns both an 8B policy and an 8B value model initialized from the reward checkpoint. Their weights, gradients, FP32 master weights and Adam moments alone conservatively total about 238 GiB, before the frozen reference and reward models."
+  },
+  "examples/train/rlhf/ppo/lora.sh": {
+    "zh": "策略和价值模型各约 8B BF16，ZeRO-2 下两份完整底座同卡约 30 GiB，未计冻结奖励模型。需要共享底座或 ZeRO-3 等能分片权重的方案。",
+    "en": "Policy and value each use an approximately 8B BF16 base. With ZeRO-2 they replicate together at around 30 GiB per rank before the frozen reward model. Use weight sharding or a validated shared-base design.",
+    "preflight_estimate": true
   }
 }
