@@ -52,7 +52,7 @@
     "tracked_diff_sha256": "6a6c381719d7c9b8bb08d598d78c3f41ac70d13269269534c561a238114a0d97"
   },
   "current_runtime_source_sha256": {
-    "jittor_ms_swift/__init__.py": "c19dc6e69b4ffb57e20cbfb8107bd5c328f05163c49f29f6907e38b8df991add",
+    "jittor_ms_swift/__init__.py": "085346b5729f1112a24e202ee874b6f3f33ad78a16ae35a7f5e0213d3e757c41",
     "jittor_ms_swift/audio_inputs.py": "fddac72432fa66e936efd1c913ab0370e11ad873e666db314c511adb03253567",
     "jittor_ms_swift/awq_jittor_cpu.py": "b8b678b84b3a8fc76a8769de2eda1d677dab8bf1c4da783d22bd5985952cf404",
     "jittor_ms_swift/janus_inputs.py": "1c1a4dc99ed93ddd99b0079cb70d8cef8bdffd296f721c182ac459e373a70f9f"
