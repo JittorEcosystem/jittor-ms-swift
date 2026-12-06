@@ -8,8 +8,8 @@ version = "2.0.0.dev1+cpu.quick.teacher.math"
 description = "Explicit matched CPU dependency recipe for original teacher top-k and MathAccuracy utility tests"
 requires-python = ">=3.10"
 dependencies = [
-  "jittor @ git+file:///data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-Core3e45-CPU-complete-normal-VCS-sources-20261206-v1/core_compat@356098d418e0dc6fee72b319c875460fc1eaf946",
-  "jittor-compat @ git+file:///data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-Core3e45-CPU-complete-normal-VCS-sources-20261206-v1/core_compat@356098d418e0dc6fee72b319c875460fc1eaf946#subdirectory=compat",
+  "jittor @ git+file:///data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-Core5ca-CPU-complete-normal-VCS-sources-20261206-v1/core_compat@5ca3f81835542e533d3c96d63e68def471828547",
+  "jittor-compat @ git+file:///data6/cgq/codex-ms-swift-Core-Janus-20261130-v1/_state/Root-current-CPU-support-completion-20261201-v1/Root-Core5ca-CPU-complete-normal-VCS-sources-20261206-v1/core_compat@5ca3f81835542e533d3c96d63e68def471828547#subdirectory=compat",
   "ms-swift @ git+file:///data6/cgq/jittor-lab/worktrees/codex-ms-swift-reward-save-tied-keys-20261206-v1@673675290bc483048fd71fa2a60a8e996d9af92c",
   "transformers==5.4.0",
   "peft==0.18.1",
