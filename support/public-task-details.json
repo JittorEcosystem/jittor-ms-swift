@@ -795,6 +795,21 @@
       "result": "完成 1,250 次更新和 25 次评估，372 个 LoRA 张量发生有限且非零的变化，后端回退为零",
       "levels": "单卡训练流程、按步指标对照、评估及 checkpoint 恢复",
       "limit": "第 100 步恢复后使用专用 CUDA 深度卷积，覆盖登记配置"
+    },
+    {
+      "task": "examples/models/ovis2",
+      "id": "ovis2-official-cuda",
+      "device": "cuda",
+      "source": "cuda-evidence/ovis2-official-cuda.json",
+      "model": "AIDC-AI/Ovis2.5-2B",
+      "input": "官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条",
+      "precision": "单张 RTX 4090，BF16 LoRA",
+      "version": "Swift ff512877，Transformers 4.51.3，任务局部 Jittor 2.0.2",
+      "reference": "独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估",
+      "tool": "固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验",
+      "result": "完成 1,250 次更新和 25 次评估，392 个 LoRA 张量发生有限且非零的变化，后端回退为零",
+      "levels": "单卡训练流程、按步指标对照、评估及 checkpoint 保存",
+      "limit": "冻结视觉塔逐图执行，保留原 FlashAttention 与 padding-free 配置"
     }
   ]
 }

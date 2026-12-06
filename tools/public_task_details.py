@@ -7,6 +7,17 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ('model', 'input', 'precision', 'version', 'reference', 'tool',
           'result', 'levels', 'limit')
 ENGLISH = {
+    'ovis2-official-cuda': (
+        'AIDC-AI/Ovis2.5-2B',
+        'Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation samples',
+        'BF16 LoRA on one RTX 4090',
+        'Swift ff512877, Transformers 4.51.3 and task-local Jittor 2.0.2',
+        'Independent native PyTorch CUDA epoch on the same task with 25 evaluations',
+        'Pinned train.sh, runtime audit, per-step comparison and checkpoint validation',
+        'Completed 1,250 updates and 25 evaluations, with 392 finite nonzero LoRA tensor changes and zero backend fallbacks',
+        'Single-GPU training, metric comparison, evaluation and checkpoint saving',
+        'The frozen vision encoder processes images separately while preserving the recorded FlashAttention and padding-free configuration',
+    ),
     'minicpmv-official-cuda': (
         'OpenBMB/MiniCPM-V-4.6',
         'Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation samples',
@@ -503,6 +514,7 @@ def load_details(task_keys):
             r'https://api.github.com/repos/JittorEcosystem/jittor-ms-swift/git/blobs/[0-9a-f]{40}',
             row['source'])
         local_evidence = (row['id'], row['source']) in {
+            ('ovis2-official-cuda', 'cuda-evidence/ovis2-official-cuda.json'),
             ('minicpmv-official-cuda', 'cuda-evidence/minicpmv-official-cuda.json'),
             ('deepseek-vl2-official-cuda', 'cuda-evidence/deepseek-vl2-official-cuda.json'),
             ('activation-offload-qwen3-8b', 'cuda-evidence/activation-cpu-offload-qwen3-8b.md'),

@@ -4419,9 +4419,41 @@ Limit: The run resumed at step 100 with a CUDA depthwise convolution for the rec
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | Ovis2.5-2B BF16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [Ovis2 CUDA evidence](cuda-evidence/ovis2-official-cuda.en.md) | One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+
+Previously published selected entrypoint evidence (bounded to each linked configuration):
+
+| Official entrypoint | Published result |
+|---|---|
+| [`examples/models/ovis2/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/ovis2/train.sh) | [Verified](cuda-evidence/ovis2-official-cuda.en.md) |
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| `ovis2-official-cuda` | AIDC-AI/Ovis2.5-2B, Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation samples, BF16 LoRA on one RTX 4090, Swift ff512877, Transformers 4.51.3 and task-local Jittor 2.0.2 | Independent native PyTorch CUDA epoch on the same task with 25 evaluations | Single-GPU training, metric comparison, evaluation and checkpoint saving; The frozen vision encoder processes images separately while preserving the recorded FlashAttention and padding-free configuration |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| `ovis2-official-cuda` | Pinned train.sh, runtime audit, per-step comparison and checkpoint validation | Completed 1,250 updates and 25 evaluations, with 392 finite nonzero LoRA tensor changes and zero backend fallbacks; [batch summary](#adaptation-execution-ovis2-official-cuda) |
+
+<a id="adaptation-execution-ovis2-official-cuda"></a>
+
+### Selected adapted batch: ovis2-official-cuda
+
+Actual selected result: Completed 1,250 updates and 25 evaluations, with 392 finite nonzero LoRA tensor changes and zero backend fallbacks. Single-GPU training, metric comparison, evaluation and checkpoint saving.
+
+Configuration: AIDC-AI/Ovis2.5-2B; Official handwritten LaTeX OCR subset, 19,987 training and 13 evaluation samples; BF16 LoRA on one RTX 4090; Swift ff512877, Transformers 4.51.3 and task-local Jittor 2.0.2.
+
+Reference and tolerance: Independent native PyTorch CUDA epoch on the same task with 25 evaluations.
+
+Actual tool / command boundary: Pinned train.sh, runtime audit, per-step comparison and checkpoint validation.
+
+Limit: The frozen vision encoder processes images separately while preserving the recorded FlashAttention and padding-free configuration.
+
+[Bounded local evidence](cuda-evidence/ovis2-official-cuda.json). The raw run logs remain outside this repository; a source link is provenance, not a replacement for execution evidence.
 
 <a id="examples-models-paddle-ocr"></a>
 
