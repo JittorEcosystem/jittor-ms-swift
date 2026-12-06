@@ -1741,7 +1741,19 @@
       "devices": {}
     },
     "examples/models/ovis2": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Ovis2.5-2B",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/paddle_ocr": {
       "devices": {
