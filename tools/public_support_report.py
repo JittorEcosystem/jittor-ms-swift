@@ -367,6 +367,8 @@ def cuda_4090_lines(key, rows, lock, english):
         url = task_url(path, lock)
         if row.get('pending'):
             label = 'Multi-node allocation pending' if english else '多机资源待确认'
+        elif row.get('repartition'):
+            label = 'Original GPU layout needs adjustment' if english else '原并行配置需调整'
         else:
             label = 'Insufficient hardware' if english else '硬件资源不足'
         reason = row[language]
@@ -382,8 +384,8 @@ def support(registry,titles,lock,english):
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.' if english else '设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。'),'',
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
-           ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory bound or require an unavailable CUDA kernel. Unmarked scripts still need runtime verification.'
-            if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。仅标注模型与配方超出显存下界，或需要本机不具备的 CUDA 内核的脚本。未标注的脚本仍需实跑验证。'),'',
+           ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory bound or require an unavailable CUDA kernel. Layout notes flag scripts that need a different GPU split. Unmarked scripts still need runtime verification.'
+            if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。仅标注模型与配方超出显存下界，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
@@ -412,13 +414,18 @@ def support(registry,titles,lock,english):
                 target = 'adaptation-execution-qwen3-reasoning-parser-201895'
             cell = '['+value+'](validation'+suffix+'.md#'+target+')'
             if dev == 'cuda' and key in limits:
-                for pending in (False, True):
-                    paths = [path for path, row in limits[key].items()
-                             if bool(row.get('pending')) == pending]
+                for kind in ('blocked', 'repartition', 'pending'):
+                    paths = [
+                        path for path, row in limits[key].items()
+                        if (kind == 'blocked' and not row.get('pending') and not row.get('repartition'))
+                        or (kind != 'blocked' and row.get(kind))
+                    ]
                     if not paths:
                         continue
-                    if pending:
+                    if kind == 'pending':
                         label = f'{len(paths)} multi-node pending' if english else f'{len(paths)} 个多机待确认'
+                    elif kind == 'repartition':
+                        label = f'{len(paths)} GPU layouts need adjustment' if english else f'{len(paths)} 个原并行配置需调整'
                     else:
                         label = f'{len(paths)} scripts exceed resources' if english else f'{len(paths)} 个脚本资源不足'
                     resource_link = f'validation{suffix}.md#cuda-4090-{anchor(key)}'

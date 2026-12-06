@@ -337,6 +337,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 官方脚本 | RTX 4090 × ≤8 | 原因 |
 |---|---|---|
 | [`examples/train/full/qwen2_5_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/qwen2_5_32b.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | 原并行配置需调整 | Qwen2.5-7B-Instruct BF16 全参，原单卡即使只计权重和 BF16 梯度也超过 24 GiB。需改为多卡分片后预检。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -393,6 +394,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 |---|---|---|
 | [`examples/train/grpo/external/grpo_32b_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_32b_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
 | [`examples/train/grpo/external/grpo_7b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_7b.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/internal/vllm_72b_4gpu.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_72b_4gpu.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 55%，需增大 TP 并重算预算。 |
+| [`examples/train/grpo/internal/vllm_lora_qwenvl72b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_lora_qwenvl72b.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 50%，需增大 TP 并重算预算。 |
 | [`examples/train/grpo/multi_node/Qwen2_5_32B_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/Qwen2_5_32B_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
 | [`examples/train/grpo/multi_node/colocate_multi_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node1.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
 | [`examples/train/grpo/multi_node/colocate_multi_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node2.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
@@ -586,6 +589,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## vLLM 推理
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm)
+
+
+<a id="cuda-4090-examples-infer-vllm"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/infer/vllm/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mtp.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 149 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 90%，需增大 TP 并重算预算。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1721,6 +1733,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## 缓存数据集训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset)
+
+
+<a id="cuda-4090-examples-train-cached-dataset"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/cached_dataset/dpo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/dpo.sh) | 硬件资源不足 | 缓存阶段之后，Megatron 用 Qwen3-VL-30B 做全参 DPO。训练权重、独立参考权重、FP32 梯度缓冲及未卸载的 Adam 状态同时占用 GPU，超过 8 卡。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3765,6 +3786,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 | 官方脚本 | RTX 4090 × ≤8 | 原因 |
 |---|---|---|
+| [`examples/megatron/lora/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/mtp.sh) | 硬件资源不足 | [GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。 |
 | [`examples/megatron/lora/qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/qwen3_235b.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
@@ -4169,6 +4191,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4)
 
+
+<a id="cuda-4090-examples-models-gemma4"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/gemma4/diffusion_gemma.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/diffusion_gemma.sh) | 硬件资源不足 | [DiffusionGemma](https://huggingface.co/google/diffusiongemma-26B-A4B-it)共 25.2B 参数。ZeRO-2 在每卡保留完整 BF16 底座，约 46.9 GiB/卡。 |
+| [`examples/models/gemma4/gemma4_unified.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/gemma4_unified.sh) | 硬件资源不足 | Gemma 4 Unified 约 11.95B 参数，音视频输入使用轻量投影。原 Megatron 全参 Adam 配方无卸载，FP32 梯度缓冲、主权重、Adam 矩和 BF16 权重合计约 200 GiB。 |
+| [`examples/models/gemma4/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/mcore.sh) | 硬件资源不足 | Gemma 4 26B A4B 约 25.2B 总参数。冻结约 0.55B 的视觉编码器后，语言模型仍进行全参 Adam 更新，无卸载，仅两份 FP32 优化器矩和 BF16 权重就超过八卡预算。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -4181,6 +4214,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## GLM-4.6V 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v)
+
+
+<a id="cuda-4090-examples-models-glm-4-6v"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/glm-4.6v/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v/mcore.sh) | 硬件资源不足 | [GLM-4.6V](https://huggingface.co/zai-org/GLM-4.6V) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4400,6 +4442,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 官方脚本 | RTX 4090 × ≤8 | 原因 |
 |---|---|---|
 | [`examples/models/qwen3_5/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/fp8.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/models/qwen3_5/packing.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/packing.sh) | 硬件资源不足 | Qwen3.5-35B 全参训练保留 BF16 底座、FP32 梯度缓冲，以及未卸载的约 36% Adam 状态。冻结视觉组件后仍超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4413,6 +4456,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Qwen3-Next 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next)
+
+
+<a id="cuda-4090-examples-models-qwen3-next"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_next/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mcore.sh) | 原并行配置需调整 | [模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。 |
+| [`examples/models/qwen3_next/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mtp.sh) | 原并行配置需调整 | [模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
