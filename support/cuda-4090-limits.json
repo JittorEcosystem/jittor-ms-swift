@@ -1,0 +1,183 @@
+{
+  "examples/infer/sglang/distill_qwen3_235b.sh": {
+    "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
+    "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
+  },
+  "examples/megatron/base_to_chat.sh": {
+    "zh": "Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。",
+    "en": "Qwen2.5-14B full Megatron Adam training without offload. Weights, gradients, FP32 master weights and Adam moments total at least about 209 GiB even with BF16 gradients."
+  },
+  "examples/megatron/benchmark/deepspeed.sh": {
+    "zh": "Qwen2.5-14B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 45.6 GiB，还未计梯度。",
+    "en": "Qwen2.5-14B BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 45.6 GiB per GPU, before gradients."
+  },
+  "examples/megatron/dense/72b_offload.sh": {
+    "zh": "Qwen2.5-72B 全参。CPU 接管优化器状态，GPU 仍持有 BF16 权重和梯度缓冲。即使都按 2 字节计也约 268 GiB。",
+    "en": "Qwen2.5-72B full training offloads the optimizer. GPU BF16 weights and gradient buffers alone require about 268 GiB even at two bytes each."
+  },
+  "examples/megatron/dense/qwen3_32b.sh": {
+    "zh": "Qwen3-32B Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 238 GiB，超过 8 卡总显存。",
+    "en": "Qwen3-32B full Megatron training uses default Adam with no optimizer offload. Its two FP32 Adam moments alone require about 238 GiB, above the total memory of eight cards."
+  },
+  "examples/megatron/fp8/benchmark.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/megatron/fp8/llm.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/megatron/fp8/lora.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/megatron/fp8/quant.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/megatron/fp8/vlm.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/megatron/lora/qwen3_235b.sh": {
+    "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
+    "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
+  },
+  "examples/megatron/mcore_bridge/full/moe.sh": {
+    "zh": "Qwen3-30B-A3B-Instruct-2507 Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。",
+    "en": "Qwen3-30B-A3B-Instruct-2507 full Megatron training uses default Adam with no optimizer offload. Its two FP32 Adam moments alone require about 224 GiB, above the total memory of eight cards."
+  },
+  "examples/megatron/moe/deepseek_v3.sh": {
+    "zh": "Moonlight-16B-A3B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 238 GiB。",
+    "en": "Moonlight-16B-A3B full Megatron Adam training without offload. Weights, gradients, FP32 master weights and Adam moments total at least about 238 GiB even with BF16 gradients."
+  },
+  "examples/megatron/moe/qwen3_moe.sh": {
+    "zh": "Qwen3-30B-A3B-Base Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。",
+    "en": "Qwen3-30B-A3B-Base full Megatron training uses default Adam with no optimizer offload. Its two FP32 Adam moments alone require about 224 GiB, above the total memory of eight cards."
+  },
+  "examples/megatron/multi-node/node1.sh": {
+    "zh": "Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。",
+    "en": "Qwen2.5-14B full Megatron Adam training without offload. Weights, gradients, FP32 master weights and Adam moments total at least about 209 GiB even with BF16 gradients."
+  },
+  "examples/megatron/multi-node/node2.sh": {
+    "zh": "Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。",
+    "en": "Qwen2.5-14B full Megatron Adam training without offload. Weights, gradients, FP32 master weights and Adam moments total at least about 209 GiB even with BF16 gradients."
+  },
+  "examples/megatron/multimodal/moe/full_dpo_offload.sh": {
+    "zh": "InternVL3.5-30B 全参 DPO 同时加载策略和参考模型，视觉与对齐层冻结。未卸载的语言模型 Adam 状态加上策略、梯度缓冲及独立参考权重，超过 8 卡预算。",
+    "en": "InternVL3.5-30B full DPO loads separate policy and reference weights, with vision and aligner layers frozen. Policy, gradient buffers, reference weights, and the remaining language-model Adam states exceed eight cards."
+  },
+  "examples/megatron/rlhf/dpo/moe.sh": {
+    "zh": "Qwen3-30B 全参 DPO。训练权重、FP32 梯度缓冲及独立参考权重约 224 GiB，即使优化器全部卸载也超限。",
+    "en": "Qwen3-30B full DPO. Training weights, FP32 gradient buffers, and the separate reference weights need about 224 GiB even with the optimizer fully offloaded."
+  },
+  "examples/models/llama4/mcore.sh": {
+    "zh": "Llama 4 Scout LoRA 的底座仍须加载约 109B 总参数。原 Megatron 配方无参数卸载或量化，BF16 权重约 203 GiB。",
+    "en": "Llama 4 Scout LoRA still loads the base model’s approximately 109B total parameters. With no parameter offload or quantization in this Megatron recipe, BF16 weights need about 203 GiB."
+  },
+  "examples/models/nemotron/lora_sft_hf.sh": {
+    "zh": "30B BF16 LoRA + ZeRO-2。完整权重在每个 rank 复制，每卡仅底座权重约 56 GiB。",
+    "en": "30B BF16 LoRA with ZeRO-2 replicates the full base weights, about 56 GiB per GPU."
+  },
+  "examples/models/qwen3_5/fp8.sh": {
+    "zh": "Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。",
+    "en": "Transformer Engine FP8 block scaling requires Hopper or newer."
+  },
+  "examples/models/qwen3_vl/mcore.sh": {
+    "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
+    "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
+  },
+  "examples/models/qwen3_vl/mcore_full.sh": {
+    "zh": "30B 级 BF16 全参训练，Adam 仅卸载 20%。以 30B 估算，权重加留在 GPU 的两份 FP32 Adam 矩约 235 GiB，超过 8 卡总显存。",
+    "en": "30B-class BF16 full training offloads only 20% of Adam. At 30B parameters, weights plus both remaining FP32 Adam moments total about 235 GiB, above the capacity of eight cards."
+  },
+  "examples/models/qwen3_vl/transformers.sh": {
+    "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
+    "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
+  },
+  "examples/train/flash_attention_3/transformers.sh": {
+    "zh": "原命令显式选择 FlashAttention 3，需要 Hopper。",
+    "en": "The command explicitly selects FlashAttention 3, which requires Hopper."
+  },
+  "examples/train/full/qwen2_5_32b.sh": {
+    "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
+    "en": "Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards."
+  },
+  "examples/train/grpo/external/grpo_32b_full.sh": {
+    "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
+    "en": "Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards."
+  },
+  "examples/train/grpo/external/grpo_7b.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/grpo/multi_node/Qwen2_5_32B_full.sh": {
+    "zh": "Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。",
+    "en": "Qwen2.5-32B BF16 full training with ZeRO-3 and no offload. The two FP32 Adam moments alone need about 238 GiB, above the total memory of eight cards."
+  },
+  "examples/train/grpo/multi_node/colocate_multi_node1.sh": {
+    "zh": "Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-Math-7B BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/grpo/multi_node/colocate_multi_node2.sh": {
+    "zh": "Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-Math-7B BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/grpo/multi_node/server_multi_node.sh": {
+    "zh": "原部署包含两个 rollout 节点和两个训练节点，共 16 卡。需确认能否在 8 卡内重新分配两类进程并保留多机通信。",
+    "en": "The original layout uses 16 GPUs across two rollout and two training nodes. Confirm whether both roles can be redistributed within eight GPUs while retaining cross-node communication.",
+    "pending": true
+  },
+  "examples/train/grpo/multi_node/train_dlc.sh": {
+    "zh": "原多机布局每节点 8 卡。需确认 DLC 能否按更少的每节点卡数联合分配，且 rollout 张量并行仍为 4。",
+    "en": "The original multi-node layout uses eight GPUs per node. Confirm a joint DLC allocation with fewer GPUs per node that still supports rollout TP=4.",
+    "pending": true
+  },
+  "examples/train/moe/llama4.sh": {
+    "zh": "Llama 4 Scout BF16 LoRA + ZeRO-3，无参数卸载。约 109B 总参数，仅 BF16 权重约 203 GiB，超过 8 卡总显存。",
+    "en": "Llama 4 Scout BF16 LoRA with ZeRO-3 and no parameter offload. About 109B total parameters require about 203 GiB for the weights alone, above the total memory of eight cards."
+  },
+  "examples/train/multi-node/accelerate/train_node1.sh": {
+    "zh": "2 节点 × 4 卡，需确认联合分配和节点间通信。",
+    "en": "Two nodes with four GPUs each. Confirm joint allocation and inter-node communication.",
+    "pending": true
+  },
+  "examples/train/multi-node/accelerate/train_node2.sh": {
+    "zh": "2 节点 × 4 卡，需确认联合分配和节点间通信。",
+    "en": "Two nodes with four GPUs each. Confirm joint allocation and inter-node communication.",
+    "pending": true
+  },
+  "examples/train/multi-node/deepspeed/train.sh": {
+    "zh": "原 hostfile 配置 2 节点 × 2 卡，需确认联合分配和节点间通信。",
+    "en": "The supplied hostfile uses two nodes with two GPUs each. Confirm joint allocation and inter-node communication.",
+    "pending": true
+  },
+  "examples/train/multi-node/dlc/train.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/multi-node/swift/train_node1.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/multi-node/swift/train_node2.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/multi-node/torchrun/train_node1.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/multi-node/torchrun/train_node2.sh": {
+    "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
+    "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/on_policy_distillation.sh": {
+    "zh": "Qwen3-8B-Base BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 26.1 GiB，还未计梯度。",
+    "en": "Qwen3-8B-Base BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 26.1 GiB per GPU, before gradients."
+  },
+  "examples/train/rlhf/ppo/full.sh": {
+    "zh": "Swift 同时训练 8B 策略和由奖励 checkpoint 初始化的 8B 价值模型。两者的 BF16 权重、梯度、FP32 主权重及 Adam 矩保守估算已约 238 GiB，尚未计冻结的参考模型和奖励模型。",
+    "en": "Swift learns both an 8B policy and an 8B value model initialized from the reward checkpoint. Their weights, gradients, FP32 master weights and Adam moments alone conservatively total about 238 GiB, before the frozen reference and reward models."
+  }
+}

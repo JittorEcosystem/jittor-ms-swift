@@ -343,13 +343,47 @@ def quantization_coverage():
     return len(published), len(official), pending
 
 
+def cuda_4090_limits(titles):
+    from task_sources import TASK_SOURCES
+
+    audited = json.loads((ROOT / 'support/cuda-4090-limits.json').read_text())
+    owners = {path: task for task in titles for path in TASK_SOURCES.get(task, ())}
+    missing = audited.keys() - owners.keys()
+    if missing:
+        raise ValueError(f'CUDA resource notes lack a public task: {sorted(missing)}')
+    by_task = {}
+    for path, row in audited.items():
+        by_task.setdefault(owners[path], {})[path] = row
+    return by_task
+
+
+def cuda_4090_lines(key, rows, lock, english):
+    language = 'en' if english else 'zh'
+    lines = ['', '<a id="cuda-4090-' + anchor(key) + '"></a>', '',
+             '### ' + ('RTX 4090 original configurations' if english else 'RTX 4090 原配置限制'), '',
+             '| ' + ('Official script | RTX 4090 × ≤8 | Reason' if english else '官方脚本 | RTX 4090 × ≤8 | 原因') + ' |',
+             '|---|---|---|']
+    for path, row in rows.items():
+        url = task_url(path, lock)
+        if row.get('pending'):
+            label = 'Multi-node allocation pending' if english else '多机资源待确认'
+        else:
+            label = 'Insufficient hardware' if english else '硬件资源不足'
+        reason = row[language]
+        lines.append(f'| [`{path}`]({url}) | {label} | {reason} |')
+    return lines + ['']
+
+
 def support(registry,titles,lock,english):
     suffix='.en' if english else ''
     total=unit_totals(registry['unit_tests'])
+    limits = cuda_4090_limits(titles)
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.' if english else '设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。'),'',
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
+           ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory bound or require an unavailable CUDA kernel. Unmarked scripts still need runtime verification.'
+            if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。仅标注模型与配方超出显存下界，或需要本机不具备的 CUDA 内核的脚本。未标注的脚本仍需实跑验证。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
@@ -376,7 +410,24 @@ def support(registry,titles,lock,english):
                     and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'tested'):
                 value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
                 target = 'adaptation-execution-qwen3-reasoning-parser-201895'
-            cells.append('['+value+'](validation'+suffix+'.md#'+target+')')
+            cell = '['+value+'](validation'+suffix+'.md#'+target+')'
+            if dev == 'cuda' and key in limits:
+                for pending in (False, True):
+                    paths = [path for path, row in limits[key].items()
+                             if bool(row.get('pending')) == pending]
+                    if not paths:
+                        continue
+                    if pending:
+                        label = f'{len(paths)} multi-node pending' if english else f'{len(paths)} 个多机待确认'
+                    else:
+                        label = f'{len(paths)} scripts exceed resources' if english else f'{len(paths)} 个脚本资源不足'
+                    resource_link = f'validation{suffix}.md#cuda-4090-{anchor(key)}'
+                    scripts = []
+                    for path in paths:
+                        name = path.removeprefix(key + '/') if path.startswith(key + '/') else path.removeprefix('examples/')
+                        scripts.append(f'[`{name}`]({task_url(path, lock)})')
+                    cell += f'<br>[{label}]({resource_link}) · ' + ', '.join(scripts)
+            cells.append(cell)
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
             task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
@@ -478,10 +529,15 @@ def validation(registry,titles,lock,english):
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
     lines+=unit_lines(registry,english)
     details=load_details(set(titles))
+    limits = cuda_4090_limits(titles)
     for key,title in titles.items():
         task_details=[row for row in details if row['task']==key]
         lines+=['<a id="'+anchor(key)+'"></a>','','## '+title['en' if english else 'zh'],'',
                 '['+('Official example' if english else '官方示例')+']('+task_url(key,lock)+')','',
+                ]
+        if key in limits:
+            lines += cuda_4090_lines(key, limits[key], lock, english)
+        lines += [
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
