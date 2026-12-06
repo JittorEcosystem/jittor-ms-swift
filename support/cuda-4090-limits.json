@@ -3,6 +3,10 @@
     "zh": "235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。",
     "en": "Unquantized 235B BF16 weights require about 438 GiB. With no parameter offload in the recipe, this exceeds about 192 GiB across eight cards."
   },
+  "examples/infer/sglang/mtp.sh": {
+    "zh": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 为 106B。原 SGLang MTP 命令未量化或卸载，BF16 权重约 197.4 GiB，超出八卡总显存。",
+    "en": "[GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) has 106B parameters. The original SGLang MTP launch uses no quantization or offload. The BF16 weights alone require about 197.4 GiB."
+  },
   "examples/infer/vllm/mtp.sh": {
     "zh": "原 vLLM TP=4，完整 BF16 权重约 149 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 90%，需增大 TP 并重算预算。",
     "en": "The original vLLM TP=4 divides about 149 GiB of BF16 weights across four GPUs, exceeding 24 GiB per GPU. The original engine budget is 90% of device memory. Increase TP and reassess the budget.",
@@ -158,6 +162,26 @@
   "examples/train/grpo/external/grpo_7b.sh": {
     "zh": "Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。",
     "en": "Qwen2.5-7B-Instruct BF16 full training with ZeRO-2 and no offload. At eight GPUs, replicated low-precision weights plus sharded master weights and Adam moments already require about 24.8 GiB per GPU, before gradients."
+  },
+  "examples/train/grpo/external/moe_full.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together.",
+    "repartition": true
+  },
+  "examples/train/grpo/external/moe_lora.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/moe_full.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
+    "repartition": true
+  },
+  "examples/train/grpo/internal/moe_lora.sh": {
+    "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
+    "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
+    "repartition": true
   },
   "examples/train/grpo/internal/vllm_72b_4gpu.sh": {
     "zh": "原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 55%，需增大 TP 并重算预算。",

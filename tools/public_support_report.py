@@ -380,13 +380,14 @@ def support(registry,titles,lock,english):
     suffix='.en' if english else ''
     total=unit_totals(registry['unit_tests'])
     limits = cuda_4090_limits(titles)
+    audit_link = '[RTX 4090 audit by script](cuda-4090-audit.en.md)' if english else '[RTX 4090 全量逐脚本盘点](cuda-4090-audit.md)'
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.' if english else '设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。'),'',
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory bound or require an unavailable CUDA kernel. Layout notes flag scripts that need a different GPU split. Unmarked scripts still need runtime verification.'
             if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。仅标注模型与配方超出显存下界，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
-           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
+           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
     lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | ['+unit+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) |')
@@ -992,10 +993,17 @@ def validation(registry,titles,lock,english):
     return '\n'.join(lines)+'\n'
 
 def render(update=False):
+    from cuda_resource_audit import render as render_cuda_audit
+
     registry,titles,lock=inputs()
+    limits = cuda_4090_limits(titles)
     for english in (False,True):
         suffix='.en' if english else ''
-        for name,content in [('support',support(registry,titles,lock,english)),('validation',validation(registry,titles,lock,english))]:
+        for name,content in [
+            ('support',support(registry,titles,lock,english)),
+            ('validation',validation(registry,titles,lock,english)),
+            ('cuda-4090-audit',render_cuda_audit(titles,lock,limits,english)),
+        ]:
             path=ROOT/'docs'/(name+suffix+'.md')
             if update:path.write_text(content)
             elif path.read_text()!=content:raise ValueError('Stale public '+name+' page: '+path.name)
