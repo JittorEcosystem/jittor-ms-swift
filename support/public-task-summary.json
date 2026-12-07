@@ -1679,7 +1679,19 @@
       }
     },
     "examples/notebook/qwen2vl-ocr": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2-VL-2B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/megatron/benchmark": {
       "devices": {}

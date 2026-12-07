@@ -42,6 +42,7 @@ HUNYUAN_OCR_TASK = 'examples/models/hunyuan_ocr'
 HUNYUAN_OCR_EVIDENCE = 'hunyuan-ocr-216655'
 PADDLE_OCR_TASK = 'examples/models/paddle_ocr'
 PADDLE_OCR_EVIDENCE = 'paddleocr-vl16-215899'
+OCR_NOTEBOOK_TASK = 'examples/notebook/qwen2vl-ocr'
 GROUNDING_NOTEBOOK_TASK = 'examples/notebook/qwen2_5-vl-grounding'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
@@ -169,6 +170,10 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
     ],
+    OCR_NOTEBOOK_TASK: [
+        (f'{OCR_NOTEBOOK_TASK}/{name}', 'ocr-notebook-cuda.en.md')
+        for name in ('ocr-sft.ipynb', 'infer.ipynb')
+    ],
     SELF_COGNITION_TASK: [
         (f'{SELF_COGNITION_TASK}/{name}', SELF_COGNITION_EVIDENCE)
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb')
@@ -238,6 +243,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    OCR_NOTEBOOK_TASK,
     LMDEPLOY_TASK,
     EMBEDDING_INFER_TASK,
     EMBEDDING_SERVICE_TASK,
@@ -315,7 +321,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR','Qwen3-TTS-12Hz-1.7B-Base'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-2B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR','Qwen3-TTS-12Hz-1.7B-Base'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang','transformers'):
                     raise ValueError('Unknown public backend')
@@ -906,6 +912,12 @@ def validation(registry,titles,lock,english):
                 evidence = f'[{label}](cuda-evidence/{page})'
                 boundary = ('One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations.'
                             if english else '单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。')
+            if dev == 'cuda' and key == OCR_NOTEBOOK_TASK and record['status'] == 'tested':
+                suffix = '.en.md' if english else '.md'
+                label = 'OCR Notebook CUDA evidence' if english else '文字识别 Notebook CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/ocr-notebook-cuda{suffix})'
+                boundary = ('One RTX 4090 for each stage. One training epoch on the original LaTeX OCR split, followed by fresh-process checkpoint reload and all ten Notebook predictions.'
+                            if english else '训练和推理分别使用单张 RTX 4090。完成原 LaTeX OCR 划分的一轮训练，独立进程重载最终检查点并完成 Notebook 十条预测。')
             if dev == 'cuda' and key == GROUNDING_NOTEBOOK_TASK and record['status'] == 'partial':
                 suffix = '.en.md' if english else '.md'
                 label = 'Notebook inference evidence' if english else 'Notebook 推理验收证据'
@@ -988,6 +1000,8 @@ def validation(registry,titles,lock,english):
             elif record['status']=='tested' and key==ACTIVATION_OFFLOAD_TASK and dev=='cuda':
                 boundary = ('Two optimizer steps passed with the same batches as native PyTorch, sharded model and optimizer readback, and fresh-process resume. Evidence covers the selected two-step configuration with its task-local runtime.'
                             if english else '同批输入通过两步 PyTorch 对照、模型和优化器分片读回及独立进程续训。证据限于选定的两步配置及其任务局部运行时。')
+            elif record['status'] == 'tested' and key == OCR_NOTEBOOK_TASK and dev == 'cuda':
+                pass  # The evidence above specifies the covered notebook cells.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
@@ -1024,7 +1038,7 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
-                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK) and not english:
+                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) and not english:
                     evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
@@ -1032,7 +1046,7 @@ def validation(registry,titles,lock,english):
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK) else (
+                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
                     'Bounded result' if english else '限定结果')
                 lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
             if key == AGENT_INFER_TASK:
@@ -1049,7 +1063,7 @@ def validation(registry,titles,lock,english):
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
-        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK):
+        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
                       '|---|---|---|---|']

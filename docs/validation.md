@@ -4126,10 +4126,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-VL-2B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [文字识别 Notebook CUDA 验收证据](cuda-evidence/ocr-notebook-cuda.md) | 训练和推理分别使用单张 RTX 4090。完成原 LaTeX OCR 划分的一轮训练，独立进程重载最终检查点并完成 Notebook 十条预测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/notebook/qwen2vl-ocr/ocr-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2vl-ocr/ocr-sft.ipynb) | [已验证](cuda-evidence/ocr-notebook-cuda.md) |
+| [`examples/notebook/qwen2vl-ocr/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2vl-ocr/infer.ipynb) | [已验证](cuda-evidence/ocr-notebook-cuda.md) |
 <a id="examples-megatron-benchmark"></a>
 
 ## Megatron 训练测速
