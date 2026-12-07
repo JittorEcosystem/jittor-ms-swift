@@ -243,6 +243,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    GROUNDING_NOTEBOOK_TASK,
     OCR_NOTEBOOK_TASK,
     LMDEPLOY_TASK,
     EMBEDDING_INFER_TASK,
@@ -918,12 +919,14 @@ def validation(registry,titles,lock,english):
                 evidence = f'[{label}](cuda-evidence/ocr-notebook-cuda{suffix})'
                 boundary = ('One RTX 4090 for each stage. One training epoch on the original LaTeX OCR split, followed by fresh-process checkpoint reload and all ten Notebook predictions.'
                             if english else '训练和推理分别使用单张 RTX 4090。完成原 LaTeX OCR 划分的一轮训练，独立进程重载最终检查点并完成 Notebook 十条预测。')
-            if dev == 'cuda' and key == GROUNDING_NOTEBOOK_TASK and record['status'] == 'partial':
+            if dev == 'cuda' and key == GROUNDING_NOTEBOOK_TASK and record['status'] == 'tested':
                 suffix = '.en.md' if english else '.md'
-                label = 'Notebook inference evidence' if english else 'Notebook 推理验收证据'
-                evidence = f'[{label}](cuda-evidence/grounding-notebook-cuda{suffix})'
-                boundary = ('Inference and box rendering completed on the pinned adapter’s 20-row COCO validation split, with a separate native CUDA run for comparison. The notebook training cell remains unverified.'
-                            if english else '使用原 adapter 的 COCO 20 条验证样本完成推理和画框，另有独立原生 CUDA 对照。Notebook 训练单元待验。')
+                train_label = 'Training and fresh-process reload' if english else '训练与独立重载验收'
+                infer_label = 'Original public adapter inference' if english else '原公开 adapter 推理验收'
+                evidence = (f'[{train_label}](cuda-evidence/grounding-notebook-training-cuda{suffix}) · '
+                            f'[{infer_label}](cuda-evidence/grounding-notebook-cuda{suffix})')
+                boundary = ('One RTX 4090 per stage. The original 124-step training completed and the final adapter was reloaded in a fresh process for all 20 validation requests and box rendering. The original public adapter has separate evidence.'
+                            if english else '各阶段单张 RTX 4090。原训练完成 124 步，独立进程重载最终 adapter，完成验证集 20 条推理和绘框。原公开 adapter 另有验收证据。')
             if dev == 'cuda' and key == 'examples/models/deepseek_ocr' and record['status'] == 'tested':
                 suffix = '.en.md' if english else '.md'
                 label = 'DeepSeek-OCR CUDA evidence' if english else 'DeepSeek-OCR CUDA 验收证据'
@@ -1002,6 +1005,8 @@ def validation(registry,titles,lock,english):
                             if english else '同批输入通过两步 PyTorch 对照、模型和优化器分片读回及独立进程续训。证据限于选定的两步配置及其任务局部运行时。')
             elif record['status'] == 'tested' and key == OCR_NOTEBOOK_TASK and dev == 'cuda':
                 pass  # The evidence above specifies the covered notebook cells.
+            elif record['status'] == 'tested' and key == GROUNDING_NOTEBOOK_TASK and dev == 'cuda':
+                pass  # The evidence above specifies the scope of both runs.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
@@ -1063,7 +1068,7 @@ def validation(registry,titles,lock,english):
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
-        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK):
+        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK, GROUNDING_NOTEBOOK_TASK):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
                       '|---|---|---|---|']

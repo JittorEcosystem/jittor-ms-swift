@@ -6,7 +6,9 @@ import re
 import sys
 import shutil
 import struct
-notebook, output, role = sys.argv[1:4]
+notebook, output, role, *checkpoint_args = sys.argv[1:]
+if len(checkpoint_args) > 1:
+    raise ValueError("at most one trained checkpoint may be supplied")
 if role not in {"jittor", "native"}:
     raise ValueError("role must be jittor or native")
 for name in ("GROUNDING_DEPS", "GROUNDING_SWIFT_SOURCE"):
@@ -60,8 +62,16 @@ def adapter_for_current_layout(source_path):
     tmp.replace(path)
     return str(target)
 
-code = code.replace("adapter_path = safe_snapshot_download(model_id_or_path)",
-                    "adapter_path = adapter_for_current_layout(safe_snapshot_download(model_id_or_path))")
+adapter_download = "adapter_path = safe_snapshot_download(model_id_or_path)"
+assert code.count(adapter_download) == 1
+if checkpoint_args:
+    checkpoint = Path(checkpoint_args[0]).resolve()
+    assert (checkpoint / "trainer_state.json").is_file()
+    assert (checkpoint / "adapter_model.safetensors").is_file()
+    code = code.replace(adapter_download, "adapter_path = str(checkpoint)")
+else:
+    code = code.replace(adapter_download,
+                        "adapter_path = adapter_for_current_layout(safe_snapshot_download(model_id_or_path))")
 # Prepare the identical seeded split before model loading to bound host memory.
 engine_line = "engine = TransformersEngine(args.model, adapters=[adapter_path])"
 dataset_line = "_, val_dataset = load_dataset(args.dataset, split_dataset_ratio=args.split_dataset_ratio, num_proc=4, seed=args.seed)"

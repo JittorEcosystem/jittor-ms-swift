@@ -1,0 +1,7 @@
+# CUDA training and reload for the grounding Notebook
+
+The pinned Notebook training cell used Qwen2.5-VL-7B-Instruct, `AI-ModelScope/coco#2000`, BF16, LoRA rank 8 and alpha 32, and effective batch size 16. It used 1,980 training rows and 20 validation rows with the original image limit and seed over one epoch. [Pinned Notebook](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-vl-grounding/zh.ipynb)
+
+Training step `245113.0` completed **124/124** updates and **2** evaluations. The final evaluation loss was `0.58798456`. Steps 100 and 124 saved the adapter, optimizer, scheduler, and RNG state. Independent inference step `245113.10` reloaded the final adapter, completed **20/20** predictions with readable PNGs, and parsed 192 boxes across 20 images. Each stage used one RTX 4090 and recorded zero Jittor backend fallbacks. [Machine-readable receipt](grounding-notebook-training-cuda.json)
+
+The recorded CUDA 12.2 training runtime used Jittor host activation swapping with a 17 GiB threshold, serial dataset preprocessing, and an in-process DataLoader. Gradient checkpointing remained enabled for the language model and was disabled for the frozen vision tower. The CUDA 13 inference runtime retained the original validation split and drawing logic with task-local visual generation compatibility. [Reproduction entrypoint](../../tools/task_grounding_notebook_cuda/) · [Separate public-adapter inference evidence](grounding-notebook-cuda.en.md)

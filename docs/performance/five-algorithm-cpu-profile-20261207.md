@@ -12,7 +12,7 @@ LoRA 作用于 q/v 投影，rank 8、alpha 16。DPO 使用两组 chosen/rejected
 
 脚本执行完整原 Swift `DPOTrainer.dpo_loss` 与 `GRPOTrainer._compute_loss_and_metrics` 方法 AST，完整导入原 `gkd_loss.py` 模块；PPO 从 TRL 0.26.2 原训练循环提取 `vpredclipped` 到 `loss` 的完整语句，保留损失与掩码计算。SFT 使用原 Transformers/PEFT 前向及 causal-LM loss。轻量对象提供固定 batch 与单进程指标接口，不调用完整 trainer 构造器。
 
-测量机器为双路 Intel Xeon Gold 6348，Linux x86_64、Python 3.11.3、GCC 11.4。每个进程固定在逻辑 CPU 8–11，4 个 intra-op 线程、1 个 inter-op 线程。每个算法与 backend 使用独立新进程，按相同初始参数连续执行 5 步预热、5 步无 profiler 计时、1 步 profile。首轮 2 步预热、3 步计时存在明显瞬态下降，已保留为仓外试跑，未混入最终比较。
+测量机器为双路 Intel Xeon Gold 6348，Linux x86_64、Python 3.11.3、GCC 11.4。每个进程固定在逻辑 CPU 8–11，实际 intra-op 线程均为 4。两臂都调用 `set_num_interop_threads(1)`：原生 PyTorch 将 inter-op 池设为 1；固定公开 Jittor 的兼容 setter 明确标为未实现的 no-op，其近似 getter 返回主机 CPU 数（本机为 112），不能视为执行线程池大小。因此本次不声明 inter-op 池配置相等。每个算法与 backend 使用独立新进程，按相同初始参数连续执行 5 步预热、5 步无 profiler 计时、1 步 profile。首轮 2 步预热、3 步计时存在明显瞬态下降，已保留为仓外试跑，未混入最终比较。
 
 Jittor 使用 `jt.profile(device=False, memory=True, python=True, shapes=True, sync=True, nvml=False)`；Native 使用 CPU activities、shapes、memory 的 `torch.profiler.profile`。每臂保存完整算子表、结果 JSON 与 Chrome trace，trace 以 gzip 无损压缩，`MANIFEST.json` 保存文件 SHA256。CPU 画像没有加速器设备时间。Jittor 的融合算子与 ATen 事件并非一一对应，算子 host 时间也不等于整个区域墙钟时间。
 

@@ -4113,7 +4113,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 部分验证 | [Notebook 推理验收证据](cuda-evidence/grounding-notebook-cuda.md) | 使用原 adapter 的 COCO 20 条验证样本完成推理和画框，另有独立原生 CUDA 对照。Notebook 训练单元待验。 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [训练与独立重载验收](cuda-evidence/grounding-notebook-training-cuda.md) · [原公开 adapter 推理验收](cuda-evidence/grounding-notebook-cuda.md) | 各阶段单张 RTX 4090。原训练完成 124 步，独立进程重载最终 adapter，完成验证集 20 条推理和绘框。原公开 adapter 另有验收证据。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 

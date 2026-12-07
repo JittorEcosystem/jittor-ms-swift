@@ -21,7 +21,7 @@ The script compiles the complete original Swift `DPOTrainer.dpo_loss` and `GRPOT
 
 ## Reproduction
 
-Use Linux x86_64, Python 3.11 and GCC 11. The measured machine was a dual-socket Intel Xeon Gold 6348 host. Each worker was pinned to logical CPUs 8–11 with 4 intra-op threads and 1 inter-op thread. Choose four available CPUs on another host and report that choice; do not compare absolute milliseconds across different CPUs as if they were the same machine.
+Use Linux x86_64, Python 3.11 and GCC 11. The measured machine was a dual-socket Intel Xeon Gold 6348 host. Each worker was pinned to logical CPUs 8–11 with 4 actual intra-op threads. Both call `set_num_interop_threads(1)`: native PyTorch sets its inter-op pool to 1; the pinned public Jittor compatibility setter is a declared unimplemented no-op, and its approximate getter returns host CPU count (112 here), not an observed execution-pool size. Inter-op pool equivalence was not established. Choose four available CPUs on another host and report that choice; do not compare absolute milliseconds across different CPUs as if they were the same machine.
 
 Copy the linked script and constraints into a separate working directory before running the commands below. Create two separate virtual environments. Use ordinary pip resolution; do not install into an existing acceptance environment. `constraints-common.txt` preserves the recorded native package versions for dependency matching. The full measured package inventories accompany the result JSON files.
 
