@@ -32,6 +32,8 @@ QWEN3_VL_TASK = 'examples/models/qwen3_vl'
 QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
 MINICPMV_TASK = 'examples/models/minicpmv'
 MINICPMV_EVIDENCE = 'minicpmv-official-cuda'
+QWEN3_TTS_TASK = 'examples/models/qwen3_tts'
+QWEN3_TTS_EVIDENCE = 'qwen3-tts-official-cuda'
 OVIS2_TASK = 'examples/models/ovis2'
 OVIS2_EVIDENCE = 'ovis2-official-cuda'
 DEEPSEEK_VL2_TASK = 'examples/models/deepseek_vl2'
@@ -79,6 +81,10 @@ PUBLISHED_OFFICIAL_CASES = {
                     for script, section in (('batch_ddp.sh', 'batch-ddp'), ('mllm_tp.sh', 'mllm-tp'))],
     EMBEDDING_INFER_TASK: [(EMBEDDING_INFER_TASK, EMBEDDING_INFER_EVIDENCE)],
     MINICPMV_TASK: [(f'{MINICPMV_TASK}/train.sh', MINICPMV_EVIDENCE + '.en.md')],
+    QWEN3_TTS_TASK: [(f'{QWEN3_TTS_TASK}/{script}', QWEN3_TTS_EVIDENCE + '.en.md', section)
+                    for script, section in (('prepare_data.py', 'Audio encoding'),
+                                            ('train.sh', 'Full fine-tuning'),
+                                            ('infer.py', 'Checkpoint synthesis'))],
     OVIS2_TASK: [(f'{OVIS2_TASK}/train.sh', OVIS2_EVIDENCE + '.en.md')],
     DEEPSEEK_VL2_TASK: [(f'{DEEPSEEK_VL2_TASK}/train.sh', DEEPSEEK_VL2_EVIDENCE + '.en.md')],
     HUNYUAN_OCR_TASK: [(f'{HUNYUAN_OCR_TASK}/train.sh', HUNYUAN_OCR_EVIDENCE + '.en.md')],
@@ -211,6 +217,7 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     "examples/models/deepseek_ocr",
 
     MINICPMV_TASK,
+    QWEN3_TTS_TASK,
     PADDLE_OCR_TASK,
     REFT_TASK,
     AGENT_DEPLOY_TASK,
@@ -308,7 +315,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR','Qwen3-TTS-12Hz-1.7B-Base'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang','transformers'):
                     raise ValueError('Unknown public backend')
@@ -885,6 +892,14 @@ def validation(registry,titles,lock,english):
                             'Independent PyTorch CUDA comparison covered 211 positions with zero argmax mismatches.'
                             if english else '两条默认分支在已测 Jittor 构建上通过，CUDA fallback 为 0。'
                             '独立 PyTorch CUDA 对照覆盖 211 个位置，最高分 token 全部一致。')
+            if dev == 'cuda' and key == QWEN3_TTS_TASK and record['status'] == 'tested':
+                page = QWEN3_TTS_EVIDENCE + ('.en.md' if english else '.md')
+                label = 'Qwen3-TTS CUDA evidence' if english else 'Qwen3-TTS CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/{page})'
+                boundary = ('Two RTX 4090s, 103 BF16 full-training updates and synthesis from the final checkpoint. '
+                            'Codec parity was tested separately with cuDNN TF32 disabled.'
+                            if english else '双 RTX 4090 完成 103 次 BF16 全参更新和最终检查点合成。'
+                            '音频 codec 另在关闭 cuDNN TF32 的配置下对照。')
             if dev == 'cuda' and key == MINICPMV_TASK and record['status'] == 'tested':
                 page = MINICPMV_EVIDENCE + ('.en.md' if english else '.md')
                 label = 'MiniCPM-V CUDA evidence' if english else 'MiniCPM-V CUDA 验收证据'
@@ -1009,7 +1024,7 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
-                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK) and not english:
+                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK) and not english:
                     evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
@@ -1017,7 +1032,7 @@ def validation(registry,titles,lock,english):
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK) else (
+                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK) else (
                     'Bounded result' if english else '限定结果')
                 lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
             if key == AGENT_INFER_TASK:
