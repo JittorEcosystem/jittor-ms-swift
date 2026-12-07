@@ -1,0 +1,9 @@
+# Qwen2.5-VL grounding Notebook CUDA acceptance
+
+The pinned Notebook inference cell used Qwen2.5-VL-7B-Instruct, the `swift/test_grounding` adapter and BF16. Jittor and independent native PyTorch each completed **20/20** requests and rendered 20 PNGs on one RTX 4090 using the adapter’s `AI-ModelScope/coco#2000` 1% validation split and seed 42. The run preserved streaming greedy decoding, the 512-token limit, the bounding box expression and the original drawing call. Each PNG was verified and matched the input image dimensions. Jittor reported zero backend fallbacks. [Pinned upstream Notebook](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2_5-vl-grounding/zh.ipynb)
+
+Jittor parsed 191 boxes across 20 images. Native PyTorch parsed 182 boxes across 20 images. Exact matches covered 4/20 responses and 4/20 box lists. Maximizing one-to-one IoU by image and class produced 180 pairs. Of these, 141 had IoU ≥ 0.5 and 76 had IoU ≥ 0.95. [Machine-readable receipt](grounding-notebook-cuda.json)
+
+Both runs removed reference answers using Swift’s inference helper and allowed Transformers to manage visual positions during cached decoding. The task-local adapter loader mapped 392 safetensors keys onto the current model layout while retaining the original weight payload. Jittor moved one-dimensional integer window-boundary deduplication to CPU and counted vision placeholder elements as token count times hidden width. Model computation ran on CUDA. [Reproduction entrypoint](../../tools/task_grounding_notebook_cuda/)
+
+The CUDA support row is partially verified and covers the recorded inference cell and task-local runtime. The Notebook training cell, default installed stack and performance are unverified. The execution environment retains raw logs, responses and PNGs.

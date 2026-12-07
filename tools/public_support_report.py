@@ -40,6 +40,7 @@ HUNYUAN_OCR_TASK = 'examples/models/hunyuan_ocr'
 HUNYUAN_OCR_EVIDENCE = 'hunyuan-ocr-216655'
 PADDLE_OCR_TASK = 'examples/models/paddle_ocr'
 PADDLE_OCR_EVIDENCE = 'paddleocr-vl16-215899'
+GROUNDING_NOTEBOOK_TASK = 'examples/notebook/qwen2_5-vl-grounding'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
@@ -296,7 +297,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK,GROUNDING_NOTEBOOK_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             counted_partial = (task == EMBEDDING_SERVICE_TASK and device == 'cuda'
@@ -890,6 +891,12 @@ def validation(registry,titles,lock,english):
                 evidence = f'[{label}](cuda-evidence/{page})'
                 boundary = ('One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations.'
                             if english else '单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。')
+            if dev == 'cuda' and key == GROUNDING_NOTEBOOK_TASK and record['status'] == 'partial':
+                suffix = '.en.md' if english else '.md'
+                label = 'Notebook inference evidence' if english else 'Notebook 推理验收证据'
+                evidence = f'[{label}](cuda-evidence/grounding-notebook-cuda{suffix})'
+                boundary = ('Inference and box rendering completed on the pinned adapter’s 20-row COCO validation split, with a separate native CUDA run for comparison. The notebook training cell remains unverified.'
+                            if english else '使用原 adapter 的 COCO 20 条验证样本完成推理和画框，另有独立原生 CUDA 对照。Notebook 训练单元待验。')
             if dev == 'cuda' and key == 'examples/models/deepseek_ocr' and record['status'] == 'tested':
                 suffix = '.en.md' if english else '.md'
                 label = 'DeepSeek-OCR CUDA evidence' if english else 'DeepSeek-OCR CUDA 验收证据'
