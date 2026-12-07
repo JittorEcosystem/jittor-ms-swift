@@ -12,13 +12,13 @@ The 202 former preflight entries now include starting GPU counts and the assumpt
 
 | Assessment | Scripts |
 |---|---:|
-| Insufficient hardware | 49 |
+| Insufficient hardware | 51 |
 | Original layout needs adjustment | 10 |
 | Multi-node allocation pending | 5 |
 | Adaptation candidate | 101 |
 | Likely testable within eight GPUs | 33 |
-| Likely testable with configuration changes | 65 |
-| Within-budget starting point, peak unconfirmed | 95 |
+| Likely testable with configuration changes | 64 |
+| Within-budget starting point, peak unconfirmed | 94 |
 | Key sizing inputs missing | 4 |
 | No local GPU for this entry | 3 |
 | Depends on model or input | 40 |
@@ -815,7 +815,7 @@ The 202 former preflight entries now include starting GPU counts and the assumpt
 
 | Script | Model and launch facts | Assessment |
 |---|---|---|
-| [`train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | `swift rollout`, `swift rlhf`, `model=Qwen/Qwen2.5-1.5B-Instruct`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=2`, `sequence_parallel_size=2`, `attn_impl=flash_attn`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **Likely testable with configuration changes**. **3–5 GPUs**. The range includes separate rollout. Reshard training and confirm concurrent GPU placement, training states and server KV. |
+| [`train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | `swift rollout`, `swift rlhf`, `model=Qwen/Qwen2.5-1.5B-Instruct`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=2`, `sequence_parallel_size=2`, `attn_impl=flash_attn`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **Insufficient hardware**. **Does not fit within eight with this recipe**. The official recipe uses one epoch over about 72,400 NuminaMath-TIR rows, a single rollout GPU, two sequence-parallel training GPUs and a 4,096-token completion cap. Eight candidates per prompt would require about 3.35 completions per second on the rollout GPU for all 48 hours, before training, checkpointing and resampling. Estimated over budget and not submitted. |
 
 ## CHORD training
 
@@ -827,7 +827,7 @@ The 202 former preflight entries now include starting GPU counts and the assumpt
 
 | Script | Model and launch facts | Assessment |
 |---|---|---|
-| [`train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | `swift rollout`, `swift rlhf`, `deepspeed`, `model=Qwen/Qwen3-1.7B`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=1`, `deepspeed=zero2`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **Within-budget starting point, peak unconfirmed**. **3–5 GPUs**. Includes training and concurrent rollout. Verify serving checkpoint, TP and context budget. |
+| [`train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | `swift rollout`, `swift rlhf`, `deepspeed`, `model=Qwen/Qwen3-1.7B`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=1`, `deepspeed=zero2`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **Insufficient hardware**. **Does not fit within eight with this recipe**. The official run calls for 2,500 steps. Three RTX 4090s took about 2.7 minutes per step, with roughly 103 training hours remaining at the budget review, exceeding 48 hours. See the [REAL run and stop record](cuda-evidence/real-4090-run.en.md). |
 
 ## All-to-all parallel training
 

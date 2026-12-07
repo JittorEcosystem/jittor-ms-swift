@@ -12,13 +12,13 @@
 
 | 适配判断 | 脚本数 |
 |---|---:|
-| 资源不足 | 49 |
+| 资源不足 | 51 |
 | 原并行配置需调整 | 10 |
 | 多机待确认 | 5 |
 | 可尝试适配 | 101 |
 | 预计八卡内可试 | 33 |
-| 改配置后预计可试 | 65 |
-| 八卡内有起测方案，峰值待确认 | 95 |
+| 改配置后预计可试 | 64 |
+| 八卡内有起测方案，峰值待确认 | 94 |
 | 缺关键参数，卡数未定 | 4 |
 | 入口无需本地 GPU | 3 |
 | 按模型或输入确认 | 40 |
@@ -815,7 +815,7 @@
 
 | 脚本 | 模型与启动参数 | 适配判断 |
 |---|---|---|
-| [`train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | `swift rollout`, `swift rlhf`, `model=Qwen/Qwen2.5-1.5B-Instruct`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=2`, `sequence_parallel_size=2`, `attn_impl=flash_attn`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **改配置后预计可试**. **3–5 卡**. 范围含独立 rollout，训练需要重新分片；核对双方同时占卡、训练状态和服务端 KV。 |
+| [`train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | `swift rollout`, `swift rlhf`, `model=Qwen/Qwen2.5-1.5B-Instruct`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=2`, `sequence_parallel_size=2`, `attn_impl=flash_attn`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **资源不足**. **按当前配方，八卡仍不足**. 官方配方对约 7.24 万条 NuminaMath-TIR 做一轮训练，单卡 rollout，两卡序列并行，生成上限 4096。按每题 8 个候选计算，单卡 rollout 需在 48 小时内持续生成约 3.35 个候选/秒，还要留出训练、保存和动态重采样时间。按现有吞吐证据预估超预算，未提交运行。 |
 
 ## CHORD 训练
 
@@ -827,7 +827,7 @@
 
 | 脚本 | 模型与启动参数 | 适配判断 |
 |---|---|---|
-| [`train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | `swift rollout`, `swift rlhf`, `deepspeed`, `model=Qwen/Qwen3-1.7B`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=1`, `deepspeed=zero2`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **八卡内有起测方案，峰值待确认**. **3–5 卡**. 建议卡数包含训练端和同时运行的 rollout。逐个验证端点模型、TP 和上下文预算。 |
+| [`train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | `swift rollout`, `swift rlhf`, `deepspeed`, `model=Qwen/Qwen3-1.7B`, `rlhf_type=grpo`, `use_vllm=true`, `vllm_mode=server`, `tuner_type=full`, `torch_dtype=bfloat16`, `max_completion_length=4096`, `per_device_train_batch_size=8`, `gradient_accumulation_steps=1`, `deepspeed=zero2`, `CUDA_VISIBLE_DEVICES=2/0,1`, `NPROC_PER_NODE=2` | **资源不足**. **按当前配方，八卡仍不足**. 完整官方训练为 2500 步。RTX 4090 三卡实测约 2.7 分钟/步，预计仍需约 103 小时有效训练，超出 48 小时预算。见 [REAL 实测与暂停记录](cuda-evidence/real-4090-run.md)。 |
 
 ## All-to-all 并行训练
 

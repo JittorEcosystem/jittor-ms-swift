@@ -1,6 +1,8 @@
 {
   "commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "basis": {
+    "fipo_runtime_budget": {"zh": "官方配方对约 7.24 万条 NuminaMath-TIR 做一轮训练，单卡 rollout，两卡序列并行，生成上限 4096。按每题 8 个候选计算，单卡 rollout 需在 48 小时内持续生成约 3.35 个候选/秒，还要留出训练、保存和动态重采样时间。按现有吞吐证据预估超预算，未提交运行。", "en": "The official recipe uses one epoch over about 72,400 NuminaMath-TIR rows, a single rollout GPU, two sequence-parallel training GPUs and a 4,096-token completion cap. Eight candidates per prompt would require about 3.35 completions per second on the rollout GPU for all 48 hours, before training, checkpointing and resampling. Estimated over budget and not submitted."},
+    "real_runtime_budget": {"zh": "完整官方训练为 2500 步。RTX 4090 三卡实测约 2.7 分钟/步，预计仍需约 103 小时有效训练，超出 48 小时预算。见 [REAL 实测与暂停记录](cuda-evidence/real-4090-run.md)。", "en": "The official run calls for 2,500 steps. Three RTX 4090s took about 2.7 minutes per step, with roughly 103 training hours remaining at the budget review, exceeding 48 hours. See the [REAL run and stop record](cuda-evidence/real-4090-run.en.md)."},
     "api": {
       "zh": "本入口只调用服务。若端点也在同一作业，需另计端点模型、量化和并发。",
       "en": "This entry calls a service. If the endpoint is local to the job, budget its model, quantization and concurrency separately."
@@ -494,9 +496,9 @@
     "examples/train/grpo/plugin/treepo/tree_rollout.sh": {"cards": [2, 3], "status": "watch", "basis": "separate", "sha256": "cc46c38f0de949bdef0ca2479d57b9f3880bae07cf9b14c43d304bfd5e84f611"},
     "examples/train/grpo/qwen2_5_omni/grpo.sh": {"cards": [4, 8], "status": "watch", "basis": "omni", "sha256": "42a591da4f69432acc7cb5d7de2c0d232fa32e8d6a6e49c8d588a4169e624122"},
     "examples/train/grpo/internal/chord.sh": {"cards": [8], "status": "watch", "basis": "rolloutbudget", "sha256": "2454b01ad3e6b8c86c739e94c571dc46e91e01fea13aaebc6359466c3572cbae"},
-    "examples/train/grpo/internal/fipo.sh": {"cards": [3, 5], "status": "adjust", "basis": "separatefull", "sha256": "fc1df9ebaac8086700a5b4fc56eafb0afa674c9e30a11a4438a5ce3e8bb1d9b1"},
+    "examples/train/grpo/internal/fipo.sh": {"cards": null, "status": "blocked", "basis": "fipo_runtime_budget", "sha256": "fc1df9ebaac8086700a5b4fc56eafb0afa674c9e30a11a4438a5ce3e8bb1d9b1"},
     "examples/train/grpo/internal/gspo.sh": {"cards": [8], "status": "watch", "basis": "zero3grpo", "sha256": "bac4cd43e5e59a32111db3bc5569a9180ac5805fde94f34b053e447942d91d6f"},
-    "examples/train/grpo/internal/real.sh": {"cards": [3, 5], "status": "watch", "basis": "separate", "sha256": "72412b5a415b029abb0628726d9f62022ca8c5349bce87b805b3c7e6ef822b3c"},
+    "examples/train/grpo/internal/real.sh": {"cards": null, "status": "blocked", "basis": "real_runtime_budget", "sha256": "72412b5a415b029abb0628726d9f62022ca8c5349bce87b805b3c7e6ef822b3c"},
     "examples/train/grpo/internal/reinforce_plus_plus.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "0f9c5aa69ecc31617b099d7b9dc1038d5e817a7f6b8500bc5c21b481028cd02c"},
     "examples/train/grpo/internal/rloo.sh": {"cards": [4, 8], "status": "watch", "basis": "colocate", "sha256": "7b7bbdf2202f0b54e8e115f970b0a2a9daef0a8cfba14a725b5cd6e6667e21b9"},
     "examples/train/grpo/internal/sapo.sh": {"cards": [4, 8], "status": "watch", "basis": "replicatefull", "sha256": "6bb75d915b8c207b7dc6ba833f5feda74745906d9b25d2e578b31fe0d70e4394"},
