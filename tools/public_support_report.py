@@ -207,6 +207,8 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     HUNYUAN_OCR_TASK,
     DEEPSEEK_VL2_TASK,
     OVIS2_TASK,
+    "examples/models/deepseek_ocr",
+
     MINICPMV_TASK,
     PADDLE_OCR_TASK,
     REFT_TASK,
@@ -305,7 +307,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang','transformers'):
                     raise ValueError('Unknown public backend')
@@ -839,6 +841,12 @@ def validation(registry,titles,lock,english):
                 evidence = f'[{label}](cuda-evidence/{page})'
                 boundary = ('One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations.'
                             if english else '单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。')
+            if dev == 'cuda' and key == 'examples/models/deepseek_ocr' and record['status'] == 'tested':
+                suffix = '.en.md' if english else '.md'
+                label = 'DeepSeek-OCR CUDA evidence' if english else 'DeepSeek-OCR CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/deepseek-ocr-official-cuda{suffix})'
+                boundary = ('Recorded training and base-model inference configurations. Training completed 1,249 updates and 25 evaluations.'
+                            if english else '覆盖记录中的训练及底模推理配置。训练完成 1,249 次更新和 25 次评估。')
             if dev == 'cuda' and key == OVIS2_TASK and record['status'] == 'tested':
                 page = OVIS2_EVIDENCE + ('.en.md' if english else '.md')
                 label = 'Ovis2 CUDA evidence' if english else 'Ovis2 CUDA 验收证据'
