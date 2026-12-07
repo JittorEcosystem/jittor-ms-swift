@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 UPSTREAM = 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
 CORE = '507742d6c03fcad9a8609d078811dc5c4f7eea00'
 FAILURE_ZH = {
+    'c-find-sub-module-no-build-failure': '首次 Jittor 运行在原节点收集前因精确核心未缓存而触发 BuildNotAllowed；后续 CPU 复测另行保留。',
     'sdar-candidate-l2': '原始 student 梯度断言失败：student_lp.grad 为 None；后续修正运行另行保留。',
     'ray-gkd-oracle-scheduler-cpu4': '一个原始调度节点未能从记录的 Swift protocol 导入 Message。',
     'ray-gkd-oracle-cpu5': '一个原始无 padding 拼接断言失败，其余四节点通过。',
@@ -25,9 +26,9 @@ FAILURE_ZH = {
 
 def load_records():
     data = json.loads((ROOT / 'support/public-unit-executions.json').read_text())
-    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 64:
+    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 67:
         raise ValueError('Unexpected official execution inventory')
-    if len({row['id'] for row in data['batches']}) != 64:
+    if len({row['id'] for row in data['batches']}) != 67:
         raise ValueError('Duplicate public execution anchor')
     allowed = {'id', 'backend', 'device', 'hardware', 'nodes', 'node_outcomes',
                'selected_count', 'passed', 'failed', 'skipped', 'exit_code',
