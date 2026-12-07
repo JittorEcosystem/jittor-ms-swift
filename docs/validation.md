@@ -3558,6 +3558,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh)
 
+<a id="cuda-4090-examples-train-grpo-internal-fipo-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | 运行时长资源不足 | 官方配方对约 7.24 万条 NuminaMath-TIR 做一轮训练，单卡 rollout，两卡序列并行，生成上限 4096。按每题 8 个候选计算，单卡 rollout 需在 48 小时内持续生成约 3.35 个候选/秒，还要留出训练、保存和动态重采样时间。按现有吞吐证据预估超预算，未提交运行。 |
+
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3583,6 +3592,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## REAL 训练
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh)
+
+<a id="cuda-4090-examples-train-grpo-internal-real-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | 运行时长资源不足 | 完整官方训练为 2500 步。RTX 4090 三卡实测约 2.7 分钟/步，预计仍需约 103 小时有效训练，超出 48 小时预算。见 [REAL 实测与暂停记录](cuda-evidence/real-4090-run.md)。 |
+
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

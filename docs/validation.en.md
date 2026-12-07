@@ -3558,6 +3558,15 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh)
 
+<a id="cuda-4090-examples-train-grpo-internal-fipo-sh"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | Insufficient runtime budget | The official recipe uses one epoch over about 72,400 NuminaMath-TIR rows, a single rollout GPU, two sequence-parallel training GPUs and a 4,096-token completion cap. Eight candidates per prompt would require about 3.35 completions per second on the rollout GPU for all 48 hours, before training, checkpointing and resampling. Estimated over budget and not submitted. |
+
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -3583,6 +3592,15 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 ## REAL training
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh)
+
+<a id="cuda-4090-examples-train-grpo-internal-real-sh"></a>
+
+### RTX 4090 original configurations
+
+| Official script | RTX 4090 × ≤8 | Reason |
+|---|---|---|
+| [`examples/train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | Insufficient runtime budget | The official run calls for 2,500 steps. Three RTX 4090s took about 2.7 minutes per step, with roughly 103 training hours remaining at the budget review, exceeding 48 hours. See the [REAL run and stop record](cuda-evidence/real-4090-run.en.md). |
+
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|

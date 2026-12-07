@@ -17,6 +17,7 @@ Provide a pinned **ms-swift** recipe and validation for **Jittor + jittor.compat
 | Integration | 2.0.0.dev1 (development release) |
 
 See [feature and hardware support](docs/support.en.md) for tested configurations, corresponding test results and pending device validation. Host tooling checks and device acceptance are recorded separately.
+The [REAL RTX 4090 run and stop record](docs/cuda-evidence/real-4090-run.en.md) is available. Full REAL and FIPO validation is deferred under the 48-hour runtime budget.
 The scoped cached-dataset CUDA run is documented in [its runtime record](docs/cached-dataset-runtime.en.md); it does not change overall hardware support or the current 77236a pin.
 
 **HW / Ascend: 19 official tasks have direct-reuse decisions, plus one Ollama export flow; corresponding new-repository tests remain pending.** See the [HW status and handover](docs/legacy-ascend-hw-handover.en.md), [reuse evidence index](support/ascend-direct-reuse.json) and [device matrix](docs/support.en.md). The 646 unavailable historical entries remain explicitly missing.

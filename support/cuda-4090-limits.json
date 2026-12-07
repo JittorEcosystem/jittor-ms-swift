@@ -178,6 +178,12 @@
     "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The supplied separate rollout uses one GPU. Reassign training and rollout cards together.",
     "repartition": true
   },
+  "examples/train/grpo/internal/fipo.sh": {
+    "zh": "官方配方对约 7.24 万条 NuminaMath-TIR 做一轮训练，单卡 rollout，两卡序列并行，生成上限 4096。按每题 8 个候选计算，单卡 rollout 需在 48 小时内持续生成约 3.35 个候选/秒，还要留出训练、保存和动态重采样时间。按现有吞吐证据预估超预算，未提交运行。",
+    "en": "The official recipe uses one epoch over about 72,400 NuminaMath-TIR rows, a single rollout GPU, two sequence-parallel training GPUs and a 4,096-token completion cap. Eight candidates per prompt would require about 3.35 completions per second on the rollout GPU for all 48 hours, before training, checkpointing and resampling. Estimated over budget and not submitted.",
+    "time_budget": true,
+    "preflight_estimate": true
+  },
   "examples/train/grpo/internal/moe_full.sh": {
     "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
     "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
@@ -187,6 +193,12 @@
     "zh": "Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。",
     "en": "The unquantized BF16 Qwen3-30B-A3B rollout weights need about 56 GiB. The colocated rollout uses TP=2, about 28 GiB per GPU for weights alone. Increase TP and recheck the engine budget.",
     "repartition": true
+  },
+  "examples/train/grpo/internal/real.sh": {
+    "zh": "完整官方训练为 2500 步。RTX 4090 三卡实测约 2.7 分钟/步，预计仍需约 103 小时有效训练，超出 48 小时预算。见 [REAL 实测与暂停记录](cuda-evidence/real-4090-run.md)。",
+    "en": "The official run calls for 2,500 steps. Three RTX 4090s took about 2.7 minutes per step, with roughly 103 training hours remaining at the budget review, exceeding 48 hours. See the [REAL run and stop record](cuda-evidence/real-4090-run.en.md).",
+    "time_budget": true,
+    "preflight_estimate": true
   },
   "examples/train/grpo/internal/vllm_72b_4gpu.sh": {
     "zh": "原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 55%，需增大 TP 并重算预算。",
