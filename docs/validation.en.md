@@ -4143,9 +4143,19 @@ Previously published selected entrypoint evidence (bounded to each linked config
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
-| NVIDIA / CUDA | No accepted selected configuration | Unverified | — | No device-wide claim |
+| NVIDIA / CUDA | DeepSeek-OCR BF16; [Swift source revision](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | Verified · 1 configuration | [DeepSeek-OCR CUDA evidence](cuda-evidence/deepseek-ocr-official-cuda.en.md) | Recorded training and base-model inference configurations. Training completed 1,249 updates and 25 evaluations. |
 | AMD / ROCm | No accepted selected configuration | Unverified | — | No device-wide claim |
 | Ascend | No accepted selected configuration | Unverified | — | No device-wide claim |
+
+Selected configurations:
+
+| Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit |
+|---|---|---|---|
+| NVIDIA / CUDA | DeepSeek-OCR BF16; input and tested software identity pending | Independent reference and tolerance pending | Selected configuration on the recorded source pins only; full L1–L4 and integrated package unverified |
+
+| Configuration | Actual tool / command | Result and evidence |
+|---|---|---|
+| Earlier selected record | Actual tool, node ID and complete command pending | [Fixed earlier public chapter](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-models-deepseek-ocr) |
 
 <a id="examples-models-deepseek-vl2"></a>
 

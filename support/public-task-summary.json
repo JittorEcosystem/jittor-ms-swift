@@ -1672,7 +1672,19 @@
       "devices": {}
     },
     "examples/models/deepseek_ocr": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "DeepSeek-OCR",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/deepseek_vl2": {
       "devices": {
