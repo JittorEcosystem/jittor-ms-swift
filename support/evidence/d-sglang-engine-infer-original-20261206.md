@@ -6,6 +6,6 @@ The engine test issued two batches of 20 requests. Its console printed ten respo
 
 The interactive infer test used the frozen `Hello` then `exit` input and printed a nonempty generated reply before exit. Its original functional L1 side passed.
 
-The separate official `test_engine_stream` returned process success and one passing JUnit case on its unchanged frozen input. Its first generated token was EOS, so it emitted no nonempty text. The official body passes a supervised row containing the final assistant answer through the template and has no nonempty-output assertion. This is an official assertion pass only; it is excluded from the functional L1 conclusion above.
+The separate official `test_engine_stream` returned process success and one passing JUnit case on its unchanged frozen input. Its first generated token was EOS, so it emitted no nonempty text. The official body passes a supervised row containing the final assistant answer through the template and has no nonempty-output assertion. Under the December 7 acceptance rule, completion with the original assertion is a functional L1 pass for this official input. The empty streamed text remains an observed limitation; this result does not establish a nonempty reply.
 
 A separate D-only check removed that gold assistant answer from the input and observed a nonempty streamed reply on one RTX 4090. That changed input is supplemental evidence, not a result for the official input. Reward model score alignment remains open. No model or official test body was changed for these results.
