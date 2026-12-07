@@ -1,0 +1,30 @@
+{
+  "compat/torch/installers/nn/extra_api.py": {
+    "original_sha256": "3994769829d18751e88731b9ea8ef338619600212f075c3e4f9095429c314740",
+    "patched_sha256": "270a1f8bf1f8365de61db89164762710ee068e934a3dcf2e401a7e5b86f3eb8d"
+  },
+  "src/ops/composite/reinterpret_view_op.cc": {
+    "original_sha256": "321303a84ab94b16b52ca1928ac4c74b7e672475e131bf14730d0731da9c0355",
+    "patched_sha256": "12c48f2dd9863e5b222afaf3d2e9b0252bcf9215d4b2b8c9613238d73f4d3354"
+  },
+  "nn/functional/complex.py": {
+    "original_sha256": "bff81c291f79a7c55210a202ea759dc3e60640414cf7102457c9d0f543bb3112",
+    "patched_sha256": "6060c1f181cd8d9a319e233607820d8b5380f1cc29150095b120a06f182b9d33"
+  },
+  "compat/torch/installers/numerical/signal.py": {
+    "original_sha256": "290adc5d9cc885c755321fd404b074a4e7f6a3cbdf18cc9a8722eedb8f479a48",
+    "patched_sha256": "1ac5f534d5898f4c0cae49d8b2b915aff0c4dbabe6e0ec924b16a19ec67c3cb4"
+  },
+  "compat/torch/grad.py": {
+    "original_sha256": "a635aec403204ae1bba799944830cf495d61b11239cb3ad458da7fabe8ccb77f",
+    "patched_sha256": "f93932005afc073a498266edae01077d86c26862a8184a8f925195bb94a7e9aa"
+  },
+  "compat/torch/optimizer_adam.py": {
+    "original_sha256": "4b4cac5fedbd8cf916fc028ffe72db63768d12e846bcb546704a2a62220f1a72",
+    "patched_sha256": "8e2ffba708b26efc9531e76eef67504fea6a3e753e6772d01d6e82a947cdc832"
+  },
+  "backends/cuda/kernels/cub/cub_where_op.cc": {
+    "original_sha256": "1cd6d57493bb143f7be02be2c9d52396f6c2cef16685187c68daf334fc7e3d53",
+    "patched_sha256": "a12312e2a66668c1785dbab52d367766bf6958f03fe37d22f90c0c3ff495adec"
+  }
+}

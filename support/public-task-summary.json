@@ -1679,7 +1679,19 @@
       }
     },
     "examples/notebook/qwen2vl-ocr": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen2-VL-2B-Instruct",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/megatron/benchmark": {
       "devices": {}
@@ -1805,7 +1817,19 @@
       "devices": {}
     },
     "examples/models/qwen3_tts": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "Qwen3-TTS-12Hz-1.7B-Base",
+              "precision": "BF16"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/qwen3_vl": {
       "devices": {
