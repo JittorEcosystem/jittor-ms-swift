@@ -80,7 +80,7 @@
         "id": "utils",
         "zh": "工具计算",
         "en": "Utility computation",
-        "cpu_host": 7,
+        "cpu_host": 8,
         "cuda": {
           "L1": 5,
           "L2": 5,

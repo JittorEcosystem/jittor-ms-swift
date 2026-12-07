@@ -62,12 +62,12 @@ UNIT_SCENES = {
     'megatron': 'tests/megatron/test_ray_gkd.py',
     'align': 'tests/test_align/test_rlhf_loss.py',
     'train': 'tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py',
-    'utils': 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py',
+    'utils': 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py',
 }
 UNIT_DEVICE_SCENES = {
     ('infer','cpu'): 'tests/infer/test_infer_engine_limits.py',
     ('infer','cuda'): 'tests/infer/test_transformers_engine.py',
-    ('utils','cpu'): 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py',
+    ('utils','cpu'): 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_torch_utils.py',
     ('utils','cuda'): 'tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py',
 }
 
@@ -497,8 +497,49 @@ def accepted_unit_lines(lock, english):
     return lines
 
 
+def reviewed_c_unit_sections():
+    """Load the reviewed C pages without recasting mixed jobs as single-node runs."""
+    data=json.loads((ROOT/'support/public-c-reviewed-sections.json').read_text())
+    if data['schema_version'] != 1 or data['selected_cpu_host_count'] != 68:
+        raise ValueError('Unexpected reviewed C unit inventory')
+    anchors=data['reviewed_anchors']
+    if len(anchors) != 8 or len(set(anchors)) != 8:
+        raise ValueError('Unexpected reviewed C section anchors')
+    selected=set(data['selected_cpu_host_node_ids'])
+    if len(selected) != 68:
+        raise ValueError('Duplicate reviewed C node')
+    if data['split1_original_mixed_batch']['original_collected_count'] != 5 or data['split1_original_mixed_batch']['c_selected_count'] != 1:
+        raise ValueError('Mixed split batch boundary changed')
+    for language in ('zh','en'):
+        record=data['languages'][language]
+        body=record['sections_markdown']
+        if len(record['table_rows']) != 6 or any(body.count('<a id="'+anchor+'"></a>') != 1 for anchor in anchors):
+            raise ValueError('Reviewed C sections missing or duplicated')
+        passed=body.split('<a id="unit-execution-c-bounded-peft-state-20261205"></a>',1)[0]
+        body_nodes=re.findall(r'\[`(tests/[^`]+)`\]\(',passed)
+        if len(body_nodes) != 68 or set(body_nodes) != selected:
+            raise ValueError('Reviewed C exact nodes changed')
+    return data
+
+
+def reviewed_unit_notes():
+    """Keep previously published unit notes when rebuilding both languages."""
+    data=json.loads((ROOT/'support/public-unit-reviewed-notes.json').read_text())
+    if data['schema_version'] != 1:
+        raise ValueError('Unexpected reviewed unit note schema')
+    for language in ('zh','en'):
+        notes=data['languages'][language]['notes']
+        if set(notes) != {'align','train','utils'} or any(not value.strip() for value in notes.values()):
+            raise ValueError('Previously published unit notes missing')
+    return data
+
+
 def unit_lines(registry,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
+    reviewed_c=reviewed_c_unit_sections()
+    notes=reviewed_unit_notes()
+    language='en' if english else 'zh'
+    total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
     lines=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
@@ -513,6 +554,7 @@ def unit_lines(registry,english):
         if cat['cuda']['L1']:
             scene=unit_scene(cat['id'],'cuda')
             lines.append('| `'+scene.replace('; ','`<br>`')+'`<br>'+batch_links(batches,scene,'cuda',english)+' | '+str(cat['cuda']['L1'])+' | NVIDIA / CUDA |')
+    lines.extend(reviewed_c['languages'][language]['table_rows'])
     review = 'unit-review-20261206.en.md' if english else 'unit-review-20261206.md'
     lines += ['', '[' + ('December 6 review and additional CUDA nodes' if english else '12 月 6 日复核与新增 CUDA 节点')
               + '](../support/evidence/' + review + ')', '']
@@ -538,6 +580,11 @@ def unit_lines(registry,english):
         lines+=['<a id="unit-execution-'+cat['id']+'"></a>','', '#### '+cat['en' if english else 'zh'],'',
                 ('Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: ' if english else '上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：')+'`'+UNIT_SCENES[cat['id']]+'`。' if not english else 'Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `'+UNIT_SCENES[cat['id']]+'`.','',
                 ('Selected CPU/host: ' if english else '选定 CPU/主机：')+str(cat['cpu_host'])+('; CUDA L1/L2/L3/L4: ' if english else '；CUDA L1/L2/L3/L4：')+'/'.join(str(cat['cuda'][l]) for l in ('L1','L2','L3','L4'))+('. Original Jittor/native batches: ' if english else '。原始 Jittor/原生批次：')+'; '.join(group_links)+('. Raw logs retained privately; source links alone are not execution evidence.' if english else '。原始日志仓外留存；源码链接单独不构成执行证据。'),'']
+        note=notes['languages'][language]['notes'].get(cat['id'])
+        if note:
+            lines.extend([note,''])
+    lines.extend(reviewed_c['languages'][language]['sections_markdown'].rstrip('\n').splitlines())
+    lines.append('')
     return lines
 
 def validation(registry,titles,lock,english):
