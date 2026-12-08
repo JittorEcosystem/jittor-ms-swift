@@ -1,0 +1,269 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_actual_source_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "configuration": "Explicit model, input, newly prepared and reloaded adapter CUDA placement; original model, precision, algorithm and assertions retained.",
+  "L1": "four configured originals passed on both independent backends",
+  "L2": "baseline/deactivated operands align; activated adapter outputs do not align across these runs. Adapter initial weights were not synchronized. Full independent numerical acceptance remains open; cause not established by these traces alone.",
+  "L3": "not applicable; originals do not train or resume",
+  "L4": "not measured; no original performance requirement",
+  "whole_C_goal_complete": false,
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+      "native_step": "247033.0",
+      "jittor_step": "247052.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_phases": "setup/call/teardown passed on both backends",
+      "allclose_calls_per_backend": 3,
+      "assertion_operands": "cuda:0",
+      "jittor_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "892a20230961ada48f3fc9c77cc216b64094104d45eab79fb3249352be2205c5",
+          "placement.jsonl": "44ebea859861cf3ff93a77a81acfdb53ec143ae8c227cbbc4d18384af4710833",
+          "console.log": "be1854b8f03113245101cf3992697275406d99c096d2f89c22616492c4105ec4"
+        },
+        "jittor": {
+          "official.json": "d1949a86a3744e5bcd3baa133fc754c19eab96dac3a639c09d4c50f0e0986e55",
+          "placement.jsonl": "b4531f42c9a1252db4d25603105f561e4c37ced97cd4b1b404a25227f38d87c8",
+          "console.log": "e06f3483556f0789d500cbc04243fb4e403928d5235fd3ddbf5d41ec0677837b"
+        }
+      },
+      "captured_operand_comparisons": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "max_abs_difference": 4.172325134277344e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "max_abs_difference": 0.48613211512565613,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "max_abs_difference": 0.48613211512565613,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "max_abs_difference": 0.48613211512565613,
+          "within_rtol_1e-5_atol_1e-8": false
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+      "native_step": "247033.1",
+      "jittor_step": "247052.4",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_phases": "setup/call/teardown passed on both backends",
+      "allclose_calls_per_backend": 3,
+      "assertion_operands": "cuda:0",
+      "jittor_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "f704da0bbbf85440706730d99208d72131f54680edd58e718bf6cb7327c01ecf",
+          "placement.jsonl": "f2d32eae5461f9bf3bedb711b01f308f6323f81e06be318353736ae6311e9eec",
+          "console.log": "c41d9f1a97627173b079b82bb895d30dca0716b84eabe5a686e3ee6dedae674c"
+        },
+        "jittor": {
+          "official.json": "f3f3de3a04e55b978db00de9880f4d9e877905f5dc66499a5a795310b1667987",
+          "placement.jsonl": "853433afce33bb4f0b1ea406b73f372d3b94350a91c50417dfca41821903c7db",
+          "console.log": "9ad1e5f3758e2a0880426190bf2ef498abda52bc9eab1084ad092934a6e3f0d7"
+        }
+      },
+      "captured_operand_comparisons": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "max_abs_difference": 4.172325134277344e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "max_abs_difference": 0.035846829414367676,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "max_abs_difference": 0.035846829414367676,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "max_abs_difference": 0.035846829414367676,
+          "within_rtol_1e-5_atol_1e-8": false
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+      "native_step": "247033.2",
+      "jittor_step": "247052.5",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_phases": "setup/call/teardown passed on both backends",
+      "allclose_calls_per_backend": 3,
+      "assertion_operands": "cuda:0",
+      "jittor_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "e3d159e7880cc2e6243f0b683b5253a54be77e580b508fa70edd86df1885c42a",
+          "placement.jsonl": "1f41682097771becf8467995be045710f893f3e8bcf2009911e690e6fc4559dc",
+          "console.log": "5de36aca66e024f05ef46f95ba109849f0c206b63e0ce4e100575da0a624f379"
+        },
+        "jittor": {
+          "official.json": "5b858c4fe9aec3b9761d6aa07d73474097bb3df2bf9436ba81aa87b9969f56a0",
+          "placement.jsonl": "5107db1b76909b2bd18b8602ae117902b8a4d7eb38dc24c632a6db2bd8f2a190",
+          "console.log": "7664982d9f967ff8383874a9281a9459c55e11424066a5fcc2af76d6f59c0b0a"
+        }
+      },
+      "captured_operand_comparisons": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "max_abs_difference": 4.172325134277344e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "max_abs_difference": 0.06616508960723877,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "max_abs_difference": 0.06616508960723877,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "max_abs_difference": 0.06616508960723877,
+          "within_rtol_1e-5_atol_1e-8": false
+        }
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+      "native_step": "247033.3",
+      "jittor_step": "247052.6",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_phases": "setup/call/teardown passed on both backends",
+      "allclose_calls_per_backend": 3,
+      "assertion_operands": "cuda:0",
+      "jittor_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "e70cefcef3b3cfe2e5b41236129eb0939881a8d88cb6d6d52e5d2642b38679eb",
+          "placement.jsonl": "a140a85250a42b9396fdfc8a244d8031764fd90f407c4a41a790800a13d0227e",
+          "console.log": "74c095ba707e61eb7b5513c167178149ac0f6e51808f97d2c86fa1592cc313b9"
+        },
+        "jittor": {
+          "official.json": "2c447cf0c2ca00caac1b984e888e3bcdf2a73833b5b55e70ff5ff5720c4d320d",
+          "placement.jsonl": "5a76c25338f24a8b00ee99b7d540f906296446ce5a925aa47c8b0a0043e6e92d",
+          "console.log": "7c8b33a6a5f19ba5291a0421ab7df0d4de8b6f5c38568a972f3257f270de82f3"
+        }
+      },
+      "captured_operand_comparisons": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "max_abs_difference": 4.172325134277344e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "max_abs_difference": 4.76837158203125e-07,
+          "within_rtol_1e-5_atol_1e-8": true
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "max_abs_difference": 0.012859642505645752,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "max_abs_difference": 0.012859642505645752,
+          "within_rtol_1e-5_atol_1e-8": false
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "max_abs_difference": 0.012859642505645752,
+          "within_rtol_1e-5_atol_1e-8": false
+        }
+      ]
+    }
+  ]
+}

@@ -424,6 +424,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-topk4-cuda-20261208) | [', '#c-topk4-cuda-20261208)<br>' + merged_link + ' | [', 1)
     extra_link = '[C Adapter / PEFT CUDA](validation.en.md#c-adapter-peft-cuda-20261208)' if english else '[C 组 Adapter / PEFT CUDA](validation.md#c-adapter-peft-cuda-20261208)'
     lines[-1] = lines[-1].replace('#c-merged-linear-cuda-20261208) | [', '#c-merged-linear-cuda-20261208)<br>' + extra_link + ' | [', 1)
+    forward_link = '[C Swift forward CUDA · 4 nodes](validation.en.md#c-swift-forward4-cuda-20261208)' if english else '[C 组 Swift 前向 CUDA · 4 项](validation.md#c-swift-forward4-cuda-20261208)'
+    lines[-1] = lines[-1].replace('#c-adapter-peft-cuda-20261208) | [', '#c-adapter-peft-cuda-20261208)<br>' + forward_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -581,6 +583,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/c-swift-forward4-cuda-20261208.md':
+            evidence = 'support/evidence/c-swift-forward4-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-adapter-peft-cuda-20261208.md':
             evidence = 'support/evidence/c-adapter-peft-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-merged-linear-cuda-20261208.md':
@@ -595,6 +599,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-merged-linear-cuda-20261208"></a>', '', '### ' + ('Group C: MergedLinear configured CUDA functional pass' if english else 'C 组：MergedLinear CUDA 配置功能通过'), '', ('Independent PyTorch and Jittor pass the activation/deactivation/reactivation and merge assertions with CUDA operands. Jittor fallback is zero. This publishes L1 functional evidence; raw cross-framework output parity and performance are not claimed. Other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 均通过激活、停用、重启与合并原断言，操作数为 CUDA，Jittor fallback 为零。本批发布 L1 功能证据，不声称原始输出跨框架逐值对齐或性能通过；C 组其余 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + merged_file + ')', '']
     extra_file = 'c-adapter-peft-cuda-20261208.en.md' if english else 'c-adapter-peft-cuda-20261208.md'
     lines += ['<a id="c-adapter-peft-cuda-20261208"></a>', '', '### ' + ('Group C: Adapter and PEFT configured CUDA functional passes' if english else 'C 组：Adapter 与 PEFT CUDA 配置功能通过'), '', ('Both independent backends pass the original CUDA assertions; zero Jittor fallback. L1 functional evidence only; remaining C cases stay open. ' if english else '独立双后端均通过 CUDA 原断言，Jittor fallback 为零。发布 L1 功能证据；C 组其余缺项继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + extra_file + ')', '']
+    forward_file = 'c-swift-forward4-cuda-20261208.en.md' if english else 'c-swift-forward4-cuda-20261208.md'
+    lines += ['<a id="c-swift-forward4-cuda-20261208"></a>', '', '### ' + ('Group C: four Swift configured CUDA forward passes' if english else 'C 组：四项 Swift CUDA 配置前向通过'), '', ('Both backends pass original CUDA assertions with zero Jittor fallback. L1 functional evidence; activated-output cross-backend L2 comparison remains open. ' if english else '两后端均通过原 CUDA 断言，Jittor fallback 为零。发布 L1 功能结果；激活适配器输出的跨框架 L2 对照仍开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + forward_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

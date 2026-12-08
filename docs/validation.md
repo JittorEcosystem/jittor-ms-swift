@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 67 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 71 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -51,6 +51,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward` · [复核证据](../support/evidence/c-merged-linear-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward` · [复核证据](../support/evidence/c-adapter-peft-cuda-20261208.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection` · [复核证据](../support/evidence/c-adapter-peft-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -68,6 +72,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ### C 组：Adapter 与 PEFT CUDA 配置功能通过
 
 独立双后端均通过 CUDA 原断言，Jittor fallback 为零。发布 L1 功能证据；C 组其余缺项继续开放。[配置与证据](../support/evidence/c-adapter-peft-cuda-20261208.md)
+
+<a id="c-swift-forward4-cuda-20261208"></a>
+
+### C 组：四项 Swift CUDA 配置前向通过
+
+两后端均通过原 CUDA 断言，Jittor fallback 为零。发布 L1 功能结果；激活适配器输出的跨框架 L2 对照仍开放。[证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
 
 
 <a id="fully-accepted-unit-tests"></a>
@@ -90,7 +100,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 67, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 71, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
