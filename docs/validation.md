@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 57 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 59 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -45,6 +45,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/export/test_quant.py::test_fp8` · [复核证据](../docs/validation-d-export-fp8-native-20261205.md)
 - `tests/export/test_quant.py::test_reward_model` · [复核证据](../docs/validation-d-export-reward-gptq-native-20261205.md)
 - `tests/train/test_cls.py::test_llm` · [复核证据](../support/evidence/a-cls-llm-original-20261208.md)
+- `tests/train/test_sft.py::test_resume_from_checkpoint` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
+- `tests/train/test_sft.py::test_template` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -66,7 +68,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 57, L2 45, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 59, L2 45, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

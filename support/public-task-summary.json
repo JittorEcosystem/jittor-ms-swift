@@ -109,6 +109,14 @@
       {
         "nodeid": "tests/train/test_cls.py::test_llm",
         "evidence": "support/evidence/a-cls-llm-original-20261208.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_resume_from_checkpoint",
+        "evidence": "support/evidence/a-sft-originals-20261208.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_template",
+        "evidence": "support/evidence/a-sft-originals-20261208.md"
       }
     ]
   },
