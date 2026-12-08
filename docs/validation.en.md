@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 56 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 57 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -24,6 +24,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/general/test_data_preprocess.py`<br>[Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit) | 14 | CPU / host |
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
+| `tests/llm/test_template.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original) | 1 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 4 | NVIDIA / CUDA |
@@ -43,6 +44,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/export/test_quant.py::test_bert` · [Reviewed evidence](../docs/validation-d-export-bert-gptq-original-20261205.md)
 - `tests/export/test_quant.py::test_fp8` · [Reviewed evidence](../docs/validation-d-export-fp8-native-20261205.md)
 - `tests/export/test_quant.py::test_reward_model` · [Reviewed evidence](../docs/validation-d-export-reward-gptq-native-20261205.md)
+- `tests/train/test_cls.py::test_llm` · [Reviewed evidence](../support/evidence/a-cls-llm-original-20261208.md)
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -60,10 +62,11 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
+
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 56, L2 45, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 57, L2 45, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -88,6 +91,14 @@ Selected CPU/host: 14; CUDA L1/L2/L3/L4: 0/0/0/0. Original Jittor/native batches
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py`.
 
 Selected CPU/host: 3; CUDA L1/L2/L3/L4: 3/0/0/0. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle); [Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2). Raw logs retained privately; source links alone are not execution evidence.
+
+<a id="unit-execution-llm"></a>
+
+#### LLM template inference
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/llm/test_template.py`.
+
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 1/0/0/0. Original Jittor/native batches: [PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-megatron"></a>
 
@@ -124,7 +135,6 @@ The companion L4 result for `tests/train/test_sdar_loss.py::test_grad_only_throu
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py`.
 
 Selected CPU/host: 8; CUDA L1/L2/L3/L4: 5/5/0/5. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2). Raw logs retained privately; source links alone are not execution evidence.
-
 
 The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test_two_samples`, `TestNonPacked::test_no_offset`, and `TestNonPacked::test_with_offsets` in `tests/utils/test_assemble_teacher_topk_logprobs.py` (fixed test source SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`). Each explicitly passes `torch.device('cpu')` and asserts synthetic top-k values, indices and padding for at most two samples and sequence length 9. All four official originals passed in native PyTorch Step `190689.58` and Jittor Step `190689.59`; the independent CPU comparison covers eight output tensors, 106 scalars and `-Inf` masks. Under the [testing rule](testing.en.md#cuda-acceptance-v2), performance L4 requires synchronized realistic-scale speed, peak memory and a stated threshold. **L4 is not applicable to each of these four originals**: none requests performance or makes a performance claim. This is no performance pass and adds no CUDA credit. Although each job was allocated one GPU, the actual original test device was CPU. Original report SHA-256: PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`, Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`; the per-node source and policy audit remains in the private archive.
 
@@ -3558,6 +3568,7 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh)
 
+
 <a id="cuda-4090-examples-train-grpo-internal-fipo-sh"></a>
 
 ### RTX 4090 original configurations
@@ -3565,7 +3576,6 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | Insufficient runtime budget | The official recipe uses one epoch over about 72,400 NuminaMath-TIR rows, a single rollout GPU, two sequence-parallel training GPUs and a 4,096-token completion cap. Eight candidates per prompt would require about 3.35 completions per second on the rollout GPU for all 48 hours, before training, checkpointing and resampling. Estimated over budget and not submitted. |
-
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -3593,6 +3603,7 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh)
 
+
 <a id="cuda-4090-examples-train-grpo-internal-real-sh"></a>
 
 ### RTX 4090 original configurations
@@ -3600,7 +3611,6 @@ Limit: Scope is the recorded eager BF16 dense LoRA configuration. Quantization, 
 | Official script | RTX 4090 × ≤8 | Reason |
 |---|---|---|
 | [`examples/train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | Insufficient runtime budget | The official run calls for 2,500 steps. Three RTX 4090s took about 2.7 minutes per step, with roughly 103 training hours remaining at the budget review, exceeding 48 hours. See the [REAL run and stop record](cuda-evidence/real-4090-run.en.md). |
-
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
