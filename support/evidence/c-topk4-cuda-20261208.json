@@ -1,0 +1,77 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "review_date": "2026-12-08",
+  "nodes": [
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+  ],
+  "configuration_change": "helper device keyword cpu -> cuda:0; original test source, input shapes/values/offsets and assertions retained",
+  "native_step": "246890.0",
+  "jittor_step": "246891.0",
+  "allocated_gpu_per_step": 1,
+  "actual_output_device": "cuda:0",
+  "candidate_actual_source_commit": "54ebc4811be472db3816185bb03e17cae02b9b05",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "source_sha256": "d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba",
+  "comparison": {
+    "passed": true,
+    "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "checks": [
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "output_index": 0,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "output_index": 1,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+        "output_index": 0,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+        "output_index": 1,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "output_index": 0,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "output_index": 1,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "output_index": 0,
+        "passed": true
+      },
+      {
+        "node_id": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "output_index": 1,
+        "passed": true
+      }
+    ],
+    "source_sha256": {
+      "oracle_report": "de0a013d6cab4db0b78c30400b6275a3f68870307167b30b8db4ec3753cbe025",
+      "candidate_report": "49cd6bdb7ff20c1ee104e78b8d0f6677ae64d47fb90a9f334c8f4041720b1d14",
+      "oracle_trace": "93c535ee181eb6bb268618f95ac0f1c61523a8c5d243d5788354d33a8fcc0842",
+      "candidate_trace": "93c535ee181eb6bb268618f95ac0f1c61523a8c5d243d5788354d33a8fcc0842"
+    }
+  },
+  "levels": {
+    "L1": "passed configured original assertions",
+    "L2": "passed captured outputs, indices and finite/inf masks",
+    "L3": "not applicable: no training/resume",
+    "L4": "not applicable: no performance requirement or claim"
+  },
+  "boundary": "CPU assembly followed by CUDA output transfer; does not prove GPU-only internal computation or current default pins."
+}

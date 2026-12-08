@@ -90,10 +90,6 @@
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_orm_base_class",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_reward_is_detected",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_run_async_function_in_daemon_loop",
@@ -163,7 +159,11 @@
         "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
         "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
         "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
-        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp"
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
       ]
     },
     "D": {
