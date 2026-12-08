@@ -447,6 +447,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-extra-state2-l2-cuda-20261208) | [', '#c-extra-state2-l2-cuda-20261208)<br>' + bf16_link + ' | [', 1)
     merged_l2_link = '[C MergedLinear / Adapter CUDA L2](validation.en.md#c-merged-adapter-l2-cuda-20261209)' if english else '[C 组 MergedLinear / Adapter CUDA L2](validation.md#c-merged-adapter-l2-cuda-20261209)'
     lines[-1] = lines[-1].replace('#c-switching-l2-bf16-cuda-20261208) | [', '#c-switching-l2-bf16-cuda-20261208)<br>' + merged_l2_link + ' | [', 1)
+    reload_l2_link = '[C PEFT reload CUDA L2](validation.en.md#c-peft-reload-l2-cuda-20261209)' if english else '[C 组 PEFT reload CUDA L2](validation.md#c-peft-reload-l2-cuda-20261209)'
+    lines[-1] = lines[-1].replace('#c-merged-adapter-l2-cuda-20261209) | [', '#c-merged-adapter-l2-cuda-20261209)<br>' + reload_l2_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -664,6 +666,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-switching-l2-bf16-cuda-20261208"></a>', '', '### ' + ('Group C: switching CUDA L2 and BF16 L1' if english else 'C 组：切换 CUDA L2 与 BF16 L1'), '', ('Four retained CUDA operand pairs pass independent numerical comparison; the BF16 original passes with actual BF16 CUDA logits. Runtime release and BF16 independent L2 remain open. ' if english else '四组已留存 CUDA 操作数独立数值对照通过；BF16 原例以真实 BF16 CUDA logits 通过。运行时发布及BF16独立L2继续开放。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
     merged_l2_file = 'c-merged-adapter-l2-cuda-20261209.en.md' if english else 'c-merged-adapter-l2-cuda-20261209.md'
     lines += ['<a id="c-merged-adapter-l2-cuda-20261209"></a>', '', '### ' + ('Group C: MergedLinear and Adapter CUDA L2' if english else 'C 组：MergedLinear与Adapter CUDA L2'), '', ('Two originals with shared native initialization pass14 independent CUDA operand pairs;L1 reused without double counting. ' if english else '两项原例共享原生初始化，14组CUDA操作数独立数值对照通过，复用L1不重复计数。') + '[Evidence / 证据](../support/evidence/' + merged_l2_file + ')', '']
+    reload_file = 'c-peft-reload-l2-cuda-20261209.en.md' if english else 'c-peft-reload-l2-cuda-20261209.md'
+    lines += ['<a id="c-peft-reload-l2-cuda-20261209"></a>', '', '### ' + ('Group C: PEFT LoRA reload CUDA L2' if english else 'C 组：PEFT LoRA reload CUDA L2'), '', ('All144 independent CUDA operand pairs match exactly; original L1 reused. ' if english else '144组CUDA原始操作数独立对拍完全一致，复用既有L1。') + '[Evidence / 证据](../support/evidence/' + reload_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

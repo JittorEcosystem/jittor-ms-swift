@@ -89,7 +89,6 @@
     },
     "C": {
       "cpu_host": [
-        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
@@ -176,7 +175,8 @@
         "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
         "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
-        "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward"
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
+        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft"
       ]
     },
     "D": {
