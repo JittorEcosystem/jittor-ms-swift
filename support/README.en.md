@@ -8,6 +8,11 @@ The first validation section counts only upstream Swift official `tests` cases. 
 
 <a id="validation-template"></a>
 
+## Current pinned B-group Qwen2.5 tool-template original
+
+- [Single-GPU native and Jittor official original with applicable-level boundary](evidence/b-qwen25-tool-original-cuda-20261208.md). L1 passes for this exact node only; the original has no paired numerical tensor check, and L3/L4 are inapplicable.
+- [Validation page](../docs/validation-b-qwen25-tool-original-cuda-20261208.en.md).
+
 ## Previously published records
 
 - [Qwen2.5 self-cognition default-installation CUDA record](evidence/self-cognition-qwen25-default-cuda.md)

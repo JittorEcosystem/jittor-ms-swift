@@ -107,10 +107,10 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Group | CPU / host | CUDA | Fully accepted | Collected |
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
-| B | 25 | 0 | 25 | 281 |
+| B | 25 | 1 | 26 | 281 |
 | C | 68 | 9 | 77 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **Total** | **106** | **41** | **147** | **634** |
+| **Total** | **106** | **42** | **148** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
