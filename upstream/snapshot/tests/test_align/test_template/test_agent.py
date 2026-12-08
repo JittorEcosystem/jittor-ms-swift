@@ -153,6 +153,8 @@ def test_qwen_en():
 
 
 def test_qwen_zh():
+    from swift import InferRequest, RequestConfig, TransformersEngine, agent_template_map
+
     agent_template = agent_template_map['qwen_zh']()
     new_system = agent_template._format_tools(tools, system)
     assert len(new_system) == 577
