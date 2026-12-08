@@ -184,6 +184,8 @@ Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/
 
 Selected CPU/host: 0; CUDA L1/L2/L3/L4: 1/0/0/0. Original Jittor/native batches: [PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original). Raw logs retained privately; source links alone are not execution evidence.
 
+Retained MiniMind2 originals were rechecked: native Step 242260.0 and Jittor Step 243323.0 each passed 1/1 on the same RTX 4090, with zero candidate fallback. Execution used documented private asset resolution, the former minimind registry alias and missing import bindings; this does not certify the default environment. Frozen-logit L2 remains failed (121/6400). No whole-node or performance pass is granted, and aggregate counts are unchanged. See the [bounded original evidence](../support/evidence/a-minimind-existing-original-20261208.md).
+
 <a id="unit-execution-megatron"></a>
 
 #### Teacher outputs and scheduling

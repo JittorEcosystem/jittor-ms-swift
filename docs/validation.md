@@ -184,6 +184,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 选定 CPU/主机：0；CUDA L1/L2/L3/L4：1/0/0/0。原始 Jittor/原生批次：[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 在同一张 RTX 4090 上各通过 1/1，候选回退为零。运行使用明确记录的私有资产解析、旧 minimind 注册别名和导入补全，不代表默认环境支持。冻结 logits 的 L2 仍失败（121/6400）；不授予整项或性能通过，不调整聚合计数。见[限定原例证据](../support/evidence/a-minimind-existing-original-20261208.md)。
+
 <a id="unit-execution-megatron"></a>
 
 #### 教师输出与调度
