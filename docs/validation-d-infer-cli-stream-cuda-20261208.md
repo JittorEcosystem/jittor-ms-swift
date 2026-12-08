@@ -1,4 +1,4 @@
-# D 组 CLI 与文本流 Jittor CUDA 验证
+# D 组 CLI 与多模态推理 Jittor CUDA 验证
 
 [支持证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)与本页保持同一范围。固定上游为 [MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)。
 
@@ -21,3 +21,21 @@
 | 原始 console 文件 | `13487573455364ee3cabd7f452f3811c83c46116a805aadf9837c259c5d5f20b` | `8a4765e384f12eedaabdd20f5a12469baeb9f6d284316bffe603beb7979f3f1f` |
 
 仓外本批接受记录 SHA256：`b03254bd05311a0c151b2f8e14f4be8d084ace44542c632d047b1fcd9b08b58c`。该记录绑定各自原件、已复用原生 Step、真实 CUDA 参数/前向、零 fallback 和 Slurm 终态，只接受上述两条限定 L1。
+
+## 同日追加的两条限定 L1
+
+| 原节点 | 原生复用 | 候选正式运行 | 实际范围 |
+|---|---|---|---|
+| `tests/infer/test_mllm.py::test_infer` | `243418.0` | `247187.0`，qh04/s1，1 张 RTX 4090（物理1），8 CPU/96 GiB；Job/Step COMPLETED 0:0，JUnit 1 passed | 同一原文本、同一原 URL 的冻结图像均有非空回复；775 输入 token、268 生成 token、2 样本；268 次 CUDA logits 前向、fallback 0 |
+| `tests/infer/test_main.py::test_cli_jinja` | `243440.0` | `247207.1`，qh04/s1，1 张 RTX 4090（物理3），8 CPU/96 GiB；Job/Step COMPLETED 0:0，JUnit 1 passed | 原例显式 Jinja 模板，固定 Hello/exit，实际回复 “Hello! How can I help you today?”；10 次 CUDA logits 前向、fallback 0 |
+
+同一固定模型、核心、Transformers 4.48.3、730 个 CUDA 参数及其精度分布继续沿用。非流式通过绑定 R6 私有边界桥 SHA256 `4cea57aa418ca9d7534e75d92f231d181cf3fa8c7571754b6c108124ed9b9d9a`，Jinja 沿用上文桥 SHA256 `16bd74f14393345b71d7004e7584d32cd1f28744f1cf54a0e96d260ac62b7c3d`。图像为 813,102 字节，SHA256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`；只验证同字节传输桥，不宣称现场网络取图。500 ms 采样峰值分别为 17,574 和 16,552 MiB，不作 L4 结论。
+
+非流式此前的 246818.1、246862.0、246948.0、247026.2、247105.0 失败均保留。R6 只支持其已执行的功能结论，未发布为通用 factory/concat 核心修复。原生与候选的自然语言文本及生成 token 数并不完全相同；没有据此授予独立 L2。原仓范围与已明确数值要求分别核对，不新增自然语言逐字一致门槛。
+
+| 原件 SHA256 | 非流式 MLLM | Jinja CLI |
+|---|---|---|
+| 官方 JUnit | `d3a3f5cf79c6b9222d8c95208866bab4c672effa115bb0369a60f86bbc70a715` | `751b9d6352bc2c7ceedf9008310a5c229c982b3ee6fe6dcecb35188de4b75533` |
+| 原始 console | `cc554572937e4f18f6b3b5bce983ab5aa308fe02ab2e0a227e2a02474aa947ff` | `8e7aa534d0bcabd957d62cf5972650f877b57c59a92a6a8e720b89644dd846b9` |
+
+仓外追加接受记录 SHA256 为 `03608ce8944d7dbc0f707df0556141d031d19f6fb66c2b8ec101c2f5009da831`。两批合计四条条件 L1，独立 L2、默认依赖与全组支持仍未验收；stream 的图像生成器依旧未消费。

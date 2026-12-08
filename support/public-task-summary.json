@@ -181,6 +181,14 @@
       {
         "nodeid": "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
         "evidence": "support/evidence/c-neft-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_mllm.py::test_infer",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_cli_jinja",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
       }
     ]
   },
