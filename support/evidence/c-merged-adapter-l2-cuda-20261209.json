@@ -1,0 +1,241 @@
+{
+  "rtol": 1e-05,
+  "atol": 1e-08,
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
+      "shared_initialization_sha256": "2f69216b3160c6b978dc6ec9cdd6b31d227ab0f6911c6e769b2c5f1597c135c0",
+      "native_hashes": {
+        "test_swift_lora_forward-official.json": "fc91ebb48eece5b98a2f85998ab4b82c168e675829e8fe10b37ff8888cdd08a1",
+        "test_swift_lora_forward-placement.jsonl": "b4f1d73d12b1592b05c3b760fdf7db6ee6d8d283eb206a2f32fc3ca949f69591",
+        "structbert-asset.jsonl": "fccf218b0a623c5c6c08e9e6355698d85d72d36be5f6239f2e41d14fa5da2fd6"
+      },
+      "candidate_hashes": {
+        "test_swift_lora_forward-official.json": "408cb0b16f82fc24424c171f966fe7e095e8e405360d1b4c33d2bb376b0df54d",
+        "test_swift_lora_forward-placement.jsonl": "50c4fa60746b78eaf9e5431bdd6f24ee2424d6cb2f8c4e45fe43729f9e2c0fe4",
+        "asset-placement.jsonl": "c896902b4c0576001da2c32396e158a9eac4202c7a8b8362dc64687d6a34a82f"
+      },
+      "operands": [
+        {
+          "original_line": 40,
+          "assertion_index": 0,
+          "operand": "left",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 40,
+          "assertion_index": 0,
+          "operand": "right",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.172325134277344e-07,
+          "passed": true
+        },
+        {
+          "original_line": 41,
+          "assertion_index": 1,
+          "operand": "left",
+          "original_comparison_result": false,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 41,
+          "assertion_index": 1,
+          "operand": "right",
+          "original_comparison_result": false,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.1920928955078125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 42,
+          "assertion_index": 2,
+          "operand": "left",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.1920928955078125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 42,
+          "assertion_index": 2,
+          "operand": "right",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.1920928955078125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 43,
+          "assertion_index": 3,
+          "operand": "left",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.1920928955078125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 43,
+          "assertion_index": 3,
+          "operand": "right",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        }
+      ],
+      "passed": true
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
+      "shared_initialization_sha256": "d161edb8cdfa5e0235856f0470d62eceb7bd8ac00a6974c5c98342f3dd735a6b",
+      "native_hashes": {
+        "test_swift_adapter_forward-official.json": "2cd306f3e7fc86ce8b7abd909c08c43ef5a9450eecf9e5278d597c623a08fae0",
+        "test_swift_adapter_forward-placement.jsonl": "f3cf0d2fec030c81dd87d20bedfde44658fd507b3ec8cbf6fd8df385e2e2a261",
+        "structbert-asset.jsonl": "fccf218b0a623c5c6c08e9e6355698d85d72d36be5f6239f2e41d14fa5da2fd6"
+      },
+      "candidate_hashes": {
+        "test_swift_adapter_forward-official.json": "628aa5589e2e384e87980b45ddc9dab0b86493e1fe4623856b264cf4083453b0",
+        "test_swift_adapter_forward-placement.jsonl": "2510269f1ee8df21050bdcef541cd8e26af3214890a59f5445464837a4e48ee7",
+        "asset-placement.jsonl": "c896902b4c0576001da2c32396e158a9eac4202c7a8b8362dc64687d6a34a82f"
+      },
+      "operands": [
+        {
+          "original_line": 89,
+          "assertion_index": 0,
+          "operand": "left",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 89,
+          "assertion_index": 0,
+          "operand": "right",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.172325134277344e-07,
+          "passed": true
+        },
+        {
+          "original_line": 90,
+          "assertion_index": 1,
+          "operand": "left",
+          "original_comparison_result": false,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 4.76837158203125e-07,
+          "passed": true
+        },
+        {
+          "original_line": 90,
+          "assertion_index": 1,
+          "operand": "right",
+          "original_comparison_result": false,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "original_line": 91,
+          "assertion_index": 2,
+          "operand": "left",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        },
+        {
+          "original_line": 91,
+          "assertion_index": 2,
+          "operand": "right",
+          "original_comparison_result": true,
+          "shape": [
+            1,
+            2
+          ],
+          "max_abs": 1.430511474609375e-06,
+          "passed": true
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "actual_candidate_source": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "asset_revision": "561c9b4cb4926a6f65d9d50c27ae4d8da7e31912",
+  "scope": "original model/precision/algorithm/assertions; native trainable adapter initialization replay",
+  "whole_C_goal_complete": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "declared_recipe_source": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "native_steps": [
+    "249055.0",
+    "249055.1"
+  ],
+  "candidate_steps": [
+    "249113.3",
+    "249113.4"
+  ],
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_fallback": [
+    0,
+    0
+  ],
+  "L1": "both original setup/call/teardown and original CUDA comparisons passed",
+  "L2": "all14 independent original operand pairs pass;exact native adapter initialization replay",
+  "maximum_absolute_difference": 1.430511474609375e-06,
+  "L2_gradients": "N/A original forward activation/deactivation/reactivation/merge assertions have no loss/backward/gradient assertion",
+  "L3": "N/A original has no optimizer/training/resume trajectory",
+  "L4": "N/A original has no explicit performance requirement",
+  "default_pin_acceptance": false,
+  "runtime_release": "PR3 Draft;new shared runtime release gates remain incomplete",
+  "tool_sha256": {
+    "run_gpu_fixture.py": "26ea6f523c38d97153bb41ed9e09235f89ba0e8205d3c05d034c3262fe9aec13",
+    "compare.py": "993f06a3fc13f51a1f73dcc93759863ff49a1351f9f4d2abadb57175579e92c7"
+  }
+}
