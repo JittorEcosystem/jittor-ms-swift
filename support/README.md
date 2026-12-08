@@ -46,3 +46,8 @@
 
 - [SGLang engine 与交互 infer 两条原官方节点的独立 PyTorch 单卡记录](evidence/d-sglang-engine-infer-original-20261206.md)。原 stream 输入仅返回 EOS，Jittor CUDA 与适用等级另行验收。
 - [两条原例的验证边界](../docs/validation-d-sglang-engine-infer-original-20261206.md)。
+
+## 当前固定版本 B 组 OpenCompass 评估原例
+
+- [ARC-c 原官方节点双语证据](evidence/b-eval-llm-original-cuda-20261208.md)：独立原生与 Jittor 修复分支各在单张 RTX 4090 完成 10 条预测，准确率均为 80%；仅原例限定范围。
+- [该原例的验证边界](../docs/validation-b-eval-llm-original-cuda-20261208.md)。
