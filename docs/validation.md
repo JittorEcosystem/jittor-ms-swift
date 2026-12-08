@@ -100,6 +100,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。[配置与证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 
+<a id="d-reward-gptq-fixed-500-20261208"></a>
+
+### D 组：Reward GPTQ 修复产物 L2
+
+固定修复产物通过原例 L1 与原冻结 500 对质量预算。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
+
 <a id="d-logprobs-native-cuda-20261208"></a>
 
 ### D 组：logprobs 原生参考阶段

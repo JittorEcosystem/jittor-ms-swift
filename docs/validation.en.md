@@ -100,6 +100,12 @@ Both backends pass original CUDA assertions with zero Jittor fallback. The contr
 
 Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. [Configuration and evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 
+<a id="d-reward-gptq-fixed-500-20261208"></a>
+
+### Group D: repaired Reward GPTQ artifact L2
+
+The fixed export passes the original L1 and unchanged frozen 500-pair quality budget. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. [Evidence](../support/evidence/d-reward-gptq-fixed-500-20261208.en.md)
+
 <a id="d-logprobs-native-cuda-20261208"></a>
 
 ### Group D: native logprobs reference stage

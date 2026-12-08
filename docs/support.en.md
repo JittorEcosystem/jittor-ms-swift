@@ -170,4 +170,6 @@ RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when 
 
 The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.
 
+[Reward GPTQ fixed artifact: L1 and frozen 500-pair L2](validation.en.md#d-reward-gptq-fixed-500-20261208); private branch conditions, no duplicate count.
+
 Native reference only: [D logprobs CUDA originals](validation.en.md#d-logprobs-native-cuda-20261208) have passed on PyTorch; Jittor remains open and paired coverage is unchanged.

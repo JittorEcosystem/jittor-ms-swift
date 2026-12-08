@@ -170,4 +170,6 @@ RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行�
 
 固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。
 
+[Reward GPTQ 修复产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。
+
 仅原生参考阶段：[D 组 logprobs CUDA 原例](validation.md#d-logprobs-native-cuda-20261208) 已在 PyTorch 通过，Jittor 侧未完成，双后端覆盖数保持不变。

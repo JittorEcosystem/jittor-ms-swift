@@ -1,0 +1,80 @@
+{
+  "nodeid": "tests/export/test_quant.py::test_reward_model",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "verdict": "pass_frozen_500_quality_budget_on_fixed_export",
+  "scope": "fixed private branches; not current default pins; L1 reused and fixed original export passed; L3/L4 not applicable; old artifact failure retained",
+  "fixed_export_step": "247523.0",
+  "score_step": "248469.0",
+  "allocated_gpus_each": 1,
+  "export_node": "cscg-qh06",
+  "score_node": "cscg-qh04",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "metrics": {
+    "acceptance_scope": "metrics only; model reload, raw-output provenance, Job/Step, asset trace and L4 require separate verification",
+    "accuracy": {
+      "jittor": 0.716,
+      "native": 0.716,
+      "reference": 0.726
+    },
+    "adaptation_accuracy_delta": 0.0,
+    "frozen_metric_budget_met": true,
+    "input_sha256": "2c26cd16905164b08054d031eb0abbc183b205aa8668af46fa2965af1bcf0856",
+    "jittor_margin_tie_excess": 14,
+    "jittor_minus_reference_accuracy": -0.010000000000000009,
+    "n_pairs": 500,
+    "native_margin_tie_excess": 7,
+    "native_minus_reference_accuracy": -0.010000000000000009,
+    "paired_bootstrap_95pct_delta_interval": [
+      -0.018,
+      0.018
+    ],
+    "score_file_sha256": {
+      "jittor": "48a6dc6e51e4286d5bec34a2b9a8547fb258ab48375b4a05aeeab39247e67e19",
+      "native": "21ab1df306f504c9ecf49f1c47fb0a4a6ad66a5700c7fd5479b26657da141a5d",
+      "reference": "4023523e3128cda40fc3acea768cd76872cd1f5a9daca34c3e35061bd324bf9a"
+    },
+    "spearman_native_jittor_margin": 0.9808456097286401
+  },
+  "gpu_observation": {
+    "calls": 1000,
+    "logits_devices": [
+      "cuda:0"
+    ],
+    "job": "248469",
+    "step": "0",
+    "parameters": {
+      "cuda:0": 51
+    },
+    "allocator_peak_bytes": 1306081280,
+    "reserved_peak_bytes": 1379926016,
+    "completed": true
+  },
+  "artifact_sha256": {
+    "metrics.json": "b31090258af0efc897187abc8cacb49df0d6b744a3853f5e1f59f426f5aba06c",
+    "jittor.jsonl.provenance.json": "eab59ca428bf09d129fa1dbf6a4e2c011ee4e249137dea8ab9409580c1158353",
+    "jittor.jsonl.gpu-observation.json": "f18c066f807c24745f71e8f5461dbd46fda89e58c677adc9f4dc5263d492e257",
+    "process-tree-observer.json": "958b17f03cfc55d9ca2a88ef3aa8face1cea58e2e5e1cc1ba9a1cce13ab7f9dd",
+    "source-input-sha256.log": "2d4f035e06b777b0c276d6f6773cebfea78589b8df78b8a827a8cff225498c7c"
+  },
+  "core_base": "38696f73a830918593b75053b4a59aa160a46508",
+  "core_binary_patch_sha256": "6fdf2238fe0fa862e9fd7d61fbab21f5f36d724873b76e9dbfcc8baa3bf9c69e",
+  "official_test_sha256": "8539fdab3ec359d8c67dcd424e3799ac52ae9a3edbb4d8a8c110fac228ed2f50",
+  "old_candidate_accuracy": 0.714,
+  "old_bootstrap_lower": -0.024,
+  "model_weights": {
+    "model.safetensors": {
+      "bytes": 1165362261,
+      "sha256": "818e79bce91f4323ff28ebbc9e7ea751f7593e9f367dca1b7fbd8e2c0ff4b005"
+    }
+  },
+  "loader": {
+    "disk_first_qzero": "0x77777777",
+    "in_memory_first_qzero": "0x88888888",
+    "checkpoint_format_in_memory": "gptq",
+    "torch": "2.11.0+cu130",
+    "format_handling": "same pinned native loader as accepted reference and native scores; no disk model changes"
+  },
+  "private_acceptance_receipt_sha256": "74525d7a91f6828b4b011fa22ef28b5b112a6a90890052968179f9c66d6fd42d",
+  "sampled_scorer_peak_mib": 1780,
+  "score_wall_seconds": 54.183290930930525
+}
