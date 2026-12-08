@@ -39,3 +39,7 @@ Earlier non-streaming failures 246818.1, 246862.0, 246948.0, 247026.2 and 247105
 | Raw console | `cc554572937e4f18f6b3b5bce983ab5aa308fe02ab2e0a227e2a02474aa947ff` | `8e7aa534d0bcabd957d62cf5972650f877b57c59a92a6a8e720b89644dd846b9` |
 
 Private additional acceptance record SHA256: `03608ce8944d7dbc0f707df0556141d031d19f6fb66c2b8ec101c2f5009da831`. The two batches establish four conditional L1 results. Independent L2, current default pins and full-group acceptance remain open; the stream image generator is still unconsumed.
+
+## Remaining scope for the two original MLLM nodes
+
+Offline original-body/output review finds no extra GPU experiment required in the recorded conditional environment. Independent elementwise L2 remains unmeasured with no numerical pass credit; L3/L4 are inapplicable. The unconsumed image-stream and unverified-default-pin boundaries remain. See the [original-scope review](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md#original-scope-review-the-two-mllm-nodes).
