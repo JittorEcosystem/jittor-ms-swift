@@ -214,6 +214,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/3。原始 Jittor/原生批次：[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4); [Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+`test_build_per_sample_teacher_output_uses_raw_input_length` 的既有 CUDA 原例已复核：独立原生与 Jittor 各通过 1/1，两侧两个输出张量均在 cuda:0，30 个标量完全一致，候选回退为零。原例只断言 raw_len=5、topk=3 的长度/形状和 labels；没有训练、恢复或性能要求，本节点 L3/L4 不适用，不授予性能通过。沿用历史固定 runtime 与私有 CUDA 驻留观察器的限定范围，不外推当前默认安装或分布式训练。见[原件与适用性证据](../support/evidence/a-ray-build-retained-20261208.md)。不重跑，不调整聚合计数。
+
 <a id="unit-execution-align"></a>
 
 #### 对齐损失
