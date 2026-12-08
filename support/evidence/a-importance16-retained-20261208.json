@@ -1,0 +1,201 @@
+{
+  "scope": "balancedA150 exact16 importance nodes only",
+  "test_source_sha256": "49ea04cc07c75d97a51982c9671adc954a6b6cadfc7b42a614bd9806660aba91",
+  "imports": [
+    "torch"
+  ],
+  "implementation_scope": "test-local MockGRPOTrainer/MockAccelerator/metrics; no Swift production trainer or vLLM engine imported",
+  "raw_sha256": {
+    "evidence/importance/oracle.json": "6b9a19885d7bf0751113d078826b6b4c64ebd5689eb538888d8b616ecff03fb1",
+    "evidence/importance/candidate.json": "603dffb320868d471319d28a381c783eceebf4707d5b039c25a91e5b45612f9f",
+    "evidence/importance/oracle-device-trace.jsonl": "28e0f488288415383c7f1ed63171f842a19968c0152e84496ac9fe53d50cad1d",
+    "evidence/importance/candidate-device-trace.jsonl": "1e3c52c39107c07162faadb03018fc73a26e443cc16b5356a2fe7d9f218605d6",
+    "evidence/importance/l2-contract.json": "ab36c8d353b8e75f48be573ae08c49ad59a2675fa8bf3ad9b12b772c13d6ab53",
+    "evidence/importance/l2-comparison.json": "8b8054035b6a5eee8496e9cadc0104d2c897276a8c3ac915144d6cacdc2c50a7",
+    "evidence/importance/l2-per-node-summary.json": "ab6776461d04c0da00f3034f716c2afa433d7b44a98959880d8eb01d741b9aac",
+    "evidence/importance/boolsum-232128/official.json": "60dc4065ffbecf8ecbf7c543cfdcf06d4a2af9651f4f5008356b769388d10c41",
+    "evidence/importance/boolsum-232128/candidate-trace.jsonl": "9666bc32ecf3ce54d6dad3ecc4efa7766952443d73b5231ea3a61444db069d2d",
+    "evidence/importance/boolsum-232128/l2-comparison.json": "1e2d0fe32b30e9ee1c316279147754282af3198c0316c8a32d7af0c39d12e97d"
+  },
+  "rows": [
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 24,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 12,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 24,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 24,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+      "native_step": "190689.35",
+      "candidate_step": "232128.0",
+      "cuda_tensor_count": 6,
+      "tensor_scalars": 18,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": true
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 12,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 9,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 9,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 24,
+      "metric_scalars": 3,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 12,
+      "metric_scalars": 3,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 12,
+      "metric_scalars": 3,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 12,
+      "metric_scalars": 3,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 3,
+      "tensor_scalars": 24,
+      "metric_scalars": 3,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 4,
+      "tensor_scalars": 13,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 6,
+      "tensor_scalars": 21,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence",
+      "native_step": "190689.35",
+      "candidate_step": "190689.36",
+      "cuda_tensor_count": 8,
+      "tensor_scalars": 15,
+      "metric_scalars": 0,
+      "values_dtype_shape_device_and_masks_exact": true,
+      "old_failure_retained": false
+    }
+  ],
+  "candidate_source_commits": {
+    "original15": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+    "threshold_repair": "2656f4954c50a72e751c86ab014083036d97bcd0"
+  },
+  "L3": "not applicable: test-local metrics/importance pure functions, no parameter update, optimizer, checkpoint or resume",
+  "L4": "not applicable: original mock-only tests have no timing/throughput/memory assertion; no production vLLM workload or performance claim. No performance pass awarded.",
+  "old_numerical_comparison": {
+    "passed": false,
+    "errors": [
+      "('test_threshold_sensitivity', 'truncated_high'): dtype differs",
+      "('test_threshold_sensitivity', 'truncated_low'): dtype differs"
+    ],
+    "preserved": true
+  },
+  "new_gpu_runs": 0,
+  "new_gpu_passes": 0,
+  "aggregate_counts_changed": false,
+  "limits": "historical explicit default-CUDA observer and pinned runtime configuration; default CPU semantics not used to exclude GPU evidence; no default-install or production vLLM/training claim",
+  "private_audit_sha256": "35a73d9e0b5445f8e9554875fe73d663d80931cf3db700310f003ef13d68ee16"
+}
