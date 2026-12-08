@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 85 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 88 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -66,6 +66,9 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
+- `tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict` · [Reviewed evidence](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
+- `tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save` · [Reviewed evidence](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
+- `tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit` · [Reviewed evidence](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -120,6 +123,12 @@ Both independent backends pass original CUDA assertions, with zero candidate fal
 
 Three paired original L1 passes with CUDA comparison operands and zero candidate fallback. Raw cross-backend numerical alignment is not claimed. [Evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
 
+<a id="c-extra-state-vit-cuda-20261208"></a>
+
+### Group C: extra state and ViT CUDA originals
+
+Three paired original L1 passes, CUDA comparisons and zero candidate fallback; independent cross-backend L2 remains open. [Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -141,7 +150,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 85, L2 53, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 88, L2 53, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

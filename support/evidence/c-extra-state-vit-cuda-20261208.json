@@ -1,0 +1,85 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_actual_source_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "L1": "paired configured original CUDA assertions passed",
+  "L2": "original within-backend numerical checks; independent raw cross-backend alignment not established",
+  "L3": "no optimizer/training/resume acceptance claimed",
+  "L4": "originals have no explicit performance requirement; not measured",
+  "whole_C_goal_complete": false,
+  "default_pin_acceptance": false,
+  "results": [
+    {
+      "native_step": "247416.0",
+      "jittor_step": "247419.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "actual_node": "cscg-qh04",
+      "raw_hashes": {
+        "torch": {
+          "official.json": "c4d93a33d549052c811c19ebd7f11d6c032be1fff43cec5b5126b831a89b36c3",
+          "placement.jsonl": "00cec939daee9126227a8e48eec2039c03ca7bb9b50636b2df2691d6a1c0fd2b"
+        },
+        "jittor": {
+          "official.json": "78152bcf6de20a89bbaa3ef3bc69969fba25735ea5bcaf230776d369fe54c470",
+          "placement.jsonl": "00cec939daee9126227a8e48eec2039c03ca7bb9b50636b2df2691d6a1c0fd2b"
+        }
+      },
+      "nodeid": "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict",
+      "torch_original_cuda_checks": 1,
+      "jittor_original_cuda_checks": 1
+    },
+    {
+      "native_step": "247416.1",
+      "jittor_step": "247419.4",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "actual_node": "cscg-qh04",
+      "raw_hashes": {
+        "torch": {
+          "official.json": "fa5eb129930e614844945e26e07a7644415d7330f4db6bb3943c61266544931e",
+          "placement.jsonl": "6a096820c04a793286d5954cf413c6558e344b4f4ba3a23a4a7f40c226231496"
+        },
+        "jittor": {
+          "official.json": "a9b2a67754b7b60c784702db17ce1ebc2a6a507e0727544af93623eae9ee36aa",
+          "placement.jsonl": "6a096820c04a793286d5954cf413c6558e344b4f4ba3a23a4a7f40c226231496"
+        }
+      },
+      "nodeid": "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save",
+      "torch_original_cuda_checks": 1,
+      "jittor_original_cuda_checks": 1
+    },
+    {
+      "native_step": "247329.0",
+      "jittor_step": "247417.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "actual_node": {
+        "torch": "cscg-qh04",
+        "jittor": "cscg-qh08"
+      },
+      "raw_hashes": {
+        "torch": {
+          "official.json": "b1d88301531360a1b7def29a81bfff287a48893417ea6117b1bd9de6372c2c66",
+          "placement.jsonl": "6d76e81ea05640d4dc834890de7c6a985c61f4c9a94e2719956178799b0e72d1"
+        },
+        "jittor": {
+          "official.json": "71a37e96134f71a7c30c189a2bced92172f27bc7d140888285b5592e9940d1e6",
+          "placement.jsonl": "fe76eedc6c004fc040eb476e7bf75584b1445e9a3679c3f5c4b70ca30752e619"
+        }
+      },
+      "nodeid": "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
+      "torch_original_cuda_checks": 2,
+      "jittor_original_cuda_checks": 2
+    }
+  ],
+  "candidate_fallback": [
+    0,
+    0
+  ],
+  "device_scope": "Explicit model/adapter/reload and original comparison tensors on CUDA. Extra-state safetensors file I/O explicitly uses CPU. Internal original-module offload during ModulesToSaveWrapper construction is not certified GPU-only.",
+  "fixture_sha256": {
+    "unit_extra_state_cuda": "dd4961a39373fcaeb5145e3ec8cb88ff968d54e0a91391173b77056b6f15af4b",
+    "unit_vit_cuda": "2751bf61841168fad375cf79d7675949e598f779d38b7ee87ae3cd39e753e6d4"
+  }
+}

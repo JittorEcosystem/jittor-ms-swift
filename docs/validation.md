@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 85 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 88 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -66,6 +66,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft` · [复核证据](../support/evidence/c-peft-reload-cuda-20261208.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection` · [复核证据](../support/evidence/c-peft-reload-cuda-20261208.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype` · [复核证据](../support/evidence/c-peft-reload-cuda-20261208.md)
+- `tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict` · [复核证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+- `tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save` · [复核证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+- `tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit` · [复核证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -120,6 +123,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 三项双端原例 L1 通过，比较操作数为 CUDA，候选 fallback 为零。不宣称独立跨框架逐值对齐。[证据](../support/evidence/c-peft-reload-cuda-20261208.md)
 
+<a id="c-extra-state-vit-cuda-20261208"></a>
+
+### C 组：Extra-state 与 ViT CUDA 原例
+
+三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零；独立跨框架 L2 尚未建立。[Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -141,7 +150,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 85, L2 53, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 88, L2 53, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
