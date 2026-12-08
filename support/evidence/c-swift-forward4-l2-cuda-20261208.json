@@ -267,6 +267,6 @@
   ],
   "default_pin_acceptance": false,
   "whole_C_goal_complete": false,
-  "publication": "pending",
-  "checked_at": "2026-12-08T05:21:47.813653+00:00"
+  "checked_at": "2026-12-08T05:21:47.813653+00:00",
+  "L2_gradients": "Not applicable: original cases assert inference-logit activation/deactivation/reactivation behavior, with no loss/backward/gradient assertion; token inputs are nondifferentiable IDs/masks."
 }

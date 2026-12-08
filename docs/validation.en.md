@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 81 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 85 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -62,6 +62,10 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/tuners/test_neft.py::TestNEFT::test_neft_lora` · [Reviewed evidence](../support/evidence/c-neft-cuda-20261208.en.md)
 - `tests/infer/test_mllm.py::test_infer` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/infer/test_main.py::test_cli_jinja` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+- `tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
+- `tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
+- `tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -100,15 +104,21 @@ Two original native CUDA functions pass with unchanged RequestConfig; the stream
 
 <a id="c-swift-state-cuda-20261208"></a>
 
-### Group C: four Swift serialization/reload CUDA originals
+### Group C: five Swift serialization/reload CUDA originals
 
-Four paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. [Evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+Five paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. [Evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 
 <a id="c-neft-cuda-20261208"></a>
 
 ### Group C: NEFT and NEFT-LoRA CUDA functional passes
 
 Both independent backends pass original CUDA assertions, with zero candidate fallback. Bounded L1 evidence; raw cross-backend output parity remains unestablished. [Evidence](../support/evidence/c-neft-cuda-20261208.en.md)
+
+<a id="c-peft-reload-cuda-20261208"></a>
+
+### Group C: PEFT reload, AdaLoRA and dtype CUDA originals
+
+Three paired original L1 passes with CUDA comparison operands and zero candidate fallback. Raw cross-backend numerical alignment is not claimed. [Evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
 
 
 <a id="fully-accepted-unit-tests"></a>
@@ -131,7 +141,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 81, L2 53, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 85, L2 53, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

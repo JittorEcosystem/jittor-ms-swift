@@ -108,11 +108,37 @@
         0,
         0
       ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
+      "native_step": "247100.5",
+      "jittor_step": "247308.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "candidate_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "8c5ef00b9276011938fb43aac1cf030ddc8c3538b563e5eae6de5b8c143b6de8",
+          "placement.jsonl": "9a7173f8f123fce52631c0d6780d8f60162ed78b9914396a9ec21c0a83f2326c",
+          "console.log": "a3742c7197740d4896e90bddd2889a3194f066371b73dc786d2ee8d6d2cc0667"
+        },
+        "jittor": {
+          "official.json": "066d140a9ede122fd6c09ee9a5a36a41f04e622999ccb635ead9b69b2369ff45",
+          "placement.jsonl": "9a7173f8f123fce52631c0d6780d8f60162ed78b9914396a9ec21c0a83f2326c",
+          "console.log": "3c9affccf2329b288bce36f980d8cd856aee15ac67ac941f7285e95927cec674"
+        }
+      },
+      "L1": "paired original configured CUDA assertions passed",
+      "L2": "independent raw cross-backend value alignment not established",
+      "whole_C_goal_complete": false,
+      "original_tensor_comparison_calls_per_backend": 120
     }
   ],
   "remaining_state7": {
     "test_swift_lora_injection_bf16": "247109.4 call failed at original allclose line172, max output difference 0.001194; original CUDA BF16 required; not accepted",
-    "test_swift_multiple_adapters": "candidate not yet accepted",
     "test_swift_multiple_adapters_switching": "candidate not yet accepted"
   },
   "original_test_limitation": "mix/param catch AssertionError including their own assertTrue(False); original pass does not independently prove conversion rejection. Only original control flow and GPU model preparation are claimed.",

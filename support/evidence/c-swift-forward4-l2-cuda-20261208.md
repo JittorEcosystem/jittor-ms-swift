@@ -20,3 +20,5 @@ Actual Jittor source `1da1b1c5e1b572493fd71e52b61f7ff863c2e98a`; declared recipe
 [Evidence / 证据](c-swift-forward4-l2-cuda-20261208.json) · [Fixture / 夹具](../../tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py) · [Comparator / 比较器](../../tools/unit_swift_forward4_cuda_l2/compare.py)
 
 原生端：设置 `C_GPU_SHARED_INITIALIZATION_MODE=capture`，将 `C_GPU_SHARED_INITIALIZATION_DIR` 指向新的输出目录；对表中每个 node 分别运行公开夹具 `--backend torch --node NODE --output REPORT`。完成后将初始化文件设为只读。候选端：设置 `C_GPU_SHARED_INITIALIZATION_MODE=replay`，使用同一初始化目录，改用 `--backend jittor`；每项分别指定 `C_GPU_PLACEMENT_TRACE`。运行 `compare.py --native NATIVE_REPORT_DIRECTORY --candidate CANDIDATE_REPORT_DIRECTORY --output COMPARISON_JSON`，报告/轨迹文件名采用 `CASE-official.json`、`CASE-placement.jsonl`。固定后端环境与离线资产解析器是调用前提，设备夹具不包含完整私有调度环境。
+
+此处梯度对齐不适用：原例只比较适配器激活切换下的推理 logits，没有 loss/backward/梯度断言，输入为不可微的 token ID 与 mask。
