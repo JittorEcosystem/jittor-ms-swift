@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 64 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 65 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -48,11 +48,18 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · [Reviewed evidence](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_sft.py::test_template` · [Reviewed evidence](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_rlhf.py::test_dpo_minimal` · [Reviewed evidence](../support/evidence/a-dpo-minimal-original-20261208.md)
+- `tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward` · [Reviewed evidence](../support/evidence/c-merged-linear-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
 
 Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. [Configuration and evidence](../support/evidence/c-topk4-cuda-20261208.en.md)
+
+<a id="c-merged-linear-cuda-20261208"></a>
+
+### Group C: MergedLinear configured CUDA functional pass
+
+Independent PyTorch and Jittor pass the activation/deactivation/reactivation and merge assertions with CUDA operands. Jittor fallback is zero. This publishes L1 functional evidence; raw cross-framework output parity and performance are not claimed. Other C GPU candidates remain open. [Configuration and evidence](../support/evidence/c-merged-linear-cuda-20261208.en.md)
 
 
 <a id="fully-accepted-unit-tests"></a>
@@ -75,7 +82,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 64, L2 49, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 65, L2 49, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

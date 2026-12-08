@@ -420,6 +420,8 @@ def support(registry,titles,lock,english):
     lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | ['+unit+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) |')
     topk_link = '[C top-k CUDA · 4 nodes](validation.en.md#c-topk4-cuda-20261208)' if english else '[C 组 top-k CUDA · 4 项](validation.md#c-topk4-cuda-20261208)'
     lines[-1] = lines[-1].replace('md#unit-tests) | [', 'md#unit-tests)<br>' + topk_link + ' | [', 1)
+    merged_link = '[C MergedLinear CUDA](validation.en.md#c-merged-linear-cuda-20261208)' if english else '[C 组 MergedLinear CUDA](validation.md#c-merged-linear-cuda-20261208)'
+    lines[-1] = lines[-1].replace('#c-topk4-cuda-20261208) | [', '#c-topk4-cuda-20261208)<br>' + merged_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -577,12 +579,16 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/c-merged-linear-cuda-20261208.md':
+            evidence = 'support/evidence/c-merged-linear-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/unit-review-20261206.md#nemotron':
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
     topk_file = 'c-topk4-cuda-20261208.en.md' if english else 'c-topk4-cuda-20261208.md'
     lines += ['<a id="c-topk4-cuda-20261208"></a>', '', '### ' + ('Group C: four top-k CUDA output-device cases' if english else 'C 组：4 项 top-k CUDA 输出设备配置'), '', ('Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + topk_file + ')', '']
+    merged_file = 'c-merged-linear-cuda-20261208.en.md' if english else 'c-merged-linear-cuda-20261208.md'
+    lines += ['<a id="c-merged-linear-cuda-20261208"></a>', '', '### ' + ('Group C: MergedLinear configured CUDA functional pass' if english else 'C 组：MergedLinear CUDA 配置功能通过'), '', ('Independent PyTorch and Jittor pass the activation/deactivation/reactivation and merge assertions with CUDA operands. Jittor fallback is zero. This publishes L1 functional evidence; raw cross-framework output parity and performance are not claimed. Other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 均通过激活、停用、重启与合并原断言，操作数为 CUDA，Jittor fallback 为零。本批发布 L1 功能证据，不声称原始输出跨框架逐值对齐或性能通过；C 组其余 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + merged_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

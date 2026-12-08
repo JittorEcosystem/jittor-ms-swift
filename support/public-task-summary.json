@@ -121,6 +121,10 @@
       {
         "nodeid": "tests/train/test_rlhf.py::test_dpo_minimal",
         "evidence": "support/evidence/a-dpo-minimal-original-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
+        "evidence": "support/evidence/c-merged-linear-cuda-20261208.md"
       }
     ]
   },
