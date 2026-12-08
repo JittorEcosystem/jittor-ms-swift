@@ -1,0 +1,121 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_actual_source_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "configuration": "Explicit initial/prepared/reloaded model and input CUDA placement; original source/model/precision/algorithm/assertions unchanged.",
+  "fixture_sha256": "376e66080e34d10fb956c4f2e8d6b5b5ec7b27023eba0fdaf4ad53b7c8e5c598",
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+      "native_step": "247100.0",
+      "jittor_step": "247109.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_tensor_comparison_calls_per_backend": 73,
+      "raw_hashes": {
+        "torch": {
+          "official.json": "cc7c32f0f0fc5c6ffe03f6ff6bb26bedb5244708f3ec8765bcb082c3bf173c13",
+          "placement.jsonl": "8d89c5eab1565b2a2e2fdc88a85a007c2e677a13bee0e4e3c8f5e075a4fa3f58",
+          "console.log": "e4ef97df918f893bc140bef11e046af84ad23504b5fccc25d7aa67abe56f8761"
+        },
+        "jittor": {
+          "official.json": "5672acf5bbe3d985da9ddb31cfc636a7492a8443cc4d4d5f36e8550f596496d8",
+          "placement.jsonl": "e51a4ab14992fbb11dfb4231831af53862e68066f72d9981e7c514e7a3af9a33",
+          "console.log": "fb25bd0616f27b521cdf7e2b22992e805acb8e45c74df3ae20b1278d96b3be56"
+        }
+      },
+      "L1": "original configured functional assertions passed on independent backends",
+      "L2": "original within-backend numerical assertions passed; independent raw cross-backend parity not established",
+      "jittor_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
+      "native_step": "247100.2",
+      "jittor_step": "247110.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_tensor_comparison_calls_per_backend": 0,
+      "raw_hashes": {
+        "torch": {
+          "official.json": "5f36494b4f466e460c634936c91b2984f4ce64027f3eb953168ce82140c8256b",
+          "placement.jsonl": "f11c9e52b6227e2ccacaf4585464564d2d34d32bb2355c8dff7ca914b428ace0",
+          "console.log": "6978c5975323f4ffcd72ae6f0d5a4b4b6903da3b01c2c490b4c42bfc24a4740e"
+        },
+        "jittor": {
+          "official.json": "70f1595cfe97e4868ef927b6466b7775ce10e37f33ad64203f0cb6a4d03e6c55",
+          "placement.jsonl": "f11c9e52b6227e2ccacaf4585464564d2d34d32bb2355c8dff7ca914b428ace0",
+          "console.log": "084019b08c16296ccb0b056b0354010a2776b0a3e0e5c99eb49120c9fd774eb0"
+        }
+      },
+      "L1": "original configured functional assertions passed on independent backends",
+      "L2": "not claimed; no original tensor comparison in this control-flow case",
+      "jittor_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
+      "native_step": "247100.3",
+      "jittor_step": "247110.4",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_tensor_comparison_calls_per_backend": 0,
+      "raw_hashes": {
+        "torch": {
+          "official.json": "fc18d8d543e17bf06b3e0ba77d738088ac04eee3651c46a0f62ec42ab1957be1",
+          "placement.jsonl": "a08ebb8fdf7f0deef8f629f27e3a365a653993b4050b974e910fad571ad6cfad",
+          "console.log": "edd05f5ac0d23c08697a73829184bc8755251390dbf7d9e7f25f987f266194b0"
+        },
+        "jittor": {
+          "official.json": "42c32c60ca2d6b6c3e2855807de00c0c58fe4ec601dc7d4d63bf41f690e8db18",
+          "placement.jsonl": "a08ebb8fdf7f0deef8f629f27e3a365a653993b4050b974e910fad571ad6cfad",
+          "console.log": "ae9145818ee92262c2b46fc27cd4435ae43817c7a44eb9b24e2734932778b0ce"
+        }
+      },
+      "L1": "original configured functional assertions passed on independent backends",
+      "L2": "not claimed; no original tensor comparison in this control-flow case",
+      "jittor_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
+      "native_step": "247100.4",
+      "jittor_step": "247110.5",
+      "allocated_gpu_per_step": 1,
+      "hardware": "RTX 4090",
+      "original_tensor_comparison_calls_per_backend": 432,
+      "raw_hashes": {
+        "torch": {
+          "official.json": "76bcfa5b43bbce6ffca6a8a7cfe6d01dec72970271536b551aad11995a25fece",
+          "placement.jsonl": "eaa9951ba4f198e60863183f2c7d93849a5908665d8a848e7068348e376e4e0e",
+          "console.log": "8b8cfac4045a4246be5904d73f6ae6d641f34ce854f4145738e8f44e32e6c7f2"
+        },
+        "jittor": {
+          "official.json": "671695fcfd5b4beb7433503b58205d8a8a7b7d46f7562d88bbd252144c6e0690",
+          "placement.jsonl": "eaa9951ba4f198e60863183f2c7d93849a5908665d8a848e7068348e376e4e0e",
+          "console.log": "bbc3031d743dca95925c78d80ea0a60c79f90a7537859cc7dc81362e25eaa4b6"
+        }
+      },
+      "L1": "original configured functional assertions passed on independent backends",
+      "L2": "original within-backend numerical assertions passed; independent raw cross-backend parity not established",
+      "jittor_fallback": [
+        0,
+        0
+      ]
+    }
+  ],
+  "remaining_state7": {
+    "test_swift_lora_injection_bf16": "247109.4 call failed at original allclose line172, max output difference 0.001194; original CUDA BF16 required; not accepted",
+    "test_swift_multiple_adapters": "candidate not yet accepted",
+    "test_swift_multiple_adapters_switching": "candidate not yet accepted"
+  },
+  "original_test_limitation": "mix/param catch AssertionError including their own assertTrue(False); original pass does not independently prove conversion rejection. Only original control flow and GPU model preparation are claimed.",
+  "default_pin_acceptance": false,
+  "whole_C_goal_complete": false
+}
