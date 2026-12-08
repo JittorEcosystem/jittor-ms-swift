@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 77 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 79 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -61,6 +61,8 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+- `tests/tuners/test_neft.py::TestNEFT::test_neft` · [Reviewed evidence](../support/evidence/c-neft-cuda-20261208.en.md)
+- `tests/tuners/test_neft.py::TestNEFT::test_neft_lora` · [Reviewed evidence](../support/evidence/c-neft-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -97,6 +99,12 @@ Two original nodes pass on native and Jittor with CUDA parameters/logits and zer
 
 Four paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. [Evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 
+<a id="c-neft-cuda-20261208"></a>
+
+### Group C: NEFT and NEFT-LoRA CUDA functional passes
+
+Both independent backends pass original CUDA assertions, with zero candidate fallback. Bounded L1 evidence; raw cross-backend output parity remains unestablished. [Evidence](../support/evidence/c-neft-cuda-20261208.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -118,7 +126,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 77, L2 49, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 79, L2 49, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

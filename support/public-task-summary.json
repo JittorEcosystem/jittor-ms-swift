@@ -173,6 +173,14 @@
       {
         "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
         "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_neft.py::TestNEFT::test_neft",
+        "evidence": "support/evidence/c-neft-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
+        "evidence": "support/evidence/c-neft-cuda-20261208.md"
       }
     ]
   },

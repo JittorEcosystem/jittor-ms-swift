@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 77 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 79 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -61,6 +61,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
+- `tests/tuners/test_neft.py::TestNEFT::test_neft` · [复核证据](../support/evidence/c-neft-cuda-20261208.md)
+- `tests/tuners/test_neft.py::TestNEFT::test_neft_lora` · [复核证据](../support/evidence/c-neft-cuda-20261208.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -97,6 +99,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 四项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 失败继续开放。[证据](../support/evidence/c-swift-state-cuda-20261208.md)
 
+<a id="c-neft-cuda-20261208"></a>
+
+### C 组：NEFT 与 NEFT-LoRA CUDA 功能通过
+
+独立双后端均通过原 CUDA 断言，候选 fallback 为零。限定 L1 功能证据；尚未建立跨框架逐值输出对齐。[证据](../support/evidence/c-neft-cuda-20261208.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -118,7 +126,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 77, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 79, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
