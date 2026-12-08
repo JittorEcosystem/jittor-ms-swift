@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 73 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 77 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -57,6 +57,10 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert` · [Reviewed evidence](../support/evidence/c-swift-forward4-cuda-20261208.en.md)
 - `tests/infer/test_main.py::test_cli` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/infer/test_mllm.py::test_stream` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -87,6 +91,12 @@ Both backends pass original CUDA assertions with zero Jittor fallback. L1 functi
 
 Two original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback. Acceptance uses private fixture and generation-boundary bridges; default pins are not certified. The stream original consumes text only; non-streaming image inference and L2 remain open. [Configuration and evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 
+<a id="c-swift-state-cuda-20261208"></a>
+
+### Group C: four Swift serialization/reload CUDA originals
+
+Four paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. [Evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -108,7 +118,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 73, L2 49, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 77, L2 49, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -178,7 +188,7 @@ Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/
 
 Selected CPU/host: 8; CUDA L1/L2/L3/L4: 9/9/0/5. Original Jittor/native batches: [Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
 
-The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test_two_samples`, `TestNonPacked::test_no_offset`, and `TestNonPacked::test_with_offsets` in `tests/utils/test_assemble_teacher_topk_logprobs.py` (fixed test source SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`). Each explicitly passes `torch.device('cpu')` and asserts synthetic top-k values, indices and padding for at most two samples and sequence length 9. All four official originals passed in native PyTorch and Jittor (Step IDs retained privately); the independent CPU comparison covers eight output tensors, 106 scalars and `-Inf` masks. Under the [testing rule](testing.en.md#cuda-acceptance-v2), performance L4 requires synchronized realistic-scale speed, peak memory and a stated threshold. **L4 is not applicable to each of these four originals**: none requests performance or makes a performance claim. This is no performance pass and adds no CUDA credit. Although each job was allocated one GPU, the actual original test device was CPU. Original report SHA-256: PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`, Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`; the per-node source and policy audit remains in the private archive.
+The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test_two_samples`, `TestNonPacked::test_no_offset`, and `TestNonPacked::test_with_offsets` in `tests/utils/test_assemble_teacher_topk_logprobs.py` (fixed test source SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`). Each explicitly passes `torch.device('cpu')` and asserts synthetic top-k values, indices and padding for at most two samples and sequence length 9. All four official originals passed in native PyTorch and Jittor ([historical CPU step evidence](../support/evidence/c-topk4-cpu-reference-20261208.json)); the independent CPU comparison covers eight output tensors, 106 scalars and `-Inf` masks. Under the [testing rule](testing.en.md#cuda-acceptance-v2), performance L4 requires synchronized realistic-scale speed, peak memory and a stated threshold. **L4 is not applicable to each of these four originals**: none requests performance or makes a performance claim. This is no performance pass and adds no CUDA credit. Although each job was allocated one GPU, the actual original test device was CPU. Original report SHA-256: PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`, Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`; the per-node source and policy audit remains in the private archive.
 
 <a id="unit-execution-c-host11"></a>
 

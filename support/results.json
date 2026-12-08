@@ -35,13 +35,13 @@
     "tools/ascend_reuse.py": "06e4ab8a86054598a6175b58518d1b0c182db14b57be1da867978773c6207980",
     "tests/test_ascend_reuse_presentation.py": "742f7fb65b9a99902d64150ba102507526efefb5454055d1c15b64e7f82a7c0f"
   },
-  "framework_source_commit": "af1473bdfed6ee13700ccb328a75f64f571997f3",
+  "framework_source_commit": "5d7fe6674585a28b8dc6e8e6cee6cb7b756ce3ec",
   "package_version": "2.0.0.dev1",
-  "raw_log_sha256": "1d08efc0433cde2e259d64cbc97a0adaf128f52d402fe168882b0116bb5c2e89",
+  "raw_log_sha256": "ef07b3089e7f004397751c99f31264092894c9118529d8652b529d49cb767c03",
   "host_selection": [
     "tests"
   ],
-  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/b-desktop-tracking-20261208/qwen-publish-host-contracts-20261208.log",
+  "raw_log_reference": "/Users/xinshen/Desktop/master2/清华/jittor/artifacts/b-desktop-tracking-20261208/qwen-publish-merged-host-contracts-20261208.log",
   "test_command": "/private/tmp/b-qwen-publish-venv-20261208/bin/python tools/run_host_tests.py",
   "recorded_configurations": {
     "path": "support/accepted-configurations.json",
@@ -346,5 +346,6 @@
     "sha256": "d8119fc289f1fec71538dd267171cc4fc4d531e3e02acbeca6f35b1f36c1fa9d",
     "bounded_results": 26,
     "formal_count_increment": 0
-  }
+  },
+  "host_source_merge_parent": "6bde563555809db7772d3db7c542902092d6c274"
 }

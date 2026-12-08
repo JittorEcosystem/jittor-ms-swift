@@ -1,0 +1,16 @@
+{
+  "scope": "Historical four top-k originals on actual CPU; each allocation requested one GPU but adds no CUDA credit. Preserved from existing reviewed notes; no CPU rerun.",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native_step": "190689.58",
+  "jittor_step": "190689.59",
+  "actual_test_device": "cpu",
+  "official_original_count": 4,
+  "independent_output_tensor_count": 8,
+  "independent_scalar_count": 106,
+  "raw_original_report_sha256": {
+    "torch": "dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c",
+    "jittor": "24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc"
+  },
+  "L4": "not applicable; no performance requirement",
+  "current_C_gpu_goal_complete": false
+}

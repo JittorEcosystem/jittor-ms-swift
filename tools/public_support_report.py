@@ -428,6 +428,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-adapter-peft-cuda-20261208) | [', '#c-adapter-peft-cuda-20261208)<br>' + forward_link + ' | [', 1)
     d_link = '[D CLI / text stream CUDA · 2 nodes](validation.en.md#d-infer-cli-stream-cuda-20261208)' if english else '[D 组 CLI / 文本流 CUDA · 2 项](validation.md#d-infer-cli-stream-cuda-20261208)'
     lines[-1] = lines[-1].replace('#c-swift-forward4-cuda-20261208) | [', '#c-swift-forward4-cuda-20261208)<br>' + d_link + ' | [', 1)
+    state_link = '[C Swift reload CUDA · 4 nodes](validation.en.md#c-swift-state-cuda-20261208)' if english else '[C 组 Swift 重载 CUDA · 4 项](validation.md#c-swift-state-cuda-20261208)'
+    lines[-1] = lines[-1].replace('#d-infer-cli-stream-cuda-20261208) | [', '#d-infer-cli-stream-cuda-20261208)<br>' + state_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -587,6 +589,8 @@ def unit_lines(registry,english):
         evidence = record['evidence']
         if english and evidence == 'support/evidence/d-infer-cli-stream-cuda-20261208.md':
             evidence = 'support/evidence/d-infer-cli-stream-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-swift-state-cuda-20261208.md':
+            evidence = 'support/evidence/c-swift-state-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-swift-forward4-cuda-20261208.md':
             evidence = 'support/evidence/c-swift-forward4-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-adapter-peft-cuda-20261208.md':
@@ -607,6 +611,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-swift-forward4-cuda-20261208"></a>', '', '### ' + ('Group C: four Swift configured CUDA forward passes' if english else 'C 组：四项 Swift CUDA 配置前向通过'), '', ('Both backends pass original CUDA assertions with zero Jittor fallback. L1 functional evidence; activated-output cross-backend L2 comparison remains open. ' if english else '两后端均通过原 CUDA 断言，Jittor fallback 为零。发布 L1 功能结果；激活适配器输出的跨框架 L2 对照仍开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + forward_file + ')', '']
     d_file = 'd-infer-cli-stream-cuda-20261208.en.md' if english else 'd-infer-cli-stream-cuda-20261208.md'
     lines += ['<a id="d-infer-cli-stream-cuda-20261208"></a>', '', '### ' + ('Group D: CLI and text-stream CUDA functional L1' if english else 'D 组：CLI 与文本流 CUDA 功能 L1'), '', ('Two original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback. Acceptance uses private fixture and generation-boundary bridges; default pins are not certified. The stream original consumes text only; non-streaming image inference and L2 remain open. ' if english else '两条原节点的原生与 Jittor 功能侧通过，参数及 logits 在 CUDA，Jittor fallback 为零。验收使用私有 fixture 与生成边界修复，不证明默认依赖通过。流式原例只消费文本；非流式图像推理及 L2 仍开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + d_file + ')', '']
+    state_file = 'c-swift-state-cuda-20261208.en.md' if english else 'c-swift-state-cuda-20261208.md'
+    lines += ['<a id="c-swift-state-cuda-20261208"></a>', '', '### ' + ('Group C: four Swift serialization/reload CUDA originals' if english else 'C 组：四项 Swift 保存重载 CUDA 原例'), '', ('Four paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. ' if english else '四项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 失败继续开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + state_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

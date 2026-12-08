@@ -157,6 +157,22 @@
       {
         "nodeid": "tests/infer/test_mllm.py::test_stream",
         "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
+        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
+        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
+        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
       }
     ]
   },
