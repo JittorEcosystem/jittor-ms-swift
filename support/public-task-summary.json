@@ -94,8 +94,8 @@
         "en": "Adapter forward",
         "cpu_host": 0,
         "cuda": {
-          "L1": 10,
-          "L2": 10,
+          "L1": 11,
+          "L2": 11,
           "L3": 0,
           "L4": 0
         }
@@ -193,10 +193,6 @@
       {
         "nodeid": "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
         "evidence": "support/evidence/c-extra-state-vit-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_part",
-        "evidence": "support/evidence/c-part-cuda-20261208.md"
       },
       {
         "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",

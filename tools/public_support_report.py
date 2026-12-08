@@ -449,6 +449,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-switching-l2-bf16-cuda-20261208) | [', '#c-switching-l2-bf16-cuda-20261208)<br>' + merged_l2_link + ' | [', 1)
     reload_l2_link = '[C PEFT reload CUDA L2](validation.en.md#c-peft-reload-l2-cuda-20261209)' if english else '[C 组 PEFT reload CUDA L2](validation.md#c-peft-reload-l2-cuda-20261209)'
     lines[-1] = lines[-1].replace('#c-merged-adapter-l2-cuda-20261209) | [', '#c-merged-adapter-l2-cuda-20261209)<br>' + reload_l2_link + ' | [', 1)
+    part_l2_link = '[C Part CUDA L2](validation.en.md#c-part-l2-cuda-20261209)' if english else '[C 组 Part CUDA L2](validation.md#c-part-l2-cuda-20261209)'
+    lines[-1] = lines[-1].replace('#c-peft-reload-l2-cuda-20261209)', '#c-peft-reload-l2-cuda-20261209)<br>' + part_l2_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -668,6 +670,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-merged-adapter-l2-cuda-20261209"></a>', '', '### ' + ('Group C: MergedLinear and Adapter CUDA L2' if english else 'C 组：MergedLinear与Adapter CUDA L2'), '', ('Two originals with shared native initialization pass14 independent CUDA operand pairs;L1 reused without double counting. ' if english else '两项原例共享原生初始化，14组CUDA操作数独立数值对照通过，复用L1不重复计数。') + '[Evidence / 证据](../support/evidence/' + merged_l2_file + ')', '']
     reload_file = 'c-peft-reload-l2-cuda-20261209.en.md' if english else 'c-peft-reload-l2-cuda-20261209.md'
     lines += ['<a id="c-peft-reload-l2-cuda-20261209"></a>', '', '### ' + ('Group C: PEFT LoRA reload CUDA L2' if english else 'C 组：PEFT LoRA reload CUDA L2'), '', ('All144 independent CUDA operand pairs match exactly; original L1 reused. ' if english else '144组CUDA原始操作数独立对拍完全一致，复用既有L1。') + '[Evidence / 证据](../support/evidence/' + reload_file + ')', '']
+    part_l2_file = 'c-part-l2-cuda-20261209.en.md' if english else 'c-part-l2-cuda-20261209.md'
+    lines += ['<a id="c-part-l2-cuda-20261209"></a>', '', '### ' + ('Group C: Part CUDA L2' if english else 'C 组：Part CUDA L2'), '', ('All22 independent original CUDA operand pairs pass, including the saved768x768 Part weight and adapter offload/switching logits. ' if english else '22组原始CUDA操作数独立对照通过，覆盖保存的768x768 Part权重及适配器卸载／切换logits。') + '[Evidence / 证据](../support/evidence/' + part_l2_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

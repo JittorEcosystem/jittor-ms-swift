@@ -176,7 +176,8 @@
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
         "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
-        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft"
+        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
+        "tests/tuners/test_swift_base.py::TestSwift::test_part"
       ]
     },
     "D": {
