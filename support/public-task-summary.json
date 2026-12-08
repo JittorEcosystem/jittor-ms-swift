@@ -217,6 +217,10 @@
       {
         "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_part",
         "evidence": "support/evidence/c-part-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
+        "evidence": "support/evidence/c-switching-cuda-20261208.md"
       }
     ]
   },
