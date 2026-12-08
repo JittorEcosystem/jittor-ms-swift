@@ -16,3 +16,5 @@
 Jittor actual source `1da1b1c5e1b572493fd71e52b61f7ff863c2e98a`; declared recipe source `2656f4954c50a72e751c86ab014083036d97bcd0`. 限定配置不证明默认固定版本通过。
 
 [Evidence / 证据](c-swift-forward4-cuda-20261208.json) · [CUDA fixture / 设备夹具](../../tools/unit_swift_forward4_cuda/run_gpu_fixture.py).
+
+后续：共享初始化的受控 L1/L2 对照现已通过；本历史差异保留原状。[Evidence / 证据](c-swift-forward4-l2-cuda-20261208.md).

@@ -265,5 +265,7 @@
         }
       ]
     }
-  ]
+  ],
+  "controlled_followup": "support/evidence/c-swift-forward4-l2-cuda-20261208.json",
+  "historical_uncontrolled_measurements_unchanged": true
 }

@@ -87,6 +87,18 @@
           "L3": 0,
           "L4": 5
         }
+      },
+      {
+        "id": "tuners",
+        "zh": "适配器前向",
+        "en": "Adapter forward",
+        "cpu_host": 0,
+        "cuda": {
+          "L1": 4,
+          "L2": 4,
+          "L3": 0,
+          "L4": 0
+        }
       }
     ],
     "additional_cuda_l1": [
@@ -133,22 +145,6 @@
       {
         "nodeid": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
         "evidence": "support/evidence/c-adapter-peft-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
-        "evidence": "support/evidence/c-swift-forward4-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
-        "evidence": "support/evidence/c-swift-forward4-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
-        "evidence": "support/evidence/c-swift-forward4-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
-        "evidence": "support/evidence/c-swift-forward4-cuda-20261208.md"
       },
       {
         "nodeid": "tests/infer/test_main.py::test_cli",

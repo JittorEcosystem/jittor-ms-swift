@@ -166,7 +166,11 @@
         "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
         "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
         "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert"
       ]
     },
     "D": {

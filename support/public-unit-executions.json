@@ -4128,6 +4128,128 @@
       "level_note": "CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.",
       "failure_summary": null,
       "public_summary_anchor": "execution-c-topk4-jittor-cuda-20261208"
+    },
+    {
+      "id": "c-swift-forward4-shared-init-torch-cuda-20261208",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "PYTHONPATH=\"$PWD/tools:$PYTHONPATH\" C_GPU_SHARED_INITIALIZATION_MODE=capture C_GPU_SHARED_INITIALIZATION_DIR=\"$SHARED_INIT\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/$CASE-placement.jsonl\" \"$PY\" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend torch --node \"tests/tuners/test_swift_base.py::TestSwift::$CASE\" --output \"$EVIDENCE/$CASE-official.json\"",
+      "launcher": "tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py",
+      "command_status": "Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-swift-forward4-shared-init-torch-cuda-20261208"
+    },
+    {
+      "id": "c-swift-forward4-shared-init-jittor-cuda-20261208",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+      "command": "PYTHONPATH=\"$PWD/tools:$PYTHONPATH\" C_GPU_SHARED_INITIALIZATION_MODE=replay C_GPU_SHARED_INITIALIZATION_DIR=\"$SHARED_INIT\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/$CASE-placement.jsonl\" \"$PY\" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend jittor --node \"tests/tuners/test_swift_base.py::TestSwift::$CASE\" --output \"$EVIDENCE/$CASE-official.json\"",
+      "launcher": "tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py",
+      "command_status": "Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-swift-forward4-shared-init-jittor-cuda-20261208"
     }
   ],
   "performance": [

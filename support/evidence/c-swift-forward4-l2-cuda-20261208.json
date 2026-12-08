@@ -1,0 +1,272 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "actual_candidate_source_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "configuration": "Identical original models/precision/algorithms/assertions; CUDA model/input/adapter placement plus shared original native trainable initialization. Native captures one draw, candidate replays exact named/shaped/typed weights before first adapted forward.",
+  "L1": "all four official originals pass under controlled CUDA configuration on independent backends",
+  "L2": "all 24 captured original operand pairs pass independent native reference rtol1e-5/atol1e-8, same initialization SHA and parameter names",
+  "L3": "not applicable to these non-training originals",
+  "L4": "not measured or claimed; original has no explicit performance requirement",
+  "previous_uncontrolled_mismatch": "retained in c-swift-forward4-cuda-20261208 evidence; not relabeled as a pass",
+  "maximum_absolute_difference": 7.152557373046875e-07,
+  "fixture_sha256": "2884cce1367d376e134b88993317df84c5d2478549b57e6829be17f47f2f2f47",
+  "comparison_script_sha256": "9c1e92637c30bc4180ee49ee8d28c1e95612e60ef034a432a6c386b0cb64c80d",
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+      "native_step": "247146.0",
+      "jittor_step": "247166.3",
+      "allocated_gpu_per_step": 1,
+      "actual_node": "cscg-qh04",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "shared_initialization_sha256": "4c9f4a4bf5f87f672f436eba2852b9c398dc1c2bcfe957c0a8e47680da8b70f8",
+      "operand_pairs": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 4.172325134277344e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 1.341104507446289e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 1.341104507446289e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 1.341104507446289e-07
+        }
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "892a20230961ada48f3fc9c77cc216b64094104d45eab79fb3249352be2205c5",
+          "placement.jsonl": "e3d72c8914585d34a513344b8eefad2e784473078ad9616f5e3361784df52927",
+          "console.log": "095734cba64985792fd0ac466e97eb2ca837d85d44a0bf24e59ded5b67286a9f"
+        },
+        "jittor": {
+          "official.json": "d1949a86a3744e5bcd3baa133fc754c19eab96dac3a639c09d4c50f0e0986e55",
+          "placement.jsonl": "7059d17fff946970b7e09475ad0c74beb732e3ded54359201ef43d2a3b899659",
+          "console.log": "4b64cbf06b53a2a44184ab7181b176c79b16fe4e8d7361315e830dde5b296358"
+        }
+      },
+      "candidate_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+      "native_step": "247146.1",
+      "jittor_step": "247166.4",
+      "allocated_gpu_per_step": 1,
+      "actual_node": "cscg-qh04",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "shared_initialization_sha256": "5cfd7b806e1f6ee0f119589ed211229c940a61b1eec6f42a16731c17f346c210",
+      "operand_pairs": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 4.172325134277344e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 2.384185791015625e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 2.384185791015625e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 2.384185791015625e-07
+        }
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "f704da0bbbf85440706730d99208d72131f54680edd58e718bf6cb7327c01ecf",
+          "placement.jsonl": "4ce5055be8bbf6c70039fa32bdc4bcaf394c79cacb0ad42eaad5fe2e84f337c9",
+          "console.log": "c41d9f1a97627173b079b82bb895d30dca0716b84eabe5a686e3ee6dedae674c"
+        },
+        "jittor": {
+          "official.json": "f3f3de3a04e55b978db00de9880f4d9e877905f5dc66499a5a795310b1667987",
+          "placement.jsonl": "c91e7e59789953fc47eee1aa7679b125bc583f0ecbc15987ae90b0ecbedcfc64",
+          "console.log": "607e16fbae4c4e47926073b9e69da4202fd9b9e3a8da86b797d085e908fd86cf"
+        }
+      },
+      "candidate_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+      "native_step": "247146.2",
+      "jittor_step": "247166.5",
+      "allocated_gpu_per_step": 1,
+      "actual_node": "cscg-qh04",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "shared_initialization_sha256": "93ecdc583f5d34cedb87cb39383886a10d1c799ac6b38788129d199da23640a9",
+      "operand_pairs": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 4.172325134277344e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 7.152557373046875e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 7.152557373046875e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 7.152557373046875e-07
+        }
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "e3d159e7880cc2e6243f0b683b5253a54be77e580b508fa70edd86df1885c42a",
+          "placement.jsonl": "88f295f1273bf9146a883831ef1cd4ec37d5f4b4bc3638ac36085726a7dfb070",
+          "console.log": "5de36aca66e024f05ef46f95ba109849f0c206b63e0ce4e100575da0a624f379"
+        },
+        "jittor": {
+          "official.json": "5b858c4fe9aec3b9761d6aa07d73474097bb3df2bf9436ba81aa87b9969f56a0",
+          "placement.jsonl": "5039f85d9d3d0985ea7c00a31a3cb0db643f2be0b2ffc220f3f41ed3ee3a725f",
+          "console.log": "efd70bbd29c82a5fcaa3c066d1ef9de03eb44d2654deb804d593fb5d9c62564b"
+        }
+      },
+      "candidate_fallback": [
+        0,
+        0
+      ]
+    },
+    {
+      "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+      "native_step": "247146.3",
+      "jittor_step": "247166.6",
+      "allocated_gpu_per_step": 1,
+      "actual_node": "cscg-qh04",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "shared_initialization_sha256": "a4124e51cbf9c02c436df16315bbbd8750542465407212414a5ce7371e368163",
+      "operand_pairs": [
+        {
+          "assertion_index": 0,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 0,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 4.172325134277344e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 4.76837158203125e-07
+        },
+        {
+          "assertion_index": 1,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 2.980232238769531e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "left",
+          "passed": true,
+          "max_abs_difference": 2.980232238769531e-07
+        },
+        {
+          "assertion_index": 2,
+          "operand": "right",
+          "passed": true,
+          "max_abs_difference": 2.980232238769531e-07
+        }
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "e70cefcef3b3cfe2e5b41236129eb0939881a8d88cb6d6d52e5d2642b38679eb",
+          "placement.jsonl": "ff36e005581bd3619b8541b6c93efa92adb1bba099d42261596c363803a11b28",
+          "console.log": "52af641cf0b76ad79b0c1d93e629e3a3ca25818c623814500c3f579c8ba00ee3"
+        },
+        "jittor": {
+          "official.json": "2c447cf0c2ca00caac1b984e888e3bcdf2a73833b5b55e70ff5ff5720c4d320d",
+          "placement.jsonl": "616f8a016fb02e3afab6255955019f3697a838b1aa41ef3c95d056887f37db2b",
+          "console.log": "175569108a7f5dfde3c27ac293003e6b08765aff30f8e7710b5883f4035fa837"
+        }
+      },
+      "candidate_fallback": [
+        0,
+        0
+      ]
+    }
+  ],
+  "default_pin_acceptance": false,
+  "whole_C_goal_complete": false,
+  "publication": "pending",
+  "checked_at": "2026-12-08T05:21:47.813653+00:00"
+}

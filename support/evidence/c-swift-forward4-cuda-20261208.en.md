@@ -16,3 +16,5 @@ This publishes L1 functional results. Captured baseline/deactivated values align
 Jittor actual source `1da1b1c5e1b572493fd71e52b61f7ff863c2e98a`; declared recipe source `2656f4954c50a72e751c86ab014083036d97bcd0`. These results do not establish default-pin acceptance.
 
 [Evidence / 证据](c-swift-forward4-cuda-20261208.json) · [CUDA fixture / 设备夹具](../../tools/unit_swift_forward4_cuda/run_gpu_fixture.py).
+
+Follow-up: the controlled shared-initialization L1/L2 comparison has now passed; this historical mismatch remains unchanged. [Evidence / 证据](c-swift-forward4-l2-cuda-20261208.en.md).
