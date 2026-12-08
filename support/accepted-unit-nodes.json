@@ -83,7 +83,8 @@
       ],
       "cuda": [
         "tests/test_align/test_template/test_tool.py::test_qwen2_5",
-        "tests/eval/test_eval.py::test_eval_llm"
+        "tests/eval/test_eval.py::test_eval_llm",
+        "tests/test_align/test_template/test_vision.py::test_internvl2"
       ]
     },
     "C": {
