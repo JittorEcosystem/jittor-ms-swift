@@ -21,3 +21,8 @@ The first validation section counts only upstream Swift official `tests` cases. 
 - [Bounded cached dataset record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)
 - [Bounded sampler index](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)
 - [Previously published detailed validation](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.en.md)
+
+## Current pinned B-group OpenCompass evaluation original
+
+- [Bilingual evidence for the ARC-c official node](evidence/b-eval-llm-original-cuda-20261208.md): independent native and Jittor repair-branch runs each completed ten predictions on one RTX 4090, both with 80% accuracy; limited to the original scope.
+- [Validation boundary](../docs/validation-b-eval-llm-original-cuda-20261208.en.md).
