@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 91, 'L2': 61, 'L3': 0, 'L4': 20}
+        'cpu_host': 32, 'L1': 91, 'L2': 62, 'L3': 0, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -57,7 +57,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 17
         assert '| NVIDIA / CUDA | 91' in first
-        assert 'L1 91, L2 61, L3 0, L4 20' in first
+        assert 'L1 91, L2 62, L3 0, L4 20' in first
         assert 'tests/infer/test_transformers_engine.py`<br>' in first
         assert 'tests/infer/test_infer_engine_limits.py`<br>' in first
         assert 'Qwen2-0.5B' in examples

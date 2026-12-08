@@ -94,8 +94,8 @@
         "en": "Adapter forward",
         "cpu_host": 0,
         "cuda": {
-          "L1": 14,
-          "L2": 12,
+          "L1": 15,
+          "L2": 13,
           "L3": 0,
           "L4": 0
         }
@@ -165,10 +165,6 @@
       {
         "nodeid": "tests/infer/test_main.py::test_cli_jinja",
         "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
-        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
       },
       {
         "nodeid": "tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection",

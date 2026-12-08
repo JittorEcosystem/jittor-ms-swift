@@ -453,6 +453,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-peft-reload-l2-cuda-20261209)', '#c-peft-reload-l2-cuda-20261209)<br>' + part_l2_link, 1)
     neft_api_link = '[C NEFT CUDA L2 and API scope](validation.en.md#c-neft-l2-api-cuda-20261209)' if english else '[C 组 NEFT CUDA L2 与 API 原断言](validation.md#c-neft-l2-api-cuda-20261209)'
     lines[-1] = lines[-1].replace('#c-part-l2-cuda-20261209)', '#c-part-l2-cuda-20261209)<br>' + neft_api_link, 1)
+    multiple_l2_link = '[C multiple-adapter CUDA L2](validation.en.md#c-multiple-adapters-l2-cuda-20261209)' if english else '[C 组多适配器 CUDA L2](validation.md#c-multiple-adapters-l2-cuda-20261209)'
+    lines[-1] = lines[-1].replace('#c-neft-l2-api-cuda-20261209)', '#c-neft-l2-api-cuda-20261209)<br>' + multiple_l2_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -676,6 +678,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-part-l2-cuda-20261209"></a>', '', '### ' + ('Group C: Part CUDA L2' if english else 'C 组：Part CUDA L2'), '', ('All22 independent original CUDA operand pairs pass, including the saved768x768 Part weight and adapter offload/switching logits. ' if english else '22组原始CUDA操作数独立对照通过，覆盖保存的768x768 Part权重及适配器卸载／切换logits。') + '[Evidence / 证据](../support/evidence/' + part_l2_file + ')', '']
     neft_api_file = 'c-neft-l2-api-cuda-20261209.en.md' if english else 'c-neft-l2-api-cuda-20261209.md'
     lines += ['<a id="c-neft-l2-api-cuda-20261209"></a>', '', '### ' + ('Group C: NEFT-LoRA CUDA L2 and negative API scope' if english else 'C 组：NEFT-LoRA CUDA L2 与负向 API 原断言范围'), '', ('All154 independent NEFT-LoRA operand pairs pass; two original API-only GPU scopes are reused with their weak-assertion limitation stated. ' if english else 'NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断言的GPU原例并注明断言局限。') + '[Evidence / 证据](../support/evidence/' + neft_api_file + ')', '']
+    multiple_l2_file = 'c-multiple-adapters-l2-cuda-20261209.en.md' if english else 'c-multiple-adapters-l2-cuda-20261209.md'
+    lines += ['<a id="c-multiple-adapters-l2-cuda-20261209"></a>', '', '### ' + ('Group C: multiple-adapter CUDA L2' if english else 'C 组：多适配器 CUDA L2'), '', ('All240 independent original adapter-state operand pairs are bitwise equal under genuine native initialization. ' if english else '全部240组原始适配器状态操作数在原生实际初始化控制下独立对照逐字节一致。') + '[Evidence / 证据](../support/evidence/' + multiple_l2_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

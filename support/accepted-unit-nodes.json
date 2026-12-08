@@ -90,7 +90,6 @@
     "C": {
       "cpu_host": [
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
-        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_orm_base_class",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_reward_is_detected",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_run_async_function_in_daemon_loop",
@@ -178,7 +177,8 @@
         "tests/tuners/test_swift_base.py::TestSwift::test_part",
         "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
-        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param"
+        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters"
       ]
     },
     "D": {
