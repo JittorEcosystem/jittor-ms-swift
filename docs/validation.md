@@ -31,7 +31,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208) | 9 | NVIDIA / CUDA |
-| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 11 | NVIDIA / CUDA |
+| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 14 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
@@ -53,11 +53,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_main.py::test_cli` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/infer/test_mllm.py::test_stream` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
-- `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
-- `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
 - `tests/tuners/test_neft.py::TestNEFT::test_neft` · [复核证据](../support/evidence/c-neft-cuda-20261208.md)
-- `tests/tuners/test_neft.py::TestNEFT::test_neft_lora` · [复核证据](../support/evidence/c-neft-cuda-20261208.md)
 - `tests/infer/test_mllm.py::test_infer` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/infer/test_main.py::test_cli_jinja` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
@@ -173,6 +170,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 22组原始CUDA操作数独立对照通过，覆盖保存的768x768 Part权重及适配器卸载／切换logits。[Evidence / 证据](../support/evidence/c-part-l2-cuda-20261209.md)
 
+<a id="c-neft-l2-api-cuda-20261209"></a>
+
+### C 组：NEFT-LoRA CUDA L2 与负向 API 原断言范围
+
+NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断言的GPU原例并注明断言局限。[Evidence / 证据](../support/evidence/c-neft-l2-api-cuda-20261209.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -184,9 +187,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 67 | 20 | 87 | 101 |
+| C | 65 | 23 | 88 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **合计** | **105** | **55** | **160** | **634** |
+| **合计** | **103** | **58** | **161** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
@@ -194,7 +197,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 91, L2 60, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 91, L2 61, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -278,7 +281,7 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/tuners/test_swift_base.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：11/11/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：14/12/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 <a id="unit-execution-c-host11"></a>
 
