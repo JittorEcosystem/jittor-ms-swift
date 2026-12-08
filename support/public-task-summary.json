@@ -125,6 +125,14 @@
       {
         "nodeid": "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
         "evidence": "support/evidence/c-merged-linear-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
+        "evidence": "support/evidence/c-adapter-peft-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
+        "evidence": "support/evidence/c-adapter-peft-cuda-20261208.md"
       }
     ]
   },
