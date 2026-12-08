@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 91 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 92 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -30,8 +30,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 4 | NVIDIA / CUDA |
 | `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
-| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208) | 9 | NVIDIA / CUDA |
-| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 15 | NVIDIA / CUDA |
+| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208) | 10 | NVIDIA / CUDA |
+| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 16 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
@@ -49,7 +49,6 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_sft.py::test_template` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_rlhf.py::test_dpo_minimal` · [复核证据](../support/evidence/a-dpo-minimal-original-20261208.md)
-- `tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection` · [复核证据](../support/evidence/c-adapter-peft-cuda-20261208.md)
 - `tests/infer/test_main.py::test_cli` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/infer/test_mllm.py::test_stream` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
@@ -181,6 +180,12 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 
 全部240组原始适配器状态操作数在原生实际初始化控制下独立对照逐字节一致。[Evidence / 证据](../support/evidence/c-multiple-adapters-l2-cuda-20261209.md)
 
+<a id="c-peft-state-find-cuda-20261209"></a>
+
+### C 组：PEFT状态CUDA L2与模型查找
+
+548组原始PEFT状态操作数逐字节一致；模型查找原例的201个参数、2个buffer和12个query模块均在CUDA。查找协议不计数值L2。[Evidence / 证据](../support/evidence/c-peft-state-find-cuda-20261209.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -192,9 +197,9 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 64 | 24 | 88 | 101 |
+| C | 64 | 26 | 90 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **合计** | **102** | **59** | **161** | **634** |
+| **合计** | **102** | **61** | **163** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
@@ -202,7 +207,7 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 91, L2 62, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 92, L2 63, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -276,7 +281,7 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py`。
 
-选定 CPU/主机：8；CUDA L1/L2/L3/L4：9/9/0/5。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：8；CUDA L1/L2/L3/L4：10/9/0/5。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 这四个原例分别为 `TestPacked::test_single_sample`、`TestPacked::test_two_samples`、`TestNonPacked::test_no_offset`、`TestNonPacked::test_with_offsets`（均属于 `tests/utils/test_assemble_teacher_topk_logprobs.py`，固定测试源码 SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`）。每项显式传入 `torch.device('cpu')`，仅断言至多两条样本、序列长度至多 9 的合成 top-k 值、索引和填充；原生 PyTorch 与 Jittor（[CPU 历史 Step 证据](../support/evidence/c-topk4-cpu-reference-20261208.json)） 的四项官方原例均通过，独立 CPU 对照涵盖 8 个输出张量、106 个标量及 `-Inf` mask。按[测试规则](testing.md#cuda-acceptance-v2)中同步真实规模速度、峰值内存和阈值的 L4 性能口径，四项**逐项 L4 不适用**，原例没有性能要求或性能主张；这不是性能测试通过，也不增加 CUDA 计数。两批作业虽各分配一张 GPU，原测试实际设备仍为 CPU。原始报告 SHA-256：PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`，Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`；源码/口径逐项审计仓外留存。
 
@@ -286,7 +291,7 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/tuners/test_swift_base.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：15/13/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：16/14/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 <a id="unit-execution-c-host11"></a>
 

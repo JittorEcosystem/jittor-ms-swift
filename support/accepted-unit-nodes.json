@@ -178,7 +178,9 @@
         "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
-        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters"
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
+        "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module",
+        "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection"
       ]
     },
     "D": {

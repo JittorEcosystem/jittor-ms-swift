@@ -1,0 +1,48 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_source": "851c9577781153dc8fadbba104b98cdc11bec8dd",
+  "lookup": {
+    "node_id": "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module",
+    "passed": true,
+    "scope": "GPU model residency and original module lookup protocol",
+    "cuda_parameters": 201,
+    "cuda_buffers": 2,
+    "cuda_query_modules": 12,
+    "fallback": 0,
+    "L2": "N/A original has no numeric assertion",
+    "L3": "N/A original has no training trajectory",
+    "L4": "N/A original has no performance requirement"
+  },
+  "peft": {
+    "node_id": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
+    "passed": true,
+    "original_state_comparisons": 274,
+    "independent_operand_pairs": 548,
+    "bitwise_equal_pairs": 548,
+    "fallback": 0,
+    "L2_scope": "all274 original full-base and adapter state comparisons;548 independent actual-dtype operands bitwise equal",
+    "L3": "N/A no optimizer trajectory",
+    "L4": "N/A no performance requirement"
+  },
+  "tool_sha256": {
+    "lookup/run_gpu_fixture.py": "6f19718bdb13ee07545522313fd1807e41c1d1346b5b24a6dae848eca3651614",
+    "lookup/compare.py": "696961ff58abccd6be819646a7478a18463d106b5cf92ae0c0dd2ee46f997f56",
+    "peft/run_gpu_fixture.py": "39a5378c5deb50d7ec4c66c9c729c99df43374ee8ec0398c1b8ce8a1e0f31167",
+    "peft/compare.py": "a195aa8cdea67d7f2db2ce4fb94824d72207f9e211f5b85531790b802138b6e0"
+  },
+  "runtime_release": "public DraftPR3 source;full runtime smoke incomplete;default pin not changed",
+  "gpu_applicability": {
+    "formal_scope": 101,
+    "gpu": 33,
+    "host_logic": 63,
+    "official_skip": 5,
+    "reason": "default CPU is not CPU-only;full source/call-graph review adds original model lookup CUDA residency"
+  },
+  "accepted_C": {
+    "cuda": 26,
+    "cpu_host": 64,
+    "unique": 90,
+    "scope": 101
+  },
+  "whole_C_goal_complete": false
+}

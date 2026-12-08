@@ -82,7 +82,7 @@
         "en": "Utility computation",
         "cpu_host": 8,
         "cuda": {
-          "L1": 9,
+          "L1": 10,
           "L2": 9,
           "L3": 0,
           "L4": 5
@@ -94,8 +94,8 @@
         "en": "Adapter forward",
         "cpu_host": 0,
         "cuda": {
-          "L1": 15,
-          "L2": 13,
+          "L1": 16,
+          "L2": 14,
           "L3": 0,
           "L4": 0
         }
@@ -133,10 +133,6 @@
       {
         "nodeid": "tests/train/test_rlhf.py::test_dpo_minimal",
         "evidence": "support/evidence/a-dpo-minimal-original-20261208.md"
-      },
-      {
-        "nodeid": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
-        "evidence": "support/evidence/c-adapter-peft-cuda-20261208.md"
       },
       {
         "nodeid": "tests/infer/test_main.py::test_cli",
