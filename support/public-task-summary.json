@@ -213,6 +213,10 @@
       {
         "nodeid": "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
         "evidence": "support/evidence/c-extra-state-vit-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_part",
+        "evidence": "support/evidence/c-part-cuda-20261208.md"
       }
     ]
   },

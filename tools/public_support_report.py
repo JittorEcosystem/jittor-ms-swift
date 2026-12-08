@@ -437,6 +437,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-neft-cuda-20261208) | [', '#c-neft-cuda-20261208)<br>' + peft_link + ' | [', 1)
     extra_vit_link = '[C Extra state / ViT CUDA · 3 nodes](validation.en.md#c-extra-state-vit-cuda-20261208)' if english else '[C 组 Extra-state / ViT CUDA · 3 项](validation.md#c-extra-state-vit-cuda-20261208)'
     lines[-1] = lines[-1].replace('#c-peft-reload-cuda-20261208) | [', '#c-peft-reload-cuda-20261208)<br>' + extra_vit_link + ' | [', 1)
+    part_link = '[C Part CUDA original](validation.en.md#c-part-cuda-20261208)' if english else '[C 组 Part CUDA 原例](validation.md#c-part-cuda-20261208)'
+    lines[-1] = lines[-1].replace('#c-extra-state-vit-cuda-20261208) | [', '#c-extra-state-vit-cuda-20261208)<br>' + part_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -595,6 +597,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/c-part-cuda-20261208.md':
+            evidence = 'support/evidence/c-part-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-extra-state-vit-cuda-20261208.md':
             evidence = 'support/evidence/c-extra-state-vit-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-peft-reload-cuda-20261208.md':
@@ -635,6 +639,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-peft-reload-cuda-20261208"></a>', '', '### ' + ('Group C: PEFT reload, AdaLoRA and dtype CUDA originals' if english else 'C 组：PEFT 重载、AdaLoRA 与 dtype CUDA 原例'), '', ('Three paired original L1 passes with CUDA comparison operands and zero candidate fallback. Raw cross-backend numerical alignment is not claimed. ' if english else '三项双端原例 L1 通过，比较操作数为 CUDA，候选 fallback 为零。不宣称独立跨框架逐值对齐。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + peft_file + ')', '']
     extra_vit_file = 'c-extra-state-vit-cuda-20261208.en.md' if english else 'c-extra-state-vit-cuda-20261208.md'
     lines += ['<a id="c-extra-state-vit-cuda-20261208"></a>', '', '### ' + ('Group C: extra state and ViT CUDA originals' if english else 'C 组：Extra-state 与 ViT CUDA 原例'), '', ('Three paired original L1 passes, CUDA comparisons and zero candidate fallback; independent cross-backend L2 remains open. ' if english else '三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零；独立跨框架 L2 尚未建立。') + '[Evidence / 证据](../support/evidence/' + extra_vit_file + ')', '']
+    part_file = 'c-part-cuda-20261208.en.md' if english else 'c-part-cuda-20261208.md'
+    lines += ['<a id="c-part-cuda-20261208"></a>', '', '### ' + ('Group C: Part CUDA original' if english else 'C 组：Part CUDA 原例'), '', ('Paired L1 with original meta restoration and CUDA comparisons; independent L2 and runtime publication remain open. ' if english else '双端 L1 通过，保留原 meta 恢复及 CUDA 比较；独立 L2 和运行时公开落地仍未完成。') + '[Evidence / 证据](../support/evidence/' + part_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
