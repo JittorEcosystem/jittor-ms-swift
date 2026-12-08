@@ -92,6 +92,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。[配置与证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 
+<a id="d-logprobs-native-cuda-20261208"></a>
+
+### D 组：logprobs 原生参考阶段
+
+两条完整原生 CUDA 函数通过，保留原 RequestConfig；流式原例只消费首条流。Jittor、独立数值对照及完整节点验收仍未完成，不增加双后端通过数。[限定配置与证据](../support/evidence/d-logprobs-native-cuda-20261208.md)
+
 <a id="c-swift-state-cuda-20261208"></a>
 
 ### C 组：四项 Swift 保存重载 CUDA 原例

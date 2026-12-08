@@ -92,6 +92,12 @@ Both backends pass original CUDA assertions with zero Jittor fallback. The contr
 
 Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. [Configuration and evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 
+<a id="d-logprobs-native-cuda-20261208"></a>
+
+### Group D: native logprobs reference stage
+
+Two original native CUDA functions pass with unchanged RequestConfig; the streaming original consumes its first stream only. Jittor, paired numerical checks and full-node acceptance remain open. No paired pass count is added. [Configuration and evidence](../support/evidence/d-logprobs-native-cuda-20261208.en.md)
+
 <a id="c-swift-state-cuda-20261208"></a>
 
 ### Group C: four Swift serialization/reload CUDA originals
