@@ -1,0 +1,237 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "switching_L2": {
+    "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
+    "native_step": "247100.6",
+    "candidate_step": "248811.3",
+    "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "actual_candidate_source": "0de4584ce2be7d824ab7494333fec8ecfdf5f335",
+    "asset_revision": "561c9b4cb4926a6f65d9d50c27ae4d8da7e31912",
+    "original_source_sha256": "e20bb41f2a8f9cf56229e4c6d6259a4ab2a4a87c1feb8e2ec6be5c6b01143a86",
+    "initialization": "original explicitly initializes LoRA A/B and Adapter linear weights/biases to ones; exact pretrained snapshot reused",
+    "rtol": 1e-05,
+    "atol": 1e-08,
+    "comparison": "independent retained original CUDA logits;4 operand pairs",
+    "records": [
+      {
+        "original_line": 475,
+        "operand": "left",
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float32",
+        "max_abs": 1.043081283569336e-07,
+        "native": [
+          [
+            -0.0933363065123558,
+            -0.29456809163093567
+          ]
+        ],
+        "candidate": [
+          [
+            -0.09333641082048416,
+            -0.29456815123558044
+          ]
+        ]
+      },
+      {
+        "original_line": 475,
+        "operand": "right",
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float32",
+        "max_abs": 1.043081283569336e-07,
+        "native": [
+          [
+            -0.0933363065123558,
+            -0.29456809163093567
+          ]
+        ],
+        "candidate": [
+          [
+            -0.09333641082048416,
+            -0.29456815123558044
+          ]
+        ]
+      },
+      {
+        "original_line": 482,
+        "operand": "left",
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float32",
+        "max_abs": 1.043081283569336e-07,
+        "native": [
+          [
+            -0.0933363065123558,
+            -0.29456809163093567
+          ]
+        ],
+        "candidate": [
+          [
+            -0.09333641082048416,
+            -0.29456815123558044
+          ]
+        ]
+      },
+      {
+        "original_line": 482,
+        "operand": "right",
+        "shape": [
+          1,
+          2
+        ],
+        "dtype": "float32",
+        "max_abs": 1.043081283569336e-07,
+        "native": [
+          [
+            -0.0933363065123558,
+            -0.29456809163093567
+          ]
+        ],
+        "candidate": [
+          [
+            -0.09333641082048416,
+            -0.29456815123558044
+          ]
+        ]
+      }
+    ],
+    "native_hashes": {
+      "test_swift_multiple_adapters_switching-official.json": "3cfe59d009ccf2ff250f33f530089e26558921d9b9de3c42cb6b84968dfb9816",
+      "test_swift_multiple_adapters_switching-placement.jsonl": "0c6eb8c21204490153035b3091da0cdc04181c35488d0f4a3170e744b4623a3e",
+      "structbert-asset.jsonl": "33a4675e9210bf01e00cfed91f553806cfc569349a96545716635bb53e0fd411"
+    },
+    "candidate_hashes": {
+      "test_swift_multiple_adapters_switching-official.json": "07bf23ec4cec2d7122c1c3dadde82eda9ab2fbb26caaf2fae3c15de89207ba13",
+      "test_swift_multiple_adapters_switching-placement.jsonl": "4dfdaedd57b3ef89206ecf21f0fd42d069ff83b9e5862f6f2554f0a3fcb400ec",
+      "asset-placement.jsonl": "c4a3af07101076d34bbcc0e30529c1437a7a9ed43a8fea1f5daa962cbfce05b2"
+    },
+    "gradient_applicability": "N/A original forward/switching assertions have no loss/backward/optimizer",
+    "thread_scope": "default USE_UNIQUE_THREAD; optional0 branch not executed",
+    "whole_C_goal_complete": false,
+    "default_pin_acceptance": false
+  },
+  "bf16_L1": {
+    "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+    "native_step": "247100.1",
+    "candidate_step": "248766.4",
+    "actual_candidate_source": "88d99e194fc560346efc2c095205f08b925a94df",
+    "L1": "paired original CUDA BF16 functional assertion passed",
+    "L2": "independent numerical output alignment not established; no acceptance claimed",
+    "records": [
+      {
+        "step": "247100.1",
+        "backend": "torch",
+        "original_check": {
+          "devices": [
+            "cuda:0",
+            "cuda:0"
+          ],
+          "kind": "allclose",
+          "left": [
+            [
+              -0.1279296875,
+              -0.1123046875
+            ]
+          ],
+          "left_dtype": "torch.bfloat16",
+          "left_shape": [
+            1,
+            2
+          ],
+          "line": 172,
+          "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+          "result": true,
+          "right": [
+            [
+              -0.1279296875,
+              -0.1123046875
+            ]
+          ],
+          "right_dtype": "torch.bfloat16",
+          "right_shape": [
+            1,
+            2
+          ]
+        },
+        "fallback_before": null,
+        "fallback_after": null,
+        "report_sha256": "52f7c8a7e4f86ef8c4673b1c73c6ca1cdefb4a62dc55b40235bdb5d99855a34c",
+        "trace_sha256": "106684e5f267f9ff6fe14c919795dc257320f772aef3fa36b22945383510f3cc"
+      },
+      {
+        "step": "248766.4",
+        "backend": "jittor",
+        "original_check": {
+          "devices": [
+            "cuda:0",
+            "cuda:0"
+          ],
+          "kind": "allclose",
+          "left": [
+            [
+              -0.1865234375,
+              0.1591796875
+            ]
+          ],
+          "left_dtype": "torch.bfloat16",
+          "left_shape": [
+            1,
+            2
+          ],
+          "line": 172,
+          "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+          "result": true,
+          "right": [
+            [
+              -0.1865234375,
+              0.1591796875
+            ]
+          ],
+          "right_dtype": "torch.bfloat16",
+          "right_shape": [
+            1,
+            2
+          ]
+        },
+        "fallback_before": 0,
+        "fallback_after": 0,
+        "report_sha256": "d0f0cdecbd83fdd43dff1c2785f30352423feebd0f7cb5ea2cedf2ad708856f8",
+        "trace_sha256": "4a88610ee8b485754d0531e6fc7274c4321ac567bd4cd854ef184dba60db6ee0"
+      }
+    ]
+  },
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "nodes": {
+    "247100.1": "cscg-qh04",
+    "247100.6": "cscg-qh04",
+    "248811.3": "cscg-qh04",
+    "248766.4": "cscg-qh06"
+  },
+  "comparison_tool_sha256": "3ee14035e2d11b19633d3d1ace8be4d98574cb0029bd828327bdaf39a809b0c8",
+  "regression": {
+    "step": "248766.3",
+    "collected": 16,
+    "executed": 16,
+    "passed": 16,
+    "skipped": 0
+  },
+  "runtime_release": "PR3 Draft;248905 structure/CUDA core/smoke pending;248766.5 collection error retained",
+  "historical_failures_retained": [
+    "247109",
+    "247246",
+    "247273",
+    "248457.3"
+  ],
+  "gradient_training_scope": "originals have forward, adapter switching and persistence assertions, no loss/backward/optimizer training trajectory",
+  "L4": "originals have no explicit performance requirement",
+  "whole_C_goal_complete": false,
+  "default_pin_acceptance": false
+}

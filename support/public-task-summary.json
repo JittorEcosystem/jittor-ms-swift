@@ -94,8 +94,8 @@
         "en": "Adapter forward",
         "cpu_host": 0,
         "cuda": {
-          "L1": 6,
-          "L2": 6,
+          "L1": 7,
+          "L2": 7,
           "L3": 0,
           "L4": 0
         }
@@ -211,8 +211,8 @@
         "evidence": "support/evidence/c-part-cuda-20261208.md"
       },
       {
-        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
-        "evidence": "support/evidence/c-switching-cuda-20261208.md"
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+        "evidence": "support/evidence/c-switching-l2-bf16-cuda-20261208.md"
       }
     ]
   },

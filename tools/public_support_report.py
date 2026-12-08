@@ -443,6 +443,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-part-cuda-20261208) | [', '#c-part-cuda-20261208)<br>' + switching_link + ' | [', 1)
     extra_l2_link = '[C Extra-state CUDA L2 · 2 nodes](validation.en.md#c-extra-state2-l2-cuda-20261208)' if english else '[C 组 Extra-state CUDA L2 · 2 项](validation.md#c-extra-state2-l2-cuda-20261208)'
     lines[-1] = lines[-1].replace('#c-switching-cuda-20261208) | [', '#c-switching-cuda-20261208)<br>' + extra_l2_link + ' | [', 1)
+    bf16_link = '[C Switching L2 / BF16 L1 CUDA](validation.en.md#c-switching-l2-bf16-cuda-20261208)' if english else '[C 组 Switching L2 / BF16 L1 CUDA](validation.md#c-switching-l2-bf16-cuda-20261208)'
+    lines[-1] = lines[-1].replace('#c-extra-state2-l2-cuda-20261208) | [', '#c-extra-state2-l2-cuda-20261208)<br>' + bf16_link + ' | [', 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -602,6 +604,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/c-switching-l2-bf16-cuda-20261208.md':
+            evidence = 'support/evidence/c-switching-l2-bf16-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-switching-cuda-20261208.md':
             evidence = 'support/evidence/c-switching-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-part-cuda-20261208.md':
@@ -641,7 +645,7 @@ def unit_lines(registry,english):
     d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'
     lines += ['<a id="d-logprobs-native-cuda-20261208"></a>', '', '### ' + ('Group D: native logprobs reference stage' if english else 'D 组：logprobs 原生参考阶段'), '', ('Two original native CUDA functions pass with unchanged RequestConfig; the streaming original consumes its first stream only. Jittor, paired numerical checks and full-node acceptance remain open. No paired pass count is added. ' if english else '两条完整原生 CUDA 函数通过，保留原 RequestConfig；流式原例只消费首条流。Jittor、独立数值对照及完整节点验收仍未完成，不增加双后端通过数。') + '[' + ('Configuration and evidence' if english else '限定配置与证据') + '](../support/evidence/' + d_native_file + ')', '']
     state_file = 'c-swift-state-cuda-20261208.en.md' if english else 'c-swift-state-cuda-20261208.md'
-    lines += ['<a id="c-swift-state-cuda-20261208"></a>', '', '### ' + ('Group C: five Swift serialization/reload CUDA originals' if english else 'C 组：五项 Swift 保存重载 CUDA 原例'), '', ('Five paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 failure remains open. ' if english else '五项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 失败继续开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + state_file + ')', '']
+    lines += ['<a id="c-swift-state-cuda-20261208"></a>', '', '### ' + ('Group C: five Swift serialization/reload CUDA originals' if english else 'C 组：五项 Swift 保存重载 CUDA 原例'), '', ('Five paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 L1 is now accepted below; independent BF16 L2 remains open. ' if english else '五项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 L1 已在下文通过，独立BF16 L2继续开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + state_file + ')', '']
     neft_file = 'c-neft-cuda-20261208.en.md' if english else 'c-neft-cuda-20261208.md'
     lines += ['<a id="c-neft-cuda-20261208"></a>', '', '### ' + ('Group C: NEFT and NEFT-LoRA CUDA functional passes' if english else 'C 组：NEFT 与 NEFT-LoRA CUDA 功能通过'), '', ('Both independent backends pass original CUDA assertions, with zero candidate fallback. Bounded L1 evidence; raw cross-backend output parity remains unestablished. ' if english else '独立双后端均通过原 CUDA 断言，候选 fallback 为零。限定 L1 功能证据；尚未建立跨框架逐值输出对齐。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + neft_file + ')', '']
     peft_file = 'c-peft-reload-cuda-20261208.en.md' if english else 'c-peft-reload-cuda-20261208.md'
@@ -651,9 +655,11 @@ def unit_lines(registry,english):
     part_file = 'c-part-cuda-20261208.en.md' if english else 'c-part-cuda-20261208.md'
     lines += ['<a id="c-part-cuda-20261208"></a>', '', '### ' + ('Group C: Part CUDA original' if english else 'C 组：Part CUDA 原例'), '', ('Paired L1 with original meta restoration and CUDA comparisons; independent L2 and runtime publication remain open. ' if english else '双端 L1 通过，保留原 meta 恢复及 CUDA 比较；独立 L2 和运行时公开落地仍未完成。') + '[Evidence / 证据](../support/evidence/' + part_file + ')', '']
     switching_file = 'c-switching-cuda-20261208.en.md' if english else 'c-switching-cuda-20261208.md'
-    lines += ['<a id="c-switching-cuda-20261208"></a>', '', '### ' + ('Group C: multi-adapter switching CUDA original' if english else 'C 组：多适配器切换 CUDA 原例'), '', ('Paired L1 with original meta offload and two CUDA comparisons; default thread scope. Independent L2 and runtime publication remain open. ' if english else '双端 L1 通过，保留原 meta 卸载及两次 CUDA 比较，覆盖默认线程配置；独立 L2 和运行时公开落地仍未完成。') + '[Evidence / 证据](../support/evidence/' + switching_file + ')', '']
+    lines += ['<a id="c-switching-cuda-20261208"></a>', '', '### ' + ('Group C: multi-adapter switching CUDA original' if english else 'C 组：多适配器切换 CUDA 原例'), '', ('Paired L1 with original meta offload and two CUDA comparisons; default thread scope. Independent switching L2 is accepted below; runtime publication remains open. ' if english else '双端 L1 通过，保留原 meta 卸载及两次 CUDA 比较，覆盖默认线程配置；独立切换L2在下文通过，运行时公开落地未完成。') + '[Evidence / 证据](../support/evidence/' + switching_file + ')', '']
     extra_l2_file = 'c-extra-state2-l2-cuda-20261208.en.md' if english else 'c-extra-state2-l2-cuda-20261208.md'
     lines += ['<a id="c-extra-state2-l2-cuda-20261208"></a>', '', '### ' + ('Group C: two extra-state CUDA L2 passes' if english else 'C 组：两项 Extra-state CUDA L2 通过'), '', ('Strict independent numerical equality of original classifier persistence operands. L1 reused; no gradient/training/performance claim. ' if english else '原 classifier 持久化张量双端独立捕获并严格逐值相等，复用 L1；无梯度、训练或性能扩展结论。') + '[Evidence / 证据](../support/evidence/' + extra_l2_file + ')', '']
+    bf16_file = 'c-switching-l2-bf16-cuda-20261208.en.md' if english else 'c-switching-l2-bf16-cuda-20261208.md'
+    lines += ['<a id="c-switching-l2-bf16-cuda-20261208"></a>', '', '### ' + ('Group C: switching CUDA L2 and BF16 L1' if english else 'C 组：切换 CUDA L2 与 BF16 L1'), '', ('Four retained CUDA operand pairs pass independent numerical comparison; the BF16 original passes with actual BF16 CUDA logits. Runtime release and BF16 independent L2 remain open. ' if english else '四组已留存 CUDA 操作数独立数值对照通过；BF16 原例以真实 BF16 CUDA logits 通过。运行时发布及BF16独立L2继续开放。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

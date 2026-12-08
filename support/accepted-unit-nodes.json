@@ -173,7 +173,8 @@
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
         "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict",
-        "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save"
+        "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching"
       ]
     },
     "D": {
