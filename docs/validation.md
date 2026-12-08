@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 71 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 73 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -55,6 +55,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert` · [复核证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
+- `tests/infer/test_main.py::test_cli` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+- `tests/infer/test_mllm.py::test_stream` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -79,6 +81,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 两后端均通过原 CUDA 断言，Jittor fallback 为零。发布 L1 功能结果；激活适配器输出的跨框架 L2 对照仍开放。[证据](../support/evidence/c-swift-forward4-cuda-20261208.md)
 
+<a id="d-infer-cli-stream-cuda-20261208"></a>
+
+### D 组：CLI 与文本流 CUDA 功能 L1
+
+两条原节点的原生与 Jittor 功能侧通过，参数及 logits 在 CUDA，Jittor fallback 为零。验收使用私有 fixture 与生成边界修复，不证明默认依赖通过。流式原例只消费文本；非流式图像推理及 L2 仍开放。[配置与证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -100,7 +108,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 71, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 73, L2 49, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

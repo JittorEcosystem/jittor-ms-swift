@@ -149,6 +149,14 @@
       {
         "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
         "evidence": "support/evidence/c-swift-forward4-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_cli",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_mllm.py::test_stream",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
       }
     ]
   },

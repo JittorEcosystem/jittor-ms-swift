@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 71 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 73 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -55,6 +55,8 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward` · [Reviewed evidence](../support/evidence/c-swift-forward4-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward` · [Reviewed evidence](../support/evidence/c-swift-forward4-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert` · [Reviewed evidence](../support/evidence/c-swift-forward4-cuda-20261208.en.md)
+- `tests/infer/test_main.py::test_cli` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
+- `tests/infer/test_mllm.py::test_stream` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -79,6 +81,12 @@ Both independent backends pass the original CUDA assertions; zero Jittor fallbac
 
 Both backends pass original CUDA assertions with zero Jittor fallback. L1 functional evidence; activated-output cross-backend L2 comparison remains open. [Evidence](../support/evidence/c-swift-forward4-cuda-20261208.en.md)
 
+<a id="d-infer-cli-stream-cuda-20261208"></a>
+
+### Group D: CLI and text-stream CUDA functional L1
+
+Two original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback. Acceptance uses private fixture and generation-boundary bridges; default pins are not certified. The stream original consumes text only; non-streaming image inference and L2 remain open. [Configuration and evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -100,7 +108,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 71, L2 49, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 73, L2 49, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
