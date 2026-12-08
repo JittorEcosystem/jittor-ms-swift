@@ -8,6 +8,11 @@
 
 <a id="validation-template"></a>
 
+## 当前固定版本 B 组 Qwen2.5 工具模板原例
+
+- [单卡原生与 Jittor 官方原例及适用等级边界](evidence/b-qwen25-tool-original-cuda-20261208.md)。仅此精确 node 的 L1 通过；原例没有张量数值对照，L3/L4 不适用。
+- [验证页](../docs/validation-b-qwen25-tool-original-cuda-20261208.md)。
+
 ## 既有公开记录索引
 
 - [Qwen2.5 自我认知默认安装 CUDA 记录](evidence/self-cognition-qwen25-default-cuda.md)

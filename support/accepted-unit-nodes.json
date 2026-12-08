@@ -81,7 +81,9 @@
         "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_roundtrip",
         "tests/test_utils.py::test_level"
       ],
-      "cuda": []
+      "cuda": [
+        "tests/test_align/test_template/test_tool.py::test_qwen2_5"
+      ]
     },
     "C": {
       "cpu_host": [
