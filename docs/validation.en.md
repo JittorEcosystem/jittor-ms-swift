@@ -31,7 +31,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208) | 10 | NVIDIA / CUDA |
-| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 16 | NVIDIA / CUDA |
+| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 17 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
@@ -53,7 +53,6 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/infer/test_mllm.py::test_stream` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok` · [Reviewed evidence](../support/evidence/c-swift-state-cuda-20261208.en.md)
-- `tests/tuners/test_neft.py::TestNEFT::test_neft` · [Reviewed evidence](../support/evidence/c-neft-cuda-20261208.en.md)
 - `tests/infer/test_mllm.py::test_infer` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/infer/test_main.py::test_cli_jinja` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection` · [Reviewed evidence](../support/evidence/c-peft-reload-cuda-20261208.en.md)
@@ -186,6 +185,12 @@ All240 independent original adapter-state operand pairs are bitwise equal under 
 
 All548 original PEFT state operands are bitwise equal; original CUDA model lookup passes with all201 parameters,2 buffers and12 query modules on CUDA. Lookup has no numeric L2 requirement. [Evidence / 证据](../support/evidence/c-peft-state-find-cuda-20261209.en.md)
 
+<a id="c-neft-plain-l2-cuda-20261209"></a>
+
+### Group C: ordinary NEFT CUDA L2
+
+All800 original NEFT operands pass independent comparison under genuine native noise replay. [Evidence / 证据](../support/evidence/c-neft-plain-l2-cuda-20261209.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -197,9 +202,9 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 64 | 26 | 90 | 101 |
+| C | 64 | 27 | 91 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **Total** | **102** | **61** | **163** | **634** |
+| **Total** | **102** | **62** | **164** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -207,7 +212,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 92, L2 63, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 92, L2 64, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -291,7 +296,7 @@ The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/tuners/test_swift_base.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 16/14/0/0. Original Jittor/native batches: [PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 17/15/0/0. Original Jittor/native batches: [PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-c-host11"></a>
 

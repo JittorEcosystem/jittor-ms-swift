@@ -457,6 +457,8 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-neft-l2-api-cuda-20261209)', '#c-neft-l2-api-cuda-20261209)<br>' + multiple_l2_link, 1)
     peft_state_link = '[C PEFT state CUDA and model lookup](validation.en.md#c-peft-state-find-cuda-20261209)' if english else '[C 组PEFT状态CUDA与模型查找](validation.md#c-peft-state-find-cuda-20261209)'
     lines[-1] = lines[-1].replace('#c-multiple-adapters-l2-cuda-20261209)', '#c-multiple-adapters-l2-cuda-20261209)<br>' + peft_state_link, 1)
+    plain_neft_link = '[C ordinary NEFT CUDA L2](validation.en.md#c-neft-plain-l2-cuda-20261209)' if english else '[C 组普通NEFT CUDA L2](validation.md#c-neft-plain-l2-cuda-20261209)'
+    lines[-1] = lines[-1].replace('#c-peft-state-find-cuda-20261209)', '#c-peft-state-find-cuda-20261209)<br>' + plain_neft_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -684,6 +686,8 @@ def unit_lines(registry,english):
     lines += ['<a id="c-multiple-adapters-l2-cuda-20261209"></a>', '', '### ' + ('Group C: multiple-adapter CUDA L2' if english else 'C 组：多适配器 CUDA L2'), '', ('All240 independent original adapter-state operand pairs are bitwise equal under genuine native initialization. ' if english else '全部240组原始适配器状态操作数在原生实际初始化控制下独立对照逐字节一致。') + '[Evidence / 证据](../support/evidence/' + multiple_l2_file + ')', '']
     peft_state_link = 'c-peft-state-find-cuda-20261209.en.md' if english else 'c-peft-state-find-cuda-20261209.md'
     lines += ['<a id="c-peft-state-find-cuda-20261209"></a>', '', '### ' + ('Group C: PEFT state CUDA L2 and model lookup' if english else 'C 组：PEFT状态CUDA L2与模型查找'), '', ('All548 original PEFT state operands are bitwise equal; original CUDA model lookup passes with all201 parameters,2 buffers and12 query modules on CUDA. Lookup has no numeric L2 requirement. ' if english else '548组原始PEFT状态操作数逐字节一致；模型查找原例的201个参数、2个buffer和12个query模块均在CUDA。查找协议不计数值L2。') + '[Evidence / 证据](../support/evidence/' + peft_state_link + ')', '']
+    plain_neft_file = 'c-neft-plain-l2-cuda-20261209.en.md' if english else 'c-neft-plain-l2-cuda-20261209.md'
+    lines += ['<a id="c-neft-plain-l2-cuda-20261209"></a>', '', '### ' + ('Group C: ordinary NEFT CUDA L2' if english else 'C 组：普通NEFT CUDA L2'), '', ('All800 original NEFT operands pass independent comparison under genuine native noise replay. ' if english else '原生实际噪声重放下，800组原始NEFT操作数独立对照全部通过。') + '[Evidence / 证据](../support/evidence/' + plain_neft_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
