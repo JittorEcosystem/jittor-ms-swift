@@ -117,6 +117,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_template",
         "evidence": "support/evidence/a-sft-originals-20261208.md"
+      },
+      {
+        "nodeid": "tests/train/test_rlhf.py::test_dpo_minimal",
+        "evidence": "support/evidence/a-dpo-minimal-original-20261208.md"
       }
     ]
   },
