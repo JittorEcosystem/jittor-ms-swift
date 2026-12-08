@@ -246,6 +246,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 `tests/train/test_sdar_loss.py::test_grad_only_through_student` 的配套 L4 仅覆盖 64×2048、float32、token-mean 的同步前后向。相同 RTX 4090 上两组交错次序的独立 PyTorch/Jittor 冻结比较均通过：延迟为原生的 2.70 倍与 2.61 倍（上限 3 倍），峰值显存为 0.64 倍（上限 2 倍）；损失、指标、学生梯度吻合，教师梯度未产生，Jittor 回退为零。先前跨卡比较的 3.07 倍延迟超限仍作为历史失败保留。同卡结果仅计此路径的 L4，不能外推其他 SDAR 路径或整行；原始报告仓外留存。 默认 beta5 与 beta1 的独立同卡比较也已复核，分别满足原定的延迟及显存门槛；精确配置与边界见[两条限定性能证据](../support/evidence/a-sdar-beta5-beta1-20261208.md)。本次补充不调整聚合计数。 16 个 importance sampling 原例的既有 CUDA L1/L2 已逐节点复核：60 个张量、265 个张量标量及 15 个指标标量的值、形状、dtype 和设备均吻合，候选零回退。阈值节点采用单独修复后的记录，旧 bool.sum dtype 失败保留。原文件只测试本地 MockGRPOTrainer/MockAccelerator 与指标函数，不导入生产 vLLM 引擎；本节点集合的 L3/L4 不适用，不授予生产 vLLM、训练或性能支持。见[16 节点限定证据](../support/evidence/a-importance16-retained-20261208.md)。本次不重跑、不调整聚合计数。 RLSD 7 项与 SDAR 9 项的既有原例 L1/L2 已重新核对保存的 CUDA 张量及梯度，共 88 个张量均满足原冻结容差和掩码要求；不重跑已过原例。各项只复用记录中的限定 L4 或有来源的不适用结论；SDAR 大输入 seq-sum 的旧梯度范数失败仍单列，不授予该大输入的完整数值通过。见[16 项原例与配套阶段边界](../support/evidence/a-loss16-retained-20261208.md)，聚合计数不变。
 
+12 月 9 日补充审计：两条分类原例虽完成原始 JUnit、保存和推理，但 checkpoint 证明后段参数更新停滞，完整训练 L3 暂不授予；保留原始执行事实与旧记录，不增加通过计数。见[分类训练更新停滞](../support/evidence/a-cls-training-update-stall-20261209.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
