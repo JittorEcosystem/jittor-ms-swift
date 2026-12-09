@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 97 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 98 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -61,6 +61,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/infer/test_main.py::test_cli_jinja` · [Reviewed evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 - `tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit` · [Reviewed evidence](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16` · [Reviewed evidence](../support/evidence/c-switching-l2-bf16-cuda-20261208.en.md)
+- `tests/infer/test_infer.py::test_stream` · [Reviewed evidence](../support/evidence/d-original-gpu-six-20261209.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -229,16 +230,18 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
 | C | 63 | 32 | 95 | 101 |
-| D | 5 | 0 | 5 | 32 |
-| **Total** | **101** | **67** | **168** | **634** |
+| D | 5 | 5 | 10 | 32 |
+| **Total** | **101** | **72** | **173** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
+
+D original-scope GPU acceptance is limited to five unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. [Scope and evidence](../support/evidence/d-original-gpu-six-20261209.en.md)
 
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 97, L2 69, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 98, L2 69, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

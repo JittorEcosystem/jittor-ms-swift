@@ -33,3 +33,7 @@
 | B | [ARC-c 语言模型评估](../docs/validation-b-eval-llm-original-cuda-20261208.md)、[InternVL2-2B 视觉模板](../docs/validation-b-internvl2-original-cuda-20261208.md)、[Qwen2.5 工具模板](../docs/validation-b-qwen25-tool-original-cuda-20261208.md) | 三个精确原例均有独立 PyTorch 与 Jittor 的单卡通过记录。本次补计三个 CUDA L1。 |
 | B | [五个多模态处理器原例](evidence/unit-review-20261206.md) | 保留原始通过和设备证据。两项图片原例的同设备 CUDA 对照待核，音频和视频输出有差异。 |
 | C | [top-k 四项](evidence/c-topk4-cuda-20261208.md)、[适配器切换](evidence/c-switching-l2-bf16-cuda-20261208.md)、[PEFT 与模型查找](evidence/c-peft-state-find-cuda-20261209.md)、[AdaLoRA、dtype 与 DoRA](evidence/c-peft-ada-dtype-dora-cuda-20261209.md) | 复用已登记 CUDA 原例及各自适用的数值、设备证据。其他已登记批次见[验证页单测汇总](../docs/validation.md#unit-tests)。 |
+
+## D 组推理与量化
+
+[六项限定阶段结果](evidence/d-original-gpu-six-20261209.md)登记BERT GPTQ、FP8、修复Reward GPTQ、两条MLLM与Qwen2流式。新Qwen2候选Step251620.12为单张RTX4090；其余结果复用。适用等级按原例/已明确质量预算核对，固定私有配置、旧失败、未测独立数值边界保留；完整清单仅计五项未缩原工作量的节点，Reward8,192块质量不外推默认32,768块；当前D仍有13个GPU标识未完成。

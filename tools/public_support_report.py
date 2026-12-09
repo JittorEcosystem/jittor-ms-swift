@@ -563,6 +563,8 @@ def accepted_unit_lines(lock, english):
                  + ' | '.join('**' + str(value) + '**' for value in totals) + ' |')
     lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
               + '](../support/accepted-unit-nodes.json)', '']
+    d_scope_file = 'd-original-gpu-six-20261209.en.md' if english else 'd-original-gpu-six-20261209.md'
+    lines += [('D original-scope GPU acceptance is limited to five unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖五个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     return lines
 
 
@@ -629,6 +631,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-original-gpu-six-20261209.md':
+            evidence = 'support/evidence/d-original-gpu-six-20261209.en.md'
         if english and evidence.startswith('docs/validation-b-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':

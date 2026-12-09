@@ -181,6 +181,10 @@
       {
         "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
         "evidence": "support/evidence/c-switching-l2-bf16-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_infer.py::test_stream",
+        "evidence": "support/evidence/d-original-gpu-six-20261209.md"
       }
     ]
   },

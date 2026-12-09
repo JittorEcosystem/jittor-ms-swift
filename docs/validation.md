@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 97 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 98 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -61,6 +61,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_main.py::test_cli_jinja` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 - `tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit` · [复核证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
 - `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16` · [复核证据](../support/evidence/c-switching-l2-bf16-cuda-20261208.md)
+- `tests/infer/test_infer.py::test_stream` · [复核证据](../support/evidence/d-original-gpu-six-20261209.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -229,16 +230,18 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
 | C | 63 | 32 | 95 | 101 |
-| D | 5 | 0 | 5 | 32 |
-| **合计** | **101** | **67** | **168** | **634** |
+| D | 5 | 5 | 10 | 32 |
+| **合计** | **101** | **72** | **173** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
+
+D 组原例GPU验收仅覆盖五个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。[范围与证据](../support/evidence/d-original-gpu-six-20261209.md)
 
 
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 97, L2 69, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 98, L2 69, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

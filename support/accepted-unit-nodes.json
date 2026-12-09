@@ -196,7 +196,13 @@
         "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
         "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space"
       ],
-      "cuda": []
+      "cuda": [
+        "tests/export/test_quant.py::test_bert",
+        "tests/export/test_quant.py::test_fp8",
+        "tests/infer/test_mllm.py::test_infer",
+        "tests/infer/test_mllm.py::test_stream",
+        "tests/infer/test_infer.py::test_stream"
+      ]
     }
   }
 }
