@@ -2,6 +2,8 @@
 
 固定上游 / Fixed upstream: [MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)。
 
+最新 / Update: 下文停滞描述对应历史 `246783.0`。正式复测 `251900.0` 已完成固定环境的 L1/L3；[新验收记录](a-cls-llm-prefetch-fixed-20261209.md)保留完整状态证据。以下原件与失败历史继续保留。 / The stall below is historical; formal `251900.0` now completes pinned-runtime L1/L3. See the [new acceptance](a-cls-llm-prefetch-fixed-20261209.en.md); original artifacts and failures are preserved.
+
 ## 中文
 
 范围仅为 [`tests/train/test_cls.py::test_llm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_cls.py#L14)，使用原例的 Qwen2.5-1.5B-Instruct、JD 分类数据 #2000、LoRA、batch 2、梯度累积 4 和一轮训练配置。
