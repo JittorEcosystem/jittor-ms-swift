@@ -261,6 +261,10 @@
       {
         "nodeid": "tests/infer/test_max_memory.py::test_max_memory",
         "evidence": "support/evidence/d-maxmemory-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_eval",
+        "evidence": "support/evidence/d-sglang-arc-original-cuda-20261209.md"
       }
     ]
   },

@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 115 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 116 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -79,6 +79,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/infer/test_sglang.py::test_engine` · [Reviewed evidence](../support/evidence/d-sglang-pair-original-cuda-20261209.en.md)
 - `tests/export/test_quant.py::test_vlm_bnb_quant` · [Reviewed evidence](../support/evidence/d-vlm-nf4-original-cuda-20261209.en.md)
 - `tests/infer/test_max_memory.py::test_max_memory` · [Reviewed evidence](../support/evidence/d-maxmemory-original-cuda-20261209.en.md)
+- `tests/infer/test_sglang.py::test_eval` · [Reviewed evidence](../support/evidence/d-sglang-arc-original-cuda-20261209.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -291,11 +292,11 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | A | 8 | 33 | 41 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
-| D | 5 | 13 | 18 | 25 |
+| D | 5 | 14 | 19 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 0 | 0 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **82** | **183** | **634** |
+| **Total** | **101** | **83** | **184** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -305,7 +306,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 115, L2 70, L3 3, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 116, L2 70, L3 3, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

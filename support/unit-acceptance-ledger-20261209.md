@@ -55,3 +55,5 @@ Original MaxMemory CUDA: native251944.0 / candidate251944.1, two visible GPUs, u
 ## C 组：最后一项 BF16 CUDA 验收
 
 C组101条责任清单中33项适用GPU均完成适用验收，主机63项复用，5项官方跳过。BF16注入完整官方断言及146/146独立操作数通过。限定源码与历史失败边界：[BF16 CUDA L1/L2](evidence/c-bf16-injection-l2-cuda-20261209.md)。
+
+D SGLang ARC原例：Native251964.0复用，候选252386.1单RTX4090完整295条、原参数和逐条输入身份已核，fallback0，CUDA L1 +1。准确率87.4576%/84.7458%差异保留，不授予质量等价。按seven-goals-20261209-r2，D现25条中20适用GPU，14项完整原范围功能闭合、6项GPU缺项，5CPU-only不补测。[证据](evidence/d-sglang-arc-original-cuda-20261209.md)。
