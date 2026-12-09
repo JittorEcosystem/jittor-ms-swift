@@ -25,10 +25,12 @@
     "max_abs": 0.0009765625
   },
   "controls": {
-    "base_parameters_and_buffers": 275,
     "pre_reload_and_reloaded_exact": true,
     "replayed_trainable_initialization": 72,
-    "original_full_model_dtype_inputs_algorithm_preserved": true
+    "original_full_model_dtype_inputs_algorithm_preserved": true,
+    "complete_prepared_model_state_entries": 275,
+    "base_model_state_entries": 203,
+    "lora_state_entries": 72
   },
   "fallback": {
     "before": 0,

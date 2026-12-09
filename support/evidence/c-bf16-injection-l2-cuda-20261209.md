@@ -4,7 +4,7 @@
 
 两端 FP32 matmul 为 highest，matmul/cuDNN TF32 均关闭。原生 BF16 使用 cuBLASLt，禁用 reduced precision 与 Split-K；候选显式完整 FP32 归约，其 Lt 前向选择不分割 K 的允许子集。额外独立 L2 按已确认的 BF16 dtype 容差 rtol=0.016、atol=1e-5 验收，146/146 组完整原始操作数通过，最大绝对差 0.0009765625；该容差没有改写官方原断言。
 
-全部 275 个基础模型参数与 buffers 在初始化及重载对照中一致，仅重放 72 个原生真实可训练初始化张量。实际比较张量均为 CUDA，候选 fallback 0→0。最小修复覆盖 CUDA BF16 LayerNorm 的 FP32 定序统计、Softmax 的 FP32 exp/归约，以及显式 full reduction、有 bias 的可微 Lt Linear；后者保留原生梯度规则并捕获前向精度，避免后续全局开关改变延迟 backward。
+完整已适配模型的 275 个参数/buffer 状态条目（203 个基础模型条目、72 个 LoRA 条目） 在初始化及重载对照中一致，仅重放 72 个原生真实可训练初始化张量。实际比较张量均为 CUDA，候选 fallback 0→0。最小修复覆盖 CUDA BF16 LayerNorm 的 FP32 定序统计、Softmax 的 FP32 exp/归约，以及显式 full reduction、有 bias 的可微 Lt Linear；后者保留原生梯度规则并捕获前向精度，避免后续全局开关改变延迟 backward。
 
 对应回归为：20 项原生路由/梯度掩码/独立梯度/HVP、11 项 Torch 精度策略、231 项 Torch core 通过，结构检查 1582 通过/2 跳过。延迟 backward 的 dx/dw/db 与独立参考零差；正常退出和实际新 Function 内注入 Python 异常后，精度和真实前端 ContextVar 均恢复。异常探测不代表 CUDA 错误注入；梯度/HVP 回归不扩大为本官方推理用例的 L3。28 项 FP16/FP32 生成 CUDA 对照逐字节一致，此静态证据不计数值或性能通过。
 
