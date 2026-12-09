@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 107 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 114 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -41,6 +41,13 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 [December 6 review and additional CUDA nodes](../support/evidence/unit-review-20261206.en.md)
 
+- `tests/test_align/test_template/test_vision.py::test_florence` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/eval/test_eval.py::test_eval_native` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/test_align/test_template/test_agent.py::test_react_en` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/test_align/test_template/test_agent.py::test_react_zh` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
+- `tests/test_align/test_template/test_agent.py::test_toolbench` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
 - `tests/eval/test_eval.py::test_eval_llm` · [Reviewed evidence](../docs/validation-b-eval-llm-original-cuda-20261208.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2` · [Reviewed evidence](../docs/validation-b-internvl2-original-cuda-20261208.en.md)
 - `tests/test_align/test_template/test_tool.py::test_qwen2_5` · [Reviewed evidence](../docs/validation-b-qwen25-tool-original-cuda-20261208.en.md)
@@ -269,30 +276,35 @@ All150 independent original operands pass under the reviewed FP32 precision cont
 
 Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. [Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.en.md)
 
+[Latest seven-group verification records](../support/evidence/seven-group-unit-sync-20261209.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
 ### Fully accepted official unit tests
 
-Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. This audit covers the four worker inventories.
+Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. The table follows the current seven-group ownership. Of 639 assigned IDs, 634 were collected and five remain collection-blocked.
 
 | Group | CPU / host | CUDA | Fully accepted | Collected |
 |---|---:|---:|---:|---:|
-| A | 8 | 32 | 40 | 220 |
-| B | 25 | 3 | 28 | 281 |
-| C | 63 | 33 | 96 | 101 |
-| D | 5 | 13 | 18 | 32 |
+| A | 8 | 32 | 40 | 141 |
+| B | 25 | 2 | 27 | 131 |
+| C | 63 | 33 | 96 | 103 |
+| D | 5 | 13 | 18 | 25 |
+| E | 0 | 0 | 0 | 75 |
+| F | 0 | 0 | 0 | 103 |
+| G | 0 | 1 | 1 | 56 |
 | **Total** | **101** | **81** | **182** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
-D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. [Scope and evidence](../support/evidence/d-maxmemory-original-cuda-20261209.en.md)
+D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. [Scope and evidence](../support/evidence/d-maxmemory-original-cuda-20261209.en.md)
 
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 107, L2 69, L3 3, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 114, L2 69, L3 3, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

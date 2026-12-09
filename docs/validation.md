@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 107 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 114 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -41,6 +41,13 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 6 日复核与新增 CUDA 节点](../support/evidence/unit-review-20261206.md)
 
+- `tests/test_align/test_template/test_vision.py::test_florence` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/eval/test_eval.py::test_eval_native` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_react_en` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_react_zh` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_toolbench` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
 - `tests/eval/test_eval.py::test_eval_llm` · [复核证据](../docs/validation-b-eval-llm-original-cuda-20261208.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2` · [复核证据](../docs/validation-b-internvl2-original-cuda-20261208.md)
 - `tests/test_align/test_template/test_tool.py::test_qwen2_5` · [复核证据](../docs/validation-b-qwen25-tool-original-cuda-20261208.md)
@@ -269,30 +276,35 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 
 限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。[Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.md)
 
+[七组最新验证记录](../support/evidence/seven-group-unit-sync-20261209.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
 ### 完整验收通过的官方单测
 
-每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，本次复核覆盖四组分工清单。
+每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，下表按当前七组责任归属统计。639 个责任标识中，634 个已收集，5 个收集受阻。
 
 | 组别 | CPU / host | CUDA | 完整验收通过 | 已收集 |
 |---|---:|---:|---:|---:|
-| A | 8 | 32 | 40 | 220 |
-| B | 25 | 3 | 28 | 281 |
-| C | 63 | 33 | 96 | 101 |
-| D | 5 | 13 | 18 | 32 |
+| A | 8 | 32 | 40 | 141 |
+| B | 25 | 2 | 27 | 131 |
+| C | 63 | 33 | 96 | 103 |
+| D | 5 | 13 | 18 | 25 |
+| E | 0 | 0 | 0 | 75 |
+| F | 0 | 0 | 0 | 103 |
+| G | 0 | 1 | 1 | 56 |
 | **合计** | **101** | **81** | **182** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
-D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。[范围与证据](../support/evidence/d-maxmemory-original-cuda-20261209.md)
+D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。[范围与证据](../support/evidence/d-maxmemory-original-cuda-20261209.md)
 
 
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 107, L2 69, L3 3, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 114, L2 69, L3 3, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

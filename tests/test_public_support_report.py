@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 107, 'L2': 69, 'L3': 3, 'L4': 20}
+        'cpu_host': 32, 'L1': 114, 'L2': 69, 'L3': 3, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -56,8 +56,12 @@ def test_official_unit_counts_do_not_include_example_configurations():
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 17
-        assert '| NVIDIA / CUDA | 107' in first
-        assert 'L1 107, L2 69, L3 3, L4 20' in first
+        assert '| NVIDIA / CUDA | 114' in first
+        assert 'L1 114, L2 69, L3 3, L4 20' in first
+        assert '| G | 0 | 1 | 1 | 56 |' in first
+        assert '| **101** | **81** | **182** | **634** |' in first
+        sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
+        assert f'(../support/evidence/{sync_file})' in first
         validation_file = 'validation.en.md' if english else 'validation.md'
         ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
         assert f'({validation_file}#efg-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
@@ -65,7 +69,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         matrix = report.support(registry, titles, lock, english)
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         assert unit_row.count('<br>') == 2
-        assert 'CUDA L1 107' in unit_row
+        assert 'CUDA L1 114' in unit_row
         assert ('GPU 33/33 complete; host 63; official skips 5' if english
                 else 'GPU 33/33 已完成；主机 63；官方跳过 5') in unit_row
         assert ('C (bounded source)' if english else 'C 组（限定源码）') in unit_row

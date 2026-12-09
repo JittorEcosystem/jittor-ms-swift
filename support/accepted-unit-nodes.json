@@ -1,10 +1,13 @@
 {
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "collected": {
-    "A": 220,
-    "B": 281,
-    "C": 101,
-    "D": 32
+    "A": 141,
+    "B": 131,
+    "C": 103,
+    "D": 25,
+    "E": 75,
+    "F": 103,
+    "G": 56
   },
   "groups": {
     "A": {
@@ -83,7 +86,6 @@
       ],
       "cuda": [
         "tests/test_align/test_template/test_tool.py::test_qwen2_5",
-        "tests/eval/test_eval.py::test_eval_llm",
         "tests/test_align/test_template/test_vision.py::test_internvl2"
       ]
     },
@@ -211,6 +213,20 @@
         "tests/infer/test_sglang.py::test_engine",
         "tests/export/test_quant.py::test_vlm_bnb_quant",
         "tests/infer/test_max_memory.py::test_max_memory"
+      ]
+    },
+    "E": {
+      "cpu_host": [],
+      "cuda": []
+    },
+    "F": {
+      "cpu_host": [],
+      "cuda": []
+    },
+    "G": {
+      "cpu_host": [],
+      "cuda": [
+        "tests/eval/test_eval.py::test_eval_llm"
       ]
     }
   }

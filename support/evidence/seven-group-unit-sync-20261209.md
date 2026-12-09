@@ -1,0 +1,27 @@
+# 七组官方单测同步记录
+
+固定上游 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2`。下表 CUDA L1 步骤均在 RTX 4090 上运行，Jittor 退出码为 0:0。Florence 覆盖文字和图像推理，评估行覆盖原评估流程，五项 Agent 模板覆盖各自原始调用和断言。独立数值、扩展任务质量和性能仍需各自证据。
+
+| 组别 | 官方 pytest 节点 | 原生 PyTorch Step | Jittor Step | 每次 GPU 数 |
+|---|---|---|---|---:|
+| F | `tests/test_align/test_template/test_vision.py::test_florence` | `247710.0` | `247992.0` | 1 |
+| G | `tests/eval/test_eval.py::test_eval_native` | `236228.0` | `236371.0` | 1 |
+| G | `tests/test_align/test_template/test_agent.py::test_qwen_zh` | `247843.0` | `247909.1` | 1 |
+| G | `tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel` | `248143.0` | `248426.1` | 1 |
+| G | `tests/test_align/test_template/test_agent.py::test_react_en` | `249423.0` | `249480.1` | 1 |
+| G | `tests/test_align/test_template/test_agent.py::test_react_zh` | `248448.0` | `248497.1` | 1 |
+| G | `tests/test_align/test_template/test_agent.py::test_toolbench` | `249494.0` | `249517.1` | 1 |
+
+## 其他已核对结果
+
+| 组别 | 本轮记录 |
+|---|---|
+| A | 分类与两步 LoRA 的 L1/L3 已发布。分类原生自重放 `252190.0` 验证了参考端可复现，Jittor L2 仍待核。 |
+| B | Transformers 批量、系统提示及流式用例共用的诊断 `252181` 数值比较未通过，保留已有原例阶段。 |
+| C | 原责任范围 GPU 33/33 已登记。新接的两步 LoRA 和最小预训练 L2 需要匹配初始参数、原批次与 dropout 证据。 |
+| D | 复用已发布的十三项完整 CUDA 验收。Reward 评分 `252037.0` 的 L2 置信区间下界为 −0.02005，低于原门槛 −0.02。 |
+| E | DeepSeek R1、GKD multi-turn、两项 KTO 和 Liger SFT GPU 原例见[验收台账](../unit-acceptance-ledger-20261209.md)。这些原例记录尚不能补计 Jittor CUDA。GKD SeqKD `251097` 失败。 |
+| F | Janus 和 LLaVA-OneVision 已有 Jittor CUDA L1，Florence 本批补录。Step-Audio 和 MiniCPM 的原生记录保留，MiniCPM 和 GOT-OCR 最近的 Jittor 诊断未通过。 |
+| G | 复用已发布的 CLI 与 Jinja CLI 原例。App 启动与仅原生评估记录沿用原范围，多模态评估仍有 Jittor 缺项。 |
+
+已完整验收的历史 B 组 ARC-c 用例按当前分工归 G，整库只计一次。原始日志、模型和内部路径留存仓外。

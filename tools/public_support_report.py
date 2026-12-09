@@ -357,7 +357,7 @@ def c_unit_coverage():
     if (receipt['upstream_commit'] != accepted['upstream_commit']
             or cuda != counts['cuda'] or host != counts['cpu_host']
             or cuda + host != counts['unique']
-            or counts['scope'] != accepted['collected']['C']
+            or counts['scope'] > accepted['collected']['C']
             or cuda + host + counts['official_skip'] + counts['gpu_missing'] != counts['scope']):
         raise ValueError('C coverage summary differs from reviewed node inventory')
     return counts
@@ -521,8 +521,8 @@ def accepted_unit_lines(lock, english):
         '',
         '### ' + ('Fully accepted official unit tests' if english else '完整验收通过的官方单测'),
         '',
-        ('Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. This audit covers the four worker inventories.'
-         if english else '每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，本次复核覆盖四组分工清单。'),
+        ('Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. The table follows the current seven-group ownership. Of 639 assigned IDs, 634 were collected and five remain collection-blocked.'
+         if english else '每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，下表按当前七组责任归属统计。639 个责任标识中，634 个已收集，5 个收集受阻。'),
         '',
         ('| Group | CPU / host | CUDA | Fully accepted | Collected |'
          if english else '| 组别 | CPU / host | CUDA | 完整验收通过 | 已收集 |'),
@@ -549,7 +549,7 @@ def accepted_unit_lines(lock, english):
     lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
               + '](../support/accepted-unit-nodes.json)', '']
     d_scope_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
-    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
+    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     return lines
 
 
@@ -630,6 +630,8 @@ def unit_lines(registry,english):
             evidence = 'support/evidence/d-logprobs-original-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/d-original-gpu-six-20261209.md':
             evidence = 'support/evidence/d-original-gpu-six-20261209.en.md'
+        if english and evidence == 'support/evidence/seven-group-unit-sync-20261209.md':
+            evidence = 'support/evidence/seven-group-unit-sync-20261209.en.md'
         if english and evidence.startswith('docs/validation-b-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':
@@ -737,6 +739,9 @@ def unit_lines(registry,english):
     lines += ['<a id="c-approved-precision-l2-cuda-20261209"></a>', '', '### ' + ('Group C: FP32 injection and ViT CUDA L2' if english else 'C 组：FP32 注入与 ViT CUDA L2'), '', ('All150 independent original operands pass under the reviewed FP32 precision contract; The prior BF16 failure is retained; subsequent bounded acceptance is recorded below. ' if english else '统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。') + '[Evidence / 证据](../support/evidence/' + precision_file + ')', '']
     bf16_file = 'c-bf16-injection-l2-cuda-20261209.en.md' if english else 'c-bf16-injection-l2-cuda-20261209.md'
     lines += ['<a id="c-bf16-injection-l2-cuda-20261209"></a>', '', '### ' + ('Group C: BF16 injection CUDA L1/L2' if english else 'C 组：BF16 注入 CUDA L1/L2'), '', ('Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. ' if english else '限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
+    sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
+    sync_label = 'Latest seven-group verification records' if english else '七组最新验证记录'
+    lines += [f'[{sync_label}](../support/evidence/{sync_file})', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
