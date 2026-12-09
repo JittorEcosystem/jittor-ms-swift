@@ -461,6 +461,10 @@ def support(registry,titles,lock,english):
     lines[-1] = lines[-1].replace('#c-peft-state-find-cuda-20261209)', '#c-peft-state-find-cuda-20261209)<br>' + plain_neft_link, 1)
     ada_dtype_dora_link = '[C AdaLoRA / dtype / DoRA CUDA L2](validation.en.md#c-peft-ada-dtype-dora-cuda-20261209)' if english else '[C 组AdaLoRA / dtype / DoRA CUDA L2](validation.md#c-peft-ada-dtype-dora-cuda-20261209)'
     lines[-1] = lines[-1].replace('#c-neft-plain-l2-cuda-20261209)', '#c-neft-plain-l2-cuda-20261209)<br>' + ada_dtype_dora_link, 1)
+    efg_label = 'E/F/G acceptance ledger' if english else 'E/F/G 组验收台账'
+    efg_target = 'validation.en.md' if english else 'validation.md'
+    efg_link = f'[{efg_label}]({efg_target}#efg-unit-acceptance-20261209)'
+    lines[-1] = lines[-1].replace('#c-peft-ada-dtype-dora-cuda-20261209)', '#c-peft-ada-dtype-dora-cuda-20261209)<br>' + efg_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -620,6 +624,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':
+            evidence = 'support/evidence/f-vision-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/c-switching-l2-bf16-cuda-20261208.md':
             evidence = 'support/evidence/c-switching-l2-bf16-cuda-20261208.en.md'
         if english and evidence == 'support/evidence/c-switching-cuda-20261208.md':
@@ -692,6 +698,14 @@ def unit_lines(registry,english):
     lines += ['<a id="c-neft-plain-l2-cuda-20261209"></a>', '', '### ' + ('Group C: ordinary NEFT CUDA L2' if english else 'C 组：普通NEFT CUDA L2'), '', ('All800 original NEFT operands pass independent comparison under genuine native noise replay. ' if english else '原生实际噪声重放下，800组原始NEFT操作数独立对照全部通过。') + '[Evidence / 证据](../support/evidence/' + plain_neft_file + ')', '']
     ada_dtype_dora_file = 'c-peft-ada-dtype-dora-cuda-20261209.en.md' if english else 'c-peft-ada-dtype-dora-cuda-20261209.md'
     lines += ['<a id="c-peft-ada-dtype-dora-cuda-20261209"></a>', '', '### ' + ('Group C: AdaLoRA, dtype and DoRA CUDA L2' if english else 'C 组：AdaLoRA、dtype与DoRA CUDA L2'), '', ('All2104 original complete operands pass independent comparison; DoRA derived magnitudes are never replayed. ' if english else '2104组原始完整操作数独立对照全部通过；DoRA派生magnitude不重放。') + '[Evidence / 证据](../support/evidence/' + ada_dtype_dora_file + ')', '']
+    ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
+    lines += [
+        '<a id="efg-unit-acceptance-20261209"></a>', '',
+        '### ' + ('Groups E/F/G official unit acceptance' if english else 'E/F/G 组官方单测验收'), '',
+        ('The ledger records 11 official nodes. This update adds the two verified Jittor CUDA originals, Janus and LLaVA-OneVision, to CUDA L1. '
+         if english else '台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。')
+        + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + ')', '',
+    ]
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

@@ -103,6 +103,14 @@
     ],
     "additional_cuda_l1": [
       {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
+        "evidence": "support/evidence/f-vision-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava_onevision_hf",
+        "evidence": "support/evidence/f-vision-cuda-20261209.md"
+      },
+      {
         "nodeid": "tests/llm/test_custom.py::TestCustom::test_custom_model",
         "evidence": "support/evidence/unit-review-20261206.md#nemotron"
       },

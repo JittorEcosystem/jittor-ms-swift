@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 92 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 94 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -41,6 +41,8 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 [December 6 review and additional CUDA nodes](../support/evidence/unit-review-20261206.en.md)
 
+- `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · [Reviewed evidence](../support/evidence/f-vision-cuda-20261209.en.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · [Reviewed evidence](../support/evidence/f-vision-cuda-20261209.en.md)
 - `tests/llm/test_custom.py::TestCustom::test_custom_model` · [Reviewed evidence](../support/evidence/unit-review-20261206.en.md#nemotron)
 - `tests/export/test_quant.py::test_bert` · [Reviewed evidence](../docs/validation-d-export-bert-gptq-original-20261205.md)
 - `tests/export/test_quant.py::test_fp8` · [Reviewed evidence](../docs/validation-d-export-fp8-native-20261205.md)
@@ -194,6 +196,12 @@ All800 original NEFT operands pass independent comparison under genuine native n
 
 All2104 original complete operands pass independent comparison; DoRA derived magnitudes are never replayed. [Evidence / 证据](../support/evidence/c-peft-ada-dtype-dora-cuda-20261209.en.md)
 
+<a id="efg-unit-acceptance-20261209"></a>
+
+### Groups E/F/G official unit acceptance
+
+The ledger records 11 official nodes. This update adds the two verified Jittor CUDA originals, Janus and LLaVA-OneVision, to CUDA L1. [Acceptance ledger](../support/unit-acceptance-ledger-20261209.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -215,7 +223,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 92, L2 67, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 94, L2 67, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
