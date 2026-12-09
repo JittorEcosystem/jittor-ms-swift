@@ -11,3 +11,5 @@
 总Step13分14秒含bootstrap冷编译，JUnit阶段5分38秒；500ms进程树采样峰21,714MiB可遗漏瞬态，仅作排程依据。L2独立模型输出数值对齐未测，原函数无数值参考断言，不扩充实验矩阵；无训练/恢复，L3不适用；无原例/用户性能阈值或性能声明，L4不适用。完整私有回执SHA-256 `18532e8b89d7299141ea7ef4e304ab068ea98e990d9f6af9d805ea7d6f36a4a8`，原始日志、worker设备与输入轨迹仓外保留。
 
 本批新增1个CUDA L1及1个去重完整原体记录，接续[完整100请求批次](d-plain-full100-original-cuda-20261209.md)后，当前D组18个GPU标识中9项已覆盖、9项未完成；5个CPU-only不补测，官方跳过0。Reward8,192块质量记录仍不覆盖默认32,768块，整组尚未完成。
+
+D SGLang pair: native241860.0/241859.0, candidate251808.0/.1; CUDA L1 +2, current D11/18GPU scopes covered,7remaining. [Evidence](d-sglang-pair-original-cuda-20261209.md).

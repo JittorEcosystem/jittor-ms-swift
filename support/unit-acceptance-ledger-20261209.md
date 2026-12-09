@@ -44,3 +44,5 @@
 D full100: `tests/infer/test_infer.py::test_infer`, native247363.0 / candidate251668.3; CUDA L1 +1, D8/18 GPU scopes covered,10 remaining. [Evidence](evidence/d-plain-full100-original-cuda-20261209.md).
 
 D SGLang original stream: native241827.0 / candidate251750.0; CUDA L1 +1, current D9/18GPU scopes covered,9remaining; no nonempty-content/numerical-parity claim. [Evidence](evidence/d-sglang-stream-original-cuda-20261209.md).
+
+D SGLang pair: native241860.0/241859.0, candidate251808.0/.1; CUDA L1 +2, current D11/18GPU scopes covered,7remaining. [Evidence](evidence/d-sglang-pair-original-cuda-20261209.md).
