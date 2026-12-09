@@ -213,6 +213,10 @@
       {
         "nodeid": "tests/infer/test_sglang.py::test_engine",
         "evidence": "support/evidence/d-sglang-pair-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_vlm_bnb_quant",
+        "evidence": "support/evidence/d-vlm-nf4-original-cuda-20261209.md"
       }
     ]
   },

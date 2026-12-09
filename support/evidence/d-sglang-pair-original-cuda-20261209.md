@@ -16,3 +16,5 @@ qh04/s1实配1张RTX4090、8CPU96GiB，两Step均物理GPU3、逻辑cuda:0。每
 Job19分03秒；交互Step14分37秒含冷编译，批量Step4分26秒复用本Job独占缓存。500ms进程树采样峰分别22,228和22,742MiB，可能遗漏瞬态，仅用于排程。独立输出/logits数值L2未测，原函数无数值参考断言，不新增矩阵；无训练/恢复，L3不适用；无原例/用户性能阈值或性能声明，L4不适用。默认依赖栈未验。[机器可读验收](d-sglang-pair-original-cuda-20261209.json)列原始哈希，完整私有回执SHA-256 `10959be083cdaca3abb2f0e3b8a23e70610c4b3d795b3f2e43f32175c27e69f1`。
 
 本批新增2个CUDA L1和2个去重完整原体记录；加上此前原流式SGLang节点，三条推理函数功能范围均已覆盖，原ARC-c评测仍缺。当前D组18个GPU标识中11项已覆盖、7项未完成，另5个CPU-only不补测，官方跳过0。Reward8,192块质量不覆盖默认32,768块；NF4旧候选虽完成量化和pytest，但持久产物缺量化状态，仍未验收。整组尚未完成。
+
+D original NF4 export: native243388.0 / candidate251853.1; complete state restored, CUDA L1 +1, current D12/18GPU scopes covered,6remaining. [Evidence](d-vlm-nf4-original-cuda-20261209.md).

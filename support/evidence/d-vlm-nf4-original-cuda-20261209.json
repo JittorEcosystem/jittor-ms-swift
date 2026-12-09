@@ -1,0 +1,186 @@
+{
+  "nodeid": "tests/export/test_quant.py::test_vlm_bnb_quant",
+  "status": "pass_original_gpu_export_under_recorded_private_compat_repairs",
+  "candidate_job": "251853",
+  "candidate_step": "251853.1",
+  "native_step_reused": "243388.0",
+  "node": "cscg-qh04",
+  "allocated_gpus": 1,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "physical_gpu_index": "3",
+  "logical_gpu": "cuda:0",
+  "source": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "core_base": "38696f73a830918593b75053b4a59aa160a46508",
+  "core_diff_sha256": "8ec61a7b6a3931746648c4fa8c7e0144327f4f22d4cc0db4a061d4c50bed7923",
+  "dependencies": {
+    "event": "dependencies",
+    "elapsed_s": 3.18935865489766,
+    "transformers": "4.51.1",
+    "bnb": "0.50.2",
+    "bnb_origin": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/bnb-private-20261205/bitsandbytes/__init__.py",
+    "selected_library": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/bnb-private-20261205/bitsandbytes/libbitsandbytes_cuda130.so",
+    "library_sha256": "00901675cb2acb8b1d6015cfe2c2571050bf59c7ce1972e6b6717ffc99b2a285",
+    "compiled_with_cuda": true
+  },
+  "parameter_count": 730,
+  "parameter_dtype_device_counts": {
+    "('torch.bfloat16', 'cuda:0', False)": 534,
+    "('torch.uint8', 'cuda:0', True)": 196
+  },
+  "cuda_nf4_quantizations": 196,
+  "fallback": 0,
+  "quantization_config": {
+    "_load_in_4bit": true,
+    "_load_in_8bit": false,
+    "bnb_4bit_compute_dtype": "bfloat16",
+    "bnb_4bit_quant_storage": "uint8",
+    "bnb_4bit_quant_type": "nf4",
+    "bnb_4bit_use_double_quant": true,
+    "llm_int8_enable_fp32_cpu_offload": false,
+    "llm_int8_has_fp16_weight": false,
+    "llm_int8_skip_modules": [
+      "visual",
+      "visual.merger",
+      "lm_head"
+    ],
+    "llm_int8_threshold": 6.0,
+    "load_in_4bit": true,
+    "load_in_8bit": false,
+    "quant_method": "bitsandbytes"
+  },
+  "artifact_path": "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/work/Qwen2-VL-7B-Instruct-bnb-int4",
+  "artifact_files": {
+    "vocab.json": {
+      "bytes": 2776833,
+      "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "merges.txt": {
+      "bytes": 1671853,
+      "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+    },
+    "special_tokens_map.json": {
+      "bytes": 613,
+      "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+    },
+    "chat_template.json": {
+      "bytes": 1049,
+      "sha256": "94174d7176c52a7192f96fc34eb2cf23c7c2059d63cdbfadca1586ba89731fb7"
+    },
+    "args.json": {
+      "bytes": 9748,
+      "sha256": "dbb2dbebe068b21806bd397fb9d179ab037e027c131092c82103036d379b04e6"
+    },
+    "config.json": {
+      "bytes": 1909,
+      "sha256": "4d3e2d505f72bf72cf1b6d6cef468eb04809b5f5daebace89cedbbdc418cfa8a"
+    },
+    "model-00002-of-00002.safetensors": {
+      "bytes": 1916653528,
+      "sha256": "232b05d42b39eea303a1f84851318ff97cca6c21f406c9f7aa08ec313f0a23b9"
+    },
+    "preprocessor_config.json": {
+      "bytes": 347,
+      "sha256": "b5eaad0c2815f07631535dcc58f3c462b0d73693638ad21d19f3c50820eae1cc"
+    },
+    "generation_config.json": {
+      "bytes": 215,
+      "sha256": "8fed41176f915e3074aaddfa8e6eed505d9001f3edd5dd6c6ce2caaa94170b38"
+    },
+    "tokenizer.json": {
+      "bytes": 11420371,
+      "sha256": "091aa7594dc2fcfbfa06b9e3c22a5f0562ac14f30375c13af7309407a0e67b8a"
+    },
+    "model.safetensors.index.json": {
+      "bytes": 151207,
+      "sha256": "144391b472e1907757cd417128011cd96bf74724230651e10735ed79a47b8a2c"
+    },
+    "model-00001-of-00002.safetensors": {
+      "bytes": 4982163345,
+      "sha256": "e331e00662d4b9b228fec5e251da5ed0b7313235f47156577e00a887c9e1d6c7"
+    },
+    "added_tokens.json": {
+      "bytes": 392,
+      "sha256": "7fa54985b58718a8fdb4f4d97484c4bd908db114847675e4bf3afe3e1d5d7bd4"
+    },
+    "tokenizer_config.json": {
+      "bytes": 4327,
+      "sha256": "2cd4a50de05e1e2a916d04cb62522216d5a3af31bec65dbea96806d75f4b4b16"
+    }
+  },
+  "artifact_validation": {
+    "safetensors_shards": 2,
+    "tensor_keys": 1710,
+    "source_parameter_keys": 730,
+    "nf4_quant_states": 196,
+    "finite_F32_scale_codebook_elements": 451584,
+    "nondegenerate_packed_weight_samples": 196,
+    "sample_scope": "up to4096 packed bytes per quantized weight; format validity only, no independent quality/parity assertion"
+  },
+  "process_observer": {
+    "slurm_job_id": "251853",
+    "slurm_step_id": "251853.1",
+    "slurm_node_name": "cscg-qh04",
+    "slurm_step_gpus": "3",
+    "cuda_visible_devices": "0",
+    "scorer_pid": 3074929,
+    "scorer_exit_code": 0,
+    "elapsed_wall_seconds": 165.01171943591908,
+    "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+      "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa": 12104
+    },
+    "tracked_scorer_descendant_pids": [
+      3074929
+    ],
+    "sample_count": 307,
+    "poll_ms": 500,
+    "query_errors": [],
+    "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+    "gpu_accounted_tracked_pids": [],
+    "gpu_accounting_error": null,
+    "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+    "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+  },
+  "artifact_sha256": {
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/identity.log": "c229a79c58e81877f8e80a8d3d6da3940b1a907c890aba9e110181b5a8607bb9",
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/official.console.log": "a72658bb3011d3673775800054de589bd438a5b553921a0d772adbc481a2f715",
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/official-junit.xml": "08c09586b751d1a42e803e3e4331c07594e971a0172f52a6086e180fface4f6d",
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/model-device-and-forward.jsonl": "5659b2dd60475f3d10cd7935dfba072f5a69b89d81d68f6381ebdd7f21ffc3af",
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/process-tree-observer.json": "5c06a459daf96914734e21311644d4081256c9a144abb44adca45fc7152cce49",
+    "evidence/vlm-bnb-original/candidate-original-251853/attempt-a2/library-regression.console.log": "36e8cfe7a22f7463f3b06875362067c7ae523841ac2b5e4198e8810f4371ad03"
+  },
+  "scope": "unchanged original NF4 export only; original inference is commented out; private generic registration/version/build-capability repairs and recorded import metadata bootstrap; previous failures retained",
+  "levels": {
+    "L1": "original export1passed;196 CUDA NF4 conversions,730 CUDA parameters, valid persisted artifact, fallback0",
+    "L2": "independent inference/model-output quality or numerical parity unmeasured; no added matrix",
+    "L3": "not applicable: no training/recovery",
+    "L4": "not applicable: no requested benchmark or performance claim"
+  },
+  "default_pins_verified": false,
+  "acceptance_receipt_sha256": "7a6faa2477ccfe1eb2ce6312923deda2a42488f6aff73db02adb479f65a0a3e4",
+  "scope_counts_at_batch": {
+    "current_D_tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_original_scopes_covered": 12,
+    "GPU_remaining": 6,
+    "official_skips": 0
+  },
+  "metadata_consumer_readback": {
+    "scope": "CPU metadata consumer readback only; no official CPU-node or inference/numerical-quality credit",
+    "quant_states_parsed_by_unmodified_native_QuantState_from_dict": 196,
+    "torch_version": "2.6.0+cu124",
+    "torch_origin": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-INFER-SGLANG-DEMO-FSDP-20261122/runtime-venv/lib/python3.11/site-packages/torch/__init__.py",
+    "cuda_visible_devices": "",
+    "source_acceptance_sha256": "7a6faa2477ccfe1eb2ce6312923deda2a42488f6aff73db02adb479f65a0a3e4",
+    "method": "read only five metadata tensors per quantized weight, construct QuantState onCPU; no full dense or packed-weight materialization"
+  },
+  "metadata_consumer_readback_sha256": "cbf8c422ca5fbb50256eab6a8d367ac56a40c0a6ae695d3ff3f648aa7cc836c8",
+  "private_core_patch": "d-nf4-native-save-protocol-20261209.patch",
+  "regressions": {
+    "executed": 16,
+    "skipped": 0,
+    "status": "pass",
+    "scope": "public operator registration/device/version/build metadata; subclass save extension/prefix/destination/nonpersistent buffers/keep_vars; existing CUDA state hooks and dtype conversion including int64 precision",
+    "fallback": 0
+  }
+}
