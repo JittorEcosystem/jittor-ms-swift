@@ -1,0 +1,64 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_each": 1,
+  "actual_device": "cuda:0",
+  "dtype": "torch.bfloat16",
+  "official_exact_source_commit": "6a267ebeaf975cc70c08ad29a793c4a7a37eb65e",
+  "final_source_commit": "df5e70d02b30263bc8babf099a923ccd6b33f9da",
+  "official_assertions_unchanged": true,
+  "original_setup_call_teardown": "passed",
+  "independent_native": "PyTorch 2.11.0+cu130",
+  "precision": {
+    "fp32_matmul": "highest",
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "native_bf16": "cuBLASLt; reduced precision false, split_k false",
+    "candidate_bf16": "explicit full FP32 reduction; Lt forward chooses unsplit allowed subset"
+  },
+  "L2": {
+    "complete_operand_pairs": 146,
+    "passed": 146,
+    "rtol": 0.016,
+    "atol": 1e-05,
+    "max_abs": 0.0009765625
+  },
+  "controls": {
+    "base_parameters_and_buffers": 275,
+    "pre_reload_and_reloaded_exact": true,
+    "replayed_trainable_initialization": 72,
+    "original_full_model_dtype_inputs_algorithm_preserved": true
+  },
+  "fallback": {
+    "before": 0,
+    "after": 0
+  },
+  "regressions": {
+    "native_linear_route_grad_HVP": 20,
+    "torch_precision_policy": 11,
+    "torch_core": 231,
+    "structure_passed": 1582,
+    "structure_skipped": 2,
+    "deferred_dx_dw_db_max_abs": 0.0,
+    "normal_exception_context_restore": "passed; expected Python sentinel inside actual new native adjoint context; not CUDA-error injection",
+    "fp16_fp32_generated_cuda_identical_cases": 28
+  },
+  "source_reuse": "Official exact source is first commit; final commit only adds readonly snapshot/native scope and its tests. Forward generators/entry/math AST unchanged. New backward retested independently.",
+  "old_failures_retained": true,
+  "L3": "not applicable to this original inference/save-reload case; gradient/HVP checks are runtime regressions",
+  "L4": "not required by the original; not claimed",
+  "accepted_C": {
+    "cuda": 33,
+    "cpu_host": 63,
+    "unique": 96,
+    "scope": 101,
+    "official_skip": 5,
+    "gpu_missing": 0
+  },
+  "runtime_release": "bounded source commits above; default framework pin and whole-runtime smoke status unchanged",
+  "tool_sha256": {
+    "run_gpu_fixture.py": "3ab486be7cdad7caca73ce1e4715af28203662544a6ca46cdfac035dbca11bc5",
+    "compare.py": "06b1f6dff76504a4dcec95d96e0fe0202188518eda190a0526aad73ce692eaaa"
+  }
+}

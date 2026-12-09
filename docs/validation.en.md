@@ -261,7 +261,13 @@ The ledger records 11 official nodes. This update adds the two verified Jittor C
 
 ### Group C: FP32 injection and ViT CUDA L2
 
-All150 independent original operands pass under the reviewed FP32 precision contract; BF16 remains open after an original save/reload assertion failure. [Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.en.md)
+All150 independent original operands pass under the reviewed FP32 precision contract; The prior BF16 failure is retained; subsequent bounded acceptance is recorded below. [Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.en.md)
+
+<a id="c-bf16-injection-l2-cuda-20261209"></a>
+
+### Group C: BF16 injection CUDA L1/L2
+
+Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. [Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.en.md)
 
 
 <a id="fully-accepted-unit-tests"></a>
@@ -274,9 +280,9 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 63 | 32 | 95 | 101 |
+| C | 63 | 33 | 96 | 101 |
 | D | 5 | 13 | 18 | 32 |
-| **Total** | **101** | **80** | **181** | **634** |
+| **Total** | **101** | **81** | **182** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 

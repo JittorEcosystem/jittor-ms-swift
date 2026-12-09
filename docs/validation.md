@@ -261,7 +261,13 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 
 ### C 组：FP32 注入与 ViT CUDA L2
 
-统一FP32精度协议下，150组原始操作数独立对照全部通过；BF16保存重载原断言失败，继续开放。[Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.md)
+统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。[Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.md)
+
+<a id="c-bf16-injection-l2-cuda-20261209"></a>
+
+### C 组：BF16 注入 CUDA L1/L2
+
+限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。[Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.md)
 
 
 <a id="fully-accepted-unit-tests"></a>
@@ -274,9 +280,9 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 63 | 32 | 95 | 101 |
+| C | 63 | 33 | 96 | 101 |
 | D | 5 | 13 | 18 | 32 |
-| **合计** | **101** | **80** | **181** | **634** |
+| **合计** | **101** | **81** | **182** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
