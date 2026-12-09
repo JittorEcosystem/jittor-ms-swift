@@ -201,6 +201,10 @@
       {
         "nodeid": "tests/train/test_cls.py::test_mllm",
         "evidence": "support/evidence/a-cls-mllm-prefetch-fixed-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_engine_stream",
+        "evidence": "support/evidence/d-sglang-stream-original-cuda-20261209.md"
       }
     ]
   },

@@ -42,3 +42,5 @@
 同日新增：[logprobs两条完整原函数](evidence/d-logprobs-original-cuda-20261209.md)，候选251643.4在单RTX4090完成2 passed；复用247332.0/247338.0。返回概率字段有效、fallback0，不授予独立概率对齐。D当前原工作量闭合7项、未完成11项，Reward默认32k仍未完成。
 
 D full100: `tests/infer/test_infer.py::test_infer`, native247363.0 / candidate251668.3; CUDA L1 +1, D8/18 GPU scopes covered,10 remaining. [Evidence](evidence/d-plain-full100-original-cuda-20261209.md).
+
+D SGLang original stream: native241827.0 / candidate251750.0; CUDA L1 +1, current D9/18GPU scopes covered,9remaining; no nonempty-content/numerical-parity claim. [Evidence](evidence/d-sglang-stream-original-cuda-20261209.md).

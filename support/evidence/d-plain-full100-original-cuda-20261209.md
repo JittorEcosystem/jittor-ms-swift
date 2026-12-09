@@ -11,3 +11,5 @@ Qwen2-7B-Instruct固定版本 `39693e977abe9d530648468641ad032a02ba93f7`，四�
 Job31分38秒，计算Step16分11秒含冷编译；500ms进程树采样峰值15,264MiB是可能遗漏瞬态的下界，耗时和显存只用于排程。Job及计算Step均COMPLETED 0:0。[机器可读验收](d-plain-full100-original-cuda-20261209.json)保留原始文件哈希，完整私有验收回执SHA-256 `b6e57a0943dea469dc56549449a3625e32107d206f686843e863ad129cd3dbd1`。原始日志、模型设备观测及100回复仓外保留。
 
 本批新增1个CUDA L1及1项完整原工作量去重记录；接续[此前logprobs两项](d-logprobs-original-cuda-20261209.md)，当前D组18个GPU标识中8项已覆盖、10项未完成，另5个CPU-only不补测。Reward的8,192块固定产物质量已过，仍不覆盖默认32,768块；整组未完成，官方跳过为0。
+
+D SGLang original stream: native241827.0 / candidate251750.0; CUDA L1 +1, current D9/18GPU scopes covered,9remaining; no nonempty-content/numerical-parity claim. [Evidence](d-sglang-stream-original-cuda-20261209.md).

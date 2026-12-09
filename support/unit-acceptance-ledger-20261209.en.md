@@ -42,3 +42,5 @@ This batch records verified executions for MS-Swift 4.5.2 at upstream commit `ff
 Same-day addition: [two logprobs originals](evidence/d-logprobs-original-cuda-20261209.en.md), candidate251643.4 with2passes on one RTX4090;247332.0/247338.0 reused. Returned fields are valid and fallback0, with no independent probability-parity credit. Current D original-workload scopes covered7, incomplete11; default32k Reward remains incomplete.
 
 D full100: `tests/infer/test_infer.py::test_infer`, native247363.0 / candidate251668.3; CUDA L1 +1, D8/18 GPU scopes covered,10 remaining. [Evidence](evidence/d-plain-full100-original-cuda-20261209.en.md).
+
+D SGLang original stream: native241827.0 / candidate251750.0; CUDA L1 +1, current D9/18GPU scopes covered,9remaining; no nonempty-content/numerical-parity claim. [Evidence](evidence/d-sglang-stream-original-cuda-20261209.en.md).

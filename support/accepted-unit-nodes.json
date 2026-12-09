@@ -204,7 +204,8 @@
         "tests/infer/test_infer.py::test_stream",
         "tests/infer/test_logprobs.py::test_infer",
         "tests/infer/test_logprobs.py::test_stream",
-        "tests/infer/test_infer.py::test_infer"
+        "tests/infer/test_infer.py::test_infer",
+        "tests/infer/test_sglang.py::test_engine_stream"
       ]
     }
   }

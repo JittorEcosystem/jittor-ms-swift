@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 102 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 103 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -66,6 +66,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_logprobs.py::test_stream` · [复核证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
 - `tests/infer/test_infer.py::test_infer` · [复核证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
 - `tests/train/test_cls.py::test_mllm` · [复核证据](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md)
+- `tests/infer/test_sglang.py::test_engine_stream` · [复核证据](../support/evidence/d-sglang-stream-original-cuda-20261209.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -101,6 +102,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ### D 组：Reward GPTQ 修复产物 L2
 
 固定修复产物通过原例 L1 与原冻结 500 对质量预算。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
+
+<a id="d-sglang-stream-original-cuda-20261209"></a>
+
+### D 组：SGLang原流式CUDA函数
+
+复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。[证据](../support/evidence/d-sglang-stream-original-cuda-20261209.md)
 
 <a id="d-plain-full100-original-cuda-20261209"></a>
 
@@ -246,18 +253,18 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
 | C | 63 | 32 | 95 | 101 |
-| D | 5 | 8 | 13 | 32 |
-| **合计** | **101** | **75** | **176** | **634** |
+| D | 5 | 9 | 14 | 32 |
+| **合计** | **101** | **76** | **177** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
-D 组原例GPU验收仅覆盖八个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。[范围与证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
+D 组原例GPU验收仅覆盖九个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。[范围与证据](../support/evidence/d-sglang-stream-original-cuda-20261209.md)
 
 
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 102, L2 69, L3 1, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 103, L2 69, L3 1, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
