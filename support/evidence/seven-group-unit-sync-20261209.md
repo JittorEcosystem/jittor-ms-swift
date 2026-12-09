@@ -25,3 +25,28 @@
 | G | 复用已发布的 CLI 与 Jinja CLI 原例。App 启动与仅原生评估记录沿用原范围，多模态评估仍有 Jittor 缺项。 |
 
 已完整验收的历史 B 组 ARC-c 用例按当前分工归 G，整库只计一次。原始日志、模型和内部路径留存仓外。
+
+## E 组原例执行台账
+
+下表列出 E 组归档的原例通过回执。待核字段包括运行时后端与各原例尚适用的其他阶段。此表记录执行范围，暂无新增 Jittor CUDA L1 或完整验收计数。
+
+| 官方 pytest 节点 | 原例 Step |
+|---|---|
+| `tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill` | `249432.0` |
+| `tests/test_align/test_template/test_llm.py::test_ernie` | `248023.0` |
+| `tests/test_align/test_template/test_llm.py::test_gemma3` | `247822.0` |
+| `tests/test_align/test_template/test_llm.py::test_glm_edge` | `247863.0` |
+| `tests/test_align/test_template/test_llm.py::test_internlm2` | `249293.0` |
+| `tests/test_align/test_template/test_llm.py::test_megrez` | `249347.0` |
+| `tests/test_align/test_template/test_llm.py::test_minicpm` | `247885.0` |
+| `tests/test_align/test_template/test_llm.py::test_minicpm5` | `247858.0` |
+| `tests/test_align/test_template/test_llm.py::test_phi4_mini` | `247748.0` |
+| `tests/test_align/test_template/test_llm.py::test_yi_coder` | `247990.0` |
+| `tests/test_align/test_template/test_llm.py::test_youtu_llm` | `249096.0` |
+| `tests/train/test_gkd.py::test_multi_turn` | `248405.0` |
+| `tests/train/test_kto.py::test_llm` | `251356.0` |
+| `tests/train/test_kto.py::test_mllm` | `250949.0` |
+| `tests/train/test_liger.py::test_sft` | `251037.0` |
+| `tests/train/test_multilabel.py::test_reg_llm` | `248479.0` |
+| `tests/train/test_multilabel.py::test_reg_mllm` | `248456.0` |
+| `tests/train/test_ppo.py::test_rm` | `248799.0` |

@@ -25,3 +25,28 @@ Pinned upstream `ff5128777dd3dc5538f1a95fbcc29442c327d7d2`. These CUDA L1 steps 
 | G | Published CLI and Jinja CLI originals are reused. App startup and native-only evaluation records retain their original scope; Jittor gaps remain in multimodal evaluation. |
 
 The previously accepted ARC-c case from B now belongs to G and is counted once. Raw logs, models and internal paths are retained outside the repository.
+
+## Group E original executions
+
+The table lists passing original-execution receipts from group E. Runtime identity and any other applicable stages remain subject to verification. The table tracks execution scope and adds no Jittor CUDA L1 or full acceptance credit.
+
+| Official pytest node | Original step |
+|---|---|
+| `tests/test_align/test_template/test_llm.py::test_deepseek_r1_distill` | `249432.0` |
+| `tests/test_align/test_template/test_llm.py::test_ernie` | `248023.0` |
+| `tests/test_align/test_template/test_llm.py::test_gemma3` | `247822.0` |
+| `tests/test_align/test_template/test_llm.py::test_glm_edge` | `247863.0` |
+| `tests/test_align/test_template/test_llm.py::test_internlm2` | `249293.0` |
+| `tests/test_align/test_template/test_llm.py::test_megrez` | `249347.0` |
+| `tests/test_align/test_template/test_llm.py::test_minicpm` | `247885.0` |
+| `tests/test_align/test_template/test_llm.py::test_minicpm5` | `247858.0` |
+| `tests/test_align/test_template/test_llm.py::test_phi4_mini` | `247748.0` |
+| `tests/test_align/test_template/test_llm.py::test_yi_coder` | `247990.0` |
+| `tests/test_align/test_template/test_llm.py::test_youtu_llm` | `249096.0` |
+| `tests/train/test_gkd.py::test_multi_turn` | `248405.0` |
+| `tests/train/test_kto.py::test_llm` | `251356.0` |
+| `tests/train/test_kto.py::test_mllm` | `250949.0` |
+| `tests/train/test_liger.py::test_sft` | `251037.0` |
+| `tests/train/test_multilabel.py::test_reg_llm` | `248479.0` |
+| `tests/train/test_multilabel.py::test_reg_mllm` | `248456.0` |
+| `tests/train/test_ppo.py::test_rm` | `248799.0` |
