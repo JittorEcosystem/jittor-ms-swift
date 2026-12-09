@@ -346,6 +346,23 @@ def unit_totals(unit):
     total['L1'] += len(unit['additional_cuda_l1'])
     return total
 
+
+def c_unit_coverage():
+    """Show the reviewed C scope independently of aggregate CUDA L1 counts."""
+    accepted = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    receipt = json.loads((ROOT / 'support/evidence/c-bf16-injection-l2-cuda-20261209.json').read_text())
+    counts = receipt['accepted_C']
+    group = accepted['groups']['C']
+    cuda, host = len(group['cuda']), len(group['cpu_host'])
+    if (receipt['upstream_commit'] != accepted['upstream_commit']
+            or cuda != counts['cuda'] or host != counts['cpu_host']
+            or cuda + host != counts['unique']
+            or counts['scope'] != accepted['collected']['C']
+            or cuda + host + counts['official_skip'] + counts['gpu_missing'] != counts['scope']):
+        raise ValueError('C coverage summary differs from reviewed node inventory')
+    return counts
+
+
 def status(record,english):
     if not record:return LABELS['unverified'][int(english)]
     text=LABELS[record['status']][int(english)]
@@ -417,61 +434,27 @@ def support(registry,titles,lock,english):
             if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行时长预算，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
-    unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
-    lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | ['+unit+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) |')
-    topk_link = '[C top-k CUDA · 4 nodes](validation.en.md#c-topk4-cuda-20261208)' if english else '[C 组 top-k CUDA · 4 项](validation.md#c-topk4-cuda-20261208)'
-    lines[-1] = lines[-1].replace('md#unit-tests) | [', 'md#unit-tests)<br>' + topk_link + ' | [', 1)
-    merged_link = '[C MergedLinear CUDA](validation.en.md#c-merged-linear-cuda-20261208)' if english else '[C 组 MergedLinear CUDA](validation.md#c-merged-linear-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-topk4-cuda-20261208) | [', '#c-topk4-cuda-20261208)<br>' + merged_link + ' | [', 1)
-    extra_link = '[C Adapter / PEFT CUDA](validation.en.md#c-adapter-peft-cuda-20261208)' if english else '[C 组 Adapter / PEFT CUDA](validation.md#c-adapter-peft-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-merged-linear-cuda-20261208) | [', '#c-merged-linear-cuda-20261208)<br>' + extra_link + ' | [', 1)
-    forward_link = '[C Swift forward CUDA L1/L2 · 4 nodes](validation.en.md#c-swift-forward4-cuda-20261208)' if english else '[C 组 Swift 前向 CUDA L1/L2 · 4 项](validation.md#c-swift-forward4-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-adapter-peft-cuda-20261208) | [', '#c-adapter-peft-cuda-20261208)<br>' + forward_link + ' | [', 1)
-    d_link = '[D CLI / multimodal CUDA · 4 nodes](validation.en.md#d-infer-cli-stream-cuda-20261208)' if english else '[D 组 CLI / 多模态 CUDA · 4 项](validation.md#d-infer-cli-stream-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-swift-forward4-cuda-20261208) | [', '#c-swift-forward4-cuda-20261208)<br>' + d_link + ' | [', 1)
-    state_link = '[C Swift reload CUDA · 5 nodes](validation.en.md#c-swift-state-cuda-20261208)' if english else '[C 组 Swift 重载 CUDA · 5 项](validation.md#c-swift-state-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#d-infer-cli-stream-cuda-20261208) | [', '#d-infer-cli-stream-cuda-20261208)<br>' + state_link + ' | [', 1)
-    neft_link = '[C NEFT CUDA · 2 nodes](validation.en.md#c-neft-cuda-20261208)' if english else '[C 组 NEFT CUDA · 2 项](validation.md#c-neft-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-swift-state-cuda-20261208) | [', '#c-swift-state-cuda-20261208)<br>' + neft_link + ' | [', 1)
-    peft_link = '[C PEFT reload CUDA · 3 nodes](validation.en.md#c-peft-reload-cuda-20261208)' if english else '[C 组 PEFT 重载 CUDA · 3 项](validation.md#c-peft-reload-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-neft-cuda-20261208) | [', '#c-neft-cuda-20261208)<br>' + peft_link + ' | [', 1)
-    extra_vit_link = '[C Extra state / ViT CUDA · 3 nodes](validation.en.md#c-extra-state-vit-cuda-20261208)' if english else '[C 组 Extra-state / ViT CUDA · 3 项](validation.md#c-extra-state-vit-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-peft-reload-cuda-20261208) | [', '#c-peft-reload-cuda-20261208)<br>' + extra_vit_link + ' | [', 1)
-    part_link = '[C Part CUDA original](validation.en.md#c-part-cuda-20261208)' if english else '[C 组 Part CUDA 原例](validation.md#c-part-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-extra-state-vit-cuda-20261208) | [', '#c-extra-state-vit-cuda-20261208)<br>' + part_link + ' | [', 1)
-    switching_link = '[C Switching CUDA original](validation.en.md#c-switching-cuda-20261208)' if english else '[C 组 Switching CUDA 原例](validation.md#c-switching-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-part-cuda-20261208) | [', '#c-part-cuda-20261208)<br>' + switching_link + ' | [', 1)
-    extra_l2_link = '[C Extra-state CUDA L2 · 2 nodes](validation.en.md#c-extra-state2-l2-cuda-20261208)' if english else '[C 组 Extra-state CUDA L2 · 2 项](validation.md#c-extra-state2-l2-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-switching-cuda-20261208) | [', '#c-switching-cuda-20261208)<br>' + extra_l2_link + ' | [', 1)
-    bf16_link = '[C Switching L2 / BF16 L1 CUDA](validation.en.md#c-switching-l2-bf16-cuda-20261208)' if english else '[C 组 Switching L2 / BF16 L1 CUDA](validation.md#c-switching-l2-bf16-cuda-20261208)'
-    lines[-1] = lines[-1].replace('#c-extra-state2-l2-cuda-20261208) | [', '#c-extra-state2-l2-cuda-20261208)<br>' + bf16_link + ' | [', 1)
-    merged_l2_link = '[C MergedLinear / Adapter CUDA L2](validation.en.md#c-merged-adapter-l2-cuda-20261209)' if english else '[C 组 MergedLinear / Adapter CUDA L2](validation.md#c-merged-adapter-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-switching-l2-bf16-cuda-20261208) | [', '#c-switching-l2-bf16-cuda-20261208)<br>' + merged_l2_link + ' | [', 1)
-    reload_l2_link = '[C PEFT reload CUDA L2](validation.en.md#c-peft-reload-l2-cuda-20261209)' if english else '[C 组 PEFT reload CUDA L2](validation.md#c-peft-reload-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-merged-adapter-l2-cuda-20261209) | [', '#c-merged-adapter-l2-cuda-20261209)<br>' + reload_l2_link + ' | [', 1)
-    part_l2_link = '[C Part CUDA L2](validation.en.md#c-part-l2-cuda-20261209)' if english else '[C 组 Part CUDA L2](validation.md#c-part-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-peft-reload-l2-cuda-20261209)', '#c-peft-reload-l2-cuda-20261209)<br>' + part_l2_link, 1)
-    neft_api_link = '[C NEFT CUDA L2 and API scope](validation.en.md#c-neft-l2-api-cuda-20261209)' if english else '[C 组 NEFT CUDA L2 与 API 原断言](validation.md#c-neft-l2-api-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-part-l2-cuda-20261209)', '#c-part-l2-cuda-20261209)<br>' + neft_api_link, 1)
-    multiple_l2_link = '[C multiple-adapter CUDA L2](validation.en.md#c-multiple-adapters-l2-cuda-20261209)' if english else '[C 组多适配器 CUDA L2](validation.md#c-multiple-adapters-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-neft-l2-api-cuda-20261209)', '#c-neft-l2-api-cuda-20261209)<br>' + multiple_l2_link, 1)
-    peft_state_link = '[C PEFT state CUDA and model lookup](validation.en.md#c-peft-state-find-cuda-20261209)' if english else '[C 组PEFT状态CUDA与模型查找](validation.md#c-peft-state-find-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-multiple-adapters-l2-cuda-20261209)', '#c-multiple-adapters-l2-cuda-20261209)<br>' + peft_state_link, 1)
-    plain_neft_link = '[C ordinary NEFT CUDA L2](validation.en.md#c-neft-plain-l2-cuda-20261209)' if english else '[C 组普通NEFT CUDA L2](validation.md#c-neft-plain-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-peft-state-find-cuda-20261209)', '#c-peft-state-find-cuda-20261209)<br>' + plain_neft_link, 1)
-    ada_dtype_dora_link = '[C AdaLoRA / dtype / DoRA CUDA L2](validation.en.md#c-peft-ada-dtype-dora-cuda-20261209)' if english else '[C 组AdaLoRA / dtype / DoRA CUDA L2](validation.md#c-peft-ada-dtype-dora-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-neft-plain-l2-cuda-20261209)', '#c-neft-plain-l2-cuda-20261209)<br>' + ada_dtype_dora_link, 1)
-    efg_label = 'E/F/G acceptance ledger' if english else 'E/F/G 组验收台账'
-    efg_target = 'validation.en.md' if english else 'validation.md'
-    efg_link = f'[{efg_label}]({efg_target}#efg-unit-acceptance-20261209)'
-    lines[-1] = lines[-1].replace('#c-peft-ada-dtype-dora-cuda-20261209)', '#c-peft-ada-dtype-dora-cuda-20261209)<br>' + efg_link, 1)
-    precision_link = '[C FP32 injection / ViT CUDA L2](validation.en.md#c-approved-precision-l2-cuda-20261209)' if english else '[C 组FP32注入 / ViT CUDA L2](validation.md#c-approved-precision-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace('#c-peft-ada-dtype-dora-cuda-20261209)', '#c-peft-ada-dtype-dora-cuda-20261209)<br>' + precision_link, 1)
-    abc_label = 'A/B/C acceptance ledger' if english else 'A/B/C 组验收台账'
-    abc_link = f'[{abc_label}]({efg_target}#abc-unit-acceptance-20261209)'
-    lines[-1] = lines[-1].replace(efg_link, abc_link + '<br>' + efg_link, 1)
-    bf16_complete_link = '[C BF16 injection CUDA L1/L2](validation.en.md#c-bf16-injection-l2-cuda-20261209)' if english else '[C 组BF16注入 CUDA L1/L2](validation.md#c-bf16-injection-l2-cuda-20261209)'
-    lines[-1] = lines[-1].replace(precision_link, precision_link + '<br>' + bf16_complete_link, 1)
+    unit = ('All groups partially verified · CUDA L1 ' + str(total['L1']) + ' nodes'
+            if english else '全库部分验证 · CUDA L1 ' + str(total['L1']) + ' 节点')
+    c = c_unit_coverage()
+    gpu_total = c['cuda'] + c['gpu_missing']
+    if english:
+        progress = 'complete' if not c['gpu_missing'] else 'in progress'
+        c_label = f"C (bounded source): GPU {c['cuda']}/{gpu_total} {progress}; host {c['cpu_host']}; official skips {c['official_skip']}"
+        abc_label, efg_label = 'A/B/C acceptance ledger', 'E/F/G acceptance ledger'
+    else:
+        progress = '已完成' if not c['gpu_missing'] else '进行中'
+        c_label = f"C 组（限定源码）：GPU {c['cuda']}/{gpu_total} {progress}；主机 {c['cpu_host']}；官方跳过 {c['official_skip']}"
+        abc_label, efg_label = 'A/B/C 组验收台账', 'E/F/G 组验收台账'
+    validation = 'validation' + suffix + '.md'
+    cuda_cell = '<br>'.join([
+        f'[{unit}]({validation}#unit-tests)',
+        f'[{c_label}]({validation}#c-bf16-injection-l2-cuda-20261209)',
+        f'[{abc_label}]({validation}#abc-unit-acceptance-20261209) · [{efg_label}]({validation}#efg-unit-acceptance-20261209)',
+    ])
+    lines.append('| [' + ('Unit tests' if english else '单测') + '](testing' + suffix + '.md) | '
+                 + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
+                 + status(None,english) + '](' + validation + '#unit-tests) |')
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:

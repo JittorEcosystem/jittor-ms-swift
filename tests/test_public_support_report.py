@@ -62,6 +62,16 @@ def test_official_unit_counts_do_not_include_example_configurations():
         ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
         assert f'({validation_file}#efg-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
         assert f'({validation_file}#abc-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
+        matrix = report.support(registry, titles, lock, english)
+        unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
+        assert unit_row.count('<br>') == 2
+        assert 'CUDA L1 107' in unit_row
+        assert ('GPU 33/33 complete; host 63; official skips 5' if english
+                else 'GPU 33/33 已完成；主机 63；官方跳过 5') in unit_row
+        assert ('C (bounded source)' if english else 'C 组（限定源码）') in unit_row
+        assert '#c-topk4-cuda-20261208' not in unit_row
+        assert '<a id="c-topk4-cuda-20261208"></a>' in first
+
         assert f'(../support/{ledger_file}#abc-unit-acceptance)' in first
         for test in ('test_eval_llm', 'test_internvl2', 'test_qwen2_5'):
             assert any(row['nodeid'].endswith('::' + test) for row in registry['unit_tests']['additional_cuda_l1'])
