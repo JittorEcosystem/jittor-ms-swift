@@ -125,7 +125,7 @@ Three paired original L1 passes with CUDA comparison operands and zero candidate
 
 ### Group C: extra state and ViT CUDA originals
 
-Three paired original L1 passes, CUDA comparisons and zero candidate fallback. Two extra-state classifier L2 checks are now accepted below; ViT L2 remains open. [Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
+Three paired original L1 passes, CUDA comparisons and zero candidate fallback. Two extra-state classifier L2 checks are now accepted below; ViT TF32-off L2 is accepted below; earlier default-precision failures remain. [Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.en.md)
 
 <a id="c-part-cuda-20261208"></a>
 
@@ -211,6 +211,12 @@ The ledger includes existing A and C evidence and three newly registered B CUDA 
 
 The ledger records 11 official nodes. This update adds the two verified Jittor CUDA originals, Janus and LLaVA-OneVision, to CUDA L1. [Acceptance ledger](../support/unit-acceptance-ledger-20261209.en.md)
 
+<a id="c-approved-precision-l2-cuda-20261209"></a>
+
+### Group C: FP32 injection and ViT CUDA L2
+
+All150 independent original operands pass under the reviewed FP32 precision contract; BF16 remains open after an original save/reload assertion failure. [Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.en.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -222,9 +228,9 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 63 | 30 | 93 | 101 |
+| C | 63 | 32 | 95 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **Total** | **101** | **65** | **166** | **634** |
+| **Total** | **101** | **67** | **168** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -232,7 +238,7 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 97, L2 67, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 97, L2 69, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -316,7 +322,7 @@ The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/tuners/test_swift_base.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 20/18/0/0. Original Jittor/native batches: [PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 20/20/0/0. Original Jittor/native batches: [PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
 
 <a id="unit-execution-c-host11"></a>
 
