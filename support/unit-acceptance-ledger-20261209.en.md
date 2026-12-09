@@ -21,3 +21,15 @@ This batch records verified executions for MS-Swift 4.5.2 at upstream commit `ff
 - Reuse exact passing stages and isolate the first failed boundary before rerunning. For DeepSeek R1, checking the serialized conversation narrowed the fix to a newline in historical assistant messages.
 - Verify assets, exact node collection and GPU placement before counting results. For Liger, use the original two-rank configuration and reconcile both JUnit results. On each inference test, keep native and Jittor evidence distinguishable.
 - Preserve workflow boundaries in public records. The Gradio smoke validates launch, HTTP readiness and shutdown. Native-only evaluation receipts establish that side of the workflow. Raw logs and model files remain outside the repository.
+
+<a id="abc-unit-acceptance"></a>
+
+## Groups A/B/C acceptance records
+
+| Group | Official case or batch | Verified scope |
+|---|---|---|
+| A | [SFT resume and template training](evidence/a-sft-originals-20261208.md), [DPO minimal](evidence/a-dpo-minimal-original-20261208.md) | Three originals already count toward CUDA L1. L3 passes within each original training, save, or resume scope. Independent numerical L2 has open items. |
+| A | [Nemotron](evidence/unit-review-20261206.en.md#nemotron), [MiniMind2](evidence/a-minimind-existing-original-20261208.md), [SDAR beta5/beta1](evidence/a-sdar-beta5-beta1-20261208.en.md) | Nemotron CUDA L1 is already counted. MiniMind2 passes with the documented private asset resolution and registry setup. SDAR passes the two companion operator performance comparisons under the documented inputs and limits. |
+| B | [ARC-c language model evaluation](../docs/validation-b-eval-llm-original-cuda-20261208.en.md), [InternVL2-2B vision template](../docs/validation-b-internvl2-original-cuda-20261208.en.md), [Qwen2.5 tool template](../docs/validation-b-qwen25-tool-original-cuda-20261208.en.md) | Each exact original passed on one GPU in independent PyTorch and Jittor runs. This update counts three new CUDA L1 nodes. |
+| B | [Five multimodal processor originals](evidence/unit-review-20261206.en.md) | Original test and device records retained. Same-device CUDA comparisons are open for the two image cases, and audio and video outputs differ. |
+| C | [Four top-k cases](evidence/c-topk4-cuda-20261208.en.md), [Adapter switching](evidence/c-switching-l2-bf16-cuda-20261208.en.md), [PEFT and model lookup](evidence/c-peft-state-find-cuda-20261209.en.md), [AdaLoRA, dtype and DoRA](evidence/c-peft-ada-dtype-dora-cuda-20261209.en.md) | Reuses registered CUDA originals and their applicable numerical and device evidence. Other registered batches appear in the [unit validation summary](../docs/validation.en.md#unit-tests). |
