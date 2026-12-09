@@ -470,6 +470,8 @@ def support(registry,titles,lock,english):
     abc_label = 'A/B/C acceptance ledger' if english else 'A/B/C 组验收台账'
     abc_link = f'[{abc_label}]({efg_target}#abc-unit-acceptance-20261209)'
     lines[-1] = lines[-1].replace(efg_link, abc_link + '<br>' + efg_link, 1)
+    bf16_complete_link = '[C BF16 injection CUDA L1/L2](validation.en.md#c-bf16-injection-l2-cuda-20261209)' if english else '[C 组BF16注入 CUDA L1/L2](validation.md#c-bf16-injection-l2-cuda-20261209)'
+    lines[-1] = lines[-1].replace(precision_link, precision_link + '<br>' + bf16_complete_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -749,7 +751,9 @@ def unit_lines(registry,english):
         + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + ')', '',
     ]
     precision_file = 'c-approved-precision-l2-cuda-20261209.en.md' if english else 'c-approved-precision-l2-cuda-20261209.md'
-    lines += ['<a id="c-approved-precision-l2-cuda-20261209"></a>', '', '### ' + ('Group C: FP32 injection and ViT CUDA L2' if english else 'C 组：FP32 注入与 ViT CUDA L2'), '', ('All150 independent original operands pass under the reviewed FP32 precision contract; BF16 remains open after an original save/reload assertion failure. ' if english else '统一FP32精度协议下，150组原始操作数独立对照全部通过；BF16保存重载原断言失败，继续开放。') + '[Evidence / 证据](../support/evidence/' + precision_file + ')', '']
+    lines += ['<a id="c-approved-precision-l2-cuda-20261209"></a>', '', '### ' + ('Group C: FP32 injection and ViT CUDA L2' if english else 'C 组：FP32 注入与 ViT CUDA L2'), '', ('All150 independent original operands pass under the reviewed FP32 precision contract; The prior BF16 failure is retained; subsequent bounded acceptance is recorded below. ' if english else '统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。') + '[Evidence / 证据](../support/evidence/' + precision_file + ')', '']
+    bf16_file = 'c-bf16-injection-l2-cuda-20261209.en.md' if english else 'c-bf16-injection-l2-cuda-20261209.md'
+    lines += ['<a id="c-bf16-injection-l2-cuda-20261209"></a>', '', '### ' + ('Group C: BF16 injection CUDA L1/L2' if english else 'C 组：BF16 注入 CUDA L1/L2'), '', ('Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. ' if english else '限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
     lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')

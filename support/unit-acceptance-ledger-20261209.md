@@ -50,3 +50,7 @@ D SGLang pair: native241860.0/241859.0, candidate251808.0/.1; CUDA L1 +2, curren
 D original NF4 export: native243388.0 / candidate251853.1; complete state restored, CUDA L1 +1, current D12/18GPU scopes covered,6remaining. [Evidence](evidence/d-vlm-nf4-original-cuda-20261209.md).
 
 Original MaxMemory CUDA: native251944.0 / candidate251944.1, two visible GPUs, unchanged mapper/CLI, candidate fallback0; CUDA L1 +1. Current D13/18 GPU configurations covered,5remaining. [Evidence](evidence/d-maxmemory-original-cuda-20261209.md).
+
+## C 组：最后一项 BF16 CUDA 验收
+
+C组101条责任清单中33项适用GPU均完成适用验收，主机63项复用，5项官方跳过。BF16注入完整官方断言及146/146独立操作数通过。限定源码与历史失败边界：[BF16 CUDA L1/L2](evidence/c-bf16-injection-l2-cuda-20261209.md)。
