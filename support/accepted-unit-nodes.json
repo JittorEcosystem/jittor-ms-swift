@@ -183,7 +183,9 @@
         "tests/tuners/test_neft.py::TestNEFT::test_neft",
         "tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection",
         "tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype",
-        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok"
+        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+        "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit"
       ]
     },
     "D": {

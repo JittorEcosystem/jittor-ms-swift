@@ -122,7 +122,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ### C 组：Extra-state 与 ViT CUDA 原例
 
-三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零。下文新增两项 extra-state classifier L2 通过；ViT L2 继续开放。[Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零。下文新增两项 extra-state classifier L2 通过；ViT关闭TF32的L2在下文通过；旧默认精度失败保留。[Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
 
 <a id="c-part-cuda-20261208"></a>
 
@@ -202,6 +202,12 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 
 台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。[验收台账](../support/unit-acceptance-ledger-20261209.md)
 
+<a id="c-approved-precision-l2-cuda-20261209"></a>
+
+### C 组：FP32 注入与 ViT CUDA L2
+
+统一FP32精度协议下，150组原始操作数独立对照全部通过；BF16保存重载原断言失败，继续开放。[Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.md)
+
 
 <a id="fully-accepted-unit-tests"></a>
 
@@ -213,9 +219,9 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 |---|---:|---:|---:|---:|
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
-| C | 63 | 30 | 93 | 101 |
+| C | 63 | 32 | 95 | 101 |
 | D | 5 | 0 | 5 | 32 |
-| **合计** | **101** | **65** | **166** | **634** |
+| **合计** | **101** | **67** | **168** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
@@ -223,7 +229,7 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 94, L2 67, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 94, L2 69, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -307,7 +313,7 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/tuners/test_swift_base.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：20/18/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：20/20/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 <a id="unit-execution-c-host11"></a>
 
