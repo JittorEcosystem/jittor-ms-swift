@@ -208,7 +208,8 @@
         "tests/infer/test_sglang.py::test_engine_stream",
         "tests/infer/test_sglang.py::test_infer",
         "tests/infer/test_sglang.py::test_engine",
-        "tests/export/test_quant.py::test_vlm_bnb_quant"
+        "tests/export/test_quant.py::test_vlm_bnb_quant",
+        "tests/infer/test_max_memory.py::test_max_memory"
       ]
     }
   }

@@ -48,3 +48,5 @@ D SGLang original stream: native241827.0 / candidate251750.0; CUDA L1 +1, curren
 D SGLang pair: native241860.0/241859.0, candidate251808.0/.1; CUDA L1 +2, current D11/18GPU scopes covered,7remaining. [Evidence](evidence/d-sglang-pair-original-cuda-20261209.md).
 
 D original NF4 export: native243388.0 / candidate251853.1; complete state restored, CUDA L1 +1, current D12/18GPU scopes covered,6remaining. [Evidence](evidence/d-vlm-nf4-original-cuda-20261209.md).
+
+Original MaxMemory CUDA: native251944.0 / candidate251944.1, two visible GPUs, unchanged mapper/CLI, candidate fallback0; CUDA L1 +1. Current D13/18 GPU configurations covered,5remaining. [Evidence](evidence/d-maxmemory-original-cuda-20261209.md).

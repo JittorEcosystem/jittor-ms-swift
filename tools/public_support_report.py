@@ -563,8 +563,8 @@ def accepted_unit_lines(lock, english):
                  + ' | '.join('**' + str(value) + '**' for value in totals) + ' |')
     lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
               + '](../support/accepted-unit-nodes.json)', '']
-    d_scope_file = 'd-vlm-nf4-original-cuda-20261209.en.md' if english else 'd-vlm-nf4-original-cuda-20261209.md'
-    lines += [('D original-scope GPU acceptance is limited to twelve unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖十二个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
+    d_scope_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
+    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     return lines
 
 
@@ -631,6 +631,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-maxmemory-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-maxmemory-original-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/d-vlm-nf4-original-cuda-20261209.md':
             evidence = 'support/evidence/d-vlm-nf4-original-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/d-sglang-pair-original-cuda-20261209.md':
@@ -685,6 +687,8 @@ def unit_lines(registry,english):
     lines += ['<a id="d-infer-cli-stream-cuda-20261208"></a>', '', '### ' + ('Group D: CLI and multimodal CUDA functional L1' if english else 'D 组：CLI 与多模态 CUDA 功能 L1'), '', ('Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. ' if english else '四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + d_file + ')', '']
     reward_file = 'd-reward-gptq-fixed-500-20261208.en.md' if english else 'd-reward-gptq-fixed-500-20261208.md'
     lines += ['<a id="d-reward-gptq-fixed-500-20261208"></a>', '', '### ' + ('Group D: repaired Reward GPTQ artifact L2' if english else 'D 组：Reward GPTQ 修复产物 L2'), '', ('The fixed export passes the original L1 and unchanged frozen 500-pair quality budget. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. ' if english else '固定修复产物通过原例 L1 与原冻结 500 对质量预算。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_file + ')', '']
+    d_maxmemory_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
+    lines += ['<a id="d-maxmemory-original-cuda-20261209"></a>', '', '### ' + ('Group D: original MaxMemory CUDA interaction' if english else 'D 组：原官方MaxMemory CUDA交互'), '', ('Native251944.0 and candidate251944.1 complete unchanged original CLI generation with two visible RTX4090 GPUs. All model parameters/forwards remain on logicalcuda:0 under the original sequential mapper; candidate fallback0. This is not a50GB hardware or distributed-compute claim. ' if english else '原函数Native251944.0与候选251944.1完整交互通过，实配两张RTX4090。原sequential映射将模型参数/前向放逻辑cuda:0，候选fallback0；不代表50GB物理显存或两卡分布计算。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_maxmemory_file + ')', '']
     d_nf4_file = 'd-vlm-nf4-original-cuda-20261209.en.md' if english else 'd-vlm-nf4-original-cuda-20261209.md'
     lines += ['<a id="d-vlm-nf4-original-cuda-20261209"></a>', '', '### ' + ('Group D: repaired original NF4 CUDA export' if english else 'D 组：修复后的原官方NF4 CUDA导出'), '', ('Original251853.1 passes with196actual CUDA NF4 conversions and complete1710-entry persisted state, fallback0. The private native serialization patch and16executed regressions are recorded; inference quality, numerical parity and default pins remain unverified. ' if english else '原函数251853.1通过，196次真实CUDA NF4量化、1710项完整持久状态、fallback0。记录私有原生序列化补丁及16项实际回归；不计推理质量、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_nf4_file + ')', '']
     d_sglang_pair_file = 'd-sglang-pair-original-cuda-20261209.en.md' if english else 'd-sglang-pair-original-cuda-20261209.md'

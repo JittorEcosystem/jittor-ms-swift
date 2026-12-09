@@ -217,6 +217,10 @@
       {
         "nodeid": "tests/export/test_quant.py::test_vlm_bnb_quant",
         "evidence": "support/evidence/d-vlm-nf4-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_max_memory.py::test_max_memory",
+        "evidence": "support/evidence/d-maxmemory-original-cuda-20261209.md"
       }
     ]
   },
