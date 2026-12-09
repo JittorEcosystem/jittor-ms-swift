@@ -20,3 +20,5 @@
 总Job25分51秒、计算Step9分34秒含冷编译；500ms进程树采样峰值15,556MiB可能遗漏瞬态，仅用于排程。此前32-token容量探针不计原例通过，既有失败不改写。[机器可读验收](d-logprobs-original-cuda-20261209.json)列原始文件哈希，私有完整回执SHA-256 `73c5a21149820aa4fcd743d9ddd1824f9ab26c2a80a363f322b6ba750fe7c9ba`，JUnit SHA-256 `cd2789a17c2b60ae8160236305ab63c008dbfee77d0b63420cc14182053d843c`。原始日志与概率记录仓外保留。
 
 本批新增2个CUDA L1及2个适用原体范围的去重完整记录。加上[此前五项完整原工作量范围及Reward边界](d-original-gpu-six-20261209.md)，D当前18个GPU标识中7项已覆盖、11项未完成。Reward8,192校准块质量通过仍不覆盖默认32,768块；CPU-only不新增GPU信用，整组未完成。
+
+后续批次：完整100请求原例通过，当前D组GPU范围8/18已覆盖、10项未完成。[Evidence](d-plain-full100-original-cuda-20261209.md)

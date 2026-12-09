@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 100 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 101 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -64,6 +64,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/infer/test_infer.py::test_stream` · [Reviewed evidence](../support/evidence/d-original-gpu-six-20261209.en.md)
 - `tests/infer/test_logprobs.py::test_infer` · [Reviewed evidence](../support/evidence/d-logprobs-original-cuda-20261209.en.md)
 - `tests/infer/test_logprobs.py::test_stream` · [Reviewed evidence](../support/evidence/d-logprobs-original-cuda-20261209.en.md)
+- `tests/infer/test_infer.py::test_infer` · [Reviewed evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -99,6 +100,12 @@ Four original nodes pass on native and Jittor with CUDA parameters/logits and ze
 ### Group D: repaired Reward GPTQ artifact L2
 
 The fixed export passes the original L1 and unchanged frozen 500-pair quality budget. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. [Evidence](../support/evidence/d-reward-gptq-fixed-500-20261208.en.md)
+
+<a id="d-plain-full100-original-cuda-20261209"></a>
+
+### Group D: original full100-request CUDA inference
+
+The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. [Evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
 <a id="d-logprobs-original-cuda-20261209"></a>
 
@@ -238,18 +245,18 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | A | 8 | 32 | 40 | 220 |
 | B | 25 | 3 | 28 | 281 |
 | C | 63 | 32 | 95 | 101 |
-| D | 5 | 7 | 12 | 32 |
-| **Total** | **101** | **74** | **175** | **634** |
+| D | 5 | 8 | 13 | 32 |
+| **Total** | **101** | **75** | **176** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
-D original-scope GPU acceptance is limited to seven unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. [Scope and evidence](../support/evidence/d-logprobs-original-cuda-20261209.en.md)
+D original-scope GPU acceptance is limited to eight unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. [Scope and evidence](../support/evidence/d-plain-full100-original-cuda-20261209.en.md)
 
 
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 100, L2 69, L3 0, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 101, L2 69, L3 0, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
