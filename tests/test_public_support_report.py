@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 94, 'L2': 67, 'L3': 0, 'L4': 20}
+        'cpu_host': 32, 'L1': 97, 'L2': 67, 'L3': 0, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -56,11 +56,15 @@ def test_official_unit_counts_do_not_include_example_configurations():
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 17
-        assert '| NVIDIA / CUDA | 94' in first
-        assert 'L1 94, L2 67, L3 0, L4 20' in first
+        assert '| NVIDIA / CUDA | 97' in first
+        assert 'L1 97, L2 67, L3 0, L4 20' in first
         validation_file = 'validation.en.md' if english else 'validation.md'
         ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
         assert f'({validation_file}#efg-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
+        assert f'({validation_file}#abc-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
+        assert f'(../support/{ledger_file}#abc-unit-acceptance)' in first
+        for test in ('test_eval_llm', 'test_internvl2', 'test_qwen2_5'):
+            assert any(row['nodeid'].endswith('::' + test) for row in registry['unit_tests']['additional_cuda_l1'])
         assert '<a id="efg-unit-acceptance-20261209"></a>' in first
         assert f'(../support/{ledger_file})' in first
         assert 'tests/infer/test_transformers_engine.py`<br>' in first

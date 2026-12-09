@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 94 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 97 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -41,6 +41,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 6 日复核与新增 CUDA 节点](../support/evidence/unit-review-20261206.md)
 
+- `tests/eval/test_eval.py::test_eval_llm` · [复核证据](../docs/validation-b-eval-llm-original-cuda-20261208.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2` · [复核证据](../docs/validation-b-internvl2-original-cuda-20261208.md)
+- `tests/test_align/test_template/test_tool.py::test_qwen2_5` · [复核证据](../docs/validation-b-qwen25-tool-original-cuda-20261208.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · [复核证据](../support/evidence/f-vision-cuda-20261209.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · [复核证据](../support/evidence/f-vision-cuda-20261209.md)
 - `tests/llm/test_custom.py::TestCustom::test_custom_model` · [复核证据](../support/evidence/unit-review-20261206.md#nemotron)
@@ -196,6 +199,12 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 
 2104组原始完整操作数独立对照全部通过；DoRA派生magnitude不重放。[Evidence / 证据](../support/evidence/c-peft-ada-dtype-dora-cuda-20261209.md)
 
+<a id="abc-unit-acceptance-20261209"></a>
+
+### A/B/C 组官方单测验收
+
+台账收录 A、C 组既有证据，并补登记 B 组三项 CUDA L1 原例。[验收台账](../support/unit-acceptance-ledger-20261209.md#abc-unit-acceptance)
+
 <a id="efg-unit-acceptance-20261209"></a>
 
 ### E/F/G 组官方单测验收
@@ -223,7 +232,7 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 94, L2 67, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 97, L2 67, L3 0, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

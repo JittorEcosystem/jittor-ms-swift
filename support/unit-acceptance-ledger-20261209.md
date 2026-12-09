@@ -21,3 +21,15 @@
 - 有效的历史阶段直接复用，失败先定位到最小边界。DeepSeek R1 先核模板序列化结果，将修改收敛为历史消息中的换行处理。
 - 上卡前校验精确资产和官方 node，验收时回读实际设备和 JUnit。Liger 保持原双进程 DDP，逐 rank 核对；推理保留原生与 Jittor 两侧的独立记录。
 - UI 启动用例按 HTTP 就绪和受控关闭登记。只有原生评估原件的条目按原生侧登记。原始日志和模型留在仓外。
+
+<a id="abc-unit-acceptance"></a>
+
+## A/B/C 组验收记录
+
+| 组别 | 官方用例或批次 | 已验证范围 |
+|---|---|---|
+| A | [SFT 断点续训和模板训练](evidence/a-sft-originals-20261208.md)、[DPO minimal](evidence/a-dpo-minimal-original-20261208.md) | 三个原例的 CUDA L1 已计入。各自原例训练、保存或恢复范围内的 L3 通过，独立数值 L2 仍有缺项。 |
+| A | [Nemotron](evidence/unit-review-20261206.md#nemotron)、[MiniMind2](evidence/a-minimind-existing-original-20261208.md)、[SDAR beta5/beta1](evidence/a-sdar-beta5-beta1-20261208.md) | Nemotron 的 CUDA L1 已计入。MiniMind2 在文档所列的私有资产解析与注册补全配置下通过原例。SDAR 通过两组配套算子性能对照，具体输入与门槛见证据。 |
+| B | [ARC-c 语言模型评估](../docs/validation-b-eval-llm-original-cuda-20261208.md)、[InternVL2-2B 视觉模板](../docs/validation-b-internvl2-original-cuda-20261208.md)、[Qwen2.5 工具模板](../docs/validation-b-qwen25-tool-original-cuda-20261208.md) | 三个精确原例均有独立 PyTorch 与 Jittor 的单卡通过记录。本次补计三个 CUDA L1。 |
+| B | [五个多模态处理器原例](evidence/unit-review-20261206.md) | 保留原始通过和设备证据。两项图片原例的同设备 CUDA 对照待核，音频和视频输出有差异。 |
+| C | [top-k 四项](evidence/c-topk4-cuda-20261208.md)、[适配器切换](evidence/c-switching-l2-bf16-cuda-20261208.md)、[PEFT 与模型查找](evidence/c-peft-state-find-cuda-20261209.md)、[AdaLoRA、dtype 与 DoRA](evidence/c-peft-ada-dtype-dora-cuda-20261209.md) | 复用已登记 CUDA 原例及各自适用的数值、设备证据。其他已登记批次见[验证页单测汇总](../docs/validation.md#unit-tests)。 |

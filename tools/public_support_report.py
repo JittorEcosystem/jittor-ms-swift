@@ -465,6 +465,9 @@ def support(registry,titles,lock,english):
     efg_target = 'validation.en.md' if english else 'validation.md'
     efg_link = f'[{efg_label}]({efg_target}#efg-unit-acceptance-20261209)'
     lines[-1] = lines[-1].replace('#c-peft-ada-dtype-dora-cuda-20261209)', '#c-peft-ada-dtype-dora-cuda-20261209)<br>' + efg_link, 1)
+    abc_label = 'A/B/C acceptance ledger' if english else 'A/B/C 组验收台账'
+    abc_link = f'[{abc_label}]({efg_target}#abc-unit-acceptance-20261209)'
+    lines[-1] = lines[-1].replace(efg_link, abc_link + '<br>' + efg_link, 1)
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -624,6 +627,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence.startswith('docs/validation-b-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':
             evidence = 'support/evidence/f-vision-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/c-switching-l2-bf16-cuda-20261208.md':
@@ -699,6 +704,13 @@ def unit_lines(registry,english):
     ada_dtype_dora_file = 'c-peft-ada-dtype-dora-cuda-20261209.en.md' if english else 'c-peft-ada-dtype-dora-cuda-20261209.md'
     lines += ['<a id="c-peft-ada-dtype-dora-cuda-20261209"></a>', '', '### ' + ('Group C: AdaLoRA, dtype and DoRA CUDA L2' if english else 'C 组：AdaLoRA、dtype与DoRA CUDA L2'), '', ('All2104 original complete operands pass independent comparison; DoRA derived magnitudes are never replayed. ' if english else '2104组原始完整操作数独立对照全部通过；DoRA派生magnitude不重放。') + '[Evidence / 证据](../support/evidence/' + ada_dtype_dora_file + ')', '']
     ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
+    lines += [
+        '<a id="abc-unit-acceptance-20261209"></a>', '',
+        '### ' + ('Groups A/B/C official unit acceptance' if english else 'A/B/C 组官方单测验收'), '',
+        ('The ledger includes existing A and C evidence and three newly registered B CUDA L1 originals. '
+         if english else '台账收录 A、C 组既有证据，并补登记 B 组三项 CUDA L1 原例。')
+        + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + '#abc-unit-acceptance)', '',
+    ]
     lines += [
         '<a id="efg-unit-acceptance-20261209"></a>', '',
         '### ' + ('Groups E/F/G official unit acceptance' if english else 'E/F/G 组官方单测验收'), '',
