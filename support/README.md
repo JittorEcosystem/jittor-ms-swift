@@ -56,3 +56,5 @@
 
 - [ARC-c 原官方节点双语证据](evidence/b-eval-llm-original-cuda-20261208.md)：独立原生与 Jittor 修复分支各在单张 RTX 4090 完成 10 条预测，准确率均为 80%；仅原例限定范围。
 - [该原例的验证边界](../docs/validation-b-eval-llm-original-cuda-20261208.md)。
+
+- [2026-12-09 CUDA 单测验收台账及经验](unit-acceptance-ledger-20261209.md)

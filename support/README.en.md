@@ -31,3 +31,5 @@ The first validation section counts only upstream Swift official `tests` cases. 
 
 - [Bilingual evidence for the ARC-c official node](evidence/b-eval-llm-original-cuda-20261208.md): independent native and Jittor repair-branch runs each completed ten predictions on one RTX 4090, both with 80% accuracy; limited to the original scope.
 - [Validation boundary](../docs/validation-b-eval-llm-original-cuda-20261208.en.md).
+
+- [CUDA unit-test acceptance ledger and lessons, 2026-12-09](unit-acceptance-ledger-20261209.en.md)
