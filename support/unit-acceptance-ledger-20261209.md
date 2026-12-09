@@ -37,3 +37,5 @@
 ## D 组推理与量化
 
 [六项限定阶段结果](evidence/d-original-gpu-six-20261209.md)登记BERT GPTQ、FP8、修复Reward GPTQ、两条MLLM与Qwen2流式。新Qwen2候选Step251620.12为单张RTX4090；其余结果复用。适用等级按原例/已明确质量预算核对，固定私有配置、旧失败、未测独立数值边界保留；完整清单仅计五项未缩原工作量的节点，Reward8,192块质量不外推默认32,768块；当前D仍有13个GPU标识未完成。
+
+同日新增：[logprobs两条完整原函数](evidence/d-logprobs-original-cuda-20261209.md)，候选251643.4在单RTX4090完成2 passed；复用247332.0/247338.0。返回概率字段有效、fallback0，不授予独立概率对齐。D当前原工作量闭合7项、未完成11项，Reward默认32k仍未完成。

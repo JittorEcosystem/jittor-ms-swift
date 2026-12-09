@@ -521,7 +521,7 @@ def support(registry,titles,lock,english):
         lines.append('| '+task_cell+' | '+' | '.join(cells)+' |')
     lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
     lines += ['', ('[Reward GPTQ fixed artifact: L1 and frozen 500-pair L2](validation.en.md#d-reward-gptq-fixed-500-20261208); private branch conditions, no duplicate count.' if english else '[Reward GPTQ 修复产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。')]
-    lines += ['', ('Native reference only: [D logprobs CUDA originals](validation.en.md#d-logprobs-native-cuda-20261208) have passed on PyTorch; Jittor remains open and paired coverage is unchanged.' if english else '仅原生参考阶段：[D 组 logprobs CUDA 原例](validation.md#d-logprobs-native-cuda-20261208) 已在 PyTorch 通过，Jittor 侧未完成，双后端覆盖数保持不变。')]
+    lines += ['', ('[D logprobs original CUDA functions](validation.en.md#d-logprobs-original-cuda-20261209): native/Jittor originals and candidate returned fields pass in the recorded configuration; no independent probability-parity credit.' if english else '[D 组 logprobs CUDA 原函数](validation.md#d-logprobs-original-cuda-20261209)：双端原函数与候选返回字段在限定配置通过，不计独立概率数值对齐。')]
     return '\n'.join(lines)+'\n'
 
 def accepted_unit_lines(lock, english):
@@ -563,8 +563,8 @@ def accepted_unit_lines(lock, english):
                  + ' | '.join('**' + str(value) + '**' for value in totals) + ' |')
     lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
               + '](../support/accepted-unit-nodes.json)', '']
-    d_scope_file = 'd-original-gpu-six-20261209.en.md' if english else 'd-original-gpu-six-20261209.md'
-    lines += [('D original-scope GPU acceptance is limited to five unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖五个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
+    d_scope_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
+    lines += [('D original-scope GPU acceptance is limited to seven unchanged-workload original configurations; bounded8192-block Reward quality is separate; current balanced D scope is23IDs and remains incomplete. ' if english else 'D 组原例GPU验收仅覆盖七个未缩减原工作量的配置；Reward的8,192块质量单列；当前均衡责任为23个标识，整组仍未完成。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     return lines
 
 
@@ -631,6 +631,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-logprobs-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-logprobs-original-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/d-original-gpu-six-20261209.md':
             evidence = 'support/evidence/d-original-gpu-six-20261209.en.md'
         if english and evidence.startswith('docs/validation-b-'):
@@ -675,8 +677,10 @@ def unit_lines(registry,english):
     lines += ['<a id="d-infer-cli-stream-cuda-20261208"></a>', '', '### ' + ('Group D: CLI and multimodal CUDA functional L1' if english else 'D 组：CLI 与多模态 CUDA 功能 L1'), '', ('Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. ' if english else '四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + d_file + ')', '']
     reward_file = 'd-reward-gptq-fixed-500-20261208.en.md' if english else 'd-reward-gptq-fixed-500-20261208.md'
     lines += ['<a id="d-reward-gptq-fixed-500-20261208"></a>', '', '### ' + ('Group D: repaired Reward GPTQ artifact L2' if english else 'D 组：Reward GPTQ 修复产物 L2'), '', ('The fixed export passes the original L1 and unchanged frozen 500-pair quality budget. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. ' if english else '固定修复产物通过原例 L1 与原冻结 500 对质量预算。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_file + ')', '']
+    d_probability_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
+    lines += ['<a id="d-logprobs-original-cuda-20261209"></a>', '', '### ' + ('Group D: two original logprobs CUDA functions' if english else 'D 组：两条 logprobs CUDA 原函数'), '', ('Both originals pass with native references reused;339BF16 candidate parameters/logits are CUDA, fallback0. All2067 returned probability scalars are finite with two top candidates per token. This adds two L1 nodes, without independent probability-parity or performance credit. ' if english else '复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_probability_file + ')', '']
     d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'
-    lines += ['<a id="d-logprobs-native-cuda-20261208"></a>', '', '### ' + ('Group D: native logprobs reference stage' if english else 'D 组：logprobs 原生参考阶段'), '', ('Two original native CUDA functions pass with unchanged RequestConfig; the streaming original consumes its first stream only. Jittor, paired numerical checks and full-node acceptance remain open. No paired pass count is added. ' if english else '两条完整原生 CUDA 函数通过，保留原 RequestConfig；流式原例只消费首条流。Jittor、独立数值对照及完整节点验收仍未完成，不增加双后端通过数。') + '[' + ('Configuration and evidence' if english else '限定配置与证据') + '](../support/evidence/' + d_native_file + ')', '']
+    lines += ['<a id="d-logprobs-native-cuda-20261208"></a>', '', '### ' + ('Group D: native logprobs reference stage' if english else 'D 组：logprobs 原生参考阶段'), '', ('Earlier native-only reference stage; candidate originals and returned probability fields are now covered by the December9record above. This historical section itself adds no count. ' if english else '此前原生参考阶段；候选原函数与返回概率字段现已由上方12月9日记录补齐。本历史段落本身不增加计数。') + '[' + ('Configuration and evidence' if english else '限定配置与证据') + '](../support/evidence/' + d_native_file + ')', '']
     state_file = 'c-swift-state-cuda-20261208.en.md' if english else 'c-swift-state-cuda-20261208.md'
     lines += ['<a id="c-swift-state-cuda-20261208"></a>', '', '### ' + ('Group C: five Swift serialization/reload CUDA originals' if english else 'C 组：五项 Swift 保存重载 CUDA 原例'), '', ('Five paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 L1 is now accepted below; independent BF16 L2 remains open. ' if english else '五项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 L1 已在下文通过，独立BF16 L2继续开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + state_file + ')', '']
     neft_file = 'c-neft-cuda-20261208.en.md' if english else 'c-neft-cuda-20261208.md'

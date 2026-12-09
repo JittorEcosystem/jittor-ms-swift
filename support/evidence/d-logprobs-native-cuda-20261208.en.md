@@ -1,5 +1,7 @@
 # Group D logprobs native CUDA reference stage
 
+> December 9 update: this is the earlier native reference stage. Both candidate originals are now complete; see [later acceptance](d-logprobs-original-cuda-20261209.en.md). This historical page adds no duplicate count.
+
 [中文](d-logprobs-native-cuda-20261208.md) · [English](d-logprobs-native-cuda-20261208.en.md)
 
 This batch records complete original-function passes on independent native PyTorch only. The independent Jittor side remains open. It adds no paired-backend pass, fully accepted node, probability-value comparison or performance credit. Earlier 32-token capacity probes are not official passes.

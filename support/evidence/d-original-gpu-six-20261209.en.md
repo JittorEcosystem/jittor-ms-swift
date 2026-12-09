@@ -28,3 +28,5 @@ The [machine-readable summary](d-original-gpu-six-20261209.json) records per-nod
 ## Reward default-workload boundary
 
 Private commit `4ee48ea6` explicitly applies `block_size = min(block_size, 8192)`. The original default 32768-block native run `239516.0` requested a 32 GiB attention allocation and failed with OOM. The passing `239522.0`, fixed export `247523.0`, and frozen500 quality `248469.0` must retain their 8192-block condition. Consequently only BERT, FP8, the two MLLM originals and Qwen2 streaming enter the complete inventory; Reward is excluded. An unchanged test body does not imply unchanged internal workload, and 8192-block quality does not establish 32768-block acceptance. Restoration requires the original block length with a memory-equivalent implementation repair or a suitably larger single GPU. The known OOM is not rerun here; ready missing cases remain first.
+
+Later same-day update: both logprobs originals are complete; [later acceptance](d-logprobs-original-cuda-20261209.en.md) records seven current D GPU scopes. The five-covered/thirteen-incomplete counts here are the earlier batch snapshot; the Reward default32768 boundary remains.

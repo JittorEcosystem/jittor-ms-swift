@@ -1,5 +1,7 @@
 # D 组 logprobs 原生 CUDA 参考阶段
 
+> 2026-12-09 更新：本文是此前原生参考阶段；候选两条原函数现已完成，见[后续验收](d-logprobs-original-cuda-20261209.md)。本历史页不重复增加计数。
+
 [中文](d-logprobs-native-cuda-20261208.md) · [English](d-logprobs-native-cuda-20261208.en.md)
 
 本批仅登记独立原生 PyTorch 的两个完整官方函数执行通过。Jittor 独立侧仍未完成，不增加双后端通过数，也不计完整节点验收、概率数值对照或性能通过。先前 32-token 容量探针不计官方通过。

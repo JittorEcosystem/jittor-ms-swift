@@ -37,3 +37,5 @@ This batch records verified executions for MS-Swift 4.5.2 at upstream commit `ff
 ## Group D inference and quantization
 
 [Six bounded GPU stage results](evidence/d-original-gpu-six-20261209.en.md) cover BERT GPTQ, FP8, repaired Reward GPTQ, two MLLM originals and Qwen2 streaming. New candidate Step251620.12 used one RTX4090; the other results are reused. Applicable levels follow the originals and explicitly frozen quality budgets, retaining private-configuration conditions, old failures and unmeasured numerical boundaries. Five unchanged-workload original scopes are counted as complete; bounded8192-block Reward quality does not cover default32768. Thirteen current D GPU IDs remain incomplete.
+
+Same-day addition: [two logprobs originals](evidence/d-logprobs-original-cuda-20261209.en.md), candidate251643.4 with2passes on one RTX4090;247332.0/247338.0 reused. Returned fields are valid and fallback0, with no independent probability-parity credit. Current D original-workload scopes covered7, incomplete11; default32k Reward remains incomplete.
