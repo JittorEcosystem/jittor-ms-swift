@@ -4250,6 +4250,86 @@
       "level_note": "Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.",
       "failure_summary": null,
       "public_summary_anchor": "execution-c-swift-forward4-shared-init-jittor-cuda-20261208"
+    },
+    {
+      "id": "a-math15b-original-torch-20261209",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5_math"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen2_5_math\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 252416.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-math15b-original-torch-20261209"
+    },
+    {
+      "id": "a-math15b-original-jittor-20261209",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5_math"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen2_5_math\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 252421.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-math15b-original-jittor-20261209"
     }
   ],
   "performance": [

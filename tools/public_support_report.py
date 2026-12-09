@@ -63,6 +63,7 @@ UNIT_SCENES = {
     'general': 'tests/general/test_data_preprocess.py',
     'infer': 'tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py',
     'llm': 'tests/llm/test_template.py',
+    'math_template': 'tests/test_align/test_template/test_llm.py',
     'megatron': 'tests/megatron/test_ray_gkd.py',
     'align': 'tests/test_align/test_rlhf_loss.py',
     'train': 'tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py',
@@ -585,7 +586,7 @@ def reviewed_unit_notes():
         raise ValueError('Unexpected reviewed unit note schema')
     for language in ('zh','en'):
         notes=data['languages'][language]['notes']
-        if set(notes) != {'align','train','utils','llm','megatron'} or any(not value.strip() for value in notes.values()):
+        if set(notes) != {'align','train','utils','llm','megatron','math_template'} or any(not value.strip() for value in notes.values()):
             raise ValueError('Previously published unit notes missing')
     return data
 

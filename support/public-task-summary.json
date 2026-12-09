@@ -41,6 +41,18 @@
         }
       },
       {
+        "id": "math_template",
+        "zh": "Math 1.5B 模板原例",
+        "en": "Math 1.5B original template",
+        "cpu_host": 0,
+        "cuda": {
+          "L1": 1,
+          "L2": 1,
+          "L3": 0,
+          "L4": 0
+        }
+      },
+      {
         "id": "megatron",
         "zh": "教师输出与调度",
         "en": "Teacher outputs and scheduling",
