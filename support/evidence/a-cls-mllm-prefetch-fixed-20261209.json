@@ -1,0 +1,139 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/train/test_cls.py::test_mllm",
+  "upstream_test_sha256": "9f61454334e526ef74b5ec2f67cd147bf5430b143100eb0030f46a7eefbed543",
+  "scope": "one unchanged official classification original; bounded pinned runtime, not current default installation",
+  "native_reused_step": "247237.0",
+  "candidate_step": "251685.0",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "original_JUnit_passed": 1,
+  "training_updates": 62,
+  "training_microsteps": 248,
+  "optimizer_states": 337,
+  "all_states_match_every_global_step_1_through_62": true,
+  "all_training_entries_grad_enabled": true,
+  "checkpoints": [
+    {
+      "step": 50,
+      "adapter_tensors": 337,
+      "optimizer_states": 337,
+      "optimizer_steps": {
+        "50.0": 337
+      },
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 17648840,
+          "sha256": "9f199f56d00b37b2652706e695186d3ac91c57abc1afe0a1d3e69176e7b1c8e2"
+        },
+        {
+          "name": "args.json",
+          "bytes": 35658,
+          "sha256": "c10a733aebad2a4279e43945c0a7079094f9c45bef7fd04b40951c05302514ea"
+        },
+        {
+          "name": "optimizer.pt",
+          "bytes": 35277802,
+          "sha256": "f2b82f5a3ddffc40f6b31a027927b90e0d114154765872d42d8b0a9704dec032"
+        },
+        {
+          "name": "trainer_state.json",
+          "bytes": 3423,
+          "sha256": "be43ab628f82f0f5b7ad2e9bc1799ecc2e9d856641fe456ac48dea2aeef76946"
+        }
+      ]
+    },
+    {
+      "step": 62,
+      "adapter_tensors": 337,
+      "optimizer_states": 337,
+      "optimizer_steps": {
+        "62.0": 337
+      },
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 17648840,
+          "sha256": "aa91fc3dbf8fb1b76dcc17f1effd9fa2d2d4fe63e7dadfc0afefeb5afef81cd0"
+        },
+        {
+          "name": "args.json",
+          "bytes": 35658,
+          "sha256": "c10a733aebad2a4279e43945c0a7079094f9c45bef7fd04b40951c05302514ea"
+        },
+        {
+          "name": "optimizer.pt",
+          "bytes": 35277802,
+          "sha256": "d885289000067d9a820abf03573fa64a5a9913d2f20b43b9046f261a231c4fb9"
+        },
+        {
+          "name": "trainer_state.json",
+          "bytes": 4023,
+          "sha256": "7aff072ebb347c17ab6bebd1beaa0ddc5c58e66c390bf29683bf5a2f231c17c5"
+        }
+      ]
+    }
+  ],
+  "changed_adapter_tensors_50_to_62": 337,
+  "inference_rows": 5,
+  "inference_sha256": "3d3de750a7d52d5927aaf815cc8fe337db86487819d74d84853d50dec6a3fc08",
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sampled_peak_MiB": 3878,
+  "gpu_samples": 1152,
+  "gpu_memory_trace_sha256": "a384413040ac6c6d1817be0da6d23ea61b482085317950da719d774ba693a9b5",
+  "core_baseline": "14ddb23eb445ad1a2b6192ecd3e5276df7beee78",
+  "core_fix_commit": "72867c3a66e3665b6427b1ba0a5619770e150257",
+  "reused_public_fix": "e3304d0b9e4c139c2cfb8af5b168307305d04757",
+  "candidate_data_source_sha256": "1cf12b237846ed5058126576495b3a4ad8ba192db5a194d2aa3a2af81569aadc",
+  "retained_plugin_sha256": "8b64f490345398e57a4d888a33e724304bb92489c28f384caec99d8340e48291",
+  "retained_conditions": [
+    "exact InternVL2-1B revision cea8f5f32fbe0e9ed13f5a568a920a6d83bc050f, 20 frozen files",
+    "original DAMO_NLP/jd:cls#500, batch2, accumulation4, oneepoch, save50",
+    "existing eager torch.jit overload declaration and canonical dense GQA shim; no new attention mathematics"
+  ],
+  "causal_steps": {
+    "native": "251665.0",
+    "unfixed_jittor": "251665.1",
+    "fixed_jittor": "251685.0"
+  },
+  "causal_gradient_native": [
+    4.0
+  ],
+  "causal_gradient_unfixed": null,
+  "causal_gradient_fixed": [
+    4.0
+  ],
+  "public_regressions": {
+    "old_step": "251700.0",
+    "old_expected_failures": 4,
+    "fixed_step": "251700.1",
+    "fixed_passes": 4,
+    "adjacent_passes": 17,
+    "adjacent_skipped": 0,
+    "structure_passed": 1574,
+    "structure_failed": 6,
+    "structure_skipped": 4,
+    "complete_structure_gate_passed": false,
+    "failure_scope": "asv missing; existing orphan docs/manifest/private paths; user-boundary count and env registry; relevant inputs unchanged from 14ddb baseline; full baseline suite not rerun"
+  },
+  "candidate_original_step_exit_code": "0:0",
+  "root_job_exit_code": "0:0",
+  "root_derived_exit_code": "1:0",
+  "auxiliary_failure": "251685.2 optional cache-copy guard rejected filecount before creating destination; separate from formal .0, no CUDA workload",
+  "terminal_private_audit_sha256": "28a80050fd0a3314e2c8ade98b54d0c175551ca118c5ca85aaef4df99156d6f7",
+  "training_observer_sha256": "0586f93d0f462456549a51f9ff6f30a1a5a55bf3a4e245195bf90a9d05030856",
+  "training_acceptance_sha256": "d5ca84205d3b7d593a4c6cca6cdceb30df16673167ae5d976ba4c5732947f459",
+  "junit_sha256": "7b21be0bc34b30673119ed93c411a4c55d94de80faf8bda5355a1141f0df7465",
+  "L1": "accepted within exact recorded runtime conditions",
+  "L3": "accepted complete original updates/checkpoint/inference; no added resume scenario",
+  "L2": "not granted",
+  "L4": "not granted; cold compilation and observers are scheduling evidence",
+  "default_installation_certified": false,
+  "historical_failed_candidate": "248883.0 all337states stalledat25; retained separately",
+  "source_delivery_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "source_delivery_url": "https://github.com/King-Wood-Shen/jittor/commit/20a684b22332f1909e89b0ac3b0a485d46274238",
+  "source_delivery_vs_tested_runtime": "only regression, paired documentation/index and regenerated manifest; no runtime code changes",
+  "structure_metadata_followup": "manifest generation and layout checks pass after metadata preparation; complete structure suite not rerun"
+}

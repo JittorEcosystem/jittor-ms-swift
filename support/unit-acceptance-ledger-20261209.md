@@ -29,6 +29,7 @@
 | 组别 | 官方用例或批次 | 已验证范围 |
 |---|---|---|
 | A | [SFT 断点续训和模板训练](evidence/a-sft-originals-20261208.md)、[DPO minimal](evidence/a-dpo-minimal-original-20261208.md) | 三个原例的 CUDA L1 已计入。各自原例训练、保存或恢复范围内的 L3 通过，独立数值 L2 仍有缺项。 |
+| A | [InternVL2 分类预取修复](evidence/a-cls-mllm-prefetch-fixed-20261209.md) | 原例 `251685.0` 单张 RTX 4090 完成 L1/L3：62 次更新、337 个状态逐步到 62、checkpoint 50/62 的全部适配器变化、5 条推理、fallback 0。L2/L4 未授予，默认依赖及完整结构门禁未认证；不增加完整验收节点计数。 |
 | A | [Nemotron](evidence/unit-review-20261206.md#nemotron)、[MiniMind2](evidence/a-minimind-existing-original-20261208.md)、[SDAR beta5/beta1](evidence/a-sdar-beta5-beta1-20261208.md) | Nemotron 的 CUDA L1 已计入。MiniMind2 在文档所列的私有资产解析与注册补全配置下通过原例。SDAR 通过两组配套算子性能对照，具体输入与门槛见证据。 |
 | B | [ARC-c 语言模型评估](../docs/validation-b-eval-llm-original-cuda-20261208.md)、[InternVL2-2B 视觉模板](../docs/validation-b-internvl2-original-cuda-20261208.md)、[Qwen2.5 工具模板](../docs/validation-b-qwen25-tool-original-cuda-20261208.md) | 三个精确原例均有独立 PyTorch 与 Jittor 的单卡通过记录。本次补计三个 CUDA L1。 |
 | B | [五个多模态处理器原例](evidence/unit-review-20261206.md) | 保留原始通过和设备证据。两项图片原例的同设备 CUDA 对照待核，音频和视频输出有差异。 |

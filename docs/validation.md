@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 101 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 102 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -65,6 +65,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_logprobs.py::test_infer` · [复核证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
 - `tests/infer/test_logprobs.py::test_stream` · [复核证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
 - `tests/infer/test_infer.py::test_infer` · [复核证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
+- `tests/train/test_cls.py::test_mllm` · [复核证据](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -256,7 +257,7 @@ D 组原例GPU验收仅覆盖八个未缩减原工作量的配置；Reward的8,1
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 101, L2 69, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 102, L2 69, L3 1, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -318,11 +319,13 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：34/31/0/8。原始 Jittor/原生批次：[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：34/31/1/8。原始 Jittor/原生批次：[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 `tests/train/test_sdar_loss.py::test_grad_only_through_student` 的配套 L4 仅覆盖 64×2048、float32、token-mean 的同步前后向。相同 RTX 4090 上两组交错次序的独立 PyTorch/Jittor 冻结比较均通过：延迟为原生的 2.70 倍与 2.61 倍（上限 3 倍），峰值显存为 0.64 倍（上限 2 倍）；损失、指标、学生梯度吻合，教师梯度未产生，Jittor 回退为零。先前跨卡比较的 3.07 倍延迟超限仍作为历史失败保留。同卡结果仅计此路径的 L4，不能外推其他 SDAR 路径或整行；原始报告仓外留存。 默认 beta5 与 beta1 的独立同卡比较也已复核，分别满足原定的延迟及显存门槛；精确配置与边界见[两条限定性能证据](../support/evidence/a-sdar-beta5-beta1-20261208.md)。本次补充不调整聚合计数。 16 个 importance sampling 原例的既有 CUDA L1/L2 已逐节点复核：60 个张量、265 个张量标量及 15 个指标标量的值、形状、dtype 和设备均吻合，候选零回退。阈值节点采用单独修复后的记录，旧 bool.sum dtype 失败保留。原文件只测试本地 MockGRPOTrainer/MockAccelerator 与指标函数，不导入生产 vLLM 引擎；本节点集合的 L3/L4 不适用，不授予生产 vLLM、训练或性能支持。见[16 节点限定证据](../support/evidence/a-importance16-retained-20261208.md)。本次不重跑、不调整聚合计数。 RLSD 7 项与 SDAR 9 项的既有原例 L1/L2 已重新核对保存的 CUDA 张量及梯度，共 88 个张量均满足原冻结容差和掩码要求；不重跑已过原例。各项只复用记录中的限定 L4 或有来源的不适用结论；SDAR 大输入 seq-sum 的旧梯度范数失败仍单列，不授予该大输入的完整数值通过。见[16 项原例与配套阶段边界](../support/evidence/a-loss16-retained-20261208.md)，聚合计数不变。
 
 12 月 9 日补充审计：两条分类原例虽完成原始 JUnit、保存和推理，但 checkpoint 证明后段参数更新停滞，完整训练 L3 暂不授予；保留原始执行事实与旧记录，不增加通过计数。见[分类训练更新停滞](../support/evidence/a-cls-training-update-stall-20261209.md)。
+
+后续修复验收：仅 `tests/train/test_cls.py::test_mllm` 在 `251685.0` 完成 62 次真实更新，全部 337 个优化器状态逐步达到 62、checkpoint 50/62 的 337 份适配器全部变化、最后 5 条推理完成，fallback 为 0。复用现有公共单 worker 预取修复，仅授予固定运行条件下的 L1/L3；旧停滞原件和 test_llm 缺项保留，L2/L4 及默认依赖未认证。完整结构门禁仍有 6 项失败。见[修复原例证据](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md)。
 
 <a id="unit-execution-utils"></a>
 
