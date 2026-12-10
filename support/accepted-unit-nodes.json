@@ -56,7 +56,8 @@
         "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
         "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
         "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
-        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate"
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length"
       ]
     },
     "B": {

@@ -292,14 +292,14 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 
 | Group | CPU / host | CUDA | Fully accepted | Collected |
 |---|---:|---:|---:|---:|
-| A | 8 | 35 | 43 | 141 |
+| A | 8 | 36 | 44 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
 | D | 5 | 17 | 22 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 0 | 0 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **88** | **189** | **634** |
+| **Total** | **101** | **89** | **190** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -363,7 +363,7 @@ Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/
 
 Selected CPU/host: 7; CUDA L1/L2/L3/L4: 5/5/0/3. Original Jittor/native batches: [Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4); [Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2). Raw logs retained privately; source links alone are not execution evidence.
 
-Retained CUDA originals for `test_build_per_sample_teacher_output_uses_raw_input_length` were rechecked: independent native and Jittor each passed 1/1. Both output tensors were on cuda:0; all 30 scalars matched exactly and candidate fallback was zero. The original asserts raw_len=5, topk=3 shapes and labels, with no training, resume or performance requirement. L3/L4 are inapplicable to this node; no performance pass is awarded. Evidence remains limited to the historical fixed runtime and private CUDA placement observer, without certifying the current default installation or distributed training. See the [raw evidence and applicability record](../support/evidence/a-ray-build-retained-20261208.md). No replay or aggregate count change. Retained CUDA stages for four extract_active originals were also rechecked: traces for 29 tensors and 447 scalars are byte-identical. Three nodes retain actual outputs; the count-mismatch node retains inputs only. Its original try/except can accept its own sentinel assertion, so a green original does not independently prove that the callee raised. Three predeclared-shape L4 companion ratios were rechecked without extending them to the exception path, training or the whole row. See the [four-node evidence and limits](../support/evidence/a-ray-extract4-retained-20261209.md). No new run or aggregate count change.
+Retained CUDA originals for `test_build_per_sample_teacher_output_uses_raw_input_length` were rechecked: independent native and Jittor each passed 1/1. Both output tensors were on cuda:0; all 30 scalars matched exactly and candidate fallback was zero. The original asserts raw_len=5, topk=3 shapes and labels, with no training, resume or performance requirement. L3/L4 are inapplicable to this node; no performance pass is awarded. Evidence remains limited to the historical fixed runtime and private CUDA placement observer, without certifying the current default installation or distributed training. See the [raw evidence and applicability record](../support/evidence/a-ray-build-retained-20261208.md). After raw-artifact revalidation on 2026-12-10, this node is registered once in the fully accepted inventory: A CUDA complete nodes change from35 to36. Existing L1/L2/L4 execution counts are unchanged, with no new GPU job. See the [registration evidence](../support/evidence/a-ray-build-complete-registration-20261210.en.md). Retained CUDA stages for four extract_active originals were also rechecked: traces for 29 tensors and 447 scalars are byte-identical. Three nodes retain actual outputs; the count-mismatch node retains inputs only. Its original try/except can accept its own sentinel assertion, so a green original does not independently prove that the callee raised. Three predeclared-shape L4 companion ratios were rechecked without extending them to the exception path, training or the whole row. See the [four-node evidence and limits](../support/evidence/a-ray-extract4-retained-20261209.md). No new run or aggregate count change.
 
 <a id="unit-execution-align"></a>
 

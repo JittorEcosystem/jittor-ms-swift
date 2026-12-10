@@ -59,7 +59,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert '| NVIDIA / CUDA | 120' in first
         assert 'L1 120, L2 70, L3 3, L4 20' in first
         assert '| G | 0 | 1 | 1 | 56 |' in first
-        assert '| **101** | **88** | **189** | **634** |' in first
+        assert '| **101** | **89** | **190** | **634** |' in first
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
         validation_file = 'validation.en.md' if english else 'validation.md'
