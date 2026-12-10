@@ -37,3 +37,7 @@ The first validation section counts only upstream Swift official `tests` cases. 
 ## Current pinned B-group Mini-InternVL/Phi3 original L1
 
 - [Official original CUDA L1 record](evidence/b-mini4b-phi3-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-mini4b-phi3-l1-20261210.en.md). Independent Native and Jittor each pass the unchanged four-generation original on one RTX 4090. Numerical L2 and current default installation remain unverified; complete-node counts are unchanged.
+
+## Current pinned B-group InternVL2.5-MPO original L1
+
+- [Candidate official original L1](evidence/b-internvl25-mpo-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-internvl25-mpo-l1-20261210.en.md). Both original fixed golds pass on one RTX 4090; the Job fails during post-pytest metadata collection. Native Chinese gold fails; L2 and default installation remain unaccepted, with complete-node counts unchanged.
