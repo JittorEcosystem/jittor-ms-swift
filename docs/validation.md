@@ -118,9 +118,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
-### D 组：Reward GPTQ 修复产物 L2
+### D 组：限定8192的Reward GPTQ产物L2
 
-固定修复产物通过原例 L1 与原冻结 500 对质量预算。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
+限定8192产物通过该配置功能L1与原冻结500对质量预算；不覆盖原32768配置。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
+
+<a id="d-reward-original32768-20261210"></a>
+
+### D 组：Reward原32768功能通过与质量失败
+
+Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。[证据](../support/evidence/d-reward-original32768-functional-quality-20261210.md)
 
 <a id="d-maxmemory-original-cuda-20261209"></a>
 

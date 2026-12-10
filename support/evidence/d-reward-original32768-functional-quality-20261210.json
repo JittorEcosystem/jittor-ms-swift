@@ -1,0 +1,165 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/export/test_quant.py::test_reward_model",
+  "verdict": "original32768_export_function_pass_quality_L2_failed",
+  "scope": "Recorded private backend profile only; original default calibration workload restored; full-node/default-installation acceptance not granted",
+  "original_arguments": {
+    "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+    "quant_method": "gptq",
+    "quant_bits": 4,
+    "max_length": 32768,
+    "quant_n_samples": 256,
+    "quant_batch_size": 1,
+    "dataset": [
+      "AI-ModelScope/alpaca-gpt4-data-zh#1000",
+      "AI-ModelScope/alpaca-gpt4-data-en#1000"
+    ],
+    "seed": 42,
+    "data_seed": 42
+  },
+  "functional": {
+    "native": {
+      "step": "251902.0",
+      "gpus": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "pytest": {
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "decoder_layers": 24,
+      "full32768_forwards": 144,
+      "verification_sha256": "d8f62c55ef7ee1c89983c1a2b62c08f6af758ccfe2c093171e15c8aaa65985aa",
+      "junit_sha256": "9c276e35ea4eaa86142edbef47d742c5e0c541c54861cde48367e39a52f1e057"
+    },
+    "candidate": {
+      "step": "253822.0",
+      "gpus": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "pytest": {
+        "passed": 1,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "decoder_layers": 24,
+      "full32768_forwards": 144,
+      "verification_sha256": "b984270310123fa0f5495a2f3a04ffea036748c54c0a2840d33164f01daca4e7",
+      "junit_sha256": "97268900f3eb4f6a775024abcca3023004b8eeeb2473df1c7d73b55352d6dc76",
+      "fallback": 0
+    }
+  },
+  "private_profile": {
+    "core_base": "38696f73a830918593b75053b4a59aa160a46508",
+    "core_source_identity_sha256": "5924706398528da3d995d7efa35257ccbf017f56d7474047fd990906f38d1612",
+    "core_patch_sha256": "6fdf2238fe0fa862e9fd7d61fbab21f5f36d724873b76e9dbfcc8baa3bf9c69e",
+    "swift_private_commit": "6ab4e8934ca0d85720344ddc79827af960d28247",
+    "test_source_sha256": "8539fdab3ec359d8c67dcd424e3799ac52ae9a3edbb4d8a8c110fac228ed2f50",
+    "export_pipeline_sha256": "cd004834ae3f08ea9392a8466b79df1f9b5a0f3d55146dabb8c0782bf0654f7b",
+    "model_source_sha256": "6e7256f52877137d3f21407dc587ba5496f2521d9130e9a74e8c134c17c075bf",
+    "attention": "task-private SDPA under unchanged32768 calibration pressure",
+    "rmsnorm": "original explicit forward retained; approved public FP32 mean/rsqrt compatibility",
+    "default_installation_certified": false
+  },
+  "quality": {
+    "native_score_step_reused": "251948.0",
+    "candidate_score_step": "254034.0",
+    "gpus_per_step": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "evaluator": "Independent real PyTorch2.11.0+cu130 reloads both exports; labels identify exporter, not evaluator backend",
+    "pairs": 500,
+    "cuda_forwards_each": 1000,
+    "parameters_cuda_each": 51,
+    "frozen_input_and_row_order_verified": true,
+    "new_candidate_export_step": "253822.0",
+    "metrics": {
+      "acceptance_scope": "metrics only; model reload, raw-output provenance, Job/Step, asset trace and L4 require separate verification",
+      "accuracy": {
+        "jittor": 0.708,
+        "native": 0.714,
+        "reference": 0.726
+      },
+      "adaptation_accuracy_delta": -0.006,
+      "frozen_metric_budget_met": false,
+      "input_sha256": "2c26cd16905164b08054d031eb0abbc183b205aa8668af46fa2965af1bcf0856",
+      "jittor_margin_tie_excess": 11,
+      "jittor_minus_reference_accuracy": -0.018000000000000016,
+      "n_pairs": 500,
+      "native_margin_tie_excess": 10,
+      "native_minus_reference_accuracy": -0.01200000000000001,
+      "paired_bootstrap_95pct_delta_interval": [
+        -0.028,
+        0.016
+      ],
+      "score_file_sha256": {
+        "jittor": "72b9211a338ba07ea8c9a5625c6c88ff3582b57a1990810504d7b8a47cfbd171",
+        "native": "ab657c207852b8141d61b6ce97b27a5fa21ade5cbbbcb30fd877723f3b2dd014",
+        "reference": "4023523e3128cda40fc3acea768cd76872cd1f5a9daca34c3e35061bd324bf9a"
+      },
+      "spearman_native_jittor_margin": 0.9767777555056917
+    },
+    "candidate_gpu_observation": {
+      "calls": 1000,
+      "logits_devices": [
+        "cuda:0"
+      ],
+      "job": "254034",
+      "step": "0",
+      "parameters": {
+        "cuda:0": 51
+      },
+      "completed": true
+    },
+    "metrics_sha256": "dc4ef5baa34370a1115e61751c8df8ecf68e4ebb7ef8ab648ceda0faf37508e9",
+    "native_provenance_sha256": "bb4485c923b527b90f994d0a04c3eeaef93ee499bf56f4e72eee91f1ca206fe0",
+    "root_provenance_audit_sha256": "8db9c676a5790a88c7831fea87228cd346249467fc72ad572add0f304a17baed"
+  },
+  "serialized_state": {
+    "keys_each": 531,
+    "groups_each": {
+      "g_idx": 120,
+      "qweight": 120,
+      "qzeros": 120,
+      "scales": 120
+    },
+    "candidate_float_values_finite": 201428992,
+    "native_weight": {
+      "bytes": 1165361912,
+      "sha256": "dffed1823d9db0c28dfcbbe29433574b14e15d693b1f861b5435a9ea5fafb7eb"
+    },
+    "candidate_weight": {
+      "bytes": 1165362261,
+      "sha256": "6e1566bfe8cbd98fbb6a7ddafe9a36c339b8e9788faa01265d2221c2760ea07a"
+    },
+    "cross_export_bitwise_equal_arrays": {
+      "g_idx": 120,
+      "qzeros": 120,
+      "qweight": 0,
+      "scales": 0
+    },
+    "cross_export_bitwise_identity_is_not_an_added_quality_threshold": true
+  },
+  "levels": {
+    "L1": "original32768 full export function passed under recorded private profile",
+    "L2": "failed unchanged frozen500 quality budget",
+    "L3": "not applicable: export-only original, no training/recovery assertion",
+    "L4": "not applicable: original has no requested performance benchmark and no performance claim"
+  },
+  "retained_history": {
+    "known_original_attention_OOM_step": "239516.0",
+    "bounded8192_fixed_export_step": "247523.0",
+    "bounded8192_quality_step": "248469.0",
+    "bounded8192_evidence": "d-reward-gptq-fixed-500-20261208.md",
+    "bounded_quality_does_not_certify_original32768": true
+  },
+  "counts": {
+    "new_cuda_L1_node_ids": 0,
+    "new_cuda_L2_node_ids": 0,
+    "new_complete_D_GPU_nodes": 0,
+    "complete_D_GPU_nodes": 17,
+    "D_GPU_applicable": 20,
+    "D_CPU_only_not_retested": 5,
+    "full_original_inventory_credit": false
+  }
+}

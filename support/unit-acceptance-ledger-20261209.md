@@ -61,3 +61,5 @@ D SGLang ARC原例：Native251964.0复用，候选252386.1单RTX4090完整295条
 D Audio/LLM原完整AWQ：Native252415.8/252218.0复用，候选253352.2/253362.1各单RTX4090，原8192/32768长度、256校准、全搜索、HF保存及1324/731完整状态核验通过，fallback0。仅原GPU导出功能CUDA L1 +2，不授予跨后端数值或质量L2。D16/20适用GPU完成，4项继续，5CPU-only暂停。[证据](evidence/d-awq-original-cuda-20261210.md)。
 
 D VLM原完整AWQ：Native252219.0复用，候选253454.0单RTX4090完成原32768长度/256校准/3块/全搜索，1848次注意力、53396次CUDA伪量化、196线性层及1122项保存状态验证通过，fallback0。仅CUDA L1导出功能+1，跨后端644项张量SHA差异保留，不授数值/质量L2。D17/20适用GPU完成，3项L2继续，5CPU-only不补测。[证据](evidence/d-vlm-awq-original-cuda-20261210.md)。
+
+D Reward原32768更新：Native251902.0/候选253822.0原32768/256、24层、144全长前向、531键和量化四组各120项导出功能通过，fallback0。新产物独立冻结500对254034.0质量仍FAIL：Native.714/候选.708，95%CI[-.028,.016]。旧8192通过保留，不重复增加L1或增加L2/完整节点，D17/20不变。[证据](evidence/d-reward-original32768-functional-quality-20261210.md)。

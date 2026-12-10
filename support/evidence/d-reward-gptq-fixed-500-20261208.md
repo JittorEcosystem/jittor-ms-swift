@@ -1,5 +1,7 @@
 # D 组 Reward GPTQ：固定修复产物的 500 对质量验收
 
+> 2026-12-10后续更新：本页保留历史/限定8192配置结果。原32768完整导出现已通过，但新产物冻结500质量未过；见[当前边界](d-reward-original32768-functional-quality-20261210.md)，不增加完整节点通过数。
+
 [中文](d-reward-gptq-fixed-500-20261208.md) · [English](d-reward-gptq-fixed-500-20261208.en.md)
 
 固定 [MS-Swift ff512877 原节点](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/export/test_quant.py) `tests/export/test_quant.py::test_reward_model` 的限定 L1 与明确要求的冻结 500 对 L2 已通过。此结论仅覆盖下述修复分支、校准与产物；当前默认依赖版本未因此获得通过。原先失败产物仍保留为历史失败。

@@ -66,3 +66,7 @@
 ## 当前固定版本 B 组 InternVL2.5-MPO 原例 L1
 
 - [候选官方原例 L1](evidence/b-internvl25-mpo-original-l1-20261210.md) · [验证边界](../docs/validation-b-internvl25-mpo-l1-20261210.md)。单张 RTX 4090 两条原固定 gold 通过；Job 因 pytest 后元数据采集失败。Native 中文 gold 失败，L2 与默认安装未验收，完整节点计数不变。
+
+## D 组 Reward 原32768阶段更新
+
+- [原完整导出功能通过与新产物质量失败](evidence/d-reward-original32768-functional-quality-20261210.md) · [验证边界](../docs/validation-d-reward-original32768-20261210.md)。原32768/256已恢复，不授完整节点/默认安装验收，不重复计数。

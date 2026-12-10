@@ -76,5 +76,13 @@
   },
   "private_acceptance_receipt_sha256": "74525d7a91f6828b4b011fa22ef28b5b112a6a90890052968179f9c66d6fd42d",
   "sampled_scorer_peak_mib": 1780,
-  "score_wall_seconds": 54.183290930930525
+  "score_wall_seconds": 54.183290930930525,
+  "subsequent_original32768_update": {
+    "as_of": "2026-12-10",
+    "evidence": "d-reward-original32768-functional-quality-20261210.md",
+    "original32768_export_function_passed": true,
+    "original32768_quality_passed": false,
+    "full_original_inventory_credit": false
+  },
+  "calibration_block_size": 8192
 }

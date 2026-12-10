@@ -118,9 +118,15 @@ Four original nodes pass on native and Jittor with CUDA parameters/logits and ze
 
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
-### Group D: repaired Reward GPTQ artifact L2
+### Group D: bounded 8192 Reward GPTQ artifact L2
 
-The fixed export passes the original L1 and unchanged frozen 500-pair quality budget. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. [Evidence](../support/evidence/d-reward-gptq-fixed-500-20261208.en.md)
+The bounded 8192 export passes its functional L1 and unchanged frozen 500-pair quality budget; this does not certify the original 32768 profile. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. [Evidence](../support/evidence/d-reward-gptq-fixed-500-20261208.en.md)
+
+<a id="d-reward-original32768-20261210"></a>
+
+### Group D: original 32768 Reward functional pass and quality failure
+
+Native251902.0 and candidate253822.0 pass the unchanged 32768/256 export on one RTX4090 each. Independent frozen500 evaluation254034.0 fails: delta-0.006, CI[-0.028,0.016], below the unchanged lower bound-0.02. The 8192 pass remains separate; no additional full-node, default-install or performance credit. [Evidence](../support/evidence/d-reward-original32768-functional-quality-20261210.en.md)
 
 <a id="d-maxmemory-original-cuda-20261209"></a>
 

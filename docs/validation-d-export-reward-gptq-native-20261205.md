@@ -1,5 +1,9 @@
 # D 组官方 reward GPTQ 原例验证边界
 
+> 2026-12-10原32768当前更新：完整导出功能通过，新产物冻结500质量未过，见[当前验证](validation-d-reward-original32768-20261210.md)。下列保留旧限定配置记录，其中8192块产物质量与原32768分开。
+
+## 历史限定配置记录
+
 > 2026-12-08 更新：本文下列 L2 失败属于旧产物。固定修复产物已按相同 500 对预算通过，见[新验收](../support/evidence/d-reward-gptq-fixed-500-20261208.md)。历史失败及默认核心未合入边界保留。
 
 固定上游：[MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)，原节点 [`tests/export/test_quant.py::test_reward_model`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/export/test_quant.py)。[公开支持记录](../support/evidence/d-export-reward-gptq-native-20261205.md)说明固定修复分支与资产范围。

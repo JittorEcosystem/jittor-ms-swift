@@ -1,5 +1,7 @@
 # Group D Reward GPTQ: fixed-artifact 500-pair quality acceptance
 
+> Later update(2026-12-10): this page retains its historical/bounded8192 results. Original32768 export now passes, but its new-artifact frozen500 quality fails; see[the current scope](d-reward-original32768-functional-quality-20261210.en.md). No complete-node credit is added.
+
 [中文](d-reward-gptq-fixed-500-20261208.md) · [English](d-reward-gptq-fixed-500-20261208.en.md)
 
 Bounded L1 and the explicitly requested frozen 500-pair L2 pass for `tests/export/test_quant.py::test_reward_model` at [MS-Swift ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/export/test_quant.py). This covers fixed private branches and the exact repaired export, without certifying current default pins. The prior artifact's failure is retained.

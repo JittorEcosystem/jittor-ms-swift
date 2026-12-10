@@ -1,5 +1,7 @@
 # Group D GPU originals: six bounded results
 
+> Later update(2026-12-10): this page retains its historical/bounded8192 results. Original32768 export now passes, but its new-artifact frozen500 quality fails; see[the current scope](d-reward-original32768-functional-quality-20261210.en.md). No complete-node credit is added.
+
 [中文](d-original-gpu-six-20261209.md) · [English](d-original-gpu-six-20261209.en.md)
 
 At fixed [MS-Swift ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), this batch adds the paired Qwen2 streaming original and reviews five retained nodes; only five unchanged-workload original scopes enter the deduplicated accepted inventory. Each result remains conditional on its recorded model, private repairs/fixtures and dependencies; default pins are not certified. Current balanced D scope has 23 tracked IDs:18 GPU and 5 CPU-only. Six bounded stage results are retained; five original-workload scopes are covered and 13 GPU IDs remain incomplete, and no official skip is claimed. Historical four-worker collected counts retain their original scope and are not current scheduling denominators.

@@ -1,5 +1,7 @@
 # D 组 GPU 原例：六项限定结果
 
+> 2026-12-10后续更新：本页保留历史/限定8192配置结果。原32768完整导出现已通过，但新产物冻结500质量未过；见[当前边界](d-reward-original32768-functional-quality-20261210.md)，不增加完整节点通过数。
+
 [中文](d-original-gpu-six-20261209.md) · [English](d-original-gpu-six-20261209.en.md)
 
 固定 [MS-Swift ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)。本次新增 Qwen2 流式原例的双端 GPU 功能验收，并复核已有五项的适用等级；完整验收清单只登记其中五个未缩减原始工作量的节点。每项只在所列固定模型、私有修复/fixture 与依赖配置内成立，不认证默认固定依赖。D 当前均衡责任为 23 个标识：18 个 GPU、5 个 CPU-only；此处保留六项限定阶段结果；五项原工作量范围已闭合，另 13 个 GPU 标识仍未完成，没有官方跳过。历史四组索引中的 collected 数保留其原口径，不作为当前调度分母。

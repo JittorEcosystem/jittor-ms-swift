@@ -41,3 +41,7 @@ The first validation section counts only upstream Swift official `tests` cases. 
 ## Current pinned B-group InternVL2.5-MPO original L1
 
 - [Candidate official original L1](evidence/b-internvl25-mpo-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-internvl25-mpo-l1-20261210.en.md). Both original fixed golds pass on one RTX 4090; the Job fails during post-pytest metadata collection. Native Chinese gold fails; L2 and default installation remain unaccepted, with complete-node counts unchanged.
+
+## Group D original32768 Reward update
+
+- [Full original export functional pass and new-artifact quality failure](evidence/d-reward-original32768-functional-quality-20261210.en.md) · [Validation scope](../docs/validation-d-reward-original32768-20261210.en.md). The original32768/256 export is restored; no additional complete-node, default-install or duplicate acceptance credit.
