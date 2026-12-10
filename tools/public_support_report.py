@@ -638,8 +638,8 @@ def unit_lines(registry,english):
             evidence = 'support/evidence/d-logprobs-original-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/d-original-gpu-six-20261209.md':
             evidence = 'support/evidence/d-original-gpu-six-20261209.en.md'
-        if english and evidence == 'support/evidence/seven-group-unit-sync-20261209.md':
-            evidence = 'support/evidence/seven-group-unit-sync-20261209.en.md'
+        if english and evidence.split('#', 1)[0] == 'support/evidence/seven-group-unit-sync-20261209.md':
+            evidence = evidence.replace('seven-group-unit-sync-20261209.md', 'seven-group-unit-sync-20261209.en.md', 1)
         if english and evidence.startswith('docs/validation-b-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':

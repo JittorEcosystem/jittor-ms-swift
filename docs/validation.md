@@ -15,7 +15,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 120 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 121 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -42,6 +42,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 6 日复核与新增 CUDA 节点](../support/evidence/unit-review-20261206.md)
 
+- `tests/test_align/test_template/test_video.py::test_qwen2_vl` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec10-efg)
 - `tests/test_align/test_template/test_vision.py::test_florence` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
 - `tests/eval/test_eval.py::test_eval_native` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
 - `tests/test_align/test_template/test_agent.py::test_qwen_zh` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
@@ -297,9 +298,9 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | C | 63 | 33 | 96 | 103 |
 | D | 5 | 17 | 22 | 25 |
 | E | 0 | 0 | 0 | 75 |
-| F | 0 | 0 | 0 | 103 |
+| F | 0 | 1 | 1 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **合计** | **101** | **89** | **190** | **634** |
+| **合计** | **101** | **90** | **191** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
@@ -309,7 +310,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 120, L2 70, L3 3, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 121, L2 70, L3 3, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

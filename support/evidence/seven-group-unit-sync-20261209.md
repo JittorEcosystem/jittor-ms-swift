@@ -50,3 +50,17 @@
 | `tests/train/test_multilabel.py::test_reg_llm` | `248479.0` |
 | `tests/train/test_multilabel.py::test_reg_mllm` | `248456.0` |
 | `tests/train/test_ppo.py::test_rm` | `248799.0` |
+
+<a id="dec10-efg"></a>
+
+## 12 月 10 日补录
+
+以下 GPU 步骤均各分配一张 RTX 4090，官方 pytest 原例各通过 1 项。
+
+| 组别 | 官方用例 | Step | 验收范围 |
+|---|---|---|---|
+| F | `tests/test_align/test_template/test_video.py::test_qwen2_vl` | 原生 `253497.0`、Jittor `253552.0` | TorchCodec 使用匹配的 FFmpeg 库。Jittor 修复零维 repeat 参数转换后，复用原视频、24 帧上限和 128 token 原断言。原例所需的 GPU 阶段均通过，计入完整验收。 |
+| G | `tests/test_align/test_vllm_vlm.py::test_qwen2_vl` | `253736.0`，独立参考 `253717.0` | vLLM 原例通过。与参考匹配 754 个输入及 64 个生成 token ID。此前 `253713.0` 文本断言失败，差异原因仍待确认。记录为该次 vLLM 引擎原例通过。 |
+| G | `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` | `253711.0` | 先关闭直接调用的 pipeline，再创建 Swift 引擎。两条推理路径和相等断言保留，LMDeploy 选用 PyTorch 引擎。本次登记引擎原例通过。 |
+
+G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA 计数。E 组 Llama 3.2 vLLM 原例 `253777.0` 在一张 RTX 4090 上通过，后端为 PyTorch 2.8 / CUDA 12.8 / vLLM 0.11，归入原生引擎记录。Skywork `253805.0` 记录为诊断，TeleChat2 `254055.0` 因 tokenizer 缺少 `user_token_id` 退出。

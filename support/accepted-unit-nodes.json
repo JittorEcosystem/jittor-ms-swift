@@ -229,7 +229,9 @@
     },
     "F": {
       "cpu_host": [],
-      "cuda": []
+      "cuda": [
+        "tests/test_align/test_template/test_video.py::test_qwen2_vl"
+      ]
     },
     "G": {
       "cpu_host": [],

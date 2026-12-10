@@ -50,3 +50,17 @@ The table lists passing original-execution receipts from group E. Runtime identi
 | `tests/train/test_multilabel.py::test_reg_llm` | `248479.0` |
 | `tests/train/test_multilabel.py::test_reg_mllm` | `248456.0` |
 | `tests/train/test_ppo.py::test_rm` | `248799.0` |
+
+<a id="dec10-efg"></a>
+
+## December 10 update
+
+Each GPU step used one RTX 4090, with one passing official pytest case for each recorded original run in the table.
+
+| Group | Official case | Step | Accepted scope |
+|---|---|---|---|
+| F | `tests/test_align/test_template/test_video.py::test_qwen2_vl` | Native `253497.0`, Jittor `253552.0` | TorchCodec used matching FFmpeg libraries. After repairing Jittor's scalar repeat factor conversion, the retest retained the original video, 24-frame cap, and 128-token assertion. All required GPU stages for this original passed. |
+| G | `tests/test_align/test_vllm_vlm.py::test_qwen2_vl` | `253736.0`, independent reference `253717.0` | The original vLLM invocation passed. All 754 input and 64 generated token IDs matched the reference. Earlier step `253713.0` failed the text assertion, and the cause remains open. This is an engine-level result for the passing invocation. |
+| G | `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` | `253711.0` | The direct pipeline was closed before creating the Swift engine. Both original inference paths and the equality assertion were retained. LMDeploy selected its PyTorch engine, and the engine-level original passed. |
+
+The G results add no Jittor CUDA credit. Group E's Llama 3.2 vLLM original at `253777.0` passed on one RTX 4090 with PyTorch 2.8, CUDA 12.8, and vLLM 0.11. Skywork `253805.0` remains a diagnostic. TeleChat2 `254055.0` stopped at tokenizer initialization due to a missing `user_token_id`.

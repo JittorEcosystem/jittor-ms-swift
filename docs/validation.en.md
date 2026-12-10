@@ -15,7 +15,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 120 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 121 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -42,6 +42,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 [December 6 review and additional CUDA nodes](../support/evidence/unit-review-20261206.en.md)
 
+- `tests/test_align/test_template/test_video.py::test_qwen2_vl` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec10-efg)
 - `tests/test_align/test_template/test_vision.py::test_florence` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
 - `tests/eval/test_eval.py::test_eval_native` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
 - `tests/test_align/test_template/test_agent.py::test_qwen_zh` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md)
@@ -297,9 +298,9 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | C | 63 | 33 | 96 | 103 |
 | D | 5 | 17 | 22 | 25 |
 | E | 0 | 0 | 0 | 75 |
-| F | 0 | 0 | 0 | 103 |
+| F | 0 | 1 | 1 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **89** | **190** | **634** |
+| **Total** | **101** | **90** | **191** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -309,7 +310,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 120, L2 70, L3 3, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 121, L2 70, L3 3, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
