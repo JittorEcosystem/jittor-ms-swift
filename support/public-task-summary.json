@@ -42,11 +42,11 @@
       },
       {
         "id": "math_template",
-        "zh": "Math 1.5B 模板原例",
-        "en": "Math 1.5B original template",
+        "zh": "Math / Qwen3 模板原例",
+        "en": "Math / Qwen3 original templates",
         "cpu_host": 0,
         "cuda": {
-          "L1": 1,
+          "L1": 2,
           "L2": 1,
           "L3": 0,
           "L4": 0

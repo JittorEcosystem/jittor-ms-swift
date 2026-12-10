@@ -1,0 +1,72 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "upstream_test_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model_id": "Qwen/Qwen3-4B",
+  "modelscope_revision": "2c54d5a09e7e92d4f5126b92a5a457448c9593e6",
+  "exact_model_files": 14,
+  "exact_model_bytes": 8060927256,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count_each": 1,
+  "dtype": "bfloat16",
+  "native_step": "253416.0",
+  "candidate_step": "253434.0",
+  "native_torch": "2.11.0+cu130",
+  "candidate_jittor": "2.0.2",
+  "transformers_each": "4.56.2",
+  "candidate_source_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "original_pytest_each": "1 passed; setup/call/teardown passed; no skip/xfail",
+  "step_and_root_exit_each": "0:0",
+  "original_calls_each": 4,
+  "input_tokens_each": [
+    13,
+    37,
+    13,
+    37
+  ],
+  "matched_input_ids": true,
+  "matched_generated_ids": false,
+  "matched_response_text": false,
+  "candidate_namespace_owner_is_jittor": true,
+  "candidate_use_cuda": true,
+  "candidate_fallback_after": 0,
+  "L1": "accepted unchanged original response equality between Swift and Jinja template backends on each runtime",
+  "L2": "pending applicable numerical/task-quality evidence; wording differs from generation token46 in second reply, which alone neither proves numerical failure nor grants parity",
+  "L3": "N/A original inference only",
+  "L4": "N/A no original or explicit user performance assertion; elapsed and memory are scheduling only",
+  "entrypoint_setup": "Bind only RequestConfig, TransformersEngine, logger, seed_everything from the pinned original __main__; resolve exact immutable model snapshot after all-file GPU-node disk SHA verification",
+  "production_source_changed": false,
+  "default_installation_certified": false,
+  "whole_inventory_complete": false,
+  "scope": "Only this exact official node/model revision, four original calls per runtime and recorded isolated environments; literal image marker is text, no actual image/visual support claim",
+  "generated_tokens_native": [
+    10,
+    67,
+    10,
+    67
+  ],
+  "generated_tokens_candidate": [
+    10,
+    55,
+    10,
+    55
+  ],
+  "whole_node_accepted": false,
+  "weights": [
+    {
+      "path": "model-00001-of-00003.safetensors",
+      "bytes": 3957900840,
+      "sha256": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+    },
+    {
+      "path": "model-00002-of-00003.safetensors",
+      "bytes": 3987450520,
+      "sha256": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+    },
+    {
+      "path": "model-00003-of-00003.safetensors",
+      "bytes": 99630640,
+      "sha256": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+    }
+  ]
+}

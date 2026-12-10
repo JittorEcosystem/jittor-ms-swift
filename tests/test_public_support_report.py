@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 118, 'L2': 70, 'L3': 3, 'L4': 20}
+        'cpu_host': 32, 'L1': 119, 'L2': 70, 'L3': 3, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -56,8 +56,8 @@ def test_official_unit_counts_do_not_include_example_configurations():
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 18
-        assert '| NVIDIA / CUDA | 118' in first
-        assert 'L1 118, L2 70, L3 3, L4 20' in first
+        assert '| NVIDIA / CUDA | 119' in first
+        assert 'L1 119, L2 70, L3 3, L4 20' in first
         assert '| G | 0 | 1 | 1 | 56 |' in first
         assert '| **101** | **87** | **188** | **634** |' in first
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
@@ -69,7 +69,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         matrix = report.support(registry, titles, lock, english)
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         assert unit_row.count('<br>') == 2
-        assert 'CUDA L1 118' in unit_row
+        assert 'CUDA L1 119' in unit_row
         assert ('GPU 33/33 complete; host 63; official skips 5' if english
                 else 'GPU 33/33 已完成；主机 63；官方跳过 5') in unit_row
         assert ('C (bounded source)' if english else 'C 组（限定源码）') in unit_row
@@ -88,7 +88,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 74
+    assert len(data['batches']) == 76
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])

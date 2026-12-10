@@ -4377,6 +4377,86 @@
       "level_note": "253395.0: complete3loss/12metric L2 against completed independent Native253361.0 component; Native later launcher preflight failed and remains failed. Inputs exactly match retained oracle; float32 atol=rtol1e-5, maximum absolute error0, fallback0. Old original L1 reused; no new level-count duplication, backward, performance or default-pin certification. See support/evidence/a-sdar-two-return-metrics-20261210.json.",
       "failure_summary": null,
       "public_summary_anchor": "execution-a-sdar-two-returns-jittor-cuda-20261210"
+    },
+    {
+      "id": "a-qwen3-4b-original-torch-20261210",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen3"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen3\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 253416.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-qwen3-4b-original-torch-20261210"
+    },
+    {
+      "id": "a-qwen3-4b-original-jittor-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen3"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen3\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 253434.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-qwen3-4b-original-jittor-20261210"
     }
   ],
   "performance": [
