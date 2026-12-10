@@ -1923,7 +1923,20 @@
       }
     },
     "examples/models/internvl3": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "InternVL3-8B",
+              "precision": "BF16",
+              "backend": "transformers"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/keye": {
       "devices": {}
