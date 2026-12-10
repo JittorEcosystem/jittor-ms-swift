@@ -1,0 +1,104 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_ids": [
+    "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+    "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate"
+  ],
+  "test_source_sha256": "d09fcb1911b31a17385ab42cfb64a3e91fe7993a8755d494a3edfea0bf96f0c4",
+  "advantage_source_sha256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+  "candidate_source_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "candidate_core_baseline": "14ddb23eb445ad1a2b6192ecd3e5276df7beee78",
+  "native_torch": "2.11.0+cu130",
+  "candidate_jittor": "2.0.2",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count_each": 1,
+  "original_L1_reused_steps": [
+    "190689.26",
+    "190689.27"
+  ],
+  "native_completed_capture_step": "253361.0",
+  "native_component_pytest": {
+    "passed": 2,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "native_overall_launcher": "FAILED143:0; StepCANCELLED0:15 after completed Native capture, during unrelated incorrect preflight; not a wholejob pass",
+  "candidate_step": "253395.0",
+  "candidate_step_and_root": "COMPLETED0:0",
+  "candidate_original_pytest": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "function_calls": 3,
+  "loss_scalars": 3,
+  "returned_metric_scalars": 12,
+  "metric_keys": [
+    "sdar/gate_mean",
+    "sdar/gate_active_ratio",
+    "sdar/teacher_gap_mean",
+    "sdar/loss"
+  ],
+  "original_case_configurations": [
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+      "shape": [
+        4,
+        6
+      ],
+      "beta": [
+        5.0
+      ],
+      "teacher_equals_student": true
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+      "shape": [
+        2,
+        3
+      ],
+      "beta": [
+        1.0,
+        10.0
+      ],
+      "student_constant": 0.0,
+      "teacher_constant": 0.5
+    }
+  ],
+  "dtype": "float32",
+  "logical_device": "cuda:0",
+  "actual_inputs_match_retained_oracle": true,
+  "input_shape_dtype_mask_values_verified": true,
+  "atol": 1e-05,
+  "rtol": 1e-05,
+  "max_abs_diff": 0.0,
+  "candidate_fallback_before": 0,
+  "candidate_fallback_after": 0,
+  "L1": "retained original CUDA assertions reused; current candidate also passes both originals",
+  "L2": "completed original actual loss and all four returned metrics per call, against independent completed Native capture; no added numerical workload",
+  "L3": "source N/A; both originals request no backward/model/optimizer/state",
+  "L4": "source N/A; neither original has a performance assertion; duration/memory scheduling only",
+  "gradient_credit": false,
+  "production_or_upstream_test_changes": false,
+  "input_bridge": "reuse unchanged retained frozen call-order bridge; activate at pytest call after runtime bootstrap; compare actual function inputs against retained oracle",
+  "historical_failures": [
+    {
+      "step": "253361.0",
+      "state": "laterpreflightwronginstalledpackage; Native completed capture retained; gracefulTERM",
+      "new_acceptance": false
+    },
+    {
+      "step": "253368.0",
+      "state": "FAILED1:0; inputbridge overwritten by runtime sitecustomize generation; observerCUDAguard fails, zero returncalls captured",
+      "new_acceptance": false
+    }
+  ],
+  "default_installation_certified": false,
+  "complete_inventory_certified": false,
+  "aggregation": "two additional fully accepted A CUDA nodes; original L1/tensorL2 were already counted, so aggregate CUDA L1/L2 levels are not duplicated",
+  "policy_ids": [
+    "CUDA-ACCEPTANCE-V2-20261122",
+    "REPOSITORY-SCOPE-ONLY-20261122"
+  ]
+}

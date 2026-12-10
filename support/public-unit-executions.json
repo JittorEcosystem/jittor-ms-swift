@@ -4330,6 +4330,53 @@
       "level_note": "Original 252421.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.",
       "failure_summary": null,
       "public_summary_anchor": "execution-a-math15b-original-jittor-20261209"
+    },
+    {
+      "id": "a-sdar-two-returns-jittor-cuda-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss\" \"tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate\" --junitxml=\"$EVIDENCE/jittor-junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual selected original arguments with normalized roots; unpublished read-only return observer and retained frozen input bridge. Recorded isolated CUDA runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253395.0: complete3loss/12metric L2 against completed independent Native253361.0 component; Native later launcher preflight failed and remains failed. Inputs exactly match retained oracle; float32 atol=rtol1e-5, maximum absolute error0, fallback0. Old original L1 reused; no new level-count duplication, backward, performance or default-pin certification. See support/evidence/a-sdar-two-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-two-returns-jittor-cuda-20261210"
     }
   ],
   "performance": [

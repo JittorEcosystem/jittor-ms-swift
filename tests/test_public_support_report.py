@@ -59,7 +59,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert '| NVIDIA / CUDA | 116' in first
         assert 'L1 116, L2 70, L3 3, L4 20' in first
         assert '| G | 0 | 1 | 1 | 56 |' in first
-        assert '| **101** | **83** | **184** | **634** |' in first
+        assert '| **101** | **85** | **186** | **634** |' in first
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
         validation_file = 'validation.en.md' if english else 'validation.md'
@@ -88,7 +88,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 73
+    assert len(data['batches']) == 74
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])
