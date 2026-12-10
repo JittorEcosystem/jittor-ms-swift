@@ -617,6 +617,8 @@ def unit_lines(registry,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-vlm-awq-original-cuda-20261210.md':
+            evidence = 'support/evidence/d-vlm-awq-original-cuda-20261210.en.md'
         if english and evidence == 'support/evidence/d-awq-original-cuda-20261210.md':
             evidence = 'support/evidence/d-awq-original-cuda-20261210.en.md'
         if english and evidence == 'support/evidence/d-sglang-arc-original-cuda-20261209.md':

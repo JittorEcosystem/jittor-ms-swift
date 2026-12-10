@@ -1,0 +1,158 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "Original complete GPU export function under bounded private profile; no generated quality or numerical L2 credit",
+  "cases": [
+    {
+      "node_id": "tests/export/test_quant.py::test_vlm_quant",
+      "verdict": "pass_original_complete_gpu_export_function_under_recorded_private_backend_repairs",
+      "native_step_reused": "252219.0",
+      "candidate_step": "253454.0",
+      "gpus": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "physical_gpu": 7,
+      "node": "cscg-qh06",
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "original_arguments": {
+        "model": "Qwen/Qwen2-VL-7B-Instruct",
+        "quant_method": "awq",
+        "quant_bits": 4,
+        "max_length": 32768,
+        "quant_n_samples": 256,
+        "quant_batch_size": 1,
+        "dataset": [
+          "modelscope/coco_2014_caption:validation#1000"
+        ],
+        "seed": 42,
+        "data_seed": 42,
+        "torch_dtype": "torch.float16"
+      },
+      "packed_layers": 28,
+      "packed_linears": 196,
+      "actual_attention_calls": 1848,
+      "cuda_quantize_calls": 53396,
+      "state_tensors": 1122,
+      "saved_state_exact_to_original_writer": true,
+      "original_native_candidate_state_keys_shapes_dtypes_identical": true,
+      "cross_backend_state_hash_equal_count": 478,
+      "cross_backend_state_hash_different_count": 644,
+      "calibration": {
+        "images": 256,
+        "same_image_bytes_and_order": true,
+        "mrope_batch_mapping": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "original_blocks": [
+          3,
+          32768,
+          3584
+        ]
+      },
+      "exact_asset_records": [
+        {
+          "name": "model-00001-of-00005.safetensors",
+          "bytes": 3898649896,
+          "sha256": "eab4f4dc1abf860794c98ce3759b4ace1059fc0fc041ede76b88988b3557c132"
+        },
+        {
+          "name": "model-00002-of-00005.safetensors",
+          "bytes": 3864726320,
+          "sha256": "0546b7cd070ff239de0f61a28770de6a0ac517ad313071e151653e38911ffb25"
+        },
+        {
+          "name": "model-00003-of-00005.safetensors",
+          "bytes": 3864726424,
+          "sha256": "11368ea1e9c0039ca54012a74ac32d543a9e9d980b2d0ad7e93af0341ace1fe6"
+        },
+        {
+          "name": "model-00004-of-00005.safetensors",
+          "bytes": 3864733680,
+          "sha256": "381e110d74db594cc24956af0e74a01ae02104497113a78926990c5bd1f395f6"
+        },
+        {
+          "name": "model-00005-of-00005.safetensors",
+          "bytes": 1089994880,
+          "sha256": "e76ec4dc2e7c0dcbe3432e58fae08e62204a2ef2323069d85c8fa0affb87332a"
+        }
+      ],
+      "asset_revision": "ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+      "fallback": 0,
+      "process_observer": {
+        "slurm_job_id": "253454",
+        "slurm_step_id": "253454.0",
+        "slurm_node_name": "cscg-qh06",
+        "slurm_step_gpus": "7",
+        "cuda_visible_devices": "0",
+        "scorer_pid": 2892398,
+        "scorer_exit_code": 0,
+        "elapsed_wall_seconds": 4977.887057376094,
+        "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+          "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa": 14680
+        },
+        "tracked_scorer_descendant_pids": [
+          2892398
+        ],
+        "sample_count": 37845,
+        "poll_ms": 100,
+        "query_errors": [],
+        "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+        "gpu_accounted_tracked_pids": [],
+        "gpu_accounting_error": null,
+        "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+        "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+      },
+      "junit": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "4937.425",
+        "timestamp": "2026-12-10T11:45:06.451102",
+        "hostname": "cscg-qh06"
+      },
+      "scheduler": "JobID|State|ExitCode|Elapsed|NodeList|AllocTRES\n253454|COMPLETED|0:0|01:33:35|cscg-qh06|billing=8,cpu=8,gres/gpu=1,mem=96G,node=1\n253454.batch|COMPLETED|0:0|01:33:35|cscg-qh06|cpu=8,gres/gpu=1,mem=96G,node=1\n253454.extern|COMPLETED|0:0|01:33:35|cscg-qh06|billing=8,cpu=8,gres/gpu=1,mem=96G,node=1\n253454.0|COMPLETED|0:0|01:22:58|cscg-qh06|cpu=8,gres/gpu=1,mem=96G,node=1\n",
+      "default_pins_verified": false,
+      "source_profile": "Fixed38696f73+6fdf2238 parent, approved powR2/owned-constructor dtype/e8004ca7 storage pointer ports; fixed private Swift/AutoAWQ CPU staging, real per-layer CUDA, inner cacheFalse, calibration-batch and proven pure-causal SDPA adapters; original scale and clip search retained.",
+      "levels": {
+        "L1": "Unchanged original full GPU export, CUDA AWQ, original HF writer and independent all-state serialization verification.",
+        "L2": "Original function is export-only; no generated-output or cross-backend numerical equivalence claim. Different state hashes retained.",
+        "L3": "N/A: no training/resume assertion.",
+        "L4": "N/A: no requested or original performance threshold."
+      },
+      "recovery": {
+        "path": "/tmp/support-unit-sol-d-vlm-awq-ctor-full-r2-253454/recovery-before-original-writer/recovery-before-original-writer.safetensors",
+        "bytes": 6922388840,
+        "sha256": "1f02e08ad1594cc85f27a208fef431ac85ab90a44b247b7edcc917dde47e1890",
+        "retention": "Job-local snapshot retained until successful verification, then normal cleanup; persistent per-tensor hashes and receipt"
+      },
+      "identity_metadata_note": "Inherited exact-input-verification includes historical NF4 node/memory fields. Only model revision and full file bytes/SHA reused here. AWQ resource evidence is actual Native252219.0 and candidate253398.0/253454.0; NF4 memory estimates are not used.",
+      "prior_full_failure": "253398.1 cancelled by outer idle-window controller after11 layers; not accepted; synchronous253454 replaces only failed full phase.",
+      "evidence_sha256": {
+        "vlm-causal-full-native-scratch-r2-252219/original-artifact-verification.json": "93b413f564ae5d4d9b8d834de9540870f288a78af60b88c914f0cf82fa6ea41e",
+        "vlm-ctor-full-r2-253454/original-artifact-verification.json": "825632318f6dfb7a3e44b4b395d6af5e4e798b9fe22877c75b2a6b7c40bb7405",
+        "vlm-ctor-full-r2-253454/official-junit.xml": "3339835350f762276adc94a03f6a82e73b6cbae8af4e1f4dcc0efb64ca506c74",
+        "vlm-ctor-full-r2-253454/expected-state-before-serialization.json": "21a277bfe486a78ed3b6f651addd70049aab8d6ff8725eb9ee9b082eef8099b4",
+        "vlm-ctor-full-r2-253454/recovery-before-original-writer.json": "a2a9a74012511409d6f65732a962208626f481585d7be286f1907f1962fc35cf",
+        "vlm-ctor-full-r2-253454/image-trace.jsonl": "904baf950961e0b6ed0f3b5bb14e0672d2806d3e727ee9c83ff9062edb2b2353",
+        "vlm-ctor-full-r2-253454/exact-input-verification.json": "1589d24e3a97b3f5e5627bbda92b9bf8de6b2ffb0db321bd8a85b6295ce4f9cd",
+        "vlm-ctor-full-r2-253454/identity.log": "bdd38e621a79f57ca2a9ab476640f5869b2b39cc6a94e35b15697e003d6ddad7",
+        "vlm-ctor-full-r2-253454/cache-causal-events.jsonl": "8ced5e1074ed74198daebe5327473c261108d3381e9bee3a9d09533a7b804262",
+        "vlm-ctor-full-r2-253454/process-tree-observer.json": "c321b07987c1051a43eb049857d7fbb727374f9b8897fda33619d83fb101a33f",
+        "vlm-causal-full-native-scratch-r2-252219/identity.log": "3fc7071fe26197e6a70909a4735ecc34fbc364bccd6ca880fcb45f0d502f1cf5"
+      },
+      "updated_utc": "2026-12-10T05:09:02.566089+00:00",
+      "raw_acceptance_sha256": "8fbc3615368de3a5fb33fb337381b1dd59a39c96a7a3103723d3a500dac43568"
+    }
+  ]
+}

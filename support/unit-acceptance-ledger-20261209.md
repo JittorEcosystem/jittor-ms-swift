@@ -59,3 +59,5 @@ C组101条责任清单中33项适用GPU均完成适用验收，主机63项复用
 D SGLang ARC原例：Native251964.0复用，候选252386.1单RTX4090完整295条、原参数和逐条输入身份已核，fallback0，CUDA L1 +1。准确率87.4576%/84.7458%差异保留，不授予质量等价。按seven-goals-20261209-r2，D现25条中20适用GPU，14项完整原范围功能闭合、6项GPU缺项，5CPU-only不补测。[证据](evidence/d-sglang-arc-original-cuda-20261209.md)。
 
 D Audio/LLM原完整AWQ：Native252415.8/252218.0复用，候选253352.2/253362.1各单RTX4090，原8192/32768长度、256校准、全搜索、HF保存及1324/731完整状态核验通过，fallback0。仅原GPU导出功能CUDA L1 +2，不授予跨后端数值或质量L2。D16/20适用GPU完成，4项继续，5CPU-only暂停。[证据](evidence/d-awq-original-cuda-20261210.md)。
+
+D VLM原完整AWQ：Native252219.0复用，候选253454.0单RTX4090完成原32768长度/256校准/3块/全搜索，1848次注意力、53396次CUDA伪量化、196线性层及1122项保存状态验证通过，fallback0。仅CUDA L1导出功能+1，跨后端644项张量SHA差异保留，不授数值/质量L2。D17/20适用GPU完成，3项L2继续，5CPU-only不补测。[证据](evidence/d-vlm-awq-original-cuda-20261210.md)。
