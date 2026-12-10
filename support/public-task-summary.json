@@ -265,6 +265,14 @@
       {
         "nodeid": "tests/infer/test_sglang.py::test_eval",
         "evidence": "support/evidence/d-sglang-arc-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_audio_quant",
+        "evidence": "support/evidence/d-awq-original-cuda-20261210.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_llm_quant",
+        "evidence": "support/evidence/d-awq-original-cuda-20261210.md"
       }
     ]
   },
