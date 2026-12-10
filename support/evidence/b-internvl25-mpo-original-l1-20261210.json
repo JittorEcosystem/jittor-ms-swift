@@ -1,0 +1,250 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+  "upstream_test_and_helpers_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "OpenGVLab/InternVL2_5-1B-MPO",
+  "model_identity_scope": "Exact original runtime file hashes including remote model code; no immutable model revision asserted",
+  "runtime_model_file_count": 15,
+  "runtime_model_files": [
+    {
+      "file": "added_tokens.json",
+      "bytes": 790,
+      "sha256": "e66b6bc948dec3421f01a8986f31632cf8d556aaa89f7b39c183b3dd4b5b2c83"
+    },
+    {
+      "file": "config.json",
+      "bytes": 3737,
+      "sha256": "7e35f990b9383800fac0383daf804e9243c45d88d93221a60fdb2d42a46e75dc"
+    },
+    {
+      "file": "configuration.json",
+      "bytes": 76,
+      "sha256": "7f5e4dab8f262b1731914cb110764c86dbfc0459a136de7cc3ae4ae375edc828"
+    },
+    {
+      "file": "configuration_intern_vit.py",
+      "bytes": 5548,
+      "sha256": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8"
+    },
+    {
+      "file": "configuration_internvl_chat.py",
+      "bytes": 4036,
+      "sha256": "6524e6deae6c318543d1022a599f011120f5a970eaa25f1118e7f5d0e346710c"
+    },
+    {
+      "file": "conversation.py",
+      "bytes": 15309,
+      "sha256": "b1b9f280e9cb9211e519e2b8071002b57cc742aadb2f49b05fa674ee3c7d83ee"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 129,
+      "sha256": "0bf9033dc927a028507130ae72da757564c090f8a6cce888da76c7ffafe3e7f1"
+    },
+    {
+      "file": "merges.txt",
+      "bytes": 1671839,
+      "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+    },
+    {
+      "file": "model.safetensors",
+      "bytes": 1876463472,
+      "sha256": "6713424c3bfad7ad94798f8627ff4aa9bc4dbc22cc50d5b3c35c17b732ca5aec"
+    },
+    {
+      "file": "modeling_intern_vit.py",
+      "bytes": 18106,
+      "sha256": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b"
+    },
+    {
+      "file": "modeling_internvl_chat.py",
+      "bytes": 15926,
+      "sha256": "5d8f26ccfeb8434c0bcc295050725add4b2f2b0ffb4d1ab550c877a648386597"
+    },
+    {
+      "file": "preprocessor_config.json",
+      "bytes": 287,
+      "sha256": "0658115064c561026539aeeead9ed3b1a8e0cc90967df8c142849199f955d2b4"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 744,
+      "sha256": "13a6dea522a937ef05172912c66214162c75165e723a3d6cf4ae2d09752013bf"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 7430,
+      "sha256": "31dd36f352f82a5e5b5a89548e2908acb8d78743136943ebf78a3bfb451c8a1e"
+    },
+    {
+      "file": "vocab.json",
+      "bytes": 3383407,
+      "sha256": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+    }
+  ],
+  "verified_original_asset_bundle_files": 20,
+  "asset_manifest_scope": "Full original bundle verified outside repository; only the 15 root runtime model/config/tokenizer files are listed here; ancillary examples, README and event logs omitted",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "hardware": "RTX 4090",
+  "candidate_gpu_count": 1,
+  "candidate_parameter_count": 938193024,
+  "candidate_parameter_tensors": 637,
+  "dtype": "bfloat16",
+  "candidate_step": "254192.2",
+  "candidate_transformers": "4.46.3",
+  "candidate_tokenizers": "0.20.3",
+  "candidate_source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+  "candidate_source_tree_kind": "unpublished repair snapshot; Git tree object, not an installable source commit",
+  "candidate_source_base_commit": "d951e1b291beeb90ec90a9c02bf65f2559f9dd25",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_sha256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "candidate_runner_sha256": "a71f14a58fbb923658588bf5c8a58d45f2ba03404063ae6e251d7fbe93ab3451",
+  "production_source_changed": true,
+  "runtime_math_override": false,
+  "production_changes_scope": "Core/compat repairs including RMSNorm, Linear, public FlashAttention and native-Var CPU cat placement; this record neither releases these repairs nor isolates causality",
+  "official_function_and_helpers_unchanged": true,
+  "entrypoint_setup": "Restore pinned __main__ imports/bindings; frozen legacy model-type registration alias; exact private model/media resolution; read-only constructor/checkpoint audit",
+  "candidate_module_forward_hooks": false,
+  "candidate_tensor_hooks": false,
+  "original_request_config": {
+    "max_tokens": 128,
+    "temperature": 0,
+    "repetition_penalty": 1,
+    "seed": 42
+  },
+  "original_requests": [
+    "English greeting: Hello, who are you?",
+    "Original cat image and Chinese question: <image>这是什么"
+  ],
+  "original_calls": 2,
+  "original_assertion_scope": "Both original fixed English and image-Chinese response gold assertions passed unchanged",
+  "candidate_original_pytest": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0
+  },
+  "candidate_pytest_exit_code": 0,
+  "candidate_job_state": "FAILED",
+  "candidate_step_state": "FAILED",
+  "candidate_step_exit_code": "1:0",
+  "candidate_job_success": false,
+  "post_pytest_metadata_failure": "AttributeError: '_DeviceProps' object has no attribute 'uuid' while assembling receipt",
+  "runtime_end_json_written": false,
+  "runtime_end_json_recreated": false,
+  "after_original_source_check_executed": true,
+  "after_original_core_and_fallback_assert_executed": true,
+  "candidate_fallback_after": 0,
+  "after_verification_scope": "Control-flow proof: exact archived runner checks unchanged source, unchanged C617 core and zero fallback before the UUID expression fails; final runtime-end receipt and subsequent runner JUnit recheck did not execute",
+  "derived_stage_verification": {
+    "is_derived": true,
+    "raw_files_unmodified": true,
+    "all_32_raw_archive_files_sha256_verified": true,
+    "step_verified_from_sacct": true,
+    "junit_independently_rechecked": true,
+    "physical_device_crossmap_claimed": false
+  },
+  "native_step": "248957.0",
+  "native_original_full_pass": false,
+  "native_original_scope": "English fixed gold passed; later image-Chinese fixed gold failed; no Native rerun and no paired original-pass claim",
+  "L1": "Accepted for the unchanged candidate official pytest and both fixed-gold assertions on the recorded unpublished repaired environment only; Job failure remains reported",
+  "L2": "Not accepted; Native original Chinese fixed gold fails and no paired numerical/task-quality parity is established",
+  "L3": "N/A original inference-only source has no training/restoration requirement",
+  "L4": "N/A original source has no explicit performance threshold; elapsed/memory only support scheduling",
+  "default_installation_certified": false,
+  "whole_node_accepted": false,
+  "whole_inventory_complete": false,
+  "aggregate_full_count_delta": 0,
+  "additional_cuda_l1_count_delta": 1,
+  "raw_artifacts_location": "Outside repository; original logs, JUnit, model/media, immutable archive, failed-job status, Native failure and separately derived stage verification retained",
+  "evidence_files": [
+    {
+      "backend": "candidate",
+      "file": "official-original.xml",
+      "bytes": 331,
+      "sha256": "dc7900ac1a525933ef4168126531efdde1e281efb9171180e548d0e5e84c2a50"
+    },
+    {
+      "backend": "candidate",
+      "file": "official-original.log",
+      "bytes": 20894,
+      "sha256": "54ae847217f4097c3662224ef2ded654b04d819cfb4aa5b379f41e6e1a3ebadb"
+    },
+    {
+      "backend": "candidate",
+      "file": "exit-status.txt",
+      "bytes": 149,
+      "sha256": "199da8ce59f3871db1b8a1842a282350f5d5036279e174513cbb046ee2792ce1"
+    },
+    {
+      "backend": "candidate",
+      "file": "loaded-checkpoint-value-verification.json",
+      "bytes": 162787,
+      "sha256": "1c312ac146f67ce51a0115d2dec41d479ad0629e3fae6d3c2e677c794c7846bf"
+    },
+    {
+      "backend": "candidate",
+      "file": "model-assets.json",
+      "bytes": 3390,
+      "sha256": "719649daf366a7dd38a639231a57501d4fc3d3dd2d585195fa1aa62287e45c17"
+    },
+    {
+      "backend": "candidate",
+      "file": "model-device-audit.json",
+      "bytes": 589,
+      "sha256": "d3d4ed361908ef37bc6348328ccb0995a2e389b83dfe451a89ead7f036da430e"
+    },
+    {
+      "backend": "candidate",
+      "file": "cat-after-source.json",
+      "bytes": 2491,
+      "sha256": "3ca0b805eb0f050548ec0a435fd2957d6c47a1829ebd0041aeef320e0fc8ef69"
+    },
+    {
+      "backend": "candidate",
+      "file": "public-runtime-core-identity.json",
+      "bytes": 2430,
+      "sha256": "e99c3550807884165e9da51c09bebaab3aed612fc269301b023c9717402faeaa"
+    },
+    {
+      "backend": "derived-stage-verification",
+      "file": "actual-runner.py.txt",
+      "bytes": 8026,
+      "sha256": "a71f14a58fbb923658588bf5c8a58d45f2ba03404063ae6e251d7fbe93ab3451"
+    },
+    {
+      "backend": "derived-stage-verification",
+      "file": "slurm-step.txt",
+      "bytes": 52,
+      "sha256": "c341723112e1b3a9b9b40fa3d2a6f5ecf89db5d686925f06bca4a373c660175a"
+    },
+    {
+      "backend": "derived-stage-verification",
+      "file": "stage-verification.json",
+      "bytes": 5240,
+      "sha256": "235168fbfb3475303bf24b3ba430ec439b4cb76274e61ceb52eea76f8462faf8"
+    },
+    {
+      "backend": "native-reference-failed-original",
+      "file": "official-native-junit.xml",
+      "bytes": 2433,
+      "sha256": "4c26d6157b0dd63d37726749178cdfc62d58be095de413badf3abfb8577a460a"
+    },
+    {
+      "backend": "native-reference-failed-original",
+      "file": "official-native.console.log",
+      "bytes": 19035,
+      "sha256": "e55a727be5c9c98628e1a0775626ca5c98ef9b5f291897469ccdcbbb2becf3f3"
+    },
+    {
+      "backend": "native-reference-failed-original",
+      "file": "runtime-receipt.json",
+      "bytes": 5417,
+      "sha256": "66b5aa7b19ddd071741cb68335c51a9a5c8005d58e4482b4ac06a6e3e82df7da"
+    }
+  ],
+  "native_torch": "2.13.0+cu130",
+  "native_transformers": "4.46.3"
+}

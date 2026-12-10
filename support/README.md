@@ -62,3 +62,7 @@
 ## 当前固定版本 B 组 Mini-InternVL/Phi3 原例 L1
 
 - [官方原例 CUDA L1 记录](evidence/b-mini4b-phi3-original-l1-20261210.md) · [验证边界](../docs/validation-b-mini4b-phi3-l1-20261210.md)。独立 Native 与 Jittor 各在单张 RTX 4090 完成未修改的四次生成原例。数值 L2 与当前默认安装仍未验收，完整节点计数不变。
+
+## 当前固定版本 B 组 InternVL2.5-MPO 原例 L1
+
+- [候选官方原例 L1](evidence/b-internvl25-mpo-original-l1-20261210.md) · [验证边界](../docs/validation-b-internvl25-mpo-l1-20261210.md)。单张 RTX 4090 两条原固定 gold 通过；Job 因 pytest 后元数据采集失败。Native 中文 gold 失败，L2 与默认安装未验收，完整节点计数不变。

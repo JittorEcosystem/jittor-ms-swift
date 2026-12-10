@@ -285,6 +285,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
         "evidence": "docs/validation-b-mini4b-phi3-l1-20261210.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+        "evidence": "support/evidence/b-internvl25-mpo-original-l1-20261210.md"
       }
     ]
   },
