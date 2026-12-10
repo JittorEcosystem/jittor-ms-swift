@@ -33,3 +33,7 @@ The first validation section counts only upstream Swift official `tests` cases. 
 - [Validation boundary](../docs/validation-b-eval-llm-original-cuda-20261208.en.md).
 
 - [CUDA unit-test acceptance ledger and lessons, 2026-12-09](unit-acceptance-ledger-20261209.en.md)
+
+## Current pinned B-group Mini-InternVL/Phi3 original L1
+
+- [Official original CUDA L1 record](evidence/b-mini4b-phi3-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-mini4b-phi3-l1-20261210.en.md). Independent Native and Jittor each pass the unchanged four-generation original on one RTX 4090. Numerical L2 and current default installation remain unverified; complete-node counts are unchanged.
