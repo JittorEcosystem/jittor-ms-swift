@@ -1,0 +1,222 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_ids": [
+    "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+    "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+    "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference"
+  ],
+  "upstream_test_SHA256": "d09fcb1911b31a17385ab42cfb64a3e91fe7993a8755d494a3edfea0bf96f0c4",
+  "production_advantage_SHA256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "Native_and_Jittor_actual_Step": "253799.0",
+  "execution_order": "independent Native process followed by Jittor process in same allocated single RTX4090 Step",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "dtype": "float32",
+  "logical_device": "cuda:0",
+  "Native_original_passed": 3,
+  "Jittor_original_passed": 3,
+  "original_reports_each": 9,
+  "skip_xfail_each": 0,
+  "root_and_numeric_Step_exit": "0:0",
+  "Native_Torch": "2.11.0+cu130",
+  "Jittor": "2.0.2",
+  "frozen_input_bridge_SHA256": "ef538d96b3097ca6ec12f5e2b008b887c109f3fdf739f050a958b06a986eff26",
+  "retained_actual_input_trace_SHA256": "863985015ebbb2e4f95ca180c4d6b068437db4ea0649854e495b2f867df19db5",
+  "all_retained_actual_inputs_verified": true,
+  "loss_scalars": 5,
+  "metric_scalars": 20,
+  "atol": 1e-05,
+  "rtol": 1e-05,
+  "max_abs_diff": 0.0,
+  "comparisons": [
+    {
+      "field": "0:loss",
+      "Native": 0.6738980412483215,
+      "Jittor": 0.6738980412483215,
+      "abs_diff": 0.0,
+      "bound": 1.6738980412483218e-05
+    },
+    {
+      "field": "0:sdar/gate_active_ratio",
+      "Native": 0.6190476417541504,
+      "Jittor": 0.6190476417541504,
+      "abs_diff": 0.0,
+      "bound": 1.6190476417541504e-05
+    },
+    {
+      "field": "0:sdar/gate_mean",
+      "Native": 0.6296164393424988,
+      "Jittor": 0.6296164393424988,
+      "abs_diff": 0.0,
+      "bound": 1.6296164393424988e-05
+    },
+    {
+      "field": "0:sdar/loss",
+      "Native": 0.6738980412483215,
+      "Jittor": 0.6738980412483215,
+      "abs_diff": 0.0,
+      "bound": 1.6738980412483218e-05
+    },
+    {
+      "field": "0:sdar/teacher_gap_mean",
+      "Native": 0.21297390758991241,
+      "Jittor": 0.21297390758991241,
+      "abs_diff": 0.0,
+      "bound": 1.2129739075899126e-05
+    },
+    {
+      "field": "1:loss",
+      "Native": 0.5651986002922058,
+      "Jittor": 0.5651986002922058,
+      "abs_diff": 0.0,
+      "bound": 1.565198600292206e-05
+    },
+    {
+      "field": "1:sdar/gate_active_ratio",
+      "Native": 0.6666666865348816,
+      "Jittor": 0.6666666865348816,
+      "abs_diff": 0.0,
+      "bound": 1.6666666865348816e-05
+    },
+    {
+      "field": "1:sdar/gate_mean",
+      "Native": 0.5729377269744873,
+      "Jittor": 0.5729377269744873,
+      "abs_diff": 0.0,
+      "bound": 1.5729377269744875e-05
+    },
+    {
+      "field": "1:sdar/loss",
+      "Native": 0.5651986002922058,
+      "Jittor": 0.5651986002922058,
+      "abs_diff": 0.0,
+      "bound": 1.565198600292206e-05
+    },
+    {
+      "field": "1:sdar/teacher_gap_mean",
+      "Native": 0.3190940022468567,
+      "Jittor": 0.3190940022468567,
+      "abs_diff": 0.0,
+      "bound": 1.3190940022468568e-05
+    },
+    {
+      "field": "2:loss",
+      "Native": 0.48172396421432495,
+      "Jittor": 0.48172396421432495,
+      "abs_diff": 0.0,
+      "bound": 1.4817239642143251e-05
+    },
+    {
+      "field": "2:sdar/gate_active_ratio",
+      "Native": 0.6190476417541504,
+      "Jittor": 0.6190476417541504,
+      "abs_diff": 0.0,
+      "bound": 1.6190476417541504e-05
+    },
+    {
+      "field": "2:sdar/gate_mean",
+      "Native": 0.5634766817092896,
+      "Jittor": 0.5634766817092896,
+      "abs_diff": 0.0,
+      "bound": 1.5634766817092896e-05
+    },
+    {
+      "field": "2:sdar/loss",
+      "Native": 0.48172396421432495,
+      "Jittor": 0.48172396421432495,
+      "abs_diff": 0.0,
+      "bound": 1.4817239642143251e-05
+    },
+    {
+      "field": "2:sdar/teacher_gap_mean",
+      "Native": 0.04164768382906914,
+      "Jittor": 0.04164768382906914,
+      "abs_diff": 0.0,
+      "bound": 1.0416476838290692e-05
+    },
+    {
+      "field": "3:loss",
+      "Native": 2.529050827026367,
+      "Jittor": 2.529050827026367,
+      "abs_diff": 0.0,
+      "bound": 3.5290508270263675e-05
+    },
+    {
+      "field": "3:sdar/gate_active_ratio",
+      "Native": 0.6190476417541504,
+      "Jittor": 0.6190476417541504,
+      "abs_diff": 0.0,
+      "bound": 1.6190476417541504e-05
+    },
+    {
+      "field": "3:sdar/gate_mean",
+      "Native": 0.5634766817092896,
+      "Jittor": 0.5634766817092896,
+      "abs_diff": 0.0,
+      "bound": 1.5634766817092896e-05
+    },
+    {
+      "field": "3:sdar/loss",
+      "Native": 2.529050827026367,
+      "Jittor": 2.529050827026367,
+      "abs_diff": 0.0,
+      "bound": 3.5290508270263675e-05
+    },
+    {
+      "field": "3:sdar/teacher_gap_mean",
+      "Native": 0.04164768382906914,
+      "Jittor": 0.04164768382906914,
+      "abs_diff": 0.0,
+      "bound": 1.0416476838290692e-05
+    },
+    {
+      "field": "4:loss",
+      "Native": 0.46674609184265137,
+      "Jittor": 0.46674609184265137,
+      "abs_diff": 0.0,
+      "bound": 1.4667460918426514e-05
+    },
+    {
+      "field": "4:sdar/gate_active_ratio",
+      "Native": 0.6190476417541504,
+      "Jittor": 0.6190476417541504,
+      "abs_diff": 0.0,
+      "bound": 1.6190476417541504e-05
+    },
+    {
+      "field": "4:sdar/gate_mean",
+      "Native": 0.5634766817092896,
+      "Jittor": 0.5634766817092896,
+      "abs_diff": 0.0,
+      "bound": 1.5634766817092896e-05
+    },
+    {
+      "field": "4:sdar/loss",
+      "Native": 0.46674609184265137,
+      "Jittor": 0.46674609184265137,
+      "abs_diff": 0.0,
+      "bound": 1.4667460918426514e-05
+    },
+    {
+      "field": "4:sdar/teacher_gap_mean",
+      "Native": 0.04164768382906914,
+      "Jittor": 0.04164768382906914,
+      "abs_diff": 0.0,
+      "bound": 1.0416476838290692e-05
+    }
+  ],
+  "candidate_fallback_before": 0,
+  "candidate_fallback_after": 0,
+  "L1": "prior original CUDA results reused; fresh selected originals also pass, no duplicated node counts",
+  "L2": "actual loss and four returned metrics per selected original accepted against independent Native under existing frozen tolerance",
+  "L3": "source N/A: no training, optimizer or checkpoint in these selected functions",
+  "L4": "not measured or newly granted; historical source-specific L4 results/requirements and largeinput seqsum gradientnorm failure remain separate",
+  "whole_node_acceptance_added": false,
+  "aggregate_L1_L2_counts_changed": false,
+  "A_complete_CUDA_count_unchanged": 35,
+  "default_installation_certified": false,
+  "whole_A146_complete": false,
+  "production_math_or_original_tests_changed": false,
+  "scope": "Only these three original selected return paths; no broader branch, training, gradient or performance claim"
+}

@@ -26,9 +26,9 @@ FAILURE_ZH = {
 
 def load_records():
     data = json.loads((ROOT / 'support/public-unit-executions.json').read_text())
-    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 78:
+    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 80:
         raise ValueError('Unexpected official execution inventory')
-    if len({row['id'] for row in data['batches']}) != 78:
+    if len({row['id'] for row in data['batches']}) != 80:
         raise ValueError('Duplicate public execution anchor')
     allowed = {'id', 'backend', 'device', 'hardware', 'nodes', 'node_outcomes',
                'selected_count', 'passed', 'failed', 'skipped', 'exit_code',
