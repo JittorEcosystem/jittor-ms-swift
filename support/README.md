@@ -58,3 +58,7 @@
 - [该原例的验证边界](../docs/validation-b-eval-llm-original-cuda-20261208.md)。
 
 - [2026-12-09 CUDA 单测验收台账及经验](unit-acceptance-ledger-20261209.md)
+
+## 当前固定版本 B 组 Mini-InternVL/Phi3 原例 L1
+
+- [官方原例 CUDA L1 记录](evidence/b-mini4b-phi3-original-l1-20261210.md) · [验证边界](../docs/validation-b-mini4b-phi3-l1-20261210.md)。独立 Native 与 Jittor 各在单张 RTX 4090 完成未修改的四次生成原例。数值 L2 与当前默认安装仍未验收，完整节点计数不变。
