@@ -36,6 +36,6 @@ Earlier completed255396.0 used one RTX 4090 for the 219-token Native K projectio
 
 Latest diagnostic is terminal:256155.0,one4090, complete gradients and masks byte-identical; legacy norm assertion and Job FAILED1:0 preserved. No official pass; defer the comparison-contract decision and continue other gaps.
 
-In flight: Qwen3 layer diagnostic **256229.0,qh04,one actual4090**. Native reproduces old logits/cache/prefix twice and all152boundary arrays match across repeats; Jittor continues. Minimum backfill35minutes, maximum1hour; acceptedL1 is not replayed and no new acceptance is granted.
+Qwen3 layer diagnostic256229.0 COMPLETED0:0(one4090): old references reproduce,embeddings agree,first difference block0. No acceptance credit. Next37-token block0/11weight replay is confirmed; complete preparation before GPU request.
 
 Closed two originals: currentL1/L2 plus same-sourceL4 for beta5/beta1 are combined under original assertions, with reuse and no new GPU job. See [complete evidence](a-sdar-beta5-beta1-complete-20261211.en.md).

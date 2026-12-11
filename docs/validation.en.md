@@ -402,6 +402,8 @@ Selected CPU/host: 0; CUDA L1/L2/L3/L4: 4/4/0/4. Original Jittor/native batches:
 
 The companion L4 result for these four parameterized nodes covers only 2×512×32000 float32/bfloat16 mean/sum synchronized forward and backward. Independent PyTorch and Jittor each used 20 warmups and 20 measured iterations. Jittor latency was 1.14×, 1.15×, 2.39× and 2.39× native (limit 3×); peak memory was 0.21×, 0.21×, 0.20× and 0.14× native (limit 2×), with zero fallback. On the same frozen inputs, all 32,768,000 gradient elements per dtype met the declared elementwise tolerance; masks, per-token log probabilities and reduced outputs also agreed. The earlier failed comparison of cancellation-sensitive gradient sums is retained; the new assessment uses the complete elementwise arrays and does not relabel that failed comparison. Performance runs used different RTX 4090 cards of the same model, while the numerical check used one card. This credits only the four bounded L4 paths; the full official unit-test row remains open. Raw reports are retained privately.
 
+Qwen3-4B layer diagnostic256229.0(one4090) completes; each backend reproduces its old logits byte-for-byte. Embeddings agree and the first difference is block0(37-token maxabs0.015625,relativeL2 0.002858). This locates a boundary, not an operator defect or L2 acceptance; originalL1 reused,A38accepted/70remaining unchanged. See [layer-boundary evidence](../support/evidence/a-qwen3-layer-boundary-20261211.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

@@ -801,37 +801,29 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Original L1 reused; frozen rawlogit rank reversal remains unaccepted for L2. Confirmed layer-boundary diagnostic submitted as Job256229(request1RTX4090), pending scheduler; no actualStep/device yet at snapshot. Exact14assets/NativeCLI/identicalTFsource verified before request. Reproduce each backend oldlogits before comparisons; no new official pass or duplicate submission.",
+      "recorded_condition": "256229.0(singleRTX4090) completes readonly layer diagnosis; both old backend logits reproduce exactly, embeddings match, first strict difference block0 at37/82tokens. L2 remains unaccepted. User confirmed original37-token block0 minimal replay with11BF16weights and strict full-model output gates; preparation before next GPU request.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
         "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
         "Job": "256229",
-        "state": "PENDING",
-        "scheduler_reason": "Priority at last completed scheduling cycle",
-        "requested_GPU_count": 1,
-        "actual_Step": null,
-        "actual_GPU_count": null,
-        "snapshot_UTC": "2026-12-11T13:00:00Z",
-        "purpose": "Approved read-only embedding/36blocks/finalnorm at original37-token prefill and82-token cachedprefix; each backend must reproduce its retained logits first",
-        "payload_manifest_SHA256": "78f73104d57a95eadc90d23e8bc8dc6f905224d209c859ee001e0347cdb7de6c",
-        "exact_asset_files_SHA_verified": 14,
-        "exact_asset_bytes": 8060927256,
-        "new_download": false,
-        "reference_Steps": [
-          "253483.0",
-          "253486.0"
-        ],
-        "backfill_minimum_minutes": 35,
-        "maximum_walltime_minutes": 60,
-        "historical_reference_elapsed_seconds": {
-          "Native": 38,
-          "Jittor": 1007
-        },
+        "actual_Step": "256229.0",
+        "actual_GPU_count": 1,
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "reference_gates_pass": true,
+        "first_difference": "block-00 at37prefill and82cachedstep",
         "new_official_acceptance": false,
-        "original_L1_replayed": false,
-        "production_math_changed": false,
-        "tolerance_changed": false
+        "evidence": "a-qwen3-layer-boundary-20261211.json"
+      },
+      "next_confirmed_stage": {
+        "block": 0,
+        "prefill_tokens": 37,
+        "parameter_tensors": 11,
+        "parameter_bytes": 201861632,
+        "GPU_job": null,
+        "state": "CONFIRMED_PREPARING",
+        "new_official_acceptance": false
       }
     },
     {
@@ -1235,60 +1227,29 @@
     "A round must execute a real submission/retest and inspect evidence when an eligible GPU stage is available, not stop at inventory or publication."
   ],
   "last_actual_CUDA_attempt": {
-    "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
-    "Job": "256155",
-    "actual_Step": "256155.0",
-    "actual_GPU_count": 1,
-    "state": "FAILED",
-    "exit_code": "1:0",
-    "gradient_byte_equal": true,
-    "elements": 131072,
-    "legacy_norm_failure_preserved": true,
-    "new_official_acceptance": false,
-    "evidence": "a-sdar-full-gradient-first-error-20261211.json"
-  },
-  "active_diagnostic_snapshot": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
     "Job": "256229",
-    "state": "RUNNING",
-    "scheduler_reason": "Priority at last completed scheduling cycle",
-    "requested_GPU_count": 1,
     "actual_Step": "256229.0",
     "actual_GPU_count": 1,
-    "snapshot_UTC": "2026-12-11T13:10:00Z",
-    "purpose": "Approved read-only embedding/36blocks/finalnorm at original37-token prefill and82-token cachedprefix; each backend must reproduce its retained logits first",
-    "payload_manifest_SHA256": "78f73104d57a95eadc90d23e8bc8dc6f905224d209c859ee001e0347cdb7de6c",
-    "exact_asset_files_SHA_verified": 14,
-    "exact_asset_bytes": 8060927256,
-    "new_download": false,
-    "reference_Steps": [
-      "253483.0",
-      "253486.0"
-    ],
-    "backfill_minimum_minutes": 35,
-    "maximum_walltime_minutes": 60,
-    "historical_reference_elapsed_seconds": {
-      "Native": 38,
-      "Jittor": 1007
-    },
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "reference_gates_pass": true,
+    "first_difference": "block-00 at37prefill and82cachedstep",
     "new_official_acceptance": false,
-    "original_L1_replayed": false,
-    "production_math_changed": false,
-    "tolerance_changed": false,
-    "Native_reference_gate_pass": true
+    "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
+  "active_diagnostic_snapshot": null,
   "latest_completed_diagnostic": {
-    "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
-    "Job": "256155",
-    "actual_Step": "256155.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+    "Job": "256229",
+    "actual_Step": "256229.0",
     "actual_GPU_count": 1,
-    "state": "FAILED",
-    "exit_code": "1:0",
-    "gradient_byte_equal": true,
-    "elements": 131072,
-    "legacy_norm_failure_preserved": true,
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "reference_gates_pass": true,
+    "first_difference": "block-00 at37prefill and82cachedstep",
     "new_official_acceptance": false,
-    "evidence": "a-sdar-full-gradient-first-error-20261211.json"
+    "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,

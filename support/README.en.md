@@ -75,3 +75,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## Complete acceptance of two SDAR beta originals
 
 - [Original assertions, applicable levels and same-version evidence](evidence/a-sdar-beta5-beta1-complete-20261211.en.md)
+
+## Qwen3 first difference at block0
+
+- [Reference reproduction and diagnostic boundaries](evidence/a-qwen3-layer-boundary-20261211.en.md)
