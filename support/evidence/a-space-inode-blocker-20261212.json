@@ -12,8 +12,12 @@
     "Job": "257328",
     "actual_Step": "257328.0",
     "GPU_count": 1,
-    "state_at_check": "RUNNING",
-    "result_not_accepted": true
+    "state_at_check": "FAILED",
+    "result_not_accepted": true,
+    "exit_code": "1:0",
+    "elapsed_Step": "00:06:49",
+    "complete_probe_output_available": false,
+    "production_failure_attributed": false
   },
   "recovery_conditions": [
     "At least140MiB persistent free for bounded new10MiB evidence plus128MiB reserve",
@@ -25,5 +29,8 @@
     "A_complete": 42,
     "A_remaining": 66
   },
-  "new_official_acceptance": false
+  "new_official_acceptance": false,
+  "server_board_atomic_refresh_pending_due_ENOSPC": true,
+  "server_current_job_257328_is_terminal_not_active": true,
+  "evidence_boundary": "sacct confirms257328.0FAILED1:0; batch log has no usable diagnostic output while persistent bytes/inodes are zero. Python first error unknown; no fidelity or production math conclusion."
 }
