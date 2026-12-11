@@ -798,7 +798,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "256434.0(one4090) reproduces both full-model block0 references after aligning warm state. First equal-input output difference:K RMSNorm,2/37888BF16values,maxabs0.03125. FP64posthoc agrees with candidate; no mathematical-defect or L2grant. Native operator-internal replay proposed, awaiting user confirmation.",
+      "recorded_condition": "RMSNorm actual CUDA reduction/rounding diagnosed without production RMS patch. Minimal SiLU module-dispatch fix fa1a497 published on independent source branch;12 targeted CPU/CUDA guards and frozen Native outputs pass. Broad Core gate256786 failed/harness conflict and timeout retained. Complete-original L2 capture256904.0failed Native old-reference prefix gate(index77),Candidate not started. CPU-transfer-first readonly observer retry submitted; live board is authoritative. No Qwen3 L2/full-node credit; per-stage confirmation wait superseded.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -818,7 +818,11 @@
         "state": "COMPLETED_STRICT_REFERENCE_GATES_PASS",
         "new_official_acceptance": false,
         "actual_Step": "256434.0"
-      }
+      },
+      "latest_retained_terminal_Steps": [
+        "256786.0",
+        "256904.0"
+      ]
     },
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_8",

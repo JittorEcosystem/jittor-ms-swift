@@ -37,3 +37,11 @@ Native **256686.0** on one qh04RTX4090completes0:0 in5seconds. It first reproduc
 Public source shows existing functionalFP32opmath,but warmed C++module shortcuts apply narrow sigmoid followed by narrow multiplication,adding a rounding boundary. The minimal repair will route narrow SiLU modules to the unchanged functional owner,with CPU/CUDAcold/warm module,functional and gradient regressions. Source changes wait until the old-Core20aSDARjob finishes; this file currently records diagnosis and the repair plan only.
 
 Boundary clarification:the rawSiLU0.01display is descriptive,not a new Qwen3full-model acceptance budget orL2grant. Fixed frozenSiLUoutputs are byte-identical. BroadCoregates in256714are incomplete;only the CUDA Coretier is retried in256786.CurrentA42/66remaining derives from separateSDARacceptance.
+
+## Minimal SiLU fix and complete-original capture boundary
+
+The minimal fix is published as [independent source commit fa1a497](https://github.com/King-Wood-Shen/jittor/commit/fa1a497cc6709e6e01aa18bab336334f645addde). Narrow SiLU module dispatch delegates to existing functional FP32 opmath. Six targeted CPU and six CUDA regressions pass; frozen Native SiLU outputs are exactly reproduced. Branch readback is verified; source main and default-installation certification remain unchanged.
+
+Broad CUDA Core gate256786.0remainsFAILED/124:0:Native130passed,1failed,10skipped,2xfailed. The failing test deliberately invokes CPU-only jt.code while the launch forbids fallback,a harness-policy conflict with unchanged baseline source. The Torch session warmed up but did not complete before the overall timeout; no pass is claimed. Five prior structural failures remain.
+
+Complete-original L2capture256904.0on one4090/qh04failed its Native old-reference gate at prefix index77. Candidate never started. Original assertions, failure and log hashes are retained. Only observer-side per-step GPU temporary allocation is being investigated; this does not establish a new production math defect or grant Qwen3L2/whole-node acceptance. Acomplete42/remaining66are unchanged.

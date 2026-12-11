@@ -692,7 +692,7 @@
     "commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
     "Job": "256714",
     "requested_GPUs": 1,
-    "state": "TARGETED_PASS_BROADER_CORE_GATES_INCOMPLETE",
+    "state": "TARGETED_VERIFIED_SOURCE_BRANCH_PUBLISHED_FULL_MODEL_L2_PENDING",
     "scope": "Four-line native module dispatch guard delegates narrow SiLU to unchanged functional opmath; CPU/CUDA cold-warm forward/gradient tests; no RMSNorm edit",
     "source_branch_not_yet_published": true
   },
@@ -713,9 +713,60 @@
   },
   "core_cuda_gate_retry": {
     "Job": "256786",
-    "actual_Step": "256786.0",
+    "Step": "256786.0",
     "GPU_count": 1,
-    "state": "RUNNING"
+    "Slurm_state": "FAILED",
+    "exit_code": "124:0",
+    "Torch_core": "Warmup completed and selected pytest launched; no completed session result before global1800second timeout. Incomplete, not pass.",
+    "all_Core_gates_pass": false,
+    "log_SHA256": "31e92f90ade7d82da310023d2178f71570070d5bfec4848111d1a5f505d596cf",
+    "Native_core": {
+      "passed": 130,
+      "failed": 1,
+      "skipped": 10,
+      "xfailed": 2,
+      "failed_node": "tests/core/test_array.py::TestArray::test_array_migrate",
+      "root_cause": "Test intentionally supplies CPU-only jt.code while use_cuda=1; inherited backend_fallback=error forbids that migration. Harness-policy mismatch, not evidence of SiLU regression.",
+      "source_identity": {
+        "tests/core/test_array.py": {
+          "baseline_blob": "1f29d3762fba007d96f0abcc0fc1a6cdff095b3d",
+          "fixed_blob": "1f29d3762fba007d96f0abcc0fc1a6cdff095b3d",
+          "unchanged": true
+        },
+        "src/bindings/pyjt/py_array_op.cc": {
+          "baseline_blob": "f99649ab47dbe64356d6a60776b046143248450c",
+          "fixed_blob": "f99649ab47dbe64356d6a60776b046143248450c",
+          "unchanged": true
+        }
+      }
+    }
   },
-  "tolerance_label_clarification": "RawSiLUdiagnostic field names mention existing0.01; this is a descriptive diagnostic display,not a newly established Qwen3full-model acceptance budget. No Qwen3L2acceptance is granted. Actual fixed frozenSiLUoutputs are byte-identical to Native."
+  "tolerance_label_clarification": "RawSiLUdiagnostic field names mention existing0.01; this is a descriptive diagnostic display,not a newly established Qwen3full-model acceptance budget. No Qwen3L2acceptance is granted. Actual fixed frozenSiLUoutputs are byte-identical to Native.",
+  "source_fix_publication": {
+    "commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "branch": "support-unit-a-silu-module-opmath-20261212",
+    "URL": "https://github.com/King-Wood-Shen/jittor/commit/fa1a497cc6709e6e01aa18bab336334f645addde",
+    "remote_readback_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "published_from": "Mac normal Git authentication; server missing temporary gh helper preserved as failed attempt",
+    "main_merged": false,
+    "targeted_CPU_pass": 6,
+    "targeted_CUDA_pass": 6,
+    "Native_frozen_SiLU_strict_difference": 0,
+    "broad_Core_gates_all_pass": false,
+    "default_installation_certified": false
+  },
+  "full_original_L2_capture_256904": {
+    "Job": "256904",
+    "Step": "256904.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "first_error": "Native readonly observer old82 reference prefix gate; first mismatching token index77: actual69249/old15946. Candidate never started.",
+    "failure_kind": "observer_reference_reproduction_not_production_math",
+    "Native_console_SHA256": "ea066d0d42141ad4e8594ed0d602b138b33e53f60ea532a5d5c23edfee598d2e",
+    "hypothesis_not_yet_proven": "GPU-side BF16-to-FP32 logit observation allocates an extra GPU temporary each step. Retry transfers BF16 to CPU before conversion, retaining unchanged Native old82 reproduction gate.",
+    "new_official_acceptance": false,
+    "observed_CUDA_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c"
+  },
+  "new_official_Qwen3_L2_credit": false
 }
