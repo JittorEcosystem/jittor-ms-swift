@@ -55,3 +55,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## Current pinned B-group LoRA merge saved-state revalidation
 
 - [Official original without a training observer and saved-state component](evidence/b-lora-merge-unobserved-state-20261211.en.md) · [Validation boundary](../docs/validation-b-lora-merge-unobserved-state-20261211.en.md). `255404.1` completed the original two-step train, merge and inference on one RTX 4090, with all 336 saved optimizer counters at 2. Historical six-counter evidence is retained. Only existing L1 is revalidated and a saved-state component supplemented; no L2/L3, default-install or additional aggregate/whole-node credit.
+
+## A146 execution queue
+
+- [Deferred incomplete entries, recovery conditions and remaining queue](evidence/a-deferred-gpu-queue-20261211.en.md) · [machine-readable record](evidence/a-deferred-gpu-queue-20261211.json). No new acceptance or official skip.

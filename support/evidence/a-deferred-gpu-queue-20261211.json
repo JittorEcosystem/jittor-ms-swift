@@ -1,0 +1,1153 @@
+{
+  "schema_version": 1,
+  "kind": "A146-execution-queue-snapshot-not-an-acceptance-ledger",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "responsibility_revision": "seven-goals-20261209-r2/A.json",
+  "responsibility_SHA256": "01871efa290162ea072e9cb27eeee3e5cc9dab65b4226da9076e7c1db06b5c4d",
+  "repository_baseline": "48343a5102e8af74fbf25c7b4d3b90079a95939b",
+  "snapshot_UTC": "2026-12-11T08:34:35.912231+00:00",
+  "responsibility_identifiers": 146,
+  "collected_A_nodes_unchanged": 141,
+  "collection_pending_identifiers": 5,
+  "counts": {
+    "reuse_accepted": 36,
+    "CPU_only_paused": 8,
+    "excluded_from_new_GPU_jobs": 30,
+    "deferred_incomplete": 15,
+    "remaining_queue": 57
+  },
+  "acceptance_registry": "support/accepted-unit-nodes.json",
+  "acceptance_counters_changed": false,
+  "deferred_is_official_skip": false,
+  "whole_A_complete": false,
+  "policy": [
+    "Retain every responsibility identifier and passed stage in its recorded source/runtime scope.",
+    "Defer blocked entries with recovery conditions; no pass, official skip, or permanent unsupported grant.",
+    "Follow remaining_queue_order; screen actual prerequisites before each dispatch and move past blocked entries.",
+    "CPU-only supplements remain paused. No duplicate active Job, accepted-stage replay, reduced original, tolerance change, or replacement model.",
+    "DoubleGPU Megatron remains postponed. New complex changes follow the user-confirmed scope.",
+    "Keep transient raw logs, caches, checkpoints and assets outside the repository; retained metadata is referenced by filename and SHA256."
+  ],
+  "remaining_queue_order": [
+    "tests/llm/test_custom.py::TestCustom::test_custom_model",
+    "tests/llm/test_template.py::TestTemplate::test_template",
+    "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+    "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
+    "tests/test_align/test_template/test_llm.py::test_qwen2_reward",
+    "tests/test_align/test_template/test_llm.py::test_qwen3",
+    "tests/test_align/test_template/test_llm.py::test_qwen3_8",
+    "tests/test_align/test_template/test_llm.py::test_qwen3_8_reasoning_effort",
+    "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+    "tests/test_align/test_template/test_llm.py::test_qwen3_next",
+    "tests/train/test_cls.py::test_bert",
+    "tests/train/test_cls.py::test_mllm",
+    "tests/train/test_embedding.py::test_reranker",
+    "tests/train/test_embedding.py::test_reranker2",
+    "tests/train/test_export_cached_dataset.py::test_sft",
+    "tests/train/test_grpo.py::test_llm",
+    "tests/train/test_grpo.py::test_llm_vllm",
+    "tests/train/test_grpo.py::test_llm_vllm_zero2",
+    "tests/train/test_grpo.py::test_llm_zero2",
+    "tests/train/test_grpo.py::test_mllm_pt",
+    "tests/train/test_pt.py::test_llm",
+    "tests/train/test_pt.py::test_mllm",
+    "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint",
+    "tests/train/test_rlhf.py::test_dpo_minimal",
+    "tests/train/test_rlhf.py::test_llm",
+    "tests/train/test_rlhf.py::test_mllm",
+    "tests/train/test_rlhf.py::test_mllm_zero3",
+    "tests/train/test_sample.py::test_sampling",
+    "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+    "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+    "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+    "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+    "tests/train/test_sft.py::test_agent",
+    "tests/train/test_sft.py::test_emu3_gen",
+    "tests/train/test_sft.py::test_epoch",
+    "tests/train/test_sft.py::test_eval_strategy",
+    "tests/train/test_sft.py::test_grounding",
+    "tests/train/test_sft.py::test_llm_awq",
+    "tests/train/test_sft.py::test_llm_bnb",
+    "tests/train/test_sft.py::test_llm_ddp",
+    "tests/train/test_sft.py::test_llm_gptq",
+    "tests/train/test_sft.py::test_llm_hqq",
+    "tests/train/test_sft.py::test_llm_streaming",
+    "tests/train/test_sft.py::test_llm_transformers_4_33",
+    "tests/train/test_sft.py::test_mllm_mp",
+    "tests/train/test_sft.py::test_mllm_streaming",
+    "tests/train/test_sft.py::test_mllm_streaming_mp_ddp",
+    "tests/train/test_sft.py::test_mllm_streaming_zero3",
+    "tests/train/test_sft.py::test_mllm_zero3",
+    "tests/train/test_sft.py::test_moe",
+    "tests/train/test_sft.py::test_predict_with_generate",
+    "tests/train/test_sft.py::test_predict_with_generate_zero3",
+    "tests/train/test_sft.py::test_qwen2_audio",
+    "tests/train/test_sft.py::test_qwen_vl",
+    "tests/train/test_sft.py::test_resume_from_checkpoint",
+    "tests/train/test_sft.py::test_resume_only_model",
+    "tests/train/test_sft.py::test_template"
+  ],
+  "external_receipt_SHA256": {
+    "desktop-A146-user-recorded-defer-blocked-20261211.json": "a74902e8f7010b53b638bd2f449fb83f49f1b926b7bb8b4caa7597edfc1a8c7b",
+    "desktop-A146-unsloth-dependency-deferred-20261211.json": "2da3db7c6fc6e1f9ae07d098a817efca27fb51f0f82fafbdf3b5f3ad4d5ceb8f",
+    "desktop-A146-start-request-alternatives-audit-20261211.json": "72f03ed20a596834b72fc3cab8f8d271a09997d850e4da8b11a1c75390736284",
+    "desktop-A146-native-kproj-255396-terminal-20261211.json": "048e2dc1315d8f293e198608b9582b3999eefc6950fd1d0db4f302c8cfb256e5",
+    "remaining-queue-export-collection-20261211-result.json": "94911a0ca9da09c658a2b84f9d86951f0690423580b6b5f1e9e38290d6cc848d"
+  },
+  "last_completed_diagnostic": {
+    "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
+    "actual_Step": "255396.0",
+    "GPU_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "state": "COMPLETED0:0",
+    "scope": "Frozen219-token Native Kprojection reproduction and controlled rounding probes only",
+    "official_acceptance_credit": false
+  },
+  "nodes": [
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Reuse complete original-specific acceptance published3f51c2b. No new GPU run, training/performance/default-installation claim. Continue A146 remaining GPU stages.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "This exact node closed; reuse accepted original stages. Continue other ready GPU gaps in A146; no default-installation/performance/internal-logit claim.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Reuse published dd49fa0 original invariant/tensorL2/actual-return acceptance. No remaining GPU stage for this exact invariant; do not resubmit. Legacy Native overall launcher failure remains retained separately from completed capture. Continue other A146 missing stages.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Reuse published dd49fa0 original invariant/tensorL2/actual-return acceptance. No remaining GPU stage for this exact invariant; do not resubmit. Legacy Native overall launcher failure remains retained separately from completed capture. Continue other A146 missing stages.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_grad_only_through_student",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_utils.py::TestLlmUtils::test_count_endswith",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_utils.py::TestLlmUtils::test_count_startswith",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix_only_matches_response_start",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_example_yaml_config_contracts",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_unknown_scheduler_raises",
+      "queue_disposition": "CPU_only_paused",
+      "recorded_condition": "沿用 main 精确节点证据，无需重跑",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_dataset",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围下无需新作业；历史CPU结果不计GPU通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_dataset.py::TestDataset::test_load_v_dataset",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_ollama_export.py::TestTemplate::test_chatglm4",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "仅上游取消skip或范围明确改变后复核；不擅自移除原装饰器。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_ollama_export.py::TestTemplate::test_llama3",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "仅上游取消skip或范围明确改变后复核；不擅自移除原装饰器。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_ollama_export.py::TestTemplate::test_qwen2",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "仅上游取消skip或范围明确改变后复核；不擅自移除原装饰器。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_basic",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "仅上游取消skip或范围明确改变后复核；不擅自移除原装饰器。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_custom_dataset",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_hf_hub",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_loss_matching",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_pai_compat",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_rlhf",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_template",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestRun::test_vl_audio",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_run.py::TestTrainer::test_trainer",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_template.py::TestTemplate::test_tool_message_join",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围下无需新作业；历史CPU结果不计GPU通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_utils.py::TestLlmUtils::test_dataset",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "仅上游取消skip或范围明确改变后复核；不擅自移除原装饰器。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_lora.py::test_embedding",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_lora.py::test_resume",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "按用户当前GPU-only范围不补测此原路径；历史结果及既有CUDA扩展证据保留，不冒充新的GPU原例通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_base_args_fields",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "No new CPU-only test scheduled; restore only if user scope changes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_import",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "No new CPU-only test scheduled; restore only if user scope changes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_rlhf_args_construction",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "No new CPU-only test scheduled; restore only if user scope changes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_sft_args_construction",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "No new CPU-only test scheduled; restore only if user scope changes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "No new CPU-only test scheduled; restore only if user scope changes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不补测；已有CPU通过/原生失败/诊断和既有独立CUDA证据均保留，各自范围不混用。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_export_cached_dataset.py::test_export_cached_dataset",
+      "queue_disposition": "excluded_from_new_GPU_jobs",
+      "recorded_condition": "当前GPU-only范围不安排补测，不再等待零GPU路径；旧host未执行状态保留，无GPU通过。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/test_embedding.py::test_embedding",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "TP2 original; postponed under latest instruction; realTE/MCore ABI unresolved",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Exact approved entry exists, but fixed qh04 physical4 contract currently blocked; proposed sameallocation entry still unconfirmed",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_cls.py::test_llm",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Original L1/L3 accepted, cannot rerun to manufacture progress. MissingL2 newcollector unconfirmed; saved_tensors_hooks context does not invoke provided callbacks",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Exact assets present; independentNative Flash ABI not dynamically validated; old single-stepcomponent completed and original full110update/22save budget unproven",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_grpo_minimal",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Original short entry exists; candidate249439.0 mixed-device concat firsterror retained after oldconcatfix. New causal diagnostic not confirmed; no evidence-supported production repair yet",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Old boundedL4 alreadypassed differentSwift5bc source; retainpass. Currentversion proposedfullgradientobserver unconfirmed; cannot mergeoldsourcewithffL1/L2 or replayoldpass",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Same sourceboundary limitation asbeta5; do not replayoldboundedL4pass",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Original one-stepL3 entry approved and prepared, but free persistent space below18GiB and user deferred this large-output item; do not replay completed255396.0 diagnostic",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_unsloth",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Native TorchVision extension.py invokes torch.ops.load_library(_C); Jittor published namespace produces noncallable _OpNamespace before original pytest/model forward",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "FullNative original fails realEvalScope. IsolatedSDK1.0.2+ANTLR4.9.3 proposal unconfirmed; CUDA allocation cannot fixknownSDK incompatibility",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Delivered-source GPTQ original L1 accepted. Frozen L2 exact-first-original-prompt comparison FAILED (5004/151936 logits beyond atol=rtol=0.01); first operation divergence unproven and auto-review rejected a same-card accepted-native replay diagnostic. Independent native L4 baseline accepted Step237741.0; Jittor L4 cannot be credited while numerical L2 remains failed. No whole-row pass.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/megatron/export/test_export.py::test_cp",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": true
+    },
+    {
+      "node_id": "tests/megatron/export/test_export.py::test_peft_to_hf",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": true
+    },
+    {
+      "node_id": "tests/megatron/export/test_export.py::test_peft_to_mcore",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": true
+    },
+    {
+      "node_id": "tests/megatron/export/test_export.py::test_to_hf",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": true
+    },
+    {
+      "node_id": "tests/megatron/export/test_export.py::test_to_mcore",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": true
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Pending original PRM proposal confirmation: use Native original base Transformers4.48.3 without private4.56.2 overlay first, preserve original use_cache and all math/inputs/assertions. Candidate side requires separate compatibility resolution before scheduling. No cache disabling or invented wrapper has been implemented.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_reward",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Native253483.0/Jittor253486.0 completed; same82prefix/SDPA/DynamicCache/effectivegenerationconfig. Twoleadinglogits swap43.75/43.5; maxabs0.3125, relativeL2 0.01934174264809085. No model-specific acceptance budget invented. Proposed readonly37prefill/82cached embedding/36layer/norm boundary trace awaits userconfirmation; no new collector before approval.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_8",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_8_reasoning_effort",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Locate first evidence-supported deeper-layer numerical cause using retained arrays/source; no speculative SDPA or head-map patch and no repeated accepted original.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_next",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_cls.py::test_bert",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Preserve previous automatic-review rejection and exact rejected-command boundary: no resubmission/repackaging without accepted authorization. Recover exactModernBERT assets, originalfulltrainingstorage and4090memoryproof first; newproposal must explain actualSlurmGPUUUID/logicaldevice and priorplacementreview. Oldglobalcoldcompilecount is cancelled and is not a schedulinggate.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_cls.py::test_mllm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "已发布并核对source20a684/main987562d；原例L1/L3复用，只处理剩余适用GPU阶段；L2/L4不由本次推断。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_embedding.py::test_reranker",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Acquire or locate provenance-verified exact model and original MTEB dataset, verify real native/candidate Flash runtime and candidate expansion before scheduling unchanged original or original-pressure resource diagnostic.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_embedding.py::test_reranker2",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Acquire or locate provenance-verified exact model and original MTEB dataset, verify real native/candidate Flash runtime and candidate expansion before scheduling unchanged original or original-pressure resource diagnostic.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_export_cached_dataset.py::test_sft",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Reuse authenticated7B input view; prove exact data and original literal resolution, BF16Flash runtime and actual32kpacking/loss dispatch before original-pressure resource probe. Do not shrink packing_length/steps to pass or repeat15GBweight download.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_llm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Postpone large original until sufficient durable checkpoint capacity and original-pressure candidate memory bound; preserve old failure/checkpoint. Prioritize one-card short missing stages. Do not shrink original steps/model/backend.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_llm_vllm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "review intended upstream server/colocate mode before any same-source minimal repair; preserve use_vllm=True and original model/data/assertions, and verify independent native then Jittor original. Do not silently choose a mode or disable vLLM.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_llm_vllm_zero2",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "review intended upstream server/colocate mode before any same-source minimal repair; preserve use_vllm=True and original model/data/assertions, and verify independent native then Jittor original. Do not silently choose a mode or disable vLLM.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_llm_zero2",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_grpo.py::test_mllm_pt",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_pt.py::test_llm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_pt.py::test_mllm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "核精确模型/data identity、真实独立nativeFlash CUDAABI及candidateSP通信，再冻结2rank原packing2048/batch2/accum4/10steps/checkpoint5resume断言；不等待旧parent190689或指定physical0-3。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlhf.py::test_dpo_minimal",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Reuse accepted Native239459.0/Jittor246916.0 originalL1 and training/save/inferenceL3, published at1f51a375f8d435514f9e800fd6bbdbee15ae7f47. Do not replay either original. Only matchedinitialstate/batch/dropout numericalL2 and explicitlyapplicableL4 remain. Globalcoldcompilecount is cancelled; use job-privatecaches and actualSlurmdevice proofs for any confirmed missingphase.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlhf.py::test_llm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlhf.py::test_mllm",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_rlhf.py::test_mllm_zero3",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sample.py::test_sampling",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Original smallinput3modes/5loss20metrics accepted and published0056ecc. Largeinput seqsum norm failure remains. Fixed source post-timing CPUfloat32 8lane arithmetic model exactly reproduces saved Native statistic, but historical fullarrays/CPUdispatch missing; next only approved missing full valid/masked gradient observation and highprecision retained-array check. No SDAR production patch or tolerance change justified; preserve separate old L4 performance passes.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_agent",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_emu3_gen",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_epoch",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_eval_strategy",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_grounding",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_awq",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_bnb",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_ddp",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_gptq",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_hqq",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_streaming",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_llm_transformers_4_33",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "提供原模型ID对应的完整可校验权重、原始数据与所需运行时；恢复持久空间和inode。保留原batch/累积/epoch或max_steps、量化与保存推理配置；核定真实Slurm设备与进程拓扑后，以原压力记录显存及总耗时。CUDA_VISIBLE_DEVICES列表本身不证明rank数；不替换为Qwen2.5-7B。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_mllm_mp",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_mllm_streaming",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_mllm_streaming_mp_ddp",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_mllm_streaming_zero3",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_mllm_zero3",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_moe",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_predict_with_generate",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_predict_with_generate_zero3",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_qwen2_audio",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_qwen_vl",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "按prerequisite_recovery_conditions逐项恢复；已通过阶段继续复用，只补GPU缺项。",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_resume_from_checkpoint",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "L2 numerical parity fails 121512/151936; first over-tolerance source operation remains unresolved. Preserve accepted L1/L3 and L4 N/A.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_resume_only_model",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "prepare actual compatible native and Jittor runtime with original DeepSpeed zero stage / original vLLM mode; verify actual launch world-size/device map and memory; do not swap backend or fake distribution metadata",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    },
+    {
+      "node_id": "tests/train/test_sft.py::test_template",
+      "queue_disposition": "remaining_queue",
+      "recorded_condition": "Reuse accepted75updateoriginalL1/L3; frozen21token247053.0 L2FAIL73448/151936 retained. No speculativeRoPE/Linearpatch or acceptedoriginalreplay. RemainingtrainingL2 needs frozenmatchinginitialLoRA, originalself-cognition#200 actualmicrobatch/accumulationinputs and relevantgradients under confirmedplan. ClassificationMLLM247237.0/251685.0 L1/L3 alreadyaccepted; do not listcandidateasmissing. GRPO249439.0 remainsfailed despite oldconcatfix; newreadonlydiagnosticawaitsconfirmation. Cancelledglobalcoldcount/physicalindexwait not schedulinggates.",
+      "existing_acceptance_preserved": true,
+      "collection_pending": false
+    }
+  ],
+  "last_queue_update_UTC": "2026-12-11T08:42:23.770555+00:00",
+  "executed_queue_preflights": [
+    {
+      "kind": "collection-only; not an official CPU/GPU test execution",
+      "node_ids_expected": [
+        "tests/megatron/export/test_export.py::test_cp",
+        "tests/megatron/export/test_export.py::test_peft_to_hf",
+        "tests/megatron/export/test_export.py::test_peft_to_mcore",
+        "tests/megatron/export/test_export.py::test_to_hf",
+        "tests/megatron/export/test_export.py::test_to_mcore"
+      ],
+      "upstream_test_SHA256": "5475b7c8eb6a9a5b454402b36c130e7d4cb486eefe64b9a612664660095b1ab1",
+      "returncode": 2,
+      "collected_nodes_added": 0,
+      "first_error": "ModuleNotFoundError: No module named 'megatron'",
+      "CUDA_VISIBLE_DEVICES": "",
+      "GPU_jobs": 0,
+      "actual_Step": null,
+      "acceptance_credit": false,
+      "stdout_SHA256": "f860b5384bc17743854fc9afb9c583696afd72562e4e0b99bba9418aa2318192",
+      "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

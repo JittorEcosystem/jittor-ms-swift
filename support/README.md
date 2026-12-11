@@ -80,3 +80,7 @@
 ## 当前固定版本 B 组 LoRA 合并保存状态复验
 
 - [无训练观察钩子的官方原例复验与保存状态组件](evidence/b-lora-merge-unobserved-state-20261211.md) · [验证边界](../docs/validation-b-lora-merge-unobserved-state-20261211.md)。`255404.1` 单张 RTX 4090 完成原两步训练、合并与推理，336 项优化器计数全部为 2；旧六项计数缺口保留。仅复验已有 L1 并补充保存状态组件，不授予 L2/L3 或默认安装，不增加聚合与完整节点计数。
+
+## A146执行队列
+
+- [后置未完成项、恢复条件与剩余队列](evidence/a-deferred-gpu-queue-20261211.md) · [机器可读记录](evidence/a-deferred-gpu-queue-20261211.json)。本次不新增通过或官方skip。
