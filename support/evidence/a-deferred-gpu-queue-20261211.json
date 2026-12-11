@@ -10,11 +10,11 @@
   "collected_A_nodes_unchanged": 141,
   "collection_pending_identifiers": 5,
   "counts": {
-    "reuse_accepted": 38,
+    "reuse_accepted": 41,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
     "deferred_incomplete": 13,
-    "remaining_queue": 57
+    "remaining_queue": 54
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
   "acceptance_counters_changed": true,
@@ -57,10 +57,7 @@
     "tests/train/test_rlhf.py::test_mllm",
     "tests/train/test_rlhf.py::test_mllm_zero3",
     "tests/train/test_sample.py::test_sampling",
-    "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
-    "tests/train/test_sdar_loss.py::test_metrics_keys_present",
     "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
-    "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
     "tests/train/test_sft.py::test_agent",
     "tests/train/test_sft.py::test_emu3_gen",
     "tests/train/test_sft.py::test_epoch",
@@ -979,17 +976,19 @@
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Complete applicable originalGPUstages:reuse253671.0L1/L2,source-inapplicableL3,explicit three-target current-sourceL4passes256682.0; do not replay accepted stages.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "complete_acceptance_evidence": "a-sdar-three-complete-20261212.json"
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Complete applicable originalGPUstages:reuse253671.0L1/L2,source-inapplicableL3,explicit three-target current-sourceL4passes256682.0; do not replay accepted stages.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "complete_acceptance_evidence": "a-sdar-three-complete-20261212.json"
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
@@ -1013,10 +1012,11 @@
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "Actual original loss/metric return supplement is publishedb74b541; reuse without rerun. Prior node/level counts unchanged. Preserve and reconcile historical explicit L4 source/runtime applicability before any new full-node grant; source-only N/A text in raw collector is not a performance waiver.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Complete applicable originalGPUstages:reuse253671.0L1/L2,source-inapplicableL3,explicit three-target current-sourceL4passes256682.0; do not replay accepted stages.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "complete_acceptance_evidence": "a-sdar-three-complete-20261212.json"
     },
     {
       "node_id": "tests/train/test_sft.py::test_agent",
@@ -1194,7 +1194,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-11T14:31:45.369494+00:00",
+  "last_queue_update_UTC": "2026-12-11T16:24:28.541071+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1252,5 +1252,18 @@
     "level_counts_duplicated": false,
     "collected_counts_changed": false,
     "evidence": "a-sdar-beta5-beta1-complete-20261211.json"
+  },
+  "latest_sdar_three_complete_acceptance": {
+    "Step": "256682.0",
+    "GPU_count": 1,
+    "nodes": [
+      "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+      "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+      "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+    ],
+    "new_whole_nodes": 3,
+    "A_complete_after": 41,
+    "remaining_after": 67,
+    "evidence": "a-sdar-three-complete-20261212.json"
   }
 }

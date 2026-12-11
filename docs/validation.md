@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 197 | 96 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 200 | 99 | 101 | 127 | 70 | 4 | 20 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -402,6 +402,8 @@ Qwen3第0块最小复现256434.0（单4090）已通过两端整模型参考门�
 
 Omni 元数据修复已发布，实际处理器及原图预处理通过；256664.1（1张RTX4090）加载全部五分片后因5个thinker参数FP32/BF16不符而停止，尚未推理。原断言与dtype门禁保留，不增加候选L1/L2或完整节点计数。见[前端组件及失败边界](../support/evidence/b-omni-frontend-components-20261212.md)。
 
+Qwen3 K RMSNorm的Native256662.0／Jittor256672.0实际中间值均通过原参考门禁：关键均值与inverse差1FP32ULP，经BF16中点舍入产生2个输出差值，不据此改RMSNorm。Native SiLU256686.0同输入对照另定位预热模块快捷路径的额外舍入，最小公共分派修复正在定向回归；诊断不计L2。见[实际算子证据](../support/evidence/a-qwen3-knorm-internals-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
@@ -431,6 +433,8 @@ Omni 元数据修复已发布，实际处理器及原图预处理通过；256664
 SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部131072个梯度和实际掩码，两端逐字节相同；旧范数断言仍失败，Native CPU可精确重现该后处理float32统计。保持Job FAILED1:0，诊断不增加任何官方等级／完整节点通过；不修改SDAR数学或容差。见[完整梯度首错证据](../support/evidence/a-sdar-full-gradient-first-error-20261211.md)。
 
 完整阶段复核后，仅SDAR默认β5／β1两项登记为记录配置下的完整CUDA原例：复用253799.0的当前原L1/L2及256106.0的同版本L4，原例输入／loss均requires_grad=False，L3源码不适用。A完整CUDA36→38，适用GPU未完成72→70；旧等级计数不重复增加，256155诊断仍不计通过。见[两项完整验收](../support/evidence/a-sdar-beta5-beta1-complete-20261211.md)。
+
+12月12日三条SDAR token-mean／gate／metric-key在256682.0补齐限定L4：同卡单4090，原源码2661/Core20a，延迟比2.3853、显存比0.64354，原数值比较通过／回退0。复用253671.0原L1/L2，L3源码不适用；A38→41、剩余70→67，不重复等级计数。见[完整证据](../support/evidence/a-sdar-three-complete-20261212.md)。
 
 <a id="unit-execution-utils"></a>
 

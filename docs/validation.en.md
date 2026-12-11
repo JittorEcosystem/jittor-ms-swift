@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 197 | 96 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 200 | 99 | 101 | 127 | 70 | 4 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -402,6 +402,8 @@ Qwen3block0replay256434.0(one4090)passes both full-model reference gates,reusing
 
 The Omni metadata fix is published and real processor/original-image preprocessing passed. Step256664.1 (one RTX4090) loaded all five shards, then stopped because five thinker parameters were FP32 instead of BF16; inference had not started. Original assertions and the dtype gate remain intact; candidate L1/L2 and complete-node counts are unchanged. See [frontend components and failure boundary](../support/evidence/b-omni-frontend-components-20261212.en.md).
 
+Qwen3K RMSNormNative256662.0/Jittor256672.0actual internals pass original gates:criticalmean/inverse differ1FP32ULP,BF16midpoint rounding gives two output differences;noRMSNormpatch.NativeSiLU256686.0same-input comparison identifies extra rounding in warmed module shortcuts;minimal public dispatch repair is in regression,noL2grant.See[actual operator evidence](../support/evidence/a-qwen3-knorm-internals-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
@@ -431,6 +433,8 @@ December11 same-version bounded SDAR beta5/beta1 L4 completes in256106.0(one4090
 SDAR seq-sum full-gradient diagnostic256155.0(one4090) saves all131072gradients and actual masks, byte-identical across backends. The legacy norm assertion still fails; Native CPU replay exactly reproduces its postprocessing float32 statistic. Job remains FAILED1:0; no official level/complete-node credit and no SDAR math/tolerance change. See [complete-gradient first-error evidence](../support/evidence/a-sdar-full-gradient-first-error-20261211.en.md).
 
 A complete-stage audit accepts only the default-beta5/beta1 SDAR originals in the recorded configuration: current-originalL1/L2 from253799.0 and same-sourceL4 from256106.0; original inputs/loss require no gradients andL3 is source-inapplicable. A completeCUDA36to38,incomplete applicableGPU72to70; no duplicate level increment and no acceptance for256155diagnosis. See [two-original complete acceptance](../support/evidence/a-sdar-beta5-beta1-complete-20261211.en.md).
+
+December12 threeSDARtoken-mean/gate/metric-key originals complete boundedL4in256682.0(one4090,source2661/Core20a):latency2.3853×,peak0.64354×,original numerics pass/fallback0.Reuse253671.0L1/L2,L3source-inapplicable.A38→41,remaining70→67without duplicate level counts.See[complete evidence](../support/evidence/a-sdar-three-complete-20261212.en.md).
 
 <a id="unit-execution-utils"></a>
 

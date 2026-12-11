@@ -1,0 +1,443 @@
+{
+  "utc": "2026-12-11T16:24:28.541071+00:00",
+  "kind": "Three exact SDAR originals complete-stage audit; no accepted original replay",
+  "nodes": [
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+      "L1": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "both_originals_pass": true
+      },
+      "L2": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "actual_loss_and_four_metrics_maxabs": 0.0,
+        "atol": 1e-05,
+        "rtol": 1e-05,
+        "inputs_and_loss_require_grad": false,
+        "records": [
+          {
+            "backend": "torch",
+            "raw_return_SHA256": "ffee2dcc7fe9bb96ebbd124a7c9982deaed47d9d9d07196d238d04b0ec816e6b",
+            "inputs_and_loss_require_grad": false
+          },
+          {
+            "backend": "jittor",
+            "raw_return_SHA256": "a9d8d942a5bbbee217c7c78955398e8f76b9ad1ec3e0633d655cd29bb037ab52",
+            "inputs_and_loss_require_grad": false
+          }
+        ]
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Stateless original return assertion; no optimizer,trajectory,checkpoint or backward"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "256682.0",
+        "GPU_count": 1,
+        "comparison": {
+          "candidate_median_seconds": 0.0012355709914118052,
+          "candidate_over_native_median_ratio": 2.3852979792508795,
+          "candidate_over_native_peak_ratio": 0.6435395021267694,
+          "candidate_peak_allocated_bytes": 4725248,
+          "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+          "memory_pass": true,
+          "native_median_seconds": 0.0005179943982511759,
+          "native_peak_allocated_bytes": 7342592,
+          "numerical_comparison": "pass",
+          "peak_threshold": 2.0,
+          "target": "Only three exact originals: tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula, tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta, tests/train/test_sdar_loss.py::test_metrics_keys_present; one shared beta5 token-mean companion workload, not three independent measurements",
+          "time_pass": true,
+          "time_threshold": 3.0
+        },
+        "shared_companion_measurement": true
+      },
+      "applicable_original_levels_complete": true,
+      "default_installation_certified": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+      "L1": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "both_originals_pass": true
+      },
+      "L2": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "actual_loss_and_four_metrics_maxabs": 0.0,
+        "atol": 1e-05,
+        "rtol": 1e-05,
+        "inputs_and_loss_require_grad": false,
+        "records": [
+          {
+            "backend": "torch",
+            "raw_return_SHA256": "ffee2dcc7fe9bb96ebbd124a7c9982deaed47d9d9d07196d238d04b0ec816e6b",
+            "inputs_and_loss_require_grad": false
+          },
+          {
+            "backend": "jittor",
+            "raw_return_SHA256": "a9d8d942a5bbbee217c7c78955398e8f76b9ad1ec3e0633d655cd29bb037ab52",
+            "inputs_and_loss_require_grad": false
+          }
+        ]
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Stateless original return assertion; no optimizer,trajectory,checkpoint or backward"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "256682.0",
+        "GPU_count": 1,
+        "comparison": {
+          "candidate_median_seconds": 0.0012355709914118052,
+          "candidate_over_native_median_ratio": 2.3852979792508795,
+          "candidate_over_native_peak_ratio": 0.6435395021267694,
+          "candidate_peak_allocated_bytes": 4725248,
+          "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+          "memory_pass": true,
+          "native_median_seconds": 0.0005179943982511759,
+          "native_peak_allocated_bytes": 7342592,
+          "numerical_comparison": "pass",
+          "peak_threshold": 2.0,
+          "target": "Only three exact originals: tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula, tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta, tests/train/test_sdar_loss.py::test_metrics_keys_present; one shared beta5 token-mean companion workload, not three independent measurements",
+          "time_pass": true,
+          "time_threshold": 3.0
+        },
+        "shared_companion_measurement": true
+      },
+      "applicable_original_levels_complete": true,
+      "default_installation_certified": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+      "L1": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "both_originals_pass": true
+      },
+      "L2": {
+        "status": "PASS",
+        "Step": "253671.0",
+        "actual_loss_and_four_metrics_maxabs": 0.0,
+        "atol": 1e-05,
+        "rtol": 1e-05,
+        "inputs_and_loss_require_grad": false,
+        "records": [
+          {
+            "backend": "torch",
+            "raw_return_SHA256": "ffee2dcc7fe9bb96ebbd124a7c9982deaed47d9d9d07196d238d04b0ec816e6b",
+            "inputs_and_loss_require_grad": false
+          },
+          {
+            "backend": "jittor",
+            "raw_return_SHA256": "a9d8d942a5bbbee217c7c78955398e8f76b9ad1ec3e0633d655cd29bb037ab52",
+            "inputs_and_loss_require_grad": false
+          }
+        ]
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Stateless original return assertion; no optimizer,trajectory,checkpoint or backward"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "256682.0",
+        "GPU_count": 1,
+        "comparison": {
+          "candidate_median_seconds": 0.0012355709914118052,
+          "candidate_over_native_median_ratio": 2.3852979792508795,
+          "candidate_over_native_peak_ratio": 0.6435395021267694,
+          "candidate_peak_allocated_bytes": 4725248,
+          "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+          "memory_pass": true,
+          "native_median_seconds": 0.0005179943982511759,
+          "native_peak_allocated_bytes": 7342592,
+          "numerical_comparison": "pass",
+          "peak_threshold": 2.0,
+          "target": "Only three exact originals: tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula, tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta, tests/train/test_sdar_loss.py::test_metrics_keys_present; one shared beta5 token-mean companion workload, not three independent measurements",
+          "time_pass": true,
+          "time_threshold": 3.0
+        },
+        "shared_companion_measurement": true
+      },
+      "applicable_original_levels_complete": true,
+      "default_installation_certified": false
+    }
+  ],
+  "Job": "256682",
+  "actual_Step": "256682.0",
+  "actual_GPU_count": 1,
+  "Slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "test_SHA256": "d09fcb1911b31a17385ab42cfb64a3e91fe7993a8755d494a3edfea0bf96f0c4",
+  "advantage_SHA256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+  "contract": {
+    "target": "Only three exact originals: tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula, tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta, tests/train/test_sdar_loss.py::test_metrics_keys_present; one shared beta5 token-mean companion workload, not three independent measurements",
+    "official_level": "docs/testing.md L4",
+    "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "original_test_sha256": "d09fcb1911b31a17385ab42cfb64a3e91fe7993a8755d494a3edfea0bf96f0c4",
+    "advantage_source_sha256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+    "batch": 64,
+    "seq_len": 2048,
+    "active_tokens_per_sample": 1536,
+    "dtype": "float32",
+    "gate_beta": 5.0,
+    "loss_agg_mode": "token-mean",
+    "warmup": 20,
+    "iterations": 20,
+    "timing": "fresh student/teacher gradient leaves; forward, metric item sync, backward and torch.cuda.synchronize per iteration; median after warmup",
+    "memory": "reset peak allocated CUDA bytes after warmup, record baseline and peak; zero invalid",
+    "numerics": "compare loss, metric values, student gradient sample/sum/norm with independent native at atol 1e-4 rtol 1e-5; teacher gradient None or zero",
+    "acceptance_thresholds_declared_before_run": {
+      "candidate_median_over_native_max": 3.0,
+      "candidate_peak_allocated_over_native_max": 2.0
+    },
+    "scope_limit": "Only the listed three original stateless beta5 token-mean return paths; their original L1/L2 reused. No seq-mode, other-beta, default-installation or whole-suite extension.",
+    "target_nodes": [
+      "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+      "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+      "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+    ],
+    "original_return_Step": "253671.0",
+    "original_evidence": [
+      {
+        "backend": "torch",
+        "Step": "253671.0",
+        "nodes": [
+          "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+        ],
+        "no_gradient_original_inputs_loss": true,
+        "gate_beta": 5.0,
+        "loss_agg_mode": "token-mean",
+        "capture_SHA256": "ffee2dcc7fe9bb96ebbd124a7c9982deaed47d9d9d07196d238d04b0ec816e6b"
+      },
+      {
+        "backend": "jittor",
+        "Step": "253671.0",
+        "nodes": [
+          "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+        ],
+        "no_gradient_original_inputs_loss": true,
+        "gate_beta": 5.0,
+        "loss_agg_mode": "token-mean",
+        "capture_SHA256": "a9d8d942a5bbbee217c7c78955398e8f76b9ad1ec3e0633d655cd29bb037ab52"
+      }
+    ],
+    "prior_contract_preserved_SHA256": "6eb319b15641aa70d5378e77405406a9e42f54acb4795d61d9bb07a163ef4e0f",
+    "new_contract_declared_before_execution": true
+  },
+  "contract_SHA256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+  "comparison": {
+    "candidate_median_seconds": 0.0012355709914118052,
+    "candidate_over_native_median_ratio": 2.3852979792508795,
+    "candidate_over_native_peak_ratio": 0.6435395021267694,
+    "candidate_peak_allocated_bytes": 4725248,
+    "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+    "memory_pass": true,
+    "native_median_seconds": 0.0005179943982511759,
+    "native_peak_allocated_bytes": 7342592,
+    "numerical_comparison": "pass",
+    "peak_threshold": 2.0,
+    "target": "Only three exact originals: tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula, tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta, tests/train/test_sdar_loss.py::test_metrics_keys_present; one shared beta5 token-mean companion workload, not three independent measurements",
+    "time_pass": true,
+    "time_threshold": 3.0
+  },
+  "reports": {
+    "native": {
+      "backend": "torch",
+      "backend_tensor_type_module": "torch",
+      "baseline_allocated_bytes": 1572864,
+      "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+      "cuda_visible_devices": "0",
+      "fallback_after": null,
+      "fallback_before": null,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "iterations": 20,
+      "jittor_shim_marker": "0",
+      "jittor_token_mean_branch_selected": false,
+      "kind": "l4-sdar-seq-mode-forward-backward-companion",
+      "loss": 0.3523188829421997,
+      "median_seconds": 0.0005179943982511759,
+      "metrics": {
+        "sdar/gate_active_ratio": 1.0,
+        "sdar/gate_mean": 0.8807971477508545,
+        "sdar/loss": 0.3523188829421997,
+        "sdar/teacher_gap_mean": 0.4000000059604645
+      },
+      "output_device": "cuda:0",
+      "peak_allocated_bytes": 7342592,
+      "seconds": [
+        0.0005215159617364407,
+        0.0008166343905031681,
+        0.0005230787210166454,
+        0.0005134409293532372,
+        0.0005196919664740562,
+        0.0005089328624308109,
+        0.0005183098837733269,
+        0.0005030008032917976,
+        0.0005176789127290249,
+        0.0005079200491309166,
+        0.0005226181820034981,
+        0.0005075298249721527,
+        0.0005193217657506466,
+        0.0005121179856359959,
+        0.0005188710056245327,
+        0.0005065570585429668,
+        0.0005237399600446224,
+        0.0005058967508375645,
+        0.0005261953920125961,
+        0.0005067880265414715
+      ],
+      "seed_devices": {
+        "mask": "cuda:0",
+        "student": "cuda:0",
+        "teacher": "cuda:0"
+      },
+      "shape": [
+        64,
+        2048
+      ],
+      "slurm_step_gpus": "3",
+      "source_sha256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+      "student_grad_device": "cuda:0",
+      "student_grad_first_16": [
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06
+      ],
+      "student_grad_norm": 0.0028091277927160263,
+      "student_grad_sum": -0.8807973265647888,
+      "teacher_grad_state": "none",
+      "warmup": 20
+    },
+    "candidate": {
+      "backend": "jittor",
+      "backend_tensor_type_module": "torch",
+      "baseline_allocated_bytes": 1572864,
+      "contract_sha256": "2efc4b7f4f1fd2a7bd2783b756516fea8db7d2f7a5aed5bc8457c8fb9fb01b52",
+      "cuda_visible_devices": "0",
+      "fallback_after": 0,
+      "fallback_before": 0,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "iterations": 20,
+      "jittor_shim_marker": "1",
+      "jittor_token_mean_branch_selected": true,
+      "kind": "l4-sdar-seq-mode-forward-backward-companion",
+      "loss": 0.3523188829421997,
+      "median_seconds": 0.0012355709914118052,
+      "metrics": {
+        "sdar/gate_active_ratio": 1.0,
+        "sdar/gate_mean": 0.8807972073554993,
+        "sdar/loss": 0.3523188829421997,
+        "sdar/teacher_gap_mean": 0.40000006556510925
+      },
+      "output_device": "cuda:0",
+      "peak_allocated_bytes": 4725248,
+      "seconds": [
+        0.0012384606525301933,
+        0.001242299098521471,
+        0.0012264689430594444,
+        0.001231146976351738,
+        0.0012325500138103962,
+        0.0012418380938470364,
+        0.0012359167449176311,
+        0.0012193052098155022,
+        0.0012479987926781178,
+        0.0012383311986923218,
+        0.0012254971079528332,
+        0.0012318086810410023,
+        0.0012303157709538937,
+        0.0012508248910307884,
+        0.0012398329563438892,
+        0.0012352252379059792,
+        0.001248339656740427,
+        0.001222951803356409,
+        0.0012530493550002575,
+        0.001231697853654623
+      ],
+      "seed_devices": {
+        "mask": "cuda:0",
+        "student": "cuda:0",
+        "teacher": "cuda:0"
+      },
+      "shape": [
+        64,
+        2048
+      ],
+      "slurm_step_gpus": "3",
+      "source_sha256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+      "student_grad_device": "cuda:0",
+      "student_grad_first_16": [
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06,
+        -8.959932529251091e-06
+      ],
+      "student_grad_norm": 0.0028092493303120136,
+      "student_grad_sum": -0.8807969093322754,
+      "teacher_grad_state": "none",
+      "warmup": 20
+    }
+  },
+  "retained_files_SHA256": {
+    "candidate-beta5.json": "0389c52a69e83501fb9743a46895528977b4bdaf154dad1fc8985a13b07e64b9",
+    "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+    "gpu-allocation-verified.json": "d0273e996747697fc5ee8325b3767a7433e64552ccc435fe2324449f6e4678dc",
+    "comparison-beta5.json": "7a598e7981716806ff8bb2f4761fd4a851200dc45018ebe068ca76ccdbbcffed",
+    "payload-inputs.sha256": "0dd2c7799ec68494b3c5f07940f48a489d460f408ff2c8182938e302e55b7778",
+    "native-beta5.json": "cc10f5d091d605db1c8029ab6fa1ade9da32d1ed22108b20a65ab1bf20fcc0c6",
+    "candidate-runtime-identity.json": "2d6cbd3f48acf68707ab9bb273dbd41ab940e4f42293669176d9885ea73c48bd",
+    "native-runtime-identity.json": "a4543fe27e725eb8bf9e42bf128ccf9d504e0ba42e1d21ee6acaafd36d1194d9"
+  },
+  "fully_accepted_A_CUDA_before": 38,
+  "fully_accepted_A_CUDA_after_publication": 41,
+  "remaining_before": 70,
+  "remaining_after_publication": 67,
+  "new_whole_nodes": 3,
+  "existing_level_counts_duplicated": false,
+  "old_default_only_L4_contract_extended": false,
+  "new_predeclared_three_target_contract": true,
+  "shared_L4_runs_not_three_independent_measurements": true,
+  "CPU_only_retested": false,
+  "whole_A146_complete": false,
+  "hardware": "NVIDIA GeForce RTX4090",
+  "host": "qh04",
+  "external_audit_SHA256": "a50f2704588fc64c98c4cbf8c23a5db2436816f228dee686e9dad2a0b6497e6d",
+  "default_installation_certified": false,
+  "accepted_level_counts_changed": false
+}

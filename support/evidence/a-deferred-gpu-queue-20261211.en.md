@@ -6,11 +6,11 @@ This snapshots execution and per-node acceptance reuse. The 146 responsibility i
 
 | Disposition | Identifiers |
 |---|---:|
-| Reuse accepted evidence | 38 |
+| Reuse accepted evidence | 41 |
 | CPU-only paused | 8 |
 | Excluded from new GPU jobs | 30 |
 | Deferred, incomplete | 13 |
-| Remaining prerequisite/execution queue | 57 |
+| Remaining prerequisite/execution queue | 54 |
 
 The 30 exclusions include different upstream/host/control-flow conditions; they are not 30 newly declared official skips. Combining the two SDAR originals increases completeCUDA36to38 and reduces incomplete72to70; no duplicateL1-L4 or collected-count increase.
 
@@ -39,3 +39,5 @@ Latest diagnostic is terminal:256155.0,one4090, complete gradients and masks byt
 Qwen3 layer diagnostic256229.0 COMPLETED0:0(one4090): old references reproduce,embeddings agree,first difference block0. No acceptance credit. Next37-token block0/11weight replay is confirmed; complete preparation before GPU request.
 
 Closed two originals: currentL1/L2 plus same-sourceL4 for beta5/beta1 are combined under original assertions, with reuse and no new GPU job. See [complete evidence](a-sdar-beta5-beta1-complete-20261211.en.md).
+
+ThreeSDARtoken-mean/gate/metric-key nodes complete boundedL4in256682.0,reusing253671.0L1/L2.AcompleteCUDA41,remaining67; prerequisite/execution queue54.See[complete acceptance](a-sdar-three-complete-20261212.en.md).
