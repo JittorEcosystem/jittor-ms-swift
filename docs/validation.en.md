@@ -440,6 +440,8 @@ December12 beta3aggregation complete-stage audit reuses253799.0originals and acc
 
 GroupAcollection correction:noGPUreproduction proves generate wrappers lost signatures,hidingSwiftuse_model_defaults=Falseand changingQwen3originalgreedyto model sampling defaults.Affected failures cannot establish production-original regression.Old records remain;preserve signatures/verify effective mode before collecting missing phases.Guard256940.0directrawforward retains103516logits outside originaltolerance;L1/L4reused.Complete42/remaining66unchanged.See[journal/correction](../support/evidence/a-gpu-unit-runtime-journal-20261212.en.md).
 
+Corrected effective-greedy257281.0(one4090) passes original Native/Jittor assertions and Candidate observer/control fidelity. All399parameters match; first13tokenprefill still fails diagnostic numerical bounds (87418/151936,maxabs0.3125), and later prefixes diverge. JobFAILED21:0/noL2ornewcounts; complete42/remaining66. See[actual-mode reference](../support/evidence/a-qwen3-greedy-reference-20261212.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

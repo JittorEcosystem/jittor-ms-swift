@@ -643,7 +643,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Per-stage confirmation wait superseded by autonomous authorization. Native252151/252190/252227freeze+selfreplay+TF4.56bridge reused(995exactrecords). Real blocker: saved_tensors_hooks does not invoke callbacks; actual grad/no-grad dropout masks need fidelity-checked readonly collection without replacing dropout/RNG or enabling graph capture.",
+      "recorded_condition": "Native252151/252190/252227995exactrecords reused. Mask observer257293.0failed collector single-event assumption(actual2events),not a production math finding. All-event/caller v2diagnosticJob257328submitted after offlinepreflight; preserve oldfailure. Baseline/observed/baseline output/gradient/RNG fidelity and196actualcheckpointmaskcoverage remain unverified; no accepted original rerun.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
@@ -798,7 +798,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Collector rootcause proven withoutGPU:generate signature loss omitted originalSwiftuse_model_defaults=False,so affected runs used model sampling defaults and cannot establish originalgreedy regression. Old raw data/failures retained,frozen operator findings bounded.No speculativeRMSNorm/argmaxfix;12argmaxtie/cast probes pass.Corrected signature/effectivegreedy retestJob257281submitted;reuse bareNative253416/oldCore20aL1.",
+      "recorded_condition": "Corrected signature/effectivegreedy257281.0: both original assertions and Candidate observer/control fidelity pass;399 parameters match. JobFAILED21:0 numerical/coverage gates;first13tokenprefill87418/151936outside pinnedBF16diagnostic bounds,maxabs0.3125,relativeL2~0.02012. Use actual new frozen13tokenoutputs for minimal operator localization; no new official credit.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {

@@ -440,6 +440,8 @@ SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部1310
 
 A组采集范围更正：已在无GPU最小复现中证明generate包装器丢失签名，使Swift遗漏use_model_defaults=False并将Qwen3原greedy路径改为模型默认采样；相关失败不能归因生产原例回归。已保留全部旧记录，修复签名并核验最终生效模式后再采缺项。Guard256940.0rawforward仍103516个logits超原容差，原L1/L4复用。完整42、剩余66不变。见[实验回执和更正](../support/evidence/a-gpu-unit-runtime-journal-20261212.md)。
 
+修正后实际greedy的257281.0（单4090）通过Native/Jittor原断言与Jittor观察器保真门禁，399参数身份一致；首个13-token prefill仍有87418/151936份logits超诊断界限，最大差0.3125，后续存在前缀分叉。Job保留FAILED21:0，不授L2或新增计数，完整42／剩余66。见[真实模式参考](../support/evidence/a-qwen3-greedy-reference-20261212.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
