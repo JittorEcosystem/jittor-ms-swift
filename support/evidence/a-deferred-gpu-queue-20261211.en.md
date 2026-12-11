@@ -9,8 +9,8 @@ This is an execution-queue snapshot, not a new acceptance result. The 146 respon
 | Reuse accepted evidence | 36 |
 | CPU-only paused | 8 |
 | Excluded from new GPU jobs | 30 |
-| Deferred, incomplete | 10 |
-| Remaining prerequisite/execution queue | 62 |
+| Deferred, incomplete | 15 |
+| Remaining prerequisite/execution queue | 57 |
 
 The 30 exclusions include different upstream/host/control-flow conditions; they are not 30 newly declared official skips. No accepted-node, L1–L4, or collected-node total changes.
 
@@ -28,8 +28,9 @@ The 30 exclusions include different upstream/host/control-flow conditions; they 
 | `test_matches_reference_other_beta` | Same source boundary; do not merge different-source stages into full acceptance. |
 | `tests/megatron/test_embedding.py` | TP2 and TE/MCore prerequisites remain unresolved; two-GPU work is postponed. |
 | `test_unsloth` | TorchVision extension-loader first error and cross-backend lifecycle remain unresolved. |
+| `tests/megatron/export/test_export.py` (5 entries) | Executed a no-GPU collection preflight; missing `megatron` module, zero nodes collected. Restore an actual compatible runtime before collection. |
 
-Exact full node IDs, all 146 dispositions, the 62-entry remaining order, source-snapshot identity, and retained-receipt hashes are in the [machine-readable queue](a-deferred-gpu-queue-20261211.json).
+Exact full node IDs, all 146 dispositions, the 57-entry remaining order, source-snapshot identity, and retained-receipt hashes are in the [machine-readable queue](a-deferred-gpu-queue-20261211.json).
 
 Execute only missing GPU stages after verifying exact assets/data, dependencies, original pressure, durable/local scratch, and actual Slurm Step/card count. Move past blocked prerequisites, preserve original assertions and passed stages, and keep raw logs/assets outside this repository.
 

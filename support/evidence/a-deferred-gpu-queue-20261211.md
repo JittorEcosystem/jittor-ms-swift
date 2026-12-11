@@ -9,8 +9,8 @@
 | 复用已验收证据 | 36 |
 | CPU-only暂停补测 | 8 |
 | 不安排新GPU作业 | 30 |
-| 已后置，仍未完成 | 10 |
-| 剩余前置核查／执行队列 | 62 |
+| 已后置，仍未完成 | 15 |
+| 剩余前置核查／执行队列 | 57 |
 
 30条不安排新GPU作业的标识包含不同上游、主机及控制流情况，不能统称为30条官方skip。本次不调整完整节点、L1–L4或已收集用例计数。
 
@@ -28,8 +28,9 @@
 | `test_matches_reference_other_beta` | 同上，不能把不同源码阶段合并成完整通过。 |
 | `tests/megatron/test_embedding.py` | TP2和TE/MCore运行时未就绪；双卡后置。 |
 | `test_unsloth` | TorchVision扩展加载首错及跨backend生命周期问题未修复。 |
+| `tests/megatron/export/test_export.py`（5条） | 已实际执行无GPU收集预检，缺少`megatron`模块；0条收集成功，恢复真实兼容运行时后再收集。 |
 
-完整node ID、全部146条队列状态、剩余62条顺序、责任清单身份和仓外回执校验值见[机器可读队列](a-deferred-gpu-queue-20261211.json)。
+完整node ID、全部146条队列状态、剩余57条顺序、责任清单身份和仓外回执校验值见[机器可读队列](a-deferred-gpu-queue-20261211.json)。
 
 按剩余顺序核对精确模型／数据、依赖、原压力、持久空间和节点本地scratch，条件齐备后仅执行GPU缺失阶段，并登记实际Slurm Step和卡数。前置受阻则记录后继续下一项，保留原断言与已过阶段，原始日志和大资产留在仓外。
 

@@ -13,8 +13,8 @@
     "reuse_accepted": 36,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
-    "deferred_incomplete": 10,
-    "remaining_queue": 62
+    "deferred_incomplete": 15,
+    "remaining_queue": 57
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
   "acceptance_counters_changed": false,
@@ -31,11 +31,6 @@
   "remaining_queue_order": [
     "tests/llm/test_custom.py::TestCustom::test_custom_model",
     "tests/llm/test_template.py::TestTemplate::test_template",
-    "tests/megatron/export/test_export.py::test_cp",
-    "tests/megatron/export/test_export.py::test_peft_to_hf",
-    "tests/megatron/export/test_export.py::test_peft_to_mcore",
-    "tests/megatron/export/test_export.py::test_to_hf",
-    "tests/megatron/export/test_export.py::test_to_mcore",
     "tests/test_align/test_template/test_llm.py::test_qwen2_5",
     "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
     "tests/test_align/test_template/test_llm.py::test_qwen2_reward",
@@ -96,7 +91,8 @@
     "desktop-A146-user-recorded-defer-blocked-20261211.json": "a74902e8f7010b53b638bd2f449fb83f49f1b926b7bb8b4caa7597edfc1a8c7b",
     "desktop-A146-unsloth-dependency-deferred-20261211.json": "2da3db7c6fc6e1f9ae07d098a817efca27fb51f0f82fafbdf3b5f3ad4d5ceb8f",
     "desktop-A146-start-request-alternatives-audit-20261211.json": "72f03ed20a596834b72fc3cab8f8d271a09997d850e4da8b11a1c75390736284",
-    "desktop-A146-native-kproj-255396-terminal-20261211.json": "048e2dc1315d8f293e198608b9582b3999eefc6950fd1d0db4f302c8cfb256e5"
+    "desktop-A146-native-kproj-255396-terminal-20261211.json": "048e2dc1315d8f293e198608b9582b3999eefc6950fd1d0db4f302c8cfb256e5",
+    "remaining-queue-export-collection-20261211-result.json": "94911a0ca9da09c658a2b84f9d86951f0690423580b6b5f1e9e38290d6cc848d"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -712,36 +708,36 @@
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_cp",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "real Megatron/TE import ABI, exact source model/checkpoint/adapter, effective unchanged topology and precision-conversion path; no placeholder replacement without provenance",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
       "existing_acceptance_preserved": true,
       "collection_pending": true
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_peft_to_hf",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "real Megatron/TE import ABI, exact source model/checkpoint/adapter, effective unchanged topology and precision-conversion path; no placeholder replacement without provenance",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
       "existing_acceptance_preserved": true,
       "collection_pending": true
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_peft_to_mcore",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "real Megatron/TE import ABI, exact source model/checkpoint/adapter, effective unchanged topology and precision-conversion path; no placeholder replacement without provenance",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
       "existing_acceptance_preserved": true,
       "collection_pending": true
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_to_hf",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "real Megatron/TE import ABI, exact source model/checkpoint/adapter, effective unchanged topology and precision-conversion path; no placeholder replacement without provenance",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
       "existing_acceptance_preserved": true,
       "collection_pending": true
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_to_mcore",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "real Megatron/TE import ABI, exact source model/checkpoint/adapter, effective unchanged topology and precision-conversion path; no placeholder replacement without provenance",
+      "queue_disposition": "deferred_incomplete",
+      "recorded_condition": "Collection-only preflight failed: ModuleNotFoundError: No module named 'megatron'. Restore compatible Megatron-core/TE and original assets/topology before collection and GPU execution; do not replace placeholders.",
       "existing_acceptance_preserved": true,
       "collection_pending": true
     },
@@ -1129,6 +1125,29 @@
       "recorded_condition": "Reuse accepted75updateoriginalL1/L3; frozen21token247053.0 L2FAIL73448/151936 retained. No speculativeRoPE/Linearpatch or acceptedoriginalreplay. RemainingtrainingL2 needs frozenmatchinginitialLoRA, originalself-cognition#200 actualmicrobatch/accumulationinputs and relevantgradients under confirmedplan. ClassificationMLLM247237.0/251685.0 L1/L3 alreadyaccepted; do not listcandidateasmissing. GRPO249439.0 remainsfailed despite oldconcatfix; newreadonlydiagnosticawaitsconfirmation. Cancelledglobalcoldcount/physicalindexwait not schedulinggates.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
+    }
+  ],
+  "last_queue_update_UTC": "2026-12-11T08:42:23.770555+00:00",
+  "executed_queue_preflights": [
+    {
+      "kind": "collection-only; not an official CPU/GPU test execution",
+      "node_ids_expected": [
+        "tests/megatron/export/test_export.py::test_cp",
+        "tests/megatron/export/test_export.py::test_peft_to_hf",
+        "tests/megatron/export/test_export.py::test_peft_to_mcore",
+        "tests/megatron/export/test_export.py::test_to_hf",
+        "tests/megatron/export/test_export.py::test_to_mcore"
+      ],
+      "upstream_test_SHA256": "5475b7c8eb6a9a5b454402b36c130e7d4cb486eefe64b9a612664660095b1ab1",
+      "returncode": 2,
+      "collected_nodes_added": 0,
+      "first_error": "ModuleNotFoundError: No module named 'megatron'",
+      "CUDA_VISIBLE_DEVICES": "",
+      "GPU_jobs": 0,
+      "actual_Step": null,
+      "acceptance_credit": false,
+      "stdout_SHA256": "f860b5384bc17743854fc9afb9c583696afd72562e4e0b99bba9418aa2318192",
+      "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
   ]
 }
