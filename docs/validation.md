@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 201 | 100 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 127 | 70 | 4 | 20 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -74,7 +74,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/llm/test_custom.py::TestCustom::test_custom_model` · [复核证据](../support/evidence/unit-review-20261206.md#nemotron)
 - `tests/export/test_quant.py::test_bert` · [复核证据](../docs/validation-d-export-bert-gptq-original-20261205.md)
 - `tests/export/test_quant.py::test_fp8` · [复核证据](../docs/validation-d-export-fp8-native-20261205.md)
-- `tests/export/test_quant.py::test_reward_model` · [复核证据](../docs/validation-d-export-reward-gptq-native-20261205.md)
+- `tests/export/test_quant.py::test_reward_model` · [复核证据](../support/evidence/d-reward-original32768-frozen500-20261212.md)
 - `tests/train/test_cls.py::test_llm` · [复核证据](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md)
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_sft.py::test_template` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
@@ -150,9 +150,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 限定8192产物通过该配置功能L1与原冻结500对质量预算；不覆盖原32768配置。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
 
+<a id="d-reward-original32768-frozen500-20261212"></a>
+
+### D 组：Reward原32768完整导出与冻结500验收
+
+原32768/256完整导出257117.0及独立产物评测257117.1各用单张RTX4090通过；144次完整长度前向，fallback0。531份张量载荷（含全部480份量化数组）同Native，两份500对完整评分文件SHA相同；准确率0.714、差值0、bootstrap区间[0,0]、Spearman1.0，原预算不变。归档传输257117.2用卡0，qh00另行回读全部成员并重算指标。D组20/20适用GPU项完成；5个CPU-only项保留不补测。适用记录的私有核心/SLEEF/Efficient Attention前置，不外推默认安装或L4。[验收证据](../support/evidence/d-reward-original32768-frozen500-20261212.md)
+
 <a id="d-reward-original32768-20261210"></a>
 
-### D 组：Reward原32768功能通过与质量失败
+### D 组历史记录：Reward原32768功能通过与质量失败
 
 Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。[证据](../support/evidence/d-reward-original32768-functional-quality-20261210.md)
 

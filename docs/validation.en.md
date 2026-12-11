@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 201 | 100 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 127 | 70 | 4 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -74,7 +74,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/llm/test_custom.py::TestCustom::test_custom_model` · [Reviewed evidence](../support/evidence/unit-review-20261206.en.md#nemotron)
 - `tests/export/test_quant.py::test_bert` · [Reviewed evidence](../docs/validation-d-export-bert-gptq-original-20261205.md)
 - `tests/export/test_quant.py::test_fp8` · [Reviewed evidence](../docs/validation-d-export-fp8-native-20261205.md)
-- `tests/export/test_quant.py::test_reward_model` · [Reviewed evidence](../docs/validation-d-export-reward-gptq-native-20261205.md)
+- `tests/export/test_quant.py::test_reward_model` · [Reviewed evidence](../support/evidence/d-reward-original32768-frozen500-20261212.en.md)
 - `tests/train/test_cls.py::test_llm` · [Reviewed evidence](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md)
 - `tests/train/test_sft.py::test_resume_from_checkpoint` · [Reviewed evidence](../support/evidence/a-sft-originals-20261208.md)
 - `tests/train/test_sft.py::test_template` · [Reviewed evidence](../support/evidence/a-sft-originals-20261208.md)
@@ -150,9 +150,15 @@ Original pytest L1 Native242461.0/Jittor244340.0 is retained. Candidate255918.0 
 
 The bounded 8192 export passes its functional L1 and unchanged frozen 500-pair quality budget; this does not certify the original 32768 profile. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. [Evidence](../support/evidence/d-reward-gptq-fixed-500-20261208.en.md)
 
+<a id="d-reward-original32768-frozen500-20261212"></a>
+
+### Group D: original 32768 Reward export and frozen500 acceptance
+
+Original 32768/256 export 257117.0 and independent artifact evaluation 257117.1 pass on one RTX 4090 each. All 144 full-length forwards complete with zero fallback. All 531 tensor payloads, including all 480 quantization arrays, match Native; both complete 500-pair score files have the same SHA. Accuracy is 0.714, delta 0, bootstrap interval [0,0], and Spearman 1.0 under the unchanged budget. Archive transfer 257117.2 uses zero GPUs; qh00 independently verifies all members and recomputes metrics. D has 20/20 applicable GPU nodes accepted; five CPU-only nodes are retained without retesting. Recorded private-core/SLEEF/Efficient-Attention prerequisites apply; no default-installation or L4 claim. [Evidence](../support/evidence/d-reward-original32768-frozen500-20261212.en.md)
+
 <a id="d-reward-original32768-20261210"></a>
 
-### Group D: original 32768 Reward functional pass and quality failure
+### Group D: historical original32768 functional pass and quality failure
 
 Native251902.0 and candidate253822.0 pass the unchanged 32768/256 export on one RTX4090 each. Independent frozen500 evaluation254034.0 fails: delta-0.006, CI[-0.028,0.016], below the unchanged lower bound-0.02. The 8192 pass remains separate; no additional full-node, default-install or performance credit. [Evidence](../support/evidence/d-reward-original32768-functional-quality-20261210.en.md)
 

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-GSPO-OFFICIAL-7B-20261124/shared-cuda13-v1/toolkit/nvidia/cu13/bin/nvcc",
+    "-shared",
+    "-Xcompiler=-fPIC",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++17",
+    "--expt-relaxed-constexpr",
+    "-arch=sm_89",
+    "-I/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/include",
+    "-I/tmp/d-reward-efficient-aten-20261212/cutlass/include",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/reward-approved-math-20261210/reward_efficient_attention_f16_r2_20261212.cu",
+    "-L/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-GSPO-OFFICIAL-7B-20261124/shared-cuda13-v1/toolkit/nvidia/cu13/lib",
+    "-lcudart",
+    "-o",
+    "/tmp/d-reward-efficient-aten-20261212/libd_reward_efficient_f16_r2.so"
+  ],
+  "cutlass_commit": "dc4817921edda44a549197ff3a9dcf5df0636e7b",
+  "kernel_header_sha256": "1b0c02f151dab946e59b8dfe047a3b0a6faee5481d9e37b2610ae11c2a174caf",
+  "gpu_used": 0
+}

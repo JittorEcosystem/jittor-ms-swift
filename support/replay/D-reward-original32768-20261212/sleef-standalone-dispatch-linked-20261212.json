@@ -1,0 +1,23 @@
+{
+  "file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/reward-approved-math-20261210/standalone-libs-20261212/libd_reward_sleef_pow_dispatch.so",
+  "sha256": "88e4e34e938e5bfccbabec460cfdbef8c283cbeb4a58476267d0f89b0cb888d0",
+  "command": [
+    "gcc",
+    "-shared",
+    "-fPIC",
+    "-O3",
+    "-ffp-contract=off",
+    "-Wl,--no-undefined",
+    "-I/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/assets/sleef-3.8-5a1d179-20261212/src/common",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/reward-approved-math-20261210/reward_sleef_pow_dispatch_20261212.c",
+    "/tmp/d-reward-sleef-3.8-standalone-20261212/src/libm/CMakeFiles/sleefavx512f.dir/sleefsimdsp.c.o",
+    "/tmp/d-reward-sleef-3.8-standalone-20261212/src/libm/CMakeFiles/sleefavx2.dir/sleefsimdsp.c.o",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/assets/sleef-3.8-5a1d179-20261212/src/libm/rempitab.c",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/assets/sleef-3.8-5a1d179-20261212/src/common/common.c",
+    "-o",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/reward-approved-math-20261210/standalone-libs-20261212/libd_reward_sleef_pow_dispatch.so",
+    "-lm"
+  ],
+  "dependencies": "\tlinux-vdso.so.1 (0x00007ffdd4553000)\n\tlibm.so.6 => /lib64/libm.so.6 (0x00007f5873326000)\n\tlibc.so.6 => /lib64/libc.so.6 (0x00007f587311b000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f5873439000)\n",
+  "gpu_used": 0
+}

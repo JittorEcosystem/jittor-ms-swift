@@ -490,6 +490,14 @@ def support(registry,titles,lock,english):
     lines += ['', ('[D logprobs original CUDA functions](validation.en.md#d-logprobs-original-cuda-20261209): native/Jittor originals and candidate returned fields pass in the recorded configuration; no independent probability-parity credit.' if english else '[D 组 logprobs CUDA 原函数](validation.md#d-logprobs-original-cuda-20261209)：双端原函数与候选返回字段在限定配置通过，不计独立概率数值对齐。')]
     lines += ['', ('[D Qwen1.5 GPTQ original two-prompt L2](validation.en.md#d-qwen15-original-l2-20261211): both complete original prompt arrays match Native bitwise in the recorded private CUDA configuration.' if english else '[D 组 Qwen1.5 GPTQ 原两提示完整 L2](validation.md#d-qwen15-original-l2-20261211)：限定私有 CUDA 配置下原两提示完整数组均与 Native 逐位一致。')]
     lines += ['', ('[D MiniMind2 original frozen-prompt L2](validation.en.md#d-minimind2-original-l2-20261211): retained original L1 and bitwise native parity for all6400 logits in the recorded private CUDA configuration.' if english else '[D 组 MiniMind2 原冻结提示完整 L2](validation.md#d-minimind2-original-l2-20261211)：保留原 L1，限定私有 CUDA 配置下6400个logits与独立Native逐位一致。')]
+    lines += ['', (
+        '[D Reward original 32768 export and frozen 500-pair L2](validation.en.md#d-reward-original32768-frozen500-20261212): '
+        'steps 257117.0/257117.1 pass on one RTX 4090; all 531 tensor payloads and the complete score file match Native bitwise. '
+        'D has 20/20 applicable GPU nodes accepted under their recorded configurations.'
+        if english else
+        '[D 组 Reward 原32768完整导出与冻结500对L2](validation.md#d-reward-original32768-frozen500-20261212)：'
+        '257117.0/257117.1单张RTX4090通过，531份张量载荷及完整评分文件逐位同Native；'
+        'D组20/20适用GPU项均按各自记录配置验收。')]
     return '\n'.join(lines)+'\n'
 
 def accepted_unit_totals(lock):
@@ -605,6 +613,8 @@ def unit_lines(registry,lock,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-reward-original32768-frozen500-20261212.md':
+            evidence = 'support/evidence/d-reward-original32768-frozen500-20261212.en.md'
         if english and evidence == 'support/evidence/d-vlm-awq-original-cuda-20261210.md':
             evidence = 'support/evidence/d-vlm-awq-original-cuda-20261210.en.md'
         if english and evidence == 'support/evidence/d-awq-original-cuda-20261210.md':
@@ -673,8 +683,27 @@ def unit_lines(registry,lock,english):
     lines += ['<a id="d-qwen15-original-l2-20261211"></a>', '', '### ' + ('Group D: Qwen1.5 GPTQ original two-prompt L2' if english else 'D 组：Qwen1.5 GPTQ 原两提示完整 L2'), '', ('Original pytest L1 Native242461.0/Jittor244340.0 is retained. Candidate255918.0 on one RTX4090 matches both151936-logit arrays bitwise to Native244952.0; zero fallback,168 genuine GPTQ layers,48 official Flash calls and57 SiLU guards pass. Original0.01/0.01 budget and task-private mean/rsqrt/RMS/SiLU/Flash configuration retained; no L3/L4 or default-install claim. ' if english else '复用原pytest L1 Native242461.0/Jittor244340.0。候选255918.0在单张RTX4090上完成原两提示，两组各151936个logits均逐位同Native244952.0；fallback0，168个真实GPTQ层、48次官方Flash调用，57项SiLU门禁通过。原0.01/0.01预算及私有mean/rsqrt/RMS/SiLU/Flash条件保留；不新增L3/L4或默认安装信用。') + '[' + ('Evidence' if english else '验收证据') + '](../support/evidence/' + qwen_file + ')', '']
     reward_file = 'd-reward-gptq-fixed-500-20261208.en.md' if english else 'd-reward-gptq-fixed-500-20261208.md'
     lines += ['<a id="d-reward-gptq-fixed-500-20261208"></a>', '', '### ' + ('Group D: bounded 8192 Reward GPTQ artifact L2' if english else 'D 组：限定8192的Reward GPTQ产物L2'), '', ('The bounded 8192 export passes its functional L1 and unchanged frozen 500-pair quality budget; this does not certify the original 32768 profile. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. ' if english else '限定8192产物通过该配置功能L1与原冻结500对质量预算；不覆盖原32768配置。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_file + ')', '']
+    reward_pass_file = 'd-reward-original32768-frozen500-20261212.en.md' if english else 'd-reward-original32768-frozen500-20261212.md'
+    lines += [
+        '<a id="d-reward-original32768-frozen500-20261212"></a>', '',
+        '### ' + ('Group D: original 32768 Reward export and frozen500 acceptance'
+                  if english else 'D 组：Reward原32768完整导出与冻结500验收'), '',
+        ('Original 32768/256 export 257117.0 and independent artifact evaluation 257117.1 pass on one RTX 4090 each. '
+         'All 144 full-length forwards complete with zero fallback. All 531 tensor payloads, including all 480 quantization arrays, '
+         'match Native; both complete 500-pair score files have the same SHA. Accuracy is 0.714, delta 0, bootstrap interval [0,0], '
+         'and Spearman 1.0 under the unchanged budget. Archive transfer 257117.2 uses zero GPUs; qh00 independently verifies '
+         'all members and recomputes metrics. D has 20/20 applicable GPU nodes accepted; five CPU-only nodes are retained without '
+         'retesting. Recorded private-core/SLEEF/Efficient-Attention prerequisites apply; no default-installation or L4 claim. '
+         if english else
+         '原32768/256完整导出257117.0及独立产物评测257117.1各用单张RTX4090通过；144次完整长度前向，fallback0。'
+         '531份张量载荷（含全部480份量化数组）同Native，两份500对完整评分文件SHA相同；准确率0.714、差值0、'
+         'bootstrap区间[0,0]、Spearman1.0，原预算不变。归档传输257117.2用卡0，qh00另行回读全部成员并重算指标。'
+         'D组20/20适用GPU项完成；5个CPU-only项保留不补测。适用记录的私有核心/SLEEF/Efficient Attention前置，'
+         '不外推默认安装或L4。')
+        + '[' + ('Evidence' if english else '验收证据') + '](../support/evidence/' + reward_pass_file + ')', '',
+    ]
     reward_original_file = 'd-reward-original32768-functional-quality-20261210.en.md' if english else 'd-reward-original32768-functional-quality-20261210.md'
-    lines += ['<a id="d-reward-original32768-20261210"></a>', '', '### ' + ('Group D: original 32768 Reward functional pass and quality failure' if english else 'D 组：Reward原32768功能通过与质量失败'), '', ('Native251902.0 and candidate253822.0 pass the unchanged 32768/256 export on one RTX4090 each. Independent frozen500 evaluation254034.0 fails: delta-0.006, CI[-0.028,0.016], below the unchanged lower bound-0.02. The 8192 pass remains separate; no additional full-node, default-install or performance credit. ' if english else 'Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_original_file + ')', '']
+    lines += ['<a id="d-reward-original32768-20261210"></a>', '', '### ' + ('Group D: historical original32768 functional pass and quality failure' if english else 'D 组历史记录：Reward原32768功能通过与质量失败'), '', ('Native251902.0 and candidate253822.0 pass the unchanged 32768/256 export on one RTX4090 each. Independent frozen500 evaluation254034.0 fails: delta-0.006, CI[-0.028,0.016], below the unchanged lower bound-0.02. The 8192 pass remains separate; no additional full-node, default-install or performance credit. ' if english else 'Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_original_file + ')', '']
     d_maxmemory_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
     lines += ['<a id="d-maxmemory-original-cuda-20261209"></a>', '', '### ' + ('Group D: original MaxMemory CUDA interaction' if english else 'D 组：原官方MaxMemory CUDA交互'), '', ('Native251944.0 and candidate251944.1 complete unchanged original CLI generation with two visible RTX4090 GPUs. All model parameters/forwards remain on logicalcuda:0 under the original sequential mapper; candidate fallback0. This is not a50GB hardware or distributed-compute claim. ' if english else '原函数Native251944.0与候选251944.1完整交互通过，实配两张RTX4090。原sequential映射将模型参数/前向放逻辑cuda:0，候选fallback0；不代表50GB物理显存或两卡分布计算。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_maxmemory_file + ')', '']
     d_nf4_file = 'd-vlm-nf4-original-cuda-20261209.en.md' if english else 'd-vlm-nf4-original-cuda-20261209.md'

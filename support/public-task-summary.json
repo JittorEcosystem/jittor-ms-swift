@@ -204,7 +204,7 @@
       },
       {
         "nodeid": "tests/export/test_quant.py::test_reward_model",
-        "evidence": "docs/validation-d-export-reward-gptq-native-20261205.md"
+        "evidence": "support/evidence/d-reward-original32768-frozen500-20261212.md"
       },
       {
         "nodeid": "tests/train/test_cls.py::test_llm",

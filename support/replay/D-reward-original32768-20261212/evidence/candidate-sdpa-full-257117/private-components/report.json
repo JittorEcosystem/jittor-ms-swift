@@ -1,0 +1,192 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "official_pass_credit": false,
+  "step": "257117.0",
+  "actual_gpus": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "stats": {
+    "cpu_pow_calls": 1,
+    "efficient_attention_calls": 1,
+    "cpu_pow_vector_width": 8,
+    "efficient_shared_bytes": 52224
+  },
+  "fallback": 0,
+  "records": {
+    "inv_freq": {
+      "name": "inv_freq",
+      "shape": [
+        64
+      ],
+      "dtype": "float32",
+      "device": "cpu",
+      "sha256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+      "native_sha256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+      "bitwise_equal": true
+    },
+    "qkv_output": {
+      "name": "qkv_output",
+      "shape": [
+        1,
+        32768,
+        4096
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "5e72d1a2ae28d60f80ecce7064f0287e9e24520ea3414ba13848f8958d307e0e",
+      "native_sha256": "5e72d1a2ae28d60f80ecce7064f0287e9e24520ea3414ba13848f8958d307e0e",
+      "bitwise_equal": true
+    },
+    "q_before_rope": {
+      "name": "q_before_rope",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "317887de2a38e15ad7e0b6bac50da3ccce035095ae0773ddbc075d23897b9d79",
+      "native_sha256": "317887de2a38e15ad7e0b6bac50da3ccce035095ae0773ddbc075d23897b9d79",
+      "bitwise_equal": true
+    },
+    "k_before_rope": {
+      "name": "k_before_rope",
+      "shape": [
+        1,
+        8,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "dc9532dbe3b791e1944d44600aacffbe2251a40c41899f11a607ee5c3cffa277",
+      "native_sha256": "dc9532dbe3b791e1944d44600aacffbe2251a40c41899f11a607ee5c3cffa277",
+      "bitwise_equal": true
+    },
+    "cos": {
+      "name": "cos",
+      "shape": [
+        1,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "9613ce8b1d3f16ed0017e99e766607d37465e3079805a2f53fb77d87d41b9165",
+      "native_sha256": "9613ce8b1d3f16ed0017e99e766607d37465e3079805a2f53fb77d87d41b9165",
+      "bitwise_equal": true
+    },
+    "sin": {
+      "name": "sin",
+      "shape": [
+        1,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "3a5e6c11d423eb9a6993995d9f234b31d0d6e29da4fb0c5da3bff2edd84e3d95",
+      "native_sha256": "3a5e6c11d423eb9a6993995d9f234b31d0d6e29da4fb0c5da3bff2edd84e3d95",
+      "bitwise_equal": true
+    },
+    "q_after_rope": {
+      "name": "q_after_rope",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "c8f3a8a5ce83d0b0d30c1db252a0fea8eac45525c4736c9cc50e2ddd593ff95b",
+      "native_sha256": "c8f3a8a5ce83d0b0d30c1db252a0fea8eac45525c4736c9cc50e2ddd593ff95b",
+      "bitwise_equal": true
+    },
+    "k_after_rope": {
+      "name": "k_after_rope",
+      "shape": [
+        1,
+        8,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "4453d47afb005b3f9eac5c088a452f1560832d58a837504f4095da3d30f2cec8",
+      "native_sha256": "4453d47afb005b3f9eac5c088a452f1560832d58a837504f4095da3d30f2cec8",
+      "bitwise_equal": true
+    },
+    "sdpa_q": {
+      "name": "sdpa_q",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "c8f3a8a5ce83d0b0d30c1db252a0fea8eac45525c4736c9cc50e2ddd593ff95b",
+      "native_sha256": "c8f3a8a5ce83d0b0d30c1db252a0fea8eac45525c4736c9cc50e2ddd593ff95b",
+      "bitwise_equal": true
+    },
+    "sdpa_k": {
+      "name": "sdpa_k",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "d9de8698f5d82eab7135b5b3b871f34e8772c97c0906f614546e6eaabd504e21",
+      "native_sha256": "d9de8698f5d82eab7135b5b3b871f34e8772c97c0906f614546e6eaabd504e21",
+      "bitwise_equal": true
+    },
+    "sdpa_v": {
+      "name": "sdpa_v",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "137a247a82d94b39ca8a74bf13048722e0179aee740a1a804bd3e4e40bdb5cf8",
+      "native_sha256": "137a247a82d94b39ca8a74bf13048722e0179aee740a1a804bd3e4e40bdb5cf8",
+      "bitwise_equal": true
+    },
+    "sdpa_output": {
+      "name": "sdpa_output",
+      "shape": [
+        1,
+        16,
+        32768,
+        128
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "e222acb055d0b52ce45a7f5950d3f0889689e7925111bf8a50262cf234e9568c",
+      "native_sha256": "e222acb055d0b52ce45a7f5950d3f0889689e7925111bf8a50262cf234e9568c",
+      "bitwise_equal": true
+    },
+    "wo_input": {
+      "name": "wo_input",
+      "shape": [
+        1,
+        32768,
+        2048
+      ],
+      "dtype": "float16",
+      "device": "cuda:0",
+      "sha256": "2a4289f43eb840c126159f7ab54658a0ebd432a54a2d9184f73a8ef59e37eed9",
+      "native_sha256": "2a4289f43eb840c126159f7ab54658a0ebd432a54a2d9184f73a8ef59e37eed9",
+      "bitwise_equal": true
+    }
+  }
+}

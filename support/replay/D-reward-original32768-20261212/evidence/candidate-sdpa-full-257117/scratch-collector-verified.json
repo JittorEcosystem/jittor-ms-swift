@@ -1,0 +1,54 @@
+{
+  "collector_source_sha256": "379609e68677801f1fa31ca11188a1f254fd4d8ac7bb216a25cd4ff83eaa04df",
+  "verified": true,
+  "job": "257117",
+  "archive": "/tmp/support-unit-sol-d-reward-exports-20261212/reward-export-257117.tar",
+  "archive_sha256": "92c464eba42f1b3bb104b8afd6eb897ad86d9993ebb5b3d8f3c02b3309a5e640",
+  "archive_bytes": 1166970880,
+  "source_artifact_dir": "/tmp/support-unit-sol-d-reward-export-257117/internlm2-1_8b-reward-gptq-int4",
+  "all_members_sha256_verified": true,
+  "files": {
+    "args.json": {
+      "bytes": 5671,
+      "sha256": "6e89a79006e2a3783793adc19f1a06730d69c78d8f8edd285fceb4b349a796b8"
+    },
+    "config.json": {
+      "bytes": 1476,
+      "sha256": "fc42b988b04e2cbb906738e437d68be3b69e4454e8afc86f2db5ca524b63ff05"
+    },
+    "configuration_internlm2.py": {
+      "bytes": 9042,
+      "sha256": "8b645f86e6a6bf9895eff775718fc85454da6c15c275bc28bf8fc54d1fc7f74c"
+    },
+    "model.safetensors": {
+      "bytes": 1165362261,
+      "sha256": "ca85f69b42ace6860f4243b13583b70cd9a5f6baf40267e020141e57b50c2fa1"
+    },
+    "modeling_internlm2.py": {
+      "bytes": 91781,
+      "sha256": "6e7256f52877137d3f21407dc587ba5496f2521d9130e9a74e8c134c17c075bf"
+    },
+    "quantize_config.json": {
+      "bytes": 447,
+      "sha256": "bcb96c7403428f7927e6d63853c6304cc5007a6c5772aa561ba548d23bcebbf3"
+    },
+    "special_tokens_map.json": {
+      "bytes": 731,
+      "sha256": "927ed8a28af81daa6e546771668c321eccc8c81dac98f0fe8c82c2524cc2b461"
+    },
+    "tokenization_internlm2.py": {
+      "bytes": 8806,
+      "sha256": "444d4c2b0da158e61c34b3c727943f0ad454770c74b307f4d881f03603335eef"
+    },
+    "tokenizer.model": {
+      "bytes": 1477754,
+      "sha256": "f868398fc4e05ee1e8aeba95ddf18ddcc45b8bce55d5093bead5bbf80429b48b"
+    },
+    "tokenizer_config.json": {
+      "bytes": 2590,
+      "sha256": "704d7b140b9afdea21e2092ff9eb8d688b0693e5bd2831a917d5bf154427efcc"
+    }
+  },
+  "storage_class": "qh00 node-local scratch; verification evidence retained in home",
+  "transfer_gpus": 0
+}
