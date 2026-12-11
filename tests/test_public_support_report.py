@@ -68,7 +68,10 @@ def test_official_unit_counts_do_not_include_example_configurations():
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         assert '96/634' in unit_row
         assert 'L1 127 · L2 70 · L3 4 · L4 20' in unit_row
-        assert unit_row.count('#fully-accepted-unit-tests') == 2
+        _, task_cell, cuda_cell, *_ = unit_row.split('|')
+        assert ('CPU / host fully accepted: 101' if english else 'CPU / 主机完整验收 101 项') in task_cell
+        assert 'CPU /' not in cuda_cell
+        assert unit_row.count('#fully-accepted-unit-tests') == 3
         assert '#abc-unit-acceptance-20261209' not in unit_row
         assert '#efg-unit-acceptance-20261209' not in unit_row
         assert '#c-bf16-injection-l2-cuda-20261209' not in unit_row
