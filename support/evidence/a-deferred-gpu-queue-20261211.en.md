@@ -37,3 +37,5 @@ Rank genuinely ready missing stages by card count, observed peak memory, depende
 The last completed 255396.0 used one RTX 4090 for the 219-token Native K projection diagnostic. It does not grant official L1/L2/L3/L4 acceptance or close the original training-batch numerical gap.
 
 Latest diagnostic is terminal:256155.0,one4090, complete gradients and masks byte-identical; legacy norm assertion and Job FAILED1:0 preserved. No official pass; defer the comparison-contract decision and continue other gaps.
+
+Queued: approved Qwen3 layer diagnostic **Job256229, requesting one4090**. Snapshot2026-12-11T13:00Z has no actual Step/allocated GPU count. Exact14assets and CLI were prechecked offline; each backend must reproduce old logits before comparing embedding,36blocks and final norm at37-token prefill/82-token cache. Historical38s/16m47s supports a35minute minimum backfill window, maximum still1hour. Inputs unchanged, accepted L1 not replayed, no new pass.
