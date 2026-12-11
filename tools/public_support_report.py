@@ -427,11 +427,12 @@ def support(registry,titles,lock,english):
     levels = ' · '.join(f'{level} {total[level]}' for level in ('L1', 'L2', 'L3', 'L4'))
     levels = f'{levels} passed' if english else f'{levels} 通过'
     validation = 'validation' + suffix + '.md'
-    cuda_cell = f'[{unit}]({validation}#fully-accepted-unit-tests)<br>[{levels}]({validation}#fully-accepted-unit-tests)'
     host = accepted['cpu_host']
     host_label = f'CPU / host fully accepted: {host}' if english else f'CPU / 主机完整验收 {host} 项'
+    summary_link = validation + '#fully-accepted-unit-tests'
+    cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (host_label, unit, levels))
     task_label = 'Unit tests' if english else '单测'
-    task_cell = f'[{task_label}](testing{suffix}.md)<br>[{host_label}]({validation}#fully-accepted-unit-tests)'
+    task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
                  + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
                  + status(None,english) + '](' + validation + '#unit-tests) |')
