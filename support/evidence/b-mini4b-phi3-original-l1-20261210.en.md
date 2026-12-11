@@ -14,3 +14,12 @@ The original model is `OpenGVLab/Mini-InternVL-Chat-4B-V1-5`. Both runs used BF1
 | L3 / L4 | Not applicable to the original source: no training/restoration or explicit performance threshold. Timing and memory serve scheduling only |
 
 Only this node's CUDA L1 record is added. Whole-node acceptance and `aggregate_full` counts do not increase. Default installation, this node's L2 and the full B inventory remain incomplete. Original logs, JUnit, device and loaded-core receipts, full model/media assets and earlier failures remain outside the repository. [Validation summary](../../docs/validation-b-mini4b-phi3-l1-20261210.en.md) · [中文](b-mini4b-phi3-original-l1-20261210.md).
+
+
+## Full original retest after the Embedding repair
+
+Step `254377.1` completes the same original pytest on one RTX 4090: 1 passed, no failure/error/skip, job and Step COMPLETED 0:0, fallback zero. The original model, image, requests and four input-ID sequences are retained; all 4,146,855,936 parameters remain CUDA/BF16. The approved boolean padding selection with an independent detached holder is the sole delta from tree3305, producing unpublished tree `8e831399d3b3b4f240f81723b9c08f1807b4a418` with the same C617 core. This is not an installable source release. Original test/helper/assertion bytes are unchanged, without forward/generate replacement or mathematical hooks.
+
+Before-repair steps254306.1/254306.2 show that padding32000 incorrectly promotes the candidate output from BF16 to FP32 for the real `[32020,3072]` weights and original `[1,1320]` IDs. Reusing that Native reference, step254338.1 matches forward values, public/physical dtype and controlled repeated-index/padding gradients exactly. All12 CUDA product cases in254338.2 pass with no skips or fallback across FP32/BF16/FP16, nonfinite/signed-zero values, module negative padding and existing finite max_norm behavior. All18 original asset files (8,294,481,852 bytes) receive full SHA validation before requesting the original-test GPU.
+
+New generated lengths are21/128/21/54; the image sequences diverge from reused Native at tokens12/16. Only L1 is revalidated. Component success and wording differences do not establish model L2; no new tolerance is invented. Original L3/L4 remain inapplicable, default installation remains uncertified, and neither the existing L1 nor complete-node count increases again. Earlier tree3305 results and failures remain retained.

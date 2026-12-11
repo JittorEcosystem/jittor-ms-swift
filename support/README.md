@@ -70,3 +70,7 @@
 ## D 组 Reward 原32768阶段更新
 
 - [原完整导出功能通过与新产物质量失败](evidence/d-reward-original32768-functional-quality-20261210.md) · [验证边界](../docs/validation-d-reward-original32768-20261210.md)。原32768/256已恢复，不授完整节点/默认安装验收，不重复计数。
+
+## 当前固定版本 B 组分类对齐原流程 L1
+
+- [完整原流程 CUDA L1](evidence/b-cls-alignment-original-l1-20261211.md) · [验证边界](../docs/validation-b-cls-alignment-l1-20261211.md)。单张 RTX 4090完成四个训练配置和八次推理，独立Native原例复用。本批只增L1，L2/L3未验收，完整接受与默认安装未认证。
