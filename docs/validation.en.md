@@ -400,6 +400,8 @@ The Native Omni image reference passed at 256447.0 (one RTX 4090, 1 passed / 0 s
 
 Qwen3block0replay256434.0(one4090)passes both full-model reference gates,reusingNative256380.0. Warm state explains the earlier Jittor replay-gate failure,which remains preserved. First equal-input output difference is2/37888BF16elements inK RMSNorm,maxabs0.03125. PosthocFP64agrees with candidate; NativeFP32reduction/rounding still requires investigation,noL2grant. A38accepted/70remaining unchanged.
 
+The Omni metadata fix is published and real processor/original-image preprocessing passed. Step256664.1 (one RTX4090) loaded all five shards, then stopped because five thinker parameters were FP32 instead of BF16; inference had not started. Original assertions and the dtype gate remain intact; candidate L1/L2 and complete-node counts are unchanged. See [frontend components and failure boundary](../support/evidence/b-omni-frontend-components-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

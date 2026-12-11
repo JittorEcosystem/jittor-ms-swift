@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-frontend-components-only",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "Qwen/Qwen2.5-Omni-7B",
+  "model_revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "candidate_source_tree": "300e5552ef9744805a2be7e62ce72cfd9d1f0f75",
+  "candidate_core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "metadata_source_publication": {
+    "PR": "https://github.com/King-Wood-Shen/jittor/pull/4",
+    "target_branch": "cuda",
+    "commit": "40ad8315dde493af7385a08aa1aa74ce246f99fa",
+    "all10files_read_back_byte_exact": true
+  },
+  "Slurm": {
+    "init_step": "256664.0",
+    "original_step": "256664.1",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "GPU_UUID": "GPU-3250e799-714f-2b11-3dab-5200f92d28f9",
+    "terminal_state": "FAILED",
+    "exit_code": "1:0"
+  },
+  "host_checks": {
+    "filesystem_shim_structure_passed": 24,
+    "wheel_sdist_and_wheel_extracted_deployment_passed": true,
+    "layout_and_generated_manifests_passed": true
+  },
+  "frontend": {
+    "complete": true,
+    "processor_class": "Qwen2_5OmniProcessor",
+    "image_processor_class": "Qwen2VLImageProcessorFast",
+    "torchvision_version": "2.11.0",
+    "torchvision_origin": "/tmp/b-cls-original-jittor-v3-253478/exclusive-runtime-cache/torch-runtime/site-packages/torchvision/__init__.py",
+    "pixel_values_shape": [
+      2916,
+      1176
+    ],
+    "image_grid_thw": [
+      [
+        1,
+        54,
+        54
+      ]
+    ],
+    "source_tree": "300e5552ef9744805a2be7e62ce72cfd9d1f0f75",
+    "official_credit": false
+  },
+  "preprocessing_tensor_device": "not recorded; no separate CUDA numerical credit",
+  "all5weight_shards_loaded": true,
+  "all_original_audio_modules_retained": true,
+  "all_parameters_materialized_on_CUDA0_before_dtype_gate": true,
+  "first_error": "harness physical dtype histogram mismatch after original model load;5thinkerparameters unexpectedlyFP32; exactnames not yet captured",
+  "dtype_gate": {
+    "Native_thinker_BF16_elements": 8931813888,
+    "candidate_thinker_BF16_elements": 8924899328,
+    "candidate_thinker_FP32_parameters": 5,
+    "candidate_thinker_FP32_elements": 6914560,
+    "original_strict_dtype_gate_retained": true
+  },
+  "fallback_count": 0,
+  "inference_started": false,
+  "OOM_proven": false,
+  "sampled_process_peak_MiB": 22212,
+  "memory_scope": "sampled lower bound during loading; not full inference peak or L4",
+  "Native_reference_reused": "256447.0",
+  "official_candidate_L1_PASS": false,
+  "official_candidate_L2_PASS": false,
+  "whole_node_accepted": false,
+  "acceptance_counts_changed": false,
+  "default_install_validated": false,
+  "raw_archive": {
+    "id": "omni-vision-candidate-v3-256664",
+    "all42files_SHA256_verified": true,
+    "files": 42,
+    "bytes": 10408749,
+    "raw_files_retained_privately": true
+  },
+  "selected_evidence_SHA256": {
+    "runtime-end.json": "4631348f01bad753fef5c5b587203f903d395db3d04b112629a32411ba312394",
+    "real-processor-precheck.json": "559377aa3432c4885f8aab4ff1e31584141f81dd21c34a51fc5a078e5c210795",
+    "official-original.xml": "c43eb34d4383cfed99ff079b4464f317037c6769bb51d8ba56292194ffa70a09",
+    "torchvision-after-source.json": "b6da9bed6d214a0ab73ee2ba166865a61e2bb5436d6d278189ab1a633482cc15"
+  }
+}

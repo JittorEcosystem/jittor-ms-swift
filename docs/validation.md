@@ -400,6 +400,8 @@ Omni图片原例的Native参考256447.0已通过（1张RTX4090、1passed/0skip�
 
 Qwen3第0块最小复现256434.0（单4090）已通过两端整模型参考门禁，复用Native256380.0；预热状态解释了旧Jittor重放门禁失败，旧失败保留。首个同输入输出差异为K RMSNorm的2／37888个BF16元素，最大差0.03125；FP64事后值与候选一致，仍需核对Native FP32归约／舍入，未授L2。A38及剩余70不变。
 
+Omni 元数据修复已发布，实际处理器及原图预处理通过；256664.1（1张RTX4090）加载全部五分片后因5个thinker参数FP32/BF16不符而停止，尚未推理。原断言与dtype门禁保留，不增加候选L1/L2或完整节点计数。见[前端组件及失败边界](../support/evidence/b-omni-frontend-components-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
