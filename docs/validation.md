@@ -126,6 +126,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 复用 Native242260.0/Jittor243323.0 的原 pytest L1。候选255838.1在单张RTX4090上完成原25token FP16提示，6400个logits与Native242345.0逐位一致，fallback0，原0.01/0.01预算不变；57项SiLU CUDA门禁均通过。保留任务私有RMS/SiLU/官方Flash配置边界；L3不适用，不新增L4或默认安装信用。[验收证据](../support/evidence/d-minimind2-original-l2-20261211.md)
 
+<a id="d-qwen15-original-l2-20261211"></a>
+
+### D 组：Qwen1.5 GPTQ 原两提示完整 L2
+
+复用原pytest L1 Native242461.0/Jittor244340.0。候选255918.0在单张RTX4090上完成原两提示，两组各151936个logits均逐位同Native244952.0；fallback0，168个真实GPTQ层、48次官方Flash调用，57项SiLU门禁通过。原0.01/0.01预算及私有mean/rsqrt/RMS/SiLU/Flash条件保留；不新增L3/L4或默认安装信用。[验收证据](../support/evidence/d-qwen15-original-l2-20261211.md)
+
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
 ### D 组：限定8192的Reward GPTQ产物L2
@@ -314,11 +320,11 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | A | 8 | 36 | 44 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
-| D | 5 | 18 | 23 | 25 |
+| D | 5 | 19 | 24 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 3 | 3 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **合计** | **101** | **93** | **194** | **634** |
+| **合计** | **101** | **94** | **195** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 

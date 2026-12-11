@@ -1,0 +1,111 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen1_5",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "schema_version": 1,
+  "status": "passed_recorded_private_configuration",
+  "model": "Qwen/Qwen1.5-0.5B-Chat-GPTQ-Int4",
+  "model_revision": "1f356c3c37d8d887f177adb4432743f20ad394ad",
+  "weight_sha256": "f91df20a46835c4544005b2c40f49aa11982039478a17cf85dde5c93daea643b",
+  "levels": {
+    "L1": "passed_reused",
+    "L2": "passed_original_two_frozen_prompts",
+    "L3": "not_applicable_inference",
+    "L4": "not_applicable_no_requested_benchmark"
+  },
+  "L1_reused": [
+    {
+      "step": "242461.0",
+      "junit_sha256": "f710cc6c0334ae7b8ed303aeea36bd386b32ed81c21595205468471320f11493",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0,
+      "inference_outputs": 4,
+      "parameter_devices": {
+        "cuda:0": 50
+      },
+      "quantized_layers": 168,
+      "allocated_gpus": 1
+    },
+    {
+      "step": "244340.0",
+      "junit_sha256": "48b65e196914d44334fdfc5f2a961eecf445fc146b94a9af65c2ed61ca770edc",
+      "tests": 1,
+      "failures": 0,
+      "skipped": 0,
+      "inference_outputs": 4,
+      "parameter_devices": {
+        "cuda:0": 50
+      },
+      "quantized_layers": 168,
+      "allocated_gpus": 1
+    }
+  ],
+  "L2": {
+    "step": "255918.0",
+    "reference_step": "244952.0",
+    "actual_gpus": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "physical_gpu": "1",
+    "logical_gpu": "cuda:0",
+    "atol": 0.01,
+    "rtol": 0.01,
+    "quantized_layers": 168,
+    "fallback": 0,
+    "full_forward_flash_calls": 48,
+    "rows": [
+      {
+        "prompt": "first",
+        "tokens": 20,
+        "input_ids_sha256": "3fee5ce9cb72a9b13f92319b6f5156e2583a5d8ad6cdf5b3cff0752d7a0faea0",
+        "elements": 151936,
+        "candidate_sha256": "697eedbbe947231bf9653bdfd88a03713177d7cd2b8d589d8bc6a7586197c1ae",
+        "native_sha256": "697eedbbe947231bf9653bdfd88a03713177d7cd2b8d589d8bc6a7586197c1ae",
+        "all_finite": true,
+        "bitwise_equal": true,
+        "max_abs": 0,
+        "over_budget": 0
+      },
+      {
+        "prompt": "second",
+        "tokens": 43,
+        "input_ids_sha256": "470a7fd7ce3d9628f4eb1fa8790f9f0f6b3ca5416976c4e7061a86840da31afc",
+        "elements": 151936,
+        "candidate_sha256": "f1756812578eab370884b421cbcfa1e900891e896d92ad811bbb183d891ebb7d",
+        "native_sha256": "f1756812578eab370884b421cbcfa1e900891e896d92ad811bbb183d891ebb7d",
+        "all_finite": true,
+        "bitwise_equal": true,
+        "max_abs": 0,
+        "over_budget": 0
+      }
+    ]
+  },
+  "SiLU_CUDA_gate": {
+    "step": "255918.0",
+    "cases": 57,
+    "all_pass": true,
+    "frozen_exact_cases": 18,
+    "extreme_gradient_and_autocast": true
+  },
+  "private_source": {
+    "label": "qwen15",
+    "parent": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/qwen15-mean-rsqrt-r3-1adf60-20261210",
+    "core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/qwen15-silu-unified-1adf60-20261211-r2",
+    "files": {
+      "python/jittor/nn/functional/activation.py": {
+        "before_sha256": "2b5bb094a4b1865260ad78b119d1b140dffdeb1c5f445ac17dbb32c6fad6cbf5",
+        "after_sha256": "feac8d2956cf2b65cd8b52f2a90a7207a7c739a283e9e774539fd7f28a434adb"
+      },
+      "src/bindings/pyjt/py_module_call.cc": {
+        "before_sha256": "955efdda11d382780b3860fd750d2ee330d62fdad7eefc60b18f9f3dab8db8c1",
+        "after_sha256": "40b6ac0dcaed196c965c5930d961fc88ba380bc780af499aacd859fb55ac1292"
+      }
+    },
+    "authorization": "Latest user instruction in current conversation: 不要参考之前的md，就这个对话解决全部问题",
+    "scope": "D-private CUDA narrow SiLU Python division and native module shortcut fallback",
+    "created_utc": "2026-12-11T10:03:45.234964Z",
+    "copied_from": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/qwen15-silu-unified-1adf60-20261211",
+    "revision": "r2_stable_opmath_gradient_and_FP32_autocast",
+    "patch": "d-qwen15-silu-unified-20261211.patch"
+  },
+  "scope": "Recorded task-private configuration; original pytest L1 and Native reference reused; no default-installation claim"
+}

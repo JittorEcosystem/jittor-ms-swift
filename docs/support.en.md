@@ -174,4 +174,6 @@ The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is c
 
 [D logprobs original CUDA functions](validation.en.md#d-logprobs-original-cuda-20261209): native/Jittor originals and candidate returned fields pass in the recorded configuration; no independent probability-parity credit.
 
+[D Qwen1.5 GPTQ original two-prompt L2](validation.en.md#d-qwen15-original-l2-20261211): both complete original prompt arrays match Native bitwise in the recorded private CUDA configuration.
+
 [D MiniMind2 original frozen-prompt L2](validation.en.md#d-minimind2-original-l2-20261211): retained original L1 and bitwise native parity for all6400 logits in the recorded private CUDA configuration.

@@ -126,6 +126,12 @@ Four original nodes pass on native and Jittor with CUDA parameters/logits and ze
 
 Original pytest L1 is reused from Native242260.0/Jittor243323.0. Candidate255838.1 on one RTX4090 matches all6400 logits of the original25-token FP16 prompt bitwise to Native242345.0, with zero fallback and unchanged0.01/0.01 budget. All57 SiLU CUDA guards pass. The task-private RMS/SiLU/official-Flash configuration is recorded; L3 is inapplicable and no L4 or default-installation claim is added. [Evidence](../support/evidence/d-minimind2-original-l2-20261211.en.md)
 
+<a id="d-qwen15-original-l2-20261211"></a>
+
+### Group D: Qwen1.5 GPTQ original two-prompt L2
+
+Original pytest L1 Native242461.0/Jittor244340.0 is retained. Candidate255918.0 on one RTX4090 matches both151936-logit arrays bitwise to Native244952.0; zero fallback,168 genuine GPTQ layers,48 official Flash calls and57 SiLU guards pass. Original0.01/0.01 budget and task-private mean/rsqrt/RMS/SiLU/Flash configuration retained; no L3/L4 or default-install claim. [Evidence](../support/evidence/d-qwen15-original-l2-20261211.en.md)
+
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
 ### Group D: bounded 8192 Reward GPTQ artifact L2
@@ -314,11 +320,11 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | A | 8 | 36 | 44 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
-| D | 5 | 18 | 23 | 25 |
+| D | 5 | 19 | 24 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 3 | 3 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **93** | **194** | **634** |
+| **Total** | **101** | **94** | **195** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
