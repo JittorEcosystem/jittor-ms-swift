@@ -404,6 +404,8 @@ The companion L4 result for these four parameterized nodes covers only 2×512×3
 
 Qwen3-4B layer diagnostic256229.0(one4090) completes; each backend reproduces its old logits byte-for-byte. Embeddings agree and the first difference is block0(37-token maxabs0.015625,relativeL2 0.002858). This locates a boundary, not an operator defect or L2 acceptance; originalL1 reused,A38accepted/70remaining unchanged. See [layer-boundary evidence](../support/evidence/a-qwen3-layer-boundary-20261211.en.md).
 
+The Native Omni image reference passed at 256447.0 (one RTX 4090, 1 passed / 0 skips), completing both default/jinja greeting and image requests with audio=True, talker and FP32 token2wav retained; all parameters were on cuda:0. Candidate execution and independent L2 remain incomplete, so level and complete-node counts do not change. See the [Native reference evidence](../support/evidence/b-omni-vision-native-reference-20261211.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

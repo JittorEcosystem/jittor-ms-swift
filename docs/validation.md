@@ -404,6 +404,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 Qwen3-4B分层诊断256229.0（单4090）完成，两端均逐字节复现各自旧logits；embedding一致，首差为第0块（37-token最大差0.015625，相对L2为0.002858）。仅定位边界，未判定算子错误或授予L2；原L1复用，A38及剩余70不变。见[分层首差证据](../support/evidence/a-qwen3-layer-boundary-20261211.md)。
 
+Omni图片原例的Native参考256447.0已通过（1张RTX4090、1passed/0skip），默认/jinja两套问候和图片请求完整执行；保留audio=True、talker及FP32 token2wav，全部参数cuda:0。候选与独立L2未完成，本阶段不增加各等级或完整节点计数。见[Native参考证据](../support/evidence/b-omni-vision-native-reference-20261211.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
