@@ -120,6 +120,12 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。[配置与证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
 
+<a id="d-minimind2-original-l2-20261211"></a>
+
+### D 组：MiniMind2 原冻结提示完整 L2
+
+复用 Native242260.0/Jittor243323.0 的原 pytest L1。候选255838.1在单张RTX4090上完成原25token FP16提示，6400个logits与Native242345.0逐位一致，fallback0，原0.01/0.01预算不变；57项SiLU CUDA门禁均通过。保留任务私有RMS/SiLU/官方Flash配置边界；L3不适用，不新增L4或默认安装信用。[验收证据](../support/evidence/d-minimind2-original-l2-20261211.md)
+
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
 ### D 组：限定8192的Reward GPTQ产物L2
@@ -308,11 +314,11 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 | A | 8 | 36 | 44 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
-| D | 5 | 17 | 22 | 25 |
+| D | 5 | 18 | 23 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 3 | 3 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **合计** | **101** | **92** | **193** | **634** |
+| **合计** | **101** | **93** | **194** | **634** |
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 

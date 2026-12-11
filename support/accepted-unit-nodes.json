@@ -220,7 +220,8 @@
         "tests/infer/test_sglang.py::test_eval",
         "tests/export/test_quant.py::test_audio_quant",
         "tests/export/test_quant.py::test_llm_quant",
-        "tests/export/test_quant.py::test_vlm_quant"
+        "tests/export/test_quant.py::test_vlm_quant",
+        "tests/test_align/test_template/test_llm.py::test_minimind"
       ]
     },
     "E": {

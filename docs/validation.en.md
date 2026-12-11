@@ -120,6 +120,12 @@ Both backends pass original CUDA assertions with zero Jittor fallback. The contr
 
 Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. [Configuration and evidence](../support/evidence/d-infer-cli-stream-cuda-20261208.en.md)
 
+<a id="d-minimind2-original-l2-20261211"></a>
+
+### Group D: MiniMind2 original frozen-prompt L2
+
+Original pytest L1 is reused from Native242260.0/Jittor243323.0. Candidate255838.1 on one RTX4090 matches all6400 logits of the original25-token FP16 prompt bitwise to Native242345.0, with zero fallback and unchanged0.01/0.01 budget. All57 SiLU CUDA guards pass. The task-private RMS/SiLU/official-Flash configuration is recorded; L3 is inapplicable and no L4 or default-installation claim is added. [Evidence](../support/evidence/d-minimind2-original-l2-20261211.en.md)
+
 <a id="d-reward-gptq-fixed-500-20261208"></a>
 
 ### Group D: bounded 8192 Reward GPTQ artifact L2
@@ -308,11 +314,11 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 | A | 8 | 36 | 44 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
-| D | 5 | 17 | 22 | 25 |
+| D | 5 | 18 | 23 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 3 | 3 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **92** | **193** | **634** |
+| **Total** | **101** | **93** | **194** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 

@@ -1,0 +1,88 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_minimind",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "gongjy/MiniMind2",
+  "model_revision": "7f766192e51e906828bf982f54d5cf0537f6c69e",
+  "weight_sha256": "71d2a54d625bb1a91bcde6a146f1bc32afe62ea1f7d067a8ffe4ee7dc810dee4",
+  "SiLU_CUDA_gate": {
+    "step": "255838.1",
+    "cases": 57,
+    "all_pass": true,
+    "frozen_exact_cases": 18,
+    "extreme_gradient_and_autocast": true
+  },
+  "levels": {
+    "L1": "passed_reused",
+    "L2": "passed_original_frozen25token_prompt",
+    "L3": "not_applicable_inference",
+    "L4": "not_applicable_no_requested_benchmark"
+  },
+  "scope": "Recorded task-private configuration; original pytest L1 and Native reference reused; no default-install or other-prompt claim",
+  "schema_version": 1,
+  "status": "passed_recorded_private_configuration",
+  "L2": {
+    "step": "255838.1",
+    "reference_step": "242345.0",
+    "actual_gpus": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "prompt_tokens": 25,
+    "logits": 6400,
+    "input_ids_sha256": "4b064a1603b37a8e5cfc6f95c41f588c6e3c4ab484114e17b0bdf904261a0cd4",
+    "mask_sha256": "9060d7baa74e0778cf6c0a534a56f8e914c6e6118c28b9328dfbc42962fa69c5",
+    "candidate_file_sha256": "1eeccc44842eff42cb1630afa1a6c059586cb38e3f8b27613fd98f60a5705505",
+    "native_file_sha256": "1eeccc44842eff42cb1630afa1a6c059586cb38e3f8b27613fd98f60a5705505",
+    "all_finite": true,
+    "bitwise_equal": true,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "over_budget": 0,
+    "max_abs": 0.0,
+    "fallback": 0,
+    "full_forward_flash_calls": 16
+  },
+  "L1_reused": [
+    {
+      "step": "242260.0",
+      "junit_sha256": "562551765b4ef88707acbb3619367b8f9804d620a3b68e3357c8e7e909e6a70a",
+      "original_template_assertion_pass": true,
+      "parameter_devices": {
+        "cuda:0": 146
+      },
+      "allocated_gpus": 1
+    },
+    {
+      "step": "243323.0",
+      "junit_sha256": "4cd59666f7553cff7c055fc82fa529e2f8956a35e06b18e871ec1bfcd0389b2b",
+      "original_template_assertion_pass": true,
+      "parameter_devices": {
+        "cuda:0": 146
+      },
+      "allocated_gpus": 1
+    }
+  ],
+  "private_source": {
+    "parent_label": "minimind-aten768-rms-38696f73-20261211",
+    "runtime_label": "minimind-silu-unified-38696f73-20261211-r2",
+    "changed_files": {
+      "python/jittor/nn/functional/activation.py": {
+        "before_sha256": "2b5bb094a4b1865260ad78b119d1b140dffdeb1c5f445ac17dbb32c6fad6cbf5",
+        "after_sha256": "feac8d2956cf2b65cd8b52f2a90a7207a7c739a283e9e774539fd7f28a434adb"
+      },
+      "src/bindings/pyjt/py_module_call.cc": {
+        "before_sha256": "8d7cd9c5d8fa4eb2917f49e77ec4554d75850da17b62d5909a378414c9448989",
+        "after_sha256": "97cbb9680b0e24df60716468ab5e0a10340249f97676890b7bb2cbe7a9776eb5"
+      }
+    },
+    "patch": "d-minimind2-silu-unified-20261211.patch",
+    "prerequisites": [
+      "ATen-order 768-column RMS protocol",
+      "official FlashAttention 060c9188, Cutlass dc481792, sm89, FP16, head_dim96, UNFUSE_FMA, no fast-math",
+      "task-private MiniMind registry alias to llama and exact offline model resolution"
+    ],
+    "default_installation_claim": false
+  },
+  "historical_failures_retained": {
+    "255169.1": "original L2 failed1/6400 before SiLU repair",
+    "255816.1": "frozen activation paths aligned but extreme-gradient and FP32 autocast gates failed; original full L2 not run"
+  }
+}
