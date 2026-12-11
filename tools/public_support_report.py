@@ -350,22 +350,6 @@ def unit_totals(unit):
     return total
 
 
-def c_unit_coverage():
-    """Show the reviewed C scope independently of aggregate CUDA L1 counts."""
-    accepted = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
-    receipt = json.loads((ROOT / 'support/evidence/c-bf16-injection-l2-cuda-20261209.json').read_text())
-    counts = receipt['accepted_C']
-    group = accepted['groups']['C']
-    cuda, host = len(group['cuda']), len(group['cpu_host'])
-    if (receipt['upstream_commit'] != accepted['upstream_commit']
-            or cuda != counts['cuda'] or host != counts['cpu_host']
-            or cuda + host != counts['unique']
-            or counts['scope'] > accepted['collected']['C']
-            or cuda + host + counts['official_skip'] + counts['gpu_missing'] != counts['scope']):
-        raise ValueError('C coverage summary differs from reviewed node inventory')
-    return counts
-
-
 def status(record,english):
     if not record:return LABELS['unverified'][int(english)]
     text=LABELS[record['status']][int(english)]
@@ -437,24 +421,13 @@ def support(registry,titles,lock,english):
             if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行时长预算，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
-    unit = ('All groups partially verified · CUDA L1 ' + str(total['L1']) + ' nodes'
-            if english else '全库部分验证 · CUDA L1 ' + str(total['L1']) + ' 节点')
-    c = c_unit_coverage()
-    gpu_total = c['cuda'] + c['gpu_missing']
-    if english:
-        progress = 'complete' if not c['gpu_missing'] else 'in progress'
-        c_label = f"C (bounded source): GPU {c['cuda']}/{gpu_total} {progress}; host {c['cpu_host']}; official skips {c['official_skip']}"
-        abc_label, efg_label = 'A/B/C acceptance ledger', 'E/F/G acceptance ledger'
-    else:
-        progress = '已完成' if not c['gpu_missing'] else '进行中'
-        c_label = f"C 组（限定源码）：GPU {c['cuda']}/{gpu_total} {progress}；主机 {c['cpu_host']}；官方跳过 {c['official_skip']}"
-        abc_label, efg_label = 'A/B/C 组验收台账', 'E/F/G 组验收台账'
+    accepted = accepted_unit_totals(lock)
+    coverage = f"{accepted['cuda']}/{accepted['collected']}"
+    unit = f'CUDA fully accepted {coverage}' if english else f'CUDA 完整验收 {coverage} 项'
+    levels = ' · '.join(f'{level} {total[level]}' for level in ('L1', 'L2', 'L3', 'L4'))
+    levels = f'{levels} passed' if english else f'{levels} 通过'
     validation = 'validation' + suffix + '.md'
-    cuda_cell = '<br>'.join([
-        f'[{unit}]({validation}#unit-tests)',
-        f'[{c_label}]({validation}#c-bf16-injection-l2-cuda-20261209)',
-        f'[{abc_label}]({validation}#abc-unit-acceptance-20261209) · [{efg_label}]({validation}#efg-unit-acceptance-20261209)',
-    ])
+    cuda_cell = f'[{unit}]({validation}#fully-accepted-unit-tests)<br>[{levels}]({validation}#fully-accepted-unit-tests)'
     lines.append('| [' + ('Unit tests' if english else '单测') + '](testing' + suffix + '.md) | '
                  + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
                  + status(None,english) + '](' + validation + '#unit-tests) |')
@@ -514,25 +487,13 @@ def support(registry,titles,lock,english):
     lines += ['', ('[D MiniMind2 original frozen-prompt L2](validation.en.md#d-minimind2-original-l2-20261211): retained original L1 and bitwise native parity for all6400 logits in the recorded private CUDA configuration.' if english else '[D 组 MiniMind2 原冻结提示完整 L2](validation.md#d-minimind2-original-l2-20261211)：保留原 L1，限定私有 CUDA 配置下6400个logits与独立Native逐位一致。')]
     return '\n'.join(lines)+'\n'
 
-def accepted_unit_lines(lock, english):
+def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
         raise ValueError('Complete unit inventory differs from its upstream revision or groups')
     sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
     seen = set()
-    totals = [0, 0, 0, 0]
-    lines = [
-        '<a id="fully-accepted-unit-tests"></a>',
-        '',
-        '### ' + ('Fully accepted official unit tests' if english else '完整验收通过的官方单测'),
-        '',
-        ('Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. The table follows the current seven-group ownership. Of 639 assigned IDs, 634 were collected and five remain collection-blocked.'
-         if english else '每个固定上游 pytest 用例 ID 只计一次。适用的验收等级均需通过，不适用的等级以原例源码和测试目的为依据。上方 CUDA L1 数统计已发布批次的原例执行，下表按当前七组责任归属统计。639 个责任标识中，634 个已收集，5 个收集受阻。'),
-        '',
-        ('| Group | CPU / host | CUDA | Fully accepted | Collected |'
-         if english else '| 组别 | CPU / host | CUDA | 完整验收通过 | 已收集 |'),
-        '|---|---:|---:|---:|---:|',
-    ]
+    totals = {'collected': sum(data['collected'].values()), 'cpu_host': 0, 'cuda': 0}
     for group, devices in data['groups'].items():
         if set(devices) != {'cpu_host', 'cuda'}:
             raise ValueError('Invalid complete unit device categories')
@@ -546,15 +507,32 @@ def accepted_unit_lines(lock, english):
         count, collected = cpu + cuda, data['collected'][group]
         if count > collected:
             raise ValueError('Complete unit count exceeds the collected inventory')
-        values = [cpu, cuda, count, collected]
-        totals = [total + value for total, value in zip(totals, values)]
-        lines.append('| ' + group + ' | ' + ' | '.join(map(str, values)) + ' |')
-    lines.append('| **' + ('Total' if english else '合计') + '** | '
-                 + ' | '.join('**' + str(value) + '**' for value in totals) + ' |')
-    lines += ['', '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
-              + '](../support/accepted-unit-nodes.json)', '']
-    d_scope_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
-    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
+        totals['cpu_host'] += cpu
+        totals['cuda'] += cuda
+    return totals
+
+
+def accepted_unit_lines(lock, levels, english):
+    accepted = accepted_unit_totals(lock)
+    collected, host, cuda = (accepted[key] for key in ('collected', 'cpu_host', 'cuda'))
+    values = [collected, host + cuda, cuda, host, *(levels[level] for level in ('L1', 'L2', 'L3', 'L4'))]
+    lines = [
+        '<a id="fully-accepted-unit-tests"></a>',
+        '',
+        '### ' + ('Official unit test progress' if english else '官方单测总进度'),
+        '',
+        ('| Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |'
+         if english else '| 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |'),
+        '|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| ' + ' | '.join(map(str, values)) + ' |',
+        '',
+        ('The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.'
+         if english else '总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。'),
+        '',
+        '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
+        + '](../support/accepted-unit-nodes.json)',
+        '',
+    ]
     return lines
 
 
@@ -595,14 +573,15 @@ def reviewed_unit_notes():
     return data
 
 
-def unit_lines(registry,english):
+def unit_lines(registry,lock,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
     reviewed_c=reviewed_c_unit_sections()
     notes=reviewed_unit_notes()
     language='en' if english else 'zh'
     total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
-    lines=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
+    lines=accepted_unit_lines(lock, total, english)
+    lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
            '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
            '| AMD / ROCm | — | '+LABELS['unverified'][int(english)]+' | — | '+('No selected nodes' if english else '尚无选定节点')+' |',
@@ -759,7 +738,8 @@ def unit_lines(registry,english):
     sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
     sync_label = 'Latest seven-group verification records' if english else '七组最新验证记录'
     lines += [f'[{sync_label}](../support/evidence/{sync_file})', '']
-    lines += [''] + accepted_unit_lines(json.loads((ROOT / 'upstream/lock.json').read_text()), english)
+    d_scope_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
+    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
     lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md).' if english else '原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; full row open' if english else '等级有交集；整行仍未验收')+' |')
@@ -789,7 +769,7 @@ def validation(registry,titles,lock,english):
            ('CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. Acceptance follows each fixed upstream example and explicitly requested configuration; optional extensions do not block completion. No task status is promoted from the policy change alone. See [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在原记录中。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项。仅改变规则不提升任务状态。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
-    lines+=unit_lines(registry,english)
+    lines+=unit_lines(registry,lock,english)
     details=load_details(set(titles))
     limits = cuda_4090_limits(titles)
     for key,title in titles.items():

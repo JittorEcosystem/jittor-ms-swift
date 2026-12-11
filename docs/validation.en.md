@@ -12,6 +12,18 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 ## Unit tests
 
+<a id="fully-accepted-unit-tests"></a>
+
+### Official unit test progress
+
+| Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 634 | 197 | 96 | 101 | 127 | 70 | 4 | 20 |
+
+The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
+
+[Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
@@ -307,26 +319,6 @@ All150 independent original operands pass under the reviewed FP32 precision cont
 Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. [Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.en.md)
 
 [Latest seven-group verification records](../support/evidence/seven-group-unit-sync-20261209.en.md)
-
-
-<a id="fully-accepted-unit-tests"></a>
-
-### Fully accepted official unit tests
-
-Each pinned pytest node ID is counted once. Applicable levels must pass. Levels can be inapplicable based on the original source and test purpose. The CUDA L1 count above tracks original-test execution in the selected public batches. The table follows the current seven-group ownership. Of 639 assigned IDs, 634 were collected and five remain collection-blocked.
-
-| Group | CPU / host | CUDA | Fully accepted | Collected |
-|---|---:|---:|---:|---:|
-| A | 8 | 38 | 46 | 141 |
-| B | 25 | 2 | 27 | 131 |
-| C | 63 | 33 | 96 | 103 |
-| D | 5 | 19 | 24 | 25 |
-| E | 0 | 0 | 0 | 75 |
-| F | 0 | 3 | 3 | 103 |
-| G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **96** | **197** | **634** |
-
-[Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
 D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. [Scope and evidence](../support/evidence/d-maxmemory-original-cuda-20261209.en.md)
 

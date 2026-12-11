@@ -58,23 +58,20 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.count('<a id="unit-execution-') == 19
         assert '| NVIDIA / CUDA | 127' in first
         assert 'L1 127, L2 70, L3 4, L4 20' in first
-        assert '| F | 0 | 3 | 3 | 103 |' in first
-        assert '| G | 0 | 1 | 1 | 56 |' in first
-        assert '| **101** | **96** | **197** | **634** |' in first
+        summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
+        assert '| 634 | 197 | 96 | 101 | 127 | 70 | 4 | 20 |' in summary
+        assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
-        validation_file = 'validation.en.md' if english else 'validation.md'
         ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
-        assert f'({validation_file}#efg-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
-        assert f'({validation_file}#abc-unit-acceptance-20261209)' in report.support(registry, titles, lock, english)
         matrix = report.support(registry, titles, lock, english)
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
-        assert unit_row.count('<br>') == 2
-        assert 'CUDA L1 127' in unit_row
-        assert ('GPU 33/33 complete; host 63; official skips 5' if english
-                else 'GPU 33/33 已完成；主机 63；官方跳过 5') in unit_row
-        assert ('C (bounded source)' if english else 'C 组（限定源码）') in unit_row
-        assert '#c-topk4-cuda-20261208' not in unit_row
+        assert '96/634' in unit_row
+        assert 'L1 127 · L2 70 · L3 4 · L4 20' in unit_row
+        assert unit_row.count('#fully-accepted-unit-tests') == 2
+        assert '#abc-unit-acceptance-20261209' not in unit_row
+        assert '#efg-unit-acceptance-20261209' not in unit_row
+        assert '#c-bf16-injection-l2-cuda-20261209' not in unit_row
         assert '<a id="c-topk4-cuda-20261208"></a>' in first
 
         assert f'(../support/{ledger_file}#abc-unit-acceptance)' in first
