@@ -24,8 +24,8 @@ The 30 exclusions include different upstream/host/control-flow conditions; they 
 | `test_cls.py::test_llm` | New L2 collector awaits confirmation; current saved_tensors_hooks does not invoke callbacks. |
 | `test_embedding.py::test_embedding` | Native Flash runtime ABI and the full 110-update/22-save resource budget remain unverified. |
 | `test_train_eval_loop` | Real EvalScope evaluation failed; isolated SDK dependency plan awaits confirmation. |
-| `test_matches_reference_default_beta` | Retain source-bounded historical L4; current-version observation plan awaits confirmation. |
-| `test_matches_reference_other_beta` | Same source boundary; do not merge different-source stages into full acceptance. |
+| `test_matches_reference_default_beta` | 256106.0,one4090: current-source boundedL4 passes; old source retained, no new complete-gradient or full-node count. |
+| `test_matches_reference_other_beta` | 256106.0,one4090: current-source boundedL4 passes; old source retained, no new complete-gradient or full-node count. |
 | `tests/megatron/test_embedding.py` | TP2 and TE/MCore prerequisites remain unresolved; two-GPU work is postponed. |
 | `test_unsloth` | TorchVision extension-loader first error and cross-backend lifecycle remain unresolved. |
 | `tests/megatron/export/test_export.py` (5 entries) | Executed a no-GPU collection preflight; missing `megatron` module, zero nodes collected. Restore an actual compatible runtime before collection. |

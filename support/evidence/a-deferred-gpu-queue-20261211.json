@@ -668,16 +668,30 @@
     {
       "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Old boundedL4 alreadypassed differentSwift5bc source; retainpass. Currentversion proposedfullgradientobserver unconfirmed; cannot mergeoldsourcewithffL1/L2 or replayoldpass",
+      "recorded_condition": "Current-version bounded L4 now PASS in256106.0(oneRTX4090): originalff512877/source2661/Core20a, unchanged workload/comparator; reuse accepted stages. No new complete-gradient collector/full-node count; historical optimized-source L4 kept separate.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "latest_executed_stage": {
+        "Step": "256106.0",
+        "GPU_count": 1,
+        "Slurm_state": "COMPLETED",
+        "bounded_L4_pass": true,
+        "evidence": "a-sdar-current-paired-l4-20261211.json"
+      }
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Same sourceboundary limitation asbeta5; do not replayoldboundedL4pass",
+      "recorded_condition": "Current-version bounded L4 now PASS in256106.0(oneRTX4090): originalff512877/source2661/Core20a, unchanged workload/comparator; reuse accepted stages. No new complete-gradient collector/full-node count; historical optimized-source L4 kept separate.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "latest_executed_stage": {
+        "Step": "256106.0",
+        "GPU_count": 1,
+        "Slurm_state": "COMPLETED",
+        "bounded_L4_pass": true,
+        "evidence": "a-sdar-current-paired-l4-20261211.json"
+      }
     },
     {
       "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -1165,11 +1179,14 @@
     "A round must execute a real submission/retest and inspect evidence when an eligible GPU stage is available, not stop at inventory or publication."
   ],
   "last_actual_CUDA_attempt": {
-    "actual_Step": "255723.0",
+    "Step": "256106.0",
     "GPU_count": 1,
-    "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
-    "Slurm_state": "FAILED1:0",
-    "bounded_L4_measurements_pass_after_offline_comparator_fix": true,
-    "new_pytest_passes": 0
+    "Slurm_state": "COMPLETED",
+    "nodes": [
+      "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+      "tests/train/test_sdar_loss.py::test_matches_reference_other_beta"
+    ],
+    "bounded_L4_pass": true,
+    "full_node_credit_added": false
   }
 }

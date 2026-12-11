@@ -63,3 +63,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## Group A YuFeng Guard paired L4
 
 - [Same-allocation measurements and comparator repair](evidence/a-yufeng-paired-l4-20261211.en.md). Bounded measurements pass; Job FAILED1:0 and L2 failure remain, without whole-node acceptance.
+
+## SDAR paired L4 on the same source version
+
+- [Two bounded L4 results and source boundaries](evidence/a-sdar-current-paired-l4-20261211.en.md)

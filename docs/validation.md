@@ -426,6 +426,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 2026-12-11按用户要求记录A146执行队列：15项受阻后置仍为未完成，已过阶段直接复用，CPU-only暂停补测；剩余57条逐项核前置后执行。146条含5条收集受阻标识，不改变141个已收集A组节点或既有验收计数。见[仓内队列及恢复条件](../support/evidence/a-deferred-gpu-queue-20261211.md)。 其中5条Megatron导出已实际执行无GPU收集预检，首错为缺少megatron模块，0条收集成功；分母和通过计数保持不变。
 
+12月11日，SDAR β5／β1的同版本限定L4在256106.0（1张4090）完成：原始Swiftff512877/source2661与Core20a，延迟比2.692／2.745、显存比0.644，原loss/指标/梯度摘要比较通过、回退0。旧优化源码L4独立保留；不增加完整节点计数。见[同版本配对证据](../support/evidence/a-sdar-current-paired-l4-20261211.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

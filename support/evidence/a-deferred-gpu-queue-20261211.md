@@ -24,8 +24,8 @@
 | `test_cls.py::test_llm` | 新L2采集入口待确认；现有saved_tensors_hooks不执行回调。 |
 | `test_embedding.py::test_embedding` | Native Flash动态ABI及完整110更新/22次保存的资源待验证。 |
 | `test_train_eval_loop` | EvalScope真实评估失败；隔离SDK依赖方案待确认。 |
-| `test_matches_reference_default_beta` | 保留旧版限定L4；当前版本观察方案待确认。 |
-| `test_matches_reference_other_beta` | 同上，不能把不同源码阶段合并成完整通过。 |
+| `test_matches_reference_default_beta` | 256106.0 单4090补齐同版本限定L4；旧来源保留，不新增完整梯度或整节点计数。 |
+| `test_matches_reference_other_beta` | 256106.0 单4090补齐同版本限定L4；旧来源保留，不新增完整梯度或整节点计数。 |
 | `tests/megatron/test_embedding.py` | TP2和TE/MCore运行时未就绪；双卡后置。 |
 | `test_unsloth` | TorchVision扩展加载首错及跨backend生命周期问题未修复。 |
 | `tests/megatron/export/test_export.py`（5条） | 已实际执行无GPU收集预检，缺少`megatron`模块；0条收集成功，恢复真实兼容运行时后再收集。 |

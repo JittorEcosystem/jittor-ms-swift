@@ -426,6 +426,8 @@ The same day, three SDAR beta5/beta1 and beta3 aggregation originals receive act
 
 The 2026-12-11 A146 execution queue records 15 deferred incomplete entries, reuses accepted stages and pauses CPU-only supplements. The remaining 57 entries require per-node prerequisite checks before execution. The 146 identifiers include five collection-pending entries; the 141 collected A nodes and acceptance counts remain unchanged. See the [repository queue and recovery conditions](../support/evidence/a-deferred-gpu-queue-20261211.en.md). A no-GPU collection preflight was executed for the five Megatron exports; it failed on the missing megatron module with zero nodes collected. Denominators and acceptance counts remain unchanged.
 
+December11 same-version bounded SDAR beta5/beta1 L4 completes in256106.0(one4090): originalSwiftff512877/source2661 andCore20a, latency ratios2.692/2.745, peak ratio0.644, original loss/metrics/gradient-summary comparisons pass and fallback0. Earlier optimized-source L4 remains separate; no complete-node count increase. See [same-version paired evidence](../support/evidence/a-sdar-current-paired-l4-20261211.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

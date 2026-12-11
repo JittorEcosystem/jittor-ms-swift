@@ -88,3 +88,7 @@
 ## A组YuFeng Guard配对L4
 
 - [同分配实测及比较器首错修复](evidence/a-yufeng-paired-l4-20261211.md)。限定测量通过，Job FAILED1:0和L2失败保留，不增加整节点通过。
+
+## SDAR同版本配对L4
+
+- [两条限定L4及来源边界](evidence/a-sdar-current-paired-l4-20261211.md)
