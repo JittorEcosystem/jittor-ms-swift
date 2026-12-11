@@ -406,6 +406,8 @@ Qwen3-4B分层诊断256229.0（单4090）完成，两端均逐字节复现各自
 
 Omni图片原例的Native参考256447.0已通过（1张RTX4090、1passed/0skip），默认/jinja两套问候和图片请求完整执行；保留audio=True、talker及FP32 token2wav，全部参数cuda:0。候选与独立L2未完成，本阶段不增加各等级或完整节点计数。见[Native参考证据](../support/evidence/b-omni-vision-native-reference-20261211.md)。
 
+Qwen3第0块最小复现256434.0（单4090）已通过两端整模型参考门禁，复用Native256380.0；预热状态解释了旧Jittor重放门禁失败，旧失败保留。首个同输入输出差异为K RMSNorm的2／37888个BF16元素，最大差0.03125；FP64事后值与候选一致，仍需核对Native FP32归约／舍入，未授L2。A38及剩余70不变。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

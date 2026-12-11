@@ -406,6 +406,8 @@ Qwen3-4B layer diagnostic256229.0(one4090) completes; each backend reproduces it
 
 The Native Omni image reference passed at 256447.0 (one RTX 4090, 1 passed / 0 skips), completing both default/jinja greeting and image requests with audio=True, talker and FP32 token2wav retained; all parameters were on cuda:0. Candidate execution and independent L2 remain incomplete, so level and complete-node counts do not change. See the [Native reference evidence](../support/evidence/b-omni-vision-native-reference-20261211.en.md).
 
+Qwen3block0replay256434.0(one4090)passes both full-model reference gates,reusingNative256380.0. Warm state explains the earlier Jittor replay-gate failure,which remains preserved. First equal-input output difference is2/37888BF16elements inK RMSNorm,maxabs0.03125. PosthocFP64agrees with candidate; NativeFP32reduction/rounding still requires investigation,noL2grant. A38accepted/70remaining unchanged.
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

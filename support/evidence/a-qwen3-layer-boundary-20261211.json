@@ -1603,7 +1603,7 @@
     "parameter_tensors": 11,
     "parameter_bytes": 201861632,
     "per_backend_must_reproduce_full_model_block_output": true,
-    "implementation_state": "confirmed; preparation follows",
+    "implementation_state": "completed; both original full-model references reproduced;14modules per backend; first equal-input difference K RMSNorm",
     "no_new_official_acceptance": true
   },
   "limitations": [
@@ -1612,5 +1612,621 @@
     "No original test, production math or acceptance tolerance change.",
     "Only the recorded public Core20a/frozen original path; no default-installation/full-library certification.",
     "Raw arrays, reports, logs and caches remain outside this repository."
-  ]
+  ],
+  "single_block_initial_replay": {
+    "actual_Step": "256380.0",
+    "actual_GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "13:0",
+    "elapsed": "00:09:16",
+    "native_reference_gate_pass": true,
+    "candidate_unobserved_reference_gate_pass": false,
+    "candidate_submodules_collected": false,
+    "parameter_fingerprints_matched": 11,
+    "first_error": "Candidate unobserved single-block output did not reproduce own full-model block0 reference. Diagnose replay context before mathematical attribution.",
+    "new_official_acceptance": false,
+    "hardware": "NVIDIA GeForce RTX 4090 on qh10",
+    "terminal_receipt_SHA256": "6472a4316e2f4e2f4ca036029f29fd4c8ade947e7f6ddb617f6b1e4eefba7322",
+    "preserved_source_behavior": "First frontend module call publishes its ID; subsequent warmed calls may take native shortcut. This is a replay-path hypothesis until the strict old-reference gate succeeds."
+  },
+  "single_block_warmed_replay": {
+    "actual_Step": "256434.0",
+    "actual_GPU_count": 1,
+    "Slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "Native_evidence_reused_from": "256380.0",
+    "original_full_model_reference_gates_pass": true,
+    "same_11_parameter_fingerprints": true,
+    "module_captures_each": 14,
+    "comparison": {
+      "all_11_checkpoint_parameter_fingerprints_equal": true,
+      "causal_mask_is_none": {
+        "candidate": true,
+        "native": true
+      },
+      "context": [
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.int64",
+          "elements": 37,
+          "field": "position_ids",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.int64",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.int64",
+          "elements": 37,
+          "field": "attention_mask",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.int64",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.bfloat16",
+          "elements": 4736,
+          "field": "cos",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.bfloat16",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.bfloat16",
+          "elements": 4736,
+          "field": "sin",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.bfloat16",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": false,
+          "elements": 64,
+          "field": "rotary_inv_freq",
+          "max_abs_difference": 2.9103830456733704e-11,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.7233261373646013e-11,
+          "strict_different_elements": 1
+        }
+      ],
+      "first_context_difference": {
+        "byte_equal": false,
+        "elements": 64,
+        "field": "rotary_inv_freq",
+        "max_abs_difference": 2.9103830456733704e-11,
+        "negative_infinity_masks_equal": true,
+        "positive_infinity_masks_equal": true,
+        "relative_L2": 1.7233261373646013e-11,
+        "strict_different_elements": 1
+      },
+      "first_same_input_strict_output_difference": {
+        "candidate_actual_input_dtype": "torch.bfloat16",
+        "candidate_actual_output_dtype": "torch.bfloat16",
+        "input": {
+          "byte_equal": true,
+          "elements": 37888,
+          "max_abs_difference": 0.0,
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        "module": "self_attn.k_norm",
+        "native_actual_input_dtype": "torch.bfloat16",
+        "native_actual_output_dtype": "torch.bfloat16",
+        "output": {
+          "byte_equal": false,
+          "elements": 37888,
+          "max_abs_difference": 0.03125,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.0870780558081259e-05,
+          "strict_different_elements": 2
+        }
+      },
+      "first_strict_module_output_difference": {
+        "candidate_actual_input_dtype": "torch.bfloat16",
+        "candidate_actual_output_dtype": "torch.bfloat16",
+        "input": {
+          "byte_equal": true,
+          "elements": 37888,
+          "max_abs_difference": 0.0,
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        "module": "self_attn.k_norm",
+        "native_actual_input_dtype": "torch.bfloat16",
+        "native_actual_output_dtype": "torch.bfloat16",
+        "output": {
+          "byte_equal": false,
+          "elements": 37888,
+          "max_abs_difference": 0.03125,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.0870780558081259e-05,
+          "strict_different_elements": 2
+        }
+      },
+      "interpretation": "Strict intermediate differences localize a boundary, not automatically a mathematical defect or a new acceptance verdict.",
+      "kind": "original37-token block0 minimal replay; diagnostic only",
+      "modules_in_runtime_return_order": [
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "input_layernorm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.q_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.q_norm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.k_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.k_norm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 37888,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 1.0870780558081259e-05,
+            "strict_different_elements": 2
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.v_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 151552,
+            "max_abs_difference": 0.00048828125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00011345134330770638,
+            "strict_different_elements": 315
+          },
+          "module": "self_attn.o_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00031927654142628896,
+            "strict_different_elements": 1766
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00031927654142628896,
+            "strict_different_elements": 1766
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0003455576321931593,
+            "strict_different_elements": 1216
+          },
+          "module": "post_attention_layernorm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp.gate_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0010287334579694163,
+            "strict_different_elements": 37346
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0010287334579694163,
+            "strict_different_elements": 37346
+          },
+          "module": "mlp.act_fn",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.015625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.002951848856939767,
+            "strict_different_elements": 119895
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp.up_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0011051096501785984,
+            "strict_different_elements": 38713
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.015625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.002631109369853065,
+            "strict_different_elements": 126151
+          },
+          "module": "mlp.down_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.003028332814270387,
+            "strict_different_elements": 49017
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.003028332814270387,
+            "strict_different_elements": 49017
+          }
+        }
+      ],
+      "new_official_acceptance": false,
+      "original_full_model_reference_gates_pass": true,
+      "production_math_changed": false,
+      "tolerance_changed": false
+    },
+    "posthoc": {
+      "kind": "readonly posthoc audit of accepted replay gates; no acceptance",
+      "first_call_with_int64_equals_old_first_call_with_int32": true,
+      "first_call_matches_old_full_model": false,
+      "warmed_call_matches_old_full_model": true,
+      "warmup_to_hot_different_elements": 37882,
+      "first_same_input_output_difference": "self_attn.k_norm",
+      "same_input_and_weight_verified": true,
+      "differing_elements": [
+        {
+          "index": [
+            0,
+            23,
+            6,
+            28
+          ],
+          "input_value": -0.08349609375,
+          "weight": 1.96875,
+          "native": -1.7109375,
+          "candidate": -1.71875,
+          "FP64_variance": 0.009227946000578413,
+          "FP64_inverse_RMS": 10.409358058624772,
+          "FP64_then_explicit_BF16_normalize_and_weight": -1.71875,
+          "reference_scope": "Posthoc high-precision arithmetic only; not the Native F32 reduction contract or an acceptance threshold."
+        },
+        {
+          "index": [
+            0,
+            23,
+            6,
+            81
+          ],
+          "input_value": 0.1669921875,
+          "weight": 2.4375,
+          "native": 4.21875,
+          "candidate": 4.25,
+          "FP64_variance": 0.009227946000578413,
+          "FP64_inverse_RMS": 10.409358058624772,
+          "FP64_then_explicit_BF16_normalize_and_weight": 4.25,
+          "reference_scope": "Posthoc high-precision arithmetic only; not the Native F32 reduction contract or an acceptance threshold."
+        }
+      ],
+      "production_math_changed": false,
+      "new_official_acceptance": false
+    },
+    "new_official_acceptance": false,
+    "terminal_receipt_SHA256": "dfcb4dc2f22fe440abcc3be530ce6cc29af9b193ed345012467811c8128ebe5b",
+    "hardware": "one RTX4090 on qh10",
+    "job_elapsed_scheduling_only": "00:09:30",
+    "raw_file_SHA256": {
+      "block0-comparison.json": "8c8a965e07613ed29983fcd21d3b1b6b20d852e2f9a174a48fa9b8104452c341",
+      "candidate-runtime-identity.json": "62c5c4ff230dee07a4c95110b7f3fee6c009072a62b711ad95276af0fbd9c829",
+      "gpu-allocation-verified.json": "1c1f88797977bb50f04ef15fd909dbb8e057ef7821ee25169acbc276a851d90b",
+      "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+      "native-runtime-identity.json": "a08c376c98af5f81f30c1f4b375b33caaf9396f96cc1d1d244d00dc07bf0c216",
+      "candidate/self_attn_o_proj-output.npy": "2892203d5b4a7445ef97699b0cbf5e9346c7fa25a8bbb2c0dc25d4d15216bc26",
+      "candidate/unobserved-block-output.npy": "6bba39bbe873035ce075ea8575dbb4bb87484e4ff7b97405c3aa6e0d126b0d59",
+      "candidate/observed-block-output.npy": "6bba39bbe873035ce075ea8575dbb4bb87484e4ff7b97405c3aa6e0d126b0d59",
+      "candidate/unobserved-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/self_attn_q_norm-input.npy": "31d1209fa26aeb73e46a2130a2a4668024fe7925b50be17df8891063168fac13",
+      "candidate/unobserved-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/self_attn-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/input_layernorm-input.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "candidate/self_attn-output.npy": "2892203d5b4a7445ef97699b0cbf5e9346c7fa25a8bbb2c0dc25d4d15216bc26",
+      "candidate/mlp_act_fn-output.npy": "502848fae1444ab9a2572524f0654cd0cf58c817f32ac87daca5ac23ff3039ba",
+      "candidate/unobserved-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/observed-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/warmup-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/observed-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/mlp-output.npy": "4df68ea796f43c103089736aeb9a267fdc7e84a0197c6aa7d1d8d5e52de4916d",
+      "candidate/warmup-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/mlp_act_fn-input.npy": "7ff214299a9a0b6481784c422963c83c87e7b68b4d564453c02d25758cb600bf",
+      "candidate/observed-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/self_attn_q_norm-output.npy": "76612149f552c01f3c97bd702559491eb7dd7cfd63859aaf637905f6f8458fd3",
+      "candidate/warmup-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/post_attention_layernorm-output.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/mlp_down_proj-output.npy": "4df68ea796f43c103089736aeb9a267fdc7e84a0197c6aa7d1d8d5e52de4916d",
+      "candidate/mlp_gate_proj-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/self_attn_q_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/unobserved-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/self_attn_o_proj-input.npy": "7be633be540fe75030a33ac4ea01fd3b436730cd05389a4032b2408f3b31a27b",
+      "candidate/input_layernorm-output.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/self_attn_v_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/post_attention_layernorm-input.npy": "e742d3061c0673b84ef7f3a38bd46fa8ebeb921e927346c12f69faa8e3e8c251",
+      "candidate/mlp_down_proj-input.npy": "96459aeaa243d13ac0dff77d5afbf36a98add3064adb415785c3a6255edb752c",
+      "candidate/self_attn_q_proj-output.npy": "be764ee513f55f10a7d37699ab23e90061f33bfade479168180860a28388df34",
+      "candidate/self_attn_k_norm-output.npy": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+      "candidate/reference-gate.json": "548e27da380aa08ae56815aabfc191c76c3c28b0b78385d1adecd3238ea7fb67",
+      "candidate/mlp_gate_proj-output.npy": "7ff214299a9a0b6481784c422963c83c87e7b68b4d564453c02d25758cb600bf",
+      "candidate/warmup-block-output.npy": "fcb4f1580a38ec194d21d80e4748011b16d8ffd10e71d490f0aad9084872d279",
+      "candidate/mlp-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/mlp_up_proj-output.npy": "3cde35fe8eb846a19387c68cdd58d10d473211aca6380031347046cb9e128c01",
+      "candidate/self_attn_k_proj-output.npy": "582d77a57329b15843437fe2015bf25445e50dd8819fce1a1917f472a7e650c4",
+      "candidate/self_attn_k_norm-input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "candidate/self_attn_v_proj-output.npy": "7613a06a2703c801d609d6856e9c695f31d66f1fc27b0332123210e5364f061f",
+      "candidate/warmup-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/rotary-inv-frequency.npy": "40ffbecc2bedbf5fe40945e8a9a13bfb36b7be3e61e8bf08cd570657b9c3f32f",
+      "candidate/observed-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/self_attn_k_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/mlp_up_proj-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "native/mlp_down_proj-output.npy": "bb5d8bd7600dcc713c44d1d27018577b09abfe2fb4115e5c38994f0e04e531ef",
+      "native/mlp_up_proj-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/self_attn_v_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_k_norm-output.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+      "native/self_attn_q_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_o_proj-input.npy": "a34f356fe94f84a3f421da03f7ea5a2cedf98e7ae636a02e0639cb404ca36732",
+      "native/input_layernorm-output.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/unobserved-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "native/mlp_gate_proj-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/post_attention_layernorm-output.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/mlp-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/mlp_down_proj-input.npy": "628d36ac25ca0358b339762c69a213d39d2d8c65c2a149e02a4fdb8e4586e220",
+      "native/self_attn_v_proj-output.npy": "7613a06a2703c801d609d6856e9c695f31d66f1fc27b0332123210e5364f061f",
+      "native/self_attn_k_proj-output.npy": "582d77a57329b15843437fe2015bf25445e50dd8819fce1a1917f472a7e650c4",
+      "native/unobserved-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "native/observed-block-output.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+      "native/unobserved-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "native/reference-gate.json": "ef82489cc015b5b4f3febc80bb51c891aa69d11a6b8fd72e4759cf2cbcc3b469",
+      "native/self_attn_q_norm-input.npy": "31d1209fa26aeb73e46a2130a2a4668024fe7925b50be17df8891063168fac13",
+      "native/input_layernorm-input.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "native/mlp_up_proj-output.npy": "19c0319685b098082b04bfb689f5a23f1796241fc422c8d0cfe690840a5fdd5d",
+      "native/observed-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "native/observed-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "native/unobserved-block-output.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+      "native/observed-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "native/observed-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "native/post_attention_layernorm-input.npy": "230e11421d9ca5442be08c9df96283ef6da4ebdb9e733b5994f99a51ef922fcc",
+      "native/self_attn_o_proj-output.npy": "fe58a5bdd5da8751ae7b7d16e1231d2945d1b349a856e93193f9f289f083c155",
+      "native/mlp_act_fn-input.npy": "7dc0c8c7e2b78322f0d9bfce60debdf5a0c20487456f9b1c0f1f3cbaf0a0e2a7",
+      "native/unobserved-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "native/rotary-inv-frequency.npy": "2e515831f0c14466976c2f486410ba482661afc7bdb8ae12d9a1f7d6f070cfeb",
+      "native/self_attn_k_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/mlp-output.npy": "bb5d8bd7600dcc713c44d1d27018577b09abfe2fb4115e5c38994f0e04e531ef",
+      "native/self_attn_q_norm-output.npy": "76612149f552c01f3c97bd702559491eb7dd7cfd63859aaf637905f6f8458fd3",
+      "native/self_attn_k_norm-input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "native/mlp_act_fn-output.npy": "28569d9cd020a36c577baefb77f60cb4324d3f74924310ea3d8dc9c2be804f69",
+      "native/self_attn-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_q_proj-output.npy": "be764ee513f55f10a7d37699ab23e90061f33bfade479168180860a28388df34",
+      "native/self_attn-output.npy": "fe58a5bdd5da8751ae7b7d16e1231d2945d1b349a856e93193f9f289f083c155",
+      "native/mlp_gate_proj-output.npy": "7dc0c8c7e2b78322f0d9bfce60debdf5a0c20487456f9b1c0f1f3cbaf0a0e2a7"
+    }
+  }
 }

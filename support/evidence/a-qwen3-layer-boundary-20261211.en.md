@@ -22,3 +22,24 @@ The next stage is user-confirmed: minimal replay with only block0's11originalBF1
 No new officialL1/L2/L4 or complete-node credit. A38accepted and70remaining are unchanged. Retain source-inapplicableL3/L4 boundaries; no default-installation/full-library certification. Job15minutes includes preparation/compilation and is for scheduling only.
 
 [Complete layer statistics,reference gates and retained-file hashes](a-qwen3-layer-boundary-20261211.json). Raw arrays/logs remain outside the repository.
+
+## Initial single-block reference gate
+
+The confirmed replay was implemented and run as `256380.0` on qh10 with one RTX 4090. Native unobserved and observed outputs both reproduce its full-model block0 byte-for-byte, with readonly records for14submodules and all11checkpoint parameter fingerprints matching. The unobserved Jittor replay does not reproduce its own full-model reference, so it exits before submodule capture. Slurm records FAILED/13:0 after9m16s. This identifies an unresolved replay condition, not an established mathematical defect; no acceptance is added.
+
+Static inspection shows that the compatibility frontend publishes a module on its first call; subsequent warmed calls may use native shortcuts. The original full-model reference follows a warm request. Position construction must also follow the original GenerationMixin int64 path. The next replay aligns this context, retains the strict original-reference gate and reuses the successful Native evidence. Original tests, production math and tolerances remain unchanged.
+
+## Warmed minimal replay and first operator boundary
+
+`256434.0` used one RTX4090 on qh10 and completed with0:0 in9m30s(job time for scheduling only). Native evidence is reused from256380.0. Jittor completes one warmup before unobserved and readonly observed runs. Both measured outputs reproduce their original256229.0full-model block0references byte-for-byte. Each backend has14submodule records; all11parameter fingerprints remain identical and candidate fallback is0. The model,37-token inputs,BF16,RoPE,SDPA and emptyDynamicCache are preserved.
+
+Saved arrays show that the int64-position first call still equals the old first-call output byte-for-byte and fails the full-model gate; the second call reproduces the full model. The two calls differ at37882block-output elements. This resolves a first-call/warmed-dispatch replay condition; the originalFAILED13:0record remains a failure.
+
+InputNorm,Qprojection,QNorm andKprojection agree exactly. The first equal-input/different-output module is`self_attn.k_norm`:2of37888values differ in row`[0,23,6,:]`,maxabs0.03125,relativeL2 about1.08708e-5. Subsequent Attention/MLP receive differing inputs, preventing independent attribution from their output differences. Actual position IDs,masks andcos/sin match. OneFP32inv_freq value differs by2.91e-11,but resultingBF16cos/sin agree.
+
+| KNormposition | Native | Jittor | PosthocFP64 with explicitBF16rounding |
+|---|---:|---:|---:|
+| `[0,23,6,28]` | -1.7109375 | -1.71875 | -1.71875 |
+| `[0,23,6,81]` | 4.21875 | 4.25 | 4.25 |
+
+The posthocFP64calculation motivates checkingFP32reduction and rounding; it does not replace the original Native operator contract or introduce an acceptance threshold. A Native single-operator internal capture is proposed and awaits confirmation. Production math is unchanged andL2remains unaccepted. A38accepted/70remaining are unchanged.

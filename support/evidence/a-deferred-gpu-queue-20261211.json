@@ -801,18 +801,14 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "256229.0(singleRTX4090) completes readonly layer diagnosis; both old backend logits reproduce exactly, embeddings match, first strict difference block0 at37/82tokens. L2 remains unaccepted. User confirmed original37-token block0 minimal replay with11BF16weights and strict full-model output gates; preparation before next GPU request.",
+      "recorded_condition": "256434.0(one4090) reproduces both full-model block0 references after aligning warm state. First equal-input output difference:K RMSNorm,2/37888BF16values,maxabs0.03125. FP64posthoc agrees with candidate; no mathematical-defect or L2grant. Native operator-internal replay proposed, awaiting user confirmation.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
         "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "256229",
-        "actual_Step": "256229.0",
+        "actual_Step": "256434.0",
         "actual_GPU_count": 1,
-        "state": "COMPLETED",
-        "exit_code": "0:0",
-        "reference_gates_pass": true,
-        "first_difference": "block-00 at37prefill and82cachedstep",
+        "state": "BLOCK0_REFERENCE_REPRODUCED_FIRST_SAME_INPUT_DIFFERENCE_K_RMSNORM",
         "new_official_acceptance": false,
         "evidence": "a-qwen3-layer-boundary-20261211.json"
       },
@@ -821,9 +817,10 @@
         "prefill_tokens": 37,
         "parameter_tensors": 11,
         "parameter_bytes": 201861632,
-        "GPU_job": null,
-        "state": "CONFIRMED_PREPARING",
-        "new_official_acceptance": false
+        "GPU_job": "256434",
+        "state": "COMPLETED_STRICT_REFERENCE_GATES_PASS",
+        "new_official_acceptance": false,
+        "actual_Step": "256434.0"
       }
     },
     {
@@ -1197,7 +1194,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-11T09:38:01.967217+00:00",
+  "last_queue_update_UTC": "2026-12-11T14:31:45.369494+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1241,13 +1238,9 @@
   "active_diagnostic_snapshot": null,
   "latest_completed_diagnostic": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-    "Job": "256229",
-    "actual_Step": "256229.0",
+    "actual_Step": "256434.0",
     "actual_GPU_count": 1,
-    "state": "COMPLETED",
-    "exit_code": "0:0",
-    "reference_gates_pass": true,
-    "first_difference": "block-00 at37prefill and82cachedstep",
+    "state": "BLOCK0_REFERENCE_REPRODUCED_FIRST_SAME_INPUT_DIFFERENCE_K_RMSNORM",
     "new_official_acceptance": false,
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
