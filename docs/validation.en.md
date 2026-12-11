@@ -33,6 +33,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208) | 10 | NVIDIA / CUDA |
 | `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 20 | NVIDIA / CUDA |
+| `tests/test_align/test_cls.py`<br>[PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211) | 1 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
@@ -89,7 +90,6 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 - `tests/export/test_quant.py::test_vlm_quant` · [Reviewed evidence](../support/evidence/d-vlm-awq-original-cuda-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
-- `tests/test_align/test_cls.py::test_llm` · [Reviewed evidence](../support/evidence/b-cls-alignment-original-l1-20261211.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -322,7 +322,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 127, L2 70, L3 3, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 127, L2 70, L3 4, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -429,6 +429,16 @@ The four exact originals are `TestPacked::test_single_sample`, `TestPacked::test
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/tuners/test_swift_base.py`.
 
 Selected CPU/host: 0; CUDA L1/L2/L3/L4: 20/20/0/0. Original Jittor/native batches: [PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208). Raw logs retained privately; source links alone are not execution evidence.
+
+<a id="unit-execution-cls_alignment"></a>
+
+#### Classification training alignment
+
+Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_cls.py`.
+
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 1/0/1/0. Original Jittor/native batches: [PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211). Raw logs retained privately; source links alone are not execution evidence.
+
+Complete original L1 reuses254195.2/253452.0;255394.2 supplements only fourth-config saving and its two200-response inference calls. Four configurations total448updates and2,316 saved-state observations. Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained. No L2, resume, RNG restoration, Torch interoperability, default-install or full-node credit. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md).
 
 <a id="unit-execution-c-host11"></a>
 
@@ -7370,6 +7380,60 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-b-cls-align-native-original-20261211"></a>
+
+### Independent PyTorch · b-cls-align-native-original-20261211
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_cls.py::test_llm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_cls.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -S "$LOCAL_WRAPPER"
+```
+
+Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not included in this public repository.
+
+Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-b-cls-align-jittor-original-20261211"></a>
+
+### Jittor · b-cls-align-jittor-original-20261211
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_cls.py::test_llm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_cls.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER"
+```
+
+Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not included in this public repository.
+
+Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

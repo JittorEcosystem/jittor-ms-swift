@@ -4673,6 +4673,86 @@
       "level_note": "253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.",
       "failure_summary": null,
       "public_summary_anchor": "execution-a-sdar-beta-modes-returns-jittor-cuda-20261210"
+    },
+    {
+      "id": "b-cls-align-native-original-20261211",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_cls.py::test_llm"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_cls.py::test_llm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -S \"$LOCAL_WRAPPER\"",
+      "launcher": "$LOCAL_SLURM_SCRIPT",
+      "command_status": "Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Reused complete original 253452.0 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-b-cls-align-native-original-20261211"
+    },
+    {
+      "id": "b-cls-align-jittor-original-20261211",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_cls.py::test_llm"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_cls.py::test_llm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": null,
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "$LOCAL_SLURM_SCRIPT",
+      "command_status": "Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Reused complete original 254195.2 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-b-cls-align-jittor-original-20261211"
     }
   ],
   "performance": [

@@ -15,7 +15,7 @@ The first validation section counts only upstream Swift official `tests` cases. 
 
 ## Current pinned B-group InternVL2 vision original
 
-- [Single-RTX4090 native and Jittor original evidence](evidence/b-internvl2-original-cuda-20261208.en.md). Exact L1 only; tensor L2 not claimed; L3/L4 inapplicable.
+- [Single-RTX 4090 native and Jittor original evidence](evidence/b-internvl2-original-cuda-20261208.en.md). Exact L1 only; tensor L2 not claimed; L3/L4 inapplicable.
 - [Validation scope](../docs/validation-b-internvl2-original-cuda-20261208.en.md).
 
 ## Previously published records
@@ -46,9 +46,15 @@ The first validation section counts only upstream Swift official `tests` cases. 
 
 - [Full original export functional pass and new-artifact quality failure](evidence/d-reward-original32768-functional-quality-20261210.en.md) · [Validation scope](../docs/validation-d-reward-original32768-20261210.en.md). The original32768/256 export is restored; no additional complete-node, default-install or duplicate acceptance credit.
 
-## Current pinned B-group classification alignment original L1
+## Current pinned B-group classification alignment original L1 and scoped L3
 
-- [Complete original CUDA L1](evidence/b-cls-alignment-original-l1-20261211.en.md) · [Validation boundary](../docs/validation-b-cls-alignment-l1-20261211.en.md). Four training configurations and eight inference calls complete on one RTX 4090; Native reference reused. Only L1 is added; L2/L3 remain unaccepted and full acceptance/default installation are not certified.
+- [Complete original CUDA L1](evidence/b-cls-alignment-original-l1-20261211.en.md) · [Validation boundary](../docs/validation-b-cls-alignment-l1-20261211.en.md). Four training configurations and eight inference calls complete on one RTX 4090; Native reference reused. Existing L1 is reused and original training/save/checkpoint-inference L3 now passes; L2, full acceptance and default installation remain uncertified.
+
+Classification save-stage supplement: 255394.2 completes 112 updates and both 200-response inference calls. Composite saved/live-state checks for all four configurations accept only original training/save/checkpoint-inference L3. L2/default installation remain open and L1 is not counted again. See [updated evidence](evidence/b-cls-alignment-original-l1-20261211.en.md).
+
+## Current pinned B-group LoRA merge saved-state revalidation
+
+- [Official original without a training observer and saved-state component](evidence/b-lora-merge-unobserved-state-20261211.en.md) · [Validation boundary](../docs/validation-b-lora-merge-unobserved-state-20261211.en.md). `255404.1` completed the original two-step train, merge and inference on one RTX 4090, with all 336 saved optimizer counters at 2. Historical six-counter evidence is retained. Only existing L1 is revalidated and a saved-state component supplemented; no L2/L3, default-install or additional aggregate/whole-node credit.
 
 ## A146 execution queue
 
