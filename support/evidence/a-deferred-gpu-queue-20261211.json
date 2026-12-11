@@ -10,14 +10,14 @@
   "collected_A_nodes_unchanged": 141,
   "collection_pending_identifiers": 5,
   "counts": {
-    "reuse_accepted": 36,
+    "reuse_accepted": 38,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
-    "deferred_incomplete": 15,
+    "deferred_incomplete": 13,
     "remaining_queue": 57
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
-  "acceptance_counters_changed": false,
+  "acceptance_counters_changed": true,
   "deferred_is_official_skip": false,
   "whole_A_complete": false,
   "policy": [
@@ -667,8 +667,8 @@
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
-      "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Current-version bounded L4 now PASS in256106.0(oneRTX4090): originalff512877/source2661/Core20a, unchanged workload/comparator; reuse accepted stages. No new complete-gradient collector/full-node count; historical optimized-source L4 kept separate.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "All applicable original stages accepted by combined audit: current originalL1/L2 Step253799.0, same-versionL4 Step256106.0; actual original inputs/loss require no gradients, L3 sourceN/A. Reuse without new jobs. Exact beta5/beta1 nodes only; no default-installation or other-node claim.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_executed_stage": {
@@ -677,12 +677,19 @@
         "Slurm_state": "COMPLETED",
         "bounded_L4_pass": true,
         "evidence": "a-sdar-current-paired-l4-20261211.json"
+      },
+      "complete_original_acceptance": {
+        "evidence": "a-sdar-beta5-beta1-complete-20261211.json",
+        "L1_L2_Step": "253799.0",
+        "L4_Step": "256106.0",
+        "GPU_count_each": 1,
+        "default_installation_certified": false
       }
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
-      "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Current-version bounded L4 now PASS in256106.0(oneRTX4090): originalff512877/source2661/Core20a, unchanged workload/comparator; reuse accepted stages. No new complete-gradient collector/full-node count; historical optimized-source L4 kept separate.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "All applicable original stages accepted by combined audit: current originalL1/L2 Step253799.0, same-versionL4 Step256106.0; actual original inputs/loss require no gradients, L3 sourceN/A. Reuse without new jobs. Exact beta5/beta1 nodes only; no default-installation or other-node claim.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_executed_stage": {
@@ -691,6 +698,13 @@
         "Slurm_state": "COMPLETED",
         "bounded_L4_pass": true,
         "evidence": "a-sdar-current-paired-l4-20261211.json"
+      },
+      "complete_original_acceptance": {
+        "evidence": "a-sdar-beta5-beta1-complete-20261211.json",
+        "L1_L2_Step": "253799.0",
+        "L4_Step": "256106.0",
+        "GPU_count_each": 1,
+        "default_installation_certified": false
       }
     },
     {
@@ -1236,12 +1250,12 @@
   "active_diagnostic_snapshot": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
     "Job": "256229",
-    "state": "PENDING",
+    "state": "RUNNING",
     "scheduler_reason": "Priority at last completed scheduling cycle",
     "requested_GPU_count": 1,
-    "actual_Step": null,
-    "actual_GPU_count": null,
-    "snapshot_UTC": "2026-12-11T13:00:00Z",
+    "actual_Step": "256229.0",
+    "actual_GPU_count": 1,
+    "snapshot_UTC": "2026-12-11T13:10:00Z",
     "purpose": "Approved read-only embedding/36blocks/finalnorm at original37-token prefill and82-token cachedprefix; each backend must reproduce its retained logits first",
     "payload_manifest_SHA256": "78f73104d57a95eadc90d23e8bc8dc6f905224d209c859ee001e0347cdb7de6c",
     "exact_asset_files_SHA_verified": 14,
@@ -1260,7 +1274,8 @@
     "new_official_acceptance": false,
     "original_L1_replayed": false,
     "production_math_changed": false,
-    "tolerance_changed": false
+    "tolerance_changed": false,
+    "Native_reference_gate_pass": true
   },
   "latest_completed_diagnostic": {
     "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
@@ -1274,5 +1289,14 @@
     "legacy_norm_failure_preserved": true,
     "new_official_acceptance": false,
     "evidence": "a-sdar-full-gradient-first-error-20261211.json"
+  },
+  "acceptance_count_change_details": {
+    "complete_CUDA_A_before": 36,
+    "complete_CUDA_A_after": 38,
+    "remaining_applicable_GPU_before": 72,
+    "remaining_applicable_GPU_after": 70,
+    "level_counts_duplicated": false,
+    "collected_counts_changed": false,
+    "evidence": "a-sdar-beta5-beta1-complete-20261211.json"
   }
 }

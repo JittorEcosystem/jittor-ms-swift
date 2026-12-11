@@ -1,18 +1,18 @@
 # A146 deferred GPU queue
 
-This is an execution-queue snapshot, not a new acceptance result. The 146 responsibility identifiers remain owned by A; 141 collected nodes and five collection-pending identifiers are kept separate.
+This snapshots execution and per-node acceptance reuse. The 146 responsibility identifiers remain owned by A; 141 collected nodes and five collection-pending identifiers are kept separate.
 
 ## Queue disposition
 
 | Disposition | Identifiers |
 |---|---:|
-| Reuse accepted evidence | 36 |
+| Reuse accepted evidence | 38 |
 | CPU-only paused | 8 |
 | Excluded from new GPU jobs | 30 |
-| Deferred, incomplete | 15 |
+| Deferred, incomplete | 13 |
 | Remaining prerequisite/execution queue | 57 |
 
-The 30 exclusions include different upstream/host/control-flow conditions; they are not 30 newly declared official skips. No accepted-node, L1–L4, or collected-node total changes.
+The 30 exclusions include different upstream/host/control-flow conditions; they are not 30 newly declared official skips. Combining the two SDAR originals increases completeCUDA36to38 and reduces incomplete72to70; no duplicateL1-L4 or collected-count increase.
 
 ## Deferred entries and recovery conditions
 
@@ -24,8 +24,6 @@ The 30 exclusions include different upstream/host/control-flow conditions; they 
 | `test_cls.py::test_llm` | New L2 collector awaits confirmation; current saved_tensors_hooks does not invoke callbacks. |
 | `test_embedding.py::test_embedding` | Native Flash runtime ABI and the full 110-update/22-save resource budget remain unverified. |
 | `test_train_eval_loop` | Real EvalScope evaluation failed; isolated SDK dependency plan awaits confirmation. |
-| `test_matches_reference_default_beta` | 256106.0,one4090: current-source boundedL4 passes; old source retained, no new complete-gradient or full-node count. |
-| `test_matches_reference_other_beta` | 256106.0,one4090: current-source boundedL4 passes; old source retained, no new complete-gradient or full-node count. |
 | `tests/megatron/test_embedding.py` | TP2 and TE/MCore prerequisites remain unresolved; two-GPU work is postponed. |
 | `test_unsloth` | TorchVision extension-loader first error and cross-backend lifecycle remain unresolved. |
 | `tests/megatron/export/test_export.py` (5 entries) | Executed a no-GPU collection preflight; missing `megatron` module, zero nodes collected. Restore an actual compatible runtime before collection. |
@@ -34,8 +32,10 @@ Exact full node IDs, all 146 dispositions, the 57-entry remaining order, source-
 
 Rank genuinely ready missing stages by card count, observed peak memory, dependency readiness and expected total preparation/execution time. Use the remaining order only as a tie-breaker. Verify exact assets/data, original pressure, durable/local scratch and actual Slurm Step/card count before executing. Move past blocked prerequisites, preserve original assertions and passed stages, and keep raw logs/assets outside this repository.
 
-The last completed 255396.0 used one RTX 4090 for the 219-token Native K projection diagnostic. It does not grant official L1/L2/L3/L4 acceptance or close the original training-batch numerical gap.
+Earlier completed255396.0 used one RTX 4090 for the 219-token Native K projection diagnostic. It does not grant official L1/L2/L3/L4 acceptance or close the original training-batch numerical gap.
 
 Latest diagnostic is terminal:256155.0,one4090, complete gradients and masks byte-identical; legacy norm assertion and Job FAILED1:0 preserved. No official pass; defer the comparison-contract decision and continue other gaps.
 
-Queued: approved Qwen3 layer diagnostic **Job256229, requesting one4090**. Snapshot2026-12-11T13:00Z has no actual Step/allocated GPU count. Exact14assets and CLI were prechecked offline; each backend must reproduce old logits before comparing embedding,36blocks and final norm at37-token prefill/82-token cache. Historical38s/16m47s supports a35minute minimum backfill window, maximum still1hour. Inputs unchanged, accepted L1 not replayed, no new pass.
+In flight: Qwen3 layer diagnostic **256229.0,qh04,one actual4090**. Native reproduces old logits/cache/prefix twice and all152boundary arrays match across repeats; Jittor continues. Minimum backfill35minutes, maximum1hour; acceptedL1 is not replayed and no new acceptance is granted.
+
+Closed two originals: currentL1/L2 plus same-sourceL4 for beta5/beta1 are combined under original assertions, with reuse and no new GPU job. See [complete evidence](a-sdar-beta5-beta1-complete-20261211.en.md).

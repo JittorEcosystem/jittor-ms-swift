@@ -57,7 +57,9 @@
         "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
         "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
         "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
-        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length"
+        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta"
       ]
     },
     "B": {

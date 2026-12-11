@@ -71,3 +71,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## SDAR first-error localization with complete gradients
 
 - [Identical complete gradients and retained norm failure](evidence/a-sdar-full-gradient-first-error-20261211.en.md)
+
+## Complete acceptance of two SDAR beta originals
+
+- [Original assertions, applicable levels and same-version evidence](evidence/a-sdar-beta5-beta1-complete-20261211.en.md)

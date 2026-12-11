@@ -96,3 +96,7 @@
 ## SDAR完整梯度首错定位
 
 - [完整梯度相同及原范数失败边界](evidence/a-sdar-full-gradient-first-error-20261211.md)
+
+## SDAR β5／β1两项完整验收
+
+- [原断言、适用等级与同版本完整证据](evidence/a-sdar-beta5-beta1-complete-20261211.md)

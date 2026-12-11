@@ -317,14 +317,14 @@ Each pinned pytest node ID is counted once. Applicable levels must pass. Levels 
 
 | Group | CPU / host | CUDA | Fully accepted | Collected |
 |---|---:|---:|---:|---:|
-| A | 8 | 36 | 44 | 141 |
+| A | 8 | 38 | 46 | 141 |
 | B | 25 | 2 | 27 | 131 |
 | C | 63 | 33 | 96 | 103 |
 | D | 5 | 19 | 24 | 25 |
 | E | 0 | 0 | 0 | 75 |
 | F | 0 | 3 | 3 | 103 |
 | G | 0 | 1 | 1 | 56 |
-| **Total** | **101** | **94** | **195** | **634** |
+| **Total** | **101** | **96** | **197** | **634** |
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
@@ -429,6 +429,8 @@ The 2026-12-11 A146 execution queue records 15 deferred incomplete entries, reus
 December11 same-version bounded SDAR beta5/beta1 L4 completes in256106.0(one4090): originalSwiftff512877/source2661 andCore20a, latency ratios2.692/2.745, peak ratio0.644, original loss/metrics/gradient-summary comparisons pass and fallback0. Earlier optimized-source L4 remains separate; no complete-node count increase. See [same-version paired evidence](../support/evidence/a-sdar-current-paired-l4-20261211.en.md).
 
 SDAR seq-sum full-gradient diagnostic256155.0(one4090) saves all131072gradients and actual masks, byte-identical across backends. The legacy norm assertion still fails; Native CPU replay exactly reproduces its postprocessing float32 statistic. Job remains FAILED1:0; no official level/complete-node credit and no SDAR math/tolerance change. See [complete-gradient first-error evidence](../support/evidence/a-sdar-full-gradient-first-error-20261211.en.md).
+
+A complete-stage audit accepts only the default-beta5/beta1 SDAR originals in the recorded configuration: current-originalL1/L2 from253799.0 and same-sourceL4 from256106.0; original inputs/loss require no gradients andL3 is source-inapplicable. A completeCUDA36to38,incomplete applicableGPU72to70; no duplicate level increment and no acceptance for256155diagnosis. See [two-original complete acceptance](../support/evidence/a-sdar-beta5-beta1-complete-20261211.en.md).
 
 <a id="unit-execution-utils"></a>
 
