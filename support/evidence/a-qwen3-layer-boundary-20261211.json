@@ -2228,5 +2228,14 @@
       "native/self_attn-output.npy": "fe58a5bdd5da8751ae7b7d16e1231d2945d1b349a856e93193f9f289f083c155",
       "native/mlp_gate_proj-output.npy": "7dc0c8c7e2b78322f0d9bfce60debdf5a0c20487456f9b1c0f1f3cbaf0a0e2a7"
     }
+  },
+  "generate_signature_scope_correction_20261212": {
+    "evidence": "a-generate-signature-scope-correction-20261212.json",
+    "generate_wrappers_dropped_signature": true,
+    "pre_prepare_greedy_flags_not_effective_mode_proof": true,
+    "affected_sampling_invocations_not_original_greedy": true,
+    "old_raw_evidence_and_failures_retained": true,
+    "frozen_operator_math_findings_retained_within_inputs": true,
+    "new_original_L2_or_production_regression_claim": false
   }
 }

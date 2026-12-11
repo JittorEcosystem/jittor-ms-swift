@@ -1,0 +1,41 @@
+{
+  "kind": "No-GPU actual pinned HF generation-preparation reproduction",
+  "Transformers": "4.56.2",
+  "Torch": "2.11.0+cu130",
+  "CUDA_context_initialized": false,
+  "recorded_pre_generate_do_sample": false,
+  "recorded_pre_generate_temperature": 1.0,
+  "rows": [
+    {
+      "case": "original",
+      "signature_has_use_model_defaults": true,
+      "Swift_would_supply_use_model_defaults": false,
+      "prepared_do_sample": false,
+      "prepared_temperature": 1.0,
+      "actual_generation_mode": "greedy_search"
+    },
+    {
+      "case": "missing_signature",
+      "signature_has_use_model_defaults": false,
+      "Swift_would_supply_use_model_defaults": null,
+      "prepared_do_sample": true,
+      "prepared_temperature": 0.6,
+      "actual_generation_mode": "sample"
+    },
+    {
+      "case": "preserved_signature",
+      "signature_has_use_model_defaults": true,
+      "Swift_would_supply_use_model_defaults": false,
+      "prepared_do_sample": false,
+      "prepared_temperature": 1.0,
+      "actual_generation_mode": "greedy_search"
+    }
+  ],
+  "Swift_source_SHA256": "78b0001a84bab651047838abff109102880dc41fc1e9d4f4dd233fe4de82ad8b",
+  "root_cause": "Task-local model.generate wrappers dropped inspect.signature metadata. Swift omitted its normaluse_model_defaults=False; HF4.56.2then restored model sampling defaults. Pre-generate do_sample=False observations did not represent effective runtime mode.",
+  "production_defect_attribution_from_affected_runs_valid": false,
+  "source_SiLU_operator_verification_still_valid_for_its_frozen_inputs": true,
+  "new_official_acceptance": false,
+  "correction": "Preserve original callable signature withfunctools.wraps; assert Swift passesFalse and inspect final prepared generation mode. Do not manually inject a different production configuration.",
+  "external_audit_SHA256": "61e1ab2297c6267c747cac9221412a1631634cae742dcd40934e34ffea1e0151"
+}

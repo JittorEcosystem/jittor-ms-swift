@@ -43,3 +43,5 @@ Native embedding另与精确检查点中冻结token对应的原始行逐字节�
 | `[0,23,6,81]` | 4.21875 | 4.25 | 4.25 |
 
 FP64事后值仅用于说明差异尚需核对FP32归约与舍入，不替代Native原算子协议或增设验收阈值。下一步提出Native单算子内部记录，待用户确认后实现；当前不改生产数学，不授予L2。A38与剩余70不变。
+
+采集范围更正：已由固定HF准备函数证实，部分generate包装器未保留签名，导致Swift遗漏use_model_defaults=False并回填模型采样默认值。先前记录的prepare前do_sample=False不能证明最终greedy模式。冻结输入／算子结论按其真实输入仍保留，不能冒认原greedy L2或生产回归；旧失败不覆盖。见[本轮回执与根因](a-gpu-unit-runtime-journal-20261212.md)。

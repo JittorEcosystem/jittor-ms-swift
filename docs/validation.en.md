@@ -438,6 +438,8 @@ December12 threeSDARtoken-mean/gate/metric-key originals complete boundedL4in256
 
 December12 beta3aggregation complete-stage audit reuses253799.0originals and acceptedseq-mode performance. All131072actual gradients/masks saved in256155.0are byte-identical;independent analytic maxerror3.59e-10meets unchanged tolerance. Old normFAIL/JobFAILED1:0remain;independent full-value review closes quality,no newGPU/L4.A41→42,remaining67→66.See[stage evidence](../support/evidence/a-sdar-modes-complete-20261212.en.md).
 
+GroupAcollection correction:noGPUreproduction proves generate wrappers lost signatures,hidingSwiftuse_model_defaults=Falseand changingQwen3originalgreedyto model sampling defaults.Affected failures cannot establish production-original regression.Old records remain;preserve signatures/verify effective mode before collecting missing phases.Guard256940.0directrawforward retains103516logits outside originaltolerance;L1/L4reused.Complete42/remaining66unchanged.See[journal/correction](../support/evidence/a-gpu-unit-runtime-journal-20261212.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

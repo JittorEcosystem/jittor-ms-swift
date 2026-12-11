@@ -438,6 +438,8 @@ SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部1310
 
 12月12日补充β3聚合节点完整阶段审计：复用原例253799.0与已过seq-mode性能；256155.0保存的131072个真实梯度／掩码逐字节一致，独立解析参考最大差3.59e-10，在原容差内。旧范数断言FAIL和Job FAILED1:0不改记通过；独立全值审计闭合质量缺口，无新GPU或L4。A41→42、剩余67→66。见[阶段证据](../support/evidence/a-sdar-modes-complete-20261212.md)。
 
+A组采集范围更正：已在无GPU最小复现中证明generate包装器丢失签名，使Swift遗漏use_model_defaults=False并将Qwen3原greedy路径改为模型默认采样；相关失败不能归因生产原例回归。已保留全部旧记录，修复签名并核验最终生效模式后再采缺项。Guard256940.0rawforward仍103516个logits超原容差，原L1/L4复用。完整42、剩余66不变。见[实验回执和更正](../support/evidence/a-gpu-unit-runtime-journal-20261212.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

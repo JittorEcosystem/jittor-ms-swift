@@ -45,3 +45,5 @@ Native **256686.0**（qh04、单4090）COMPLETED／0:0，Job5秒。先逐字节�
 广域 CUDA Core 门禁256786.0仍为FAILED／124:0：Native130通过、1失败、10跳过、2预期失败；失败测试故意调用仅有CPU实现的jt.code，而启动环境禁止fallback，属于测试启动策略冲突，相关源码与基线相同。Torch门禁预热后受总时限中断，未完成，不计通过；旧5项结构失败保留。
 
 完整原例L2采集256904.0在qh04单4090的Native旧参考门禁失败，前缀第77位置分叉；Jittor未启动。原始断言未改，失败和日志SHA保留。当前只排查只读采集每步GPU浮点临时分配，未证明生产数学有新错误，未授予Qwen3 L2或整项通过。A完整42、剩余66不变。
+
+采集范围更正：已由固定HF准备函数证实，部分generate包装器未保留签名，导致Swift遗漏use_model_defaults=False并回填模型采样默认值。先前记录的prepare前do_sample=False不能证明最终greedy模式。冻结输入／算子结论按其真实输入仍保留，不能冒认原greedy L2或生产回归；旧失败不覆盖。见[本轮回执与根因](a-gpu-unit-runtime-journal-20261212.md)。

@@ -1,0 +1,407 @@
+{
+  "scope": "seven-goals-20261209-r2/A.json",
+  "responsibility_identifiers": 146,
+  "complete_GPU": 42,
+  "remaining_tracked": 66,
+  "new_complete_nodes_in_these_diagnostics": 0,
+  "source_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+  "source_branch_published": true,
+  "source_main_merged": false,
+  "source_scope": "12targetedCPU/CUDAguards and frozenSiLUforward pass; broadCore gates incomplete. No whole-model/default-installation certification.",
+  "guard_retest": {
+    "Step": "256940.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "21:0",
+    "verified_checkpoint_unique_parameters": 310,
+    "checkpoint_stored_tensors": 311,
+    "actual_tied_parameter_identity": true,
+    "logit_npy_files_byte_equal_to_old_candidate": true,
+    "first_remaining_error": "Frozen original303-token last-token vector remains103516/151936outside unchanged0.01/0.01; mathematical first operator not yet isolated. No speculative fix.",
+    "existing_L1_L4_replayed": false
+  },
+  "guard_comparison": {
+    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+    "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+    "kind": "Frozen original303-token Guard last-token logit missing-phase retest",
+    "Native_Step": "241899.0",
+    "Candidate_Step": "256940.0",
+    "GPU_count": 1,
+    "actual_allocation": {
+      "job": "256940",
+      "step": "0",
+      "nvml_visible_index": "0",
+      "slurm_allocated_gpu_id": "5",
+      "physical_index_mapping_verified": false,
+      "cuda_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+      "cuda_visible_count": 1,
+      "NVML_rows_visible": 1,
+      "logical_index": 0,
+      "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+      "name": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "total_memory": "24564 MiB",
+      "free_memory_before_model": "24080 MiB"
+    },
+    "Core_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "checkpoint_parameters_verified": 310,
+    "elements": 151936,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "over_tolerance": 103516,
+    "max_abs_error": 0.375,
+    "relative_L2": 0.022678736180862042,
+    "passed_frozen_numerical_budget": false,
+    "old_comparator_failed_103516_elements_retained": true,
+    "legacy_physical_index_field_not_portable": true,
+    "device_scope": "Native recorded qh04/RTX4090 physical0; new actualDriver/NVML identity recorded separately. No same-card performance claim.",
+    "L1_L4_replayed": false,
+    "new_whole_node_acceptance": false,
+    "scope": "Only current immutable-checkpoint original-prompt numerical phase. Old runtime/provenance and source-stage compatibility require independent review before formal whole-node publication."
+  },
+  "Native_complete_original_observer_gate": {
+    "Native_actual_complete_original_observer_gate_passed": true,
+    "reference_Steps": [
+      "257115.0",
+      "257115.0"
+    ],
+    "GPU_count": 1,
+    "original_assertions_both_pass": true,
+    "checks": [
+      {
+        "request": 0,
+        "prompt_equal": true,
+        "configuration_equal": true,
+        "complete_generated_sequence_exact": true,
+        "observed_forward_steps": 10
+      },
+      {
+        "request": 1,
+        "prompt_equal": true,
+        "configuration_equal": true,
+        "complete_generated_sequence_exact": true,
+        "observed_forward_steps": 66
+      },
+      {
+        "request": 2,
+        "prompt_equal": true,
+        "configuration_equal": true,
+        "complete_generated_sequence_exact": true,
+        "observed_forward_steps": 10
+      },
+      {
+        "request": 3,
+        "prompt_equal": true,
+        "configuration_equal": true,
+        "complete_generated_sequence_exact": true,
+        "observed_forward_steps": 66
+      }
+    ],
+    "actual_parameter_buffer_state_exact": true,
+    "old_StopAfterTarget83_reference_not_overwritten": true,
+    "old_failed_256904_256919_gates_preserved": true,
+    "new_official_acceptance": false,
+    "scope": "Observer verification against complete unmodified original default generation path; old partial/custom-stop diagnostics remain separate. No claimed causal explanation of old prefix77 divergence."
+  },
+  "observed_Qwen3": {
+    "Step": "257115.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "Candidate_original_assertion": "FAIL response==response2 across Swift/Jinja",
+    "Candidate_template_pairs": [
+      {
+        "requests": [
+          0,
+          2
+        ],
+        "prompt_ids_equal": true,
+        "generation_config_equal": true,
+        "generated_sequence_equal": true,
+        "first_same_prefix_different_logit_hash": null
+      },
+      {
+        "requests": [
+          1,
+          3
+        ],
+        "prompt_ids_equal": true,
+        "generation_config_equal": true,
+        "generated_sequence_equal": false,
+        "first_same_prefix_different_logit_hash": null
+      }
+    ],
+    "Native_reference_archive": {
+      "srun_error": "Slurm job257115expired before CPU archival step creation",
+      "archive_Step": null,
+      "archive_GPU_count": 0,
+      "full_frozen_vectors_persisted": false,
+      "Native_return_only_and_observed_summaries_preserved": true,
+      "first_bad_paired_arrays_preserved": true
+    },
+    "production_regression_attribution_valid": false
+  },
+  "unobserved_Qwen3": {
+    "Step": "257191.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "per_step_observation": false,
+    "actual_original_assertion": "FAIL response==response2",
+    "four_generated_sequences_equal_observed257115": true,
+    "actual_parameter_buffer_comparison_to_Native": [
+      {
+        "kind": "parameters",
+        "Native_count": 399,
+        "Candidate_count": 399,
+        "names_equal": true,
+        "metadata_or_hash_differences": []
+      },
+      {
+        "kind": "buffers",
+        "Native_count": 1,
+        "Candidate_count": 1,
+        "names_equal": true,
+        "metadata_or_hash_differences": [
+          "model.rotary_emb.inv_freq"
+        ]
+      }
+    ],
+    "production_regression_attribution_valid": false
+  },
+  "RoPE_buffer_review": {
+    "actual_dtype": "float32",
+    "actual_device": "cuda:0",
+    "different_elements": 1,
+    "elements": 64,
+    "different_index": 37,
+    "absolute_difference": 2.9103830456733704e-11,
+    "FP32_ULP_distance": 1,
+    "within_pinned_Torch_F32_tolerance": true,
+    "cause_of_whole_model_failure_proven": false
+  },
+  "Guard_first_norm_FP64_review": {
+    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+    "kind": "Independent FP64 mathematical audit of retained first equal-input RMSNorm; not full-model acceptance",
+    "Native_Step": "241914.0",
+    "Candidate_Step": "241915.0",
+    "new_GPU_jobs": 0,
+    "source_input_equal": true,
+    "shape": [
+      1,
+      303,
+      1024
+    ],
+    "epsilon_literal": 1e-06,
+    "epsilon_FP32": 9.999999974752427e-07,
+    "weight_raw_BF16_SHA256": "5a1b6013553e560f3e2734cea34d025cc2ed70633373ff591f5b29a95fc25b2f",
+    "reference": "FP64 square/mean/rsqrt, direct BF16 RNE normalized value, BF16 weight multiply then direct BF16 RNE; matches original two-stage rounding contract without emulating GPU reduction order",
+    "records": [
+      {
+        "backend": "Native",
+        "values": 310272,
+        "strict_different_from_independent_reference": 0,
+        "maximum_absolute_error": 0.0,
+        "relative_L2_error": 0.0,
+        "maximum_BF16_ULP_distance": 0,
+        "more_than_one_BF16_ULP": 0,
+        "actual_output_SHA256": "673655deff8bbc4c93268b7136e2a0572ea9a2cf1f997ce86d40e761aac543cb"
+      },
+      {
+        "backend": "Candidate",
+        "values": 310272,
+        "strict_different_from_independent_reference": 0,
+        "maximum_absolute_error": 0.0,
+        "relative_L2_error": 0.0,
+        "maximum_BF16_ULP_distance": 0,
+        "more_than_one_BF16_ULP": 0,
+        "actual_output_SHA256": "673655deff8bbc4c93268b7136e2a0572ea9a2cf1f997ce86d40e761aac543cb"
+      }
+    ],
+    "raw_provenance": {
+      "evidence/guard-l2/qwen3guard/firstops2-native-241914/report.json": "0de217fbcca5b93c575ce47f44e7c9b337f266fd7bd7d64d69723cfa24ead31e",
+      "evidence/guard-l2/qwen3guard/firstops2-candidate-241915/report.json": "9d88622ab597ecac5ad5337a2de699061fac5898190123135ec6bc93a4412c8f",
+      "evidence/guard-l2/qwen3guard/firstops2-native-241914/report.first-norm-input.npy": "7114dec80f9c8c13e49fac6ac5e116eb0c29013e1c1a2fa2cbd9daa521036a51",
+      "evidence/guard-l2/qwen3guard/firstops2-candidate-241915/report.first-norm-input.npy": "7114dec80f9c8c13e49fac6ac5e116eb0c29013e1c1a2fa2cbd9daa521036a51"
+    },
+    "new_official_credit": false,
+    "original_tolerance_changed": false,
+    "production_math_changed": false,
+    "actual_Native_Candidate_differences": 0,
+    "actual_maxabs_between_backends": 0.0,
+    "observer_whole_logit_preservation": [
+      {
+        "backend": "Native",
+        "observed_file_SHA256": "d6ad7a65c2dd264f398c876935d0a426cc7a64e003dae7a057810555f2993bcf",
+        "plain_file_SHA256": "d6ad7a65c2dd264f398c876935d0a426cc7a64e003dae7a057810555f2993bcf",
+        "all_logits_byte_equal": true
+      },
+      {
+        "backend": "Candidate",
+        "observed_file_SHA256": "f5c37650b1bd0f5a4672904020cc2ab49360aa2df1b0cc37e607cbb430dca081",
+        "plain_file_SHA256": "f5c37650b1bd0f5a4672904020cc2ab49360aa2df1b0cc37e607cbb430dca081",
+        "all_logits_byte_equal": true
+      }
+    ],
+    "retained_boundaries": [
+      {
+        "boundary": "q_proj",
+        "shape": [
+          1,
+          303,
+          2048
+        ],
+        "strict_different": 0,
+        "max_abs": 0.0,
+        "relative_L2": 0.0,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "k_proj",
+        "shape": [
+          1,
+          303,
+          1024
+        ],
+        "strict_different": 0,
+        "max_abs": 0.0,
+        "relative_L2": 0.0,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "v_proj",
+        "shape": [
+          1,
+          303,
+          1024
+        ],
+        "strict_different": 0,
+        "max_abs": 0.0,
+        "relative_L2": 0.0,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "q_norm",
+        "shape": [
+          1,
+          303,
+          16,
+          128
+        ],
+        "strict_different": 0,
+        "max_abs": 0.0,
+        "relative_L2": 0.0,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "k_norm",
+        "shape": [
+          1,
+          303,
+          8,
+          128
+        ],
+        "strict_different": 3,
+        "max_abs": 0.015625,
+        "relative_L2": 2.3810840510746298e-06,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "self_attn",
+        "shape": [
+          1,
+          303,
+          1024
+        ],
+        "strict_different": 22255,
+        "max_abs": 0.015625,
+        "relative_L2": 0.0007407979446523201,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "o_proj",
+        "shape": [
+          1,
+          303,
+          1024
+        ],
+        "strict_different": 22255,
+        "max_abs": 0.015625,
+        "relative_L2": 0.0007407979446523201,
+        "descriptive_outside_0_01_guard": 0
+      },
+      {
+        "boundary": "mlp",
+        "shape": [
+          1,
+          303,
+          1024
+        ],
+        "strict_different": 132054,
+        "max_abs": 0.015625,
+        "relative_L2": 0.0032998677874115515,
+        "descriptive_outside_0_01_guard": 0
+      }
+    ]
+  },
+  "current_followup_snapshot": {
+    "Job": "257281",
+    "requested_GPU_count": 1,
+    "actual_Step": null,
+    "state": "SUBMITTED as snapshot",
+    "purpose": "Preserve original signatures; require Swift-suppliedFalse and effectivegreedy_search; reuse accepted bareNative253416; archive newly missing Native vectors before Candidate. No production math or original assertion changes."
+  },
+  "important_data_boundary": "Affected wrappers omitted use_model_defaults=False. Old post-prepare generation mode was not observed; pre-generate False alone did not prove greedy. Kernel/frozen-input diagnostics retain bounded mathematical meaning; original greedy parity and production regression cannot be inferred.",
+  "official_assertions_or_tolerances_changed": false,
+  "old_failures_retained": true,
+  "new_L2_L4_credit": false,
+  "raw_evidence_outside_repository": true,
+  "source_audits_SHA256": {
+    "desktop-A146-qwen3-full-original-257115-terminal-20261212.json": "b07dce1102998cf5d664810d6f5257c5b5e118a4dde2731cbc5e4f9188f1917e",
+    "desktop-A146-qwen3-unobserved-257191-terminal-20261212.json": "acdecb2c3515b7a0933079e585b81f9083e16c67eafe43085cde6cdd94e78c52",
+    "desktop-A146-guard-silu-256940-terminal-20261212.json": "a305843cb3c9b9d41701540d049496fba712ddb0d2dd00ade1639b75f27c316d",
+    "desktop-A146-guard-firstnorm-FP64-audit-20261212.json": "423bb51267810cce985fa9579a7d69f182b7a894ccbdc08b11da052a4df5b734"
+  },
+  "generate_signature_scope_correction": {
+    "kind": "No-GPU actual pinned HF generation-preparation reproduction",
+    "Transformers": "4.56.2",
+    "Torch": "2.11.0+cu130",
+    "CUDA_context_initialized": false,
+    "recorded_pre_generate_do_sample": false,
+    "recorded_pre_generate_temperature": 1.0,
+    "rows": [
+      {
+        "case": "original",
+        "signature_has_use_model_defaults": true,
+        "Swift_would_supply_use_model_defaults": false,
+        "prepared_do_sample": false,
+        "prepared_temperature": 1.0,
+        "actual_generation_mode": "greedy_search"
+      },
+      {
+        "case": "missing_signature",
+        "signature_has_use_model_defaults": false,
+        "Swift_would_supply_use_model_defaults": null,
+        "prepared_do_sample": true,
+        "prepared_temperature": 0.6,
+        "actual_generation_mode": "sample"
+      },
+      {
+        "case": "preserved_signature",
+        "signature_has_use_model_defaults": true,
+        "Swift_would_supply_use_model_defaults": false,
+        "prepared_do_sample": false,
+        "prepared_temperature": 1.0,
+        "actual_generation_mode": "greedy_search"
+      }
+    ],
+    "Swift_source_SHA256": "78b0001a84bab651047838abff109102880dc41fc1e9d4f4dd233fe4de82ad8b",
+    "root_cause": "Task-local model.generate wrappers dropped inspect.signature metadata. Swift omitted its normaluse_model_defaults=False; HF4.56.2then restored model sampling defaults. Pre-generate do_sample=False observations did not represent effective runtime mode.",
+    "production_defect_attribution_from_affected_runs_valid": false,
+    "source_SiLU_operator_verification_still_valid_for_its_frozen_inputs": true,
+    "new_official_acceptance": false,
+    "correction": "Preserve original callable signature withfunctools.wraps; assert Swift passesFalse and inspect final prepared generation mode. Do not manually inject a different production configuration.",
+    "external_audit_SHA256": "61e1ab2297c6267c747cac9221412a1631634cae742dcd40934e34ffea1e0151"
+  },
+  "Native_complete_original_observer_gate_qualification": "Gate held only between two signature-changing instrumented executions; not evidence of fidelity to original greedy mode. Preserve raw result; corrected collector must match bare Native253416."
+}

@@ -43,3 +43,5 @@ InputNorm,Qprojection,QNorm andKprojection agree exactly. The first equal-input/
 | `[0,23,6,81]` | 4.21875 | 4.25 | 4.25 |
 
 The posthocFP64calculation motivates checkingFP32reduction and rounding; it does not replace the original Native operator contract or introduce an acceptance threshold. A Native single-operator internal capture is proposed and awaits confirmation. Production math is unchanged andL2remains unaccepted. A38accepted/70remaining are unchanged.
+
+Collection-scope correction:pinnedHFpreparation proves signature-dropping wrappers hidSwiftuse_model_defaults=Falseand restored model sampling defaults.Pre-prepareFalsewas not proof ofeffectivegreedy.Frozen input/operator findings remain bounded to actual inputs;they establish neither originalgreedyL2nor production regression.Old failures remain.See[journal/rootcause](a-gpu-unit-runtime-journal-20261212.en.md).
