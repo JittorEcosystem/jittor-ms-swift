@@ -1279,5 +1279,12 @@
     "A_complete_after": 42,
     "remaining_after": 66,
     "evidence": "a-sdar-modes-complete-20261212.json"
+  },
+  "latest_persistent_space_blocker": {
+    "record": "a-space-inode-blocker-20261212.json",
+    "free_bytes": 0,
+    "free_inodes": 0,
+    "new_prefill_GPU_job_submitted": false,
+    "existing_257328_preserved": true
   }
 }

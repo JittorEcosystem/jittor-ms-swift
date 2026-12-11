@@ -1,0 +1,29 @@
+{
+  "observed_at_Asia_Shanghai": "2026-12-12T03:52:50.741784+08:00",
+  "scope": "A146",
+  "blocked_next_node": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "stage": "actual13tokenfirstprefilllayercollector upload/preflight",
+  "GPU_job_submitted_for_blocked_stage": false,
+  "filesystem": "/home/xinshen",
+  "free_bytes": 0,
+  "free_inodes": 0,
+  "failed_upload_bytes_approx": 23000,
+  "existing_job_preserved": {
+    "Job": "257328",
+    "actual_Step": "257328.0",
+    "GPU_count": 1,
+    "state_at_check": "RUNNING",
+    "result_not_accepted": true
+  },
+  "recovery_conditions": [
+    "At least140MiB persistent free for bounded new10MiB evidence plus128MiB reserve",
+    "Free inodes sufficient for atomic receipts, evidence and retained backups; recheck immediately before dispatch",
+    "Rerun complete offline payload/asset/source checks and verify no duplicate current job"
+  ],
+  "continued_work": "Mac source review and already-frozen evidence analysis; no speculative production math change",
+  "counts_unchanged": {
+    "A_complete": 42,
+    "A_remaining": 66
+  },
+  "new_official_acceptance": false
+}
