@@ -10,11 +10,11 @@
   "collected_A_nodes_unchanged": 141,
   "collection_pending_identifiers": 5,
   "counts": {
-    "reuse_accepted": 41,
+    "reuse_accepted": 42,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
     "deferred_incomplete": 13,
-    "remaining_queue": 54
+    "remaining_queue": 53
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
   "acceptance_counters_changed": true,
@@ -57,7 +57,6 @@
     "tests/train/test_rlhf.py::test_mllm",
     "tests/train/test_rlhf.py::test_mllm_zero3",
     "tests/train/test_sample.py::test_sampling",
-    "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
     "tests/train/test_sft.py::test_agent",
     "tests/train/test_sft.py::test_emu3_gen",
     "tests/train/test_sft.py::test_epoch",
@@ -784,9 +783,10 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Pending original PRM proposal confirmation: use Native original base Transformers4.48.3 without private4.56.2 overlay first, preserve original use_cache and all math/inputs/assertions. Candidate side requires separate compatibility resolution before scheduling. No cache disabling or invented wrapper has been implemented.",
+      "recorded_condition": "Metadata-only exact PRMmanifest;0verified weightbytes,15.27GBassets needed,available durable space below1GiB. No GPU/download; per-stage confirmation wait superseded. Recover exact snapshot or space with reserve.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "prerequisite_recovery_conditions_20261212": "Locate a complete exact revision snapshot with all17SHAverified files,or recover enough durable space for15.27GBweights plus original8GiBreserve. Native original4.48.3 first; preserve use_cache. No replacement model or input reduction."
     },
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_reward",
@@ -992,8 +992,8 @@
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
-      "queue_disposition": "remaining_queue",
-      "recorded_condition": "256155.0(1RTX4090) completed full-gradient diagnosis: all131072actual elements/masks byte-identical; Native CPU replays post-timing norm. Legacy norm assertion and Job FAILED1:0 preserved; no SDAR math patch or official count increase. Defer comparison-contract decision, switch next ready gap.",
+      "queue_disposition": "reuse_accepted",
+      "recorded_condition": "Complete-stage audit reuses253799.0originals and accepted beta3seq-mode performance. Independent whole-array analytic review closes quality gap; old256155FAILED1:0and legacyfloat32normFAILremain. No newGPUjob.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -1008,7 +1008,8 @@
         "legacy_norm_failure_preserved": true,
         "new_official_acceptance": false,
         "evidence": "a-sdar-full-gradient-first-error-20261211.json"
-      }
+      },
+      "complete_acceptance_evidence": "a-sdar-modes-complete-20261212.json"
     },
     {
       "node_id": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
@@ -1194,7 +1195,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-11T16:24:28.541071+00:00",
+  "last_queue_update_UTC": "2026-12-11T16:52:37.326118+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1265,5 +1266,12 @@
     "A_complete_after": 41,
     "remaining_after": 67,
     "evidence": "a-sdar-three-complete-20261212.json"
+  },
+  "latest_sdar_modes_complete_audit": {
+    "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+    "new_GPU_jobs": 0,
+    "A_complete_after": 42,
+    "remaining_after": 66,
+    "evidence": "a-sdar-modes-complete-20261212.json"
   }
 }

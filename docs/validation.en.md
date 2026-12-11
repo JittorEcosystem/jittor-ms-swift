@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 200 | 99 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 201 | 100 | 101 | 127 | 70 | 4 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -435,6 +435,8 @@ SDAR seq-sum full-gradient diagnostic256155.0(one4090) saves all131072gradients 
 A complete-stage audit accepts only the default-beta5/beta1 SDAR originals in the recorded configuration: current-originalL1/L2 from253799.0 and same-sourceL4 from256106.0; original inputs/loss require no gradients andL3 is source-inapplicable. A completeCUDA36to38,incomplete applicableGPU72to70; no duplicate level increment and no acceptance for256155diagnosis. See [two-original complete acceptance](../support/evidence/a-sdar-beta5-beta1-complete-20261211.en.md).
 
 December12 threeSDARtoken-mean/gate/metric-key originals complete boundedL4in256682.0(one4090,source2661/Core20a):latency2.3853×,peak0.64354×,original numerics pass/fallback0.Reuse253671.0L1/L2,L3source-inapplicable.A38→41,remaining70→67without duplicate level counts.See[complete evidence](../support/evidence/a-sdar-three-complete-20261212.en.md).
+
+December12 beta3aggregation complete-stage audit reuses253799.0originals and acceptedseq-mode performance. All131072actual gradients/masks saved in256155.0are byte-identical;independent analytic maxerror3.59e-10meets unchanged tolerance. Old normFAIL/JobFAILED1:0remain;independent full-value review closes quality,no newGPU/L4.A41→42,remaining67→66.See[stage evidence](../support/evidence/a-sdar-modes-complete-20261212.en.md).
 
 <a id="unit-execution-utils"></a>
 

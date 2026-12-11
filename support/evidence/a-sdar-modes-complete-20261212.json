@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-11T16:52:37.326118+00:00",
+  "kind": "Formal applicable-stage and full-value quality audit; no newGPUjob",
+  "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+  "L1_L2_originals": [
+    {
+      "backend": "torch",
+      "Step": "253799.0",
+      "capture_SHA256": "791ae8e4125547e4a06d7aece038ea99fd11bf58a011361a13b9a02fe5801536",
+      "three_original_modes_retained": true,
+      "inputs_loss_require_grad": false
+    },
+    {
+      "backend": "jittor",
+      "Step": "253799.0",
+      "capture_SHA256": "39840fdc2aa0cbb6df50f9e1d7bc2a3c4576ea4b826c1410eca8df9999b3a09b",
+      "three_original_modes_retained": true,
+      "inputs_loss_require_grad": false
+    }
+  ],
+  "L2_original_actual_losses_metrics": "253799.0same frozen4x6F32inputs; all3loss/12metrics maxabs0 within existingatol=rtol1e-5; original assertions unchanged",
+  "L3": "N/A stateless original function; no optimizer trajectory or checkpoint",
+  "L4_performance_reused": {
+    "allocated_gpus": 1,
+    "candidate_step": "246730.0",
+    "evidence": {
+      "accepted_l2_comparison_sha256": "e067ccbcf5506f39ba855ec3bf8440b1b2a22bdbd7592986d155ebe9832a9a9e",
+      "candidate_mean_report_sha256": "8024ce33c940340786341d7c48fcfe1261e8d12cbe3e3f80d42aa803909712f9",
+      "candidate_sum_report_sha256": "ad4fd8474a8195c33164cdd709126791c7b49c60ecb3b41a99805d4c69896c2d",
+      "failure_audit_sha256": "c9c93969fc5b76b13d5190b53988643229f95320ee1772c3c83cb19e051d84e4",
+      "mean_frozen_compare_sha256": "6efb6f68a8eed7660cb475bfa2cf21d2317b0f60599611a692ddf89a87a3835b"
+    },
+    "functional_workflow": "original small-input official L1 previously accepted; companion Jittor CUDA completed zero fallback",
+    "logical_device": "cuda:0",
+    "native_steps": [
+      "242582.0",
+      "242582.1"
+    ],
+    "node": "cscg-qh06",
+    "numerical_task_quality": "partial for large-input sum-mode: retained first16 gradients match and loss/grad_sum pass frozen tolerance, but full gradient array was not retained and CPU-reduced norm fails frozen tolerance; no complete large-input numerical pass claimed",
+    "old_frozen_comparator": "mean mode PASS; sum mode FAIL at student_grad_norm, original failure preserved",
+    "performance": "pass for both declared beta3 modes as an independent dimension: synchronized warmup20/repeat20 native/Jittor same RTX4090 physical1, latency ratios 2.1193 and 2.1823 below 3; peak ratios 0.6435 and 0.6435 below 2",
+    "physical_gpu": 1,
+    "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+    "remaining_gap": "Only if large-input gradient quality must be independently established, observe candidate full valid/masked gradient against analytic constant-input formula without replaying accepted native benchmark or official original; do not patch production loss merely to reproduce native CPU norm reduction order.",
+    "scope": "A exact ff512877 tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference; beta3 two-mode large-input companion only",
+    "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "training_resume": "not_applicable to this loss unit node; backward gradient is checked separately"
+  },
+  "L4_performance_review_SHA256": "85422ec4c763cbc0f109f79741b09765382bb4d635fa10fc49cbce10135c33ad",
+  "large_input_gradient_quality": [
+    {
+      "backend": "native",
+      "all_elements": 131072,
+      "maximum_absolute_difference_from_independent_formula": 3.5918668039869317e-10,
+      "atol": 0.0001,
+      "rtol": 1e-05,
+      "masked_nonzero": 0,
+      "FP64_norm_from_actual_values": 3.7649873546304327,
+      "expected_valid_student_gradient_FP64": -0.012008200040390937
+    },
+    {
+      "backend": "candidate",
+      "all_elements": 131072,
+      "maximum_absolute_difference_from_independent_formula": 3.5918668039869317e-10,
+      "atol": 0.0001,
+      "rtol": 1e-05,
+      "masked_nonzero": 0,
+      "FP64_norm_from_actual_values": 3.7649873546304327,
+      "expected_valid_student_gradient_FP64": -0.012008200040390937
+    }
+  ],
+  "complete_actual_gradient_maxabs_between_backends": 0.0,
+  "actual_gradient_masks_byte_equal": true,
+  "legacy_CPU_F32_norm_assertion_status": "FAIL retained; post-timing statistics do not change identical underlying gradients",
+  "legacy_Step": "256155.0",
+  "legacy_Slurm_state": "FAILED",
+  "legacy_exit_code": "1:0",
+  "diagnostic_not_reclassified_as_official_execution": true,
+  "independent_full_value_quality_review": true,
+  "no_new_L4_grant_or_measurement": true,
+  "new_whole_node_after_publication": 1,
+  "A_complete_before": 41,
+  "A_complete_after_publication": 42,
+  "remaining_before": 67,
+  "remaining_after_publication": 66,
+  "source_scope": "Pinned Swiftff512877/original2661 for current original returns/fullgradient; retain accepted historical two-seq-mode performance in its recorded configuration; no all-input/default-installation claim",
+  "input_formula_provenance": "Unchanged SHA-pinned benchmark fills student=-1.1,teacher=-.7 asF32 onCUDA; actual mask and all requested student gradients captured after timing. Teacher gradient none/zero.",
+  "original_tolerance_changed": false,
+  "production_math_changed": false,
+  "applicable_original_levels_complete": true,
+  "raw_quality_terminal_SHA256": "3e85326f3b9946c2564aea7a28fb4f07528d1c7b2e6fce771d00f561a93c8962",
+  "external_quality_audit_SHA256": "5f7ef915f10cf8d886af28c35875b44e14b37a557d8e8ca35861347bc9f86c3b",
+  "default_installation_certified": false
+}

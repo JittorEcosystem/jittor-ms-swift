@@ -686,14 +686,36 @@
   },
   "A_complete_CUDA_count_at_diagnostic": 38,
   "remaining_tracked_at_diagnostic": 70,
-  "current_A_complete_after_separate_sdar_acceptance": 41,
-  "current_remaining_after_separate_sdar_acceptance": 67,
+  "current_A_complete_after_separate_sdar_acceptance": 42,
+  "current_remaining_after_separate_sdar_acceptance": 66,
   "source_fix_under_validation": {
     "commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
     "Job": "256714",
     "requested_GPUs": 1,
-    "state": "RUNNING",
+    "state": "TARGETED_PASS_BROADER_CORE_GATES_INCOMPLETE",
     "scope": "Four-line native module dispatch guard delegates narrow SiLU to unchanged functional opmath; CPU/CUDA cold-warm forward/gradient tests; no RMSNorm edit",
     "source_branch_not_yet_published": true
-  }
+  },
+  "source_fix_256714_actual_outcome": {
+    "CPU_targeted_passed": 6,
+    "CUDA_targeted_passed": 6,
+    "frozen_Native_comparisons_strict_differences": 0,
+    "Core_tier": "wrong defaultCPU/cuda inherited launch; retry256786with--backendcudaandprivateLABROOT",
+    "structure": {
+      "passed": 1575,
+      "failed": 5,
+      "skipped": 4,
+      "related_source_blobs_equal_baseline20a": true
+    },
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "all_checks_pass": false
+  },
+  "core_cuda_gate_retry": {
+    "Job": "256786",
+    "actual_Step": "256786.0",
+    "GPU_count": 1,
+    "state": "RUNNING"
+  },
+  "tolerance_label_clarification": "RawSiLUdiagnostic field names mention existing0.01; this is a descriptive diagnostic display,not a newly established Qwen3full-model acceptance budget. No Qwen3L2acceptance is granted. Actual fixed frozenSiLUoutputs are byte-identical to Native."
 }
