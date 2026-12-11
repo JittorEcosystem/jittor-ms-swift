@@ -19,7 +19,7 @@
 | 产品源码身份 | 候选是含公共clip-norm API等core/compat修复的未发布 Git tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa`，不是可安装commit；loaded core SHA256 `c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c`。`production_source_changed=true`；本记录不发布这些修复、不隔离其单项作用 |
 | 观察与运行时 | 存在只读`sys.setprofile`调用／返回观察和Trainer元数据、可训练参数哈希快照；不声称无observer。没有训练／推理函数替换或运行时数学替换。精确私有模型／数据缓存解析保留原ID、原数据与参数 |
 | L2 | 未验收；完整流程、八次各200条及训练哈希变化不替代独立跨后端输出／任务质量／数值核验 |
-| L3 | 本批未验收。112步真实更新、参数汇总变化和checkpoint均保留，但保存optimizer/scheduler的独立安全读取核验尚缺，Native安全解析器仍有protocol4 FRAME限制。本批不把跨后端训练逐位一致列为L3要求，也不因此伪造L3失败或通过 |
+| L3 | L3仍未验收。前三配置checkpoint100／112的optimizer与scheduler已用受限NumPy数值读取器独立核验：每checkpoint分别337／337／148项状态，全部step从100到112，两类动量均变化且有限，scheduler步数与学习率一致；8项读取边界检查通过，原件SHA不变。第四配置的optimizer／scheduler负载在采证时遗漏，保留哈希不能恢复数值；需另补原112步保存阶段，本轮未提交新作业。Native `weights_only` 的protocol4 FRAME限制不证明原件损坏，也不建立Torch互操作性。不要求跨后端训练逐位一致。 |
 | L4／旧失败 | 原源码无明确性能阈值，L4不适用；耗时／显存只用于排程。旧254028数据缓存首错和元数据预检失败均保留，不计原例通过 |
 
-仅将该节点加入CUDA L1，L1总数126→127；完整节点验收、`aggregate_full`和L2/L3/L4计数均不变。默认安装未认证。原日志、JUnit、完整runtime回执、checkpoint、模型／数据和推理原文均留在仓外。[验证摘要](../../docs/validation-b-cls-alignment-l1-20261211.md) · [English](b-cls-alignment-original-l1-20261211.en.md)。
+仅将该节点加入CUDA L1，L1总数126→127；完整节点验收、`aggregate_full`和L2/L3/L4计数均不变。默认安装未认证。原日志、JUnit、完整runtime回执、已归档checkpoint负载、模型／数据和推理原文留在仓外；第四配置optimizer／scheduler仅保留哈希，负载缺失。[验证摘要](../../docs/validation-b-cls-alignment-l1-20261211.md) · [English](b-cls-alignment-original-l1-20261211.en.md)。

@@ -6,4 +6,4 @@
 
 候选为含clip-norm等产品源码修复的未发布tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa`，不是可安装commit；loaded core为C617。存在只读调用／返回与Trainer元数据／哈希observer，没有替换训练／推理函数或运行时数学。
 
-本批仅L1从126增至127。L2未验收；L3因保存optimizer/scheduler的独立安全读取核验尚缺，保留未验收，真实更新/checkpoint证据保留，不以跨后端训练逐位一致作为L3要求。原源码L4不适用。旧254028数据缓存及元数据预检失败保留、不计通过。完整节点验收、完整接受清单和较高等级计数均不变，默认安装未认证。原始日志／模型均仓外留存。[English](validation-b-cls-alignment-l1-20261211.en.md)。
+L3仍未验收。前三配置checkpoint100／112的optimizer与scheduler已用受限NumPy数值读取器独立核验：每checkpoint分别337／337／148项状态，全部step从100到112，两类动量均变化且有限，scheduler步数与学习率一致；8项读取边界检查通过，原件SHA不变。第四配置的optimizer／scheduler负载在采证时遗漏，保留哈希不能恢复数值；需另补原112步保存阶段，本轮未提交新作业。Native `weights_only` 的protocol4 FRAME限制不证明原件损坏，也不建立Torch互操作性。不要求跨后端训练逐位一致。 L2仍未验收，原源码L4不适用；旧254028数据缓存和元数据预检失败保留，不计通过。既有CUDA L1总数127、L2/L3/L4和完整节点计数均保持不变；默认安装未认证。 [English](validation-b-cls-alignment-l1-20261211.en.md)。
