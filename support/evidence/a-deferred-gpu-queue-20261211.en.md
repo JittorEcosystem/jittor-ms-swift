@@ -35,3 +35,5 @@ Exact full node IDs, all 146 dispositions, the 57-entry remaining order, source-
 Rank genuinely ready missing stages by card count, observed peak memory, dependency readiness and expected total preparation/execution time. Use the remaining order only as a tie-breaker. Verify exact assets/data, original pressure, durable/local scratch and actual Slurm Step/card count before executing. Move past blocked prerequisites, preserve original assertions and passed stages, and keep raw logs/assets outside this repository.
 
 The last completed 255396.0 used one RTX 4090 for the 219-token Native K projection diagnostic. It does not grant official L1/L2/L3/L4 acceptance or close the original training-batch numerical gap.
+
+Active diagnostic: the approved complete-gradient capture for `test_seq_mean_agg_modes_match_reference` is **Job256155, requesting one4090**. Snapshot2026-12-11T11:54:40Z: PENDING/Priority, no actual numeric Step or allocated GPU count. It only saves actual gradients/masks after the original beta3 seq-sum timing and compares retained arrays. The old norm failure remains; pending is not a pass. Preserve the handle without duplicate submission.
