@@ -84,3 +84,7 @@
 ## A146执行队列
 
 - [后置未完成项、恢复条件与剩余队列](evidence/a-deferred-gpu-queue-20261211.md) · [机器可读记录](evidence/a-deferred-gpu-queue-20261211.json)。本次不新增通过或官方skip。
+
+## A组YuFeng Guard配对L4
+
+- [同分配实测及比较器首错修复](evidence/a-yufeng-paired-l4-20261211.md)。限定测量通过，Job FAILED1:0和L2失败保留，不增加整节点通过。

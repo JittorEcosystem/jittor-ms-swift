@@ -368,6 +368,8 @@ Selected CPU/host: 0; CUDA L1/L2/L3/L4: 2/1/0/0. Original Jittor/native batches:
 
 Only `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`: independent Native and Jittor each pass the original two-template response assertion on one RTX 4090. Exact assets, both 51-token inputs, both 128-token outputs and response texts match; candidate fallback is zero. Only original-task L1/L2 output parity is accepted; L3/L4 are source-inapplicable and default installation is not certified. See [bounded evidence](../support/evidence/a-qwen25-math15b-template-20261209.en.md). Separately, `test_qwen3` passes the original four-generation template-equality assertion on Native253416.0/Jittor253434.0, one GPU each, exact Qwen3-4B/BF16 and fallback0. Only L1 is accepted; numerical/task-quality L2 remains pending and wording differences alone are not numerical failure. See [Qwen3 bounded evidence](../support/evidence/a-qwen3-4b-template-l1-20261210.en.md).
 
+YuFeng Guard paired single-GPU measurements completed on 255723.0 on 2026-12-11: default/Jinja latency ratios 0.799/0.795, peak allocation ratio 0.993, all 10 measured replies match Native, fallback 0. Job/Step remain FAILED1:0 because the postmeasurement comparator had a path-type error; only the offline comparator was fixed and rerun on retained reports, with no GPU replay. Acceptance covers this bounded L4 measurement only; prior L2 failure and incomplete-node status remain, with no selected-batch or full-node count change. See [paired measurements and first-error repair](../support/evidence/a-yufeng-paired-l4-20261211.en.md).
+
 <a id="unit-execution-megatron"></a>
 
 #### Teacher outputs and scheduling

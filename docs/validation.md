@@ -368,6 +368,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 仅 `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`：独立 Native 与 Jittor 各在单卡 RTX 4090 通过原始两模板响应断言；相同精确资产、两组 51-token 输入、两组 128-token 输出及响应文本完全吻合，候选回退 0。只授本原例的 L1/L2 输出验收；L3/L4 源码不适用，默认安装未验收。见[完整限定证据](../support/evidence/a-qwen25-math15b-template-20261209.md)。 另 `test_qwen3` 在 Native253416.0/Jittor253434.0 各单卡通过四次生成的原模板相等断言，精确 Qwen3-4B/BF16/回退0；只授 L1，L2 待数值或任务质量核对，措辞差异不直接判数值失败。见 [Qwen3 限定证据](../support/evidence/a-qwen3-4b-template-l1-20261210.md)。
 
+2026-12-11完成YuFeng Guard同分配单卡L4测量255723.0：默认／Jinja延迟比分别0.799／0.795，峰值分配比0.993，10条测量回复与Native一致，回退0。Job和Step保留FAILED1:0，因为测量后的比较器路径类型错误；只修离线比较器并重验留存报告，没有重跑GPU。仅接受此限定L4测量，既有L2失败和整节点未完成保留，不调整公开选定批次或完整节点计数。见[配对实测及首错修复](../support/evidence/a-yufeng-paired-l4-20261211.md)。
+
 <a id="unit-execution-megatron"></a>
 
 #### 教师输出与调度

@@ -59,3 +59,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## A146 execution queue
 
 - [Deferred incomplete entries, recovery conditions and remaining queue](evidence/a-deferred-gpu-queue-20261211.en.md) · [machine-readable record](evidence/a-deferred-gpu-queue-20261211.json). No new acceptance or official skip.
+
+## Group A YuFeng Guard paired L4
+
+- [Same-allocation measurements and comparator repair](evidence/a-yufeng-paired-l4-20261211.en.md). Bounded measurements pass; Job FAILED1:0 and L2 failure remain, without whole-node acceptance.

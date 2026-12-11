@@ -23,7 +23,7 @@
   "policy": [
     "Retain every responsibility identifier and passed stage in its recorded source/runtime scope.",
     "Defer blocked entries with recovery conditions; no pass, official skip, or permanent unsupported grant.",
-    "Follow remaining_queue_order; screen actual prerequisites before each dispatch and move past blocked entries.",
+    "Rank genuinely ready missing GPU stages by card count, observed peak memory, dependency readiness and expected total preparation/execution time; use remaining_queue_order only as a tie-breaker and move past blockers.",
     "CPU-only supplements remain paused. No duplicate active Job, accepted-stage replay, reduced original, tolerance change, or replacement model.",
     "DoubleGPU Megatron remains postponed. New complex changes follow the user-confirmed scope.",
     "Keep transient raw logs, caches, checkpoints and assets outside the repository; retained metadata is referenced by filename and SHA256."
@@ -632,9 +632,17 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Exact approved entry exists, but fixed qh04 physical4 contract currently blocked; proposed sameallocation entry still unconfirmed",
+      "recorded_condition": "Paired L4 measurements now pass after offline comparator repair on255723.0; rawJobFAILED1:0 preserved. Only existingrawlogitL2failure remains; do not rerun acceptedL4 or waitforfixedslot.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "stage_update": {
+        "L4_bounded_measurement": "pass",
+        "evidence": "support/evidence/a-yufeng-paired-l4-20261211.json",
+        "actual_Step": "255723.0",
+        "GPU_count": 1,
+        "raw_Job_state": "FAILED1:0",
+        "whole_node_pass": false
+      }
     },
     {
       "node_id": "tests/train/test_cls.py::test_llm",
@@ -1127,7 +1135,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-11T08:42:23.770555+00:00",
+  "last_queue_update_UTC": "2026-12-11T09:38:01.967217+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1149,5 +1157,19 @@
       "stdout_SHA256": "f860b5384bc17743854fc9afb9c583696afd72562e4e0b99bba9418aa2318192",
       "stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     }
-  ]
+  ],
+  "selection_policy": [
+    "First rank genuinely ready missing GPU stages by GPU count, actual same-configuration peak memory, dependency/asset readiness and expected total preparation/execution time.",
+    "Use remaining_queue_order as a tie-breaker after these readiness/risk checks; move past recorded blockers.",
+    "Avoid unnecessary fixed GPU slots; preserve true same-card performance pairing with one actual allocation/UUID.",
+    "A round must execute a real submission/retest and inspect evidence when an eligible GPU stage is available, not stop at inventory or publication."
+  ],
+  "last_actual_CUDA_attempt": {
+    "actual_Step": "255723.0",
+    "GPU_count": 1,
+    "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+    "Slurm_state": "FAILED1:0",
+    "bounded_L4_measurements_pass_after_offline_comparator_fix": true,
+    "new_pytest_passes": 0
+  }
 }
