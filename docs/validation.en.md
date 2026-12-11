@@ -428,6 +428,8 @@ The 2026-12-11 A146 execution queue records 15 deferred incomplete entries, reus
 
 December11 same-version bounded SDAR beta5/beta1 L4 completes in256106.0(one4090): originalSwiftff512877/source2661 andCore20a, latency ratios2.692/2.745, peak ratio0.644, original loss/metrics/gradient-summary comparisons pass and fallback0. Earlier optimized-source L4 remains separate; no complete-node count increase. See [same-version paired evidence](../support/evidence/a-sdar-current-paired-l4-20261211.en.md).
 
+SDAR seq-sum full-gradient diagnostic256155.0(one4090) saves all131072gradients and actual masks, byte-identical across backends. The legacy norm assertion still fails; Native CPU replay exactly reproduces its postprocessing float32 statistic. Job remains FAILED1:0; no official level/complete-node credit and no SDAR math/tolerance change. See [complete-gradient first-error evidence](../support/evidence/a-sdar-full-gradient-first-error-20261211.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

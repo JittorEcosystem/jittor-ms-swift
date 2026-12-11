@@ -428,6 +428,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 12月11日，SDAR β5／β1的同版本限定L4在256106.0（1张4090）完成：原始Swiftff512877/source2661与Core20a，延迟比2.692／2.745、显存比0.644，原loss/指标/梯度摘要比较通过、回退0。旧优化源码L4独立保留；不增加完整节点计数。见[同版本配对证据](../support/evidence/a-sdar-current-paired-l4-20261211.md)。
 
+SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部131072个梯度和实际掩码，两端逐字节相同；旧范数断言仍失败，Native CPU可精确重现该后处理float32统计。保持Job FAILED1:0，诊断不增加任何官方等级／完整节点通过；不修改SDAR数学或容差。见[完整梯度首错证据](../support/evidence/a-sdar-full-gradient-first-error-20261211.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

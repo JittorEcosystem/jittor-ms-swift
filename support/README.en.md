@@ -67,3 +67,7 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## SDAR paired L4 on the same source version
 
 - [Two bounded L4 results and source boundaries](evidence/a-sdar-current-paired-l4-20261211.en.md)
+
+## SDAR first-error localization with complete gradients
+
+- [Identical complete gradients and retained norm failure](evidence/a-sdar-full-gradient-first-error-20261211.en.md)

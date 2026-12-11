@@ -962,25 +962,21 @@
     {
       "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Approved complete-gradient diagnostic submitted as Job256155(request1GPU), PENDING/Priority at snapshot, no actual Step/device yet. Original beta3 seqsum workload and legacy norm failure retained; no new official pass. Reuse existing performance and small-input original evidence; no duplicate submission.",
+      "recorded_condition": "256155.0(1RTX4090) completed full-gradient diagnosis: all131072actual elements/masks byte-identical; Native CPU replays post-timing norm. Legacy norm assertion and Job FAILED1:0 preserved; no SDAR math patch or official count increase. Defer comparison-contract decision, switch next ready gap.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
         "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
         "Job": "256155",
-        "state": "PENDING",
-        "scheduler_reason": "Priority",
-        "requested_GPU_count": 1,
-        "actual_Step": null,
-        "actual_GPU_count": null,
-        "snapshot_UTC": "2026-12-11T11:54:40Z",
-        "purpose": "Approved post-timing complete gradient and actual-mask capture, original beta3 seq-mean-token-sum64x2048",
-        "payload_manifest_SHA256": "72b70853b4fdb57977c1bac46ff16f5ed6916cc93b22dc4ad73eb4fba39ea0fd",
-        "benchmark_SHA256": "7e72612768a47867511a76f50a0b1477b4f147537c445898a0082ebeab59d5b2",
-        "production_math_changed": false,
-        "tolerance_changed": false,
-        "old_norm_failure_preserved": true,
-        "new_official_acceptance": false
+        "actual_Step": "256155.0",
+        "actual_GPU_count": 1,
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "gradient_byte_equal": true,
+        "elements": 131072,
+        "legacy_norm_failure_preserved": true,
+        "new_official_acceptance": false,
+        "evidence": "a-sdar-full-gradient-first-error-20261211.json"
       }
     },
     {
@@ -1196,31 +1192,30 @@
     "A round must execute a real submission/retest and inspect evidence when an eligible GPU stage is available, not stop at inventory or publication."
   ],
   "last_actual_CUDA_attempt": {
-    "Step": "256106.0",
-    "GPU_count": 1,
-    "Slurm_state": "COMPLETED",
-    "nodes": [
-      "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
-      "tests/train/test_sdar_loss.py::test_matches_reference_other_beta"
-    ],
-    "bounded_L4_pass": true,
-    "full_node_credit_added": false
-  },
-  "active_diagnostic_snapshot": {
     "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
     "Job": "256155",
-    "state": "PENDING",
-    "scheduler_reason": "Priority",
-    "requested_GPU_count": 1,
-    "actual_Step": null,
-    "actual_GPU_count": null,
-    "snapshot_UTC": "2026-12-11T11:54:40Z",
-    "purpose": "Approved post-timing complete gradient and actual-mask capture, original beta3 seq-mean-token-sum64x2048",
-    "payload_manifest_SHA256": "72b70853b4fdb57977c1bac46ff16f5ed6916cc93b22dc4ad73eb4fba39ea0fd",
-    "benchmark_SHA256": "7e72612768a47867511a76f50a0b1477b4f147537c445898a0082ebeab59d5b2",
-    "production_math_changed": false,
-    "tolerance_changed": false,
-    "old_norm_failure_preserved": true,
-    "new_official_acceptance": false
+    "actual_Step": "256155.0",
+    "actual_GPU_count": 1,
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "gradient_byte_equal": true,
+    "elements": 131072,
+    "legacy_norm_failure_preserved": true,
+    "new_official_acceptance": false,
+    "evidence": "a-sdar-full-gradient-first-error-20261211.json"
+  },
+  "active_diagnostic_snapshot": null,
+  "latest_completed_diagnostic": {
+    "node_id": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+    "Job": "256155",
+    "actual_Step": "256155.0",
+    "actual_GPU_count": 1,
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "gradient_byte_equal": true,
+    "elements": 131072,
+    "legacy_norm_failure_preserved": true,
+    "new_official_acceptance": false,
+    "evidence": "a-sdar-full-gradient-first-error-20261211.json"
   }
 }

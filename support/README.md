@@ -92,3 +92,7 @@
 ## SDAR同版本配对L4
 
 - [两条限定L4及来源边界](evidence/a-sdar-current-paired-l4-20261211.md)
+
+## SDAR完整梯度首错定位
+
+- [完整梯度相同及原范数失败边界](evidence/a-sdar-full-gradient-first-error-20261211.md)
