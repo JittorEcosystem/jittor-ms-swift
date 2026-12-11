@@ -301,6 +301,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
         "evidence": "support/evidence/b-internvl25-mpo-original-l1-20261210.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_cls.py::test_llm",
+        "evidence": "support/evidence/b-cls-alignment-original-l1-20261211.md"
       }
     ]
   },

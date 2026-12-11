@@ -14,3 +14,12 @@
 | L3 / L4 | 按原源码不适用：无训练／恢复和明确性能阈值。耗时与显存仅用于排程 |
 
 只增加该节点 CUDA L1 记录；完整节点验收与 `aggregate_full` 计数均不增加。默认安装、该节点 L2、B 组完整责任清单仍未完成。原始日志、JUnit、设备和 loaded-core 回执、完整模型／媒体及旧失败均仓外保留。[验证摘要](../../docs/validation-b-mini4b-phi3-l1-20261210.md) · [English](b-mini4b-phi3-original-l1-20261210.en.md)。
+
+
+## Embedding 修复源码的完整原例复测
+
+`254377.1` 在单张 RTX 4090 上完成相同原 pytest：1 passed、0 failed/error/skip，根作业及 Step 均为 COMPLETED 0:0，fallback 0。原模型、媒体、请求及四次 input IDs 保留；全部 4,146,855,936 参数仍为 cuda:0/BF16。只在原修复树3305上叠加已确认的 Embedding padding 梯度门控修复，新 Git tree 为 `8e831399d3b3b4f240f81723b9c08f1807b4a418`，已加载 core 仍为 C617；此 tree 仍未发布为可安装源码。原函数、helper 和断言字节不变，没有 forward/generate 替换或数学 hook。
+
+真实 `[32020,3072]` BF16 权重及原 `[1,1320]` IDs 的 before 对拍 **254306.1/254306.2**：padding=32000 时，Native输出BF16，旧候选错误提升为FP32。修复后 `254338.1` 复用同一 Native 参考，forward值、公开及物理dtype、受控重复索引与padding梯度精确匹配；`254338.2` 的12项CUDA回归全部通过、零跳过和回退，覆盖三种浮点dtype、Inf/NaN/负零、模块负padding及原max_norm语义。18个模型文件、8,294,481,852字节已在申请原例GPU前完成全SHA核验。
+
+新源码四次生成长度为21/128/21/54，和复用Native的图像回复在第12/16个token分叉。这里仍只接受L1；未以末尾cast掩盖dtype错误，也未将组件通过或措辞差异换算为模型L2结论。原L3/L4不适用，默认安装未认证；本次复测不重复增加既有L1或完整节点计数。旧3305结果与失败原件保留。
