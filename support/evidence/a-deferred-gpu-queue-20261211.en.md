@@ -1,0 +1,36 @@
+# A146 deferred GPU queue
+
+This is an execution-queue snapshot, not a new acceptance result. The 146 responsibility identifiers remain owned by A; 141 collected nodes and five collection-pending identifiers are kept separate.
+
+## Queue disposition
+
+| Disposition | Identifiers |
+|---|---:|
+| Reuse accepted evidence | 36 |
+| CPU-only paused | 8 |
+| Excluded from new GPU jobs | 30 |
+| Deferred, incomplete | 10 |
+| Remaining prerequisite/execution queue | 62 |
+
+The 30 exclusions include different upstream/host/control-flow conditions; they are not 30 newly declared official skips. No accepted-node, L1–L4, or collected-node total changes.
+
+## Deferred entries and recovery conditions
+
+| Node suffix | Recorded blocker / recovery condition |
+|---|---|
+| `test_yufeng_xguard` | Fixed-card pairing blocked; new same-allocation pairing awaits confirmation. |
+| `test_full_sft_minimal` | One-step L3 needs 18 GiB durable capacity and remains user-deferred; 255396.0 is a completed diagnostic only. |
+| `test_grpo_minimal` | Mixed-device concat first error has no evidence-supported repair yet. |
+| `test_cls.py::test_llm` | New L2 collector awaits confirmation; current saved_tensors_hooks does not invoke callbacks. |
+| `test_embedding.py::test_embedding` | Native Flash runtime ABI and the full 110-update/22-save resource budget remain unverified. |
+| `test_train_eval_loop` | Real EvalScope evaluation failed; isolated SDK dependency plan awaits confirmation. |
+| `test_matches_reference_default_beta` | Retain source-bounded historical L4; current-version observation plan awaits confirmation. |
+| `test_matches_reference_other_beta` | Same source boundary; do not merge different-source stages into full acceptance. |
+| `tests/megatron/test_embedding.py` | TP2 and TE/MCore prerequisites remain unresolved; two-GPU work is postponed. |
+| `test_unsloth` | TorchVision extension-loader first error and cross-backend lifecycle remain unresolved. |
+
+Exact full node IDs, all 146 dispositions, the 62-entry remaining order, source-snapshot identity, and retained-receipt hashes are in the [machine-readable queue](a-deferred-gpu-queue-20261211.json).
+
+Execute only missing GPU stages after verifying exact assets/data, dependencies, original pressure, durable/local scratch, and actual Slurm Step/card count. Move past blocked prerequisites, preserve original assertions and passed stages, and keep raw logs/assets outside this repository.
+
+The last completed 255396.0 used one RTX 4090 for the 219-token Native K projection diagnostic. It does not grant official L1/L2/L3/L4 acceptance or close the original training-batch numerical gap.

@@ -49,3 +49,7 @@ The first validation section counts only upstream Swift official `tests` cases. 
 ## Current pinned B-group classification alignment original L1
 
 - [Complete original CUDA L1](evidence/b-cls-alignment-original-l1-20261211.en.md) · [Validation boundary](../docs/validation-b-cls-alignment-l1-20261211.en.md). Four training configurations and eight inference calls complete on one RTX 4090; Native reference reused. Only L1 is added; L2/L3 remain unaccepted and full acceptance/default installation are not certified.
+
+## A146 execution queue
+
+- [Deferred incomplete entries, recovery conditions and remaining queue](evidence/a-deferred-gpu-queue-20261211.en.md) · [machine-readable record](evidence/a-deferred-gpu-queue-20261211.json). No new acceptance or official skip.

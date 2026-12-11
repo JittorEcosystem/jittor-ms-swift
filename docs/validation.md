@@ -410,6 +410,8 @@ MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 
 
 同日补充三条 SDAR beta5/beta1 与 beta3 三聚合模式原例的实际返回指标：同卡 Native/Jittor253799.0 各3passed，5loss/20metrics 最大绝对差 0，实际冻结输入一致、回退0。既有等级/完整节点计数不变，历史L4只按原来源复用。见[beta/聚合模式返回证据](../support/evidence/a-sdar-beta-modes-return-metrics-20261210.md)。
 
+2026-12-11按用户要求记录A146执行队列：10项受阻后置仍为未完成，已过阶段直接复用，CPU-only暂停补测；剩余62条逐项核前置后执行。146条含5条收集受阻标识，不改变141个已收集A组节点或既有验收计数。见[仓内队列及恢复条件](../support/evidence/a-deferred-gpu-queue-20261211.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

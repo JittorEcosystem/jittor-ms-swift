@@ -410,6 +410,8 @@ The same day, three SDAR token-mean/gate/key originals receive actual-return evi
 
 The same day, three SDAR beta5/beta1 and beta3 aggregation originals receive actual-return evidence: Native/Jittor253799.0 on one shared card each pass3cases; 5loss/20metrics maximum absolute difference 0, exact retained inputs and fallback0. Existing level/complete-node counts stay unchanged; historical L4 retains its source scope. See [beta/mode return evidence](../support/evidence/a-sdar-beta-modes-return-metrics-20261210.en.md).
 
+The 2026-12-11 A146 execution queue records 10 deferred incomplete entries, reuses accepted stages and pauses CPU-only supplements. The remaining 62 entries require per-node prerequisite checks before execution. The 146 identifiers include five collection-pending entries; the 141 collected A nodes and acceptance counts remain unchanged. See the [repository queue and recovery conditions](../support/evidence/a-deferred-gpu-queue-20261211.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

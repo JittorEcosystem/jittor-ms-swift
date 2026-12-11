@@ -74,3 +74,7 @@
 ## 当前固定版本 B 组分类对齐原流程 L1
 
 - [完整原流程 CUDA L1](evidence/b-cls-alignment-original-l1-20261211.md) · [验证边界](../docs/validation-b-cls-alignment-l1-20261211.md)。单张 RTX 4090完成四个训练配置和八次推理，独立Native原例复用。本批只增L1，L2/L3未验收，完整接受与默认安装未认证。
+
+## A146执行队列
+
+- [后置未完成项、恢复条件与剩余队列](evidence/a-deferred-gpu-queue-20261211.md) · [机器可读记录](evidence/a-deferred-gpu-queue-20261211.json)。本次不新增通过或官方skip。
