@@ -64,3 +64,14 @@
 | G | `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` | `253711.0` | 先关闭直接调用的 pipeline，再创建 Swift 引擎。两条推理路径和相等断言保留，LMDeploy 选用 PyTorch 引擎。本次登记引擎原例通过。 |
 
 G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA 计数。E 组 Llama 3.2 vLLM 原例 `253777.0` 在一张 RTX 4090 上通过，后端为 PyTorch 2.8 / CUDA 12.8 / vLLM 0.11，归入原生引擎记录。Skywork `253805.0` 记录为诊断，TeleChat2 `254055.0` 因 tokenizer 缺少 `user_token_id` 退出。
+
+<a id="dec11-update"></a>
+
+## 12 月 11 日补录
+
+| 组别 | 官方用例 | Step 与范围 |
+|---|---|---|
+| B | `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` | `254338.1`、`254338.2` 的 Embedding 定向检查通过。修复后的整模型原例 `254377.0` 的 JUnit 1 项通过。均为单卡作业。复用并更新既有 L1 证据，整模型 L2 仍待对照。 |
+| F | `tests/test_align/test_template/test_video.py::test_ovis2_5` | 原生 `254041.0`、Jittor `254419.0` 各用一张 RTX 4090，原例均通过。按已验证配置登记完整验收。 |
+| F | `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` | 原生 `254376.0`、Jittor `254381.0` 各用一张 RTX 4090，原例均通过。按已验证配置登记完整验收。 |
+| G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` 使用一张 RTX 4090，原定 RealWorldQA 10/10 样本实际运行，共生成 85 个 token，无 worker 异常，JUnit 1 项通过。复用原生 `250619.0`。本轮登记原例功能 CUDA L1。 |

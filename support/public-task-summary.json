@@ -115,6 +115,18 @@
     ],
     "additional_cuda_l1": [
       {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_ovis2_5",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_mllm",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
         "nodeid": "tests/test_align/test_template/test_video.py::test_qwen2_vl",
         "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec10-efg"
       },
