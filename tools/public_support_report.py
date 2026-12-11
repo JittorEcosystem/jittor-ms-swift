@@ -69,6 +69,7 @@ UNIT_SCENES = {
     'train': 'tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py',
     'utils': 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py',
     'tuners': 'tests/tuners/test_swift_base.py',
+    'cls_alignment': 'tests/test_align/test_cls.py',
 }
 UNIT_DEVICE_SCENES = {
     ('infer','cpu'): 'tests/infer/test_infer_engine_limits.py',
@@ -587,7 +588,7 @@ def reviewed_unit_notes():
         raise ValueError('Unexpected reviewed unit note schema')
     for language in ('zh','en'):
         notes=data['languages'][language]['notes']
-        if set(notes) != {'align','train','utils','llm','megatron','math_template'} or any(not value.strip() for value in notes.values()):
+        if set(notes) != {'align','train','utils','llm','megatron','math_template','cls_alignment'} or any(not value.strip() for value in notes.values()):
             raise ValueError('Previously published unit notes missing')
     return data
 

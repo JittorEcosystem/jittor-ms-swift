@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 127, 'L2': 70, 'L3': 3, 'L4': 20}
+        'cpu_host': 32, 'L1': 127, 'L2': 70, 'L3': 4, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -55,9 +55,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         scenario = '| Test scope | Selected nodes | Device record |' if english else '| 测试场景 | 选定节点数 | 设备记录 |'
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
-        assert first.count('<a id="unit-execution-') == 18
+        assert first.count('<a id="unit-execution-') == 19
         assert '| NVIDIA / CUDA | 127' in first
-        assert 'L1 127, L2 70, L3 3, L4 20' in first
+        assert 'L1 127, L2 70, L3 4, L4 20' in first
         assert '| F | 0 | 3 | 3 | 103 |' in first
         assert '| G | 0 | 1 | 1 | 56 |' in first
         assert '| **101** | **92** | **193** | **634** |' in first
@@ -89,7 +89,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 80
+    assert len(data['batches']) == 82
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])

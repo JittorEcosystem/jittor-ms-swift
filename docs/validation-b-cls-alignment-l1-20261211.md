@@ -1,9 +1,5 @@
-# B 组分类对齐原流程 L1 验证
+# B 组分类对齐原流程 L1 与适用训练 L3
 
-[证据与完整适用范围](../support/evidence/b-cls-alignment-original-l1-20261211.md) · [公开字段](../support/evidence/b-cls-alignment-original-l1-20261211.json) · [去重验收统计](validation.md#fully-accepted-unit-tests)
+完整原例L1复用Native253452.0与候选254195.2。前三配置保存状态复用；第四配置255394.2完成原112步、完整checkpoint100/112和两组各200条原推理。337/337/148/336项状态全部100→112，两类动量有限变化，所有可训练参数初末变化，保存参数与现场最终值相符。
 
-候选`254195.2`在一张RTX 4090完成未改动的ff512877 `tests/test_align/test_cls.py::test_llm`：1 passed、0 skipped、退出0、fallback0；Native `253452.0`直接复用。三个模型ID的四个原训练配置各112步、可训练参数汇总哈希均变化，八次原推理各200条。原函数打印准确率，没有固定准确率门槛断言。
-
-候选为含clip-norm等产品源码修复的未发布tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa`，不是可安装commit；loaded core为C617。存在只读调用／返回与Trainer元数据／哈希observer，没有替换训练／推理函数或运行时数学。
-
-L3仍未验收。前三配置checkpoint100／112的optimizer与scheduler已用受限NumPy数值读取器独立核验：每checkpoint分别337／337／148项状态，全部step从100到112，两类动量均变化且有限，scheduler步数与学习率一致；8项读取边界检查通过，原件SHA不变。第四配置的optimizer／scheduler负载在采证时遗漏，保留哈希不能恢复数值；需另补原112步保存阶段，本轮未提交新作业。Native `weights_only` 的protocol4 FRAME限制不证明原件损坏，也不建立Torch互操作性。不要求跨后端训练逐位一致。 L2仍未验收，原源码L4不适用；旧254028数据缓存和元数据预检失败保留，不计通过。既有CUDA L1总数127、L2/L3/L4和完整节点计数均保持不变；默认安装未认证。 [English](validation-b-cls-alignment-l1-20261211.en.md)。
+仅原训练/保存/checkpoint推理范围的L3通过；一个BF16 bias尾段未变如实记录，原例无逐张量每区间变化断言。L2、续训、RNG恢复、Torch互操作和默认安装未认证；源码为未发布3305/C617。只增L3一项，不重计已有L1或完整节点。详见[完整证据](../support/evidence/b-cls-alignment-original-l1-20261211.md)与[机器回执](../support/evidence/b-cls-alignment-original-l1-20261211.json)。[English](validation-b-cls-alignment-l1-20261211.en.md)。

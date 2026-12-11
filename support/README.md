@@ -71,6 +71,12 @@
 
 - [原完整导出功能通过与新产物质量失败](evidence/d-reward-original32768-functional-quality-20261210.md) · [验证边界](../docs/validation-d-reward-original32768-20261210.md)。原32768/256已恢复，不授完整节点/默认安装验收，不重复计数。
 
-## 当前固定版本 B 组分类对齐原流程 L1
+## 当前固定版本 B 组分类对齐原流程 L1 与适用训练 L3
 
-- [完整原流程 CUDA L1](evidence/b-cls-alignment-original-l1-20261211.md) · [验证边界](../docs/validation-b-cls-alignment-l1-20261211.md)。单张 RTX 4090完成四个训练配置和八次推理，独立Native原例复用。本批只增L1，L2/L3未验收，完整接受与默认安装未认证。
+- [完整原流程 CUDA L1](evidence/b-cls-alignment-original-l1-20261211.md) · [验证边界](../docs/validation-b-cls-alignment-l1-20261211.md)。单张 RTX 4090完成四个训练配置和八次推理，独立Native原例复用。已有L1复用，新增适用训练L3，L2未验收，完整接受与默认安装未认证。
+
+分类保存阶段补证：第四配置255394.2完成112步及两组各200条推理，四配置保存状态/现场参数组合核对后，仅原训练、保存、checkpoint推理范围L3通过；L2和默认安装仍未验收，L1不重计。详见[更新证据](evidence/b-cls-alignment-original-l1-20261211.md)。
+
+## 当前固定版本 B 组 LoRA 合并保存状态复验
+
+- [无训练观察钩子的官方原例复验与保存状态组件](evidence/b-lora-merge-unobserved-state-20261211.md) · [验证边界](../docs/validation-b-lora-merge-unobserved-state-20261211.md)。`255404.1` 单张 RTX 4090 完成原两步训练、合并与推理，336 项优化器计数全部为 2；旧六项计数缺口保留。仅复验已有 L1 并补充保存状态组件，不授予 L2/L3 或默认安装，不增加聚合与完整节点计数。

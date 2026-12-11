@@ -344,7 +344,7 @@
   ],
   "L1": "Accepted for the recorded complete unchanged four-training/eight-inference official workflow; independent Native reference reused",
   "L2": "Not accepted; independent cross-backend output/task-quality/numerical verification remains incomplete",
-  "L3": "Not accepted. Configuration1/2/3 saved optimizer/scheduler values independently verified; configuration4 payloads omitted during archival, hashes cannot recover their values, original112-step save replay remains unexecuted. Native weights_only protocol4 FRAME failure is a parser limitation, not proof of corruption or interoperability. Cross-backend bitwise training equality is not an L3 requirement.",
+  "L3": "Accepted only within the original four SFT configurations, real updates, checkpoint saving and checkpoint inference on the recorded3305/C617 runtime; no resume invocation in original. Native Torch optimizer/RNG interoperability and independent numerical L2 are not granted.",
   "L4": "N/A pinned original source has no explicit performance threshold; elapsed/memory serve scheduling only",
   "prior_failures": {
     "dataset_cache_first_error": "254028 retained; not a pass",
@@ -354,9 +354,9 @@
   "default_installation_certified": false,
   "whole_node_accepted": false,
   "whole_inventory_complete": false,
-  "additional_cuda_l1_count_delta": 1,
+  "additional_cuda_l1_count_delta": 0,
   "aggregate_full_count_delta": 0,
-  "L2_L3_L4_count_delta": 0,
+  "L2_L3_L4_count_delta": 1,
   "raw_artifacts_location": "Outside repository on preserved execution storage; original logs, JUnit, full runtime receipts, checkpoints, model/data assets, eight inference outputs and prior failures retained",
   "evidence_files": [
     {
@@ -409,23 +409,30 @@
     }
   ],
   "candidate_checkpoint_payload_scope": {
-    "adapter_checkpoints_and_eight_inference_artifacts_retained": true,
-    "all_optimizer_scheduler_payloads_preserved": false,
-    "optimizer_scheduler_payloads_retained_configurations": [
-      1,
-      2,
-      3
-    ],
-    "missing_payload_configuration": 4,
-    "missing_payloads": [
-      "checkpoint-100/optimizer.pt",
-      "checkpoint-100/scheduler.pt",
-      "checkpoint-112/optimizer.pt",
-      "checkpoint-112/scheduler.pt"
-    ],
-    "missing_payload_hashes_retained": true,
-    "missing_values_recoverable_from_hashes": false,
-    "missing_payloads_replayed": false
+    "historical_254195_archive": {
+      "adapter_checkpoints_and_eight_inference_artifacts_retained": true,
+      "all_optimizer_scheduler_payloads_preserved": false,
+      "optimizer_scheduler_payloads_retained_configurations": [
+        1,
+        2,
+        3
+      ],
+      "missing_payload_configuration": 4,
+      "missing_payloads": [
+        "checkpoint-100/optimizer.pt",
+        "checkpoint-100/scheduler.pt",
+        "checkpoint-112/optimizer.pt",
+        "checkpoint-112/scheduler.pt"
+      ],
+      "missing_payload_hashes_retained": true,
+      "missing_values_recoverable_from_hashes": false,
+      "missing_payloads_replayed": false
+    },
+    "missing_old_fourth_payloads_recovered": false,
+    "new_fourth_original_save_stage_replay": "255394.2",
+    "selected_four_config_checkpoint100_and112_payloads_preserved": true,
+    "new_adapters_differ_from_old": true,
+    "both_new_original_inference_calls_reexecuted": true
   },
   "independent_saved_state_audit": {
     "original_candidate_step": "254195.2",
@@ -501,6 +508,30 @@
           113
         ],
         "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 4,
+        "source_step": "255394.2",
+        "state_entries_per_checkpoint": 336,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
       }
     ],
     "reader": "bounded NumPy-only numeric reader; three ndarray construction globals only; rejects unknown globals, persistent IDs, object/structured dtypes, cycles, trailing bytes and oversized arrays",
@@ -510,6 +541,137 @@
     "summary_sha256": "832d5f601d44cc1cf0463abfb70acf107a79bf2ae64533c873057b70162500da",
     "Native_Torch_interoperability_established": false,
     "L2_granted": false,
-    "L3_granted": false
-  }
+    "L3_granted": false,
+    "fourth_component_proof_sha256": "808c409183c27121cdc60ec0d0f92e2b821eafe01732a60c13a2bacac7bb8328",
+    "scope": "Numeric checkpoint component alone; L3 requires the separate complete-original composite below"
+  },
+  "original_training_L3_composite_acceptance": {
+    "node_id": "tests/test_align/test_cls.py::test_llm",
+    "complete": true,
+    "L3_training_save_checkpoint_inference_scope_pass": true,
+    "requirements_source": "r2/B.json: original sft_main updates/state; resume applies only when original requires it",
+    "source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+    "loaded_core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+    "full_official_pytest_reused_from": "254195.2",
+    "independent_Native_L1_reused_from": "253452.0",
+    "new_fourth_save_replay_step": "255394.2",
+    "actual_GPU_count_each": 1,
+    "original_configurations": 4,
+    "original_updates_total": 448,
+    "saved_state_observations": 2316,
+    "selected_inference_calls": 8,
+    "selected_response_count": 1600,
+    "criteria": {
+      "original_source_and_arguments": true,
+      "complete_original_four_training_configs_reused": true,
+      "each_config_112_updates_and_all_initial_final_parameters_changed": true,
+      "all_2316_saved_optimizer_states_numeric_checked": true,
+      "real_checkpoint_parameters_match_recorded_live_final": true,
+      "all_eight_checkpoints_payloads_preserved": true,
+      "six_original_inference_calls_reused_and_two_matching_new_checkpoint_calls_completed": true,
+      "recorded_GPU_runtime_no_fallback": true
+    },
+    "configurations": [
+      {
+        "configuration": 1,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 337,
+        "checkpoint100_to112_parameter_tensors_changed": 337,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 337,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 2,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 337,
+        "checkpoint100_to112_parameter_tensors_changed": 337,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 337,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 3,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 148,
+        "checkpoint100_to112_parameter_tensors_changed": 147,
+        "unchanged_late_tensors": [
+          {
+            "name": "base_model.model.classifier.bias",
+            "shape": [
+              2
+            ],
+            "dtype": "BF16",
+            "sha256": "d95bba110d4a67ee5764248aaf94e597553e63d734c2c04733e3be36031ad747",
+            "float32_sha256": "ba992c674a05611ceedadb9ae682ef0d504b48c50213191227608132e4550791"
+          }
+        ],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 148,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 4,
+        "source_step": "255394.2",
+        "trainable_initial_to_final_changed": 336,
+        "checkpoint100_to112_parameter_tensors_changed": 336,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 336,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      }
+    ],
+    "BF16_caveat": "One BERT BF16 bias is unchanged at100/112, while its moments/counts advance and initial/final bytes differ. Per-tensor bit changes at every subinterval are not an original assertion. The last-step rounding example is not proof of all intermediate gradients.",
+    "L2_granted": false,
+    "L4_granted": false,
+    "resume_execution_validated": false,
+    "RNG_restore_validated": false,
+    "Native_Torch_interoperability_validated": false,
+    "default_install_certified": false,
+    "whole_node_accepted": false,
+    "counts_delta": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "L4": 0,
+      "whole_nodes": 0
+    },
+    "evidence_SHA256": {
+      "cls-original-public-v3-254195/runtime-end.json": "4e23d0040ec9cb0164291b9d77b3b95a0ff60741b0ab01bd4bb549ae5ccf474b",
+      "cls-fourth-save-replay-255394/runtime-end.json": "edd78fb7deb309744c9d91288e66c6f78b3e3147c0bff5bd90f7b3e7473c5c90",
+      "cls-portable-optimizer-restricted-audit-20261211-v1/proof.json": "1a3d29c06bdd4d5c6dc2c93f8031e4ae07f52c3b7130b1c54abef6fe14c586f4",
+      "cls-fourth-save-posthoc-255394-20261211.json": "808c409183c27121cdc60ec0d0f92e2b821eafe01732a60c13a2bacac7bb8328",
+      "cls-four-config-parameter-checkpoints-v3-20261211.json": "fdbb872f7dc45a0aad8d0c1cf6b774cdded91accc4ca2951c51a227147fc6f24",
+      "cls-bf16-bias-last-step-rounding-20261211.json": "2d516a16afaef674fa643924d24d520a0f0c6c20380050e23451ed5f82c12327",
+      "cls-composite-source-and-output-recheck-20261211.json": "5608f8256c54f861d1f8f95ee235df24b0768ec06583ad21b4e75f0c6379011d",
+      "cls-all8-checkpoint-payload-presence-20261211.json": "00c5487f4d2f383669914a5607b80aaa615dcd62a16d7685df6c6e528a3ff286"
+    },
+    "composite_private_proof_sha256": "152ad0eb9b189cd1c5fdbf980d3f64aabeac180593875280e49739ce1edd35e4",
+    "fourth_replay_is_new_complete_original_pytest": false,
+    "fourth_replay_gpu_count": 1,
+    "fourth_replay_device": "NVIDIA GeForce RTX4090",
+    "fourth_replay_GPU_UUID": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "fourth_replay_root_and_step_exit": "COMPLETED0:0",
+    "fourth_replay_archived_files": 73,
+    "fourth_replay_archived_bytes": 107999787
+  },
+  "historical_original_L1_publication_count_delta": 1,
+  "current_supplement_stage_count_deltas": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 1,
+    "L4": 0,
+    "whole_nodes": 0
+  },
+  "L1_registry_location": "unit_tests.categories[id=cls_alignment], migrated from supplemental L1 without changing total"
 }
