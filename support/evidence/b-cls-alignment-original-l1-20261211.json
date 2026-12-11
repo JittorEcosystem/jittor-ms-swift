@@ -291,7 +291,7 @@
   "model_identity_scope": "Exact runtime-file hashes reused from preserved private asset preflight; no new model download or immutable model revision claim in this publication",
   "candidate_fallback_after": 0,
   "candidate_trainable_aggregate_hash_changed_each": true,
-  "candidate_checkpoints_and_inference_artifacts_preserved": true,
+  "candidate_checkpoints_and_inference_artifacts_preserved": false,
   "candidate_inference_jsonl_files": [
     {
       "file": "Qwen2.5-0.5B/v0-20261210-222659/checkpoint-112/infer_result/20261210-223518.jsonl",
@@ -344,7 +344,7 @@
   ],
   "L1": "Accepted for the recorded complete unchanged four-training/eight-inference official workflow; independent Native reference reused",
   "L2": "Not accepted; independent cross-backend output/task-quality/numerical verification remains incomplete",
-  "L3": "Not accepted in this batch. Actual 0-to-112 updates, changed aggregate hashes and checkpoints are retained, but saved optimizer/scheduler values have not completed independent safe-read verification (Native parser protocol4 FRAME limitation). Cross-backend training bitwise equality is not imposed as an L3 criterion.",
+  "L3": "Not accepted. Configuration1/2/3 saved optimizer/scheduler values independently verified; configuration4 payloads omitted during archival, hashes cannot recover their values, original112-step save replay remains unexecuted. Native weights_only protocol4 FRAME failure is a parser limitation, not proof of corruption or interoperability. Cross-backend bitwise training equality is not an L3 requirement.",
   "L4": "N/A pinned original source has no explicit performance threshold; elapsed/memory serve scheduling only",
   "prior_failures": {
     "dataset_cache_first_error": "254028 retained; not a pass",
@@ -407,5 +407,109 @@
       "bytes": 3950,
       "sha256": "0918fc8a22812ab16a18778767bd04fb8b01eba8ccd78abd1803d916fc74d884"
     }
-  ]
+  ],
+  "candidate_checkpoint_payload_scope": {
+    "adapter_checkpoints_and_eight_inference_artifacts_retained": true,
+    "all_optimizer_scheduler_payloads_preserved": false,
+    "optimizer_scheduler_payloads_retained_configurations": [
+      1,
+      2,
+      3
+    ],
+    "missing_payload_configuration": 4,
+    "missing_payloads": [
+      "checkpoint-100/optimizer.pt",
+      "checkpoint-100/scheduler.pt",
+      "checkpoint-112/optimizer.pt",
+      "checkpoint-112/scheduler.pt"
+    ],
+    "missing_payload_hashes_retained": true,
+    "missing_values_recoverable_from_hashes": false,
+    "missing_payloads_replayed": false
+  },
+  "independent_saved_state_audit": {
+    "original_candidate_step": "254195.2",
+    "CPU_only": true,
+    "frameworks_imported": false,
+    "source_payload_bytes_unchanged": true,
+    "configurations": [
+      {
+        "configuration": 1,
+        "state_entries_per_checkpoint": 337,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 2,
+        "state_entries_per_checkpoint": 337,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 3,
+        "state_entries_per_checkpoint": 148,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      }
+    ],
+    "reader": "bounded NumPy-only numeric reader; three ndarray construction globals only; rejects unknown globals, persistent IDs, object/structured dtypes, cycles, trailing bytes and oversized arrays",
+    "reader_boundary_selfchecks": 8,
+    "reader_sha256": "cc9cbc5910a25206683ff777159358f905edf26dfe0e8ee268039ce5c05c4019",
+    "proof_sha256": "1a3d29c06bdd4d5c6dc2c93f8031e4ae07f52c3b7130b1c54abef6fe14c586f4",
+    "summary_sha256": "832d5f601d44cc1cf0463abfb70acf107a79bf2ae64533c873057b70162500da",
+    "Native_Torch_interoperability_established": false,
+    "L2_granted": false,
+    "L3_granted": false
+  }
 }
