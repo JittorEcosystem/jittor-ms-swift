@@ -102,7 +102,8 @@
     "desktop-A146-cls-qkv-native-blaslog-260107-terminal-20261213.json": "0802665eba04a9a17e6359d8bfd61be0766f8a582a3a10657dc415514deb2e14",
     "desktop-A146-native-Lt-selected-algorithms-260107-20261213.json": "58f1807911d3a7064505534b3b50ff63d71869df11a469682c4203d216e5ce62",
     "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5",
-    "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c"
+    "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c",
+    "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -1221,7 +1222,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T19:09:27.905466+00:00",
+  "last_queue_update_UTC": "2026-12-12T19:39:03.759777+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1263,20 +1264,31 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": null,
+    "Job": "260328",
     "Step": null,
     "actual_GPU_count": 0,
-    "state": "SHARED_BF16_LINEAR_VENDOR_FIX_IMPLEMENTING_NO_NEW_JOB",
-    "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+    "requested_GPU_count": 1,
+    "state": "PENDING_UNCHANGED_SOURCE_SINGLE_ROW_BIAS_GRAD_ISOLATION",
+    "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260221.0",
+    "Step": "260275.0",
     "GPU_count": 1,
-    "state": "COMPLETED_CANDIDATE_TASK_LOCAL_HEURISTIC_DIAGNOSTIC",
-    "all_three_variant_Native_SHA_exact": true,
-    "tensor_bytes": 884736,
+    "state": "FAILED_SINGLE_ROW_BIAS_GRADIENT_REGRESSION",
+    "production3_Native_SHA_exact": true,
+    "vendor_regressions": {
+      "passed": 3,
+      "failed": 1,
+      "skipped": 0,
+      "passed_nodes": [
+        "test_checkpoint_forward_and_recompute_keep_identical_policy",
+        "test_module_replay_recaptures_when_reduction_policy_changes",
+        "test_policy_switch_and_restore_does_not_reuse_a_different_source"
+      ],
+      "failed_node": "test_functional_module_forward_and_all_requested_leaf_gradients"
+    },
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

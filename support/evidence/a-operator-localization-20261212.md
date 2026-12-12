@@ -62,3 +62,5 @@
 260107.0（qh07，1×4090，31秒仅用于调度）完成，默认Q/K/V三SHA严格复现。实际cuBLASLt日志记录1MiB workspace、COMPUTE_32F及BIAS epilogue，算法21的Q选择split-K=2，K/V选择16，均使用OUTPUT_TYPE归约；日志约25KB，不推断物理kernel数。当前Jittor默认记录为split-K=1／无该归约，下一短项只做任务局部单heuristic与workspace/reduction对照，生产源码未改，所有原参考与验收标准保留。另已核ModernBERT6文件及JD资产；其248更新／五checkpoint的压力与双侧原件预算未核定，按大输出后置，旧提交审批边界保留；未证明OOM／不支持，未计官方跳过。完整42／剩余66不变。
 
 260221.0（qh08，1×4090）完成任务局部首heuristic对照：先严格复现三条旧Candidate投影，再在Native已记录的1MiB预算下请求单个vendor heuristic，Q/K/V输出共221184值全部SHA等原Native260055，max差0，两种fallback均0。记录的Q为算法21/split-K2，K/V为21/split-K16，归约值4；各算法所需workspace663552字节。属性查询与偏好设置返回状态未单独记录，保留该证据限制，不把数值对齐外推为所有偏好或运行时一致。原始数组仅884736字节，耗时仅用于调度。公共修复尚待完整梯度与checkpoint重算验收，未授官方L2，完整42／剩余66不变。
+
+260275.0（qh04，1×4090）以FAILED1:0终止：共享候选07b05bb的三条真实Q/K/V投影全部SHA等Native，fallback0；新增CUDA回归3通过、1失败、0跳过，checkpoint重算、后端策略切换及模块热图重捕获已通过。首错在单行输入的bias梯度，64/64值不同、最大差1.125，期望为1；尚未将根因归到原始folded BGRADB、包装层或读回。真实Trainer与后续Core/原生graph-replay门禁均未启动。260328保留原源码，只隔离rows1/32的folded、unfolded和公开F backward；申请1卡，当前Priority排队，尚无实际Step。原失败保留、已过阶段复用，不授官方L2，完整42／剩余66不变。

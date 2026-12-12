@@ -498,6 +498,8 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 260221.0（qh08，1×4090）完成任务局部首heuristic对照：先严格复现三条旧Candidate投影，再在Native已记录的1MiB预算下请求单个vendor heuristic，Q/K/V输出共221184值全部SHA等原Native260055，max差0，两种fallback均0。记录的Q为算法21/split-K2，K/V为21/split-K16，归约值4；各算法所需workspace663552字节。属性查询与偏好设置返回状态未单独记录，保留该证据限制，不把数值对齐外推为所有偏好或运行时一致。原始数组仅884736字节，耗时仅用于调度。公共修复尚待完整梯度与checkpoint重算验收，未授官方L2，完整42／剩余66不变。
 
+260275.0（qh04，1×4090）以FAILED1:0终止：共享候选07b05bb的三条真实Q/K/V投影全部SHA等Native，fallback0；新增CUDA回归3通过、1失败、0跳过，checkpoint重算、后端策略切换及模块热图重捕获已通过。首错在单行输入的bias梯度，64/64值不同、最大差1.125，期望为1；尚未将根因归到原始folded BGRADB、包装层或读回。真实Trainer与后续Core/原生graph-replay门禁均未启动。260328保留原源码，只隔离rows1/32的folded、unfolded和公开F backward；申请1卡，当前Priority排队，尚无实际Step。原失败保留、已过阶段复用，不授官方L2，完整42／剩余66不变。
+
 
 <a id="unit-execution-utils"></a>
 

@@ -498,6 +498,8 @@ C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, 
 
 260221.0 (qh08, one RTX4090) completed the task-local first-heuristic control: all three retained Candidate projections reproduced first; requesting one vendor heuristic within the recorded Native 1MiB budget then made all221184 Q/K/V values SHA-identical to original Native260055, with zero numerical difference and zero internal/backend fallbacks. Recorded algorithm21 used split-K2 forQ and16 forK/V, reduction value4, and663552 workspace bytes each. Attribute-query and preference-setter return statuses were not separately captured; this limitation remains and does not imply complete preference/runtime equivalence. Raw arrays total884736 bytes; elapsed time is scheduling-only. The shared fix still requires full gradients and checkpoint recomputation validation. No officialL2 is awarded;42complete/66remaining.
 
+260275.0 (qh04, one RTX4090) ended FAILED1:0. Shared candidate07b05bb made all three real Q/K/V projections SHA-identical to Native, fallback0. New CUDA regressions reported3passed/1failed/0skipped: checkpoint recomputation, backend-policy switching and warm-module graph recapture passed. The first error was the single-row bias gradient:64/64 values differed,max_abs1.125 versus expected1. The cause is not yet assigned to raw folded BGRADB, the wrapper or readback. Real Trainer and later Core/native graph-replay gates did not start.260328 retains the source and isolates rows1/32 folded/unfolded/public-F backward, requesting one GPU; currently Priority-pending with no actual Step. Failures remain and passed stages are reused. No officialL2 is awarded;42complete/66remaining.
+
 
 <a id="unit-execution-utils"></a>
 

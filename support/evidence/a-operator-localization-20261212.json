@@ -228,6 +228,13 @@
       "Step": "260221.0",
       "GPU_count": 1,
       "state": "COMPLETED_CANDIDATE_TASK_LOCAL_HEURISTIC_DIAGNOSTIC"
+    },
+    {
+      "receipt": "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json",
+      "SHA256": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962",
+      "Step": "260275.0",
+      "GPU_count": 1,
+      "state": "FAILED_SINGLE_ROW_BIAS_GRADIENT_REGRESSION"
     }
   ],
   "source_publication": {
@@ -1069,6 +1076,27 @@
       "backend_fallback_count": 0,
       "algorithm_attribute_query_return_status_recorded": false,
       "preference_setter_return_status_recorded": false,
+      "L2_pass": false
+    },
+    "260275": {
+      "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
+      "production3_Native_SHA_exact": true,
+      "backend_fallback_count": 0,
+      "vendor_regressions": {
+        "passed": 3,
+        "failed": 1,
+        "skipped": 0,
+        "passed_nodes": [
+          "test_checkpoint_forward_and_recompute_keep_identical_policy",
+          "test_module_replay_recaptures_when_reduction_policy_changes",
+          "test_policy_switch_and_restore_does_not_reuse_a_different_source"
+        ],
+        "failed_node": "test_functional_module_forward_and_all_requested_leaf_gradients"
+      },
+      "first_error": "Single-row upstream ones: bias gradient differs64/64 values,max_abs1.125,expected1. Root cause not yet assigned to raw BGRADB or wrapper.",
+      "Trainer_started": false,
+      "Core_started": false,
+      "native_graph_replay_suite_started": false,
       "L2_pass": false
     }
   },
