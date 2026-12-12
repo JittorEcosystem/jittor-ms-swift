@@ -101,7 +101,8 @@
     "desktop-A146-cls-qkv-bias-path-SHA-260055-20261213.json": "48abec2f8fd5b611233f640dabd6941856b9e9c0078d19617d78520a8f2c8ee6",
     "desktop-A146-cls-qkv-native-blaslog-260107-terminal-20261213.json": "0802665eba04a9a17e6359d8bfd61be0766f8a582a3a10657dc415514deb2e14",
     "desktop-A146-native-Lt-selected-algorithms-260107-20261213.json": "58f1807911d3a7064505534b3b50ff63d71869df11a469682c4203d216e5ce62",
-    "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5"
+    "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5",
+    "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -1220,7 +1221,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T16:30:50.863592+00:00",
+  "last_queue_update_UTC": "2026-12-12T19:09:27.905466+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1265,20 +1266,17 @@
     "Job": null,
     "Step": null,
     "actual_GPU_count": 0,
-    "state": "CANDIDATE_HEURISTIC_CONTROLS_PREPARING_NO_NEW_JOB",
+    "state": "SHARED_BF16_LINEAR_VENDOR_FIX_IMPLEMENTING_NO_NEW_JOB",
     "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260107.0",
+    "Step": "260221.0",
     "GPU_count": 1,
-    "state": "COMPLETED_NATIVE_DEFAULT3_SHA_EXACT_BLAS_API_LOGS_CAPTURED",
-    "all3_original_SHA_exact": true,
-    "Native_Q_splitK": 2,
-    "Native_KV_splitK": 16,
-    "reduction_scheme": "OUTPUT_TYPE",
-    "workspace_bytes": 1048576,
+    "state": "COMPLETED_CANDIDATE_TASK_LOCAL_HEURISTIC_DIAGNOSTIC",
+    "all_three_variant_Native_SHA_exact": true,
+    "tensor_bytes": 884736,
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

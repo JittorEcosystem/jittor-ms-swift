@@ -496,6 +496,9 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 260107.0（qh07，1×4090，31秒仅用于调度）完成，默认Q/K/V三SHA严格复现。实际cuBLASLt日志记录1MiB workspace、COMPUTE_32F及BIAS epilogue，算法21的Q选择split-K=2，K/V选择16，均使用OUTPUT_TYPE归约；日志约25KB，不推断物理kernel数。当前Jittor默认记录为split-K=1／无该归约，下一短项只做任务局部单heuristic与workspace/reduction对照，生产源码未改，所有原参考与验收标准保留。另已核ModernBERT6文件及JD资产；其248更新／五checkpoint的压力与双侧原件预算未核定，按大输出后置，旧提交审批边界保留；未证明OOM／不支持，未计官方跳过。完整42／剩余66不变。
 
+260221.0（qh08，1×4090）完成任务局部首heuristic对照：先严格复现三条旧Candidate投影，再在Native已记录的1MiB预算下请求单个vendor heuristic，Q/K/V输出共221184值全部SHA等原Native260055，max差0，两种fallback均0。记录的Q为算法21/split-K2，K/V为21/split-K16，归约值4；各算法所需workspace663552字节。属性查询与偏好设置返回状态未单独记录，保留该证据限制，不把数值对齐外推为所有偏好或运行时一致。原始数组仅884736字节，耗时仅用于调度。公共修复尚待完整梯度与checkpoint重算验收，未授官方L2，完整42／剩余66不变。
+
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

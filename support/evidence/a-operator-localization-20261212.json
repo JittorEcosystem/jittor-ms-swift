@@ -221,6 +221,13 @@
       "Step": "260107.0",
       "GPU_count": 1,
       "state": "NATIVE_ACTUAL_LT_ALGORITHMS_PARSED"
+    },
+    {
+      "receipt": "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json",
+      "SHA256": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c",
+      "Step": "260221.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_CANDIDATE_TASK_LOCAL_HEURISTIC_DIAGNOSTIC"
     }
   ],
   "source_publication": {
@@ -1000,6 +1007,69 @@
         }
       },
       "algorithm_control_preparation": "Task-local Candidate default3SHA reproduction followed by first-vendor-heuristic controls:original8MiB versus observed1MiB;unrestricted versus compute/none reduction. No production change or submission from preparation alone."
+    },
+    "260221": {
+      "all_three_variant_Native_SHA_exact": true,
+      "original_Candidate_three_projection_SHA_exact": true,
+      "projections": {
+        "q": {
+          "algorithm": {
+            "id": 21,
+            "splitK": 2,
+            "reduction_scheme": 4,
+            "workspace_bytes": 663552,
+            "workspace_budget_bytes": 1048576,
+            "usable": true,
+            "API_status": 0
+          },
+          "original_Native_SHA_exact": true,
+          "elements": 165888,
+          "different": 0,
+          "max_abs": 0.0,
+          "source_SHA256": "677ed326d2c4bb1d348c2a39ff4b10f8aceba930e5aed18d9eb1e248b666afed",
+          "canonical_internal_fallback": false
+        },
+        "k": {
+          "algorithm": {
+            "id": 21,
+            "splitK": 16,
+            "reduction_scheme": 4,
+            "workspace_bytes": 663552,
+            "workspace_budget_bytes": 1048576,
+            "usable": true,
+            "API_status": 0
+          },
+          "original_Native_SHA_exact": true,
+          "elements": 27648,
+          "different": 0,
+          "max_abs": 0.0,
+          "source_SHA256": "8e3319c99e54c1a8e6bd5a3b61c67158b56505110b4b7a6c335b469e3b4d692e",
+          "canonical_internal_fallback": false
+        },
+        "v": {
+          "algorithm": {
+            "id": 21,
+            "splitK": 16,
+            "reduction_scheme": 4,
+            "workspace_bytes": 663552,
+            "workspace_budget_bytes": 1048576,
+            "usable": true,
+            "API_status": 0
+          },
+          "original_Native_SHA_exact": true,
+          "elements": 27648,
+          "different": 0,
+          "max_abs": 0.0,
+          "source_SHA256": "8e3319c99e54c1a8e6bd5a3b61c67158b56505110b4b7a6c335b469e3b4d692e",
+          "canonical_internal_fallback": false
+        }
+      },
+      "tensor_bytes": 884736,
+      "canonical_internal_fallback_count": 0,
+      "backend_fallback_count": 0,
+      "algorithm_attribute_query_return_status_recorded": false,
+      "preference_setter_return_status_recorded": false,
+      "L2_pass": false
     }
   },
   "qwen3": {

@@ -496,6 +496,9 @@ C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, 
 
 260107.0(qh07,one4090,31seconds for scheduling only) completed with all three retained defaultQKV SHA reproduced. Actual cuBLASLt logs show1MiBworkspace,COMPUTE_32F,BIASepilogue andalgo21:QsplitK2,K/VsplitK16,allOUTPUT_TYPEreduction. About25KB of logs do not establish physical kernel counts. CurrentJittor records splitK1/no such reduction. Next task-local single-heuristic/workspace/reduction controls leave production source,original references and acceptance unchanged. ModernBERT6files/JD assets are verified,but original248updates/fivecheckpoint pressure and both-backend rawstorage budgets remain unqualified;largeoutputs stay deferred with prior review boundary preserved. No OOM,unsupported,officialskip or pass credit;42complete/66remaining unchanged.
 
+260221.0 (qh08, one RTX4090) completed the task-local first-heuristic control: all three retained Candidate projections reproduced first; requesting one vendor heuristic within the recorded Native 1MiB budget then made all221184 Q/K/V values SHA-identical to original Native260055, with zero numerical difference and zero internal/backend fallbacks. Recorded algorithm21 used split-K2 forQ and16 forK/V, reduction value4, and663552 workspace bytes each. Attribute-query and preference-setter return statuses were not separately captured; this limitation remains and does not imply complete preference/runtime equivalence. Raw arrays total884736 bytes; elapsed time is scheduling-only. The shared fix still requires full gradients and checkpoint recomputation validation. No officialL2 is awarded;42complete/66remaining.
+
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation
