@@ -5,7 +5,7 @@
   "responsibility_revision": "seven-goals-20261209-r2/A.json",
   "responsibility_SHA256": "01871efa290162ea072e9cb27eeee3e5cc9dab65b4226da9076e7c1db06b5c4d",
   "repository_baseline": "48343a5102e8af74fbf25c7b4d3b90079a95939b",
-  "snapshot_UTC": "2026-12-12T18:06:45.727780+00:00",
+  "snapshot_UTC": "2026-12-12T18:18:20.334826+00:00",
   "responsibility_identifiers": 146,
   "collected_A_nodes_unchanged": 141,
   "collection_pending_identifiers": 5,
@@ -98,7 +98,10 @@
     "desktop-A146-cls-block0-minimal-259936-terminal-20261213.json": "f54640da5e9a856c1559680cd30a4a5e629360a8ca6b860ec9b7e75415a8a75c",
     "desktop-A146-cls-block0-minimal-259996-terminal-20261213.json": "9649641fbb10a870588aa357ea1b129ff7a08ca54bfdde2cb2a0ec201e9d6bdb",
     "desktop-A146-cls-qkv-linear-260055-terminal-20261213.json": "7e25a1e539eca0c0cbd43486b87e905427a4770dce47f676a7c72920af4e43a0",
-    "desktop-A146-cls-qkv-bias-path-SHA-260055-20261213.json": "48abec2f8fd5b611233f640dabd6941856b9e9c0078d19617d78520a8f2c8ee6"
+    "desktop-A146-cls-qkv-bias-path-SHA-260055-20261213.json": "48abec2f8fd5b611233f640dabd6941856b9e9c0078d19617d78520a8f2c8ee6",
+    "desktop-A146-cls-qkv-native-blaslog-260107-terminal-20261213.json": "0802665eba04a9a17e6359d8bfd61be0766f8a582a3a10657dc415514deb2e14",
+    "desktop-A146-native-Lt-selected-algorithms-260107-20261213.json": "58f1807911d3a7064505534b3b50ff63d71869df11a469682c4203d216e5ce62",
+    "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -872,9 +875,10 @@
     {
       "node_id": "tests/train/test_cls.py::test_bert",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Preserve previous automatic-review rejection and exact rejected-command boundary: no resubmission/repackaging without accepted authorization. Recover exactModernBERT assets, originalfulltrainingstorage and4090memoryproof first; newproposal must explain actualSlurmGPUUUID/logicaldevice and priorplacementreview. Oldglobalcoldcompilecount is cancelled and is not a schedulinggate.",
+      "recorded_condition": "Exact ModernBERT6files andJD train/dev SHA reverified. Retain original pre-Job review denial:old physical0 placement not proved; no retry/repackaging. Original248updates/fivecheckpoints remain. No measured original GPUpeak/time or selected2000input pressure. Home audit19,809,697,792B; conservative five-checkpoint planning7.48–8.98GB/backend assumesFP32moments,actualmomentdtype/head/atomic/reserveunmeasured. Defer largeoutputs while shortclassification controls run. FA2wheel absence is not a hardblock because the fixedTF source permitsSDPA/Eager fallback. No OOM/hardwareunsupported/officialskip/pass claim.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "readiness_record": "desktop-A146-modernbert-readiness-20261213.json"
     },
     {
       "node_id": "tests/train/test_cls.py::test_mllm",
@@ -1258,24 +1262,23 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260107",
-    "actual_Step": null,
-    "actual_GPU_count": null,
-    "state": "PENDING_NATIVE_LOGGING",
-    "sacct": "JobID|State|ExitCode|Elapsed|NodeList|AllocTRES\n260107|PENDING|0:0|00:00:00|None assigned|\n",
-    "utc": "2026-12-12T18:06:45.727780+00:00",
-    "official_acceptance": false,
+    "Job": null,
+    "Step": null,
+    "actual_GPU_count": 0,
+    "state": "CANDIDATE_HEURISTIC_CONTROLS_PREPARING_NO_NEW_JOB",
+    "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
     "node_id": "tests/train/test_cls.py::test_llm",
-    "requested_GPU_count": 1,
-    "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d"
+    "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260055.0",
+    "Step": "260107.0",
     "GPU_count": 1,
-    "state": "COMPLETED_FAITHFUL_QKV_LINEAR_DIAGNOSTIC",
-    "own_original_QKV_SHA_exact_both": true,
-    "no_bias_SHA_exact_both": true,
-    "Candidate_split_equals_Native_default_SHA_all3": true,
+    "state": "COMPLETED_NATIVE_DEFAULT3_SHA_EXACT_BLAS_API_LOGS_CAPTURED",
+    "all3_original_SHA_exact": true,
+    "Native_Q_splitK": 2,
+    "Native_KV_splitK": 16,
+    "reduction_scheme": "OUTPUT_TYPE",
+    "workspace_bytes": 1048576,
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

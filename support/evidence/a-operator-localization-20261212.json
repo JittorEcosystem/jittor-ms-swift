@@ -207,6 +207,20 @@
       "Step": "260055.0",
       "GPU_count": 1,
       "state": "EXACT_FROZEN_PATH_SHA_RELATIONS"
+    },
+    {
+      "receipt": "desktop-A146-cls-qkv-native-blaslog-260107-terminal-20261213.json",
+      "SHA256": "0802665eba04a9a17e6359d8bfd61be0766f8a582a3a10657dc415514deb2e14",
+      "Step": "260107.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_NATIVE_DEFAULT3_SHA_EXACT_BLAS_API_LOGS_CAPTURED"
+    },
+    {
+      "receipt": "desktop-A146-native-Lt-selected-algorithms-260107-20261213.json",
+      "SHA256": "58f1807911d3a7064505534b3b50ff63d71869df11a469682c4203d216e5ce62",
+      "Step": "260107.0",
+      "GPU_count": 1,
+      "state": "NATIVE_ACTUAL_LT_ALGORITHMS_PARSED"
     }
   ],
   "source_publication": {
@@ -838,15 +852,154 @@
     },
     "next_native_BLAS_logging": {
       "Job": "260107",
-      "actual_Step": null,
-      "actual_GPU_count": null,
-      "state": "PENDING_NATIVE_LOGGING",
+      "actual_Step": "260107.0",
+      "actual_GPU_count": 1,
+      "state": "COMPLETED_NATIVE_DEFAULT3_SHA_EXACT_BLAS_API_LOGS_CAPTURED",
       "sacct": "JobID|State|ExitCode|Elapsed|NodeList|AllocTRES\n260107|PENDING|0:0|00:00:00|None assigned|\n",
       "utc": "2026-12-12T18:06:45.727780+00:00",
       "official_acceptance": false,
       "requested_GPU_count": 1,
       "default_flags_or_provider_changed": false,
       "new_official_acceptance": false
+    },
+    "260107": {
+      "Step": "260107.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_NATIVE_DEFAULT3_SHA_EXACT_BLAS_API_LOGS_CAPTURED",
+      "all3_original_projection_SHA_exact": true,
+      "logs": [
+        {
+          "path": "native/native-cublaslt.log",
+          "bytes": 13193,
+          "SHA256": "55d478831426f7ceea5a89adc47214297e0df8223a4015dcb914275250e3deb4",
+          "API_name_occurrences": {
+            "cublasLtMatmul": 51,
+            "cublasGemmEx": 0,
+            "cublasSetMathMode": 0,
+            "cublasLtMatmulAlgoGetHeuristic": 6
+          },
+          "line_count": 75,
+          "API_names_seen": {
+            "cublasLtMatmul": true,
+            "cublasGemmEx": false,
+            "cublasLtMatmulAlgoGetHeuristic": true
+          }
+        },
+        {
+          "path": "native/native-cublas.log",
+          "bytes": 11978,
+          "SHA256": "38968677a8184655a1086f60494a69908c603da93784420821a38519157ef945",
+          "API_name_occurrences": {
+            "cublasLtMatmul": 0,
+            "cublasGemmEx": 0,
+            "cublasSetMathMode": 6,
+            "cublasLtMatmulAlgoGetHeuristic": 0
+          },
+          "line_count": 137,
+          "API_names_seen": {
+            "cublasLtMatmul": false,
+            "cublasGemmEx": false,
+            "cublasLtMatmulAlgoGetHeuristic": false
+          }
+        }
+      ],
+      "total_log_bytes": 25171,
+      "tensor_bytes": 442368,
+      "kernel_count_inferred": false,
+      "flags_or_provider_changed": false,
+      "official_acceptance": false,
+      "actual_Node": "qh07",
+      "elapsed_for_scheduling_only_seconds": 31,
+      "actual_Native_algorithms": {
+        "q": {
+          "algo_id": 21,
+          "tile": "MATMUL_TILE_64x64",
+          "stages": "MATMUL_STAGES_32x6",
+          "reduction_scheme": "REDUCTION_SCHEME_OUTPUT_TYPE",
+          "splitK": 2,
+          "workspace_bytes": 1048576,
+          "epilogue": "BIAS",
+          "compute_type": "32F",
+          "beta": 0,
+          "Adesc": [
+            "R_16BF",
+            "1536",
+            "1536",
+            "1536"
+          ],
+          "Bdesc": [
+            "R_16BF",
+            "1536",
+            "108",
+            "1536"
+          ],
+          "Cdesc": [
+            "R_16BF",
+            "1536",
+            "108",
+            "1536"
+          ]
+        },
+        "k": {
+          "algo_id": 21,
+          "tile": "MATMUL_TILE_64x64",
+          "stages": "MATMUL_STAGES_32x10",
+          "reduction_scheme": "REDUCTION_SCHEME_OUTPUT_TYPE",
+          "splitK": 16,
+          "workspace_bytes": 1048576,
+          "epilogue": "BIAS",
+          "compute_type": "32F",
+          "beta": 0,
+          "Adesc": [
+            "R_16BF",
+            "1536",
+            "256",
+            "1536"
+          ],
+          "Bdesc": [
+            "R_16BF",
+            "1536",
+            "108",
+            "1536"
+          ],
+          "Cdesc": [
+            "R_16BF",
+            "256",
+            "108",
+            "256"
+          ]
+        },
+        "v": {
+          "algo_id": 21,
+          "tile": "MATMUL_TILE_64x64",
+          "stages": "MATMUL_STAGES_32x10",
+          "reduction_scheme": "REDUCTION_SCHEME_OUTPUT_TYPE",
+          "splitK": 16,
+          "workspace_bytes": 1048576,
+          "epilogue": "BIAS",
+          "compute_type": "32F",
+          "beta": 0,
+          "Adesc": [
+            "R_16BF",
+            "1536",
+            "256",
+            "1536"
+          ],
+          "Bdesc": [
+            "R_16BF",
+            "1536",
+            "108",
+            "1536"
+          ],
+          "Cdesc": [
+            "R_16BF",
+            "256",
+            "108",
+            "256"
+          ]
+        }
+      },
+      "algorithm_control_preparation": "Task-local Candidate default3SHA reproduction followed by first-vendor-heuristic controls:original8MiB versus observed1MiB;unrestricted versus compute/none reduction. No production change or submission from preparation alone."
     }
   },
   "qwen3": {
