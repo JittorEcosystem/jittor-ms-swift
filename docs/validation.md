@@ -427,6 +427,8 @@ Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制
 
 259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，公共边界修复仍在259191.0验证。
 
+BF16 LayerNorm稳定性修复：259199.1六种核心规格和259199.2两处真实Norm均通过；259199.4整层稳定但仍4元素超原容差，259210.1官方文本断言仍失败。官方计数不增加。见[修复与边界](../support/evidence/b-hf-bf16-layernorm-stages-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
