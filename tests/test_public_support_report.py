@@ -71,7 +71,10 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert ('CPU / host fully accepted: 101' if english else 'CPU / 主机完整验收 101 项') in cuda_cell
         assert '101/634' in cuda_cell
         assert 'L1 127 · L2 70 · L3 4 · L4 20' in cuda_cell
-        assert cuda_cell.count('#fully-accepted-unit-tests') == 3
+        assert '202/634' in cuda_cell
+        assert cuda_cell.count('#fully-accepted-unit-tests') == 4
+        snapshot_suffix = '.en' if english else ''
+        assert f'(validation-status-20261212{snapshot_suffix}.md)' in cuda_cell
         assert '#abc-unit-acceptance-20261209' not in unit_row
         assert '#efg-unit-acceptance-20261209' not in unit_row
         assert '#c-bf16-injection-l2-cuda-20261209' not in unit_row

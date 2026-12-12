@@ -430,7 +430,12 @@ def support(registry,titles,lock,english):
     host = accepted['cpu_host']
     host_label = f'CPU / host fully accepted: {host}' if english else f'CPU / 主机完整验收 {host} 项'
     summary_link = validation + '#fully-accepted-unit-tests'
-    cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (host_label, unit, levels))
+    complete = accepted['cuda'] + host
+    overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
+               else f"完整验收合计 {complete}/{accepted['collected']} 项")
+    cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
+    snapshot_label = 'December 12 rerun status' if english else '12 月 12 日复测进度'
+    cuda_cell += f'<br>[{snapshot_label}](validation-status-20261212{suffix}.md)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
