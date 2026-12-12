@@ -106,7 +106,8 @@
     "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962",
     "desktop-A146-qwen25-1m-readiness-20261213.json": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6",
     "desktop-A146-cls-single-row-bias-grad-260328-terminal-20261213.json": "f6e8f69d5e1cbbb58f3a03776b0c729c811d686b8ca7922af339d3486425921b",
-    "desktop-A146-candidate-loaded-cublas-260328-20261213.json": "5100167aeae98cd2474d24d54d57635aef4bea6c0230dd28539ff4e6c6fe8b24"
+    "desktop-A146-candidate-loaded-cublas-260328-20261213.json": "5100167aeae98cd2474d24d54d57635aef4bea6c0230dd28539ff4e6c6fe8b24",
+    "desktop-A146-cls-single-row-backward-boundary-260346-terminal-20261213.json": "d75a91b642243af724e3e9055b56d6cd10a53b896a517c464b3727809f617d7c"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -663,7 +664,12 @@
       "queue_disposition": "deferred_incomplete",
       "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "latest_diagnostic": {
+        "Step": "260346.0",
+        "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM",
+        "next_Job": "260388"
+      }
     },
     {
       "node_id": "tests/train/test_embedding.py::test_embedding",
@@ -1269,69 +1275,19 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260346",
-    "Step": "260346.0",
-    "actual_GPU_count": 1,
+    "Job": "260388",
+    "Step": null,
+    "actual_GPU_count": null,
     "requested_GPU_count": 1,
-    "state": "RUNNING_SINGLE_ROW_BACKWARD_BOUNDARY",
+    "state": "PENDING_RESOURCES_PRIMED_SINGLE_ROW_BACKWARD_BOUNDARY",
     "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260328.0",
+    "Step": "260346.0",
     "GPU_count": 1,
-    "state": "COMPLETED_RAW_FOLDED_EXACT_WRAPPER_SINGLE_ROW_DB_DEFECT_RETAINED",
-    "cases": [
-      {
-        "rows": 1,
-        "direct_folded": [
-          {
-            "dw": true,
-            "db": true
-          },
-          {
-            "dw": true,
-            "db": true
-          }
-        ],
-        "unfolded": {
-          "dw": true,
-          "db": true
-        },
-        "public_wrapper": {
-          "dx": true,
-          "dw": true,
-          "db": false
-        },
-        "wrapper_db_SHA256": "e52c3c224500f99cc52d7ef141ea3f3e466131818937491e325ad5e34102cd9b",
-        "wrapper_db_max_abs": 1.125
-      },
-      {
-        "rows": 32,
-        "direct_folded": [
-          {
-            "dw": true,
-            "db": true
-          },
-          {
-            "dw": true,
-            "db": true
-          }
-        ],
-        "unfolded": {
-          "dw": true,
-          "db": true
-        },
-        "public_wrapper": {
-          "dx": true,
-          "dw": true,
-          "db": true
-        },
-        "wrapper_db_SHA256": "209980c0fe860d519f7d8fa6057dfd3ed10a7b33344abd7ccd830b2fd36e7c6b",
-        "wrapper_db_max_abs": 0.0
-      }
-    ],
+    "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM",
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

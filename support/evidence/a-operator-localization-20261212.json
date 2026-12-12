@@ -242,6 +242,13 @@
       "Step": "260328.0",
       "GPU_count": 1,
       "state": "COMPLETED_RAW_FOLDED_EXACT_WRAPPER_SINGLE_ROW_DB_DEFECT_RETAINED"
+    },
+    {
+      "receipt": "desktop-A146-cls-single-row-backward-boundary-260346-terminal-20261213.json",
+      "SHA256": "d75a91b642243af724e3e9055b56d6cd10a53b896a517c464b3727809f617d7c",
+      "Step": "260346.0",
+      "GPU_count": 1,
+      "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM"
     }
   ],
   "source_publication": {
@@ -1183,6 +1190,28 @@
         "manifest_SHA256": "c35b0be2ef662b3aaab0bca8d418e4f0f318c7a8d6e5776450891618c9468142",
         "math_acceptance": false
       }
+    },
+    "260346": {
+      "Step": "260346.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM",
+      "baseline_nonbias_reference_exact": true,
+      "baseline_db_correct": true,
+      "callback_observation_collected": false,
+      "original_primer_order_omitted": true,
+      "official_acceptance": false,
+      "next_action": "Preserve original folded2/unfolded1 warmup and live refs;readonly actual backward callback;unchanged07 source"
+    },
+    "next_primed_backward_boundary": {
+      "Job": "260388",
+      "Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "PENDING_RESOURCES",
+      "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
+      "old_passed_stages_reused": true,
+      "official_acceptance": false
     }
   },
   "qwen3": {

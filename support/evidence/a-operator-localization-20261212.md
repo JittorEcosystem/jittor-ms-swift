@@ -66,3 +66,5 @@
 260275.0（qh04，1×4090）以FAILED1:0终止：共享候选07b05bb的三条真实Q/K/V投影全部SHA等Native，fallback0；新增CUDA回归3通过、1失败、0跳过，checkpoint重算、后端策略切换及模块热图重捕获已通过。首错在单行输入的bias梯度，64/64值不同、最大差1.125，期望为1；尚未将根因归到原始folded BGRADB、包装层或读回。真实Trainer与后续Core/原生graph-replay门禁均未启动。260328保留原源码，只隔离rows1/32的folded、unfolded和公开F backward；申请1卡，当前Priority排队，尚无实际Step。原失败保留、已过阶段复用，不授官方L2，完整42／剩余66不变。
 
 260328.0（qh04，1×4090）COMPLETED0:0，原源码07b05bb未改。rows1/32的直接folded两遍与unfolded dW/db全部等精确数学参考；公开F backward仅rows1的db错误（max1.125），dx/dW正确，rows32三项均正确。此次显式全设备同步，不足以排除时序或生命周期问题，也不能把缺陷直接归为BGRADB。只读辅助260328.1分配0GPU，实际映射libcublas/Lt.so.12的SHA均匹配已安装12.2.5.6 wheel RECORD；Native13.1是独立环境。已归档823516825字节匹配缓存，仅算资产。260346申请1GPU，只观察真实g布局/dtype、回调返回db与叶子交接；原投影及3项回归不重跑。完整42／剩余66保持，不授官方L2。
+
+260346.0（qh04，1×4090）COMPLETED0:0，但冷启动公开反向的output/dx/dW复现旧SHA、db正确全1，属于未复现，不是修复。该入口遗漏260328的folded两遍→unfolded一次预热顺序；没有采到回调元数据，旧失败继续保留。260388补回顺序与存活引用，生产07b05bb不改，申请1GPU，当前Resources排队且无实际Step；观察器必须先保持四输出SHA才解释边界。已过投影/三项回归复用，正式完整42／剩余66不变。
