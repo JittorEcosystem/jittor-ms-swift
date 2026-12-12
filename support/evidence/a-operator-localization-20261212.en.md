@@ -18,3 +18,19 @@ The source repair changes only the cuDNN metadata support probe from random to z
 Next, trace actual training attention forward/recompute/backward calls using the unprofiled controls' forward/loss/RNG as fidelity gates, then isolate backward repeatability. Qwen3 requires selected-path and intermediate-precision evidence; ideal FP64 output does not replace original acceptance criteria.
 
 See the [machine summary and external receipt hashes](a-operator-localization-20261212.json). Raw arrays, full logs and caches remain outside the repository. Historical failures/timeouts remain recorded; timing is for scheduling only.
+
+Subsequent single-GPU diagnostics add no official acceptance:
+
+| Step | Actual GPU | Result and scope |
+| --- | --- | --- |
+| 258831.0 | qh08, 1×4090 | Real training forward, recompute and 28 backward calls selected cuDNN masked GQA with zero fallback; forward/loss/RNG fidelity passed. The subsequent structure bootstrap exited 3; the failure remains recorded. |
+| 258881.0 | qh04, 1×4090 | Five synthetic repeats with the real metadata and mask contract had identical outputs and gradients. This does not explain real-training gradient repeatability. The complete separate structure gate had 1575 passed, 5 failed and 4 skipped; no full-library pass is claimed. |
+| 258981.0 | qh17, 1×4090 | The Native frozen-original-mask self-check reproduced all 995 records byte for byte. A conditional reference using 196 saved Candidate masks captured all 393 gradients: 196 exact, maximum absolute difference 0.125. The final comparator incorrectly required the BF16 classifier-head gradient to be F32; the failed Job is preserved and decoding was repaired offline without new GPU work. No L2 credit. |
+| 259057.0 | qh06, 1×4090 | Six functional/module combinations used the real saved 2×2 logits/labels. Candidate BF16/F32 without AMP produced loss 1.3927849531173706; BF16 AMP produced 1.390625 and different gradients. Ambient AMP requantizes explicit FP32 loss arithmetic. Native AMP also differs from its own F32 control; a fix cannot be assumed to reproduce Native AMP byte for byte. |
+| 258843.0 | qh04, 1×4090 | Candidate output was reproduced exactly; the successful route was cuDNN GQA, while Native used Flash. |
+| 258890.0 | qh06, 1×4090 | Three forced-cuDNN Native controls matched all 53248 Candidate values exactly. This isolates the provider difference without replacing the original Native Flash reference. |
+| 258918.0 | qh04, 1×4090 | The Jittor Flash 2.8.3 BF16/head128 runtime built and loaded. The observer failed on raw Var.stride; the previously saved warmup already differed in 49017/53248 values, maximum 0.5224609375. An observer-only repair cannot establish numerical acceptance. |
+
+258961.0 failed before training because the observer compared GPU-prefixed NVML UUID text to unprefixed Torch UUID text; zero training steps ran. V2 canonicalizes UUIDs while retaining strict driver/NVML/runtime identity checks. The original 196 random masks had no exact cross-backend matches. The stochastic-input-conditioned reference still differs, so the old gradient mismatch cannot be attributed directly to the observer or cuDNN.
+
+The candidate CE fix protects the existing public native FP32 arithmetic and remains under isolated-source validation, including three-row mean reduction and backward inside AMP. The Flash follow-up first reproduces the old bad output and then varies only backend input contiguity; production dispatch stays pending that causal evidence. Passed stages are reused and original assertions and tolerances remain intact.

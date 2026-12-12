@@ -46,6 +46,62 @@
       "Step": "258806.0",
       "GPU_count": 1,
       "state": "COMPLETED_NATIVE_LAYOUTS_EXACT_FLASH_BACKEND_IDENTIFIED"
+    },
+    {
+      "receipt": "desktop-A146-cls-route-258831-terminal-20261212.json",
+      "SHA256": "1378c88e1f3fc3f1df15af3a87412eb53cf962b161a373342133fe650f10fe45",
+      "Step": "258831.0",
+      "GPU_count": 1,
+      "state": "FAILED 3:0"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-attention-core-258843-terminal-20261212.json",
+      "SHA256": "8c8b0b1ba4bc0e3f8bd06fd172bac3184fceb4adada2e6d0c5ba801eaadbe2ad",
+      "Step": "258843.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_CANDIDATE_CUDNN_GQA_NATIVE_FLASH_ROUTE_IDENTIFIED"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-attention-core-258890-terminal-20261212.json",
+      "SHA256": "9aa33f19f3a8d09677de7ae4159615737d732d8fc16f42fd78e81130db39c130",
+      "Step": "258890.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_NATIVE_CUDNN_EXACT_CANDIDATE_BRIDGE"
+    },
+    {
+      "receipt": "desktop-A146-cls-masked-backward-258881-terminal-20261212.json",
+      "SHA256": "524bc66824a7c3a53dc9bef2cff6b77f8985469f165cd4210e677c81e56c6053",
+      "Step": "258881.0",
+      "GPU_count": 1,
+      "state": "FAILED 1:0"
+    },
+    {
+      "receipt": "desktop-A146-cls-native-mask-reference-258961-terminal-20261212.json",
+      "SHA256": "44d8eca596a3ea5758c8ea0d1e5a34026a13e52d6b6b46903a5d5243195598e8",
+      "Step": "258961.0",
+      "GPU_count": 1,
+      "state": "FAILED_PRETRAINING_OBSERVER_UUID_TEXT_GUARD"
+    },
+    {
+      "receipt": "desktop-A146-cls-native-mask-reference-258981-terminal-20261212.json",
+      "SHA256": "003881d548d8162cecfc61e9ffbcebe84d23cbf3b3054c3ed09c2c9d4eaa3921",
+      "Step": "258981.0",
+      "GPU_count": 1,
+      "state": "NATIVE_OWN_MASK_995_EXACT_CONDITIONAL_REFERENCE_CAPTURED_POSTPROCESSING_REPAIRED_OFFLINE"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-public-flash-258918-terminal-20261212.json",
+      "SHA256": "1c4a06056bfa50673a4cfb6c350479f7dd23016195a8710f6298fd91a41af054",
+      "Step": "258918.0",
+      "GPU_count": 1,
+      "state": "PUBLIC_FLASH_BRIDGE_FAILED_OBSERVER_AND_SAVED_NUMERICS"
+    },
+    {
+      "receipt": "desktop-A146-cls-cross-entropy-259057-terminal-20261212.json",
+      "SHA256": "1323dbc10c8ef635020d30df8c64fac25621336a5af10714dea6858716d06ba7",
+      "Step": "259057.0",
+      "GPU_count": 1,
+      "state": "COMPLETED 0:0"
     }
   ],
   "source_publication": {
@@ -91,7 +147,57 @@
       },
       "structure": "Incomplete at timeout with failures observed; no final summary"
     },
-    "L2_pass": false
+    "L2_pass": false,
+    "258831": {
+      "real_cudnn_GQA_backward_calls": 28,
+      "forward_loss_RNG_fidelity_pass": true,
+      "fallback_count": 0,
+      "Step_state": "FAILED3:0 structure_bootstrap"
+    },
+    "258881": {
+      "synthetic_same_actual_contract_backward_runs": 5,
+      "all_gradients_exact": true,
+      "explains_real_training_nondeterminism": false,
+      "structure": {
+        "passed": 1575,
+        "failed": 5,
+        "skipped": 4,
+        "complete": true
+      }
+    },
+    "258961": {
+      "training_steps": 0,
+      "failure": "Observer compared NVML GPU-prefixed UUID to unprefixed Torch UUID; fixed canonical parsing in v2, fail-closed identity guard retained"
+    },
+    "258981": {
+      "Native_own_mask_records_exact": 995,
+      "Candidate_masks_used": 196,
+      "conditional_reference_gradients": 393,
+      "exact_gradient_records": 196,
+      "max_abs_gradient_difference": 0.125,
+      "original_Job_state": "FAILED1:0",
+      "postprocessing_only_repaired_offline": true,
+      "no_new_GPU_for_postprocessing": true
+    },
+    "259057": {
+      "Step_state": "COMPLETED0:0",
+      "functional_and_module_match_within_each_case": true,
+      "Candidate_BF16_noAMP_loss": 1.3927849531173706,
+      "Candidate_BF16_AMP_loss": 1.390625,
+      "Candidate_F32_noAMP_loss": 1.3927849531173706,
+      "BF16_AMP_gradient": [
+        [
+          -0.46875,
+          0.466796875
+        ],
+        [
+          0.01251220703125,
+          -0.0078125
+        ]
+      ],
+      "diagnostic_only": true,
+      "CE_FP32_opmath_fix": "Candidate6f234a8 under validation, not published or accepted"
+    }
   },
   "qwen3": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
@@ -112,7 +218,25 @@
       "selected_ATen_operator": "aten::_scaled_dot_product_flash_attention",
       "layout_alone_explains_difference": false
     },
-    "L2_pass": false
+    "L2_pass": false,
+    "258843": {
+      "Candidate_successful_backend": "cuDNN fused GQA",
+      "observed_output_exact": true,
+      "fallback_count": 0
+    },
+    "258890": {
+      "Native_forced_cudnn_runs": 3,
+      "all_53248_values_exact_Candidate": true,
+      "Native_default_Flash_reference_unchanged": true
+    },
+    "258918": {
+      "Jittor_Flash2_8_3_BF16_runtime_loaded": true,
+      "observer_failed_raw_Var_stride": true,
+      "saved_warmup_differs_from_Native_values": 49017,
+      "elements": 53248,
+      "max_abs": 0.5224609375,
+      "bridge_accepted": false
+    }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published."
 }

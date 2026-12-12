@@ -423,6 +423,8 @@ InternVL3.5-HF 的30项抗锯齿合约/38输出梯度已验收，258711.2原五p
 
 PIL工厂设备归属已修复：Native258957.2和修后258957.3各12项通过，258957.4原SDK/HF五条输入路径全部逐字节匹配Native；258957.5仍失败于原文本断言。不增加官方或完整节点计数。见[修复与边界](../support/evidence/b-hf-pil-factory-stages-20261212.md)。
 
+Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制 cuDNN 的 Native 全53248值等 Candidate，但原参考不替换。Jittor Flash BF16 桥接 warmup 仍有49017值不同，数值未通过。见[持续首错证据](../support/evidence/a-operator-localization-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
@@ -462,6 +464,8 @@ A组采集范围更正：已在无GPU最小复现中证明generate包装器丢�
 修正后实际greedy的257281.0（单4090）通过Native/Jittor原断言与Jittor观察器保真门禁，399参数身份一致；首个13-token prefill仍有87418/151936份logits超诊断界限，最大差0.3125，后续存在前缀分叉。Job保留FAILED21:0，不授L2或新增计数，完整42／剩余66。见[真实模式参考](../support/evidence/a-qwen3-greedy-reference-20261212.md)。
 
 12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
+
+A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 CE 在 AMP 下出现前向与梯度差异，公共 FP32 计算保护仍在验证。完整 structure 为1575通过/5失败/4跳过，不授全库认证。完整42、剩余66不变。
 
 <a id="unit-execution-utils"></a>
 

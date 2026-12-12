@@ -423,6 +423,8 @@ InternVL3.5-HF passes30 antialias contracts/38 outputs and gradients; original f
 
 PIL factory placement is repaired: Native258957.2 and candidate258957.3 pass12 contracts each; all five original SDK/HF pixel routes258957.4 match Native bitwise. Original258957.5 still fails text equality; official and complete-node counts stay unchanged. See [repair and boundaries](../support/evidence/b-hf-pil-factory-stages-20261212.en.md).
 
+Qwen3 Native Flash versus Candidate cuDNN provider selection is verified: forced-cuDNN Native matches all53248Candidate values, without replacing the original reference. The Jittor Flash BF16 bridge warmup still differs in49017values and has not passed. See[continuing first-error evidence](../support/evidence/a-operator-localization-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
@@ -462,6 +464,8 @@ GroupAcollection correction:noGPUreproduction proves generate wrappers lost sign
 Corrected effective-greedy257281.0(one4090) passes original Native/Jittor assertions and Candidate observer/control fidelity. All399parameters match; first13tokenprefill still fails diagnostic numerical bounds (87418/151936,maxabs0.3125), and later prefixes diverge. JobFAILED21:0/noL2ornewcounts; complete42/remaining66. See[actual-mode reference](../support/evidence/a-qwen3-greedy-reference-20261212.en.md).
 
 December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
+
+A follow-up: the Native frozen-mask self-check reproduced995 records exactly; real2×2 CE differs under AMP in forward and gradients, and public FP32 arithmetic protection is under validation. Complete structure:1575passed/5failed/4skipped, no full-library certification.42complete/66remaining are unchanged.
 
 <a id="unit-execution-utils"></a>
 
