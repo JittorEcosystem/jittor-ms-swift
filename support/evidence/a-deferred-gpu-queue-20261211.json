@@ -107,7 +107,8 @@
     "desktop-A146-qwen25-1m-readiness-20261213.json": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6",
     "desktop-A146-cls-single-row-bias-grad-260328-terminal-20261213.json": "f6e8f69d5e1cbbb58f3a03776b0c729c811d686b8ca7922af339d3486425921b",
     "desktop-A146-candidate-loaded-cublas-260328-20261213.json": "5100167aeae98cd2474d24d54d57635aef4bea6c0230dd28539ff4e6c6fe8b24",
-    "desktop-A146-cls-single-row-backward-boundary-260346-terminal-20261213.json": "d75a91b642243af724e3e9055b56d6cd10a53b896a517c464b3727809f617d7c"
+    "desktop-A146-cls-single-row-backward-boundary-260346-terminal-20261213.json": "d75a91b642243af724e3e9055b56d6cd10a53b896a517c464b3727809f617d7c",
+    "desktop-A146-cls-single-row-backward-boundary-v2-260388-terminal-20261213.json": "80a05ff2a10298c01dfe938234df639db351b8463b67a6c5e7302b02d7a0560c"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -666,9 +667,9 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260346.0",
-        "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM",
-        "next_Job": "260388"
+        "Step": "260388.0",
+        "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL",
+        "next_action": "Task-local write-extent/API-status diagnostic; unchanged production source"
       }
     },
     {
@@ -1275,19 +1276,19 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260388",
+    "Job": "260421",
     "Step": null,
     "actual_GPU_count": null,
     "requested_GPU_count": 1,
-    "state": "PENDING_RESOURCES_PRIMED_SINGLE_ROW_BACKWARD_BOUNDARY",
+    "state": "SUBMITTED_FOLDED_BIAS_WRITE_EXTENT",
     "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260346.0",
+    "Step": "260388.0",
     "GPU_count": 1,
-    "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM",
+    "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL",
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

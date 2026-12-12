@@ -249,6 +249,23 @@
       "Step": "260346.0",
       "GPU_count": 1,
       "state": "FAILURE_NOT_REPRODUCED_NO_REPAIR_CLAIM"
+    },
+    {
+      "receipt": "desktop-A146-cls-single-row-backward-boundary-v2-260388-terminal-20261213.json",
+      "SHA256": "80a05ff2a10298c01dfe938234df639db351b8463b67a6c5e7302b02d7a0560c",
+      "Step": "260388.0",
+      "GPU_count": 1,
+      "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL"
+    },
+    {
+      "receipt": "desktop-A146-cls-bad-db-weight-prefix-260328-20261213.json",
+      "SHA256": "a0c45b29972f778d8691ce17e6507db3fae173a3c425b6db1822733f2e51b8ab",
+      "state": "READONLY_EVIDENCE_NO_PASS_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-next-two-inference-readonly-audit-20261213-v1.json",
+      "SHA256": "bb091af0b7662f57c639580d244c1f6775382a2d59f17aab66986ba10fa12fa4",
+      "state": "READONLY_EVIDENCE_NO_PASS_CREDIT"
     }
   ],
   "source_publication": {
@@ -1208,9 +1225,30 @@
       "Step": null,
       "requested_GPU_count": 1,
       "actual_GPU_count": null,
-      "state": "PENDING_RESOURCES",
+      "state": "COMPLETED_SEE_260388",
       "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
       "old_passed_stages_reused": true,
+      "official_acceptance": false
+    },
+    "260388": {
+      "Step": "260388.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL",
+      "baseline_old_four_SHA_reproduced": true,
+      "observed_callback_usable_for_causal_claim": false,
+      "raw_folded_in_second_primer_also_wrong_before_callback_installed": true,
+      "wrapper_only_hypothesis_excluded": true,
+      "fallback_count": 0,
+      "official_acceptance": false
+    },
+    "next_folded_write_extent": {
+      "Job": "260421",
+      "Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "SUBMITTED_ACTUAL_STEP_PENDING",
+      "unchanged_source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
       "official_acceptance": false
     }
   },
