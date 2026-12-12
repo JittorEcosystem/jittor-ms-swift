@@ -301,6 +301,13 @@
       "Step": "260558.0",
       "GPU_count": 1,
       "state": "VALID_DIAGNOSTIC_UNOBSERVED_BASELINES_UNSTABLE_NO_FIDELITY_PASS"
+    },
+    {
+      "receipt": "desktop-A146-cls-attention-backward-repeat-260623-terminal-20261213.json",
+      "SHA256": "7677cb6bee0df3f159da7d02d6b8c988be5ca6455a010e7c2f0f6e1a98e38e92",
+      "Step": "260623.0",
+      "GPU_count": 1,
+      "state": "NO_RNG_ATTENTION_BACKWARD_REPETITION_DIAGNOSTIC_COMPLETE"
     }
   ],
   "source_publication": {
@@ -1462,10 +1469,63 @@
       "Step": "260623.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
-      "state": "RUNNING",
+      "state": "COMPLETED_KERNEL_SELF_REPETITION_ONLY",
       "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
       "dOut_origin": "synthetic fixed nonuniform;not actual training dOut",
       "official_acceptance": false
+    },
+    "260623": {
+      "Step": "260623.0",
+      "GPU_count": 1,
+      "state": "NO_RNG_ATTENTION_BACKWARD_REPETITION_DIAGNOSTIC_COMPLETE",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "all_layouts_backward_repeat_exact": true,
+      "layouts": [
+        {
+          "name": "reconstructed_provenance",
+          "physical_layout": 0,
+          "reference_forward_exact": true,
+          "all_gradients_byte_exact": true,
+          "repeat_count": 8,
+          "different_repeats": []
+        },
+        {
+          "name": "BHSD_materialized",
+          "physical_layout": 0,
+          "reference_forward_exact": true,
+          "all_gradients_byte_exact": true,
+          "repeat_count": 8,
+          "different_repeats": []
+        }
+      ],
+      "dOut_origin": "fixed nonuniform synthetic arithmetic; no original dOut exists",
+      "actual_training_backward_reproduced": false,
+      "RNG_unchanged": true,
+      "fallback_count": 0,
+      "raw_bytes": 16588800,
+      "raw_files": 50,
+      "result_SHA256": "253a8105287c55e8b99365d4972924ac5de88c13a06857807d19b9ccf714b928",
+      "kernel_python_SHA256": "47fbafafe3e5db4668369463dc43bcffbe293217603a358bc5d649c9cb125079",
+      "kernel_C_SHA256": "3843dd840c64bc0a1d12a9b7b49c45e2bfe977199ad473f97556da8f832cf6e4",
+      "installed_versions": {
+        "nvidia-cudnn-frontend": "1.32.1",
+        "nvidia-cudnn-cu12": "9.27.0.42"
+      },
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66
+    },
+    "next_lora_siblings_repeat": {
+      "Job": "260639",
+      "Step": "260639.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "RUNNING",
+      "official_acceptance": false,
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "scope": "Three real LoRA pairs;direct/checkpoint;dropout0/.05;eight repeats;synthetic upstream;no mask observer"
     }
   },
   "qwen3": {
