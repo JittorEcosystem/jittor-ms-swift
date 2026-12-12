@@ -492,6 +492,8 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 259936.0（qh08，1×4090）终态FAILED1:0：Native独立块复现整模型第0块，25个边界约12.2MB且观察器保真；Candidate也复现旧块输出，但第二轮自动GraphReplay warmup/capture重复调用子模块hook，新增观察器唯一调用断言失败，尚无跨端子模块数值结论。259996仅补Candidate，申请1卡、Priority排队、尚无实际Step；Native259936.0直接复用。v2只加与259865原decoder边界一致的根输出hook，不改全局重放设置、生产数学或容差，须再次通过双保真硬门槛。完整42/剩余66不变。
 
+259996.0（qh04，1×4090）补采完成，fallback0；复用Native259936.0，双方独立块及观察版均严格复现各自旧输出。首差在Q投影，有效token50809/135168值不同、max0.5；K为7209/22528、max2，V为12321/22528、max0.03125。此前Norm输入/输出、RoPE cos/sin、mask和位置均逐字节相同。260055.0（qh04，1×4090）三条线性原算子两端严格复现，进一步证明无bias GEMM两端SHA全等；Candidate将该BF16 GEMM结果再加bias，三条又全部SHA等Native默认。Native默认True→False→True恢复后，原默认三SHA重新复现；False也改变无bias GEMM，故不能把策略干预仅解释为bias舍入或外推全部BF16 linear。参考固定Torch git70d99e9、已加载cuBLAS13.1.0，原默认参考/断言/容差不变，无官方L2信用。260107申请1GPU采Native默认BLAS/Lt API日志，最后调度快照为Priority排队、尚无实际Step；不更换provider或改生产数学。完整42/剩余66不变。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

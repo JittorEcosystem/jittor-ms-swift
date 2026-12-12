@@ -186,6 +186,27 @@
       "Step": "259936.0",
       "GPU_count": 1,
       "state": "FAILED_SECOND_OBSERVED_CALL_GRAPH_REPLAY_REPEATS_HOOKS"
+    },
+    {
+      "receipt": "desktop-A146-cls-block0-minimal-259996-terminal-20261213.json",
+      "SHA256": "9649641fbb10a870588aa357ea1b129ff7a08ca54bfdde2cb2a0ec201e9d6bdb",
+      "Step": "259996.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_FAITHFUL_BLOCK0_SUBMODULE_LOCALIZATION"
+    },
+    {
+      "receipt": "desktop-A146-cls-qkv-linear-260055-terminal-20261213.json",
+      "SHA256": "7e25a1e539eca0c0cbd43486b87e905427a4770dce47f676a7c72920af4e43a0",
+      "Step": "260055.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_FAITHFUL_QKV_LINEAR_DIAGNOSTIC"
+    },
+    {
+      "receipt": "desktop-A146-cls-qkv-bias-path-SHA-260055-20261213.json",
+      "SHA256": "48abec2f8fd5b611233f640dabd6941856b9e9c0078d19617d78520a8f2c8ee6",
+      "Step": "260055.0",
+      "GPU_count": 1,
+      "state": "EXACT_FROZEN_PATH_SHA_RELATIONS"
     }
   ],
   "source_publication": {
@@ -623,13 +644,208 @@
     },
     "candidate_only_block0_supplement": {
       "Job": "259996",
-      "actual_Step": null,
+      "actual_Step": "259996.0",
       "requested_GPU_count": 1,
-      "actual_GPU_count": null,
-      "state": "PENDING_PRIORITY",
+      "actual_GPU_count": 1,
+      "state": "COMPLETED_FAITHFUL_BLOCK0_SUBMODULE_LOCALIZATION",
       "Native_reused_Step": "259936.0",
       "production_changes": false,
       "global_graph_replay_flag_changed": false,
+      "new_official_acceptance": false
+    },
+    "259996": {
+      "Step": "259996.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_FAITHFUL_BLOCK0_SUBMODULE_LOCALIZATION",
+      "own_decoder00_exact_both": true,
+      "observer_preserves_baseline_exact_both": true,
+      "Native_reused_Step": "259936.0",
+      "first_different_observed_boundary": "self_attn_q_proj_output",
+      "first_boundary": {
+        "native_dtype": "torch.bfloat16",
+        "candidate_dtype": "torch.bfloat16",
+        "raw_dtype_shape_SHA256_exact": false,
+        "all": {
+          "elements": 165888,
+          "different": 62729,
+          "nonfinite_pattern_exact": true,
+          "finite_elements_compared": 165888,
+          "max_abs_finite": 0.5,
+          "relative_L2_finite": 0.002936312033453224
+        },
+        "valid": {
+          "elements": 135168,
+          "different": 50809,
+          "nonfinite_pattern_exact": true,
+          "finite_elements_compared": 135168,
+          "max_abs_finite": 0.5,
+          "relative_L2_finite": 0.003005127247561309
+        },
+        "padding": {
+          "elements": 30720,
+          "different": 11920,
+          "nonfinite_pattern_exact": true,
+          "finite_elements_compared": 30720,
+          "max_abs_finite": 0.25,
+          "relative_L2_finite": 0.0023696567232052716
+        },
+        "selected": {
+          "elements": 3072,
+          "different": 1242,
+          "nonfinite_pattern_exact": true,
+          "finite_elements_compared": 3072,
+          "max_abs_finite": 0.5,
+          "relative_L2_finite": 0.0031970304026687026
+        }
+      },
+      "evidence_bytes": {
+        "Native": 12199720,
+        "Candidate": 12199288
+      },
+      "fallback_count": 0,
+      "official_acceptance": false,
+      "earlier_boundaries_raw_exact": {
+        "input_layernorm_input": true,
+        "input_layernorm_output": true,
+        "rope_cos": true,
+        "rope_sin": true,
+        "causal_mask": true,
+        "position_ids": false,
+        "cache_position": false
+      }
+    },
+    "260055": {
+      "Step": "260055.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_FAITHFUL_QKV_LINEAR_DIAGNOSTIC",
+      "own_original_projections_exact_both": true,
+      "common_X_SHA256": "05205a340b87380c8f97dda437f59dc388611ed21e8a35cf924b1517eb3b9272",
+      "six_loaded_parameters_exact": true,
+      "Native_policy": {
+        "torch_version": "2.11.0+cu130",
+        "CUDA_build_version": "13.0",
+        "allow_bf16_reduced_precision_reduction": true,
+        "allow_fp16_reduced_precision_reduction": true,
+        "allow_tf32": false,
+        "cudnn_allow_tf32": true,
+        "float32_matmul_precision": "highest"
+      },
+      "Native_reduction_toggle": {
+        "previous": true,
+        "diagnostic_value": false,
+        "restored": true
+      },
+      "evidence_bytes": {
+        "Native": 4423680,
+        "Candidate": 2654208
+      },
+      "fallback_count": 0,
+      "official_acceptance": false,
+      "Native_loaded_cublas_versions": [
+        [
+          13,
+          1,
+          0
+        ]
+      ],
+      "fixed_Native_package_identity": {
+        "package_version_fields": {
+          "__version__": "2.11.0+cu130",
+          "cuda": "13.0",
+          "git_version": "70d99e998b4955e0049d13a98d77ae1b14db1f45"
+        },
+        "version_py_SHA256": "323d35171ef1184f1d7db3bbd1f3d3e227e0e826be8fd52200778346e17c873f",
+        "source_only_read": true,
+        "new_GPU_calls": 0,
+        "official_acceptance": false
+      },
+      "original_valid_projection_differences": {
+        "q": {
+          "elements": 135168,
+          "different": 50809,
+          "max_abs": 0.5,
+          "relative_L2": 0.003005127247561309
+        },
+        "k": {
+          "elements": 22528,
+          "different": 7209,
+          "max_abs": 2.0,
+          "relative_L2": 0.00038680008305612396
+        },
+        "v": {
+          "elements": 22528,
+          "different": 12321,
+          "max_abs": 0.03125,
+          "relative_L2": 0.0033482502976706968
+        }
+      },
+      "exact_frozen_path_relations": {
+        "q": {
+          "SHA256": {
+            "Native_default": "8779a6ac6e6b9cb303f3464ff5bf3d9dae039b23fdc355223974d0a6801e7209",
+            "Native_no_bias": "b78baaa4eb28f5bc669004a12aff64cf2ca60d8c5281a0761fa58f497dc93135",
+            "Candidate_no_bias": "b78baaa4eb28f5bc669004a12aff64cf2ca60d8c5281a0761fa58f497dc93135",
+            "Native_split": "8779a6ac6e6b9cb303f3464ff5bf3d9dae039b23fdc355223974d0a6801e7209",
+            "Candidate_split": "8779a6ac6e6b9cb303f3464ff5bf3d9dae039b23fdc355223974d0a6801e7209"
+          },
+          "Native_default_equals_Candidate_split": true,
+          "no_bias_equal_both": true
+        },
+        "k": {
+          "SHA256": {
+            "Native_default": "339c6270daeaf4814162e74872511dd2843e0093d7d5316c1d35e6c0d7abe5b1",
+            "Native_no_bias": "160f5a46ef5b059c2806e4817de62e0907ad7915315863234793783dc409acea",
+            "Candidate_no_bias": "160f5a46ef5b059c2806e4817de62e0907ad7915315863234793783dc409acea",
+            "Native_split": "339c6270daeaf4814162e74872511dd2843e0093d7d5316c1d35e6c0d7abe5b1",
+            "Candidate_split": "339c6270daeaf4814162e74872511dd2843e0093d7d5316c1d35e6c0d7abe5b1"
+          },
+          "Native_default_equals_Candidate_split": true,
+          "no_bias_equal_both": true
+        },
+        "v": {
+          "SHA256": {
+            "Native_default": "f422dcad2d246db40b1e791f9c39bb54e8c433bc57a92614cfa0307362075748",
+            "Native_no_bias": "e66187df69e2a88e9ef0779643070ce21ce279a11fcd3b75b0eae0bdd2334dd0",
+            "Candidate_no_bias": "e66187df69e2a88e9ef0779643070ce21ce279a11fcd3b75b0eae0bdd2334dd0",
+            "Native_split": "f422dcad2d246db40b1e791f9c39bb54e8c433bc57a92614cfa0307362075748",
+            "Candidate_split": "f422dcad2d246db40b1e791f9c39bb54e8c433bc57a92614cfa0307362075748"
+          },
+          "Native_default_equals_Candidate_split": true,
+          "no_bias_equal_both": true
+        }
+      },
+      "Native_default_vs_false_no_bias_valid": {
+        "q": {
+          "elements": 135168,
+          "different": 47365,
+          "max_abs": 0.5,
+          "relative_L2": 0.002734933771371754
+        },
+        "k": {
+          "elements": 22528,
+          "different": 9637,
+          "max_abs": 0.03125,
+          "relative_L2": 0.002429743045027646
+        },
+        "v": {
+          "elements": 22528,
+          "different": 10769,
+          "max_abs": 0.0078125,
+          "relative_L2": 0.0024190519062493327
+        }
+      },
+      "scope_limit": "Exact no-bias and split-path relations localize the current biased-linear execution route. They do not establish a universal bias rounding rule, kernel count, or a permissible replacement Native reference. No production math change or official credit."
+    },
+    "next_native_BLAS_logging": {
+      "Job": "260107",
+      "actual_Step": null,
+      "actual_GPU_count": null,
+      "state": "PENDING_NATIVE_LOGGING",
+      "sacct": "JobID|State|ExitCode|Elapsed|NodeList|AllocTRES\n260107|PENDING|0:0|00:00:00|None assigned|\n",
+      "utc": "2026-12-12T18:06:45.727780+00:00",
+      "official_acceptance": false,
+      "requested_GPU_count": 1,
+      "default_flags_or_provider_changed": false,
       "new_official_acceptance": false
     }
   },
