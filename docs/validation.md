@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 202 | 101 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 128 | 70 | 4 | 20 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -29,7 +29,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 127 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 128 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -104,6 +104,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/export/test_quant.py::test_vlm_quant` · [复核证据](../support/evidence/d-vlm-awq-original-cuda-20261210.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [复核证据](../docs/validation-b-mini4b-phi3-l1-20261210.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [复核证据](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [复核证据](../support/evidence/b-omni-vision-original-l1-20261212.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -334,7 +335,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 127, L2 70, L3 4, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 128, L2 70, L3 4, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -413,6 +414,8 @@ Omni 元数据修复已发布，实际处理器及原图预处理通过；256664
 Qwen3 K RMSNorm的Native256662.0／Jittor256672.0实际中间值均通过原参考门禁：关键均值与inverse差1FP32ULP，经BF16中点舍入产生2个输出差值，不据此改RMSNorm。Native SiLU256686.0同输入对照另定位预热模块快捷路径的额外舍入，最小公共分派修复正在定向回归；诊断不计L2。见[实际算子证据](../support/evidence/a-qwen3-knorm-internals-20261212.md)。
 
 Omni 构造dtype15项、数学委托放置12项和cat放置13项组件已通过，均单RTX4090、零跳过/回退；257912.4与258313.4原图原例仍因不同设备边界失败，原断言保留，不增官方或完整节点计数。见[组件验收及原例边界](../support/evidence/b-omni-placement-components-20261212.md)。
+
+Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回退），默认/jinja共四个输入与生成序列均逐token匹配Native256447.0。原dtype、audio/talker/token2wav、配置与断言保留，仅补候选L1；独立logits L2、默认安装与完整节点仍缺。见[原例L1证据](../support/evidence/b-omni-vision-original-l1-20261212.md)。
 
 <a id="unit-execution-train"></a>
 
