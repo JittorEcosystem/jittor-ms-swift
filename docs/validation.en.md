@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 202 | 101 | 101 | 127 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 128 | 70 | 4 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -29,7 +29,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 127 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 128 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -104,6 +104,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/export/test_quant.py::test_vlm_quant` · [Reviewed evidence](../support/evidence/d-vlm-awq-original-cuda-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/b-omni-vision-original-l1-20261212.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -334,7 +335,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 127, L2 70, L3 4, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 128, L2 70, L3 4, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -413,6 +414,8 @@ The Omni metadata fix is published and real processor/original-image preprocessi
 Qwen3K RMSNormNative256662.0/Jittor256672.0actual internals pass original gates:criticalmean/inverse differ1FP32ULP,BF16midpoint rounding gives two output differences;noRMSNormpatch.NativeSiLU256686.0same-input comparison identifies extra rounding in warmed module shortcuts;minimal public dispatch repair is in regression,noL2grant.See[actual operator evidence](../support/evidence/a-qwen3-knorm-internals-20261212.en.md).
 
 Omni passed 15 construction-dtype, 12 delegate-placement, and 13 cat-placement component cases, each on one RTX 4090 with zero skips/fallbacks. Original image cases 257912.4 and 258313.4 still fail at distinct device boundaries, with assertions retained and no official or complete-node count increase. See [component acceptance and original-case boundary](../support/evidence/b-omni-placement-components-20261212.en.md).
+
+Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. Only candidate L1 increases; independent logit L2, default installation and complete-node acceptance remain open. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
 
 <a id="unit-execution-train"></a>
 
