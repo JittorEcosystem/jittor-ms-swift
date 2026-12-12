@@ -1,0 +1,155 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "source_tree": "57bd6913b83cc9da231f01c3a44b95f97a355ded",
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "GPU_count": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "node": "cscg-qh04",
+  "repair": "Only PIL allocation delegates to torch.as_tensor; original copy/dtype/channel order and resize math retained",
+  "Native_functional_source_SHA256": "0b2fdf8e6764f4be0113acd95b58d3b14158c13fa2374ed93fbbe1f4b8730ded",
+  "component": {
+    "component_pass": true,
+    "Native_step": "258957.2",
+    "before_step": "258957.1",
+    "after_step": "258957.3",
+    "before_passed": 6,
+    "Native_and_after_passed": 12,
+    "official_credit": false
+  },
+  "pixel_routes": {
+    "complete": true,
+    "actual_step": "258957.4",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "57bd6913b83cc9da231f01c3a44b95f97a355ded",
+    "no_model_instantiated": true,
+    "Native_actual_SDK_reference": "258898.1",
+    "Native_FP32_reference_reused": true,
+    "rows": [
+      {
+        "name": "SDK_unmaterialized_CUDA_BF16",
+        "shape": [
+          5,
+          3,
+          448,
+          448
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0,
+        "value_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a"
+      },
+      {
+        "name": "SDK_materialized_CPU_FP32",
+        "shape": [
+          5,
+          3,
+          448,
+          448
+        ],
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0,
+        "value_SHA256": "cbb6bd15056fc3c268b2364d0b9082cefb62df84ef6d8834c54218241b7d949f"
+      },
+      {
+        "name": "SDK_materialized_CPU_BF16",
+        "shape": [
+          5,
+          3,
+          448,
+          448
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cpu",
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0,
+        "value_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a"
+      },
+      {
+        "name": "SDK_materialized_CUDA_BF16",
+        "shape": [
+          5,
+          3,
+          448,
+          448
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0,
+        "value_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a"
+      },
+      {
+        "name": "HF_combined_CUDA_BF16",
+        "shape": [
+          5,
+          3,
+          448,
+          448
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_equal": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0,
+        "value_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a"
+      }
+    ],
+    "fallback_after": 0,
+    "official_credit": false,
+    "full_model_L2_granted": false
+  },
+  "official_original": {
+    "actual_step": "258957.5",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "first_error": "Original SDK/HF final response equality assertion",
+    "original_image_dtype_config_128token_limit_assertions_preserved": true,
+    "fallback_count": 0
+  },
+  "parameter_values": {
+    "metadata_rechecked": 753,
+    "values_reused_from": "258387.4",
+    "values_rechecked_this_job": false
+  },
+  "prior_observation": {
+    "candidate_step": "258898.2",
+    "saved_entry_reproduced": false,
+    "causal_credit": false,
+    "failure_retained": true
+  },
+  "prior_pixel_routes": {
+    "step": "258929.1",
+    "SDK_FP32_actual_device": "cuda:0",
+    "SDK_FP32_max_abs_error": 0.13943350315093994,
+    "SDK_BF16_max_abs_error": 0.140625,
+    "direct_HF_bitwise": true,
+    "CPU_case_names_are_intended_labels_only": true
+  },
+  "archive": {
+    "files": 61,
+    "bytes": 13976630,
+    "all_file_SHA256_verified": true
+  },
+  "official_level_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "whole_node_accepted": false,
+  "receipt_SHA256": {
+    "pil-factory-component-comparison.json": "eee45eca02603feb712764a568bb617816bc729671e6ef63ed75545b59d0ef6c",
+    "pixel-after/pixel-route-comparison.json": "4b4f458887cc7086e1fefa7c6065cc5e29fc94e976a1da1564445dcf74abcbed",
+    "runtime-end.json": "6ce700ea64d6575ebe824d38a8eae9bc4eb8faf0c44df8e271b1bf42717bcb86",
+    "official-original.xml": "93c15d1afacbe6ea68a48883564ff11b2546f97cc292e8fe8d78e49e505aa763"
+  }
+}

@@ -421,6 +421,8 @@ December12 localization: cuDNN support-probe RNG side effects are repaired with 
 
 InternVL3.5-HF passes30 antialias contracts/38 outputs and gradients; original five-patch processor258711.2 matches Native bitwise. Original258711.3 still fails the SDK/HF text assertion. Component evidence grants no official pass or count increase. See [staged evidence](../support/evidence/b-hf-antialias-stages-20261212.en.md).
 
+PIL factory placement is repaired: Native258957.2 and candidate258957.3 pass12 contracts each; all five original SDK/HF pixel routes258957.4 match Native bitwise. Original258957.5 still fails text equality; official and complete-node counts stay unchanged. See [repair and boundaries](../support/evidence/b-hf-pil-factory-stages-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
