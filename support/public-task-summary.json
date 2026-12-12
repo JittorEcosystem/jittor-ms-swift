@@ -317,6 +317,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
         "evidence": "support/evidence/b-omni-vision-original-l1-20261212.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+        "evidence": "support/evidence/b-hf-original-consistency-l1-20261212.md"
       }
     ]
   },
