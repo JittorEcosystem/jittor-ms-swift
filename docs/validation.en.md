@@ -427,6 +427,8 @@ Qwen3 Native Flash versus Candidate cuDNN provider selection is verified: forced
 
 259111.0 isolates a Flash external-boundary layout bug: input contiguity alone reduces49017differences to1with unchanged logical inputs. The BF16 residual and failed L2 remain; public-boundary repair is under validation in259191.0.
 
+BF16 LayerNorm repeatability is repaired: six core specifications259199.1 and two actual norms259199.2 pass. Layer259199.4 is stable but still has four elements outside original tolerance; official259210.1 still fails text equality. Official counts stay unchanged. See [repair and boundaries](../support/evidence/b-hf-bf16-layernorm-stages-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
