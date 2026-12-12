@@ -59,14 +59,305 @@
   "actual_event_callers": "original nn.modules.dropout.Dropout.execute -> original functional.dropout, twice",
   "source_context": "Second repeated top-level no_grad module call engages default auto_graph_replay. Original LoRA Dropout calls are nested; this isolated probe context is not equivalent. Retaining actual mask graphs during attempted capture is a candidate mechanism for extra RNG work, not a production dropout-math finding.",
   "minimal_task_repair": "Fresh stateless Dropout per baseline/observed/baseline arm; p, shapes, dtype, train/no-grad semantics, RNG restore and exact fidelity criteria unchanged. Preserve default graph-replay flags and assert no replay created.",
-  "repair_GPU_verified": false,
+  "repair_GPU_verified": true,
   "new_Job": "257962",
-  "new_actual_Step": null,
-  "new_actual_GPU_count": null,
+  "new_actual_Step": "257962.0",
+  "new_actual_GPU_count": 1,
   "new_requested_GPU_count": 1,
-  "new_state": "PENDING/Priority",
+  "new_state": "COMPLETED/0:0",
   "external_terminal_receipt_SHA256": "8274c4f79ce3280d8480dbc835fef79f8cf77c455b722bd8442ae3477d18233c",
   "new_official_acceptance": false,
   "A_complete": 42,
-  "A_remaining": 66
+  "A_remaining": 66,
+  "repair_scope": "Four isolated BF16 Dropout observer cases only; not the real training observer or official L2.",
+  "four_case_fidelity": {
+    "official_pass": false,
+    "L2_pass": false,
+    "fidelity_gate_passed": true,
+    "Step": "257962.0",
+    "GPU_count": 1,
+    "cases": [
+      {
+        "shape": [
+          2,
+          54,
+          1536
+        ],
+        "dtype": "bfloat16",
+        "dropout_p": 0.05,
+        "grad_enabled": false,
+        "baseline_observed_baseline_exact": true,
+        "records": [
+          {
+            "output": "bcac9c2bf8daf21994a5a1f3bc4387978d6e1bb91cbf3ba85a20cb6b80c1d14b",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "f534cf0f4882ac49da000e9dbc2b02cf0c36e5c9386c07978b6ea7626ac9513a"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "bcac9c2bf8daf21994a5a1f3bc4387978d6e1bb91cbf3ba85a20cb6b80c1d14b",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "f534cf0f4882ac49da000e9dbc2b02cf0c36e5c9386c07978b6ea7626ac9513a"
+            ],
+            "observed": true,
+            "actual_mask_event_count": 1,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "bcac9c2bf8daf21994a5a1f3bc4387978d6e1bb91cbf3ba85a20cb6b80c1d14b",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "f534cf0f4882ac49da000e9dbc2b02cf0c36e5c9386c07978b6ea7626ac9513a"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          54,
+          1536
+        ],
+        "dtype": "bfloat16",
+        "dropout_p": 0.05,
+        "grad_enabled": true,
+        "baseline_observed_baseline_exact": true,
+        "records": [
+          {
+            "output": "4863b3e3d9ebb23fda32dc8fca55991a87610116c05c30c1a8b36a9c984f4622",
+            "gradient": "b775b4161d43af820d76537817bf13046fbfbff067d2e30d595c4fe767053eff",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "473349d8a99611d72c39fe4b388264b3a256c0b38736bc627a706d09d010a1a8"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "4863b3e3d9ebb23fda32dc8fca55991a87610116c05c30c1a8b36a9c984f4622",
+            "gradient": "b775b4161d43af820d76537817bf13046fbfbff067d2e30d595c4fe767053eff",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "473349d8a99611d72c39fe4b388264b3a256c0b38736bc627a706d09d010a1a8"
+            ],
+            "observed": true,
+            "actual_mask_event_count": 1,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "4863b3e3d9ebb23fda32dc8fca55991a87610116c05c30c1a8b36a9c984f4622",
+            "gradient": "b775b4161d43af820d76537817bf13046fbfbff067d2e30d595c4fe767053eff",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "473349d8a99611d72c39fe4b388264b3a256c0b38736bc627a706d09d010a1a8"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          54,
+          8960
+        ],
+        "dtype": "bfloat16",
+        "dropout_p": 0.05,
+        "grad_enabled": false,
+        "baseline_observed_baseline_exact": true,
+        "records": [
+          {
+            "output": "c8ecb0c50165925093cd9c48e35554966f73fdd22ef3cd87ebea4d6eb59eaa42",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "b2e09f0153ddc2b35f84753791f9dd4d8e9c47bdc06cf937b49cc0c65e9814df"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "c8ecb0c50165925093cd9c48e35554966f73fdd22ef3cd87ebea4d6eb59eaa42",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "b2e09f0153ddc2b35f84753791f9dd4d8e9c47bdc06cf937b49cc0c65e9814df"
+            ],
+            "observed": true,
+            "actual_mask_event_count": 1,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "c8ecb0c50165925093cd9c48e35554966f73fdd22ef3cd87ebea4d6eb59eaa42",
+            "gradient": null,
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "b2e09f0153ddc2b35f84753791f9dd4d8e9c47bdc06cf937b49cc0c65e9814df"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": 1,
+              "replay_created": false
+            }
+          }
+        ]
+      },
+      {
+        "shape": [
+          2,
+          54,
+          8960
+        ],
+        "dtype": "bfloat16",
+        "dropout_p": 0.05,
+        "grad_enabled": true,
+        "baseline_observed_baseline_exact": true,
+        "records": [
+          {
+            "output": "e65d11d0752cce89a315820e984b5d33a0f4186d6582c6e9bd498423804df6bc",
+            "gradient": "adaeed70aa28a4900734e992672f80faa53473a032e8b629b1c70879e83a2e37",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "bd6003fd556901e057c536915f89d8102049500019c351fd2b326eaec35f28a3"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "e65d11d0752cce89a315820e984b5d33a0f4186d6582c6e9bd498423804df6bc",
+            "gradient": "adaeed70aa28a4900734e992672f80faa53473a032e8b629b1c70879e83a2e37",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "bd6003fd556901e057c536915f89d8102049500019c351fd2b326eaec35f28a3"
+            ],
+            "observed": true,
+            "actual_mask_event_count": 1,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          },
+          {
+            "output": "e65d11d0752cce89a315820e984b5d33a0f4186d6582c6e9bd498423804df6bc",
+            "gradient": "adaeed70aa28a4900734e992672f80faa53473a032e8b629b1c70879e83a2e37",
+            "RNG": [
+              "ca119212d650c07a847e8040742959ad5db70ec44c2e7bfa150b526411fd2175",
+              "bd6003fd556901e057c536915f89d8102049500019c351fd2b326eaec35f28a3"
+            ],
+            "observed": false,
+            "actual_mask_event_count": 0,
+            "automatic_policy": {
+              "default_auto_graph_replay_flag": 1,
+              "seen": null,
+              "replay_created": false
+            }
+          }
+        ]
+      }
+    ],
+    "fallback_count": 0,
+    "boundary": "Synthetic original-shape observer gate only; actual 196-mask checkpoint coverage still required"
+  },
+  "four_case_device": {
+    "job": "257962",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "7",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-920e2bd4-2afd-93c8-64f4-c55dd3568e64",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-920e2bd4-2afd-93c8-64f4-c55dd3568e64",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "four_case_terminal_receipt_SHA256": "995e6df4ba77303265e94b510fe3f7890ba7db80cbc53cca82d59feb32c1d21b",
+  "real_training": {
+    "Step": "258328.0",
+    "GPU_count": 1,
+    "node": "qh04",
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "196_original_forward_masks_captured": true,
+    "196_checkpoint_recompute_masks_captured": true,
+    "actual_dropout_dtype": "float32",
+    "checkpoint_forward_recompute_mask_mismatches": 0,
+    "exact_gradient_count": 197,
+    "different_LoRA_B_gradient_count": 196,
+    "logits_and_losses_exact": true,
+    "CUDA_RNG_end_exact": false,
+    "baseline_CUDA_offset": 54966272,
+    "observed_CUDA_offset": 54964224,
+    "archive_verified_bytes": 88220434,
+    "full_training_observer_fidelity_pass": false,
+    "L2_pass": false,
+    "terminal_receipt_SHA256": "e0b31e095ebc929b86dbcc335d3bd90c6f44d34ee83536f3af8a146ab1cf614f"
+  },
+  "next_repair": {
+    "frozen_source_commit": "aac680cfa6941e2beea08ee1b2ae6b90cb9b2417",
+    "change": "Use deterministic zero tensors for metadata-only cuDNN availability probe; no attention/dropout formula change.",
+    "GPU_verified": false,
+    "Job": "258462",
+    "requested_GPU_count": 1,
+    "actual_Step": null,
+    "state": "PENDING/Priority"
+  }
 }
