@@ -434,6 +434,8 @@ HF original259309.5 passes SDK/HF text equality (one GPU,one pass/no skips,zero 
 
 BF16 LayerNorm arithmetic alignment passes five public regressions259567.1,eight bitwise-Native actual Norm calls259567.2 and original tolerance for actual vision block11 in259567.4. Whole-model L2/default installation remain open; official counts are unchanged. See [stages and boundaries](../support/evidence/b-hf-bf16-welford-stages-20261212.en.md).
 
+FA2 precision stages: all9 actual attention arrays are bitwise Native259819.1/.2; fixed-Native-embedding full24encoder is bitwise Native259895.2; actual original-input projector259949.2 meets.01/.01. Originalpixelvision still fails and wholemodelL2/defaultinstall remain open. No official count promotion. [Stages and limits](../support/evidence/b-hf-fa2-encoder-projector-stages-20261213.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
