@@ -76,3 +76,5 @@
 260458.0（qh04，1×4090）FAILED1:0：原失败Torch完整梯度矩阵通过，新native非均匀梯度回归通过，guard五项中4通过/1失败，无跳过。单行梯度修复已在这两项范围验证；嵌套warm replay的outer首输出为全1（15/16差异、max2），发生在policy变化之前，真实Trainer未启动、196mask未采。448c771只在外层host DAG捕获期间展开inner普通算子，以保留输入依赖；后续replay不全局关闭。260481申请1GPU，先冻结旧call配对，再原失败guard和新增变化输入测试，随后原Trainer两arm/196mask及conditioned比较；六个已过源码节点复用。完整42／剩余66不变，完整轨迹L2和独立分类L4继续单列。
 
 260481.0（qh04，1×4090）FAILED1:0，新增采集器在torch存在性检查就停止，配对臂0、源码测试0、真实Trainer未启动；这不是数值失败。显式runtimeRoot可发布独立Torch命名空间，即使SHIM=0，不能据presence或owner单独断言jt原生入口被替换。v2保留原启动环境，核实际jt.Module/nn.Module/GraphReplay身份并记录Torch来源和owner，旧错复现与新路径精确门不变。260509申请1GPU继续，448源码未变；已过六项复用，完整42／剩余66不变。
+
+260509.0（qh04，1×4090）已终态FAILED1:0：旧/新嵌套依赖配对通过，原失败guard与新增输入依赖测试2通过、0跳过，连同复用六项共八项定向源码节点通过；Core/Smoke全套尚未完成。真实Trainer两臂各393梯度，196前向及196重算mask全部采齐并与Native条件输入一致，但只有212份梯度字节相同、181份不同，观察器完整保真失败。260558.0（qh10，1×4090）COMPLETED0:0仅表示递进诊断完成：尚未安装mask观察器的两次基线已有183/393份LoRA_B梯度不一致，前向/loss/输入/RNG一致，因此没有继续空profile或mask保留臂，不能将差异直接归因于观察器。两基线仍共用原forward hook，并非完全无观察执行。无正式L2或L4新增，完整42／剩余66不变。下一260623.0已在qh04、1×4090运行：复用真实投影/RoPE/mask重建attention，先核旧前向，再对固定非随机合成dOut做八次完整backward重复；缺真实dOut，不冒称训练backward复现。

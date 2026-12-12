@@ -668,14 +668,15 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2.",
+      "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2. 260509.0 (qh04, one RTX4090) ended FAILED1:0: paired old/fixed nested dependencies and both nested tests passed with zero skips; six prior nodes are reused, giving eight targeted source nodes. Full Core/Smoke validation remains open. Each real Trainer arm captured393 gradients and all196 forward/recompute masks, matching the Native conditioning masks; only212 gradient records were byte-exact and181 differed, so full observer fidelity failed. 260558.0 (qh10, one RTX4090) COMPLETED0:0 means a valid diagnostic only: two baselines without the mask observer already differed in183/393 LoRA_B gradients despite identical forward/loss/inputs/RNG. Empty-profile and mask-retention arms were therefore not executed. Both baselines retained the common original forward hook, so these were not entirely unobserved executions. No new official L2/L4 credit;42 complete/66 remaining. Next260623.0 is running on qh04 with one RTX4090: reconstruct attention from original projections/RoPE/mask, compare the old forward boundary, then repeat complete backward eight times using fixed synthetic nonrandom dOut. Actual training dOut is unavailable; this is not training-backward reproduction.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260481.0",
-        "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN",
-        "next_Job": "260509",
-        "candidate_source": "448c771"
+        "Step": "260558.0",
+        "state": "VALID_DIAGNOSTIC_UNOBSERVED_BASELINES_UNSTABLE_NO_FIDELITY_PASS",
+        "next_Step": "260623.0",
+        "actual_GPU_count": 1,
+        "official_acceptance": false
       }
     },
     {
@@ -1251,7 +1252,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T20:13:30.390767+00:00",
+  "last_queue_update_UTC": "2026-12-12T23:18:02.364063+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1293,23 +1294,41 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260509",
-    "Step": "260509.0",
-    "actual_GPU_count": 1,
-    "requested_GPU_count": 1,
-    "state": "RUNNING_QH04_NESTED_REPLAY_FIX_V2",
+    "Job": "260623",
+    "Step": "260623.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "state": "RUNNING",
     "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "node_id": "tests/train/test_cls.py::test_llm",
-    "official_acceptance": false
+    "dOut_origin": "synthetic fixed nonuniform;not actual training dOut",
+    "official_acceptance": false,
+    "node_id": "tests/train/test_cls.py::test_llm"
   },
   "latest_completed_diagnostic": {
-    "Step": "260481.0",
+    "Step": "260558.0",
     "GPU_count": 1,
-    "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN",
-    "paired_arms_executed": 0,
-    "new_tests_executed": 0,
-    "real_Trainer_started": false,
-    "official_acceptance": false
+    "node": "cscg-qh10",
+    "device": "RTX 4090",
+    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+    "slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "state": "VALID_DIAGNOSTIC_UNOBSERVED_BASELINES_UNSTABLE_NO_FIDELITY_PASS",
+    "same_backend_gradient_records_exact": 210,
+    "same_backend_gradient_records_different": 183,
+    "common_forward_hook_retained": true,
+    "completely_unobserved_execution": false,
+    "mask_profile_or_retention_arms_executed": false,
+    "forward_loss_prepared_rng_exact": true,
+    "full_training_observer_fidelity_pass": false,
+    "fallback_count": 0,
+    "official_acceptance": false,
+    "A_complete": 42,
+    "A_remaining": 66,
+    "raw_result_SHA256": "65b527b5b5e55a08b541094218d2a517b0c75ecaa97da6f54d4f7aa9b0063343",
+    "archive_manifest_SHA256": "53c078c3daf5567d599938feeab4d336b4bbff50f4e03fa37bfbad03f9732865",
+    "raw_archive_verified_files": 795,
+    "raw_archive_verified_bytes": 74364381,
+    "next_action": "No-RNG attention backward kernel repetition with original reconstructed QKV/mask; synthetic fixed dOut explicitly diagnostic."
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,

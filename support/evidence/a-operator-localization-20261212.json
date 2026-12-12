@@ -287,6 +287,20 @@
       "Step": "260481.0",
       "GPU_count": 1,
       "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN"
+    },
+    {
+      "receipt": "desktop-A146-cls-nested-replay-fix-v2-260509-terminal-20261213.json",
+      "SHA256": "9f7d431d04de87d52d908f40ec6790f1b0408193c13d244644687f59ed6a455c",
+      "Step": "260509.0",
+      "GPU_count": 1,
+      "state": "REAL_MASKS_CAPTURED_OBSERVER_FIDELITY_FAILED_WITH_SOURCE_GATES_PASS"
+    },
+    {
+      "receipt": "desktop-A146-cls-grad-fidelity-controls-260558-terminal-20261213.json",
+      "SHA256": "afbc72dd092345510c6d579cb65751050f1019482249c2c17a5022123a69c2a6",
+      "Step": "260558.0",
+      "GPU_count": 1,
+      "state": "VALID_DIAGNOSTIC_UNOBSERVED_BASELINES_UNSTABLE_NO_FIDELITY_PASS"
     }
   ],
   "source_publication": {
@@ -1376,10 +1390,81 @@
       "Step": "260509.0",
       "requested_GPU_count": 1,
       "actual_GPU_count": 1,
-      "state": "RUNNING_QH04",
+      "state": "FAILED_OBSERVER_FIDELITY_WITH_TARGETED_SOURCE_GATES_PASS",
       "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
       "original_startup_preserved": true,
       "gate": "Verifyactual native Module/GraphReplay identity andlogexistingTorchrootowner;strict oldbad/newexact numeric pairing unchanged",
+      "official_acceptance": false
+    },
+    "260509": {
+      "Step": "260509.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX 4090",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "state": "REAL_MASKS_CAPTURED_OBSERVER_FIDELITY_FAILED_WITH_SOURCE_GATES_PASS",
+      "paired_causality_passed": true,
+      "nested_tests_passed": 2,
+      "prior_source_nodes_reused": 6,
+      "total_targeted_source_nodes_passed": 8,
+      "source_skips": 0,
+      "all_196_forward_masks_captured": true,
+      "all_196_recompute_masks_captured": true,
+      "forward_recompute_mask_mismatches": 0,
+      "conditioning_masks_196_exact": true,
+      "same_backend_gradient_records_exact": 212,
+      "same_backend_gradient_records_different": 181,
+      "forward_loss_prepared_rng_exact": true,
+      "full_training_observer_fidelity_pass": false,
+      "real_Trainer_started": true,
+      "real_Trainer_two_backward_captures_complete": true,
+      "raw_archive_verified_files": 1187,
+      "raw_archive_verified_bytes": 88250238,
+      "archive_manifest_SHA256": "412148b67281ee43fe7800e2180a73131d12816e5fb8e098e1a793f5a5192f8e",
+      "raw_result_SHA256": "8b25d16d3a49b66dbca7323bba1413cc2ee6151e3285cccca5df0b554db505e5",
+      "paired_result_SHA256": "456d2ff86ebd47116dbc5e84d45c889a957559cdf3ae2af1c71c8985bb73f09a",
+      "nested_tests_log_SHA256": "0999b8fd246c44ac605b53f08da3311d28e8eea8f2cd3041def4702a66e675b5",
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next_action": "Same source,common forward hook unchanged:two no-mask-observer baselines before profiling/retention controls;no dropout/math/tolerance change."
+    },
+    "260558": {
+      "Step": "260558.0",
+      "GPU_count": 1,
+      "node": "cscg-qh10",
+      "device": "RTX 4090",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "state": "VALID_DIAGNOSTIC_UNOBSERVED_BASELINES_UNSTABLE_NO_FIDELITY_PASS",
+      "same_backend_gradient_records_exact": 210,
+      "same_backend_gradient_records_different": 183,
+      "common_forward_hook_retained": true,
+      "completely_unobserved_execution": false,
+      "mask_profile_or_retention_arms_executed": false,
+      "forward_loss_prepared_rng_exact": true,
+      "full_training_observer_fidelity_pass": false,
+      "fallback_count": 0,
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "raw_result_SHA256": "65b527b5b5e55a08b541094218d2a517b0c75ecaa97da6f54d4f7aa9b0063343",
+      "archive_manifest_SHA256": "53c078c3daf5567d599938feeab4d336b4bbff50f4e03fa37bfbad03f9732865",
+      "raw_archive_verified_files": 795,
+      "raw_archive_verified_bytes": 74364381,
+      "next_action": "No-RNG attention backward kernel repetition with original reconstructed QKV/mask; synthetic fixed dOut explicitly diagnostic."
+    },
+    "next_attention_backward_repeat": {
+      "Job": "260623",
+      "Step": "260623.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "RUNNING",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "dOut_origin": "synthetic fixed nonuniform;not actual training dOut",
       "official_acceptance": false
     }
   },
@@ -1472,10 +1557,13 @@
       "new_official_acceptance": false
     },
     "nested_replay_fix_448c771": {
-      "state": "UNVALIDATED_GPU_PAIRED_RETEST_SUBMITTED",
+      "state": "PAIRED_CAUSALITY_AND_TWO_TARGETED_TESTS_PASS;TRAINING_FIDELITY_FAILED;FULL_CORE_SMOKE_OPEN",
       "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
       "production_change": "During outer host DAG tracing,expand inner ordinary operators with existing eager path;outer replay retained",
-      "new_official_acceptance": false
+      "new_official_acceptance": false,
+      "paired_Step": "260509.0",
+      "targeted_nodes_passed": 8,
+      "official_acceptance": false
     }
   },
   "source_followups": {
