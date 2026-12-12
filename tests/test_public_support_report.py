@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 129, 'L2': 70, 'L3': 4, 'L4': 20}
+        'cpu_host': 32, 'L1': 129, 'L2': 72, 'L3': 4, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -57,9 +57,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert '| NVIDIA / CUDA | 129' in first
-        assert 'L1 129, L2 70, L3 4, L4 20' in first
+        assert 'L1 129, L2 72, L3 4, L4 20' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 202 | 101 | 101 | 129 | 70 | 4 | 20 |' in summary
+        assert '| 634 | 204 | 103 | 101 | 129 | 72 | 4 | 20 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -69,9 +69,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         _, task_cell, cuda_cell, *_ = unit_row.split('|')
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 101' if english else 'CPU / 主机完整验收 101 项') in cuda_cell
-        assert '101/634' in cuda_cell
-        assert 'L1 129 · L2 70 · L3 4 · L4 20' in cuda_cell
-        assert '202/634' in cuda_cell
+        assert '103/634' in cuda_cell
+        assert 'L1 129 · L2 72 · L3 4 · L4 20' in cuda_cell
+        assert '204/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261212{snapshot_suffix}.md)' in cuda_cell
@@ -92,7 +92,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 82
+    assert len(data['batches']) == 84
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])

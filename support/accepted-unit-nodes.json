@@ -198,7 +198,9 @@
         "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
         "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
-        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16"
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+        "tests/train/test_pt.py::test_pretrain_minimal",
+        "tests/train/test_sft.py::test_lora_sft_minimal"
       ]
     },
     "D": {
