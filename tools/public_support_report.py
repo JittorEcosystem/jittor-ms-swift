@@ -545,6 +545,9 @@ def accepted_unit_lines(lock, levels, english):
         '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
         + '](../support/accepted-unit-nodes.json)',
         '',
+        ('[December 12 rerun status](validation-status-20261212.en.md)'
+         if english else '[12 月 12 日复测进度](validation-status-20261212.md)'),
+        '',
     ]
     return lines
 

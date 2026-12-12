@@ -24,6 +24,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
 
+[12 月 12 日复测进度](validation-status-20261212.md)
+
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |

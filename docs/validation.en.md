@@ -24,6 +24,8 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [Deduplicated accepted node IDs](../support/accepted-unit-nodes.json)
 
+[December 12 rerun status](validation-status-20261212.en.md)
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
