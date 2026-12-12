@@ -432,6 +432,8 @@ BF16 LayerNorm稳定性修复：259199.1六种核心规格和259199.2两处真�
 
 HF原例259309.5的SDK/HF文本相等断言已通过（1GPU、1passed/0skip、零回退），仅增加候选L1。候选重复文本仍不同于Native，数值L2和完整节点未通过。见[一致性L1及边界](../support/evidence/b-hf-original-consistency-l1-20261212.md)。
 
+BF16 LayerNorm算术对齐：259567.1五项公开回归、259567.2真实Norm八次逐位Native、259567.4真实视觉层11原容差均通过。整模型L2/默认安装仍缺，官方计数不变。见[适用阶段及边界](../support/evidence/b-hf-bf16-welford-stages-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

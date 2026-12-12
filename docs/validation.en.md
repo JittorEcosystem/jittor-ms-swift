@@ -432,6 +432,8 @@ BF16 LayerNorm repeatability is repaired: six core specifications259199.1 and tw
 
 HF original259309.5 passes SDK/HF text equality (one GPU,one pass/no skips,zero fallbacks),adding only candidate L1. Repetitive candidate text still differs from Native;numerical L2 and complete acceptance remain open. See [consistency L1 and boundaries](../support/evidence/b-hf-original-consistency-l1-20261212.en.md).
 
+BF16 LayerNorm arithmetic alignment passes five public regressions259567.1,eight bitwise-Native actual Norm calls259567.2 and original tolerance for actual vision block11 in259567.4. Whole-model L2/default installation remain open; official counts are unchanged. See [stages and boundaries](../support/evidence/b-hf-bf16-welford-stages-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
