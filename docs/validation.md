@@ -426,7 +426,7 @@ PIL工厂设备归属已修复：Native258957.2和修后258957.3各12项通过�
 
 Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制 cuDNN 的 Native 全53248值等 Candidate，但原参考不替换。Jittor Flash BF16 桥接 warmup 仍有49017值不同，数值未通过。见[持续首错证据](../support/evidence/a-operator-localization-20261212.md)。
 
-259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，公共边界修复仍在259191.0验证。
+259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，259191.0局部边界回归与冻结重放通过，但后续源码Core门超时；草稿PR6未合Core主分支。
 
 BF16 LayerNorm稳定性修复：259199.1六种核心规格和259199.2两处真实Norm均通过；259199.4整层稳定但仍4元素超原容差，259210.1官方文本断言仍失败。官方计数不增加。见[修复与边界](../support/evidence/b-hf-bf16-layernorm-stages-20261212.md)。
 
@@ -474,7 +474,7 @@ A组采集范围更正：已在无GPU最小复现中证明generate包装器丢�
 
 A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 CE 在 AMP 下出现前向与梯度差异，公共 FP32 计算保护仍在验证。完整 structure 为1575通过/5失败/4跳过，不授全库认证。完整42、剩余66不变。
 
-259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；独立新回归和相关源码门禁在259191.0执行，预检/在途不计通过。
+259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；259191.0终态TIMEOUT且局部回归已通过。后继566fd88的259392.0通过8条CUDAsoftmax回归、CPU nativeCE1条与TorchCUDA Core231条，结构检查仍在进行。Native公开CE AMP实际为窄log-softmax加FP32NLL；公共接口桥接另行待验。源码草稿PR6/7未合Core主分支，完整42／剩余66不变。
 
 <a id="unit-execution-utils"></a>
 

@@ -37,4 +37,10 @@
 
 259153.0（qh04，1×4090）完成 CE 候选修复的六个真实 2×2 functional/module 组合及 24 个 native AMP 检查；2/3 行、FP32/BF16、none/sum/mean、AMP 内外反向的完整 loss 与梯度全部等于无 AMP 控制，fallback 0。随后 loss suite 为 4 通过、11 跳过；新回归原在需要外部 Torch 的类中被跳过，已移动到独立类，尚待实际补测。权重与 ignore_index 的组合覆盖不等于不同有效类别权重已全面验收。
 
-联合候选 `813783e` 的 259191.0 已在 qh04 单张 4090 验证，尚无终态，不计通过。CPU 源码回归的 0 GPU/4 CPU 申请被集群策略拒绝、未产生 Job；共享源码 CPU 回归保留未完成。下一步跟完独立 CE、非连续 GQA 边界、原冻结 Flash 输出和相关源码门禁，按各自实际结果发布。
+联合候选 `813783e` 的 259191.0（qh04，1×4090）以 TIMEOUT 0:15 终止：3 个 Flash 边界回归、1 个独立 native CE 回归均实际通过且无跳过，冻结 Flash 输出复现已验证的修正参考；Native CUDA Core 为 130 通过、1 失败、10 跳过、2 xfail，失败仍为 test_array_migrate。Torch Core 未完成，结构检查未执行，不授整库通过。源码已发布为[草稿 PR #6](https://github.com/King-Wood-Shen/jittor/pull/6)，未合入 Core 主分支。
+
+259233.0（qh17，1×4090）逐字节复现旧 Native 六种 loss/梯度，确认固定 Torch 2.11 的实际 AMP 链为窄 BF16 log-softmax、FP32 NLL、窄 BF16 log-softmax backward。259290.0（qh06，1×4090）保留数值失败：F32 对照严格相同，但 BF16 首错位于 CUDA register log-softmax 的提前窄类型舍入，独立于 ambient AMP。参考版本和容差均未替换。
+
+259392.0（qh04，1×4090）验证 CUDA softmax 候选 `566fd88`：新增 3 项、相邻 5 项回归通过且无跳过；6 种受控公开 log-softmax/NLL 组合的 loss、dtype 与完整梯度全部严格等 Native，fallback 0；Torch CUDA Core 231 项通过。相同分配内，未改变的 native CE 源码在真实 CPU 张量和 use_cuda=0 下完成 1 通过、0 跳过、fallback 0，解除旧零 GPU 申请失败造成的执行缺口；这不是无 CUDA 构建验证。结构检查仍在进行，不能计通过。softmax 源码已发布为[草稿 PR #7](https://github.com/King-Wood-Shen/jittor/pull/7)，未合入 Core 主分支。
+
+分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照入口已准备，尚未验收。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。

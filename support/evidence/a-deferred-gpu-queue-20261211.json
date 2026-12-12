@@ -88,7 +88,11 @@
     "desktop-A146-unsloth-dependency-deferred-20261211.json": "2da3db7c6fc6e1f9ae07d098a817efca27fb51f0f82fafbdf3b5f3ad4d5ceb8f",
     "desktop-A146-start-request-alternatives-audit-20261211.json": "72f03ed20a596834b72fc3cab8f8d271a09997d850e4da8b11a1c75390736284",
     "desktop-A146-native-kproj-255396-terminal-20261211.json": "048e2dc1315d8f293e198608b9582b3999eefc6950fd1d0db4f302c8cfb256e5",
-    "remaining-queue-export-collection-20261211-result.json": "94911a0ca9da09c658a2b84f9d86951f0690423580b6b5f1e9e38290d6cc848d"
+    "remaining-queue-export-collection-20261211-result.json": "94911a0ca9da09c658a2b84f9d86951f0690423580b6b5f1e9e38290d6cc848d",
+    "desktop-A146-ce-flash-fixes-259191-terminal-20261212.json": "3dcb8d1194e3c4021564d9d7808beb278ac6bffbbe414390ce68656135ca4a29",
+    "desktop-A146-native-ce-decomposition-259233-terminal-20261212.json": "b451428c31a36dc4b97cf77b57e741a48b166e25772d3d0a5699f310117b583a",
+    "desktop-A146-ce-decomposition-259290-terminal-20261212.json": "f809c6e46543111407a2c21459e58282806170b6f29ac96db0af79da5f1a8d90",
+    "desktop-A146-softmax-opmath-fix-259392-progress-20261212.json": "7b453d6d9b006ded829f9688c4e12d1317eb3c6f5f83f31ac37e03a513973e31"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -643,7 +647,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "257893.0one4090FAILED1:0: outputs/CPU-RNGsame, CUDAoffsetNversus3N; task isolated top-level no_grad secondcall enters default autoGraph capture,unlike nested trainingdropout. Task-onlyfresh-stateless-module v3submittedJob257962PENDING/Priority; noactualStepyet,repairnotverified. OriginalacceptedL1/L3preserved; noL2/fullcredit.",
+      "recorded_condition": "Original L1/L3 preserved. L2 incomplete.259290.0 located BF16 CUDA log_softmax premature rounding.259392.0: new3+existing5 CUDA softmax tests pass, six controlled Native loss/dtype/full-gradient combinations exact, CPU CE1pass, Torch CUDA Core231pass; structure pending. Separate public CUDA AMP CE/module bridge aa853ac prepared, not accepted. Latest task receipt: desktop-A146-softmax-opmath-fix-259392-progress-20261212.json.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
@@ -1201,7 +1205,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-11T16:52:37.326118+00:00",
+  "last_queue_update_UTC": "2026-12-12T14:47:38.242394+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1242,14 +1246,24 @@
     "new_official_acceptance": false,
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
-  "active_diagnostic_snapshot": null,
+  "active_diagnostic_snapshot": {
+    "Step": "259392.0",
+    "GPU_count": 1,
+    "state": "RUNNING",
+    "source_commit": "566fd8846f8bf1d885cbd3956167be48502da10f",
+    "source_tests_passed": 8,
+    "Torch_Core_CUDA_passed": 231,
+    "CPU_native_CE_passed": 1,
+    "structure": "pending",
+    "official_acceptance": false
+  },
   "latest_completed_diagnostic": {
-    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-    "actual_Step": "256434.0",
-    "actual_GPU_count": 1,
-    "state": "BLOCK0_REFERENCE_REPRODUCED_FIRST_SAME_INPUT_DIFFERENCE_K_RMSNORM",
-    "new_official_acceptance": false,
-    "evidence": "a-qwen3-layer-boundary-20261211.json"
+    "Step": "259290.0",
+    "GPU_count": 1,
+    "collection_completed": true,
+    "numerical_parity_pass": false,
+    "first_difference": "CUDA BF16 log_softmax register intermediates",
+    "source_followup": "259392.0"
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,

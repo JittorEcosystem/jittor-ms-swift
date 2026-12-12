@@ -116,6 +116,34 @@
       "Step": "259153.0",
       "GPU_count": 1,
       "state": "COMPLETED0:0"
+    },
+    {
+      "receipt": "desktop-A146-ce-flash-fixes-259191-terminal-20261212.json",
+      "SHA256": "3dcb8d1194e3c4021564d9d7808beb278ac6bffbbe414390ce68656135ca4a29",
+      "Step": "259191.0",
+      "GPU_count": 1,
+      "state": "TIMEOUT 0:15"
+    },
+    {
+      "receipt": "desktop-A146-native-ce-decomposition-259233-terminal-20261212.json",
+      "SHA256": "b451428c31a36dc4b97cf77b57e741a48b166e25772d3d0a5699f310117b583a",
+      "Step": "259233.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0"
+    },
+    {
+      "receipt": "desktop-A146-ce-decomposition-259290-terminal-20261212.json",
+      "SHA256": "f809c6e46543111407a2c21459e58282806170b6f29ac96db0af79da5f1a8d90",
+      "Step": "259290.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0"
+    },
+    {
+      "receipt": "desktop-A146-softmax-opmath-fix-259392-progress-20261212.json",
+      "SHA256": "7b453d6d9b006ded829f9688c4e12d1317eb3c6f5f83f31ac37e03a513973e31",
+      "Step": "259392.0",
+      "GPU_count": 1,
+      "state": "RUNNING"
     }
   ],
   "source_publication": {
@@ -221,6 +249,56 @@
       "loss_suite_skipped": 11,
       "independent_new_regression_pending": true,
       "fallback_count": 0
+    },
+    "259233": {
+      "Native_reference_6cases_exact": true,
+      "actual_AMP_chain": "BF16 log_softmax -> FP32 NLL -> BF16 log_softmax backward",
+      "no_reference_or_tolerance_change": true
+    },
+    "259290": {
+      "diagnostic_completed": true,
+      "numerical_parity_pass": false,
+      "first_difference": "native CUDA BF16 log_softmax premature narrow intermediate rounding",
+      "F32_control_exact": true,
+      "fallback_count": 0
+    },
+    "259392": {
+      "Step": "259392.0",
+      "GPU_count": 1,
+      "Step_state": "RUNNING",
+      "source_commit": "566fd8846f8bf1d885cbd3956167be48502da10f",
+      "scoped_results": {
+        "ce-cpu-source": {
+          "exit": 0,
+          "pytest_summary": []
+        },
+        "softmax-new-regressions": {
+          "exit": 0,
+          "pytest_summary": [
+            "3 passed, 5 deselected, 1 warning in 164.43s (0:02:44)"
+          ]
+        },
+        "softmax-existing-regressions": {
+          "exit": 0,
+          "pytest_summary": [
+            "5 passed, 3 deselected, 1 warning in 140.48s (0:02:20)"
+          ]
+        },
+        "core-torch-cuda": {
+          "exit": 0,
+          "pytest_summary": [
+            "231 passed in 481.46s (0:08:01)"
+          ]
+        },
+        "structure": {
+          "exit": null,
+          "pytest_summary": []
+        }
+      },
+      "public_guard_combinations_exact": 6,
+      "fallback_count": 0,
+      "CPU_scope": "Actual CPU tensors and use_cuda=0 in CUDA-capable runtime; not a CUDA-free build",
+      "official_acceptance": false
     }
   },
   "qwen3": {
@@ -288,9 +366,35 @@
     "Job": "259191",
     "Step": "259191.0",
     "GPU_count": 1,
-    "state": "RUNNING_NOT_ACCEPTED",
+    "state": "TIMEOUT_0:15_SCOPED_REGRESSIONS_PASSED",
     "Core_main_merged": false,
     "official_pass_added": false,
-    "CPU_source_gate": "0GPU4CPU request rejected by Slurm resource policy, no Job; no CPU pass"
+    "CPU_source_gate": "259392.0 actual CPU tensors/use_cuda0:1pass0skip0fallback, unchanged parent CE source in CUDA-capable runtime; not a CUDA-free build",
+    "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/6",
+    "is_draft": true,
+    "terminal_receipt": "desktop-A146-ce-flash-fixes-259191-terminal-20261212.json",
+    "Native_Core_CUDA": {
+      "passed": 130,
+      "failed": 1,
+      "skipped": 10,
+      "xfailed": 2,
+      "failure": "test_array_migrate"
+    },
+    "Torch_Core_CUDA": "incomplete at259191 timeout",
+    "structure": "not reached in259191"
+  },
+  "source_followups": {
+    "softmax": {
+      "commit": "566fd8846f8bf1d885cbd3956167be48502da10f",
+      "personal_branch": "support-unit-a-softmax-opmath-20261212",
+      "published_readback": true,
+      "draft_PR": "https://github.com/King-Wood-Shen/jittor/pull/7",
+      "Core_main_merged": false
+    },
+    "compatibility_bridge": {
+      "commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "state": "frozen candidate, separate GPU source/API validation prepared; no pass",
+      "scope": "narrow CUDA autocast hard targets, label_smoothing0; F and module share public functional, native CE defaults retained"
+    }
   }
 }
