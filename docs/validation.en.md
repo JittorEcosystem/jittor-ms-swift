@@ -486,6 +486,8 @@ C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, 
 
 259544.0 retainsFAILED1:0:realgradient fidelity incomplete(206/393byteexact),same-mask model logits differ0.0625;CE on sameinputs is aligned.Exactaa853 TorchCUDA Core234pass,structure1575pass/5baselinefail/4skip.Next original-shape head boundary259756.0(qh04,oneGPU) runs,Native model/full108rowGEMM reproduced.Official42complete/66remaining unchanged.
 
+259865.0(qh04,one4090) completed0:0,fallback0. Both backends reproduced retained model logits/loss. All731 active parameter names,dtypes,shapes and byte fingerprints match. Embedding and first RMSNorm input/output match; the first valid-token difference is decoder block0 output:105616/135168 values differ,max0.125. Selected positions53/33 reuse the pooling rule proven in259756. RoPE inv_freq differs by one F32 ULP at index37(2.91e-11); causality is unproven and no buffer was replaced. Each backend retained32 boundaries/about10.6MB,with no backward or optimizer update. Next require a minimal block replay to reproduce its own retained result before operator localization. No officialL2 credit;42complete/66remaining unchanged. [operator evidence](../support/evidence/a-operator-localization-20261212.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

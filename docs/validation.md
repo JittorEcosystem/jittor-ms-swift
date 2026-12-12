@@ -486,6 +486,8 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 259544.0保留FAILED1:0：真实梯度保真未过(206/393逐字节一致)，同mask参考下模型logits差0.0625；CE同输入原算子已对齐。精确aa853的TorchCUDA Core234通过，structure1575通过/5基线失败/4跳过。下一分类层原配置边界259756.0(qh04,1GPU)运行，Native模型/完整108行GEMM复现。官方42完整/66剩余不变。
 
+259865.0（qh04，1×4090）终态COMPLETED0:0，fallback0。两端严格复现旧模型logits/loss；731份有效参数名称、dtype、shape与字节指纹全部一致。embedding和首个RMSNorm输入/输出一致，首个有效token差异位于decoder第0块输出：105616/135168值不同，最大差0.125；按259756已证pooling规则选取位置53、33。RoPE inv_freq仅第37值差1个F32 ULP（2.91e-11），尚未建立数值因果，未替换buffer。32边界每端约10.6MB，无backward/优化器更新；下一步先要求单块重放复现各自原输出，再定位内部算子。不授官方L2；完整42/剩余66保持不变。 [operator evidence](../support/evidence/a-operator-localization-20261212.md).
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

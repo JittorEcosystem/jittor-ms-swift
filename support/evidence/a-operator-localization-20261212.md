@@ -50,3 +50,7 @@
 259544.0（qh04，1×4090）终态FAILED1:0。Candidate两轮前向/loss/RNG/输入一致，206/393份参数梯度逐字节一致；196对前向/重算mask一致，且与旧Native条件参考相同。实际CE已等Native在Candidate logits上的1.395263671875，但模型logits仍差max0.0625。786份梯度已归档，不授训练L2。精确aa853源码TorchCUDA Core234通过；完整结构1575通过/5项基线失败/4跳过，从仓库根目录执行已解除ASV收集错误。下一259756.0（qh04，1×4090）保留完整108行分类层GEMM：Native模型logits/loss及自身GEMM已复现，Candidate采集中。完整42/剩余66不变。
 
 259756.0终态COMPLETED0:0：两端旧模型输出及自身完整108行head GEMM严格复现；同Native隐状态/同权重给Candidate得到216个完全相同投影值，两端pooling均正确选择[53,33]。首差在上游：实际用于分类的隐状态2815/3072值不同，max1.0，relativeL2=0.0153195。padding另列且不作为分类输出。下一步在原train/AMP/checkpoint配置核对加载状态并定位首个有效token差异层；不授正式通过。
+
+259844.0（qh04，1×4090）失败于新增观察器的外层 AMP 断言，Native 已复现旧 logits/loss，尚未执行 Candidate。Accelerate 包装器退出 AMP 后才调用外层 hook，不能用该位置的状态推断内部算术。v2 仅改为分别记录首层内部与外层上下文；259865.0（qh04，1×4090）已实际启动，Native 32 个边界和 731 份有效参数指纹完成，内部 BF16 AMP 为 true。保留旧输出硬门槛，Candidate 采集中；本段不授官方通过。
+
+259865.0（qh04，1×4090）终态COMPLETED0:0，fallback0。两端严格复现旧模型logits/loss；731份有效参数名称、dtype、shape与字节指纹全部一致。embedding和首个RMSNorm输入/输出一致，首个有效token差异位于decoder第0块输出：105616/135168值不同，最大差0.125；按259756已证pooling规则选取位置53、33。RoPE inv_freq仅第37值差1个F32 ULP（2.91e-11），尚未建立数值因果，未替换buffer。32边界每端约10.6MB，无backward/优化器更新；下一步先要求单块重放复现各自原输出，再定位内部算子。不授官方L2；完整42/剩余66保持不变。

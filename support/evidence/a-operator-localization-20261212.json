@@ -165,6 +165,20 @@
       "Step": "259756.0",
       "GPU_count": 1,
       "state": "COMPLETED0:0_DIAGNOSTIC_UPSTREAM_HIDDEN_FIRST_DIFFERENCE"
+    },
+    {
+      "receipt": "desktop-A146-cls-forward-layers-259844-terminal-20261213.json",
+      "SHA256": "1e54611274f9d03dae6c31e2d251496eaa0cb6e837c8b1dcae843dc0cf1dd062",
+      "Step": "259844.0",
+      "GPU_count": 1,
+      "state": "FAILED_OBSERVER_OUTER_AUTOCAST_ASSERTION"
+    },
+    {
+      "receipt": "desktop-A146-cls-forward-layers-259865-terminal-20261213.json",
+      "SHA256": "01b8dfdf5fa9f6728cd1f6616276730bc4b050c24a15152b6879f312f8c8b77a",
+      "Step": "259865.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_FORWARD_BOUNDARIES_AND_LOADED_STATE"
     }
   ],
   "source_publication": {
@@ -456,6 +470,136 @@
       },
       "fallback_count": 0,
       "official_acceptance": false
+    },
+    "259844": {
+      "Step": "259844.0",
+      "GPU_count": 1,
+      "state": "FAILED_OBSERVER_OUTER_AUTOCAST_ASSERTION",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "native_old_logits_and_loss_exact": true,
+      "candidate_executed": false,
+      "outer_forward_context": {
+        "autocast_enabled": false,
+        "autocast_dtype": "torch.float16",
+        "grad_enabled": true
+      },
+      "repair": "Versioned observer records first-layer internal context separately; original logits/loss hardgate unchanged; no production change",
+      "official_acceptance": false
+    },
+    "259865": {
+      "Step": "259865.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_FORWARD_BOUNDARIES_AND_LOADED_STATE",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "old_model_logits_loss_exact_both": true,
+      "loaded_state": {
+        "parameters": {
+          "native_count": 731,
+          "candidate_count": 731,
+          "native_only": [],
+          "candidate_only": [],
+          "different": [],
+          "all_common_exact": true,
+          "all_registered_names_and_metadata_exact": true
+        },
+        "buffers": {
+          "native_count": 1,
+          "candidate_count": 1,
+          "native_only": [],
+          "candidate_only": [],
+          "different": [
+            {
+              "name": "base_model.model.model.rotary_emb.inv_freq",
+              "differences": {
+                "canonical_SHA256": {
+                  "native": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+                  "candidate": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
+                }
+              }
+            }
+          ],
+          "all_common_exact": false,
+          "all_registered_names_and_metadata_exact": false
+        }
+      },
+      "first_valid_token_difference_boundary": "decoder_00",
+      "first_boundary": {
+        "native_dtype": "torch.bfloat16",
+        "candidate_dtype": "torch.bfloat16",
+        "all": {
+          "elements": 165888,
+          "different": 134421,
+          "max_abs": 0.25,
+          "relative_L2": 0.015288024644815688
+        },
+        "valid": {
+          "elements": 135168,
+          "different": 105616,
+          "max_abs": 0.125,
+          "relative_L2": 0.007644889391719956
+        },
+        "padding": {
+          "elements": 30720,
+          "different": 28805,
+          "max_abs": 0.25,
+          "relative_L2": 0.069780992508138
+        },
+        "selected": {
+          "elements": 3072,
+          "different": 2894,
+          "max_abs": 0.03125,
+          "relative_L2": 0.018630744641301437
+        }
+      },
+      "contexts": {
+        "native": {
+          "outer": {
+            "autocast_enabled": false,
+            "autocast_dtype": "torch.float16",
+            "grad_enabled": true
+          },
+          "first_layer_internal": {
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.bfloat16",
+            "grad_enabled": false,
+            "input_dtype": "torch.bfloat16"
+          }
+        },
+        "candidate": {
+          "outer": {
+            "autocast_enabled": false,
+            "autocast_dtype": "torch.float16",
+            "grad_enabled": true
+          },
+          "first_layer_internal": {
+            "autocast_enabled": true,
+            "autocast_dtype": "torch.bfloat16",
+            "grad_enabled": false,
+            "input_dtype": "torch.bfloat16"
+          }
+        }
+      },
+      "boundary_count": 32,
+      "parameter_counts": {
+        "Native": 731,
+        "Candidate": 731
+      },
+      "evidence_bytes": {
+        "Native": 10616852,
+        "Candidate": 10616852
+      },
+      "fallback_count": 0,
+      "backward_calls": 0,
+      "optimizer_updates": 0,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "selected_rule_reused_from_Step": "259756.0",
+      "prior_boundaries_exact": [
+        "embedding",
+        "first_input_layernorm_input",
+        "first_input_layernorm_output"
+      ],
+      "inv_freq_difference_interpretation": "One F32 ULP at index37 (2.9103830456733704e-11); participation/source checked, numerical causality not established. No buffer substitution."
     }
   },
   "qwen3": {
