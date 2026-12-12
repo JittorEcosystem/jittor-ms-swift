@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "kind": "candidate-components-with-original-failures",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "Qwen/Qwen2.5-Omni-7B",
+  "model_revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "Native_original_reference_reused": "256447.0",
+  "official_node_pass_granted": false,
+  "numerical_L2_granted": false,
+  "L4_granted": false,
+  "full_node_count_increment": 0,
+  "original_assertions_changed": false,
+  "original_pressure_reduced": false,
+  "components": {
+    "delegate_placement": {
+      "placement-before": {
+        "step": "257912.1",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 12,
+          "failures": 6,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": false,
+        "receipt_SHA256": "2ddc9712fedb350ca20f270936a1fcdf948a9552f29673c6b3bde80db9effb62",
+        "test_SHA256": "78fef0e78985be46dceedb5351ae14d6873c681e360d0234dc4a09e3977ec43a",
+        "source_tree": "698e89506f8a1900b6cf796ed7fc42a815119e98",
+        "fallback_count": 0
+      },
+      "placement-native": {
+        "step": "257912.2",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": true,
+        "receipt_SHA256": "fe115950538a41afad03f6b5aa6bf930fa2d67b0b1ac8fe1caadc0496a586c5d",
+        "test_SHA256": "78fef0e78985be46dceedb5351ae14d6873c681e360d0234dc4a09e3977ec43a",
+        "source_tree": null,
+        "fallback_count": null
+      },
+      "placement-after": {
+        "step": "257912.3",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": true,
+        "receipt_SHA256": "3ca4028a3ee38103c3dff02478f3b93dbfd2065c283590671135b2861331133b",
+        "test_SHA256": "78fef0e78985be46dceedb5351ae14d6873c681e360d0234dc4a09e3977ec43a",
+        "source_tree": "c4085552d35b6b551d0faca5819a43f8cea18a45",
+        "fallback_count": 0
+      }
+    },
+    "cat_placement": {
+      "cat-before": {
+        "step": "258313.1",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 13,
+          "failures": 8,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": false,
+        "receipt_SHA256": "4d8cffb6e223d4c0da4c2302c4b295eef60c9ea245926c03dc46c0bba24a03ce",
+        "test_SHA256": "0274591db2d76d56a08f872890e7e827f1c2aa8ed67e50110a9cfbc7db914a96",
+        "source_tree": "c4085552d35b6b551d0faca5819a43f8cea18a45",
+        "fallback_count": 0
+      },
+      "cat-native": {
+        "step": "258313.2",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": true,
+        "receipt_SHA256": "941b49b51059a0308590e839812194f451eec88bb5b213c9e02e2beb07133a1c",
+        "test_SHA256": "0274591db2d76d56a08f872890e7e827f1c2aa8ed67e50110a9cfbc7db914a96",
+        "source_tree": null,
+        "fallback_count": null
+      },
+      "cat-after": {
+        "step": "258313.3",
+        "GPU_count": 1,
+        "device": "NVIDIA GeForce RTX 4090",
+        "JUnit": {
+          "tests": 13,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "complete": true,
+        "component_pass": true,
+        "receipt_SHA256": "35b6793678d689f25647fffdfc657d8dd806a1a44f01e5b095fbc17cbfd605e1",
+        "test_SHA256": "0274591db2d76d56a08f872890e7e827f1c2aa8ed67e50110a9cfbc7db914a96",
+        "source_tree": "ee9814704c24323d0a8205b00d29d89f5b369c8c",
+        "fallback_count": 0
+      }
+    },
+    "conv_dtype": {
+      "candidate_before_step": "256684.1",
+      "candidate_before_tests": 15,
+      "candidate_before_failures": 11,
+      "Native_step": "256684.2",
+      "Native_tests_passed": 15,
+      "candidate_after_step": "256684.3",
+      "candidate_after_tests_passed": 15,
+      "skipped": 0,
+      "fallback_count": 0,
+      "GPU_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "published_source_PR": "https://github.com/King-Wood-Shen/jittor/pull/5",
+      "published_source_commit": "38b1ff5a208ccee58207a7fa8530bf518d661626"
+    }
+  },
+  "official_failures": [
+    {
+      "step": "257912.4",
+      "terminal": "FAILED",
+      "exit_code": "1:0",
+      "GPU_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "c4085552d35b6b551d0faca5819a43f8cea18a45",
+      "original_greeting_completed": true,
+      "original_image_entered": true,
+      "original_default_and_jinja_complete": false,
+      "first_error": "get_rope_index: slow mixed-dtype cat allocated CUDA destination for first CPU int32 text segment",
+      "all_parameters_physical_CUDA0": true,
+      "loaded_parameter_dtype_groups": {
+        "thinker/bfloat16": {
+          "parameters": 1346,
+          "elements": 8931813888,
+          "bytes": 17863627776
+        },
+        "talker/bfloat16": {
+          "parameters": 293,
+          "elements": 1351360256,
+          "bytes": 2702720512
+        },
+        "token2wav/float32": {
+          "parameters": 808,
+          "elements": 449051264,
+          "bytes": 1796205056
+        }
+      },
+      "fallback_count": 0,
+      "sampled_process_peak_MiB": 22414,
+      "peak_scope": "sampled lower bound; not exact peak or L4",
+      "runtime_receipt_SHA256": "71fcc54fcde06c48deaedebe1d47a0c98c0595db0b3a57f64b8ae2396e3c8853",
+      "full_archive_files": 66,
+      "full_archive_bytes": 1244295,
+      "full_archive_SHA256_verified": true
+    },
+    {
+      "step": "258313.4",
+      "terminal": "FAILED",
+      "exit_code": "1:0",
+      "GPU_count": 1,
+      "device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "ee9814704c24323d0a8205b00d29d89f5b369c8c",
+      "original_greeting_completed": true,
+      "original_image_entered": true,
+      "original_default_and_jinja_complete": false,
+      "first_error": "get_rope_index: destination follows CPU correctly, but later3x729int64 vision segment is CUDA; mixed inputs remain rejected",
+      "all_parameters_physical_CUDA0": true,
+      "loaded_parameter_dtype_groups": {
+        "thinker/bfloat16": {
+          "parameters": 1346,
+          "elements": 8931813888,
+          "bytes": 17863627776
+        },
+        "talker/bfloat16": {
+          "parameters": 293,
+          "elements": 1351360256,
+          "bytes": 2702720512
+        },
+        "token2wav/float32": {
+          "parameters": 808,
+          "elements": 449051264,
+          "bytes": 1796205056
+        }
+      },
+      "fallback_count": 0,
+      "sampled_process_peak_MiB": 22414,
+      "peak_scope": "sampled lower bound; not exact peak or L4",
+      "runtime_receipt_SHA256": "205f4585e743257296caa0f607a0368ed7cde84fc89be22ade7fdbed1e34642a",
+      "full_archive_files": 70,
+      "full_archive_bytes": 1307061,
+      "full_archive_SHA256_verified": true
+    }
+  ],
+  "raw_evidence_storage": "Retained outside the source repository; receipt hashes and numeric Slurm steps identify each scope. Pending follow-up work grants no acceptance."
+}

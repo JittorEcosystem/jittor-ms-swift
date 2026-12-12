@@ -412,6 +412,8 @@ The Omni metadata fix is published and real processor/original-image preprocessi
 
 Qwen3K RMSNormNative256662.0/Jittor256672.0actual internals pass original gates:criticalmean/inverse differ1FP32ULP,BF16midpoint rounding gives two output differences;noRMSNormpatch.NativeSiLU256686.0same-input comparison identifies extra rounding in warmed module shortcuts;minimal public dispatch repair is in regression,noL2grant.See[actual operator evidence](../support/evidence/a-qwen3-knorm-internals-20261212.en.md).
 
+Omni passed 15 construction-dtype, 12 delegate-placement, and 13 cat-placement component cases, each on one RTX 4090 with zero skips/fallbacks. Original image cases 257912.4 and 258313.4 still fail at distinct device boundaries, with assertions retained and no official or complete-node count increase. See [component acceptance and original-case boundary](../support/evidence/b-omni-placement-components-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
