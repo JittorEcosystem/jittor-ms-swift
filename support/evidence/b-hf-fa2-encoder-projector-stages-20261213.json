@@ -1,0 +1,562 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "actual_transformers_version": "5.13.0",
+  "actual_GPU_count": 1,
+  "actual_device": "NVIDIA GeForce RTX 4090",
+  "source": {
+    "base_tree": "1b2a53b3f095bf632787edc2a6a1a6d0d8bcc0b0",
+    "tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "delta_sha256": "29e02852576f25fe01ac39b9d6f415c3f523b361fb1a4e383f30985bbaf377f0",
+    "staged_patch_sha256": "104b1c809adadbe8358ba598e5c4cbfb912f9f607197ba643cbeaee3c38f7c2c",
+    "files": [
+      {
+        "file": "compat/shim/backends/flash_attention/official_build.py",
+        "sha256": "bc08d28ef1f4c7f783568d4f0f11a5b77ac753a5fe28fe4eab22e4912aee8848"
+      },
+      {
+        "file": "tests/structure/test_flash_attention_nox_gate.py",
+        "sha256": "3c3f015f2e02c899fa1b2199b37a8a6baecd8c083499c2f9227a4cfbf20e9ad1"
+      }
+    ],
+    "changed_functions": [
+      "_official_flags",
+      "_official_build_dir",
+      "_official_packed_build_dir"
+    ],
+    "all_other_build_functions_AST_preserved": true,
+    "all_CPP_and_CUDA_kernel_sources_unchanged": true,
+    "actual_scalar_precision_proof_steps": [
+      "259819.1",
+      "259819.2"
+    ],
+    "GPU_binary_scope": "prebuilt selected head64 BF16 noncausal; other compiled specs not certified",
+    "default_install_certified": false
+  },
+  "precision_component": {
+    "complete": true,
+    "job": "259819",
+    "state": "COMPLETED0:0",
+    "actual_steps": [
+      "259819.1",
+      "259819.2"
+    ],
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "actual_QKV_shape": [
+      5,
+      16,
+      1025,
+      64
+    ],
+    "is_causal": false,
+    "scale": 0.125,
+    "variants": {
+      "unfuse_precdiv": {
+        "all9_outputs_bitwise_Native": true
+      },
+      "unfuse_nofast": {
+        "all9_outputs_bitwise_Native": true
+      }
+    },
+    "baseline_native_step_reused": "259653.1",
+    "UNFUSE_only_prior_step": "259739.2",
+    "SDPA_bit_differences": {
+      "old": 247,
+      "UNFUSE_only": 12,
+      "UNFUSE_precdiv": 0
+    },
+    "all_archive_SHA256_verified": true,
+    "archive_files": 62,
+    "archive_bytes": 147525567,
+    "scope": "actual layer0 attention component only; BF16 head64 noncausal; no fullmodel official L2 or default install credit",
+    "official_credit": false
+  },
+  "build_structure": {
+    "complete": true,
+    "actual_step": "259895.1",
+    "allocation_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "scope": "host structure contracts require real Torch-mode CUDA runtime initialization; not official Swift GPU acceptance",
+    "required_mode_explicit": true,
+    "counts": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pytest_exit": 0,
+    "fallback_count": 0,
+    "official_credit": false
+  },
+  "full_vision": {
+    "complete": true,
+    "backend": "candidate",
+    "actual_step": "259895.2",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "matched_attention_implementation": "sdpa",
+    "original_default_route_not_independently_certified": true,
+    "original_parameter_tensors": 436,
+    "all_parameter_values_checkpoint_bitwise_verified": true,
+    "parameter_FP32_SHA256": "3f132f38c08d8bc8cc9637b346ec53770b8b530e8aca534b015097715519b492",
+    "original_no_buffers_preserved": true,
+    "original_actual_input_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a",
+    "original_actual_output_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+    "Native_original_final_bitwise_control": false,
+    "full_repeat_bitwise": true,
+    "max_abs_error": 43.5,
+    "outside_original_tolerance": 2498427,
+    "Native_embedding_branch": {
+      "existing_actual_Native_embedding_SHA256": "b2b74b353960c30953ca2ff1d2281ae448f451e249e198da955b56c65d282f58",
+      "whole_encoder_24_layers_preserved": true,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0,
+      "repeat_bitwise": true,
+      "Native_original_final_bitwise_control": true
+    },
+    "no_intermediate_hooks_or_retention": true,
+    "no_projector_or_language_tower": true,
+    "no_generation": true,
+    "official_credit": false,
+    "selected_precision_variant": "unfuse_precdiv",
+    "compiled_binary_certified_scope": "BF16 head64 noncausal forward only; other specs unverified",
+    "actual_FA2_stats": {
+      "hits": 96,
+      "misses": {},
+      "casts": {},
+      "backend": "b_verified_fa2_precision_pair_20261213"
+    },
+    "single_current_core_maps": true,
+    "packed_ELF_SHA256": "0a4a83de15bc8d08b70af68988b9a4efb21b760bf9765825d914e3a5ee2c8d1c",
+    "low_ELF_SHA256": "4d1c12497c35fa1332af1cd5860ec2eb9a7cc2db2bb70393980cb0fd9a7dec91"
+  },
+  "projector_Native": {
+    "complete": true,
+    "backend": "native",
+    "actual_step": "259949.1",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": null,
+    "actual_input_SHA256": "ebe1be5aa04b7eac57314f6bce8334b18f3c1f4f924acb76bb5027932a9a6614",
+    "all6_actual_weights_bitwise_checkpoint": true,
+    "parameter_FP32_SHA256": "2e804f6ffe9ca26f764e5974e1a4a70ff745a9c76276bad394874c160f1b4474",
+    "original_layernorm_width": 4096,
+    "original_layernorm_eps": 1e-05,
+    "original_config_preserved": true,
+    "full_repeat_bitwise": true,
+    "manual_reproduces_full_bitwise": true,
+    "Native_actual_projector_output_bitwise_control": true,
+    "comparison_to_original": {
+      "bitwise": true,
+      "different_elements": 0,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0
+    },
+    "comparisons_to_Native": {},
+    "fixed_Native_operand_controls": {},
+    "output_archive_SHA256": "e3718714d3c0e598cfebcb8c18959bbc07581ea0dd15fbf3de8e1dd9e27b0afc",
+    "no_full_model_or_generation": true,
+    "official_credit": false
+  },
+  "projector_candidate": {
+    "complete": true,
+    "backend": "candidate",
+    "actual_step": "259949.2",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "actual_input_SHA256": "ebe1be5aa04b7eac57314f6bce8334b18f3c1f4f924acb76bb5027932a9a6614",
+    "all6_actual_weights_bitwise_checkpoint": true,
+    "parameter_FP32_SHA256": "2e804f6ffe9ca26f764e5974e1a4a70ff745a9c76276bad394874c160f1b4474",
+    "original_layernorm_width": 4096,
+    "original_layernorm_eps": 1e-05,
+    "original_config_preserved": true,
+    "full_repeat_bitwise": true,
+    "manual_reproduces_full_bitwise": true,
+    "Native_actual_projector_output_bitwise_control": false,
+    "comparison_to_original": {
+      "bitwise": false,
+      "different_elements": 371099,
+      "max_abs_error": 0.015625,
+      "outside_original_tolerance": 0
+    },
+    "comparisons_to_Native": {
+      "full": {
+        "bitwise": false,
+        "different_elements": 371099,
+        "max_abs_error": 0.015625,
+        "outside_original_tolerance": 0
+      },
+      "norm": {
+        "bitwise": false,
+        "different_elements": 87,
+        "max_abs_error": 0.0078125,
+        "outside_original_tolerance": 0
+      },
+      "linear_1": {
+        "bitwise": false,
+        "different_elements": 555,
+        "max_abs_error": 0.015625,
+        "outside_original_tolerance": 0
+      },
+      "act": {
+        "bitwise": false,
+        "different_elements": 503,
+        "max_abs_error": 0.015625,
+        "outside_original_tolerance": 0
+      },
+      "manual": {
+        "bitwise": false,
+        "different_elements": 371099,
+        "max_abs_error": 0.015625,
+        "outside_original_tolerance": 0
+      }
+    },
+    "fixed_Native_operand_controls": {
+      "fixed_Native_norm_linear1": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "fixed_Native_linear1_act": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "fixed_Native_act_linear2": {
+        "bitwise": false,
+        "different_elements": 369987,
+        "max_abs_error": 0.015625,
+        "outside_original_tolerance": 0
+      }
+    },
+    "output_archive_SHA256": "6c0cbfe990d683fb5b77200b24e037cd4c63960b97a02ad625d8e7268be53a97",
+    "no_full_model_or_generation": true,
+    "official_credit": false
+  },
+  "Conv_layout_control": {
+    "complete": true,
+    "actual_step": "259912.1",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "actual_original_values_preserved": true,
+    "original_dtype": "bfloat16",
+    "original_stride": 14,
+    "Native_reference_reused": "259020.1",
+    "baseline_controls": {
+      "module_bitwise_old": true,
+      "no_bias_bitwise_old": true,
+      "official_credit": false
+    },
+    "results": [
+      {
+        "name": "nchw_oihw_nchw",
+        "input_layout": "abcd",
+        "filter_layout": "oihw",
+        "output_layout": "abcd",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 3128,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 1129,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nchw_ohwi_nchw",
+        "input_layout": "abcd",
+        "filter_layout": "ohwi",
+        "output_layout": "abcd",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 1066,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 371,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nchw_ohwi_nhwc",
+        "input_layout": "abcd",
+        "filter_layout": "ohwi",
+        "output_layout": "acdb",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 1066,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 371,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nhwc_ohwi_nhwc",
+        "input_layout": "acdb",
+        "filter_layout": "ohwi",
+        "output_layout": "acdb",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 1066,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 371,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      }
+    ],
+    "fallback_count": 0,
+    "no_public_source_change": true,
+    "official_credit": false
+  },
+  "archives": [
+    {
+      "job": "259819",
+      "files": 62,
+      "bytes": 147525567,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259895",
+      "files": 62,
+      "bytes": 39919248,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259912",
+      "files": 60,
+      "bytes": 67222866,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259949",
+      "files": 63,
+      "bytes": 40247556,
+      "all_file_SHA256_verified": true
+    }
+  ],
+  "failed_followup": {
+    "job": "259949",
+    "job_state": "FAILED1:0",
+    "actual_step": "259949.3",
+    "cause": "Private diagnostic used nonexistent jt.flags.cudnn_benchmark; no heuristic numerical result; projector stages1/2 completed and retained; corrected existing cuDNN module API retry is separate",
+    "corrected_retry_step": "259971.1",
+    "corrected_retry_state": "COMPLETED0:0; all4layouts still nonbitwise"
+  },
+  "official_L1_reused": "259309.5; consistency only, already published",
+  "official_L2_PASS": false,
+  "whole_node_accepted": false,
+  "official_level_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "original_pixels_full_vision_PASS": false,
+  "fixed_Native_embedding_encoder_PASS": true,
+  "projector_original_tolerance_PASS": true,
+  "cuDNN_alignment": {
+    "Native_actual_version": 92000,
+    "candidate_actual_version": "9.27.0.42",
+    "Native_CUDA_family": 13,
+    "candidate_CUDA_family": 12,
+    "not_proven_root_cause": true,
+    "no_mixed_family_injection": true
+  },
+  "receipt_SHA256": {
+    "hf-FA2-build-precision-source-20261213.json": "ed6d8131861c54850cb834ee29384cc471e0cdadb56314cbd549bc2071e2d65c",
+    "hf-FA2-precision-GPU-validation-20261213.json": "7635c8cacc6f300626b42f2e408d4299a3de906abd5d5047ce97767406fa8746",
+    "hf-vision-precision-v1-259895/structure/receipt.json": "557923aec0f0e9903cc3740a5554926af1e8102c41da632640e121d608e33548",
+    "hf-vision-precision-v1-259895/precdiv/receipt.json": "ed7f6524a946513297ea08412120a46a8fe491ff144efb4b36236593af128034",
+    "hf-conv-projector-v1-259949/projector-native/receipt.json": "35deee9c297369acad32fcaeaaab064d9784b81ab76dc9e62716cf7a40f5fe0b",
+    "hf-conv-projector-v1-259949/projector-candidate/receipt.json": "7d7a1c1f81cb5b6e09d3bb0b2925af38e5f0380fbeca3e194ed8c7583c03a3e0",
+    "hf-patchconv-layout-v1-259912/candidate/receipt.json": "377315be15063075a9ead07acbfb2a99bc92ba7b17018cb5319209c643748326",
+    "hf-conv-heuristic-v2-259971/candidate/receipt.json": "dd5238f1c437628bb8f6de8c75127870b9dc8ee50c373d3e751cafd3c17d1c46"
+  },
+  "Conv_heuristic_followup": {
+    "complete": true,
+    "actual_step": "259971.1",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "79b6f3688ea80f2f2aa62724525049fa0f965c6f",
+    "actual_original_values_preserved": true,
+    "original_dtype": "bfloat16",
+    "original_stride": 14,
+    "Native_reference_reused": "259020.1",
+    "baseline_controls": {
+      "module_bitwise_old": true,
+      "no_bias_bitwise_old": true,
+      "official_credit": false
+    },
+    "results": [
+      {
+        "name": "nchw_oihw_nchw",
+        "input_layout": "abcd",
+        "filter_layout": "oihw",
+        "output_layout": "abcd",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 3128,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 1129,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nchw_ohwi_nchw",
+        "input_layout": "abcd",
+        "filter_layout": "ohwi",
+        "output_layout": "abcd",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 2899,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 1051,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nchw_ohwi_nhwc",
+        "input_layout": "abcd",
+        "filter_layout": "ohwi",
+        "output_layout": "acdb",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 1066,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 371,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      },
+      {
+        "name": "nhwc_ohwi_nhwc",
+        "input_layout": "acdb",
+        "filter_layout": "ohwi",
+        "output_layout": "acdb",
+        "repeat_bitwise": true,
+        "no_bias": {
+          "bitwise": false,
+          "different_elements": 1066,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "biased": {
+          "bitwise": false,
+          "different_elements": 371,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "dtype": "bfloat16",
+        "output_shape": [
+          5,
+          1024,
+          32,
+          32
+        ]
+      }
+    ],
+    "fallback_count": 0,
+    "no_public_source_change": true,
+    "diagnostic_cudnn_benchmark": 0,
+    "official_credit": false
+  },
+  "Conv_heuristic_followup_archive": {
+    "job": "259971",
+    "files": 60,
+    "bytes": 67223858,
+    "all_file_SHA256_verified": true
+  }
+}

@@ -434,6 +434,8 @@ HF原例259309.5的SDK/HF文本相等断言已通过（1GPU、1passed/0skip、�
 
 BF16 LayerNorm算术对齐：259567.1五项公开回归、259567.2真实Norm八次逐位Native、259567.4真实视觉层11原容差均通过。整模型L2/默认安装仍缺，官方计数不变。见[适用阶段及边界](../support/evidence/b-hf-bf16-welford-stages-20261212.md)。
 
+FA2精度阶段：259819.1/.2的9份真实attention输出逐位Native，259895.2固定Native embedding的完整24层编码器逐位Native，259949.2原输入projector原容差通过。原pixels视觉塔仍失败，整模型L2/默认安装仍缺，官方计数不变。[适用阶段及边界](../support/evidence/b-hf-fa2-encoder-projector-stages-20261213.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
