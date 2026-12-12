@@ -643,7 +643,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Native252151/252190/252227995exactrecords reused.257293.0failed task single-mask-event assumption(actual2events). All-event/caller v2 257328.0FAILED1:0,6m49s; complete probe output unavailable during0bytes/0freeinodes,Python firsterrorunknown. No fidelity or production math conclusion. Server atomicboardrefresh pending ENOSPC; no live job. Preserve both failures and original accepted stages.",
+      "recorded_condition": "Storage/inodes and atomic writes recovered; old257328terminal reconciled. Normal retry257893submitted with identical verifiedv2payload,one4090requested;PENDING/Priority,noactualStep/GPUallocationyet. Same-backend mask observer fidelity and196actualcheckpointmaskcoverage still pending; no original rerun or official credit.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
@@ -1288,5 +1288,15 @@
     "existing_257328_preserved": true,
     "existing_257328_terminal_state": "FAILED1:0",
     "server_atomic_refresh_pending_due_ENOSPC": true
+  },
+  "latest_storage_recovery": {
+    "record": "a-storage-recovery-20261212.json",
+    "write_rename_readback": true,
+    "old257328_terminal_reconciled": true,
+    "Job": "257893",
+    "state": "PENDING/Priority",
+    "actual_Step": null,
+    "actual_GPU_count": null,
+    "requested_GPU_count": 1
   }
 }

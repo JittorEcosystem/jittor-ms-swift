@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-12T03:37:39.004849+00:00",
+  "node_id": "tests/train/test_cls.py::test_llm",
+  "storage_free_bytes": 1030750208,
+  "storage_free_inodes": 2012492,
+  "atomic_write_rename_readback_passed": true,
+  "old257328_terminal_reconciled": true,
+  "Job": "257893",
+  "requested_GPU_count": 1,
+  "actual_Step": null,
+  "actual_GPU_count": null,
+  "Slurm_job": "JobId=257893 JobName=a146-cls-mask-recovery UserId=xinshen(1001) GroupId=xinshen(1002) MCS_label=N/A Priority=1 Nice=0 Account=(null) QOS=normal JobState=PENDING Reason=Priority Dependency=(null) Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0 RunTime=00:00:00 TimeLimit=00:22:00 TimeMin=N/A SubmitTime=2026-12-12T11:33:06 EligibleTime=2026-12-12T11:33:06 AccrueTime=2026-12-12T11:33:06 StartTime=2026-12-12T12:47:00 EndTime=2026-12-12T13:09:00 Deadline=N/A SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-12-12T11:37:24 Scheduler=Backfill:* Partition=s1 AllocNode:Sid=cscg-qh00:234905 ReqNodeList=(null) ExcNodeList=(null) NodeList= SchedNodeList=cscg-qh04 NumNodes=1-1 NumCPUs=4 NumTasks=1 CPUs/Task=4 ReqB:S:C:T=0:0:*:* ReqTRES=cpu=4,mem=8G,node=1,billing=4,gres/gpu=1 AllocTRES=(null) Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=* MinCPUsNode=4 MinMemoryNode=8G MinTmpDiskNode=0 Features=(null) DelayBoot=00:00:00 OverSubscribe=OK Contiguous=0 Licenses=(null) LicensesAlloc=(null) Network=(null) Command=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/run_cls_mask_fidelity_v2_20261212.sbatch SubmitLine=sbatch --parsable --job-name=a146-cls-mask-recovery --export=ALL,SUPPORT_CLS_MASK_PAYLOAD_SHA=ebf01376f7e8393326004d68ed94529b09c52b1d352b3d561e4bac0f568ef70c /home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/run_cls_mask_fidelity_v2_20261212.sbatch WorkDir=/home/xinshen StdErr= StdIn=/dev/null StdOut=/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/cls-qwen15b-official/mask-fidelity-v2-257893.batch.log TresPerNode=gres/gpu:nvidia_geforce_rtx_4090:1 TresPerTask=cpu=4\n",
+  "sacct": "JobID|State|Elapsed|ExitCode|AllocTRES\n257893|PENDING|00:00:00|0:0|\n",
+  "partition_expansion_attempt": "scontrol update Partition=s1,s2 returned Resource temporarily unavailable; actual partition remains s1. No cancel/replacement/priority change.",
+  "next_qwen3_prefill_offline_preflight": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/desktop-A146-qwen3-true-prefill-preflight-20261212.json",
+  "new_official_acceptance": false,
+  "A_complete_unchanged": 42,
+  "A_remaining_unchanged": 66,
+  "external_receipt_SHA256": "bc848609d8f85bf6c2c121b4ed8081b4159e2aa5c541f163b1d66c449ad7be8e",
+  "requested_host_memory_GiB": 8,
+  "host_memory_basis": "Same-payload historical MaxRSS1170848K/1171764K; current8GiB preserves margin. Job22min matches frozenStep20min; no test/pressure change."
+}
