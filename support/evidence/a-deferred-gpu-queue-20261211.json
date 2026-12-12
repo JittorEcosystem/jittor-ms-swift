@@ -108,7 +108,10 @@
     "desktop-A146-cls-single-row-bias-grad-260328-terminal-20261213.json": "f6e8f69d5e1cbbb58f3a03776b0c729c811d686b8ca7922af339d3486425921b",
     "desktop-A146-candidate-loaded-cublas-260328-20261213.json": "5100167aeae98cd2474d24d54d57635aef4bea6c0230dd28539ff4e6c6fe8b24",
     "desktop-A146-cls-single-row-backward-boundary-260346-terminal-20261213.json": "d75a91b642243af724e3e9055b56d6cd10a53b896a517c464b3727809f617d7c",
-    "desktop-A146-cls-single-row-backward-boundary-v2-260388-terminal-20261213.json": "80a05ff2a10298c01dfe938234df639db351b8463b67a6c5e7302b02d7a0560c"
+    "desktop-A146-cls-single-row-backward-boundary-v2-260388-terminal-20261213.json": "80a05ff2a10298c01dfe938234df639db351b8463b67a6c5e7302b02d7a0560c",
+    "desktop-A146-cls-folded-bias-write-extent-260421-terminal-20261213.json": "e007f54a640185b2a04e755a2455ce14c870fa74772b5334fe81d74b6f52896b",
+    "desktop-A146-nemotron-existing-stage-first-over-tolerance-20261213-v1.json": "bfbca84fc1b656d39006ac1bdda0567d0dec2cfa45d1d5e4ab5e1c59a44103d5",
+    "desktop-A146-nemotron-layer21-readonly-readiness-20261213-v1.json": "9d4677471b0d894b62daabac0f499f1d0b19b46b977219065e02cc767b73f84c"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -667,9 +670,10 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260388.0",
-        "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL",
-        "next_action": "Task-local write-extent/API-status diagnostic; unchanged production source"
+        "Step": "260421.0",
+        "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT",
+        "next_Job": "260458",
+        "candidate_source": "bbaaad5"
       }
     },
     {
@@ -759,7 +763,18 @@
       "queue_disposition": "remaining_queue",
       "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "readiness_audit_20261213": {
+        "assets_all11_actual_SHA_verified": true,
+        "first_sampled_over_tolerance_layer": 21,
+        "sampled_channels_outside": 1,
+        "sampled_channels": 3072,
+        "stage_source_commit": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
+        "firstnorm_source_commit": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+        "matching_cache_not_certified": true,
+        "layer21_fulltoken_entry_missing": true,
+        "official_acceptance": false
+      }
     },
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
@@ -1276,19 +1291,57 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260421",
+    "Job": "260458",
     "Step": null,
     "actual_GPU_count": null,
     "requested_GPU_count": 1,
-    "state": "SUBMITTED_FOLDED_BIAS_WRITE_EXTENT",
-    "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
+    "state": "SUBMITTED_SINGLE_ROW_GRAD_FIX_AND_REAL_TRAINING",
+    "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260388.0",
+    "Step": "260421.0",
     "GPU_count": 1,
-    "state": "PRIMED_BAD_BASELINE_REPRODUCED_OBSERVER_NOT_FAITHFUL",
+    "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT",
+    "cases": [
+      {
+        "rows": 1,
+        "repeat": 0,
+        "dw_exact_math": true,
+        "sentinel_lanes": 64,
+        "expected_db_lanes": 0,
+        "API_success": true,
+        "algo_id": 12
+      },
+      {
+        "rows": 1,
+        "repeat": 1,
+        "dw_exact_math": true,
+        "sentinel_lanes": 64,
+        "expected_db_lanes": 0,
+        "API_success": true,
+        "algo_id": 12
+      },
+      {
+        "rows": 32,
+        "repeat": 0,
+        "dw_exact_math": true,
+        "sentinel_lanes": 0,
+        "expected_db_lanes": 64,
+        "API_success": true,
+        "algo_id": 21
+      },
+      {
+        "rows": 32,
+        "repeat": 1,
+        "dw_exact_math": true,
+        "sentinel_lanes": 0,
+        "expected_db_lanes": 64,
+        "API_success": true,
+        "algo_id": 21
+      }
+    ],
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

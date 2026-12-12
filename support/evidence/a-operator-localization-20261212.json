@@ -266,6 +266,13 @@
       "receipt": "desktop-A146-next-two-inference-readonly-audit-20261213-v1.json",
       "SHA256": "bb091af0b7662f57c639580d244c1f6775382a2d59f17aab66986ba10fa12fa4",
       "state": "READONLY_EVIDENCE_NO_PASS_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-cls-folded-bias-write-extent-260421-terminal-20261213.json",
+      "SHA256": "e007f54a640185b2a04e755a2455ce14c870fa74772b5334fe81d74b6f52896b",
+      "Step": "260421.0",
+      "GPU_count": 1,
+      "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT"
     }
   ],
   "source_publication": {
@@ -1250,6 +1257,65 @@
       "state": "SUBMITTED_ACTUAL_STEP_PENDING",
       "unchanged_source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
       "official_acceptance": false
+    },
+    "260421": {
+      "Step": "260421.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT",
+      "baseline_old_four_SHA_reproduced": true,
+      "cases": [
+        {
+          "rows": 1,
+          "repeat": 0,
+          "dw_exact_math": true,
+          "sentinel_lanes": 64,
+          "expected_db_lanes": 0,
+          "API_success": true,
+          "algo_id": 12
+        },
+        {
+          "rows": 1,
+          "repeat": 1,
+          "dw_exact_math": true,
+          "sentinel_lanes": 64,
+          "expected_db_lanes": 0,
+          "API_success": true,
+          "algo_id": 12
+        },
+        {
+          "rows": 32,
+          "repeat": 0,
+          "dw_exact_math": true,
+          "sentinel_lanes": 0,
+          "expected_db_lanes": 64,
+          "API_success": true,
+          "algo_id": 21
+        },
+        {
+          "rows": 32,
+          "repeat": 1,
+          "dw_exact_math": true,
+          "sentinel_lanes": 0,
+          "expected_db_lanes": 64,
+          "API_success": true,
+          "algo_id": 21
+        }
+      ],
+      "candidate_cublas_version": "12.2.5.6",
+      "vendor_related_issue": "https://docs.nvidia.com/cuda/archive/12.3.1/cuda-toolkit-release-notes/index.html#cublas-release-12-3-update-1",
+      "task_local_sentinel_timing_boundary_retained": true,
+      "official_acceptance": false
+    },
+    "next_single_row_grad_fix": {
+      "Job": "260458",
+      "Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "SUBMITTED_ACTUAL_STEP_PENDING",
+      "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
+      "scope": "FailedTorchleafgrad+newnativegrad+5guardnodes;then originalTrainer twoarms196masks and conditioned reference comparison",
+      "official_acceptance": false
     }
   },
   "qwen3": {
@@ -1332,7 +1398,14 @@
       "failure": "test_array_migrate"
     },
     "Torch_Core_CUDA": "incomplete at259191 timeout",
-    "structure": "not reached in259191"
+    "structure": "not reached in259191",
+    "single_row_grad_fix_bbaaad5": {
+      "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
+      "state": "UNVALIDATED_GPU_RETEST_SUBMITTED",
+      "production_change": "rows1 folded helper: original unfolded dW plus exact upstream-gradient reshape for db",
+      "test_change": "Nonuniform single-row g exact dW/db across3dtypes2ranks2repeats",
+      "new_official_acceptance": false
+    }
   },
   "source_followups": {
     "softmax": {

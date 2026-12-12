@@ -70,3 +70,5 @@
 260346.0（qh04，1×4090）COMPLETED0:0，但冷启动公开反向的output/dx/dW复现旧SHA、db正确全1，属于未复现，不是修复。该入口遗漏260328的folded两遍→unfolded一次预热顺序；没有采到回调元数据，旧失败继续保留。260388补回顺序与存活引用，生产07b05bb不改，申请1GPU，当前Resources排队且无实际Step；观察器必须先保持四输出SHA才解释边界。已过投影/三项回归复用，正式完整42／剩余66不变。
 
 260388.0（qh04，1×4090）COMPLETED0:0：恢复原预热顺序后，baseline四输出SHA全部复现260328，含坏db。观察器未保持完整SHA，故不解释其回调返回边界；但安装回调观察器之前的第二组raw folded两次已经错误，unfolded仍正确，排除仅wrapper出错的解释。完整原件132864字节、fallback0，生产源码07b05bb未改。下一步只在任务局部检查原API返回状态与db写入范围；不授官方L2，完整42／剩余66不变。
+
+260421.0（qh04，1×4090）COMPLETED0:0：先严格复现旧baseline四SHA。任务局部哨兵控制中，K=1算法12两次返回成功、dW正确、所有CUDA/API状态0，但64个db值全部保留哨兵，未写入；rows32算法21两次则64值全部正确。指针均256字节对齐。保留额外填充/同步的时序边界；这与NVIDIA CUDA12.3Update1公布修复的K=1 BGRAD缺陷相符，当前Candidate实际库12.2.5.6。最小候选bbaaad5仅使单行db返回原上游梯度reshape、dW沿原unfoldedGEMM，新增非均匀梯度回归；260458申请1GPU，先补失败矩阵、新native回归和5guard，再真实Trainer两arm/196mask及conditioned参考比较。源码尚未GPU验收，不授L2；完整42／剩余66不变。 [NVIDIA release notes](https://docs.nvidia.com/cuda/archive/12.3.1/cuda-toolkit-release-notes/index.html#cublas-release-12-3-update-1)
