@@ -421,6 +421,8 @@ Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回�
 
 InternVL3.5-HF 的30项抗锯齿合约/38输出梯度已验收，258711.2原五patch处理器全部输入与Native逐字节一致；258711.3仍失败于原SDK/HF文本断言。组件不计官方通过，等级与完整节点计数不变。见[阶段证据](../support/evidence/b-hf-antialias-stages-20261212.md)。
 
+PIL工厂设备归属已修复：Native258957.2和修后258957.3各12项通过，258957.4原SDK/HF五条输入路径全部逐字节匹配Native；258957.5仍失败于原文本断言。不增加官方或完整节点计数。见[修复与边界](../support/evidence/b-hf-pil-factory-stages-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
