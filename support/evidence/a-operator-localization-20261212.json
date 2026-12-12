@@ -273,6 +273,13 @@
       "Step": "260421.0",
       "GPU_count": 1,
       "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT"
+    },
+    {
+      "receipt": "desktop-A146-cls-single-row-grad-fix-260458-terminal-20261213.json",
+      "SHA256": "2ce61182ed0222bf03a3329e5667ca5efb56e0034e15a2d725609f5736c8c757",
+      "Step": "260458.0",
+      "GPU_count": 1,
+      "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED"
     }
   ],
   "source_publication": {
@@ -1316,6 +1323,34 @@
       "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
       "scope": "FailedTorchleafgrad+newnativegrad+5guardnodes;then originalTrainer twoarms196masks and conditioned reference comparison",
       "official_acceptance": false
+    },
+    "260458": {
+      "Step": "260458.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
+      "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED",
+      "passed_Torch_full_leaf_gradient_matrix": true,
+      "passed_native_nonuniform_single_row_gradient": true,
+      "host_guard_passed": 4,
+      "host_guard_failed": 1,
+      "skipped": 0,
+      "failed_node": "tests/core/test_graph_replay.py::TestGraphReplayCuda::test_nested_replay_propagates_a_warm_inner_host_guard",
+      "first_error": "outer(x) returns all-one float32[2,8] instead of values*2+1 before policy change;15/16 differ,max_abs2",
+      "real_Trainer_started": false,
+      "actual_masks_196_collected": false,
+      "official_acceptance": false
+    },
+    "next_nested_replay_fix": {
+      "Job": "260481",
+      "Step": "260481.0",
+      "requested_GPU_count": 1,
+      "actual_GPU_count": 1,
+      "state": "RUNNING_QH04",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "old_call_SHA256": "ef6dc85ae82bc0a7485d1775f771b199c100ebea6fb409d526bf6c3f69635e45",
+      "scope": "Paired old/fixed dependency capture,failednestedguard,newinputdependency;then actualTrainer twoarms196masks",
+      "official_acceptance": false
     }
   },
   "qwen3": {
@@ -1401,9 +1436,15 @@
     "structure": "not reached in259191",
     "single_row_grad_fix_bbaaad5": {
       "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
-      "state": "UNVALIDATED_GPU_RETEST_SUBMITTED",
+      "state": "TORCH_MATRIX_AND_NATIVE_NONUNIFORM_GRAD_PASS;4_HOST_GUARDS_PASS;NESTED_GUARD_FAIL;TRAINER_NOT_STARTED",
       "production_change": "rows1 folded helper: original unfolded dW plus exact upstream-gradient reshape for db",
       "test_change": "Nonuniform single-row g exact dW/db across3dtypes2ranks2repeats",
+      "new_official_acceptance": false
+    },
+    "nested_replay_fix_448c771": {
+      "state": "UNVALIDATED_GPU_PAIRED_RETEST_SUBMITTED",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "production_change": "During outer host DAG tracing,expand inner ordinary operators with existing eager path;outer replay retained",
       "new_official_acceptance": false
     }
   },

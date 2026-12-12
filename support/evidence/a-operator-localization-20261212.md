@@ -72,3 +72,5 @@
 260388.0（qh04，1×4090）COMPLETED0:0：恢复原预热顺序后，baseline四输出SHA全部复现260328，含坏db。观察器未保持完整SHA，故不解释其回调返回边界；但安装回调观察器之前的第二组raw folded两次已经错误，unfolded仍正确，排除仅wrapper出错的解释。完整原件132864字节、fallback0，生产源码07b05bb未改。下一步只在任务局部检查原API返回状态与db写入范围；不授官方L2，完整42／剩余66不变。
 
 260421.0（qh04，1×4090）COMPLETED0:0：先严格复现旧baseline四SHA。任务局部哨兵控制中，K=1算法12两次返回成功、dW正确、所有CUDA/API状态0，但64个db值全部保留哨兵，未写入；rows32算法21两次则64值全部正确。指针均256字节对齐。保留额外填充/同步的时序边界；这与NVIDIA CUDA12.3Update1公布修复的K=1 BGRAD缺陷相符，当前Candidate实际库12.2.5.6。最小候选bbaaad5仅使单行db返回原上游梯度reshape、dW沿原unfoldedGEMM，新增非均匀梯度回归；260458申请1GPU，先补失败矩阵、新native回归和5guard，再真实Trainer两arm/196mask及conditioned参考比较。源码尚未GPU验收，不授L2；完整42／剩余66不变。 [NVIDIA release notes](https://docs.nvidia.com/cuda/archive/12.3.1/cuda-toolkit-release-notes/index.html#cublas-release-12-3-update-1)
+
+260458.0（qh04，1×4090）FAILED1:0：原失败Torch完整梯度矩阵通过，新native非均匀梯度回归通过，guard五项中4通过/1失败，无跳过。单行梯度修复已在这两项范围验证；嵌套warm replay的outer首输出为全1（15/16差异、max2），发生在policy变化之前，真实Trainer未启动、196mask未采。448c771只在外层host DAG捕获期间展开inner普通算子，以保留输入依赖；后续replay不全局关闭。260481申请1GPU，先冻结旧call配对，再原失败guard和新增变化输入测试，随后原Trainer两arm/196mask及conditioned比较；六个已过源码节点复用。完整42／剩余66不变，完整轨迹L2和独立分类L4继续单列。

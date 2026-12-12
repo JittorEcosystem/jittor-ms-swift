@@ -111,7 +111,8 @@
     "desktop-A146-cls-single-row-backward-boundary-v2-260388-terminal-20261213.json": "80a05ff2a10298c01dfe938234df639db351b8463b67a6c5e7302b02d7a0560c",
     "desktop-A146-cls-folded-bias-write-extent-260421-terminal-20261213.json": "e007f54a640185b2a04e755a2455ce14c870fa74772b5334fe81d74b6f52896b",
     "desktop-A146-nemotron-existing-stage-first-over-tolerance-20261213-v1.json": "bfbca84fc1b656d39006ac1bdda0567d0dec2cfa45d1d5e4ab5e1c59a44103d5",
-    "desktop-A146-nemotron-layer21-readonly-readiness-20261213-v1.json": "9d4677471b0d894b62daabac0f499f1d0b19b46b977219065e02cc767b73f84c"
+    "desktop-A146-nemotron-layer21-readonly-readiness-20261213-v1.json": "9d4677471b0d894b62daabac0f499f1d0b19b46b977219065e02cc767b73f84c",
+    "desktop-A146-cls-single-row-grad-fix-260458-terminal-20261213.json": "2ce61182ed0222bf03a3329e5667ca5efb56e0034e15a2d725609f5736c8c757"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -670,10 +671,10 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260421.0",
-        "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT",
-        "next_Job": "260458",
-        "candidate_source": "bbaaad5"
+        "Step": "260458.0",
+        "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED",
+        "next_Job": "260481",
+        "candidate_source": "448c771"
       }
     },
     {
@@ -1291,57 +1292,22 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260458",
-    "Step": null,
-    "actual_GPU_count": null,
+    "Job": "260481",
+    "Step": "260481.0",
+    "actual_GPU_count": 1,
     "requested_GPU_count": 1,
-    "state": "SUBMITTED_SINGLE_ROW_GRAD_FIX_AND_REAL_TRAINING",
-    "source_commit": "bbaaad5ea1e52550716b7fbdf7f357164821fc8c",
+    "state": "RUNNING_QH04_NESTED_REPLAY_FIX_THEN_REAL_TRAINING",
+    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260421.0",
+    "Step": "260458.0",
     "GPU_count": 1,
-    "state": "K1_LT_SUCCESS_BIAS_UNWRITTEN_SENTINEL64_ROWS32_CONTROL_EXACT",
-    "cases": [
-      {
-        "rows": 1,
-        "repeat": 0,
-        "dw_exact_math": true,
-        "sentinel_lanes": 64,
-        "expected_db_lanes": 0,
-        "API_success": true,
-        "algo_id": 12
-      },
-      {
-        "rows": 1,
-        "repeat": 1,
-        "dw_exact_math": true,
-        "sentinel_lanes": 64,
-        "expected_db_lanes": 0,
-        "API_success": true,
-        "algo_id": 12
-      },
-      {
-        "rows": 32,
-        "repeat": 0,
-        "dw_exact_math": true,
-        "sentinel_lanes": 0,
-        "expected_db_lanes": 64,
-        "API_success": true,
-        "algo_id": 21
-      },
-      {
-        "rows": 32,
-        "repeat": 1,
-        "dw_exact_math": true,
-        "sentinel_lanes": 0,
-        "expected_db_lanes": 64,
-        "API_success": true,
-        "algo_id": 21
-      }
-    ],
+    "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED",
+    "passed_source_nodes": 6,
+    "failed_source_nodes": 1,
+    "real_Trainer_started": false,
     "official_acceptance": false
   },
   "acceptance_count_change_details": {
