@@ -308,6 +308,20 @@
       "Step": "260623.0",
       "GPU_count": 1,
       "state": "NO_RNG_ATTENTION_BACKWARD_REPETITION_DIAGNOSTIC_COMPLETE"
+    },
+    {
+      "receipt": "desktop-A146-cls-lora-siblings-repeat-260639-terminal-20261213.json",
+      "SHA256": "8424b52a7a46f4bbdcaa59a6fc515f37351bd919cb4293763c8eaeca9aa353d8",
+      "Step": "260639.0",
+      "GPU_count": 1,
+      "state": "LORA_SIBLINGS_REPEAT_DIAGNOSTIC_COMPLETE"
+    },
+    {
+      "receipt": "desktop-A146-cls-lora-siblings-concat-repeat-260661-terminal-20261213.json",
+      "SHA256": "47fb8c581a38d0516845e6c8ab9a1af99941c5ca1ce7f32604abe74cfe23d2ca",
+      "Step": "260661.0",
+      "GPU_count": 1,
+      "state": "LORA_SINGLE_OUTPUT_CONCAT_REPEAT_DIAGNOSTIC_COMPLETE"
     }
   ],
   "source_publication": {
@@ -1522,11 +1536,212 @@
       "Step": "260639.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
-      "state": "RUNNING",
+      "state": "COMPLETED_SELF_REPETITION_ONLY",
       "official_acceptance": false,
       "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
       "scope": "Three real LoRA pairs;direct/checkpoint;dropout0/.05;eight repeats;synthetic upstream;no mask observer"
-    }
+    },
+    "260639": {
+      "Step": "260639.0",
+      "GPU_count": 1,
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "state": "LORA_SIBLINGS_REPEAT_DIAGNOSTIC_COMPLETE",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "all_cases_repeat_exact": true,
+      "cases": [
+        {
+          "name": "direct_no_dropout",
+          "p": 0.0,
+          "use_reentrant": false,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 0
+          }
+        },
+        {
+          "name": "direct_dropout",
+          "p": 0.05,
+          "use_reentrant": false,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 497664
+          }
+        },
+        {
+          "name": "checkpoint_no_dropout",
+          "p": 0.0,
+          "use_reentrant": true,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 0
+          }
+        },
+        {
+          "name": "checkpoint_dropout",
+          "p": 0.05,
+          "use_reentrant": true,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 497664
+          }
+        }
+      ],
+      "mask_profile_or_retention": false,
+      "dropout_operator_replaced": false,
+      "original_training_reproduced": false,
+      "synthetic_upstream_gradients": true,
+      "optimizer_updates": 0,
+      "raw_bytes": 2097152,
+      "raw_files": 96,
+      "result_SHA256": "f6a09198eb59bde611a6a0ddbe0e698bcb886f4a9c9dea7401fa216b4b97a3eb",
+      "initial_parameter_SHA256": {
+        "q.A.weight": "cbb75ea9f90620cc90f7f7f17a4d5c7221854140980314d27f4f94af7a44d3d8",
+        "q.B.weight": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+        "k.A.weight": "8aacb082eeee0e10863c50b1d36f1ea80c868f45b44c167c167785ba62789905",
+        "k.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "v.A.weight": "41d752954fe8ca64ab2eb652b0a057d8345e546119b94aa8068101b14ea940e5",
+        "v.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66
+    },
+    "260661": {
+      "output_protocol": "Singleconcatoutput; materialize aggregate loss before inspecting output. Prior tuple3output controls retained separately.",
+      "same_candidate_reference_CUDA_RNG_start": true,
+      "reference_Step": "260639.0",
+      "prior_tuple_no_dropout_gradients_exact": true,
+      "Step": "260661.0",
+      "GPU_count": 1,
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "state": "LORA_SINGLE_OUTPUT_CONCAT_REPEAT_DIAGNOSTIC_COMPLETE",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "all_cases_repeat_exact": true,
+      "cases": [
+        {
+          "name": "direct_no_dropout",
+          "p": 0.0,
+          "use_reentrant": false,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 0
+          }
+        },
+        {
+          "name": "direct_dropout",
+          "p": 0.05,
+          "use_reentrant": false,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 497664
+          }
+        },
+        {
+          "name": "checkpoint_no_dropout",
+          "p": 0.0,
+          "use_reentrant": true,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 0
+          }
+        },
+        {
+          "name": "checkpoint_dropout",
+          "p": 0.05,
+          "use_reentrant": true,
+          "repeat_count": 8,
+          "all_B_gradients_byte_exact": true,
+          "RNG_end_all_equal": true,
+          "different_repeats": [],
+          "RNG_start": {
+            "seed": 55363813,
+            "offset": 0
+          },
+          "RNG_end": {
+            "seed": 55363813,
+            "offset": 497664
+          }
+        }
+      ],
+      "mask_profile_or_retention": false,
+      "dropout_operator_replaced": false,
+      "original_training_reproduced": false,
+      "synthetic_upstream_gradients": true,
+      "optimizer_updates": 0,
+      "raw_bytes": 2097152,
+      "raw_files": 96,
+      "result_SHA256": "8911b3ca1583ae7076b050991e5f16a60283dec3b106642540a53c93d4878bbd",
+      "initial_parameter_SHA256": {
+        "q.A.weight": "cbb75ea9f90620cc90f7f7f17a4d5c7221854140980314d27f4f94af7a44d3d8",
+        "q.B.weight": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+        "k.A.weight": "8aacb082eeee0e10863c50b1d36f1ea80c868f45b44c167c167785ba62789905",
+        "k.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+        "v.A.weight": "41d752954fe8ca64ab2eb652b0a057d8345e546119b94aa8068101b14ea940e5",
+        "v.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
+      },
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66
+    },
+    "recovery_condition": "Minimal3LoRAsiblings tuple/concat and attention repeat do not reproduce full Trainer instability. Need real upstream dOut or preserve fullmodel dependencies; retain183difference failure; ready Nemotron runs next."
   },
   "qwen3": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
@@ -1652,6 +1867,24 @@
         "failed": 5,
         "skipped": 4
       }
+    }
+  },
+  "nemotron": {
+    "current_layer21_diagnostic": {
+      "Job": "260670",
+      "Step": "260670.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+      "state": "NATIVE_OLD_REFERENCE_AND_OBSERVER_PASS_CANDIDATE_BOOTSTRAP",
+      "Native_reference_exact": true,
+      "Native_observer_exact": true,
+      "Native_boundaries": 17,
+      "Native_raw_bytes": 5054704,
+      "Native_result_SHA256": "1816effec9d09f6d79c2792113020a99f49f436d303e4dd62f0f259e7367c096",
+      "candidate_source": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "old_candidate_source": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
+      "official_acceptance": false
     }
   }
 }

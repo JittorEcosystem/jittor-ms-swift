@@ -668,13 +668,12 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2. 260509.0 (qh04, one RTX4090) ended FAILED1:0: paired old/fixed nested dependencies and both nested tests passed with zero skips; six prior nodes are reused, giving eight targeted source nodes. Full Core/Smoke validation remains open. Each real Trainer arm captured393 gradients and all196 forward/recompute masks, matching the Native conditioning masks; only212 gradient records were byte-exact and181 differed, so full observer fidelity failed. 260558.0 (qh10, one RTX4090) COMPLETED0:0 means a valid diagnostic only: two baselines without the mask observer already differed in183/393 LoRA_B gradients despite identical forward/loss/inputs/RNG. Empty-profile and mask-retention arms were therefore not executed. Both baselines retained the common original forward hook, so these were not entirely unobserved executions. No new official L2/L4 credit;42 complete/66 remaining. Next260623.0 is running on qh04 with one RTX4090: reconstruct attention from original projections/RoPE/mask, compare the old forward boundary, then repeat complete backward eight times using fixed synthetic nonrandom dOut. Actual training dOut is unavailable; this is not training-backward reproduction. 260623.0 (qh04, one RTX4090) COMPLETED0:0: reconstruction from frozen projections, original RoPE and real mask exactly reproduced the259996.0 attention-forward SHA. Reconstructed-provenance and separately materialized inputs both actually used layout0; each produced byte-identical complete dQ/dK/dV across eight calls. All50 raw files/16588800 bytes were SHA-verified; RNG unchanged and fallback0. Fixed synthetic nonrandom dOut limits this to kernel repeatability for these inputs/layout/upstream gradient, not original training backward or full-model determinism. No deterministic option or production math changed. Loaded maps record the actual cuDNN library location; installed frontend1.32.1/cuDNN9.27.0.42. Next260639.0 (qh04, one RTX4090) checks three original LoRA parameter pairs and original2x54x1536 input: direct/checkpoint and dropout0/.05, eight repeats each, fixed synthetic upstream gradients, no mask observer or optimizer updates. Official totals remain42 complete/66 remaining.",
+      "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2. 260509.0 (qh04, one RTX4090) ended FAILED1:0: paired old/fixed nested dependencies and both nested tests passed with zero skips; six prior nodes are reused, giving eight targeted source nodes. Full Core/Smoke validation remains open. Each real Trainer arm captured393 gradients and all196 forward/recompute masks, matching the Native conditioning masks; only212 gradient records were byte-exact and181 differed, so full observer fidelity failed. 260558.0 (qh10, one RTX4090) COMPLETED0:0 means a valid diagnostic only: two baselines without the mask observer already differed in183/393 LoRA_B gradients despite identical forward/loss/inputs/RNG. Empty-profile and mask-retention arms were therefore not executed. Both baselines retained the common original forward hook, so these were not entirely unobserved executions. No new official L2/L4 credit;42 complete/66 remaining. Next260623.0 is running on qh04 with one RTX4090: reconstruct attention from original projections/RoPE/mask, compare the old forward boundary, then repeat complete backward eight times using fixed synthetic nonrandom dOut. Actual training dOut is unavailable; this is not training-backward reproduction. 260623.0 (qh04, one RTX4090) COMPLETED0:0: reconstruction from frozen projections, original RoPE and real mask exactly reproduced the259996.0 attention-forward SHA. Reconstructed-provenance and separately materialized inputs both actually used layout0; each produced byte-identical complete dQ/dK/dV across eight calls. All50 raw files/16588800 bytes were SHA-verified; RNG unchanged and fallback0. Fixed synthetic nonrandom dOut limits this to kernel repeatability for these inputs/layout/upstream gradient, not original training backward or full-model determinism. No deterministic option or production math changed. Loaded maps record the actual cuDNN library location; installed frontend1.32.1/cuDNN9.27.0.42. Next260639.0 (qh04, one RTX4090) checks three original LoRA parameter pairs and original2x54x1536 input: direct/checkpoint and dropout0/.05, eight repeats each, fixed synthetic upstream gradients, no mask observer or optimizer updates. Official totals remain42 complete/66 remaining. 260639.0 and260661.0 (both qh04, one RTX4090) COMPLETED0:0. Three original first-layer LoRA parameter pairs and2x54x1536 input were replayed with fixed synthetic upstream gradients, using tuple3 outputs and single concat output. All four direct/checkpoint x dropout0/.05 cases repeated eight times with byte-identical complete B gradients and zero A/input gradients; each set of96 files/2MiB was SHA-verified. Concat reused the same Candidate CUDA seed/offset, and its no-dropout gradients exactly matched the tuple reference. Neither protocol reproduced the full Trainer183-record instability. These are not original training backward or full observer-fidelity passes. Production math/dropout/tolerances unchanged; no official L2 credit. Retain classification failure with recovery condition: actual upstream dOut or preserved full-model dependencies; continue the ready Nemotron gap.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260623.0",
-        "state": "NO_RNG_ATTENTION_BACKWARD_REPETITION_DIAGNOSTIC_COMPLETE",
-        "next_Step": "260639.0",
+        "Step": "260661.0",
+        "state": "MINIMAL_REPLAYS_DO_NOT_REPRODUCE_FULL_TRAINER_INSTABILITY",
         "actual_GPU_count": 1,
         "official_acceptance": false
       }
@@ -764,7 +763,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable.",
+      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable. Next Nemotron gap260670.0 is actually running on qh04 with one RTX4090. Before submission,11 exact assets including8381129342-byte weights were fully SHA-checked, with dependencies/CLI and15792 cache identities verified. Historical same-configuration steady peak about8.4GB is scheduling evidence only. Native exactly reproduced old15-token/33stage/logits and captured17 full-token internal boundaries/about5.1MB with byte-exact observer logits/stages. Current448c771 Candidate is bootstrapping in the same allocation; old700275 provenance is separate. Accepted L1/L4 are reused. Totals remain42 complete/66 remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -776,6 +775,22 @@
         "firstnorm_source_commit": "1adf60aee02b15e8f707d183da718eb565bc7abd",
         "matching_cache_not_certified": true,
         "layer21_fulltoken_entry_missing": true,
+        "official_acceptance": false
+      },
+      "latest_diagnostic": {
+        "Job": "260670",
+        "Step": "260670.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+        "state": "NATIVE_OLD_REFERENCE_AND_OBSERVER_PASS_CANDIDATE_BOOTSTRAP",
+        "Native_reference_exact": true,
+        "Native_observer_exact": true,
+        "Native_boundaries": 17,
+        "Native_raw_bytes": 5054704,
+        "Native_result_SHA256": "1816effec9d09f6d79c2792113020a99f49f436d303e4dd62f0f259e7367c096",
+        "candidate_source": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+        "old_candidate_source": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
         "official_acceptance": false
       }
     },
@@ -1252,7 +1267,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T23:28:52.753659+00:00",
+  "last_queue_update_UTC": "2026-12-12T23:50:06.743417+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1294,54 +1309,118 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260639",
-    "Step": "260639.0",
+    "Job": "260670",
+    "Step": "260670.0",
     "GPU_count": 1,
     "node": "cscg-qh04",
-    "state": "RUNNING",
-    "official_acceptance": false,
-    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "scope": "Three real LoRA pairs;direct/checkpoint;dropout0/.05;eight repeats;synthetic upstream;no mask observer",
-    "node_id": "tests/train/test_cls.py::test_llm"
+    "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+    "state": "NATIVE_OLD_REFERENCE_AND_OBSERVER_PASS_CANDIDATE_BOOTSTRAP",
+    "Native_reference_exact": true,
+    "Native_observer_exact": true,
+    "Native_boundaries": 17,
+    "Native_raw_bytes": 5054704,
+    "Native_result_SHA256": "1816effec9d09f6d79c2792113020a99f49f436d303e4dd62f0f259e7367c096",
+    "candidate_source": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+    "old_candidate_source": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
+    "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260623.0",
+    "output_protocol": "Singleconcatoutput; materialize aggregate loss before inspecting output. Prior tuple3output controls retained separately.",
+    "same_candidate_reference_CUDA_RNG_start": true,
+    "reference_Step": "260639.0",
+    "prior_tuple_no_dropout_gradients_exact": true,
+    "Step": "260661.0",
     "GPU_count": 1,
-    "state": "NO_RNG_ATTENTION_BACKWARD_REPETITION_DIAGNOSTIC_COMPLETE",
+    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+    "state": "LORA_SINGLE_OUTPUT_CONCAT_REPEAT_DIAGNOSTIC_COMPLETE",
     "slurm_state": "COMPLETED",
     "exit_code": "0:0",
-    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "all_layouts_backward_repeat_exact": true,
-    "layouts": [
+    "all_cases_repeat_exact": true,
+    "cases": [
       {
-        "name": "reconstructed_provenance",
-        "physical_layout": 0,
-        "reference_forward_exact": true,
-        "all_gradients_byte_exact": true,
+        "name": "direct_no_dropout",
+        "p": 0.0,
+        "use_reentrant": false,
         "repeat_count": 8,
-        "different_repeats": []
+        "all_B_gradients_byte_exact": true,
+        "RNG_end_all_equal": true,
+        "different_repeats": [],
+        "RNG_start": {
+          "seed": 55363813,
+          "offset": 0
+        },
+        "RNG_end": {
+          "seed": 55363813,
+          "offset": 0
+        }
       },
       {
-        "name": "BHSD_materialized",
-        "physical_layout": 0,
-        "reference_forward_exact": true,
-        "all_gradients_byte_exact": true,
+        "name": "direct_dropout",
+        "p": 0.05,
+        "use_reentrant": false,
         "repeat_count": 8,
-        "different_repeats": []
+        "all_B_gradients_byte_exact": true,
+        "RNG_end_all_equal": true,
+        "different_repeats": [],
+        "RNG_start": {
+          "seed": 55363813,
+          "offset": 0
+        },
+        "RNG_end": {
+          "seed": 55363813,
+          "offset": 497664
+        }
+      },
+      {
+        "name": "checkpoint_no_dropout",
+        "p": 0.0,
+        "use_reentrant": true,
+        "repeat_count": 8,
+        "all_B_gradients_byte_exact": true,
+        "RNG_end_all_equal": true,
+        "different_repeats": [],
+        "RNG_start": {
+          "seed": 55363813,
+          "offset": 0
+        },
+        "RNG_end": {
+          "seed": 55363813,
+          "offset": 0
+        }
+      },
+      {
+        "name": "checkpoint_dropout",
+        "p": 0.05,
+        "use_reentrant": true,
+        "repeat_count": 8,
+        "all_B_gradients_byte_exact": true,
+        "RNG_end_all_equal": true,
+        "different_repeats": [],
+        "RNG_start": {
+          "seed": 55363813,
+          "offset": 0
+        },
+        "RNG_end": {
+          "seed": 55363813,
+          "offset": 497664
+        }
       }
     ],
-    "dOut_origin": "fixed nonuniform synthetic arithmetic; no original dOut exists",
-    "actual_training_backward_reproduced": false,
-    "RNG_unchanged": true,
-    "fallback_count": 0,
-    "raw_bytes": 16588800,
-    "raw_files": 50,
-    "result_SHA256": "253a8105287c55e8b99365d4972924ac5de88c13a06857807d19b9ccf714b928",
-    "kernel_python_SHA256": "47fbafafe3e5db4668369463dc43bcffbe293217603a358bc5d649c9cb125079",
-    "kernel_C_SHA256": "3843dd840c64bc0a1d12a9b7b49c45e2bfe977199ad473f97556da8f832cf6e4",
-    "installed_versions": {
-      "nvidia-cudnn-frontend": "1.32.1",
-      "nvidia-cudnn-cu12": "9.27.0.42"
+    "mask_profile_or_retention": false,
+    "dropout_operator_replaced": false,
+    "original_training_reproduced": false,
+    "synthetic_upstream_gradients": true,
+    "optimizer_updates": 0,
+    "raw_bytes": 2097152,
+    "raw_files": 96,
+    "result_SHA256": "8911b3ca1583ae7076b050991e5f16a60283dec3b106642540a53c93d4878bbd",
+    "initial_parameter_SHA256": {
+      "q.A.weight": "cbb75ea9f90620cc90f7f7f17a4d5c7221854140980314d27f4f94af7a44d3d8",
+      "q.B.weight": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
+      "k.A.weight": "8aacb082eeee0e10863c50b1d36f1ea80c868f45b44c167c167785ba62789905",
+      "k.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
+      "v.A.weight": "41d752954fe8ca64ab2eb652b0a057d8345e546119b94aa8068101b14ea940e5",
+      "v.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
     },
     "official_acceptance": false,
     "A_complete": 42,

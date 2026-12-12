@@ -80,3 +80,7 @@
 260509.0（qh04，1×4090）已终态FAILED1:0：旧/新嵌套依赖配对通过，原失败guard与新增输入依赖测试2通过、0跳过，连同复用六项共八项定向源码节点通过；Core/Smoke全套尚未完成。真实Trainer两臂各393梯度，196前向及196重算mask全部采齐并与Native条件输入一致，但只有212份梯度字节相同、181份不同，观察器完整保真失败。260558.0（qh10，1×4090）COMPLETED0:0仅表示递进诊断完成：尚未安装mask观察器的两次基线已有183/393份LoRA_B梯度不一致，前向/loss/输入/RNG一致，因此没有继续空profile或mask保留臂，不能将差异直接归因于观察器。两基线仍共用原forward hook，并非完全无观察执行。无正式L2或L4新增，完整42／剩余66不变。下一260623.0已在qh04、1×4090运行：复用真实投影/RoPE/mask重建attention，先核旧前向，再对固定非随机合成dOut做八次完整backward重复；缺真实dOut，不冒称训练backward复现。
 
 260623.0（qh04，1×4090）COMPLETED0:0：冻结投影沿原RoPE和真实mask重建后，attention前向SHA严格复现259996.0旧边界。重建provenance及另行物化两种构造实际layout均为0，各八次完整dQ/dK/dV逐字节相同，50份原件共16588800字节逐SHA核验，RNG未变、fallback0。dOut为固定非随机合成输入，因此仅证明此输入/布局/上游梯度下的内核自身重复性，不证明整模型或原训练backward。未启用deterministic选项、未改生产数学；实际loaded maps确认cuDNN库位置，安装版本frontend1.32.1/cuDNN9.27.0.42。下一260639.0（qh04，1×4090）检查三组原LoRA参数及原2×54×1536输入：直接/checkpoint、dropout关闭/0.05各八次，使用合成上游梯度、无mask观察器、不作优化器更新。正式完整42／剩余66不变。
+
+260639.0与260661.0（均qh04，1×4090）已COMPLETED0:0：原首层三组LoRA参数和2×54×1536输入，以固定合成上游梯度分别检查三输出与单concat输出；直接/checkpoint、dropout0/0.05四组各八次，全部完整B梯度逐字节一致，A/输入梯度均为零，各96份原件/2MiB逐SHA核验。单输出复用同Candidate CUDA seed/offset，无dropout梯度严格等三输出参考；两协议均未复现整模型的183份差异。它们不是原训练backward或完整观察器保真，未改生产数学/dropout/容差、不授官方L2。分类保留失败及恢复条件：需要真实上游dOut或保留整模型依赖后继续；先切资产齐备的Nemotron。
+
+下一Nemotron缺项260670.0已在qh04、1×4090实际运行。申请前11份精确资产（含8381129342字节权重）全SHA、依赖/CLI与15792份缓存身份已核；旧同配置steady peak约8.4GB，仅作排程依据。Native旧15-token/33stage/logits严格复现，17个全token内部边界约5.1MB，观察前后logits/stages逐字节一致。当前448c771 Candidate在同分配初始化；旧700275来源单列，不伪称同一基线，不重跑已验L1/L4。完整42／剩余66不变。
