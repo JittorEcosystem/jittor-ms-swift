@@ -179,6 +179,13 @@
       "Step": "259865.0",
       "GPU_count": 1,
       "state": "COMPLETED_DIAGNOSTIC_FORWARD_BOUNDARIES_AND_LOADED_STATE"
+    },
+    {
+      "receipt": "desktop-A146-cls-block0-minimal-259936-terminal-20261213.json",
+      "SHA256": "f54640da5e9a856c1559680cd30a4a5e629360a8ca6b860ec9b7e75415a8a75c",
+      "Step": "259936.0",
+      "GPU_count": 1,
+      "state": "FAILED_SECOND_OBSERVED_CALL_GRAPH_REPLAY_REPEATS_HOOKS"
     }
   ],
   "source_publication": {
@@ -600,6 +607,30 @@
         "first_input_layernorm_output"
       ],
       "inv_freq_difference_interpretation": "One F32 ULP at index37 (2.9103830456733704e-11); participation/source checked, numerical causality not established. No buffer substitution."
+    },
+    "259936": {
+      "Step": "259936.0",
+      "GPU_count": 1,
+      "state": "FAILED_SECOND_OBSERVED_CALL_GRAPH_REPLAY_REPEATS_HOOKS",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "Native_own_block_and_observer_exact": true,
+      "Native_capture_count": 25,
+      "Native_capture_bytes": 12199720,
+      "Candidate_own_block_exact": true,
+      "Candidate_observed_capture_completed": false,
+      "repair": "Reuse Native25boundaries. Candidate-only v2 adds readonly root output hook matching259865 decoder observation scope; retains strict own-output/observer equality. No global replay flag or production math changed.",
+      "official_acceptance": false
+    },
+    "candidate_only_block0_supplement": {
+      "Job": "259996",
+      "actual_Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "PENDING_PRIORITY",
+      "Native_reused_Step": "259936.0",
+      "production_changes": false,
+      "global_graph_replay_flag_changed": false,
+      "new_official_acceptance": false
     }
   },
   "qwen3": {

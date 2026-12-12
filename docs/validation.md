@@ -490,6 +490,8 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 259865.0（qh04，1×4090）终态COMPLETED0:0，fallback0。两端严格复现旧模型logits/loss；731份有效参数名称、dtype、shape与字节指纹全部一致。embedding和首个RMSNorm输入/输出一致，首个有效token差异位于decoder第0块输出：105616/135168值不同，最大差0.125；按259756已证pooling规则选取位置53、33。RoPE inv_freq仅第37值差1个F32 ULP（2.91e-11），尚未建立数值因果，未替换buffer。32边界每端约10.6MB，无backward/优化器更新；下一步先要求单块重放复现各自原输出，再定位内部算子。不授官方L2；完整42/剩余66保持不变。 [operator evidence](../support/evidence/a-operator-localization-20261212.md).
 
+259936.0（qh08，1×4090）终态FAILED1:0：Native独立块复现整模型第0块，25个边界约12.2MB且观察器保真；Candidate也复现旧块输出，但第二轮自动GraphReplay warmup/capture重复调用子模块hook，新增观察器唯一调用断言失败，尚无跨端子模块数值结论。259996仅补Candidate，申请1卡、Priority排队、尚无实际Step；Native259936.0直接复用。v2只加与259865原decoder边界一致的根输出hook，不改全局重放设置、生产数学或容差，须再次通过双保真硬门槛。完整42/剩余66不变。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
