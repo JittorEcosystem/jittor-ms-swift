@@ -476,6 +476,8 @@ A follow-up: the Native frozen-mask self-check reproduced995 records exactly; re
 
 The public CE opmath guard passes24scoped CUDA diagnostics in259153.0; official L2 remains open. 259191.0 ended TIMEOUT with its scoped regressions passed. Descendant566fd88 in259392.0 passes8CUDAsoftmax regressions, CPU nativeCE1pass and TorchCUDA Core231pass; structure collection failed because the external runner cwd cannot resolve benchmarks.asv (1573collected/0executed); next publicCE bridge Job259475 requests1GPU and is pendingPriority without an actualStep. Native publicCE AMP uses narrow log-softmax/FP32NLL; new compatibility bridge is prepared, not accepted. Draft sourcePRs6/7 are unmerged;42complete/66remaining unchanged.
 
+259475.0(one4090) completes96publicCUDAAMP CE loss/dtype/full-input-gradient/shape comparisons and3source regressions,allpass,zero fallback;draftPR8 is unmerged. Real393parameter firstmicrostep259544.0(qh04,oneGPU) is running;accepted248step L1/L3 is reused. Diagnostics do not grant officialL2;42complete/66remaining unchanged.
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

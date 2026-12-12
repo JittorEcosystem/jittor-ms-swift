@@ -144,6 +144,13 @@
       "Step": "259392.0",
       "GPU_count": 1,
       "state": "FAILED"
+    },
+    {
+      "receipt": "desktop-A146-ce-autocast-bridge-259475-terminal-20261212.json",
+      "SHA256": "a0a568ad8123f5893ea031e751c5b8a28c664c9905a12431ead83a85dd31c276",
+      "Step": "259475.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0_SCOPED_PUBLIC_API_DIAGNOSTIC"
     }
   ],
   "source_publication": {
@@ -306,6 +313,42 @@
       "CPU_scope": "Actual CPU tensors and use_cuda=0 in CUDA-capable runtime; not a CUDA-free build",
       "official_acceptance": false,
       "exit_code": "2:0"
+    },
+    "259475": {
+      "Step": "259475.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0_SCOPED_PUBLIC_API_DIAGNOSTIC",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "Native_cases": 96,
+      "Candidate_cases": 96,
+      "all_loss_values_and_dtypes_exact": true,
+      "all_full_input_gradients_and_dtypes_exact": true,
+      "NaN_patterns_exact": true,
+      "raw_shape_differences": [],
+      "fallback_count": 0,
+      "new_source_regressions": {
+        "passed": 3,
+        "skipped": 0
+      },
+      "structure_aux": {
+        "Step": "259475.1",
+        "GPU_count": 0,
+        "state": "CANCELLED0:15 when parent GPU job completed",
+        "executed_tests": 0,
+        "pass": false,
+        "cause": "Separate source import/compile had not finished before batch completion; no manual cancellation."
+      },
+      "official_acceptance": false
+    },
+    "next_real_microstep": {
+      "Job": "259544",
+      "actual_Step": "259544.0",
+      "actual_GPU_count": 1,
+      "node": "qh04",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "state": "RUNNING_NOT_ACCEPTED",
+      "accepted_248step_L1_L3_reused": true,
+      "purpose": "Real original-shape first Trainer backward;393frozen trainableparams/2x54inputs/real dropout masks; no optimizer update or new official pass"
     }
   },
   "qwen3": {
@@ -400,12 +443,16 @@
     },
     "compatibility_bridge": {
       "commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
-      "state": "SUBMITTED_PENDING_PRIORITY_NOT_ACCEPTED",
+      "state": "SCOPED_PUBLIC_API96_EXACT_NOT_OFFICIAL_L2",
       "scope": "narrow CUDA autocast hard targets, label_smoothing0; F and module share public functional, native CE defaults retained",
       "Job": "259475",
       "requested_GPU_count": 1,
-      "actual_Step": null,
-      "actual_GPU_count": null
+      "actual_Step": "259475.0",
+      "actual_GPU_count": 1,
+      "personal_branch": "support-unit-a-ce-autocast-bridge-20261212",
+      "draft_PR": "https://github.com/King-Wood-Shen/jittor/pull/8",
+      "published_readback": true,
+      "Core_main_merged": false
     }
   }
 }

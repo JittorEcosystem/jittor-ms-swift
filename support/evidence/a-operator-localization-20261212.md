@@ -43,4 +43,6 @@
 
 259392.0（qh04，1×4090）验证 CUDA softmax 候选 `566fd88`：新增 3 项、相邻 5 项回归通过且无跳过；6 种受控公开 log-softmax/NLL 组合的 loss、dtype 与完整梯度全部严格等 Native，fallback 0；Torch CUDA Core 231 项通过。相同分配内，未改变的 native CE 源码在真实 CPU 张量和 use_cuda=0 下完成 1 通过、0 跳过、fallback 0，解除旧零 GPU 申请失败造成的执行缺口；这不是无 CUDA 构建验证。作业最终 FAILED2:0：结构收集在外部证据工作目录找不到 benchmarks.asv，1573 项收集、0 项执行。离线模块查找已证实改从 Core 根目录执行即可解析该包；后续源码门按此修复运行入口。局部已过结果保留，结构未通过。softmax 源码已发布为[草稿 PR #7](https://github.com/King-Wood-Shen/jittor/pull/7)，未合入 Core 主分支。
 
-分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照已提交 Job259475，申请 1 GPU，PENDING/Priority，尚无实际 Step，未验收。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。
+分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照已完成259475.0，具体通过范围与下一真实训练阶段见下方。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。
+
+259475.0（qh10，1×4090）COMPLETED0:0：96 个公开 CUDA autocast CE 组合的 loss、dtype、完整输入梯度、shape 与 NaN 模式全部等 Native，fallback0；3 项源码回归通过、无跳过，含模块别名、CPU/CUDA buffer 与 dtype 迁移。源码为[草稿 PR #8](https://github.com/King-Wood-Shen/jittor/pull/8)，未合 Core 主分支。零 GPU 结构辅助259475.1在导入编译结束前随父作业完成被 Slurm 终止，执行测试0项，不计通过。下一真实原配置 Trainer 首微步259544.0已在qh04、1GPU运行，复用393冻结参数和2×54输入；已过248步L1/L3不重跑。算子诊断不封闭训练L2，完整42／剩余66不变。

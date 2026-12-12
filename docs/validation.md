@@ -476,6 +476,8 @@ A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 
 
 259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；259191.0终态TIMEOUT且局部回归已通过。后继566fd88的259392.0通过8条CUDAsoftmax回归、CPU nativeCE1条与TorchCUDA Core231条，最终结构收集因运行器工作目录找不到benchmarks.asv而失败，1573收集/0执行；下一公共CE接口对照Job259475申请1卡、Priority排队，尚无实际Step。Native公开CE AMP实际为窄log-softmax加FP32NLL；公共接口桥接另行待验。源码草稿PR6/7未合Core主分支，完整42／剩余66不变。
 
+259475.0单4090完成96项公开CUDAAMP CE loss/dtype/完整输入梯度/shape对照及3项源码回归，均过且零回退；草稿PR8未合Core主分支。真实393参数首微步259544.0(qh04,1GPU)在途，旧248步L1/L3复用；诊断不计官方L2，完整42/剩余66不变。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

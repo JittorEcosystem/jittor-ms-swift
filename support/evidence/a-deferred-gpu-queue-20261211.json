@@ -647,7 +647,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Original L1/L3 preserved. L2 incomplete.259392.0 FAILED2:0 after structure collection error benchmarks.asv due to external runner cwd (1573 collected/0 executed); offline Core cwd resolves import. Completed scoped phases:CPU CE1pass;new3+adjacent5CUDAsoftmax regressions;controlled Native CE6exact;TorchCUDA Core231pass. Public CUDAAMP CE/module bridge aa853ac submitted as Job259475,1GPU requested,PENDING Priority,no actualStep yet. No official credit.",
+      "recorded_condition": "Original248step L1/L3 preserved.259475.0 one4090 COMPLETED0:0; public CUDAAMP CE96Native/Candidate cases match loss/dtype/fullinputgrad/shapes/NaNpatterns,zero fallback;3source regressions pass. Does not grant officialL2. Source draftPR8 unmerged. New fixed-source real Trainer firstmicrostep259544.0 runs on qh04,1GPU,393frozenparams and2x54inputs; no optimizer update, originalmodel/batch/accum4 preserved. Structure-only259475.1 was terminated at parentcompletion before tests; no pass.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
@@ -1205,7 +1205,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T14:57:29.427495+00:00",
+  "last_queue_update_UTC": "2026-12-12T15:15:09.289635+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1247,54 +1247,24 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "259475",
-    "Step": null,
+    "Job": "259544",
+    "Step": "259544.0",
     "requested_GPU_count": 1,
-    "actual_GPU_count": null,
-    "state": "PENDING_PRIORITY",
+    "actual_GPU_count": 1,
+    "state": "RUNNING_NOT_ACCEPTED",
     "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "259392.0",
+    "Step": "259475.0",
     "GPU_count": 1,
-    "Step_state": "FAILED",
-    "exit_code": "2:0",
-    "scoped_results": {
-      "ce-cpu-source": {
-        "exit": 0,
-        "pytest_summary": []
-      },
-      "softmax-new-regressions": {
-        "exit": 0,
-        "pytest_summary": [
-          "3 passed, 5 deselected, 1 warning in 164.43s (0:02:44)"
-        ]
-      },
-      "softmax-existing-regressions": {
-        "exit": 0,
-        "pytest_summary": [
-          "5 passed, 3 deselected, 1 warning in 140.48s (0:02:20)"
-        ]
-      },
-      "core-torch-cuda": {
-        "exit": 0,
-        "pytest_summary": [
-          "231 passed in 481.46s (0:08:01)"
-        ]
-      },
-      "structure": {
-        "exit": 2,
-        "pytest_summary": [],
-        "first_error": "ModuleNotFoundError: benchmarks.asv",
-        "collected": 1573,
-        "executed": 0,
-        "cause": "Task runner cwd is external evidence directory; repository root is absent from sys.path.",
-        "offline_proof": "find_spec(benchmarks) is None from evidence cwd and resolves source benchmarks/__init__.py from Core cwd; no Jittor import.",
-        "repair": "Run future unchanged structure selection from frozen Core root; do not attribute collection failure to softmax math."
-      }
-    },
-    "public_guard_combinations_exact": 6,
+    "state": "COMPLETED0:0_SCOPED_PUBLIC_API_DIAGNOSTIC",
+    "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+    "Native_cases": 96,
+    "Candidate_cases": 96,
+    "all_loss_values_and_dtypes_exact": true,
+    "all_full_input_gradients_and_dtypes_exact": true,
+    "raw_shape_differences": [],
     "official_acceptance": false
   },
   "acceptance_count_change_details": {
