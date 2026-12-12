@@ -151,6 +151,20 @@
       "Step": "259475.0",
       "GPU_count": 1,
       "state": "COMPLETED0:0_SCOPED_PUBLIC_API_DIAGNOSTIC"
+    },
+    {
+      "receipt": "desktop-A146-cls-after-ce-259544-terminal-20261212.json",
+      "SHA256": "c9417589f53c0271fe65fda9fd3b9f364d5fdb93abce33c5215c9fa743527069",
+      "Step": "259544.0",
+      "GPU_count": 1,
+      "state": "FAILED1:0_REAL_GRADIENT_FIDELITY_NOT_ESTABLISHED"
+    },
+    {
+      "receipt": "desktop-A146-cls-head-boundary-259756-terminal-20261213.json",
+      "SHA256": "cd55ce74116273130edc7f35fcb4a49508a59fb0d3a77fa67d71297e298d0061",
+      "Step": "259756.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0_DIAGNOSTIC_UPSTREAM_HIDDEN_FIRST_DIFFERENCE"
     }
   ],
   "source_publication": {
@@ -346,9 +360,102 @@
       "actual_GPU_count": 1,
       "node": "qh04",
       "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
-      "state": "RUNNING_NOT_ACCEPTED",
+      "state": "FAILED_FIDELITY_NO_OFFICIAL_PASS",
       "accepted_248step_L1_L3_reused": true,
-      "purpose": "Real original-shape first Trainer backward;393frozen trainableparams/2x54inputs/real dropout masks; no optimizer update or new official pass"
+      "purpose": "Real original-shape first Trainer backward;393frozen trainableparams/2x54inputs/real dropout masks; no optimizer update or new official pass",
+      "terminal_receipt": "desktop-A146-cls-after-ce-259544-terminal-20261212.json"
+    },
+    "259544": {
+      "Step": "259544.0",
+      "GPU_count": 1,
+      "state": "FAILED1:0_REAL_GRADIENT_FIDELITY_NOT_ESTABLISHED",
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "first_cross_backend_difference": "Actual model logits, max abs0.0625; CE on those Candidate logits now exactly reproduces Native1.395263671875. Original Native model logits give1.37127685546875.",
+      "Core_torch_CUDA": {
+        "passed": 234,
+        "skipped": 0,
+        "exit": 0
+      },
+      "structure": {
+        "passed": 1575,
+        "failed": 5,
+        "skipped": 4,
+        "exit": 1,
+        "collection_cwd_error_fixed": true,
+        "failures": [
+          "FAILED tests/structure/test_asv_entrypoints.py::TestAsvEntryPoints::test_source_config_is_executable_without_nox_path_rewriting",
+          "FAILED tests/structure/test_docs_structure.py::TestDocsStructure::test_every_page_is_reachable_and_every_toctree_entry_exists",
+          "FAILED tests/structure/test_no_private_paths.py::TestNoPrivatePaths::test_no_tracked_file_names_a_personal_machine",
+          "FAILED tests/structure/core/test_error_categories.py::test_py_array_user_boundary_migration_is_explicit_and_bounded",
+          "FAILED tests/structure/runtime/test_env_variable_registry.py::TestEnvVariableRegistry::test_every_literal_is_known"
+        ]
+      },
+      "fallback_count": 0,
+      "official_acceptance": false,
+      "self_fidelity": {
+        "model_forward_logits_exact": true,
+        "model_forward_loss_exact": true,
+        "RNG_end_hashes_exact": true,
+        "prepared_inputs_exact": true,
+        "parameter_gradients_each": 393,
+        "exact_gradient_records": 206,
+        "real_mask_counts": {
+          "original_no_grad_dropout": 196,
+          "grad_enabled_keep_scale": 196
+        },
+        "forward_recompute_mask_mismatches": []
+      },
+      "conditioned_Native_actual_masks_equal": true
+    },
+    "next_head_boundary": {
+      "Job": "259756",
+      "Step": "259756.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "COMPLETED0:0_DIAGNOSTIC_UPSTREAM_HIDDEN_FIRST_DIFFERENCE",
+      "Native_bytes": 338804,
+      "Native_CPU_pooling_rule_exact": true,
+      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
+      "official_acceptance": false,
+      "terminal_receipt": "desktop-A146-cls-head-boundary-259756-terminal-20261213.json"
+    },
+    "259756": {
+      "Step": "259756.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0_DIAGNOSTIC_UPSTREAM_HIDDEN_FIRST_DIFFERENCE",
+      "own_model_logits_loss_reproduced_both": true,
+      "full108row_head_own_replay_exact_both": true,
+      "same_Native_hidden_same_head_weight_all216_outputs_exact": true,
+      "CPU_pooling_rule_exact_both": true,
+      "selected_positions": [
+        53,
+        33
+      ],
+      "actual_pooled_hidden": {
+        "elements": 3072,
+        "different_values": 2815,
+        "max_abs": 1.0,
+        "relative_L2": 0.01531953107790649
+      },
+      "valid_token_hidden": {
+        "elements": 135168,
+        "different_values": 124914,
+        "max_abs": 2.875,
+        "relative_L2": 0.040424855335224594
+      },
+      "ignored_padding_hidden": {
+        "elements": 30720,
+        "different_values": 30331,
+        "max_abs": 29.4375,
+        "relative_L2": 0.3117972535361076
+      },
+      "padding_is_not_classification_output": true,
+      "evidence_bytes": {
+        "Native": 338804,
+        "Candidate": 339236
+      },
+      "fallback_count": 0,
+      "official_acceptance": false
     }
   },
   "qwen3": {
@@ -452,7 +559,13 @@
       "personal_branch": "support-unit-a-ce-autocast-bridge-20261212",
       "draft_PR": "https://github.com/King-Wood-Shen/jittor/pull/8",
       "published_readback": true,
-      "Core_main_merged": false
+      "Core_main_merged": false,
+      "exact_candidate_Core_CUDA_passed": 234,
+      "exact_candidate_structure": {
+        "passed": 1575,
+        "failed": 5,
+        "skipped": 4
+      }
     }
   }
 }

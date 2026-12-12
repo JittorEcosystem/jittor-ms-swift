@@ -46,3 +46,7 @@
 分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照已完成259475.0，具体通过范围与下一真实训练阶段见下方。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。
 
 259475.0（qh10，1×4090）COMPLETED0:0：96 个公开 CUDA autocast CE 组合的 loss、dtype、完整输入梯度、shape 与 NaN 模式全部等 Native，fallback0；3 项源码回归通过、无跳过，含模块别名、CPU/CUDA buffer 与 dtype 迁移。源码为[草稿 PR #8](https://github.com/King-Wood-Shen/jittor/pull/8)，未合 Core 主分支。零 GPU 结构辅助259475.1在导入编译结束前随父作业完成被 Slurm 终止，执行测试0项，不计通过。下一真实原配置 Trainer 首微步259544.0已在qh04、1GPU运行，复用393冻结参数和2×54输入；已过248步L1/L3不重跑。算子诊断不封闭训练L2，完整42／剩余66不变。
+
+259544.0（qh04，1×4090）终态FAILED1:0。Candidate两轮前向/loss/RNG/输入一致，206/393份参数梯度逐字节一致；196对前向/重算mask一致，且与旧Native条件参考相同。实际CE已等Native在Candidate logits上的1.395263671875，但模型logits仍差max0.0625。786份梯度已归档，不授训练L2。精确aa853源码TorchCUDA Core234通过；完整结构1575通过/5项基线失败/4跳过，从仓库根目录执行已解除ASV收集错误。下一259756.0（qh04，1×4090）保留完整108行分类层GEMM：Native模型logits/loss及自身GEMM已复现，Candidate采集中。完整42/剩余66不变。
+
+259756.0终态COMPLETED0:0：两端旧模型输出及自身完整108行head GEMM严格复现；同Native隐状态/同权重给Candidate得到216个完全相同投影值，两端pooling均正确选择[53,33]。首差在上游：实际用于分类的隐状态2815/3072值不同，max1.0，relativeL2=0.0153195。padding另列且不作为分类输出。下一步在原train/AMP/checkpoint配置核对加载状态并定位首个有效token差异层；不授正式通过。

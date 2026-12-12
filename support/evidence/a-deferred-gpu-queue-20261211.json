@@ -647,7 +647,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Original248step L1/L3 preserved.259475.0 one4090 COMPLETED0:0; public CUDAAMP CE96Native/Candidate cases match loss/dtype/fullinputgrad/shapes/NaNpatterns,zero fallback;3source regressions pass. Does not grant officialL2. Source draftPR8 unmerged. New fixed-source real Trainer firstmicrostep259544.0 runs on qh04,1GPU,393frozenparams and2x54inputs; no optimizer update, originalmodel/batch/accum4 preserved. Structure-only259475.1 was terminated at parentcompletion before tests; no pass.",
+      "recorded_condition": "L1/L3 retained, formal L2 open.259544.0 real firstmicrostep fails same-backend gradient fidelity:forward/loss/RNG/inputs exact,206/393grad records exact;196forward/recompute masks equal and oldNative conditioning masks identical. CE onactualCandidate logits nowmatchesNative1.395263671875; model logits stilldiffer max0.0625. Exact aa853 sourceCoreCUDA234pass;structure1575pass/5baselinefail/4skip. Next259756.0(qh04,1GPU) captures original-shape classifier input/full108row output;Native oldmodel results and ownGEMMreplay alreadyreproduced,noofficialcredit.259756.0 COMPLETED0:0;both model references and full108row ownhead replay exact;sameNative hidden+sameweight yields all216head outputs exact inCandidate;both pooling [53,33] matchCPU. Actual selectedhidden2815/3072values differ,max1.0. Firstcross-backend faultupstream ofclassifier;newlayer capture/pretrained-state fingerprint prepared,nextstage,noformalL2.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
@@ -710,9 +710,14 @@
     {
       "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Original one-stepL3 entry approved and prepared, but free persistent space below18GiB and user deferred this large-output item; do not replay completed255396.0 diagnostic",
+      "recorded_condition": "Old persistent-space block cleared by cleanup: latestchecked23578279936B exceeds original18GiB gate(10GiBartifacts+8GiBreserve).11model files andAlpacaCSV SHA reverified. Large-output preference still defers behind small-evidence HeadBoundary. Old launcher fixes20a684 butoldworktreeHEADaac680:versioned runtime/cache binding andstate-observer compatibility mustbe updated before submit; no actualCandidateGPUpeak evidence fornew observer. ExistingNative190689.86/Jittor190689.87L1 reused;onlymissingL3 state evidence mayrun after readiness;L2 separate, noL4claim.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "latest_readonly_space_check": {
+        "available_bytes": 23578279936,
+        "original_18GiB_gate_met": true,
+        "new_GPU_job_submitted": false
+      }
     },
     {
       "node_id": "tests/train/test_sft.py::test_unsloth",
@@ -1205,7 +1210,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T15:15:09.289635+00:00",
+  "last_queue_update_UTC": "2026-12-12T16:30:50.863592+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1247,24 +1252,24 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "259544",
-    "Step": "259544.0",
-    "requested_GPU_count": 1,
-    "actual_GPU_count": 1,
-    "state": "RUNNING_NOT_ACCEPTED",
+    "Job": null,
+    "Step": null,
+    "actual_GPU_count": 0,
+    "state": "NEXT_VALID_TOKEN_LAYER_CAPTURE_PREPARING",
     "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "259475.0",
+    "Step": "259756.0",
     "GPU_count": 1,
-    "state": "COMPLETED0:0_SCOPED_PUBLIC_API_DIAGNOSTIC",
-    "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
-    "Native_cases": 96,
-    "Candidate_cases": 96,
-    "all_loss_values_and_dtypes_exact": true,
-    "all_full_input_gradients_and_dtypes_exact": true,
-    "raw_shape_differences": [],
+    "state": "COMPLETED0:0_DIAGNOSTIC_UPSTREAM_HIDDEN_FIRST_DIFFERENCE",
+    "same_Native_hidden_same_head_weight_all216_outputs_exact": true,
+    "actual_pooled_hidden": {
+      "elements": 3072,
+      "different_values": 2815,
+      "max_abs": 1.0,
+      "relative_L2": 0.01531953107790649
+    },
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

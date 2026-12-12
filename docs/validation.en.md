@@ -484,6 +484,8 @@ The public CE opmath guard passes24scoped CUDA diagnostics in259153.0; official 
 
 C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, one RTX4090 each, fallback0. Actual source702 is related by explicit source/AST equivalence to published core `bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721` release0be, not a claimed0be GPU rerun. Bounded CPU qualification: native259526.1, focus259591.1, Torch.2, structure.4, packaging.6. Retain2hostcpp.7failures and reuse255417.3 only for identical headers/unchanged functions. Failed smoke/cancelled.45 and KI-TEST-020 remain. This acceptance registration addsC35/L2+2, preserving latest B L1=129,82historical rows/performance and all other groups. Downstream publication is verified by the main commit containing this evidence; no all-framework-green, default-installation or full-library claim. See [evidence](../support/evidence/c-training-originals-l2-20261212.en.md).
 
+259544.0 retainsFAILED1:0:realgradient fidelity incomplete(206/393byteexact),same-mask model logits differ0.0625;CE on sameinputs is aligned.Exactaa853 TorchCUDA Core234pass,structure1575pass/5baselinefail/4skip.Next original-shape head boundary259756.0(qh04,oneGPU) runs,Native model/full108rowGEMM reproduced.Official42complete/66remaining unchanged.
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

@@ -484,6 +484,8 @@ A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 
 
 C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4090/fallback0。实跑source702与已发布core `bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721` 的release0be经显式AST/源码等价关联，不伪称0beGPU重跑。限定CPU资格为native259526.1、focus259591.1、Torch.2、structure.4、packaging.6；hostcpp.7两失败保留，255417.3只按同header/未变函数复用。原smoke失败/.45取消、KI-TEST-020保留。本次验收登记C35/L2+2，B最新L1=129、原82历史/performance及其他组不变；下游发布以包含本证据的main提交为准，不宣称整框架全绿、默认安装或整库支持。见[证据](../support/evidence/c-training-originals-l2-20261212.md)。
 
+259544.0保留FAILED1:0：真实梯度保真未过(206/393逐字节一致)，同mask参考下模型logits差0.0625；CE同输入原算子已对齐。精确aa853的TorchCUDA Core234通过，structure1575通过/5基线失败/4跳过。下一分类层原配置边界259756.0(qh04,1GPU)运行，Native模型/完整108行GEMM复现。官方42完整/66剩余不变。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
