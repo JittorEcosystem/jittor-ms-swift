@@ -412,6 +412,8 @@ Omni 元数据修复已发布，实际处理器及原图预处理通过；256664
 
 Qwen3 K RMSNorm的Native256662.0／Jittor256672.0实际中间值均通过原参考门禁：关键均值与inverse差1FP32ULP，经BF16中点舍入产生2个输出差值，不据此改RMSNorm。Native SiLU256686.0同输入对照另定位预热模块快捷路径的额外舍入，最小公共分派修复正在定向回归；诊断不计L2。见[实际算子证据](../support/evidence/a-qwen3-knorm-internals-20261212.md)。
 
+Omni 构造dtype15项、数学委托放置12项和cat放置13项组件已通过，均单RTX4090、零跳过/回退；257912.4与258313.4原图原例仍因不同设备边界失败，原断言保留，不增官方或完整节点计数。见[组件验收及原例边界](../support/evidence/b-omni-placement-components-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
