@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 202 | 101 | 101 | 128 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 129 | 70 | 4 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -29,7 +29,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 128 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 129 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -105,6 +105,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/b-omni-vision-original-l1-20261212.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [Reviewed evidence](../support/evidence/b-hf-original-consistency-l1-20261212.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -335,7 +336,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 128, L2 70, L3 4, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 129, L2 70, L3 4, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -428,6 +429,8 @@ Qwen3 Native Flash versus Candidate cuDNN provider selection is verified: forced
 259111.0 isolates a Flash external-boundary layout bug: input contiguity alone reduces49017differences to1with unchanged logical inputs. The BF16 residual and failed L2 remain; public-boundary repair is under validation in259191.0.
 
 BF16 LayerNorm repeatability is repaired: six core specifications259199.1 and two actual norms259199.2 pass. Layer259199.4 is stable but still has four elements outside original tolerance; official259210.1 still fails text equality. Official counts stay unchanged. See [repair and boundaries](../support/evidence/b-hf-bf16-layernorm-stages-20261212.en.md).
+
+HF original259309.5 passes SDK/HF text equality (one GPU,one pass/no skips,zero fallbacks),adding only candidate L1. Repetitive candidate text still differs from Native;numerical L2 and complete acceptance remain open. See [consistency L1 and boundaries](../support/evidence/b-hf-original-consistency-l1-20261212.en.md).
 
 <a id="unit-execution-train"></a>
 

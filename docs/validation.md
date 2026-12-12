@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 202 | 101 | 101 | 128 | 70 | 4 | 20 |
+| 634 | 202 | 101 | 101 | 129 | 70 | 4 | 20 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -29,7 +29,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 128 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 129 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -105,6 +105,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [复核证据](../docs/validation-b-mini4b-phi3-l1-20261210.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [复核证据](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [复核证据](../support/evidence/b-omni-vision-original-l1-20261212.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [复核证据](../support/evidence/b-hf-original-consistency-l1-20261212.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -335,7 +336,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 128, L2 70, L3 4, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 129, L2 70, L3 4, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -428,6 +429,8 @@ Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制
 259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，公共边界修复仍在259191.0验证。
 
 BF16 LayerNorm稳定性修复：259199.1六种核心规格和259199.2两处真实Norm均通过；259199.4整层稳定但仍4元素超原容差，259210.1官方文本断言仍失败。官方计数不增加。见[修复与边界](../support/evidence/b-hf-bf16-layernorm-stages-20261212.md)。
+
+HF原例259309.5的SDK/HF文本相等断言已通过（1GPU、1passed/0skip、零回退），仅增加候选L1。候选重复文本仍不同于Native，数值L2和完整节点未通过。见[一致性L1及边界](../support/evidence/b-hf-original-consistency-l1-20261212.md)。
 
 <a id="unit-execution-train"></a>
 
