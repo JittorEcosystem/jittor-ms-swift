@@ -15,8 +15,6 @@ The 258537 source gates are separate: Native Core has 130 passes, 1 failure, 10 
 
 The source repair changes only the cuDNN metadata support probe from random to zero inputs, preserving training RNG and attention math. [Personal-branch commit aac680c](https://github.com/King-Wood-Shen/jittor/commit/aac680cfa6941e2beea08ee1b2ae6b90cb9b2417) is published with exact remote readback; it is not merged into Core main. This does not establish classification gradient fidelity or L2.
 
-Next, trace actual training attention forward/recompute/backward calls using the unprofiled controls' forward/loss/RNG as fidelity gates, then isolate backward repeatability. Qwen3 requires selected-path and intermediate-precision evidence; ideal FP64 output does not replace original acceptance criteria.
-
 See the [machine summary and external receipt hashes](a-operator-localization-20261212.json). Raw arrays, full logs and caches remain outside the repository. Historical failures/timeouts remain recorded; timing is for scheduling only.
 
 Subsequent single-GPU diagnostics add no official acceptance:
@@ -34,3 +32,9 @@ Subsequent single-GPU diagnostics add no official acceptance:
 258961.0 failed before training because the observer compared GPU-prefixed NVML UUID text to unprefixed Torch UUID text; zero training steps ran. V2 canonicalizes UUIDs while retaining strict driver/NVML/runtime identity checks. The original 196 random masks had no exact cross-backend matches. The stochastic-input-conditioned reference still differs, so the old gradient mismatch cannot be attributed directly to the observer or cuDNN.
 
 The candidate CE fix protects the existing public native FP32 arithmetic and remains under isolated-source validation, including three-row mean reduction and backward inside AMP. The Flash follow-up first reproduces the old bad output and then varies only backend input contiguity; production dispatch stays pending that causal evidence. Passed stages are reused and original assertions and tolerances remain intact.
+
+259111.0 (qh04, 1×4090) establishes the Flash layout cause: default and observed paths each reproduce the old bad output exactly. Changing only backend inputs to `contiguous().clone()` preserves logical Q/K/V bytes and reduces Native differences from 49017/53248 to 1/53248, maximum 0.0001220703125, with zero fallback. The old observer failure and large numerical mismatch remain recorded. All 28 archived compiled files, totaling18,426,248bytes, pass SHA256 checks; copying assets does not certify portability. The remaining BF16 difference receives no L2 credit.
+
+259153.0 (qh04, 1×4090) completes six real2×2functional/module cases and24native AMP checks with the candidate CE guard. Full loss and gradient arrays match no-AMP controls for2/3rows, FP32/BF16, none/sum/mean and backward inside/outside AMP; fallback is zero. The subsequent loss suite reports4passed/11skipped. The new regression had been skipped inside the external-Torch-dependent class and has now been moved to an independent class for actual execution. Combined weight-plus-ignore coverage does not establish full coverage of distinct retained class weights.
+
+Combined candidate813783e is under validation in259191.0 on one4090 at qh04; it has no terminal acceptance yet. The0GPU/4CPU source-regression request was rejected by cluster resource policy without a Job; shared-source CPU verification remains incomplete. Next, finish the independent CE and noncontiguous GQA regressions, frozen Flash replay and relevant source gates, then publish their scoped actual results.

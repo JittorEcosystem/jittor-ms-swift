@@ -102,6 +102,20 @@
       "Step": "259057.0",
       "GPU_count": 1,
       "state": "COMPLETED 0:0"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-flash-input-259111-terminal-20261212.json",
+      "SHA256": "dd19cdecb19751e80780d458b4073491ae0de1d1874830f85e47b9ec83974bdd",
+      "Step": "259111.0",
+      "GPU_count": 1,
+      "state": "FLASH_INPUT_LAYOUT_CAUSAL_BUG_IDENTIFIED_ONE_BF16_RESIDUAL_RETAINED"
+    },
+    {
+      "receipt": "desktop-A146-cls-ce-opmath-259153-terminal-20261212.json",
+      "SHA256": "98c20b645ad6488946bb85f557ead2692484bd3cc0f7c2109f93f147b316719f",
+      "Step": "259153.0",
+      "GPU_count": 1,
+      "state": "COMPLETED0:0"
     }
   ],
   "source_publication": {
@@ -196,7 +210,17 @@
         ]
       ],
       "diagnostic_only": true,
-      "CE_FP32_opmath_fix": "Candidate6f234a8 under validation, not published or accepted"
+      "CE_FP32_opmath_fix": "Candidate6f234a8 passes scoped CUDA259153 diagnostics; public-source broader validation remains pending, no official L2"
+    },
+    "259153": {
+      "Step_state": "COMPLETED0:0",
+      "real2x2_functional_module_cases": 6,
+      "native_2_3row_AMP_invariance_cases": 24,
+      "all24_loss_and_gradient_exact_to_noAMP": true,
+      "loss_suite_passed": 4,
+      "loss_suite_skipped": 11,
+      "independent_new_regression_pending": true,
+      "fallback_count": 0
     }
   },
   "qwen3": {
@@ -236,7 +260,37 @@
       "elements": 53248,
       "max_abs": 0.5224609375,
       "bridge_accepted": false
+    },
+    "259111": {
+      "Step_state": "COMPLETED0:0",
+      "old_bad_output_reproduced_default_and_observed": true,
+      "logical_QKV_values_unchanged": true,
+      "only_variant": "backend inputs contiguous().clone()",
+      "different_from_Native_before": 49017,
+      "different_from_Native_after": 1,
+      "elements": 53248,
+      "max_abs_after": 0.0001220703125,
+      "fallback_count": 0,
+      "compiled_assets_files": 28,
+      "compiled_assets_bytes": 18426248,
+      "all_archive_SHA256_verified": true,
+      "portable_runtime_certified": false,
+      "L2_pass": false
     }
   },
-  "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published."
+  "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
+  "source_candidate_validation": {
+    "commit": "813783ec927854e26058932fe4a2efcd88dee2aa",
+    "changes": [
+      "Native CE stable opmath guard",
+      "SDPA-to-externalFlash BSHD input contiguous storage"
+    ],
+    "Job": "259191",
+    "Step": "259191.0",
+    "GPU_count": 1,
+    "state": "RUNNING_NOT_ACCEPTED",
+    "Core_main_merged": false,
+    "official_pass_added": false,
+    "CPU_source_gate": "0GPU4CPU request rejected by Slurm resource policy, no Job; no CPU pass"
+  }
 }

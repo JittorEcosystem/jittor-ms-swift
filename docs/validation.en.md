@@ -425,6 +425,8 @@ PIL factory placement is repaired: Native258957.2 and candidate258957.3 pass12 c
 
 Qwen3 Native Flash versus Candidate cuDNN provider selection is verified: forced-cuDNN Native matches all53248Candidate values, without replacing the original reference. The Jittor Flash BF16 bridge warmup still differs in49017values and has not passed. See[continuing first-error evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
+259111.0 isolates a Flash external-boundary layout bug: input contiguity alone reduces49017differences to1with unchanged logical inputs. The BF16 residual and failed L2 remain; public-boundary repair is under validation in259191.0.
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
@@ -466,6 +468,8 @@ Corrected effective-greedy257281.0(one4090) passes original Native/Jittor assert
 December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
 A follow-up: the Native frozen-mask self-check reproduced995 records exactly; real2×2 CE differs under AMP in forward and gradients, and public FP32 arithmetic protection is under validation. Complete structure:1575passed/5failed/4skipped, no full-library certification.42complete/66remaining are unchanged.
+
+The public CE opmath guard passes24scoped CUDA diagnostics in259153.0; official L2 remains open. Independent new regression and source gates are running in259191.0; preparation and running jobs receive no acceptance credit.
 
 <a id="unit-execution-utils"></a>
 

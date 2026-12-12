@@ -425,6 +425,8 @@ PIL工厂设备归属已修复：Native258957.2和修后258957.3各12项通过�
 
 Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制 cuDNN 的 Native 全53248值等 Candidate，但原参考不替换。Jittor Flash BF16 桥接 warmup 仍有49017值不同，数值未通过。见[持续首错证据](../support/evidence/a-operator-localization-20261212.md)。
 
+259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，公共边界修复仍在259191.0验证。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
@@ -466,6 +468,8 @@ A组采集范围更正：已在无GPU最小复现中证明generate包装器丢�
 12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
 
 A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 CE 在 AMP 下出现前向与梯度差异，公共 FP32 计算保护仍在验证。完整 structure 为1575通过/5失败/4跳过，不授全库认证。完整42、剩余66不变。
+
+259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；独立新回归和相关源码门禁在259191.0执行，预检/在途不计通过。
 
 <a id="unit-execution-utils"></a>
 
