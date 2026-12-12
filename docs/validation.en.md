@@ -474,7 +474,7 @@ December12 localization: cuDNN support-probe RNG side effects are repaired with 
 
 A follow-up: the Native frozen-mask self-check reproduced995 records exactly; real2×2 CE differs under AMP in forward and gradients, and public FP32 arithmetic protection is under validation. Complete structure:1575passed/5failed/4skipped, no full-library certification.42complete/66remaining are unchanged.
 
-The public CE opmath guard passes24scoped CUDA diagnostics in259153.0; official L2 remains open. 259191.0 ended TIMEOUT with its scoped regressions passed. Descendant566fd88 in259392.0 passes8CUDAsoftmax regressions, CPU nativeCE1pass and TorchCUDA Core231pass; structure remains pending. Native publicCE AMP uses narrow log-softmax/FP32NLL; new compatibility bridge is prepared, not accepted. Draft sourcePRs6/7 are unmerged;42complete/66remaining unchanged.
+The public CE opmath guard passes24scoped CUDA diagnostics in259153.0; official L2 remains open. 259191.0 ended TIMEOUT with its scoped regressions passed. Descendant566fd88 in259392.0 passes8CUDAsoftmax regressions, CPU nativeCE1pass and TorchCUDA Core231pass; structure collection failed because the external runner cwd cannot resolve benchmarks.asv (1573collected/0executed); next publicCE bridge Job259475 requests1GPU and is pendingPriority without an actualStep. Native publicCE AMP uses narrow log-softmax/FP32NLL; new compatibility bridge is prepared, not accepted. Draft sourcePRs6/7 are unmerged;42complete/66remaining unchanged.
 
 <a id="unit-execution-utils"></a>
 

@@ -474,7 +474,7 @@ A组采集范围更正：已在无GPU最小复现中证明generate包装器丢�
 
 A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 CE 在 AMP 下出现前向与梯度差异，公共 FP32 计算保护仍在验证。完整 structure 为1575通过/5失败/4跳过，不授全库认证。完整42、剩余66不变。
 
-259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；259191.0终态TIMEOUT且局部回归已通过。后继566fd88的259392.0通过8条CUDAsoftmax回归、CPU nativeCE1条与TorchCUDA Core231条，结构检查仍在进行。Native公开CE AMP实际为窄log-softmax加FP32NLL；公共接口桥接另行待验。源码草稿PR6/7未合Core主分支，完整42／剩余66不变。
+259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；259191.0终态TIMEOUT且局部回归已通过。后继566fd88的259392.0通过8条CUDAsoftmax回归、CPU nativeCE1条与TorchCUDA Core231条，最终结构收集因运行器工作目录找不到benchmarks.asv而失败，1573收集/0执行；下一公共CE接口对照Job259475申请1卡、Priority排队，尚无实际Step。Native公开CE AMP实际为窄log-softmax加FP32NLL；公共接口桥接另行待验。源码草稿PR6/7未合Core主分支，完整42／剩余66不变。
 
 <a id="unit-execution-utils"></a>
 

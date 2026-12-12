@@ -41,6 +41,6 @@
 
 259233.0（qh17，1×4090）逐字节复现旧 Native 六种 loss/梯度，确认固定 Torch 2.11 的实际 AMP 链为窄 BF16 log-softmax、FP32 NLL、窄 BF16 log-softmax backward。259290.0（qh06，1×4090）保留数值失败：F32 对照严格相同，但 BF16 首错位于 CUDA register log-softmax 的提前窄类型舍入，独立于 ambient AMP。参考版本和容差均未替换。
 
-259392.0（qh04，1×4090）验证 CUDA softmax 候选 `566fd88`：新增 3 项、相邻 5 项回归通过且无跳过；6 种受控公开 log-softmax/NLL 组合的 loss、dtype 与完整梯度全部严格等 Native，fallback 0；Torch CUDA Core 231 项通过。相同分配内，未改变的 native CE 源码在真实 CPU 张量和 use_cuda=0 下完成 1 通过、0 跳过、fallback 0，解除旧零 GPU 申请失败造成的执行缺口；这不是无 CUDA 构建验证。结构检查仍在进行，不能计通过。softmax 源码已发布为[草稿 PR #7](https://github.com/King-Wood-Shen/jittor/pull/7)，未合入 Core 主分支。
+259392.0（qh04，1×4090）验证 CUDA softmax 候选 `566fd88`：新增 3 项、相邻 5 项回归通过且无跳过；6 种受控公开 log-softmax/NLL 组合的 loss、dtype 与完整梯度全部严格等 Native，fallback 0；Torch CUDA Core 231 项通过。相同分配内，未改变的 native CE 源码在真实 CPU 张量和 use_cuda=0 下完成 1 通过、0 跳过、fallback 0，解除旧零 GPU 申请失败造成的执行缺口；这不是无 CUDA 构建验证。作业最终 FAILED2:0：结构收集在外部证据工作目录找不到 benchmarks.asv，1573 项收集、0 项执行。离线模块查找已证实改从 Core 根目录执行即可解析该包；后续源码门按此修复运行入口。局部已过结果保留，结构未通过。softmax 源码已发布为[草稿 PR #7](https://github.com/King-Wood-Shen/jittor/pull/7)，未合入 Core 主分支。
 
-分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照入口已准备，尚未验收。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。
+分类 L2 仍缺公共 CE autocast 路径与真实训练对照。独立候选 `aa853ac` 只给窄类型 CUDA autocast、硬标签且 label_smoothing=0 接入已证实的算子组合，functional 与模块共用公开接口，权重保留 buffer；原生 CE 默认算术不变。短单卡对照已提交 Job259475，申请 1 GPU，PENDING/Priority，尚无实际 Step，未验收。42 完整项／66 剩余项保持不变，诊断和局部源码回归不计官方通过。
