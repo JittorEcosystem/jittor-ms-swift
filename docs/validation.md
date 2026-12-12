@@ -417,6 +417,8 @@ Omni 构造dtype15项、数学委托放置12项和cat放置13项组件已通过�
 
 Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回退），默认/jinja共四个输入与生成序列均逐token匹配Native256447.0。原dtype、audio/talker/token2wav、配置与断言保留，仅补候选L1；独立logits L2、默认安装与完整节点仍缺。见[原例L1证据](../support/evidence/b-omni-vision-original-l1-20261212.md)。
 
+12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
@@ -454,6 +456,8 @@ SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部1310
 A组采集范围更正：已在无GPU最小复现中证明generate包装器丢失签名，使Swift遗漏use_model_defaults=False并将Qwen3原greedy路径改为模型默认采样；相关失败不能归因生产原例回归。已保留全部旧记录，修复签名并核验最终生效模式后再采缺项。Guard256940.0rawforward仍103516个logits超原容差，原L1/L4复用。完整42、剩余66不变。见[实验回执和更正](../support/evidence/a-gpu-unit-runtime-journal-20261212.md)。
 
 修正后实际greedy的257281.0（单4090）通过Native/Jittor原断言与Jittor观察器保真门禁，399参数身份一致；首个13-token prefill仍有87418/151936份logits超诊断界限，最大差0.3125，后续存在前缀分叉。Job保留FAILED21:0，不授L2或新增计数，完整42／剩余66。见[真实模式参考](../support/evidence/a-qwen3-greedy-reference-20261212.md)。
+
+12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
 
 <a id="unit-execution-utils"></a>
 

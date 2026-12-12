@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "scope": "A146 task-local diagnostics, Swift ff512877; no new official L2 or L4",
+  "A_complete": 42,
+  "A_remaining": 66,
+  "official_pass_added": false,
+  "receipts": [
+    {
+      "receipt": "desktop-A146-cls-real-258462-terminal-20261212.json",
+      "SHA256": "d043ddfc49182dbcc84a14c402eb1ab0c833aa746c2c384931c642652b7b3ac2",
+      "Step": "258462.0",
+      "GPU_count": 1,
+      "state": "FAILED_OBSERVER_FIDELITY"
+    },
+    {
+      "receipt": "desktop-A146-cls-control-258537-terminal-20261212.json",
+      "SHA256": "973e345b3b4720bfc1c18d22730c2404f43c7b771d0bc2e60a7507213903dc04",
+      "Step": "258537.0",
+      "GPU_count": 1,
+      "state": "TIMEOUT0:15"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-true-prefill-258466-terminal-20261212.json",
+      "SHA256": "ee0328d86cdac3fa7a1c28f193ad3846ef8ecf91bf3920da77a9012f9816e628",
+      "Step": "258466.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-block1-258519-terminal-20261212.json",
+      "SHA256": "699406514aaf2795926bb2475c98adb13409cca74379f02d952bf834052dfd19",
+      "Step": "258519.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_ATTENTION_CORE_FIRST_DIFFERENCE"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-attention-core-258611-terminal-20261212.json",
+      "SHA256": "481123e6a869f0747240fca98e3d2ca48b49d86564190b45fdf69858a9b06132",
+      "Step": "258611.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_SDPA_OUTPUT_FIRST_DIFFERENCE"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-attention-core-258806-terminal-20261212.json",
+      "SHA256": "909199ff4cd8585bc3eedea225203118d81554cab133a48a2e045b68d3187e45",
+      "Step": "258806.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_NATIVE_LAYOUTS_EXACT_FLASH_BACKEND_IDENTIFIED"
+    }
+  ],
+  "source_publication": {
+    "commit": "aac680cfa6941e2beea08ee1b2ae6b90cb9b2417",
+    "branch": "support-unit-a-cudnn-probe-rng-20261212",
+    "remote": "https://github.com/King-Wood-Shen/jittor",
+    "readback_commit": "aac680cfa6941e2beea08ee1b2ae6b90cb9b2417",
+    "Core_main_merged": false,
+    "scope": "cuDNN support metadata probe uses zeros instead of RNG-consuming randn; two regression tests; no attention math/tolerance edits",
+    "CUDA_regressions_Step": "258462.0",
+    "CUDA_passed": 4,
+    "CUDA_skipped": 0
+  },
+  "classification": {
+    "node_id": "tests/train/test_cls.py::test_llm",
+    "258462": {
+      "cuDNN_probe_RNG_offset_before": 2048,
+      "cuDNN_probe_RNG_offset_after": 0,
+      "exact_forward_loss_RNG": true,
+      "exact_gradients": 204,
+      "total_gradients": 393,
+      "differing_LoRA_B_gradients": 189
+    },
+    "258537": {
+      "unprofiled_control_pairs_exact_gradients": [
+        204,
+        226
+      ],
+      "total_gradients": 393,
+      "forward_loss_RNG_exact": true,
+      "diagnostic_completed": true,
+      "Step_state": "TIMEOUT 0:15",
+      "Core_native": {
+        "passed": 130,
+        "failed": 1,
+        "skipped": 10,
+        "xfailed": 2,
+        "failure": "tests/core/test_array.py::TestArray::test_array_migrate"
+      },
+      "Core_torch": {
+        "passed": 231,
+        "exit_code": 0
+      },
+      "structure": "Incomplete at timeout with failures observed; no final summary"
+    },
+    "L2_pass": false
+  },
+  "qwen3": {
+    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+    "258466_first_difference": "block01, embedding and block00 exact",
+    "258519_first_difference": "self_attn.o_proj input: 3/53248 BF16 values",
+    "258611": {
+      "all_actual_SDPA_input_values_exact": true,
+      "actual_kwargs_equal": true,
+      "Q_V_strides_differ": true,
+      "SDPA_output_different_values": 3,
+      "SDPA_output_elements": 53248,
+      "max_abs": 0.0001220703125
+    },
+    "258806": {
+      "all_12_Native_layout_runs_match_Native": true,
+      "all_12_match_candidate": false,
+      "profiler_preserves_original_output": true,
+      "selected_ATen_operator": "aten::_scaled_dot_product_flash_attention",
+      "layout_alone_explains_difference": false
+    },
+    "L2_pass": false
+  },
+  "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published."
+}

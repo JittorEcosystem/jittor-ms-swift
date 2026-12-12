@@ -12,3 +12,6 @@ Of 634 collected cases, 202 are fully accepted, including 101 CUDA cases and 101
 | GOT-OCR 2.0 vision template | The native baseline `248066.0` passed. The Jittor run will check vision LayerNorm before executing the original test. | `257961`, pending, one GPU requested |
 
 The four jobs had no GPU allocation in the initial snapshot; Group A terminal results and its current pending job are updated above. Other groups retain their own snapshot and are not presented as live status. This update adds no acceptance credit.
+
+
+Group A adds source repair regressions and actual operator localization; classification/Qwen3 L2 remain open and complete42/remaining66 are unchanged. See [staged boundaries](../support/evidence/a-operator-localization-20261212.en.md).

@@ -417,6 +417,8 @@ Omni passed 15 construction-dtype, 12 delegate-placement, and 13 cat-placement c
 
 Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 skips, zero fallbacks). All four default/jinja input and generated sequences match Native 256447.0 token by token. Original dtypes, audio/talker/token2wav, configuration and assertions remain intact. Only candidate L1 increases; independent logit L2, default installation and complete-node acceptance remain open. See [original-case L1 evidence](../support/evidence/b-omni-vision-original-l1-20261212.en.md).
 
+December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
@@ -454,6 +456,8 @@ December12 beta3aggregation complete-stage audit reuses253799.0originals and acc
 GroupAcollection correction:noGPUreproduction proves generate wrappers lost signatures,hidingSwiftuse_model_defaults=Falseand changingQwen3originalgreedyto model sampling defaults.Affected failures cannot establish production-original regression.Old records remain;preserve signatures/verify effective mode before collecting missing phases.Guard256940.0directrawforward retains103516logits outside originaltolerance;L1/L4reused.Complete42/remaining66unchanged.See[journal/correction](../support/evidence/a-gpu-unit-runtime-journal-20261212.en.md).
 
 Corrected effective-greedy257281.0(one4090) passes original Native/Jittor assertions and Candidate observer/control fidelity. All399parameters match; first13tokenprefill still fails diagnostic numerical bounds (87418/151936,maxabs0.3125), and later prefixes diverge. JobFAILED21:0/noL2ornewcounts; complete42/remaining66. See[actual-mode reference](../support/evidence/a-qwen3-greedy-reference-20261212.en.md).
+
+December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
 <a id="unit-execution-utils"></a>
 
