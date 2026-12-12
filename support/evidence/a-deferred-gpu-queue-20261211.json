@@ -104,7 +104,9 @@
     "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5",
     "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c",
     "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962",
-    "desktop-A146-qwen25-1m-readiness-20261213.json": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6"
+    "desktop-A146-qwen25-1m-readiness-20261213.json": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6",
+    "desktop-A146-cls-single-row-bias-grad-260328-terminal-20261213.json": "f6e8f69d5e1cbbb58f3a03776b0c729c811d686b8ca7922af339d3486425921b",
+    "desktop-A146-candidate-loaded-cublas-260328-20261213.json": "5100167aeae98cd2474d24d54d57635aef4bea6c0230dd28539ff4e6c6fe8b24"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -1267,33 +1269,69 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260328",
-    "Step": "260328.0",
+    "Job": "260346",
+    "Step": "260346.0",
     "actual_GPU_count": 1,
     "requested_GPU_count": 1,
-    "state": "RUNNING_UNCHANGED_SOURCE_SINGLE_ROW_BIAS_GRAD_ISOLATION",
+    "state": "RUNNING_SINGLE_ROW_BACKWARD_BOUNDARY",
     "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
     "node_id": "tests/train/test_cls.py::test_llm",
-    "official_acceptance": false,
-    "readonly_library_identity_helper_Step": "260328.1",
-    "readonly_helper_GPU_count": 0
+    "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260275.0",
+    "Step": "260328.0",
     "GPU_count": 1,
-    "state": "FAILED_SINGLE_ROW_BIAS_GRADIENT_REGRESSION",
-    "production3_Native_SHA_exact": true,
-    "vendor_regressions": {
-      "passed": 3,
-      "failed": 1,
-      "skipped": 0,
-      "passed_nodes": [
-        "test_checkpoint_forward_and_recompute_keep_identical_policy",
-        "test_module_replay_recaptures_when_reduction_policy_changes",
-        "test_policy_switch_and_restore_does_not_reuse_a_different_source"
-      ],
-      "failed_node": "test_functional_module_forward_and_all_requested_leaf_gradients"
-    },
+    "state": "COMPLETED_RAW_FOLDED_EXACT_WRAPPER_SINGLE_ROW_DB_DEFECT_RETAINED",
+    "cases": [
+      {
+        "rows": 1,
+        "direct_folded": [
+          {
+            "dw": true,
+            "db": true
+          },
+          {
+            "dw": true,
+            "db": true
+          }
+        ],
+        "unfolded": {
+          "dw": true,
+          "db": true
+        },
+        "public_wrapper": {
+          "dx": true,
+          "dw": true,
+          "db": false
+        },
+        "wrapper_db_SHA256": "e52c3c224500f99cc52d7ef141ea3f3e466131818937491e325ad5e34102cd9b",
+        "wrapper_db_max_abs": 1.125
+      },
+      {
+        "rows": 32,
+        "direct_folded": [
+          {
+            "dw": true,
+            "db": true
+          },
+          {
+            "dw": true,
+            "db": true
+          }
+        ],
+        "unfolded": {
+          "dw": true,
+          "db": true
+        },
+        "public_wrapper": {
+          "dx": true,
+          "dw": true,
+          "db": true
+        },
+        "wrapper_db_SHA256": "209980c0fe860d519f7d8fa6057dfd3ed10a7b33344abd7ccd830b2fd36e7c6b",
+        "wrapper_db_max_abs": 0.0
+      }
+    ],
     "official_acceptance": false
   },
   "acceptance_count_change_details": {

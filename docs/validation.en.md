@@ -503,6 +503,8 @@ C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, 
 
 260275.0 (qh04, one RTX4090) ended FAILED1:0. Shared candidate07b05bb made all three real Q/K/V projections SHA-identical to Native, fallback0. New CUDA regressions reported3passed/1failed/0skipped: checkpoint recomputation, backend-policy switching and warm-module graph recapture passed. The first error was the single-row bias gradient:64/64 values differed,max_abs1.125 versus expected1. The cause is not yet assigned to raw folded BGRADB, the wrapper or readback. Real Trainer and later Core/native graph-replay gates did not start.260328 retains the source and isolates rows1/32 folded/unfolded/public-F backward, requesting one GPU; currently Priority-pending with no actual Step. Failures remain and passed stages are reused. No officialL2 is awarded;42complete/66remaining.
 
+260328.0 (qh04,one RTX4090) completed0:0 on unchanged07b05bb. Both direct folded repetitions and unfolded dW/db matched exact mathematical references forrows1/32. Public-F backward retained only the rows1db defect(max1.125);dx/dW were correct,and rows32 was entirelycorrect. Explicit device synchronization limits timing/lifecycle conclusions;this does not assign the cause toBGRADB. Readonly helper260328.1 allocated0GPUs;actual mapped libcublas/Lt.so.12 SHAs match the installed12.2.5.6 wheel RECORD,distinct from Native13.1. The823516825-byte matching cache is an asset only.260346 requests1GPU to observe actualg layout/dtype,returneddb andleafhandoff;passed projections/three regressions are reused. No officialL2;42complete/66remaining.
+
 
 <a id="unit-execution-utils"></a>
 

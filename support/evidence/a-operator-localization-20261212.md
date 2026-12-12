@@ -64,3 +64,5 @@
 260221.0（qh08，1×4090）完成任务局部首heuristic对照：先严格复现三条旧Candidate投影，再在Native已记录的1MiB预算下请求单个vendor heuristic，Q/K/V输出共221184值全部SHA等原Native260055，max差0，两种fallback均0。记录的Q为算法21/split-K2，K/V为21/split-K16，归约值4；各算法所需workspace663552字节。属性查询与偏好设置返回状态未单独记录，保留该证据限制，不把数值对齐外推为所有偏好或运行时一致。原始数组仅884736字节，耗时仅用于调度。公共修复尚待完整梯度与checkpoint重算验收，未授官方L2，完整42／剩余66不变。
 
 260275.0（qh04，1×4090）以FAILED1:0终止：共享候选07b05bb的三条真实Q/K/V投影全部SHA等Native，fallback0；新增CUDA回归3通过、1失败、0跳过，checkpoint重算、后端策略切换及模块热图重捕获已通过。首错在单行输入的bias梯度，64/64值不同、最大差1.125，期望为1；尚未将根因归到原始folded BGRADB、包装层或读回。真实Trainer与后续Core/原生graph-replay门禁均未启动。260328保留原源码，只隔离rows1/32的folded、unfolded和公开F backward；申请1卡，当前Priority排队，尚无实际Step。原失败保留、已过阶段复用，不授官方L2，完整42／剩余66不变。
+
+260328.0（qh04，1×4090）COMPLETED0:0，原源码07b05bb未改。rows1/32的直接folded两遍与unfolded dW/db全部等精确数学参考；公开F backward仅rows1的db错误（max1.125），dx/dW正确，rows32三项均正确。此次显式全设备同步，不足以排除时序或生命周期问题，也不能把缺陷直接归为BGRADB。只读辅助260328.1分配0GPU，实际映射libcublas/Lt.so.12的SHA均匹配已安装12.2.5.6 wheel RECORD；Native13.1是独立环境。已归档823516825字节匹配缓存，仅算资产。260346申请1GPU，只观察真实g布局/dtype、回调返回db与叶子交接；原投影及3项回归不重跑。完整42／剩余66保持，不授官方L2。
