@@ -419,6 +419,8 @@ Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回�
 
 12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
 
+InternVL3.5-HF 的30项抗锯齿合约/38输出梯度已验收，258711.2原五patch处理器全部输入与Native逐字节一致；258711.3仍失败于原SDK/HF文本断言。组件不计官方通过，等级与完整节点计数不变。见[阶段证据](../support/evidence/b-hf-antialias-stages-20261212.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

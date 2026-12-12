@@ -419,6 +419,8 @@ Omni Step 258356.4 passed original image-case L1 (one RTX 4090, 1 passed / 0 ski
 
 December12 localization: cuDNN support-probe RNG side effects are repaired with four CUDA regressions passed; three unprofiled real-training controls still show gradient repeat differences. Qwen3 first difference is three BF16 SDPA values; all12 Native layout controls reproduce Native, excluding layout alone. Classification/Qwen3 L2 remain open, complete42/remaining66 unchanged. See [staged evidence](../support/evidence/a-operator-localization-20261212.en.md).
 
+InternVL3.5-HF passes30 antialias contracts/38 outputs and gradients; original five-patch processor258711.2 matches Native bitwise. Original258711.3 still fails the SDK/HF text assertion. Component evidence grants no official pass or count increase. See [staged evidence](../support/evidence/b-hf-antialias-stages-20261212.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
