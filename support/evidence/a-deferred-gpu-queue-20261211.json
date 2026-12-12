@@ -112,7 +112,8 @@
     "desktop-A146-cls-folded-bias-write-extent-260421-terminal-20261213.json": "e007f54a640185b2a04e755a2455ce14c870fa74772b5334fe81d74b6f52896b",
     "desktop-A146-nemotron-existing-stage-first-over-tolerance-20261213-v1.json": "bfbca84fc1b656d39006ac1bdda0567d0dec2cfa45d1d5e4ab5e1c59a44103d5",
     "desktop-A146-nemotron-layer21-readonly-readiness-20261213-v1.json": "9d4677471b0d894b62daabac0f499f1d0b19b46b977219065e02cc767b73f84c",
-    "desktop-A146-cls-single-row-grad-fix-260458-terminal-20261213.json": "2ce61182ed0222bf03a3329e5667ca5efb56e0034e15a2d725609f5736c8c757"
+    "desktop-A146-cls-single-row-grad-fix-260458-terminal-20261213.json": "2ce61182ed0222bf03a3329e5667ca5efb56e0034e15a2d725609f5736c8c757",
+    "desktop-A146-cls-nested-replay-fix-260481-terminal-20261213.json": "2740bdec313585cd315fd4d70224d9ebecc98814d9a6da28a686c4be448f0a90"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -671,9 +672,9 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260458.0",
-        "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED",
-        "next_Job": "260481",
+        "Step": "260481.0",
+        "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN",
+        "next_Job": "260509",
         "candidate_source": "448c771"
       }
     },
@@ -1292,21 +1293,21 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260481",
-    "Step": "260481.0",
+    "Job": "260509",
+    "Step": "260509.0",
     "actual_GPU_count": 1,
     "requested_GPU_count": 1,
-    "state": "RUNNING_QH04_NESTED_REPLAY_FIX_THEN_REAL_TRAINING",
+    "state": "RUNNING_QH04_NESTED_REPLAY_FIX_V2",
     "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
     "node_id": "tests/train/test_cls.py::test_llm",
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260458.0",
+    "Step": "260481.0",
     "GPU_count": 1,
-    "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED",
-    "passed_source_nodes": 6,
-    "failed_source_nodes": 1,
+    "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN",
+    "paired_arms_executed": 0,
+    "new_tests_executed": 0,
     "real_Trainer_started": false,
     "official_acceptance": false
   },

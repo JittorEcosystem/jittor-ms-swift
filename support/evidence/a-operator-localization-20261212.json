@@ -280,6 +280,13 @@
       "Step": "260458.0",
       "GPU_count": 1,
       "state": "SINGLE_ROW_GRAD_FIXED_TARGETED_GATES_PASS_NESTED_GUARD_FAILED_TRAINER_NOT_STARTED"
+    },
+    {
+      "receipt": "desktop-A146-cls-nested-replay-fix-260481-terminal-20261213.json",
+      "SHA256": "2740bdec313585cd315fd4d70224d9ebecc98814d9a6da28a686c4be448f0a90",
+      "Step": "260481.0",
+      "GPU_count": 1,
+      "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN"
     }
   ],
   "source_publication": {
@@ -1350,6 +1357,29 @@
       "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
       "old_call_SHA256": "ef6dc85ae82bc0a7485d1775f771b199c100ebea6fb409d526bf6c3f69635e45",
       "scope": "Paired old/fixed dependency capture,failednestedguard,newinputdependency;then actualTrainer twoarms196masks",
+      "official_acceptance": false
+    },
+    "260481": {
+      "Step": "260481.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "state": "COLLECTOR_TORCH_PRESENCE_PRECONDITION_INVALID_NO_NUMERICAL_RUN",
+      "paired_arms_executed": 0,
+      "new_tests_executed": 0,
+      "real_Trainer_started": false,
+      "official_acceptance": false,
+      "first_error": "Collector wrongly equated torch presence with non-native Jittor API; no paired arms/tests/Trainer ran."
+    },
+    "next_nested_replay_fix_v2": {
+      "Job": "260509",
+      "Step": "260509.0",
+      "requested_GPU_count": 1,
+      "actual_GPU_count": 1,
+      "state": "RUNNING_QH04",
+      "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+      "original_startup_preserved": true,
+      "gate": "Verifyactual native Module/GraphReplay identity andlogexistingTorchrootowner;strict oldbad/newexact numeric pairing unchanged",
       "official_acceptance": false
     }
   },
