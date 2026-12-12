@@ -1,0 +1,72 @@
+{
+  "node_id": "tests/train/test_cls.py::test_llm",
+  "actual_Step": "257893.0",
+  "GPU_count": 1,
+  "device": {
+    "job": "257893",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "2",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "Slurm_state": "FAILED",
+  "exit_code": "1:0",
+  "first_failure_stage": "task-observer same-backend CUDA RNG fidelity",
+  "environment_bootstrap_passed": true,
+  "first_shape": [
+    2,
+    54,
+    1536
+  ],
+  "first_grad_enabled": false,
+  "baseline_observed_baseline_output_exact": true,
+  "CPU_RNG_end_exact": true,
+  "CUDA_RNG_end_exact": false,
+  "baseline_CUDA_offset": 165888,
+  "observed_CUDA_offset": 497664,
+  "source_native_RNG_encoding_hashes": [
+    {
+      "seed": 20261212,
+      "offset": 0,
+      "SHA256": "2d0805005ee0fe145a557c8070d85d0e4c363900a89e02b7b7a344ea7624d1ff"
+    },
+    {
+      "seed": 20261212,
+      "offset": 165888,
+      "SHA256": "f534cf0f4882ac49da000e9dbc2b02cf0c36e5c9386c07978b6ea7626ac9513a"
+    },
+    {
+      "seed": 20261212,
+      "offset": 331776,
+      "SHA256": "473349d8a99611d72c39fe4b388264b3a256c0b38736bc627a706d09d010a1a8"
+    },
+    {
+      "seed": 20261212,
+      "offset": 497664,
+      "SHA256": "0f585b8764119c47fc4a8ff7f6269c466345f9c07837df3ec5365036b6348e36"
+    }
+  ],
+  "actual_return_events": 2,
+  "actual_event_callers": "original nn.modules.dropout.Dropout.execute -> original functional.dropout, twice",
+  "source_context": "Second repeated top-level no_grad module call engages default auto_graph_replay. Original LoRA Dropout calls are nested; this isolated probe context is not equivalent. Retaining actual mask graphs during attempted capture is a candidate mechanism for extra RNG work, not a production dropout-math finding.",
+  "minimal_task_repair": "Fresh stateless Dropout per baseline/observed/baseline arm; p, shapes, dtype, train/no-grad semantics, RNG restore and exact fidelity criteria unchanged. Preserve default graph-replay flags and assert no replay created.",
+  "repair_GPU_verified": false,
+  "new_Job": "257962",
+  "new_actual_Step": null,
+  "new_actual_GPU_count": null,
+  "new_requested_GPU_count": 1,
+  "new_state": "PENDING/Priority",
+  "external_terminal_receipt_SHA256": "8274c4f79ce3280d8480dbc835fef79f8cf77c455b722bd8442ae3477d18233c",
+  "new_official_acceptance": false,
+  "A_complete": 42,
+  "A_remaining": 66
+}

@@ -643,7 +643,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_llm",
       "queue_disposition": "deferred_incomplete",
-      "recorded_condition": "Storage/inodes and atomic writes recovered; old257328terminal reconciled. Normal retry257893submitted with identical verifiedv2payload,one4090requested;PENDING/Priority,noactualStep/GPUallocationyet. Same-backend mask observer fidelity and196actualcheckpointmaskcoverage still pending; no original rerun or official credit.",
+      "recorded_condition": "257893.0one4090FAILED1:0: outputs/CPU-RNGsame, CUDAoffsetNversus3N; task isolated top-level no_grad secondcall enters default autoGraph capture,unlike nested trainingdropout. Task-onlyfresh-stateless-module v3submittedJob257962PENDING/Priority; noactualStepyet,repairnotverified. OriginalacceptedL1/L3preserved; noL2/fullcredit.",
       "existing_acceptance_preserved": true,
       "collection_pending": false
     },
