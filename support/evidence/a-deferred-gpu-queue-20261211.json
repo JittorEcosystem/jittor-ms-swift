@@ -103,7 +103,8 @@
     "desktop-A146-native-Lt-selected-algorithms-260107-20261213.json": "58f1807911d3a7064505534b3b50ff63d71869df11a469682c4203d216e5ce62",
     "desktop-A146-modernbert-readiness-20261213.json": "d8138f2bc224728562e43b319c094e45a2206a3765b3330f7789da7790af9cd5",
     "desktop-A146-cls-qkv-candidate-heuristic-260221-terminal-20261213.json": "535d464c629d52b7e4b5bec3a6114f10157689bcdb52d65965f89b81ce915c8c",
-    "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962"
+    "desktop-A146-cls-linear-vendor-fix-260275-terminal-20261213.json": "c722dd56428440b7ff4722eb19a15852dfe77e3a5d174a53ef422f09209b7962",
+    "desktop-A146-qwen25-1m-readiness-20261213.json": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6"
   },
   "last_completed_diagnostic": {
     "node_id": "tests/train/test_sft.py::test_full_sft_minimal",
@@ -796,9 +797,11 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "verify exact model revision/config/tokenizer/allshards with existing A-private asset+launcher search before downloading; bind original setup symbols; then verify same original topology and device/peak for missing GPU phases",
+      "recorded_condition": "Exact model isQwen/Qwen2.5-7B-Instruct-1M.17boundedcachepaths andsmallmanifest audit did not establish complete exactassets;ordinary7B is not substitute. No currentJob or acceptedL1/L2. Recover exact1Mrevision/fullSHAassets+setup/runtime/dtype/device/peak proof;no large download,OOM/unsupported or officialskip claim.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "readiness_receipt": "desktop-A146-qwen25-1m-readiness-20261213.json",
+      "readiness_SHA256": "49c9f27c7be66257a9e32ebd6d4e21cf7bdb6e26dc9324b372d86814297b2ab6"
     },
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5_prm",
@@ -1222,7 +1225,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T19:39:03.759777+00:00",
+  "last_queue_update_UTC": "2026-12-12T20:13:30.390767+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1265,13 +1268,15 @@
   },
   "active_diagnostic_snapshot": {
     "Job": "260328",
-    "Step": null,
-    "actual_GPU_count": 0,
+    "Step": "260328.0",
+    "actual_GPU_count": 1,
     "requested_GPU_count": 1,
-    "state": "PENDING_UNCHANGED_SOURCE_SINGLE_ROW_BIAS_GRAD_ISOLATION",
+    "state": "RUNNING_UNCHANGED_SOURCE_SINGLE_ROW_BIAS_GRAD_ISOLATION",
     "source_commit": "07b05bb4623f9f75885afc7e7fa986067bc749d2",
     "node_id": "tests/train/test_cls.py::test_llm",
-    "official_acceptance": false
+    "official_acceptance": false,
+    "readonly_library_identity_helper_Step": "260328.1",
+    "readonly_helper_GPU_count": 0
   },
   "latest_completed_diagnostic": {
     "Step": "260275.0",

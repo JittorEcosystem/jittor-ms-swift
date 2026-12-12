@@ -436,6 +436,9 @@ BF16 LayerNorm arithmetic alignment passes five public regressions259567.1,eight
 
 FA2 precision stages: all9 actual attention arrays are bitwise Native259819.1/.2; fixed-Native-embedding full24encoder is bitwise Native259895.2; actual original-input projector259949.2 meets.01/.01. Originalpixelvision still fails and wholemodelL2/defaultinstall remain open. No official count promotion. [Stages and limits](../support/evidence/b-hf-fa2-encoder-projector-stages-20261213.en.md).
 
+The A146 original `tests/test_align/test_template/test_llm.py::test_qwen2_5` usesQwen/Qwen2.5-7B-Instruct-1M. A bounded offline audit of17target cache paths and small manifests did not establish complete exact1M assets; existing ordinary7B assets/revision cannot substitute. This does not prove global absence. Original seed42,batch1 perrequest,max_tokens128,temperature0 and fourSwift/Jinja requests compare finalresponses;dtype/attention/revision are not explicit,so BF16 is not claimed without the exactconfig. Recovery requires revision-bound fullshards/tokenizer/config SHAs,setup/runtime and actualmemory validation. No large download,GPU pass,officialskip or invented performance threshold is added.
+
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

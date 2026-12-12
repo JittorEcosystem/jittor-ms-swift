@@ -436,6 +436,9 @@ BF16 LayerNorm算术对齐：259567.1五项公开回归、259567.2真实Norm八�
 
 FA2精度阶段：259819.1/.2的9份真实attention输出逐位Native，259895.2固定Native embedding的完整24层编码器逐位Native，259949.2原输入projector原容差通过。原pixels视觉塔仍失败，整模型L2/默认安装仍缺，官方计数不变。[适用阶段及边界](../support/evidence/b-hf-fa2-encoder-projector-stages-20261213.md)。
 
+A146的`tests/test_align/test_template/test_llm.py::test_qwen2_5`原例使用Qwen/Qwen2.5-7B-Instruct-1M。离线核对17个定向缓存路径与小manifest，尚未证实完整精确1M资产；现存普通7B及其revision不能替代。此范围检查不证明服务器全局不存在。原例为seed42、每请求batch1、max_tokens128、temperature0，Swift/Jinja共4请求并断言最终response一致；未显式指定dtype/attention/revision，缺精确config时不宣称已绑定BF16。保留精确revision、全部shard/tokenizer/config SHA资产与setup/runtime/实际显存的恢复条件；不下载大模型、不授GPU通过或官方跳过，也不自行增加原例没有的性能阈值。
+
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
