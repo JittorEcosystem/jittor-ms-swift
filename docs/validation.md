@@ -474,6 +474,8 @@ InternVL3-1B-hf 原节点262271.2仅补限定L1：原pytest1pass/0skip，但SDK/
 
 262353.1仅补InternVL3.5视觉组件：436个原BF16参数值核验；封存Native embedding后的24encoder+原model.layernorm后处理两次5,248,000元素含signedzero逐字节Native259411.1。原pixel整塔两次仍有2,562,698超差、max57.375，非整模型L2。实际FA2总96hits、单currentcore、fallback0；默认route和install未认证，无projector/语言/生成，不增加任何等级或完整节点。见[条件阶段与失败边界](../support/evidence/b-hf-encoder24-conditional-stage-20261213.md)。
 
+DC组件原测试262624.0在1张RTX4090上9pass/0skip，含Torch兼容构造及图像边界6项、未激活TorchFacade的原生Jittor LayerNorm2项、BF16/head64 FA2前后向1项，各组fallback0。FA2走当前SRC重新编译后通过；运行ELF／构建metadata尚未保全，缓存重用未认证。不增官方等级或完整节点，不认证默认安装／stock baseline／整个core。见[组件限定证据](../support/evidence/b-dc-missing-components-20261214.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
