@@ -476,6 +476,13 @@
       "Step": "262180.0",
       "GPU_count": 1,
       "scope": "Actual-running optionalpublicFlashFP16diagnostic,terminal pending"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-public-flash-fp16-262180-terminal-20261213.json",
+      "SHA256": "be4e8a3b8e45fe90f1547ebc8085daafa9a1e46165a6d5b5b25f64d76c8c4317",
+      "Step": "262180.0",
+      "GPU_count": 1,
+      "scope": "Failed readonlymetadata capture after compute;no acceptance"
     }
   ],
   "source_publication": {
@@ -3647,6 +3654,29 @@
       "model_download_bytes": 0,
       "Flash_source_version": "2.8.3",
       "source_registry18pass_reused_Step": "262128.0"
+    },
+    "262180": {
+      "Step": "262180.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "first_error": "Readonly collector called stride() on raw jittor_core.Var;extension compiled and two compute calls completed before metadata failure",
+      "partial_numeric_record": {
+        "Native_default_Flash_O_input_byte_exact": false,
+        "different_from_Native_elements": 104,
+        "Native_max_abs": 0.000244140625,
+        "Native_over_retained_tolerance": 0,
+        "observer_byte_exact": true
+      },
+      "full_raw_capture_complete": false,
+      "missing_metadata_fixed_in_task_only": true
     }
   },
   "train_eval": {
