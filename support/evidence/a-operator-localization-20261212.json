@@ -357,6 +357,13 @@
       "Step": "260762.0",
       "GPU_count": 1,
       "state": "FOUR_CUDA_GATES_PASS_MODEL_OBSERVER_EXACT_PARAMETER_DTYPE_IDENTITY_FAIL"
+    },
+    {
+      "receipt": "desktop-A146-train-eval-native-v3-260806-terminal-20261213.json",
+      "SHA256": "55ffa126749b8591deb6d48a8a4c01fee6bf96ba22baf3843053acc282f5957b",
+      "Step": "260806.0",
+      "GPU_count": 1,
+      "state": "NATIVE_ORIGINAL_TRAIN_EVAL_L1_L3_SIDE_ACCEPTED_CANDIDATE_OPEN"
     }
   ],
   "source_publication": {
@@ -1890,7 +1897,17 @@
       "followup_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
       "production_kernel_unchanged_in_followup": true,
       "new_ctor_fix_commit": "8ffdc0369bea7877ce5123889778f689fe29dc06",
-      "new_ctor_regression_commit": "4b2498c141b281325f033c38b35b884aa102b1a6"
+      "new_ctor_regression_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "new_dtype_regression_pass": true,
+      "total_targeted_nodes_passed": 5,
+      "Native_Core_counts": {
+        "passed": 130,
+        "failed": 1,
+        "skipped": 10,
+        "xfailed": 2
+      },
+      "Native_Core_failure": "Unchanged test_array_migrate requests CPU-only jt.code while backend_fallback=error; prior baseline issue retained",
+      "Torch_Core_state": "RUNNING"
     }
   },
   "source_followups": {
@@ -2165,9 +2182,79 @@
       "node": "cscg-qh04",
       "host_memory_GiB": 64,
       "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-      "state": "RUNNING_DTYPE_CONSTRUCTOR_GATE_THEN_CANDIDATE",
+      "state": "MODEL_QUALITY_FAIL_SOURCE_CORE_RUNNING",
       "source_nodes_reused": 4,
-      "official_acceptance": false
+      "official_acceptance": false,
+      "parameter_fingerprints_exact": true,
+      "observer_fidelity_exact": true,
+      "fallback_count": 0,
+      "logits_over_tolerance": 47989,
+      "logits_elements": 256000,
+      "comparison_SHA256": "9ad5b1ad4926ebeb47f4320f69a19f0652bddf668898df04567c66e9c61e7557"
     }
+  },
+  "train_eval": {
+    "Native260806": {
+      "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
+      "Step": "260806.0",
+      "GPU_count": 1,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "state": "NATIVE_ORIGINAL_TRAIN_EVAL_L1_L3_SIDE_ACCEPTED_CANDIDATE_OPEN",
+      "Native_L1_side_pass": true,
+      "Native_L3_side_pass": true,
+      "Jittor_side_pass": false,
+      "whole_node_full_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "original_assertions_and_configuration_unchanged": true,
+      "original_updates": 20,
+      "checkpoint_steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "GSM8k_evaluations": {
+        "20": {
+          "samples": 10,
+          "score": 0.4,
+          "SHA256": "a9d233b959eb69934156fec2d4940fa30e1fe56f052f98d8a6c9d9d3fecb1ff0"
+        },
+        "5": {
+          "samples": 10,
+          "score": 0.1,
+          "SHA256": "931e46c0bcfb5d5f6bd5ca471e7e56cf25704789a7b39099dd083e2591ebcfa1"
+        },
+        "15": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "1d31b587567c1d940056db2c4ea6bc49cc1cb83df7a3d55ab402bab49692e7a0"
+        },
+        "10": {
+          "samples": 10,
+          "score": 0.2,
+          "SHA256": "daa4068567505904c6c6d4cd0480a88f396c53e750a95a0205e8400d1195d2dd"
+        }
+      },
+      "SDK": {
+        "evalscope": "1.0.2",
+        "antlr": "4.9.3",
+        "isolated_overlay": true,
+        "original_failed_252273_preserved": true
+      },
+      "Native_Torch": "2.11.0+cu130",
+      "Native_Transformers": "4.48.3",
+      "retained_bytes": 458345,
+      "console_SHA256": "c59974da1be660d39ce346a55c65f0e23a8d79e34c5128d29b995fd6164033dc",
+      "junit_SHA256": "b3fa3ed14723a79bb759f97cfe614fcd920da1c7bd34900ac65dbc216866695a",
+      "artifact_manifest_SHA256": "f8f7c0cfd8df0a748e87fd139f98a3f9c1942c7a495ac6a299eeaa03b715c42b",
+      "evalscope_observation_SHA256": "c869d09d30def8da043f40d5b7edda5bf8c6165012bfc3f3b0bdaaca06cac709",
+      "sampled_GPU_used_peak_MiB_scheduling_only": 15668,
+      "A_complete": 42,
+      "A_remaining": 66
+    },
+    "Candidate_original_pending": true,
+    "acceptance_counter_changed": false
   }
 }
