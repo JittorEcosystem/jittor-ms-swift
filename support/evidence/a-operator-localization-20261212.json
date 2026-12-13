@@ -371,6 +371,19 @@
       "Step": "260775.0",
       "GPU_count": 1,
       "state": "MODEL_L2_FAILED_TORCH_CORE234_PASS_NATIVE_KNOWN_FALLBACK_TEST_FAIL"
+    },
+    {
+      "receipt": "desktop-A146-train-eval-candidate-v1-260840-terminal-20261213.json",
+      "SHA256": "23b0ca57d03bfd70eba9ba9cdcecbb3671ad09a19d0987f96903e78a0690911b",
+      "Step": "260840.0",
+      "GPU_count": 1,
+      "state": "ORIGINAL_NATIVE_AND_JITTOR_L1_L3_ACCEPTED_L2_L4_OPEN"
+    },
+    {
+      "receipt": "desktop-A146-train-eval-260840-postrun-archive-amendment-20261213.json",
+      "SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
+      "Step": "260840.0",
+      "scope": "post-run metadata collector only"
     }
   ],
   "source_publication": {
@@ -1921,6 +1934,13 @@
         "skipped": 0
       },
       "Core_full_pass": false
+    },
+    "source_feature_branch": {
+      "URL": "https://github.com/King-Wood-Shen/jittor/tree/support-unit-a-bf16-linear-vendor-20261213",
+      "pushed_and_readback_SHA": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Smoke_complete": false,
+      "PR_opened": false,
+      "source_main_merged": false
     }
   },
   "source_followups": {
@@ -2318,19 +2338,269 @@
       "A_complete": 42,
       "A_remaining": 66
     },
-    "Candidate_original_pending": true,
+    "Candidate_original_pending": false,
     "acceptance_counter_changed": false,
     "current_Candidate": {
-      "Job": "260840",
+      "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
       "Step": "260840.0",
       "GPU_count": 1,
-      "device": "RTX4090",
-      "host_memory_GiB": 64,
-      "state": "ORIGINAL_CANDIDATE_RUNNING_INDEPENDENT_CACHE",
-      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "state": "ORIGINAL_NATIVE_AND_JITTOR_L1_L3_ACCEPTED_L2_L4_OPEN",
       "Native_reused_Step": "260806.0",
-      "payload_manifest_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
-      "official_acceptance": false
+      "Native_receipt_SHA256": "55ffa126749b8591deb6d48a8a4c01fee6bf96ba22baf3843053acc282f5957b",
+      "L1_pass": true,
+      "L3_pass": true,
+      "L2_pass": false,
+      "L4_pass": false,
+      "whole_node_full_acceptance": false,
+      "original_assertions_and_configuration_unchanged": true,
+      "original_updates": 20,
+      "original_microbatches": 20,
+      "observed_max_collated_length": 366,
+      "checkpoint_steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "GSM8k_evaluations": {
+        "15": {
+          "samples": 10,
+          "score": 0.4,
+          "SHA256": "a5480b05c23c03e044515c0abd5e3cbd4a8e6637af2279b03f5e7e22223b5b55"
+        },
+        "20": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "47f6bc316621edf102c9f4a5f7d8c8690ea73d7b00d9261dc77b71405b8e4b37"
+        },
+        "10": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "34e4c5ea72b4115f3ef6c92e09a39a138287c7c2e50992dddf464777584d479e"
+        },
+        "5": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "859ea3e7ca08c95685597e73c99847f4d666fdfc431eb619d275c6db008d2521"
+        }
+      },
+      "SDK": {
+        "evalscope": "1.0.2",
+        "antlr": "4.9.3",
+        "isolated_overlay": true
+      },
+      "framework": "Jittor_owned_Torch",
+      "Torch_API_version": "2.0.2",
+      "Transformers": "4.56.2",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "placement": {
+        "buffer_devices": {
+          "cuda:0": 1
+        },
+        "buffers": 1,
+        "event": "trainer_model_placement",
+        "fallback_count": 0,
+        "parameter_devices": {
+          "cuda:0": 676
+        },
+        "parameters": 676,
+        "trainable_dtype_elements": {
+          "torch.bfloat16": 136178560,
+          "torch.float32": 4399104
+        }
+      },
+      "fallback_count": 0,
+      "junit_cases": 1,
+      "junit_skips": 0,
+      "actual_GPU_saved_optimizer_storage": true,
+      "finite_logged_training_metrics": [
+        {
+          "step": 1,
+          "grad_norm": 4.88454008102417,
+          "loss": 1.8582803010940552,
+          "token_acc": 0.5769828926905132
+        },
+        {
+          "step": 5,
+          "grad_norm": 3.004629611968994,
+          "loss": 1.6665340662002563,
+          "token_acc": 0.5967519004837595
+        },
+        {
+          "step": 10,
+          "grad_norm": 3.4452362060546875,
+          "loss": 1.6281408309936523,
+          "token_acc": 0.5816547877285404
+        },
+        {
+          "step": 15,
+          "grad_norm": 3.553908348083496,
+          "loss": 1.4861536979675294,
+          "token_acc": 0.6302715193529752
+        },
+        {
+          "step": 20,
+          "grad_norm": 2.500049352645874,
+          "loss": 1.6942394256591797,
+          "token_acc": 0.6003068661296509
+        }
+      ],
+      "retained_bytes": 464849,
+      "actual_checkpoint_bytes_on_node_scratch": 5659072891,
+      "postrun_archiver_amendment_SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
+      "console_SHA256": "77840e6e0f79c650c4950fb633e16b1d8f305fa438b699175e150449b33a0768",
+      "junit_SHA256": "42b3baeb404690eed9fb63188340a013868acb1d250cd80f9777554e69616bcb",
+      "runtime_SHA256": "30ecfca087e5ca79428693d8c998200a522ff8e44f6a5593818fc3f262c81dd5",
+      "artifact_manifest_SHA256": "f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5",
+      "evalscope_observation_SHA256": "11f1795a8ecd4b8d00e42464fde57bc3a64bf616c81b3cb746b46b6a5e76739f",
+      "sampled_GPU_used_peak_MiB_scheduling_only": 6690,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next": "Reuse both accepted original L1/L3 sides. L2 needs controlled matching initial state,inputs,losses,relevantgradients/updates andevaluationoutputs;independent seeded training scores are not L2. Review explicit L4 applicability/contract before timing;current cold elapsed/VRAM samples are scheduling only. No unrequested resume or portable-to-Native checkpoint interoperability claim."
+    },
+    "Candidate260840": {
+      "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
+      "Step": "260840.0",
+      "GPU_count": 1,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "state": "ORIGINAL_NATIVE_AND_JITTOR_L1_L3_ACCEPTED_L2_L4_OPEN",
+      "Native_reused_Step": "260806.0",
+      "Native_receipt_SHA256": "55ffa126749b8591deb6d48a8a4c01fee6bf96ba22baf3843053acc282f5957b",
+      "L1_pass": true,
+      "L3_pass": true,
+      "L2_pass": false,
+      "L4_pass": false,
+      "whole_node_full_acceptance": false,
+      "original_assertions_and_configuration_unchanged": true,
+      "original_updates": 20,
+      "original_microbatches": 20,
+      "observed_max_collated_length": 366,
+      "checkpoint_steps": [
+        5,
+        10,
+        15,
+        20
+      ],
+      "GSM8k_evaluations": {
+        "15": {
+          "samples": 10,
+          "score": 0.4,
+          "SHA256": "a5480b05c23c03e044515c0abd5e3cbd4a8e6637af2279b03f5e7e22223b5b55"
+        },
+        "20": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "47f6bc316621edf102c9f4a5f7d8c8690ea73d7b00d9261dc77b71405b8e4b37"
+        },
+        "10": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "34e4c5ea72b4115f3ef6c92e09a39a138287c7c2e50992dddf464777584d479e"
+        },
+        "5": {
+          "samples": 10,
+          "score": 0.3,
+          "SHA256": "859ea3e7ca08c95685597e73c99847f4d666fdfc431eb619d275c6db008d2521"
+        }
+      },
+      "SDK": {
+        "evalscope": "1.0.2",
+        "antlr": "4.9.3",
+        "isolated_overlay": true
+      },
+      "framework": "Jittor_owned_Torch",
+      "Torch_API_version": "2.0.2",
+      "Transformers": "4.56.2",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "placement": {
+        "buffer_devices": {
+          "cuda:0": 1
+        },
+        "buffers": 1,
+        "event": "trainer_model_placement",
+        "fallback_count": 0,
+        "parameter_devices": {
+          "cuda:0": 676
+        },
+        "parameters": 676,
+        "trainable_dtype_elements": {
+          "torch.bfloat16": 136178560,
+          "torch.float32": 4399104
+        }
+      },
+      "fallback_count": 0,
+      "junit_cases": 1,
+      "junit_skips": 0,
+      "actual_GPU_saved_optimizer_storage": true,
+      "finite_logged_training_metrics": [
+        {
+          "step": 1,
+          "grad_norm": 4.88454008102417,
+          "loss": 1.8582803010940552,
+          "token_acc": 0.5769828926905132
+        },
+        {
+          "step": 5,
+          "grad_norm": 3.004629611968994,
+          "loss": 1.6665340662002563,
+          "token_acc": 0.5967519004837595
+        },
+        {
+          "step": 10,
+          "grad_norm": 3.4452362060546875,
+          "loss": 1.6281408309936523,
+          "token_acc": 0.5816547877285404
+        },
+        {
+          "step": 15,
+          "grad_norm": 3.553908348083496,
+          "loss": 1.4861536979675294,
+          "token_acc": 0.6302715193529752
+        },
+        {
+          "step": 20,
+          "grad_norm": 2.500049352645874,
+          "loss": 1.6942394256591797,
+          "token_acc": 0.6003068661296509
+        }
+      ],
+      "retained_bytes": 464849,
+      "actual_checkpoint_bytes_on_node_scratch": 5659072891,
+      "postrun_archiver_amendment_SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
+      "console_SHA256": "77840e6e0f79c650c4950fb633e16b1d8f305fa438b699175e150449b33a0768",
+      "junit_SHA256": "42b3baeb404690eed9fb63188340a013868acb1d250cd80f9777554e69616bcb",
+      "runtime_SHA256": "30ecfca087e5ca79428693d8c998200a522ff8e44f6a5593818fc3f262c81dd5",
+      "artifact_manifest_SHA256": "f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5",
+      "evalscope_observation_SHA256": "11f1795a8ecd4b8d00e42464fde57bc3a64bf616c81b3cb746b46b6a5e76739f",
+      "sampled_GPU_used_peak_MiB_scheduling_only": 6690,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next": "Reuse both accepted original L1/L3 sides. L2 needs controlled matching initial state,inputs,losses,relevantgradients/updates andevaluationoutputs;independent seeded training scores are not L2. Review explicit L4 applicability/contract before timing;current cold elapsed/VRAM samples are scheduling only. No unrequested resume or portable-to-Native checkpoint interoperability claim."
+    },
+    "both_original_L1_L3_pass": true,
+    "post_run_archive_amendment": {
+      "original_allocation_payload_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
+      "allocation_manifest_preserved_as_start_snapshot": true,
+      "original_archiver_SHA256": "87c64660f5a767ebb659933bed2e618daf378fd6e08968b12e8e88d45bab08f8",
+      "new_archiver_SHA256": "eb952505fa12bbf2488e3af50c64c10a1710ff18183d78e1e7d2c9f39549e3da",
+      "scope": "Only after-test metadata archiver accepts native Torch ZIP and Jittor portable pickle via opcode inspection. No unpickle, Torch or Jittor import.",
+      "training_evaluation_test_source_and_assertions_changed": false,
+      "math_changed": false,
+      "validation": {
+        "native": {
+          "SHA256": "b5af0c1c609e9ee02e83e3ddfcde6cf4e8db0bb71678c6ee20d0273d66f5d2d3",
+          "format": "native_torch_zip",
+          "CUDA_saved_tensor_tags_verified": true
+        },
+        "jittor": {
+          "SHA256": "6c83b44bd2606f06bf1ab477a16a95cf9f930557adcc2d8f09bb7fdd313fc686",
+          "format": "jittor_portable_pickle",
+          "CUDA_saved_tensor_tags_verified": true
+        }
+      }
     }
   }
 }
