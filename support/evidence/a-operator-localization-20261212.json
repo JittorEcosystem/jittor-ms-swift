@@ -842,6 +842,31 @@
       "receipt": "desktop-A146-cls-train-forward-fidelity-submit-20261214.json",
       "SHA256": "4993b42a886ddda5f9f7d7afcaedfa251e4f9f2744c5d57339ffa4f16531b7bb",
       "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-source-262954-terminal-20261214.json",
+      "SHA256": "643ca706e0e9cc098628f32d885bdf840a430ffb09aebfa7ed309eb8b13bad5d",
+      "scope": "Actual failed GPU regression and no-GPU parser/compiler fix evidence; no official credit"
+    },
+    {
+      "receipt": "rms128-codeop-render-20261214/parser-proof.json",
+      "SHA256": "dd781ab42ff062b2e798479107f9fa97c41c6465cbcf7c33051e0c3fff4a6e2f",
+      "scope": "Actual failed GPU regression and no-GPU parser/compiler fix evidence; no official credit"
+    },
+    {
+      "receipt": "rms128-codeop-render-20261214/nvcc-compile-proof.json",
+      "SHA256": "466ffd026edd88234b04a693fb7cd7b8e9bd89dd14c05d144130c4b09eb20c82",
+      "scope": "Actual failed GPU regression and no-GPU parser/compiler fix evidence; no official credit"
+    },
+    {
+      "receipt": "desktop-A146-nemo-supported-official-262933-readonly-receipt-20261214.json",
+      "SHA256": "2d3be00b49038b96c0d65821c7835b0362eac1dfd8e9fd595e917d34002223d7",
+      "scope": "Verified original assertions/L4 or actual running allocations; sourceQA certification remains separate"
+    },
+    {
+      "receipt": "desktop-A146-rms-retry-cls-forward-runtime-8cd00361c287-20261214.json",
+      "SHA256": "8cd00361c287e6f1ffaf6f773b5f43390f8e4b91708e954e8b3d5852ea880d85",
+      "scope": "Verified original assertions/L4 or actual running allocations; sourceQA certification remains separate"
     }
   ],
   "source_publication": {
@@ -2398,12 +2423,11 @@
     "current_execution": {
       "node_id": "tests/train/test_cls.py::test_llm",
       "Job": "262959",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "state": "PENDING",
-      "reason": "Priority",
-      "purpose": "Original Native/Candidate train-forward bare/observed fidelity and31boundaries; no backward",
+      "Step": "262959.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "GPU_UUID": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+      "state": "RUNNING",
       "official_acceptance": false
     },
     "terminal_262859": {
@@ -2596,13 +2620,12 @@
     },
     "current_execution": {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "262954",
-      "Step": "262954.0",
+      "Job": "262963",
+      "Step": "262963.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
-      "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
       "state": "RUNNING",
-      "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
       "official_acceptance": false
     },
     "terminal_262390": {
@@ -2910,7 +2933,7 @@
       "fallback": 0,
       "causal_formula_root_not_yet_attributed": true
     },
-    "next_missing_diagnostic": "Finish production Source CUDA regression, then replay only missing original Qwen L2 with existing Native reference",
+    "next_missing_diagnostic": "Retry unchanged production CUDA regression on independently deployed C4 after helper extraction fix; original L2 waits for regression gate",
     "terminal_262899": {
       "Step": "262899.0",
       "GPU_count": 1,
@@ -2957,6 +2980,24 @@
       "heldout_dtype_width_cases": 6,
       "heldout_original_tolerances_pass": true,
       "production_source_not_exercised_by_this_Step": true
+    },
+    "terminal_source_262954": {
+      "Step": "262954.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "first_error": "NVCC expected a semicolon at new rms_norm_square_sum4 helper declaration in production jt.code",
+      "CUDA_kernel_compilation_failed_before_numeric_comparison": true,
+      "native_tests_passed": 0,
+      "native_tests_executed": 1,
+      "native_tests_collected": 3,
+      "Torch_tests_executed": false,
+      "production400_and_six_controls_executed": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -3167,21 +3208,60 @@
       "plain_and_fused_add_share_code": true,
       "other_widths_and_ROCm_COREX_keep_existing_reduction": true,
       "CPP_ABI_267_unchanged": true,
-      "current_execution": {
-        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "262954",
-        "Step": "262954.0",
-        "GPU_count": 1,
-        "node": "cscg-qh04",
-        "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
-        "state": "RUNNING",
-        "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
-        "official_acceptance": false
-      },
+      "current_execution": null,
       "GPU_regression_pass_pending": true,
       "source_feature_branch_not_yet_published": true,
       "Core_main_merged": false,
-      "official_acceptance": false
+      "official_acceptance": false,
+      "terminal_262954": {
+        "Step": "262954.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "first_error": "NVCC expected a semicolon at new rms_norm_square_sum4 helper declaration in production jt.code",
+        "CUDA_kernel_compilation_failed_before_numeric_comparison": true,
+        "native_tests_passed": 0,
+        "native_tests_executed": 1,
+        "native_tests_collected": 3,
+        "Torch_tests_executed": false,
+        "production400_and_six_controls_executed": false
+      }
+    },
+    "rms128_codeop_candidate": {
+      "commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+      "source_clean": true,
+      "original_failed_C3_preserved": true,
+      "independent_C4": true,
+      "CPP_ABI_267_unchanged": true,
+      "cause": "jt.code source extractor stops at leading preprocessor directive; helper definitions remained inside generated runtime function",
+      "fix": "Move backend preprocessor guard into helper body, retaining guarded caller and original reduction",
+      "actual_source_parser_old_extracted_functions": 0,
+      "actual_source_parser_fixed_extracted_functions": 3,
+      "NVCC_compile_only_new_cases_passed": 8,
+      "NVCC_compile_only_old_negative_control_failed": true,
+      "GPU_execution_in_compile_checks": false,
+      "Legacy_preprocessor_cases_passed": 8,
+      "compile_proof_basename": "nvcc-compile-proof.json",
+      "compile_proof_SHA256": "466ffd026edd88234b04a693fb7cd7b8e9bd89dd14c05d144130c4b09eb20c82",
+      "production_GPU_regression_pending": true,
+      "source_feature_branch_not_yet_published": true,
+      "Core_main_merged": false,
+      "official_acceptance": false,
+      "current_execution": {
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Job": "262963",
+        "Step": "262963.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+        "state": "RUNNING",
+        "official_acceptance": false
+      }
     }
   },
   "source_followups": {
@@ -4744,17 +4824,7 @@
       "production_source_modified": false,
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
-    "current_execution": {
-      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Job": "262933",
-      "Step": "262933.0",
-      "GPU_count": 1,
-      "node": "cscg-qh07",
-      "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
-      "state": "RUNNING",
-      "purpose": "Same-allocation Native L4, original Candidate pytest, then Candidate L4",
-      "official_acceptance": false
-    },
+    "current_execution": null,
     "terminal_262355": {
       "Step": "262355.0",
       "node": "qh04",
@@ -5043,6 +5113,55 @@
       "actual_device_verified": false,
       "first_error": "Runner and prepare referenced different manifest filenames",
       "resolved_in_v4_by_actual_cross_file_path_and_payload_guard_checks": true
+    },
+    "terminal_262933": {
+      "Step": "262933.0",
+      "GPU_count": 1,
+      "node": "cscg-qh07",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "original_current_profile_assertions_pass": true,
+      "original_setup_call_teardown_pass": true,
+      "source_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "profile": "torch_sdpa",
+      "L4_pass": true,
+      "paths": {
+        "original_default": {
+          "Native_median_seconds": 1.722192213870585,
+          "Candidate_median_seconds": 3.8565824162214994,
+          "Native_peak_bytes": 8403904512,
+          "Candidate_peak_bytes": 8396643328,
+          "same_replies": true,
+          "latency_ratio": 2.239344937899774,
+          "peak_ratio": 0.9991359749519249,
+          "latency_pass": true,
+          "peak_pass": true
+        },
+        "jinja": {
+          "Native_median_seconds": 1.720146900974214,
+          "Candidate_median_seconds": 3.8617879627272487,
+          "Native_peak_bytes": 8403904512,
+          "Candidate_peak_bytes": 8396643328,
+          "same_replies": true,
+          "latency_ratio": 2.245033816902559,
+          "peak_ratio": 0.9991359749519249,
+          "latency_pass": true,
+          "peak_pass": true
+        }
+      },
+      "same_actual_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
+      "warmups_per_path": 2,
+      "measurements_per_path": 5,
+      "checkpoint_keys": 324,
+      "FP16_CUDA_parameters": 324,
+      "fallback": 0,
+      "original_CUDA_metadata_SHA_verified": true,
+      "bounded_last_position_L2_reused": true,
+      "L2_newly_collected": false,
+      "source_QA_all_green": false,
+      "whole_node_publication_pending_source_reconciliation": true,
+      "archive_files": 53,
+      "archive_bytes": 505756
     }
   },
   "train_eval": {

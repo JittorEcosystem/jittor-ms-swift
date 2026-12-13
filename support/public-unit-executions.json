@@ -5075,6 +5075,46 @@
       "level_note": "Job/Step 262373/262373.0 on cscg-qh04, one physical RTX 4090 GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea (physical1, cgroup-visible0), original one-case JUnit passed, Jittor CUDA fallback 0, sampled peak 1584 MiB, terminal Job and Step COMPLETED 0:0. Independent native original Step248023.0 passed on the same physical GPU; original Swift/Jinja response-equality assertion is the source-required functional comparison. No independent numerical L2 or speed claim. Detailed scope and preserved first failure: [中文证据](../support/evidence/e-ernie-official-cuda-20261214.md) / [English evidence](../support/evidence/e-ernie-official-cuda-20261214.en.md).",
       "failure_summary": null,
       "public_summary_anchor": "execution-e-ernie-jittor-original-262373"
+    },
+    {
+      "id": "a-nemotron-supported-profile-original-262933",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/llm/test_custom.py::TestCustom::test_custom_model"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "command": "\"$CANDIDATE_PY\" -s -B -m pytest -q --rootdir=\"$SWIFT_SOURCE\" -p no:cacheprovider -p nemo_supported_official_pytest_v4_20261214 \"$SWIFT_SOURCE/tests/llm/test_custom.py::TestCustom::test_custom_model\" --junitxml=\"$EVIDENCE/official/junit.xml\"",
+      "launcher": "run_nemo_supported_official_v4_20261214.sh",
+      "command_status": "Original pytest node with exact checkpoint resolver and readonly model/input/device metadata plugin; public torch_sdpa profile. Raw private launcher and evidence are retained.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step262933.0 on qh07,oneRTX4090,COMPLETED0:0. Original default/Jinja max_tokens512 assertion passes. Same-allocation L4 uses2warmups/5measurements perpath:latency ratios2.239344938/2.245033817<=3;peak ratios0.999135975<=2,all replies match Native.324FP16 CUDA parameters and6original build metadata files perCandidate process verified,fallback0. Existing last-position[1,256000]bounded-prefill L2 is reused,not recollected. Source1753 broadQA is not allgreen;no default installation/Core-main certification or whole-node publication claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-nemotron-supported-profile-original-262933"
     }
   ],
   "performance": [

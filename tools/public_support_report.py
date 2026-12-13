@@ -62,7 +62,7 @@ NAMES = {'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend
 UNIT_SCENES = {
     'general': 'tests/general/test_data_preprocess.py',
     'infer': 'tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py',
-    'llm': 'tests/llm/test_template.py',
+    'llm': 'tests/llm/test_template.py; tests/llm/test_custom.py',
     'math_template': 'tests/test_align/test_template/test_llm.py',
     'megatron': 'tests/megatron/test_ray_gkd.py',
     'align': 'tests/test_align/test_rlhf_loss.py',
