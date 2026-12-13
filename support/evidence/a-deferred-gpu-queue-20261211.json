@@ -13,8 +13,8 @@
     "reuse_accepted": 42,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
-    "deferred_incomplete": 13,
-    "remaining_queue": 53
+    "deferred_incomplete": 12,
+    "remaining_queue": 54
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
   "acceptance_counters_changed": true,
@@ -1093,14 +1093,12 @@
         "GPU_count": 1,
         "state": "RUNNING",
         "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-        "profile": "UNFUSE_FMA without use_fast_math",
-        "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
-        "state": "FOLLOW_EXISTING_FULL_PREFILL",
+        "state": "FOLLOW_EXISTING_OWNED_JOB",
         "Step": "262675.0",
-        "requested_GPU_count": 1
+        "allocated_GPU_count": 1
       }
     },
     {
@@ -1200,8 +1198,12 @@
         "257191.0"
       ],
       "current_execution": {
-        "state": "NO_CURRENT_JOB",
-        "allocated_GPU_count": 0
+        "Step": "262696.0",
+        "node": "qh04",
+        "GPU_count": 1,
+        "state": "RUNNING",
+        "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+        "official_acceptance": false
       },
       "latest_diagnostic": {
         "Step": "262496.0",
@@ -1231,12 +1233,9 @@
         "L4_pass": false
       },
       "next_ready_diagnostic": {
-        "state": "CURRENT_ATTENTION_INPUT_CONTRACT_FROZEN_GPU_REPLAY_NOT_SUBMITTED",
-        "Native_reference_Step": "258519.0",
-        "Candidate_reference_Step": "262496.0",
-        "requested_GPU_count": 1,
-        "actual_Step": null,
-        "allocated_GPU_count": 0
+        "state": "FOLLOW_EXISTING_OWNED_JOB",
+        "Step": "262696.0",
+        "allocated_GPU_count": 1
       }
     },
     {
@@ -1657,9 +1656,12 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "ONE_PRECISE_FULL_PREFILL_DIAGNOSTIC_RUNNING",
-    "Step": "262675.0",
-    "allocated_GPU_count": 1,
+    "state": "TWO_DIFFERENT_NODE_PRECISION_EXPERIMENTS_RUNNING",
+    "Steps": [
+      "262675.0",
+      "262696.0"
+    ],
+    "allocated_GPU_count": 2,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1780,8 +1782,14 @@
       "GPU_count": 1,
       "state": "RUNNING",
       "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-      "profile": "UNFUSE_FMA without use_fast_math",
-      "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
+      "official_acceptance": false
+    },
+    {
+      "Step": "262696.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
       "official_acceptance": false
     }
   ]

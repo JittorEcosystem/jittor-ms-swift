@@ -647,6 +647,11 @@
       "receipt": "qwen3-current-attention-core-contract-20261214.json",
       "SHA256": "daef955b9aec681166ebd9c3d3da6d3fd26bc91ef0c5dc0807d6bc5696f5c019",
       "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-two-precision-experiments-runtime-c4827e33e502-20261214.json",
+      "SHA256": "c4827e33e502fe820c48f2995f4aaadab04e4ab93bb793011960bbc1573ee12f",
+      "scope": "Two distinct node experiments,each one actual4090; no official acceptance"
     }
   ],
   "source_publication": {
@@ -2252,10 +2257,11 @@
       "original_logit_BF16_tolerance_unchanged": true
     },
     "current_execution": {
-      "state": "TERMINAL_FAILED_POSTPROCESSING_RECOVERED",
-      "Step": "262496.0",
-      "current_Job": null,
-      "allocated_GPU_count": 0,
+      "Step": "262696.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
       "official_acceptance": false
     },
     "terminal_262390": {
@@ -4096,8 +4102,6 @@
       "GPU_count": 1,
       "state": "RUNNING",
       "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-      "profile": "UNFUSE_FMA without use_fast_math",
-      "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
       "official_acceptance": false
     },
     "terminal_262355": {
