@@ -483,6 +483,20 @@
       "Step": "262180.0",
       "GPU_count": 1,
       "scope": "Failed readonlymetadata capture after compute;no acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-flash-prefill-submit-20261213.json",
+      "SHA256": "9a31bae55ea14710c57caa2bc6bdacbb34b454aa9c10f2992f7014fc52628803",
+      "Job": "262230",
+      "requested_GPU_count": 1,
+      "scope": "Pending microv2andwholeCandidateprefill,actualStepnotyetassigned"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-prefill-262230-partition-amendment-20261213.json",
+      "SHA256": "14c9a59860a5564d39e9d4a6c49246f23d088dfc521253c929c4121e4a3081ad",
+      "Job": "262230",
+      "requested_GPU_count": 1,
+      "scope": "Same pendingJob normal s1/s2 partition amendment;no duplicate job or payload change"
     }
   ],
   "source_publication": {
@@ -3677,6 +3691,21 @@
       },
       "full_raw_capture_complete": false,
       "missing_metadata_fixed_in_task_only": true
+    },
+    "262230_dispatch": {
+      "Job": "262230",
+      "actual_Step": null,
+      "actual_GPU_count": 0,
+      "requested_GPU_count": 1,
+      "state": "PENDING_PRIORITY",
+      "eligible_partitions": [
+        "s1",
+        "s2"
+      ],
+      "partition_amendment_same_job": true,
+      "model_download_bytes": 0,
+      "payload_manifest_SHA256": "02188e0f47db7f64cbbe0cceb6a1e5e093e1c8cf11b0d9bfcfea74b7878b04c8",
+      "official_acceptance": false
     }
   },
   "train_eval": {

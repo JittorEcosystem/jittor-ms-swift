@@ -1092,17 +1092,28 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "state": "TERMINAL",
-        "Step": "262180.0",
-        "GPU_count": 1
+        "Job": "262230",
+        "actual_Step": null,
+        "actual_GPU_count": 0,
+        "requested_GPU_count": 1,
+        "state": "PENDING_PRIORITY",
+        "eligible_partitions": [
+          "s1",
+          "s2"
+        ],
+        "partition_amendment_same_job": true,
+        "model_download_bytes": 0,
+        "payload_manifest_SHA256": "02188e0f47db7f64cbbe0cceb6a1e5e093e1c8cf11b0d9bfcfea74b7878b04c8",
+        "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "name": "V2readonlymetadata capture then same-allocation full Candidate15tokenprefill",
         "offline_preflight_pass": true,
         "requested_GPU_count": 1,
-        "submitted": false,
+        "submitted": true,
         "Native_reference_Step": "261037.0",
-        "official_acceptance": false
+        "official_acceptance": false,
+        "Job": "262230"
       }
     },
     {
@@ -1620,8 +1631,19 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TERMINAL_METADATA_FIX_AND_FULL_PREFILL_OFFLINE_READY",
-    "GPU_count": 0
+    "Job": "262230",
+    "actual_Step": null,
+    "actual_GPU_count": 0,
+    "requested_GPU_count": 1,
+    "state": "PENDING_PRIORITY",
+    "eligible_partitions": [
+      "s1",
+      "s2"
+    ],
+    "partition_amendment_same_job": true,
+    "model_download_bytes": 0,
+    "payload_manifest_SHA256": "02188e0f47db7f64cbbe0cceb6a1e5e093e1c8cf11b0d9bfcfea74b7878b04c8",
+    "official_acceptance": false
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
