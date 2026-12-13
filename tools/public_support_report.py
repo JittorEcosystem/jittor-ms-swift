@@ -434,8 +434,8 @@ def support(registry,titles,lock,english):
     overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
                else f"完整验收合计 {complete}/{accepted['collected']} 项")
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
-    snapshot_label = 'December 12 rerun status' if english else '12 月 12 日复测进度'
-    cuda_cell += f'<br>[{snapshot_label}](validation-status-20261212{suffix}.md)'
+    snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
+    cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
@@ -550,8 +550,8 @@ def accepted_unit_lines(lock, levels, english):
         '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
         + '](../support/accepted-unit-nodes.json)',
         '',
-        ('[December 12 rerun status](validation-status-20261212.en.md)'
-         if english else '[12 月 12 日复测进度](validation-status-20261212.md)'),
+        ('[December 13 rerun status](validation-status-20261213.en.md)'
+         if english else '[12 月 13 日复测进度](validation-status-20261213.md)'),
         '',
     ]
     return lines
@@ -647,6 +647,8 @@ def unit_lines(registry,lock,english):
             evidence = evidence.replace('seven-group-unit-sync-20261209.md', 'seven-group-unit-sync-20261209.en.md', 1)
         if english and evidence.startswith('docs/validation-b-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence == 'support/evidence/a-operator-localization-20261212.md':
+            evidence = 'support/evidence/a-operator-localization-20261212.en.md'
         if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':
             evidence = 'support/evidence/f-vision-cuda-20261209.en.md'
         if english and evidence == 'support/evidence/c-switching-l2-bf16-cuda-20261208.md':
