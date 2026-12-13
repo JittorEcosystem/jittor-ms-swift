@@ -1175,7 +1175,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262230.0(qh04,one4090) completes the FP16 Flash observer metadata repair with byte-exact own outputs,two actual Flash hits and zero fallback,but104values still differ from Native. Same-allocation original15-token model capture has64Flash hits and30651/256000logits outside retained atol=rtol=0.01,max_abs0.0625;L2 fails. Step262274.0(qh04,one4090) fails a task observer added byte-equality gate on generated buffers;two own logit SHA values match,but current parameter fingerprints were not persisted and original assertions were not reached. Historical257281file-only audit finds399byte-identical parameters and one FP32 rotary buffer value differing by2.9103830456733704e-11,within the established FP32 tolerance. Historical state does not certify current parameters. The v2 observer persists originals first,retains exact parameter identity and existing buffer floating tolerance,and leaves BF16 logit thresholds unchanged. Step262390.0 is running on qh04 with one4090,reusing Native references and accepted L1. Native pinned upstream build files include UNFUSE_FMA,absent from the current Candidate defaults;Step262355.0 runs on qh04 with one4090,adding only that task-local define and checking actual compiler object metadata. The microoperator must reproduce Native bytes before same-allocation model capture. This is not yet a proven full root cause or production source repair. Neither running Step earns acceptance;A totals remain42complete/66remaining.",
+      "recorded_condition": "Step262390.0(qh04,one4090) completes0:0. The repaired readonly collector reproduces the prior own logit SHA and both arms match byte-for-byte. All399current parameters match Native bytes;one generated FP32 buffer value differs by2.9103830456733704e-11,within its original tolerance. Current state fingerprint and39numeric arrays are persisted/SHA-verified,with72actualFlash hits,zero fallback and about5.67MBnumeric evidence. Numerical acceptance still fails:118796/151936logits exceed established BF16 rtol0.016/atol1e-5,and123749exceed the retained additional diagnostic guard,max_abs0.46875. Readonly38-boundary comparison finds identical embeddings and431different block00output values,65outside original BF16 thresholds. Full original assertions are not executed. The offline-ready single-define counterpart is Job262443,requesting one GPU;actual Step/allocation are not established at submission. It adds only UNFUSE_FMA and retains model,original prefix,generation settings,own two-arm fidelity and tolerance,alongside the old default-build results. Step262423.0 remains in flight;A totals42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -1203,29 +1203,89 @@
         "257191.0"
       ],
       "current_execution": {
-        "Step": "262390.0",
-        "GPU_count": 1,
-        "node": "qh04",
-        "state": "RUNNING",
-        "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-        "device": "NVIDIA GeForce RTX 4090",
+        "Job": "262443",
+        "Step": null,
+        "requested_GPU_count": 1,
+        "actual_GPU_count": null,
+        "state": "SUBMITTED_ACTUAL_STEP_PENDING",
+        "payload_manifest_SHA256": "ac2a553f9053d4ecbc94dde6facf729374fa49c047f0b911fe10e7efa4270db9",
+        "only_task_local_added_compile_define": "UNFUSE_FMA",
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262274.0",
-        "GPU_count": 1,
+        "Step": "262390.0",
         "node": "qh04",
-        "state": "FAILED",
-        "first_error": "Task observer requires byte equality of generated buffers before persisting current fingerprints; original test assertion was not reached.",
-        "own_control_observer_SHA_equal": true,
-        "own_logits_SHA256": "f5bf86b65118d5487be64cdd2f22c77d4b0c422a6a4b6f357563f538a3a2c6e9",
-        "current_fingerprints_not_saved": true,
+        "GPU_count": 1,
+        "state": "COMPLETED",
+        "own_previous_output_SHA_reproduced": true,
+        "own_two_arm_logits_byte_exact": true,
+        "current_parameters_byte_exact": 399,
+        "current_state_SHA256": "38e795abdc5029d41cce36ecae30cf426dcc38d7d12ce675974854dff6977530",
+        "generated_buffer_checks": {
+          "model.rotary_emb.inv_freq": {
+            "byte_exact": false,
+            "within_original_dtype_tolerance": true,
+            "different_values": 1,
+            "max_abs": 2.9103830456733704e-11,
+            "tolerance": {
+              "rtol": 1.3e-06,
+              "atol": 1e-05
+            },
+            "Native_SHA256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+            "Candidate_SHA256": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
+          }
+        },
+        "Flash_hits": 72,
+        "fallback_count": 0,
+        "saved_evidence_bytes": 5671296,
+        "Native_comparison": {
+          "different_elements": 146210,
+          "max_abs": 0.46875,
+          "outside_predeclared_tolerance": 118796,
+          "outside_additional_guard": 123749,
+          "relative_L2": 0.03815532473749358,
+          "dtype_tolerance": {
+            "rtol": 0.016,
+            "atol": 1e-05
+          },
+          "additional_guard": {
+            "atol": 0.01,
+            "rtol": 0.01,
+            "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+          }
+        },
+        "first_differing_boundary": "block-00",
+        "first_two_boundaries": [
+          {
+            "label": "embedding",
+            "Native_SHA256": "280bcd5504f45c299966715b4dc02e1a98a5dd3ee94c1b9cdfdf835b27038d6f",
+            "Candidate_SHA256": "280bcd5504f45c299966715b4dc02e1a98a5dd3ee94c1b9cdfdf835b27038d6f",
+            "byte_exact": true,
+            "different_values": 0,
+            "max_abs": 0.0,
+            "outside_original_dtype_tolerance": 0,
+            "outside_additional_guard": 0
+          },
+          {
+            "label": "block-00",
+            "Native_SHA256": "4bca878297f3949ae6c8e24ad3a23737145f70d2f82be69cf90e89ad6074b153",
+            "Candidate_SHA256": "3ded3735b37be213eb882f679686cb88a1e02dddd8077af46a18c5a04c645eb5",
+            "byte_exact": false,
+            "different_values": 431,
+            "max_abs": 0.001953125,
+            "outside_original_dtype_tolerance": 65,
+            "outside_additional_guard": 0
+          }
+        ],
+        "all_arrays_SHA_verified": true,
+        "original_assertions_executed": false,
         "L2_pass": false,
+        "L4_pass": false,
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "ALREADY_SUBMITTED_DO_NOT_DUPLICATE",
-        "Step": "262390.0",
+        "Job": "262443",
         "requested_GPU_count": 1
       }
     },
@@ -1647,8 +1707,11 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TWO_OWNED_DIAGNOSTICS_RUNNING",
-    "allocated_GPU_count": 2,
+    "state": "ONE_RUNNING_ONE_SUBMITTED",
+    "running_Step": "262423.0",
+    "running_GPU_count": 1,
+    "pending_Job": "262443",
+    "pending_requested_GPU_count": 1,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1772,11 +1835,13 @@
       "official_acceptance": false
     },
     {
-      "Step": "262390.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "Job": "262443",
+      "Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "SUBMITTED_ACTUAL_STEP_PENDING",
+      "payload_manifest_SHA256": "ac2a553f9053d4ecbc94dde6facf729374fa49c047f0b911fe10e7efa4270db9",
+      "only_task_local_added_compile_define": "UNFUSE_FMA",
       "official_acceptance": false
     }
   ]

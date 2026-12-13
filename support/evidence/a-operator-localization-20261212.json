@@ -547,6 +547,21 @@
       "receipt": "desktop-A146-nemotron-block3-submit-20261213.json",
       "SHA256": "e719fa704c1656aa85e2025e984289c43d51311ba56f349aed66c429ac8c7faa",
       "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-current-flash-prefill-v2-262390-terminal-20261214.json",
+      "SHA256": "2bf7398a3db8a3b0fce619f6bfe37059c590755dac0c0ac0cbd702db0b3cf951",
+      "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-prefill-boundaries-262390-20261214.json",
+      "SHA256": "3821f3243eda051d98d1b26c5e44f48841b4f900fb6c7483deb5e8d325f304a5",
+      "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-unfuse-prefill-submit-20261213.json",
+      "SHA256": "25bd0d62610bf78341c126545595e36fab5a136cf0677d40571d59b4d38d6388",
+      "scope": "Diagnostic only,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2152,11 +2167,84 @@
       "original_logit_BF16_tolerance_unchanged": true
     },
     "current_execution": {
+      "Job": "262443",
+      "Step": null,
+      "requested_GPU_count": 1,
+      "actual_GPU_count": null,
+      "state": "SUBMITTED_ACTUAL_STEP_PENDING",
+      "payload_manifest_SHA256": "ac2a553f9053d4ecbc94dde6facf729374fa49c047f0b911fe10e7efa4270db9",
+      "only_task_local_added_compile_define": "UNFUSE_FMA",
+      "official_acceptance": false
+    },
+    "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
       "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "state": "COMPLETED",
+      "own_previous_output_SHA_reproduced": true,
+      "own_two_arm_logits_byte_exact": true,
+      "current_parameters_byte_exact": 399,
+      "current_state_SHA256": "38e795abdc5029d41cce36ecae30cf426dcc38d7d12ce675974854dff6977530",
+      "generated_buffer_checks": {
+        "model.rotary_emb.inv_freq": {
+          "byte_exact": false,
+          "within_original_dtype_tolerance": true,
+          "different_values": 1,
+          "max_abs": 2.9103830456733704e-11,
+          "tolerance": {
+            "rtol": 1.3e-06,
+            "atol": 1e-05
+          },
+          "Native_SHA256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+          "Candidate_SHA256": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
+        }
+      },
+      "Flash_hits": 72,
+      "fallback_count": 0,
+      "saved_evidence_bytes": 5671296,
+      "Native_comparison": {
+        "different_elements": 146210,
+        "max_abs": 0.46875,
+        "outside_predeclared_tolerance": 118796,
+        "outside_additional_guard": 123749,
+        "relative_L2": 0.03815532473749358,
+        "dtype_tolerance": {
+          "rtol": 0.016,
+          "atol": 1e-05
+        },
+        "additional_guard": {
+          "atol": 0.01,
+          "rtol": 0.01,
+          "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+        }
+      },
+      "first_differing_boundary": "block-00",
+      "first_two_boundaries": [
+        {
+          "label": "embedding",
+          "Native_SHA256": "280bcd5504f45c299966715b4dc02e1a98a5dd3ee94c1b9cdfdf835b27038d6f",
+          "Candidate_SHA256": "280bcd5504f45c299966715b4dc02e1a98a5dd3ee94c1b9cdfdf835b27038d6f",
+          "byte_exact": true,
+          "different_values": 0,
+          "max_abs": 0.0,
+          "outside_original_dtype_tolerance": 0,
+          "outside_additional_guard": 0
+        },
+        {
+          "label": "block-00",
+          "Native_SHA256": "4bca878297f3949ae6c8e24ad3a23737145f70d2f82be69cf90e89ad6074b153",
+          "Candidate_SHA256": "3ded3735b37be213eb882f679686cb88a1e02dddd8077af46a18c5a04c645eb5",
+          "byte_exact": false,
+          "different_values": 431,
+          "max_abs": 0.001953125,
+          "outside_original_dtype_tolerance": 65,
+          "outside_additional_guard": 0
+        }
+      ],
+      "all_arrays_SHA_verified": true,
+      "original_assertions_executed": false,
+      "L2_pass": false,
+      "L4_pass": false,
       "official_acceptance": false
     }
   },
