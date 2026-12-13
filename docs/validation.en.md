@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 214 | 117 | 97 | 144 | 87 | 5 | 20 |
+| 634 | 215 | 118 | 97 | 145 | 87 | 5 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -29,7 +29,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 144 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 145 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -39,7 +39,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · collection error](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · collection error](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
 | `tests/llm/test_template.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original) | 1 | NVIDIA / CUDA |
-| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210) | 2 | NVIDIA / CUDA |
+| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373) | 3 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
@@ -360,7 +360,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 144, L2 87, L3 5, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 145, L2 87, L3 5, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -404,7 +404,7 @@ Qwen2-0.5B passes L2 for three original official nodes:261093.4 has3passes/no sk
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/test_align/test_template/test_llm.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 2/1/0/0. Original Jittor/native batches: [PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 3/1/0/0. Original Jittor/native batches: [PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373). Raw logs retained privately; source links alone are not execution evidence.
 
 Only `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`: independent Native and Jittor each pass the original two-template response assertion on one RTX 4090. Exact assets, both 51-token inputs, both 128-token outputs and response texts match; candidate fallback is zero. Only original-task L1/L2 output parity is accepted; L3/L4 are source-inapplicable and default installation is not certified. See [bounded evidence](../support/evidence/a-qwen25-math15b-template-20261209.en.md). Separately, `test_qwen3` passes the original four-generation template-equality assertion on Native253416.0/Jittor253434.0, one GPU each, exact Qwen3-4B/BF16 and fallback0. Only L1 is accepted; numerical/task-quality L2 remains pending and wording differences alone are not numerical failure. See [Qwen3 bounded evidence](../support/evidence/a-qwen3-4b-template-l1-20261210.en.md).
 
@@ -7735,6 +7735,34 @@ timeout --signal=TERM --kill-after=30s 480s srun --job-name=c-streaming4-jittor-
 Original task launcher: `streaming2rank.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified..
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-e-ernie-jittor-original-262373"></a>
+
+### Jittor · e-ernie-jittor-original-262373
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_llm.py::test_ernie`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+timeout --signal=TERM --kill-after=15s 25m "$CANDIDATE_PY" "$E_PRIVATE/ernie_jittor_candidate.py" --output "$EVIDENCE/official.json"
+```
+
+Original task launcher: `ernie_jittor_candidate.py`. Task-local launcher is not included in this public repository.
+
+Command provenance: Original ff512877 pytest node and assertion on one RTX 4090; exact-ID 13-file model resolver and fixed 4b92 runtime. Private wrapper and raw logs are retained outside the repository..
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

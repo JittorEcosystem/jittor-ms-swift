@@ -46,7 +46,7 @@
         "en": "Math / Qwen3 original templates",
         "cpu_host": 0,
         "cuda": {
-          "L1": 2,
+          "L1": 3,
           "L2": 1,
           "L3": 0,
           "L4": 0
