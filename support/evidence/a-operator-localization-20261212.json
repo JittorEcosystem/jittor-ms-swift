@@ -652,6 +652,16 @@
       "receipt": "desktop-A146-two-precision-experiments-runtime-c4827e33e502-20261214.json",
       "SHA256": "c4827e33e502fe820c48f2995f4aaadab04e4ab93bb793011960bbc1573ee12f",
       "scope": "Two distinct node experiments,each one actual4090; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-precise-prefill-262675-terminal-20261214.json",
+      "SHA256": "d585f3d514b45a4ecc03103b2f1db91924d3b8e2c74f9ac49a163e33c400fc8e",
+      "scope": "Terminal diagnostic or readonly design,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-checkpoint25-readonly-design-20261214.json",
+      "SHA256": "20e76e2c1c97dde7774bcddf5b48173400ab1636aacbef2a7afe989c40dd6ecc",
+      "scope": "Terminal diagnostic or readonly design,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2160,6 +2170,14 @@
       "A_complete": 42,
       "A_remaining": 66,
       "next": "Retain successful real trace,not a fidelity pass. All actual q26 attention inputs,stats and returned q/k/v gradients are stable in this observed pair;first different parameter gradients now lie in layer25. Do not blame q26 cuDNN or rerun synthetic dOut. Inspect actual nearer backward/accumulation boundaries and reference/observer context before source repair."
+    },
+    "next_checkpoint_boundary_design": {
+      "receipt": "desktop-A146-cls-checkpoint25-readonly-design-20261214.json",
+      "scope": "Actual layer25 capture identity,local VJP boundaries only;all observer gates retained",
+      "unbiased_108row_LoRA_not_in_dedicated_Lt_entries": true,
+      "other_Linear_paths_not_excluded": true,
+      "GPU_used": false,
+      "official_acceptance": false
     }
   },
   "qwen3": {
@@ -4097,12 +4115,9 @@
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
     "current_execution": {
-      "Step": "262675.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-      "official_acceptance": false
+      "state": "NO_CURRENT_JOB",
+      "current_Job": null,
+      "allocated_GPU_count": 0
     },
     "terminal_262355": {
       "Step": "262355.0",
@@ -4242,6 +4257,30 @@
       "actual_cuda_units": 6,
       "UNFUSE_FMA": true,
       "use_fast_math": false,
+      "production_source_modified": false,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
+    },
+    "terminal_262675": {
+      "Step": "262675.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "Native_reference_Step": "261037.0",
+      "full_15token_prefill_logits_shape": [
+        1,
+        256000
+      ],
+      "logits_Native_byte_exact": true,
+      "all33_saved_stage_outputs_Native_byte_exact": true,
+      "first_block_boundaries_Native_byte_exact": true,
+      "observer_byte_exact": true,
+      "parameter_fingerprints_exact": true,
+      "actual_Flash_hits": 64,
+      "fallback_count": 0,
+      "verified_UNFUSE_FMA_no_fast_math_CUDA_units": 6,
       "production_source_modified": false,
       "official_acceptance": false,
       "L2_pass": false,

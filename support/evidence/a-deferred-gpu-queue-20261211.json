@@ -1041,7 +1041,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262629.0(qh04,one4090) completes0:0. Frozen Q/K/V GPU transfer and own repetition are byte-exact. Retaining UNFUSE_FMA/SM89 and removing only use_fast_math reproduces the Native SDPA output byte-for-byte:the previous single FP16difference is eliminated,with zero fallback and six actual CUDA units verified without fast_math. This covers only the frozen operator,not full-model or official L2acceptance. Follow-up262675.0 actually runs on one4090on qh04,using the same profile for the original15-token complete Candidate prefill and reusing Native261037and the admitted micro gate. Exact11assets,source patch,runtime,space,quota and duplicate checks pass offline;neither Native nor originalL1is rerun. The next Qwen contract verifies nine current input-boundary SHAs against existing Native,linking current262496and Native258519;current post-rotationQ/K remain uncaptured. Preparation uses no GPU. Production source and tolerance remain unchanged,no new official credit is granted,and A totals42complete/66remaining.",
+      "recorded_condition": "Step262675.0(qh04,one4090) completes0:0. With task-local UNFUSE_FMA and no use_fast_math,the original15-token full-prefill1x256000logits,33x3072saved stage outputs,and sampled first-block boundaries all match Native261037byte-for-byte. Observer fidelity,parameter fingerprints and every raw-arraySHA pass;64actual Flash hits,zero fallback and six no-fast CUDA units are verified. This supports implementing an auditable explicit extension build profile;the supported production entry has not yet been retested,so no officialL2or newL4credit is granted and old failures remain. The next classification diagnostic is restricted offline to the layer25checkpoint localVJP boundaries. The108-row,bias-free LoRA path does not meet the two dedicated Lt entry gates;other Linear paths are not thereby excluded. Without full gradient observer fidelity,only the observed graph may be localized. The sole active Step262696.0(qh04,one4090) continues the QwenBF16frozen-core fast-original fidelity and precise comparison,without Native or originalL1replay. A totals remain42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -1056,19 +1056,24 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262629.0",
+        "Step": "262675.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "COMPLETED",
         "exit_code": "0:0",
-        "frozen_original_QKV_byte_exact": true,
-        "own_repeat_byte_exact": true,
-        "Native_output_byte_exact": true,
-        "different_values": 0,
+        "Native_reference_Step": "261037.0",
+        "full_15token_prefill_logits_shape": [
+          1,
+          256000
+        ],
+        "logits_Native_byte_exact": true,
+        "all33_saved_stage_outputs_Native_byte_exact": true,
+        "first_block_boundaries_Native_byte_exact": true,
+        "observer_byte_exact": true,
+        "parameter_fingerprints_exact": true,
+        "actual_Flash_hits": 64,
         "fallback_count": 0,
-        "actual_cuda_units": 6,
-        "UNFUSE_FMA": true,
-        "use_fast_math": false,
+        "verified_UNFUSE_FMA_no_fast_math_CUDA_units": 6,
         "production_source_modified": false,
         "official_acceptance": false,
         "L2_pass": false,
@@ -1088,17 +1093,12 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "Step": "262675.0",
-        "node": "qh04",
-        "GPU_count": 1,
-        "state": "RUNNING",
-        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-        "official_acceptance": false
+        "state": "NO_CURRENT_JOB",
+        "allocated_GPU_count": 0
       },
       "next_ready_diagnostic": {
-        "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "Step": "262675.0",
-        "allocated_GPU_count": 1
+        "state": "IMPLEMENT_SUPPORTED_EXPLICIT_BUILD_PROFILE_THEN_RETEST",
+        "allocated_GPU_count": 0
       }
     },
     {
@@ -1656,12 +1656,9 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TWO_DIFFERENT_NODE_PRECISION_EXPERIMENTS_RUNNING",
-    "Steps": [
-      "262675.0",
-      "262696.0"
-    ],
-    "allocated_GPU_count": 2,
+    "state": "ONE_QWEN_BF16_PROFILE_DIAGNOSTIC_RUNNING",
+    "Step": "262696.0",
+    "allocated_GPU_count": 1,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1776,14 +1773,6 @@
     "official_acceptance": false
   },
   "active_diagnostics": [
-    {
-      "Step": "262675.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-      "official_acceptance": false
-    },
     {
       "Step": "262696.0",
       "node": "qh04",
