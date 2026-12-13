@@ -472,6 +472,8 @@ F 组 Qwen2.5-Omni 原音频节点：固定原例 128-token、两次音频请求
 
 InternVL3-1B-hf 原节点262271.2仅补限定L1：原pytest1pass/0skip，但SDK/HF回复均为空，Native248972.0非空。Job/Step在pytest后读取私有uuid失败，FAILED保留；fallback0和相同core由错误前第84行断言的控制流证明，不伪造runtime回执，不填写未知FA2总次数。733个原BF16参数值核验通过，不授L2/质量/完整节点或默认安装。见[原例及失败边界](../support/evidence/b-internvl3-hf-original-l1-20261213.md)。
 
+262353.1仅补InternVL3.5视觉组件：436个原BF16参数值核验；封存Native embedding后的24encoder+最终LayerNorm两次5,248,000元素含signedzero逐字节Native259411.1。原pixel整塔两次仍有2,562,698超差、max57.375，非整模型L2。实际FA2总96hits、单currentcore、fallback0；默认route和install未认证，无projector/语言/生成，不增加任何等级或完整节点。见[条件阶段与失败边界](../support/evidence/b-hf-encoder24-conditional-stage-20261213.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
