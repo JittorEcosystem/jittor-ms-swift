@@ -403,6 +403,18 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen3_asr",
         "evidence": "support/evidence/f-qwen3asr-audio-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
       }
     ]
   },
