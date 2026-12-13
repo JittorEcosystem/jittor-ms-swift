@@ -350,6 +350,13 @@
       "Step": "260745.0",
       "GPU_count": 1,
       "state": "THREE_EXISTING_CUDA_REGRESSIONS_PASS_NEW_FIXTURE_HAS_NO_ROUNDING_CONTRAST"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-affine-fix-v2-260762-terminal-20261213.json",
+      "SHA256": "85979a92f90de0cd2c2622399cb77810f52512d342738b83d59bb14620e3d5e9",
+      "Step": "260762.0",
+      "GPU_count": 1,
+      "state": "FOUR_CUDA_GATES_PASS_MODEL_OBSERVER_EXACT_PARAMETER_DTYPE_IDENTITY_FAIL"
     }
   ],
   "source_publication": {
@@ -1870,7 +1877,7 @@
     },
     "inference_layernorm_affine_33d0587": {
       "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-      "state": "THREE_EXISTING_NODES_PASS_NEW_FIXTURE_RETRY_PENDING",
+      "state": "FOUR_TARGETED_CUDA_NODES_AND_PUBLIC_OPERATOR_PASS",
       "production_scope": "Only float32 affine rounding of CUDA inference block/warp kernels, tensor/scalar affine; reduction and double fallback unchanged",
       "evidence_Steps": [
         "260700.0",
@@ -1881,7 +1888,9 @@
       "source_published": false,
       "official_acceptance": false,
       "followup_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
-      "production_kernel_unchanged_in_followup": true
+      "production_kernel_unchanged_in_followup": true,
+      "new_ctor_fix_commit": "8ffdc0369bea7877ce5123889778f689fe29dc06",
+      "new_ctor_regression_commit": "4b2498c141b281325f033c38b35b884aa102b1a6"
     }
   },
   "source_followups": {
@@ -2052,8 +2061,112 @@
       "node": "cscg-qh04",
       "host_memory_GiB": 64,
       "source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
-      "state": "RUNNING_ONLY_NEW_FIXTURE_THEN_ORIGINAL_CANDIDATE",
+      "state": "FOUR_CUDA_GATES_PASS_MODEL_OBSERVER_EXACT_PARAMETER_DTYPE_IDENTITY_FAIL",
       "source_nodes_reused": 3,
+      "official_acceptance": false
+    },
+    "260762": {
+      "Step": "260762.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "state": "FOUR_CUDA_GATES_PASS_MODEL_OBSERVER_EXACT_PARAMETER_DTYPE_IDENTITY_FAIL",
+      "source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "total_targeted_nodes_passed": 4,
+      "prior_source_nodes_reused": 3,
+      "new_source_nodes_passed": 1,
+      "skipped": 0,
+      "public_operator_FMA_hardgate_pass": true,
+      "public_operator_result_SHA256": "b7afcae3244a10c11c1618faa2feb67e629ce647ccc1e5c759ca5ccc383a514d",
+      "Candidate_completed": true,
+      "Candidate_result_SHA256": "92f20c3b038e03608bff8ec8c89aa69d26f75ff7ef0c64ef95316c78127e162c",
+      "observer_logits_stages_byte_exact": true,
+      "fallback_count": 0,
+      "parameter_identity_gate_failed": true,
+      "parameter_identity_differences": {
+        "input_layernorm.weight": {
+          "Native": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float16",
+            "float32_SHA256": "0fad9c1ebc8ef503966f05304259843a685f5cee7af3969356a40bf9e2e4012a"
+          },
+          "Candidate": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float32",
+            "float32_SHA256": "0fad9c1ebc8ef503966f05304259843a685f5cee7af3969356a40bf9e2e4012a"
+          }
+        },
+        "input_layernorm.bias": {
+          "Native": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float16",
+            "float32_SHA256": "4ac460d4ae18780221a4ad734341cf9bae93bb07275e91402ee0add781db157f"
+          },
+          "Candidate": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float32",
+            "float32_SHA256": "4ac460d4ae18780221a4ad734341cf9bae93bb07275e91402ee0add781db157f"
+          }
+        },
+        "post_attention_layernorm.weight": {
+          "Native": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float16",
+            "float32_SHA256": "962b92a785d5727140c04ee0e54a51e7092565984dc0b0f39a3b57b4eb50d04b"
+          },
+          "Candidate": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float32",
+            "float32_SHA256": "7f26a860c576bfb3c368f147f5677156d48bf0dc3cd0517ae74ae9e10d53fb0d"
+          }
+        },
+        "post_attention_layernorm.bias": {
+          "Native": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float16",
+            "float32_SHA256": "d0bf8bc88a46e8fff70c35d275ccfde2b22f7f3cc5ecf360a07bcd9cea4c22f0"
+          },
+          "Candidate": {
+            "shape": [
+              3072
+            ],
+            "dtype": "torch.float32",
+            "float32_SHA256": "d0bf8bc88a46e8fff70c35d275ccfde2b22f7f3cc5ecf360a07bcd9cea4c22f0"
+          }
+        }
+      },
+      "first_error": "Layer21 effective weights differ; four LayerNorm parameters FP32 vs Native FP16; old constructor dtype fix1adf60a absent from current branch.",
+      "source_Core_started": false,
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next_scope": "Reuse old1adf60a constructor fix;new dtype regression and Candidateonly comparison;Native260670 and prior4CUDA gates reused."
+    },
+    "current_affine_fix_v3": {
+      "Job": "260775",
+      "Step": "260775.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "host_memory_GiB": 64,
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "state": "RUNNING_DTYPE_CONSTRUCTOR_GATE_THEN_CANDIDATE",
+      "source_nodes_reused": 4,
       "official_acceptance": false
     }
   }
