@@ -1,0 +1,115 @@
+{
+  "schema": "bounded-GPU-component-stage-v1",
+  "official_node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "official_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "OpenGVLab/InternVL3_5-1B-HF",
+  "source_tree": "3810fd6c0eb2542101a4ad8a48d366103d9565dc",
+  "private_unpublished_source_tree_not_installable_commit": true,
+  "actual_step": "262862.0",
+  "actual_GPU_count": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "job_elapsed_seconds": 108,
+  "step_elapsed_seconds": 107,
+  "whole_node_accepted": false,
+  "official_fullmodel_L2_pass": false,
+  "official_L1_L2_L3_L4_count_delta": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0
+  },
+  "complete_node_count_delta": 0,
+  "default_install_certified": false,
+  "default_pins_changed": false,
+  "source_inventory_changed": false,
+  "scope": "original five BF16 tiles -> complete vision24 + original final LayerNorm; matched SDPA route; no projector/language/generation",
+  "parameter_436_aggregate_FP32_SHA256": "3f132f38c08d8bc8cc9637b346ec53770b8b530e8aca534b015097715519b492",
+  "no_explicit_benchmark_setter": true,
+  "flags_before_after": {
+    "cudnn_benchmark": false,
+    "jittor_cudnn_benchmark": -1,
+    "cudnn_deterministic": false,
+    "cudnn_allow_tf32": true,
+    "matmul_allow_tf32": false,
+    "auto_flush_ops": 128,
+    "async_execution": 1,
+    "profiler_enable": 0
+  },
+  "actual_Conv_policy_records": [
+    {
+      "line": 14,
+      "captured_policy": 0,
+      "effective": 0,
+      "message": "[i 1214 04:58:14.581698 56 v10 cudnn_conv_op.cc:225] cudnn_conv benchmark policy=0 effective=0"
+    },
+    {
+      "line": 19,
+      "captured_policy": 0,
+      "effective": 0,
+      "message": "[i 1214 04:58:56.770235 56 v10 cudnn_conv_op.cc:225] cudnn_conv benchmark policy=0 effective=0"
+    }
+  ],
+  "original_Native_259411_1_reused": true,
+  "outputs": {
+    "first": {
+      "raw_bytes": 10496000,
+      "raw_BF16_SHA256": "b2bb0e11b1f625065cb20d446461e678dc6731ad8c6033300ce344714a034f45",
+      "FP32_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+      "different_bytes": 0,
+      "different_words": 0,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0
+    },
+    "repeat": {
+      "raw_bytes": 10496000,
+      "raw_BF16_SHA256": "b2bb0e11b1f625065cb20d446461e678dc6731ad8c6033300ce344714a034f45",
+      "FP32_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+      "different_bytes": 0,
+      "different_words": 0,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0
+    }
+  },
+  "ABI_22_host_GPU_modes_equal": true,
+  "only_existing_current_runtime_maps_verified": true,
+  "core_SHA256": "25405832c8bc34de868e72d7b3036096d5ed52d27e7b5ffc35b9e7ee94a7a137",
+  "utils_SHA256": "eee68a26982c871c91fd36351295cbd5426657834c915bf8cafb22a89c84273a",
+  "math_scope": "unchanged public plain BF16head64 varlen forward+qkvVJP helper, decorated node not executed",
+  "vision_FA2_stats": {
+    "hits": 48,
+    "misses": {},
+    "casts": {},
+    "backend": "b_verified_conv_owner_v2_FA2_module_20261214"
+  },
+  "newcore_fresh_FA2_normal_CPU_build_and_GPU_ABI_import_scope": true,
+  "core_release_gates_not_all_green": true,
+  "stock_wheel_baseline_pass": false,
+  "Mac_inherited_import_pass": false,
+  "audit_SHA256": "59a7044a021ba094b3f55e0cf869d50fb0b1b981d7f769eb94d83604748b6b77",
+  "double_read_manifest_SHA256": "fd0dfb20b687cf8fb784660c548fc158391558dfff0284c3d8786d2abac2d4be",
+  "archives": {
+    "jittor-home": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-b/evidence/hf-vision-owner-default-v9-262862/jittor-home.tar.gz",
+      "SHA256": "332dfed5ec55bb01f487a57170c047a3fb042747304dfa4be6ebc7e848ec4a59",
+      "bytes": 19456040,
+      "regular_files": 1336,
+      "uncompressed_bytes": 76580719
+    },
+    "torch-runtime": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-b/evidence/hf-vision-owner-default-v9-262862/torch-runtime.tar.gz",
+      "SHA256": "6e5af7b521ce7c88aea78f9706f04e7e31576f4eea5f5c69925a041b4af21738",
+      "bytes": 15641,
+      "regular_files": 17,
+      "uncompressed_bytes": 50427
+    },
+    "restored-FA2-extensions": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-b/evidence/hf-vision-owner-default-v9-262862/restored-FA2-extensions.tar.gz",
+      "SHA256": "ddc6d23799bf56cbb82e2a4b1b22e6328c92b6cdd01e6221652e00bef09eeeb2",
+      "bytes": 5891473,
+      "regular_files": 28,
+      "uncompressed_bytes": 21774581
+    }
+  },
+  "historical_failed_default_262353_retained": true,
+  "previous_explicit_setter_262800_retained": true
+}

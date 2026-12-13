@@ -478,6 +478,8 @@ DC组件原测试262624.0在1张RTX4090上9pass/0skip，含Torch兼容构造及�
 
 HF3.5原pixels视觉阶段262800.0（单RTX4090）在显式公共benchmark=False、底层-1→0后，完整24encoder＋原model.layernorm两次各10,496,000B BF16逐字节Native259411.1，含signedzero；436原参数值、原五tiles保留，48FA2hits／fallback0。旧默认262353的2,562,698超差／max57.375保留，默认策略仍未修；无projector／语言／生成，不授官方整模型L2或任何计数／默认安装／core发布结论。[限定阶段及策略边界](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.md)。
 
+公共Conv默认策略阶段262862.0（单RTX4090）：无显式benchmark setter，Torch=False／Native=-1不变，实际Conv策略0。原五tile、436实际BF16参数、完整vision24＋final LayerNorm两次各10,496,000B逐字节Native259411.1，48FA2hits／fallback0。旧默认失败与显式设置器阶段保留；无projector／语言／生成，不授整模型L2、计数、默认安装或core pins提升。[阶段证据](../support/evidence/b-conv-owner-default-vision-stage-20261214.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
