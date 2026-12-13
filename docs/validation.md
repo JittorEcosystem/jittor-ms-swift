@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 211 | 110 | 101 | 135 | 80 | 5 | 20 |
+| 634 | 211 | 110 | 101 | 135 | 81 | 5 | 20 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -118,6 +118,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_vision.py::test_glm_edge_v` · CUDA L2 · [双侧复核证据](../support/evidence/f-glm-edge-v-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_got_ocr` · CUDA L2 · [双侧复核证据](../support/evidence/f-got-ocr2p0-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · CUDA L2 · [双侧复核证据](../support/evidence/f-mineru2p5pro-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_ovis2_5` · CUDA L2 · [双侧复核证据](../support/evidence/f-ovis2p5-video-original-cuda-20261213.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -348,7 +349,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 135, L2 80, L3 5, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 135, L2 81, L3 5, L4 20; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

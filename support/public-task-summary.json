@@ -371,6 +371,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
         "evidence": "support/evidence/f-mineru2p5pro-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_ovis2_5",
+        "evidence": "support/evidence/f-ovis2p5-video-original-cuda-20261213.md"
       }
     ]
   },
