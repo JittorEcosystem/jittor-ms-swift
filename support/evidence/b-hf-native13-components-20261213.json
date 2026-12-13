@@ -1,0 +1,753 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "scope_and_denominator_unchanged": true,
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "source": {
+    "base_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+    "tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+    "tree_is_unpublished_private_integration": true,
+    "patch_SHA256": "8abe4953090d2ce5b932aee530d4bee503cc7932957526c66c35430aa633cebf",
+    "source_file_SHA256": [
+      {
+        "file": "backends/cuda/kernels/nn/layer_norm_cuda.py",
+        "SHA256": "f6edb4f4afc1da592e5ed88fd82bcb2526cbe5cb8fb46c6c27dce36f2c65c033"
+      },
+      {
+        "file": "compat/shim/backends/flash_attention/official_build.py",
+        "SHA256": "e987dc35f5af3346b036ae4287fb10b32b6d928442fafbdf907df5211d522012"
+      },
+      {
+        "file": "compat/shim/resources/stubs/torchvision/__init__.py",
+        "SHA256": "2508ad1a210f9c4a8537aa15abd792f3c56378a7cc17ba1495b63900cc1c26d2"
+      },
+      {
+        "file": "compat/tests/torch/test_hf_tensor_frontend_cuda_contract.py",
+        "SHA256": "63bf561a449d5eb02f1d9dc48584a5819b6219718b1163dd5f64fc83c8e58831"
+      },
+      {
+        "file": "compat/tests/torch/test_image_antialias_cuda_contract.py",
+        "SHA256": "3e286c6da5ac3f3594ff934f2fb8863154023f2cff1c508e50c457921f5d2ed9"
+      },
+      {
+        "file": "compat/tests/torch/test_layer_norm_construction_dtype.py",
+        "SHA256": "e4776b8e3b3d061de2832b2d21411d2b10023ec1e00a5ff888258abb38196ca5"
+      },
+      {
+        "file": "compat/tests/torch/test_torchvision_image_io.py",
+        "SHA256": "294e316f0126b889f013f30d2fb476d542c9b39fcbbd22b7b5a4a833d635893c"
+      },
+      {
+        "file": "compat/torch/frontend.py",
+        "SHA256": "6a7a29dc5213a0a7503d006602b393fbebd3d255b1f30e5fdf28c8eaa92477d9"
+      },
+      {
+        "file": "compat/torch/installers/nn/attention.py",
+        "SHA256": "51c1a9e0841965a5019bf2c27500d2e83df3f497ee5d26b335b201f7888e655b"
+      },
+      {
+        "file": "compat/torch/installers/nn/extra_api.py",
+        "SHA256": "557f544206cf6404f2aba87ba3fcf65aa54a62ffb626bd2f630b314cd752f0ee"
+      },
+      {
+        "file": "compat/torch/installers/nn/extras.py",
+        "SHA256": "371ac3a602d33b23870f6c53cab4945ddc65fbf71c8a408befd11eb1f39552ce"
+      },
+      {
+        "file": "compat/torch/installers/nn/functional.py",
+        "SHA256": "b39e547a596b066be5794898aaaf3a7c9a16f0ff767cf6568d132fabaf323062"
+      },
+      {
+        "file": "compat/torch/installers/tensor/__init__.py",
+        "SHA256": "b312eff279ce834f3750d16bad215ce537ce009a8748fac0fed996dbea88b25e"
+      },
+      {
+        "file": "python/jittor/nn/functional/interpolation.py",
+        "SHA256": "3128b7c465cb16be414bafd190ee24eb988ec8c7a518cd1c6efb69d5f37a2762"
+      },
+      {
+        "file": "python/jittor/nn/functional/normalization.py",
+        "SHA256": "cc187adce4a1af2970c4a5e61a79b184c6cbbb0fa8b8307dd4bb11a7cd51c515"
+      },
+      {
+        "file": "tests/backends/cuda/test_layer_norm_inference.py",
+        "SHA256": "a26b90a3eeb053eb2003cb6b26d53f598a4e014f23037a20723b4343d25f004d"
+      },
+      {
+        "file": "tests/structure/test_flash_attention_nox_gate.py",
+        "SHA256": "3c3f015f2e02c899fa1b2199b37a8a6baecd8c083499c2f9227a4cfbf20e9ad1"
+      }
+    ],
+    "scope": "Only device admission and listed component operations are certified by this record; no whole-tree GPU certification"
+  },
+  "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+  "runtime": {
+    "CUDA_compiler": "13.0.88",
+    "actual_CUDA_archs": [
+      89
+    ],
+    "runtime_math_SONAMEs": [
+      "libcublas.so.13",
+      "libcublasLt.so.13",
+      "libcudart.so.13",
+      "libcudnn.so.9",
+      "libcudnn_adv.so.9",
+      "libcudnn_cnn.so.9",
+      "libcudnn_engines_precompiled.so.9",
+      "libcudnn_engines_runtime_compiled.so.9",
+      "libcudnn_graph.so.9",
+      "libcudnn_heuristic.so.9",
+      "libcudnn_ops.so.9"
+    ],
+    "actual_cudnn_version": 92000,
+    "full_stack_fingerprint": "37c2d7e95f9220a56e653750ce0d11767b8275dc948e8b9f0481da09270454ef",
+    "no_CUDA12_runtime_math_maps": true,
+    "all_kernels_strict_math_not_claimed": true
+  },
+  "device_admission": [
+    {
+      "actual_step": "260853.0",
+      "allocated_GPU_count": 1,
+      "actual_device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+      "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+      "CUDA_archs": [
+        89
+      ],
+      "full_stack_fingerprint": "37c2d7e95f9220a56e653750ce0d11767b8275dc948e8b9f0481da09270454ef",
+      "complete": true
+    },
+    {
+      "actual_step": "260866.0",
+      "allocated_GPU_count": 1,
+      "actual_device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+      "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+      "CUDA_archs": [
+        89
+      ],
+      "full_stack_fingerprint": "37c2d7e95f9220a56e653750ce0d11767b8275dc948e8b9f0481da09270454ef",
+      "complete": true
+    }
+  ],
+  "components": {
+    "norm_and_final_linear": {
+      "actual_step": "260853.3",
+      "allocated_GPU_count": 1,
+      "actual_device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+      "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+      "CUDA_archs": [
+        89
+      ],
+      "full_stack_fingerprint": "37c2d7e95f9220a56e653750ce0d11767b8275dc948e8b9f0481da09270454ef",
+      "rows": [
+        {
+          "component": "norm4096",
+          "repeat": 0,
+          "shape": [
+            5,
+            256,
+            4096
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        },
+        {
+          "component": "norm4096",
+          "repeat": 1,
+          "shape": [
+            5,
+            256,
+            4096
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        },
+        {
+          "component": "linear2",
+          "repeat": 0,
+          "shape": [
+            5,
+            256,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": false,
+          "different_elements": 309165,
+          "max_abs_error": 0.015625,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        },
+        {
+          "component": "linear2",
+          "repeat": 1,
+          "shape": [
+            5,
+            256,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": false,
+          "different_elements": 309165,
+          "max_abs_error": 0.015625,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        }
+      ],
+      "fallback_count": 0,
+      "Native_reference_reused": [
+        "259949.1",
+        "260056.1"
+      ],
+      "original_input_and_weights_preserved": true,
+      "original_tolerance": {
+        "atol": 0.01,
+        "rtol": 0.01
+      },
+      "public_default_routes": true,
+      "no_runtime_function_overrides": true,
+      "all_repeats_stable": true
+    },
+    "patch_convolution": {
+      "actual_step": "260866.1",
+      "allocated_GPU_count": 1,
+      "actual_device": "NVIDIA GeForce RTX 4090",
+      "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+      "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+      "CUDA_archs": [
+        89
+      ],
+      "full_stack_fingerprint": "37c2d7e95f9220a56e653750ce0d11767b8275dc948e8b9f0481da09270454ef",
+      "rows": [
+        {
+          "component": "patchconv",
+          "repeat": 0,
+          "shape": [
+            5,
+            1024,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": false,
+          "different_elements": 1051,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        },
+        {
+          "component": "patchconv",
+          "repeat": 1,
+          "shape": [
+            5,
+            1024,
+            1024
+          ],
+          "dtype": "torch.bfloat16",
+          "device": "cuda:0",
+          "bitwise_Native": false,
+          "different_elements": 1051,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0,
+          "repeat_bitwise": true
+        }
+      ],
+      "fallback_count": 0,
+      "Native_reference_reused": [
+        "258898.1",
+        "259020.1"
+      ],
+      "original_input_and_weights_preserved": true,
+      "original_tolerance": {
+        "atol": 0.01,
+        "rtol": 0.01
+      },
+      "public_default_routes": true,
+      "no_runtime_function_overrides": true,
+      "all_repeats_stable": true,
+      "actual_cudnn_version": 92000
+    }
+  },
+  "exact_asset_SHA256": {
+    "norm4096": "04cce0721081b6282033586a58654956c105370ba14d2a94c76c44c96e690f48",
+    "linear2": "55cd0323bcdc3836dcbd73fd59bd206d0dfbe1de7a7cbe6a041d9b0ed7e0ca70",
+    "patchconv": "24aa7155659dfc9ab9cd8c419cc4d4aac789896b2f2354b477fb41803485b9fe"
+  },
+  "component_specifications": {
+    "norm4096": {
+      "input_shape": [
+        5,
+        256,
+        4096
+      ],
+      "epsilon": 1e-05,
+      "affine": true
+    },
+    "linear2": {
+      "input_shape": [
+        5,
+        256,
+        1024
+      ],
+      "weight_shape": [
+        1024,
+        1024
+      ],
+      "bias": true
+    },
+    "patchconv": {
+      "input_shape": [
+        5,
+        3,
+        448,
+        448
+      ],
+      "weight_shape": [
+        1024,
+        3,
+        14,
+        14
+      ],
+      "stride": 14,
+      "padding": 0,
+      "bias": true,
+      "module_and_functional_bitwise_control": true
+    },
+    "all_dtype": "bfloat16",
+    "all_device": "cuda:0"
+  },
+  "archives": [
+    {
+      "archive": "hf-native13-components-v1-260853",
+      "files": [
+        {
+          "file": "admit.log",
+          "bytes": 25959,
+          "sha256": "2b0848e54323fbdbdd709e2b736d5e543e09757fbb2835ee73072f2b6efda18c"
+        },
+        {
+          "file": "allocation.json",
+          "bytes": 210,
+          "sha256": "c7c566b95adc5c077d212f25f8c5d4472487f6a5e0bcf3ff5c11f90705ed1bd0"
+        },
+        {
+          "file": "batch.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "file": "compiled-cache.sha256",
+          "bytes": 240,
+          "sha256": "62f64c475178174304e217fe05556d1e18dc21ccb1400d8e1620f32f3ce30455"
+        },
+        {
+          "file": "compiled-cache.tar.gz",
+          "bytes": 16091243,
+          "sha256": "2d6b1893abe9ce1ce3f6ed3fd5ae3b9b8660b5af840c111f0f2430aeb4b40a30"
+        },
+        {
+          "file": "components.log",
+          "bytes": 9363,
+          "sha256": "b8266b2dafd9ff419087c71142449bf158955d56d3435d0041bc6b82125050ac"
+        },
+        {
+          "file": "device-admission.json",
+          "bytes": 2791,
+          "sha256": "ecb8fc4126e9ab91137e888df1e261342f439ec990c591f9723481c205ec454a"
+        },
+        {
+          "file": "devices.csv",
+          "bytes": 166,
+          "sha256": "cb8d66cfe05f59e6b8bdba28583ee1a9cd18f2cd051eb28b58870f1b5a77fe29"
+        },
+        {
+          "file": "exit-status.txt",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "file": "identity-admit.json",
+          "bytes": 2714,
+          "sha256": "82d2d7700ecc39b52d4ff45c9390704e7dbd8b376f9e2e70b84aa34bdd291a16"
+        },
+        {
+          "file": "identity-components.json",
+          "bytes": 2714,
+          "sha256": "c2ab30bb3ade7a8a7d4731c8976345e41c45e64e58f0c37fdd3c6cdd2e08478f"
+        },
+        {
+          "file": "outputs.npz",
+          "bytes": 10464218,
+          "sha256": "09d73d1317f726255b12a283a093dd591a2648a1981b71afb9299f1826945e0f"
+        },
+        {
+          "file": "receipt.json",
+          "bytes": 6683,
+          "sha256": "4f8ff8bea5e037cf6d1c70f1724b5d66351f669049a435b115e6bcb61ff22889"
+        },
+        {
+          "file": "sacct-final.txt",
+          "bytes": 542,
+          "sha256": "083388b4c55f53f56c38f913116cb32fdd78cc61cfe0d89910304f34f06eb57d"
+        },
+        {
+          "file": "slurm-job.txt",
+          "bytes": 1807,
+          "sha256": "8ebc644049394e39214fe664b5b4d824261145b175bd02b94cebd686d601775c"
+        }
+      ],
+      "total_bytes": 26608652,
+      "all_file_SHA256_independently_reverified": true
+    },
+    {
+      "archive": "hf-native13-patchconv-v1-260866",
+      "files": [
+        {
+          "file": "admit.log",
+          "bytes": 4829,
+          "sha256": "7de1dba5ba733436ac8f3e5f497abf90465a6a95f27cfe84cd756a2f3019ebb7"
+        },
+        {
+          "file": "allocation.json",
+          "bytes": 210,
+          "sha256": "4bcf5780a58357d3e8a2ec79e6f6d1bbcf48b29f784b44016b6d3035f051f0d9"
+        },
+        {
+          "file": "batch.log",
+          "bytes": 178,
+          "sha256": "3a02628f7dbbff845081520c6bc843f8f39392297a5edc446d2f9a55b22818d8"
+        },
+        {
+          "file": "compiled-cache.sha256",
+          "bytes": 239,
+          "sha256": "75c325d49c69d38f1bf02f5e4e15fcc19aa5b5ef8fce373eda0841e6cde1d1f7"
+        },
+        {
+          "file": "compiled-cache.tar.gz",
+          "bytes": 16550141,
+          "sha256": "a463c99f4be80c1930596e44c931d9eb79c38a0a445829470c13c5dceba73f43"
+        },
+        {
+          "file": "components.log",
+          "bytes": 8329,
+          "sha256": "c9561a8749816bf1a0330233cc11c321ad4e74f874aed00efcae647a5b19c76b"
+        },
+        {
+          "file": "device-admission.json",
+          "bytes": 2791,
+          "sha256": "553d9282950ec833464509e9e9a47b96a62fb8140bb5c119432a847bf61eee92"
+        },
+        {
+          "file": "devices.csv",
+          "bytes": 166,
+          "sha256": "2e995107af447c82d4326f0d078cb25243d306fab785eda6387d5d2a2b81e7e6"
+        },
+        {
+          "file": "exit-status.txt",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "file": "identity-admit.json",
+          "bytes": 2714,
+          "sha256": "eedf567376097116512c36959982993801517f0a4b754baea3cad7bacc8077cf"
+        },
+        {
+          "file": "identity-conv.json",
+          "bytes": 2714,
+          "sha256": "b5e91d02d5c5cec1015cd055f55bbc40b5d8e4653ce4a3932f8bd728ee12de73"
+        },
+        {
+          "file": "outputs.npz",
+          "bytes": 8370181,
+          "sha256": "7dceefdb63efae1b7caae78cb0667093d76ea11f559a8ba8e91e2bab6d589c15"
+        },
+        {
+          "file": "receipt.json",
+          "bytes": 6036,
+          "sha256": "f255adc192ce697a790dd2cee58cf5dc8c77cdb9286923d1f196ba2f83703365"
+        },
+        {
+          "file": "sacct-final.txt",
+          "bytes": 392,
+          "sha256": "96943c2b465fe5cc6a21d54c961158e88ca6210f1fc6c65cf0fc97c480daff13"
+        },
+        {
+          "file": "slurm-job.txt",
+          "bytes": 1801,
+          "sha256": "4eeb701418061025fb43967bcb2653dd25d4acc6de12f9528c1e2db5e0e91cae"
+        }
+      ],
+      "total_bytes": 24950723,
+      "all_file_SHA256_independently_reverified": true
+    },
+    {
+      "archive": "hf-native13-qkv-v1-260874",
+      "files": [
+        {
+          "file": "allocation.json",
+          "bytes": 210,
+          "sha256": "3cb3e6e6f9de5ef8f36ed6d92535d0bf413f9f134e5d0ba45b137493906fe111"
+        },
+        {
+          "file": "batch.log",
+          "bytes": 178,
+          "sha256": "3a02628f7dbbff845081520c6bc843f8f39392297a5edc446d2f9a55b22818d8"
+        },
+        {
+          "file": "compiled-cache.sha256",
+          "bytes": 233,
+          "sha256": "1c1c3b0a08de33e719c17aff24672d28d77a10e63d8a07fa016cf718b742086b"
+        },
+        {
+          "file": "compiled-cache.tar.gz",
+          "bytes": 16382570,
+          "sha256": "877454ad9b256ea71f1905fde82755b589caa3a2c83f1e5363fcfe33e82a09d7"
+        },
+        {
+          "file": "components.log",
+          "bytes": 4508,
+          "sha256": "9a62e330d952c459b5bae5d39a7b6c588d28ed239265ae4987e600b69a6cbece"
+        },
+        {
+          "file": "devices.csv",
+          "bytes": 166,
+          "sha256": "2e995107af447c82d4326f0d078cb25243d306fab785eda6387d5d2a2b81e7e6"
+        },
+        {
+          "file": "exit-status.txt",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "file": "norm-gate.json",
+          "bytes": 275,
+          "sha256": "43d39967c4ec8ec8fe78f28e6ac39b3ee8ca4e40f1d0731ce32c41302a5eafcf"
+        },
+        {
+          "file": "outputs.npz",
+          "bytes": 73402730,
+          "sha256": "fd644f4996fd435ca6b2c98fd7d03fef166e69637f7a76c8ec4d932cea529053"
+        },
+        {
+          "file": "receipt.json",
+          "bytes": 2794,
+          "sha256": "75ba3171adc756116d6ed64facf7b26b71dd536ce53631ad977fb4357d66cdb9"
+        },
+        {
+          "file": "sacct-final.txt",
+          "bytes": 319,
+          "sha256": "f64050242eb2c587c42e20b73019cb557fe6e9d5930565ae8864854ca01b2f22"
+        },
+        {
+          "file": "slurm-job.txt",
+          "bytes": 1777,
+          "sha256": "ddb52a8d43241e5b44e2a2a581b5802247bf5fbd6315d0b3acff7beba552aa5e"
+        },
+        {
+          "file": "verified-CUDA13-loader.json",
+          "bytes": 1644,
+          "sha256": "37eabc0179a5de38c28a63da94b1d7ae86384a29ce0a4f3ba066c9befb90d760"
+        }
+      ],
+      "total_bytes": 89797406,
+      "all_file_SHA256_independently_reverified": true
+    }
+  ],
+  "total_archive_files": 43,
+  "total_archive_bytes": 141356781,
+  "receipt_SHA256": {
+    "hf-new-baseline-B-source-20261213.json": "b8d2ad7927b2708694d2c354de8b740bbb3274df4338063af91cefcc2c8e2013",
+    "hf-native13-component-archives-full-SHA-20261213.json": "93c419cfd5c6231dfee170591d6680dd10d00be47db0d853551fdd3ec37ffbc3",
+    "run_hf_native13_components_v1_20261213.py": "adcf890facde990f5cee5d38ae8749da0ee6e9229ffb1a917b1a081f941ec7aa",
+    "run_hf_native13_patchconv_v1_20261213.py": "d83a7ad4c6dbbba54d851c7325224af34d44ad5fa7d0bdf57477804c71457f1a",
+    "hf-native13-components-v1-260853/receipt.json": "4f8ff8bea5e037cf6d1c70f1724b5d66351f669049a435b115e6bcb61ff22889",
+    "hf-native13-components-v1-260853/device-admission.json": "ecb8fc4126e9ab91137e888df1e261342f439ec990c591f9723481c205ec454a",
+    "hf-native13-components-v1-260853/archive-verification.json": "bda972525c3a6fe2c31120ccea91efec1a18b7b0984f602fba6d2be5f4db9f93",
+    "hf-native13-components-v1-260853/sacct-final.txt": "083388b4c55f53f56c38f913116cb32fdd78cc61cfe0d89910304f34f06eb57d",
+    "hf-native13-components-v1-260853/allocation.json": "c7c566b95adc5c077d212f25f8c5d4472487f6a5e0bcf3ff5c11f90705ed1bd0",
+    "hf-native13-patchconv-v1-260866/receipt.json": "f255adc192ce697a790dd2cee58cf5dc8c77cdb9286923d1f196ba2f83703365",
+    "hf-native13-patchconv-v1-260866/device-admission.json": "553d9282950ec833464509e9e9a47b96a62fb8140bb5c119432a847bf61eee92",
+    "hf-native13-patchconv-v1-260866/archive-verification.json": "fe8cb8246687f762ecb827ef4f87352484f0b7da5f9f20c33610966dd8f27ed1",
+    "hf-native13-patchconv-v1-260866/sacct-final.txt": "96943c2b465fe5cc6a21d54c961158e88ca6210f1fc6c65cf0fc97c480daff13",
+    "hf-native13-patchconv-v1-260866/allocation.json": "4bcf5780a58357d3e8a2ec79e6f6d1bbcf48b29f784b44016b6d3035f051f0d9",
+    "hf-native13-qkv-v1-260874/receipt.json": "75ba3171adc756116d6ed64facf7b26b71dd536ce53631ad977fb4357d66cdb9",
+    "hf-native13-qkv-v1-260874/norm-gate.json": "43d39967c4ec8ec8fe78f28e6ac39b3ee8ca4e40f1d0731ce32c41302a5eafcf",
+    "hf-native13-qkv-v1-260874/verified-CUDA13-loader.json": "37eabc0179a5de38c28a63da94b1d7ae86384a29ce0a4f3ba066c9befb90d760",
+    "hf-native13-qkv-v1-260874/archive-verification.json": "605fa7cc47eca14fb07eb30c541fd10fc3a2d81ffb1ca01cc132708b0aa8e343",
+    "hf-native13-qkv-v1-260874/sacct-final.txt": "f64050242eb2c587c42e20b73019cb557fe6e9d5930565ae8864854ca01b2f22",
+    "hf-native13-qkv-v1-260874/allocation.json": "3cb3e6e6f9de5ef8f36ed6d92535d0bf413f9f134e5d0ba45b137493906fe111",
+    "hf-native13-qkv-full-archive-SHA-20261213.json": "acd6d4d65c3d6d4deadca2f01bdc9131adb4e1aaefacb95a5cdb1686a7a58546",
+    "hf-native13-vision-v1-260877/components.log": "ef6e3d3f7b2928dcc2a4f1a3a7f250e7d9fcf934bcf9c315bade06d2b2dd17b7",
+    "hf-native13-vision-v1-260877/batch.log": "9061aab2ea8be04c6f818225bcfa2f789dc9a067f575d182f2eb66ce4063ef71",
+    "hf-native13-vision-v1-260877/exit-status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "official_L1_reused": "259309.5; consistency only, previously published",
+  "official_L2_PASS": false,
+  "whole_node_accepted": false,
+  "official_level_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "no_single_variable_CUDA_library_causality_claim": true,
+  "timing_is_scheduling_only": true,
+  "L4_acceptance_claimed": false,
+  "actual_first_layer_attention": {
+    "complete": true,
+    "actual_step": "260874.0",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+    "input_archive_SHA256": "8de7932a2c8116c16a6a5566c48b6ed66c167d9fb275b1b016996eb428466219",
+    "actual_layer_index": 0,
+    "original_BF16_input_shape": [
+      5,
+      1025,
+      1024
+    ],
+    "original_QKV_shape": [
+      5,
+      16,
+      1025,
+      64
+    ],
+    "original_QKV_strides": {
+      "query": [
+        1049600,
+        64,
+        1024,
+        1
+      ],
+      "key": [
+        1049600,
+        64,
+        1024,
+        1
+      ],
+      "value": [
+        1049600,
+        64,
+        1024,
+        1
+      ]
+    },
+    "scale": 0.125,
+    "dropout_p": 0.0,
+    "is_causal": false,
+    "attention_mask": null,
+    "actual_parameters_checkpoint_bitwise": true,
+    "actual_Norm0_bitwise_original_Native": true,
+    "full_repeat_bitwise": true,
+    "manual_reconstruction_bitwise_full": true,
+    "comparisons_to_Native": {
+      "full": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "q_proj": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "k_proj": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "v_proj": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "sdpa": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "manual": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "fixed_Native_QKV_sdpa": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "fixed_Native_QKV_projected": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      "fixed_Native_SDPA_projected": {
+        "bitwise": true,
+        "different_elements": 0,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      }
+    },
+    "output_archive_SHA256": "fd644f4996fd435ca6b2c98fd7d03fef166e69637f7a76c8ec4d932cea529053",
+    "no_runtime_function_overrides": true,
+    "compile_precision_policy": "public UNFUSE_FMA and precise division; new CUDA13 runtime",
+    "actual_FA2_stats": {
+      "hits": 4,
+      "misses": {},
+      "casts": {},
+      "backend": "b_verified_native13_FA2_20261213"
+    },
+    "single_current_core_maps": true,
+    "core_SHA256": "58cccf0c63786d5af17c6b87aae0bb5ab4601ae234585f162512575af7074f11",
+    "Native_reference_reused": "259653.1",
+    "scope": "Actual layer0 attention forward only; BF16 head64 noncausal; other compiled configurations, gradients, whole encoder and whole model not certified",
+    "actual_FA2_LOWER_SHA256": "148351e6634a325bbb23e7301707d3996fa5eacc7ff05049f21c981c900f4ec1",
+    "actual_FA2_PACKED_SHA256": "694d49de9dc147baba0ef44b7523c27edaf8e623d447cf93742ec83cfc6007ed",
+    "fresh_CUDA13_objects": true,
+    "verified_external_loader_not_default_install": true,
+    "official_credit": false
+  },
+  "new_tree_FA2_selected_first_layer_forward_certified": true,
+  "new_tree_full_vision_certified": false,
+  "full_FA2_configuration_matrix_certified": false,
+  "full_vision_followup": {
+    "job": "260877",
+    "actual_step": "260877.0",
+    "allocated_GPU_count": 1,
+    "actual_device": "NVIDIA GeForce RTX 4090",
+    "job_state": "FAILED",
+    "step_state": "FAILED",
+    "source_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+    "stage": "model construction before numerical execution",
+    "first_error": "TypeError: '<=' not supported between instances of 'list' and 'int'",
+    "location": "python/jittor/nn/modules/convolution.py:101",
+    "trigger": "Original config.patch_size=[14,14] reaches Conv2d kernel_size/stride validation, which compares the list to an integer",
+    "original_configuration_preserved": true,
+    "numerical_execution_started": false,
+    "full_vision_numerical_PASS": false,
+    "full_vision_numerical_FAIL": false,
+    "official_credit": false,
+    "passed_components_not_invalidated": true
+  }
+}
