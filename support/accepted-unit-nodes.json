@@ -246,7 +246,8 @@
         "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
         "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
         "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
-        "tests/test_align/test_template/test_vision.py::test_florence"
+        "tests/test_align/test_template/test_vision.py::test_florence",
+        "tests/test_align/test_template/test_vision.py::test_llava_onevision_hf"
       ]
     },
     "G": {
