@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 135, 'L2': 79, 'L3': 5, 'L4': 20}
+        'cpu_host': 32, 'L1': 135, 'L2': 80, 'L3': 5, 'L4': 20}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -57,9 +57,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert '| NVIDIA / CUDA | 135' in first
-        assert 'L1 135, L2 79, L3 5, L4 20' in first
+        assert 'L1 135, L2 80, L3 5, L4 20' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 211 | 110 | 101 | 135 | 79 | 5 | 20 |' in summary
+        assert '| 634 | 211 | 110 | 101 | 135 | 80 | 5 | 20 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -70,7 +70,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 101' if english else 'CPU / 主机完整验收 101 项') in cuda_cell
         assert '110/634' in cuda_cell
-        assert 'L1 135 · L2 79 · L3 5 · L4 20' in cuda_cell
+        assert 'L1 135 · L2 80 · L3 5 · L4 20' in cuda_cell
         assert '211/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
