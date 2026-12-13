@@ -1041,7 +1041,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262675.0(qh04,one4090) completes0:0. With task-local UNFUSE_FMA and no use_fast_math,the original15-token full-prefill1x256000logits,33x3072saved stage outputs,and sampled first-block boundaries all match Native261037byte-for-byte. Observer fidelity,parameter fingerprints and every raw-arraySHA pass;64actual Flash hits,zero fallback and six no-fast CUDA units are verified. This supports implementing an auditable explicit extension build profile;the supported production entry has not yet been retested,so no officialL2or newL4credit is granted and old failures remain. The next classification diagnostic is restricted offline to the layer25checkpoint localVJP boundaries. The108-row,bias-free LoRA path does not meet the two dedicated Lt entry gates;other Linear paths are not thereby excluded. Without full gradient observer fidelity,only the observed graph may be localized. The sole active Step262696.0(qh04,one4090) continues the QwenBF16frozen-core fast-original fidelity and precise comparison,without Native or originalL1replay. A totals remain42complete/66remaining.",
+      "recorded_condition": "Original Step262696.0(qh04,one4090) remains FAILED:the warmup output is BF16on cuda:0and reproduces262496byte-for-byte with identical Q/KNorm,but the observer expects the literal torch.bfloat16 while native Var reports bfloat16. The precise arm was not executed. Only canonical dtype identity is repaired;reuse this fast artifact and Native258611while actual one4090Step262734.0collects the missing precise arm without rerunning the admitted fast arm. Clean isolated source candidate1753e7c introduces an explicit process opt-in build profile:default official flags are retained,torch_sdpa uses UNFUSE_FMA without fast_math,actual flags bind build/cache identities,and uncontrolled backends cannot claim the opt-in. Eleven offline structure cases and layout pass;source is not yet published. Step262749.0(qh04,one4090) retests complete prefill and real epoch/readonly identity through the supported production configuration,then runs Core/Structure/Smoke,preserving each failure and exit code. Candidate C2is isolated from the existing Qwen source worktree. No new official credit;42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -1093,12 +1093,18 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "state": "NO_CURRENT_JOB",
-        "allocated_GPU_count": 0
+        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+        "Step": "262749.0",
+        "node": "qh04",
+        "GPU_count": 1,
+        "state": "RUNNING",
+        "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+        "official_acceptance": false
       },
       "next_ready_diagnostic": {
-        "state": "IMPLEMENT_SUPPORTED_EXPLICIT_BUILD_PROFILE_THEN_RETEST",
-        "allocated_GPU_count": 0
+        "state": "FOLLOW_EXISTING_OWNED_JOB",
+        "Step": "262749.0",
+        "allocated_GPU_count": 1
       }
     },
     {
@@ -1170,7 +1176,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262464.0(qh04,one4090) reproduces each own full-model block2output byte-for-byte,with observer fidelity and ten exact FP16parameters per side. InputNorm and Q/K/Vprojections match;first sampled difference is one o_proj-input FP16value,max_abs1.9073486328125e-6. Model-free262554.0(qh04,one4090) completes0:0,reproduces original attention outputs,and proves identical post-RoPEQ/K,cacheK/V and GQA expansion. The first difference is one SDPAoutput value,with zero fallback and six verified UNFUSE_FMA CUDA units. Native also uses Flash2.8.3and five critical headers match current source bytes;this is source identity,not binary compiler-flag attestation. Step262496.0(qh04,one4090) completes CUDA block1and14-module fidelity gates,but a Native link nested inside a pre-created directory causes postprocessing FileNotFound and original JobFAILED1:0. Independent-directory array recovery completes without new GPU execution;retain the failure. QwenNorm/QKV/QKNorm and cos/sin match,one o_proj-input BF16value differs,and current post-rotationQ/Kare not sampled. A64.9MB/1115-file partial CUDA cache is copied verbatim and all SHAs verified;the separate retired Flash runtime binary is absent,so full relocatable cache support is not claimed. Single-axis262629.0 now runs on one actual4090on qh04:remove only use_fast_math,retain UNFUSE_FMA/SM89,original frozen SDPAinputs and tolerance,reuse Native/old-fast outputs,and require GPU input-transfer/own-repeat fidelity. Rebuild Flash independently without another original/full-model run. Production source is unchanged and no diagnostic earns official credit;A totals42complete/66remaining.",
+      "recorded_condition": "Original Step262696.0(qh04,one4090) remains FAILED:the warmup output is BF16on cuda:0and reproduces262496byte-for-byte with identical Q/KNorm,but the observer expects the literal torch.bfloat16 while native Var reports bfloat16. The precise arm was not executed. Only canonical dtype identity is repaired;reuse this fast artifact and Native258611while actual one4090Step262734.0collects the missing precise arm without rerunning the admitted fast arm. Clean isolated source candidate1753e7c introduces an explicit process opt-in build profile:default official flags are retained,torch_sdpa uses UNFUSE_FMA without fast_math,actual flags bind build/cache identities,and uncontrolled backends cannot claim the opt-in. Eleven offline structure cases and layout pass;source is not yet published. Step262749.0(qh04,one4090) retests complete prefill and real epoch/readonly identity through the supported production configuration,then runs Core/Structure/Smoke,preserving each failure and exit code. Candidate C2is isolated from the existing Qwen source worktree. No new official credit;42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -1198,43 +1204,32 @@
         "257191.0"
       ],
       "current_execution": {
-        "Step": "262696.0",
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Step": "262734.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "RUNNING",
-        "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262496.0",
-        "node": "qh04",
+        "Step": "262696.0",
         "GPU_count": 1,
+        "node": "qh04",
         "state": "FAILED",
         "exit_code": "1:0",
-        "first_error": "Postprocessing Native symlink nested inside an existing empty native directory",
-        "CUDA_capture_completed": true,
-        "current_fullmodel_reference_reproduced_Step": "262443.0",
-        "Native_reference_reused_Step": "258519.0",
-        "all11_parameter_fingerprints_exact": true,
-        "observed_modules": 14,
-        "unobserved_and_observed_reference_byte_exact": true,
-        "offline_recovery_completed": true,
-        "new_GPU_for_recovery": false,
-        "Norm_QKV_and_QK_Norm_byte_exact": true,
-        "RoPE_cos_sin_byte_exact": true,
-        "current_transformed_QK_not_sampled": true,
-        "first_sampled_difference": "self_attn.o_proj input",
-        "different_values": 1,
-        "max_abs": 0.0001220703125,
-        "fallback_count": 0,
-        "original_failed_state_preserved": true,
+        "first_error": "Observer required torch.bfloat16 literal; actual native Var returned bfloat16",
+        "warmup_original_262496_output_byte_exact": true,
+        "warmup_QK_Norm_byte_exact": true,
+        "actual_BF16_cuda0": true,
+        "precise_not_executed": true,
+        "old_failure_retained": true,
         "official_acceptance": false,
-        "L2_pass": false,
-        "L4_pass": false
+        "L2_pass": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "Step": "262696.0",
+        "Step": "262734.0",
         "allocated_GPU_count": 1
       }
     },
@@ -1656,9 +1651,12 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "ONE_QWEN_BF16_PROFILE_DIAGNOSTIC_RUNNING",
-    "Step": "262696.0",
-    "allocated_GPU_count": 1,
+    "state": "QWEN_PRECISE_REPAIR_AND_SUPPORTED_NEMOTRON_PROFILE_RUNNING",
+    "Steps": [
+      "262734.0",
+      "262749.0"
+    ],
+    "allocated_GPU_count": 2,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1774,11 +1772,21 @@
   },
   "active_diagnostics": [
     {
-      "Step": "262696.0",
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Step": "262734.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "official_acceptance": false
+    },
+    {
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+      "Step": "262749.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
       "official_acceptance": false
     }
   ]

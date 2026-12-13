@@ -662,6 +662,26 @@
       "receipt": "desktop-A146-cls-checkpoint25-readonly-design-20261214.json",
       "SHA256": "20e76e2c1c97dde7774bcddf5b48173400ab1636aacbef2a7afe989c40dd6ecc",
       "scope": "Terminal diagnostic or readonly design,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-current-attention-262696-terminal-20261214.json",
+      "SHA256": "ad76b89b11c12920a42579dbe38584c4176803869413c4b1574020642b699b64",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-precise-v2-runtime-2cab0072978f-20261214.json",
+      "SHA256": "2cab0072978f9b033acae7099a87fd70fd503100e0da9b4f21867c95d18edb31",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-supported-profile-runtime-70484168fdc7-20261214.json",
+      "SHA256": "70484168fdc70adf4ca3d76644c5e69c06daf7413944edfe3a31432955f400bc",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-supported-profile-submit-20261214.json",
+      "SHA256": "770ea5235a6f677dfa6b6e98966bd7f1a02595f97602843edbb18a39bf0f98cb",
+      "scope": "Diagnostic/preparation only,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2275,11 +2295,12 @@
       "original_logit_BF16_tolerance_unchanged": true
     },
     "current_execution": {
-      "Step": "262696.0",
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Step": "262734.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
       "official_acceptance": false
     },
     "terminal_262390": {
@@ -2436,6 +2457,21 @@
       "post_RoPE_QK_current_not_sampled": true,
       "GPU_used": false,
       "official_acceptance": false
+    },
+    "terminal_262696": {
+      "Step": "262696.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "first_error": "Observer required torch.bfloat16 literal; actual native Var returned bfloat16",
+      "warmup_original_262496_output_byte_exact": true,
+      "warmup_QK_Norm_byte_exact": true,
+      "actual_BF16_cuda0": true,
+      "precise_not_executed": true,
+      "old_failure_retained": true,
+      "official_acceptance": false,
+      "L2_pass": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -2552,6 +2588,22 @@
         "skipped": 0,
         "log_SHA256": "0a485f4fef75117fe47211fccd89ad1de8f566c8f16fc9ba36b39dbeea9b8231"
       }
+    },
+    "flash_math_profile_candidate": {
+      "source_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "prior_LayerNorm_commit": "c8069e7",
+      "source_dirty": false,
+      "explicit_process_opt_in": "JITTOR_FLASH_ATTN_MATH_PROFILE=torch_sdpa",
+      "official_default_unchanged": true,
+      "profile_and_actual_flags_bound_to_build_identity": true,
+      "uncontrolled_backends_rejected_for_opt_in": true,
+      "supported_profile_query_is_readonly": true,
+      "offline_structure_cases_passed": 11,
+      "layout_passed": true,
+      "real_CUDA_and_Core_Structure_Smoke_pending": true,
+      "source_branch_not_yet_published": true,
+      "task_flags_monkeypatch": false,
+      "official_acceptance": false
     }
   },
   "source_followups": {
@@ -4115,9 +4167,13 @@
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
     "current_execution": {
-      "state": "NO_CURRENT_JOB",
-      "current_Job": null,
-      "allocated_GPU_count": 0
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+      "Step": "262749.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "official_acceptance": false
     },
     "terminal_262355": {
       "Step": "262355.0",
