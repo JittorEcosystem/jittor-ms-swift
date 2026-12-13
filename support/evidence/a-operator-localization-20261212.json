@@ -413,6 +413,27 @@
       "GPU_count": 1,
       "state": "MODEL_L2_FAILED_SOURCE_QA_RUNNING",
       "scope": "Immutable model-phase snapshot; source QA remains in flight"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-welford-fix-260935-terminal-77635494bf32-20261213.json",
+      "SHA256": "77635494bf325b3451b515e3a8dfdae76c1bf512130881d3195cad4074e9cbe2",
+      "Step": "260935.0",
+      "GPU_count": 1,
+      "scope": "Terminal diagnostic, no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-actual-q26-backward-260990-terminal-20261213.json",
+      "SHA256": "a81026bfcc86e59a77ccbe22ce2411b6f5bded14a2b459616c3100092c55bec2",
+      "Step": "260990.0",
+      "GPU_count": 1,
+      "scope": "Terminal diagnostic, no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-firstblock-261037-terminal-20261213.json",
+      "SHA256": "19b73c30472fb97c5c3c67ca525b2daea2d9d34f0d03b25fa96e7ef0bd163c36",
+      "Step": "261037.0",
+      "GPU_count": 1,
+      "scope": "Terminal diagnostic, no official acceptance"
     }
   ],
   "source_publication": {
@@ -1832,7 +1853,96 @@
       "A_complete": 42,
       "A_remaining": 66
     },
-    "recovery_condition": "Minimal3LoRAsiblings tuple/concat and attention repeat do not reproduce full Trainer instability. Need real upstream dOut or preserve fullmodel dependencies; retain183difference failure; ready Nemotron runs next."
+    "recovery_condition": "Minimal3LoRAsiblings tuple/concat and attention repeat do not reproduce full Trainer instability. Need real upstream dOut or preserve fullmodel dependencies; retain183difference failure; ready Nemotron runs next.",
+    "260990": {
+      "Step": "260990.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "state": "ACTUAL_Q26_TEN_TENSORS_EXACT_FULL_GRADIENTS181_DIFFER_NO_OFFICIAL_CREDIT",
+      "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "uncommitted_LayerNorm_patch_unused_by_model": true,
+      "source_no_LayerNorm_assertion_passed": true,
+      "real_Trainer_microstep_backward_calls": 2,
+      "original_batch": 2,
+      "original_gradient_accumulation": 4,
+      "optimizer_updates": 0,
+      "original_full_248_steps_repeated": false,
+      "model_training": true,
+      "checkpoint_reentrant": true,
+      "restored_initial_parameters": 393,
+      "each_arm_gradients": 393,
+      "exact_gradient_records": 212,
+      "different_gradient_records": 181,
+      "different_by_layer": {
+        "25": 6,
+        "24": 7,
+        "23": 7,
+        "22": 7,
+        "21": 7,
+        "20": 7,
+        "19": 7,
+        "18": 7,
+        "17": 7,
+        "16": 7,
+        "15": 7,
+        "14": 7,
+        "13": 7,
+        "12": 7,
+        "11": 7,
+        "10": 7,
+        "9": 7,
+        "8": 7,
+        "7": 7,
+        "6": 7,
+        "5": 7,
+        "4": 7,
+        "3": 7,
+        "2": 7,
+        "1": 7,
+        "0": 7
+      },
+      "highest_layer_differing_parameters": [
+        "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+        "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
+        "base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
+        "base_model.model.model.layers.25.self_attn.o_proj.lora_B.default.weight",
+        "base_model.model.model.layers.25.mlp.gate_proj.lora_B.default.weight",
+        "base_model.model.model.layers.25.mlp.up_proj.lora_B.default.weight"
+      ],
+      "actual_second_reverse_attention_from_28_calls_tensors_byte_exact": [
+        "q",
+        "k",
+        "v",
+        "out",
+        "grad_out",
+        "stats",
+        "grad_q",
+        "grad_k",
+        "grad_v",
+        "bias"
+      ],
+      "actual_trace_position_interpreted_as_layer26": true,
+      "first_operator_root_established": false,
+      "full_training_observer_fidelity_pass": false,
+      "all_first_context_and_RNG_gates_exact": true,
+      "dropout_operator_or_masks_replaced": false,
+      "all_actual_matrices_and_original_tolerance_preserved": true,
+      "fallback_count": 0,
+      "archive_files": 815,
+      "archive_bytes": 77527953,
+      "archive_manifest_SHA256": "24f0bff572b4b33e6559a9b40a7e13cf57cc53698a543c4a67a1b0a8a4b84288",
+      "raw_result_SHA256": "487bf044a41546ce7dd307bee77eac17da05240cba4da0b5a02d4f756d333138",
+      "CPU_summary_SHA256": "f87fd7744bb74528777f964e28a55b874a470b7b3ff6368529544b2e838699d5",
+      "new_official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next": "Retain successful real trace,not a fidelity pass. All actual q26 attention inputs,stats and returned q/k/v gradients are stable in this observed pair;first different parameter gradients now lie in layer25. Do not blame q26 cuDNN or rerun synthetic dOut. Inspect actual nearer backward/accumulation boundaries and reference/observer context before source repair."
+    }
   },
   "qwen3": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
@@ -1978,10 +2088,26 @@
       "uncommitted": true,
       "CUDA_targeted_nodes_passed": 5,
       "skipped": 0,
-      "Core": "RUNNING",
-      "structure": "PENDING",
+      "Core": {
+        "native": {
+          "exit": 1,
+          "failed": 1,
+          "passed": 130,
+          "skipped": 10,
+          "xfailed": 2
+        },
+        "torch": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 234,
+          "skipped": 0,
+          "xfailed": 0
+        }
+      },
+      "structure": "6 failed,1574 passed,4 skipped",
       "Smoke": "NOT_RUN",
-      "source_published": false
+      "source_published": false,
+      "own_registry_fix": "Mac static assertions passed;formal pytest pending"
     }
   },
   "source_followups": {
@@ -2510,6 +2636,661 @@
       "L2_pass": false,
       "A_complete": 42,
       "A_remaining": 66
+    },
+    "260935_terminal": {
+      "Step": "260935.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "source_uncommitted_patch": true,
+      "source_math_file_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
+      "source_test_file_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
+      "Native_Step_reused": "260670.0",
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "original_configuration_and_tolerance_unchanged": true,
+      "utc": "2026-12-13T04:43:16.074897+00:00",
+      "source_targeted_5_pass": true,
+      "source_targeted_log_SHA256": "6ec92488ed8b6bf5538926d88cd724ce883ff68c5293b524a15806f143ee4780",
+      "logs": {
+        "bootstrap-1.log": {
+          "bytes": 1126,
+          "SHA256": "8cc1e276bd6e64888d6e527727997bf82e341e4d6543ff5bf99eecbf0ba42934"
+        },
+        "bootstrap-2.log": {
+          "bytes": 20678,
+          "SHA256": "c5cfc36c9e03e0e9a038e5da5677e3d99397f7c7a861a8e1740db87c8d62cca3"
+        },
+        "candidate-console.log": {
+          "bytes": 6600,
+          "SHA256": "d3f45cca8b9fac98e3479efdd4cc9d8948f93399e819b135df2de5ea52f4726e"
+        },
+        "compare.log": {
+          "bytes": 3780,
+          "SHA256": "2d04861333a90d359d30b3308aa151b7aaeb7ac05b78ad501d8c30b45d46aad9"
+        },
+        "source-Core-CUDA.log": {
+          "bytes": 72943,
+          "SHA256": "6181b548e4ff1a1e574e250fdbef8a10b2cd8e6b799ac9df18610bf0437f134b"
+        },
+        "source-layout.log": {
+          "bytes": 178,
+          "SHA256": "9f5a50de96baf2acc9074961494a5e06411e7350f39ed6ef1412b5f1a5a362a2"
+        },
+        "source-structure.log": {
+          "bytes": 17454,
+          "SHA256": "b2ac75a82f3c8cf1a393ab64777a9cd908cc2fb6c0fad08533e2ffc03cd199d8"
+        }
+      },
+      "source-Core-CUDA_exit": "1",
+      "source-layout_exit": "0",
+      "source-structure_exit": "1",
+      "Source_Core_summaries": {
+        "native": {
+          "exit": 1,
+          "failed": 1,
+          "passed": 130,
+          "skipped": 10,
+          "xfailed": 2
+        },
+        "torch": {
+          "exit": 0,
+          "failed": 0,
+          "passed": 234,
+          "skipped": 0,
+          "xfailed": 0
+        }
+      },
+      "Source_structure_failed_nodes": [
+        "tests/structure/test_asv_entrypoints.py::TestAsvEntryPoints::test_source_config_is_executable_without_nox_path_rewriting",
+        "tests/structure/test_backend_grad_contract.py::test_the_manifest_is_exactly_the_gradients_in_the_tree",
+        "tests/structure/test_docs_structure.py::TestDocsStructure::test_every_page_is_reachable_and_every_toctree_entry_exists",
+        "tests/structure/test_no_private_paths.py::TestNoPrivatePaths::test_no_tracked_file_names_a_personal_machine",
+        "tests/structure/core/test_error_categories.py::test_py_array_user_boundary_migration_is_explicit_and_bounded",
+        "tests/structure/runtime/test_env_variable_registry.py::TestEnvVariableRegistry::test_every_literal_is_known"
+      ],
+      "Source_structure_summary": "6 failed,1574 passed,4 skipped",
+      "Source_own_static_gap": "_LtVendorLinear reference-route declaration missing; existing independent NumPy leaf-gradient node already passed. Mac registry correction passes five direct static assertions;server frozen copy still pending.",
+      "Source_Core_complete_pass": false,
+      "Source_structure_complete_pass": false,
+      "Source_Smoke_complete": false,
+      "step_budget_amendment_SHA256": "b7a4253780a0361d0aafa553f72fc7bec4b480993bf46e678ae4cf32596a6723",
+      "Candidate_completed": true,
+      "Candidate_phase": "complete",
+      "public_firstnorm_Native_byte_exact": true,
+      "public_firstnorm_SHA256": "c66cd5b8f37cdbe439c8ac59ea886f23c5c19d45dc396810aa3f833cfa65aa01",
+      "observer_logits_stages_byte_exact": true,
+      "fallback_count": 0,
+      "Candidate_error": null,
+      "Candidate_result_SHA256": "ce042fb1b42bcb9080548bbdd150f4d6b083425ad77fbf6ba3247be48cd6153f",
+      "comparison_SHA256": "4104011e2567d495223fc14e89247ebbe07ba8ebcb8b4a2e37e7247ce2488beb",
+      "original_first_prompt_logits_within_retained_tolerance": false,
+      "all_sampled_stages_within_retained_tolerance": false,
+      "logits_over_tolerance": 33047,
+      "logits_max_abs": 0.0625,
+      "first_sampled_bad_stage": 22,
+      "state": "MODEL_L2_FAILED_SOURCE_QA_TERMINAL",
+      "next": "Five CUDA source regressions and public firstNorm byte gate pass, but full-model L2 remains failed if its saved comparator exceeds tolerance. Inspect first-block same-input boundaries; retain Source QA status and all prior failures. Reuse passed Native/L1/L4; no automatic official credit."
+    },
+    "261037": {
+      "Step": "261037.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "state": "FIRST_BLOCK_QKV_EXACT_ATTENTION_INTERVAL_DIFFERENT",
+      "terminal": true,
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "Native_old11_inner_byte_exact": true,
+      "Candidate_260935_reference_byte_exact": {
+        "baseline_logits": true,
+        "baseline_stages": true
+      },
+      "own_observer_fidelity": true,
+      "fallback_count": 0,
+      "parameter_fingerprints_exact": true,
+      "first_listed_byte_difference": "o_proj_input",
+      "first_internal_operator_established": false,
+      "boundaries": {
+        "input_ids": {
+          "shape": [
+            1,
+            15
+          ],
+          "Candidate_shape": [
+            1,
+            15
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "attention_mask": {
+          "shape": [
+            1,
+            15
+          ],
+          "Candidate_shape": [
+            1,
+            15
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "baseline_logits": {
+          "shape": [
+            1,
+            256000
+          ],
+          "Candidate_shape": [
+            1,
+            256000
+          ],
+          "byte_exact": false,
+          "different_elements": 251774,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0625,
+          "over_retained_tolerance": 33047
+        },
+        "baseline_stages": {
+          "shape": [
+            33,
+            3072
+          ],
+          "Candidate_shape": [
+            33,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 81404,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.25,
+          "over_retained_tolerance": 317
+        },
+        "embedding_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "layer0_input": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "input_layernorm_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "q_proj_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "k_proj_output": {
+          "shape": [
+            1,
+            15,
+            1024
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            1024
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "v_proj_output": {
+          "shape": [
+            1,
+            15,
+            1024
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            1024
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "o_proj_input": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 174,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 6.103515625e-05,
+          "over_retained_tolerance": 0
+        },
+        "o_proj_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 2315,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0001220703125,
+          "over_retained_tolerance": 0
+        },
+        "self_attn_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 2315,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0001220703125,
+          "over_retained_tolerance": 0
+        },
+        "post_attention_layernorm_input": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 1043,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0001220703125,
+          "over_retained_tolerance": 0
+        },
+        "post_attention_layernorm_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 1283,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.00048828125,
+          "over_retained_tolerance": 0
+        },
+        "up_proj_output": {
+          "shape": [
+            1,
+            15,
+            9216
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            9216
+          ],
+          "byte_exact": false,
+          "different_elements": 7162,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.001953125,
+          "over_retained_tolerance": 0
+        },
+        "down_proj_input": {
+          "shape": [
+            1,
+            15,
+            9216
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            9216
+          ],
+          "byte_exact": false,
+          "different_elements": 921,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.00048828125,
+          "over_retained_tolerance": 0
+        },
+        "down_proj_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 9848,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.000244140625,
+          "over_retained_tolerance": 0
+        },
+        "mlp_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 9848,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.000244140625,
+          "over_retained_tolerance": 0
+        },
+        "layer0_output": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 5972,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.000244140625,
+          "over_retained_tolerance": 0
+        },
+        "layer1_input": {
+          "shape": [
+            1,
+            15,
+            3072
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            3072
+          ],
+          "byte_exact": false,
+          "different_elements": 5972,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.000244140625,
+          "over_retained_tolerance": 0
+        },
+        "block_kw_position_ids": {
+          "shape": [
+            1,
+            15
+          ],
+          "Candidate_shape": [
+            1,
+            15
+          ],
+          "byte_exact": false,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "block_kw_cache_position": {
+          "shape": [
+            15
+          ],
+          "Candidate_shape": [
+            15
+          ],
+          "byte_exact": false,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "block_kw_position_embeddings_0": {
+          "shape": [
+            1,
+            15,
+            64
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            64
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        },
+        "block_kw_position_embeddings_1": {
+          "shape": [
+            1,
+            15,
+            64
+          ],
+          "Candidate_shape": [
+            1,
+            15,
+            64
+          ],
+          "byte_exact": true,
+          "different_elements": 0,
+          "nonfinite_positions_exact": true,
+          "max_abs_finite": 0.0,
+          "over_retained_tolerance": 0
+        }
+      },
+      "comparison_SHA256": "07cd0b1af081ef64286e090da862b2c252fb4ee6d5565b54e24f6f166da1b97e",
+      "raw_result_SHA256": {
+        "native": "605f499c482b65f2728eb3151e99940b427b793a72931e7bedffa6ca4d5941ed",
+        "candidate": "4c693092858565c3ffd00119a644baeb45f87c8ef181f3010f979d5ef3b8a318"
+      },
+      "raw_arrays_all_SHA256_verified": true,
+      "allocation": {
+        "job": "261037",
+        "step": "0",
+        "nvml_visible_index": "0",
+        "slurm_allocated_gpu_id": "5",
+        "physical_index_mapping_verified": false,
+        "cuda_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+        "cuda_visible_count": 1,
+        "NVML_rows_visible": 1,
+        "logical_index": 0,
+        "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+        "name": "NVIDIA GeForce RTX 4090",
+        "gpu_count": 1,
+        "total_memory": "24564 MiB",
+        "free_memory_before_model": "24080 MiB"
+      },
+      "actual_kwargs": {
+        "native": {
+          "attention_mask": null,
+          "position_ids": {
+            "shape": [
+              1,
+              15
+            ],
+            "dtype": "torch.int64",
+            "device": "cuda:0"
+          },
+          "past_key_values": {
+            "class": "transformers.cache_utils.DynamicCache",
+            "sequence_length_at_entry": 0
+          },
+          "output_attentions": false,
+          "use_cache": true,
+          "cache_position": {
+            "shape": [
+              15
+            ],
+            "dtype": "torch.int64",
+            "device": "cuda:0"
+          },
+          "position_embeddings": [
+            {
+              "shape": [
+                1,
+                15,
+                64
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            },
+            {
+              "shape": [
+                1,
+                15,
+                64
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            }
+          ]
+        },
+        "candidate": {
+          "attention_mask": null,
+          "position_ids": {
+            "shape": [
+              1,
+              15
+            ],
+            "dtype": "torch.int32",
+            "device": "cuda:0"
+          },
+          "past_key_values": {
+            "class": "transformers.cache_utils.DynamicCache",
+            "sequence_length_at_entry": 0
+          },
+          "output_attentions": false,
+          "use_cache": true,
+          "cache_position": {
+            "shape": [
+              15
+            ],
+            "dtype": "torch.int32",
+            "device": "cuda:0"
+          },
+          "position_embeddings": [
+            {
+              "shape": [
+                1,
+                15,
+                64
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            },
+            {
+              "shape": [
+                1,
+                15,
+                64
+              ],
+              "dtype": "torch.float16",
+              "device": "cuda:0"
+            }
+          ]
+        }
+      },
+      "next": "Replay original RoPE/cache/repeat_kv/SDPA without model weights; require each side to reproduce its own saved O-input before interpreting internal boundaries.",
+      "utc": "2026-12-13T13:05:25.561178+00:00",
+      "home_available_bytes": 3980394496,
+      "server_board_refresh_pending": true
     }
   },
   "train_eval": {
