@@ -476,6 +476,8 @@ InternVL3-1B-hf node262271.2 adds bounded L1 only: original pytest1pass/0skip, b
 
 DC original component tests262624.0 pass9/skip0 on one RTX4090: six Torch-compatibility construction/image-boundary cases, two native Jittor LayerNorm cases with TorchFacade inactive, and one BF16/head64 FA2 forward/backward case; fallback0 after each group. FA2 rebuilt through current SRC; runtime ELF/build metadata are not preserved and cache reuse is not certified. No official level/full-node increment or default-install/stock-baseline/whole-core certification. See [bounded component evidence](../support/evidence/b-dc-missing-components-20261214.en.md).
 
+HF3.5 original-pixel vision stage262800.0(oneRTX4090) uses explicit public benchmark=False,underlying-1→0:full24encoder+original model.layernorm matches Native259411.1 bytewise twice,each10,496,000B BF16 including signedzero;436 original parameter values/fivetiles retained,48FA2hits/fallback0. Old-default262353 retains2,562,698outside/max57.375;default policy remains unrepaired.No projector/language/generation,official wholemodelL2,count/default-install/core-release promotion.[Bounded stage and policy](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

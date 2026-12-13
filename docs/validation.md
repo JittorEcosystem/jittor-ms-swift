@@ -476,6 +476,8 @@ InternVL3-1B-hf 原节点262271.2仅补限定L1：原pytest1pass/0skip，但SDK/
 
 DC组件原测试262624.0在1张RTX4090上9pass/0skip，含Torch兼容构造及图像边界6项、未激活TorchFacade的原生Jittor LayerNorm2项、BF16/head64 FA2前后向1项，各组fallback0。FA2走当前SRC重新编译后通过；运行ELF／构建metadata尚未保全，缓存重用未认证。不增官方等级或完整节点，不认证默认安装／stock baseline／整个core。见[组件限定证据](../support/evidence/b-dc-missing-components-20261214.md)。
 
+HF3.5原pixels视觉阶段262800.0（单RTX4090）在显式公共benchmark=False、底层-1→0后，完整24encoder＋原model.layernorm两次各10,496,000B BF16逐字节Native259411.1，含signedzero；436原参数值、原五tiles保留，48FA2hits／fallback0。旧默认262353的2,562,698超差／max57.375保留，默认策略仍未修；无projector／语言／生成，不授官方整模型L2或任何计数／默认安装／core发布结论。[限定阶段及策略边界](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

@@ -1,0 +1,321 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "model_id": "OpenGVLab/InternVL3_5-1B-HF",
+  "original_checkpoint_SHA256": "11effd1da2fc0929957d56de4129d1e7d2aed044ea878d40bf83e95b63d38b39",
+  "candidate_stage_step": "262800.0",
+  "job": "262800",
+  "job_state": "COMPLETED",
+  "step_state": "COMPLETED",
+  "job_exit": "0:0",
+  "step_exit": "0:0",
+  "job_elapsed_seconds": 22,
+  "step_elapsed_seconds": 21,
+  "elapsed_is_not_performance_acceptance": true,
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_source_tree": "dc1870a50a69fe6df7e55cf8f96c2f7135e41aeb",
+  "source_kind": "unpublished_private_integration_tree_not_installable_commit",
+  "actual_core_SHA256": "746f2f652326253c162ed010d5f4ca70d84a54a403cc80c95eeb6ad74c7fbdd5",
+  "installable_core_commit": null,
+  "default_install_certified": false,
+  "stock_baseline_unchanged": true,
+  "whole_core_release_readiness_not_certified": true,
+  "original_L1_reused": "259309.5; no increment",
+  "conditional_Native_embedding_encoder_stage_reused": "PR37 / 262353.1; not rerun",
+  "Native_reference_reused": "259411.1 original full vision, no new Native execution",
+  "positive_scope": "Original five-tile pixels through original full24layer vision tower including original model.layernorm, only under explicit public benchmark=False policy",
+  "original_input": {
+    "shape": [
+      5,
+      3,
+      448,
+      448
+    ],
+    "dtype": "bfloat16",
+    "FP32_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a",
+    "unchanged": true
+  },
+  "original_vision_config": {
+    "architectures": [
+      "InternVisionModel"
+    ],
+    "attention_bias": true,
+    "attention_dropout": 0.0,
+    "dropout": 0.0,
+    "hidden_act": "gelu",
+    "hidden_dropout_prob": 0.0,
+    "hidden_size": 1024,
+    "image_size": [
+      448,
+      448
+    ],
+    "initializer_factor": 0.1,
+    "initializer_range": 1e-10,
+    "intermediate_size": 4096,
+    "layer_norm_eps": 1e-06,
+    "layer_scale_init_value": 0.1,
+    "model_type": "internvl_vision",
+    "norm_type": "layer_norm",
+    "num_attention_heads": 16,
+    "num_channels": 3,
+    "num_hidden_layers": 24,
+    "patch_size": [
+      14,
+      14
+    ],
+    "projection_dropout": 0.0,
+    "torch_dtype": "bfloat16",
+    "use_absolute_position_embeddings": true,
+    "use_mask_token": false,
+    "use_mean_pooling": true,
+    "use_qk_norm": false
+  },
+  "parameter_values": {
+    "count": 436,
+    "dtype": "bfloat16",
+    "actual_device": "cuda:0",
+    "all_checkpoint_values_bytewise_verified": true,
+    "no_buffers": true,
+    "expanded_FP32_aggregate_SHA256": "3f132f38c08d8bc8cc9637b346ec53770b8b530e8aca534b015097715519b492"
+  },
+  "runtime_policy": {
+    "public_setter": "torch.backends.cudnn.benchmark=False",
+    "flags_before": {
+      "cudnn_benchmark": false,
+      "jittor_cudnn_benchmark": -1,
+      "cudnn_deterministic": false,
+      "cudnn_allow_tf32": true,
+      "matmul_allow_tf32": false,
+      "auto_flush_ops": 128,
+      "async_execution": 1,
+      "profiler_enable": 0
+    },
+    "flags_after": {
+      "cudnn_benchmark": false,
+      "jittor_cudnn_benchmark": 0,
+      "cudnn_deterministic": false,
+      "cudnn_allow_tf32": true,
+      "matmul_allow_tf32": false,
+      "auto_flush_ops": 128,
+      "async_execution": 1,
+      "profiler_enable": 0
+    },
+    "only_underlying_policy_change": "jittor_cudnn_benchmark -1 -> 0; public Torch benchmark already False",
+    "other_recorded_flags_unchanged": true,
+    "public_default_policy_fixed": false,
+    "matched_attention_implementation": "sdpa",
+    "default_attention_route_certified": false,
+    "no_runtime_math_function_replacement": true,
+    "no_model_forward_replacement": true,
+    "no_hooks": true,
+    "no_profiler": true,
+    "no_seed_added": true
+  },
+  "outputs": {
+    "first": {
+      "raw_bytes": 10496000,
+      "raw_BF16_SHA256": "b2bb0e11b1f625065cb20d446461e678dc6731ad8c6033300ce344714a034f45",
+      "FP32_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+      "Native_byte_differences": 0,
+      "Native_word_differences": 0,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0,
+      "old_default_word_differences": 4896714,
+      "old_default_max_abs_error": 57.375,
+      "old_default_outside_original_tolerance": 2562698
+    },
+    "repeat": {
+      "raw_bytes": 10496000,
+      "raw_BF16_SHA256": "b2bb0e11b1f625065cb20d446461e678dc6731ad8c6033300ce344714a034f45",
+      "FP32_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+      "Native_byte_differences": 0,
+      "Native_word_differences": 0,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0,
+      "old_default_word_differences": 4896714,
+      "old_default_max_abs_error": 57.375,
+      "old_default_outside_original_tolerance": 2562698
+    }
+  },
+  "output_shape": [
+    5,
+    1025,
+    1024
+  ],
+  "output_encoding": "raw BF16 UInt16; exact bytes include signed zero",
+  "repeat_bytewise": true,
+  "total_raw_bytes": 20992000,
+  "whole_vision_from_original_pixels_PASS_under_explicit_policy": true,
+  "whole_vision_default_route_PASS": false,
+  "whole_model_L2_PASS": false,
+  "projector_or_language_or_generation_validated": false,
+  "prior_default_failure": {
+    "step": "262353.1",
+    "retained": true,
+    "each_of_two_repeats": {
+      "different_elements": 4896714,
+      "outside_original_atol_rtol_01": 2562698,
+      "max_abs_error": 57.375,
+      "FP32_SHA256": "913b9899e2297930354397d61639c6f45d25c1d70124d6c5769f8aa8c8d66159"
+    }
+  },
+  "FA2": {
+    "stats": {
+      "hits": 48,
+      "misses": {},
+      "casts": {},
+      "backend": "b_verified_HF3_namespace_FA2_reuse_20261213"
+    },
+    "new_hits": 48,
+    "misses": {},
+    "casts": {},
+    "unmodified_verified_ELFs_reused": true,
+    "low_ELF_SHA256": "148351e6634a325bbb23e7301707d3996fa5eacc7ff05049f21c981c900f4ec1",
+    "packed_ELF_SHA256": "694d49de9dc147baba0ef44b7523c27edaf8e623d447cf93742ec83cfc6007ed",
+    "not_rebuilt_from_DC": true,
+    "single_current_core_maps": true
+  },
+  "fallback_count": 0,
+  "related_patch_component": {
+    "step": "262773.0",
+    "audit_SHA256": "4ec84fe0d3a6c8c81e00172fbce809b469add9a7941bead3a70a6670a2cf2123",
+    "five_original_arrays_Native_bytewise": true,
+    "total_raw_bytes": 52428800,
+    "scope": "Only the retained patch-convolution configuration under the same explicit policy; no universal Conv or model acceptance"
+  },
+  "archive": {
+    "name": "hf-vision-benchmark0-v8-262800",
+    "archive_exit": 0,
+    "lock_acquired": 1,
+    "manifest_SHA256": "268bec715c837b796dd7337af0d1a278b6ffdba207d6000e924f665435c12218",
+    "independent_two_reads_equal": true,
+    "server_full_double_read_files": 17,
+    "local_manifest_members_SHA256_verified": 15,
+    "files": [
+      {
+        "file": "admit.log",
+        "bytes": 5009,
+        "SHA256": "baf2a1ffea7e94001cafa40127b452dca9f6f194c67cded407174dfea7982849"
+      },
+      {
+        "file": "allocation.json",
+        "bytes": 207,
+        "SHA256": "5afa4214d11114b408c14b4267ae9078a82a7edfbe9647fa2a4ec9b5d6532a0d"
+      },
+      {
+        "file": "archive-status.txt",
+        "bytes": 122,
+        "SHA256": "76814d45753fa479c7e8a6eea2282a837ca0ef5af3e643cb19857c10e3e5dc83"
+      },
+      {
+        "file": "batch.log",
+        "bytes": 181,
+        "SHA256": "df3aa4b269649494af56ab2e641cd1ba8828ec3945364d7b28e5555917ceeee4"
+      },
+      {
+        "file": "candidate/outputs.npz",
+        "bytes": 16599808,
+        "SHA256": "2062c1c7de23a1fbb4f103a41322cc4390956e231337e5f811433f3c1e0b229b"
+      },
+      {
+        "file": "candidate/receipt.json",
+        "bytes": 112255,
+        "SHA256": "fc37df631b157d972c4546fc16ec02434891ffed5d3d8a0baf54c418f4faea7b"
+      },
+      {
+        "file": "candidate.log",
+        "bytes": 6212,
+        "SHA256": "18326e8335dce03bd92d4b00f8bb8af2fec4fd1aee10d5c59ce61831d89c00a5"
+      },
+      {
+        "file": "devices.csv",
+        "bytes": 166,
+        "SHA256": "973b7e3fc5dd3db570b771577fe8a90819da788c5c82753d8018474c5efdf230"
+      },
+      {
+        "file": "exit-status.txt",
+        "bytes": 2,
+        "SHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "file": "jittor-home-cache.sha256",
+        "bytes": 241,
+        "SHA256": "51ff23f436c4b8f24be7e9b662c0a69a24a400b8848f9791db09d2ba737db1f8"
+      },
+      {
+        "file": "jittor-home-cache.tar.gz",
+        "bytes": 28408084,
+        "SHA256": "e08bd81fd28f925a9e870aa5a5333900b8bea9405133f2882a11c22777f4ae04"
+      },
+      {
+        "file": "new-source-device-admission.json",
+        "bytes": 2908,
+        "SHA256": "4ff22d209b7a0b598ad0729262f348608ccd649167c0415f30d53a4af839a716"
+      },
+      {
+        "file": "runtime-layout.txt",
+        "bytes": 147,
+        "SHA256": "317608415d7c139482f085dbcd533fbcc12dc907ced732bae33f551ef92ccea7"
+      },
+      {
+        "file": "slurm-job.txt",
+        "bytes": 1801,
+        "SHA256": "fc023f005b3e8036c2e253fd66e97bcea1fe7cb4dd535214e3e6bd797846452b"
+      },
+      {
+        "file": "torch-runtime-cache.sha256",
+        "bytes": 243,
+        "SHA256": "a3e07822f48602f16728eb58b461b26eb84c1279d9aac53dc82f936270e4009e"
+      },
+      {
+        "file": "torch-runtime-cache.tar.gz",
+        "bytes": 15640,
+        "SHA256": "b6f86be19b384fe80b129dcb7cd7c929195aba885f16b47cf9fe173196391b64"
+      },
+      {
+        "file": "verified-CUDA13-loader.json",
+        "bytes": 1951,
+        "SHA256": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+      }
+    ],
+    "roots": {
+      "jittor-home": {
+        "archive_SHA256": "e08bd81fd28f925a9e870aa5a5333900b8bea9405133f2882a11c22777f4ae04",
+        "members": 2183,
+        "regular_files": 2145,
+        "uncompressed_bytes": 108672462,
+        "full_root": true
+      },
+      "torch-runtime": {
+        "archive_SHA256": "b6f86be19b384fe80b129dcb7cd7c929195aba885f16b47cf9fe173196391b64",
+        "members": 38,
+        "regular_files": 17,
+        "uncompressed_bytes": 50427,
+        "full_root": true
+      }
+    },
+    "root_capture_not_all_external_dependencies_or_relocatable_reuse_certification": true,
+    "does_not_restore_previous_missing_fresh_FA2_artifacts": true,
+    "raws_models_logs_caches_outside_repository": true
+  },
+  "receipt_SHA256": {
+    "independent_CPU_audit": "7e0bd5acbb9c010f6c55d4312b414431b37bb23ac2005381ce22b19bb5edc5ca",
+    "device_receipt": "fc37df631b157d972c4546fc16ec02434891ffed5d3d8a0baf54c418f4faea7b",
+    "host_preflight": "62b7fa0d0543379775bedb556817c013eaa58b509b888f947f692f8f85d49900",
+    "source_entry": "986febc779dae70beb691875185bb0811163035385e2d30a4a39d22c6a880cd7",
+    "current_core_admission": "4ff22d209b7a0b598ad0729262f348608ccd649167c0415f30d53a4af839a716",
+    "FA2_loader": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+  },
+  "official_L1_L2_L3_L4_count_delta": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0
+  },
+  "complete_node_count_delta": 0,
+  "whole_node_accepted": false,
+  "source_inventory_and_default_pins_unchanged": true
+}
