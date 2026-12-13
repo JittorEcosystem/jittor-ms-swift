@@ -672,7 +672,7 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "262807.0",
+        "Step": "262859.0",
         "GPU_count": 1,
         "state": "COMPLETED",
         "exit_code": "0:0",
@@ -680,38 +680,50 @@
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "scope": "Five-arm actual classification microstep LoRA-B X/G/local-dW",
-        "archive_files": 2319,
-        "archive_bytes": 211806500,
+        "scope": "Five-arm parent-U and LoRA-B-G actual microstep",
+        "archive_files": 2207,
+        "archive_bytes": 230168977,
         "all_archive_SHA_verified": true,
         "full393_fidelity": false,
         "unwrapped_controls_exact": false,
-        "observed_pair_full393_exact": 212,
-        "observed_pair_full393_different": 181,
         "highest_sampled_first_difference": {
           "name": "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
           "layer": 25,
           "projection": "q_proj",
-          "first_sampled_difference": "G_hook_normalized",
-          "interpretation": "Same actual module X, different hook-normalized cotangent; trace upstream AD/scaling/cast boundary."
+          "first_sampled_difference": "U_hook_normalized",
+          "interpretation": "Difference already reaches parent output cotangent, upstream of adapter scaling/add; observation graph only."
         },
-        "local_to_leaf_exact": true,
-        "physical_GEMM_operand_identity_established": false,
-        "no_original_path_operator_attribution": true
+        "observed_pair_full393": {
+          "exact_records": 212,
+          "different_records": 181,
+          "highest_differing_decoder_layer": 25,
+          "highest_layer_names": [
+            "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+            "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
+            "base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
+            "base_model.model.model.layers.25.self_attn.o_proj.lora_B.default.weight",
+            "base_model.model.model.layers.25.mlp.gate_proj.lora_B.default.weight",
+            "base_model.model.model.layers.25.mlp.up_proj.lora_B.default.weight"
+          ],
+          "outside_decoder_names": []
+        },
+        "all_112_G_equals_actual_scaling_4_times_U": true,
+        "original_path_root_not_attributed": true
       },
       "current_execution": {
         "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "262859",
-        "Step": null,
-        "GPU_count": null,
-        "requested_GPU_count": 1,
-        "state": "PENDING",
-        "purpose": "Compare actual parent output U and LoRA-B output G with five-arm full393 gates",
+        "Job": "262887",
+        "Step": "262887.0",
+        "GPU_count": 1,
+        "node": "cscg-qh06",
+        "GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
+        "state": "RUNNING",
+        "purpose": "Actual checkpoint-owner/Varid/version bound layer25 cuDNN backward; no new Tensor hooks",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow existing parent-U/B-G first-microstep diagnostic"
+        "description": "Follow already-running actual-context25 backward"
       }
     },
     {
@@ -1003,37 +1015,49 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262749.0",
+        "Step": "262833.0",
         "GPU_count": 1,
-        "state": "TIMEOUT",
-        "exit_code": "0:15",
+        "state": "FAILED",
+        "exit_code": "1:0",
         "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "scope": "Nemotron original 15-token prefill through supported opt-in profile",
-        "Native_Step": "261037.0",
-        "logits_shape": [
-          1,
-          256000
-        ],
-        "saved_stages_shape": [
-          33,
-          3072
-        ],
-        "all_logits_and_saved_stages_Native_byte_exact": true,
-        "parameter_and_observer_gates_pass": true,
-        "runtime_epoch_and_readonly_query_pass": true,
-        "NativeCore": {
-          "passed": 130,
-          "failed": 1,
-          "skipped": 10,
-          "xfailed": 2,
-          "baseline_failure": "test_array_migrate: CPU-only jt.code rejected in CUDA fallback-error session"
+        "scope": "Source1753 canonical remaining QA",
+        "TorchCore": {
+          "passed": 234,
+          "collected": 234,
+          "executed": 234,
+          "exit_code": 0
         },
-        "TorchCore": "Started but incomplete at Slurm timeout; no completed-session acceptance",
-        "Structure_Smoke": "Not executed in this allocation",
-        "all_source_QA_green": false
+        "layout": "PASS",
+        "Structure": {
+          "passed": 1575,
+          "failed": 5,
+          "skipped": 4,
+          "collected": 1584,
+          "executed": 1584,
+          "exit_code": 1,
+          "failures_verified_same_old_causes": true
+        },
+        "SmokeNative": {
+          "collected": 7160,
+          "executed": 0,
+          "exit_code": 2,
+          "first_error": "pytest-timeout marker plugin unavailable"
+        },
+        "SmokeTorch": {
+          "collected": 7216,
+          "executed": 0,
+          "exit_code": 2,
+          "first_errors": [
+            "pytest-timeout marker plugin unavailable",
+            "pytest-xdist group marker plugin unavailable"
+          ]
+        },
+        "all_source_QA_green": false,
+        "NativeCore_baseline_failure_retained": true,
+        "missing_Smoke_only_retry": "262878.0"
       },
       "paused_resource_variants": [
         {
@@ -1050,19 +1074,18 @@
       },
       "current_execution": {
         "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "Job": "262833",
-        "Step": "262833.0",
+        "Job": "262878",
+        "Step": "262878.0",
         "GPU_count": 1,
-        "node": "qh06",
+        "node": "cscg-qh07",
+        "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
         "state": "RUNNING",
-        "TorchCore": "234 passed, original ten-file single session",
-        "layout": "PASS",
-        "Structure_Smoke": "INCOMPLETE; follow current allocation",
+        "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow remaining source QA in same allocation"
+        "description": "Follow only missing SourceSmoke; prepare new-profile original assertions/L4 without repeating boundedprefill"
       }
     },
     {
@@ -1163,7 +1186,7 @@
       ],
       "current_execution": null,
       "latest_diagnostic": {
-        "Step": "262822.0",
+        "Step": "262863.0",
         "GPU_count": 1,
         "state": "COMPLETED",
         "exit_code": "0:0",
@@ -1171,53 +1194,40 @@
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "own_reference_Step": "262792.0",
-        "Native_boundary_Step": "258466.0",
-        "own_reference_reproduced_both_arms": true,
-        "observer_byte_exact": true,
-        "parameter_count": 399,
-        "parameters_byte_exact": true,
-        "buffers_within_original_tolerance": true,
-        "embedding_and_blocks00_through09_byte_exact": true,
-        "first_differing_boundary": "block-10",
-        "first_differing_layer": {
-          "label": "block-10",
-          "byte_exact": false,
-          "different_values": 483,
-          "max_abs": 0.0078125,
-          "outside_original_dtype_tolerance": 85,
-          "outside_additional_guard": 0
+        "scope": "Original13-token block10 minimal replay",
+        "both_own_reference_and_observer_gates_pass": true,
+        "parameters": 11,
+        "parameters_before_after_exact": true,
+        "first_same_input_output_difference": {
+          "inputs_byte_equal": true,
+          "kind": "module",
+          "label": "self_attn.k_norm",
+          "outputs_byte_equal": false
         },
-        "first_guard_failure_boundary": "block-12",
-        "actual_logits_to_keep": 1,
-        "actual_lm_head_input_shape": [
+        "k_norm_shape": [
           1,
-          1,
-          2560
+          13,
+          8,
+          128
         ],
-        "fallback": 0,
+        "k_norm_different_coordinate": [
+          0,
+          0,
+          7,
+          84
+        ],
+        "Native_value": -0.016357421875,
+        "Candidate_value": -0.0162353515625,
+        "only_one_BF16_ULP_difference": true,
+        "Native_Step": "258466.0",
+        "Candidate_own_Step": "262822.0",
         "actual_CUDA_metadata_files": 6,
-        "Native_logits_comparison": {
-          "different_elements": 141458,
-          "max_abs": 0.34375,
-          "outside_predeclared_tolerance": 98280,
-          "outside_additional_guard": 103884,
-          "relative_L2": 0.024452693698185507,
-          "dtype_tolerance": {
-            "rtol": 0.016,
-            "atol": 1e-05
-          },
-          "additional_guard": {
-            "atol": 0.01,
-            "rtol": 0.01,
-            "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
-          }
-        },
-        "no_concrete_operator_attributed": true
+        "fallback": 0,
+        "causal_formula_root_not_yet_attributed": true
       },
       "next_ready_diagnostic": {
         "state": "PREPARING",
-        "description": "Replay exact13-token block09 input through block10; reproduce each original side before internal operator localization"
+        "description": "Actual original-geometry k_norm single-operator observation"
       }
     },
     {
@@ -1638,14 +1648,12 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "SOURCE_QA_RUNNING_CLASSIFICATION_PENDING_QWEN_BLOCK10_PREPARING",
+    "state": "SOURCE_SMOKE_AND_ACTUAL_CLS_BWD_RUNNING_QWEN_KNORM_PREPARING",
     "Steps": [
-      "262833.0"
+      "262878.0",
+      "262887.0"
     ],
-    "Jobs": [
-      "262859"
-    ],
-    "allocated_GPU_count": 1,
+    "allocated_GPU_count": 2,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1762,24 +1770,24 @@
   "active_diagnostics": [
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Job": "262833",
-      "Step": "262833.0",
+      "Job": "262878",
+      "Step": "262878.0",
       "GPU_count": 1,
-      "node": "qh06",
+      "node": "cscg-qh07",
+      "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
       "state": "RUNNING",
-      "TorchCore": "234 passed, original ten-file single session",
-      "layout": "PASS",
-      "Structure_Smoke": "INCOMPLETE; follow current allocation",
+      "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
       "official_acceptance": false
     },
     {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262859",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "state": "PENDING",
-      "purpose": "Compare actual parent output U and LoRA-B output G with five-arm full393 gates",
+      "Job": "262887",
+      "Step": "262887.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
+      "state": "RUNNING",
+      "purpose": "Actual checkpoint-owner/Varid/version bound layer25 cuDNN backward; no new Tensor hooks",
       "official_acceptance": false
     }
   ]
