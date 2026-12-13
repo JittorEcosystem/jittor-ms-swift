@@ -138,3 +138,5 @@ Nemo Welford诊断260886.0在qh04实际单4090失败：公开LayerNorm仍逐字�
 生产回归262954.0（qh04，单4090）终态FAILED1:0：Native收集3项、执行1项、通过0项，首个jt.code因helper外层#if未被函数提取器提取，留进运行函数内形成非法嵌套定义，NVCC报expected semicolon；尚无数值比较，Torch5和400行／6对照均未执行。最小修复072edcf仅将guard移入helper体，保留调用guard与原归约，独立部署C4并保留C3失败原件。真实解析器旧版提取0函数／修复后3函数；无GPU的NVCC编译旧负控制复现失败，新8个plain/fused、128/96、BF16/F32对照全部编译成功，8个legacy预处理对照保留原树且无CUDA intrinsic。生产GPU回归及原Qwen L2仍待通过，不计新信用。
 
 Nemotron262933.0（qh07，单4090）现已COMPLETED0:0：原pytest的setup/call/teardown及default/Jinja两次512上限请求断言通过。同一真实UUID、每路径2次预热+5次测量，default耗时比2.23934、Jinja2.24503均≤3，峰值比0.999136≤2，回复全等Native；324个FP16 CUDA参数及每Candidate进程6份原编译JSON已核，fallback0。原bounded last-position[1,256000]L2复用，不重采；源码QA仍非全绿，整行发布对账待完成。RMS修复072edcf的262963.0（qh04，单4090）与分类前向262959.0（qh06，单4090）已实际运行。
+
+Nemotron已完成逐等级对账：原L1与新profile L4采用262933.0，原last-position L2复用262749.0，L3按源码不适用；源码1753已发布至特性分支并建立草稿PR9。因此该精确GPU配置正式纳入完整清单，A43完整／65剩余。SourceQA非全绿独立保留，262978.0只回溯两个auto-flush源码节点，不重跑Nemotron原例。详见[限定配置验收](a-nemotron-scoped-gpu-accepted-20261214.md)。

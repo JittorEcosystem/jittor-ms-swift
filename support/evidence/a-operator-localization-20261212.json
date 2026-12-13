@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "scope": "A146 task-local diagnostics, Swift ff512877; no new official L2 or L4",
-  "A_complete": 42,
-  "A_remaining": 66,
-  "official_pass_added": false,
+  "A_complete": 43,
+  "A_remaining": 65,
+  "official_pass_added": 1,
   "receipts": [
     {
       "receipt": "desktop-A146-cls-real-258462-terminal-20261212.json",
@@ -3199,7 +3199,10 @@
         "Native_auto_flush_failure_markers": 2,
         "final_failure_traceback_missing": true,
         "all_source_QA_green": false
-      }
+      },
+      "source_branch_published": true,
+      "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
+      "Core_main_merged": false
     },
     "rms128_production_candidate": {
       "commit": "8d551f3270482de72a655cc0f1acabbcf0a2be44",
@@ -5159,9 +5162,104 @@
       "bounded_last_position_L2_reused": true,
       "L2_newly_collected": false,
       "source_QA_all_green": false,
-      "whole_node_publication_pending_source_reconciliation": true,
+      "whole_node_publication_pending_source_reconciliation": false,
       "archive_files": 53,
       "archive_bytes": 505756
+    },
+    "scoped_complete_GPU_acceptance": {
+      "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "model": "AI-ModelScope/Nemotron-Mini-4B-Instruct",
+      "model_revision": "825c56c2ea1b022983c40221cda2b8189b0fdda4",
+      "source_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "source_branch": "support-unit-a-bf16-linear-vendor-20261213",
+      "source_branch_published": true,
+      "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
+      "source_PR_draft": true,
+      "source_core_main_merged": false,
+      "profile": "torch_sdpa",
+      "precision": "float16",
+      "GPU": "NVIDIA GeForce RTX 4090",
+      "L1": {
+        "status": "PASS",
+        "Native_Step": "239543.0",
+        "Candidate_Step": "262933.0",
+        "GPU_count": 1,
+        "original_setup_call_teardown_pass": true,
+        "default_and_jinja_requests": 2,
+        "max_tokens": 512,
+        "actual_checkpoint_keys": 324,
+        "actual_FP16_CUDA_parameters": 324,
+        "fallback": 0
+      },
+      "L2": {
+        "status": "PASS",
+        "scope": "Original frozen15-token prefill,last-position complete vocabulary[1,256000] only",
+        "Native_Steps": [
+          "241087.0",
+          "241107.0",
+          "261037.0"
+        ],
+        "Candidate_Step": "262749.0",
+        "GPU_count": 1,
+        "raw_logits_Native_Candidate_SHA256": "e7dc98d0889dddb099ce0ebc6d6302af5cbc47d5311e5a81c8e5406c05d2d3d1",
+        "raw_values_byte_exact": true,
+        "atol": 0.01,
+        "rtol": 0.01,
+        "already_passed_phase_reused": true,
+        "complete_generation_logits_not_claimed": true
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Original node only loads inference engine and checks two responses; no optimizer,checkpoint or resume"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "262933.0",
+        "GPU_count": 1,
+        "same_actual_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
+        "warmups_per_path": 2,
+        "measurements_per_path": 5,
+        "latency_limit": 3,
+        "peak_limit": 2,
+        "paths": {
+          "original_default": {
+            "Native_median_seconds": 1.722192213870585,
+            "Candidate_median_seconds": 3.8565824162214994,
+            "Native_peak_bytes": 8403904512,
+            "Candidate_peak_bytes": 8396643328,
+            "same_replies": true,
+            "latency_ratio": 2.239344937899774,
+            "peak_ratio": 0.9991359749519249,
+            "latency_pass": true,
+            "peak_pass": true
+          },
+          "jinja": {
+            "Native_median_seconds": 1.720146900974214,
+            "Candidate_median_seconds": 3.8617879627272487,
+            "Native_peak_bytes": 8403904512,
+            "Candidate_peak_bytes": 8396643328,
+            "same_replies": true,
+            "latency_ratio": 2.245033816902559,
+            "peak_ratio": 0.9991359749519249,
+            "latency_pass": true,
+            "peak_pass": true
+          }
+        }
+      },
+      "all_applicable_GPU_levels_passed": true,
+      "default_installation_certified": false,
+      "source_QA_all_green": false,
+      "source_QA_scope": "TorchCore234pass/layoutpass; Structure5retained baseline failures; NativeCore retained strictCUDA/CPU-code failure; broadSmoke timed out with two auto-flush failure markers under separate focused replay",
+      "whole_source_certification_not_implied": true,
+      "receipt": "desktop-A146-nemo-supported-official-262933-readonly-receipt-20261214.json",
+      "receipt_SHA256": "2d3be00b49038b96c0d65821c7835b0362eac1dfd8e9fd595e917d34002223d7",
+      "comparison_SHA256": "761f290f408a1d3f3523e1221a5e26871ef370bd47703b3ff6cf60657a3f8779",
+      "evidence_manifest_SHA256": "9549cf14d939cd3f311b0dfcfdca2afa79db59f143b065a111587cc597a4cd94",
+      "complete_A_before": 42,
+      "complete_A_after": 43,
+      "remaining_A_before": 66,
+      "remaining_A_after": 65
     }
   },
   "train_eval": {

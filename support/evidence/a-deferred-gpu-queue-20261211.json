@@ -10,11 +10,11 @@
   "collected_A_nodes_unchanged": 141,
   "collection_pending_identifiers": 5,
   "counts": {
-    "reuse_accepted": 42,
+    "reuse_accepted": 43,
     "CPU_only_paused": 8,
     "excluded_from_new_GPU_jobs": 30,
     "deferred_incomplete": 12,
-    "remaining_queue": 54
+    "remaining_queue": 53
   },
   "acceptance_registry": "support/accepted-unit-nodes.json",
   "acceptance_counters_changed": true,
@@ -978,7 +978,7 @@
     },
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "queue_disposition": "remaining_queue",
+      "queue_disposition": "reuse_accepted",
       "recorded_condition": "Original Step262696.0(qh04,one4090) remains FAILED:the warmup output is BF16on cuda:0and reproduces262496byte-for-byte with identical Q/KNorm,but the observer expects the literal torch.bfloat16 while native Var reports bfloat16. The precise arm was not executed. Only canonical dtype identity is repaired;reuse this fast artifact and Native258611while actual one4090Step262734.0collects the missing precise arm without rerunning the admitted fast arm. Clean isolated source candidate1753e7c introduces an explicit process opt-in build profile:default official flags are retained,torch_sdpa uses UNFUSE_FMA without fast_math,actual flags bind build/cache identities,and uncontrolled backends cannot claim the opt-in. Eleven offline structure cases and layout pass;source is not yet published. Step262749.0(qh04,one4090) retests complete prefill and real epoch/readonly identity through the supported production configuration,then runs Core/Structure/Smoke,preserving each failure and exit code. Candidate C2is isolated from the existing Qwen source worktree. No new official credit;42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
@@ -1057,9 +1057,11 @@
       },
       "current_execution": null,
       "next_ready_diagnostic": {
-        "state": "GPU_EVIDENCE_READY_SOURCE_RECONCILIATION_PENDING",
-        "description": "No rerun of original/L4/bounded L2; reconcile remaining sourceQA and publication"
-      }
+        "state": "NO_OFFICIAL_REPLAY",
+        "description": "All applicable original GPU stages accepted; SourceQA followup remains separate"
+      },
+      "all_applicable_GPU_levels_passed": true,
+      "scoped_acceptance": "support/evidence/a-nemotron-scoped-gpu-accepted-20261214.json"
     },
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
@@ -1566,7 +1568,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-13T03:39:03.239360+00:00",
+  "last_queue_update_UTC": "2026-12-13T23:18:50.463743+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1660,13 +1662,13 @@
     "first_error": null
   },
   "acceptance_count_change_details": {
-    "complete_CUDA_A_before": 36,
-    "complete_CUDA_A_after": 38,
-    "remaining_applicable_GPU_before": 72,
-    "remaining_applicable_GPU_after": 70,
+    "complete_CUDA_A_before": 42,
+    "complete_CUDA_A_after": 43,
+    "remaining_applicable_GPU_before": 66,
+    "remaining_applicable_GPU_after": 65,
     "level_counts_duplicated": false,
     "collected_counts_changed": false,
-    "evidence": "a-sdar-beta5-beta1-complete-20261211.json"
+    "evidence": "a-nemotron-scoped-gpu-accepted-20261214.json"
   },
   "latest_sdar_three_complete_acceptance": {
     "Step": "256682.0",
@@ -1748,5 +1750,14 @@
       "state": "RUNNING",
       "official_acceptance": false
     }
-  ]
+  ],
+  "prior_acceptance_count_change_details": {
+    "complete_CUDA_A_before": 36,
+    "complete_CUDA_A_after": 38,
+    "remaining_applicable_GPU_before": 72,
+    "remaining_applicable_GPU_after": 70,
+    "level_counts_duplicated": false,
+    "collected_counts_changed": false,
+    "evidence": "a-sdar-beta5-beta1-complete-20261211.json"
+  }
 }
