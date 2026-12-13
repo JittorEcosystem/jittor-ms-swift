@@ -772,6 +772,76 @@
       "receipt": "desktop-A146-cls-ctx25-cudnn-runtime-bcb1bc8874e5-20261214.json",
       "SHA256": "bcb1bc8874e5b0f311c113477e5a8733cc4acd00b8c24eb52d512bd8d9bac5aa",
       "scope": "Diagnostic/QA scope only; no official acceptance credit"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-block10-knorm-262899-terminal-20261214.json",
+      "SHA256": "3e2c2cbcbb90443a344d0a51d0962147a23e55b83c26aa239704b2f5869b54f7",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms-vec4-262915-terminal-20261214.json",
+      "SHA256": "2fde570e80c9dc33849c68be24bf3ded3f0b119d6e7e1a07a8842ca419f4f808",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-ctx25-cudnn-262887-terminal-20261214.json",
+      "SHA256": "f14f42e527c8152c98e369cae62ab484e9d3ef70751777ab6a000bd340886c6e",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-all-checkpoint-262910-terminal-20261214.json",
+      "SHA256": "3e59f47e982692054fa651317f6ec70566661d4a07d82d7844b00e760aa7f07a",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-supported-source-smoke-262878-terminal-20261214.json",
+      "SHA256": "dd2b197d0e2798160d9c233f79be4f74c14ff4d33b16b8f9a56f80b92f8bea14",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemo-official-v3-262917-terminal-20261214.json",
+      "SHA256": "2cdcf956a8c547a4a9659158cb90147e3e4489d026e3ee428c8cd33dec2f9972",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-source-runtime-f1f56a7b3ace-20261214.json",
+      "SHA256": "f1f56a7b3acec2503b14605c8ccd152e006263ac0762e244f1d92c346c1b7020",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemo-supported-official-v4-runtime-3ad21cae1acb-20261214.json",
+      "SHA256": "3ad21cae1acbb72b3902267ba118603e16001ec6608d30f4e9189d3e5a6fe542",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-formal-L2-audit-262910-20261214.json",
+      "SHA256": "52839300e9005831854d23b3473986b733b30929430a359e99c46c42142c05af",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-all-checkpoint-262910-readonly-audit-20261214.json",
+      "SHA256": "9b05e768caa7af411288d0703c1690587974cbaf72a61ee67f1d32262f72e1bb",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-rms128-source-C3-deployed-20261214.json",
+      "SHA256": "43cd4c475356e5ad0594d6f3ec142c8b61184d14aba77cc8b7b9eb63a23bc8ff",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-source-preflight-20261214.json",
+      "SHA256": "09eee60fda77e973e13db2357572129d620834f0f24f7f0eb6f2f65af0dae4c1",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemo-supported-official-v4-path-audit-20261214.json",
+      "SHA256": "7bead4d61aa92f4e84f77f06176ea482e9d7ef8eb4469c76fb92682c417e0a5c",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-train-forward-fidelity-submit-20261214.json",
+      "SHA256": "4993b42a886ddda5f9f7d7afcaedfa251e4f9f2744c5d57339ffa4f16531b7bb",
+      "scope": "Scoped diagnostic/runtime evidence; no new official acceptance"
     }
   ],
   "source_publication": {
@@ -961,17 +1031,7 @@
       },
       "official_acceptance": false
     },
-    "next_real_microstep": {
-      "Job": "259544",
-      "actual_Step": "259544.0",
-      "actual_GPU_count": 1,
-      "node": "qh04",
-      "source_commit": "aa853acb2b2da8995dae10edcd6cf6195bd5ab5d",
-      "state": "FAILED_FIDELITY_NO_OFFICIAL_PASS",
-      "accepted_248step_L1_L3_reused": true,
-      "purpose": "Real original-shape first Trainer backward;393frozen trainableparams/2x54inputs/real dropout masks; no optimizer update or new official pass",
-      "terminal_receipt": "desktop-A146-cls-after-ce-259544-terminal-20261212.json"
-    },
+    "next_real_microstep": "Follow262959 original training-forward boundary fidelity; no backward or new official credit",
     "259544": {
       "Step": "259544.0",
       "GPU_count": 1,
@@ -2337,13 +2397,13 @@
     },
     "current_execution": {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262887",
-      "Step": "262887.0",
-      "GPU_count": 1,
-      "node": "cscg-qh06",
-      "GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
-      "state": "RUNNING",
-      "purpose": "Actual checkpoint-owner/Varid/version bound layer25 cuDNN backward; no new Tensor hooks",
+      "Job": "262959",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "reason": "Priority",
+      "purpose": "Original Native/Candidate train-forward bare/observed fidelity and31boundaries; no backward",
       "official_acceptance": false
     },
     "terminal_262859": {
@@ -2384,6 +2444,60 @@
       },
       "all_112_G_equals_actual_scaling_4_times_U": true,
       "original_path_root_not_attributed": true
+    },
+    "terminal_262887": {
+      "Step": "262887.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "actual_checkpoint_owner_and_Varid_bound": true,
+      "layer": 25,
+      "grad_out_different_elements": 2230,
+      "grad_out_max_abs": 5.960464477539063e-08,
+      "same_input_backward_gate": false,
+      "cuDNN_root_cause_not_attributed": true,
+      "full393_observer_fidelity": false
+    },
+    "terminal_262910": {
+      "Step": "262910.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "unique_checkpoint_bindings": 28,
+      "all_hidden_inputs_exact": true,
+      "highest_same_hidden_and_incoming_different_returned_layer": 27,
+      "different_elements_at_highest_boundary": 1,
+      "max_abs": 4.547473508864641e-13,
+      "all27_adjacent_carry_bindings_exact": true,
+      "full393_observer_fidelity": false,
+      "original_unobserved_path_root_not_attributed": true
+    },
+    "formal_L2_audit": {
+      "reference995_SHA_verified": true,
+      "Native_old_and_bridge_all995_numeric_records_exact": true,
+      "current196_dropout_masks_not_recaptured": true,
+      "conditioned_reference_gradient_relative_L2_range": [
+        0.017282,
+        0.01731
+      ],
+      "logits_max_abs": 0.078125,
+      "model_loss_abs_difference": 0.015625,
+      "task_specific_frozen_quality_budget_not_found": true,
+      "matched_update_and_three_step_numeric_state_missing": true,
+      "existing_dtype_comparison_is_diagnostic_not_new_acceptance": true,
+      "full_metrics_basename": "desktop-A146-cls-l2-budget-262910-readonly-20261214.json",
+      "full_metrics_SHA256": "27773f55d12261da636abec2c8164ffdeac789c65f96c2e30eecf912a7413700",
+      "L2_pass": false
     }
   },
   "qwen3": {
@@ -2480,7 +2594,17 @@
       "does_not_certify_current_parameters": true,
       "original_logit_BF16_tolerance_unchanged": true
     },
-    "current_execution": null,
+    "current_execution": {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "262954",
+      "Step": "262954.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+      "state": "RUNNING",
+      "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
+      "official_acceptance": false
+    },
     "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
@@ -2786,7 +2910,54 @@
       "fallback": 0,
       "causal_formula_root_not_yet_attributed": true
     },
-    "next_missing_diagnostic": "Freeze original full104x128 k_norm input and128weights; reproduce public outputs before actual mean/inverse/pre-BF16 observation; no Flash/full-block rerun"
+    "next_missing_diagnostic": "Finish production Source CUDA regression, then replay only missing original Qwen L2 with existing Native reference",
+    "terminal_262899": {
+      "Step": "262899.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "shape": [
+        1,
+        13,
+        8,
+        128
+      ],
+      "original_and_observed_outputs_reproduced": true,
+      "actual_GPU_reduction_observed": true,
+      "different_mean_rows": 36,
+      "different_inverse_rows": 17,
+      "different_final_BF16_elements": 1,
+      "Native_mean": 0.18534985184669495,
+      "Candidate_mean": 0.18534988164901733,
+      "Native_precast_bits": "bc5b8000",
+      "Candidate_precast_bits": "bc5b7ffe",
+      "both_round_to_nearest_even_correct": true,
+      "cause": "Different FP32 reduction grouping moves one value across a BF16 midpoint"
+    },
+    "terminal_262915": {
+      "Step": "262915.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Task-local prototype only",
+      "frozen_rows": 400,
+      "frozen_output_elements": 51200,
+      "mean_inverse_precast_and_output_Native_byte_exact": true,
+      "observer_fidelity": true,
+      "heldout_dtype_width_cases": 6,
+      "heldout_original_tolerances_pass": true,
+      "production_source_not_exercised_by_this_Step": true
+    }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
   "source_candidate_validation": {
@@ -2921,17 +3092,7 @@
       "supported_Nemotron_prefill_byte_exact": true,
       "terminal_Step": "262749.0",
       "terminal_state": "TIMEOUT",
-      "remaining_QA": {
-        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "Job": "262878",
-        "Step": "262878.0",
-        "GPU_count": 1,
-        "node": "cscg-qh07",
-        "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
-        "state": "RUNNING",
-        "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
-        "official_acceptance": false
-      },
+      "remaining_QA": null,
       "all_source_QA_green": false,
       "Torch_Core_CUDA": "234 passed",
       "layout": "PASS",
@@ -2979,7 +3140,48 @@
         "all_source_QA_green": false,
         "NativeCore_baseline_failure_retained": true,
         "missing_Smoke_only_retry": "262878.0"
+      },
+      "terminal_smoke": {
+        "Step": "262878.0",
+        "GPU_count": 1,
+        "node": "cscg-qh07",
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "Native_status": "NOTPASS_TIMEOUT",
+        "Torch_status": "NOTPASS_TIMEOUT",
+        "budget_seconds_each": 1800,
+        "final_completion_missing": true,
+        "Native_auto_flush_failure_markers": 2,
+        "final_failure_traceback_missing": true,
+        "all_source_QA_green": false
       }
+    },
+    "rms128_production_candidate": {
+      "commit": "8d551f3270482de72a655cc0f1acabbcf0a2be44",
+      "source_clean": true,
+      "CUDA_width128_contiguous_vec4_reduction": true,
+      "plain_and_fused_add_share_code": true,
+      "other_widths_and_ROCm_COREX_keep_existing_reduction": true,
+      "CPP_ABI_267_unchanged": true,
+      "current_execution": {
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Job": "262954",
+        "Step": "262954.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+        "state": "RUNNING",
+        "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
+        "official_acceptance": false
+      },
+      "GPU_regression_pass_pending": true,
+      "source_feature_branch_not_yet_published": true,
+      "Core_main_merged": false,
+      "official_acceptance": false
     }
   },
   "source_followups": {
@@ -4544,13 +4746,13 @@
     },
     "current_execution": {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Job": "262878",
-      "Step": "262878.0",
+      "Job": "262933",
+      "Step": "262933.0",
       "GPU_count": 1,
       "node": "cscg-qh07",
       "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
       "state": "RUNNING",
-      "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
+      "purpose": "Same-allocation Native L4, original Candidate pytest, then Candidate L4",
       "official_acceptance": false
     },
     "terminal_262355": {
@@ -4808,6 +5010,39 @@
       "atol": 0.01,
       "rtol": 0.01,
       "no_original_512_generation_or_new_profile_L4_credit": true
+    },
+    "terminal_source_smoke_262878": {
+      "Step": "262878.0",
+      "GPU_count": 1,
+      "node": "cscg-qh07",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "Native_status": "NOTPASS_TIMEOUT",
+      "Torch_status": "NOTPASS_TIMEOUT",
+      "budget_seconds_each": 1800,
+      "final_completion_missing": true,
+      "Native_auto_flush_failure_markers": 2,
+      "final_failure_traceback_missing": true,
+      "all_source_QA_green": false
+    },
+    "terminal_official_v3_262917": {
+      "Step": "262917.0",
+      "GPU_count": 1,
+      "node": "cscg-qh07",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "CUDA_execution_started": false,
+      "actual_device_verified": false,
+      "first_error": "Runner and prepare referenced different manifest filenames",
+      "resolved_in_v4_by_actual_cross_file_path_and_payload_guard_checks": true
     }
   },
   "train_eval": {

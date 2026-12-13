@@ -672,58 +672,38 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "262859.0",
+        "Step": "262910.0",
         "GPU_count": 1,
+        "node": "cscg-qh06",
         "state": "COMPLETED",
         "exit_code": "0:0",
         "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "scope": "Five-arm parent-U and LoRA-B-G actual microstep",
-        "archive_files": 2207,
-        "archive_bytes": 230168977,
-        "all_archive_SHA_verified": true,
-        "full393_fidelity": false,
-        "unwrapped_controls_exact": false,
-        "highest_sampled_first_difference": {
-          "name": "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
-          "layer": 25,
-          "projection": "q_proj",
-          "first_sampled_difference": "U_hook_normalized",
-          "interpretation": "Difference already reaches parent output cotangent, upstream of adapter scaling/add; observation graph only."
-        },
-        "observed_pair_full393": {
-          "exact_records": 212,
-          "different_records": 181,
-          "highest_differing_decoder_layer": 25,
-          "highest_layer_names": [
-            "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
-            "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
-            "base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
-            "base_model.model.model.layers.25.self_attn.o_proj.lora_B.default.weight",
-            "base_model.model.model.layers.25.mlp.gate_proj.lora_B.default.weight",
-            "base_model.model.model.layers.25.mlp.up_proj.lora_B.default.weight"
-          ],
-          "outside_decoder_names": []
-        },
-        "all_112_G_equals_actual_scaling_4_times_U": true,
-        "original_path_root_not_attributed": true
+        "unique_checkpoint_bindings": 28,
+        "all_hidden_inputs_exact": true,
+        "highest_same_hidden_and_incoming_different_returned_layer": 27,
+        "different_elements_at_highest_boundary": 1,
+        "max_abs": 4.547473508864641e-13,
+        "all27_adjacent_carry_bindings_exact": true,
+        "full393_observer_fidelity": false,
+        "original_unobserved_path_root_not_attributed": true
       },
       "current_execution": {
         "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "262887",
-        "Step": "262887.0",
-        "GPU_count": 1,
-        "node": "cscg-qh06",
-        "GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
-        "state": "RUNNING",
-        "purpose": "Actual checkpoint-owner/Varid/version bound layer25 cuDNN backward; no new Tensor hooks",
+        "Job": "262959",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "state": "PENDING",
+        "reason": "Priority",
+        "purpose": "Original Native/Candidate train-forward bare/observed fidelity and31boundaries; no backward",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow already-running actual-context25 backward"
+        "description": "Follow pending actual Native/Candidate forward first-difference localization"
       }
     },
     {
@@ -1015,49 +995,19 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262833.0",
+        "Step": "262917.0",
         "GPU_count": 1,
+        "node": "cscg-qh07",
         "state": "FAILED",
         "exit_code": "1:0",
         "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "scope": "Source1753 canonical remaining QA",
-        "TorchCore": {
-          "passed": 234,
-          "collected": 234,
-          "executed": 234,
-          "exit_code": 0
-        },
-        "layout": "PASS",
-        "Structure": {
-          "passed": 1575,
-          "failed": 5,
-          "skipped": 4,
-          "collected": 1584,
-          "executed": 1584,
-          "exit_code": 1,
-          "failures_verified_same_old_causes": true
-        },
-        "SmokeNative": {
-          "collected": 7160,
-          "executed": 0,
-          "exit_code": 2,
-          "first_error": "pytest-timeout marker plugin unavailable"
-        },
-        "SmokeTorch": {
-          "collected": 7216,
-          "executed": 0,
-          "exit_code": 2,
-          "first_errors": [
-            "pytest-timeout marker plugin unavailable",
-            "pytest-xdist group marker plugin unavailable"
-          ]
-        },
-        "all_source_QA_green": false,
-        "NativeCore_baseline_failure_retained": true,
-        "missing_Smoke_only_retry": "262878.0"
+        "CUDA_execution_started": false,
+        "actual_device_verified": false,
+        "first_error": "Runner and prepare referenced different manifest filenames",
+        "resolved_in_v4_by_actual_cross_file_path_and_payload_guard_checks": true
       },
       "paused_resource_variants": [
         {
@@ -1074,18 +1024,18 @@
       },
       "current_execution": {
         "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "Job": "262878",
-        "Step": "262878.0",
+        "Job": "262933",
+        "Step": "262933.0",
         "GPU_count": 1,
         "node": "cscg-qh07",
         "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
         "state": "RUNNING",
-        "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
+        "purpose": "Same-allocation Native L4, original Candidate pytest, then Candidate L4",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow only missing SourceSmoke; prepare new-profile original assertions/L4 without repeating boundedprefill"
+        "description": "Follow same-allocation original assertions and profile-specific L4"
       }
     },
     {
@@ -1184,50 +1134,39 @@
         "257115.0",
         "257191.0"
       ],
-      "current_execution": null,
-      "latest_diagnostic": {
-        "Step": "262863.0",
+      "current_execution": {
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Job": "262954",
+        "Step": "262954.0",
         "GPU_count": 1,
+        "node": "cscg-qh04",
+        "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+        "state": "RUNNING",
+        "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
+        "official_acceptance": false
+      },
+      "latest_diagnostic": {
+        "Step": "262915.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
         "state": "COMPLETED",
         "exit_code": "0:0",
         "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "scope": "Original13-token block10 minimal replay",
-        "both_own_reference_and_observer_gates_pass": true,
-        "parameters": 11,
-        "parameters_before_after_exact": true,
-        "first_same_input_output_difference": {
-          "inputs_byte_equal": true,
-          "kind": "module",
-          "label": "self_attn.k_norm",
-          "outputs_byte_equal": false
-        },
-        "k_norm_shape": [
-          1,
-          13,
-          8,
-          128
-        ],
-        "k_norm_different_coordinate": [
-          0,
-          0,
-          7,
-          84
-        ],
-        "Native_value": -0.016357421875,
-        "Candidate_value": -0.0162353515625,
-        "only_one_BF16_ULP_difference": true,
-        "Native_Step": "258466.0",
-        "Candidate_own_Step": "262822.0",
-        "actual_CUDA_metadata_files": 6,
-        "fallback": 0,
-        "causal_formula_root_not_yet_attributed": true
+        "scope": "Task-local prototype only",
+        "frozen_rows": 400,
+        "frozen_output_elements": 51200,
+        "mean_inverse_precast_and_output_Native_byte_exact": true,
+        "observer_fidelity": true,
+        "heldout_dtype_width_cases": 6,
+        "heldout_original_tolerances_pass": true,
+        "production_source_not_exercised_by_this_Step": true
       },
       "next_ready_diagnostic": {
-        "state": "PREPARING",
-        "description": "Actual original-geometry k_norm single-operator observation"
+        "state": "FOLLOW_EXISTING_OWNED_JOB",
+        "description": "Follow production Source regression; then only missing original L2"
       }
     },
     {
@@ -1648,10 +1587,13 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "SOURCE_SMOKE_AND_ACTUAL_CLS_BWD_RUNNING_QWEN_KNORM_PREPARING",
+    "state": "PRODUCTION_RMS_REGRESSION_AND_NEMOTRON_ORIGINAL_RUNNING",
     "Steps": [
-      "262878.0",
-      "262887.0"
+      "262954.0",
+      "262933.0"
+    ],
+    "pending_Jobs": [
+      "262959"
     ],
     "allocated_GPU_count": 2,
     "official_acceptance": false
@@ -1769,25 +1711,36 @@
   },
   "active_diagnostics": [
     {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "262954",
+      "Step": "262954.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+      "state": "RUNNING",
+      "purpose": "Production Source8d551f3 Native3/Torch5 CUDA regressions and frozen400rows/six heldouts",
+      "official_acceptance": false
+    },
+    {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Job": "262878",
-      "Step": "262878.0",
+      "Job": "262933",
+      "Step": "262933.0",
       "GPU_count": 1,
       "node": "cscg-qh07",
       "GPU_UUID": "GPU-74c10806-7180-6220-a051-09f66b1aafe1",
       "state": "RUNNING",
-      "purpose": "Only missing Native/Torch Smoke with offline-verified exact plugins",
+      "purpose": "Same-allocation Native L4, original Candidate pytest, then Candidate L4",
       "official_acceptance": false
     },
     {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262887",
-      "Step": "262887.0",
-      "GPU_count": 1,
-      "node": "cscg-qh06",
-      "GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
-      "state": "RUNNING",
-      "purpose": "Actual checkpoint-owner/Varid/version bound layer25 cuDNN backward; no new Tensor hooks",
+      "Job": "262959",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "reason": "Priority",
+      "purpose": "Original Native/Candidate train-forward bare/observed fidelity and31boundaries; no backward",
       "official_acceptance": false
     }
   ]
