@@ -527,6 +527,26 @@
       "receipt": "desktop-A146-qwen3-current-flash-prefill-v2-submit-20261213.json",
       "SHA256": "5f78752ea7bb68a953106a15e878b07401c01f008a376b26bed62a1df28107e9",
       "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-unfuse-fma-262355-terminal-20261213.json",
+      "SHA256": "d090f72b094859c722997a513f47a299145c0a360041aed81ebb189d8cd6c1ef",
+      "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-unfuse-stages-262355-20261213.json",
+      "SHA256": "f6707141fc0f985e7bec495cd369e31a0a16578b5b1ee0c3e0207851b33a307b",
+      "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-two-flash-runtime-6064e63fe673-20261213.json",
+      "SHA256": "6064e63fe6736ebc30da64e15e22d197a93d6fafa8c1dcd2e1a9eacba48e434f",
+      "scope": "Diagnostic only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-block3-submit-20261213.json",
+      "SHA256": "e719fa704c1656aa85e2025e984289c43d51311ba56f349aed66c429ac8c7faa",
+      "scope": "Diagnostic only,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2133,11 +2153,10 @@
     },
     "current_execution": {
       "Step": "262390.0",
-      "GPU_count": 1,
       "node": "qh04",
+      "GPU_count": 1,
       "state": "RUNNING",
       "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-      "device": "NVIDIA GeForce RTX 4090",
       "official_acceptance": false
     }
   },
@@ -3818,12 +3837,35 @@
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
     "current_execution": {
-      "Step": "262355.0",
-      "GPU_count": 1,
+      "Step": "262423.0",
       "node": "qh04",
+      "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-      "device": "NVIDIA GeForce RTX 4090",
+      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+      "official_acceptance": false
+    },
+    "terminal_262355": {
+      "Step": "262355.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "only_task_local_added_define": "UNFUSE_FMA",
+      "actual_CUDA_units_verified": 6,
+      "micro_Native_byte_exact": true,
+      "full_first_block_all_sampled_boundaries_Native_byte_exact": true,
+      "observer_byte_exact": true,
+      "fallback_count": 0,
+      "full_prefix_logit_over_tolerance": 46256,
+      "full_prefix_logit_count": 256000,
+      "full_prefix_max_abs": 0.0625,
+      "retained_atol": 0.01,
+      "retained_rtol": 0.01,
+      "first_differing_last_token_stage": 4,
+      "last_token_stages_before4_byte_exact": true,
+      "full_earlier_sequence_equality_not_yet_established": true,
+      "production_source_modified": false,
+      "L2_pass": false,
+      "L4_pass": false,
       "official_acceptance": false
     }
   },

@@ -1041,7 +1041,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262230.0(qh04,one4090) completes the FP16 Flash observer metadata repair with byte-exact own outputs,two actual Flash hits and zero fallback,but104values still differ from Native. Same-allocation original15-token model capture has64Flash hits and30651/256000logits outside retained atol=rtol=0.01,max_abs0.0625;L2 fails. Step262274.0(qh04,one4090) fails a task observer added byte-equality gate on generated buffers;two own logit SHA values match,but current parameter fingerprints were not persisted and original assertions were not reached. Historical257281file-only audit finds399byte-identical parameters and one FP32 rotary buffer value differing by2.9103830456733704e-11,within the established FP32 tolerance. Historical state does not certify current parameters. The v2 observer persists originals first,retains exact parameter identity and existing buffer floating tolerance,and leaves BF16 logit thresholds unchanged. Step262390.0 is running on qh04 with one4090,reusing Native references and accepted L1. Native pinned upstream build files include UNFUSE_FMA,absent from the current Candidate defaults;Step262355.0 runs on qh04 with one4090,adding only that task-local define and checking actual compiler object metadata. The microoperator must reproduce Native bytes before same-allocation model capture. This is not yet a proven full root cause or production source repair. Neither running Step earns acceptance;A totals remain42complete/66remaining.",
+      "recorded_condition": "Step262355.0(qh04,one4090) completes0:0,with six actual CUDA compilation units verifying only the added UNFUSE_FMA define. The attention micro replay and all sampled block0 internal boundaries in the model are byte-identical to Native;own observer fidelity and zero fallback hold. Full15-token prefix L2 still fails46256/256000logits at retained0.01tolerance,max_abs0.0625. Saved last-token stages0–3match and stage4first differs at1396values;this does not establish earlier full-sequence equality. Step262423.0 is allocated one actual4090 on qh04,retaining original15-token inputs and each previous full-model output fidelity gate,collecting block3 internal boundaries and full first-four-block sequences without another original L1. Qwen3Step262390.0 remains running. Preserve prior cuDNN/defaultFlash failures and open source gates;A totals42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -1056,22 +1056,25 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262230.0",
-        "GPU_count": 1,
+        "Step": "262355.0",
         "node": "qh04",
+        "GPU_count": 1,
         "state": "COMPLETED",
-        "micro_observer_byte_exact": true,
-        "micro_different_from_Native_elements": 104,
-        "micro_max_abs": 0.000244140625,
-        "micro_actual_Flash_hits": 2,
-        "full_prefill_actual_Flash_hits": 64,
-        "full_prefill_logit_over_retained_tolerance": 30651,
-        "full_prefill_logit_count": 256000,
-        "full_prefill_max_abs": 0.0625,
+        "only_task_local_added_define": "UNFUSE_FMA",
+        "actual_CUDA_units_verified": 6,
+        "micro_Native_byte_exact": true,
+        "full_first_block_all_sampled_boundaries_Native_byte_exact": true,
+        "observer_byte_exact": true,
+        "fallback_count": 0,
+        "full_prefix_logit_over_tolerance": 46256,
+        "full_prefix_logit_count": 256000,
+        "full_prefix_max_abs": 0.0625,
         "retained_atol": 0.01,
         "retained_rtol": 0.01,
-        "fallback_count": 0,
-        "raw_arrays_all_SHA_verified": true,
+        "first_differing_last_token_stage": 4,
+        "last_token_stages_before4_byte_exact": true,
+        "full_earlier_sequence_equality_not_yet_established": true,
+        "production_source_modified": false,
         "L2_pass": false,
         "L4_pass": false,
         "official_acceptance": false
@@ -1090,17 +1093,16 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "Step": "262355.0",
-        "GPU_count": 1,
+        "Step": "262423.0",
         "node": "qh04",
+        "GPU_count": 1,
         "state": "RUNNING",
-        "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-        "device": "NVIDIA GeForce RTX 4090",
+        "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "ALREADY_SUBMITTED_DO_NOT_DUPLICATE",
-        "Step": "262355.0",
+        "Step": "262423.0",
         "requested_GPU_count": 1
       }
     },
@@ -1762,21 +1764,19 @@
   },
   "active_diagnostics": [
     {
-      "Step": "262355.0",
-      "GPU_count": 1,
+      "Step": "262423.0",
       "node": "qh04",
+      "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-      "device": "NVIDIA GeForce RTX 4090",
+      "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
       "official_acceptance": false
     },
     {
       "Step": "262390.0",
-      "GPU_count": 1,
       "node": "qh04",
+      "GPU_count": 1,
       "state": "RUNNING",
       "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-      "device": "NVIDIA GeForce RTX 4090",
       "official_acceptance": false
     }
   ]
