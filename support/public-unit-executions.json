@@ -4833,6 +4833,86 @@
       "level_note": "Step 258905.4, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; all 12 actual prefill/decode calls pass. L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.",
       "failure_summary": null,
       "public_summary_anchor": "execution-c-sft-original-matched-l2-258905"
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "f-omni-audio-native-260902",
+      "backend": "torch",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "command": "\"$ORACLE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "run_qwen2p5_omni_audio_native_exact_shared_deps_v2.sbatch",
+      "command_status": "Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command.",
+      "level_note": "Independent native original L1: numeric Slurm Step 260902.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22422848000 bytes. Isolated qwen-omni-utils 0.0.9 dependency; no Jittor acceptance credit from this native reference.",
+      "public_summary_anchor": "execution-f-omni-audio-native-260902"
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "f-omni-audio-jittor-261041",
+      "backend": "jittor",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "run_qwen2p5_omni_audio_jittor_transpose_fix.sbatch",
+      "command_status": "Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command.",
+      "level_note": "Jittor original L2: numeric Slurm Step 261041.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22416923136 bytes. Task-private one-operation audio-pool transpose compatibility fix; earlier 260927.0 host-memory/shape failure retained privately. This certifies only the exact source, asset, input and runtime. L3 training and L4 performance are inapplicable to this original assertion; no default-installation or full-library claim.",
+      "public_summary_anchor": "execution-f-omni-audio-jittor-261041"
     }
   ],
   "performance": [

@@ -70,8 +70,8 @@
         "en": "Alignment loss",
         "cpu_host": 0,
         "cuda": {
-          "L1": 4,
-          "L2": 4,
+          "L1": 5,
+          "L2": 5,
           "L3": 0,
           "L4": 4
         }
