@@ -341,6 +341,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr",
         "evidence": "support/evidence/f-got-ocr2p0-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_internvl2_5",
+        "evidence": "support/evidence/f-internvl2p5-video-original-cuda-20261213.md"
       }
     ],
     "additional_cuda_l2": [
@@ -375,6 +379,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_ovis2_5",
         "evidence": "support/evidence/f-ovis2p5-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_internvl2_5",
+        "evidence": "support/evidence/f-internvl2p5-video-original-cuda-20261213.md"
       }
     ]
   },
