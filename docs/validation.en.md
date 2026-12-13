@@ -478,6 +478,8 @@ DC original component tests262624.0 pass9/skip0 on one RTX4090: six Torch-compat
 
 HF3.5 original-pixel vision stage262800.0(oneRTX4090) uses explicit public benchmark=False,underlying-1→0:full24encoder+original model.layernorm matches Native259411.1 bytewise twice,each10,496,000B BF16 including signedzero;436 original parameter values/fivetiles retained,48FA2hits/fallback0. Old-default262353 retains2,562,698outside/max57.375;default policy remains unrepaired.No projector/language/generation,official wholemodelL2,count/default-install/core-release promotion.[Bounded stage and policy](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.en.md).
 
+Public Conv default-policy stage262862.0(oneRTX4090): no explicit benchmark setter,unchanged Torch=False/Native=-1,actual Conv policy0. Original five tiles,436 actual BF16 parameters,full vision24+final LayerNorm match Native259411.1 bytewise twice,each10,496,000B,48FA2hits/fallback0. Historical default failure and explicit-setter stage retained;no projector/language/generation,wholemodelL2,count,default-install or core-pin promotion.[Stage evidence](../support/evidence/b-conv-owner-default-vision-stage-20261214.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
