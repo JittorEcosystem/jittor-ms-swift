@@ -497,6 +497,36 @@
       "Job": "262230",
       "requested_GPU_count": 1,
       "scope": "Same pendingJob normal s1/s2 partition amendment;no duplicate job or payload change"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-flash-prefill-262230-terminal-20261213.json",
+      "SHA256": "ad87143508223da6525375c91e120c53ee50a5a479d02b42e82f4596566cca70",
+      "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-current-flash-prefill-262274-terminal-20261213.json",
+      "SHA256": "6c755e438e3bbd751eabeb47290f38a96772759e8f5e717cc8fc9b6eedb96d4f",
+      "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-historical-state-audit-20261213.json",
+      "SHA256": "d4000cefb0dd6cc4bab5bdb5d7f05f92b274b8a5bde03cd0fb96f9488bd229ee",
+      "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-native-flash-build-identity-20261213.json",
+      "SHA256": "ad9364025d32184f18ba4a84672e26c014eac811f1ac3b34aea972f971dac4c2",
+      "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-two-flash-runtime-8be035e89180-20261213.json",
+      "SHA256": "8be035e891800fb09dd98a5ae720b03efc6b0281674e8ad2c54d2bb9ee9ff19e",
+      "scope": "Verified diagnostic boundary; no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-current-flash-prefill-v2-submit-20261213.json",
+      "SHA256": "5f78752ea7bb68a953106a15e878b07401c01f008a376b26bed62a1df28107e9",
+      "scope": "Verified diagnostic boundary; no official acceptance"
     }
   ],
   "source_publication": {
@@ -2060,6 +2090,55 @@
       "all_archive_SHA256_verified": true,
       "portable_runtime_certified": false,
       "L2_pass": false
+    },
+    "terminal_262274": {
+      "Step": "262274.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "FAILED",
+      "first_error": "Task observer requires byte equality of generated buffers before persisting current fingerprints; original test assertion was not reached.",
+      "own_control_observer_SHA_equal": true,
+      "own_logits_SHA256": "f5bf86b65118d5487be64cdd2f22c77d4b0c422a6a4b6f357563f538a3a2c6e9",
+      "current_fingerprints_not_saved": true,
+      "L2_pass": false,
+      "official_acceptance": false
+    },
+    "historical_state_audit_257281": {
+      "reference_Step": "257281.0",
+      "parameter_count": 399,
+      "all_parameter_shapes_dtypes_bytes_exact": true,
+      "buffer_name": "model.rotary_emb.inv_freq",
+      "buffer_dtype": "float32",
+      "buffer_shape": [
+        64
+      ],
+      "buffer_changed_values": [
+        {
+          "index": 37,
+          "Native": 0.0003398208355065435,
+          "Candidate": 0.00033982080640271306,
+          "abs_difference": 2.9103830456733704e-11
+        }
+      ],
+      "retained_float32_tolerance": {
+        "rtol": 1.3e-06,
+        "atol": 1e-05
+      },
+      "buffer_within_retained_dtype_tolerance": true,
+      "Native_buffer_SHA256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
+      "Candidate_buffer_SHA256": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2",
+      "current262274state_not_recovered": true,
+      "does_not_certify_current_parameters": true,
+      "original_logit_BF16_tolerance_unchanged": true
+    },
+    "current_execution": {
+      "Step": "262390.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "device": "NVIDIA GeForce RTX 4090",
+      "official_acceptance": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -3705,6 +3784,46 @@
       "partition_amendment_same_job": true,
       "model_download_bytes": 0,
       "payload_manifest_SHA256": "02188e0f47db7f64cbbe0cceb6a1e5e093e1c8cf11b0d9bfcfea74b7878b04c8",
+      "official_acceptance": false
+    },
+    "terminal_262230": {
+      "Step": "262230.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "COMPLETED",
+      "micro_observer_byte_exact": true,
+      "micro_different_from_Native_elements": 104,
+      "micro_max_abs": 0.000244140625,
+      "micro_actual_Flash_hits": 2,
+      "full_prefill_actual_Flash_hits": 64,
+      "full_prefill_logit_over_retained_tolerance": 30651,
+      "full_prefill_logit_count": 256000,
+      "full_prefill_max_abs": 0.0625,
+      "retained_atol": 0.01,
+      "retained_rtol": 0.01,
+      "fallback_count": 0,
+      "raw_arrays_all_SHA_verified": true,
+      "L2_pass": false,
+      "L4_pass": false,
+      "official_acceptance": false
+    },
+    "Native_Flash_build_identity": {
+      "Native_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "upstream_url": "https://raw.githubusercontent.com/pytorch/pytorch/70d99e998b4955e0049d13a98d77ae1b14db1f45/aten/src/ATen/CMakeLists.txt",
+      "upstream_file_SHA256": "d1d0664253e37dd2d3062b15ec08dd3890510664c7b87ae03e4db20b644b5a8c",
+      "Native_compile_define": "UNFUSE_FMA",
+      "Candidate_default_define_absent": true,
+      "task_local_single_define_experiment": true,
+      "production_source_modified": false,
+      "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
+    },
+    "current_execution": {
+      "Step": "262355.0",
+      "GPU_count": 1,
+      "node": "qh04",
+      "state": "RUNNING",
+      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+      "device": "NVIDIA GeForce RTX 4090",
       "official_acceptance": false
     }
   },
