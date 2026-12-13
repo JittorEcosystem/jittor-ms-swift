@@ -434,6 +434,13 @@
       "Step": "261037.0",
       "GPU_count": 1,
       "scope": "Terminal diagnostic, no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-attention-replay-submit-20261213.json",
+      "SHA256": "9ade6bdc170379a2b4a14c2072cec5afbc948117f0da02ab03e89806a12bc3b6",
+      "Step": "262128.0",
+      "GPU_count": 1,
+      "scope": "Submission plus live sacct/device verification;terminal pending"
     }
   ],
   "source_publication": {
@@ -3291,6 +3298,23 @@
       "utc": "2026-12-13T13:05:25.561178+00:00",
       "home_available_bytes": 3980394496,
       "server_board_refresh_pending": true
+    },
+    "262128_dispatch": {
+      "Job": "262128",
+      "Step": "262128.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "state": "RUNNING",
+      "CUDA_NVML_UUID_matched": true,
+      "home_available_bytes_at_preflight": 3979345920,
+      "source_and_input_preflight_pass": true,
+      "payload_manifest_SHA256": "182ca7c69e65dc18d732063dbfbd3cba28477dd97a8558003ef7a8b1efa296cf",
+      "model_weight_load_bytes": 0,
+      "model_download_bytes": 0,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "next": "Require each side to reproduce own261037O-input,then inspect RoPE/cache/GQA/SDPA boundaries. Run owned gradient-route static pytest in same allocation."
     }
   },
   "train_eval": {

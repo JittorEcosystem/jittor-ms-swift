@@ -1623,17 +1623,28 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "state": "TERMINAL",
-        "Step": "261037.0",
+        "Job": "262128",
+        "Step": "262128.0",
         "GPU_count": 1,
-        "current_job": null
+        "node": "cscg-qh04",
+        "device": "RTX4090",
+        "state": "RUNNING",
+        "CUDA_NVML_UUID_matched": true,
+        "home_available_bytes_at_preflight": 3979345920,
+        "source_and_input_preflight_pass": true,
+        "payload_manifest_SHA256": "182ca7c69e65dc18d732063dbfbd3cba28477dd97a8558003ef7a8b1efa296cf",
+        "model_weight_load_bytes": 0,
+        "model_download_bytes": 0,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "next": "Require each side to reproduce own261037O-input,then inspect RoPE/cache/GQA/SDPA boundaries. Run owned gradient-route static pytest in same allocation."
       },
       "next_ready_diagnostic": {
         "name": "model-free original attention replay",
-        "submitted": false,
+        "submitted": true,
         "requested_GPU_count": 1,
-        "offline_preflight_pass": false,
-        "blocker": "Home available bytes=0; durable reserve required"
+        "offline_preflight_pass": true,
+        "blocker": null
       }
     },
     {
@@ -2151,10 +2162,21 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "NO_A_CUDA_JOB_DURABLE_SPACE_BLOCKED",
-    "GPU_count": 0,
-    "home_available_bytes": 0,
-    "official_acceptance": false
+    "Job": "262128",
+    "Step": "262128.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "device": "RTX4090",
+    "state": "RUNNING",
+    "CUDA_NVML_UUID_matched": true,
+    "home_available_bytes_at_preflight": 3979345920,
+    "source_and_input_preflight_pass": true,
+    "payload_manifest_SHA256": "182ca7c69e65dc18d732063dbfbd3cba28477dd97a8558003ef7a8b1efa296cf",
+    "model_weight_load_bytes": 0,
+    "model_download_bytes": 0,
+    "official_acceptance": false,
+    "L2_pass": false,
+    "next": "Require each side to reproduce own261037O-input,then inspect RoPE/cache/GQA/SDPA boundaries. Run owned gradient-route static pytest in same allocation."
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
