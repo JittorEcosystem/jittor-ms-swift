@@ -474,6 +474,8 @@ InternVL3-1B-hf node262271.2 adds bounded L1 only: original pytest1pass/0skip, b
 
 262353.1 adds InternVL3.5 vision components only:436 original BF16 parameter values checked;24encoder layers+original model.layernorm postprocessing on sealed Native embeddings match Native259411.1 bytewise twice over5,248,000 elements including signed zero. Original pixels still produce2,562,698 out-of-tolerance values/max57.375 twice; no full-model L2. Actual FA2 total96hits,singlecurrentcore,fallback0; default route/install uncertified,no projector/language/generation,no level or full-node increment. [Conditional stage and failure boundary](../support/evidence/b-hf-encoder24-conditional-stage-20261213.en.md).
 
+DC original component tests262624.0 pass9/skip0 on one RTX4090: six Torch-compatibility construction/image-boundary cases, two native Jittor LayerNorm cases with TorchFacade inactive, and one BF16/head64 FA2 forward/backward case; fallback0 after each group. FA2 rebuilt through current SRC; runtime ELF/build metadata are not preserved and cache reuse is not certified. No official level/full-node increment or default-install/stock-baseline/whole-core certification. See [bounded component evidence](../support/evidence/b-dc-missing-components-20261214.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
