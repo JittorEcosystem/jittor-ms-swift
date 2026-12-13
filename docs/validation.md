@@ -546,6 +546,10 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 这四个原例分别为 `TestPacked::test_single_sample`、`TestPacked::test_two_samples`、`TestNonPacked::test_no_offset`、`TestNonPacked::test_with_offsets`（均属于 `tests/utils/test_assemble_teacher_topk_logprobs.py`，固定测试源码 SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`）。每项显式传入 `torch.device('cpu')`，仅断言至多两条样本、序列长度至多 9 的合成 top-k 值、索引和填充；原生 PyTorch 与 Jittor（[CPU 历史 Step 证据](../support/evidence/c-topk4-cpu-reference-20261208.json)） 的四项官方原例均通过，独立 CPU 对照涵盖 8 个输出张量、106 个标量及 `-Inf` mask。按[测试规则](testing.md#cuda-acceptance-v2)中同步真实规模速度、峰值内存和阈值的 L4 性能口径，四项**逐项 L4 不适用**，原例没有性能要求或性能主张；这不是性能测试通过，也不增加 CUDA 计数。两批作业虽各分配一张 GPU，原测试实际设备仍为 CPU。原始报告 SHA-256：PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`，Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`；源码/口径逐项审计仓外留存。
 
+<a id="c-host63-reaudit-20261213"></a>
+
+C组原host63逐项纠错审查：59项原固定node没有GPU阶段，4条streaming原node存在真实NCCL/CUDA环境条件分支；不再以默认CPU或未初始化PG排除GPU，也不把这59项解释为API/库硬件CPU-only。旧“适用GPU范围已闭合”不能继续作为本组目标已完成的依据，本组scope仍active。此前35项GPU验收、63项历史native/candidate CPU通过、旧失败与已发布SHA全部保留。Native261025.1在两张独立4090上四例每rank4/4、40次原barrier通过；candidate Job262168已在Step262168.1（GPU2）失败，退出3:0，原例未开始/0通过；R8 Job262184已提交，快照PENDING，请求GPU2/实际分配0/Step为空/无通过，四例配对未验收。W262133.7/.11仅缓存准备/NO_BUILD，不计official。故本次只发布审查纠正，不迁移4个ID、不新增通过或执行批：C GPU35/host63及全局计数保持。见[63项逐条审查](../support/evidence/c-host63-reaudit-20261213.md)、[中文简表](../support/evidence/c-host63-reaudit-20261213.checklist.zh.md)与[结构化证据](../support/evidence/c-host63-reaudit-20261213.json)。
+
 <a id="unit-execution-tuners"></a>
 
 #### 适配器前向
