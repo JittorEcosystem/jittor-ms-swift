@@ -756,7 +756,7 @@
     {
       "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "260806.0 (one RTX4090) ended COMPLETED0:0 and closes the independent Native L1/L3 side of tests/train/test_train_eval.py::test_train_eval_loop: original batch5,20 updates and checkpoints5/10/15/20 are retained; four real GSM8K evaluations each used10 samples, with scores0.1/0.2/0.3/0.4 and no swallowed EvalScope errors; JUnit1/1,zero skips. The minimal compatibility repair uses private PYTHONPATH EvalScope1.0.2/ANTLR4.9.3 only; Native Torch2.11.0+cu130,Transformers4.48.3 and original assertions are unchanged. The old252273 evaluation failure remains. Approximately4GiB checkpoint outputs were saved and SHA/CUDA optimizer storage metadata verified on node scratch; only458345 bytes of necessary evidence were retained. Native-side acceptance gives no Jittor/whole-node/L2/L4 credit; timing and sampled VRAM remain scheduling evidence only. Totals remain42 complete/66 remaining.",
+      "recorded_condition": "The original L1/L3 sides of tests/train/test_train_eval.py::test_train_eval_loop are now accepted: Native260806.0 and Jittor260840.0 each used one actual RTX4090, ended COMPLETED0:0 and passed JUnit1/1 without skips. Original batch5,100 samples,20 updates,checkpoints5/10/15/20 and four10-sample GSM8K evaluations are unchanged. Jittor has676 parameters/one buffer on CUDA,20 actual microbatches with maximum encoded length366,zero final fallback,and finite logged loss/gradient norms with nonzero gradients. Jittor scores0.3/0.3/0.4/0.3 versus Native0.1/0.2/0.3/0.4 are independent uncontrolled trajectories,not L2 acceptance. Explicit L4 applicability/contract remains under review; cold elapsed time and sampled VRAM give no performance credit. The compatibility repair uses private EvalScope1.0.2/ANTLR4.9.3 only. Real Jittor optimizer files use portable pickle rather than Native ZIP; after validation on both real historical formats,the post-run archiver gained opcode-only metadata inspection without unpickling or changing the running original test/math. Old/new SHA and the amendment receipt are retained. Jittor created5.659GB checkpoint outputs on node scratch while preserving464849 bytes of evidence. Source feature branch support-unit-a-bf16-linear-vendor-20261213 is pushed/read back at4b2498c for review; Smoke,PR and source-main integration remain open. Totals remain42 complete/66 remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_Native_acceptance": {
@@ -820,35 +820,134 @@
         "A_remaining": 66
       },
       "remaining_GPU_stages": [
-        "Jittor original L1/L3",
-        "matched L2",
-        "explicit L4"
+        "controlled matching L2",
+        "explicit L4 applicability/contract review"
       ],
       "latest_diagnostic": {
-        "Job": "260840",
+        "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
         "Step": "260840.0",
         "GPU_count": 1,
-        "device": "RTX4090",
-        "host_memory_GiB": 64,
-        "state": "ORIGINAL_CANDIDATE_RUNNING_INDEPENDENT_CACHE",
-        "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+        "slurm_state": "COMPLETED",
+        "exit_code": "0:0",
+        "state": "ORIGINAL_NATIVE_AND_JITTOR_L1_L3_ACCEPTED_L2_L4_OPEN",
         "Native_reused_Step": "260806.0",
-        "payload_manifest_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
-        "official_acceptance": false,
-        "node_id": "tests/train/test_train_eval.py::test_train_eval_loop"
+        "Native_receipt_SHA256": "55ffa126749b8591deb6d48a8a4c01fee6bf96ba22baf3843053acc282f5957b",
+        "L1_pass": true,
+        "L3_pass": true,
+        "L2_pass": false,
+        "L4_pass": false,
+        "whole_node_full_acceptance": false,
+        "original_assertions_and_configuration_unchanged": true,
+        "original_updates": 20,
+        "original_microbatches": 20,
+        "observed_max_collated_length": 366,
+        "checkpoint_steps": [
+          5,
+          10,
+          15,
+          20
+        ],
+        "GSM8k_evaluations": {
+          "15": {
+            "samples": 10,
+            "score": 0.4,
+            "SHA256": "a5480b05c23c03e044515c0abd5e3cbd4a8e6637af2279b03f5e7e22223b5b55"
+          },
+          "20": {
+            "samples": 10,
+            "score": 0.3,
+            "SHA256": "47f6bc316621edf102c9f4a5f7d8c8690ea73d7b00d9261dc77b71405b8e4b37"
+          },
+          "10": {
+            "samples": 10,
+            "score": 0.3,
+            "SHA256": "34e4c5ea72b4115f3ef6c92e09a39a138287c7c2e50992dddf464777584d479e"
+          },
+          "5": {
+            "samples": 10,
+            "score": 0.3,
+            "SHA256": "859ea3e7ca08c95685597e73c99847f4d666fdfc431eb619d275c6db008d2521"
+          }
+        },
+        "SDK": {
+          "evalscope": "1.0.2",
+          "antlr": "4.9.3",
+          "isolated_overlay": true
+        },
+        "framework": "Jittor_owned_Torch",
+        "Torch_API_version": "2.0.2",
+        "Transformers": "4.56.2",
+        "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+        "placement": {
+          "buffer_devices": {
+            "cuda:0": 1
+          },
+          "buffers": 1,
+          "event": "trainer_model_placement",
+          "fallback_count": 0,
+          "parameter_devices": {
+            "cuda:0": 676
+          },
+          "parameters": 676,
+          "trainable_dtype_elements": {
+            "torch.bfloat16": 136178560,
+            "torch.float32": 4399104
+          }
+        },
+        "fallback_count": 0,
+        "junit_cases": 1,
+        "junit_skips": 0,
+        "actual_GPU_saved_optimizer_storage": true,
+        "finite_logged_training_metrics": [
+          {
+            "step": 1,
+            "grad_norm": 4.88454008102417,
+            "loss": 1.8582803010940552,
+            "token_acc": 0.5769828926905132
+          },
+          {
+            "step": 5,
+            "grad_norm": 3.004629611968994,
+            "loss": 1.6665340662002563,
+            "token_acc": 0.5967519004837595
+          },
+          {
+            "step": 10,
+            "grad_norm": 3.4452362060546875,
+            "loss": 1.6281408309936523,
+            "token_acc": 0.5816547877285404
+          },
+          {
+            "step": 15,
+            "grad_norm": 3.553908348083496,
+            "loss": 1.4861536979675294,
+            "token_acc": 0.6302715193529752
+          },
+          {
+            "step": 20,
+            "grad_norm": 2.500049352645874,
+            "loss": 1.6942394256591797,
+            "token_acc": 0.6003068661296509
+          }
+        ],
+        "retained_bytes": 464849,
+        "actual_checkpoint_bytes_on_node_scratch": 5659072891,
+        "postrun_archiver_amendment_SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
+        "console_SHA256": "77840e6e0f79c650c4950fb633e16b1d8f305fa438b699175e150449b33a0768",
+        "junit_SHA256": "42b3baeb404690eed9fb63188340a013868acb1d250cd80f9777554e69616bcb",
+        "runtime_SHA256": "30ecfca087e5ca79428693d8c998200a522ff8e44f6a5593818fc3f262c81dd5",
+        "artifact_manifest_SHA256": "f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5",
+        "evalscope_observation_SHA256": "11f1795a8ecd4b8d00e42464fde57bc3a64bf616c81b3cb746b46b6a5e76739f",
+        "sampled_GPU_used_peak_MiB_scheduling_only": 6690,
+        "A_complete": 42,
+        "A_remaining": 66,
+        "next": "Reuse both accepted original L1/L3 sides. L2 needs controlled matching initial state,inputs,losses,relevantgradients/updates andevaluationoutputs;independent seeded training scores are not L2. Review explicit L4 applicability/contract before timing;current cold elapsed/VRAM samples are scheduling only. No unrequested resume or portable-to-Native checkpoint interoperability claim."
       },
-      "current_execution": {
-        "Job": "260840",
-        "Step": "260840.0",
-        "GPU_count": 1,
-        "device": "RTX4090",
-        "host_memory_GiB": 64,
-        "state": "ORIGINAL_CANDIDATE_RUNNING_INDEPENDENT_CACHE",
-        "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-        "Native_reused_Step": "260806.0",
-        "payload_manifest_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
-        "official_acceptance": false
-      }
+      "current_execution": null,
+      "accepted_original_GPU_sides": [
+        "Native260806.0 L1/L3",
+        "Jittor260840.0 L1/L3"
+      ]
     },
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
@@ -1404,7 +1503,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-13T02:08:58.159405+00:00",
+  "last_queue_update_UTC": "2026-12-13T02:55:59.454695+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1445,68 +1544,126 @@
     "new_official_acceptance": false,
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
-  "active_diagnostic_snapshot": {
-    "Job": "260840",
+  "active_diagnostic_snapshot": null,
+  "latest_completed_diagnostic": {
+    "node_id": "tests/train/test_train_eval.py::test_train_eval_loop",
     "Step": "260840.0",
     "GPU_count": 1,
-    "device": "RTX4090",
-    "host_memory_GiB": 64,
-    "state": "ORIGINAL_CANDIDATE_RUNNING_INDEPENDENT_CACHE",
-    "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+    "slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "state": "ORIGINAL_NATIVE_AND_JITTOR_L1_L3_ACCEPTED_L2_L4_OPEN",
     "Native_reused_Step": "260806.0",
-    "payload_manifest_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
-    "official_acceptance": false,
-    "node_id": "tests/train/test_train_eval.py::test_train_eval_loop"
-  },
-  "latest_completed_diagnostic": {
-    "Step": "260775.0",
-    "GPU_count": 1,
-    "node": "cscg-qh04",
-    "device": "RTX4090",
-    "host_memory_GiB": 64,
-    "slurm_state": "FAILED",
-    "exit_code": "1:0",
-    "state": "MODEL_L2_FAILED_TORCH_CORE234_PASS_NATIVE_KNOWN_FALLBACK_TEST_FAIL",
-    "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-    "Native_Step_reused": "260670.0",
-    "parameter_fingerprints_exact": true,
-    "observer_logits_stages_byte_exact": true,
-    "fallback_count": 0,
-    "logits_over_tolerance": 47989,
-    "logits_elements": 256000,
-    "max_abs": 0.09375,
-    "first_sampled_bad_stage": 22,
-    "layer21_output_over_tolerance": 1,
-    "all_prior_layer21_internal_boundaries_over_tolerance": 0,
-    "comparison_SHA256": "9ad5b1ad4926ebeb47f4320f69a19f0652bddf668898df04567c66e9c61e7557",
-    "Candidate_result_SHA256": "68d82afc2f1a56760bca8791081a2a599b1f235485dd0ce1bd1966bb16af7fb8",
-    "targeted_dtype_source_nodes_passed": 1,
-    "prior_source_nodes_reused": 4,
-    "total_targeted_nodes_passed": 5,
-    "targeted_skips": 0,
-    "targeted_log_SHA256": "234a1bbd6c34e9c2db6802e09553e2fb958c645a3abb6a74295579c45c2041e4",
-    "Source_Core_Native": {
-      "passed": 130,
-      "failed": 1,
-      "skipped": 10,
-      "xfailed": 2
-    },
-    "Source_Core_Torch": {
-      "passed": 234,
-      "failed": 0,
-      "skipped": 0
-    },
-    "Source_Core_complete_pass": false,
-    "Source_Smoke_complete": false,
-    "Core_log_SHA256": "f0ff80cb8764586079d26ca8595f1ec5e4433ef19f3e32154c3ac7ed6b11d8ba",
-    "first_Source_Core_error": "Unchanged tests/core/test_array.py::TestArray::test_array_migrate creates CPU-only jt.code with CUDA preferred and backend_fallback=error; expected baseline policy conflict, not a new LayerNorm regression.",
-    "production_math_or_tolerance_relaxed": false,
-    "official_acceptance": false,
+    "Native_receipt_SHA256": "55ffa126749b8591deb6d48a8a4c01fee6bf96ba22baf3843053acc282f5957b",
+    "L1_pass": true,
+    "L3_pass": true,
     "L2_pass": false,
-    "new_whole_node_acceptance": 0,
+    "L4_pass": false,
+    "whole_node_full_acceptance": false,
+    "original_assertions_and_configuration_unchanged": true,
+    "original_updates": 20,
+    "original_microbatches": 20,
+    "observed_max_collated_length": 366,
+    "checkpoint_steps": [
+      5,
+      10,
+      15,
+      20
+    ],
+    "GSM8k_evaluations": {
+      "15": {
+        "samples": 10,
+        "score": 0.4,
+        "SHA256": "a5480b05c23c03e044515c0abd5e3cbd4a8e6637af2279b03f5e7e22223b5b55"
+      },
+      "20": {
+        "samples": 10,
+        "score": 0.3,
+        "SHA256": "47f6bc316621edf102c9f4a5f7d8c8690ea73d7b00d9261dc77b71405b8e4b37"
+      },
+      "10": {
+        "samples": 10,
+        "score": 0.3,
+        "SHA256": "34e4c5ea72b4115f3ef6c92e09a39a138287c7c2e50992dddf464777584d479e"
+      },
+      "5": {
+        "samples": 10,
+        "score": 0.3,
+        "SHA256": "859ea3e7ca08c95685597e73c99847f4d666fdfc431eb619d275c6db008d2521"
+      }
+    },
+    "SDK": {
+      "evalscope": "1.0.2",
+      "antlr": "4.9.3",
+      "isolated_overlay": true
+    },
+    "framework": "Jittor_owned_Torch",
+    "Torch_API_version": "2.0.2",
+    "Transformers": "4.56.2",
+    "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+    "placement": {
+      "buffer_devices": {
+        "cuda:0": 1
+      },
+      "buffers": 1,
+      "event": "trainer_model_placement",
+      "fallback_count": 0,
+      "parameter_devices": {
+        "cuda:0": 676
+      },
+      "parameters": 676,
+      "trainable_dtype_elements": {
+        "torch.bfloat16": 136178560,
+        "torch.float32": 4399104
+      }
+    },
+    "fallback_count": 0,
+    "junit_cases": 1,
+    "junit_skips": 0,
+    "actual_GPU_saved_optimizer_storage": true,
+    "finite_logged_training_metrics": [
+      {
+        "step": 1,
+        "grad_norm": 4.88454008102417,
+        "loss": 1.8582803010940552,
+        "token_acc": 0.5769828926905132
+      },
+      {
+        "step": 5,
+        "grad_norm": 3.004629611968994,
+        "loss": 1.6665340662002563,
+        "token_acc": 0.5967519004837595
+      },
+      {
+        "step": 10,
+        "grad_norm": 3.4452362060546875,
+        "loss": 1.6281408309936523,
+        "token_acc": 0.5816547877285404
+      },
+      {
+        "step": 15,
+        "grad_norm": 3.553908348083496,
+        "loss": 1.4861536979675294,
+        "token_acc": 0.6302715193529752
+      },
+      {
+        "step": 20,
+        "grad_norm": 2.500049352645874,
+        "loss": 1.6942394256591797,
+        "token_acc": 0.6003068661296509
+      }
+    ],
+    "retained_bytes": 464849,
+    "actual_checkpoint_bytes_on_node_scratch": 5659072891,
+    "postrun_archiver_amendment_SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
+    "console_SHA256": "77840e6e0f79c650c4950fb633e16b1d8f305fa438b699175e150449b33a0768",
+    "junit_SHA256": "42b3baeb404690eed9fb63188340a013868acb1d250cd80f9777554e69616bcb",
+    "runtime_SHA256": "30ecfca087e5ca79428693d8c998200a522ff8e44f6a5593818fc3f262c81dd5",
+    "artifact_manifest_SHA256": "f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5",
+    "evalscope_observation_SHA256": "11f1795a8ecd4b8d00e42464fde57bc3a64bf616c81b3cb746b46b6a5e76739f",
+    "sampled_GPU_used_peak_MiB_scheduling_only": 6690,
     "A_complete": 42,
     "A_remaining": 66,
-    "next": "Keep failed original-bound L2; both residual adds match exact FP16 sums from saved arrays. Earliest same-input firstNorm remaining3differences tied to real reduction statistics;CPU Welford simulation is not actualCUDA evidence. Continue same-input minimal localization;do not rerun passed L1/L4 or infer addition defect. SourceSmoke/publication still pending."
+    "next": "Reuse both accepted original L1/L3 sides. L2 needs controlled matching initial state,inputs,losses,relevantgradients/updates andevaluationoutputs;independent seeded training scores are not L2. Review explicit L4 applicability/contract before timing;current cold elapsed/VRAM samples are scheduling only. No unrequested resume or portable-to-Native checkpoint interoperability claim."
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
