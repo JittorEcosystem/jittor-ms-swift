@@ -672,37 +672,68 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "262910.0",
+        "Step": "262959.0",
         "GPU_count": 1,
         "node": "cscg-qh06",
         "state": "COMPLETED",
         "exit_code": "0:0",
-        "terminal": true,
+        "both_own_old_outputs_reproduced": true,
+        "both_bare_observed_fidelity_pass": true,
+        "parameters393_names_objects_bytes_before_after_exact": true,
+        "RNG_exact": true,
+        "training_BF16_AMP": true,
+        "callbacks_per_backend": 31,
+        "array_files": 70,
+        "array_bytes": 19907504,
+        "all_array_SHA_verified": true,
+        "embedding_all_elements_exact": 165888,
+        "first_same_input_different_output_block": "decoder_00",
+        "decoder00_valid88tokens": {
+          "elements": 135168,
+          "numerically_different": 358,
+          "max_abs": 0.015625,
+          "outside_existing_dtype_diagnostic": 54,
+          "relative_L2": 0.00019071684969553223,
+          "cosine": 0.9999999818135501,
+          "dtype": "bfloat16",
+          "atol": 1e-05,
+          "rtol": 0.016
+        },
+        "decoder00_selected2tokens": {
+          "elements": 3072,
+          "numerically_different": 0,
+          "max_abs": 0.0,
+          "outside_existing_dtype_diagnostic": 0,
+          "relative_L2": 0.0,
+          "cosine": 1.0000000000000002,
+          "dtype": "bfloat16",
+          "atol": 1e-05,
+          "rtol": 0.016
+        },
+        "first_selectedtoken_outside_existing_dtype_diagnostic": "decoder_01",
+        "pooling_indices": [
+          53,
+          33
+        ],
+        "zero_backward_optimizer_fallback": true,
+        "operator_root_not_attributed": true,
         "official_acceptance": false,
         "L2_pass": false,
-        "L4_pass": false,
-        "unique_checkpoint_bindings": 28,
-        "all_hidden_inputs_exact": true,
-        "highest_same_hidden_and_incoming_different_returned_layer": 27,
-        "different_elements_at_highest_boundary": 1,
-        "max_abs": 4.547473508864641e-13,
-        "all27_adjacent_carry_bindings_exact": true,
-        "full393_observer_fidelity": false,
-        "original_unobserved_path_root_not_attributed": true
+        "L4_pass": false
       },
       "current_execution": {
         "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "262959",
-        "Step": "262959.0",
+        "Job": "262991",
+        "Step": "262991.0",
         "GPU_count": 1,
-        "node": "cscg-qh06",
-        "GPU_UUID": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+        "node": "cscg-qh13",
+        "GPU_UUID": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
         "state": "RUNNING",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow actual allocated missing-stage diagnostic"
+        "description": "Follow only currently missing phase;accepted stages reused"
       }
     },
     {
@@ -974,7 +1005,13 @@
       "accepted_original_GPU_sides": [
         "Native260806.0 L1/L3",
         "Jittor260840.0 L1/L3"
-      ]
+      ],
+      "L4_applicability": "N/A original source has no performance assertion and no frozen performance contract;old pending text retained as history",
+      "remaining_GPU_stage": "Controlled trainingL2:matched weights,batch,randomness,loss/grad/update and3step state;no retained raw tensors or frozen task-specific budget",
+      "next_ready_diagnostic": {
+        "state": "LOW_SPACE_ALTERNATIVES_FIRST",
+        "description": "New firstmicrostep proposal is diagnostic only;1.3GiB original design is deferred behind sub32MiB ready items;no whole-original replay"
+      }
     },
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
@@ -1161,8 +1198,8 @@
       ],
       "current_execution": {
         "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "262963",
-        "Step": "262963.0",
+        "Job": "262987",
+        "Step": "262987.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
         "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
@@ -1170,26 +1207,39 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262954.0",
+        "Step": "262963.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
-        "state": "FAILED",
-        "exit_code": "1:0",
-        "terminal": true,
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+        "Native_regression_passed": 3,
+        "Torch_regression_passed": 5,
+        "exact_completion_and_JUnit_counts": true,
+        "skipped": 0,
+        "production_frozen_rows": 400,
+        "output_elements": 51200,
+        "all_mean_inverse_precast_output_Native_byte_exact": true,
+        "public_module_provider_observer_exact": true,
+        "heldout_original_tolerance_cases_passed": 6,
+        "old262915_width96_actual_outputs_SHA_exact": {
+          "bfloat16-h96": true,
+          "float16-h96": true,
+          "float32-h96": true
+        },
+        "fallback": 0,
+        "no_Flash": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "first_error": "NVCC expected a semicolon at new rms_norm_square_sum4 helper declaration in production jt.code",
-        "CUDA_kernel_compilation_failed_before_numeric_comparison": true,
-        "native_tests_passed": 0,
-        "native_tests_executed": 1,
-        "native_tests_collected": 3,
-        "Torch_tests_executed": false,
-        "production400_and_six_controls_executed": false
+        "source_branch_published": true,
+        "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
+        "source_PR_draft": true,
+        "Core_main_merged": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow actual allocated missing-stage diagnostic"
+        "description": "Follow only currently missing phase;accepted stages reused"
       }
     },
     {
@@ -1610,10 +1660,10 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "NEMOTRON_GPU_STAGES_VERIFIED_SOURCE_PUBLICATION_PENDING_RMS_CLS_RUNNING",
+    "state": "QWEN_ORIGINAL_L2_AND_CLASSIFIER_ACTUAL_ARGS_RUNNING",
     "Steps": [
-      "262963.0",
-      "262959.0"
+      "262987.0",
+      "262991.0"
     ],
     "allocated_GPU_count": 2,
     "official_acceptance": false
@@ -1732,8 +1782,8 @@
   "active_diagnostics": [
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "262963",
-      "Step": "262963.0",
+      "Job": "262987",
+      "Step": "262987.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
       "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
@@ -1742,11 +1792,11 @@
     },
     {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262959",
-      "Step": "262959.0",
+      "Job": "262991",
+      "Step": "262991.0",
       "GPU_count": 1,
-      "node": "cscg-qh06",
-      "GPU_UUID": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+      "node": "cscg-qh13",
+      "GPU_UUID": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
       "state": "RUNNING",
       "official_acceptance": false
     }

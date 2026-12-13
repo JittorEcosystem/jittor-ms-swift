@@ -867,6 +867,31 @@
       "receipt": "desktop-A146-rms-retry-cls-forward-runtime-8cd00361c287-20261214.json",
       "SHA256": "8cd00361c287e6f1ffaf6f773b5f43390f8e4b91708e954e8b3d5852ea880d85",
       "scope": "Verified original assertions/L4 or actual running allocations; sourceQA certification remains separate"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-source-v2-262963-terminal-20261214.json",
+      "SHA256": "ba7857ff76218c13311501585301615d78f7a2781dd93c46a11f84414f66014d",
+      "scope": "Scoped production/sourceQA or faithful original forward evidence;no new whole-node credit"
+    },
+    {
+      "receipt": "desktop-A146-autoflush-two-traceback-262978-terminal-20261214.json",
+      "SHA256": "142dc4b8e9c574d184743a8ffe236333083585304964dcea6733b01959c87f09",
+      "scope": "Scoped production/sourceQA or faithful original forward evidence;no new whole-node credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-train-forward-262959-terminal-readonly-20261214.json",
+      "SHA256": "f574261d839fb03b68e6fa1a06b086e13db621323d404a40b4ab507ed9f58937",
+      "scope": "Scoped production/sourceQA or faithful original forward evidence;no new whole-node credit"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-trajectory-v2-runtime-3ffd5a6c2fa4-20261214.json",
+      "SHA256": "3ffd5a6c2fa459a54a9ca9261df067a4a2924890b224a5befc9ba25f45a6382a",
+      "scope": "Scoped production/sourceQA or faithful original forward evidence;no new whole-node credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-train-block0-arguments-runtime-6a95d8e30ac0-20261214.json",
+      "SHA256": "6a95d8e30ac0fe3ca4a2ff521996eb5b76857c709acf4b6c56746001f5894310",
+      "scope": "Scoped production/sourceQA or faithful original forward evidence;no new whole-node credit"
     }
   ],
   "source_publication": {
@@ -1056,7 +1081,7 @@
       },
       "official_acceptance": false
     },
-    "next_real_microstep": "Follow262959 original training-forward boundary fidelity; no backward or new official credit",
+    "next_real_microstep": "Follow actual block0 args/entry-RNG paired controls;no31boundary/BWD replay",
     "259544": {
       "Step": "259544.0",
       "GPU_count": 1,
@@ -2422,11 +2447,11 @@
     },
     "current_execution": {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262959",
-      "Step": "262959.0",
+      "Job": "262991",
+      "Step": "262991.0",
       "GPU_count": 1,
-      "node": "cscg-qh06",
-      "GPU_UUID": "GPU-c7472e09-955b-7640-6cfd-b308890d9721",
+      "node": "cscg-qh13",
+      "GPU_UUID": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
       "state": "RUNNING",
       "official_acceptance": false
     },
@@ -2522,6 +2547,56 @@
       "full_metrics_basename": "desktop-A146-cls-l2-budget-262910-readonly-20261214.json",
       "full_metrics_SHA256": "27773f55d12261da636abec2c8164ffdeac789c65f96c2e30eecf912a7413700",
       "L2_pass": false
+    },
+    "terminal_forward_262959": {
+      "Step": "262959.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "both_own_old_outputs_reproduced": true,
+      "both_bare_observed_fidelity_pass": true,
+      "parameters393_names_objects_bytes_before_after_exact": true,
+      "RNG_exact": true,
+      "training_BF16_AMP": true,
+      "callbacks_per_backend": 31,
+      "array_files": 70,
+      "array_bytes": 19907504,
+      "all_array_SHA_verified": true,
+      "embedding_all_elements_exact": 165888,
+      "first_same_input_different_output_block": "decoder_00",
+      "decoder00_valid88tokens": {
+        "elements": 135168,
+        "numerically_different": 358,
+        "max_abs": 0.015625,
+        "outside_existing_dtype_diagnostic": 54,
+        "relative_L2": 0.00019071684969553223,
+        "cosine": 0.9999999818135501,
+        "dtype": "bfloat16",
+        "atol": 1e-05,
+        "rtol": 0.016
+      },
+      "decoder00_selected2tokens": {
+        "elements": 3072,
+        "numerically_different": 0,
+        "max_abs": 0.0,
+        "outside_existing_dtype_diagnostic": 0,
+        "relative_L2": 0.0,
+        "cosine": 1.0000000000000002,
+        "dtype": "bfloat16",
+        "atol": 1e-05,
+        "rtol": 0.016
+      },
+      "first_selectedtoken_outside_existing_dtype_diagnostic": "decoder_01",
+      "pooling_indices": [
+        53,
+        33
+      ],
+      "zero_backward_optimizer_fallback": true,
+      "operator_root_not_attributed": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
     }
   },
   "qwen3": {
@@ -2620,8 +2695,8 @@
     },
     "current_execution": {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "262963",
-      "Step": "262963.0",
+      "Job": "262987",
+      "Step": "262987.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
       "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
@@ -2933,7 +3008,7 @@
       "fallback": 0,
       "causal_formula_root_not_yet_attributed": true
     },
-    "next_missing_diagnostic": "Retry unchanged production CUDA regression on independently deployed C4 after helper extraction fix; original L2 waits for regression gate",
+    "next_missing_diagnostic": "Follow original four-request Candidate-only fullL2 on Source072 with unchanged comparator and reused Native257281",
     "terminal_262899": {
       "Step": "262899.0",
       "GPU_count": 1,
@@ -2998,6 +3073,37 @@
       "native_tests_collected": 3,
       "Torch_tests_executed": false,
       "production400_and_six_controls_executed": false
+    },
+    "terminal_source_262963": {
+      "Step": "262963.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+      "Native_regression_passed": 3,
+      "Torch_regression_passed": 5,
+      "exact_completion_and_JUnit_counts": true,
+      "skipped": 0,
+      "production_frozen_rows": 400,
+      "output_elements": 51200,
+      "all_mean_inverse_precast_output_Native_byte_exact": true,
+      "public_module_provider_observer_exact": true,
+      "heldout_original_tolerance_cases_passed": 6,
+      "old262915_width96_actual_outputs_SHA_exact": {
+        "bfloat16-h96": true,
+        "float16-h96": true,
+        "float32-h96": true
+      },
+      "fallback": 0,
+      "no_Flash": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "source_branch_published": true,
+      "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
+      "source_PR_draft": true,
+      "Core_main_merged": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -3202,7 +3308,29 @@
       },
       "source_branch_published": true,
       "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
-      "Core_main_merged": false
+      "Core_main_merged": false,
+      "focused_autoflush": {
+        "Step": "262978.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "original_source_nodes_passed": 2,
+        "collected": 2,
+        "executed": 2,
+        "skipped": 0,
+        "failures": 0,
+        "errors": 0,
+        "canonical_completion": true,
+        "fallback": 0,
+        "no_Flash": true,
+        "old262878_failures_not_reproduced": true,
+        "surrounding_cause_not_attributed": true,
+        "broad_Smoke_complete": false,
+        "seven_children_raw_metrics_not_persisted": true,
+        "official_acceptance": false,
+        "Nemo_official_reexecuted": false
+      }
     },
     "rms128_production_candidate": {
       "commit": "8d551f3270482de72a655cc0f1acabbcf0a2be44",
@@ -3251,20 +3379,44 @@
       "Legacy_preprocessor_cases_passed": 8,
       "compile_proof_basename": "nvcc-compile-proof.json",
       "compile_proof_SHA256": "466ffd026edd88234b04a693fb7cd7b8e9bd89dd14c05d144130c4b09eb20c82",
-      "production_GPU_regression_pending": true,
-      "source_feature_branch_not_yet_published": true,
+      "production_GPU_regression_pending": false,
+      "source_feature_branch_not_yet_published": false,
       "Core_main_merged": false,
       "official_acceptance": false,
-      "current_execution": {
-        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "262963",
+      "current_execution": null,
+      "GPU_regression": {
         "Step": "262963.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
-        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-        "state": "RUNNING",
-        "official_acceptance": false
-      }
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+        "Native_regression_passed": 3,
+        "Torch_regression_passed": 5,
+        "exact_completion_and_JUnit_counts": true,
+        "skipped": 0,
+        "production_frozen_rows": 400,
+        "output_elements": 51200,
+        "all_mean_inverse_precast_output_Native_byte_exact": true,
+        "public_module_provider_observer_exact": true,
+        "heldout_original_tolerance_cases_passed": 6,
+        "old262915_width96_actual_outputs_SHA_exact": {
+          "bfloat16-h96": true,
+          "float16-h96": true,
+          "float32-h96": true
+        },
+        "fallback": 0,
+        "no_Flash": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "source_branch_published": true,
+        "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
+        "source_PR_draft": true,
+        "Core_main_merged": false
+      },
+      "source_branch_published": true,
+      "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9"
     }
   },
   "source_followups": {
@@ -5260,6 +5412,28 @@
       "complete_A_after": 43,
       "remaining_A_before": 66,
       "remaining_A_after": 65
+    },
+    "source_QA_followup_262978": {
+      "Step": "262978.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "original_source_nodes_passed": 2,
+      "collected": 2,
+      "executed": 2,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "canonical_completion": true,
+      "fallback": 0,
+      "no_Flash": true,
+      "old262878_failures_not_reproduced": true,
+      "surrounding_cause_not_attributed": true,
+      "broad_Smoke_complete": false,
+      "seven_children_raw_metrics_not_persisted": true,
+      "official_acceptance": false,
+      "Nemo_official_reexecuted": false
     }
   },
   "train_eval": {
