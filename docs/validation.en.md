@@ -439,6 +439,9 @@ FA2 precision stages: all9 actual attention arrays are bitwise Native259819.1/.2
 The A146 original `tests/test_align/test_template/test_llm.py::test_qwen2_5` usesQwen/Qwen2.5-7B-Instruct-1M. A bounded offline audit of17target cache paths and small manifests did not establish complete exact1M assets; existing ordinary7B assets/revision cannot substitute. This does not prove global absence. Original seed42,batch1 perrequest,max_tokens128,temperature0 and fourSwift/Jinja requests compare finalresponses;dtype/attention/revision are not explicit,so BF16 is not claimed without the exactconfig. Recovery requires revision-bound fullshards/tokenizer/config SHAs,setup/runtime and actualmemory validation. No large download,GPU pass,officialskip or invented performance threshold is added.
 
 
+
+CUDA13 new-core stages: device admission260853.0/260866.0; actual Norm4096 is bitwise Native twice and final Linear meets original.01/.01 twice in260853.3; original-pixel patch Conv meets original tolerance twice in260866.1; all nine actual first-layer attention arrays are bitwise Native with fresh CUDA13 FA2 in260874.0. Each uses one RTX4090 with zero fallbacks. Full-vision260877.0 stops at original-list-size Conv construction before numerical execution. Components grant no whole-model L2; default installation and complete-node acceptance remain open, with official counts unchanged. [Stages and limits](../support/evidence/b-hf-native13-components-20261213.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
