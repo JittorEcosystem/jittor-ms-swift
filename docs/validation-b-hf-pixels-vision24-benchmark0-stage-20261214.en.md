@@ -1,0 +1,3 @@
+# Original-pixel vision stage with explicit benchmark=False
+
+On one RTX4090, `262800.0` takes the original five-tile pixels through full vision24 plus original final LayerNorm; both outputs match Native bytewise including signed zero. Explicit public benchmark=False (underlying -1→0) is required. The old default-policy failure remains and the default policy is unrepaired. No projector/language/generation or official whole-model L2; level/full-node counts, default installation and core pins stay unchanged. See [conditions, original values and failure boundary](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.en.md).
