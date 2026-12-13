@@ -405,6 +405,14 @@
       "Step": "260914.0",
       "GPU_count": 1,
       "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-welford-fix-260935-running-1ca732b94288-20261213.json",
+      "SHA256": "1ca732b9428829ffe8b48ae55b017b7a7b92bf5d4de59e78328624c203689e4d",
+      "Step": "260935.0",
+      "GPU_count": 1,
+      "state": "MODEL_L2_FAILED_SOURCE_QA_RUNNING",
+      "scope": "Immutable model-phase snapshot; source QA remains in flight"
     }
   ],
   "source_publication": {
@@ -1962,6 +1970,18 @@
       "Smoke_complete": false,
       "PR_opened": false,
       "source_main_merged": false
+    },
+    "Welford_patch_validation": {
+      "base": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "math_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
+      "test_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
+      "uncommitted": true,
+      "CUDA_targeted_nodes_passed": 5,
+      "skipped": 0,
+      "Core": "RUNNING",
+      "structure": "PENDING",
+      "Smoke": "NOT_RUN",
+      "source_published": false
     }
   },
   "source_followups": {
@@ -2432,19 +2452,64 @@
       "first_error": null
     },
     "current_Welford_source_candidate": {
-      "Job": "260935",
       "Step": "260935.0",
       "GPU_count": 1,
       "node": "cscg-qh04",
-      "state": "RUNNING_SOURCE_WELFORD_CANDIDATE_VALIDATION",
+      "slurm_state": "RUNNING",
+      "state": "MODEL_L2_FAILED_SOURCE_QA_RUNNING",
+      "terminal": false,
       "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-      "uncommitted_source_patch": true,
-      "math_file_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
-      "test_file_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
-      "payload_manifest_SHA256": "bbd2b721d6be290f3975f55719354995ca5a6997ad66ae01dfa1ce7d98a916a2",
-      "new_acceptance": false,
+      "source_uncommitted_patch": true,
+      "source_math_file_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
+      "source_test_file_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
       "Native_Step_reused": "260670.0",
-      "source_targeted_nodes": 5
+      "source_targeted_5_pass": true,
+      "source_targeted_log_SHA256": "6ec92488ed8b6bf5538926d88cd724ce883ff68c5293b524a15806f143ee4780",
+      "Candidate_completed": true,
+      "public_firstnorm_Native_byte_exact": true,
+      "public_firstnorm_SHA256": "c66cd5b8f37cdbe439c8ac59ea886f23c5c19d45dc396810aa3f833cfa65aa01",
+      "observer_logits_stages_byte_exact": true,
+      "fallback_count": 0,
+      "Candidate_result_SHA256": "ce042fb1b42bcb9080548bbdd150f4d6b083425ad77fbf6ba3247be48cd6153f",
+      "comparison_SHA256": "4104011e2567d495223fc14e89247ebbe07ba8ebcb8b4a2e37e7247ce2488beb",
+      "original_first_prompt_logits_within_retained_tolerance": false,
+      "logits_over_tolerance": 33047,
+      "logits_max_abs": 0.0625,
+      "first_sampled_bad_stage": 22,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66
+    },
+    "260935_model_phase": {
+      "Step": "260935.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "slurm_state": "RUNNING",
+      "state": "MODEL_L2_FAILED_SOURCE_QA_RUNNING",
+      "terminal": false,
+      "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "source_uncommitted_patch": true,
+      "source_math_file_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
+      "source_test_file_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
+      "Native_Step_reused": "260670.0",
+      "source_targeted_5_pass": true,
+      "source_targeted_log_SHA256": "6ec92488ed8b6bf5538926d88cd724ce883ff68c5293b524a15806f143ee4780",
+      "Candidate_completed": true,
+      "public_firstnorm_Native_byte_exact": true,
+      "public_firstnorm_SHA256": "c66cd5b8f37cdbe439c8ac59ea886f23c5c19d45dc396810aa3f833cfa65aa01",
+      "observer_logits_stages_byte_exact": true,
+      "fallback_count": 0,
+      "Candidate_result_SHA256": "ce042fb1b42bcb9080548bbdd150f4d6b083425ad77fbf6ba3247be48cd6153f",
+      "comparison_SHA256": "4104011e2567d495223fc14e89247ebbe07ba8ebcb8b4a2e37e7247ce2488beb",
+      "original_first_prompt_logits_within_retained_tolerance": false,
+      "logits_over_tolerance": 33047,
+      "logits_max_abs": 0.0625,
+      "first_sampled_bad_stage": 22,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66
     }
   },
   "train_eval": {
