@@ -441,6 +441,13 @@
       "Step": "262128.0",
       "GPU_count": 1,
       "scope": "Submission plus live sacct/device verification;terminal pending"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-attention-replay-262128-terminal-20261213.json",
+      "SHA256": "6e76bbd43231520cf90aeaa470303b8b795d5e83226ca0405bac967296610166",
+      "Step": "262128.0",
+      "GPU_count": 1,
+      "scope": "Terminal own-reference attention replay and18/18source registry assertions;no official credit"
     }
   ],
   "source_publication": {
@@ -2114,7 +2121,12 @@
       "structure": "6 failed,1574 passed,4 skipped",
       "Smoke": "NOT_RUN",
       "source_published": false,
-      "own_registry_fix": "Mac static assertions passed;formal pytest pending"
+      "own_registry_fix": {
+        "Step": "262128.0",
+        "passed": 18,
+        "skipped": 0,
+        "log_SHA256": "0a485f4fef75117fe47211fccd89ad1de8f566c8f16fc9ba36b39dbeea9b8231"
+      }
     }
   },
   "source_followups": {
@@ -3315,6 +3327,168 @@
       "official_acceptance": false,
       "L2_pass": false,
       "next": "Require each side to reproduce own261037O-input,then inspect RoPE/cache/GQA/SDPA boundaries. Run owned gradient-route static pytest in same allocation."
+    },
+    "262128": {
+      "Step": "262128.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "comparison": {
+        "completed": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "Step": "262128.0",
+        "GPU_count": 1,
+        "boundaries": {
+          "q_before_rope": {
+            "shape": [
+              1,
+              24,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "k_before_rope": {
+            "shape": [
+              1,
+              8,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "v_before_cache": {
+            "shape": [
+              1,
+              8,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "q_after_rope": {
+            "shape": [
+              1,
+              24,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "k_after_rope": {
+            "shape": [
+              1,
+              8,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "k_after_cache": {
+            "shape": [
+              1,
+              8,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "v_after_cache": {
+            "shape": [
+              1,
+              8,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "k_after_repeat": {
+            "shape": [
+              1,
+              24,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "v_after_repeat": {
+            "shape": [
+              1,
+              24,
+              15,
+              128
+            ],
+            "byte_exact": true,
+            "different_elements": 0,
+            "max_abs": 0.0,
+            "over_retained_tolerance": 0
+          },
+          "sdpa_output": {
+            "shape": [
+              1,
+              24,
+              15,
+              128
+            ],
+            "byte_exact": false,
+            "different_elements": 174,
+            "max_abs": 6.103515625e-05,
+            "over_retained_tolerance": 0
+          },
+          "o_proj_input": {
+            "shape": [
+              1,
+              15,
+              3072
+            ],
+            "byte_exact": false,
+            "different_elements": 174,
+            "max_abs": 6.103515625e-05,
+            "over_retained_tolerance": 0
+          }
+        },
+        "first_listed_difference": "sdpa_output"
+      },
+      "own_reference_byte_exact": true,
+      "observer_byte_exact": true,
+      "fallback_count": 0,
+      "raw_bytes_per_backend": 1413120,
+      "Source_gradient_registry_passed": 18,
+      "Source_gradient_registry_skipped": 0,
+      "source_registry_log_SHA256": "0a485f4fef75117fe47211fccd89ad1de8f566c8f16fc9ba36b39dbeea9b8231"
     }
   },
   "train_eval": {
