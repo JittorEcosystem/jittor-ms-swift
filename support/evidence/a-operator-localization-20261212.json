@@ -469,6 +469,13 @@
       "Step": "262160.0",
       "GPU_count": 1,
       "scope": "SHA-verified offline comparisons of controlled GPU outputs"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-public-flash-fp16-submit-20261213.json",
+      "SHA256": "c310df04563206656e852353b3ebf12aefefe4009a600adbb38b9057193344c5",
+      "Step": "262180.0",
+      "GPU_count": 1,
+      "scope": "Actual-running optionalpublicFlashFP16diagnostic,terminal pending"
     }
   ],
   "source_publication": {
@@ -3625,6 +3632,21 @@
           }
         }
       }
+    },
+    "262180_dispatch": {
+      "Job": "262180",
+      "Step": "262180.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "CUDA_NVML_UUID_matched": true,
+      "state": "RUNNING",
+      "official_acceptance": false,
+      "payload_manifest_SHA256": "61a00cd05b49fa56d69e240f89d9a00d3d6587cb68547f14853a42a2db2417bb",
+      "model_weight_load_bytes": 0,
+      "model_download_bytes": 0,
+      "Flash_source_version": "2.8.3",
+      "source_registry18pass_reused_Step": "262128.0"
     }
   },
   "train_eval": {

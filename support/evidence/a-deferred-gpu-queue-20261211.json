@@ -1172,15 +1172,25 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "state": "TERMINAL",
-        "Step": "262160.0",
-        "GPU_count": 1
+        "Job": "262180",
+        "Step": "262180.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "device": "RTX4090",
+        "CUDA_NVML_UUID_matched": true,
+        "state": "RUNNING",
+        "official_acceptance": false,
+        "payload_manifest_SHA256": "61a00cd05b49fa56d69e240f89d9a00d3d6587cb68547f14853a42a2db2417bb",
+        "model_weight_load_bytes": 0,
+        "model_download_bytes": 0,
+        "Flash_source_version": "2.8.3",
+        "source_registry18pass_reused_Step": "262128.0"
       },
       "next_ready_diagnostic": {
         "name": "Existing publicFlash2.8.3FP16 on frozen input",
         "requested_GPU_count": 1,
         "offline_preflight_pass": true,
-        "submitted": false,
+        "submitted": true,
         "model_weight_load_bytes": 0,
         "model_download_bytes": 0,
         "official_acceptance": false
@@ -1701,8 +1711,19 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TERMINAL_NEXT_PUBLIC_FLASH_FP16_PREFLIGHT_PASS",
-    "GPU_count": 0
+    "Job": "262180",
+    "Step": "262180.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "device": "RTX4090",
+    "CUDA_NVML_UUID_matched": true,
+    "state": "RUNNING",
+    "official_acceptance": false,
+    "payload_manifest_SHA256": "61a00cd05b49fa56d69e240f89d9a00d3d6587cb68547f14853a42a2db2417bb",
+    "model_weight_load_bytes": 0,
+    "model_download_bytes": 0,
+    "Flash_source_version": "2.8.3",
+    "source_registry18pass_reused_Step": "262128.0"
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
