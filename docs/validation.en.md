@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 214 | 113 | 101 | 139 | 87 | 5 | 20 |
+| 634 | 214 | 113 | 101 | 140 | 87 | 5 | 20 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -29,7 +29,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 139 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 140 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -115,6 +115,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/test_align/test_template/test_video.py::test_qwen3_vl` · [Reviewed evidence](../support/evidence/f-qwen3vl-video-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_audio.py::test_qwen3_asr` · [Reviewed evidence](../support/evidence/f-qwen3asr-audio-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · [Reviewed evidence](../support/evidence/d-ovisocr2-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · [Reviewed evidence](../support/evidence/b-internvl3-hf-original-l1-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -359,7 +360,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 139, L2 87, L3 5, L4 20; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 140, L2 87, L3 5, L4 20; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -468,6 +469,8 @@ The A146 original `tests/test_align/test_template/test_llm.py::test_qwen2_5` use
 CUDA13 new-core stages: device admission260853.0/260866.0; actual Norm4096 is bitwise Native twice and final Linear meets original.01/.01 twice in260853.3; original-pixel patch Conv meets original tolerance twice in260866.1; all nine actual first-layer attention arrays are bitwise Native with fresh CUDA13 FA2 in260874.0. Each uses one RTX4090 with zero fallbacks. Full-vision260877.0 stops at original-list-size Conv construction before numerical execution. Components grant no whole-model L2; default installation and complete-node acceptance remain open, with official counts unchanged. [Stages and limits](../support/evidence/b-hf-native13-components-20261213.en.md).
 
 F-group Qwen2.5-Omni original audio node: the 128-token configuration, two audio requests and response==response2 assertion are unchanged. Independent native L1 Step260902.0 and Jittor L2 Step261041.0 each passed the original JUnit on one RTX4090; Jittor peak allocated memory was 22,416,923,136 bytes. The private compatibility entry changes only the audio-pool result to a non-in-place transpose. Earlier failure remains recorded. Training L3 and performance L4 are outside the original test requirements; no default-installation claim. [Paired evidence](../support/evidence/f-omni-audio-original-cuda-20261213.en.md).
+
+InternVL3-1B-hf node262271.2 adds bounded L1 only: original pytest1pass/0skip, but both SDK/HF replies are empty while Native248972.0 is nonempty. Job/Step FAILED is retained for the post-pytest private UUID read. Fallback0/same core follow the pre-error line84 assertion control flow, without a fabricated runtime receipt or unknown FA2 total. All733 original BF16 parameter values are checked; no L2,quality,complete-node or default-installation acceptance. [Original and failure boundary](../support/evidence/b-internvl3-hf-original-l1-20261213.en.md).
 
 <a id="unit-execution-train"></a>
 
