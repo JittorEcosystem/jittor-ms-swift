@@ -6,7 +6,7 @@ Step `262353.1` actually uses one RTX4090 and its runner exits0. The original24-
 
 | Branch and bounded input | Independent numerical verification | Accepted scope |
 |---|---|---|
-| Sealed Native embedding → original24-layer encoder → final LayerNorm | Both `[5,1025,1024]` outputs,5,248,000 elements each, are byte-identical to Native's original vision output including signed zero; max_abs0 and zero entries outside original `.01/.01`. | Only the component result after that fixed embedding input; this branch bypasses candidate patch Conv/embedding. |
+| Sealed Native embedding → original24-layer encoder → original `model.layernorm` postprocessing | Both `[5,1025,1024]` outputs,5,248,000 elements each, are byte-identical to Native's original vision output including signed zero; max_abs0 and zero entries outside original `.01/.01`. | Only the component result after that fixed embedding input; this branch bypasses candidate patch Conv/embedding. |
 | Original pixels → complete vision tower | Both runs have4,896,714 unequal values,2,562,698 outside original `atol=.01, rtol=.01`, max_abs57.375. The two candidate outputs are byte-identical to each other. | Original-pixel vision numerics still fail; repeatability does not establish Native equality. |
 
 Conditional outputs and sealed gold share SHA256 `90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f`. Byte comparison covers contiguous FP32 arrays expanded from BF16 execution outputs, rather than inferring byte equality only from zero maximum error. Both original-pixel outputs have SHA256 `913b9899e2297930354397d61639c6f45d25c1d70124d6c5769f8aa8c8d66159`.

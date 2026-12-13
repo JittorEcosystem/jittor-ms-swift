@@ -6,7 +6,7 @@
 
 | 分支及限定入口 | 独立复核结果 | 可据此认定的范围 |
 |---|---|---|
-| 封存 Native embedding → 原 24 层 encoder → 最终 LayerNorm | 两次 `[5,1025,1024]`、各 5,248,000 个元素均与 Native 原视觉输出逐字节相同，包含 signed zero；max_abs0、原 `.01/.01` 超差0。 | 仅此固定 embedding 输入后的条件组件结果；该分支绕过候选 patch Conv／embedding。 |
+| 封存 Native embedding → 原 24 层 encoder → 原 `model.layernorm` 后处理 | 两次 `[5,1025,1024]`、各 5,248,000 个元素均与 Native 原视觉输出逐字节相同，包含 signed zero；max_abs0、原 `.01/.01` 超差0。 | 仅此固定 embedding 输入后的条件组件结果；该分支绕过候选 patch Conv／embedding。 |
 | 原 pixels → 完整视觉塔 | 两次均有 4,896,714 个值不同，2,562,698 个元素超出原 `atol=.01, rtol=.01`，max_abs57.375；两次输出彼此逐字节相同。 | 原像素到视觉塔数值对照仍失败；重复稳定不等于 Native 一致。 |
 
 条件分支输出 SHA256 与封存 gold 同为 `90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f`。这里比较的是 BF16 执行结果展开后的连续 FP32 数组字节，非仅最大误差0的推断。原像素分支两次 SHA256 均为 `913b9899e2297930354397d61639c6f45d25c1d70124d6c5769f8aa8c8d66159`。
