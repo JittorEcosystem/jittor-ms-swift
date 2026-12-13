@@ -94,7 +94,7 @@
         "en": "Utility computation",
         "cpu_host": 8,
         "cuda": {
-          "L1": 10,
+          "L1": 14,
           "L2": 9,
           "L3": 0,
           "L4": 5

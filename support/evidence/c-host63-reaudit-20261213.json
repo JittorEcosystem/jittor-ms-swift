@@ -6,12 +6,13 @@
   "counts": {
     "total_nodes": 63,
     "no_GPU_stage_in_original_node": 59,
-    "pending_GPU_environment_validation": 4,
-    "new_execution_credit": 0
+    "GPU_original_nodes_accepted": 4,
+    "pending_GPU_environment_validation": 0,
+    "new_unique_accepted_nodes": 0
   },
   "interpretation": {
-    "zh": "无 GPU 阶段是本 node 固定输入、mock、fixture 与调用分支的结论，不是 API 或库硬件 CPU-only 声明。可在 GPU 主机运行不等于执行 GPU。4 条 streaming 必须验证真实两 rank/两独立 GPU 分支；world1 barrier/no-op 或 protocol pass 不计 GPU。63 项历史 native/candidate CPU 通过原件现已恢复，包括 Math24；这里不新增通过数，旧 CPU 通过不覆盖 NCCL/GPU。 当前纠错审查不迁移accepted registry，不新增等级或执行批。Native261025.1四例已过；candidate262168已在262168.1（GPU2）失败，未开始原例、0通过；R8 Job262184已提交，快照PENDING，请求GPU2/实际分配0/Step为空/无通过，四项配对GPU验收未完成，目标仍active。",
-    "en": "No GPU stage describes this original node, inputs, mocks and reached branches, not a hardware limitation of its API/library. Running on a GPU host is not GPU execution. Four streaming nodes require a real two-rank/two-distinct-GPU branch; world-one barrier/no-op or protocol passes earn no GPU credit. Historical native/candidate CPU pass originals are now recovered for all 63 nodes, including Math24; this adds no passes and covers no NCCL/GPU branch. This correction does not migrate the accepted registry or add levels/execution batches. Native261025.1 passed the four originals; candidate262168 failed in Step262168.1 on2GPUs before any original case started, with0passes; R8 Job262184 is submitted and PENDING at snapshot, requesting2GPUs with0allocated, actualStep null and no pass, so paired-GPU acceptance remains incomplete and the goal stays active."
+    "zh": "59项原固定node没有GPU阶段，不能外推为API或库硬件CPU-only；默认CPU不是排除依据。4条streaming的真实条件分支现由Native261025.1与candidate262370.1按原断言、两rank两独立GPU接受。全部63项历史CPU通过和旧失败保留。仅L1+4，L2/L3/L4原例不适用；原4ID迁移host→CUDA，unique不增加。发布以包含本证据的main提交为准，不宣称默认配置/SHM/整库支持。",
+    "en": "59 original fixed nodes have no GPU stage; this is not a CPU-only hardware claim about the API/library, and default CPU is no exclusion criterion. Four streaming conditional branches are now accepted with unchanged assertions through Native261025.1 and candidate262370.1, two ranks on two distinct GPUs. All63 historical CPU passes and prior failures remain. Only L1 gains4; original L2/L3/L4 are inapplicable. Move the4 existing IDs host-to-CUDA without adding unique coverage. Publication is established by the main commit containing this evidence, not default-configuration/SHM/full-library support."
   },
   "input_report_provenance": [
     {
@@ -5177,16 +5178,12 @@
           "world_size_1_protocol_pass_is_GPU_evidence": false
         }
       },
-      "classification": "pending_GPU_environment_validation",
-      "conclusion_zh": "GPU/NCCL 环境条件分支待验",
-      "conclusion_en": "GPU/NCCL environment branch pending validation",
+      "classification": "GPU_original_node_accepted",
+      "conclusion_zh": "原node适用GPU条件分支已按原断言接受",
+      "conclusion_en": "Original-node GPU conditional branch accepted with unchanged assertions",
       "reason_zh": "原 loader/preprocessor 可在真实已初始化分布式环境执行 safe_ddp_context 中的 barrier；默认未初始化 PG 只说明独立启动路径，不能排除此 GPU/NCCL 条件分支。",
       "reason_en": "A real NCCL PG plus rank environment activates safe_ddp_context barriers inside the original production loader/preprocessor; no test/callback replacement is needed.",
-      "missing_GPU_stages": [
-        "independent_native_original_node_with_real_two_rank_NCCL_context",
-        "candidate_original_node_with_real_two_rank_NCCL_context",
-        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
-      ],
+      "missing_GPU_stages": [],
       "historical_CPU_status": "native_and_candidate_pass_recovered",
       "historical_runtime": [
         {
@@ -5277,7 +5274,7 @@
       ],
       "historical_GPU_credit": false,
       "new_execution_credit": false,
-      "current_execution_snapshot": {
+      "dated_original_pending_history": {
         "native_step": "261025.1",
         "native_passed_ranks": [
           0,
@@ -5294,6 +5291,24 @@
         "candidate_passed": 0,
         "candidate_accepted": false,
         "complete_paired_GPU_credit_added": 0
+      },
+      "initial_missing_GPU_stages": [
+        "independent_native_original_node_with_real_two_rank_NCCL_context",
+        "candidate_original_node_with_real_two_rank_NCCL_context",
+        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
+      ],
+      "current_GPU_evidence": {
+        "native_step": "261025.1",
+        "candidate_step": "262370.1",
+        "ranks": 2,
+        "distinct_GPUs": 2,
+        "passed_each_rank": true,
+        "barriers_each_rank": 8,
+        "evidence": "c-streaming4-nccl2-262370.json",
+        "levels": [
+          "L1"
+        ],
+        "L2_L3_L4": "source-inapplicable"
       }
     },
     {
@@ -5722,16 +5737,12 @@
           "world_size_1_protocol_pass_is_GPU_evidence": false
         }
       },
-      "classification": "pending_GPU_environment_validation",
-      "conclusion_zh": "GPU/NCCL 环境条件分支待验",
-      "conclusion_en": "GPU/NCCL environment branch pending validation",
+      "classification": "GPU_original_node_accepted",
+      "conclusion_zh": "原node适用GPU条件分支已按原断言接受",
+      "conclusion_en": "Original-node GPU conditional branch accepted with unchanged assertions",
       "reason_zh": "原 loader/preprocessor 可在真实已初始化分布式环境执行 safe_ddp_context 中的 barrier；默认未初始化 PG 只说明独立启动路径，不能排除此 GPU/NCCL 条件分支。",
       "reason_en": "A real NCCL PG plus rank environment activates safe_ddp_context barriers inside the original production loader/preprocessor; no test/callback replacement is needed.",
-      "missing_GPU_stages": [
-        "independent_native_original_node_with_real_two_rank_NCCL_context",
-        "candidate_original_node_with_real_two_rank_NCCL_context",
-        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
-      ],
+      "missing_GPU_stages": [],
       "historical_CPU_status": "native_and_candidate_pass_recovered",
       "historical_runtime": [
         {
@@ -5822,7 +5833,7 @@
       ],
       "historical_GPU_credit": false,
       "new_execution_credit": false,
-      "current_execution_snapshot": {
+      "dated_original_pending_history": {
         "native_step": "261025.1",
         "native_passed_ranks": [
           0,
@@ -5839,6 +5850,24 @@
         "candidate_passed": 0,
         "candidate_accepted": false,
         "complete_paired_GPU_credit_added": 0
+      },
+      "initial_missing_GPU_stages": [
+        "independent_native_original_node_with_real_two_rank_NCCL_context",
+        "candidate_original_node_with_real_two_rank_NCCL_context",
+        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
+      ],
+      "current_GPU_evidence": {
+        "native_step": "261025.1",
+        "candidate_step": "262370.1",
+        "ranks": 2,
+        "distinct_GPUs": 2,
+        "passed_each_rank": true,
+        "barriers_each_rank": 8,
+        "evidence": "c-streaming4-nccl2-262370.json",
+        "levels": [
+          "L1"
+        ],
+        "L2_L3_L4": "source-inapplicable"
       }
     },
     {
@@ -6260,16 +6289,12 @@
           "world_size_1_protocol_pass_is_GPU_evidence": false
         }
       },
-      "classification": "pending_GPU_environment_validation",
-      "conclusion_zh": "GPU/NCCL 环境条件分支待验",
-      "conclusion_en": "GPU/NCCL environment branch pending validation",
+      "classification": "GPU_original_node_accepted",
+      "conclusion_zh": "原node适用GPU条件分支已按原断言接受",
+      "conclusion_en": "Original-node GPU conditional branch accepted with unchanged assertions",
       "reason_zh": "原 loader/preprocessor 可在真实已初始化分布式环境执行 safe_ddp_context 中的 barrier；默认未初始化 PG 只说明独立启动路径，不能排除此 GPU/NCCL 条件分支。",
       "reason_en": "A real NCCL PG plus rank environment activates safe_ddp_context barriers inside the original production loader/preprocessor; no test/callback replacement is needed.",
-      "missing_GPU_stages": [
-        "independent_native_original_node_with_real_two_rank_NCCL_context",
-        "candidate_original_node_with_real_two_rank_NCCL_context",
-        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
-      ],
+      "missing_GPU_stages": [],
       "historical_CPU_status": "native_and_candidate_pass_recovered",
       "historical_runtime": [
         {
@@ -6360,7 +6385,7 @@
       ],
       "historical_GPU_credit": false,
       "new_execution_credit": false,
-      "current_execution_snapshot": {
+      "dated_original_pending_history": {
         "native_step": "261025.1",
         "native_passed_ranks": [
           0,
@@ -6377,6 +6402,24 @@
         "candidate_passed": 0,
         "candidate_accepted": false,
         "complete_paired_GPU_credit_added": 0
+      },
+      "initial_missing_GPU_stages": [
+        "independent_native_original_node_with_real_two_rank_NCCL_context",
+        "candidate_original_node_with_real_two_rank_NCCL_context",
+        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
+      ],
+      "current_GPU_evidence": {
+        "native_step": "261025.1",
+        "candidate_step": "262370.1",
+        "ranks": 2,
+        "distinct_GPUs": 2,
+        "passed_each_rank": true,
+        "barriers_each_rank": 8,
+        "evidence": "c-streaming4-nccl2-262370.json",
+        "levels": [
+          "L1"
+        ],
+        "L2_L3_L4": "source-inapplicable"
       }
     },
     {
@@ -6777,16 +6820,12 @@
           "world_size_1_protocol_pass_is_GPU_evidence": false
         }
       },
-      "classification": "pending_GPU_environment_validation",
-      "conclusion_zh": "GPU/NCCL 环境条件分支待验",
-      "conclusion_en": "GPU/NCCL environment branch pending validation",
+      "classification": "GPU_original_node_accepted",
+      "conclusion_zh": "原node适用GPU条件分支已按原断言接受",
+      "conclusion_en": "Original-node GPU conditional branch accepted with unchanged assertions",
       "reason_zh": "原 loader/preprocessor 可在真实已初始化分布式环境执行 safe_ddp_context 中的 barrier；默认未初始化 PG 只说明独立启动路径，不能排除此 GPU/NCCL 条件分支。",
       "reason_en": "A real NCCL PG plus rank environment activates safe_ddp_context barriers inside the original production loader/preprocessor; no test/callback replacement is needed.",
-      "missing_GPU_stages": [
-        "independent_native_original_node_with_real_two_rank_NCCL_context",
-        "candidate_original_node_with_real_two_rank_NCCL_context",
-        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
-      ],
+      "missing_GPU_stages": [],
       "historical_CPU_status": "native_and_candidate_pass_recovered",
       "historical_runtime": [
         {
@@ -6877,7 +6916,7 @@
       ],
       "historical_GPU_credit": false,
       "new_execution_credit": false,
-      "current_execution_snapshot": {
+      "dated_original_pending_history": {
         "native_step": "261025.1",
         "native_passed_ranks": [
           0,
@@ -6894,6 +6933,24 @@
         "candidate_passed": 0,
         "candidate_accepted": false,
         "complete_paired_GPU_credit_added": 0
+      },
+      "initial_missing_GPU_stages": [
+        "independent_native_original_node_with_real_two_rank_NCCL_context",
+        "candidate_original_node_with_real_two_rank_NCCL_context",
+        "original_safe_ddp_barrier_count_and_actual_CUDA_collective_proof"
+      ],
+      "current_GPU_evidence": {
+        "native_step": "261025.1",
+        "candidate_step": "262370.1",
+        "ranks": 2,
+        "distinct_GPUs": 2,
+        "passed_each_rank": true,
+        "barriers_each_rank": 16,
+        "evidence": "c-streaming4-nccl2-262370.json",
+        "levels": [
+          "L1"
+        ],
+        "L2_L3_L4": "source-inapplicable"
       }
     },
     {
@@ -11202,79 +11259,126 @@
       "new_execution_credit": false
     }
   ],
-  "original_review_metadata_scope": "Existing tests_executed/jobs_submitted/audit flags and provenance hashes describe the original static review only; subsequent actual execution is recorded separately in current_execution_supplement.",
+  "original_review_metadata_scope": "Original audit flags and input provenance describe the original static review only. Dated execution history preserves the prior report snapshot; accepted current GPU evidence is recorded separately in current_execution_snapshot/current_GPU_evidence.",
   "full_review_sha256_scope": "Preserved hash of the full review at original compact-projection generation; subsequent execution updates are separate, not a rewritten original provenance hash.",
-  "report_kind": "Published corrective source audit candidate; no new accepted GPU node, execution batch or level credit",
-  "publication_preparation_base": "4b2cf9d594ee7e7047ecba7808de3bebbc842e41",
-  "current_execution_snapshot": {
-    "snapshot_scope": "2026-12-13 after Job262168 terminal FAILED and R8 Job262184 submission; R8 PENDING at snapshot",
-    "native": {
-      "step": "261025.1",
-      "accepted_phase": true,
-      "GPUs": 2,
-      "distinct_GPU_requirement_met": true,
-      "official_unique_nodes": 4,
-      "passed_per_rank": [
-        4,
-        4
-      ],
-      "original_barriers_per_rank": [
-        40,
-        40
-      ]
-    },
-    "candidate": {
-      "job": 262168,
-      "scheduler_state_at_snapshot": "FAILED",
-      "requested_GPUs": 2,
-      "requested_time": "00:20:00",
-      "actual_numeric_GPU_Step": "262168.1",
-      "accepted": false,
-      "remaining_original_nodes": 4,
-      "note": "Actual candidate Step failed before original cases started; failure retained, no official pass. R8 Job262184 was submitted with supported JT_MPI=0; PENDING at snapshot, requests2GPUs, allocated0GPUs, actualStep null, no acceptance.",
-      "allocated_GPUs": 2,
-      "exit_code": "3:0",
-      "official_originals_started": 0,
-      "official_passed": 0,
-      "archive_sha256": "9bb0c91e8ad2f8ed1a93c41289a12abf3c0a64863d6c07ae9206a94f2742e54c",
-      "archive_verified_files": 28,
-      "first_error": "Torch import: core MPI detection treated SLURM_NTASKS=2 as MPI while useMPI=0, then mpilib=None.world_rank"
-    },
-    "warm_preparation": {
-      "job": 262133,
-      "steps": [
-        "262133.7",
-        "262133.11"
-      ],
-      "official_acceptance_credit": 0,
-      "scope": "Cache preparation/NO_BUILD checks only; not official original nodes."
-    },
-    "complete_paired_GPU_credit_added": 0,
-    "classification_and_accepted_registry_changed": false,
-    "goal_state_at_snapshot": "active; not complete",
-    "previous_failures": "Retained without converting failures to passes; original CPU streaming230253.0 and recent jobs/preparation failures remain separate from Native261025.1 acceptance.",
-    "R8": {
-      "state_at_snapshot": "PENDING",
-      "job": 262184,
-      "actual_step": null,
-      "requested_GPUs": 2,
-      "allocated_GPUs_at_snapshot": 0,
-      "configuration_sha256": "1661a22c7a570419b7f90b520fb5ff2ca1e4b579bec0793d22aa18205ad8901b",
-      "single_entry_variable": "JT_MPI=0",
-      "core_source_changed": false,
-      "official_credit": 0
+  "report_kind": "Updated corrective device-stage audit with accepted paired original4 GPU evidence",
+  "publication_preparation_base": "3031448024afc47c96a25d8725db0564ce95cd0f",
+  "dated_execution_history": [
+    {
+      "description": "Previously published corrective report snapshot; preserved as dated history only",
+      "publication_preparation_base": "4b2cf9d594ee7e7047ecba7808de3bebbc842e41",
+      "snapshot": {
+        "snapshot_scope": "2026-12-13 after Job262168 terminal FAILED and R8 Job262184 submission; R8 PENDING at snapshot",
+        "native": {
+          "step": "261025.1",
+          "accepted_phase": true,
+          "GPUs": 2,
+          "distinct_GPU_requirement_met": true,
+          "official_unique_nodes": 4,
+          "passed_per_rank": [
+            4,
+            4
+          ],
+          "original_barriers_per_rank": [
+            40,
+            40
+          ]
+        },
+        "candidate": {
+          "job": 262168,
+          "scheduler_state_at_snapshot": "FAILED",
+          "requested_GPUs": 2,
+          "requested_time": "00:20:00",
+          "actual_numeric_GPU_Step": "262168.1",
+          "accepted": false,
+          "remaining_original_nodes": 4,
+          "note": "Actual candidate Step failed before original cases started; failure retained, no official pass. R8 Job262184 was submitted with supported JT_MPI=0; PENDING at snapshot, requests2GPUs, allocated0GPUs, actualStep null, no acceptance.",
+          "allocated_GPUs": 2,
+          "exit_code": "3:0",
+          "official_originals_started": 0,
+          "official_passed": 0,
+          "archive_sha256": "9bb0c91e8ad2f8ed1a93c41289a12abf3c0a64863d6c07ae9206a94f2742e54c",
+          "archive_verified_files": 28,
+          "first_error": "Torch import: core MPI detection treated SLURM_NTASKS=2 as MPI while useMPI=0, then mpilib=None.world_rank"
+        },
+        "warm_preparation": {
+          "job": 262133,
+          "steps": [
+            "262133.7",
+            "262133.11"
+          ],
+          "official_acceptance_credit": 0,
+          "scope": "Cache preparation/NO_BUILD checks only; not official original nodes."
+        },
+        "complete_paired_GPU_credit_added": 0,
+        "classification_and_accepted_registry_changed": false,
+        "goal_state_at_snapshot": "active; not complete",
+        "previous_failures": "Retained without converting failures to passes; original CPU streaming230253.0 and recent jobs/preparation failures remain separate from Native261025.1 acceptance.",
+        "R8": {
+          "state_at_snapshot": "PENDING",
+          "job": 262184,
+          "actual_step": null,
+          "requested_GPUs": 2,
+          "allocated_GPUs_at_snapshot": 0,
+          "configuration_sha256": "1661a22c7a570419b7f90b520fb5ff2ca1e4b579bec0793d22aa18205ad8901b",
+          "single_entry_variable": "JT_MPI=0",
+          "core_source_changed": false,
+          "official_credit": 0
+        }
+      }
     }
+  ],
+  "original_static_audit_counts": {
+    "total_nodes": 63,
+    "no_GPU_stage_in_original_node": 59,
+    "pending_GPU_environment_validation": 4,
+    "new_execution_credit": 0
   },
-  "accepted_inventory_unchanged": {
-    "C_cpu_host": 63,
-    "C_cuda": 35,
-    "global_unique_accepted": 214,
-    "global_cuda": 113,
-    "global_host": 101,
-    "L1": 139,
-    "L2": 87,
-    "L3": 5,
-    "L4": 20,
-    "execution_batches": 86
+  "current_execution_snapshot": {
+    "native_step": "261025.1",
+    "candidate_step": "262370.1",
+    "candidate_job": 262370,
+    "paired_GPU_original_nodes_accepted": 4,
+    "GPUs_per_runtime_step": 2,
+    "original_calls_per_rank": 4,
+    "original_barriers_per_rank": 40,
+    "L1_delta": 4,
+    "L2_delta": 0,
+    "L3_delta": 0,
+    "L4_delta": 0,
+    "new_unique_accepted_nodes": 0,
+    "publication_tracking": "Acceptance is recorded here; downstream publication is verified by the Git history containing this evidence and the external group board, without a self-referential main SHA or permanent pending/completion boolean."
+  },
+  "accepted_inventory_projection": {
+    "before": {
+      "C_host": 63,
+      "C_cuda": 35,
+      "global_host": 101,
+      "global_cuda": 113,
+      "global_unique": 214,
+      "collected": 634
+    },
+    "after": {
+      "C_host": 59,
+      "C_cuda": 39,
+      "global_host": 97,
+      "global_cuda": 117,
+      "global_unique": 214,
+      "collected": 634
+    },
+    "levels_before": {
+      "L1": 140,
+      "L2": 87,
+      "L3": 5,
+      "L4": 20
+    },
+    "levels_after": {
+      "L1": 144,
+      "L2": 87,
+      "L3": 5,
+      "L4": 20
+    },
+    "execution_batches_before": 86,
+    "execution_batches_after": 88
   }
 }

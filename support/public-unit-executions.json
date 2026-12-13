@@ -4913,6 +4913,128 @@
       "command_status": "Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command.",
       "level_note": "Jittor original L2: numeric Slurm Step 261041.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22416923136 bytes. Task-private one-operation audio-pool transpose compatibility fix; earlier 260927.0 host-memory/shape failure retained privately. This certifies only the exact source, asset, input and runtime. L3 training and L4 performance are inapplicable to this original assertion; no default-installation or full-library claim.",
       "public_summary_anchor": "execution-f-omni-audio-jittor-261041"
+    },
+    {
+      "id": "c-streaming4-native-nccl2-261025",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "2 × NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "timeout --signal=TERM --kill-after=30s 300s srun --job-name=c-streaming4-native-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --kill-on-bad-exit=1 --output=\"$EVIDENCE/native-rank-%t.log\" \"$ORACLE_PY\" \"$LOCAL_WRAPPER/run_streaming_rank.py\"",
+      "launcher": "streaming2rank.sbatch",
+      "command_status": "Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 261025.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-streaming4-native-nccl2-261025"
+    },
+    {
+      "id": "c-streaming4-candidate-nccl2-262370",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "2 × NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+      "command": "timeout --signal=TERM --kill-after=30s 480s srun --job-name=c-streaming4-jittor-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --gres-flags=allow-task-sharing --kill-on-bad-exit=1 --output=\"$EVIDENCE/candidate-rank-%t.log\" \"$CANDIDATE_PY\" -I -S \"$LOCAL_WRAPPER/raw_rank_preflight.py\"",
+      "launcher": "streaming2rank.sbatch",
+      "command_status": "Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 262370.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-streaming4-candidate-nccl2-262370"
     }
   ],
   "performance": [

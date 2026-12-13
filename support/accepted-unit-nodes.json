@@ -135,10 +135,6 @@
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_one_to_one",
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_single_teacher_all_samples",
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_unmatched_fails_fast",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_complex_expression",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_extra_whitespace",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_latex",
@@ -200,7 +196,11 @@
         "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
         "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
         "tests/train/test_pt.py::test_pretrain_minimal",
-        "tests/train/test_sft.py::test_lora_sft_minimal"
+        "tests/train/test_sft.py::test_lora_sft_minimal",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
       ]
     },
     "D": {
