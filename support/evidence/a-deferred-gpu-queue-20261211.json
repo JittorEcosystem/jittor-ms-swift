@@ -763,7 +763,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable. Next Nemotron gap260670.0 is actually running on qh04 with one RTX4090. Before submission,11 exact assets including8381129342-byte weights were fully SHA-checked, with dependencies/CLI and15792 cache identities verified. Historical same-configuration steady peak about8.4GB is scheduling evidence only. Native exactly reproduced old15-token/33stage/logits and captured17 full-token internal boundaries/about5.1MB with byte-exact observer logits/stages. Current448c771 Candidate is bootstrapping in the same allocation; old700275 provenance is separate. Accepted L1/L4 are reused. Totals remain42 complete/66 remaining. 260670.0 (qh04, one RTX4090) retained exact Native old inputs/33 stages/logits and fidelity of17 internal boundaries. Candidate was killed by the32GiB host cgroup at load_model, MaxRSS33524940KiB, before forward; this is neither a numerical failure nor proven GPU-VRAM OOM. 260700.0 (qh10, one RTX4090) reproduced the old Native public first Norm and captured actual aten GPU statistics. Half/float32 mean/rstd were identical; sequential affine math using those statistics differed in57 half elements, while a final IEEE FMA exactly reproduced all46080 float32/half outputs. 260711.0 (qh04, one RTX4090) preserved public output in the original kernel and readonly observer, fallback0. With actual Jittor statistics, a task-local FMA reduced58 half differences to3; Native statistics plus FMA gave0. All raw records were SHA-verified; diagnostic completion gives no official L2 credit. Minimal candidate33d0587 makes CUDA inference LayerNorm affine math use explicit FMA, retaining reduction and double-overflow fallback, with a public regression covering both row layouts/F16/F32. GPU validation and source publication remain open. 260745.0 is running on qh04, one RTX4090/64GiB host: four CUDA source regressions and public-operator hardgate first, then Candidate-only original15-token/FP16 model with Native260670.0 reused, followed by Source Core CUDA. Core/Smoke publication gates are not claimed passed. Totals remain42 complete/66 remaining.",
+      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable. Next Nemotron gap260670.0 is actually running on qh04 with one RTX4090. Before submission,11 exact assets including8381129342-byte weights were fully SHA-checked, with dependencies/CLI and15792 cache identities verified. Historical same-configuration steady peak about8.4GB is scheduling evidence only. Native exactly reproduced old15-token/33stage/logits and captured17 full-token internal boundaries/about5.1MB with byte-exact observer logits/stages. Current448c771 Candidate is bootstrapping in the same allocation; old700275 provenance is separate. Accepted L1/L4 are reused. Totals remain42 complete/66 remaining. 260670.0 (qh04, one RTX4090) retained exact Native old inputs/33 stages/logits and fidelity of17 internal boundaries. Candidate was killed by the32GiB host cgroup at load_model, MaxRSS33524940KiB, before forward; this is neither a numerical failure nor proven GPU-VRAM OOM. 260700.0 (qh10, one RTX4090) reproduced the old Native public first Norm and captured actual aten GPU statistics. Half/float32 mean/rstd were identical; sequential affine math using those statistics differed in57 half elements, while a final IEEE FMA exactly reproduced all46080 float32/half outputs. 260711.0 (qh04, one RTX4090) preserved public output in the original kernel and readonly observer, fallback0. With actual Jittor statistics, a task-local FMA reduced58 half differences to3; Native statistics plus FMA gave0. All raw records were SHA-verified; diagnostic completion gives no official L2 credit. Minimal candidate33d0587 makes CUDA inference LayerNorm affine math use explicit FMA, retaining reduction and double-overflow fallback, with a public regression covering both row layouts/F16/F32. GPU validation and source publication remain open. 260745.0 is running on qh04, one RTX4090/64GiB host: four CUDA source regressions and public-operator hardgate first, then Candidate-only original15-token/FP16 model with Native260670.0 reused, followed by Source Core CUDA. Core/Smoke publication gates are not claimed passed. Totals remain42 complete/66 remaining. 260745.0 (qh04, one RTX4090) ended FAILED1:0: three existing CUDA regressions passed with zero skips. The new test failed its input-contrast assertion before output comparison; the original model and Source Core never started. Its coefficients did not expose the actual GPU rounding boundary. df9765b changes only new-test inputs; all assertions, production kernels and three existing tests are unchanged. CPU checks distinguish FMA/sequential rounding at four adjacent float32 normalizers. 260762.0 is actually running on qh04, one RTX4090/64GiB host, retrying only the new test and reusing the three passes; public-operator gate, original Candidate L2 and Source Core follow in the same allocation. Historical241060.0/241067.0 host peaks were48741112/48727848KiB with64GiB requested, confirming the earlier32GiB preset was insufficient. Totals remain42 complete/66 remaining; source GPU validation/publication remain open.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -778,14 +778,14 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Job": "260745",
-        "Step": "260745.0",
+        "Job": "260762",
+        "Step": "260762.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
         "host_memory_GiB": 64,
-        "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-        "state": "RUNNING_CUDA_GATES_THEN_CANDIDATE_ONLY_MODEL",
-        "Native_Step_reused": "260670.0",
+        "source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+        "state": "RUNNING_ONLY_NEW_FIXTURE_THEN_ORIGINAL_CANDIDATE",
+        "source_nodes_reused": 3,
         "official_acceptance": false,
         "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model"
       },
@@ -796,7 +796,12 @@
           "reason": "cgroup host OOM at load_model; not proven GPU OOM",
           "recovery": "Candidate-only sufficient host RAM;64GiB current retry"
         }
-      ]
+      ],
+      "host_RAM_basis": {
+        "requested_GiB": 64,
+        "historical_L1_MaxRSS_KiB": 48741112,
+        "historical_L4_MaxRSS_KiB": 48727848
+      }
     },
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
@@ -1271,7 +1276,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-13T00:39:14.101730+00:00",
+  "last_queue_update_UTC": "2026-12-13T00:55:51.455846+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1313,46 +1318,40 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260745",
-    "Step": "260745.0",
+    "Job": "260762",
+    "Step": "260762.0",
     "GPU_count": 1,
     "node": "cscg-qh04",
     "host_memory_GiB": 64,
-    "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-    "state": "RUNNING_CUDA_GATES_THEN_CANDIDATE_ONLY_MODEL",
-    "Native_Step_reused": "260670.0",
+    "source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+    "state": "RUNNING_ONLY_NEW_FIXTURE_THEN_ORIGINAL_CANDIDATE",
+    "source_nodes_reused": 3,
     "official_acceptance": false,
     "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model"
   },
   "latest_completed_diagnostic": {
-    "Step": "260711.0",
+    "Step": "260745.0",
     "GPU_count": 1,
     "node": "cscg-qh04",
-    "device": "RTX 4090",
-    "state": "JITTOR_ACTUAL_STATS_READONLY_FIDELITY_PASS_AFFINE_FMA_CAUSALITY_ESTABLISHED",
-    "slurm_state": "COMPLETED",
-    "exit_code": "0:0",
-    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "source_factory_SHA256": "ca32f2e0cce2192a2ae11e84f0ba8e65678d7f48c131df9a60581a66f526b04b",
-    "original_cuda_source_SHA256": "818221ed0e06e3f05ed3ce0e17ce556ef08bf4510be0f6ecfb2ed2b6ca9a6788",
-    "readonly_observer_byte_exact": true,
-    "public_vs_Native_different_elements": 58,
-    "FMA_only_vs_Native_different_elements": 3,
-    "Native_stats_plus_FMA_vs_Native_different_elements": 0,
-    "remaining_statistic_reduction_differences_not_fixed": true,
-    "task_local_interventions_only": true,
-    "production_source_changed_during_diagnostic": false,
-    "fallback_count": 0,
-    "verified_raw_files": 13,
-    "raw_bytes": 461280,
-    "raw_result_SHA256": "ce64697a9a1457cd6aa504ed3a47990f750b8fbce830751e46e6c639a2e46163",
-    "Native_Step_reused": "260700.0",
+    "device": "RTX4090",
+    "state": "THREE_EXISTING_CUDA_REGRESSIONS_PASS_NEW_FIXTURE_HAS_NO_ROUNDING_CONTRAST",
+    "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
+    "slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "existing_source_nodes_passed": 3,
+    "new_source_nodes_failed": 1,
+    "skipped": 0,
+    "first_error": "New regression input fails its own contrast assertion before comparing produced output; no originalmodel or Core tier started.",
+    "failed_node": "tests/backends/cuda/test_layer_norm_inference.py::TestLayerNormInference::test_affine_cancellation_keeps_one_float32_rounding",
+    "actual_model_started": false,
+    "public_fix_operator_started": false,
+    "source_Core_started": false,
+    "log_SHA256": "6f8c19b98ea38f95993870e2b234bfdb181d2f03ac548d87fcb86d7945dd167a",
     "official_acceptance": false,
     "A_complete": 42,
     "A_remaining": 66,
-    "next_source_candidate": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-    "source_candidate_GPU_validation": "PENDING",
-    "next_action": "Four CUDA source regressionnodes,patched publicoperator hardgate,then onlyCandidate fullmodel with64GiBhost;reuse Native260670.0;unchanged original dtype/input/tolerance"
+    "next_source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+    "next_scope": "Only repaired newfixture;reuse3passed nodes. Productionkernel unchanged; same original model/Native reuse afterward."
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,

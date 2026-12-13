@@ -343,6 +343,13 @@
       "Step": "260711.0",
       "GPU_count": 1,
       "state": "JITTOR_ACTUAL_STATS_READONLY_FIDELITY_PASS_AFFINE_FMA_CAUSALITY_ESTABLISHED"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-affine-fix-260745-terminal-20261213.json",
+      "SHA256": "55e2038e942b7c001e7dff76504fef0a23060710934c358003bac0736977000c",
+      "Step": "260745.0",
+      "GPU_count": 1,
+      "state": "THREE_EXISTING_CUDA_REGRESSIONS_PASS_NEW_FIXTURE_HAS_NO_ROUNDING_CONTRAST"
     }
   ],
   "source_publication": {
@@ -1863,7 +1870,7 @@
     },
     "inference_layernorm_affine_33d0587": {
       "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-      "state": "UNVALIDATED_GPU_GATES_RUNNING",
+      "state": "THREE_EXISTING_NODES_PASS_NEW_FIXTURE_RETRY_PENDING",
       "production_scope": "Only float32 affine rounding of CUDA inference block/warp kernels, tensor/scalar affine; reduction and double fallback unchanged",
       "evidence_Steps": [
         "260700.0",
@@ -1872,7 +1879,9 @@
       "new_public_regression": "two row layouts x F16/F32 near cancellation; four source nodes total with neighbors",
       "Core_Smoke_complete": false,
       "source_published": false,
-      "official_acceptance": false
+      "official_acceptance": false,
+      "followup_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+      "production_kernel_unchanged_in_followup": true
     }
   },
   "source_followups": {
@@ -2008,8 +2017,43 @@
       "node": "cscg-qh04",
       "host_memory_GiB": 64,
       "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
-      "state": "RUNNING_CUDA_GATES_THEN_CANDIDATE_ONLY_MODEL",
+      "state": "FAILED_NEW_FIXTURE_CONTRAST_THREE_EXISTING_NODES_PASS",
       "Native_Step_reused": "260670.0",
+      "official_acceptance": false
+    },
+    "260745": {
+      "Step": "260745.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "state": "THREE_EXISTING_CUDA_REGRESSIONS_PASS_NEW_FIXTURE_HAS_NO_ROUNDING_CONTRAST",
+      "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "existing_source_nodes_passed": 3,
+      "new_source_nodes_failed": 1,
+      "skipped": 0,
+      "first_error": "New regression input fails its own contrast assertion before comparing produced output; no originalmodel or Core tier started.",
+      "failed_node": "tests/backends/cuda/test_layer_norm_inference.py::TestLayerNormInference::test_affine_cancellation_keeps_one_float32_rounding",
+      "actual_model_started": false,
+      "public_fix_operator_started": false,
+      "source_Core_started": false,
+      "log_SHA256": "6f8c19b98ea38f95993870e2b234bfdb181d2f03ac548d87fcb86d7945dd167a",
+      "official_acceptance": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next_source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+      "next_scope": "Only repaired newfixture;reuse3passed nodes. Productionkernel unchanged; same original model/Native reuse afterward."
+    },
+    "current_affine_fix_v2": {
+      "Job": "260762",
+      "Step": "260762.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "host_memory_GiB": 64,
+      "source_commit": "df9765b517a59b15a77803d26c3160a3f5a54b55",
+      "state": "RUNNING_ONLY_NEW_FIXTURE_THEN_ORIGINAL_CANDIDATE",
+      "source_nodes_reused": 3,
       "official_acceptance": false
     }
   }
