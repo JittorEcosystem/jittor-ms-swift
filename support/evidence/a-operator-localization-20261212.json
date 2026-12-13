@@ -707,6 +707,31 @@
       "receipt": "desktop-A146-cls-lorab-operands-262807-terminal-20261214.json",
       "SHA256": "21d11b2c777a18efb36cb60e00625f7a8964c611274667868f3025b93feecfdd",
       "scope": "Verified diagnostic terminal; no new official credit"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-supported-boundaries-262822-terminal-20261214.json",
+      "SHA256": "72775d1b809b8665621e84718bcafe33f4735dde8dcf4821e62e9f6c56e9979a",
+      "scope": "Diagnostic/source-QA scope only; no official credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-lorab-G-upstream-audit-262807-20261214.json",
+      "SHA256": "a5301101ad97b51dc083c6dd1ef096f3499beba07ee12c2b3895641bd43b7b32",
+      "scope": "Diagnostic/source-QA scope only; no official credit"
+    },
+    {
+      "receipt": "desktop-A146-short-candidate-audit-20261214.json",
+      "SHA256": "ff5668fed164e7e886298cebe3d00ec743bfe56a735701fa29595e0ba4b4f8f6",
+      "scope": "Diagnostic/source-QA scope only; no official credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-parent-cotangent-upstream-submit-20261214.json",
+      "SHA256": "9ec20c43946e4f5de0c708c0008bca8625e9baad19d147d03689472e24797368",
+      "scope": "Diagnostic/source-QA scope only; no official credit"
+    },
+    {
+      "receipt": "desktop-A146-supported-source-qa-runtime-01b302a7f18a-20261214.json",
+      "SHA256": "01b302a7f18a8005981e0520770394367097ecdeef999e36900b6feef0c50ea2",
+      "scope": "Diagnostic/source-QA scope only; no official credit"
     }
   ],
   "source_publication": {
@@ -2270,7 +2295,16 @@
       "physical_GEMM_operand_identity_established": false,
       "no_original_path_operator_attribution": true
     },
-    "current_execution": null
+    "current_execution": {
+      "node_id": "tests/train/test_cls.py::test_llm",
+      "Job": "262859",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "purpose": "Compare actual parent output U and LoRA-B output G with five-arm full393 gates",
+      "official_acceptance": false
+    }
   },
   "qwen3": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
@@ -2366,15 +2400,7 @@
       "does_not_certify_current_parameters": true,
       "original_logit_BF16_tolerance_unchanged": true
     },
-    "current_execution": {
-      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Step": "262822.0",
-      "GPU_count": 1,
-      "node": "qh04",
-      "state": "RUNNING",
-      "purpose": "Supported-profile original13token boundary localization; strict own-output fidelity gate",
-      "official_acceptance": false
-    },
+    "current_execution": null,
     "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
@@ -2586,6 +2612,59 @@
       "max_abs": 0.34375,
       "requests_1_3_diverge_at_decode_step": 46,
       "full_L2_failed": true
+    },
+    "terminal_262822": {
+      "Step": "262822.0",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "own_reference_Step": "262792.0",
+      "Native_boundary_Step": "258466.0",
+      "own_reference_reproduced_both_arms": true,
+      "observer_byte_exact": true,
+      "parameter_count": 399,
+      "parameters_byte_exact": true,
+      "buffers_within_original_tolerance": true,
+      "embedding_and_blocks00_through09_byte_exact": true,
+      "first_differing_boundary": "block-10",
+      "first_differing_layer": {
+        "label": "block-10",
+        "byte_exact": false,
+        "different_values": 483,
+        "max_abs": 0.0078125,
+        "outside_original_dtype_tolerance": 85,
+        "outside_additional_guard": 0
+      },
+      "first_guard_failure_boundary": "block-12",
+      "actual_logits_to_keep": 1,
+      "actual_lm_head_input_shape": [
+        1,
+        1,
+        2560
+      ],
+      "fallback": 0,
+      "actual_CUDA_metadata_files": 6,
+      "Native_logits_comparison": {
+        "different_elements": 141458,
+        "max_abs": 0.34375,
+        "outside_predeclared_tolerance": 98280,
+        "outside_additional_guard": 103884,
+        "relative_L2": 0.024452693698185507,
+        "dtype_tolerance": {
+          "rtol": 0.016,
+          "atol": 1e-05
+        },
+        "additional_guard": {
+          "atol": 0.01,
+          "rtol": 0.01,
+          "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+        }
+      },
+      "no_concrete_operator_attributed": true
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -2724,14 +2803,18 @@
       "remaining_QA": {
         "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
         "Job": "262833",
-        "Step": null,
-        "GPU_count": null,
-        "requested_GPU_count": 1,
-        "state": "PENDING",
-        "purpose": "Remaining source QA only; retain NativeCore baseline failure",
+        "Step": "262833.0",
+        "GPU_count": 1,
+        "node": "qh06",
+        "state": "RUNNING",
+        "TorchCore": "234 passed, original ten-file single session",
+        "layout": "PASS",
+        "Structure_Smoke": "INCOMPLETE; follow current allocation",
         "official_acceptance": false
       },
-      "all_source_QA_green": false
+      "all_source_QA_green": false,
+      "Torch_Core_CUDA": "234 passed",
+      "layout": "PASS"
     }
   },
   "source_followups": {
@@ -4297,11 +4380,13 @@
     "current_execution": {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "Job": "262833",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "state": "PENDING",
-      "purpose": "Remaining source QA only; retain NativeCore baseline failure",
+      "Step": "262833.0",
+      "GPU_count": 1,
+      "node": "qh06",
+      "state": "RUNNING",
+      "TorchCore": "234 passed, original ten-file single session",
+      "layout": "PASS",
+      "Structure_Smoke": "INCOMPLETE; follow current allocation",
       "official_acceptance": false
     },
     "terminal_262355": {
