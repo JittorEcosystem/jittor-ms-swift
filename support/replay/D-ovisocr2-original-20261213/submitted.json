@@ -1,0 +1,9 @@
+{
+  "job": "261076",
+  "requested_gpus": 1,
+  "allocated_gpus": 0,
+  "step": null,
+  "submitted_utc": "2026-12-13T05:02:12.778641+00:00",
+  "official_node_id": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "raw_sbatch_output": "261076"
+}

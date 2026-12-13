@@ -1,0 +1,62 @@
+{
+  "source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/reward-transpose-silu-38696f73-20261211",
+  "core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+  "scope": "D-only confirmed implicit meta factory/ordered construction contexts; prior eight fixes unchanged",
+  "files": {
+    "backends/cuda/kernels/nn/layer_norm_cuda.py": {
+      "before_sha256": "f84bef413679c7bf44c1f7db12060f164db5ff6191bc9d60421ac31e50890994",
+      "after_sha256": "56ec1bfa5a12ad860d3e2deebf9f792ac56828ea2e7af605770f0691bee81cc6"
+    },
+    "src/bindings/pyjt/py_module_call.cc": {
+      "before_sha256": "fe42df4703f1b2417f30bd846da97dbeb4bc13f0f549d9f1ff5f75d203df0ed9",
+      "after_sha256": "fa8922ae36b1135af850981ad8639aa2b13956ccf250127126716ae9bbaf447b"
+    },
+    "compat/torch/nn_frontend.py": {
+      "before_sha256": "26cfb92c458e922afaa3309e80e20a35771d23dc3cfab41c62c1b65a5a112d85",
+      "after_sha256": "4bdc28b42678d8a3e4635b9b22964f6c2404d8f099b100ca45d8a96b9edfb224"
+    },
+    "python/jittor/build/compiler.py": {
+      "before_sha256": "d274b4072b94206e129e9450d05617e13fd2a5ce9174a16585adef4fff5e0cdf",
+      "after_sha256": "b29af55f7bdc3dc742c4b70c30a53224f24a79bcdffa941c368806e1f4325f44"
+    },
+    "src/bindings/pyjt/py_kernel_select.cc": {
+      "before_sha256": "4bb2a12460eb547ea46a28172ee70ce8a10d5874ba828c841ebee02cec0a7110",
+      "after_sha256": "eb029e0610b9fcfb9e3431feda2f51e42d570d54004fa2e5907eef4103757379"
+    },
+    "compat/torch/installers/nn/functional.py": {
+      "before_sha256": "72a451c6fcee12d87cb64953c3359ebe1d3a8a2010a2a0ae0ed69e0b2af13025",
+      "after_sha256": "89e5acc962274429f6e9820aece3fcc533b801a01de30d6013aebaad58e24380"
+    },
+    "compat/shim/resources/stubs/torchvision/__init__.py": {
+      "before_sha256": "50dc5310d1e068da5f747e9e35b36baa21414337d8a3c5f264fae6e6ea676875",
+      "after_sha256": "21e99e992b691d31c9b0cc73254817eb1876d17e03505d3c828ae54f64dd0169"
+    },
+    "backends/cuda/kernels/cublas/lt_linear_cuda.py": {
+      "before_sha256": "a33a4833d7334dc951d373be128198675c0f58cb265f6927742c9eec8fe7febb",
+      "after_sha256": "4950e0c20728b351f6943a1e8dbcf7c4ecc0fc75bf54101681f5a9231eb56db5"
+    },
+    "compat/torch/types.py": {
+      "before_sha256": "e65b0bf9aa79819dcc54a771ef8de9c18dd2d576a6c70b40d90b88c6d4bdf490",
+      "after_sha256": "13b861758f0fc9451d6be1e0e457561318b9883e9069f46ae1515e8cccdf4d54"
+    },
+    "compat/torch/installers/factories.py": {
+      "before_sha256": "b4b9f31b9e7907b34cb431d8f707740ad829ca71b23b5e6f03cb0401c0aab51f",
+      "after_sha256": "73f55223705349b40c666cac068854a20a6dba59ca82ca1e8264c1bbb7bd4f18"
+    },
+    "compat/torch/installers/tensor/__init__.py": {
+      "before_sha256": "0c660344fb35102b9630e9177d0c5e2fa1022ef566021bf76a39c7ff2dcd98ec",
+      "after_sha256": "7ae4dfb75101f8399c9aa62974e48e5af233cd1ca5ecf8ab59dbab0d6a10ed37"
+    }
+  },
+  "status": "confirmed_prepared_GPU_validation_pending",
+  "reused_owned_dtype_source": "a1a07b84eef858839c5ea838a4e1388330870edd",
+  "parent_r1": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-ln-bf16-38696f73-20261212-r1",
+  "parent_r2": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-ln-bf16-38696f73-20261212-r2",
+  "parent_r4": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-ln-bf16-38696f73-20261212-r4",
+  "interpolation_source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-runtime/jittor-shim-f6cb7346/compat/torch/installers/nn/functional.py",
+  "interpolation_source_SHA": "89e5acc962274429f6e9820aece3fcc533b801a01de30d6013aebaad58e24380",
+  "reused_LayerNorm_step": "258391.0",
+  "canonical_CPU_resize_source": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-runtime/jittor-shim-gotocrhf-exact-tv-f6cb7346/compat/shim/resources/stubs/torchvision/__init__.py",
+  "canonical_CPU_resize_source_sha256": "59dc3fc17a10728f7eee2a5d28ea349e87cca0d30e1582eac14f2b2150dc694e",
+  "parent_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-ln-bf16-linear-match-38696f73-20261212-r13"
+}

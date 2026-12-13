@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "GPU_used": 0,
+  "model_type": "qwen3_5",
+  "processor_class": "Qwen3VLProcessor",
+  "direct_CPU_pixel_shape": [
+    3224,
+    1536
+  ],
+  "direct_CPU_pixel_sha256": "b4daf75018099d5cf8e1f2aa2f473d2abf0e0ba061122dc02f131adbdad9a6c2",
+  "direct_CPU_pixel_is_diagnostic_not_injected": true,
+  "Conv3d_BF16_owned_constructor_passed": true,
+  "source_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+  "transformers": "5.13.0",
+  "transformers_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/__init__.py",
+  "qwen_vl_utils": "0.0.14",
+  "qwen_vl_utils_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-runtime/ovis-vision-deps-20261208/qwen_vl_utils/__init__.py",
+  "decord": "0.6.0",
+  "decord_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-runtime/ovis-vision-deps-20261208/decord/__init__.py",
+  "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+  "original_max_tokens": 4096,
+  "official_acceptance_credit": false,
+  "original_node_collected": true
+}
