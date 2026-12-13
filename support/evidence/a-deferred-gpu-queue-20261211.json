@@ -1041,7 +1041,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262464.0(qh04,one4090) reproduces each own full-model block2output byte-for-byte,with observer fidelity and ten exact FP16parameters per side. InputNorm and Q/K/Vprojections match;first sampled difference is one o_proj-input FP16value,max_abs1.9073486328125e-6. Model-free262554.0(qh04,one4090) completes0:0,reproduces original attention outputs,and proves identical post-RoPEQ/K,cacheK/V and GQA expansion. The first difference is one SDPAoutput value,with zero fallback and six verified UNFUSE_FMA CUDA units. Native also uses Flash2.8.3and five critical headers match current source bytes;this is source identity,not binary compiler-flag attestation. Step262496.0(qh04,one4090) completes CUDA block1and14-module fidelity gates,but a Native link nested inside a pre-created directory causes postprocessing FileNotFound and original JobFAILED1:0. Independent-directory array recovery completes without new GPU execution;retain the failure. QwenNorm/QKV/QKNorm and cos/sin match,one o_proj-input BF16value differs,and current post-rotationQ/Kare not sampled. A64.9MB/1115-file partial CUDA cache is copied verbatim and all SHAs verified;the separate retired Flash runtime binary is absent,so full relocatable cache support is not claimed. Single-axis262629.0 now runs on one actual4090on qh04:remove only use_fast_math,retain UNFUSE_FMA/SM89,original frozen SDPAinputs and tolerance,reuse Native/old-fast outputs,and require GPU input-transfer/own-repeat fidelity. Rebuild Flash independently without another original/full-model run. Production source is unchanged and no diagnostic earns official credit;A totals42complete/66remaining.",
+      "recorded_condition": "Step262629.0(qh04,one4090) completes0:0. Frozen Q/K/V GPU transfer and own repetition are byte-exact. Retaining UNFUSE_FMA/SM89 and removing only use_fast_math reproduces the Native SDPA output byte-for-byte:the previous single FP16difference is eliminated,with zero fallback and six actual CUDA units verified without fast_math. This covers only the frozen operator,not full-model or official L2acceptance. Follow-up262675.0 actually runs on one4090on qh04,using the same profile for the original15-token complete Candidate prefill and reusing Native261037and the admitted micro gate. Exact11assets,source patch,runtime,space,quota and duplicate checks pass offline;neither Native nor originalL1is rerun. The next Qwen contract verifies nine current input-boundary SHAs against existing Native,linking current262496and Native258519;current post-rotationQ/K remain uncaptured. Preparation uses no GPU. Production source and tolerance remain unchanged,no new official credit is granted,and A totals42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -1056,25 +1056,20 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262554.0",
+        "Step": "262629.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "COMPLETED",
-        "each_own_original_attention_output_byte_exact": true,
-        "observers_byte_exact": true,
-        "post_RoPE_QK_cache_KV_and_GQA_byte_exact": true,
-        "first_difference": "sdpa_output",
-        "different_values": 1,
-        "max_abs": 1.9073486328125e-06,
+        "exit_code": "0:0",
+        "frozen_original_QKV_byte_exact": true,
+        "own_repeat_byte_exact": true,
+        "Native_output_byte_exact": true,
+        "different_values": 0,
         "fallback_count": 0,
-        "actual_UNFUSE_FMA_CUDA_units": 6,
-        "all_raw_arrays_SHA_verified": true,
-        "optional_verbatim_cache_bytes": 64885444,
-        "optional_verbatim_cache_files": 1115,
-        "cache_all_file_SHA_verified": true,
-        "cache_relocatable_runtime_certified": false,
-        "cache_is_partial_CUDA_modules_and_metadata_only": true,
-        "Flash_runtime_binary_not_retained_in_this_snapshot": true,
+        "actual_cuda_units": 6,
+        "UNFUSE_FMA": true,
+        "use_fast_math": false,
+        "production_source_modified": false,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false
@@ -1093,17 +1088,18 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "Step": "262629.0",
+        "Step": "262675.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "RUNNING",
-        "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-        "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
+        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+        "profile": "UNFUSE_FMA without use_fast_math",
+        "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
-        "state": "FOLLOW_EXISTING_SDPA_COMPILE_PROFILE_DIAGNOSTIC",
-        "Step": "262629.0",
+        "state": "FOLLOW_EXISTING_FULL_PREFILL",
+        "Step": "262675.0",
         "requested_GPU_count": 1
       }
     },
@@ -1235,9 +1231,12 @@
         "L4_pass": false
       },
       "next_ready_diagnostic": {
-        "state": "FOLLOW_EXISTING_SDPA_COMPILE_PROFILE_DIAGNOSTIC",
-        "Step": "262629.0",
-        "requested_GPU_count": 1
+        "state": "CURRENT_ATTENTION_INPUT_CONTRACT_FROZEN_GPU_REPLAY_NOT_SUBMITTED",
+        "Native_reference_Step": "258519.0",
+        "Candidate_reference_Step": "262496.0",
+        "requested_GPU_count": 1,
+        "actual_Step": null,
+        "allocated_GPU_count": 0
       }
     },
     {
@@ -1658,8 +1657,8 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "ONE_SDPA_COMPILE_PROFILE_DIAGNOSTIC_RUNNING",
-    "Step": "262629.0",
+    "state": "ONE_PRECISE_FULL_PREFILL_DIAGNOSTIC_RUNNING",
+    "Step": "262675.0",
     "allocated_GPU_count": 1,
     "official_acceptance": false
   },
@@ -1776,12 +1775,13 @@
   },
   "active_diagnostics": [
     {
-      "Step": "262629.0",
+      "Step": "262675.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-      "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
+      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "profile": "UNFUSE_FMA without use_fast_math",
+      "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
       "official_acceptance": false
     }
   ]

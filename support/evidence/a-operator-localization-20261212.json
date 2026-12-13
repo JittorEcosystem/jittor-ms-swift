@@ -627,6 +627,26 @@
       "receipt": "desktop-A146-nemotron-sdpa-precise-submit-20261214.json",
       "SHA256": "e029afaf41b0eb571815d8b8a37bbcea1ae63bb09dbcae1a6d578115c85a0c2b",
       "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-sdpa-precise-262629-terminal-20261214.json",
+      "SHA256": "c791a40df11d30369ed77acfdc1a4b7a3501c518f7025a3429cc030dd4401b3e",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-precise-prefill-runtime-a3981464179a-20261214.json",
+      "SHA256": "a3981464179acf59440505656cb29730f3e0e081101bcd75ae598af8ef26462e",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-precise-prefill-submit-20261214.json",
+      "SHA256": "390c2daa581b2859974a36dde37cedf752d40573403cb3759276554cba2ac97e",
+      "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "qwen3-current-attention-core-contract-20261214.json",
+      "SHA256": "daef955b9aec681166ebd9c3d3da6d3fd26bc91ef0c5dc0807d6bc5696f5c019",
+      "scope": "Diagnostic/preparation only,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2383,6 +2403,15 @@
       "official_acceptance": false,
       "L2_pass": false,
       "L4_pass": false
+    },
+    "current_attention_input_contract": {
+      "SHA256": "daef955b9aec681166ebd9c3d3da6d3fd26bc91ef0c5dc0807d6bc5696f5c019",
+      "Native_reference_Step": "258519.0",
+      "Candidate_reference_Step": "262496.0",
+      "equal_input_boundaries": 9,
+      "post_RoPE_QK_current_not_sampled": true,
+      "GPU_used": false,
+      "official_acceptance": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -4062,12 +4091,13 @@
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
     "current_execution": {
-      "Step": "262629.0",
+      "Step": "262675.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
-      "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
+      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "profile": "UNFUSE_FMA without use_fast_math",
+      "scope": "Full15token Candidate prefill;reuse Native261037 and admitted micro262629",
       "official_acceptance": false
     },
     "terminal_262355": {
@@ -4193,6 +4223,25 @@
         }
       },
       "audit_is_source_only_not_binary_flags_attestation": true
+    },
+    "terminal_262629": {
+      "Step": "262629.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "frozen_original_QKV_byte_exact": true,
+      "own_repeat_byte_exact": true,
+      "Native_output_byte_exact": true,
+      "different_values": 0,
+      "fallback_count": 0,
+      "actual_cuda_units": 6,
+      "UNFUSE_FMA": true,
+      "use_fast_math": false,
+      "production_source_modified": false,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
     }
   },
   "train_eval": {
