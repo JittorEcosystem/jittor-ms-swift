@@ -364,6 +364,13 @@
       "Step": "260806.0",
       "GPU_count": 1,
       "state": "NATIVE_ORIGINAL_TRAIN_EVAL_L1_L3_SIDE_ACCEPTED_CANDIDATE_OPEN"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-affine-fix-v3-260775-terminal-20261213.json",
+      "SHA256": "712b46e353581c6d569ed45c0aa11377434a9a27ba451d99762f1427467c0a31",
+      "Step": "260775.0",
+      "GPU_count": 1,
+      "state": "MODEL_L2_FAILED_TORCH_CORE234_PASS_NATIVE_KNOWN_FALLBACK_TEST_FAIL"
     }
   ],
   "source_publication": {
@@ -1907,7 +1914,13 @@
         "xfailed": 2
       },
       "Native_Core_failure": "Unchanged test_array_migrate requests CPU-only jt.code while backend_fallback=error; prior baseline issue retained",
-      "Torch_Core_state": "RUNNING"
+      "Torch_Core_state": "234_PASS",
+      "Torch_Core_counts": {
+        "passed": 234,
+        "failed": 0,
+        "skipped": 0
+      },
+      "Core_full_pass": false
     }
   },
   "source_followups": {
@@ -2182,7 +2195,7 @@
       "node": "cscg-qh04",
       "host_memory_GiB": 64,
       "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-      "state": "MODEL_QUALITY_FAIL_SOURCE_CORE_RUNNING",
+      "state": "MODEL_L2_FAILED_TORCH_CORE234_PASS_NATIVE_KNOWN_FALLBACK_TEST_FAIL",
       "source_nodes_reused": 4,
       "official_acceptance": false,
       "parameter_fingerprints_exact": true,
@@ -2190,7 +2203,58 @@
       "fallback_count": 0,
       "logits_over_tolerance": 47989,
       "logits_elements": 256000,
-      "comparison_SHA256": "9ad5b1ad4926ebeb47f4320f69a19f0652bddf668898df04567c66e9c61e7557"
+      "comparison_SHA256": "9ad5b1ad4926ebeb47f4320f69a19f0652bddf668898df04567c66e9c61e7557",
+      "Slurm_terminal": "FAILED1:0"
+    },
+    "260775": {
+      "Step": "260775.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "host_memory_GiB": 64,
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "state": "MODEL_L2_FAILED_TORCH_CORE234_PASS_NATIVE_KNOWN_FALLBACK_TEST_FAIL",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_Step_reused": "260670.0",
+      "parameter_fingerprints_exact": true,
+      "observer_logits_stages_byte_exact": true,
+      "fallback_count": 0,
+      "logits_over_tolerance": 47989,
+      "logits_elements": 256000,
+      "max_abs": 0.09375,
+      "first_sampled_bad_stage": 22,
+      "layer21_output_over_tolerance": 1,
+      "all_prior_layer21_internal_boundaries_over_tolerance": 0,
+      "comparison_SHA256": "9ad5b1ad4926ebeb47f4320f69a19f0652bddf668898df04567c66e9c61e7557",
+      "Candidate_result_SHA256": "68d82afc2f1a56760bca8791081a2a599b1f235485dd0ce1bd1966bb16af7fb8",
+      "targeted_dtype_source_nodes_passed": 1,
+      "prior_source_nodes_reused": 4,
+      "total_targeted_nodes_passed": 5,
+      "targeted_skips": 0,
+      "targeted_log_SHA256": "234a1bbd6c34e9c2db6802e09553e2fb958c645a3abb6a74295579c45c2041e4",
+      "Source_Core_Native": {
+        "passed": 130,
+        "failed": 1,
+        "skipped": 10,
+        "xfailed": 2
+      },
+      "Source_Core_Torch": {
+        "passed": 234,
+        "failed": 0,
+        "skipped": 0
+      },
+      "Source_Core_complete_pass": false,
+      "Source_Smoke_complete": false,
+      "Core_log_SHA256": "f0ff80cb8764586079d26ca8595f1ec5e4433ef19f3e32154c3ac7ed6b11d8ba",
+      "first_Source_Core_error": "Unchanged tests/core/test_array.py::TestArray::test_array_migrate creates CPU-only jt.code with CUDA preferred and backend_fallback=error; expected baseline policy conflict, not a new LayerNorm regression.",
+      "production_math_or_tolerance_relaxed": false,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "new_whole_node_acceptance": 0,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "next": "Keep failed original-bound L2; both residual adds match exact FP16 sums from saved arrays. Earliest same-input firstNorm remaining3differences tied to real reduction statistics;CPU Welford simulation is not actualCUDA evidence. Continue same-input minimal localization;do not rerun passed L1/L4 or infer addition defect. SourceSmoke/publication still pending."
     }
   },
   "train_eval": {
@@ -2255,6 +2319,18 @@
       "A_remaining": 66
     },
     "Candidate_original_pending": true,
-    "acceptance_counter_changed": false
+    "acceptance_counter_changed": false,
+    "current_Candidate": {
+      "Job": "260840",
+      "Step": "260840.0",
+      "GPU_count": 1,
+      "device": "RTX4090",
+      "host_memory_GiB": 64,
+      "state": "ORIGINAL_CANDIDATE_RUNNING_INDEPENDENT_CACHE",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_reused_Step": "260806.0",
+      "payload_manifest_SHA256": "7d4f69ec3072ed835ca02ed6e2c273a8d07bf32bfae239a38febe2c8a0232ac2",
+      "official_acceptance": false
+    }
   }
 }
