@@ -177,8 +177,16 @@
     "runtime_ELF_preserved": false,
     "build_metadata_preserved": false,
     "cache_reuse_certified": false,
-    "artifact_preservation": "Unclosed: full compiled-cache.tar.gz member audit found zero ordinary torch_extensions/metadata/shared_objects members; the current runtime ELF and bridge still require separate collection in a later actual allocation.",
-    "all_kernels_strict_math_not_claimed": true
+    "artifact_preservation": "Runtime ELF and bridge were not preserved. The subsequent same-node archival Step262663.0 could not see the original runtime build directory and did not recover them; recovery is not guaranteed. Any future fresh build must archive its runtime artifacts before its allocation ends.",
+    "all_kernels_strict_math_not_claimed": true,
+    "subsequent_preservation_attempt": {
+      "actual_step": "262663.0",
+      "same_execution_node": true,
+      "original_runtime_build_directory_visible": false,
+      "recovered": false,
+      "recovery_guaranteed": false,
+      "scope": "Artifact-preservation facts only; no numerical diagnostics or acceptance added."
+    }
   },
   "archive": {
     "name": "dc-missing-components-v1-262624",

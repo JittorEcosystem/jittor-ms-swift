@@ -12,7 +12,7 @@
 
 原生 Jittor LayerNorm 重复性测试覆盖 4 种尺寸、tensor／scalar affine 和每配置 4 次运行，对照独立 NumPy FP64 参考，原容差 `.01/.01`；极值测试保持有限 BF16 输出及原容差。测试名中的 double fallback 指既有数值算术路径，不能与 backend fallback 计数混同。
 
-FA2 原测试的显式 SRC 路由优先于 MODULE，实际从当前源码重新编译后通过，原 pytest 耗时 532.903 秒；不是旧 ELF 复用或性能 L4。编译缓存 tar 的完整成员审计未找到普通 `torch_extensions`／metadata／shared_objects 成员。因此本记录仅声明原测试通过，**不声明当前运行 ELF 或构建 metadata 已保全，也不认证缓存重用**；运行 ELF 与 bridge 的保全链仍待后续真实分配补齐。该项不是 PyTorch 外部 flash_attn 验收，也不扩展为其他 head、dtype、全部内核 strict 策略或整模型训练。
+FA2 原测试的显式 SRC 路由优先于 MODULE，实际从当前源码重新编译后通过，原 pytest 耗时 532.903 秒；不是旧 ELF 复用或性能 L4。编译缓存 tar 的完整成员审计未找到普通 `torch_extensions`／metadata／shared_objects 成员。因此本记录仅声明原测试通过，**不声明当前运行 ELF 或构建 metadata 已保全，也不认证缓存重用**；运行 ELF 与 bridge 未保全；后续同节点分配的归档 Step `262663.0` 未能看到原运行构建目录，未恢复这些资产，不保证恢复。今后若重新构建，必须在原分配结束前归档运行资产。该项不是 PyTorch 外部 flash_attn 验收，也不扩展为其他 head、dtype、全部内核 strict 策略或整模型训练。
 
 | 精确原 node ID |
 |---|
