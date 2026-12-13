@@ -244,7 +244,8 @@
         "tests/test_align/test_template/test_video.py::test_qwen2_vl",
         "tests/test_align/test_template/test_video.py::test_ovis2_5",
         "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
-        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni"
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+        "tests/test_align/test_template/test_vision.py::test_deepseek_vl"
       ]
     },
     "G": {

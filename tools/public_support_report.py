@@ -288,7 +288,7 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2'}:
         raise ValueError('Invalid official unit inventory')
     batches = load_records()['batches']
     existing_cuda = {
@@ -308,6 +308,18 @@ def inputs():
         if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
             raise ValueError('Missing reviewed CUDA unit evidence: ' + evidence)
         existing_cuda.add(nodeid)
+    seen_l2 = set()
+    for record in registry['unit_tests']['additional_cuda_l2']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA L2 record')
+        nodeid = record['nodeid']
+        source, separator, _ = nodeid.partition('::')
+        if not separator or not source.startswith('tests/') or source not in pinned_sources or nodeid in seen_l2:
+            raise ValueError('Invalid or duplicate supplemental CUDA L2 node: ' + nodeid)
+        evidence = record['evidence'].split('#', 1)[0]
+        if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
+            raise ValueError('Missing reviewed CUDA L2 evidence: ' + evidence)
+        seen_l2.add(nodeid)
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for device,record in row['devices'].items():
@@ -347,6 +359,7 @@ def unit_totals(unit):
     for level in ('L1','L2','L3','L4'):
         total[level]=sum(x['cuda'][level] for x in cats)
     total['L1'] += len(unit['additional_cuda_l1'])
+    total['L2'] += len(unit['additional_cuda_l2'])
     return total
 
 
@@ -677,6 +690,12 @@ def unit_lines(registry,lock,english):
             evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
         lines.append('- `' + record['nodeid'] + '` · ['
                      + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+    for record in unit['additional_cuda_l2']:
+        evidence = record['evidence']
+        if english and evidence.endswith('.md'):
+            evidence = evidence[:-3] + '.en.md'
+        lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
+                     + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
     topk_file = 'c-topk4-cuda-20261208.en.md' if english else 'c-topk4-cuda-20261208.md'
     lines += ['<a id="c-topk4-cuda-20261208"></a>', '', '### ' + ('Group C: four top-k CUDA output-device cases' if english else 'C 组：4 项 top-k CUDA 输出设备配置'), '', ('Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + topk_file + ')', '']
     merged_file = 'c-merged-linear-cuda-20261208.en.md' if english else 'c-merged-linear-cuda-20261208.md'

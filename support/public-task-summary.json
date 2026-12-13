@@ -330,6 +330,12 @@
         "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
         "evidence": "support/evidence/d-got-ocr-hf-original-cuda-20261213.md"
       }
+    ],
+    "additional_cuda_l2": [
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
+        "evidence": "support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md"
+      }
     ]
   },
   "tasks": {
