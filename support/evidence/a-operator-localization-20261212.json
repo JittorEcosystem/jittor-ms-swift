@@ -448,6 +448,13 @@
       "Step": "262128.0",
       "GPU_count": 1,
       "scope": "Terminal own-reference attention replay and18/18source registry assertions;no official credit"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-sdpa-route-submit-20261213.json",
+      "SHA256": "484eb51f9fb7cc9254993080ca1e00992dd321e2598d22a4f056b39f6a6dbce7",
+      "Step": "262160.0",
+      "GPU_count": 1,
+      "scope": "Actual-running SDPA backend identity diagnostic,terminal pending"
     }
   ],
   "source_publication": {
@@ -3489,6 +3496,18 @@
       "Source_gradient_registry_passed": 18,
       "Source_gradient_registry_skipped": 0,
       "source_registry_log_SHA256": "0a485f4fef75117fe47211fccd89ad1de8f566c8f16fc9ba36b39dbeea9b8231"
+    },
+    "262160_dispatch": {
+      "Job": "262160",
+      "Step": "262160.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "device": "RTX4090",
+      "CUDA_NVML_UUID_matched": true,
+      "state": "RUNNING",
+      "official_acceptance": false,
+      "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
+      "source_registry18pass_reused_Step": "262128.0"
     }
   },
   "train_eval": {

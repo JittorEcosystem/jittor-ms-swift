@@ -1231,15 +1231,23 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "state": "TERMINAL",
-        "Step": "262128.0",
-        "GPU_count": 1
+        "Job": "262160",
+        "Step": "262160.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "device": "RTX4090",
+        "CUDA_NVML_UUID_matched": true,
+        "state": "RUNNING",
+        "official_acceptance": false,
+        "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
+        "source_registry18pass_reused_Step": "262128.0"
       },
       "next_ready_diagnostic": {
         "name": "Actual SDPA route profiling and isolated Native backend comparison",
         "requested_GPU_count": 1,
-        "submitted": false,
-        "official_acceptance": false
+        "submitted": true,
+        "official_acceptance": false,
+        "offline_preflight_pass": true
       }
     },
     {
@@ -1757,8 +1765,16 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TERMINAL_NEXT_SDPA_ROUTE_PREFLIGHT",
-    "GPU_count": 0
+    "Job": "262160",
+    "Step": "262160.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "device": "RTX4090",
+    "CUDA_NVML_UUID_matched": true,
+    "state": "RUNNING",
+    "official_acceptance": false,
+    "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
+    "source_registry18pass_reused_Step": "262128.0"
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
