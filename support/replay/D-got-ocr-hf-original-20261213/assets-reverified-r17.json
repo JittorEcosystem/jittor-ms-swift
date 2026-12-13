@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "GPU_used": 0,
+  "recorded_utc": "2026-12-13T03:16:00.285675+00:00",
+  "model_assets": {
+    "model.safetensors": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/model.safetensors",
+      "bytes": 1121114488,
+      "sha256": "6175ac7868a4e75735f5d59f78c465081ad3427eb4f312d072a0f1d16b333ba4"
+    },
+    "config.json": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/config.json",
+      "bytes": 608,
+      "sha256": "cbe8aacd6cd84a2d58eafcd0045c6ac40e02e3a448f24b8cee51cc81d8bdccf2"
+    },
+    "tokenizer.json": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/tokenizer.json",
+      "bytes": 18702549,
+      "sha256": "36b382a3c48c9a143c30139dac6c8230ddfb0b46a3dc43082af6052abe99d9de"
+    }
+  },
+  "image": {
+    "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/got-ocr-hf-media/ocr.png",
+    "sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+    "bytes": 626604
+  },
+  "original_assertion_characters": 200,
+  "original_source_head": "5562a754f173e8fcae62299413b9e8fa0e249517",
+  "official_snapshot": "ff512877",
+  "test_overlay_sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5"
+}

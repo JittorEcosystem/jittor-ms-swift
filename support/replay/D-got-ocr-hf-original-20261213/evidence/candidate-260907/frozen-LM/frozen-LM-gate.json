@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "diagnostic_only": true,
+  "official_acceptance_credit": false,
+  "step": "260907.0",
+  "actual_gpus": 1,
+  "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+  "original_native_reference": "259729.0;first-prefill bitwise replay of original248066 configuration",
+  "input_RMS_and_QKV_exact": true,
+  "RoPE_nonconstant_and_maxabs_below0p01": true,
+  "first_native_token_restored": 102335,
+  "next": "Unchanged original128token OCR pytest assertion in same allocation"
+}

@@ -1,0 +1,94 @@
+--- a/compat/torch/types.py
++++ b/compat/torch/types.py
+@@ -335,20 +335,22 @@
+     # `_initialize_missing_keys()` step never recomputes non-persistent buffers
+     # (e.g. RoPE inv_freq), leaving them as the `torch.empty_like` garbage that
+     # `_move_missing_keys_from_meta_to_device` wrote. We can't allocate real
+-    # meta tensors in jittor, but we can make the *meta* context observable: push
+-    # it on a thread-local stack so Var.device reports "meta" inside it. Tensors
+-    # are still really allocated (harmless -- real weights get loaded over them),
+-    # but transformers correctly skips the eager init. A meta block therefore
+-    # does not join the default-device stack.
++    # meta tensors in jittor. Factories therefore attach the existing observable
++    # meta mark to their new host-backed results. The ordered device-context
++    # stack includes meta so inner explicit CPU/CUDA contexts override it.
++    # Transformers can then skip eager initialization and correctly restore
++    # non-persistent buffers after real checkpoint loading.
+     # An *indexed* CUDA device context is not a no-op any more: torch's
+     # `with torch.device("cuda:1"):` makes device 1 the default new tensors
+     # are built on, and jittor now has a current device that means exactly
+     # that. A bare "cuda" still names the current device, so it stays a no-op.
+     def __enter__(self):
++        # All construction contexts share one ordered, thread-local stack.
++        # Meta is observable on newly created tensors, not existing tensors.
++        _default_device_stack().append(self)
+         if self.type == "meta":
+             _DEVICE_CTX_STACK.append(self)
+             return self
+-        _default_device_stack().append(self)
+         if self.type in ("cuda", "npu") and self.index is not None:
+             try:
+                 self._prev_index = int(jt.current_device())
+@@ -364,10 +366,9 @@
+         if self.type == "meta":
+             if _DEVICE_CTX_STACK and _DEVICE_CTX_STACK[-1] is self:
+                 _DEVICE_CTX_STACK.pop()
+-        else:
+-            stack = _default_device_stack()
+-            if stack and stack[-1] is self:
+-                stack.pop()
++        stack = _default_device_stack()
++        if stack and stack[-1] is self:
++            stack.pop()
+         prev = getattr(self, "_prev_index", None)
+         if prev is not None and prev >= 0:
+             try:
+--- a/compat/torch/installers/factories.py
++++ b/compat/torch/installers/factories.py
+@@ -17,7 +17,7 @@
+ import jittor as jt
+ import numpy as np
+ 
+-from ..types import _dtype_to_str
++from ..types import _dtype_to_str, active_device_context
+ from ..nested import _torch_register_leaf
+ from ..fidelity import Fidelity, register_fidelity
+ from ...diagnostics import EXPECTED, swallowed
+@@ -94,6 +94,10 @@
+             if isinstance(value, jt.Var):
+                 requested = "cuda" if value.is_cuda else "cpu"
+                 break
++    if requested is None:
++        # Like-factories retain their input device, including meta. Otherwise
++        # only a new factory result follows the active construction context.
++        requested = like.device if isinstance(like, jt.Var) else active_device_context()
+     meta = _is_meta_device_request(requested)
+     # torch's meta tensors carry shape/dtype only; Jittor has no meta backend,
+     # so the same contract `with torch.device("meta")` uses applies here: the
+--- a/compat/torch/installers/tensor/__init__.py
++++ b/compat/torch/installers/tensor/__init__.py
+@@ -524,9 +524,14 @@
+ 
+ 
+ def tensor(data, dtype=None, device=None, requires_grad=False, **kw):
++    from ...types import active_device_context
++    from ..factories import _is_meta_device_request
+     g = compatibility_owner(jt)
+     Var = g.Var
+-    with tensor_frontend(Var, device=device, like=data):
++    if device is None:
++        device = active_device_context()
++    meta = _is_meta_device_request(device)
++    with tensor_frontend(Var, device="cpu" if meta else device, like=data):
+         import numpy as _np
+         ds = _dtype_to_str(dtype)
+         numpy_dtypes = {"bool", "uint8", "int8", "int16", "int32", "int64",
+@@ -580,6 +585,8 @@
+         if requires_grad:
+             v.requires_grad_(True)
+             _torch_register_leaf(v)
++        if meta:
++            v._jittor_torch_meta = True
+         return v
+ 
+ 

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="448.316" timestamp="2026-12-13T11:29:26.398182" hostname="cscg-qh04"><testcase classname="frozen-job-source.test_vision_original" name="test_got_ocr_hf" time="448.261" /></testsuite></testsuites>
