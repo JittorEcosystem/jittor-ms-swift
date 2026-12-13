@@ -672,100 +672,34 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "260990.0",
+        "Step": "262807.0",
         "GPU_count": 1,
-        "node": "cscg-qh04",
-        "device": "RTX4090",
-        "slurm_state": "COMPLETED",
+        "state": "COMPLETED",
         "exit_code": "0:0",
-        "state": "ACTUAL_Q26_TEN_TENSORS_EXACT_FULL_GRADIENTS181_DIFFER_NO_OFFICIAL_CREDIT",
-        "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-        "uncommitted_LayerNorm_patch_unused_by_model": true,
-        "source_no_LayerNorm_assertion_passed": true,
-        "real_Trainer_microstep_backward_calls": 2,
-        "original_batch": 2,
-        "original_gradient_accumulation": 4,
-        "optimizer_updates": 0,
-        "original_full_248_steps_repeated": false,
-        "model_training": true,
-        "checkpoint_reentrant": true,
-        "restored_initial_parameters": 393,
-        "each_arm_gradients": 393,
-        "exact_gradient_records": 212,
-        "different_gradient_records": 181,
-        "different_by_layer": {
-          "25": 6,
-          "24": 7,
-          "23": 7,
-          "22": 7,
-          "21": 7,
-          "20": 7,
-          "19": 7,
-          "18": 7,
-          "17": 7,
-          "16": 7,
-          "15": 7,
-          "14": 7,
-          "13": 7,
-          "12": 7,
-          "11": 7,
-          "10": 7,
-          "9": 7,
-          "8": 7,
-          "7": 7,
-          "6": 7,
-          "5": 7,
-          "4": 7,
-          "3": 7,
-          "2": 7,
-          "1": 7,
-          "0": 7
-        },
-        "highest_layer_differing_parameters": [
-          "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
-          "base_model.model.model.layers.25.self_attn.k_proj.lora_B.default.weight",
-          "base_model.model.model.layers.25.self_attn.v_proj.lora_B.default.weight",
-          "base_model.model.model.layers.25.self_attn.o_proj.lora_B.default.weight",
-          "base_model.model.model.layers.25.mlp.gate_proj.lora_B.default.weight",
-          "base_model.model.model.layers.25.mlp.up_proj.lora_B.default.weight"
-        ],
-        "actual_second_reverse_attention_from_28_calls_tensors_byte_exact": [
-          "q",
-          "k",
-          "v",
-          "out",
-          "grad_out",
-          "stats",
-          "grad_q",
-          "grad_k",
-          "grad_v",
-          "bias"
-        ],
-        "actual_trace_position_interpreted_as_layer26": true,
-        "first_operator_root_established": false,
-        "full_training_observer_fidelity_pass": false,
-        "all_first_context_and_RNG_gates_exact": true,
-        "dropout_operator_or_masks_replaced": false,
-        "all_actual_matrices_and_original_tolerance_preserved": true,
-        "fallback_count": 0,
-        "archive_files": 815,
-        "archive_bytes": 77527953,
-        "archive_manifest_SHA256": "24f0bff572b4b33e6559a9b40a7e13cf57cc53698a543c4a67a1b0a8a4b84288",
-        "raw_result_SHA256": "487bf044a41546ce7dd307bee77eac17da05240cba4da0b5a02d4f756d333138",
-        "CPU_summary_SHA256": "f87fd7744bb74528777f964e28a55b874a470b7b3ff6368529544b2e838699d5",
-        "new_official_acceptance": false,
+        "terminal": true,
+        "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "A_complete": 42,
-        "A_remaining": 66,
-        "next": "Retain successful real trace,not a fidelity pass. All actual q26 attention inputs,stats and returned q/k/v gradients are stable in this observed pair;first different parameter gradients now lie in layer25. Do not blame q26 cuDNN or rerun synthetic dOut. Inspect actual nearer backward/accumulation boundaries and reference/observer context before source repair."
+        "scope": "Five-arm actual classification microstep LoRA-B X/G/local-dW",
+        "archive_files": 2319,
+        "archive_bytes": 211806500,
+        "all_archive_SHA_verified": true,
+        "full393_fidelity": false,
+        "unwrapped_controls_exact": false,
+        "observed_pair_full393_exact": 212,
+        "observed_pair_full393_different": 181,
+        "highest_sampled_first_difference": {
+          "name": "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+          "layer": 25,
+          "projection": "q_proj",
+          "first_sampled_difference": "G_hook_normalized",
+          "interpretation": "Same actual module X, different hook-normalized cotangent; trace upstream AD/scaling/cast boundary."
+        },
+        "local_to_leaf_exact": true,
+        "physical_GEMM_operand_identity_established": false,
+        "no_original_path_operator_attribution": true
       },
-      "current_execution": {
-        "state": "TERMINAL",
-        "Step": "260990.0",
-        "GPU_count": 1,
-        "current_job": null
-      }
+      "current_execution": null
     },
     {
       "node_id": "tests/train/test_embedding.py::test_embedding",
@@ -1056,28 +990,37 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262675.0",
-        "node": "qh04",
+        "Step": "262749.0",
         "GPU_count": 1,
-        "state": "COMPLETED",
-        "exit_code": "0:0",
-        "Native_reference_Step": "261037.0",
-        "full_15token_prefill_logits_shape": [
+        "state": "TIMEOUT",
+        "exit_code": "0:15",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "scope": "Nemotron original 15-token prefill through supported opt-in profile",
+        "Native_Step": "261037.0",
+        "logits_shape": [
           1,
           256000
         ],
-        "logits_Native_byte_exact": true,
-        "all33_saved_stage_outputs_Native_byte_exact": true,
-        "first_block_boundaries_Native_byte_exact": true,
-        "observer_byte_exact": true,
-        "parameter_fingerprints_exact": true,
-        "actual_Flash_hits": 64,
-        "fallback_count": 0,
-        "verified_UNFUSE_FMA_no_fast_math_CUDA_units": 6,
-        "production_source_modified": false,
-        "official_acceptance": false,
-        "L2_pass": false,
-        "L4_pass": false
+        "saved_stages_shape": [
+          33,
+          3072
+        ],
+        "all_logits_and_saved_stages_Native_byte_exact": true,
+        "parameter_and_observer_gates_pass": true,
+        "runtime_epoch_and_readonly_query_pass": true,
+        "NativeCore": {
+          "passed": 130,
+          "failed": 1,
+          "skipped": 10,
+          "xfailed": 2,
+          "baseline_failure": "test_array_migrate: CPU-only jt.code rejected in CUDA fallback-error session"
+        },
+        "TorchCore": "Started but incomplete at Slurm timeout; no completed-session acceptance",
+        "Structure_Smoke": "Not executed in this allocation",
+        "all_source_QA_green": false
       },
       "paused_resource_variants": [
         {
@@ -1094,11 +1037,12 @@
       },
       "current_execution": {
         "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "Step": "262749.0",
-        "node": "qh04",
-        "GPU_count": 1,
-        "state": "RUNNING",
-        "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+        "Job": "262833",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "state": "PENDING",
+        "purpose": "Remaining source QA only; retain NativeCore baseline failure",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
@@ -1205,27 +1149,34 @@
       ],
       "current_execution": {
         "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Step": "262734.0",
-        "node": "qh04",
+        "Step": "262822.0",
         "GPU_count": 1,
+        "node": "qh04",
         "state": "RUNNING",
-        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+        "purpose": "Supported-profile original13token boundary localization; strict own-output fidelity gate",
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262696.0",
+        "Step": "262792.0",
         "GPU_count": 1,
-        "node": "qh04",
         "state": "FAILED",
-        "exit_code": "1:0",
-        "first_error": "Observer required torch.bfloat16 literal; actual native Var returned bfloat16",
-        "warmup_original_262496_output_byte_exact": true,
-        "warmup_QK_Norm_byte_exact": true,
-        "actual_BF16_cuda0": true,
-        "precise_not_executed": true,
-        "old_failure_retained": true,
+        "exit_code": "21:0",
+        "terminal": true,
         "official_acceptance": false,
-        "L2_pass": false
+        "L2_pass": false,
+        "L4_pass": false,
+        "scope": "Supported-profile complete four-request Qwen3 trajectory",
+        "source_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+        "Native_Step": "257281.0",
+        "original_assertions_both_pass": true,
+        "parameter_count": 399,
+        "parameter_and_buffer_gates_pass": true,
+        "control_observed_fidelity_pass": true,
+        "first13token_prefill_outside_dtype_defaults": 98280,
+        "first13token_prefill_outside_additional_guard": 103884,
+        "max_abs": 0.34375,
+        "requests_1_3_diverge_at_decode_step": 46,
+        "full_L2_failed": true
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
@@ -1651,12 +1602,14 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "QWEN_PRECISE_REPAIR_AND_SUPPORTED_NEMOTRON_PROFILE_RUNNING",
+    "state": "QWEN_BOUNDARIES_RUNNING_SOURCE_QA_PENDING",
     "Steps": [
-      "262734.0",
-      "262749.0"
+      "262822.0"
     ],
-    "allocated_GPU_count": 2,
+    "Jobs": [
+      "262833"
+    ],
+    "allocated_GPU_count": 1,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1773,20 +1726,21 @@
   "active_diagnostics": [
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Step": "262734.0",
-      "node": "qh04",
+      "Step": "262822.0",
       "GPU_count": 1,
+      "node": "qh04",
       "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "purpose": "Supported-profile original13token boundary localization; strict own-output fidelity gate",
       "official_acceptance": false
     },
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Step": "262749.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "Job": "262833",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "purpose": "Remaining source QA only; retain NativeCore baseline failure",
       "official_acceptance": false
     }
   ]

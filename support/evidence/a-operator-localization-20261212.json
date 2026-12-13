@@ -682,6 +682,31 @@
       "receipt": "desktop-A146-nemotron-supported-profile-submit-20261214.json",
       "SHA256": "770ea5235a6f677dfa6b6e98966bd7f1a02595f97602843edbb18a39bf0f98cb",
       "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-current-attention-v2-262734-terminal-20261214.json",
+      "SHA256": "fcf802cc22f4161f41d879289af61f54be581efcdea7995629e34423a3b9d22f",
+      "scope": "Verified diagnostic terminal; no new official credit"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-supported-profile-262749-terminal-20261214.json",
+      "SHA256": "858accd03617807774623240bda56781822048720966b693b4b52ed7507012fd",
+      "scope": "Verified diagnostic terminal; no new official credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-checkpoint25-262768-terminal-20261214.json",
+      "SHA256": "556e54f62c7841d90e0bca40bba8624967b55c8688eda56df2866fb188f29ea9",
+      "scope": "Verified diagnostic terminal; no new official credit"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-supported-trajectory-262792-terminal-20261214.json",
+      "SHA256": "836657939558400c0acdebca7b70d319bd2016747174deb74c13660498e55eab",
+      "scope": "Verified diagnostic terminal; no new official credit"
+    },
+    {
+      "receipt": "desktop-A146-cls-lorab-operands-262807-terminal-20261214.json",
+      "SHA256": "21d11b2c777a18efb36cb60e00625f7a8964c611274667868f3025b93feecfdd",
+      "scope": "Verified diagnostic terminal; no new official credit"
     }
   ],
   "source_publication": {
@@ -2198,7 +2223,54 @@
       "other_Linear_paths_not_excluded": true,
       "GPU_used": false,
       "official_acceptance": false
-    }
+    },
+    "terminal_262768": {
+      "Step": "262768.0",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Five-arm actual classification microstep checkpoint25 boundaries",
+      "all_archive_SHA_verified": true,
+      "archive_files": 2001,
+      "full393_fidelity": false,
+      "unwrapped_controls_exact": false,
+      "q25_sampled_boundaries_exact": true,
+      "q25_local_to_leaf_exact": true,
+      "no_original_path_operator_attribution": true
+    },
+    "terminal_262807": {
+      "Step": "262807.0",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Five-arm actual classification microstep LoRA-B X/G/local-dW",
+      "archive_files": 2319,
+      "archive_bytes": 211806500,
+      "all_archive_SHA_verified": true,
+      "full393_fidelity": false,
+      "unwrapped_controls_exact": false,
+      "observed_pair_full393_exact": 212,
+      "observed_pair_full393_different": 181,
+      "highest_sampled_first_difference": {
+        "name": "base_model.model.model.layers.25.self_attn.q_proj.lora_B.default.weight",
+        "layer": 25,
+        "projection": "q_proj",
+        "first_sampled_difference": "G_hook_normalized",
+        "interpretation": "Same actual module X, different hook-normalized cotangent; trace upstream AD/scaling/cast boundary."
+      },
+      "local_to_leaf_exact": true,
+      "physical_GEMM_operand_identity_established": false,
+      "no_original_path_operator_attribution": true
+    },
+    "current_execution": null
   },
   "qwen3": {
     "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
@@ -2296,11 +2368,11 @@
     },
     "current_execution": {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Step": "262734.0",
-      "node": "qh04",
+      "Step": "262822.0",
       "GPU_count": 1,
+      "node": "qh04",
       "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "purpose": "Supported-profile original13token boundary localization; strict own-output fidelity gate",
       "official_acceptance": false
     },
     "terminal_262390": {
@@ -2472,6 +2544,48 @@
       "old_failure_retained": true,
       "official_acceptance": false,
       "L2_pass": false
+    },
+    "terminal_262734": {
+      "Step": "262734.0",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Qwen3 block1 attention core only",
+      "Native_Step": "258611.0",
+      "full_output_elements": 53248,
+      "Native_byte_exact": true,
+      "repeat_and_observer_exact": true,
+      "fallback": 0,
+      "actual_CUDA_units": 6,
+      "UNFUSE_FMA": true,
+      "use_fast_math": false,
+      "full_model_L2_not_established": true
+    },
+    "terminal_262792": {
+      "Step": "262792.0",
+      "GPU_count": 1,
+      "state": "FAILED",
+      "exit_code": "21:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Supported-profile complete four-request Qwen3 trajectory",
+      "source_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "Native_Step": "257281.0",
+      "original_assertions_both_pass": true,
+      "parameter_count": 399,
+      "parameter_and_buffer_gates_pass": true,
+      "control_observed_fidelity_pass": true,
+      "first13token_prefill_outside_dtype_defaults": 98280,
+      "first13token_prefill_outside_additional_guard": 103884,
+      "max_abs": 0.34375,
+      "requests_1_3_diverge_at_decode_step": 46,
+      "full_L2_failed": true
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -2603,7 +2717,21 @@
       "real_CUDA_and_Core_Structure_Smoke_pending": true,
       "source_branch_not_yet_published": true,
       "task_flags_monkeypatch": false,
-      "official_acceptance": false
+      "official_acceptance": false,
+      "supported_Nemotron_prefill_byte_exact": true,
+      "terminal_Step": "262749.0",
+      "terminal_state": "TIMEOUT",
+      "remaining_QA": {
+        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+        "Job": "262833",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "state": "PENDING",
+        "purpose": "Remaining source QA only; retain NativeCore baseline failure",
+        "official_acceptance": false
+      },
+      "all_source_QA_green": false
     }
   },
   "source_followups": {
@@ -4168,11 +4296,12 @@
     },
     "current_execution": {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-      "Step": "262749.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "Job": "262833",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "purpose": "Remaining source QA only; retain NativeCore baseline failure",
       "official_acceptance": false
     },
     "terminal_262355": {
@@ -4341,6 +4470,39 @@
       "official_acceptance": false,
       "L2_pass": false,
       "L4_pass": false
+    },
+    "terminal_262749": {
+      "Step": "262749.0",
+      "GPU_count": 1,
+      "state": "TIMEOUT",
+      "exit_code": "0:15",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "scope": "Nemotron original 15-token prefill through supported opt-in profile",
+      "Native_Step": "261037.0",
+      "logits_shape": [
+        1,
+        256000
+      ],
+      "saved_stages_shape": [
+        33,
+        3072
+      ],
+      "all_logits_and_saved_stages_Native_byte_exact": true,
+      "parameter_and_observer_gates_pass": true,
+      "runtime_epoch_and_readonly_query_pass": true,
+      "NativeCore": {
+        "passed": 130,
+        "failed": 1,
+        "skipped": 10,
+        "xfailed": 2,
+        "baseline_failure": "test_array_migrate: CPU-only jt.code rejected in CUDA fallback-error session"
+      },
+      "TorchCore": "Started but incomplete at Slurm timeout; no completed-session acceptance",
+      "Structure_Smoke": "Not executed in this allocation",
+      "all_source_QA_green": false
     }
   },
   "train_eval": {
