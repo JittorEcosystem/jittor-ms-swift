@@ -597,6 +597,36 @@
       "receipt": "desktop-A146-nemotron-block2-extract-v1-failure-20261214.json",
       "SHA256": "0ca289afd16ee8d4a1fe7bd69cf91197b0d85e11e3fdeb4e97fd330715418c45",
       "scope": "Diagnostic/preparation only,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-isolated-block2-262464-terminal-20261214.json",
+      "SHA256": "44be4319015f2631cb2094b4bb1496dcff79e14edd62bc19e7e3237221fd5e02",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-block1-262496-recovered-20261214.json",
+      "SHA256": "928628a98652ee908dbbe07218fa7014eaa48a3583d3e2653760d503e702b244",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-block2-attention-262554-terminal-20261214.json",
+      "SHA256": "d791ad00bff62f568aa450609e15c838572b0de12aa9f89fc001c9e3f66fb813",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-Native-Candidate-Flash-source-audit-20261214.json",
+      "SHA256": "afa09419148ef8285361de820aaee630970b4c7aaea541d552f2bb76d555c75a",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-sdpa-precise-runtime-443a4127c75a-20261214.json",
+      "SHA256": "443a4127c75ae8e6e159d35000f8b0c1ecd9ccdff01190d197167c3aabb5d666",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-sdpa-precise-submit-20261214.json",
+      "SHA256": "e029afaf41b0eb571815d8b8a37bbcea1ae63bb09dbcae1a6d578115c85a0c2b",
+      "scope": "Diagnostic boundary or preparation,no official acceptance"
     }
   ],
   "source_publication": {
@@ -2202,11 +2232,10 @@
       "original_logit_BF16_tolerance_unchanged": true
     },
     "current_execution": {
+      "state": "TERMINAL_FAILED_POSTPROCESSING_RECOVERED",
       "Step": "262496.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "current_Job": null,
+      "allocated_GPU_count": 0,
       "official_acceptance": false
     },
     "terminal_262390": {
@@ -2324,6 +2353,33 @@
       "first_differing_boundary": "block-01",
       "embedding_and_block0_full_sequence_byte_exact": true,
       "original_assertions_executed": false,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
+    },
+    "terminal_262496_recovered": {
+      "Step": "262496.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "first_error": "Postprocessing Native symlink nested inside an existing empty native directory",
+      "CUDA_capture_completed": true,
+      "current_fullmodel_reference_reproduced_Step": "262443.0",
+      "Native_reference_reused_Step": "258519.0",
+      "all11_parameter_fingerprints_exact": true,
+      "observed_modules": 14,
+      "unobserved_and_observed_reference_byte_exact": true,
+      "offline_recovery_completed": true,
+      "new_GPU_for_recovery": false,
+      "Norm_QKV_and_QK_Norm_byte_exact": true,
+      "RoPE_cos_sin_byte_exact": true,
+      "current_transformed_QK_not_sampled": true,
+      "first_sampled_difference": "self_attn.o_proj input",
+      "different_values": 1,
+      "max_abs": 0.0001220703125,
+      "fallback_count": 0,
+      "original_failed_state_preserved": true,
       "official_acceptance": false,
       "L2_pass": false,
       "L4_pass": false
@@ -4006,11 +4062,12 @@
       "conclusion": "Build-mode hypothesis; actual CUDA validation is running, not a demonstrated repair."
     },
     "current_execution": {
-      "Step": "262464.0",
+      "Step": "262629.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
       "official_acceptance": false
     },
     "terminal_262355": {
@@ -4063,6 +4120,79 @@
       "official_acceptance": false,
       "L2_pass": false,
       "L4_pass": false
+    },
+    "terminal_262464": {
+      "Step": "262464.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "each_own_fullmodel_output_byte_exact": true,
+      "observers_byte_exact": true,
+      "each_10_runtime_FP16_parameters_exact": true,
+      "first_listed_difference": "o_proj_input",
+      "different_values": 1,
+      "max_abs": 1.9073486328125e-06,
+      "all_raw_arrays_SHA_verified": true,
+      "original_assertions_executed": false,
+      "official_acceptance": false,
+      "L2_pass": false
+    },
+    "terminal_262554": {
+      "Step": "262554.0",
+      "node": "qh04",
+      "GPU_count": 1,
+      "state": "COMPLETED",
+      "each_own_original_attention_output_byte_exact": true,
+      "observers_byte_exact": true,
+      "post_RoPE_QK_cache_KV_and_GQA_byte_exact": true,
+      "first_difference": "sdpa_output",
+      "different_values": 1,
+      "max_abs": 1.9073486328125e-06,
+      "fallback_count": 0,
+      "actual_UNFUSE_FMA_CUDA_units": 6,
+      "all_raw_arrays_SHA_verified": true,
+      "optional_verbatim_cache_bytes": 64885444,
+      "optional_verbatim_cache_files": 1115,
+      "cache_all_file_SHA_verified": true,
+      "cache_relocatable_runtime_certified": false,
+      "cache_is_partial_CUDA_modules_and_metadata_only": true,
+      "Flash_runtime_binary_not_retained_in_this_snapshot": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
+    },
+    "Native_Candidate_Flash_source_audit": {
+      "Native_Torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "Native_Flash_submodule_git": "e2743ab5b3803bb672b16437ba98a3b1d4576c50",
+      "Native_Flash_version": "2.8.3",
+      "critical_headers": {
+        "Native-softmax.h": {
+          "Native_SHA256": "77e70b8d0dbe72f459ced29199a554a0d1e0559cad2370a2e5b5f1fa5faf73f1",
+          "Candidate_SHA256": "77e70b8d0dbe72f459ced29199a554a0d1e0559cad2370a2e5b5f1fa5faf73f1",
+          "byte_exact": true
+        },
+        "Native-flash_fwd_launch_template.h": {
+          "Native_SHA256": "d9e9f4b92cb731d7955b514449e59b8e411bf7a0c929aafb454f2402d41fe976",
+          "Candidate_SHA256": "d9e9f4b92cb731d7955b514449e59b8e411bf7a0c929aafb454f2402d41fe976",
+          "byte_exact": true
+        },
+        "Native-utils.h": {
+          "Native_SHA256": "abc6d4c73522af35f6c31be3938830b9474f620d7c8083168d80dab226a0fdc9",
+          "Candidate_SHA256": "abc6d4c73522af35f6c31be3938830b9474f620d7c8083168d80dab226a0fdc9",
+          "byte_exact": true
+        },
+        "Native-flash_fwd_kernel.h": {
+          "Native_SHA256": "765dd3ef217bc9d79c9c0494ba52ea63767099be737c14604bec748d85f0dde3",
+          "Candidate_SHA256": "765dd3ef217bc9d79c9c0494ba52ea63767099be737c14604bec748d85f0dde3",
+          "byte_exact": true
+        },
+        "Native-kernel_traits.h": {
+          "Native_SHA256": "880a6f432613dc01979a605d304da75985f9ed34ff66f1f4ded85fc90b7047ac",
+          "Candidate_SHA256": "880a6f432613dc01979a605d304da75985f9ed34ff66f1f4ded85fc90b7047ac",
+          "byte_exact": true
+        }
+      },
+      "audit_is_source_only_not_binary_flags_attestation": true
     }
   },
   "train_eval": {

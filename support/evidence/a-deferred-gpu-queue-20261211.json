@@ -1041,7 +1041,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262423.0(qh04,one4090) completes0:0 with byte-exact own previous full-model outputs,observer fidelity and actual single-define build proof. Complete decoder0/1sequences match Native;block2already differs at283values,max_abs0.0001220703125,zero local0.01tolerance violations. Its last token matches,so prior last-token stage4is not the first complete-sequence difference. Block3starts with differing inputs and cannot identify the initial faulty operator. Full-model L2 still fails46256values. Step262443.0(qh06,one4090) completes the macro counterpart with399exact parameters,own-arm fidelity,original generated-buffer tolerance,six verified CUDA units and zero fallback. Qwen3complete embeddings/block0now match and the first difference moves to block1,but100143logits still exceed original BF16 limits,106217the additional guard,max_abs0.3125. No L2 credit or global production fix is claimed. Steps262464.0and262496.0each run on one actual4090 on qh04:isolated Nemo block2,and current Qwen block1reusing accepted Native258519,respectively. Each must first reproduce its own complete historical block output. Nemo offline extraction first stopped on an incorrect FP16-storage assumption;after verifying BF16storage,the original FP16runtime cast yields10parameters/about164MB,retaining failure and storage/runtime SHAs. Qwen reuses11existing checkpoint slice indices/about202MB without new weight copies. The4GiBsingle-block memory bound is conservative,not measured peak. No original L1replay,production-default math or tolerance change;A totals42complete/66remaining.",
+      "recorded_condition": "Step262464.0(qh04,one4090) reproduces each own full-model block2output byte-for-byte,with observer fidelity and ten exact FP16parameters per side. InputNorm and Q/K/Vprojections match;first sampled difference is one o_proj-input FP16value,max_abs1.9073486328125e-6. Model-free262554.0(qh04,one4090) completes0:0,reproduces original attention outputs,and proves identical post-RoPEQ/K,cacheK/V and GQA expansion. The first difference is one SDPAoutput value,with zero fallback and six verified UNFUSE_FMA CUDA units. Native also uses Flash2.8.3and five critical headers match current source bytes;this is source identity,not binary compiler-flag attestation. Step262496.0(qh04,one4090) completes CUDA block1and14-module fidelity gates,but a Native link nested inside a pre-created directory causes postprocessing FileNotFound and original JobFAILED1:0. Independent-directory array recovery completes without new GPU execution;retain the failure. QwenNorm/QKV/QKNorm and cos/sin match,one o_proj-input BF16value differs,and current post-rotationQ/Kare not sampled. A64.9MB/1115-file partial CUDA cache is copied verbatim and all SHAs verified;the separate retired Flash runtime binary is absent,so full relocatable cache support is not claimed. Single-axis262629.0 now runs on one actual4090on qh04:remove only use_fast_math,retain UNFUSE_FMA/SM89,original frozen SDPAinputs and tolerance,reuse Native/old-fast outputs,and require GPU input-transfer/own-repeat fidelity. Rebuild Flash independently without another original/full-model run. Production source is unchanged and no diagnostic earns official credit;A totals42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -1056,28 +1056,25 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262423.0",
+        "Step": "262554.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "COMPLETED",
-        "own_previous_full_outputs_byte_exact": true,
+        "each_own_original_attention_output_byte_exact": true,
         "observers_byte_exact": true,
-        "selected_block3_parameters_byte_exact": true,
-        "actual_UNFUSE_FMA_CUDA_units": 6,
-        "whole_block_outputs_byte_exact": {
-          "0": true,
-          "1": true,
-          "2": false,
-          "3": false
-        },
-        "first_full_sequence_different_block": 2,
-        "first_different_block_values": 283,
-        "first_different_block_max_abs": 0.0001220703125,
-        "first_different_block_over_retained_tolerance": 0,
-        "last_token_only_audit_is_insufficient": true,
-        "full_logit_over_tolerance": 46256,
+        "post_RoPE_QK_cache_KV_and_GQA_byte_exact": true,
+        "first_difference": "sdpa_output",
+        "different_values": 1,
+        "max_abs": 1.9073486328125e-06,
         "fallback_count": 0,
+        "actual_UNFUSE_FMA_CUDA_units": 6,
         "all_raw_arrays_SHA_verified": true,
+        "optional_verbatim_cache_bytes": 64885444,
+        "optional_verbatim_cache_files": 1115,
+        "cache_all_file_SHA_verified": true,
+        "cache_relocatable_runtime_certified": false,
+        "cache_is_partial_CUDA_modules_and_metadata_only": true,
+        "Flash_runtime_binary_not_retained_in_this_snapshot": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false
@@ -1096,16 +1093,17 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "Step": "262464.0",
+        "Step": "262629.0",
         "node": "qh04",
         "GPU_count": 1,
         "state": "RUNNING",
-        "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+        "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+        "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
-        "state": "ALREADY_SUBMITTED_DO_NOT_DUPLICATE",
-        "Step": "262464.0",
+        "state": "FOLLOW_EXISTING_SDPA_COMPILE_PROFILE_DIAGNOSTIC",
+        "Step": "262629.0",
         "requested_GPU_count": 1
       }
     },
@@ -1178,7 +1176,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Step262423.0(qh04,one4090) completes0:0 with byte-exact own previous full-model outputs,observer fidelity and actual single-define build proof. Complete decoder0/1sequences match Native;block2already differs at283values,max_abs0.0001220703125,zero local0.01tolerance violations. Its last token matches,so prior last-token stage4is not the first complete-sequence difference. Block3starts with differing inputs and cannot identify the initial faulty operator. Full-model L2 still fails46256values. Step262443.0(qh06,one4090) completes the macro counterpart with399exact parameters,own-arm fidelity,original generated-buffer tolerance,six verified CUDA units and zero fallback. Qwen3complete embeddings/block0now match and the first difference moves to block1,but100143logits still exceed original BF16 limits,106217the additional guard,max_abs0.3125. No L2 credit or global production fix is claimed. Steps262464.0and262496.0each run on one actual4090 on qh04:isolated Nemo block2,and current Qwen block1reusing accepted Native258519,respectively. Each must first reproduce its own complete historical block output. Nemo offline extraction first stopped on an incorrect FP16-storage assumption;after verifying BF16storage,the original FP16runtime cast yields10parameters/about164MB,retaining failure and storage/runtime SHAs. Qwen reuses11existing checkpoint slice indices/about202MB without new weight copies. The4GiBsingle-block memory bound is conservative,not measured peak. No original L1replay,production-default math or tolerance change;A totals42complete/66remaining.",
+      "recorded_condition": "Step262464.0(qh04,one4090) reproduces each own full-model block2output byte-for-byte,with observer fidelity and ten exact FP16parameters per side. InputNorm and Q/K/Vprojections match;first sampled difference is one o_proj-input FP16value,max_abs1.9073486328125e-6. Model-free262554.0(qh04,one4090) completes0:0,reproduces original attention outputs,and proves identical post-RoPEQ/K,cacheK/V and GQA expansion. The first difference is one SDPAoutput value,with zero fallback and six verified UNFUSE_FMA CUDA units. Native also uses Flash2.8.3and five critical headers match current source bytes;this is source identity,not binary compiler-flag attestation. Step262496.0(qh04,one4090) completes CUDA block1and14-module fidelity gates,but a Native link nested inside a pre-created directory causes postprocessing FileNotFound and original JobFAILED1:0. Independent-directory array recovery completes without new GPU execution;retain the failure. QwenNorm/QKV/QKNorm and cos/sin match,one o_proj-input BF16value differs,and current post-rotationQ/Kare not sampled. A64.9MB/1115-file partial CUDA cache is copied verbatim and all SHAs verified;the separate retired Flash runtime binary is absent,so full relocatable cache support is not claimed. Single-axis262629.0 now runs on one actual4090on qh04:remove only use_fast_math,retain UNFUSE_FMA/SM89,original frozen SDPAinputs and tolerance,reuse Native/old-fast outputs,and require GPU input-transfer/own-repeat fidelity. Rebuild Flash independently without another original/full-model run. Production source is unchanged and no diagnostic earns official credit;A totals42complete/66remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -1206,64 +1204,39 @@
         "257191.0"
       ],
       "current_execution": {
+        "state": "NO_CURRENT_JOB",
+        "allocated_GPU_count": 0
+      },
+      "latest_diagnostic": {
         "Step": "262496.0",
         "node": "qh04",
         "GPU_count": 1,
-        "state": "RUNNING",
-        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-        "official_acceptance": false
-      },
-      "latest_diagnostic": {
-        "Step": "262443.0",
-        "node": "qh06",
-        "GPU_count": 1,
-        "state": "COMPLETED",
-        "only_task_local_added_compile_define": "UNFUSE_FMA",
-        "actual_CUDA_units_verified": 6,
-        "own_two_arm_outputs_byte_exact": true,
-        "current_parameters_byte_exact": 399,
-        "generated_buffer_checks": {
-          "model.rotary_emb.inv_freq": {
-            "byte_exact": false,
-            "within_original_dtype_tolerance": true,
-            "different_values": 1,
-            "max_abs": 2.9103830456733704e-11,
-            "tolerance": {
-              "rtol": 1.3e-06,
-              "atol": 1e-05
-            },
-            "Native_SHA256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e",
-            "Candidate_SHA256": "237f29de846b16695ef069c176083c78546463c52700a6b1f24102ccc2ff93b2"
-          }
-        },
-        "Flash_hits": 72,
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "first_error": "Postprocessing Native symlink nested inside an existing empty native directory",
+        "CUDA_capture_completed": true,
+        "current_fullmodel_reference_reproduced_Step": "262443.0",
+        "Native_reference_reused_Step": "258519.0",
+        "all11_parameter_fingerprints_exact": true,
+        "observed_modules": 14,
+        "unobserved_and_observed_reference_byte_exact": true,
+        "offline_recovery_completed": true,
+        "new_GPU_for_recovery": false,
+        "Norm_QKV_and_QK_Norm_byte_exact": true,
+        "RoPE_cos_sin_byte_exact": true,
+        "current_transformed_QK_not_sampled": true,
+        "first_sampled_difference": "self_attn.o_proj input",
+        "different_values": 1,
+        "max_abs": 0.0001220703125,
         "fallback_count": 0,
-        "Native_comparison": {
-          "different_elements": 142234,
-          "max_abs": 0.3125,
-          "outside_predeclared_tolerance": 100143,
-          "outside_additional_guard": 106217,
-          "relative_L2": 0.024378775219849623,
-          "dtype_tolerance": {
-            "rtol": 0.016,
-            "atol": 1e-05
-          },
-          "additional_guard": {
-            "atol": 0.01,
-            "rtol": 0.01,
-            "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
-          }
-        },
-        "first_differing_boundary": "block-01",
-        "embedding_and_block0_full_sequence_byte_exact": true,
-        "original_assertions_executed": false,
+        "original_failed_state_preserved": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false
       },
       "next_ready_diagnostic": {
-        "state": "ALREADY_SUBMITTED_DO_NOT_DUPLICATE",
-        "Step": "262496.0",
+        "state": "FOLLOW_EXISTING_SDPA_COMPILE_PROFILE_DIAGNOSTIC",
+        "Step": "262629.0",
         "requested_GPU_count": 1
       }
     },
@@ -1685,8 +1658,9 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "TWO_ISOLATED_BLOCK_DIAGNOSTICS_RUNNING",
-    "allocated_GPU_count": 2,
+    "state": "ONE_SDPA_COMPILE_PROFILE_DIAGNOSTIC_RUNNING",
+    "Step": "262629.0",
+    "allocated_GPU_count": 1,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1802,19 +1776,12 @@
   },
   "active_diagnostics": [
     {
-      "Step": "262464.0",
+      "Step": "262629.0",
       "node": "qh04",
       "GPU_count": 1,
       "state": "RUNNING",
-      "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
-      "official_acceptance": false
-    },
-    {
-      "Step": "262496.0",
-      "node": "qh04",
-      "GPU_count": 1,
-      "state": "RUNNING",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+      "GPU_UUID": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+      "only_task_local_compile_change": "Remove use_fast_math; retain UNFUSE_FMA/SM89",
       "official_acceptance": false
     }
   ]
