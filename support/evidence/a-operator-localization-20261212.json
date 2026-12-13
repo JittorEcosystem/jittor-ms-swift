@@ -384,6 +384,27 @@
       "SHA256": "c9c872abc4882242404b99a9d2b050f21ae1cd78f0bc4f72ad43ac7924e51263",
       "Step": "260840.0",
       "scope": "post-run metadata collector only"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-welford-cuda-260886-terminal-20261213.json",
+      "SHA256": "b8f90a870786e2e3fc1769014b0837a64480f84c482cd7f522232f2cc9ab27cb",
+      "Step": "260886.0",
+      "GPU_count": 1,
+      "state": "FAILED_DIAGNOSTIC_NO_OFFICIAL_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-welford-cuda-v2-260900-terminal-20261213.json",
+      "SHA256": "c4babc812ced3cc820d3461b0b569325bb458d66f2fb8f67cedbf91cea4567bd",
+      "Step": "260900.0",
+      "GPU_count": 1,
+      "state": "FAILED_DIAGNOSTIC_NO_OFFICIAL_CREDIT"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-welford-cuda-v3-260914-terminal-20261213.json",
+      "SHA256": "f216fc149cba2930277ffbf994ce6b4cc8dcd13a4324f13f72c52b6ba07b75b8",
+      "Step": "260914.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT"
     }
   ],
   "source_publication": {
@@ -2275,6 +2296,155 @@
       "A_complete": 42,
       "A_remaining": 66,
       "next": "Keep failed original-bound L2; both residual adds match exact FP16 sums from saved arrays. Earliest same-input firstNorm remaining3differences tied to real reduction statistics;CPU Welford simulation is not actualCUDA evidence. Continue same-input minimal localization;do not rerun passed L1/L4 or infer addition defect. SourceSmoke/publication still pending."
+    },
+    "260886": {
+      "Step": "260886.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "FAILED_DIAGNOSTIC_NO_OFFICIAL_CREDIT",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "completed": false,
+      "phase": "welford_mode_1",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_Step_reused": "260700.0",
+      "public_old_FMA_byte_exact": true,
+      "public_vs_Native_different_elements": 3,
+      "variants": {},
+      "fallback_count": null,
+      "result_SHA256": "e2694944bc1892e37ef7b263836af7f86bc8ac13ce2899ad65c6b62ecaace99c",
+      "payload_manifest_SHA256": "4f898b7b37cdcca6705677fdfcb09b48cdfa64b0802d59fd897ff70bdd5617e4",
+      "raw_evidence_bytes": 92160,
+      "official_acceptance": false,
+      "production_source_changed": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "first_error": "Task-local custom CUDA declarations were placed in cuda_src and failed compilation before Welford execution; v2 moves declarations to cuda_header."
+    },
+    "260900": {
+      "Step": "260900.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "state": "FAILED_DIAGNOSTIC_NO_OFFICIAL_CREDIT",
+      "slurm_state": "FAILED",
+      "exit_code": "1:0",
+      "completed": false,
+      "phase": "welford_mode_1",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_Step_reused": "260700.0",
+      "public_old_FMA_byte_exact": true,
+      "public_vs_Native_different_elements": 3,
+      "variants": {},
+      "fallback_count": null,
+      "result_SHA256": "2aa16b4ce51a810ea80652777c6314923e8f0ccf6976fff4dbb430bedbb430d6",
+      "payload_manifest_SHA256": "2a3210443c1b85f3f88d5295e3d158965f865e841862c1ba1a776fb740334445",
+      "raw_evidence_bytes": 92160,
+      "official_acceptance": false,
+      "production_source_changed": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "first_error": "The v2 header contained Jittor scalar aliases outside their namespace; compilation failed before Welford execution. V3 keeps only plain-float helpers in the header."
+    },
+    "260914": {
+      "Step": "260914.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "completed": true,
+      "phase": "complete",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_Step_reused": "260700.0",
+      "public_old_FMA_byte_exact": true,
+      "public_vs_Native_different_elements": 3,
+      "variants": {
+        "1": {
+          "output_Native_byte_exact": true,
+          "output_Native_different_elements": 0,
+          "mean_Native_byte_exact": true,
+          "mean_Native_different_elements": 0,
+          "rstd_Native_byte_exact": true,
+          "rstd_Native_different_elements": 0,
+          "kernel_source_SHA256": "de1560c9373ff12366918e44d2b4294e01021d2c8e133d08a2988300bd56efa2"
+        },
+        "2": {
+          "output_Native_byte_exact": true,
+          "output_Native_different_elements": 0,
+          "mean_Native_byte_exact": true,
+          "mean_Native_different_elements": 0,
+          "rstd_Native_byte_exact": true,
+          "rstd_Native_different_elements": 0,
+          "kernel_source_SHA256": "258a4370fcecf85ce1a2c8e4f28f978b65535a602e4dc45e9157b6b0b3b44dc1"
+        }
+      },
+      "fallback_count": 0,
+      "result_SHA256": "a52209aef8bd0abd6bcb02b4ce82dea938aa8fe4158bda3ea817e2f1b58aa5f0",
+      "payload_manifest_SHA256": "58d6dd6a5cd82fa04eb3f57d0ea125210b1eef0ad805b609422848e12de7adaf",
+      "raw_evidence_bytes": 276720,
+      "official_acceptance": false,
+      "production_source_changed": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "first_error": null
+    },
+    "current_Welford_diagnostic": {
+      "Step": "260914.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT",
+      "slurm_state": "COMPLETED",
+      "exit_code": "0:0",
+      "completed": true,
+      "phase": "complete",
+      "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "Native_Step_reused": "260700.0",
+      "public_old_FMA_byte_exact": true,
+      "public_vs_Native_different_elements": 3,
+      "variants": {
+        "1": {
+          "output_Native_byte_exact": true,
+          "output_Native_different_elements": 0,
+          "mean_Native_byte_exact": true,
+          "mean_Native_different_elements": 0,
+          "rstd_Native_byte_exact": true,
+          "rstd_Native_different_elements": 0,
+          "kernel_source_SHA256": "de1560c9373ff12366918e44d2b4294e01021d2c8e133d08a2988300bd56efa2"
+        },
+        "2": {
+          "output_Native_byte_exact": true,
+          "output_Native_different_elements": 0,
+          "mean_Native_byte_exact": true,
+          "mean_Native_different_elements": 0,
+          "rstd_Native_byte_exact": true,
+          "rstd_Native_different_elements": 0,
+          "kernel_source_SHA256": "258a4370fcecf85ce1a2c8e4f28f978b65535a602e4dc45e9157b6b0b3b44dc1"
+        }
+      },
+      "fallback_count": 0,
+      "result_SHA256": "a52209aef8bd0abd6bcb02b4ce82dea938aa8fe4158bda3ea817e2f1b58aa5f0",
+      "payload_manifest_SHA256": "58d6dd6a5cd82fa04eb3f57d0ea125210b1eef0ad805b609422848e12de7adaf",
+      "raw_evidence_bytes": 276720,
+      "official_acceptance": false,
+      "production_source_changed": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "first_error": null
+    },
+    "current_Welford_source_candidate": {
+      "Job": "260935",
+      "Step": "260935.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "RUNNING_SOURCE_WELFORD_CANDIDATE_VALIDATION",
+      "source_base_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
+      "uncommitted_source_patch": true,
+      "math_file_SHA256": "4eb0f42ec8c4962d5bae648f80ad257a768110e6837d0d177f504c1f165eee7a",
+      "test_file_SHA256": "2c822565bc2dabe02e31d3cc4f3ec2e68776df8c2c48e069af75693c0d727ac0",
+      "payload_manifest_SHA256": "bbd2b721d6be290f3975f55719354995ca5a6997ad66ae01dfa1ce7d98a916a2",
+      "new_acceptance": false,
+      "Native_Step_reused": "260670.0",
+      "source_targeted_nodes": 5
     }
   },
   "train_eval": {
