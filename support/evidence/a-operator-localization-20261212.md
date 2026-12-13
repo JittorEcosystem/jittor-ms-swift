@@ -106,3 +106,5 @@ Nemo Welford诊断260886.0在qh04实际单4090失败：公开LayerNorm仍逐字�
 随后空间恢复：Home离线预检可用3979345920字节，已核冻结输入、原TF源码、匹配缓存和三文件源码快照。262128.0已在qh04实际使用1张RTX4090、CUDA/NVML UUID一致，正在独占scratch初始化后执行无模型注意力重放及梯度路由正式pytest；无权重加载或下载，各端证据预算4MiB。先前0字节是已解除的空间快照，不能将本次运行中状态计为通过。
 
 262128.0终态COMPLETED／0:0（qh04，1×4090）：两端无模型注意力重放均严格复现各自261037原输出，自身观察器保真；RoPE后Q/K、空缓存更新后的K/V及GQA展开后K/V全部逐字节一致，首差确定在SDPA输出174/46080个FP16值，max_abs=6.103515625e-05，该局部差异无值超过既有0.01容差。它解释首个算子边界，不等于整模型L2通过；33047个最终logits超容差的原失败保留。Candidate fallback0，每端1413120字节原件已核SHA。梯度参考路由正式pytest18项全过、零跳过，自有登记缺口已补；原Core／结构其他失败与Smoke未完成继续保留。下一步先核实际SDPA后端，Native默认路径必须复现原输出，再记录CPU profiler算子事件及受控后端差异；Candidate只读后端身份，不改数学或原测试。A完整42／剩余66。
+
+262160.0终态COMPLETED／0:0（qh04，1×4090）：Native CPU profiler确认默认aten::_scaled_dot_product_flash_attention，强制Flash逐字节复现默认输出；Candidate实际为_cudnn_fused_attention，Flash记录no_backend两次。Native强制cuDNN及Efficient两个输出均逐字节等于Candidate原输出，完整复现此前174值差异；两端自身参考、观察器均保真，fallback0。结论是本冻结输入的后端选择数值差异，不能据此把cuDNN实现判错。原L2最终logits失败保留、计数42完整／66剩余。已核现有Flash2.8.3的2595个源／头文件共55961516字节与旧SHA全部一致，FP16 hdim128源码齐备；下一步在独占环境启用现有公开可选Flash桥接器，比较同一冻结输入与原Native默认Flash，先不改生产数学，不重跑18项路由或五项归一化通过证据。

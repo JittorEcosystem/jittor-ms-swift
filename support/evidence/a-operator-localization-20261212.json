@@ -455,6 +455,20 @@
       "Step": "262160.0",
       "GPU_count": 1,
       "scope": "Actual-running SDPA backend identity diagnostic,terminal pending"
+    },
+    {
+      "receipt": "desktop-A146-nemotron-sdpa-route-262160-terminal-20261213.json",
+      "SHA256": "17180dd844a6002b0ca1c9ef46bfdf6f6f33f7317cb85776b0e8ec1f4c9c3af8",
+      "Step": "262160.0",
+      "GPU_count": 1,
+      "scope": "Actual runtime routes and controlledNativebackends;no official credit"
+    },
+    {
+      "receipt": "nemotron-sdpa-route-262160-offline-comparison.json",
+      "SHA256": "e9e2f6ea5d2479cde22738bc9f6136fe694fa326053027194800fcee1a530c9e",
+      "Step": "262160.0",
+      "GPU_count": 1,
+      "scope": "SHA-verified offline comparisons of controlled GPU outputs"
     }
   ],
   "source_publication": {
@@ -3508,6 +3522,109 @@
       "official_acceptance": false,
       "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
       "source_registry18pass_reused_Step": "262128.0"
+    },
+    "262160": {
+      "Step": "262160.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 42,
+      "A_remaining": 66,
+      "own_references_byte_exact": true,
+      "observers_byte_exact": true,
+      "fallback_count": 0,
+      "backend_comparison": {
+        "completed": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "Step": "262160.0",
+        "GPU_count": 1,
+        "Native_default_events": [
+          "aten::_flash_attention_forward",
+          "aten::_scaled_dot_product_flash_attention",
+          "aten::scaled_dot_product_attention"
+        ],
+        "Candidate_route": {
+          "last_native_fused_kernel": "jittor.backends.cuda.kernels.nn.cudnn_attention_cuda._cudnn_fused_attention",
+          "flash_stats": {
+            "hits": 0,
+            "misses": {
+              "no_backend": 2
+            },
+            "casts": {},
+            "backend": null
+          },
+          "route_cache_kernels": []
+        },
+        "isolated_Native_backends": {
+          "FLASH_ATTENTION": {
+            "supported": true,
+            "native_default": {
+              "byte_exact": true,
+              "different_elements": 0,
+              "max_abs": 0.0,
+              "over_retained_tolerance": 0
+            },
+            "candidate_default": {
+              "byte_exact": false,
+              "different_elements": 174,
+              "max_abs": 6.103515625e-05,
+              "over_retained_tolerance": 0
+            }
+          },
+          "CUDNN_ATTENTION": {
+            "supported": true,
+            "native_default": {
+              "byte_exact": false,
+              "different_elements": 174,
+              "max_abs": 6.103515625e-05,
+              "over_retained_tolerance": 0
+            },
+            "candidate_default": {
+              "byte_exact": true,
+              "different_elements": 0,
+              "max_abs": 0.0,
+              "over_retained_tolerance": 0
+            }
+          },
+          "EFFICIENT_ATTENTION": {
+            "supported": true,
+            "native_default": {
+              "byte_exact": false,
+              "different_elements": 174,
+              "max_abs": 6.103515625e-05,
+              "over_retained_tolerance": 0
+            },
+            "candidate_default": {
+              "byte_exact": true,
+              "different_elements": 0,
+              "max_abs": 0.0,
+              "over_retained_tolerance": 0
+            }
+          },
+          "MATH": {
+            "supported": true,
+            "native_default": {
+              "byte_exact": false,
+              "different_elements": 9235,
+              "max_abs": 0.000244140625,
+              "over_retained_tolerance": 0
+            },
+            "candidate_default": {
+              "byte_exact": false,
+              "different_elements": 9210,
+              "max_abs": 0.000244140625,
+              "over_retained_tolerance": 0
+            }
+          }
+        }
+      }
     }
   },
   "train_eval": {

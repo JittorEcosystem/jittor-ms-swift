@@ -1056,7 +1056,7 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Step": "262128.0",
+        "Step": "262160.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
         "state": "COMPLETED",
@@ -1067,155 +1067,96 @@
         "L4_pass": false,
         "A_complete": 42,
         "A_remaining": 66,
-        "comparison": {
+        "own_references_byte_exact": true,
+        "observers_byte_exact": true,
+        "fallback_count": 0,
+        "backend_comparison": {
           "completed": true,
           "official_acceptance": false,
           "L2_pass": false,
           "L4_pass": false,
-          "Step": "262128.0",
+          "Step": "262160.0",
           "GPU_count": 1,
-          "boundaries": {
-            "q_before_rope": {
-              "shape": [
-                1,
-                24,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
+          "Native_default_events": [
+            "aten::_flash_attention_forward",
+            "aten::_scaled_dot_product_flash_attention",
+            "aten::scaled_dot_product_attention"
+          ],
+          "Candidate_route": {
+            "last_native_fused_kernel": "jittor.backends.cuda.kernels.nn.cudnn_attention_cuda._cudnn_fused_attention",
+            "flash_stats": {
+              "hits": 0,
+              "misses": {
+                "no_backend": 2
+              },
+              "casts": {},
+              "backend": null
             },
-            "k_before_rope": {
-              "shape": [
-                1,
-                8,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "v_before_cache": {
-              "shape": [
-                1,
-                8,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "q_after_rope": {
-              "shape": [
-                1,
-                24,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "k_after_rope": {
-              "shape": [
-                1,
-                8,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "k_after_cache": {
-              "shape": [
-                1,
-                8,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "v_after_cache": {
-              "shape": [
-                1,
-                8,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "k_after_repeat": {
-              "shape": [
-                1,
-                24,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "v_after_repeat": {
-              "shape": [
-                1,
-                24,
-                15,
-                128
-              ],
-              "byte_exact": true,
-              "different_elements": 0,
-              "max_abs": 0.0,
-              "over_retained_tolerance": 0
-            },
-            "sdpa_output": {
-              "shape": [
-                1,
-                24,
-                15,
-                128
-              ],
-              "byte_exact": false,
-              "different_elements": 174,
-              "max_abs": 6.103515625e-05,
-              "over_retained_tolerance": 0
-            },
-            "o_proj_input": {
-              "shape": [
-                1,
-                15,
-                3072
-              ],
-              "byte_exact": false,
-              "different_elements": 174,
-              "max_abs": 6.103515625e-05,
-              "over_retained_tolerance": 0
-            }
+            "route_cache_kernels": []
           },
-          "first_listed_difference": "sdpa_output"
-        },
-        "own_reference_byte_exact": true,
-        "observer_byte_exact": true,
-        "fallback_count": 0,
-        "raw_bytes_per_backend": 1413120,
-        "Source_gradient_registry_passed": 18,
-        "Source_gradient_registry_skipped": 0,
-        "source_registry_log_SHA256": "0a485f4fef75117fe47211fccd89ad1de8f566c8f16fc9ba36b39dbeea9b8231"
+          "isolated_Native_backends": {
+            "FLASH_ATTENTION": {
+              "supported": true,
+              "native_default": {
+                "byte_exact": true,
+                "different_elements": 0,
+                "max_abs": 0.0,
+                "over_retained_tolerance": 0
+              },
+              "candidate_default": {
+                "byte_exact": false,
+                "different_elements": 174,
+                "max_abs": 6.103515625e-05,
+                "over_retained_tolerance": 0
+              }
+            },
+            "CUDNN_ATTENTION": {
+              "supported": true,
+              "native_default": {
+                "byte_exact": false,
+                "different_elements": 174,
+                "max_abs": 6.103515625e-05,
+                "over_retained_tolerance": 0
+              },
+              "candidate_default": {
+                "byte_exact": true,
+                "different_elements": 0,
+                "max_abs": 0.0,
+                "over_retained_tolerance": 0
+              }
+            },
+            "EFFICIENT_ATTENTION": {
+              "supported": true,
+              "native_default": {
+                "byte_exact": false,
+                "different_elements": 174,
+                "max_abs": 6.103515625e-05,
+                "over_retained_tolerance": 0
+              },
+              "candidate_default": {
+                "byte_exact": true,
+                "different_elements": 0,
+                "max_abs": 0.0,
+                "over_retained_tolerance": 0
+              }
+            },
+            "MATH": {
+              "supported": true,
+              "native_default": {
+                "byte_exact": false,
+                "different_elements": 9235,
+                "max_abs": 0.000244140625,
+                "over_retained_tolerance": 0
+              },
+              "candidate_default": {
+                "byte_exact": false,
+                "different_elements": 9210,
+                "max_abs": 0.000244140625,
+                "over_retained_tolerance": 0
+              }
+            }
+          }
+        }
       },
       "paused_resource_variants": [
         {
@@ -1231,23 +1172,18 @@
         "historical_L4_MaxRSS_KiB": 48727848
       },
       "current_execution": {
-        "Job": "262160",
+        "state": "TERMINAL",
         "Step": "262160.0",
-        "GPU_count": 1,
-        "node": "cscg-qh04",
-        "device": "RTX4090",
-        "CUDA_NVML_UUID_matched": true,
-        "state": "RUNNING",
-        "official_acceptance": false,
-        "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
-        "source_registry18pass_reused_Step": "262128.0"
+        "GPU_count": 1
       },
       "next_ready_diagnostic": {
-        "name": "Actual SDPA route profiling and isolated Native backend comparison",
+        "name": "Existing publicFlash2.8.3FP16 on frozen input",
         "requested_GPU_count": 1,
-        "submitted": true,
-        "official_acceptance": false,
-        "offline_preflight_pass": true
+        "offline_preflight_pass": true,
+        "submitted": false,
+        "model_weight_load_bytes": 0,
+        "model_download_bytes": 0,
+        "official_acceptance": false
       }
     },
     {
@@ -1765,16 +1701,8 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "262160",
-    "Step": "262160.0",
-    "GPU_count": 1,
-    "node": "cscg-qh04",
-    "device": "RTX4090",
-    "CUDA_NVML_UUID_matched": true,
-    "state": "RUNNING",
-    "official_acceptance": false,
-    "payload_manifest_SHA256": "ffbcccb7a53976f606bf706f59e88d46cc5ac11b2346cdbb73a128a3a53e6549",
-    "source_registry18pass_reused_Step": "262128.0"
+    "state": "TERMINAL_NEXT_PUBLIC_FLASH_FP16_PREFLIGHT_PASS",
+    "GPU_count": 0
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
