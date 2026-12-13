@@ -1,0 +1,292 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "model_id": "OpenGVLab/InternVL3_5-1B-HF",
+  "original_checkpoint_SHA256": "11effd1da2fc0929957d56de4129d1e7d2aed044ea878d40bf83e95b63d38b39",
+  "candidate_stage_step": "262353.1",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "actual_runner_exit_code": 0,
+  "candidate_source_tree": "dc1870a50a69fe6df7e55cf8f96c2f7135e41aeb",
+  "source_kind": "private core/compat integration Git tree, not installable commit",
+  "installable_core_commit": null,
+  "default_install_certified": false,
+  "actual_core_SHA256": "746f2f652326253c162ed010d5f4ca70d84a54a403cc80c95eeb6ad74c7fbdd5",
+  "original_L1_reused": "259309.5; limited SDK/HF text consistency only, unchanged official credit",
+  "Native_reference_reused": "259411.1; no new Native GPU run",
+  "candidate": {
+    "complete": true,
+    "backend": "candidate",
+    "actual_step": "262353.1",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "dc1870a50a69fe6df7e55cf8f96c2f7135e41aeb",
+    "original_vision_config": {
+      "architectures": [
+        "InternVisionModel"
+      ],
+      "attention_bias": true,
+      "attention_dropout": 0.0,
+      "dropout": 0.0,
+      "hidden_act": "gelu",
+      "hidden_dropout_prob": 0.0,
+      "hidden_size": 1024,
+      "image_size": [
+        448,
+        448
+      ],
+      "initializer_factor": 0.1,
+      "initializer_range": 1e-10,
+      "intermediate_size": 4096,
+      "layer_norm_eps": 1e-06,
+      "layer_scale_init_value": 0.1,
+      "model_type": "internvl_vision",
+      "norm_type": "layer_norm",
+      "num_attention_heads": 16,
+      "num_channels": 3,
+      "num_hidden_layers": 24,
+      "patch_size": [
+        14,
+        14
+      ],
+      "projection_dropout": 0.0,
+      "torch_dtype": "bfloat16",
+      "use_absolute_position_embeddings": true,
+      "use_mask_token": false,
+      "use_mean_pooling": true,
+      "use_qk_norm": false
+    },
+    "matched_attention_implementation": "sdpa",
+    "original_default_route_not_independently_certified": true,
+    "original_parameter_tensors": 436,
+    "all_parameter_values_checkpoint_bitwise_verified": true,
+    "parameter_FP32_SHA256": "3f132f38c08d8bc8cc9637b346ec53770b8b530e8aca534b015097715519b492",
+    "original_no_buffers_preserved": true,
+    "original_actual_input_SHA256": "41c6cd5fbfa89bb4c5f63f9367912767a5de029452e4ada120952cd9f2ae903a",
+    "original_actual_output_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f",
+    "Native_original_final_bitwise_control": false,
+    "full_repeat_bitwise": true,
+    "max_abs_error": 57.375,
+    "outside_original_tolerance": 2562698,
+    "Native_embedding_branch": {
+      "existing_actual_Native_embedding_SHA256": "b2b74b353960c30953ca2ff1d2281ae448f451e249e198da955b56c65d282f58",
+      "whole_encoder_24_layers_preserved": true,
+      "max_abs_error": 0.0,
+      "outside_original_tolerance": 0,
+      "repeat_bitwise": true,
+      "Native_original_final_bitwise_control": true
+    },
+    "no_intermediate_hooks_or_retention": true,
+    "no_projector_or_language_tower": true,
+    "no_generation": true,
+    "official_credit": false,
+    "actual_core_SHA256": "746f2f652326253c162ed010d5f4ca70d84a54a403cc80c95eeb6ad74c7fbdd5",
+    "FA2_ELF_original_build_tree": "15a4e2fb8ce58c7429d75b57513870b40e50aa15",
+    "FA2_reuse_under_verified_ABI": true,
+    "selected_precision_variant": "fresh CUDA13 public UNFUSE_FMA + precise division",
+    "compiled_binary_certified_scope": "BF16 head64 noncausal forward only; other specs unverified",
+    "single_current_core_maps": true,
+    "packed_ELF_SHA256": "694d49de9dc147baba0ef44b7523c27edaf8e623d447cf93742ec83cfc6007ed",
+    "low_ELF_SHA256": "148351e6634a325bbb23e7301707d3996fa5eacc7ff05049f21c981c900f4ec1",
+    "actual_FA2_stats": {
+      "hits": 96,
+      "misses": {},
+      "casts": {}
+    }
+  },
+  "independent_numerical_verdict": {
+    "independently_recomputed": true,
+    "actual_step": "262353.1",
+    "actual_GPU_count": 1,
+    "actual_device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "dc1870a50a69fe6df7e55cf8f96c2f7135e41aeb",
+    "original_parameters": 436,
+    "all_parameter_values_verified": true,
+    "unchanged_atol": 0.01,
+    "unchanged_rtol": 0.01,
+    "Native_reference_reused": "259411.1",
+    "encoder24_on_sealed_Native_embedding_bitwise_PASS": true,
+    "wholepixel_to_tower_numeric_PASS": false,
+    "no_new_Native_GPU_baseline": true,
+    "no_official_L2_or_complete_node_credit": true,
+    "metrics": {
+      "first": {
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "elements": 5248000,
+        "bitwise_equal_including_signedzero": false,
+        "different_elements": 4896714,
+        "max_abs": 57.375,
+        "outside_fixed_01_01": 2562698,
+        "array_SHA256": "913b9899e2297930354397d61639c6f45d25c1d70124d6c5769f8aa8c8d66159"
+      },
+      "repeat": {
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "elements": 5248000,
+        "bitwise_equal_including_signedzero": false,
+        "different_elements": 4896714,
+        "max_abs": 57.375,
+        "outside_fixed_01_01": 2562698,
+        "array_SHA256": "913b9899e2297930354397d61639c6f45d25c1d70124d6c5769f8aa8c8d66159"
+      },
+      "from_Native_embedding": {
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "elements": 5248000,
+        "bitwise_equal_including_signedzero": true,
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "outside_fixed_01_01": 0,
+        "array_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f"
+      },
+      "embedding_repeat": {
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "elements": 5248000,
+        "bitwise_equal_including_signedzero": true,
+        "different_elements": 0,
+        "max_abs": 0.0,
+        "outside_fixed_01_01": 0,
+        "array_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f"
+      }
+    },
+    "outputs_NPZ_SHA256": "17ef0cac6d0cb9a2df95ebb8c00339be729f24a99a07fe44f27d22b9d8f2954f",
+    "receipt_SHA256": "26e77c9ef6a8152f5c0273cb683129712dfcfda55a6ac3765e30a7f25875c6e6",
+    "Native_original_receipt_SHA256": "f4bd5c254b1bbb9c431f87c2538ec90cee10328e14c429f300bc20e0053d5a2a",
+    "gold_array_SHA256": "90893e57850d92670577e3350396dd7a8a1b5c54450b1d1893a3cafd8a7b716f"
+  },
+  "positive_scope": "24 encoder layers plus final model.layernorm on sealed Native embedding tensor; does not execute candidate embedding/patch Conv in this branch",
+  "comparison_arrays": "BF16 execution outputs expanded to contiguous FP32; independent byte comparison includes signed zero",
+  "negative_scope": "originalpixels->vision last_hidden_state numeric FAIL twice under unchanged.01/.01",
+  "whole_vision_tower_from_original_pixels_PASS": false,
+  "whole_model_L2_PASS": false,
+  "projector_or_language_or_generation_validated": false,
+  "default_attention_route_certified": false,
+  "FA2_scope": "actual BF16 head64 noncausal forward only; existing CUDA13 ELFs built from15a4 reused under verified ABI with currentDC/core746; no claim of rebuildingFA2 forDC, other specs/backward not accepted",
+  "fallback_count": 0,
+  "fallback_evidence": "original runner assertion immediately before persisted receipt",
+  "official_L1_L2_L3_L4_count_delta": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0
+  },
+  "complete_node_count_delta": 0,
+  "whole_node_accepted": false,
+  "archive": {
+    "files": 15,
+    "bytes": 67489860,
+    "manifest_SHA256": "b59988db4ed7be2d04bd5d30d15643245f9b31da40b5da0e5898b4f6734fe4d7",
+    "all15_twice_SHA_verified_by_execution_agent": true,
+    "publisher_locally_rehashed_selected_files": 11,
+    "entire_archive_not_mirrored_to_Mac": true,
+    "manifest": {
+      "files": [
+        {
+          "file": "admit.log",
+          "bytes": 5009,
+          "sha256": "c8cce7a8f744f34fc97662559e4a375c1df7744b8c27c11824b1ba1585679563"
+        },
+        {
+          "file": "allocation.json",
+          "bytes": 207,
+          "sha256": "9396f3f8ac91ef64befd55dc6fe65865ab221be60137db870eb065e876616f72"
+        },
+        {
+          "file": "batch.log",
+          "bytes": 174,
+          "sha256": "a5b3d4af59ff4fa31ed631f53e1850b574580910112730c233a4ad4b0a0742d2"
+        },
+        {
+          "file": "compiled-cache.sha256",
+          "bytes": 234,
+          "sha256": "6d07c0d0824da64436b0b80117b3e081a59c108d20356cec8129e0a13df49561"
+        },
+        {
+          "file": "compiled-cache.tar.gz",
+          "bytes": 28280671,
+          "sha256": "f2b8e7c2fe54092bcdfd781751230a72d9195a942c574d6e6625b296a132308f"
+        },
+        {
+          "file": "components.log",
+          "bytes": 4500,
+          "sha256": "093f7d6e034e7772a7b95dc8f137379042dbde34f5d4dc9803b26cdd60867af7"
+        },
+        {
+          "file": "devices.csv",
+          "bytes": 166,
+          "sha256": "a3d928efdf183e69854a3d38431ff9610230a581f82350b8b845272922ad2e14"
+        },
+        {
+          "file": "exit-status.txt",
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        {
+          "file": "independent-numerical-verdict.json",
+          "bytes": 2360,
+          "sha256": "4c3c583a0254863f861fad702ee7d59ed6c840090e0adb54e48d0d62b50614e6"
+        },
+        {
+          "file": "new-source-device-admission.json",
+          "bytes": 2908,
+          "sha256": "b4be83e343e9fad36f4cfec0aa3faa53cbc3ed4c0dd9d9ddac452a0d2d609cce"
+        },
+        {
+          "file": "outputs.npz",
+          "bytes": 39079316,
+          "sha256": "17ef0cac6d0cb9a2df95ebb8c00339be729f24a99a07fe44f27d22b9d8f2954f"
+        },
+        {
+          "file": "receipt.json",
+          "bytes": 110191,
+          "sha256": "26e77c9ef6a8152f5c0273cb683129712dfcfda55a6ac3765e30a7f25875c6e6"
+        },
+        {
+          "file": "sacct-final.txt",
+          "bytes": 386,
+          "sha256": "6659a651a417ab8075cc661871c7d8f804815b518d80ec3a4a62b38bc66002ed"
+        },
+        {
+          "file": "slurm-job.txt",
+          "bytes": 1785,
+          "sha256": "88e10ecc1a29c5f1932cbb87e0b06c6a25be54eabc3a7c59f44bfd9f79bdaefd"
+        },
+        {
+          "file": "verified-CUDA13-loader.json",
+          "bytes": 1951,
+          "sha256": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+        }
+      ],
+      "total_bytes": 67489860,
+      "official_credit": false
+    }
+  },
+  "retained_artifact_SHA256": {
+    "admit.log": "c8cce7a8f744f34fc97662559e4a375c1df7744b8c27c11824b1ba1585679563",
+    "allocation.json": "9396f3f8ac91ef64befd55dc6fe65865ab221be60137db870eb065e876616f72",
+    "batch.log": "a5b3d4af59ff4fa31ed631f53e1850b574580910112730c233a4ad4b0a0742d2",
+    "components.log": "093f7d6e034e7772a7b95dc8f137379042dbde34f5d4dc9803b26cdd60867af7",
+    "devices.csv": "a3d928efdf183e69854a3d38431ff9610230a581f82350b8b845272922ad2e14",
+    "exit-status.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "independent-numerical-verdict.json": "4c3c583a0254863f861fad702ee7d59ed6c840090e0adb54e48d0d62b50614e6",
+    "new-source-device-admission.json": "b4be83e343e9fad36f4cfec0aa3faa53cbc3ed4c0dd9d9ddac452a0d2d609cce",
+    "receipt.json": "26e77c9ef6a8152f5c0273cb683129712dfcfda55a6ac3765e30a7f25875c6e6",
+    "slurm-job.txt": "88e10ecc1a29c5f1932cbb87e0b06c6a25be54eabc3a7c59f44bfd9f79bdaefd",
+    "verified-CUDA13-loader.json": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+  },
+  "publisher_scope_audit_SHA256": "0d04270681fe39b8667e493dc5b0d34f0fbd0a5220c8673747ae82a29b0d4357"
+}
