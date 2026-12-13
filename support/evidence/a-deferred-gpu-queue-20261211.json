@@ -763,7 +763,7 @@
     {
       "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable. Next Nemotron gap260670.0 is actually running on qh04 with one RTX4090. Before submission,11 exact assets including8381129342-byte weights were fully SHA-checked, with dependencies/CLI and15792 cache identities verified. Historical same-configuration steady peak about8.4GB is scheduling evidence only. Native exactly reproduced old15-token/33stage/logits and captured17 full-token internal boundaries/about5.1MB with byte-exact observer logits/stages. Current448c771 Candidate is bootstrapping in the same allocation; old700275 provenance is separate. Accepted L1/L4 are reused. Totals remain42 complete/66 remaining.",
+      "recorded_condition": "Nemotron L2 still fails 12213/256000 after 325/325 loaded tensor identity. Corrected offline first-norm evidence supports reduction-order rounding (Torch CPU native-like 45/58, NumPy two-pass Jittor-like 53/58 differing positions) but does not yet prove accumulated logits root or a safe kernel repair. GRPO physical GPU0+1 unavailable. Next Nemotron gap260670.0 is actually running on qh04 with one RTX4090. Before submission,11 exact assets including8381129342-byte weights were fully SHA-checked, with dependencies/CLI and15792 cache identities verified. Historical same-configuration steady peak about8.4GB is scheduling evidence only. Native exactly reproduced old15-token/33stage/logits and captured17 full-token internal boundaries/about5.1MB with byte-exact observer logits/stages. Current448c771 Candidate is bootstrapping in the same allocation; old700275 provenance is separate. Accepted L1/L4 are reused. Totals remain42 complete/66 remaining. 260670.0 (qh04, one RTX4090) retained exact Native old inputs/33 stages/logits and fidelity of17 internal boundaries. Candidate was killed by the32GiB host cgroup at load_model, MaxRSS33524940KiB, before forward; this is neither a numerical failure nor proven GPU-VRAM OOM. 260700.0 (qh10, one RTX4090) reproduced the old Native public first Norm and captured actual aten GPU statistics. Half/float32 mean/rstd were identical; sequential affine math using those statistics differed in57 half elements, while a final IEEE FMA exactly reproduced all46080 float32/half outputs. 260711.0 (qh04, one RTX4090) preserved public output in the original kernel and readonly observer, fallback0. With actual Jittor statistics, a task-local FMA reduced58 half differences to3; Native statistics plus FMA gave0. All raw records were SHA-verified; diagnostic completion gives no official L2 credit. Minimal candidate33d0587 makes CUDA inference LayerNorm affine math use explicit FMA, retaining reduction and double-overflow fallback, with a public regression covering both row layouts/F16/F32. GPU validation and source publication remain open. 260745.0 is running on qh04, one RTX4090/64GiB host: four CUDA source regressions and public-operator hardgate first, then Candidate-only original15-token/FP16 model with Native260670.0 reused, followed by Source Core CUDA. Core/Smoke publication gates are not claimed passed. Totals remain42 complete/66 remaining.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_audit_20261213": {
@@ -778,21 +778,25 @@
         "official_acceptance": false
       },
       "latest_diagnostic": {
-        "Job": "260670",
-        "Step": "260670.0",
+        "Job": "260745",
+        "Step": "260745.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
-        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "state": "NATIVE_OLD_REFERENCE_AND_OBSERVER_PASS_CANDIDATE_BOOTSTRAP",
-        "Native_reference_exact": true,
-        "Native_observer_exact": true,
-        "Native_boundaries": 17,
-        "Native_raw_bytes": 5054704,
-        "Native_result_SHA256": "1816effec9d09f6d79c2792113020a99f49f436d303e4dd62f0f259e7367c096",
-        "candidate_source": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-        "old_candidate_source": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
-        "official_acceptance": false
-      }
+        "host_memory_GiB": 64,
+        "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
+        "state": "RUNNING_CUDA_GATES_THEN_CANDIDATE_ONLY_MODEL",
+        "Native_Step_reused": "260670.0",
+        "official_acceptance": false,
+        "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model"
+      },
+      "paused_resource_variants": [
+        {
+          "host_memory_GiB": 32,
+          "Step": "260670.0",
+          "reason": "cgroup host OOM at load_model; not proven GPU OOM",
+          "recovery": "Candidate-only sufficient host RAM;64GiB current retry"
+        }
+      ]
     },
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
@@ -1267,7 +1271,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-12T23:50:06.743417+00:00",
+  "last_queue_update_UTC": "2026-12-13T00:39:14.101730+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1309,122 +1313,46 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "Job": "260670",
-    "Step": "260670.0",
+    "Job": "260745",
+    "Step": "260745.0",
     "GPU_count": 1,
     "node": "cscg-qh04",
-    "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-    "state": "NATIVE_OLD_REFERENCE_AND_OBSERVER_PASS_CANDIDATE_BOOTSTRAP",
-    "Native_reference_exact": true,
-    "Native_observer_exact": true,
-    "Native_boundaries": 17,
-    "Native_raw_bytes": 5054704,
-    "Native_result_SHA256": "1816effec9d09f6d79c2792113020a99f49f436d303e4dd62f0f259e7367c096",
-    "candidate_source": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "old_candidate_source": "700275e2933608dc3da6fbd6bbee648c4baf5a1d",
-    "official_acceptance": false
+    "host_memory_GiB": 64,
+    "source_commit": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
+    "state": "RUNNING_CUDA_GATES_THEN_CANDIDATE_ONLY_MODEL",
+    "Native_Step_reused": "260670.0",
+    "official_acceptance": false,
+    "node_id": "tests/llm/test_custom.py::TestCustom::test_custom_model"
   },
   "latest_completed_diagnostic": {
-    "output_protocol": "Singleconcatoutput; materialize aggregate loss before inspecting output. Prior tuple3output controls retained separately.",
-    "same_candidate_reference_CUDA_RNG_start": true,
-    "reference_Step": "260639.0",
-    "prior_tuple_no_dropout_gradients_exact": true,
-    "Step": "260661.0",
+    "Step": "260711.0",
     "GPU_count": 1,
-    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
-    "state": "LORA_SINGLE_OUTPUT_CONCAT_REPEAT_DIAGNOSTIC_COMPLETE",
+    "node": "cscg-qh04",
+    "device": "RTX 4090",
+    "state": "JITTOR_ACTUAL_STATS_READONLY_FIDELITY_PASS_AFFINE_FMA_CAUSALITY_ESTABLISHED",
     "slurm_state": "COMPLETED",
     "exit_code": "0:0",
-    "all_cases_repeat_exact": true,
-    "cases": [
-      {
-        "name": "direct_no_dropout",
-        "p": 0.0,
-        "use_reentrant": false,
-        "repeat_count": 8,
-        "all_B_gradients_byte_exact": true,
-        "RNG_end_all_equal": true,
-        "different_repeats": [],
-        "RNG_start": {
-          "seed": 55363813,
-          "offset": 0
-        },
-        "RNG_end": {
-          "seed": 55363813,
-          "offset": 0
-        }
-      },
-      {
-        "name": "direct_dropout",
-        "p": 0.05,
-        "use_reentrant": false,
-        "repeat_count": 8,
-        "all_B_gradients_byte_exact": true,
-        "RNG_end_all_equal": true,
-        "different_repeats": [],
-        "RNG_start": {
-          "seed": 55363813,
-          "offset": 0
-        },
-        "RNG_end": {
-          "seed": 55363813,
-          "offset": 497664
-        }
-      },
-      {
-        "name": "checkpoint_no_dropout",
-        "p": 0.0,
-        "use_reentrant": true,
-        "repeat_count": 8,
-        "all_B_gradients_byte_exact": true,
-        "RNG_end_all_equal": true,
-        "different_repeats": [],
-        "RNG_start": {
-          "seed": 55363813,
-          "offset": 0
-        },
-        "RNG_end": {
-          "seed": 55363813,
-          "offset": 0
-        }
-      },
-      {
-        "name": "checkpoint_dropout",
-        "p": 0.05,
-        "use_reentrant": true,
-        "repeat_count": 8,
-        "all_B_gradients_byte_exact": true,
-        "RNG_end_all_equal": true,
-        "different_repeats": [],
-        "RNG_start": {
-          "seed": 55363813,
-          "offset": 0
-        },
-        "RNG_end": {
-          "seed": 55363813,
-          "offset": 497664
-        }
-      }
-    ],
-    "mask_profile_or_retention": false,
-    "dropout_operator_replaced": false,
-    "original_training_reproduced": false,
-    "synthetic_upstream_gradients": true,
-    "optimizer_updates": 0,
-    "raw_bytes": 2097152,
-    "raw_files": 96,
-    "result_SHA256": "8911b3ca1583ae7076b050991e5f16a60283dec3b106642540a53c93d4878bbd",
-    "initial_parameter_SHA256": {
-      "q.A.weight": "cbb75ea9f90620cc90f7f7f17a4d5c7221854140980314d27f4f94af7a44d3d8",
-      "q.B.weight": "2aae7dc846aaf25f1cadf55f1666862046c6db9d65d84bdc07fa039dac405606",
-      "k.A.weight": "8aacb082eeee0e10863c50b1d36f1ea80c868f45b44c167c167785ba62789905",
-      "k.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47",
-      "v.A.weight": "41d752954fe8ca64ab2eb652b0a057d8345e546119b94aa8068101b14ea940e5",
-      "v.B.weight": "9f1dcbc35c350d6027f98be0f5c8b43b42ca52b7604459c0c42be3aa88913d47"
-    },
+    "source_commit": "448c771120d22cb9c46c246944a1d61d58a4bae0",
+    "source_factory_SHA256": "ca32f2e0cce2192a2ae11e84f0ba8e65678d7f48c131df9a60581a66f526b04b",
+    "original_cuda_source_SHA256": "818221ed0e06e3f05ed3ce0e17ce556ef08bf4510be0f6ecfb2ed2b6ca9a6788",
+    "readonly_observer_byte_exact": true,
+    "public_vs_Native_different_elements": 58,
+    "FMA_only_vs_Native_different_elements": 3,
+    "Native_stats_plus_FMA_vs_Native_different_elements": 0,
+    "remaining_statistic_reduction_differences_not_fixed": true,
+    "task_local_interventions_only": true,
+    "production_source_changed_during_diagnostic": false,
+    "fallback_count": 0,
+    "verified_raw_files": 13,
+    "raw_bytes": 461280,
+    "raw_result_SHA256": "ce64697a9a1457cd6aa504ed3a47990f750b8fbce830751e46e6c639a2e46163",
+    "Native_Step_reused": "260700.0",
     "official_acceptance": false,
     "A_complete": 42,
-    "A_remaining": 66
+    "A_remaining": 66,
+    "next_source_candidate": "33d058785bc28d29ebaaa5b59b2c380d9ec6e56e",
+    "source_candidate_GPU_validation": "PENDING",
+    "next_action": "Four CUDA source regressionnodes,patched publicoperator hardgate,then onlyCandidate fullmodel with64GiBhost;reuse Native260670.0;unchanged original dtype/input/tolerance"
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
