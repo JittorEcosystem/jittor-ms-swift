@@ -596,7 +596,9 @@
     "hf-native13-qkv-full-archive-SHA-20261213.json": "acd6d4d65c3d6d4deadca2f01bdc9131adb4e1aaefacb95a5cdb1686a7a58546",
     "hf-native13-vision-v1-260877/components.log": "ef6e3d3f7b2928dcc2a4f1a3a7f250e7d9fcf934bcf9c315bade06d2b2dd17b7",
     "hf-native13-vision-v1-260877/batch.log": "9061aab2ea8be04c6f818225bcfa2f789dc9a067f575d182f2eb66ce4063ef71",
-    "hf-native13-vision-v1-260877/exit-status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    "hf-native13-vision-v1-260877/exit-status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "hf-native13-vision-v1-260877/sacct-final.txt": "f674535216e05e942d18141fe713064cd6e3dce62f37a25f4f5fbc5a29f26ea5",
+    "hf-native13-vision-v1-260877/allocation.json": "5812b8df33ee3ad7cfa7a74a19a0e794791f190f48235b4c986547ba3abc9a5f"
   },
   "official_L1_reused": "259309.5; consistency only, previously published",
   "official_L2_PASS": false,
@@ -748,6 +750,10 @@
     "full_vision_numerical_PASS": false,
     "full_vision_numerical_FAIL": false,
     "official_credit": false,
-    "passed_components_not_invalidated": true
+    "passed_components_not_invalidated": true,
+    "job_exit_code": "1:0",
+    "actual_step_exit_code": "1:0",
+    "job_elapsed_seconds": 8,
+    "step_elapsed_seconds": 5
   }
 }
