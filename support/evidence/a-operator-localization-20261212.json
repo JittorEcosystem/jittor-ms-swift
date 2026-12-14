@@ -3360,6 +3360,101 @@
       "official_acceptance": false,
       "L2_pass": false,
       "L4_pass": false
+    },
+    "sdpa37_actual_semantics_terminal": {
+      "Step": "263380.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 43,
+      "A_remaining": 65,
+      "reference_observer_gates_pass": true,
+      "actual_supplied_semantics_equal": true,
+      "logical_QKV_equal": true,
+      "live_Q_and_V_strides_differ": true,
+      "output_different": 852,
+      "max_abs": 0.00048828125,
+      "outside_original_dtype": 4,
+      "outside_additional_guard": 0,
+      "FP64_analysis": {
+        "Step": "263380.0",
+        "analysis_device": "CPU NumPy only;no backend import or GPU",
+        "reference": "FP64 score, stable softmax, PV using frozen BF16 input values and actual supplied scale/causal/GQA",
+        "official_acceptance": false,
+        "L2_pass": false,
+        "new_tolerance": false,
+        "statistics": {
+          "native": {
+            "max_absolute_FP64_error": 0.0019237612633181689,
+            "mean_absolute_FP64_error": 2.3116088604422553e-05,
+            "not_nearest_BF16_to_FP64_count": 25230
+          },
+          "candidate": {
+            "max_absolute_FP64_error": 0.0019237612633181689,
+            "mean_absolute_FP64_error": 2.3101090353781136e-05,
+            "not_nearest_BF16_to_FP64_count": 25117
+          }
+        },
+        "retained_original_dtype_outliers": [
+          {
+            "index": [
+              0,
+              0,
+              33,
+              57
+            ],
+            "Native": -0.0016021728515625,
+            "Candidate": -0.0015411376953125,
+            "FP64_reference": -0.0015403617880680016,
+            "nearest_BF16_descriptive": -0.0015411376953125
+          },
+          {
+            "index": [
+              0,
+              6,
+              33,
+              75
+            ],
+            "Native": -0.0004863739013671875,
+            "Candidate": -0.000507354736328125,
+            "FP64_reference": -0.0005061756568020704,
+            "nearest_BF16_descriptive": -0.000507354736328125
+          },
+          {
+            "index": [
+              0,
+              6,
+              33,
+              111
+            ],
+            "Native": 0.0024871826171875,
+            "Candidate": 0.0023651123046875,
+            "FP64_reference": 0.002408077004319279,
+            "nearest_BF16_descriptive": 0.002410888671875
+          },
+          {
+            "index": [
+              0,
+              17,
+              33,
+              109
+            ],
+            "Native": -0.000522613525390625,
+            "Candidate": -0.0005035400390625,
+            "FP64_reference": -0.0005071920490315272,
+            "nearest_BF16_descriptive": -0.000507354736328125
+          }
+        ],
+        "boundary": "Descriptive FP64 calculation only. Native/Candidate live strides differ. No provider equivalence, new tolerance, formal L2 pass or production repair inferred."
+      },
+      "next": "No formal L2: task quality budget unavailable; preserve dtype outliers and live-stride difference, no production math repair from descriptive evidence. Continue GPTQ owner repair.",
+      "receipt": "desktop-A146-qwen3-sdpa37-263380-verified-terminal-20261214.json",
+      "receipt_SHA256": "afb35f249c5d6450a9ee98fc178aece719e8c6d511c551dadb8f80b54350c530"
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
@@ -6017,5 +6112,47 @@
         }
       }
     }
+  },
+  "task_quality_budget_user_confirmation": {
+    "schema_version": 1,
+    "date": "2026-12-14",
+    "user_confirmation": "暂无",
+    "scope": [
+      "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "tests/train/test_cls.py::test_llm"
+    ],
+    "task_quality_samples_and_thresholds_preapproved": false,
+    "official_acceptance": false,
+    "L2_pass": false,
+    "decision": "保留原通过阶段和数值证据；任务质量预算缺失列为L2外部前置，不从已观察误差反推阈值。继续门槛明确的GPTQ缺项。",
+    "A_complete": 43,
+    "A_remaining": 65
+  },
+  "gptq_template": {
+    "latest_terminal": {
+      "Step": "263392.0",
+      "GPU_count": 1,
+      "node": "cscg-qh13",
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 43,
+      "A_remaining": 65,
+      "first_error": "AttributeError: bitwise_right_shift",
+      "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+      "scope": "Failure during first GPTQ quantized linear unpack; no logits comparison",
+      "evidence": [
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/capture/result.json",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/capture/runtime-identity.json",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/console.log"
+      ],
+      "receipt": "desktop-A146-gptq-candidate-L2-263392-terminal-20261214.json",
+      "receipt_SHA256": "78e69bbf83fa5d402cf68c01d99c56ef0d9aa0410a4521502a0a83b51c509803"
+    },
+    "next": "Explicit Torch native shift mapping and targeted device regression; retry only missing L2 after repair",
+    "L4_dependency": "True L2 pass required before dispatch"
   }
 }

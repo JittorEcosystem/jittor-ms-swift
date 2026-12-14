@@ -1067,7 +1067,7 @@
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Delivered-source GPTQ original L1 accepted. Frozen L2 exact-first-original-prompt comparison FAILED (5004/151936 logits beyond atol=rtol=0.01); first operation divergence unproven and auto-review rejected a same-card accepted-native replay diagnostic. Independent native L4 baseline accepted Step237741.0; Jittor L4 cannot be credited while numerical L2 remains failed. No whole-row pass.",
+      "recorded_condition": "263392.0 first GPTQ unpack failed: missing Torch bitwise_right_shift public API. Fix owner binding and device regression before missing L2 retry; L4 remains gated on true L2 pass.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "reference_bridge_audit_20261214": {
@@ -1106,6 +1106,13 @@
       "next_ready_diagnostic": {
         "state": "PREPARING_CANDIDATE_ONLY_RUNTIME_GATES",
         "description": "ExistingNative237303 source-boundedreference usable only aftercurrentruntimehardgates;noNative rerun andno claimed currentqualitypass"
+      },
+      "current_execution": {
+        "Job": "263392",
+        "Step": "263392.0",
+        "GPU_count": 1,
+        "state": "FAILED",
+        "terminal": true
       }
     },
     {
@@ -1170,7 +1177,7 @@
     {
       "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Original Step262696.0(qh04,one4090) remains FAILED:the warmup output is BF16on cuda:0and reproduces262496byte-for-byte with identical Q/KNorm,but the observer expects the literal torch.bfloat16 while native Var reports bfloat16. The precise arm was not executed. Only canonical dtype identity is repaired;reuse this fast artifact and Native258611while actual one4090Step262734.0collects the missing precise arm without rerunning the admitted fast arm. Clean isolated source candidate1753e7c introduces an explicit process opt-in build profile:default official flags are retained,torch_sdpa uses UNFUSE_FMA without fast_math,actual flags bind build/cache identities,and uncontrolled backends cannot claim the opt-in. Eleven offline structure cases and layout pass;source is not yet published. Step262749.0(qh04,one4090) retests complete prefill and real epoch/readonly identity through the supported production configuration,then runs Core/Structure/Smoke,preserving each failure and exit code. Candidate C2is isolated from the existing Qwen source worktree. No new official credit;42complete/66remaining.",
+      "recorded_condition": "263380.0 diagnostic passed own-output/observer gates. Logical QKV and supplied scalars equal; Q/V live strides differ. Output852 BF16 differences,4 original dtype outliers retained. Task quality samples/thresholds unavailable per user; formal L2 blocked.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_approved_diagnostic": {
@@ -1198,15 +1205,11 @@
         "257191.0"
       ],
       "current_execution": {
-        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
         "Job": "263380",
-        "Step": null,
-        "GPU_count": null,
-        "requested_GPU_count": 1,
-        "partition": "s1",
-        "state": "PENDING",
-        "purpose": "Only missingliveSDPA semantics/layout plus ownoutput gates;no mathrepair",
-        "official_acceptance": false
+        "Step": "263380.0",
+        "GPU_count": 1,
+        "state": "COMPLETED",
+        "terminal": true
       },
       "latest_diagnostic": {
         "Step": "263324.0",
@@ -1779,19 +1782,7 @@
     "large_artifacts_after_bounded_classification": true,
     "official_acceptance": false
   },
-  "active_diagnostics": [
-    {
-      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "263380",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "partition": "s1",
-      "state": "PENDING",
-      "purpose": "Only missingliveSDPA semantics/layout plus ownoutput gates;no mathrepair",
-      "official_acceptance": false
-    }
-  ],
+  "active_diagnostics": [],
   "prior_acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
     "complete_CUDA_A_after": 38,
@@ -1800,5 +1791,10 @@
     "level_counts_duplicated": false,
     "collected_counts_changed": false,
     "evidence": "a-sdar-beta5-beta1-complete-20261211.json"
+  },
+  "task_quality_budget_user_confirmation": {
+    "date": "2026-12-14",
+    "reply": "暂无",
+    "official_L2_credit": false
   }
 }
