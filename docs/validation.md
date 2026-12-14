@@ -479,6 +479,8 @@ HF3.5原pixels视觉阶段262800.0（单RTX4090）在显式公共benchmark=False
 
 公共Conv默认策略阶段262862.0（单RTX4090）：无显式benchmark setter，Torch=False／Native=-1不变，实际Conv策略0。原五tile、436实际BF16参数、完整vision24＋final LayerNorm两次各10,496,000B逐字节Native259411.1，48FA2hits／fallback0。旧默认失败与显式设置器阶段保留；无projector／语言／生成，不授整模型L2、计数、默认安装或core pins提升。[阶段证据](../support/evidence/b-conv-owner-default-vision-stage-20261214.md)。
 
+Meta工厂修复后，HF3.5原完整生成控制262960.0（单RTX4090）匹配Native全文，753实际参数正确、fallback0；完整数值仍缺。HF3观察器控制与数值采集263001.0（单RTX4090）完成：733参数及RoPE32逐位正确，首prefill通过.01/.01，但首次decode的58311/151674 logits超差、maxAbs0.314453125；call44起token输入分叉。完整L2仍失败，无等级／完整node／默认安装提升。[阶段与首差](../support/evidence/b-hf-meta-generation-stage-20261214.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
