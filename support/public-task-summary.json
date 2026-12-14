@@ -419,6 +419,10 @@
       {
         "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
         "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+        "evidence": "support/evidence/b-internvl3-hf-original-l2-20261214.md"
       }
     ]
   },
