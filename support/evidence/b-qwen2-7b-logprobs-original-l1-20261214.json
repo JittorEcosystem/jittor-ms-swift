@@ -1,0 +1,130 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/deploy/test_logprobs.py::test_pt",
+  "original_source_SHA256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+  "model_id": "Qwen/Qwen2-7B-Instruct",
+  "model_revision": "39693e977abe9d530648468641ad032a02ba93f7",
+  "candidate_step": "263404.0",
+  "candidate_step_state": "COMPLETED0:0",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+  "candidate_source_tree": "a9a198b57c6fcdbe209cab7eb09eb49950c89a52",
+  "candidate_source_tree_kind": "unpublished integration Git tree; not an installable source commit",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_SHA256": "d5cbeeb86d51ed359501e2eefd6b598291c703e8860ffde6762293968c0497af",
+  "candidate_torch": "2.0.2",
+  "transformers": "5.13.0",
+  "tokenizers": "0.22.2",
+  "huggingface_hub": "1.33.0",
+  "peft": "0.19.1",
+  "accelerate": "1.16.0",
+  "numpy": "1.26.4",
+  "sentencepiece": "0.1.99",
+  "exact_four_checkpoint_shards_SHA256_verified": true,
+  "original_private_config_preserved": true,
+  "original_function_helpers_and_assertions_unchanged": true,
+  "request_configs": [
+    {
+      "stream": false,
+      "seed": 42,
+      "max_tokens": 256,
+      "temperature": 0.8,
+      "logprobs": true,
+      "top_logprobs": 5
+    },
+    {
+      "stream": true,
+      "seed": 42,
+      "max_tokens": 256,
+      "temperature": 0.8,
+      "top_k": 20,
+      "top_p": 0.8,
+      "logprobs": true,
+      "top_logprobs": 5
+    }
+  ],
+  "original_query": "123*234=?",
+  "models_response": [
+    "Qwen2-7B-Instruct"
+  ],
+  "original_HTTP_POST200_count": 2,
+  "original_server_samples": 2,
+  "original_server_prompt_tokens": 54,
+  "original_server_generated_tokens": 42,
+  "original_pytest": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_fallback_count": 0,
+  "parent_and_deploy_child_strict_FA2_GPU_ABI_verified": true,
+  "distinct_immutable_parent_child_loader_receipts": true,
+  "service_port_owned_by_original_deploy": true,
+  "service_ownership_positive_monitor_samples": 85,
+  "step_elapsed_seconds": 297,
+  "pytest_elapsed_seconds": 271.936,
+  "host_RAM_request_GiB": 96,
+  "CPU_count": 6,
+  "host_cgroup_peak_bytes": 46094168064,
+  "observed_GPU_used_peak_MiB": 15483,
+  "GPU_peak_method": "about2second nvidia-smi samples of same allocated GPU, not allocator-peak measurement or L4",
+  "monitor_step": "263404.1",
+  "monitor_shares_same_allocated_GPU_not_an_additional_job_GPU": true,
+  "original_and_archive_exit": 0,
+  "L1_official_assertions_passed": true,
+  "numerical_L2_granted": false,
+  "L3_granted": false,
+  "L4_granted": false,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "additional_cuda_l1_count_delta": 1,
+  "aggregate_full_count_delta": 0,
+  "L2_L3_L4_count_delta": 0,
+  "Native_exact7B_full_reference_still_missing": true,
+  "answer_correctness_or_strengthened_per_token_logprob_completeness_not_asserted_by_original_node": true,
+  "prior_failed_steps": [
+    "263362.0",
+    "263390.0"
+  ],
+  "prior_failures": [
+    "32GiB hostRAM cgroup OOM before generation; noGPUOOM established",
+    "parent/child immutable FA2 receipt path collision after model load"
+  ],
+  "repairs": "96GiB/6CPU original singleGPU request and separate deploy-child receipt; no source/math/request change between failed and passed original test attempts",
+  "raw_evidence_retained_privately": true,
+  "raw_evidence_manifest_SHA256": "0b75f6567d92c39131f6db8e31ade8af5c86867df62eea10b992646306df5f66",
+  "original_JUnit_SHA256": "925375b16411f09e524711c1921ea50b0b9cf7eea4380f4c871c781479081d4d",
+  "raw_parent_and_child_proofs_SHA256": {
+    "model-loader.json": "8468c7c377617fdcf8628f4083902c7ca08d77b3cab83460c42a39ca6780c609",
+    "deploy-child-model-loader.json": "8468c7c377617fdcf8628f4083902c7ca08d77b3cab83460c42a39ca6780c609"
+  },
+  "model_asset_manifest_SHA256": "6c4cb379c235dbc72ef0b96f8b2ec92c430b22e2edae7d19d522b96c7b9e6fd4",
+  "checkpoint_shards": [
+    {
+      "name": "model-00001-of-00004.safetensors",
+      "bytes": 3945426872,
+      "SHA256": "26d9919262ccd063fcdfd926763fe9025ef1e3073767aaa8c83a375d7c5140c4"
+    },
+    {
+      "name": "model-00002-of-00004.safetensors",
+      "bytes": 3864726352,
+      "SHA256": "f5bb99fdadcac55c2c176497ec99f088a1764e78ed986fa4a0d45d12426ef0fa"
+    },
+    {
+      "name": "model-00003-of-00004.safetensors",
+      "bytes": 3864726408,
+      "SHA256": "0b749a4446d7cda007d5e7bd9f908849d08d89867192d4c039dc167e9ab5a02e"
+    },
+    {
+      "name": "model-00004-of-00004.safetensors",
+      "bytes": 3556392240,
+      "SHA256": "da724bb7d3c3512eb371aa6caa5bcc08d78bda84f94e00ae9a9b2124e3e9c62f"
+    }
+  ],
+  "JUnit_retained_outside_repository": true,
+  "private_entry_SHA256": "3252b71ad1dc65fb883a4e74e78afe87e335aa6aca38f25d70a36eb60834de77",
+  "Slurm_script_SHA256": "a21018643e9c5808fad36355b9d408bdd930cd4128adb82269aab18e080b80e5"
+}
