@@ -1067,7 +1067,7 @@
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "263392.0 first GPTQ unpack failed: missing Torch bitwise_right_shift public API. Fix owner binding and device regression before missing L2 retry; L4 remains gated on true L2 pass.",
+      "recorded_condition": "263426.0: CPU/CUDA each13pass/0skip/fallback0 and1008packed-fields SHA pass. Model L2 stopped before SDPA by collector maskNone/causalTrue assumption; actual TF supplies explicit mask/causalFalse. Audit exact causal semantics without changing original call; reuse passed regressions. Sourcec9f published on feature branch/PR9 draft; no full-model L2/L4 credit.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "reference_bridge_audit_20261214": {
@@ -1108,10 +1108,13 @@
         "description": "ExistingNative237303 source-boundedreference usable only aftercurrentruntimehardgates;noNative rerun andno claimed currentqualitypass"
       },
       "current_execution": {
-        "Job": "263392",
-        "Step": "263392.0",
+        "Job": "263426",
+        "Step": "263426.0",
         "GPU_count": 1,
+        "requested_GPU_count": 1,
         "state": "FAILED",
+        "purpose": "CPU/CUDA owner regression then original missing L2",
+        "node": "cscg-qh06",
         "terminal": true
       }
     },

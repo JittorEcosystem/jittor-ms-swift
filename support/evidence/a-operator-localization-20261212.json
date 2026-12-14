@@ -6130,9 +6130,9 @@
   },
   "gptq_template": {
     "latest_terminal": {
-      "Step": "263392.0",
+      "Step": "263426.0",
       "GPU_count": 1,
-      "node": "cscg-qh13",
+      "node": "cscg-qh06",
       "state": "FAILED",
       "exit_code": "1:0",
       "terminal": true,
@@ -6141,18 +6141,203 @@
       "L4_pass": false,
       "A_complete": 43,
       "A_remaining": 65,
-      "first_error": "AttributeError: bitwise_right_shift",
-      "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
-      "scope": "Failure during first GPTQ quantized linear unpack; no logits comparison",
-      "evidence": [
-        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/capture/result.json",
-        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/capture/runtime-identity.json",
-        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/candidate-only-v2-072-263392-0/console.log"
+      "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+      "first_error": "Collector expected mask=None/is_causal=True, actual TF supplied explicit mask/is_causal=False; SDPA call not executed",
+      "CPU_regression": "13pass/0skip/fallback0",
+      "CUDA_regression": "13pass/0skip/fallback0",
+      "packed_checkpoint_fields_SHA_verified": 1008,
+      "actual_SDPA_calls": [
+        {
+          "Q": {
+            "shape": [
+              1,
+              16,
+              30,
+              128
+            ],
+            "dtype": "float16",
+            "device": "cuda:0",
+            "contiguous": true
+          },
+          "K": {
+            "shape": [
+              1,
+              16,
+              30,
+              128
+            ],
+            "dtype": "float16",
+            "device": "cuda:0",
+            "contiguous": true
+          },
+          "V": {
+            "shape": [
+              1,
+              16,
+              30,
+              128
+            ],
+            "dtype": "float16",
+            "device": "cuda:0",
+            "contiguous": true
+          },
+          "mask_is_None": false,
+          "dropout_p": 0.0,
+          "is_causal": false,
+          "scale": 0.08838834764831845,
+          "enable_gqa": false,
+          "actual_TF_GQA_helper_result": false
+        }
       ],
-      "receipt": "desktop-A146-gptq-candidate-L2-263392-terminal-20261214.json",
-      "receipt_SHA256": "78e69bbf83fa5d402cf68c01d99c56ef0d9aa0410a4521502a0a83b51c509803"
+      "receipt": "desktop-A146-gptq-candidate-L2-263426-terminal-20261214.json",
+      "receipt_SHA256": "04b2465884bcd4f5a670d78686ae78bfb176c04db42ca5c15d0d79a20b1715c4"
     },
-    "next": "Explicit Torch native shift mapping and targeted device regression; retry only missing L2 after repair",
-    "L4_dependency": "True L2 pass required before dispatch"
+    "next": "Audit explicit causal-mask representation; repair readonly collector contract and reuse passed source regressions before only missing L2 retry",
+    "L4_dependency": "True L2 pass required before dispatch",
+    "repair_retry": {
+      "utc": "2026-12-14T06:37:28.986020+00:00",
+      "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
+      "Job": "263426",
+      "actual_Step": "263426.0",
+      "GPU_requested": 1,
+      "quota_before": 15,
+      "payload_manifest_SHA256": "12e869559fee5b7001db50ac70c8d3ed4ba3dfab6f020ff2169ada6963efd888",
+      "sbatch_returncode": 0,
+      "stdout": "263426\n",
+      "stderr": "",
+      "official_acceptance": false,
+      "Native_model_executed": false,
+      "original_L1_rerun": false,
+      "board_update_required_by_root": true,
+      "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+      "state": "FAILED",
+      "GPU_allocated": 1,
+      "node": "cscg-qh06",
+      "allocation_UUID": "GPU-802213e4-8931-05eb-d8d4-071c591407d8",
+      "terminal": true
+    },
+    "shift_source_regression": {
+      "Step": "263426.0",
+      "GPU_count": 1,
+      "node": "cscg-qh06",
+      "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+      "regression_completed": true,
+      "job_terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "devices": {
+        "cpu": {
+          "executed": 13,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0,
+          "fallback": 0,
+          "report_SHA256": "7f147ab6d19b9dca7319ae9fc889c69e0c933de680971b4accd845379795818c",
+          "JUnit_SHA256": "87ddaca3b24f4e859c97569189bac28a4eb76048693df257dffe1852ce6f6101",
+          "actual_location": "cpu"
+        },
+        "cuda": {
+          "executed": 13,
+          "skipped": 0,
+          "failed": 0,
+          "errors": 0,
+          "fallback": 0,
+          "report_SHA256": "bf1cb5a01d439d03a505ac0dab94c0377c306a970fe6039827dd96a6f89f805d",
+          "JUnit_SHA256": "f634b5710b9df3214a936e0456bc095025f8e9a8834607c4a1a04b1ab2fec84d",
+          "actual_location": "device"
+        }
+      },
+      "job_state": "FAILED",
+      "source_branch_published": true,
+      "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9"
+    },
+    "terminal_history": [
+      {
+        "Step": "263392.0",
+        "GPU_count": 1,
+        "node": "cscg-qh13",
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "A_complete": 43,
+        "A_remaining": 65,
+        "first_error": "AttributeError: bitwise_right_shift",
+        "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+        "scope": "Failure during first GPTQ quantized linear unpack; no logits comparison",
+        "evidence": [
+          "gptq-template-official/candidate-only-v2-072-263392-0/capture/result.json",
+          "gptq-template-official/candidate-only-v2-072-263392-0/capture/runtime-identity.json",
+          "gptq-template-official/candidate-only-v2-072-263392-0/console.log"
+        ],
+        "receipt": "desktop-A146-gptq-candidate-L2-263392-terminal-20261214.json",
+        "receipt_SHA256": "78e69bbf83fa5d402cf68c01d99c56ef0d9aa0410a4521502a0a83b51c509803"
+      },
+      {
+        "Step": "263426.0",
+        "GPU_count": 1,
+        "node": "cscg-qh06",
+        "state": "FAILED",
+        "exit_code": "1:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "A_complete": 43,
+        "A_remaining": 65,
+        "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+        "first_error": "Collector expected mask=None/is_causal=True, actual TF supplied explicit mask/is_causal=False; SDPA call not executed",
+        "CPU_regression": "13pass/0skip/fallback0",
+        "CUDA_regression": "13pass/0skip/fallback0",
+        "packed_checkpoint_fields_SHA_verified": 1008,
+        "actual_SDPA_calls": [
+          {
+            "Q": {
+              "shape": [
+                1,
+                16,
+                30,
+                128
+              ],
+              "dtype": "float16",
+              "device": "cuda:0",
+              "contiguous": true
+            },
+            "K": {
+              "shape": [
+                1,
+                16,
+                30,
+                128
+              ],
+              "dtype": "float16",
+              "device": "cuda:0",
+              "contiguous": true
+            },
+            "V": {
+              "shape": [
+                1,
+                16,
+                30,
+                128
+              ],
+              "dtype": "float16",
+              "device": "cuda:0",
+              "contiguous": true
+            },
+            "mask_is_None": false,
+            "dropout_p": 0.0,
+            "is_causal": false,
+            "scale": 0.08838834764831845,
+            "enable_gqa": false,
+            "actual_TF_GQA_helper_result": false
+          }
+        ],
+        "receipt": "desktop-A146-gptq-candidate-L2-263426-terminal-20261214.json",
+        "receipt_SHA256": "04b2465884bcd4f5a670d78686ae78bfb176c04db42ca5c15d0d79a20b1715c4"
+      }
+    ]
   }
 }
