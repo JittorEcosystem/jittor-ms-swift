@@ -260,7 +260,13 @@
       ]
     },
     "G": {
-      "cpu_host": [],
+      "cpu_host": [
+        "tests/test_align/test_template/test_agent.py::test_deepseek_v3_1",
+        "tests/test_align/test_template/test_agent.py::test_deepseek_v4",
+        "tests/test_align/test_template/test_agent.py::test_glm4_7",
+        "tests/test_align/test_template/test_agent.py::test_seed_oss",
+        "tests/test_align/test_template/test_agent.py::test_standalone_tool"
+      ],
       "cuda": [
         "tests/eval/test_eval.py::test_eval_llm"
       ]

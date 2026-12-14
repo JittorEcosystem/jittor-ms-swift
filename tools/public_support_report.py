@@ -793,6 +793,8 @@ def unit_lines(registry,lock,english):
         ('The ledger records 11 official nodes. This update adds the two verified Jittor CUDA originals, Janus and LLaVA-OneVision, to CUDA L1. '
          if english else '台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。')
         + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + ')', '',
+        ('G also has five reviewed CPU-only Agent template originals (5/5, zero GPU), with preserved assertions and no CUDA L1 credit. ' if english else 'G 组五项 Agent 模板 CPU-only 原例已逐份复核 JUnit 与退出码，5/5 通过、用卡 0，不计 CUDA L1。')
+        + ('[CPU evidence (Chinese)]' if english else '[CPU 验收证据]') + '(../support/evidence/g-cpu-agent-five-20261214.md)', '',
     ]
     precision_file = 'c-approved-precision-l2-cuda-20261209.en.md' if english else 'c-approved-precision-l2-cuda-20261209.md'
     lines += ['<a id="c-approved-precision-l2-cuda-20261209"></a>', '', '### ' + ('Group C: FP32 injection and ViT CUDA L2' if english else 'C 组：FP32 注入与 ViT CUDA L2'), '', ('All150 independent original operands pass under the reviewed FP32 precision contract; The prior BF16 failure is retained; subsequent bounded acceptance is recorded below. ' if english else '统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。') + '[Evidence / 证据](../support/evidence/' + precision_file + ')', '']

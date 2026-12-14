@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 216 | 119 | 97 | 145 | 88 | 5 | 21 |
+| 634 | 221 | 119 | 102 | 145 | 88 | 5 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -338,6 +338,8 @@ NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断�
 ### E/F/G 组官方单测验收
 
 台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。[验收台账](../support/unit-acceptance-ledger-20261209.md)
+
+G 组五项 Agent 模板 CPU-only 原例已逐份复核 JUnit 与退出码，5/5 通过、用卡 0，不计 CUDA L1。[CPU 验收证据](../support/evidence/g-cpu-agent-five-20261214.md)
 
 <a id="c-approved-precision-l2-cuda-20261209"></a>
 
