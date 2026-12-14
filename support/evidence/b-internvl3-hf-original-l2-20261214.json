@@ -1,0 +1,79 @@
+{
+  "schema": "B-HF3-independent-original-L2-v1",
+  "complete": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+  "model": "OpenGVLab/InternVL3-1B-hf",
+  "candidate_step": "263720.0",
+  "Native_numeric_step": "263001.0",
+  "Native_original_text_step": "248972.0",
+  "GPU_count": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "source_tree": "546bf4d9bbff5687e9d4178dccdcca6b78fc2040",
+  "core_SHA256": "9b6f7fc9250acd173b86c5fba6abeec18d55b10cc7f20412494b43b55e5e45e1",
+  "exact733_parameter_values_and_original_RoPE32_buffers_match_Native": true,
+  "original_pure_and_observed_generations_match": true,
+  "all_original_input_trajectories_and_full_logits_bitwise_match": true,
+  "fullmodel_L2_pass": true,
+  "predeclared_tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01
+  },
+  "phases": {
+    "SDK": {
+      "forwards": 90,
+      "full_vocabulary": 151674,
+      "compared_arrays": 361,
+      "max_abs": 0.0,
+      "comparison_SHA256": "3b6f620eab08e49abe08e65fae6bdcadb8371d3a65a6ca3dd7dfca9b5ceea7f1",
+      "raw_receipt_SHA256": "fcb406c1f357bd53dbf8739c8cd10712bb7f79fecf812fd91a34209c8272e569"
+    },
+    "HF": {
+      "forwards": 90,
+      "full_vocabulary": 151674,
+      "compared_arrays": 362,
+      "max_abs": 0.0,
+      "comparison_SHA256": "1b840b551dc5a478607c61b659db6bdcb7b85686cacd1ffb937728fcab5dafcb",
+      "raw_receipt_SHA256": "f27bce06b2694c0fb99377836b49c9de51b407dd018cea0ced54c0a1c4dd9f08"
+    }
+  },
+  "fallback": 0,
+  "pure_receipt_SHA256": "aea370be3fdbc3f9494c6fa40079aea8d3773e93d12a833b64a5cb2b103e6e30",
+  "numeric_receipt_SHA256": "454eee669e8726bf5f0552e4b8068553ed0cd57b7e4e2ccf63b4d78f79963f95",
+  "Native_receipt_SHA256": "a61ffd41fc768bf31fcf8b34da2379aa31490c59a52419341dbf43a4d4f74c0f",
+  "peak_allocated_bytes": 2420018176,
+  "peak_reserved_bytes": 2522873856,
+  "official_L1_reused": "262271.2",
+  "official_L2_stage_delta": 1,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "installable_core_commit": null,
+  "external_pointer_mutation_not_proved": true,
+  "KV_interiors_not_individually_compared": true,
+  "timing_and_peak_memory_for_scheduling_only": true,
+  "official_assertions_and_inputs_unchanged": true,
+  "independent_verdict_SHA256": "34ca3081edba5fa8f79880430cad3b6813af3a51d03e10d4a1b4dc6fa14835c4",
+  "official_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "slurm": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "cscg-qh07",
+    "GPU_UUID": "GPU-7d0cf46d-cb7b-acda-b9ae-f49d8009cf92",
+    "elapsed_seconds": 1102,
+    "metadata_step": "263720.1",
+    "metadata_step_GPU_count": 0
+  },
+  "FA2": {
+    "manifest_SHA256": "71b3447c72c072ad665cdfc6a9d6c708e38c77a4226ffb7f70b4b3ee3661773c",
+    "public_splitKV": true,
+    "use_fast_math": false,
+    "UNFUSE_FMA": true,
+    "prec_div": true
+  },
+  "failed_evidence_preserved": [
+    "263001.0 candidate L2 failure",
+    "263470.0 call3 L2 failure",
+    "263574.0 layer8 SDPA first-bit boundary",
+    "263609.0 one BF16 residual"
+  ],
+  "raw_arrays_and_logs_outside_repository": true
+}

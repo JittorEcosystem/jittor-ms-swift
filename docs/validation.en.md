@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 221 | 119 | 102 | 146 | 88 | 5 | 21 |
+| 634 | 221 | 119 | 102 | 146 | 89 | 5 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -130,6 +130,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/infer/test_transformers_engine.py::test_batch_infer` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-qwen-original-l2-20261213.en.md)
 - `tests/infer/test_transformers_engine.py::test_single_infer_with_system` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-qwen-original-l2-20261213.en.md)
 - `tests/infer/test_transformers_engine.py::test_stream_infer` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-qwen-original-l2-20261213.en.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-internvl3-hf-original-l2-20261214.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -362,7 +363,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 146, L2 88, L3 5, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 146, L2 89, L3 5, L4 21; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
@@ -483,6 +484,8 @@ HF3.5 original-pixel vision stage262800.0(oneRTX4090) uses explicit public bench
 Public Conv default-policy stage262862.0(oneRTX4090): no explicit benchmark setter,unchanged Torch=False/Native=-1,actual Conv policy0. Original five tiles,436 actual BF16 parameters,full vision24+final LayerNorm match Native259411.1 bytewise twice,each10,496,000B,48FA2hits/fallback0. Historical default failure and explicit-setter stage retained;no projector/language/generation,wholemodelL2,count,default-install or core-pin promotion.[Stage evidence](../support/evidence/b-conv-owner-default-vision-stage-20261214.en.md).
 
 After the meta-factory repair, HF3.5 full original generation control262960.0(oneRTX4090) matches Native text,753actual parameters verified/fallback0; full numeric remains missing. HF3 observer controls and numeric capture263001.0(oneRTX4090) complete:733parameters/RoPE32 bits verified,initial prefill passes.01/.01,but firstdecode58311/151674logits fail,maxAbs0.314453125;inputtokens diverge fromcall44. FullL2 remains failed,no level/fullnode/default-install promotion.[Stages and first mismatch](../support/evidence/b-hf-meta-generation-stage-20261214.en.md).
+
+HF3 original-config fullL2 passes:263720.0(qh07/oneRTX4090),SDK/HF90full-vocabulary logits and actual input trajectories each bitwise match reusedNative263001.0;733parameters/RoPE32 and complete-generation/return controls pass,fallback0. Add one exact-nodeL2 only;retain old failures,no full-node/default-install promotion.[Acceptance and limits](../support/evidence/b-internvl3-hf-original-l2-20261214.en.md).
 
 <a id="unit-execution-train"></a>
 
