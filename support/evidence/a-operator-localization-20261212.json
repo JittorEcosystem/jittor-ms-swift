@@ -2470,7 +2470,17 @@
       "physical_GEMM_operand_identity_established": false,
       "no_original_path_operator_attribution": true
     },
-    "current_execution": null,
+    "current_execution": {
+      "node_id": "tests/train/test_cls.py::test_llm",
+      "Job": "263286",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "partition": "s1",
+      "state": "PENDING",
+      "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
+      "official_acceptance": false
+    },
     "terminal_262859": {
       "Step": "262859.0",
       "GPU_count": 1,

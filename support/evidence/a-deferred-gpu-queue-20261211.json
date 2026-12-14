@@ -692,7 +692,17 @@
         "first_outside_dtype_boundary": "self_attn_o_proj_output",
         "operator_root_not_attributed": true
       },
-      "current_execution": null,
+      "current_execution": {
+        "node_id": "tests/train/test_cls.py::test_llm",
+        "Job": "263286",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "partition": "s1",
+        "state": "PENDING",
+        "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
+        "official_acceptance": false
+      },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
         "description": "Follow pending actualLoRA block0 replay"
@@ -1677,7 +1687,10 @@
       "263259.0"
     ],
     "allocated_GPU_count": 1,
-    "official_acceptance": false
+    "official_acceptance": false,
+    "pending_Jobs": [
+      "263286"
+    ]
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
@@ -1801,6 +1814,17 @@
       "partition": "s1",
       "state": "RUNNING",
       "purpose": "Paired37token originalprefill reference and38layer localization",
+      "official_acceptance": false
+    },
+    {
+      "node_id": "tests/train/test_cls.py::test_llm",
+      "Job": "263286",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "partition": "s1",
+      "state": "PENDING",
+      "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
       "official_acceptance": false
     }
   ],
