@@ -59,7 +59,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert '| NVIDIA / CUDA | 146' in first
         assert 'L1 146, L2 89, L3 5, L4 21' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 221 | 119 | 102 | 146 | 89 | 5 | 21 |' in summary
+        assert '| 634 | 227 | 119 | 108 | 146 | 89 | 5 | 21 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -68,10 +68,10 @@ def test_official_unit_counts_do_not_include_example_configurations():
         unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
         _, task_cell, cuda_cell, *_ = unit_row.split('|')
         assert 'CPU /' not in task_cell
-        assert ('CPU / host fully accepted: 102' if english else 'CPU / 主机完整验收 102 项') in cuda_cell
+        assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
         assert '119/634' in cuda_cell
         assert 'L1 146 · L2 89 · L3 5 · L4 21' in cuda_cell
-        assert '221/634' in cuda_cell
+        assert '227/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
         assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell

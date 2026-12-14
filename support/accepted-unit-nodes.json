@@ -12,6 +12,8 @@
   "groups": {
     "A": {
       "cpu_host": [
+        "tests/llm/test_custom.py::TestCustom::test_custom_dataset",
+        "tests/llm/test_template.py::TestTemplate::test_tool_message_join",
         "tests/llm/test_utils.py::TestLlmUtils::test_count_endswith",
         "tests/llm/test_utils.py::TestLlmUtils::test_count_startswith",
         "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix",
