@@ -1,0 +1,82 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "CPU_total": 22,
+  "CPU_passed": 14,
+  "CPU_remaining": 8,
+  "CPU_GPU_counts_separate": true,
+  "rows": [
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_base_args_fields",
+      "state": "OFFICIAL_CONDITIONAL_SKIP",
+      "reason": "Pinned original decorator requires unavailable Megatron runtime",
+      "recovery": "Provide actual compatible Megatron runtime; do not convert skip to pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_import",
+      "state": "OFFICIAL_CONDITIONAL_SKIP",
+      "reason": "Pinned original decorator requires unavailable Megatron runtime",
+      "recovery": "Provide actual compatible Megatron runtime; do not convert skip to pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_rlhf_args_construction",
+      "state": "OFFICIAL_CONDITIONAL_SKIP",
+      "reason": "Pinned original decorator requires unavailable Megatron runtime",
+      "recovery": "Provide actual compatible Megatron runtime; do not convert skip to pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_megatron_args.py::TestMegatronArgs::test_megatron_sft_args_construction",
+      "state": "OFFICIAL_CONDITIONAL_SKIP",
+      "reason": "Pinned original decorator requires unavailable Megatron runtime",
+      "recovery": "Provide actual compatible Megatron runtime; do not convert skip to pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_collate_padding_free_concat_and_offbyone_pad",
+      "state": "PINNED_NATIVE_ASSERTION_FAILURE",
+      "reason": "Native original shape (1,20,4) versus expected (1,10,4); diagnostic patched-source pass is retained separately",
+      "recovery": "Resolve upstream source contract without modifying pinned original test to manufacture pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_megatron_assemble_teacher_outputs_api_topk_rolls_labels",
+      "state": "INTERNAL_EARLY_RETURN_NO_ASSERTIONS",
+      "reason": "Original native test catches import failure and returns before assertions",
+      "recovery": "Restore real upstream dependencies and verify original assertions execute; never count empty pass",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/megatron/test_ray_gkd.py::test_ray_gkd_generate_uses_multi_turn_scheduler",
+      "state": "UPSTREAM_PROTOCOL_COMPATIBILITY_BLOCK",
+      "reason": "Pinned test imports Message while protocol defines ChatMessage; response mandatory fields and Python3.11 coroutine compatibility also differ",
+      "recovery": "Resolve real source/protocol and runtime compatibility; prior private diagnostic plugin is not pinned-original acceptance",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    },
+    {
+      "node_id": "tests/train/test_export_cached_dataset.py::test_export_cached_dataset",
+      "state": "FULL_CORPUS_CPU_EXPORT_NOT_RUN",
+      "reason": "Full110k JSONL is553097019bytes on server; Candidate imports ready, no independent Native CPU runtime on Mac; complete4-worker export/output budget unmeasured",
+      "recovery": "Verify complete frozen dataset manifest; provide independent Native CPU runtime; retain original full dataset and4processes; budget full output and worker behavior",
+      "official_acceptance": false,
+      "new_execution": false,
+      "GPU_requested": 0
+    }
+  ],
+  "no_skips_or_empty_passes_counted": true
+}
