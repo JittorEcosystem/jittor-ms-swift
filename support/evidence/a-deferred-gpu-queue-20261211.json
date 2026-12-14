@@ -26,7 +26,8 @@
     "Rank genuinely ready missing GPU stages by card count, observed peak memory, dependency readiness and expected total preparation/execution time; use remaining_queue_order only as a tie-breaker and move past blockers.",
     "CPU-only supplements remain paused. No duplicate active Job, accepted-stage replay, reduced original, tolerance change, or replacement model.",
     "DoubleGPU Megatron remains postponed. New complex changes follow the user-confirmed scope.",
-    "Keep transient raw logs, caches, checkpoints and assets outside the repository; retained metadata is referenced by filename and SHA256."
+    "Keep transient raw logs, caches, checkpoints and assets outside the repository; retained metadata is referenced by filename and SHA256.",
+    "2026-12-14 user expressly resumes CPU-only supplements while GPU waits; reuse eight accepted and four independently verified CPU collations, never count CPU as GPU. Explicit skips/empty entries are not rerun."
   ],
   "remaining_queue_order": [
     "tests/llm/test_custom.py::TestCustom::test_custom_model",
@@ -3439,5 +3440,15 @@
       "node_constraint": null,
       "planned_execution": "Native actual full3B load once, two unchanged full30position forwards and38 full-sequence stage-byte self-replay; noCandidate/noL2L4"
     }
-  ]
+  ],
+  "CPU_only_scope_20261214": {
+    "authorized": true,
+    "total": 22,
+    "passed": 12,
+    "remaining_not_fully_accepted": 10,
+    "new_executions": 0,
+    "retained_evidence_newly_accepted": 4,
+    "evidence": "a-cpu-collate4-retained-accepted-20261214.json",
+    "GPU_counts_unchanged": true
+  }
 }

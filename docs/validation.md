@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 221 | 119 | 102 | 146 | 89 | 5 | 21 |
+| 634 | 225 | 119 | 106 | 146 | 89 | 5 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -422,6 +422,8 @@ Qwen2-0.5B三个官方原例L2通过：261093.4原断言3passed/0skip，261093.5
 选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/3。原始 Jittor/原生批次：[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4); [Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 `test_build_per_sample_teacher_output_uses_raw_input_length` 的既有 CUDA 原例已复核：独立原生与 Jittor 各通过 1/1，两侧两个输出张量均在 cuda:0，30 个标量完全一致，候选回退为零。原例只断言 raw_len=5、topk=3 的长度/形状和 labels；没有训练、恢复或性能要求，本节点 L3/L4 不适用，不授予性能通过。沿用历史固定 runtime 与私有 CUDA 驻留观察器的限定范围，不外推当前默认安装或分布式训练。见[原件与适用性证据](../support/evidence/a-ray-build-retained-20261208.md)。2026-12-10 重新核验原件后，将本节点补入去重完整验收清单：A 组 CUDA 完整节点 35→36，既有 L1/L2/L4 执行计数不变，无新 GPU 作业。见[补登记证据](../support/evidence/a-ray-build-complete-registration-20261210.md)。 另有四个 `extract_active` 原例的既有 CUDA 阶段完成复核：29 个张量、447 个标量的追踪逐字节一致，前三项保留实际输出；count-mismatch 项仅保留输入，原例 try/except 会接受自身 sentinel 断言，故不据绿测独立证明被测函数确实抛错。三条事前声明形状的限定 L4 比例复核一致，不外推异常路径、训练或整行。见[四节点证据与边界](../support/evidence/a-ray-extract4-retained-20261209.md)。无新运行，聚合计数不变。
+
+用户已恢复CPU-only补测。四条CPU拼接原例复用独立Native190689.43/Jittor190689.49通过证据，16份CPU张量形状、dtype、值完全相同、fallback0；Native同批第五条失败保留。A组CPU完整验收8→12／22，剩余10；GPU43／65不变。[限定验收证据](../support/evidence/a-cpu-collate4-retained-accepted-20261214.md)。
 
 <a id="unit-execution-align"></a>
 
