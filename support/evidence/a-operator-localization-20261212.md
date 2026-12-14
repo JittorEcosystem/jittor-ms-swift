@@ -178,3 +178,9 @@ ModernBERT 官方原例 `tests/train/test_cls.py::test_bert` 的独立 Native `2
 ModernBERT Candidate `264030.0`（qh06，1张4090）FAILED1:0：任务局部writer检查把公开工厂类与TensorBoardX实现类作身份比较，原官方测试尚未启动，不计模型失败或L1/L3通过。真实公共工厂源码会返回TensorBoardX实例，生产实现无需修改。原失败及缺cache-locator的独立归档失败均保留，独占scratch未删除。独立v3改为核验返回实例和实际非空event文件，并提前保存真实加载模块的缓存定位；16149份冻结文件、精确资产/动态库/CLI/原收集复用检查通过，payload SHA51af12c9c731b3fce51ebc6aad1f399a63b7feac5b6169620540efd6747c7094。正常提交Job264126请求1卡，提交时PENDING、无实际Step；原990微步/248global/5份checkpoint及末推理不变，Native263929已过阶段不重跑。L2/L4和整项未通过，A仍43完成/65剩余。
 
 GPTQ首块诊断264055.0（qh06，1×4090）FAILED1:0；完整最后位向量严格复现旧9c9，40个已保存production/replay边界均独立逐字节相同，105文件/13,804,974字节全SHA通过。首错是索引dtype检查：原Candidate自然路径实际int32且position值完整0–29，观察器要求int64；原dtype差异保留，不强转、不放宽浮点容差。cache_position原数组、最终参数/七标志及缓存定位尚未落盘，不能把离线部分恢复冒充完整诊断通过。正常提交Native-onlyJob264143请求1卡，提交时PENDING/无Step；诚实完整加载真实3B两次，只运行embedding/RoPE/第0块并禁止其他层/整模型/LMhead前向，复用Candidate数组不重跑。A仍43完成/65剩余，不授L2/L4。
+
+独立核验264143.0（qh04，1×4090，COMPLETED0:0，44秒Step）：121文件/13,463,411字节全SHA；两次Native真实3B加载、0次整模型前向，原第0块40个已采边界均与保留的264055Candidate数组数值相同，其中37个浮点边界逐字节一致；仅position_ids为Candidateint32/Nativeint64，值相同。Native实际ATen后端为EfficientAttention，自身独立重放全同。此结果排除已采第0块浮点首差，不授整模型L2/L4，旧CandidateFAILED及缺失最终参数/七标志/缓存proof保留。下一Native全序列38阶段观察器Job264168请求1卡、PENDING/Priority；单真实3B加载、两次原30position完整前向都必须严格复现06a9并逐阶段自身全字节一致，不运行Candidate或改数学。
+
+ModernBERT264126.0（qh04，1×4090）FAILED1:0，首错是观察器调用未暴露的torch.cuda.init，原官方测试尚未启动。v5仅使用现有公开set_device0和真实CUDA驻留/UUID探针，并在新独占缓存内核验复制本组停止264126的匹配cfg；其qh04约束仅源于该节点本地缓存。v4多managed分区提交由Slurm拒绝，无Job/Step；保留原回执，后续只单分区申请，不用多分区更新规避提交规则。正常单s1提交Job264166请求1卡、PENDING/Priority，原训练/保存/推理和Native263929已过证据保持。
+
+公开torch.arange默认dtype已单独定位到compat工厂；独立Native24条CPU契约准备及提取的纯元数据分流检查通过，均非Candidate运行或官方验收。本地补丁和32条新回归、KI-COMPAT-027与双语报告已准备，真实CPU/CUDA回归未执行，源补丁未发布。仍43完整/65剩余，诊断、预检、排队和未运行修复均不新增通过。

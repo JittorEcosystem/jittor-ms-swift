@@ -971,6 +971,20 @@
       "Step": "264055.0",
       "GPU_count": 1,
       "state": "FAILED_INDEX_DTYPE_GUARD"
+    },
+    {
+      "receipt": "desktop-A146-gptq-native-block0-264143-terminal-20261214.json",
+      "SHA256": "31935366de32251504608e539fa6394f718904c63d39ca70d04e07a1d5df681e",
+      "Step": "264143.0",
+      "GPU_count": 1,
+      "state": "COMPLETED_DIAGNOSTIC_BLOCK0_FLOATING_BOUNDARIES_EQUAL"
+    },
+    {
+      "receipt": "desktop-A146-modernbert-candidate-264126-terminal-20261214.json",
+      "SHA256": "fd487a94f7f86c003dc3d625f3560921bfe828da6528174f90a0d43b8a7ccb74",
+      "Step": "264126.0",
+      "GPU_count": 1,
+      "state": "FAILED_OBSERVER_UNEXPOSED_CUDA_INIT_ORIGINAL_NOT_STARTED"
     }
   ],
   "source_publication": {
@@ -7342,5 +7356,803 @@
     "recovery_receipt": "desktop-A146-gptq-264055-offline-partial-recovery-20261214.json",
     "recovery_SHA256": "48b201abdf8472c51a97ffa4c93c5034806abf9400eeb1028554ae9b8bd1363a",
     "next": "Missing Native-only two-process block0 diagnostic Job264143,requested1GPU,PENDING,noactualStep. Reuse264055 existing arrays, do not rerunCandidate; preserve int32/int64 mismatch, failedstate and missing final proofs."
-  }
+  },
+  "gptq_native_block0_verified_264143": {
+    "Job": "264143",
+    "Step": "264143.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "terminal": true,
+    "official_acceptance": false,
+    "L2_pass": false,
+    "L4_pass": false,
+    "A_complete": 43,
+    "A_remaining": 65,
+    "archive_files_verified": 121,
+    "archive_bytes_verified": 13463411,
+    "diagnostic_complete": true,
+    "Native_full_model_loads": 2,
+    "Native_full_model_forwards": 0,
+    "Native_independent_self_exact": true,
+    "Candidate_Step_reused": "264055.0",
+    "Candidate_original_FAILED_not_relabelled": true,
+    "Candidate_final_state_and_cache_proofs_missing": true,
+    "compared_boundaries": 40,
+    "floating_boundaries": 37,
+    "first_numerically_different_recorded_boundary": null,
+    "first_dtype_mismatch": "position_ids",
+    "rows": [
+      {
+        "boundary": "embedding.input",
+        "shape": [
+          1,
+          30
+        ],
+        "Candidate_dtype": "int64",
+        "Native_dtype": "int64",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "84075b4e6be5ddedf327ffc9dfc9df4450cf1190724a4f885b9d05de3c2b2b3b",
+        "Native_SHA256": "84075b4e6be5ddedf327ffc9dfc9df4450cf1190724a4f885b9d05de3c2b2b3b"
+      },
+      {
+        "boundary": "embedding.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "rotary.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "position_ids",
+        "shape": [
+          1,
+          30
+        ],
+        "Candidate_dtype": "int32",
+        "Native_dtype": "int64",
+        "same_dtype": false,
+        "bit_different_elements": null,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "15e2c67f0719b6b9432d9b21a27f68e02d195f85680422d7ed265eefa06e7fd5",
+        "Native_SHA256": "38a42981b0137b577e2df6a93dcf798ba00b44ad1efa7d5d6fd5184f0eaaafbb"
+      },
+      {
+        "boundary": "rotary.output.0",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda",
+        "Native_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda"
+      },
+      {
+        "boundary": "rotary.output.1",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe",
+        "Native_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe"
+      },
+      {
+        "boundary": "block.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "input_layernorm.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "input_layernorm.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.q_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.q_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48",
+        "Native_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48"
+      },
+      {
+        "boundary": "self_attn.k_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.k_proj.output",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "5806eae897089de96afc57a9cbd8c52dbb37bf1b8e3689ccad2954b445acdaad",
+        "Native_SHA256": "5806eae897089de96afc57a9cbd8c52dbb37bf1b8e3689ccad2954b445acdaad"
+      },
+      {
+        "boundary": "self_attn.v_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.v_proj.output",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3bcbf2fa2c9fafe96b76be7f511ea7c4ea3fe12090bfe1eba4cf5cd4c2fea4b2",
+        "Native_SHA256": "3bcbf2fa2c9fafe96b76be7f511ea7c4ea3fe12090bfe1eba4cf5cd4c2fea4b2"
+      },
+      {
+        "boundary": "rope.q",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "892f24c60a9bf2624098d31a316692e5a4bfe478c2cc8d61de8be94ddb3a023e",
+        "Native_SHA256": "892f24c60a9bf2624098d31a316692e5a4bfe478c2cc8d61de8be94ddb3a023e"
+      },
+      {
+        "boundary": "rope.k",
+        "shape": [
+          1,
+          2,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "cad0299dc25a94fd2568e163cfa1c0ddc641c3bf6c248a146a547dc108a901ba",
+        "Native_SHA256": "cad0299dc25a94fd2568e163cfa1c0ddc641c3bf6c248a146a547dc108a901ba"
+      },
+      {
+        "boundary": "rope.cos",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda",
+        "Native_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda"
+      },
+      {
+        "boundary": "rope.sin",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe",
+        "Native_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe"
+      },
+      {
+        "boundary": "rope.output.0",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3",
+        "Native_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3"
+      },
+      {
+        "boundary": "rope.output.1",
+        "shape": [
+          1,
+          2,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "60d02cb2c270511e953897b4a6d014455574d3a62a70dc0aaeb92dce4c3761b3",
+        "Native_SHA256": "60d02cb2c270511e953897b4a6d014455574d3a62a70dc0aaeb92dce4c3761b3"
+      },
+      {
+        "boundary": "sdpa.q",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3",
+        "Native_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3"
+      },
+      {
+        "boundary": "sdpa.k",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "5b4892d97b747509f6bfbeb3072324b2a41fdec043b1fcfcb2c921776a23c7ce",
+        "Native_SHA256": "5b4892d97b747509f6bfbeb3072324b2a41fdec043b1fcfcb2c921776a23c7ce"
+      },
+      {
+        "boundary": "sdpa.v",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "d16e066d3ca35b27fcae0a2248656ac3c93492f84ea6c543ba6becd82066f0a2",
+        "Native_SHA256": "d16e066d3ca35b27fcae0a2248656ac3c93492f84ea6c543ba6becd82066f0a2"
+      },
+      {
+        "boundary": "sdpa.mask",
+        "shape": [
+          1,
+          1,
+          30,
+          30
+        ],
+        "Candidate_dtype": "bool",
+        "Native_dtype": "bool",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0976e5fe6758709461194359045b34d1b2bb05a62b33287e773bbcff7c100df9",
+        "Native_SHA256": "0976e5fe6758709461194359045b34d1b2bb05a62b33287e773bbcff7c100df9"
+      },
+      {
+        "boundary": "sdpa.output",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "7acdddf2cb425f42ebc4d9fe886794a5d94b2f514b4b8dbbca19a3fed19b0761",
+        "Native_SHA256": "7acdddf2cb425f42ebc4d9fe886794a5d94b2f514b4b8dbbca19a3fed19b0761"
+      },
+      {
+        "boundary": "self_attn.o_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "094ab052117be2af0b2a88647c55debe38cea1364d1fad1f47c83b13e41941dc",
+        "Native_SHA256": "094ab052117be2af0b2a88647c55debe38cea1364d1fad1f47c83b13e41941dc"
+      },
+      {
+        "boundary": "self_attn.o_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25",
+        "Native_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25"
+      },
+      {
+        "boundary": "self_attn.output.0",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25",
+        "Native_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25"
+      },
+      {
+        "boundary": "post_attention_layernorm.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0c994b59c94b2df8b2c49083307dc3e717af032bb24420b183b4dced62aa48fa",
+        "Native_SHA256": "0c994b59c94b2df8b2c49083307dc3e717af032bb24420b183b4dced62aa48fa"
+      },
+      {
+        "boundary": "post_attention_layernorm.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.gate_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.gate_proj.output",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "4ea24380628e928966a6dfc288890518dcecd9dbb1651fc2e090899db4b1afb4",
+        "Native_SHA256": "4ea24380628e928966a6dfc288890518dcecd9dbb1651fc2e090899db4b1afb4"
+      },
+      {
+        "boundary": "mlp.up_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.up_proj.output",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e7147529336142393fecaf0731fbb494ed78eed6a5ac78eb20591000e2e2d1d6",
+        "Native_SHA256": "e7147529336142393fecaf0731fbb494ed78eed6a5ac78eb20591000e2e2d1d6"
+      },
+      {
+        "boundary": "mlp.down_proj.input",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3df8e977284640d6f3d4880f2ebc3dbb21034b810c1cdf33d2099c22526da208",
+        "Native_SHA256": "3df8e977284640d6f3d4880f2ebc3dbb21034b810c1cdf33d2099c22526da208"
+      },
+      {
+        "boundary": "mlp.down_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82",
+        "Native_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82"
+      },
+      {
+        "boundary": "mlp.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82",
+        "Native_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82"
+      },
+      {
+        "boundary": "block.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "Candidate_dtype": "float16",
+        "Native_dtype": "float16",
+        "same_dtype": true,
+        "bit_different_elements": 0,
+        "numerically_different_elements_FP64_descriptive": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d",
+        "Native_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d"
+      }
+    ],
+    "actual_Native_ATen_SDPA_events": [
+      {
+        "key": "aten::scaled_dot_product_attention",
+        "count": 1,
+        "cpu_time_total_us": 33072.98999999999
+      },
+      {
+        "key": "aten::_scaled_dot_product_efficient_attention",
+        "count": 1,
+        "cpu_time_total_us": 2378.084999999992
+      },
+      {
+        "key": "aten::_efficient_attention_forward",
+        "count": 1,
+        "cpu_time_total_us": 1590.4670000000042
+      }
+    ],
+    "peak_allocated_bytes_including_load": {
+      "native-first": 2193368064,
+      "native-repeat": 2193368064
+    },
+    "comparison_SHA256": "dafbcc568567cdbfe1cf01463b165dd4909eeb9f9ab88d8a1e267fdf462b2963",
+    "next": "Reuse all recorded block0 floating boundaries; locate later first full-sequence decoder boundary with strict existing whole-vector fidelity gates. Preserve index dtype issue independently."
+  },
+  "modernbert_candidate_failed_264126": {
+    "utc": "2026-12-14T12:53:54.969480+00:00",
+    "node_id": "tests/train/test_cls.py::test_bert",
+    "Step": "264126.0",
+    "Job": "264126",
+    "GPU_count": 1,
+    "state": "FAILED",
+    "exit_code": "1:0",
+    "allocation": {
+      "job": "264126",
+      "step": "0",
+      "nvml_visible_index": "0",
+      "slurm_allocated_gpu_id": "7",
+      "physical_index_mapping_verified": false,
+      "cuda_uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+      "cuda_visible_count": 1,
+      "NVML_rows_visible": 1,
+      "logical_index": 0,
+      "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+      "name": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "total_memory": "24564 MiB",
+      "free_memory_before_model": "24080 MiB"
+    },
+    "sacct": "JobID|State|ExitCode|AllocTRES|NodeList\n264126|FAILED|1:0|billing=8,cpu=8,gres/gpu=1,mem=64G,node=1|cscg-qh04\n264126.batch|FAILED|1:0|cpu=8,gres/gpu=1,mem=64G,node=1|cscg-qh04\n264126.extern|COMPLETED|0:0|billing=8,cpu=8,gres/gpu=1,mem=64G,node=1|cscg-qh04\n264126.0|FAILED|1:0|cpu=8,gres/gpu=1,mem=64G,node=1|cscg-qh04\n",
+    "evidence_manifest_SHA256": "847306106824a1c43d964d2e7445be898dcda5fd5405884d44b6853bf52ff6f0",
+    "first_error": "Task-local observer called torch.cuda.init, which this frozen compatibility namespace does not expose; original official test did not start",
+    "first_error_file_SHA256": "9a813cf669a9cf149443e1e610689ae033be9453156fefbb9f8fe024588c4719",
+    "production_writer_source_SHA256": "9b7f2b116b065112d4e89eaac6464138b6ebf4d1fd8b3bf448a1620681f1b44a",
+    "official_test_started": false,
+    "official_acceptance": false,
+    "Candidate_L1_pass": false,
+    "Candidate_L3_pass": false,
+    "L2_pass": false,
+    "L4_pass": false,
+    "Native_verified_stages_reused": "263929.0 L1/L3",
+    "independent_archive_error": "Missing cache-locator.json because original pytest session had not started",
+    "scratch_retained": "/dev/shm/a146-modernbert-candidate-v3-264126.o6Tm1yGI",
+    "next_action": "Use existing public set_device0 plus actual CUDA tensor residency/UUID probe in independent v4; restore only own stopped matching cache into a fresh private home on qh04, keep normal compiler verification; unchanged original test and Native acceptance"
+  },
+  "modernbert_v4_submission_rejected": {
+    "receipt": "desktop-A146-modernbert-candidate-original-v4-submit-20261214.json",
+    "SHA256": "7ef688ecdfffa28d69c79fe3f96e8dc5a268fc044208596d8943aa6ced8355b7",
+    "utc": "2026-12-14T12:55:35.798661+00:00",
+    "node_id": "tests/train/test_cls.py::test_bert",
+    "Job": null,
+    "actual_Step": null,
+    "GPU_requested": 1,
+    "quota_before": 7,
+    "payload_manifest_SHA256": "08e7c78f2db0cf005223f4bc75595974c0830263255c8b1388f49cd9492d3d78",
+    "sbatch_returncode": 1,
+    "stdout": "",
+    "stderr": "sbatch: error: Job rejected: managed partitions must be requested individually\nsbatch: error: Batch job submission failed: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)\n",
+    "official_acceptance": false,
+    "Native_full_model_executed": false,
+    "Native_processes": 0,
+    "Native_original_accepted_reused_Step": "263929.0",
+    "original_L1_rerun": false,
+    "board_update_required_by_root": true
+  },
+  "source_arange_default_dtype_pending": {
+    "baseline": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+    "branch": "support-unit-a-arange-default-20261214",
+    "patch_SHA256": "45e26ba24a5954e512ae0b6074ed816b4f2254c49f00265d329ddb875c7cf506",
+    "modified_source_owner": "compat/torch/installers/factories.py::_constructor_adapter",
+    "native_arange_changed": false,
+    "Candidate_CPU_CUDA_tests_executed": false,
+    "new_cases_prepared": 32,
+    "AST_layout_diff_checks_passed": true,
+    "independent_Native24_CPU_contract_preparation_only_SHA256": "63a1027f721da5bf09edcbb3e940326c806242bd6b701ddf1b51dde3494cede8",
+    "extracted_metadata_policy_matches24native_cases_and6keyword_cases_SHA256": "4a0e14e598e4b7170add7dd0b12ca823c0466eaadc6c4c151577bd31d2d4eba1",
+    "CPU_CUDA_runtime_regressions": "PENDING",
+    "source_publication": "NOT_PUBLISHED",
+    "official_acceptance": false,
+    "next": "Freeze local source only after review; keep server in-flight C9f unchanged; run actual directed regression when suitable resource/cache is available"
+  },
+  "current_A_queued_20261214": [
+    {
+      "node_id": "tests/train/test_cls.py::test_bert",
+      "Job": "264166",
+      "requested_GPUs": 1,
+      "actual_Step": null,
+      "actual_GPUs": null,
+      "state": "PENDING_Priority",
+      "partition": "s1",
+      "node_constraint": "cscg-qh04 only to recover owned stopped matching cache; no fixed GPU index"
+    },
+    {
+      "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
+      "Job": "264168",
+      "requested_GPUs": 1,
+      "actual_Step": null,
+      "actual_GPUs": null,
+      "state": "PENDING_Priority",
+      "partition": "s1",
+      "node_constraint": null,
+      "planned_execution": "Native actual full3B load once, two unchanged full30position forwards and38 full-sequence stage-byte self-replay; noCandidate/noL2L4"
+    }
+  ]
 }
