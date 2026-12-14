@@ -1067,7 +1067,7 @@
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "263781.0 completed on one4090; whole old9c9 vector strictly reproduced, Candidate public RMS2048 replays full production output and matches two independent same-version Native small-module runs at all61440 FP16 elements. No L2/L4 pass; next firstq_proj exact packed minimal replay. Preserve original .01/.01 full-logit failures.",
+      "recorded_condition": "263888.0 one4090 completed0:0, all61440 FP16 firstq_proj outputs byte-identical between strict Candidate production replay and two independent matched Native small modules. Keep .01/.01 full-model failure; reuse exact embedding/RMS/Q, next first-block K/V/RoPE/actualSDPA localization. No L2/L4 award.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "reference_bridge_audit_20261214": {
@@ -1288,7 +1288,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_bert",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Exact ModernBERT6files and JD SHA verified; originalGC=True/reference_compile=False/FP32+FP16AMP source expectation. Reconstructed original1980/20 rows,max3141; source predicted longest batch atmicro38, actual collator not verified. Single4090 planning18.64GiB, no measured peak/time. Old <1GiB space condition obsolete; retain exact prior pre-Job refusal and require new normal UUID mapping proof, Candidate compatibility and complete scratch/atomic budget.",
+      "recorded_condition": "31923-file same-stack offline gate and real NativeCPU writer passed; actual original node collected1/noCUDA. Independent Native original Job263929 requestedone4090, PENDING/Priority, noactualStep. Original248updates/990micro/5rawcheckpoints+lastinfer unchanged; scratch32GiB,FP32+originalFP16AMP,actualparam149606402 required. NoGPU pass yet.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_record": "desktop-A146-modernbert-readiness-20261213.json",
@@ -1669,7 +1669,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-14T10:22:33.079228+00:00",
+  "last_queue_update_UTC": "2026-12-14T10:57:14.381595+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1720,10 +1720,10 @@
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Job": "263781",
-    "Step": "263781.0",
+    "Job": "263888",
+    "Step": "263888.0",
     "GPU_count": 1,
-    "node": "cscg-qh04",
+    "node": "cscg-qh06",
     "state": "COMPLETED",
     "exit_code": "0:0",
     "terminal": true,
@@ -1732,22 +1732,22 @@
     "L4_pass": false,
     "A_complete": 43,
     "A_remaining": 65,
-    "archive_files_verified": 37,
-    "archive_bytes_verified": 10568715,
+    "archive_files_verified": 28,
+    "archive_bytes_verified": 8586894,
     "diagnostic_complete": true,
-    "observer_strict_old_logits": true,
-    "Candidate_strict_self_replay": true,
-    "Native_strict_self_replay": true,
-    "RMS_bit_mismatches": 0,
-    "RMS_max_abs": 0.0,
-    "RMS_mean_abs": 0.0,
-    "first_boundary_evidence": "RMS outputs exact; next QLinear boundary unresolved",
-    "comparison_SHA256": "9b5fa1ccb50f6742422352036b6d4901e6b764770e46bc5d15216fb83e4ebe66",
-    "receipt": "desktop-A146-gptq-first-boundary-263781-terminal-20261214.json",
-    "receipt_SHA256": "0e5cf19d3b32d412f7c71678c38f353407c66c8b2f00c35e4eb5f0f354312141",
+    "Candidate_production_self_replay": true,
+    "Native_independent_self_replay": true,
+    "QLinear_bit_mismatches": 0,
+    "QLinear_max_abs": 0.0,
+    "QLinear_mean_abs": 0.0,
+    "Native_output_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48",
+    "Candidate_output_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48",
+    "Native_fullmodel_Qprojection_reproduction_claim": false,
+    "comparison_SHA256": "38277ffb256d7bd400862306c73d63d03da1e8ba2c3ee4952c0a2aa01d970ee5",
+    "receipt": "desktop-A146-gptq-qlinear-263888-terminal-20261214.json",
+    "receipt_SHA256": "f41e3c927eebf700f4c1e385a9c1e8f91929a9f05294ba1aeff04fb031c7197c",
     "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
-    "Native_fullmodel_RMS_reproduction_claim": false,
-    "next": "Only exact first q_proj module replay from frozen input/packed checkpoint; do not replay accepted observer/RMS gates or change production math/tolerance."
+    "next": "Reuse exact frozen RMS/q_proj. Next source-reviewed K/V, RoPE, actual SDPA and remaining first-block boundaries; no speculative math change."
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 42,
@@ -1817,7 +1817,38 @@
     "large_artifacts_after_bounded_classification": true,
     "official_acceptance": false
   },
-  "active_diagnostics": [],
+  "active_diagnostics": [
+    {
+      "node_id": "tests/train/test_cls.py::test_bert",
+      "Job": "263929",
+      "Step": null,
+      "actual_GPU_count": null,
+      "GPU_requested": 1,
+      "snapshot_state": "PENDING/Priority",
+      "planned_workload": "Independent real NativeTorch2.11/TF456 unchanged official248updates,990microsteps,5rawcheckpoints and last inference; Candidate not run by this job",
+      "offline_manifest_SHA256": "2662aab633026e1a3954bccd7cf203aa3ddb1dc94b2157fd11d6bbec6610c8a7",
+      "offline_files_verified": 31923,
+      "CPU_class_writer_no_CUDA": true,
+      "actual_selected_writer": "torch.utils.tensorboard.writer",
+      "actual_original_collection": {
+        "receipt": "modernbert-native-v2-actual-collection-r2-20261214.json",
+        "SHA256": "a9eaeea28a4a013d9e627cf1c584de711d4e5894dc3693a25f01d83eb1cf6b43",
+        "selected": 1,
+        "CUDA_initialized": false,
+        "GPU_acceptance": false
+      },
+      "actual_parameter_elements_required": 149606402,
+      "original_mode_source_proven": "FP32 parameters, nonMPS original FP16 AMP; no args override",
+      "private_scratch_min_GiB": 32,
+      "evidence_cap_MiB": 32,
+      "no_fixed_node_or_physical_card": true,
+      "GPU_peak_and_total_duration_unmeasured": true,
+      "L1_L3_not_yet_passed": true,
+      "L2_pass": false,
+      "L4_pass": false,
+      "whole_node_complete": false
+    }
+  ],
   "prior_acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
     "complete_CUDA_A_after": 38,
@@ -1929,6 +1960,36 @@
       "actual single4090 peak and elapsed",
       "complete scratch/checkpoint/atomic-save evidence budget",
       "normal allocation UUID proof without fixed physical card"
-    ]
+    ],
+    "Native_original_v2": {
+      "node_id": "tests/train/test_cls.py::test_bert",
+      "Job": "263929",
+      "Step": null,
+      "actual_GPU_count": null,
+      "GPU_requested": 1,
+      "snapshot_state": "PENDING/Priority",
+      "planned_workload": "Independent real NativeTorch2.11/TF456 unchanged official248updates,990microsteps,5rawcheckpoints and last inference; Candidate not run by this job",
+      "offline_manifest_SHA256": "2662aab633026e1a3954bccd7cf203aa3ddb1dc94b2157fd11d6bbec6610c8a7",
+      "offline_files_verified": 31923,
+      "CPU_class_writer_no_CUDA": true,
+      "actual_selected_writer": "torch.utils.tensorboard.writer",
+      "actual_original_collection": {
+        "receipt": "modernbert-native-v2-actual-collection-r2-20261214.json",
+        "SHA256": "a9eaeea28a4a013d9e627cf1c584de711d4e5894dc3693a25f01d83eb1cf6b43",
+        "selected": 1,
+        "CUDA_initialized": false,
+        "GPU_acceptance": false
+      },
+      "actual_parameter_elements_required": 149606402,
+      "original_mode_source_proven": "FP32 parameters, nonMPS original FP16 AMP; no args override",
+      "private_scratch_min_GiB": 32,
+      "evidence_cap_MiB": 32,
+      "no_fixed_node_or_physical_card": true,
+      "GPU_peak_and_total_duration_unmeasured": true,
+      "L1_L3_not_yet_passed": true,
+      "L2_pass": false,
+      "L4_pass": false,
+      "whole_node_complete": false
+    }
   }
 }
