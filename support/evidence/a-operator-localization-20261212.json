@@ -6130,11 +6130,11 @@
   },
   "gptq_template": {
     "latest_terminal": {
-      "Step": "263426.0",
+      "Step": "263488.0",
       "GPU_count": 1,
       "node": "cscg-qh06",
       "state": "FAILED",
-      "exit_code": "1:0",
+      "exit_code": "13:0",
       "terminal": true,
       "official_acceptance": false,
       "L2_pass": false,
@@ -6142,57 +6142,37 @@
       "A_complete": 43,
       "A_remaining": 65,
       "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
-      "first_error": "Collector expected mask=None/is_causal=True, actual TF supplied explicit mask/is_causal=False; SDPA call not executed",
-      "CPU_regression": "13pass/0skip/fallback0",
-      "CUDA_regression": "13pass/0skip/fallback0",
-      "packed_checkpoint_fields_SHA_verified": 1008,
-      "actual_SDPA_calls": [
-        {
-          "Q": {
-            "shape": [
-              1,
-              16,
-              30,
-              128
-            ],
-            "dtype": "float16",
-            "device": "cuda:0",
-            "contiguous": true
-          },
-          "K": {
-            "shape": [
-              1,
-              16,
-              30,
-              128
-            ],
-            "dtype": "float16",
-            "device": "cuda:0",
-            "contiguous": true
-          },
-          "V": {
-            "shape": [
-              1,
-              16,
-              30,
-              128
-            ],
-            "dtype": "float16",
-            "device": "cuda:0",
-            "contiguous": true
-          },
-          "mask_is_None": false,
-          "dropout_p": 0.0,
-          "is_causal": false,
-          "scale": 0.08838834764831845,
-          "enable_gqa": false,
-          "actual_TF_GQA_helper_result": false
-        }
-      ],
-      "receipt": "desktop-A146-gptq-candidate-L2-263426-terminal-20261214.json",
-      "receipt_SHA256": "04b2465884bcd4f5a670d78686ae78bfb176c04db42ca5c15d0d79a20b1715c4"
+      "first_error": "Original frozen all-element numerical criterion failed; observation/runtime applicability gates passed",
+      "completed_numeric_comparison": true,
+      "over_tolerance": 5004,
+      "elements": 151936,
+      "max_abs_error": 0.0546875,
+      "criterion": {
+        "all_elements": true,
+        "atol": 0.01,
+        "rtol": 0.01
+      },
+      "last_logits_file_SHA256": "9c9da5bea318ce71ea2b350dbb04d2a78432b22978bc306c35b5a24f53c4a17b",
+      "old237721_same_file_SHA256": true,
+      "actual_SDPA_backend_stats": {
+        "hits": 0,
+        "misses": {
+          "no_backend": 36
+        },
+        "casts": {},
+        "backend": null
+      },
+      "effective_Flash_math_profile": null,
+      "fallback_count": 0,
+      "exact_causal_masks_verified": 36,
+      "packed_fields_verified": 1008,
+      "source_regressions_reused": "263426.0",
+      "elapsed_seconds_scheduling_only": 212.0065336348489,
+      "peak_allocated_bytes_scheduling_only": 2136732160,
+      "receipt": "desktop-A146-gptq-candidate-L2-263488-terminal-20261214.json",
+      "receipt_SHA256": "c9b2f545c73b7a6c0014f9173964d5da29e6ba542a686fa60fc2581cfa905830"
     },
-    "next": "Audit explicit causal-mask representation; repair readonly collector contract and reuse passed source regressions before only missing L2 retry",
+    "next": "Audit existing supported Flash runtime as explicit scoped configuration; preserve exact oldmath failure, do not infer first operation or L2/L4 pass from backend availability",
     "L4_dependency": "True L2 pass required before dispatch",
     "repair_retry": {
       "utc": "2026-12-14T06:37:28.986020+00:00",
@@ -6337,7 +6317,73 @@
         ],
         "receipt": "desktop-A146-gptq-candidate-L2-263426-terminal-20261214.json",
         "receipt_SHA256": "04b2465884bcd4f5a670d78686ae78bfb176c04db42ca5c15d0d79a20b1715c4"
+      },
+      {
+        "Step": "263488.0",
+        "GPU_count": 1,
+        "node": "cscg-qh06",
+        "state": "FAILED",
+        "exit_code": "13:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "A_complete": 43,
+        "A_remaining": 65,
+        "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+        "first_error": "Original frozen all-element numerical criterion failed; observation/runtime applicability gates passed",
+        "completed_numeric_comparison": true,
+        "over_tolerance": 5004,
+        "elements": 151936,
+        "max_abs_error": 0.0546875,
+        "criterion": {
+          "all_elements": true,
+          "atol": 0.01,
+          "rtol": 0.01
+        },
+        "last_logits_file_SHA256": "9c9da5bea318ce71ea2b350dbb04d2a78432b22978bc306c35b5a24f53c4a17b",
+        "old237721_same_file_SHA256": true,
+        "actual_SDPA_backend_stats": {
+          "hits": 0,
+          "misses": {
+            "no_backend": 36
+          },
+          "casts": {},
+          "backend": null
+        },
+        "effective_Flash_math_profile": null,
+        "fallback_count": 0,
+        "exact_causal_masks_verified": 36,
+        "packed_fields_verified": 1008,
+        "source_regressions_reused": "263426.0",
+        "elapsed_seconds_scheduling_only": 212.0065336348489,
+        "peak_allocated_bytes_scheduling_only": 2136732160,
+        "receipt": "desktop-A146-gptq-candidate-L2-263488-terminal-20261214.json",
+        "receipt_SHA256": "c9b2f545c73b7a6c0014f9173964d5da29e6ba542a686fa60fc2581cfa905830"
       }
-    ]
+    ],
+    "repair_retry_v4": {
+      "utc": "2026-12-14T07:17:52.101689+00:00",
+      "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
+      "Job": "263488",
+      "actual_Step": "263488.0",
+      "GPU_requested": 1,
+      "quota_before": 12,
+      "payload_manifest_SHA256": "bdc536c24eab07f58371b65c87e3988178070a60c0dd4e21be4d43a7babe47a6",
+      "sbatch_returncode": 0,
+      "stdout": "263488\n",
+      "stderr": "",
+      "official_acceptance": false,
+      "Native_model_executed": false,
+      "original_L1_rerun": false,
+      "board_update_required_by_root": true,
+      "GPU_allocated": 1,
+      "node": "cscg-qh06",
+      "state": "FAILED",
+      "CUDA_UUID": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+      "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+      "passed_source_regressions_reused_from": "263426.0",
+      "terminal": true
+    }
   }
 }

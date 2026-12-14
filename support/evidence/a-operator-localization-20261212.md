@@ -158,3 +158,9 @@ GPTQ 原模板候选 L2 `263392.0`（qh13，1 张 RTX 4090）在首个量化线�
 Qwen3 SDPA 调用元数据诊断 `263380.0`（qh06，1 张4090）完成：各端旧 SDPA/block 输出和观察器保真门通过，QKV逻辑字节与传入标量一致；Q/V实际步长不同。输出852个BF16差异、最大0.00048828125、4个原dtype容差外元素保留。CPU FP64描述性参考的两端最大绝对误差同为0.0019237612633181689，均值约2.31e-5；不据此授予L2或改容差。证据75文件共5,022,066字节已核SHA。
 
 GPTQ 显式移位接口修复 `c9f110a6e9b4` 已发布至原特性分支及草稿 PR9。`263426.0`（qh06，1张4090）CPU/CUDA 各实际13通过、0跳过，前后设备驻留与fallback0、JUnit SHA均核验；1008份packed checkpoint字段逐字节SHA一致。作业随后FAILED1:0，首错为只读采集器错误要求maskNone/causalTrue，而原TF实际传入显式mask/causalFalse；SDPA未执行，尚无模型L2结果。保留旧失败，只修采集合同，不改模型/数学/容差；已过接口回归复用。
+
+`tests/test_align/test_template/test_llm.py::test_qwen2_reward` 实际加载 Qwen2-Math-RM-72B；`::test_qwen3_8` 实际加载 Qwen3.8-27B，并非 8B 模型。本次有界核对未找到完整精确资产，二者不适合纳入当前短单张4090队列，保留适用GPU缺项，不记为官方跳过或已证OOM。
+
+`tests/train/test_cls.py::test_bert` 的六份精确 ModernBERT-base 文件和JD数据已重新核SHA。固定官方源码默认启用gradient checkpointing，Swift专用loader关闭reference_compile；本地配置及官方dtype解析保留FP32，不能继续按已证BF16或必经Triton编译排程。原dataset_shuffle为True，旧预检仅1980/20数量可复用。纯CPU内存内调用官方预处理、抽样及分类模板后，原1980条训练集token最大3141、P99约358.68，20条验证集最大1056；Native原sampler源证预测首批长度54/18，最长批为第38微步31/3141，仍待真实collator确认。当前空间已恢复，旧低于1GiB不再是当前阻塞；实际4090峰值、总耗时和完整checkpoint预算仍未实测，尚无新增官方通过。
+
+GPTQ `263488.0`（qh06，1张4090）完整数值复测终态FAILED13:0：5004/151936个元素超过原atol=rtol=.01，最大差0.0546875，原始npy SHA与旧237721逐字节一致。36层实际bool因果mask逐900元素、原对象/驻留门、1008packed字段SHA均通过，CPU/CUDA13case复用263426不重跑。实际SDPA统计为no_backend36、Flash profile空、Core fallback0。记录真实数值失败；后续仅核对已有公开匹配Flash运行时适用性，不把后端缺失本身认作已定位首个数值错误。L2/L4均未通过，A仍43完成/65剩余。
