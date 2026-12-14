@@ -479,6 +479,8 @@ HF3.5 original-pixel vision stage262800.0(oneRTX4090) uses explicit public bench
 
 Public Conv default-policy stage262862.0(oneRTX4090): no explicit benchmark setter,unchanged Torch=False/Native=-1,actual Conv policy0. Original five tiles,436 actual BF16 parameters,full vision24+final LayerNorm match Native259411.1 bytewise twice,each10,496,000B,48FA2hits/fallback0. Historical default failure and explicit-setter stage retained;no projector/language/generation,wholemodelL2,count,default-install or core-pin promotion.[Stage evidence](../support/evidence/b-conv-owner-default-vision-stage-20261214.en.md).
 
+After the meta-factory repair, HF3.5 full original generation control262960.0(oneRTX4090) matches Native text,753actual parameters verified/fallback0; full numeric remains missing. HF3 observer controls and numeric capture263001.0(oneRTX4090) complete:733parameters/RoPE32 bits verified,initial prefill passes.01/.01,but firstdecode58311/151674logits fail,maxAbs0.314453125;inputtokens diverge fromcall44. FullL2 remains failed,no level/fullnode/default-install promotion.[Stages and first mismatch](../support/evidence/b-hf-meta-generation-stage-20261214.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
