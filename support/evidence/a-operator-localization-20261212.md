@@ -164,3 +164,7 @@ GPTQ 显式移位接口修复 `c9f110a6e9b4` 已发布至原特性分支及草�
 `tests/train/test_cls.py::test_bert` 的六份精确 ModernBERT-base 文件和JD数据已重新核SHA。固定官方源码默认启用gradient checkpointing，Swift专用loader关闭reference_compile；本地配置及官方dtype解析保留FP32，不能继续按已证BF16或必经Triton编译排程。原dataset_shuffle为True，旧预检仅1980/20数量可复用。纯CPU内存内调用官方预处理、抽样及分类模板后，原1980条训练集token最大3141、P99约358.68，20条验证集最大1056；Native原sampler源证预测首批长度54/18，最长批为第38微步31/3141，仍待真实collator确认。当前空间已恢复，旧低于1GiB不再是当前阻塞；实际4090峰值、总耗时和完整checkpoint预算仍未实测，尚无新增官方通过。
 
 GPTQ `263488.0`（qh06，1张4090）完整数值复测终态FAILED13:0：5004/151936个元素超过原atol=rtol=.01，最大差0.0546875，原始npy SHA与旧237721逐字节一致。36层实际bool因果mask逐900元素、原对象/驻留门、1008packed字段SHA均通过，CPU/CUDA13case复用263426不重跑。实际SDPA统计为no_backend36、Flash profile空、Core fallback0。记录真实数值失败；后续仅核对已有公开匹配Flash运行时适用性，不把后端缺失本身认作已定位首个数值错误。L2/L4均未通过，A仍43完成/65剩余。
+
+GPTQ 显式公开profile `263580.0`（qh06，1张4090）终态FAILED13:0。最小GPU自检通过，模型36次FA命中、0miss/cast/fallback，6份原始编译JSON及UNFUSE_FMA/无fast-math/ABI/源码身份核验通过。相对旧TF4.48.3 Native向量仍5835/151936超出原.01/.01，最大0.0546875；原官方节点未触发。适配规范要求两端下游版本一致，因此旧跨TF源级桥只作诊断，不授最终L2。下一步补独立NativeTF4.56.2最后位向量环境前置，离线重比现存263488默认和263580profile数组；不继续投候选变体，不放宽容差。仍43完成/65剩余。
+
+同版本 Native参考 `263657.0`（qh04，1张4090）COMPLETED0:0，50秒；真实非shim、11项下游版本与源树匹配，74参数逐值/1008packed字段/36SDPA及原30位置projection通过，未采hidden/生成/pytest。向量SHA06a9feca…作为同一参考，对既存默认263488得到5011/151936超差、最大.05078125；对FA263580得到5299/151936超差、最大.0546875，原atol=rtol=.01不变。两个配置都未过，不授L2/L4；版本前置已补齐，转首数值边界定位，不再调后端。

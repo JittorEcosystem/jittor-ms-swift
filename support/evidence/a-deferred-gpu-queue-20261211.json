@@ -1067,7 +1067,7 @@
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "263488.0 completed original all151936 .01/.01 comparison:5004over,max.0546875; raw array SHA exactly old237721. All36explicit900element causal-mask/identity/residency gates and1008packedSHA pass; no_backend36/fallback0. No L2 or L4 credit. Audit existing accepted public Flash runtime for scoped compatibility without tolerance change or speculative source patch.",
+      "recorded_condition": "Matched Native263657.0 TF4.56.2 completed50s/one4090/noShim; SAME original .01/.01 comparator against retaineddefault263488 has5011over/max.05078125 andFA263580 has5299over/max.0546875. No L2/L4 pass; source version mismatch is resolved, first numerical boundary still unlocated. Preserve all arrays; no further backend tuning. Prepare faithful Candidate prefix capture and Native single-RMS replay only.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "reference_bridge_audit_20261214": {
@@ -1108,14 +1108,19 @@
         "description": "ExistingNative237303 source-boundedreference usable only aftercurrentruntimehardgates;noNative rerun andno claimed currentqualitypass"
       },
       "current_execution": {
-        "Job": "263488",
-        "Step": "263488.0",
+        "Job": "263657",
+        "Step": "263657.0",
         "GPU_count": 1,
         "requested_GPU_count": 1,
-        "state": "FAILED",
-        "node": "cscg-qh06",
-        "purpose": "Only missing L2; retain original exact causal mask and reuse passed source regressions",
-        "terminal": true
+        "state": "COMPLETED",
+        "purpose": "Independent Native matchedTF4.56.2 reference; reuse both retained Candidate arrays",
+        "terminal": true,
+        "node": "cscg-qh04"
+      },
+      "matching_version_reference_gate": {
+        "status": "verified NativeTF4.56.2 same11versions and frozen source trees",
+        "reference_Step": "263657.0",
+        "both_candidates_numeric_pass": false
       }
     },
     {
