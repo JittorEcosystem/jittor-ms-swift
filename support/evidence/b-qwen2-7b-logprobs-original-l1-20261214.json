@@ -59,7 +59,6 @@
     "errors": 0,
     "skipped": 0
   },
-  "candidate_fallback_count": 0,
   "parent_and_deploy_child_strict_FA2_GPU_ABI_verified": true,
   "distinct_immutable_parent_child_loader_receipts": true,
   "service_port_owned_by_original_deploy": true,
@@ -126,5 +125,9 @@
   ],
   "JUnit_retained_outside_repository": true,
   "private_entry_SHA256": "3252b71ad1dc65fb883a4e74e78afe87e335aa6aca38f25d70a36eb60834de77",
-  "Slurm_script_SHA256": "a21018643e9c5808fad36355b9d408bdd930cd4128adb82269aab18e080b80e5"
+  "Slurm_script_SHA256": "a21018643e9c5808fad36355b9d408bdd930cd4128adb82269aab18e080b80e5",
+  "candidate_parent_fallback_count": 0,
+  "candidate_deploy_child_fallback_policy": "error",
+  "candidate_deploy_child_final_fallback_count": null,
+  "candidate_deploy_child_counter_boundary": "Original successful requests under captured error policy; a final child counter was not separately sampled"
 }
