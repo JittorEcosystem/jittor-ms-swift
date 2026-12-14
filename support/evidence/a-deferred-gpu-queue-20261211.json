@@ -1288,7 +1288,7 @@
     {
       "node_id": "tests/train/test_cls.py::test_bert",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "31923-file same-stack offline gate and real NativeCPU writer passed; actual original node collected1/noCUDA. Independent Native original Job263929 requestedone4090, PENDING/Priority, noactualStep. Original248updates/990micro/5rawcheckpoints+lastinfer unchanged; scratch32GiB,FP32+originalFP16AMP,actualparam149606402 required. NoGPU pass yet.",
+      "recorded_condition": "Native original263929.0 qh04/one4090 completed0:0, L1/L3 independently verified:990micro/248global,actualAdam244/4AMPskips,149606402 FP32params+FP16AMP/22GC,5fullcheckpoint readbacks and20CUDAlastinfer,JUnit1skip0/3passedphases. Peak3458391040bytes,total2m54s schedulingonly. Reuse Native; next unchanged Jittor originalL1/L3 with physicalCUDA guards. NoL2/L4/whole-nodeaward.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "readiness_record": "desktop-A146-modernbert-readiness-20261213.json",
@@ -1669,7 +1669,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-14T10:57:14.381595+00:00",
+  "last_queue_update_UTC": "2026-12-14T11:36:29.421400+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1817,38 +1817,7 @@
     "large_artifacts_after_bounded_classification": true,
     "official_acceptance": false
   },
-  "active_diagnostics": [
-    {
-      "node_id": "tests/train/test_cls.py::test_bert",
-      "Job": "263929",
-      "Step": null,
-      "actual_GPU_count": null,
-      "GPU_requested": 1,
-      "snapshot_state": "PENDING/Priority",
-      "planned_workload": "Independent real NativeTorch2.11/TF456 unchanged official248updates,990microsteps,5rawcheckpoints and last inference; Candidate not run by this job",
-      "offline_manifest_SHA256": "2662aab633026e1a3954bccd7cf203aa3ddb1dc94b2157fd11d6bbec6610c8a7",
-      "offline_files_verified": 31923,
-      "CPU_class_writer_no_CUDA": true,
-      "actual_selected_writer": "torch.utils.tensorboard.writer",
-      "actual_original_collection": {
-        "receipt": "modernbert-native-v2-actual-collection-r2-20261214.json",
-        "SHA256": "a9eaeea28a4a013d9e627cf1c584de711d4e5894dc3693a25f01d83eb1cf6b43",
-        "selected": 1,
-        "CUDA_initialized": false,
-        "GPU_acceptance": false
-      },
-      "actual_parameter_elements_required": 149606402,
-      "original_mode_source_proven": "FP32 parameters, nonMPS original FP16 AMP; no args override",
-      "private_scratch_min_GiB": 32,
-      "evidence_cap_MiB": 32,
-      "no_fixed_node_or_physical_card": true,
-      "GPU_peak_and_total_duration_unmeasured": true,
-      "L1_L3_not_yet_passed": true,
-      "L2_pass": false,
-      "L4_pass": false,
-      "whole_node_complete": false
-    }
-  ],
+  "active_diagnostics": [],
   "prior_acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
     "complete_CUDA_A_after": 38,
@@ -1963,33 +1932,161 @@
     ],
     "Native_original_v2": {
       "node_id": "tests/train/test_cls.py::test_bert",
-      "Job": "263929",
-      "Step": null,
-      "actual_GPU_count": null,
-      "GPU_requested": 1,
-      "snapshot_state": "PENDING/Priority",
-      "planned_workload": "Independent real NativeTorch2.11/TF456 unchanged official248updates,990microsteps,5rawcheckpoints and last inference; Candidate not run by this job",
-      "offline_manifest_SHA256": "2662aab633026e1a3954bccd7cf203aa3ddb1dc94b2157fd11d6bbec6610c8a7",
-      "offline_files_verified": 31923,
-      "CPU_class_writer_no_CUDA": true,
-      "actual_selected_writer": "torch.utils.tensorboard.writer",
-      "actual_original_collection": {
-        "receipt": "modernbert-native-v2-actual-collection-r2-20261214.json",
-        "SHA256": "a9eaeea28a4a013d9e627cf1c584de711d4e5894dc3693a25f01d83eb1cf6b43",
-        "selected": 1,
-        "CUDA_initialized": false,
-        "GPU_acceptance": false
-      },
-      "actual_parameter_elements_required": 149606402,
-      "original_mode_source_proven": "FP32 parameters, nonMPS original FP16 AMP; no args override",
-      "private_scratch_min_GiB": 32,
-      "evidence_cap_MiB": 32,
-      "no_fixed_node_or_physical_card": true,
-      "GPU_peak_and_total_duration_unmeasured": true,
-      "L1_L3_not_yet_passed": true,
+      "Step": "263929.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "Native_L1_pass": true,
+      "Native_L3_pass": true,
+      "Candidate_L1_pass": false,
+      "Candidate_L3_pass": false,
+      "whole_node_complete": false,
       "L2_pass": false,
       "L4_pass": false,
-      "whole_node_complete": false
+      "A_complete": 43,
+      "A_remaining": 65,
+      "archive_files_verified": 16,
+      "archive_bytes_verified": 10602061,
+      "original_executed": 1,
+      "original_skips": 0,
+      "global_step": 248,
+      "training_microsteps": 990,
+      "actual_Adam_steps": 244,
+      "AMP_skips_observed": 4,
+      "optimizer_parameter_states": 138,
+      "peak_allocated_bytes_scheduling_only": 3458391040,
+      "peak_reserved_bytes_scheduling_only": 3537895424,
+      "FP32_parameters_FP16_AMP": true,
+      "parameter_elements": 149606402,
+      "GC_layers": 22,
+      "all5_checkpoint_integrity": [
+        {
+          "global_step": 50,
+          "model_tensors": 138,
+          "model_elements": 149606402,
+          "optimizer_leaves": 578,
+          "receipt_SHA256": "e8ae21550d89bec38447767963d5aaf65e89a332858d7d06980a08107cce842e"
+        },
+        {
+          "global_step": 100,
+          "model_tensors": 138,
+          "model_elements": 149606402,
+          "optimizer_leaves": 578,
+          "receipt_SHA256": "114b113897228398e3f42582c5aeffd294a492f215ff5278e54ba5d32bffd45a"
+        },
+        {
+          "global_step": 150,
+          "model_tensors": 138,
+          "model_elements": 149606402,
+          "optimizer_leaves": 578,
+          "receipt_SHA256": "99235c85d59641db783a8612487d7232358baa373f2feec42672f10c4178a691"
+        },
+        {
+          "global_step": 200,
+          "model_tensors": 138,
+          "model_elements": 149606402,
+          "optimizer_leaves": 578,
+          "receipt_SHA256": "c62711b796f6590d1b3a66c513206e5db0df85dfd4ffb75e2ac10615d5589bab"
+        },
+        {
+          "global_step": 248,
+          "model_tensors": 138,
+          "model_elements": 149606402,
+          "optimizer_leaves": 578,
+          "receipt_SHA256": "c614b0adc4af563b229d11d80f51f1e0602f57c7c8d0db2f882833086c5880aa"
+        }
+      ],
+      "last_checkpoint_original_inference_CUDA_samples": 20,
+      "observer_SHA256": "b9fb289400312adbb437b9c65105a643cb0bbec7ce79ab181c36cdb93a95827e",
+      "JUnit_SHA256": "9c800d17e575ee83839b3a3f0c589885a22860ebca528443fdd2ede1e61a878b",
+      "next": "Reuse Native263929 L1/L3; run unchanged Candidate original only missing stages, no L2/L4 grant",
+      "receipt": "desktop-A146-modernbert-native-263929-terminal-20261214.json",
+      "receipt_SHA256": "570f906b9f515b5f403afb111fb8493533f047cd8330452e6b72f7c1f807016d",
+      "actual_original_mode": "FP32 parameters, original FP16 AMP,22GC,reference_compileFalse,SDPA,fusedAdamW",
+      "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "dataset_ordered_rows": "1980/20 same frozen full sequence SHA",
+      "raw_checkpoints_storage": "all5 created and fully readback in private executable node scratch, original last inference completed; large checkpoint bytes not copied Home"
     }
+  },
+  "latest_completed_official_stage": {
+    "node_id": "tests/train/test_cls.py::test_bert",
+    "Step": "263929.0",
+    "GPU_count": 1,
+    "node": "cscg-qh04",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "terminal": true,
+    "Native_L1_pass": true,
+    "Native_L3_pass": true,
+    "Candidate_L1_pass": false,
+    "Candidate_L3_pass": false,
+    "whole_node_complete": false,
+    "L2_pass": false,
+    "L4_pass": false,
+    "A_complete": 43,
+    "A_remaining": 65,
+    "archive_files_verified": 16,
+    "archive_bytes_verified": 10602061,
+    "original_executed": 1,
+    "original_skips": 0,
+    "global_step": 248,
+    "training_microsteps": 990,
+    "actual_Adam_steps": 244,
+    "AMP_skips_observed": 4,
+    "optimizer_parameter_states": 138,
+    "peak_allocated_bytes_scheduling_only": 3458391040,
+    "peak_reserved_bytes_scheduling_only": 3537895424,
+    "FP32_parameters_FP16_AMP": true,
+    "parameter_elements": 149606402,
+    "GC_layers": 22,
+    "all5_checkpoint_integrity": [
+      {
+        "global_step": 50,
+        "model_tensors": 138,
+        "model_elements": 149606402,
+        "optimizer_leaves": 578,
+        "receipt_SHA256": "e8ae21550d89bec38447767963d5aaf65e89a332858d7d06980a08107cce842e"
+      },
+      {
+        "global_step": 100,
+        "model_tensors": 138,
+        "model_elements": 149606402,
+        "optimizer_leaves": 578,
+        "receipt_SHA256": "114b113897228398e3f42582c5aeffd294a492f215ff5278e54ba5d32bffd45a"
+      },
+      {
+        "global_step": 150,
+        "model_tensors": 138,
+        "model_elements": 149606402,
+        "optimizer_leaves": 578,
+        "receipt_SHA256": "99235c85d59641db783a8612487d7232358baa373f2feec42672f10c4178a691"
+      },
+      {
+        "global_step": 200,
+        "model_tensors": 138,
+        "model_elements": 149606402,
+        "optimizer_leaves": 578,
+        "receipt_SHA256": "c62711b796f6590d1b3a66c513206e5db0df85dfd4ffb75e2ac10615d5589bab"
+      },
+      {
+        "global_step": 248,
+        "model_tensors": 138,
+        "model_elements": 149606402,
+        "optimizer_leaves": 578,
+        "receipt_SHA256": "c614b0adc4af563b229d11d80f51f1e0602f57c7c8d0db2f882833086c5880aa"
+      }
+    ],
+    "last_checkpoint_original_inference_CUDA_samples": 20,
+    "observer_SHA256": "b9fb289400312adbb437b9c65105a643cb0bbec7ce79ab181c36cdb93a95827e",
+    "JUnit_SHA256": "9c800d17e575ee83839b3a3f0c589885a22860ebca528443fdd2ede1e61a878b",
+    "next": "Reuse Native263929 L1/L3; run unchanged Candidate original only missing stages, no L2/L4 grant",
+    "receipt": "desktop-A146-modernbert-native-263929-terminal-20261214.json",
+    "receipt_SHA256": "570f906b9f515b5f403afb111fb8493533f047cd8330452e6b72f7c1f807016d",
+    "actual_original_mode": "FP32 parameters, original FP16 AMP,22GC,reference_compileFalse,SDPA,fusedAdamW",
+    "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "dataset_ordered_rows": "1980/20 same frozen full sequence SHA",
+    "raw_checkpoints_storage": "all5 created and fully readback in private executable node scratch, original last inference completed; large checkpoint bytes not copied Home"
   }
 }
