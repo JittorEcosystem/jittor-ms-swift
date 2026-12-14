@@ -158,10 +158,32 @@
       "failed": 16,
       "skipped": 23
     },
-    "core": "Native91passed/7failed/44skipped/1xfailed; Torch running, not claimed pass",
+    "core": {
+      "Native": {
+        "passed": 91,
+        "failed": 7,
+        "skipped": 44,
+        "xfailed": 1
+      },
+      "Torch": {
+        "passed": 225,
+        "failed": 6,
+        "skipped": 3
+      },
+      "combined": {
+        "passed": 316,
+        "failed": 13,
+        "skipped": 47,
+        "xfailed": 1
+      },
+      "pass": false,
+      "first_error_all13": "Apple clang rejects extension -fopenmp",
+      "unpatched_complete_baseline_rerun": false
+    },
     "repository_layout": "PASS",
     "source_baseline_remote_PR9_verified": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
-    "core_Native_first_errors": "all7 reject literal extension -fopenmp with Apple clang; unpatched baseline full core not rerun"
+    "core_Native_first_errors": "all7 reject literal extension -fopenmp with Apple clang; unpatched baseline full core not rerun",
+    "core_log_SHA256": "edfb5b774c456a085da16b2c4e3e3e7e68b12c2f6f2583e8fc423e51e3625406"
   },
   "source_publication_relation": "Executed production file hashes exactly match published commit; runtime raw receipt retains precommit dirty baseline and patch SHA, not rewritten.",
   "source_branch": "support-unit-a-macos-cpu-entry-20261214",
