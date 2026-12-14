@@ -932,6 +932,16 @@
       "receipt": "desktop-A146-qwen3-prefill37-263259-cpu-v2-20261214.json",
       "SHA256": "c43d98c8ccb60f53ca13d141ba6f322c7ff4fa500fd92824b585e12d84818e5f",
       "scope": "Verified diagnostic terminal and CPU-only annotation-role review;no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-block00-37-runtime-a53a0854895e-20261214.json",
+      "SHA256": "a53a0854895e821f51fef0d399ef54e34c33566ba2f80b49d049b28027b26fec",
+      "scope": "ActualGPU runtime only;no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-block00-37-263324-terminal-20261214.json",
+      "SHA256": "9fe34d831d2e183c5adc183fa6fcee638fa9d0c2ec6e9236071dcd0f4890828f",
+      "scope": "Verified originalblock replay;logicalQKVexact but liveSDPAkwargs/strides missing;no officialL2"
     }
   ],
   "source_publication": {
@@ -2790,7 +2800,17 @@
       "does_not_certify_current_parameters": true,
       "original_logit_BF16_tolerance_unchanged": true
     },
-    "current_execution": null,
+    "current_execution": {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "263380",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "partition": "s1",
+      "state": "PENDING",
+      "purpose": "Only missingliveSDPA semantics/layout plus ownoutput gates;no mathrepair",
+      "official_acceptance": false
+    },
     "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
@@ -3096,7 +3116,7 @@
       "fallback": 0,
       "causal_formula_root_not_yet_attributed": true
     },
-    "next_missing_diagnostic": "Pairedoriginal37tokenblock00 minimalreplay ownoutputs first,then submodule sameinput differences",
+    "next_missing_diagnostic": "Only missing liveSDPA layout/mask/scalarargs contract plus ownoutput fidelity;no14module/fullmodel recapture,no rounding-onlysourcefix",
     "terminal_262899": {
       "Step": "262899.0",
       "GPU_count": 1,
@@ -3311,6 +3331,35 @@
       "all_array_SHA_verified": true,
       "official_acceptance": false,
       "L2_pass": false
+    },
+    "terminal_block00_263324": {
+      "Step": "263324.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+      "all_own_replay_and_observer_gates_pass": true,
+      "all11parameters_verified": true,
+      "unique_arrays": 108,
+      "actual_FA_metadata_files": 6,
+      "all_array_metadata_SHA_verified": true,
+      "owned_bytes": 21006078,
+      "inputNorm_QKV_QKnorm_postRoPE_exact": true,
+      "first_different_boundary": "SDPAoutput",
+      "SDPA_QKV_logical_bytes_exact": true,
+      "SDPA_output_different": 852,
+      "SDPA_output_elements": 151552,
+      "SDPA_max_abs": 0.00048828125,
+      "SDPA_dtype_outside": 4,
+      "SDPA_additional_guard_outside": 0,
+      "live_operand_strides_not_captured": true,
+      "non_tensor_SDPA_kwargs_not_captured": true,
+      "complete_SDPA_sameinput_gate_not_yet_proven": true,
+      "firstoperator_mathematical_cause_not_attributed": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",

@@ -1069,7 +1069,44 @@
       "queue_disposition": "remaining_queue",
       "recorded_condition": "Delivered-source GPTQ original L1 accepted. Frozen L2 exact-first-original-prompt comparison FAILED (5004/151936 logits beyond atol=rtol=0.01); first operation divergence unproven and auto-review rejected a same-card accepted-native replay diagnostic. Independent native L4 baseline accepted Step237741.0; Jittor L4 cannot be credited while numerical L2 remains failed. No whole-row pass.",
       "existing_acceptance_preserved": true,
-      "collection_pending": false
+      "collection_pending": false,
+      "reference_bridge_audit_20261214": {
+        "asset_files_actual_SHA_verified": 11,
+        "asset_bytes": 2079259809,
+        "model_revision": "d7fdadddc1f49d915647a33696a10023602b528e",
+        "current_RMS_width": 2048,
+        "public072_width128_fix_not_assumed_applicable": true,
+        "L1_reused": [
+          "236795.0",
+          "237253.0"
+        ],
+        "old_L2_fail_elements": 5004,
+        "old_L2_total": 151936,
+        "old_L2_max_abs": 0.0546875,
+        "old_L2_atol": 0.01,
+        "old_L2_rtol": 0.01,
+        "L3": "N/A",
+        "L4": "Existing explicit contract remains applicable afterL2;noN/A relabel",
+        "same_function_AST_bodies": 5,
+        "reference_bridge": false,
+        "blockers": [
+          "CurrentCandidate actual runtimeSDPA/causal/dropout/scale/GQA andquantizedprovider/weightidentity gates pending"
+        ],
+        "Candidate_payload_ready_locally_but_not_dispatched": true,
+        "missing_assets": false,
+        "receipt": "desktop-A146-gptq-template-reference-reachable-review-20261214.json",
+        "SHA256": "210124c34100ba62e4a4629fca3ddd676c18e849295d52bbb173aa6c281fea66",
+        "source_bounded_reference_applicability_established": true,
+        "Native_attention_default_source_proven": "sdpa from fixedSwift/HF4.48 autoset beforeGPTQlinearconversion",
+        "reference_bridge_runtime_pending": true,
+        "conditional_reference_receipt": "desktop-A146-gptq-template-conditional-reference-bridge-20261214.json",
+        "conditional_reference_SHA256": "fa0f0eacbbcdf014a8862888bf6598e6b818834f0fae6ea85f11624700704c1d",
+        "same_TF_version_claimed": false
+      },
+      "next_ready_diagnostic": {
+        "state": "PREPARING_CANDIDATE_ONLY_RUNTIME_GATES",
+        "description": "ExistingNative237303 source-boundedreference usable only aftercurrentruntimehardgates;noNative rerun andno claimed currentqualitypass"
+      }
     },
     {
       "node_id": "tests/megatron/export/test_export.py::test_cp",
@@ -1160,46 +1197,45 @@
         "257115.0",
         "257191.0"
       ],
-      "current_execution": null,
+      "current_execution": {
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Job": "263380",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "partition": "s1",
+        "state": "PENDING",
+        "purpose": "Only missingliveSDPA semantics/layout plus ownoutput gates;no mathrepair",
+        "official_acceptance": false
+      },
       "latest_diagnostic": {
-        "Step": "263259.0",
+        "Step": "263324.0",
         "GPU_count": 1,
-        "state": "FAILED",
-        "exit_code": "1:0",
+        "node": "cscg-qh04",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
         "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
-        "both_own_and_observer_pass": true,
-        "all399parameters_match": true,
-        "original_CPU_checker_failure_retained": true,
-        "CPU_v2_annotation_roles_only": true,
-        "negative_controls": [
-          {
-            "mutation": "parameter_name",
-            "correctly_rejected": true
-          },
-          {
-            "mutation": "parameter_default",
-            "correctly_rejected": true
-          },
-          {
-            "mutation": "actual_mask_dtype",
-            "correctly_rejected": true
-          }
-        ],
-        "new_Native37_scope": "strict old257281r1s0 referencegate before38layer observation",
-        "first_different": "block-00",
-        "embedding_exact": true,
-        "block00": {
-          "label": "block-00",
-          "byte_exact": false,
-          "different": 5563,
-          "max_abs": 0.0078125,
-          "outside_dtype": 1239,
-          "outside_guard": 0
-        },
-        "owned_bytes": 32258760,
-        "all_array_SHA_verified": true,
+        "all_own_replay_and_observer_gates_pass": true,
+        "all11parameters_verified": true,
+        "unique_arrays": 108,
+        "actual_FA_metadata_files": 6,
+        "all_array_metadata_SHA_verified": true,
+        "owned_bytes": 21006078,
+        "inputNorm_QKV_QKnorm_postRoPE_exact": true,
+        "first_different_boundary": "SDPAoutput",
+        "SDPA_QKV_logical_bytes_exact": true,
+        "SDPA_output_different": 852,
+        "SDPA_output_elements": 151552,
+        "SDPA_max_abs": 0.00048828125,
+        "SDPA_dtype_outside": 4,
+        "SDPA_additional_guard_outside": 0,
+        "live_operand_strides_not_captured": true,
+        "non_tensor_SDPA_kwargs_not_captured": true,
+        "complete_SDPA_sameinput_gate_not_yet_proven": true,
+        "firstoperator_mathematical_cause_not_attributed": true,
         "official_acceptance": false,
-        "L2_pass": false
+        "L2_pass": false,
+        "L4_pass": false
       },
       "next_ready_diagnostic": {
         "state": "PREPARING",
@@ -1624,8 +1660,11 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "ALL_OWNED_GPU_TERMINAL_QWENBLOCK00_PREPARING_CLS_WITHINTOLERANCESDPA_RECORDED",
+    "state": "QWEN_SDPA37_LIVE_CONTRACT_PENDING",
     "Steps": [],
+    "pending_Jobs": [
+      "263380"
+    ],
     "allocated_GPU_count": 0,
     "official_acceptance": false
   },
@@ -1740,7 +1779,19 @@
     "large_artifacts_after_bounded_classification": true,
     "official_acceptance": false
   },
-  "active_diagnostics": [],
+  "active_diagnostics": [
+    {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "263380",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "partition": "s1",
+      "state": "PENDING",
+      "purpose": "Only missingliveSDPA semantics/layout plus ownoutput gates;no mathrepair",
+      "official_acceptance": false
+    }
+  ],
   "prior_acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
     "complete_CUDA_A_after": 38,
