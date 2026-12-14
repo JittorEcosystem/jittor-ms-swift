@@ -129,5 +129,113 @@
   "candidate_parent_fallback_count": 0,
   "candidate_deploy_child_fallback_policy": "error",
   "candidate_deploy_child_final_fallback_count": null,
-  "candidate_deploy_child_counter_boundary": "Original successful requests under captured error policy; a final child counter was not separately sampled"
+  "candidate_deploy_child_counter_boundary": "Original successful requests under captured error policy; a final child counter was not separately sampled",
+  "Native_original_reference": {
+    "actual_step": "263594.0",
+    "allocated_GPU_count": 1,
+    "actual_device": "NVIDIA GeForce RTX 4090",
+    "Native_C_SHA256": "819a187ea3b1f4d781200fe73fba3264689835d2285f7e6d10b986257a802dce",
+    "actual_dependencies": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "peft": "0.19.1",
+      "accelerate": "1.16.0",
+      "sentencepiece": "0.1.99"
+    },
+    "real_CUDA_tensor_probe": true,
+    "no_Jittor_loaded": true,
+    "no_Jittor_loaded_after": true,
+    "original_source_SHA256": "83bdb395a9dfe64b6cd4c54beb1c12bb5896f3d4a9541d235e25f22a5acf4c93",
+    "model_revision": "39693e977abe9d530648468641ad032a02ba93f7",
+    "private_model_config_preserved": true,
+    "original_input_dtype_configuration_assertions_unchanged": true,
+    "state": "COMPLETED0:0",
+    "node": "cscg-qh06",
+    "torch": "2.13.0+cu130",
+    "JUnit": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "pytest_seconds": 55.281,
+    "step_seconds": 67,
+    "host_RAM_request_GiB": 64,
+    "CPU_count": 4,
+    "archive_exit": 0,
+    "JUnit_SHA256": "47983801c9aa3a1e49f7d4be266140a0ba9f5683ef201e3424719a1cf8be114e",
+    "log_SHA256": "a58e9b8ab9f34c25aebdb9e5b2a6656eb2fa59ea8bb344737d84539de72b9a19",
+    "receipt_SHA256": "1f1a39d5428108579e4ecfab426d34304f151f760131dc47f361ea285588364f",
+    "prior_failure_step": "263492.0",
+    "private_dependency_repair": "Reuse cached pytest-timeout2.3.1 wheel after login-node original-node collection; original entry unchanged"
+  },
+  "printed_API_numerical_comparison": {
+    "complete": true,
+    "candidate_step": "263404.0",
+    "Native_step": "263594.0",
+    "node": "tests/deploy/test_logprobs.py::test_pt",
+    "GPU_count_each": 1,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "scope": "printed API logprobs and top5 only, no raw logits or loaded parameter value witness; no fullmodelL2 credit",
+    "full_L2_pass": false,
+    "candidate": {
+      "blocks": 9,
+      "tokens_per_printed_block": [
+        21,
+        2,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        7
+      ],
+      "SHA256": "35132ab52ef11b0e987fdfe7c014823c440e520e67b38902bcbad7503a21801e"
+    },
+    "Native": {
+      "blocks": 9,
+      "tokens_per_printed_block": [
+        21,
+        2,
+        1,
+        1,
+        4,
+        1,
+        4,
+        1,
+        7
+      ],
+      "SHA256": "a58e9b8ab9f34c25aebdb9e5b2a6656eb2fa59ea8bb344737d84539de72b9a19"
+    },
+    "phases": [
+      {
+        "phase": "nonstream",
+        "candidate_printed_tokens": 21,
+        "Native_printed_tokens": 21,
+        "sampled_token_bytes_equal": true,
+        "structure_mismatches": [],
+        "numeric_scalar_pairs": 126,
+        "numeric_failures": 0,
+        "first_numeric_failure": null,
+        "maxabs": 9.5367431640625e-07
+      },
+      {
+        "phase": "stream",
+        "candidate_printed_tokens": 21,
+        "Native_printed_tokens": 21,
+        "sampled_token_bytes_equal": true,
+        "structure_mismatches": [],
+        "numeric_scalar_pairs": 126,
+        "numeric_failures": 0,
+        "first_numeric_failure": null,
+        "maxabs": 3.814697265625e-06
+      }
+    ],
+    "comparison_SHA256": "c2552c304a9873d7707166c7834d69d8da21ab2675af6f238a81659f7c5647d9"
+  },
+  "Native_original_API_reference_still_missing": false,
+  "full_raw_logits_and_loaded_parameter_values_still_missing": true
 }
