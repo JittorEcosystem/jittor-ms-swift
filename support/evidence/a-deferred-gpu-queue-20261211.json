@@ -672,37 +672,27 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "262991.0",
+        "Step": "263244.0",
         "GPU_count": 1,
-        "node": "cscg-qh13",
+        "node": "cscg-qh04",
         "state": "COMPLETED",
         "exit_code": "0:0",
         "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "both_own_decoder00_and_final_fidelity_pass": true,
-        "base12_and_LoRA14_bound": true,
-        "raw_records_verified": 32,
-        "raw_record_bytes": 2069270,
-        "hidden_mask_cos_sin_byte_exact": true,
-        "position_and_cache_position_values_exact": true,
-        "position_Native_dtype": "int64",
-        "position_Candidate_dtype": "int32",
-        "dtype_mismatch_preserved": true,
-        "RNG_read_intervention": true,
-        "no_argument_reconstruction": true
+        "both_own_baseline_observer_pass": true,
+        "raw_arrays_verified": 40,
+        "raw_bytes": 24993792,
+        "inputNorm_QKV_exact": true,
+        "first_different_boundary": "self_attn_o_proj_input",
+        "different_elements": 2,
+        "max_abs": 0.00048828125,
+        "outside_dtype_diagnostic": 0,
+        "first_outside_dtype_boundary": "self_attn_o_proj_output",
+        "operator_root_not_attributed": true
       },
-      "current_execution": {
-        "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "263244",
-        "Step": null,
-        "GPU_count": null,
-        "requested_GPU_count": 1,
-        "state": "PENDING",
-        "purpose": "Actual LoRA checkpoint block0 replay;ownoutput exact first,then inner boundaries",
-        "official_acceptance": false
-      },
+      "current_execution": null,
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
         "description": "Follow pending actualLoRA block0 replay"
@@ -1168,7 +1158,18 @@
         "257115.0",
         "257191.0"
       ],
-      "current_execution": null,
+      "current_execution": {
+        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+        "Job": "263259",
+        "Step": "263259.0",
+        "GPU_count": 1,
+        "node": "cscg-qh04",
+        "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+        "partition": "s1",
+        "state": "RUNNING",
+        "purpose": "Paired37token originalprefill reference and38layer localization",
+        "official_acceptance": false
+      },
       "latest_diagnostic": {
         "Step": "262987.0",
         "GPU_count": 1,
@@ -1671,12 +1672,11 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "CLS_ACTUAL_BLOCK0_PENDING_QWEN37PREFILL_LOCALIZATION_PREPARING",
-    "Steps": [],
-    "pending_Jobs": [
-      "263244"
+    "state": "QWEN37_REFERENCE_AND_BOUNDARIES_RUNNING_CLS_ATTENTION_LOCALIZATION_PREPARING",
+    "Steps": [
+      "263259.0"
     ],
-    "allocated_GPU_count": 0,
+    "allocated_GPU_count": 1,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1792,13 +1792,15 @@
   },
   "active_diagnostics": [
     {
-      "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "263244",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "state": "PENDING",
-      "purpose": "Actual LoRA checkpoint block0 replay;ownoutput exact first,then inner boundaries",
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "263259",
+      "Step": "263259.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+      "partition": "s1",
+      "state": "RUNNING",
+      "purpose": "Paired37token originalprefill reference and38layer localization",
       "official_acceptance": false
     }
   ],

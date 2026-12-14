@@ -902,6 +902,21 @@
       "receipt": "desktop-A146-cls-block0-arguments-262991-terminal-20261214.json",
       "SHA256": "ec8322aa22367ee349df1a64a7e145dddd38ef11a82430bbf0851ed8daab0d04",
       "scope": "Terminal official numerical failure or faithful actual-argument diagnostic;no whole-node acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-block0-actual-lora-runtime-db05fbd5da5d-20261214.json",
+      "SHA256": "db05fbd5da5d73d7ab0fa3ff34c32d087db7a322e0c28cbc262fd25280d5c5b6",
+      "scope": "Actual single4090 runtime only;diagnostic not formalL2"
+    },
+    {
+      "receipt": "desktop-A146-cls-block0-actual-lora-263244-terminal-20261214.json",
+      "SHA256": "e30cbdb4a0653546add11bb70f231fdec904769ff515e4ae7a1a1d2f37b5ff9b",
+      "scope": "Faithful singleblock diagnostic or actual singleGPU runtime;no new formalL2"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-prefill37-runtime-32c3f29d60ff-20261214.json",
+      "SHA256": "32c3f29d60ffb7ae049cfe0654574458099868a0cadc9fc386f4b4c66b3b25df",
+      "scope": "Faithful singleblock diagnostic or actual singleGPU runtime;no new formalL2"
     }
   ],
   "source_publication": {
@@ -1091,7 +1106,7 @@
       },
       "official_acceptance": false
     },
-    "next_real_microstep": "Follow263244 actual26parameter/LoRA block0 baseline and observed gates;no wholemodel rerun",
+    "next_real_microstep": "Check first2difference valid/padded coordinates,then actualpostRoPE Q/K/V andSDPA before attribution;reuse faithfulblock replay",
     "259544": {
       "Step": "259544.0",
       "GPU_count": 1,
@@ -2455,16 +2470,7 @@
       "physical_GEMM_operand_identity_established": false,
       "no_original_path_operator_attribution": true
     },
-    "current_execution": {
-      "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "263244",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "state": "PENDING",
-      "purpose": "Actual LoRA checkpoint block0 replay;ownoutput exact first,then inner boundaries",
-      "official_acceptance": false
-    },
+    "current_execution": null,
     "terminal_262859": {
       "Step": "262859.0",
       "GPU_count": 1,
@@ -2629,6 +2635,27 @@
       "dtype_mismatch_preserved": true,
       "RNG_read_intervention": true,
       "no_argument_reconstruction": true
+    },
+    "terminal_block0_263244": {
+      "Step": "263244.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "both_own_baseline_observer_pass": true,
+      "raw_arrays_verified": 40,
+      "raw_bytes": 24993792,
+      "inputNorm_QKV_exact": true,
+      "first_different_boundary": "self_attn_o_proj_input",
+      "different_elements": 2,
+      "max_abs": 0.00048828125,
+      "outside_dtype_diagnostic": 0,
+      "first_outside_dtype_boundary": "self_attn_o_proj_output",
+      "operator_root_not_attributed": true
     }
   },
   "qwen3": {
@@ -2725,7 +2752,18 @@
       "does_not_certify_current_parameters": true,
       "original_logit_BF16_tolerance_unchanged": true
     },
-    "current_execution": null,
+    "current_execution": {
+      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+      "Job": "263259",
+      "Step": "263259.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+      "partition": "s1",
+      "state": "RUNNING",
+      "purpose": "Paired37token originalprefill reference and38layer localization",
+      "official_acceptance": false
+    },
     "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
