@@ -672,68 +672,40 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "262959.0",
-        "GPU_count": 1,
-        "node": "cscg-qh06",
-        "state": "COMPLETED",
-        "exit_code": "0:0",
-        "both_own_old_outputs_reproduced": true,
-        "both_bare_observed_fidelity_pass": true,
-        "parameters393_names_objects_bytes_before_after_exact": true,
-        "RNG_exact": true,
-        "training_BF16_AMP": true,
-        "callbacks_per_backend": 31,
-        "array_files": 70,
-        "array_bytes": 19907504,
-        "all_array_SHA_verified": true,
-        "embedding_all_elements_exact": 165888,
-        "first_same_input_different_output_block": "decoder_00",
-        "decoder00_valid88tokens": {
-          "elements": 135168,
-          "numerically_different": 358,
-          "max_abs": 0.015625,
-          "outside_existing_dtype_diagnostic": 54,
-          "relative_L2": 0.00019071684969553223,
-          "cosine": 0.9999999818135501,
-          "dtype": "bfloat16",
-          "atol": 1e-05,
-          "rtol": 0.016
-        },
-        "decoder00_selected2tokens": {
-          "elements": 3072,
-          "numerically_different": 0,
-          "max_abs": 0.0,
-          "outside_existing_dtype_diagnostic": 0,
-          "relative_L2": 0.0,
-          "cosine": 1.0000000000000002,
-          "dtype": "bfloat16",
-          "atol": 1e-05,
-          "rtol": 0.016
-        },
-        "first_selectedtoken_outside_existing_dtype_diagnostic": "decoder_01",
-        "pooling_indices": [
-          53,
-          33
-        ],
-        "zero_backward_optimizer_fallback": true,
-        "operator_root_not_attributed": true,
-        "official_acceptance": false,
-        "L2_pass": false,
-        "L4_pass": false
-      },
-      "current_execution": {
-        "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "262991",
         "Step": "262991.0",
         "GPU_count": 1,
         "node": "cscg-qh13",
-        "GPU_UUID": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
-        "state": "RUNNING",
+        "state": "COMPLETED",
+        "exit_code": "0:0",
+        "terminal": true,
+        "official_acceptance": false,
+        "L2_pass": false,
+        "L4_pass": false,
+        "both_own_decoder00_and_final_fidelity_pass": true,
+        "base12_and_LoRA14_bound": true,
+        "raw_records_verified": 32,
+        "raw_record_bytes": 2069270,
+        "hidden_mask_cos_sin_byte_exact": true,
+        "position_and_cache_position_values_exact": true,
+        "position_Native_dtype": "int64",
+        "position_Candidate_dtype": "int32",
+        "dtype_mismatch_preserved": true,
+        "RNG_read_intervention": true,
+        "no_argument_reconstruction": true
+      },
+      "current_execution": {
+        "node_id": "tests/train/test_cls.py::test_llm",
+        "Job": "263244",
+        "Step": null,
+        "GPU_count": null,
+        "requested_GPU_count": 1,
+        "state": "PENDING",
+        "purpose": "Actual LoRA checkpoint block0 replay;ownoutput exact first,then inner boundaries",
         "official_acceptance": false
       },
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow only currently missing phase;accepted stages reused"
+        "description": "Follow pending actualLoRA block0 replay"
       }
     },
     {
@@ -1196,50 +1168,89 @@
         "257115.0",
         "257191.0"
       ],
-      "current_execution": {
-        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "262987",
+      "current_execution": null,
+      "latest_diagnostic": {
         "Step": "262987.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
-        "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-        "state": "RUNNING",
-        "official_acceptance": false
-      },
-      "latest_diagnostic": {
-        "Step": "262963.0",
-        "GPU_count": 1,
-        "node": "cscg-qh04",
-        "state": "COMPLETED",
-        "exit_code": "0:0",
-        "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
-        "Native_regression_passed": 3,
-        "Torch_regression_passed": 5,
-        "exact_completion_and_JUnit_counts": true,
-        "skipped": 0,
-        "production_frozen_rows": 400,
-        "output_elements": 51200,
-        "all_mean_inverse_precast_output_Native_byte_exact": true,
-        "public_module_provider_observer_exact": true,
-        "heldout_original_tolerance_cases_passed": 6,
-        "old262915_width96_actual_outputs_SHA_exact": {
-          "bfloat16-h96": true,
-          "float16-h96": true,
-          "float32-h96": true
-        },
-        "fallback": 0,
-        "no_Flash": true,
+        "state": "FAILED",
+        "exit_code": "21:0",
+        "terminal": true,
         "official_acceptance": false,
         "L2_pass": false,
         "L4_pass": false,
-        "source_branch_published": true,
-        "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/9",
-        "source_PR_draft": true,
-        "Core_main_merged": false
+        "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+        "original_assertions_both_pass": true,
+        "trajectory_comparisons": [
+          {
+            "request": 0,
+            "Native_forwards": 10,
+            "Candidate_forwards": 10,
+            "compared_same_prefix_forwards": 10,
+            "outside_pinned_Torch_dtype_defaults": 0,
+            "outside_additional_nonrelaxation_guard": 0,
+            "generated_sequence_exact": true,
+            "first_nonmatching_prefix_step": null
+          },
+          {
+            "request": 1,
+            "Native_forwards": 67,
+            "Candidate_forwards": 54,
+            "compared_same_prefix_forwards": 46,
+            "outside_pinned_Torch_dtype_defaults": 3508723,
+            "outside_additional_nonrelaxation_guard": 3996418,
+            "generated_sequence_exact": false,
+            "first_nonmatching_prefix_step": 46
+          },
+          {
+            "request": 2,
+            "Native_forwards": 10,
+            "Candidate_forwards": 10,
+            "compared_same_prefix_forwards": 10,
+            "outside_pinned_Torch_dtype_defaults": 0,
+            "outside_additional_nonrelaxation_guard": 0,
+            "generated_sequence_exact": true,
+            "first_nonmatching_prefix_step": null
+          },
+          {
+            "request": 3,
+            "Native_forwards": 67,
+            "Candidate_forwards": 54,
+            "compared_same_prefix_forwards": 46,
+            "outside_pinned_Torch_dtype_defaults": 3508723,
+            "outside_additional_nonrelaxation_guard": 3996418,
+            "generated_sequence_exact": false,
+            "first_nonmatching_prefix_step": 46
+          }
+        ],
+        "actual_state": [
+          {
+            "kind": "parameters",
+            "Native_count": 399,
+            "Candidate_count": 399,
+            "mismatched_names": []
+          },
+          {
+            "kind": "buffers",
+            "Native_count": 1,
+            "Candidate_count": 1,
+            "mismatched_names": []
+          }
+        ],
+        "first_remaining_request": 1,
+        "first_remaining_step": 0,
+        "first_remaining_prefix_tokens": 37,
+        "prefill_dtype_outside": 95565,
+        "prefill_additional_guard_outside": 102325,
+        "prefill_max_abs": 0.5,
+        "old13token_requests0_and2_numerical_scope_pass": true,
+        "Candidate_all_vectors_not_persisted": true,
+        "retained_firstbad_arrays": 4,
+        "scope": "Original allrequests executed;cross-backend L2 incomplete after request1/3 divergence;do not replay admitted0/2"
       },
       "next_ready_diagnostic": {
-        "state": "FOLLOW_EXISTING_OWNED_JOB",
-        "description": "Follow only currently missing phase;accepted stages reused"
+        "state": "PREPARING",
+        "description": "Original37token prefill first-layer localization only"
       }
     },
     {
@@ -1660,12 +1671,12 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "QWEN_ORIGINAL_L2_AND_CLASSIFIER_ACTUAL_ARGS_RUNNING",
-    "Steps": [
-      "262987.0",
-      "262991.0"
+    "state": "CLS_ACTUAL_BLOCK0_PENDING_QWEN37PREFILL_LOCALIZATION_PREPARING",
+    "Steps": [],
+    "pending_Jobs": [
+      "263244"
     ],
-    "allocated_GPU_count": 2,
+    "allocated_GPU_count": 0,
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
@@ -1781,23 +1792,13 @@
   },
   "active_diagnostics": [
     {
-      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "262987",
-      "Step": "262987.0",
-      "GPU_count": 1,
-      "node": "cscg-qh04",
-      "GPU_UUID": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
-      "state": "RUNNING",
-      "official_acceptance": false
-    },
-    {
       "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "262991",
-      "Step": "262991.0",
-      "GPU_count": 1,
-      "node": "cscg-qh13",
-      "GPU_UUID": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
-      "state": "RUNNING",
+      "Job": "263244",
+      "Step": null,
+      "GPU_count": null,
+      "requested_GPU_count": 1,
+      "state": "PENDING",
+      "purpose": "Actual LoRA checkpoint block0 replay;ownoutput exact first,then inner boundaries",
       "official_acceptance": false
     }
   ],
