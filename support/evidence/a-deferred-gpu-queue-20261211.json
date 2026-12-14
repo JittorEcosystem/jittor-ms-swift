@@ -1067,7 +1067,7 @@
     {
       "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
       "queue_disposition": "remaining_queue",
-      "recorded_condition": "Matched Native263657.0 TF4.56.2 completed50s/one4090/noShim; SAME original .01/.01 comparator against retaineddefault263488 has5011over/max.05078125 andFA263580 has5299over/max.0546875. No L2/L4 pass; source version mismatch is resolved, first numerical boundary still unlocated. Preserve all arrays; no further backend tuning. Prepare faithful Candidate prefix capture and Native single-RMS replay only.",
+      "recorded_condition": "263781.0 completed on one4090; whole old9c9 vector strictly reproduced, Candidate public RMS2048 replays full production output and matches two independent same-version Native small-module runs at all61440 FP16 elements. No L2/L4 pass; next firstq_proj exact packed minimal replay. Preserve original .01/.01 full-logit failures.",
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "reference_bridge_audit_20261214": {
@@ -1669,7 +1669,7 @@
       "collection_pending": false
     }
   ],
-  "last_queue_update_UTC": "2026-12-13T23:18:50.463743+00:00",
+  "last_queue_update_UTC": "2026-12-14T10:22:33.079228+00:00",
   "executed_queue_preflights": [
     {
       "kind": "collection-only; not an official CPU/GPU test execution",
@@ -1720,47 +1720,34 @@
     "official_acceptance": false
   },
   "latest_completed_diagnostic": {
-    "Step": "260914.0",
+    "Job": "263781",
+    "Step": "263781.0",
     "GPU_count": 1,
     "node": "cscg-qh04",
-    "state": "COMPLETED_DIAGNOSTIC_NO_OFFICIAL_CREDIT",
-    "slurm_state": "COMPLETED",
+    "state": "COMPLETED",
     "exit_code": "0:0",
-    "completed": true,
-    "phase": "complete",
-    "source_commit": "4b2498c141b281325f033c38b35b884aa102b1a6",
-    "Native_Step_reused": "260700.0",
-    "public_old_FMA_byte_exact": true,
-    "public_vs_Native_different_elements": 3,
-    "variants": {
-      "1": {
-        "output_Native_byte_exact": true,
-        "output_Native_different_elements": 0,
-        "mean_Native_byte_exact": true,
-        "mean_Native_different_elements": 0,
-        "rstd_Native_byte_exact": true,
-        "rstd_Native_different_elements": 0,
-        "kernel_source_SHA256": "de1560c9373ff12366918e44d2b4294e01021d2c8e133d08a2988300bd56efa2"
-      },
-      "2": {
-        "output_Native_byte_exact": true,
-        "output_Native_different_elements": 0,
-        "mean_Native_byte_exact": true,
-        "mean_Native_different_elements": 0,
-        "rstd_Native_byte_exact": true,
-        "rstd_Native_different_elements": 0,
-        "kernel_source_SHA256": "258a4370fcecf85ce1a2c8e4f28f978b65535a602e4dc45e9157b6b0b3b44dc1"
-      }
-    },
-    "fallback_count": 0,
-    "result_SHA256": "a52209aef8bd0abd6bcb02b4ce82dea938aa8fe4158bda3ea817e2f1b58aa5f0",
-    "payload_manifest_SHA256": "58d6dd6a5cd82fa04eb3f57d0ea125210b1eef0ad805b609422848e12de7adaf",
-    "raw_evidence_bytes": 276720,
+    "terminal": true,
     "official_acceptance": false,
-    "production_source_changed": false,
-    "A_complete": 42,
-    "A_remaining": 66,
-    "first_error": null
+    "L2_pass": false,
+    "L4_pass": false,
+    "A_complete": 43,
+    "A_remaining": 65,
+    "archive_files_verified": 37,
+    "archive_bytes_verified": 10568715,
+    "diagnostic_complete": true,
+    "observer_strict_old_logits": true,
+    "Candidate_strict_self_replay": true,
+    "Native_strict_self_replay": true,
+    "RMS_bit_mismatches": 0,
+    "RMS_max_abs": 0.0,
+    "RMS_mean_abs": 0.0,
+    "first_boundary_evidence": "RMS outputs exact; next QLinear boundary unresolved",
+    "comparison_SHA256": "9b5fa1ccb50f6742422352036b6d4901e6b764770e46bc5d15216fb83e4ebe66",
+    "receipt": "desktop-A146-gptq-first-boundary-263781-terminal-20261214.json",
+    "receipt_SHA256": "0e5cf19d3b32d412f7c71678c38f353407c66c8b2f00c35e4eb5f0f354312141",
+    "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+    "Native_fullmodel_RMS_reproduction_claim": false,
+    "next": "Only exact first q_proj module replay from frozen input/packed checkpoint; do not replay accepted observer/RMS gates or change production math/tolerance."
   },
   "acceptance_count_change_details": {
     "complete_CUDA_A_before": 42,

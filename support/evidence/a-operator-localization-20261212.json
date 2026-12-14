@@ -942,6 +942,11 @@
       "receipt": "desktop-A146-qwen3-block00-37-263324-terminal-20261214.json",
       "SHA256": "9fe34d831d2e183c5adc183fa6fcee638fa9d0c2ec6e9236071dcd0f4890828f",
       "scope": "Verified originalblock replay;logicalQKVexact but liveSDPAkwargs/strides missing;no officialL2"
+    },
+    {
+      "receipt": "desktop-A146-gptq-first-boundary-263781-terminal-20261214.json",
+      "SHA256": "0e5cf19d3b32d412f7c71678c38f353407c66c8b2f00c35e4eb5f0f354312141",
+      "scope": "Verified read-only full-logits observer and standalone RMS2048 equality; diagnostic only, no L2/L4"
     }
   ],
   "source_publication": {
@@ -6201,7 +6206,7 @@
       "receipt": "desktop-A146-gptq-matched456-263657-terminal-20261214.json",
       "receipt_SHA256": "be4110319cd38ad3f5b2ab6674f90b9f50d44c643aa3ae3d10cced8373267578"
     },
-    "next": "Locate first production numerical boundary using readonly faithful Candidate prefix capture and independent Native single-operator replay; no further backend tuning or L4.",
+    "next": "Only exact first q_proj module replay from frozen input/packed checkpoint; do not replay accepted observer/RMS gates or change production math/tolerance.",
     "L4_dependency": "True L2 pass required before dispatch",
     "repair_retry": {
       "utc": "2026-12-14T06:37:28.986020+00:00",
@@ -6584,6 +6589,36 @@
       "GPU_allocated": 1,
       "terminal": true,
       "node": "cscg-qh04"
+    },
+    "first_boundary_v1": {
+      "Job": "263781",
+      "Step": "263781.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "terminal": true,
+      "official_acceptance": false,
+      "L2_pass": false,
+      "L4_pass": false,
+      "A_complete": 43,
+      "A_remaining": 65,
+      "archive_files_verified": 37,
+      "archive_bytes_verified": 10568715,
+      "diagnostic_complete": true,
+      "observer_strict_old_logits": true,
+      "Candidate_strict_self_replay": true,
+      "Native_strict_self_replay": true,
+      "RMS_bit_mismatches": 0,
+      "RMS_max_abs": 0.0,
+      "RMS_mean_abs": 0.0,
+      "first_boundary_evidence": "RMS outputs exact; next QLinear boundary unresolved",
+      "comparison_SHA256": "9b5fa1ccb50f6742422352036b6d4901e6b764770e46bc5d15216fb83e4ebe66",
+      "receipt": "desktop-A146-gptq-first-boundary-263781-terminal-20261214.json",
+      "receipt_SHA256": "0e5cf19d3b32d412f7c71678c38f353407c66c8b2f00c35e4eb5f0f354312141",
+      "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+      "Native_fullmodel_RMS_reproduction_claim": false,
+      "next": "Only exact first q_proj module replay from frozen input/packed checkpoint; do not replay accepted observer/RMS gates or change production math/tolerance."
     }
   }
 }
