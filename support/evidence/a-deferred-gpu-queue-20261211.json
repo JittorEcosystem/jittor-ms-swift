@@ -672,37 +672,29 @@
       "existing_acceptance_preserved": true,
       "collection_pending": false,
       "latest_diagnostic": {
-        "Step": "263244.0",
+        "Step": "263286.0",
         "GPU_count": 1,
         "node": "cscg-qh04",
         "state": "COMPLETED",
         "exit_code": "0:0",
-        "terminal": true,
+        "both_own_and_observer_pass": true,
+        "old18_boundaries_exact": true,
+        "RoPE_inputs_outputs_exact": true,
+        "SDPA_actual_QKV_mask_scalars_exact": true,
+        "SDPA_outside_existing_dtype_diagnostic": 0,
+        "SDPA_different_elements": 2,
+        "valid_query_differences": 1,
+        "PAD_query_differences": 1,
+        "selected_query_differences": 0,
+        "source_fix_not_supported_by_two_within_tolerance_values": true,
+        "actual_provider_not_persisted": true,
+        "stop_rounding_only_iteration": true,
+        "raw_arrays_SHA_verified": 62,
+        "raw_bytes": 29263248,
         "official_acceptance": false,
-        "L2_pass": false,
-        "L4_pass": false,
-        "both_own_baseline_observer_pass": true,
-        "raw_arrays_verified": 40,
-        "raw_bytes": 24993792,
-        "inputNorm_QKV_exact": true,
-        "first_different_boundary": "self_attn_o_proj_input",
-        "different_elements": 2,
-        "max_abs": 0.00048828125,
-        "outside_dtype_diagnostic": 0,
-        "first_outside_dtype_boundary": "self_attn_o_proj_output",
-        "operator_root_not_attributed": true
+        "L2_pass": false
       },
-      "current_execution": {
-        "node_id": "tests/train/test_cls.py::test_llm",
-        "Job": "263286",
-        "Step": null,
-        "GPU_count": null,
-        "requested_GPU_count": 1,
-        "partition": "s1",
-        "state": "PENDING",
-        "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
-        "official_acceptance": false
-      },
+      "current_execution": null,
       "next_ready_diagnostic": {
         "state": "FOLLOW_EXISTING_OWNED_JOB",
         "description": "Follow pending actualLoRA block0 replay"
@@ -1168,96 +1160,46 @@
         "257115.0",
         "257191.0"
       ],
-      "current_execution": {
-        "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-        "Job": "263259",
+      "current_execution": null,
+      "latest_diagnostic": {
         "Step": "263259.0",
         "GPU_count": 1,
-        "node": "cscg-qh04",
-        "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-        "partition": "s1",
-        "state": "RUNNING",
-        "purpose": "Paired37token originalprefill reference and38layer localization",
-        "official_acceptance": false
-      },
-      "latest_diagnostic": {
-        "Step": "262987.0",
-        "GPU_count": 1,
-        "node": "cscg-qh04",
         "state": "FAILED",
-        "exit_code": "21:0",
-        "terminal": true,
-        "official_acceptance": false,
-        "L2_pass": false,
-        "L4_pass": false,
+        "exit_code": "1:0",
         "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
-        "original_assertions_both_pass": true,
-        "trajectory_comparisons": [
+        "both_own_and_observer_pass": true,
+        "all399parameters_match": true,
+        "original_CPU_checker_failure_retained": true,
+        "CPU_v2_annotation_roles_only": true,
+        "negative_controls": [
           {
-            "request": 0,
-            "Native_forwards": 10,
-            "Candidate_forwards": 10,
-            "compared_same_prefix_forwards": 10,
-            "outside_pinned_Torch_dtype_defaults": 0,
-            "outside_additional_nonrelaxation_guard": 0,
-            "generated_sequence_exact": true,
-            "first_nonmatching_prefix_step": null
+            "mutation": "parameter_name",
+            "correctly_rejected": true
           },
           {
-            "request": 1,
-            "Native_forwards": 67,
-            "Candidate_forwards": 54,
-            "compared_same_prefix_forwards": 46,
-            "outside_pinned_Torch_dtype_defaults": 3508723,
-            "outside_additional_nonrelaxation_guard": 3996418,
-            "generated_sequence_exact": false,
-            "first_nonmatching_prefix_step": 46
+            "mutation": "parameter_default",
+            "correctly_rejected": true
           },
           {
-            "request": 2,
-            "Native_forwards": 10,
-            "Candidate_forwards": 10,
-            "compared_same_prefix_forwards": 10,
-            "outside_pinned_Torch_dtype_defaults": 0,
-            "outside_additional_nonrelaxation_guard": 0,
-            "generated_sequence_exact": true,
-            "first_nonmatching_prefix_step": null
-          },
-          {
-            "request": 3,
-            "Native_forwards": 67,
-            "Candidate_forwards": 54,
-            "compared_same_prefix_forwards": 46,
-            "outside_pinned_Torch_dtype_defaults": 3508723,
-            "outside_additional_nonrelaxation_guard": 3996418,
-            "generated_sequence_exact": false,
-            "first_nonmatching_prefix_step": 46
+            "mutation": "actual_mask_dtype",
+            "correctly_rejected": true
           }
         ],
-        "actual_state": [
-          {
-            "kind": "parameters",
-            "Native_count": 399,
-            "Candidate_count": 399,
-            "mismatched_names": []
-          },
-          {
-            "kind": "buffers",
-            "Native_count": 1,
-            "Candidate_count": 1,
-            "mismatched_names": []
-          }
-        ],
-        "first_remaining_request": 1,
-        "first_remaining_step": 0,
-        "first_remaining_prefix_tokens": 37,
-        "prefill_dtype_outside": 95565,
-        "prefill_additional_guard_outside": 102325,
-        "prefill_max_abs": 0.5,
-        "old13token_requests0_and2_numerical_scope_pass": true,
-        "Candidate_all_vectors_not_persisted": true,
-        "retained_firstbad_arrays": 4,
-        "scope": "Original allrequests executed;cross-backend L2 incomplete after request1/3 divergence;do not replay admitted0/2"
+        "new_Native37_scope": "strict old257281r1s0 referencegate before38layer observation",
+        "first_different": "block-00",
+        "embedding_exact": true,
+        "block00": {
+          "label": "block-00",
+          "byte_exact": false,
+          "different": 5563,
+          "max_abs": 0.0078125,
+          "outside_dtype": 1239,
+          "outside_guard": 0
+        },
+        "owned_bytes": 32258760,
+        "all_array_SHA_verified": true,
+        "official_acceptance": false,
+        "L2_pass": false
       },
       "next_ready_diagnostic": {
         "state": "PREPARING",
@@ -1682,15 +1624,10 @@
     "evidence": "a-qwen3-layer-boundary-20261211.json"
   },
   "active_diagnostic_snapshot": {
-    "state": "QWEN37_REFERENCE_AND_BOUNDARIES_RUNNING_CLS_ATTENTION_LOCALIZATION_PREPARING",
-    "Steps": [
-      "263259.0"
-    ],
-    "allocated_GPU_count": 1,
-    "official_acceptance": false,
-    "pending_Jobs": [
-      "263286"
-    ]
+    "state": "ALL_OWNED_GPU_TERMINAL_QWENBLOCK00_PREPARING_CLS_WITHINTOLERANCESDPA_RECORDED",
+    "Steps": [],
+    "allocated_GPU_count": 0,
+    "official_acceptance": false
   },
   "latest_completed_diagnostic": {
     "Step": "260914.0",
@@ -1803,31 +1740,7 @@
     "large_artifacts_after_bounded_classification": true,
     "official_acceptance": false
   },
-  "active_diagnostics": [
-    {
-      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "263259",
-      "Step": "263259.0",
-      "GPU_count": 1,
-      "node": "cscg-qh04",
-      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-      "partition": "s1",
-      "state": "RUNNING",
-      "purpose": "Paired37token originalprefill reference and38layer localization",
-      "official_acceptance": false
-    },
-    {
-      "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "263286",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "partition": "s1",
-      "state": "PENDING",
-      "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
-      "official_acceptance": false
-    }
-  ],
+  "active_diagnostics": [],
   "prior_acceptance_count_change_details": {
     "complete_CUDA_A_before": 36,
     "complete_CUDA_A_after": 38,

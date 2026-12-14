@@ -917,6 +917,21 @@
       "receipt": "desktop-A146-qwen3-rms128-prefill37-runtime-32c3f29d60ff-20261214.json",
       "SHA256": "32c3f29d60ffb7ae049cfe0654574458099868a0cadc9fc386f4b4c66b3b25df",
       "scope": "Faithful singleblock diagnostic or actual singleGPU runtime;no new formalL2"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-rms128-prefill37-263259-terminal-20261214.json",
+      "SHA256": "240979ac92078708293b86c4cee720a21d4924eab22180b2e531f74036d2cfae",
+      "scope": "Verified diagnostic terminal and CPU-only annotation-role review;no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-cls-block0-sdpa-boundary-263286-terminal-20261214.json",
+      "SHA256": "8d9aba776232bb667eca1e7d910a5c00071ee94d8607d4a82f381b0aca30fb59",
+      "scope": "Verified diagnostic terminal and CPU-only annotation-role review;no new official acceptance"
+    },
+    {
+      "receipt": "desktop-A146-qwen3-prefill37-263259-cpu-v2-20261214.json",
+      "SHA256": "c43d98c8ccb60f53ca13d141ba6f322c7ff4fa500fd92824b585e12d84818e5f",
+      "scope": "Verified diagnostic terminal and CPU-only annotation-role review;no new official acceptance"
     }
   ],
   "source_publication": {
@@ -1106,7 +1121,7 @@
       },
       "official_acceptance": false
     },
-    "next_real_microstep": "Check first2difference valid/padded coordinates,then actualpostRoPE Q/K/V andSDPA before attribution;reuse faithfulblock replay",
+    "next_real_microstep": "Stop rounding-only iteration;offline actualprovider and full taskquality/controlledgrad-update-3step gaps remain",
     "259544": {
       "Step": "259544.0",
       "GPU_count": 1,
@@ -2470,17 +2485,7 @@
       "physical_GEMM_operand_identity_established": false,
       "no_original_path_operator_attribution": true
     },
-    "current_execution": {
-      "node_id": "tests/train/test_cls.py::test_llm",
-      "Job": "263286",
-      "Step": null,
-      "GPU_count": null,
-      "requested_GPU_count": 1,
-      "partition": "s1",
-      "state": "PENDING",
-      "purpose": "Actual checkpointblock0 RoPE/SDPA boundaries;oldblock+18boundaries andobserverfidelity first",
-      "official_acceptance": false
-    },
+    "current_execution": null,
     "terminal_262859": {
       "Step": "262859.0",
       "GPU_count": 1,
@@ -2666,6 +2671,29 @@
       "outside_dtype_diagnostic": 0,
       "first_outside_dtype_boundary": "self_attn_o_proj_output",
       "operator_root_not_attributed": true
+    },
+    "terminal_SDPA_263286": {
+      "Step": "263286.0",
+      "GPU_count": 1,
+      "node": "cscg-qh04",
+      "state": "COMPLETED",
+      "exit_code": "0:0",
+      "both_own_and_observer_pass": true,
+      "old18_boundaries_exact": true,
+      "RoPE_inputs_outputs_exact": true,
+      "SDPA_actual_QKV_mask_scalars_exact": true,
+      "SDPA_outside_existing_dtype_diagnostic": 0,
+      "SDPA_different_elements": 2,
+      "valid_query_differences": 1,
+      "PAD_query_differences": 1,
+      "selected_query_differences": 0,
+      "source_fix_not_supported_by_two_within_tolerance_values": true,
+      "actual_provider_not_persisted": true,
+      "stop_rounding_only_iteration": true,
+      "raw_arrays_SHA_verified": 62,
+      "raw_bytes": 29263248,
+      "official_acceptance": false,
+      "L2_pass": false
     }
   },
   "qwen3": {
@@ -2762,18 +2790,7 @@
       "does_not_certify_current_parameters": true,
       "original_logit_BF16_tolerance_unchanged": true
     },
-    "current_execution": {
-      "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
-      "Job": "263259",
-      "Step": "263259.0",
-      "GPU_count": 1,
-      "node": "cscg-qh04",
-      "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
-      "partition": "s1",
-      "state": "RUNNING",
-      "purpose": "Paired37token originalprefill reference and38layer localization",
-      "official_acceptance": false
-    },
+    "current_execution": null,
     "terminal_262390": {
       "Step": "262390.0",
       "node": "qh04",
@@ -3079,7 +3096,7 @@
       "fallback": 0,
       "causal_formula_root_not_yet_attributed": true
     },
-    "next_missing_diagnostic": "Locate first differing layer in original37token prefill under Source072;strict own262987 logits gate;do not repeat admitted13token requests",
+    "next_missing_diagnostic": "Pairedoriginal37tokenblock00 minimalreplay ownoutputs first,then submodule sameinput differences",
     "terminal_262899": {
       "Step": "262899.0",
       "GPU_count": 1,
@@ -3254,6 +3271,46 @@
       "Candidate_all_vectors_not_persisted": true,
       "retained_firstbad_arrays": 4,
       "scope": "Original allrequests executed;cross-backend L2 incomplete after request1/3 divergence;do not replay admitted0/2"
+    },
+    "terminal_prefill37_263259": {
+      "Step": "263259.0",
+      "GPU_count": 1,
+      "state": "FAILED",
+      "exit_code": "1:0",
+      "source_commit": "072edcf9f9cac8f9528e3857163a44af58c7734c",
+      "both_own_and_observer_pass": true,
+      "all399parameters_match": true,
+      "original_CPU_checker_failure_retained": true,
+      "CPU_v2_annotation_roles_only": true,
+      "negative_controls": [
+        {
+          "mutation": "parameter_name",
+          "correctly_rejected": true
+        },
+        {
+          "mutation": "parameter_default",
+          "correctly_rejected": true
+        },
+        {
+          "mutation": "actual_mask_dtype",
+          "correctly_rejected": true
+        }
+      ],
+      "new_Native37_scope": "strict old257281r1s0 referencegate before38layer observation",
+      "first_different": "block-00",
+      "embedding_exact": true,
+      "block00": {
+        "label": "block-00",
+        "byte_exact": false,
+        "different": 5563,
+        "max_abs": 0.0078125,
+        "outside_dtype": 1239,
+        "outside_guard": 0
+      },
+      "owned_bytes": 32258760,
+      "all_array_SHA_verified": true,
+      "official_acceptance": false,
+      "L2_pass": false
     }
   },
   "raw_artifacts": "External owner evidence/cls-qwen15b-official and evidence/qwen3-4b-official; only small reviewed summaries are published.",
