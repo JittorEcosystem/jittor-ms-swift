@@ -494,6 +494,8 @@ HF3 original-config fullL2 passes:263720.0(qh07/oneRTX4090),SDK/HF90full-vocabul
 
 InternVL3.5-HF original-config fullL2 passes:265176.0(qh06/oneRTX4090),SDK/HF87full-vocabulary logits and actual inputs each match Native263935.0,maxabs0;753parameters and complete-generation/return controls pass,fallback0. Add only this nodeL2;core publication/default install remain pending.[Acceptance and limits](../support/evidence/b-internvl35-hf-original-l2-20261215.en.md).
 
+Core release gates pass and merge into Jittor cuda306c1567(PR11): final normalTorchCPU smoke5325passed/2309skipped,zero unexplained skips;structure1588passed,CLI86passed;reuse unaffected native phases and265251.0 single4090core/device contracts. All76files read back identically;compat packages rebuilt/audited. Core release only,no official-level/full-node/default-install promotion;laterFA2/CUB repairs remain separate.[Release scope/evidence](../support/evidence/b-core-foundation-release-gates-20261215.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

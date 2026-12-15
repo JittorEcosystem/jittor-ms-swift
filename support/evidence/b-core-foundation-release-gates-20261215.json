@@ -1,0 +1,96 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "scope_kind": "framework_release_gates_only_not_official_Swift_nodes",
+  "published_core_repository": "King-Wood-Shen/jittor",
+  "published_branch": "cuda",
+  "published_core_commit": "306c156731a322eb615ae4d14bf25deb701b2590",
+  "published_core_tree": "0b1cb9611b1b830f60a7677e7ea82219e942d517",
+  "PR": "https://github.com/King-Wood-Shen/jittor/pull/11",
+  "validated_head": "f55630769b2ee0f04939fd5efbcb2f55eea89294",
+  "published_readback_all76_files_exact": true,
+  "default_install_certified": false,
+  "stock_baseline_status": "unchanged; separate downstream installed-runtime acceptance remains required",
+  "official_Swift_new_levels": 0,
+  "official_Swift_new_complete_nodes": 0,
+  "release_gates": {
+    "complete": true,
+    "passed": true,
+    "source_tree": "0b1cb9611b1b830f60a7677e7ea82219e942d517",
+    "release_head": "f55630769b2ee0f04939fd5efbcb2f55eea89294",
+    "normal_torch_smoke": {
+      "passed": 5325,
+      "skipped": 2309,
+      "collected": 7634,
+      "executed": 7634,
+      "exit": 0,
+      "unexplained_skips": 0
+    },
+    "source_unchanged": true,
+    "normal_native_reused": {
+      "passed": 4592,
+      "skipped": 2691,
+      "xfailed": 5,
+      "source_tree": "a83f3aa71b8f5bd24c32e08780e9097a129cee7a"
+    },
+    "required_structure": {
+      "passed": 1588,
+      "skipped": 6
+    },
+    "targeted_CLI": {
+      "passed": 86
+    },
+    "normal_CUDA_core_reused": {
+      "step": "265251.0",
+      "GPU_count": 1,
+      "native_passed": 131,
+      "torch_passed": 231,
+      "affected_contract_passed": 69,
+      "source_tree": "a83f3aa71b8f5bd24c32e08780e9097a129cee7a"
+    },
+    "final_delta_scope": [
+      "compat/torch/distributed_cli/run.py",
+      "compat/tests/torch/test_torch_distributed_run.py",
+      "compat/tests/torch/test_torch_shim_aliases.py"
+    ],
+    "official_Swift_credit": false,
+    "default_installed_downstream_acceptance": false
+  },
+  "packaging": {
+    "complete": true,
+    "GPU_used": 0,
+    "official_credit": false,
+    "source_tree": "0b1cb9611b1b830f60a7677e7ea82219e942d517",
+    "normal_compat_build": true,
+    "normal_wheel_contents_audit_passed": true,
+    "changed_runtime_wheel_sdist_bytes_exact": true,
+    "changed_runtime_SHA256": "0e516cb2d59f5259d864d32af7a3bd2ef93b1d9b8a83afb7b7b12d70d6c80213",
+    "artifacts": [
+      {
+        "path": "jittor_compat-2.0.2-py3-none-any.whl",
+        "bytes": 682988,
+        "SHA256": "39dcb4a2f2cc283e105eba9e19bd2ee58d32ba9c8e50f9f6f48efacbcc35ba16"
+      },
+      {
+        "path": "jittor_compat-2.0.2.tar.gz",
+        "bytes": 601369,
+        "SHA256": "dac283b576af0f839cd7f88f596702f8b5107f402dcd557dcbdce9d916681033"
+      }
+    ],
+    "core_artifacts_unchanged": true,
+    "core_artifacts_reused_from": "core-contract-release-v2-packaging-20261214"
+  },
+  "excluded": [
+    "later FA2 no-fast-math/split-KV/causal specializations from the private b464 model context",
+    "CUB CCCL3 iterator repair in separate source353a",
+    "downstream default-dependency and whole-node promotion"
+  ],
+  "evidence_digests": {
+    "CPU_smoke": "fa7db82d0adbcc4c56a3ea2ef43ea59af05ee575f68323511bf26b1d8559aa21",
+    "CPU_session": "8b0ed1ef738a93237d7e36419794f0ddd88d1a4aa5f08745dc953a35406447fd",
+    "structure": "95f3cb772a81e12a9c25021a21a1ad270641639991992001e6e89dbda1098371",
+    "CLI": "ae885da25f60d5b1f44366ffd9aa9a71b5bc7bf8f3d39041d3cd99b539533d63",
+    "CUDA": "0cbc9e189da56e57c7617c78d932d6622807cf800943d7e4b2c935735c898409"
+  }
+}
