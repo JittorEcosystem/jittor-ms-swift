@@ -1,0 +1,1432 @@
+{
+  "raw_files_verified": 108,
+  "raw_bytes_verified": 13873163,
+  "raw_manifest_SHA256": "5a8f96b1931c1bc52b2a2878e0ea0dde6e2d3f2d0313604a1db0048c17de99be",
+  "main_exit": 0,
+  "candidate": {
+    "completed": true,
+    "diagnostic_only": true,
+    "L2_pass": false,
+    "L4_pass": false,
+    "side": "candidate",
+    "Native_full_model_loaded": false,
+    "Native_full_model_forward_count": 0,
+    "Native_base_model_forward_count": 0,
+    "Native_full_model_load_count": 0,
+    "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+    "profile_CPU_only": false,
+    "original_whole_L2_failures_preserved": true,
+    "source_patch_SHA256": "5da8fb97933878b4165919ee5cf404fea491ee3f000ec6d338ae5c6fc307a050",
+    "source_files_SHA256": {
+      "compat/torch/installers/factories.py": "dee04c56702c35fa1f64c612c2fd1e9ee3913d7794ed628807cccbfa35039beb",
+      "compat/tests/torch/test_factory_redundant_cast.py": "9bcb4145fd025c7f81f3ae8e3dca09c4e5caf143a942f4c37abec5a230e03411",
+      "compat/tests/torch/test_torch_compat_dtype.py": "a0595699993a6c0d0a5fa38f346fbaf777cb9b1e175d4517600f713837d07d4f"
+    },
+    "published_source_equivalent": "06e77be291177e768a2667e46e8402e530f9c6ae",
+    "whole_last_SHA256": "9c9da5bea318ce71ea2b350dbb04d2a78432b22978bc306c35b5a24f53c4a17b",
+    "Candidate_full_model_forward_count": 1,
+    "Candidate_every_boundary_self_exact": true,
+    "block0_executed": true,
+    "actual_block0_calls": 1,
+    "full_forward_guards": {
+      "ForCausalLM": 0,
+      "Qwen2Model": 0,
+      "lm_head": 0,
+      "other_layer_1": 0,
+      "other_layer_2": 0,
+      "other_layer_3": 0,
+      "other_layer_4": 0,
+      "other_layer_5": 0,
+      "other_layer_6": 0,
+      "other_layer_7": 0,
+      "other_layer_8": 0,
+      "other_layer_9": 0,
+      "other_layer_10": 0,
+      "other_layer_11": 0,
+      "other_layer_12": 0,
+      "other_layer_13": 0,
+      "other_layer_14": 0,
+      "other_layer_15": 0,
+      "other_layer_16": 0,
+      "other_layer_17": 0,
+      "other_layer_18": 0,
+      "other_layer_19": 0,
+      "other_layer_20": 0,
+      "other_layer_21": 0,
+      "other_layer_22": 0,
+      "other_layer_23": 0,
+      "other_layer_24": 0,
+      "other_layer_25": 0,
+      "other_layer_26": 0,
+      "other_layer_27": 0,
+      "other_layer_28": 0,
+      "other_layer_29": 0,
+      "other_layer_30": 0,
+      "other_layer_31": 0,
+      "other_layer_32": 0,
+      "other_layer_33": 0,
+      "other_layer_34": 0,
+      "other_layer_35": 0
+    },
+    "whole9c9_preserved": true,
+    "actual_SDPA_calls": 1,
+    "allocation": {
+      "job": "266543",
+      "step": "0",
+      "nvml_visible_index": "0",
+      "slurm_allocated_gpu_id": "4",
+      "physical_index_mapping_verified": false,
+      "cuda_uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+      "cuda_visible_count": 1,
+      "NVML_rows_visible": 1,
+      "logical_index": 0,
+      "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+      "name": "NVIDIA GeForce RTX 4090",
+      "gpu_count": 1,
+      "total_memory": "24564 MiB",
+      "free_memory_before_model": "24080 MiB"
+    },
+    "peak_allocated_bytes_including_load": 2151717376,
+    "peak_reserved_bytes_including_load": 2311061504,
+    "no_peak_reset": true
+  },
+  "official_acceptance": false,
+  "L2_pass": false,
+  "L4_pass": false,
+  "Native_reused": "264143.0",
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "CPU_complete": 14,
+  "CPU_total": 22,
+  "comparison": {
+    "latent_rotary_state": [
+      {
+        "state": "inv_freq.npy",
+        "shape_Candidate": [
+          64
+        ],
+        "shape_Native": [
+          64
+        ],
+        "dtype_Candidate": "float32",
+        "dtype_Native": "float32",
+        "byte_equal": false,
+        "not_current_RoPE_mismatch_when_cos_sin_exact": true
+      },
+      {
+        "state": "original_inv_freq.npy",
+        "shape_Candidate": [
+          64
+        ],
+        "shape_Native": [
+          64
+        ],
+        "dtype_Candidate": "float32",
+        "dtype_Native": "float32",
+        "byte_equal": false,
+        "not_current_RoPE_mismatch_when_cos_sin_exact": true
+      }
+    ],
+    "first_different_recorded_boundary": null,
+    "diagnostic_only": true,
+    "L2_pass": false,
+    "L4_pass": false,
+    "new_tolerance": null,
+    "first_cross_boundary": null,
+    "rows": [
+      {
+        "boundary": "embedding.input",
+        "shape": [
+          1,
+          30
+        ],
+        "dtype": "int64",
+        "elements": 30,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "84075b4e6be5ddedf327ffc9dfc9df4450cf1190724a4f885b9d05de3c2b2b3b",
+        "Native_SHA256": "84075b4e6be5ddedf327ffc9dfc9df4450cf1190724a4f885b9d05de3c2b2b3b"
+      },
+      {
+        "boundary": "embedding.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "rotary.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "position_ids",
+        "shape": [
+          1,
+          30
+        ],
+        "dtype": "int64",
+        "elements": 30,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "38a42981b0137b577e2df6a93dcf798ba00b44ad1efa7d5d6fd5184f0eaaafbb",
+        "Native_SHA256": "38a42981b0137b577e2df6a93dcf798ba00b44ad1efa7d5d6fd5184f0eaaafbb"
+      },
+      {
+        "boundary": "rotary.output.0",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 3840,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda",
+        "Native_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda"
+      },
+      {
+        "boundary": "rotary.output.1",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 3840,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe",
+        "Native_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe"
+      },
+      {
+        "boundary": "block.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "input_layernorm.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+        "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+      },
+      {
+        "boundary": "input_layernorm.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.q_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.q_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48",
+        "Native_SHA256": "d5f98c073371904ca94198f32fd39a374433b4c1cdb37b723b163876cbb3da48"
+      },
+      {
+        "boundary": "self_attn.k_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.k_proj.output",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "dtype": "float16",
+        "elements": 7680,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "5806eae897089de96afc57a9cbd8c52dbb37bf1b8e3689ccad2954b445acdaad",
+        "Native_SHA256": "5806eae897089de96afc57a9cbd8c52dbb37bf1b8e3689ccad2954b445acdaad"
+      },
+      {
+        "boundary": "self_attn.v_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b",
+        "Native_SHA256": "64b342cb8c3cecb070891fe0a8f01b203e46aae5d5006fa2647e63fedfd5245b"
+      },
+      {
+        "boundary": "self_attn.v_proj.output",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "dtype": "float16",
+        "elements": 7680,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3bcbf2fa2c9fafe96b76be7f511ea7c4ea3fe12090bfe1eba4cf5cd4c2fea4b2",
+        "Native_SHA256": "3bcbf2fa2c9fafe96b76be7f511ea7c4ea3fe12090bfe1eba4cf5cd4c2fea4b2"
+      },
+      {
+        "boundary": "rope.q",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "892f24c60a9bf2624098d31a316692e5a4bfe478c2cc8d61de8be94ddb3a023e",
+        "Native_SHA256": "892f24c60a9bf2624098d31a316692e5a4bfe478c2cc8d61de8be94ddb3a023e"
+      },
+      {
+        "boundary": "rope.k",
+        "shape": [
+          1,
+          2,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 7680,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "cad0299dc25a94fd2568e163cfa1c0ddc641c3bf6c248a146a547dc108a901ba",
+        "Native_SHA256": "cad0299dc25a94fd2568e163cfa1c0ddc641c3bf6c248a146a547dc108a901ba"
+      },
+      {
+        "boundary": "rope.cos",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 3840,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda",
+        "Native_SHA256": "ac59c16e10524268dc9cb945c0464659a5da2b95fec457f6be43bb307f305cda"
+      },
+      {
+        "boundary": "rope.sin",
+        "shape": [
+          1,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 3840,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe",
+        "Native_SHA256": "6abe678b8616f4057ce861582cc176b20797f7cd26c50239afb7d29ce73122fe"
+      },
+      {
+        "boundary": "rope.output.0",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3",
+        "Native_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3"
+      },
+      {
+        "boundary": "rope.output.1",
+        "shape": [
+          1,
+          2,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 7680,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "60d02cb2c270511e953897b4a6d014455574d3a62a70dc0aaeb92dce4c3761b3",
+        "Native_SHA256": "60d02cb2c270511e953897b4a6d014455574d3a62a70dc0aaeb92dce4c3761b3"
+      },
+      {
+        "boundary": "sdpa.q",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3",
+        "Native_SHA256": "336cb49a07461ace4c1397c37d7f7b45c53ff626a45b65fbed1c73e0b5ddd4d3"
+      },
+      {
+        "boundary": "sdpa.k",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "5b4892d97b747509f6bfbeb3072324b2a41fdec043b1fcfcb2c921776a23c7ce",
+        "Native_SHA256": "5b4892d97b747509f6bfbeb3072324b2a41fdec043b1fcfcb2c921776a23c7ce"
+      },
+      {
+        "boundary": "sdpa.v",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "d16e066d3ca35b27fcae0a2248656ac3c93492f84ea6c543ba6becd82066f0a2",
+        "Native_SHA256": "d16e066d3ca35b27fcae0a2248656ac3c93492f84ea6c543ba6becd82066f0a2"
+      },
+      {
+        "boundary": "sdpa.mask",
+        "shape": [
+          1,
+          1,
+          30,
+          30
+        ],
+        "dtype": "bool",
+        "elements": 900,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0976e5fe6758709461194359045b34d1b2bb05a62b33287e773bbcff7c100df9",
+        "Native_SHA256": "0976e5fe6758709461194359045b34d1b2bb05a62b33287e773bbcff7c100df9"
+      },
+      {
+        "boundary": "sdpa.output",
+        "shape": [
+          1,
+          16,
+          30,
+          128
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "7acdddf2cb425f42ebc4d9fe886794a5d94b2f514b4b8dbbca19a3fed19b0761",
+        "Native_SHA256": "7acdddf2cb425f42ebc4d9fe886794a5d94b2f514b4b8dbbca19a3fed19b0761"
+      },
+      {
+        "boundary": "self_attn.o_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "094ab052117be2af0b2a88647c55debe38cea1364d1fad1f47c83b13e41941dc",
+        "Native_SHA256": "094ab052117be2af0b2a88647c55debe38cea1364d1fad1f47c83b13e41941dc"
+      },
+      {
+        "boundary": "self_attn.o_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25",
+        "Native_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25"
+      },
+      {
+        "boundary": "self_attn.output.0",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25",
+        "Native_SHA256": "0409d1ce394f36b8e6323d643f088c2ca4ca771208d77dccfef8a5e1bc509e25"
+      },
+      {
+        "boundary": "post_attention_layernorm.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0c994b59c94b2df8b2c49083307dc3e717af032bb24420b183b4dced62aa48fa",
+        "Native_SHA256": "0c994b59c94b2df8b2c49083307dc3e717af032bb24420b183b4dced62aa48fa"
+      },
+      {
+        "boundary": "post_attention_layernorm.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.gate_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.gate_proj.output",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "dtype": "float16",
+        "elements": 330240,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "4ea24380628e928966a6dfc288890518dcecd9dbb1651fc2e090899db4b1afb4",
+        "Native_SHA256": "4ea24380628e928966a6dfc288890518dcecd9dbb1651fc2e090899db4b1afb4"
+      },
+      {
+        "boundary": "mlp.up_proj.input",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f",
+        "Native_SHA256": "e8430eee44e7d83b24bac422bd53891e965e63c35b41eca7c0967196e709407f"
+      },
+      {
+        "boundary": "mlp.up_proj.output",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "dtype": "float16",
+        "elements": 330240,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "e7147529336142393fecaf0731fbb494ed78eed6a5ac78eb20591000e2e2d1d6",
+        "Native_SHA256": "e7147529336142393fecaf0731fbb494ed78eed6a5ac78eb20591000e2e2d1d6"
+      },
+      {
+        "boundary": "mlp.down_proj.input",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "dtype": "float16",
+        "elements": 330240,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3df8e977284640d6f3d4880f2ebc3dbb21034b810c1cdf33d2099c22526da208",
+        "Native_SHA256": "3df8e977284640d6f3d4880f2ebc3dbb21034b810c1cdf33d2099c22526da208"
+      },
+      {
+        "boundary": "mlp.down_proj.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82",
+        "Native_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82"
+      },
+      {
+        "boundary": "mlp.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82",
+        "Native_SHA256": "3eb6f9abc4392a9bf902f6ad3f23cc24d4b56565dd03fc40dfa67d3178c70d82"
+      },
+      {
+        "boundary": "block.output",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "dtype": "float16",
+        "elements": 61440,
+        "bit_different_elements": 0,
+        "max_abs_FP64_descriptive": 0.0,
+        "mean_abs_FP64_descriptive": 0.0,
+        "Candidate_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d",
+        "Native_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d"
+      }
+    ],
+    "Native_full_model_loads": 2,
+    "Native_full_model_forwards": 0,
+    "previous_whole_L2_failure_retained": true,
+    "profile_reference": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/gptq-template-official/native-block0-v1-264143-0/native-repeat/CPU-profiler-SDPA.json"
+  },
+  "actual_cache_identity": {
+    "ABI_and_build_identity": {
+      "build_config": {
+        "JT_BACKEND": "cuda",
+        "cc_flags": null,
+        "cuda_archs": "89",
+        "enable_lto": null,
+        "kernel_flags": null,
+        "nvcc_flags": null,
+        "nvcc_path": "/home/xinshen/.cache/jittor/jtcuda/cuda12.2_cudnn8_linux/bin/nvcc"
+      },
+      "build_config_SHA256": "8a94eb6e68711a1f6e556913bb9c8c7dc42db328de66852010a48d9b758e9345",
+      "compiler_cc_flags": "  -Wall -Wno-unknown-pragmas -std=c++14 -fPIC  -march=native  -fdiagnostics-color=always  -lstdc++ -ldl -shared  -I\"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/src\"  -I\"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/backends/cuda\" -I/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11 -I/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11 -DHAS_ACCELERATOR -DHAS_CUDA -DIS_CUDA  -D__CUDA_API_PER_THREAD_DEFAULT_STREAM=1  -I\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89\" -L\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89\" -L\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c\"  -l\"jit_utils_core.cpython-311-x86_64-linux-gnu\"  -l\"jittor_core.cpython-311-x86_64-linux-gnu\" ",
+      "compiler_nvcc_flags": "      -std=c++14 -Xcompiler -fPIC  -Xcompiler -march=native  -Xcompiler -fdiagnostics-color=always  -lstdc++ -ldl -shared  -I\"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/src\"  -I\"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/backends/cuda\" -I/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11 -I/home/xinshen/projects/ms-swift-cuda/jittor-lab/_state/ms-swift-cuda/20261003-python311/python/cpython-3.11.15-linux-x86_64-gnu/include/python3.11 -DHAS_ACCELERATOR -DHAS_CUDA -DIS_CUDA  -D__CUDA_API_PER_THREAD_DEFAULT_STREAM=1  -I\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89\" -L\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89\" -L\"/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c\"  -l\"jit_utils_core.cpython-311-x86_64-linux-gnu\"  -l\"jittor_core.cpython-311-x86_64-linux-gnu\"  -x cu --cudart=shared -ccbin=\"/usr/bin/g++\" --use_fast_math  --default-stream per-thread  -w  -I\"/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/backends/cuda/include\"  --generate-code=arch=compute_89,code=sm_89  --generate-code=arch=compute_89,code=compute_89 ",
+      "core_ELF_file": "/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so",
+      "core_ELF_SHA256": "a88d31603a6cb23cdecea9a0285c7985acd308384f49d4ae6156929075b4100e",
+      "core_GLIBCXX_USE_CXX11_ABI": "None",
+      "actual_loaded_modules": {
+        "jit_utils_core": {
+          "file": "/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/jit_utils_core.cpython-311-x86_64-linux-gnu.so",
+          "SHA256": "44dfda7187bc2567c4e89d5b22190208533b00196cea2212706eace6597ab9b3"
+        },
+        "jittor_core": {
+          "file": "/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so",
+          "SHA256": "a88d31603a6cb23cdecea9a0285c7985acd308384f49d4ae6156929075b4100e"
+        }
+      }
+    },
+    "JITTOR_HOME": "/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor",
+    "actual_cache_path": "/dev/shm/a146-gptq-real-block0-v2-266543.hRCIxLdE/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-gptq-arange/cfg53936e4c",
+    "checkout_bootstrap_path_MD5_key": "ea59d5c7e80d",
+    "bootstrap_path": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215/python/jittor_utils/__init__.py",
+    "source_commit": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+    "source_path": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-a-arange-default-20261215",
+    "cache_name": "a146-gptq-arange",
+    "Step": "266543.0",
+    "GPU_UUID": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "Python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+    "GCC": "g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-14)",
+    "NVCC": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2023 NVIDIA Corporation\nBuilt on Tue_Aug_15_22:02:13_PDT_2023\nCuda compilation tools, release 12.2, V12.2.140\nBuild cuda_12.2.r12.2/compiler.33191640_0\n",
+    "SM": "89",
+    "math_flags": {
+      "JT_CUDA_KERNEL_MATH": "strict",
+      "JT_BUILD_CUDA_ARCHS": "89",
+      "cache_name": "a146-gptq-arange"
+    },
+    "cache_is_not_proven_fresh_job_hit": true
+  },
+  "flags_before_after": {
+    "before": {
+      "self_attn.q_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069109664,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.k_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 256,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069108656,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.v_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 256,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069108880,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.o_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22516270273632,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.gate_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 11008,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22516270279232,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.up_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 11008,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512060729824,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.down_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 11008,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 5504,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512060728592,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      }
+    },
+    "after": {
+      "self_attn.q_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069109664,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.k_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 256,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069108656,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.v_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 256,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": true,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512069108880,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "self_attn.o_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22516270273632,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.gate_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 11008,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22516270279232,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.up_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 2048,
+          "outfeatures": 11008,
+          "maxq": 15,
+          "half_indim": 1024,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512060729824,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      },
+      "mlp.down_proj": {
+        "class": "auto_gptq.nn_modules.qlinear.qlinear_cuda_old.QuantLinear",
+        "source_SHA256": "c2fe306955c023e6d4bc6f290b27785a6922e687b4bb87d67b16e611018ae0d9",
+        "fields": {
+          "bits": 4,
+          "group_size": 128,
+          "infeatures": 11008,
+          "outfeatures": 2048,
+          "maxq": 15,
+          "half_indim": 5504,
+          "use_cuda_fp16": false,
+          "kernel_switch_threshold": 128,
+          "trainable": false,
+          "autogptq_cuda_available": false
+        },
+        "bias_present": false,
+        "wf_registered_buffer": false,
+        "HF_hook_class": "<class 'NoneType'>",
+        "forward_override": "None",
+        "wf": {
+          "object_id": 22512060728592,
+          "shape": [
+            1,
+            8
+          ],
+          "dtype": "torch.int32",
+          "device": "cuda:0",
+          "requires_grad": false,
+          "physical_location": "device",
+          "values": [
+            [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28
+            ]
+          ],
+          "raw_SHA256": "5ec6d8164cc14337f90482b0c103a2f4e3e429932fb495335562befa204f2957"
+        }
+      }
+    },
+    "wf_original_forward_migration_allowed": true,
+    "Candidate_before_stage": "after whole9c9 production gate, before leaf self replay",
+    "registered_tensor_identity_stable": true
+  },
+  "Step": "266543.0",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "terminal": true,
+  "elapsed_seconds": 694,
+  "source_commit": "06e77be291177e768a2667e46e8402e530f9c6ae",
+  "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/13"
+}
