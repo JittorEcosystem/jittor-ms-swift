@@ -1,0 +1,90 @@
+{
+  "schema": "B-HF35-independent-original-L2-v1",
+  "complete": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "model": "OpenGVLab/InternVL3_5-1B-HF",
+  "candidate_step": "265176.0",
+  "Native_numeric_step": "263935.0",
+  "Native_original_text_step": "253447.0",
+  "GPU_count": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "source_tree": "b464010609a6f1232cbdd8dfa8239fdf98b09a55",
+  "core_SHA256": "0fceacb2380a7652858c602d4321c21bc9335725e4f9064337456e649e81b00d",
+  "exact753_parameter_values_match_Native": true,
+  "original_RoPE64_buffers_preserved": true,
+  "original_pure_and_observed_generations_match": true,
+  "all_original_input_trajectories_and_full_logits_original_tolerance_pass": true,
+  "fullmodel_L2_pass": true,
+  "predeclared_tolerance": {
+    "atol": 0.01,
+    "rtol": 0.01
+  },
+  "phases": {
+    "SDK": {
+      "forwards": 87,
+      "full_vocabulary": 151936,
+      "compared_arrays": 349,
+      "max_abs": 0.0,
+      "comparison_SHA256": "b6677b43ed30c0798dd0c8a58670b6379cf64a9cdb0d87a8ded2675618ac4efa",
+      "raw_receipt_SHA256": "71bc3cbe77031484f0633a49fa09f8379712bf245909635d3ce71a507e86ab37"
+    },
+    "HF": {
+      "forwards": 87,
+      "full_vocabulary": 151936,
+      "compared_arrays": 350,
+      "max_abs": 0.0,
+      "comparison_SHA256": "f5cb826e812f02e130ca2e59f270b6b94f6a869247dfaa0b41dfa504dbbce0b3",
+      "raw_receipt_SHA256": "a22d9d223a4f3b4a2bb9f4c5a2af8c3e1642043b464a1ea9a8c5b42dd01cfb1b"
+    }
+  },
+  "fallback": 0,
+  "pure_receipt_SHA256": "f77603ed220fdc5c252e8be441a3be353b01563e6e96c6c0aeda025ce787e591",
+  "numeric_receipt_SHA256": "b7aa8dc404581164ec6f1252415021970335df412165ca2d7e528aab08ec278d",
+  "Native_receipt_SHA256": "c3c56e47eefa7c47baf93515f3e0ebaebe4181fe64cd00c4d04345e847dd9e5c",
+  "original_RoPE_invfreq_not_bitwise_Native": true,
+  "buffer_scope": "original64FP32 buffers retained; maxabs<=3e-11 at load, no replacement",
+  "peak_allocated_bytes": 2744140800,
+  "peak_reserved_bytes": 2790260736,
+  "official_L1_reused": "259309.5",
+  "official_L2_stage_delta": 1,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "installable_core_commit": null,
+  "external_pointer_mutation_not_proved": true,
+  "KV_interiors_not_individually_compared": true,
+  "timing_and_peak_memory_for_scheduling_only": true,
+  "official_assertions_and_inputs_unchanged": true,
+  "independent_verdict_SHA256": "b6957bd78fe2812fe903526e046f6dd7f51d49bd51e5e31463a1b4d6a94e9762",
+  "official_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "slurm": {
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "node": "cscg-qh06",
+    "GPU_UUID": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "elapsed_seconds": 1038,
+    "metadata_steps": [
+      "265176.1",
+      "265176.2",
+      "265176.3"
+    ],
+    "metadata_GPU_count": 0
+  },
+  "FA2": {
+    "manifest_SHA256": "cb0b3389af6b33f377fd8fbdd72ff604a7926ef40e01c91a154a6e2f13319cdc",
+    "causal_flag_computed_before_window_normalization": true,
+    "actual_kernel_matches_Native": true,
+    "true_QKV_replay_bitwise_Native": true,
+    "use_fast_math": false,
+    "UNFUSE_FMA": true
+  },
+  "failed_evidence_preserved": [
+    "263855.0 text mismatch",
+    "263935.0 full numerical mismatch",
+    "263994.0 first layer boundary",
+    "264049.0 actual layer0 SDPA entry QKV exact/output differs",
+    "264096.0 true QKV replay",
+    "264299.0 actual Native kernel",
+    "264329.0 actual candidate kernel and causal flag first cause"
+  ],
+  "raw_arrays_and_logs_outside_repository": true
+}

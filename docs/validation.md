@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 227 | 119 | 108 | 146 | 89 | 5 | 21 |
+| 634 | 227 | 119 | 108 | 146 | 90 | 5 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -131,6 +131,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_transformers_engine.py::test_single_infer_with_system` · CUDA L2 · [双侧复核证据](../support/evidence/b-qwen-original-l2-20261213.md)
 - `tests/infer/test_transformers_engine.py::test_stream_infer` · CUDA L2 · [双侧复核证据](../support/evidence/b-qwen-original-l2-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · CUDA L2 · [双侧复核证据](../support/evidence/b-internvl3-hf-original-l2-20261214.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · CUDA L2 · [双侧复核证据](../support/evidence/b-internvl35-hf-original-l2-20261215.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
@@ -363,7 +364,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 146, L2 89, L3 5, L4 21; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 146, L2 90, L3 5, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -490,6 +491,8 @@ HF3.5原pixels视觉阶段262800.0（单RTX4090）在显式公共benchmark=False
 Meta工厂修复后，HF3.5原完整生成控制262960.0（单RTX4090）匹配Native全文，753实际参数正确、fallback0；完整数值仍缺。HF3观察器控制与数值采集263001.0（单RTX4090）完成：733参数及RoPE32逐位正确，首prefill通过.01/.01，但首次decode的58311/151674 logits超差、maxAbs0.314453125；call44起token输入分叉。完整L2仍失败，无等级／完整node／默认安装提升。[阶段与首差](../support/evidence/b-hf-meta-generation-stage-20261214.md)。
 
 HF3原配置完整L2已通过：263720.0（qh07/单RTX4090）SDK与HF各90次全词表logits及原输入轨迹逐位匹配复用Native263001.0；733参数与RoPE32一致，完整生成/返回控制通过，零回退。仅增一个精确节点L2，旧失败保留，完整node/默认安装不提升。[验收与边界](../support/evidence/b-internvl3-hf-original-l2-20261214.md)。
+
+InternVL3.5-HF原配置完整L2通过：265176.0（qh06/单RTX4090），SDK/HF各87次全词表logits与原输入轨迹匹配Native263935.0，最大差0；753参数、完整生成/返回控制通过，零回退。仅增该node一个L2，核心发布/默认安装仍待完成。[验收与边界](../support/evidence/b-internvl35-hf-original-l2-20261215.md)。
 
 <a id="unit-execution-train"></a>
 
