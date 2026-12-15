@@ -23,3 +23,13 @@
 真实 `[32020,3072]` BF16 权重及原 `[1,1320]` IDs 的 before 对拍 **254306.1/254306.2**：padding=32000 时，Native输出BF16，旧候选错误提升为FP32。修复后 `254338.1` 复用同一 Native 参考，forward值、公开及物理dtype、受控重复索引与padding梯度精确匹配；`254338.2` 的12项CUDA回归全部通过、零跳过和回退，覆盖三种浮点dtype、Inf/NaN/负零、模块负padding及原max_norm语义。18个模型文件、8,294,481,852字节已在申请原例GPU前完成全SHA核验。
 
 新源码四次生成长度为21/128/21/54，和复用Native的图像回复在第12/16个token分叉。这里仍只接受L1；未以末尾cast掩盖dtype错误，也未将组件通过或措辞差异换算为模型L2结论。原L3/L4不适用，默认安装未认证；本次复测不重复增加既有L1或完整节点计数。旧3305结果与失败原件保留。
+
+## 当前源码的默认配置原例复测（2026-12-16）
+
+候选 `268644.0` 在 qh07 使用 1 张 RTX 4090，原 pytest **1 passed、0 failed/error/skip**；作业和数字 Step 均 COMPLETED 0:0。默认构造器没有新增参数，默认模板与 jinja 共四次生成完整执行，原 max_tokens=128、输入、BF16、随机种子和官方函数保持不变。四次生成长度为 21/128/21/54，结束后 541 个参数均有实际 CUDA 设备存储，fallback=0；本轮未重读全部参数值。
+
+源码为未发布 Git tree `56ccac15cb9a32099e079fa5abe927c60a7d8982`（基线 commit `e4217614af297cb75700ba333d64e9bed0d8eaad`），实际 core SHA256 `79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda`。该快照包含 CUDA Python 标量除法、公共 FlashAttention 窗口/因果边界及 NVRTC 加载修复；它不是当前可安装 commit。本证据不发布这些公共源码，也不认证默认安装。
+
+此前 `268437.0` 的 76 个 CUDA 组件通过直接复用。剩余四个 BF16 模型头形状节点在本 Step 全部通过、零跳过；这些节点显式关闭外部 native FlashAttention 入口，验证公共 facade 的 CUDA SDPA 回退边界，不等于 fused FA2 内核验收。旧失败与加载错误保留。
+
+本次只补充既有 L1 的当前源码复测，不新增 L1 unique 或完整节点计数。完整数值 L2 仍待验收；L3/L4 对此原函数不适用。整卡采样峰值 10,322 MiB，仅用于排程，不是分配器峰值或性能通过。JUnit、四次生成 ID 摘要和回执哈希见[公开字段](b-mini4b-default-revalidation-20261216.json)；原始日志、资产与缓存仓外保留。

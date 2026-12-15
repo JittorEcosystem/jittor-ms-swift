@@ -352,5 +352,17 @@
         "sha256": "1740b75dcc2412cdd412ee0bd0e3b5ac86a6ca624cd686c5de30f1cd14c4a227"
       }
     ]
+  },
+  "current_source_revalidation_20261216": {
+    "actual_step": "268644.0",
+    "GPU_count": 1,
+    "source_tree": "56ccac15cb9a32099e079fa5abe927c60a7d8982",
+    "core_sha256": "79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda",
+    "four_generate_calls_verified": true,
+    "whole_L2_pass": false,
+    "JUnit_SHA256": "63db5b9939cd1548c01713321784e5292ffd8cf071b350a0306841b153994e29",
+    "runtime_receipt_SHA256": "f84c0ea31742584ff76068240f919cb12f579c8ac73658daf5c52201cec535c3",
+    "candidate_installable_commit": null,
+    "evidence": "b-mini4b-default-revalidation-20261216.json"
   }
 }
