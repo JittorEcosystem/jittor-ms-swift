@@ -404,6 +404,8 @@ Qwen2-0.5B passes L2 for three original official nodes:261093.4 has3passes/no sk
 
 Two original A CPU dataset/tool-message cases pass unchanged assertions with retained independent Native and actual zero-fallback Candidate. A CPU completion is14/22; GPU counts unchanged. Scope is5749 rows/columns and both original complete template strings, without model or performance claims. [Evidence](../support/evidence/a-cpu-data-template-original-20261214.en.md).
 
+Public arange default-dtype component validated:266440.0(qh04,oneRTX4090) passes87 CUDA regressions with zero skips/errors/fallbacks;reuse Native265729.0's32 CUDA contracts and118 unique Mac CPU regressions.Source06e77be is published on a separate branch,not merged into source main.All16 structural failures reproduce on the unchanged baseline in the same environment;the full gate is not green.Original GPTQ modelL2/L4 and full-node counts remain unchanged;266543 only supplements Candidate final-state diagnostics.[Component evidence and release limits](../support/evidence/a-arange-cuda-component-terminal-266440-20261215.en.md).
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 original templates

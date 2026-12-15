@@ -404,6 +404,8 @@ Qwen2-0.5B三个官方原例L2通过：261093.4原断言3passed/0skip，261093.5
 
 A组两条CPU原例数据集/工具消息均通过原断言，独立Native复用、Candidate实际CPU零回退；本组CPU完整验收14/22，GPU计数不变。限定5749行/字段与两种模板原完整字符串，不外推模型或性能。[验收证据](../support/evidence/a-cpu-data-template-original-20261214.md)。
 
+arange 默认dtype公共修复组件已验：266440.0（qh04，1张RTX4090）87项CUDA回归通过，零跳过/错误/fallback；复用Native265729.0的32项CUDA契约及Mac118项独立CPU回归。源码06e77be发布在独立分支、未合入源码main；16项结构失败在同环境原基线全部重现，整仓门禁未记通过。原GPTQ模型L2/L4与完整节点计数不变，下一项266543仅补Candidate最终状态诊断。[组件证据与发布边界](../support/evidence/a-arange-cuda-component-terminal-266440-20261215.md)。
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 模板原例
