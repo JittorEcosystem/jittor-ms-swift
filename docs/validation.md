@@ -581,6 +581,8 @@ ModernBERT264355.0在qh06单4090完成冷编和真实writer预检，原测试收
 
 Embedding0.6B 的 Native Flash ABI 前置已补齐：匹配 Torch2.11/cu130 的私有社区 wheel 已完整验SHA/RECORD，85个Python文件与固定上游相同，ELF及隔离真实Native导入通过且未初始化CUDA；完整SFT入口与精确资产绑定也已核验。Job267216仅申请1卡，记录时仍排队、无实际Step；完整原例及22份checkpoint尚未执行，不授任何官方阶段、不改43/65计数。见[依赖与执行边界](../support/evidence/a-embedding-native-flash-readiness-20261215.md)。
 
+Embedding Native原例267216.0已在qh04单4090完整通过437微步/110更新及22份checkpoint读回，392个优化器计数每次保存均匹配global_step，实际BF16Flash前后向已核验，独立审计与传输SHA均通过。仅Native侧L1/L3，Jittor完整原例及L2/L4仍缺；326秒与峰值allocated约1.293GiB仅供排程，43/65计数不变。见[Native完整训练证据](../support/evidence/a-embedding-native-original-267216-20261216.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
@@ -7829,6 +7831,32 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 ```
 
 原任务启动脚本：`run_nemo_supported_official_v4_20261214.sh`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-embedding-original-torch-20261216"></a>
+
+### 独立 PyTorch · a-embedding-original-torch-20261216
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_embedding.py::test_embedding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_embedding.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_embedding_native_original_20261215 "$SOURCE/tests/train/test_embedding.py::test_embedding" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`run_embedding_native_original_20261215.sbatch`。任务局部启动脚本未纳入本公开仓库。
 
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 

@@ -581,6 +581,8 @@ ModernBERT264355.0,oneRTX4090 on qh06,passed cold compilation and real-writer pr
 
 The Native Flash ABI prerequisite for Embedding0.6B is now verified: a private community Torch2.11/cu130 wheel passes full SHA/RECORD,85Python-file upstream identity,ELF and genuine isolated Native import without CUDA initialization. Full public SFT entry and exact asset routing also verify. Job267216 requests oneGPU but remains queued without an actual Step at this snapshot; the entire original and22checkpoints remain unexecuted. No official stage or43/65 count changes. See[prerequisite and execution boundaries](../support/evidence/a-embedding-native-flash-readiness-20261215.en.md).
 
+Native embedding original267216.0 completes on qh04/one4090:437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at each save; actualBF16Flash forward/backward, independent audit and transportSHA verify. Native-onlyL1/L3; Candidate original,L2/L4 remain open.326seconds and1.293GiB peakallocated are scheduling-only;43/65counts unchanged. See[Native original evidence](../support/evidence/a-embedding-native-original-267216-20261216.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation
@@ -7831,6 +7833,32 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_nemo_supported_official_v4_20261214.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: Original pytest node with exact checkpoint resolver and readonly model/input/device metadata plugin; public torch_sdpa profile. Raw private launcher and evidence are retained..
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-a-embedding-original-torch-20261216"></a>
+
+### Independent PyTorch · a-embedding-original-torch-20261216
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_embedding.py::test_embedding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_embedding.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_embedding_native_original_20261215 "$SOURCE/tests/train/test_embedding.py::test_embedding" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_embedding_native_original_20261215.sbatch`. Task-local launcher is not included in this public repository.
+
+Command provenance: Actual original pytest arguments with normalized roots; task-local SHA-verified asset resolver and read-only training/checkpoint observer; isolated recorded runtime required..
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

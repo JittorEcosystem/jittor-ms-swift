@@ -5115,6 +5115,46 @@
       "level_note": "Step262933.0 on qh07,oneRTX4090,COMPLETED0:0. Original default/Jinja max_tokens512 assertion passes. Same-allocation L4 uses2warmups/5measurements perpath:latency ratios2.239344938/2.245033817<=3;peak ratios0.999135975<=2,all replies match Native.324FP16 CUDA parameters and6original build metadata files perCandidate process verified,fallback0. Existing last-position[1,256000]bounded-prefill L2 is reused,not recollected. Source1753 broadQA is not allgreen;no default installation/Core-main certification or whole-node publication claim.",
       "failure_summary": null,
       "public_summary_anchor": "execution-a-nemotron-supported-profile-original-262933"
+    },
+    {
+      "id": "a-embedding-original-torch-20261216",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_embedding.py::test_embedding"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_embedding.py::test_embedding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -s -B -m pytest -q -s --rootdir=\"$SOURCE\" -p no:cacheprovider -p observe_embedding_native_original_20261215 \"$SOURCE/tests/train/test_embedding.py::test_embedding\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_embedding_native_original_20261215.sbatch",
+      "command_status": "Actual original pytest arguments with normalized roots; task-local SHA-verified asset resolver and read-only training/checkpoint observer; isolated recorded runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original267216.0: oneRTX4090; Native-only full437microsteps/110updates/22checkpoint readbacks,392optimizer counters exact at each save, actualBF16Flash forward/backward. Candidate original,L2/L4 pending; no default-runtime or whole-node credit.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-embedding-original-torch-20261216"
     }
   ],
   "performance": [
