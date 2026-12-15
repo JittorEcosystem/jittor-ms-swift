@@ -504,6 +504,8 @@ Core release gates pass and merge into Jittor cuda306c1567(PR11): final normalTo
 
 CUB CCCL3 corePR12 published/read back: original CUB class265477.0(one4090)passes8/skip0; final CPU core/structure/package gates pass. Same-Step private eager fullMini4B generation/541parameter controls pass,but all12original numeric vectors fail. RetainFAILED2:0;no official-level/full-node/default-install promotion.[Component/release limits](../support/evidence/b-cub-cccl3-component-release-20261215.en.md).
 
+Short CUDA softmax forward and empty-launch guards are published in core PR14:266468.0(one4090)passes107 original regressions/24empty routes;44 independent forward outputs and84,050,000original probabilities are bitwise equal,as are16 first-layer boundaries conditioned on Native input.The aggregate remainsFAILED1:0(16BF16gradient failures);266603.0still fails all12whole-model vectors.No official/full-node/L4 promotion.[Component and failure limits](../support/evidence/b-short-softmax-forward-component-20261215.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

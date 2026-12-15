@@ -504,6 +504,8 @@ InternVL3.5-HF原配置完整L2通过：265176.0（qh06/单RTX4090），SDK/HF�
 
 CUB CCCL3 核心PR12已发布回读：265477.0单4090原类8passed/0skip，最终CPU core及结构/包门禁通过。同Step完整Mini4B私有eager生成与541参数控制通过，但12/12原数值向量仍失败；保留FAILED2:0，不增官方等级/完整节点/默认安装。[组件与发布边界](../support/evidence/b-cub-cccl3-component-release-20261215.md)。
 
+短行CUDA softmax前向及空输入保护已发布core PR14：266468.0（1张4090）原107回归/24空路径通过，44个独立前向输出及84,050,000个原概率逐位一致；Native输入条件化首层16边界一致。整体作业仍FAILED1:0（16个BF16梯度失败），266603.0整模型12向量仍失败；不增官方、完整节点或L4。[组件与失败边界](../support/evidence/b-short-softmax-forward-component-20261215.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
