@@ -496,6 +496,8 @@ InternVL3.5-HF原配置完整L2通过：265176.0（qh06/单RTX4090），SDK/HF�
 
 核心发布门禁已通过并合入Jittor cuda分支306c1567（PR11）：最终Torch CPU smoke5325passed/2309skipped、未知跳过0；结构1588passed、CLI定向86passed，复用未受影响的Native阶段及265251.0单4090核心/设备契约。76文件回读一致，compat包重建审计通过。仅完成核心发布阶段，不增加官方等级/完整节点，不认证默认安装，较后FA2/CUB修复仍分开验收。[发布范围及证据](../support/evidence/b-core-foundation-release-gates-20261215.md)。
 
+CUB CCCL3 核心PR12已发布回读：265477.0单4090原类8passed/0skip，最终CPU core及结构/包门禁通过。同Step完整Mini4B私有eager生成与541参数控制通过，但12/12原数值向量仍失败；保留FAILED2:0，不增官方等级/完整节点/默认安装。[组件与发布边界](../support/evidence/b-cub-cccl3-component-release-20261215.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
