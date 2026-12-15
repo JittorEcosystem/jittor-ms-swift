@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-15T14:59:33.179284+00:00",
+  "node_id": "tests/train/test_embedding.py::test_embedding",
+  "command": "sbatch --test-only --partition=s1 --nodes=1 --ntasks=1 --cpus-per-task=8 --mem=64G --time=00:10:00 --job-name=a-fa2-cpu-route-test --wrap=/bin/true",
+  "exit_code": 1,
+  "scheduler_stderr": "sbatch: error: Job rejected: 0 GPU(s) allow at most 0 CPU(s); requested 8\nallocation failure: Job violates accounting/QOS policy (job submit limit, user size and/or time limits)",
+  "dry_run_only": true,
+  "job_created": false,
+  "Step": null,
+  "GPU_count": 0,
+  "build_attempted": false,
+  "official_acceptance": false,
+  "recovery_condition": "A sanctioned CPU build route or provenance-matched Native Torch2.11/cu130 FlashAttention binary; do not build on login or claim old CUDA12 binary is matched",
+  "toolchain_ready_receipt": "a-native-fa2-private-toolchain-ready-20261215.json",
+  "ABI_receipt": "a-native-fa2-oracle-ABI-20261215.json"
+}

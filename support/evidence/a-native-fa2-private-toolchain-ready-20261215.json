@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-15T14:57:34.013492+00:00",
+  "node_id": "tests/train/test_embedding.py::test_embedding",
+  "toolchain_private_root": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/a-native-fa2-cuda13-tools-20261215",
+  "CUDA_HOME": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/a-native-fa2-cuda13-tools-20261215/nvidia/cu13",
+  "wheels": [
+    {
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/embedding-megatron-runtime-wheels-20261208/nvidia_cuda_nvcc-13.0.88-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "SHA256": "56fe502eb77625a12f25172caa3cdddb4e4c8ba2c8c17dba44b164761b380f03",
+      "uncompressed_bytes": 116366665
+    },
+    {
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/embedding-megatron-runtime-wheels-20261208/nvidia_nvvm-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl",
+      "SHA256": "c5f41ffeb6466944a026dfa5317d7d85355c119bbec279205d22f1869d1054e0",
+      "uncompressed_bytes": 140064308
+    },
+    {
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/embedding-megatron-runtime-wheels-20261208/nvidia_cuda_crt-13.0.88-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "SHA256": "2c8043c7c9e02492716426e9919fc78d2c5b3b2a7a768a88e952676b08aa55a4",
+      "uncompressed_bytes": 938201
+    },
+    {
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/embedding-megatron-runtime-wheels-20261208/nvidia_cuda_runtime-13.0.88-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "SHA256": "422a38f7c739ecbdd3a4b6ec7ed0a1d74db43d8e9bc26685f3d845638922b178",
+      "uncompressed_bytes": 7250353
+    },
+    {
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/embedding-megatron-runtime-wheels-20261208/ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "SHA256": "65a24341b5ac09fcadcc37082660be40a94174e51a937fabf6e2cae26225fa2c",
+      "uncompressed_bytes": 398640
+    }
+  ],
+  "downloaded_bytes": 0,
+  "GPU_count": 0,
+  "compilation_attempted": false,
+  "source_modified": false,
+  "official_acceptance": false,
+  "CLI": {
+    "nvcc": {
+      "exit_code": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+      "stderr": ""
+    },
+    "ptxas": {
+      "exit_code": 0,
+      "stdout": "ptxas: NVIDIA (R) Ptx optimizing assembler\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:55:12_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+      "stderr": ""
+    },
+    "ninja": {
+      "exit_code": 0,
+      "stdout": "1.13.2.git.kitware.jobserver-pipe-1\n",
+      "stderr": ""
+    }
+  },
+  "remaining": [
+    "Native actual ABI and CUDA runtime metadata",
+    "Unchanged FA2 upstream supported architecture choice and isolated build on sanctioned compute",
+    "Import and real BF16 forward/backward in genuine Native runtime",
+    "Full original 110updates/22save and eval events; no reduced test credit"
+  ]
+}
