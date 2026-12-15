@@ -406,6 +406,8 @@ A组两条CPU原例数据集/工具消息均通过原断言，独立Native复用
 
 arange 默认dtype公共修复组件已验：266440.0（qh04，1张RTX4090）87项CUDA回归通过，零跳过/错误/fallback；复用Native265729.0的32项CUDA契约及Mac118项独立CPU回归。源码06e77be发布在独立分支、未合入源码main；16项结构失败在同环境原基线全部重现，整仓门禁未记通过。原GPTQ模型L2/L4与完整节点计数不变，下一项266543仅补Candidate最终状态诊断。[组件证据与发布边界](../support/evidence/a-arange-cuda-component-terminal-266440-20261215.md)。
 
+GPTQ arange修复后266543.0（qh04，1张RTX4090）真实block0重放完成：原整向量SHA严格复现，40个边界与复用Native264143.0逐字节相同；int64索引、实际33份字段/七个标志、前后注册身份和加载ELF SHA已补齐，108原件/13873163字节独立校验。仅诊断，不增加原模型L2/L4或完整节点；下一项266615只补Candidate38层，与Native264168.0对照。[终态审计](../support/evidence/a-gptq-arange-block0-terminal-266543-20261215.md)。
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 模板原例

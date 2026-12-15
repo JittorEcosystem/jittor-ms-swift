@@ -406,6 +406,8 @@ Two original A CPU dataset/tool-message cases pass unchanged assertions with ret
 
 Public arange default-dtype component validated:266440.0(qh04,oneRTX4090) passes87 CUDA regressions with zero skips/errors/fallbacks;reuse Native265729.0's32 CUDA contracts and118 unique Mac CPU regressions.Source06e77be is published on a separate branch,not merged into source main.All16 structural failures reproduce on the unchanged baseline in the same environment;the full gate is not green.Original GPTQ modelL2/L4 and full-node counts remain unchanged;266543 only supplements Candidate final-state diagnostics.[Component evidence and release limits](../support/evidence/a-arange-cuda-component-terminal-266440-20261215.en.md).
 
+GPTQ after the arange fix:266543.0(qh04,oneRTX4090) completed real block0 replay,strictly reproducing the old whole-vector SHA;all40 boundaries match reused Native264143.0 bytewise.Int64 indices,33 actual fields/seven flags,registered identity and loaded ELF hashes are recorded;108raw files/13873163bytes independently verified.Diagnostic only,no modelL2/L4 or full-node promotion.Next266615 only supplements Candidate38stages against Native264168.0.[Terminal audit](../support/evidence/a-gptq-arange-block0-terminal-266543-20261215.en.md).
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 original templates
