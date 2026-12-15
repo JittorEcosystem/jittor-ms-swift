@@ -510,6 +510,8 @@ CUB CCCL3 核心PR12已发布回读：265477.0单4090原类8passed/0skip，最�
 
 BF16 register softmax反向修复已发布core PR15：266828.0（1张4090）COMPLETED0:0，44梯度回归/12长行ILP/44组独立Native比较全通过，21梯度逐位一致，原容差不变。旧失败保留，整模型12向量仍失败；不增官方或完整节点计数。[限定反向验收](../support/evidence/b-softmax-backward-component-20261215.md)。
 
+Mini4B 当前源码默认配置复测268644.0（qh07，1张RTX4090）原函数1P0skip、四次完整生成通过；只补充既有L1。源码为未发布tree56ccac1，非安装commit；完整L2仍待验收，不新增计数。见[复测证据](../support/evidence/b-mini4b-phi3-original-l1-20261210.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

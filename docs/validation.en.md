@@ -510,6 +510,8 @@ Short CUDA softmax forward and empty-launch guards are published in core PR14:26
 
 BF16 register softmax backward is published in core PR15:266828.0(one4090)COMPLETED0:0;44gradient regressions/12long-ILP checks/44independent Native pairs pass,21gradients bitwise;original budgets unchanged.Earlier failures remain;all12whole-model vectors still fail.No official/full-node promotion.[Bounded backward acceptance](../support/evidence/b-softmax-backward-component-20261215.en.md).
 
+Mini4B default-configuration revalidation268644.0(qh07,oneRTX4090) passes the original function1P0skip and all four full generations; this only supplements existing L1. Source tree56ccac1 remains unpublished, not an installable commit. Complete L2 and aggregate counts are unchanged. See [revalidation evidence](../support/evidence/b-mini4b-phi3-original-l1-20261210.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

@@ -10,3 +10,13 @@ This record adds only the node's CUDA L1. Whole-node acceptance and `aggregate_f
 
 
 Repair retest: step254377.1 completes all four original calls on one4090, original pytest1 passed and fallback0. Real-weight BF16 Embedding and12 CUDA product regressions pass; the new unpublished tree is8e831399. L2 remains unaccepted; existing L1 and complete-node counts are not increased again. See the repaired-source section in the evidence page above.
+
+## Default-configuration original revalidation on the current source (2026-12-16)
+
+Candidate `268644.0` used one RTX 4090 on qh07 and passed the original pytest: **1 passed, zero failures/errors/skips**. Both job and numeric Step completed with exit 0:0. The default constructor gained no arguments. All four original generations across the default and jinja templates finished with the original max_tokens=128, inputs, BF16, seed and function unchanged. Generated lengths were 21/128/21/54. All 541 parameters had actual CUDA backing after inference, with zero fallback; all parameter values were not reread in this run.
+
+The source is unpublished Git tree `56ccac15cb9a32099e079fa5abe927c60a7d8982`, based on commit `e4217614af297cb75700ba333d64e9bed0d8eaad`; loaded core SHA256 is `79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda`. This snapshot includes CUDA Python scalar division, public FlashAttention window/causal boundaries and NVRTC loading repairs. It is not an installable commit. This evidence releases none of those public source repairs and certifies no default installation.
+
+Reuse the 76 passed CUDA components from `268437.0`. The four missing BF16 model-head shape nodes now pass with no skips on this Step. These tests explicitly disable the external native FlashAttention entry and validate the public facade CUDA SDPA fallback boundary; they do not certify fused FA2 kernels. Prior failures and loading errors remain retained.
+
+This supplements the existing L1 revalidation without adding unique L1 or fully accepted nodes. Complete numerical L2 remains open; L3/L4 are source-inapplicable. The sampled whole-card peak of 10,322 MiB is scheduling evidence, not allocator peak or a performance pass. See the [public fields](../support/evidence/b-mini4b-default-revalidation-20261216.json) for JUnit, generated-ID summaries and receipt hashes. Raw logs, assets and caches remain outside the repository.
