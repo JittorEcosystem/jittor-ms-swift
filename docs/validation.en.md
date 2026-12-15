@@ -506,6 +506,8 @@ CUB CCCL3 corePR12 published/read back: original CUB class265477.0(one4090)passe
 
 Short CUDA softmax forward and empty-launch guards are published in core PR14:266468.0(one4090)passes107 original regressions/24empty routes;44 independent forward outputs and84,050,000original probabilities are bitwise equal,as are16 first-layer boundaries conditioned on Native input.The aggregate remainsFAILED1:0(16BF16gradient failures);266603.0still fails all12whole-model vectors.No official/full-node/L4 promotion.[Component and failure limits](../support/evidence/b-short-softmax-forward-component-20261215.en.md).
 
+BF16 register softmax backward is published in core PR15:266828.0(one4090)COMPLETED0:0;44gradient regressions/12long-ILP checks/44independent Native pairs pass,21gradients bitwise;original budgets unchanged.Earlier failures remain;all12whole-model vectors still fail.No official/full-node promotion.[Bounded backward acceptance](../support/evidence/b-softmax-backward-component-20261215.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
