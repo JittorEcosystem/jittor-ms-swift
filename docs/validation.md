@@ -494,6 +494,8 @@ HF3原配置完整L2已通过：263720.0（qh07/单RTX4090）SDK与HF各90次全
 
 InternVL3.5-HF原配置完整L2通过：265176.0（qh06/单RTX4090），SDK/HF各87次全词表logits与原输入轨迹匹配Native263935.0，最大差0；753参数、完整生成/返回控制通过，零回退。仅增该node一个L2，核心发布/默认安装仍待完成。[验收与边界](../support/evidence/b-internvl35-hf-original-l2-20261215.md)。
 
+核心发布门禁已通过并合入Jittor cuda分支306c1567（PR11）：最终Torch CPU smoke5325passed/2309skipped、未知跳过0；结构1588passed、CLI定向86passed，复用未受影响的Native阶段及265251.0单4090核心/设备契约。76文件回读一致，compat包重建审计通过。仅完成核心发布阶段，不增加官方等级/完整节点，不认证默认安装，较后FA2/CUB修复仍分开验收。[发布范围及证据](../support/evidence/b-core-foundation-release-gates-20261215.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
