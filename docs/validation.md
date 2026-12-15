@@ -508,6 +508,8 @@ CUB CCCL3 核心PR12已发布回读：265477.0单4090原类8passed/0skip，最�
 
 短行CUDA softmax前向及空输入保护已发布core PR14：266468.0（1张4090）原107回归/24空路径通过，44个独立前向输出及84,050,000个原概率逐位一致；Native输入条件化首层16边界一致。整体作业仍FAILED1:0（16个BF16梯度失败），266603.0整模型12向量仍失败；不增官方、完整节点或L4。[组件与失败边界](../support/evidence/b-short-softmax-forward-component-20261215.md)。
 
+BF16 register softmax反向修复已发布core PR15：266828.0（1张4090）COMPLETED0:0，44梯度回归/12长行ILP/44组独立Native比较全通过，21梯度逐位一致，原容差不变。旧失败保留，整模型12向量仍失败；不增官方或完整节点计数。[限定反向验收](../support/evidence/b-softmax-backward-component-20261215.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
