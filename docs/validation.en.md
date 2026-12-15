@@ -408,6 +408,8 @@ Public arange default-dtype component validated:266440.0(qh04,oneRTX4090) passes
 
 GPTQ after the arange fix:266543.0(qh04,oneRTX4090) completed real block0 replay,strictly reproducing the old whole-vector SHA;all40 boundaries match reused Native264143.0 bytewise.Int64 indices,33 actual fields/seven flags,registered identity and loaded ELF hashes are recorded;108raw files/13873163bytes independently verified.Diagnostic only,no modelL2/L4 or full-node promotion.Next266615 only supplements Candidate38stages against Native264168.0.[Terminal audit](../support/evidence/a-gptq-arange-block0-terminal-266543-20261215.en.md).
 
+GPTQ full-stage266615.0(qh13,oneRTX4090)failed an observer-count assumption:defaultauto_graph_replay1 can produce three Python traces for two external calls.Both whole vectors reproduce;the first38saved stages suggestblock1 only as a diagnostic lead.A CPU reproducer confirms the cause.The corrected observer retains the default policy and byte-checks every actual trace;no mathematics/tolerance changes.Single-GPU266800 is submitted only for the missing phase.Retain the failure and incomplete stage fidelity;no officialL2/L4/full-node promotion.[Failure and repair evidence](../support/evidence/a-gptq-full-stages-266615-terminal-20261215.en.md).
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 original templates

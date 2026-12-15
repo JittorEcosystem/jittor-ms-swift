@@ -408,6 +408,8 @@ arange 默认dtype公共修复组件已验：266440.0（qh04，1张RTX4090）87�
 
 GPTQ arange修复后266543.0（qh04，1张RTX4090）真实block0重放完成：原整向量SHA严格复现，40个边界与复用Native264143.0逐字节相同；int64索引、实际33份字段/七个标志、前后注册身份和加载ELF SHA已补齐，108原件/13873163字节独立校验。仅诊断，不增加原模型L2/L4或完整节点；下一项266615只补Candidate38层，与Native264168.0对照。[终态审计](../support/evidence/a-gptq-arange-block0-terminal-266543-20261215.md)。
 
+GPTQ全层266615.0（qh13，1张RTX4090）因观察器计数假设失败：两次外部调用在默认auto_graph_replay=1下可产生三次Python捕获。两次整向量均复现，首次38层保存的首差block1仅作线索。CPU最小复现已证明根因；修正观察器保留默认策略，逐份核对所有实际捕获，不改数学或容差，已提交单卡266800补缺。旧失败及未完成的分层保真保留，不增官方L2/L4或完整节点。[失败与修复证据](../support/evidence/a-gptq-full-stages-266615-terminal-20261215.md)。
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 模板原例

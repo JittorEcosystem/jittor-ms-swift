@@ -1,0 +1,472 @@
+{
+  "Step": "266615.0",
+  "GPU_count": 1,
+  "node": "cscg-qh13",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "raw_files_verified": 61,
+  "raw_bytes_verified": 9627313,
+  "original_vector_strictly_reproduced": true,
+  "repeat_vector_strictly_reproduced": true,
+  "first_error": "Second full-forward observer captured keys or invocation counts mismatch",
+  "repeat_boundary_fidelity_not_proven": true,
+  "first_capture_only_comparison": [
+    {
+      "stage": "embedding",
+      "same_bytes": true,
+      "Candidate_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71",
+      "Native_SHA256": "34eb65d478609b556b5091315d4ae2efa90ceb9109478f624cfd4ce2d8e28d71"
+    },
+    {
+      "stage": "block-00",
+      "same_bytes": true,
+      "Candidate_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d",
+      "Native_SHA256": "0d22c5c200fa6e4b39361ba9eda10036261ba3d24dc5e1c0c22241fb885eae4d"
+    },
+    {
+      "stage": "block-01",
+      "same_bytes": false,
+      "Candidate_SHA256": "9435b8f212e528d32ff0e1c3533d53eb68c1c90a41463ca35667c827ed9d99c5",
+      "Native_SHA256": "8f1828adde3a88579a779e8d3be143780a623ef15ae9857198a1b08641eca2ca",
+      "bit_different_elements": 733,
+      "max_abs_FP64_descriptive": 0.001953125
+    },
+    {
+      "stage": "block-02",
+      "same_bytes": false,
+      "Candidate_SHA256": "51749445cbd3e90a987285823340c211bbf1aeec02fec1601bed487e4e49cb94",
+      "Native_SHA256": "71f6cc39b3dacb4b27c52a8571382c6a106c431c3a0ab40939a2dca0a6047a71",
+      "bit_different_elements": 17294,
+      "max_abs_FP64_descriptive": 0.00390625
+    },
+    {
+      "stage": "block-03",
+      "same_bytes": false,
+      "Candidate_SHA256": "bbd889b0fa275464ef0cdbf3c64082ad1e29c875e9f311faf7339dd6265e39c6",
+      "Native_SHA256": "efa331f34003ca94eb0e8a1af41ad441576b576ba86d43dfc46e85c133aa1ec0",
+      "bit_different_elements": 32586,
+      "max_abs_FP64_descriptive": 0.0078125
+    },
+    {
+      "stage": "block-04",
+      "same_bytes": false,
+      "Candidate_SHA256": "ce07706d44d37a5c0af77297bce5228b3716a852f411fa47004b7ec5d50e3086",
+      "Native_SHA256": "1dd4cbcec9847563bdaf62dc8d5b70254ac3254974e5bc2ae6fe035541906bd6",
+      "bit_different_elements": 40864,
+      "max_abs_FP64_descriptive": 0.0078125
+    },
+    {
+      "stage": "block-05",
+      "same_bytes": false,
+      "Candidate_SHA256": "7f393e90ff9c9c82e2ad5125707e12ba60fef649e02cae87e087bb97e908f03d",
+      "Native_SHA256": "7062957386851650e6debc109bc8d7008547bf9f23ef5578797d167ca91d95ea",
+      "bit_different_elements": 44264,
+      "max_abs_FP64_descriptive": 0.0078125
+    },
+    {
+      "stage": "block-06",
+      "same_bytes": false,
+      "Candidate_SHA256": "e7e34b24904fc21aeda602e1c384bc4a2a39cf5d7d21b5c760d13bd104c9e546",
+      "Native_SHA256": "2b774d87046a0c6d8622df6b00f04030f98d27cca3d0d4285a3a4494731b3244",
+      "bit_different_elements": 46708,
+      "max_abs_FP64_descriptive": 0.015625
+    },
+    {
+      "stage": "block-07",
+      "same_bytes": false,
+      "Candidate_SHA256": "f267104e17068856896e91e3af78dd2ddb597631210d99a79b160db3f3706858",
+      "Native_SHA256": "ee42bdd06fe32f11779635f660203d8404289fbb84ad7719df79ec326eda41a7",
+      "bit_different_elements": 47873,
+      "max_abs_FP64_descriptive": 0.015625
+    },
+    {
+      "stage": "block-08",
+      "same_bytes": false,
+      "Candidate_SHA256": "976570c8142f73403946c7768e02e438b61b719d59003b697f19d88297c5219b",
+      "Native_SHA256": "f95d86d18e7fd5f39e0be39ebc8fc895576be3aecbdea821bb896df216097ac8",
+      "bit_different_elements": 49187,
+      "max_abs_FP64_descriptive": 0.015625
+    },
+    {
+      "stage": "block-09",
+      "same_bytes": false,
+      "Candidate_SHA256": "b37143a1da334024df993bdb3a3d25e79c1b636a10ec22551b633ff19056b65e",
+      "Native_SHA256": "5b9ee41debb96102249a09dcaf8f7272450629e0b060286e45b656aecf9a3ab0",
+      "bit_different_elements": 49748,
+      "max_abs_FP64_descriptive": 0.0234375
+    },
+    {
+      "stage": "block-10",
+      "same_bytes": false,
+      "Candidate_SHA256": "80aa73cc52de86594bb05ab56d16e161f55f756903ee4febdac03ede0747614d",
+      "Native_SHA256": "c7cd2701f846dfc6b3be887058c5497442d0f6d318b7be023d8de037ff45d413",
+      "bit_different_elements": 50180,
+      "max_abs_FP64_descriptive": 0.0390625
+    },
+    {
+      "stage": "block-11",
+      "same_bytes": false,
+      "Candidate_SHA256": "c94415b625e907adf6b61d8f7d769f4607f122b654c8ac6b570084409532940a",
+      "Native_SHA256": "6bc3d6e497b623d60c4e794cb0239f5372000592eec97627d430c4f334112d17",
+      "bit_different_elements": 50429,
+      "max_abs_FP64_descriptive": 0.0390625
+    },
+    {
+      "stage": "block-12",
+      "same_bytes": false,
+      "Candidate_SHA256": "2e6f95fc235e6402de372647636eefed7338cb753f60a86103f7282df33669f3",
+      "Native_SHA256": "46c9d9660a43ab5051d6f07c60857a3558e132b8a19ec2f263261acfe51b0c8e",
+      "bit_different_elements": 50495,
+      "max_abs_FP64_descriptive": 0.03125
+    },
+    {
+      "stage": "block-13",
+      "same_bytes": false,
+      "Candidate_SHA256": "9b28249eb1f845d962cebbd16c7572b65b2f74286275f53735e3157b848fa57c",
+      "Native_SHA256": "9821777e091c579e113f95d6191959786d011d1fc968c8aaabe6644aa576b08d",
+      "bit_different_elements": 51170,
+      "max_abs_FP64_descriptive": 0.046875
+    },
+    {
+      "stage": "block-14",
+      "same_bytes": false,
+      "Candidate_SHA256": "e2d56f284e66ccff60256c90b6f462becf144105d890ac9bd8fbd9d4beb38794",
+      "Native_SHA256": "02da42541ec2f30f62763a6d7d8e02b389d0180a6b1e999ba223129f23166e36",
+      "bit_different_elements": 51585,
+      "max_abs_FP64_descriptive": 0.03125
+    },
+    {
+      "stage": "block-15",
+      "same_bytes": false,
+      "Candidate_SHA256": "f6656a936cecf29e0315625daa3f6b7ff67c232ba33d022281239c1045c5532c",
+      "Native_SHA256": "238abe5de16b191117cbfd7e0968a8fde105f3cc7f23b16fed0e15dc111ee556",
+      "bit_different_elements": 52195,
+      "max_abs_FP64_descriptive": 0.046875
+    },
+    {
+      "stage": "block-16",
+      "same_bytes": false,
+      "Candidate_SHA256": "4004007fc0545223f54d247de40e07a05e99ef148fbaf4e92253a6f531c62d37",
+      "Native_SHA256": "3c25be337663767d8691d2dfd5dfc2ef0e4a3480a1c29e6d43a3f211372d2b29",
+      "bit_different_elements": 52650,
+      "max_abs_FP64_descriptive": 0.046875
+    },
+    {
+      "stage": "block-17",
+      "same_bytes": false,
+      "Candidate_SHA256": "5a24fd358ae78a8951a35f3a6d695b900d378573e0d5ae42698100b0cfc33ba4",
+      "Native_SHA256": "02be4641bad04d29a4a94fcdb517183f473752555e8447e123c320357c3747fa",
+      "bit_different_elements": 53032,
+      "max_abs_FP64_descriptive": 0.046875
+    },
+    {
+      "stage": "block-18",
+      "same_bytes": false,
+      "Candidate_SHA256": "f9930fb0653b7cf907355b8dd1edd680a0297e3c5c9f610471624a195f23dbe2",
+      "Native_SHA256": "9f439b34be77652f48d90056cc697e00b13184b0278023e1c65ec3e1ae1e1ea2",
+      "bit_different_elements": 53372,
+      "max_abs_FP64_descriptive": 0.0625
+    },
+    {
+      "stage": "block-19",
+      "same_bytes": false,
+      "Candidate_SHA256": "43e32ad5ea81e7665c24656756762fa3cfb3af2572fa786fce94f284d82eb14c",
+      "Native_SHA256": "1e1888b73aaf3fe5d7cd3fecca971639afa740190b4a207535ca2f162abd281e",
+      "bit_different_elements": 54087,
+      "max_abs_FP64_descriptive": 0.0546875
+    },
+    {
+      "stage": "block-20",
+      "same_bytes": false,
+      "Candidate_SHA256": "996a8fd35e393bc520e1c6aae4304b1982a0ae28b88f9d13f9816a73f0edd040",
+      "Native_SHA256": "5bff64711a059f8a10b43abaea5273505318e43ee2c29e6db5273ec16d48460e",
+      "bit_different_elements": 54211,
+      "max_abs_FP64_descriptive": 0.0625
+    },
+    {
+      "stage": "block-21",
+      "same_bytes": false,
+      "Candidate_SHA256": "58bf35ed7a875622bc709ba175a1e670bf463b999f66375ed34b743ea897fbde",
+      "Native_SHA256": "8bd1911a90e8de612ab99657e82476fcc53ef7489cee132f24e747b7c82c9d62",
+      "bit_different_elements": 54588,
+      "max_abs_FP64_descriptive": 0.0625
+    },
+    {
+      "stage": "block-22",
+      "same_bytes": false,
+      "Candidate_SHA256": "942b9ecc855e0662ce8d83a103cbf7f6ab0dea9df85d1a52dc63e50210489859",
+      "Native_SHA256": "824863d6aea6726a8df4b5349bf5d6c9d4c44097a56dde0956f8fc5d5e0389fe",
+      "bit_different_elements": 54942,
+      "max_abs_FP64_descriptive": 0.0625
+    },
+    {
+      "stage": "block-23",
+      "same_bytes": false,
+      "Candidate_SHA256": "f2424a598ed4ad7d4df40af0c065f3e5c837ca2a8bf8562258376a69a69eac8e",
+      "Native_SHA256": "ccb3c8e284980299906f9c0db4e62891d9b143491959f837c6cda7f1407268d3",
+      "bit_different_elements": 55200,
+      "max_abs_FP64_descriptive": 0.0703125
+    },
+    {
+      "stage": "block-24",
+      "same_bytes": false,
+      "Candidate_SHA256": "264c25ac1e0441fe09202cb50e332c8272a9fbb989dc91dcbea47254c9c1ae90",
+      "Native_SHA256": "b7ab34d66003fe229ae9127236b9968076dd90c9bab8b7f2bbdc5f05f8a6f9a7",
+      "bit_different_elements": 55360,
+      "max_abs_FP64_descriptive": 0.09375
+    },
+    {
+      "stage": "block-25",
+      "same_bytes": false,
+      "Candidate_SHA256": "b1c9159ba3a1a7ad944be7b86add8720ec4d29cb1abb028436e0aaca0ea06e95",
+      "Native_SHA256": "a972ef6dd62733065b144e8ef72d772875916e916ed9526e568506eda04df78c",
+      "bit_different_elements": 55515,
+      "max_abs_FP64_descriptive": 0.09375
+    },
+    {
+      "stage": "block-26",
+      "same_bytes": false,
+      "Candidate_SHA256": "b7bb9ec652dca7ba780b995bcab025d1ebca7de96f7a3c1458ebab5ca1d6c2d4",
+      "Native_SHA256": "ddbe7e2fc045292789bd4f8ce7f922c23be230ec1a731588c9644c186c817a02",
+      "bit_different_elements": 55584,
+      "max_abs_FP64_descriptive": 0.09375
+    },
+    {
+      "stage": "block-27",
+      "same_bytes": false,
+      "Candidate_SHA256": "01b21edf045bca61506d40fb50deb759606ec16597bf3fab2839949e69f8ee65",
+      "Native_SHA256": "e5398bbdd53523ecd589ff59637f18279dab496843f23a9ba766934e165b6e0f",
+      "bit_different_elements": 55750,
+      "max_abs_FP64_descriptive": 0.09375
+    },
+    {
+      "stage": "block-28",
+      "same_bytes": false,
+      "Candidate_SHA256": "b0a7c2542612e3baddb7fa851ac701a8dd3a5c3f2d67fd6c9b4a7d554615eee5",
+      "Native_SHA256": "cb27a3f462039d144ca5ca8aee9e11be5daf55e16771f8e3358a61b5f2ac1f91",
+      "bit_different_elements": 56068,
+      "max_abs_FP64_descriptive": 0.109375
+    },
+    {
+      "stage": "block-29",
+      "same_bytes": false,
+      "Candidate_SHA256": "5396ef84be60e6eab3553f515d53d9e8097a5bed97c6c4618c88923fc87710ec",
+      "Native_SHA256": "63f86085ccfa3e4c4d3198793c5fae35d5d8d322e0f5a6ce7abb1021db2e6be1",
+      "bit_different_elements": 56065,
+      "max_abs_FP64_descriptive": 0.125
+    },
+    {
+      "stage": "block-30",
+      "same_bytes": false,
+      "Candidate_SHA256": "29e58f1592a06e31be2fbde2ea146ee77864a82405cc18ea1158a935cb3db43e",
+      "Native_SHA256": "617e31eb83c178852c189c7400b58f59cff6ab08aa786153f7ca1a95c5e6f8b2",
+      "bit_different_elements": 56141,
+      "max_abs_FP64_descriptive": 7.0
+    },
+    {
+      "stage": "block-31",
+      "same_bytes": false,
+      "Candidate_SHA256": "231a6fd8e9b408658d0fa43492d632a4ceb4ad8e891190892448731ccb1eeef4",
+      "Native_SHA256": "68af555c4fc02becd1e71fdbceaeb6cccc6ed77e9cd45d334f86f17a42481d23",
+      "bit_different_elements": 57132,
+      "max_abs_FP64_descriptive": 7.0
+    },
+    {
+      "stage": "block-32",
+      "same_bytes": false,
+      "Candidate_SHA256": "622491b2f15fa94f9b947ce4cb9617b8ffa00fb2acdcf851d0a8b3feffcfdebe",
+      "Native_SHA256": "025ab250db6ee0c887a198dbad58ce3ba313eeb8376c5d9c37342836282bd2e3",
+      "bit_different_elements": 57414,
+      "max_abs_FP64_descriptive": 7.0
+    },
+    {
+      "stage": "block-33",
+      "same_bytes": false,
+      "Candidate_SHA256": "75e6bbefc55590a994b09cab6b0d6e9b640a481b1e23885e7c9d54d3dcd6f04d",
+      "Native_SHA256": "4e988be3924e1d0c4a53ecdd0a78589ab802b00532807d7d0dcfa3a414caf2be",
+      "bit_different_elements": 57716,
+      "max_abs_FP64_descriptive": 7.0
+    },
+    {
+      "stage": "block-34",
+      "same_bytes": false,
+      "Candidate_SHA256": "ea941d6cc001db67b49ef501039f976732df248f9dcbad6fac4d7b5b26bbca30",
+      "Native_SHA256": "8820d650fe7b57ec8bcdef12664ab9a9ea62d3d11dc0133891a36994ad3107b5",
+      "bit_different_elements": 57992,
+      "max_abs_FP64_descriptive": 7.0
+    },
+    {
+      "stage": "block-35",
+      "same_bytes": false,
+      "Candidate_SHA256": "7a44d05673977538ad33af8511341d498fafd02b49df4ce54363abf4dc33fe0b",
+      "Native_SHA256": "01151db62147e3300d9579e6954673916ef1be76a1a4cdba8f31e4012c8f703f",
+      "bit_different_elements": 58047,
+      "max_abs_FP64_descriptive": 2.0
+    },
+    {
+      "stage": "final-norm",
+      "same_bytes": false,
+      "Candidate_SHA256": "3683db34978c671794b50b3e02ebbaa6754c8f3ef08a0151efdaae03a6f36e41",
+      "Native_SHA256": "0953d8056e2ee6e90f429cbaccf9a1f5d4be5083c4be8f68cf436bd42b631bfc",
+      "bit_different_elements": 57968,
+      "max_abs_FP64_descriptive": 2.25
+    }
+  ],
+  "first_different_saved_stage": "block-01",
+  "official_acceptance": false,
+  "L2_pass": false,
+  "L4_pass": false,
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "allocation": {
+    "job": "266615",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "1",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-47aa9ed3-c3cd-c68a-15af-c3fd65e992e5",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-47aa9ed3-c3cd-c68a-15af-c3fd65e992e5",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "actual_full_forwards_reached_before_failure": 2,
+  "incorrect_success_only_counter_in_failed_result": 0,
+  "observer_root_cause": {
+    "default_failed_count_assumption": {
+      "result": {
+        "first": {
+          "embedding": 1,
+          "block-00": 1,
+          "block-01": 1,
+          "final-norm": 1
+        },
+        "second": {
+          "embedding": 3,
+          "block-00": 3,
+          "block-01": 3,
+          "final-norm": 3
+        },
+        "captured": [
+          "embedding",
+          "block-00",
+          "block-01",
+          "final-norm"
+        ],
+        "hook_tables": {
+          "embedding": [
+            0
+          ],
+          "block-00": [
+            1
+          ],
+          "block-01": [
+            2
+          ],
+          "final-norm": [
+            3
+          ]
+        },
+        "device": "cpu",
+        "fallback_count": 0,
+        "official_acceptance": false
+      },
+      "SHA256": "80ee500dee7da796796cf0424eaeb7acddf1fc40d92849a098481358f3981aa4"
+    },
+    "controlled_auto0": {
+      "result": {
+        "first": {
+          "embedding": 1,
+          "block-00": 1,
+          "block-01": 1,
+          "final-norm": 1
+        },
+        "second": {
+          "embedding": 2,
+          "block-00": 2,
+          "block-01": 2,
+          "final-norm": 2
+        },
+        "captured": [
+          "embedding",
+          "block-00",
+          "block-01",
+          "final-norm"
+        ],
+        "hook_tables": {
+          "embedding": [
+            0
+          ],
+          "block-00": [
+            1
+          ],
+          "block-01": [
+            2
+          ],
+          "final-norm": [
+            3
+          ]
+        },
+        "device": "cpu",
+        "initial_auto_graph_replay": 1,
+        "probe_auto_graph_replay": 0,
+        "fallback_count": 0,
+        "official_acceptance": false
+      },
+      "SHA256": "660a8ce8fe5368f4b6d7f62b4648a7b4fc4852222d01e373b416fc494a58528c"
+    },
+    "corrected_history_default1": {
+      "result": {
+        "first": {
+          "embedding": 1,
+          "block-00": 1,
+          "block-01": 1,
+          "final-norm": 1
+        },
+        "second": {
+          "embedding": 3,
+          "block-00": 3,
+          "block-01": 3,
+          "final-norm": 3
+        },
+        "captured": [
+          "embedding",
+          "block-00",
+          "block-01",
+          "final-norm"
+        ],
+        "hook_tables": {
+          "embedding": [
+            0
+          ],
+          "block-00": [
+            1
+          ],
+          "block-01": [
+            2
+          ],
+          "final-norm": [
+            3
+          ]
+        },
+        "device": "cpu",
+        "fallback_count": 0,
+        "official_acceptance": false,
+        "default_auto_graph_replay": 1,
+        "logical_full_calls": 2,
+        "actual_python_traces": 3,
+        "all_trace_arrays_byte_exact": true
+      },
+      "SHA256": "501b5a5a3b42771bea5ef65a377fa7018483008691abc0094df2eb1e7783275e"
+    },
+    "official_acceptance": false,
+    "GPU_original_policy_changed": false,
+    "Mac_tiny_probe_public_use_blas": 0,
+    "root_cause": "Default auto_graph_replay=1 performs extra Python traces; two external calls are not exactly two hook callbacks",
+    "repair": "Preserve default1; retain and byte-verify every actual captured trace, distinguish logical calls and trace count"
+  }
+}
