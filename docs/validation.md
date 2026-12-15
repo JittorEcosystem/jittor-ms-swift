@@ -579,6 +579,8 @@ C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4
 
 ModernBERT264355.0在qh06单4090完成冷编和真实writer预检，原测试收集前因公共Flash包缺少layers模块FAILED3:0；Native263929实际SDPA。物理缓存归档含旧scratchRPATH，不作可迁移命中证明。无新通过。[首错与恢复条件](../support/evidence/a-modernbert-original-terminal-264355-20261215.md)。
 
+Embedding0.6B 的 Native Flash ABI 前置已补齐：匹配 Torch2.11/cu130 的私有社区 wheel 已完整验SHA/RECORD，85个Python文件与固定上游相同，ELF及隔离真实Native导入通过且未初始化CUDA；完整SFT入口与精确资产绑定也已核验。Job267216仅申请1卡，记录时仍排队、无实际Step；完整原例及22份checkpoint尚未执行，不授任何官方阶段、不改43/65计数。见[依赖与执行边界](../support/evidence/a-embedding-native-flash-readiness-20261215.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算

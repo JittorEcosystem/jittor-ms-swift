@@ -579,6 +579,8 @@ C PT/SFT originals pass complete L2 and all12SFT inference calls in258905.3/.4, 
 
 ModernBERT264355.0,oneRTX4090 on qh06,passed cold compilation and real-writer preflight,then failed3:0 before original collection because the public Flash package lacks layers; Native263929 used SDPA. Archived cache retains scratchRPATH and is not proven portable. No new pass. [Failure/recovery](../support/evidence/a-modernbert-original-terminal-264355-20261215.en.md).
 
+The Native Flash ABI prerequisite for Embedding0.6B is now verified: a private community Torch2.11/cu130 wheel passes full SHA/RECORD,85Python-file upstream identity,ELF and genuine isolated Native import without CUDA initialization. Full public SFT entry and exact asset routing also verify. Job267216 requests oneGPU but remains queued without an actual Step at this snapshot; the entire original and22checkpoints remain unexecuted. No official stage or43/65 count changes. See[prerequisite and execution boundaries](../support/evidence/a-embedding-native-flash-readiness-20261215.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation
