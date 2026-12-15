@@ -410,6 +410,8 @@ GPTQ after the arange fix:266543.0(qh04,oneRTX4090) completed real block0 replay
 
 GPTQ full-stage266615.0(qh13,oneRTX4090)failed an observer-count assumption:defaultauto_graph_replay1 can produce three Python traces for two external calls.Both whole vectors reproduce;the first38saved stages suggestblock1 only as a diagnostic lead.A CPU reproducer confirms the cause.The corrected observer retains the default policy and byte-checks every actual trace;no mathematics/tolerance changes.Single-GPU266800 is submitted only for the missing phase.Retain the failure and incomplete stage fidelity;no officialL2/L4/full-node promotion.[Failure and repair evidence](../support/evidence/a-gptq-full-stages-266615-terminal-20261215.en.md).
 
+GPTQ full-stage266800.0(qh04,oneRTX4090)completes diagnostics:defaultreplay1 retained,two external calls/three internal traces;38 first and76 subsequent arrays are byte-exact,both old whole vectors reproduced,Native264168.0 reused.First mismatch:block1,733of61440FP16 elements,maxAbs0.001953125.Layer localization only,no modelL2/L4.143raw files/19580295bytes independently verified.Reported peak9.73GiB contradicts the old3GiB estimate;future equivalent full-trace entries require at least14GiB free.Scheduling only,no L4.Retain266615 and original model numerical failures.[All-trace and resource audit](../support/evidence/a-gptq-all-trace-terminal-266800-20261215.en.md).
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 original templates
