@@ -1,0 +1,15 @@
+# Embedding original Jittor L1/L3 acceptance
+
+The unchanged `tests/train/test_embedding.py::test_embedding` passes on **269015.0,qh17,oneRTX4090,COMPLETED0:0**,onepassed/zeroskips,UUID GPU-03f24f7f-9514-c906-f455-97cd5021f68e. It pins Swift ff512877,Transformers4.56.2 and pristine public cuda[9896a644](https://github.com/King-Wood-Shen/jittor/commit/9896a64404ed52118a3f80b21935e9341c525e11). The existing public sum_out implementation replaces the old private runtime dependency;no new production patch. Failed preflights268858.0/268911.0 remain retained without pass credit.
+
+All original1745training/17validation rows,batch4,accumulation4,BF16,FlashAttention2 and the full epoch remain:437microsteps,110updates,22evaluations and22checkpoints5through110.702model parameters have physicalCUDA residency. All392FP32 adapter tensors change at every checkpoint versus initialization and the preceding save. Saved adapters equal the live model;fully loaded optimizer records equal live state by valueSHA. Every one of392optimizer counters reaches each recorded global_step,including110. Scheduler andRNG are fully read back. Logged loss/grad_norm stay finite;the final one-sample microbatch and zero gradient norm remain explicit.
+
+Actual dense and packedBF16Flash forward/backward preflight passes with finite,nonzeroQ/K/V gradients. Training records12236varlen forward and12236backward Python dispatches;these are observer-boundary counts,not all internalCUDA replays or performance counters. Actual loaded core,utils andFlash ELF hashes are retained;frameworkfallback0.
+
+Independent audit verifies Slurm,realGPU,JUnit,allmanifestSHA,22full checkpoint readbacks,alloptimizer counters and22finite evaluation records. The archive contains37files/22,035,866bytes(including a manifest that lists36files),compressed to2,525,199bytes,SHA25663caf1a1db13003ae77f09d25409e66b5276de64418caa5bb209fa2edfcc1802. Original checkpoints total1,336,125,832bytes,fully saved/read on exclusive node scratch then cleaned under the agreed protocol;permanent raw retention is not claimed.
+
+Step2169seconds,pytest1092.95seconds and reported training1059.3557seconds include cold initialization,observation and readback. Allocator peakallocated1,513,934,336bytes(1.410GiB),reserved1,670,381,568bytes(1.556GiB) are scheduling-only,notL4. The existing one-thread DataLoader compatibility warning is preserved;worker-process parity is not certified.
+
+**Jittor originalL1/L3passes;Native267216.0 is reused.** NoL2/L4,resume/inference,whole-library or default-installation credit. Independent uncontrolled trajectories and differing initial microbatches are not numerical parity. A remains43complete/65remaining;the original goal stays unfinished.
+
+[Machine-readable evidence and fileSHA](a-embedding-candidate-original-269015-20261216.json) · [Retained failures and recovery](a-embedding-candidate-original-recovery-20261216.en.md).

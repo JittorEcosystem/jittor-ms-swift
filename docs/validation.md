@@ -589,6 +589,8 @@ Embedding Native原例267216.0已在qh04单4090完整通过437微步/110更新�
 
 Embedding候选268858.0/268911.0均在预检失败、未进入原训练；已定位旧私有C9缺少真实GQA反向所需sum_out，改复用干净公开cuda9896a644。269015.0在qh17/单4090运行的快照不计通过；Native267216.0继续复用，43/65不变。见[失败与恢复原件](../support/evidence/a-embedding-candidate-original-recovery-20261216.md)。
 
+Embedding原例269015.0现已在qh17/单4090通过Jittor L1/L3：437微步、110更新、22份完整保存读回，392个优化器计数在各保存步完全达到原global_step；392份FP32 adapter每份均变化，真实BF16Flash前后向、fallback0和独立终态/运输SHA核验通过。复用Native267216.0；L2/L4仍未授，43/65不变。公开cuda9896a644修复已复用，旧失败保留；冷耗时与allocator峰值仅排程。见[原例验收](../support/evidence/a-embedding-candidate-original-269015-20261216.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
@@ -7863,6 +7865,34 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 ```
 
 原任务启动脚本：`run_embedding_native_original_20261215.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-embedding-original-jittor-20261216"></a>
+
+### Jittor · a-embedding-original-jittor-20261216
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / None, torch API None; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_embedding.py::test_embedding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_embedding.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_embedding_candidate_original_v3_20261216 "$SOURCE/tests/train/test_embedding.py::test_embedding" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`run_embedding_candidate_original_v3_20261216.sbatch`。任务局部启动脚本未纳入本公开仓库。
 
 命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 

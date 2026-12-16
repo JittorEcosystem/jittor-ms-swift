@@ -5155,6 +5155,46 @@
       "level_note": "Original267216.0: oneRTX4090; Native-only full437microsteps/110updates/22checkpoint readbacks,392optimizer counters exact at each save, actualBF16Flash forward/backward. Candidate original,L2/L4 pending; no default-runtime or whole-node credit.",
       "failure_summary": null,
       "public_summary_anchor": "execution-a-embedding-original-torch-20261216"
+    },
+    {
+      "id": "a-embedding-original-jittor-20261216",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_embedding.py::test_embedding"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_embedding.py::test_embedding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": null,
+      "jittor_version": "2.0.2",
+      "compat_version": null,
+      "core_commit": "9896a64404ed52118a3f80b21935e9341c525e11",
+      "command": "\"$CANDIDATE_PY\" -s -B -m pytest -q -s --rootdir=\"$SOURCE\" -p no:cacheprovider -p observe_embedding_candidate_original_v3_20261216 \"$SOURCE/tests/train/test_embedding.py::test_embedding\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_embedding_candidate_original_v3_20261216.sbatch",
+      "command_status": "Actual unchanged original pytest with SHA-frozen assets and readonly checkpoint/physicalCUDA observer; pristine public cuda9896a644 but isolated task-local bootstrap,not a default-installation claim.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original269015.0 on qh17/oneRTX4090 completes437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at every original save;392FP32 adapter tensors change everycheckpoint,realBF16Flash forward/backward,fallback0. Native267216.0 reused. L1/L3only;L2/L4 remain open. Cold timing/allocator peaks are scheduling-only;existing one-thread DataLoader warning retained. Public source9896a644;no production patch or whole-node/default-installation credit.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-embedding-original-jittor-20261216"
     }
   ],
   "performance": [
