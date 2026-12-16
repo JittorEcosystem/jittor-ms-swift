@@ -514,6 +514,8 @@ Mini4B 当前源码默认配置复测268644.0（qh07，1张RTX4090）原函数1P
 
 FA2 显式 SRC 有限组件已发布至核心 cuda0d92c923：复用两个正式组件节点与268806.0八种forward几何×三阶段，不新增Swift完整节点、L1或默认安装信用。见[有限发布](../support/evidence/b-fa2-bounded-src-publication-20261216.md)。LoRA268833.0仅入口输入前缀一致；268875.0首dropout数值失败，既有L1与未完成数值阶段保持。见[诊断](../support/evidence/b-lora-firstbatch-firstdropout-diagnostic-20261216.md)。
 
+LoRA 269539.0（1张RTX4090）仅首个Dropout原模型前缀通过，复用Native268875.0，七份原始数组逐位一致；优化器更新为零，完整训练与合并导出尚未验收，旧失败保留，不增加完整节点或等级计数。实验核心源待发布。见[前缀证据](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
