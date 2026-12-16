@@ -514,6 +514,8 @@ Mini4B default-configuration revalidation268644.0(qh07,oneRTX4090) passes the or
 
 The bounded explicit-SRC FA2 component is published at core cuda0d92c923: reuse two formal component nodes and eight forward geometries across three phases in268806.0. No complete Swift node, unique L1 or default-install credit is added. See [bounded publication](../support/evidence/b-fa2-bounded-src-publication-20261216.en.md). LoRA268833.0 matches only training-entry inputs; first dropout268875.0 fails numerically. Existing L1 and incomplete numerical stages remain unchanged. See [diagnostic](../support/evidence/b-lora-firstbatch-firstdropout-diagnostic-20261216.en.md).
 
+LoRA 269539.0 (one RTX 4090) passes only the first-dropout model prefix, reusing Native 268875.0 with seven bitwise-equal raw arrays. Optimizer updates remain zero; complete training and merge/export are unaccepted, previous failures remain, and no complete-node or level counts increase. Experimental core publication is pending. See [prefix evidence](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
