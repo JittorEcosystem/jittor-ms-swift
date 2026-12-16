@@ -518,6 +518,8 @@ LoRA 269539.0 (one RTX 4090) passes only the first-dropout model prefix, reusing
 
 LoRA Native269884.0 (one RTX 4090) qualifies only the first-update reference through independent raw audit and three own controls: all336 gradients/Adam states, actual LR1e-4 to5e-5. The candidate has not executed this stage; step two, full training and merge/export remain unaccepted, with no new complete-node or L2/L3/L4 credit. See [reference evidence](../support/evidence/b-lora-native-firstupdate-reference-20261216.en.md).
 
+Bounded NoInit/CPU MT/contiguousFP32 CUDA Dropout source merged via corePR19 at ece4bfbc079a8f5e2b2c6b0b827ae1625b115234, with42-file remote readback and four-package validation. Prefix scope is unchanged; original smoke failures and targeted revalidation remain separate. Default pins remain4b92e2e: no new complete node/L2/L3/L4/default-install credit. See [source publication](../support/evidence/b-lora-noinit-mt-dropout-core-published-20261216.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
