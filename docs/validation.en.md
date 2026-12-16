@@ -585,6 +585,8 @@ The Native Flash ABI prerequisite for Embedding0.6B is now verified: a private c
 
 Native embedding original267216.0 completes on qh04/one4090:437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at each save; actualBF16Flash forward/backward, independent audit and transportSHA verify. Native-onlyL1/L3; Candidate original,L2/L4 remain open.326seconds and1.293GiB peakallocated are scheduling-only;43/65counts unchanged. See[Native original evidence](../support/evidence/a-embedding-native-original-267216-20261216.en.md).
 
+Embedding Candidate268858.0/268911.0 failed preflight before original training; old privateC9 lacks sum_out required by realGQA backward. Recovery pins clean public cuda9896a644. Snapshot269015.0 runs on qh17/one4090 without pass credit;Native267216.0 is reused,43/65unchanged. See[failure and recovery evidence](../support/evidence/a-embedding-candidate-original-recovery-20261216.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation

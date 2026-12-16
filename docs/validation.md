@@ -585,6 +585,8 @@ Embedding0.6B 的 Native Flash ABI 前置已补齐：匹配 Torch2.11/cu130 的�
 
 Embedding Native原例267216.0已在qh04单4090完整通过437微步/110更新及22份checkpoint读回，392个优化器计数每次保存均匹配global_step，实际BF16Flash前后向已核验，独立审计与传输SHA均通过。仅Native侧L1/L3，Jittor完整原例及L2/L4仍缺；326秒与峰值allocated约1.293GiB仅供排程，43/65计数不变。见[Native完整训练证据](../support/evidence/a-embedding-native-original-267216-20261216.md)。
 
+Embedding候选268858.0/268911.0均在预检失败、未进入原训练；已定位旧私有C9缺少真实GQA反向所需sum_out，改复用干净公开cuda9896a644。269015.0在qh17/单4090运行的快照不计通过；Native267216.0继续复用，43/65不变。见[失败与恢复原件](../support/evidence/a-embedding-candidate-original-recovery-20261216.md)。
+
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
