@@ -516,6 +516,8 @@ The bounded explicit-SRC FA2 component is published at core cuda0d92c923: reuse 
 
 LoRA 269539.0 (one RTX 4090) passes only the first-dropout model prefix, reusing Native 268875.0 with seven bitwise-equal raw arrays. Optimizer updates remain zero; complete training and merge/export are unaccepted, previous failures remain, and no complete-node or level counts increase. Experimental core publication is pending. See [prefix evidence](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.en.md).
 
+LoRA Native269884.0 (one RTX 4090) qualifies only the first-update reference through independent raw audit and three own controls: all336 gradients/Adam states, actual LR1e-4 to5e-5. The candidate has not executed this stage; step two, full training and merge/export remain unaccepted, with no new complete-node or L2/L3/L4 credit. See [reference evidence](../support/evidence/b-lora-native-firstupdate-reference-20261216.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
