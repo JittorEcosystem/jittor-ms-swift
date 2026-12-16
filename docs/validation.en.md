@@ -512,6 +512,8 @@ BF16 register softmax backward is published in core PR15:266828.0(one4090)COMPLE
 
 Mini4B default-configuration revalidation268644.0(qh07,oneRTX4090) passes the original function1P0skip and all four full generations; this only supplements existing L1. Source tree56ccac1 remains unpublished, not an installable commit. Complete L2 and aggregate counts are unchanged. See [revalidation evidence](../support/evidence/b-mini4b-phi3-original-l1-20261210.en.md).
 
+The bounded explicit-SRC FA2 component is published at core cuda0d92c923: reuse two formal component nodes and eight forward geometries across three phases in268806.0. No complete Swift node, unique L1 or default-install credit is added. See [bounded publication](../support/evidence/b-fa2-bounded-src-publication-20261216.en.md). LoRA268833.0 matches only training-entry inputs; first dropout268875.0 fails numerically. Existing L1 and incomplete numerical stages remain unchanged. See [diagnostic](../support/evidence/b-lora-firstbatch-firstdropout-diagnostic-20261216.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling
