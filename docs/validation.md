@@ -512,6 +512,8 @@ BF16 register softmax反向修复已发布core PR15：266828.0（1张4090）COMP
 
 Mini4B 当前源码默认配置复测268644.0（qh07，1张RTX4090）原函数1P0skip、四次完整生成通过；只补充既有L1。源码为未发布tree56ccac1，非安装commit；完整L2仍待验收，不新增计数。见[复测证据](../support/evidence/b-mini4b-phi3-original-l1-20261210.md)。
 
+FA2 显式 SRC 有限组件已发布至核心 cuda0d92c923：复用两个正式组件节点与268806.0八种forward几何×三阶段，不新增Swift完整节点、L1或默认安装信用。见[有限发布](../support/evidence/b-fa2-bounded-src-publication-20261216.md)。LoRA268833.0仅入口输入前缀一致；268875.0首dropout数值失败，既有L1与未完成数值阶段保持。见[诊断](../support/evidence/b-lora-firstbatch-firstdropout-diagnostic-20261216.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

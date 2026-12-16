@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "upstream_swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "component": "explicit official SRC FlashAttention BF16 bounded component",
+  "published_core_commit": "0d92c923943ac3887c3dc9ccfe2ee5133bb3eb5d",
+  "publication_url": "https://github.com/King-Wood-Shen/jittor/pull/18",
+  "published_tree": "f178eb2efc4e3f3eb6334503459e12413bef88b3",
+  "experimental_source_tree": "42e54ea08332d420e4a89d837942240bac9df017",
+  "default_install_certified": false,
+  "dependency_pins_changed": false,
+  "new_complete_official_nodes": 0,
+  "new_unique_L1": 0,
+  "whole_model_L2": false,
+  "L3": false,
+  "L4": false,
+  "formal": {
+    "step": "268225.0",
+    "GPU_count": 1,
+    "device": "RTX 4090",
+    "JUnit_passed": 2,
+    "JUnit_skipped": 0,
+    "JUnit_SHA256": "ba05cfc50040d85719f84396ec7c87f4fd3af8ad2bed9c3623942ab662391e04",
+    "nodes": [
+      "tests/torch/test_torch_compat_attention.py::TestSDPA::test_sdpa_native_flash_attn_backward_hdim64_bf16_cuda",
+      "tests/torch/test_torch_compat_attention.py::TestSDPA::test_sdpa_native_flash_attn_backward_hdim128_bf16_cuda"
+    ],
+    "scope": "BF16 [1,2,8,D] D=64/128 forward and q/k/v gradients; original atol=rtol=.03; reused, not rerun"
+  },
+  "private_boundary": {
+    "step": "268806.0",
+    "GPU_count": 1,
+    "device": "RTX 4090",
+    "cases_per_phase": 8,
+    "phases": [
+      "preload-disabled",
+      "preload-enabled",
+      "restored"
+    ],
+    "total_executions": 24,
+    "dtype": "BF16",
+    "head_dimensions": [
+      64,
+      128
+    ],
+    "atol": 0.03,
+    "rtol": 0.03,
+    "reference": "independent actual QKV float64 reference",
+    "outside_tolerance": 0,
+    "max_abs": 0.006955146789550781,
+    "cross_phase_bitwise_comparisons": 80,
+    "split_grid": {
+      "64": [
+        1,
+        16,
+        2
+      ],
+      "128": [
+        1,
+        32,
+        2
+      ]
+    },
+    "combine_grid": [
+      1,
+      1,
+      1
+    ],
+    "heuristic_override": false,
+    "fallback_count": 0,
+    "independent_audit_SHA256": "f47be1ef19af546a24b844d41ed37b1ece6bfc84aab36409c2b97972ec0a9df5",
+    "scope": "forward only: q=1 long-k split-K, non-square lower-right causal, noncausal control and asymmetric windows; private components, not official Swift nodes"
+  },
+  "excluded": [
+    "all shapes/dtypes",
+    "all six external FlashAttention APIs",
+    "private boundary backward",
+    "whole-model numerical acceptance",
+    "training L3",
+    "performance L4",
+    "default dependency installation"
+  ]
+}
