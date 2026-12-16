@@ -13,7 +13,7 @@ Provide a pinned **ms-swift** recipe and validation for **Jittor + jittor.compat
 | ms-swift | 4.5.2 (pinned official commit) |
 | Jittor / jittor-compat | 2.0.2 |
 | Transformers / PEFT / Accelerate | 4.56.2 / 0.17.1 / 1.10.1 |
-| TRL | 0.21.0 (separate recipe) |
+| TRL | 0.26.2 (separate recipe) |
 | Integration | 2.0.0.dev1 (development release) |
 
 See [feature and hardware support](docs/support.en.md) for tested configurations, corresponding test results and pending device validation. Host tooling checks and device acceptance are recorded separately.
