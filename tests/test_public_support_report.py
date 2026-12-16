@@ -92,7 +92,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 92
+    assert len(data['batches']) == 93
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])

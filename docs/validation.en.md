@@ -593,6 +593,8 @@ Embedding Candidate268858.0/268911.0 failed preflight before original training; 
 
 Embedding original269015.0 now passes JittorL1/L3 on qh17/one4090:437microsteps,110updates,22full checkpoint readbacks,all392optimizer counters at every original save;392FP32 adapters change eachsave,realBF16Flash forward/backward,fallback0 and independent terminal/transportSHA audit pass. Native267216.0 is reused;L2/L4 remain open,43/65unchanged. Public cuda9896a644 is reused and oldfailures retained;coldtiming/allocatorpeaks are scheduling-only. See[original acceptance](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md).
 
+ModernBERT original 269473.0 passes Jittor L1/L3 on a single RTX 4090: 990 microsteps, 248 Trainer updates, five checkpoint readbacks and 20 CUDA inference samples. Native263929.0 is reused. L2/L4 remain open. [Evidence](../support/evidence/a-modernbert-original-269473-20261216.en.md).
+
 <a id="unit-execution-utils"></a>
 
 #### Utility computation
@@ -7897,6 +7899,34 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_embedding_candidate_original_v3_20261216.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual unchanged original pytest with SHA-frozen assets and readonly checkpoint/physicalCUDA observer; pristine public cuda9896a644 but isolated task-local bootstrap,not a default-installation claim..
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-a-modernbert-original-jittor-20261216"></a>
+
+### Jittor · a-modernbert-original-jittor-20261216
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+Fallback figure is the recorded parent-process probe; worker-local placement requires the separate trace and is not inferred from this field alone.
+
+Software: Swift 4.5.2; Jittor/compat 2.0.2 / None, torch API None; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_cls.py::test_bert`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_cls.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$CANDIDATE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_modernbert_candidate_original_v7_20261216 "$SOURCE/tests/train/test_cls.py::test_bert" --junitxml="$EVIDENCE/junit.xml"
+```
+
+Original task launcher: `run_modernbert_candidate_original_v7_20261216.sbatch`. Task-local launcher is not included in this public repository.
+
+Command provenance: Actual original invocation with isolated runtime and read-only evidence observer. CUDA 9896a644 plus the linked bundled FlashAttention publication patch..
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

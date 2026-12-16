@@ -1,0 +1,170 @@
+--- a/compat/shim/deploy.py
++++ b/compat/shim/deploy.py
+@@ -15,6 +15,10 @@
+   - resources/torch_dist_info/*             -> <site-packages>/torch-<ver>.dist-info/*
+   - resources/torchvision_dist_info/*       -> <site-packages>/torchvision-<ver>.dist-info/*
+   - resources/flash_attn_dist_info/*         -> <site-packages>/flash_attn-<ver>.dist-info/*
++
++Set JITTOR_TORCH_DISABLE_FLASH_ATTN=1 before startup to omit the bundled
++FlashAttention package and its metadata. Use a fresh deployment target for
++this mode. It does not manage external FlashAttention installations.
+ 
+ Idempotent and safe to re-run after editing the packaged resources.
+ """
+@@ -144,6 +148,24 @@
+         raise RuntimeError("stubs directory contains no Python packages: %s" % stubs)
+ 
+ 
++def bundled_flash_enabled():
++    return os.environ.get("JITTOR_TORCH_DISABLE_FLASH_ATTN", "").strip().lower() not in (
++        "1", "true", "yes", "on",
++    )
++
++
++def _unexpected_flash_paths(target):
++    if bundled_flash_enabled() or not os.path.isdir(target):
++        return []
++    return [
++        os.path.join(target, name)
++        for name in sorted(os.listdir(target))
++        if name in ("flash_attn", "flash_attn.py")
++        or name.lower().startswith(("flash_attn-", "flash-attn-"))
++        and name.lower().endswith((".dist-info", ".egg-info"))
++    ]
++
++
+ def _plan(target, resource_root=None):
+     """Return list of (src, dst) copy operations."""
+     target = _normalise_target(target)
+@@ -156,7 +178,10 @@
+         _destination(target, "torch", "__init__.py"),
+     )]
+     stubs = os.path.join(root, "stubs")
++    include_flash = bundled_flash_enabled()
+     for source, parts in _stub_python_files(stubs):
++        if not include_flash and parts[0] == "flash_attn":
++            continue
+         ops.append((source, _destination(target, *parts)))
+     meta = _required_source_file(
+         os.path.join(root, "torch_dist_info", "METADATA"), "torch metadata"
+@@ -178,24 +203,25 @@
+         top_level,
+         _destination(target, version_dir, "top_level.txt"),
+     ))
+-    flash_root = os.path.join(root, "flash_attn_dist_info")
+-    flash_meta = _required_source_file(
+-        os.path.join(flash_root, "METADATA"), "flash-attn metadata")
+-    flash_top_level = _required_source_file(
+-        os.path.join(flash_root, "top_level.txt"),
+-        "flash-attn top-level metadata",
+-    )
+-    flash_version_dir = "flash_attn-%s.dist-info" % _safe_component(
+-        _metadata_version(flash_meta, "flash-attn metadata"), "version"
+-    )
+-    ops.append((
+-        flash_meta,
+-        _destination(target, flash_version_dir, "METADATA"),
+-    ))
+-    ops.append((
+-        flash_top_level,
+-        _destination(target, flash_version_dir, "top_level.txt"),
+-    ))
++    if include_flash:
++        flash_root = os.path.join(root, "flash_attn_dist_info")
++        flash_meta = _required_source_file(
++            os.path.join(flash_root, "METADATA"), "flash-attn metadata")
++        flash_top_level = _required_source_file(
++            os.path.join(flash_root, "top_level.txt"),
++            "flash-attn top-level metadata",
++        )
++        flash_version_dir = "flash_attn-%s.dist-info" % _safe_component(
++            _metadata_version(flash_meta, "flash-attn metadata"), "version"
++        )
++        ops.append((
++            flash_meta,
++            _destination(target, flash_version_dir, "METADATA"),
++        ))
++        ops.append((
++            flash_top_level,
++            _destination(target, flash_version_dir, "top_level.txt"),
++        ))
+ 
+     vision_root = os.path.join(root, "torchvision_dist_info")
+     vision_meta = _required_source_file(
+@@ -281,7 +307,7 @@
+     target = _normalise_target(target or _default_site_packages())
+     plan = _plan(target, resource_root=resource_root)
+     expected = {destination: source for source, destination in plan}
+-    problems = []
++    problems = [("unexpected", path) for path in _unexpected_flash_paths(target)]
+ 
+     for destination, source in expected.items():
+         if _unsafe_path(target, destination) is not None:
+@@ -303,6 +329,12 @@
+ def deploy(target=None, resource_root=None):
+     requested_target = target or _default_site_packages()
+     normalised_target = _normalise_target(requested_target)
++    stale_flash = _unexpected_flash_paths(normalised_target)
++    if stale_flash:
++        raise RuntimeError(
++            "FlashAttention is disabled for this deployment. Use a fresh target; "
++            "found: " + ", ".join(stale_flash)
++        )
+     done = []
+     plan = _plan(normalised_target, resource_root=resource_root)
+     for src, dst in plan:
+--- a/compat/torch/installers/utilities.py
++++ b/compat/torch/installers/utilities.py
+@@ -45,6 +45,10 @@
+ 
+ def _install_flash_attn_shim(registry=None):
+     """Register the Jittor-backed flash_attn stub for the bare jittor path."""
++    from jittor.compat.shim import deploy as _shim_deploy
++
++    if not _shim_deploy.bundled_flash_enabled():
++        return
+     _modules = registry_for(jt, registry).module_map
+     import importlib.util as _ilu
+     import os as _os
+@@ -60,8 +64,6 @@
+     mod = _modules.get("flash_attn")
+     if mod is not None and getattr(mod, "_jittor_flash_attn_stub", False):
+         return
+-    from jittor.compat.shim import deploy as _shim_deploy
+-
+     src = _os.path.join(
+         _shim_deploy.resources_root(),
+         "stubs",
+--- a/compat/tests/structure/test_torch_shim_deploy.py
++++ b/compat/tests/structure/test_torch_shim_deploy.py
+@@ -72,6 +72,30 @@
+         (metadata_root / "top_level.txt").write_text(
+             "flash_attn\n", encoding="utf-8"
+         )
++
++    def test_flash_exclusion_omits_package_and_metadata_and_rejects_stale_target(self):
++        with tempfile.TemporaryDirectory() as root:
++            normal = Path(root) / "normal"
++            excluded = Path(root) / "excluded"
++            with mock.patch.dict(os.environ, {"JITTOR_TORCH_DISABLE_FLASH_ATTN": "0"}):
++                deploy_module.deploy(normal)
++            with mock.patch.dict(os.environ, {"JITTOR_TORCH_DISABLE_FLASH_ATTN": "1"}):
++                deploy_module.deploy(excluded)
++                self.assertFalse(deploy_module.check_details(excluded)[1])
++                self.assertTrue(all(kind == "unexpected" for kind, _ in
++                                    deploy_module.check_details(normal)[1]))
++                with self.assertRaisesRegex(RuntimeError, "Use a fresh target"):
++                    deploy_module.deploy(normal)
++            def installed(target):
++                return {str(p.relative_to(target)): p.read_bytes()
++                        for p in target.rglob("*") if p.is_file()}
++            default_files = installed(normal)
++            self.assertIn("flash_attn/__init__.py", default_files)
++            self.assertTrue(any(p.startswith("flash_attn-") for p in default_files))
++            self.assertEqual(installed(excluded), {
++                p: payload for p, payload in default_files.items()
++                if not p.startswith(("flash_attn/", "flash_attn-"))
++            })
+ 
+     def test_deployed_torchvision_is_discoverable_without_importing_framework(self):
+         target = self._deployed_target()
