@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 227 | 119 | 108 | 146 | 90 | 5 | 21 |
+| 634 | 228 | 120 | 108 | 147 | 91 | 5 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -29,7 +29,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 146 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 147 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -116,6 +116,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · [Reviewed evidence](../support/evidence/d-ovisocr2-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · [Reviewed evidence](../support/evidence/b-internvl3-hf-original-l1-20261213.md)
 - `tests/deploy/test_logprobs.py::test_pt` · [Reviewed evidence](../docs/validation-b-qwen2-7b-logprobs-original-l1-20261214.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2_5` · [Reviewed evidence](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -132,6 +133,7 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 - `tests/infer/test_transformers_engine.py::test_stream_infer` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-qwen-original-l2-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-internvl3-hf-original-l2-20261214.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/b-internvl35-hf-original-l2-20261215.en.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
@@ -364,7 +366,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 146, L2 90, L3 5, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 147, L2 91, L3 5, L4 21; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 
