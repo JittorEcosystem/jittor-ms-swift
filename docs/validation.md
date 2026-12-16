@@ -518,6 +518,8 @@ LoRA 269539.0（1张RTX4090）仅首个Dropout原模型前缀通过，复用Nati
 
 LoRA Native269884.0（单4090）首次更新参考通过独立原值与三轮自身控制：336份梯度及Adam状态齐，实际LR1e-4→5e-5；候选侧尚未执行该阶段，第二步/完整训练与合并导出仍未验收，不增加完整节点或L2/L3/L4。见[参考证据](../support/evidence/b-lora-native-firstupdate-reference-20261216.md)。
 
+NoInit/CPU MT/连续FP32 CUDA Dropout限定源码已由core PR19发布至ece4bfbc079a8f5e2b2c6b0b827ae1625b115234，42文件远端回读、四包验证通过；首Dropout前缀范围不扩大，原smoke失败与定向补缺分别保留。默认依赖仍锁4b92e2e，未授完整节点/L2/L3/L4或默认安装认证。见[源码发布](../support/evidence/b-lora-noinit-mt-dropout-core-published-20261216.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样

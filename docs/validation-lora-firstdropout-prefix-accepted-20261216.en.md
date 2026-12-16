@@ -6,6 +6,6 @@ The existing L1 for `tests/export/test_quant.py::test_lora_merge_export_minimal`
 
 Original gradient_checkpointing=True is retained: SwiftMixin enables model checkpointing/input gradients, then resets the Trainer field to False to avoid duplicate enablement. The model path was not manually disabled. Execution stops at the first dropout return: training_step_calls=1, dropout_calls=1, global_step=0 and optimizer_updates=0. Subsequent training, merge and export were not executed.
 
-The product source is experimental tree `d95ca7246cd7a9784859b3102c2640ae49446882`; core publication awaits independent gates and default installation is not certified. The old `268875.0` failure with 43,467 output bit differences remains unchanged. The server-original independent audit SHA256 is `e1b97ba32f04e210116edf0b8e227266dd82453094311e7da134d3098d28bee4`.
+The evidence was collected from experimental tree `d95ca7246cd7a9784859b3102c2640ae49446882`. The corresponding bounded core repair was subsequently published at `ece4bfbc079a8f5e2b2c6b0b827ae1625b115234` ([PR19](https://github.com/King-Wood-Shen/jittor/pull/19)); default installation remains uncertified. The old `268875.0` failure with 43,467 output bit differences remains unchanged. The server-original independent audit SHA256 is `e1b97ba32f04e210116edf0b8e227266dd82453094311e7da134d3098d28bee4`.
 
 [Evidence](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.en.md)

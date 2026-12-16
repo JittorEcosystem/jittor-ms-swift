@@ -4,7 +4,7 @@
   "upstream_swift": "ff512877",
   "source_tree": "d95ca7246cd7a9784859b3102c2640ae49446882",
   "default_install_certified": false,
-  "core_publication_pending": true,
+  "core_publication_pending": false,
   "new_complete_official_nodes": 0,
   "new_unique_L1": 0,
   "whole_L2_pass": false,
@@ -39,5 +39,9 @@
   "home_archive_SHA256": "515ea76534aed9bba0e305e2984725b0b536a21a3f0fbb8462f544d49db27c8b",
   "server_independent_audit_SHA256": "e1b97ba32f04e210116edf0b8e227266dd82453094311e7da134d3098d28bee4",
   "previous_failure_retained": "268875.0: 43467 output bit differences",
-  "scope": "Prefix acceptance only; no optimizer update, complete training, merge/export numerical acceptance or performance acceptance."
+  "scope": "Prefix acceptance only; no optimizer update, complete training, merge/export numerical acceptance or performance acceptance.",
+  "published_core_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "published_core_tree": "8236269bea07f4d8023104756beb7d27c9161b0f",
+  "core_publication_PR": "https://github.com/King-Wood-Shen/jittor/pull/19",
+  "core_publication_scope": "bounded corresponding NoInit/RNG/dropout source; no full training/default-install credit"
 }
