@@ -516,6 +516,8 @@ FA2 显式 SRC 有限组件已发布至核心 cuda0d92c923：复用两个正式�
 
 LoRA 269539.0（1张RTX4090）仅首个Dropout原模型前缀通过，复用Native268875.0，七份原始数组逐位一致；优化器更新为零，完整训练与合并导出尚未验收，旧失败保留，不增加完整节点或等级计数。实验核心源待发布。见[前缀证据](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.md)。
 
+LoRA Native269884.0（单4090）首次更新参考通过独立原值与三轮自身控制：336份梯度及Adam状态齐，实际LR1e-4→5e-5；候选侧尚未执行该阶段，第二步/完整训练与合并导出仍未验收，不增加完整节点或L2/L3/L4。见[参考证据](../support/evidence/b-lora-native-firstupdate-reference-20261216.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
