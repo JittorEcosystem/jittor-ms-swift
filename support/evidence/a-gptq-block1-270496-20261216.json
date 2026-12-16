@@ -1,0 +1,157 @@
+{
+  "node_id": "tests/llm/test_template.py::TestTemplate::test_template",
+  "Step": "270496.0",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "GPU_UUID": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 679,
+  "retained_reference_steps": {
+    "native": "264168.0",
+    "candidate": "266800.0"
+  },
+  "refs": {
+    "native": {
+      "reference_SHA256": "8f1828adde3a88579a779e8d3be143780a623ef15ae9857198a1b08641eca2ca",
+      "strict_self_replay": true
+    },
+    "candidate": {
+      "reference_SHA256": "9435b8f212e528d32ff0e1c3533d53eb68c1c90a41463ca35667c827ed9d99c5",
+      "strict_self_replay": true
+    }
+  },
+  "evidence_files_verified": 37,
+  "evidence_bytes_verified": 4711744,
+  "comparison": {
+    "first_observed_difference": "self_attn.o_proj",
+    "rows": [
+      {
+        "name": "input_layernorm",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 0,
+        "max_abs": 0.0
+      },
+      {
+        "name": "self_attn.q_proj",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 0,
+        "max_abs": 0.0
+      },
+      {
+        "name": "self_attn.k_proj",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "differing": 0,
+        "max_abs": 0.0
+      },
+      {
+        "name": "self_attn.v_proj",
+        "shape": [
+          1,
+          30,
+          256
+        ],
+        "differing": 0,
+        "max_abs": 0.0
+      },
+      {
+        "name": "self_attn.o_proj",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 28,
+        "max_abs": 0.0001220703125
+      },
+      {
+        "name": "self_attn",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 28,
+        "max_abs": 0.0001220703125
+      },
+      {
+        "name": "post_attention_layernorm",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 18,
+        "max_abs": 0.0009765625
+      },
+      {
+        "name": "mlp.gate_proj",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "differing": 29,
+        "max_abs": 0.0078125
+      },
+      {
+        "name": "mlp.up_proj",
+        "shape": [
+          1,
+          30,
+          11008
+        ],
+        "differing": 132,
+        "max_abs": 0.015625
+      },
+      {
+        "name": "mlp.down_proj",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 2126,
+        "max_abs": 0.0009765625
+      },
+      {
+        "name": "mlp",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 2126,
+        "max_abs": 0.0009765625
+      },
+      {
+        "name": "block-01",
+        "shape": [
+          1,
+          30,
+          2048
+        ],
+        "differing": 733,
+        "max_abs": 0.001953125
+      }
+    ],
+    "self_replay_required": true,
+    "no_acceptance_credit": true
+  },
+  "next_boundary": "RoPE, SDPA Q/K/V and out, o_proj input; first observed divergence does not isolate the operator",
+  "official_acceptance": false,
+  "L2_pass": false,
+  "L4_pass": false
+}

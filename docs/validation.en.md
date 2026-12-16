@@ -412,6 +412,8 @@ GPTQ full-stage266615.0(qh13,oneRTX4090)failed an observer-count assumption:defa
 
 GPTQ full-stage266800.0(qh04,oneRTX4090)completes diagnostics:defaultreplay1 retained,two external calls/three internal traces;38 first and76 subsequent arrays are byte-exact,both old whole vectors reproduced,Native264168.0 reused.First mismatch:block1,733of61440FP16 elements,maxAbs0.001953125.Layer localization only,no modelL2/L4.143raw files/19580295bytes independently verified.Reported peak9.73GiB contradicts the old3GiB estimate;future equivalent full-trace entries require at least14GiB free.Scheduling only,no L4.Retain266615 and original model numerical failures.[All-trace and resource audit](../support/evidence/a-gptq-all-trace-terminal-266800-20261215.en.md).
 
+GPTQ isolated block 1 Step 270496.0 reproduces each backend’s frozen reference byte for byte. RMSNorm and Q/K/V agree. The earliest observed difference is at the output projection (28 FP16 values). The responsible operator and original L2 remain open. [Evidence](../support/evidence/a-gptq-block1-270496-20261216.en.md).
+
 <a id="unit-execution-math_template"></a>
 
 #### Math / Qwen3 original templates
