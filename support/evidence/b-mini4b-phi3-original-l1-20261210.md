@@ -33,3 +33,8 @@
 此前 `268437.0` 的 76 个 CUDA 组件通过直接复用。剩余四个 BF16 模型头形状节点在本 Step 全部通过、零跳过；这些节点显式关闭外部 native FlashAttention 入口，验证公共 facade 的 CUDA SDPA 回退边界，不等于 fused FA2 内核验收。旧失败与加载错误保留。
 
 本次只补充既有 L1 的当前源码复测，不新增 L1 unique 或完整节点计数。完整数值 L2 仍待验收；L3/L4 对此原函数不适用。整卡采样峰值 10,322 MiB，仅用于排程，不是分配器峰值或性能通过。JUnit、四次生成 ID 摘要和回执哈希见[公开字段](b-mini4b-default-revalidation-20261216.json)；原始日志、资产与缓存仓外保留。
+
+
+## 实际输入布局诊断（不新增验收）
+
+270550.0 的强制物化快照确认为实际layout7，五raw NPY/布局/no-alias与归档SHA合格；五项同步前均无独立raw记录、数值位均UNKNOWN，其中仅V/bias当时未驻留；fusion已改变，不授plain保真、整模型L2或根因排除。只复用既有L1，原分母/等级不变。见[诊断边界](b-mini4b-actual-layout7-diagnostic-20261216.md)。
