@@ -79,3 +79,5 @@ The G results add no Jittor CUDA credit. Group E's Llama 3.2 vLLM original at `2
 The five Agent entries above are included in the [original-scope review](g-agent-l1-20261217.en.md).
 
 Group E adds [Hunyuan-4B template parity](e-hunyuan4b-20261217.en.md).
+
+Group G adds [Youtu tool-call acceptance](g-youtu-20261217.en.md).

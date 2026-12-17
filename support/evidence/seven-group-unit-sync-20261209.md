@@ -79,3 +79,5 @@ G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA �
 上表五个 Agent 节点已纳入[原例范围复核](g-agent-l1-20261217.md)。
 
 E 组新增 [Hunyuan-4B 双模板验收](e-hunyuan4b-20261217.md)。
+
+G 组新增 [Youtu 原例工具调用验收](g-youtu-20261217.md)。
