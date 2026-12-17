@@ -1,0 +1,127 @@
+{
+  "native": true,
+  "GPU_used": 0,
+  "rows": {
+    "outside-fresh": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "meta-fresh-tensor": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "meta-fresh-zeros": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-fresh-empty": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-like-cpu": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-explicitcpu-tensor": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "meta-explicitcpu-zeros": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-old-cpu-tensor": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-fromnumpy": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "meta-copy-existing-tensor": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "nested-cpu-tensor": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "nested-cpu-zeros": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        2
+      ]
+    },
+    "nested-exit-meta": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "nested-exception-meta": {
+      "device": "meta",
+      "is_meta": true,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    },
+    "exit-outside-cpu": {
+      "device": "cpu",
+      "is_meta": false,
+      "dtype": "torch.float32",
+      "shape": [
+        1
+      ]
+    }
+  },
+  "diagnostic_only": true
+}

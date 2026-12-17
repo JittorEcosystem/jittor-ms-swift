@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "kind": "bounded_core_source_publication",
+  "node_id": "tests/export/test_quant.py::test_lora_merge_export_minimal",
+  "core_PR": "https://github.com/King-Wood-Shen/jittor/pull/19",
+  "core_branch": "cuda",
+  "core_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+  "core_tree": "8236269bea07f4d8023104756beb7d27c9161b0f",
+  "all42_source_files_remote_readback": true,
+  "runtime_matches_frozen_CPU_execution_tree": "a38d46eb06169ec933b1c6c9aaafa9e3226ef896",
+  "bounded_scope": [
+    "public Torch constructor NoInit hooks",
+    "explicit CPU MT19937/Fisher-Yates randperm",
+    "contiguous F32 CUDA Dropout Philox reservation/scaling"
+  ],
+  "unchanged_scope": [
+    "Native Jittor default CPU engine/permutation",
+    "Native jittor.nn.dropout",
+    "other Dropout dtype/layout previous implementations"
+  ],
+  "GPU_evidence": [
+    {
+      "step": "268269.0",
+      "GPU_count": 1,
+      "scope": "336 original initialization tensors /4399104 F32 values bitwise"
+    },
+    {
+      "step": "269209.0",
+      "GPU_count": 1,
+      "scope": "32 CUDA cases and125440 original activation x3 plus gradient/counter/replay",
+      "server_audit_SHA256": "abb29a95270b9ccdd24ff35389d43c96888b3918359968aa0fa0bf899ebc6f17"
+    },
+    {
+      "step": "269539.0",
+      "GPU_count": 1,
+      "scope": "first q_proj LoRA Dropout original-model prefix only, seven raw arrays bitwise; optimizer_updates0",
+      "server_audit_SHA256": "e1b97ba32f04e210116edf0b8e227266dd82453094311e7da134d3098d28bee4"
+    }
+  ],
+  "normal_four_packages_verified": true,
+  "core_wheel_members": 1182,
+  "compat_wheel_members": 194,
+  "changed_runtime_members_source_byte_equal": 24,
+  "wheel_members_removed": 0,
+  "original_Native_smoke": {
+    "failed": 1,
+    "passed": 4631,
+    "skipped": 2783,
+    "xfailed": 5,
+    "retained_FAILED": true
+  },
+  "targeted_CPU_probe_gap_passed": 2,
+  "targeted_declaration_metadata_passed": 2,
+  "targeted_nodes_overlap": 1,
+  "generic_CUDA_numeric_matrix_executed": false,
+  "original_Torch_smoke": {
+    "failed": 21,
+    "passed": 5392,
+    "skipped": 2428,
+    "retained_FAILED": true
+  },
+  "targeted_original_adapter_nodes_passed": 21,
+  "original_Test_method_and_assert_AST_unchanged": true,
+  "adapter_production_unchanged": true,
+  "remote_core_checks": "none configured/reported; not claimed passed",
+  "default_framework_pin_unchanged": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "default_install_certified": false,
+  "new_complete_official_nodes": 0,
+  "new_unique_L1": 0,
+  "whole_L2_pass": false,
+  "L3_pass": false,
+  "L4_pass": false,
+  "original_failures_retained": true
+}

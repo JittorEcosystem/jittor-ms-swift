@@ -10,6 +10,16 @@ Hardware promotion requires complete upstream source hashes on both sides, compa
 
 <a id="validation-template"></a>
 
+## Current pinned B-group Qwen2.5 tool-template original
+
+- [Single-GPU native and Jittor official original with applicable-level boundary](evidence/b-qwen25-tool-original-cuda-20261208.md). L1 passes for this exact node only; the original has no paired numerical tensor check, and L3/L4 are inapplicable.
+- [Validation page](../docs/validation-b-qwen25-tool-original-cuda-20261208.en.md).
+
+## Current pinned B-group InternVL2 vision original
+
+- [Single-RTX 4090 native and Jittor original evidence](evidence/b-internvl2-original-cuda-20261208.en.md). Exact L1 only; tensor L2 not claimed; L3/L4 inapplicable.
+- [Validation scope](../docs/validation-b-internvl2-original-cuda-20261208.en.md).
+
 ## Previously published records
 
 - [Qwen2.5 self-cognition default-installation CUDA record](evidence/self-cognition-qwen25-default-cuda.md)
@@ -18,3 +28,56 @@ Hardware promotion requires complete upstream source hashes on both sides, compa
 - [Bounded cached dataset record](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/cached-dataset-runtime.md)
 - [Bounded sampler index](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/support/evidence/SAMPLER-SAMPLE-cuda-bounded-20261107.json)
 - [Previously published detailed validation](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.en.md)
+
+## Current pinned B-group OpenCompass evaluation original
+
+- [Bilingual evidence for the ARC-c official node](evidence/b-eval-llm-original-cuda-20261208.md): independent native and Jittor repair-branch runs each completed ten predictions on one RTX 4090, both with 80% accuracy; limited to the original scope.
+- [Validation boundary](../docs/validation-b-eval-llm-original-cuda-20261208.en.md).
+
+- [CUDA unit-test acceptance ledger and lessons, 2026-12-09](unit-acceptance-ledger-20261209.en.md)
+
+## Current pinned B-group Mini-InternVL/Phi3 original L1
+
+- [Official original CUDA L1 record](evidence/b-mini4b-phi3-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-mini4b-phi3-l1-20261210.en.md). Independent Native and Jittor each pass the unchanged four-generation original on one RTX 4090. Numerical L2 and current default installation remain unverified; complete-node counts are unchanged.
+
+## Current pinned B-group InternVL2.5-MPO original L1
+
+- [Candidate official original L1](evidence/b-internvl25-mpo-original-l1-20261210.en.md) · [Validation boundary](../docs/validation-b-internvl25-mpo-l1-20261210.en.md). Both original fixed golds pass on one RTX 4090; the Job fails during post-pytest metadata collection. Native Chinese gold fails; L2 and default installation remain unaccepted, with complete-node counts unchanged.
+
+## Group D original32768 Reward update
+
+- [Full original export functional pass and new-artifact quality failure](evidence/d-reward-original32768-functional-quality-20261210.en.md) · [Validation scope](../docs/validation-d-reward-original32768-20261210.en.md). The original32768/256 export is restored; no additional complete-node, default-install or duplicate acceptance credit.
+
+## Current pinned B-group classification alignment original L1 and scoped L3
+
+- [Complete original CUDA L1](evidence/b-cls-alignment-original-l1-20261211.en.md) · [Validation boundary](../docs/validation-b-cls-alignment-l1-20261211.en.md). Four training configurations and eight inference calls complete on one RTX 4090; Native reference reused. Existing L1 is reused and original training/save/checkpoint-inference L3 now passes; L2, full acceptance and default installation remain uncertified.
+
+Classification save-stage supplement: 255394.2 completes 112 updates and both 200-response inference calls. Composite saved/live-state checks for all four configurations accept only original training/save/checkpoint-inference L3. L2/default installation remain open and L1 is not counted again. See [updated evidence](evidence/b-cls-alignment-original-l1-20261211.en.md).
+
+## Current pinned B-group LoRA merge saved-state revalidation
+
+- [Official original without a training observer and saved-state component](evidence/b-lora-merge-unobserved-state-20261211.en.md) · [Validation boundary](../docs/validation-b-lora-merge-unobserved-state-20261211.en.md). `255404.1` completed the original two-step train, merge and inference on one RTX 4090, with all 336 saved optimizer counters at 2. Historical six-counter evidence is retained. Only existing L1 is revalidated and a saved-state component supplemented; no L2/L3, default-install or additional aggregate/whole-node credit.
+
+## A146 execution queue
+
+- [Deferred incomplete entries, recovery conditions and remaining queue](evidence/a-deferred-gpu-queue-20261211.en.md) · [machine-readable record](evidence/a-deferred-gpu-queue-20261211.json). No new acceptance or official skip.
+
+## Group A YuFeng Guard paired L4
+
+- [Same-allocation measurements and comparator repair](evidence/a-yufeng-paired-l4-20261211.en.md). Bounded measurements pass; Job FAILED1:0 and L2 failure remain, without whole-node acceptance.
+
+## SDAR paired L4 on the same source version
+
+- [Two bounded L4 results and source boundaries](evidence/a-sdar-current-paired-l4-20261211.en.md)
+
+## SDAR first-error localization with complete gradients
+
+- [Identical complete gradients and retained norm failure](evidence/a-sdar-full-gradient-first-error-20261211.en.md)
+
+## Complete acceptance of two SDAR beta originals
+
+- [Original assertions, applicable levels and same-version evidence](evidence/a-sdar-beta5-beta1-complete-20261211.en.md)
+
+## Qwen3 first difference at block0
+
+- [Reference reproduction and diagnostic boundaries](evidence/a-qwen3-layer-boundary-20261211.en.md)

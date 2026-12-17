@@ -1,0 +1,144 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "source_tree": "145afbb0406ba72bcd0336d7c6ee336db09617c2",
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "device": "NVIDIA GeForce RTX 4090",
+  "source_change": "Only CUDA BF16 no-gradient functional LayerNorm opts into the existing CUDA inference kernel. Training, other dtype/backend branches and CUDA kernel arithmetic unchanged.",
+  "unmodified_source_control": {
+    "actual_step": "259180.1",
+    "existing_optin_all_repeats_bitwise": true,
+    "current_module_and_functional_repeat_unstable": true,
+    "all_original_tolerance_PASS": true
+  },
+  "public_regression": {
+    "complete": true,
+    "actual_step": "259199.1",
+    "actual_GPU_count": 1,
+    "source_tree": "145afbb0406ba72bcd0336d7c6ee336db09617c2",
+    "tests_run": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "specifications": 6,
+    "repeats_each": 4,
+    "reference": "independent float64 NumPy on actual rounded BF16 operands",
+    "official_credit": false
+  },
+  "real_norm": {
+    "actual_step": "259199.2",
+    "inputs": {
+      "shape": [
+        5,
+        1025,
+        1024
+      ],
+      "dtype": "bfloat16",
+      "eps": 1e-06,
+      "Native_reference": "259125.1",
+      "input_and_parameter_values_unchanged": true
+    },
+    "routes": [
+      {
+        "case": "before",
+        "route": "module",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      },
+      {
+        "case": "before",
+        "route": "functional",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      },
+      {
+        "case": "before",
+        "route": "existing_cuda_optin",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      },
+      {
+        "case": "after",
+        "route": "module",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      },
+      {
+        "case": "after",
+        "route": "functional",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      },
+      {
+        "case": "after",
+        "route": "existing_cuda_optin",
+        "all_repeats_bitwise": true,
+        "all_within_original_tolerance": true
+      }
+    ],
+    "metadata_erratum": "The inherited raw receipt field production_source_modified=False is inaccurate for repaired source145afbb; controller itself makes no dynamic modifications. Exact source tree and retained diff identify the repaired source."
+  },
+  "real_layer0": {
+    "actual_step": "259199.4",
+    "original_parameter_values": 18,
+    "full_repeat_bitwise": true,
+    "manual_reproduces_full_bitwise": true,
+    "max_abs_error": 0.03125,
+    "outside_original_tolerance": 4,
+    "numerical_pass": false
+  },
+  "batch_failure": {
+    "job": "259199",
+    "reason": "Generated export identifiers corrupted before official launch; numeric stages completed. Original was not executed in this job. Fixed offline export-identifier validation; only missing original retried."
+  },
+  "official_original": {
+    "actual_step": "259210.1",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "first_error": "Unchanged SDK/HF final response equality assertion",
+    "fallback_count": 0,
+    "original_input_dtype_config_and_assertions_preserved": true
+  },
+  "parameters": {
+    "metadata_rechecked": 753,
+    "actual_values_reused_from": "258387.4",
+    "all_values_rechecked_this_job": false
+  },
+  "archives": [
+    {
+      "job": "259180",
+      "files": 50,
+      "bytes": 125063468,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259199",
+      "files": 59,
+      "bytes": 204353390,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259210",
+      "files": 55,
+      "bytes": 752632,
+      "all_file_SHA256_verified": true
+    }
+  ],
+  "official_level_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "whole_node_accepted": false,
+  "receipts_SHA256": {
+    "hf-ln-bf16-after-v1-259199/public-regression/receipt.json": "20cb52976df33ee459babe4cc5935391f3d5005394247bedd7d0de5ac24e5f33",
+    "hf-ln-bf16-after-v1-259199/real-Norm/receipt.json": "8edfd9f1d5aabac9349989eab697ea496828a1a2bf6ce55c12d217fa51f9b3ab",
+    "hf-ln-bf16-after-v1-259199/layer0/receipt.json": "7c2e2843626c2bbc1728cf6d4191c83871ea0d13ec8cd06abab798ff57b5c93d",
+    "hf-ln-bf16-original-v1-259210/official-receipt.json": "5f2e845897039d9b59879ef0fe726c35eaaf21f668f032f182de8e054e1a0904",
+    "hf-ln-bf16-original-v1-259210/official.xml": "34f02f094a558adc5c41fd151104d8b9e11e45b533e35577fb1f4a35f0d8105e"
+  }
+}

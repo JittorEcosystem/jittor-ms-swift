@@ -1,0 +1,103 @@
+{
+  "ready": true,
+  "CPU_import_and_original_collection_passed": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+  "requested_gpus": 1,
+  "native_original_step_reused": "248066.0",
+  "source_files": {
+    "probe_frozen_lm.py": "0142c230e50a40919d5a7e24446ca7a034318a670894c4538262537efdb3d2f0",
+    "frozen-assets.json": "ddbe4ffa4a30695f64e8ee3bb26b5c59ab6ac35462edf8708e8de0fc790cb792",
+    "test_vision_original.py": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5",
+    "original_driver.py": "70689a88b9b3b93cc04a089b7e87ca53a24e641e8c652fd6d92ea629aa8a274c",
+    "run_original_observed.py": "829c1c6279c85f585a96038d0eac5491bd94418cdcdb8d83ba43b626f634a11f",
+    "canonical_resize_worker.py": "bca462a7575f75c761d5222ac7f343f158df1136bc7a31b85743f21b1a514519",
+    "install_torch_checks.py": "170a82202d3449ca63b718b3e773ff69db5e9e56a41fadbee5bbd5f61d8a48f9",
+    "preflight_gpu_runtime.py": "18d87e52059b6b4a9d4bd0792d7fd2d1e23bf688ff5d21b7e0b66f269f6d0213",
+    "gate_frozen_LM.py": "fe25b62e5839a7b8eec4518eb3e774e3f7d2988b71f960289bb1994e21a8df56",
+    "run_gpu_step.sh": "293f1908f0075e79b76b11727b8f68249d021ac9fe6f9b4e34e64cc3577ec9f9",
+    "run_single_gpu.sbatch": "f98b67eabf9febb1b77397e671802fc29b98db375ac1cf60a560fbdeeef86ece"
+  },
+  "core_identity": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/source-identity-r17.json",
+  "original_max_tokens": 128,
+  "expected_same_configuration_peak_bytes": 3596435456,
+  "minimum_free_GPU_bytes": 8589934592,
+  "minimum_node_scratch_bytes": 21474836480,
+  "minimum_persistent_free_bytes": 1073741824,
+  "scope": "Original GPU L1 unchanged;frozen Native full-prompt LM is a diagnostic gate only",
+  "source_fingerprint": "52084f57e66d",
+  "GPU_checks_remaining": [
+    "Actual1RTX4090 runtime13/free8GiB",
+    "Matching GPU-host architecture new source fingerprint build if missing",
+    "Frozen original Native289token LM gate",
+    "Original128token OCR unchanged200character assertion"
+  ],
+  "scheduling": {
+    "maximum_minutes": 40,
+    "minimum_minutes": 20,
+    "prior_new_profile_total_seconds": 1195,
+    "reason": "New private source fingerprint52084;CPU prep done offline;GPU-host specific framework and kernel build cannot be verified on login.Costs only schedule,not L4"
+  },
+  "approved_private_meta_repair": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/private-repair-receipt.json",
+  "seed_sha256": "93ea13a4c83c6fe64de05198203e34e50c341310a6e76bb988787eeb22d684ac",
+  "seed_bytes": 55055743,
+  "cache_bootstrap_sha256": "53ed402143eba7641609c2d1b6518ad5fb7f5c292064476d64d5876d7ee9cfa8",
+  "core_identity_sha256": "3cb92587b1e0dfbd7d26634ed6c698a3b11edccdfaa2f21502e7b560af1001e9",
+  "ready_utc": "2026-12-13T03:18:23.353182+00:00",
+  "persistent_free_bytes": 16544432128,
+  "CPU_preflight_receipts": {
+    "offline-meta-contract.json": {
+      "sha256": "abec9844a3cab42c75d537bb675c3a57945324131ec237727645d629cc7a172e",
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/offline-meta-contract.json"
+    },
+    "offline-imports.json": {
+      "sha256": "61295a9003786455bddb461b76d941ff07f7aac6890470eb69bd68c4cc7d91e8",
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/offline-imports.json"
+    },
+    "offline-helper-identity.json": {
+      "sha256": "9a964a6ca3e081e6034b06bc8387dc648dae8bb3ac6b756927809410f692861e",
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/offline-helper-identity.json"
+    },
+    "assets-reverified-r17.json": {
+      "sha256": "d0be6e11cd9af32b7bf83be7a35cf91b556a7aecf924ee0821f4fab3bc508855",
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/assets-reverified-r17.json"
+    }
+  },
+  "CPU_meta_contract_summary": {
+    "passed": true,
+    "GPU_used": 0,
+    "context_cases_exact": 15,
+    "meta_leaf_dtype_gradient_checks": [
+      "torch.float16",
+      "torch.bfloat16",
+      "torch.float32",
+      "torch.float64"
+    ],
+    "thread_local_context_isolation": true,
+    "HF_tiny_actual_meta_constructor_and_buffer_restore": true,
+    "HF_rope_frequency_max_abs": 3.725290298461914e-09,
+    "source_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+    "actual_helper_modules": [
+      "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/types.py",
+      "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/factories.py",
+      "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/tensor/__init__.py"
+    ],
+    "official_acceptance_credit": false
+  },
+  "CPU_packages_and_collection": {
+    "GPU_used": 0,
+    "original_node_collected": true,
+    "BF16_owned_constructor_pass": true,
+    "transformers": "5.13.0",
+    "transformers_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/__init__.py",
+    "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+    "packages": {
+      "numpy": "2.3.5",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.16.0",
+      "pytest": "7.4.4"
+    }
+  },
+  "seed_original_prefix": "/tmp/support-unit-sol-d-got-bf16-r5-20261212",
+  "cache_keys_not_renamed": true
+}

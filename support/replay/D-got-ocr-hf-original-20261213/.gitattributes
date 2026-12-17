@@ -1,0 +1,3 @@
+# Preserve unified-diff context spaces and raw terminal log bytes.
+*.patch -whitespace
+evidence/**/*.log -text -whitespace

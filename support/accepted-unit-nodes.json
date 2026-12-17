@@ -1,18 +1,27 @@
 {
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "collected": {
-    "A": 220,
-    "B": 281,
-    "C": 101,
-    "D": 32
+    "A": 141,
+    "B": 131,
+    "C": 103,
+    "D": 25,
+    "E": 75,
+    "F": 103,
+    "G": 56
   },
   "groups": {
     "A": {
       "cpu_host": [
+        "tests/llm/test_custom.py::TestCustom::test_custom_dataset",
+        "tests/llm/test_template.py::TestTemplate::test_tool_message_join",
         "tests/llm/test_utils.py::TestLlmUtils::test_count_endswith",
         "tests/llm/test_utils.py::TestLlmUtils::test_count_startswith",
         "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix",
         "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix_only_matches_response_start",
+        "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+        "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target",
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+        "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
         "tests/megatron/test_ray_gkd.py::test_example_yaml_config_contracts",
         "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_initializes_scheduler",
         "tests/megatron/test_ray_gkd.py::test_ray_gkd_prepare_multi_turn_none_when_not_configured",
@@ -50,7 +59,18 @@
         "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic",
         "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity",
         "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic",
-        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic"
+        "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic",
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+        "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+        "tests/llm/test_custom.py::TestCustom::test_custom_model"
       ]
     },
     "B": {
@@ -81,19 +101,13 @@
         "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_roundtrip",
         "tests/test_utils.py::test_level"
       ],
-      "cuda": []
+      "cuda": [
+        "tests/test_align/test_template/test_tool.py::test_qwen2_5",
+        "tests/test_align/test_template/test_vision.py::test_internvl2"
+      ]
     },
     "C": {
       "cpu_host": [
-        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
-        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
-        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
-        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
-        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
-        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_orm_base_class",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_reward_is_detected",
         "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_run_async_function_in_daemon_loop",
@@ -128,10 +142,6 @@
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_one_to_one",
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_single_teacher_all_samples",
         "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_unmatched_fails_fast",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
-        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_complex_expression",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_extra_whitespace",
         "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_latex",
@@ -163,7 +173,41 @@
         "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef",
         "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection",
         "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding",
-        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp"
+        "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+        "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict",
+        "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
+        "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
+        "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
+        "tests/tuners/test_swift_base.py::TestSwift::test_part",
+        "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
+        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix",
+        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters",
+        "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module",
+        "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
+        "tests/tuners/test_neft.py::TestNEFT::test_neft",
+        "tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection",
+        "tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype",
+        "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+        "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+        "tests/train/test_pt.py::test_pretrain_minimal",
+        "tests/train/test_sft.py::test_lora_sft_minimal",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
       ]
     },
     "D": {
@@ -174,7 +218,66 @@
         "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
         "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space"
       ],
-      "cuda": []
+      "cuda": [
+        "tests/export/test_quant.py::test_bert",
+        "tests/export/test_quant.py::test_fp8",
+        "tests/infer/test_mllm.py::test_infer",
+        "tests/infer/test_mllm.py::test_stream",
+        "tests/infer/test_infer.py::test_stream",
+        "tests/infer/test_logprobs.py::test_infer",
+        "tests/infer/test_logprobs.py::test_stream",
+        "tests/infer/test_infer.py::test_infer",
+        "tests/infer/test_sglang.py::test_engine_stream",
+        "tests/infer/test_sglang.py::test_infer",
+        "tests/infer/test_sglang.py::test_engine",
+        "tests/export/test_quant.py::test_vlm_bnb_quant",
+        "tests/infer/test_max_memory.py::test_max_memory",
+        "tests/infer/test_sglang.py::test_eval",
+        "tests/export/test_quant.py::test_audio_quant",
+        "tests/export/test_quant.py::test_llm_quant",
+        "tests/export/test_quant.py::test_vlm_quant",
+        "tests/test_align/test_template/test_llm.py::test_minimind",
+        "tests/test_align/test_template/test_llm.py::test_qwen1_5",
+        "tests/export/test_quant.py::test_reward_model"
+      ]
+    },
+    "E": {
+      "cpu_host": [],
+      "cuda": [
+        "tests/test_align/test_template/test_llm.py::test_ernie"
+      ]
+    },
+    "F": {
+      "cpu_host": [],
+      "cuda": [
+        "tests/test_align/test_template/test_video.py::test_qwen2_vl",
+        "tests/test_align/test_template/test_video.py::test_ovis2_5",
+        "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+        "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
+        "tests/test_align/test_template/test_vision.py::test_florence",
+        "tests/test_align/test_template/test_vision.py::test_llava_onevision_hf",
+        "tests/test_align/test_template/test_vision.py::test_paddle_ocr",
+        "tests/test_align/test_template/test_vision.py::test_glm_edge_v",
+        "tests/test_align/test_template/test_vision.py::test_got_ocr",
+        "tests/test_align/test_template/test_video.py::test_internvl2_5",
+        "tests/test_align/test_template/test_video.py::test_qwen3_vl",
+        "tests/test_align/test_template/test_audio.py::test_qwen3_asr",
+        "tests/test_align/test_template/test_vision.py::test_ovis2_5",
+        "tests/test_align/test_template/test_vision.py::test_qwen2_vl"
+      ]
+    },
+    "G": {
+      "cpu_host": [
+        "tests/test_align/test_template/test_agent.py::test_deepseek_v3_1",
+        "tests/test_align/test_template/test_agent.py::test_deepseek_v4",
+        "tests/test_align/test_template/test_agent.py::test_glm4_7",
+        "tests/test_align/test_template/test_agent.py::test_seed_oss",
+        "tests/test_align/test_template/test_agent.py::test_standalone_tool"
+      ],
+      "cuda": [
+        "tests/eval/test_eval.py::test_eval_llm"
+      ]
     }
   }
 }

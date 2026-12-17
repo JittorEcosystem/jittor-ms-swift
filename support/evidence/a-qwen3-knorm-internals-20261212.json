@@ -1,0 +1,781 @@
+{
+  "kind": "Qwen3 K RMSNorm Native internal arithmetic self-check; diagnostic only",
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core_reference": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "Native_actual_Step": "256662.0",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX4090",
+  "Slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "Job_elapsed_scheduling_only": "00:00:11",
+  "Native_reference_Step": "256380.0",
+  "full_model_boundary_Step": "256229.0",
+  "paired_block_replay_Step": "256434.0",
+  "frozen_input_shape": [
+    1,
+    37,
+    8,
+    128
+  ],
+  "weight_elements": 128,
+  "dtype": "bfloat16",
+  "epsilon": 1e-06,
+  "result": {
+    "Job": "256662",
+    "Step": "256662.0",
+    "GPU_count": 1,
+    "runtime": {
+      "Torch": "2.11.0+cu130",
+      "Transformers": "4.56.2",
+      "Torch_C_SHA256": "f0dac426a709b5cdb98a3d684b83320a28f96cc234badc4e3e10deb3ff1dd367",
+      "HF_source_SHA256": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b"
+    },
+    "new_official_acceptance": false,
+    "production_math_changed": false,
+    "reference_Step": "256380.0",
+    "unobserved": [
+      {
+        "repeat": 0,
+        "reference_byte_equal": true,
+        "output": {
+          "file": "unobserved-0.npy",
+          "SHA256": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+          "actual_dtype": "torch.bfloat16",
+          "shape": [
+            1,
+            37,
+            8,
+            128
+          ],
+          "saved_dtype": "float32",
+          "device": "cuda:0"
+        }
+      },
+      {
+        "repeat": 1,
+        "reference_byte_equal": true,
+        "output": {
+          "file": "unobserved-1.npy",
+          "SHA256": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+          "actual_dtype": "torch.bfloat16",
+          "shape": [
+            1,
+            37,
+            8,
+            128
+          ],
+          "saved_dtype": "float32",
+          "device": "cuda:0"
+        }
+      }
+    ],
+    "reference_gate_pass": true,
+    "observed_output": {
+      "file": "observed-output.npy",
+      "SHA256": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        37,
+        8,
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "operators": [
+      {
+        "operation": "aten.to.dtype",
+        "file": "op-00.npy",
+        "SHA256": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.pow.Tensor_Scalar",
+        "file": "op-01.npy",
+        "SHA256": "49689dc8d78018e431f5b515db6d3196e566bb5d56e67b65d61f18d4f705d018",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.mean.dim",
+        "file": "op-02.npy",
+        "SHA256": "a8939fe6ccfd47c1d074c2ea81b6326012a39e687ca209198326c93fe47cb4ed",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.add.Tensor",
+        "file": "op-03.npy",
+        "SHA256": "139c9457f6d069827a1abb0a3181058eb13095b2716be0e92199e66e4b2a4454",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.rsqrt.default",
+        "file": "op-04.npy",
+        "SHA256": "72c4291b3d275c1a3bbd038fdab7b3eda0a56fa128f3c38c829b1409c82b5c21",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.mul.Tensor",
+        "file": "op-05.npy",
+        "SHA256": "08857cb8c572d38a7cda6d586577a63fd6fa30fcd735caa115a844352da57a53",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.to.dtype",
+        "file": "op-06.npy",
+        "SHA256": "1d6af16430e1002e5743e2f890691bdf40c218f4ef75b1ee50f35d1866c066a4",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      },
+      {
+        "operation": "aten.mul.Tensor",
+        "file": "op-07.npy",
+        "SHA256": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      }
+    ],
+    "input": {
+      "file": "input.npy",
+      "SHA256": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        37,
+        8,
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "weight": {
+      "file": "weight.npy",
+      "SHA256": "045dfae6ad3d1e7bb0cb7c07b4df0803e1195ee79ce04b2d09848511fddcb945",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "square_exact_against_FP64_then_F32": true,
+    "critical_values": [
+      {
+        "index": [
+          0,
+          23,
+          6,
+          28
+        ],
+        "native_output": -1.7109375,
+        "candidate_output": -1.71875,
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "FP64_mean": 0.009227946000578413,
+        "FP64_mean_rounded_to_F32": 0.009227946400642395,
+        "Native_actual_F32_rsqrt": 10.409357070922852,
+        "FP64_rsqrt": 10.409358058624772,
+        "Native_actual_pre_BF16_normalized": -0.869140625,
+        "FP64_pre_BF16_normalized": -0.869140736340252,
+        "Jittor_source_warp_mean_CPU_emulation": 0.00922794546931982,
+        "emulation_is_not_actual_candidate_intermediate": true
+      },
+      {
+        "index": [
+          0,
+          23,
+          6,
+          81
+        ],
+        "native_output": 4.21875,
+        "candidate_output": 4.25,
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "FP64_mean": 0.009227946000578413,
+        "FP64_mean_rounded_to_F32": 0.009227946400642395,
+        "Native_actual_F32_rsqrt": 10.409357070922852,
+        "FP64_rsqrt": 10.409358058624772,
+        "Native_actual_pre_BF16_normalized": 1.73828125,
+        "FP64_pre_BF16_normalized": 1.738281472680504,
+        "Jittor_source_warp_mean_CPU_emulation": 0.00922794546931982,
+        "emulation_is_not_actual_candidate_intermediate": true
+      }
+    ],
+    "peak_allocated_bytes": 1067520,
+    "peak_reserved_bytes": 2097152,
+    "observer_preserves_original_output": true,
+    "all_saved_bytes": 1369696
+  },
+  "rounding_audit": {
+    "kind": "Native actual F32 and BF16 stage audit; no acceptance",
+    "Step": "256662.0",
+    "GPU_count": 1,
+    "reference_gate_pass": true,
+    "operator_sequence": [
+      {
+        "operation": "aten.to.dtype",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ]
+      },
+      {
+        "operation": "aten.pow.Tensor_Scalar",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ]
+      },
+      {
+        "operation": "aten.mean.dim",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ]
+      },
+      {
+        "operation": "aten.add.Tensor",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ]
+      },
+      {
+        "operation": "aten.rsqrt.default",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          1
+        ]
+      },
+      {
+        "operation": "aten.mul.Tensor",
+        "actual_dtype": "torch.float32",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ]
+      },
+      {
+        "operation": "aten.to.dtype",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ]
+      },
+      {
+        "operation": "aten.mul.Tensor",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ]
+      }
+    ],
+    "FP32_square_exact": true,
+    "critical_values": [
+      {
+        "index": [
+          0,
+          23,
+          6,
+          28
+        ],
+        "native_output": -1.7109375,
+        "candidate_output": -1.71875,
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "FP64_mean": 0.009227946000578413,
+        "FP64_mean_rounded_to_F32": 0.009227946400642395,
+        "Native_actual_F32_rsqrt": 10.409357070922852,
+        "FP64_rsqrt": 10.409358058624772,
+        "Native_actual_pre_BF16_normalized": -0.869140625,
+        "FP64_pre_BF16_normalized": -0.869140736340252,
+        "Jittor_source_warp_mean_CPU_emulation": 0.00922794546931982,
+        "emulation_is_not_actual_candidate_intermediate": true,
+        "Native_pre_BF16_F32_hex": "0xbf5e8000",
+        "exact_BF16_midpoint": true,
+        "Native_actual_normalized_BF16": -0.8671875,
+        "Native_round_to_nearest_ties_even_verified": true,
+        "Native_actual_weight": 1.96875,
+        "Native_actual_final_BF16": -1.7109375
+      },
+      {
+        "index": [
+          0,
+          23,
+          6,
+          81
+        ],
+        "native_output": 4.21875,
+        "candidate_output": 4.25,
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "FP64_mean": 0.009227946000578413,
+        "FP64_mean_rounded_to_F32": 0.009227946400642395,
+        "Native_actual_F32_rsqrt": 10.409357070922852,
+        "FP64_rsqrt": 10.409358058624772,
+        "Native_actual_pre_BF16_normalized": 1.73828125,
+        "FP64_pre_BF16_normalized": 1.738281472680504,
+        "Jittor_source_warp_mean_CPU_emulation": 0.00922794546931982,
+        "emulation_is_not_actual_candidate_intermediate": true,
+        "Native_pre_BF16_F32_hex": "0x3fde8000",
+        "exact_BF16_midpoint": true,
+        "Native_actual_normalized_BF16": 1.734375,
+        "Native_round_to_nearest_ties_even_verified": true,
+        "Native_actual_weight": 2.4375,
+        "Native_actual_final_BF16": 4.21875
+      }
+    ],
+    "candidate_mean_scope": "CPU emulation of existing source only; actual candidate variance/inverse still unobserved",
+    "new_official_acceptance": false,
+    "production_math_changed": false
+  },
+  "retained_files_SHA256": {
+    "op-06.npy": "1d6af16430e1002e5743e2f890691bdf40c218f4ef75b1ee50f35d1866c066a4",
+    "op-01.npy": "49689dc8d78018e431f5b515db6d3196e566bb5d56e67b65d61f18d4f705d018",
+    "result.json": "8abebec9609c3ee9781714afef50b489d872329b441d7db643f69ef8018a5f40",
+    "gpu-allocation-verified.json": "3d32259de369df707f93b7b534c5054fce8064f170d72a20cafab17960c56fab",
+    "observed-output.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+    "op-00.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+    "op-07.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+    "op-04.npy": "72c4291b3d275c1a3bbd038fdab7b3eda0a56fa128f3c38c829b1409c82b5c21",
+    "op-03.npy": "139c9457f6d069827a1abb0a3181058eb13095b2716be0e92199e66e4b2a4454",
+    "unobserved-1.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+    "op-02.npy": "a8939fe6ccfd47c1d074c2ea81b6326012a39e687ca209198326c93fe47cb4ed",
+    "input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+    "op-05.npy": "08857cb8c572d38a7cda6d586577a63fd6fa30fcd735caa115a844352da57a53",
+    "weight.npy": "045dfae6ad3d1e7bb0cb7c07b4df0803e1195ee79ce04b2d09848511fddcb945",
+    "unobserved-0.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e"
+  },
+  "terminal_receipt_SHA256": "8a326b56cb5346ff988244ed611e23e59d0cf1f6a72f14bb5df10de30a110cd0",
+  "candidate_internal_status": "COMPLETED0:0; public module/original provider/observed provider all reproduce original256434.0byte-for-byte",
+  "initial_candidate_entry_failure": {
+    "Step": "256670.0",
+    "allocated_GPUs": 1,
+    "runtime_GPU_identity_verified": false,
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "cause": "Launcher referenced a nonexistent manifest basename; failed before runtime. Fixed in versionedv2, added offline manifest-reference guard and provider decorator unwrap.",
+    "old_failure_preserved": true
+  },
+  "new_official_acceptance": false,
+  "production_math_changed": false,
+  "original_test_or_tolerance_changed": false,
+  "default_installation_certified": false,
+  "limitations": [
+    "Native output is reproduced twice unobserved and once with eight-op readonly capture.",
+    "Strict BF16 differences are not an automatic mathematical-defect finding or L2 acceptance.",
+    "Framework allocated/reserved peaks exclude CUDA context and are not L4 evidence.",
+    "Raw tensors, logs and caches remain outside repository.",
+    "Candidate actual mean/inverse/pre-conversion now measured after strict original-output gates. Native CPU source emulation remains labeled as emulation."
+  ],
+  "paired_actual_arithmetic": {
+    "kind": "Actual paired K RMSNorm arithmetic with original-output gates; diagnostic only",
+    "Native_Step": "256662.0",
+    "Candidate_Step": "256672.0",
+    "GPU_count_each": 1,
+    "all_original_reference_gates_pass": true,
+    "same_frozen_input_and_weight": true,
+    "all_actual_pre_BF16_RNE_and_weight_reconstruct_final_outputs": true,
+    "means_different_rows": 112,
+    "rows": 296,
+    "inverse_different_rows": 59,
+    "final_different_elements": 2,
+    "final_elements": 37888,
+    "critical_values": [
+      {
+        "index": [
+          0,
+          23,
+          6,
+          28
+        ],
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "Candidate_actual_F32_mean": 0.00922794546931982,
+        "mean_positive_F32_ULP_distance": 1,
+        "Native_actual_F32_inverse": 10.409357070922852,
+        "Candidate_actual_F32_inverse": 10.409358024597168,
+        "inverse_positive_F32_ULP_distance": 1,
+        "Native_actual_pre_BF16": -0.869140625,
+        "Candidate_actual_pre_BF16": -0.8691407442092896,
+        "Native_pre_bits": "0xbf5e8000",
+        "Candidate_pre_bits": "0xbf5e8002",
+        "Native_normalized_BF16": -0.8671875,
+        "Candidate_normalized_BF16": -0.87109375,
+        "Native_final": -1.7109375,
+        "Candidate_final": -1.71875
+      },
+      {
+        "index": [
+          0,
+          23,
+          6,
+          81
+        ],
+        "Native_actual_F32_mean": 0.009227946400642395,
+        "Candidate_actual_F32_mean": 0.00922794546931982,
+        "mean_positive_F32_ULP_distance": 1,
+        "Native_actual_F32_inverse": 10.409357070922852,
+        "Candidate_actual_F32_inverse": 10.409358024597168,
+        "inverse_positive_F32_ULP_distance": 1,
+        "Native_actual_pre_BF16": 1.73828125,
+        "Candidate_actual_pre_BF16": 1.738281488418579,
+        "Native_pre_bits": "0x3fde8000",
+        "Candidate_pre_bits": "0x3fde8002",
+        "Native_normalized_BF16": 1.734375,
+        "Candidate_normalized_BF16": 1.7421875,
+        "Native_final": 4.21875,
+        "Candidate_final": 4.25
+      }
+    ],
+    "interpretation": "Original Native/Candidate normalization differ by reduction/rsqrt rounding; one-F32-ULP critical mean/inverse difference places Native exactly at BF16 midpoint while Candidate is beyond it. No automatic mathematical-defect attribution or source patch from this diagnostic.",
+    "production_math_changed": false,
+    "new_official_acceptance": false
+  },
+  "Candidate_actual_Step": "256672.0",
+  "Candidate_kernel_result": {
+    "Job": "256672",
+    "Step": "256672.0",
+    "GPU_count": 1,
+    "reference_Step": "256434.0",
+    "production_source_changed": false,
+    "new_official_acceptance": false,
+    "original_kernel_source_SHA256": "c53013042b2349356729a8f650fe05cedc3d1828240c6e3d7cb96ef100a9a5b3",
+    "public-module": {
+      "original_candidate_reference_byte_equal": true,
+      "output": {
+        "file": "public-module.npy",
+        "SHA256": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      }
+    },
+    "original-provider": {
+      "original_candidate_reference_byte_equal": true,
+      "output": {
+        "file": "original-provider.npy",
+        "SHA256": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      }
+    },
+    "observed-provider": {
+      "original_candidate_reference_byte_equal": true,
+      "output": {
+        "file": "observed-provider.npy",
+        "SHA256": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+        "actual_dtype": "torch.bfloat16",
+        "shape": [
+          1,
+          37,
+          8,
+          128
+        ],
+        "saved_dtype": "float32",
+        "device": "cuda:0"
+      }
+    },
+    "mean": {
+      "file": "actual-mean.npy",
+      "SHA256": "d6e09832e1b110cd825047783cc61d39dbe9a7106e4b123dfc0898ff87d45c03",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        296
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "inverse_rms": {
+      "file": "actual-inverse-rms.npy",
+      "SHA256": "f23bf82afdb864968276455105dc736309272714038b0f0e560d47a27cd710d9",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        296
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "pre_BF16_normalized": {
+      "file": "actual-pre-BF16.npy",
+      "SHA256": "a0fec074c796f118c7f7d6d8a7ab00c99d4c63bffe37688bd212eabed97e2988",
+      "actual_dtype": "torch.float32",
+      "shape": [
+        1,
+        37,
+        8,
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "input": {
+      "file": "input.npy",
+      "SHA256": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        1,
+        37,
+        8,
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "weight": {
+      "file": "weight.npy",
+      "SHA256": "045dfae6ad3d1e7bb0cb7c07b4df0803e1195ee79ce04b2d09848511fddcb945",
+      "actual_dtype": "torch.bfloat16",
+      "shape": [
+        128
+      ],
+      "saved_dtype": "float32",
+      "device": "cuda:0"
+    },
+    "original_rendered_SHA256": "67b04c697afcb97a5dc942360c5f30cff63800b783b2eb4bdd2a1323429c1bb3",
+    "observed_rendered_SHA256": "6c32fcdce2901709af3a815496de4bdfde0552ee2dcf2cdbeb64b83723aef5d2",
+    "reference_gate_pass": true,
+    "fallback_after": 0,
+    "all_saved_bytes": 761664
+  },
+  "Candidate_retained_files_SHA256": {
+    "public-module.npy": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+    "allocation.txt": "66144d4e236c3b7eed4b17fa96c6092d6b8637717b627e7abab913bbe0aeb6ac",
+    "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+    "input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+    "gpu.txt": "802159c4d55338879289d33c37103383000ca44adbd1f7965cf56fb067c23771",
+    "scratch-candidates.txt": "f5dbdd05441d6202b338b83c588623fe1bb7a182a4c48adae72e632b1aa20c63",
+    "original-rendered.cu.txt": "67b04c697afcb97a5dc942360c5f30cff63800b783b2eb4bdd2a1323429c1bb3",
+    "weight.npy": "045dfae6ad3d1e7bb0cb7c07b4df0803e1195ee79ce04b2d09848511fddcb945",
+    "observed-rendered.cu.txt": "6c32fcdce2901709af3a815496de4bdfde0552ee2dcf2cdbeb64b83723aef5d2",
+    "candidate-runtime-identity.json": "d82349a34b203834e81d2d25117815ea8b8deb3be0e7289138b6803b04498988",
+    "observed-provider.npy": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+    "actual-inverse-rms.npy": "f23bf82afdb864968276455105dc736309272714038b0f0e560d47a27cd710d9",
+    "original-provider.npy": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+    "gpu-allocation-verified.json": "40c360c4f5a9730027e318e7f680a00f56c44b1d347d36ef361001d0578d5c76",
+    "actual-mean.npy": "d6e09832e1b110cd825047783cc61d39dbe9a7106e4b123dfc0898ff87d45c03",
+    "result.json": "2983b5546c9b55874b2492c9d0f2681066862157b04c587c205d25395a3db05b",
+    "actual-pre-BF16.npy": "a0fec074c796f118c7f7d6d8a7ab00c99d4c63bffe37688bd212eabed97e2988",
+    "payload-guard.txt": "a5755913127548ed0588300c69248131ad203b71bcef4aa9c2f16512862df4f1"
+  },
+  "Native_SiLU_original_and_same_candidate_input_selfcheck": {
+    "Job": "256686",
+    "Step": "256686.0",
+    "GPU_count": 1,
+    "production_math_changed": false,
+    "new_official_acceptance": false,
+    "Native_original_reference_Step": "256380.0",
+    "Candidate_input_output_reference_Step": "256434.0",
+    "Native_original_reference_byte_equal": true,
+    "Native_candidate_input_repeats_byte_equal": true,
+    "same_input_elements": 359936,
+    "strict_different_elements": 97032,
+    "max_abs_difference": 0.0078125,
+    "relative_L2": 0.0027738039357994904,
+    "elements_outside_existing_0p01_atol_rtol": 0,
+    "tolerance_scope": "Existing model-level tolerance shown diagnostically; no new intermediate acceptance threshold or official credit",
+    "output_file": "Native-output-on-Candidate-input.npy",
+    "output_SHA256": "2a782a15d1b2fc15c4411ee4dc1cc401954c485a5e494aabc1a4544c3d4a3caf",
+    "runtime": {
+      "Torch": "2.11.0+cu130",
+      "Transformers": "4.56.2"
+    },
+    "peak_allocated_bytes": 3599360
+  },
+  "Native_SiLU_actual_Step": "256686.0",
+  "Native_SiLU_retained_files_SHA256": {
+    "result.json": "aafb8756463ec9fcc805919ebce5f983ab40d58f15b66a58ce9746fad088fa7c",
+    "Native-output-on-Candidate-input.npy": "2a782a15d1b2fc15c4411ee4dc1cc401954c485a5e494aabc1a4544c3d4a3caf",
+    "gpu.txt": "0219910991ed4c18db95b3ad56e84ecafacf8b4b214c30edb245c80ae24aa30f",
+    "gpu-allocation-verified.json": "9a35bc12729aa28f3d6fd073107318bc7ed86e44e74e2b4cf181a4b35ee39572",
+    "payload-guard.txt": "4f4b411b0b7c98899479f62889b4dd751a7dd99e9721a9d48c51976f9b61fa67"
+  },
+  "A_complete_CUDA_count_at_diagnostic": 38,
+  "remaining_tracked_at_diagnostic": 70,
+  "current_A_complete_after_separate_sdar_acceptance": 42,
+  "current_remaining_after_separate_sdar_acceptance": 66,
+  "source_fix_under_validation": {
+    "commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "Job": "256714",
+    "requested_GPUs": 1,
+    "state": "TARGETED_VERIFIED_SOURCE_BRANCH_PUBLISHED_FULL_MODEL_L2_PENDING",
+    "scope": "Four-line native module dispatch guard delegates narrow SiLU to unchanged functional opmath; CPU/CUDA cold-warm forward/gradient tests; no RMSNorm edit",
+    "source_branch_not_yet_published": true
+  },
+  "source_fix_256714_actual_outcome": {
+    "CPU_targeted_passed": 6,
+    "CUDA_targeted_passed": 6,
+    "frozen_Native_comparisons_strict_differences": 0,
+    "Core_tier": "wrong defaultCPU/cuda inherited launch; retry256786with--backendcudaandprivateLABROOT",
+    "structure": {
+      "passed": 1575,
+      "failed": 5,
+      "skipped": 4,
+      "related_source_blobs_equal_baseline20a": true
+    },
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "all_checks_pass": false
+  },
+  "core_cuda_gate_retry": {
+    "Job": "256786",
+    "Step": "256786.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "124:0",
+    "Torch_core": "Warmup completed and selected pytest launched; no completed session result before global1800second timeout. Incomplete, not pass.",
+    "all_Core_gates_pass": false,
+    "log_SHA256": "31e92f90ade7d82da310023d2178f71570070d5bfec4848111d1a5f505d596cf",
+    "Native_core": {
+      "passed": 130,
+      "failed": 1,
+      "skipped": 10,
+      "xfailed": 2,
+      "failed_node": "tests/core/test_array.py::TestArray::test_array_migrate",
+      "root_cause": "Test intentionally supplies CPU-only jt.code while use_cuda=1; inherited backend_fallback=error forbids that migration. Harness-policy mismatch, not evidence of SiLU regression.",
+      "source_identity": {
+        "tests/core/test_array.py": {
+          "baseline_blob": "1f29d3762fba007d96f0abcc0fc1a6cdff095b3d",
+          "fixed_blob": "1f29d3762fba007d96f0abcc0fc1a6cdff095b3d",
+          "unchanged": true
+        },
+        "src/bindings/pyjt/py_array_op.cc": {
+          "baseline_blob": "f99649ab47dbe64356d6a60776b046143248450c",
+          "fixed_blob": "f99649ab47dbe64356d6a60776b046143248450c",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "tolerance_label_clarification": "RawSiLUdiagnostic field names mention existing0.01; this is a descriptive diagnostic display,not a newly established Qwen3full-model acceptance budget. No Qwen3L2acceptance is granted. Actual fixed frozenSiLUoutputs are byte-identical to Native.",
+  "source_fix_publication": {
+    "commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "branch": "support-unit-a-silu-module-opmath-20261212",
+    "URL": "https://github.com/King-Wood-Shen/jittor/commit/fa1a497cc6709e6e01aa18bab336334f645addde",
+    "remote_readback_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "published_from": "Mac normal Git authentication; server missing temporary gh helper preserved as failed attempt",
+    "main_merged": false,
+    "targeted_CPU_pass": 6,
+    "targeted_CUDA_pass": 6,
+    "Native_frozen_SiLU_strict_difference": 0,
+    "broad_Core_gates_all_pass": false,
+    "default_installation_certified": false
+  },
+  "full_original_L2_capture_256904": {
+    "Job": "256904",
+    "Step": "256904.0",
+    "GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "1:0",
+    "first_error": "Native readonly observer old82 reference prefix gate; first mismatching token index77: actual69249/old15946. Candidate never started.",
+    "failure_kind": "observer_reference_reproduction_not_production_math",
+    "Native_console_SHA256": "ea066d0d42141ad4e8594ed0d602b138b33e53f60ea532a5d5c23edfee598d2e",
+    "hypothesis_not_yet_proven": "GPU-side BF16-to-FP32 logit observation allocates an extra GPU temporary each step. Retry transfers BF16 to CPU before conversion, retaining unchanged Native old82 reproduction gate.",
+    "new_official_acceptance": false,
+    "observed_CUDA_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c"
+  },
+  "new_official_Qwen3_L2_credit": false,
+  "generate_signature_scope_correction_20261212": {
+    "evidence": "a-generate-signature-scope-correction-20261212.json",
+    "generate_wrappers_dropped_signature": true,
+    "pre_prepare_greedy_flags_not_effective_mode_proof": true,
+    "affected_sampling_invocations_not_original_greedy": true,
+    "old_raw_evidence_and_failures_retained": true,
+    "frozen_operator_math_findings_retained_within_inputs": true,
+    "new_original_L2_or_production_regression_claim": false
+  }
+}

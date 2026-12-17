@@ -1,5 +1,7 @@
 # D 组 reward GPTQ 导出：原官方节点的独立基线与 Jittor 候选
 
+> 2026-12-08 更新：本文下列 L2 失败属于旧产物。固定修复产物已按相同 500 对预算通过，见[新验收](d-reward-gptq-fixed-500-20261208.md)。历史失败及默认核心未合入边界保留。
+
 固定上游：[MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)。范围仅为原官方节点 [`tests/export/test_quant.py::test_reward_model`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/export/test_quant.py)。
 
 该节点分别在独立 PyTorch 和 Jittor CUDA 候选环境、各一张 NVIDIA RTX 4090 上完成原测试。两侧官方 JUnit 各为 1 通过、0 失败、0 错误、0 跳过。Jittor 候选完成 GPTQ 量化并导出实际模型权重、配置和 tokenizer 文件；原测试源码与断言未改。冻结模型权重和中英双语校准数据已核验。

@@ -1,0 +1,71 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/megatron/test_ray_gkd.py::test_build_per_sample_teacher_output_uses_raw_input_length",
+  "change": "Register a previously published, fully applicable original once; no new GPU execution",
+  "baseline_main": "877c653d9a4069e4db25c9a0e742b78174e88d22",
+  "Native_Step": "190689.51",
+  "Jittor_Step": "190689.52",
+  "GPU_count_each": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "node": "cscg-qh08",
+  "Native_and_Jittor_original": "setup/call/teardown all passed; exit0",
+  "candidate_runtime_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "test_SHA256": "a2d4c43ef0b2e2aa0bb58f1e7da1d4a57a55f3918dfeda29aaaf17bdd86e956b",
+  "production_SHA256": "d8fc9f73347ade295a28fb354e0be3476f0652f0f1e93d1d49ca9aadf895dedd",
+  "Swift_source_files_unchanged_each": 532,
+  "input": "Original raw_len5/topk3 Python lists, no external model/data",
+  "output_shapes": [
+    [
+      1,
+      5,
+      3
+    ],
+    [
+      1,
+      5,
+      3
+    ]
+  ],
+  "output_dtypes": [
+    "float32",
+    "int64"
+  ],
+  "actual_output_device_each": "cuda:0",
+  "scalar_values_compared": 30,
+  "max_abs_diff": 0,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "L1": "PASS retained independent original CUDA results",
+  "L2": "PASS retained complete two returned tensor values, shapes and dtypes; integer indices exact",
+  "L3": "NOT_APPLICABLE: source only builds non-requires-grad TeacherOutput; no parameters, optimizer, training, checkpoint or resume",
+  "L4": "NOT_APPLICABLE: source-specific raw-length/shape/labels contract, no original or explicit node-specific timing/memory requirement; no performance pass granted",
+  "raw_SHA256": {
+    "oracle-build-cuda.json": "c3ad662b051f79b709f26b147373908c453ccc67348169f883a14797a16bcdfa",
+    "candidate-build-cuda.json": "3383076395750c308b010d541a53f624ce1e78a9a78446e361653258e6f44922",
+    "both-device-traces": "dfaccc7b3407d6762afa00d452999efaafec6b72c9b7449566ef0176341362fb",
+    "190689.51-terminal-native.json": "1626442433a844172272ab6c12164ff0b59ca7e98178dd89a80fa4a4a8619fc7",
+    "190689.52-terminal-l2.json": "6234050d87fc2e25a7b60bb9e19758700e068c60ebc8f42d30110a96b8c43e2d"
+  },
+  "scope_limit": "Only this original on historical runtime and private default-CUDA placement observer; no current-default, full Megatron training or CP>1 support",
+  "A_complete_CUDA_before": 35,
+  "A_complete_CUDA_after": 36,
+  "A_CPU_count_unchanged": 8,
+  "existing_execution_and_level_counts_unchanged": true,
+  "whole_A146_complete": false,
+  "new_GPU_jobs": 0,
+  "production_or_original_test_changes": false,
+  "sacct_revalidated_20261210": {
+    "190689.51": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "AllocTRES": "cpu=8,gres/gpu=1,mem=40G,node=1",
+      "node": "cscg-qh08"
+    },
+    "190689.52": {
+      "state": "COMPLETED",
+      "exit": "0:0",
+      "AllocTRES": "cpu=8,gres/gpu=1,mem=40G,node=1",
+      "node": "cscg-qh08"
+    }
+  }
+}

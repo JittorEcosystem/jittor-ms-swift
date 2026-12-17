@@ -1,0 +1,57 @@
+[i 1213 11:29:20.600873 40 compiler.py:635] Jittor(2.0.2) src: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor
+[i 1213 11:29:20.601092 40 compiler.py:636] g++ at /usr/bin/g++(11.5.0)
+[i 1213 11:29:20.601219 40 compiler.py:637] cache_path: /tmp/support-unit-sol-d-got-bf16-r5-20261212/jit/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/52084f57e66d/default/cfg94120f51
+[i 1213 11:29:20.601800 40 __init__.py:1186] Found nvcc(13.0.88) at /home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/T04-GSPO-OFFICIAL-7B-20261124/shared-cuda13-v1/toolkit/nvidia/cu13/bin/nvcc
+[i 1213 11:29:20.602075 40 __init__.py:1162] Found gdb(16.3) at /usr/bin/gdb.
+[i 1213 11:29:20.602262 40 __init__.py:1162] Found addr2line(2.35.2) at /usr/bin/addr2line.
+[i 1213 11:29:20.602569 40 compiler.py:693] cuda key:cu13.0.88_sm_89
+[i 1213 11:29:20.760185 40 device.cc:56] CUDA enabled.
+[i 1213 11:29:20.881452 40 init.cc:125] Found device architectures: [89,]
+[w 1213 11:29:20.966550 40 compile_extern.py:387] CUDA related path found in LD_LIBRARY_PATH or PATH, This path may cause jittor found the wrong libs, please unset LD_LIBRARY_PATH and remove cuda lib path in Path. 
+Or you can let jittor install cuda for you: `python3.x -m jittor_utils.install_cuda`
+[i 1213 11:29:22.232002 40 env_report.py:212] environment set 9 setting(s): cuda_archs='89' from JT_BUILD_CUDA_ARCHS, cuda_kernel_math='strict' from JT_CUDA_KERNEL_MATH, nvcc_path='/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/...' from JT_BUILD_NVCC_PATH, use_cuda='1' from JT_USE_CUDA, use_cutt='0' from use_cutt [deprecated name], use_mkl='0' from JT_BUILD_USE_MKL, use_mpi='0' from JT_BUILD_USE_MPI, use_nccl='0' from JT_BUILD_USE_NCCL, use_parallel_op_compiler='0' from JT_USE_PARALLEL_OP_COMPILER
+[w 1213 11:29:22.411456 40 integrations.py:10] external runtime patch vllm skipped: cannot import name 'vllm' from 'jittor.compat' (/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/__init__.py)
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[INFO:swift] model_kwargs: {'device_map': 'cuda:0', 'dtype': torch.bfloat16}
+[jittor.compat.shim] skip extension build by environment
+[jittor.compat.shim] runtime: /tmp/support-unit-sol-d-got-bf16-r5-20261212/runtime
+Loading weights:   0%|          | 0/471 [00:00<?, ?it/s]Loading weights:   9%|▊         | 41/471 [00:00<00:06, 64.06it/s]Loading weights:  22%|██▏       | 103/471 [00:00<00:02, 146.77it/s]Loading weights:  56%|█████▋    | 265/471 [00:00<00:00, 423.35it/s]Loading weights: 100%|██████████| 471/471 [00:00<00:00, 510.92it/s]
+[INFO:swift] Create the template for the infer_engine
+[INFO:swift] default_system: '        You should follow the instructions carefully and explain your answers in detail.'
+[INFO:swift] max_length: 32768
+[INFO:swift] response_prefix: None
+[INFO:swift] agent_template: None
+[INFO:swift] norm_bbox: norm1000
+[INFO:swift] Setting ROOT_IMAGE_DIR: None. You can adjust this hyperparameter through the environment variable: `ROOT_IMAGE_DIR`.
+[INFO:swift] Successfully registered `/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-f-swift-ff512877-20261208/swift/dataset/data/dataset_info.json`.
+[INFO:swift] [INPUT_IDS] [151644, 8948, 198, 286, 1446, 1265, 1795, 279, 11221, 15516, 323, 10339, 697, 11253, 304, 7716, 13, 151645, 198, 151644, 872, 198, 151857, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151859, 151858, 198, 93495, 25, 220, 151645, 198, 151644, 77091, 198]
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to force cleanup anyway.
+[INFO:swift] [INPUT] <|im_start|>system
+        You should follow the instructions carefully and explain your answers in detail.<|im_end|>
+<|im_start|>user
+<img>[151859 * 256]</img>
+OCR: <|im_end|>
+<|im_start|>assistant
+
+JT_LT_CHOICE rows=4900 cin=768 cout=2304 tier=0 usable=1 id=30 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=4900 cin=768 cout=768 tier=0 usable=1 id=5 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=4096 cin=768 cout=3072 tier=0 usable=1 id=5 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=4096 cin=3072 cout=768 tier=0 usable=1 id=30 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=4096 cin=768 cout=2304 tier=0 usable=1 id=30 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=4096 cin=768 cout=768 tier=0 usable=1 id=30 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=256 cin=1024 cout=1024 tier=0 usable=1 id=6 splitk=2 reduction=1 workspace=256
+JT_LT_CHOICE rows=289 cin=1024 cout=1024 tier=0 usable=1 id=21 splitk=1 reduction=0 workspace=0
+JT_LT_CHOICE rows=1 cin=1024 cout=1024 tier=0 usable=1 id=13 splitk=1 reduction=0 workspace=0
+[INFO:swift] [GENERATE_IDS] [102335, 13387, 14292, 100143, 17, 20, 15, 10, 4086, 44, 33108, 18, 20, 10, 2668, 10994, 9909, 42140, 53772, 35243, 26288, 104949, 7552, 9370, 104034, 5373, 113272, 5373, 220, 115163, 33108, 102121, 1773, 113129, 110318, 44063, 103952, 102724, 99892, 26939, 100005, 27428, 33108, 58263, 51232, 109130, 3837, 101884, 104949, 104034, 115163, 26939, 99892, 9370, 100873, 63314, 45995, 1773, 97639, 20755, 100143, 34187, 21804, 3994, 103008, 99578, 32757, 104034, 100389, 47815, 3837, 74763, 99553, 104059, 105896, 2589, 17425, 44956, 23031, 100143, 82539, 100676, 104034, 99361, 3837, 29524, 3944, 3994, 2886, 5373, 4262, 5609, 10, 5373, 4086, 64, 4835, 12, 9117, 49567, 3837, 99487, 99340, 54387, 31548, 95522, 241, 73670, 108212, 104034, 100037, 21894, 101041, 37029, 18493, 100005, 35926, 22382, 102054, 15946, 1773, 220, 17714, 101147, 16530, 102364, 102217, 100134]
+[INFO:swift] [GENERATE] 简介 SWIFT支持250+LLM和35+MLLM（多模态大模型）的训练、推理、 评测和部署。开发者可以直接将我们的框架应用到自己的Research和 生产环境中，实现模型训练评测到应用的完整链路。我们除支持了 PEFT提供的轻量训练方案外，也提供了一个完整的Adapters库以支持 最新的训练技术，如NEFTune、LoRA+、LLaMA-PRO等，这个适配器 库可以脱离训练脚本直接使用在自己的自定流程中。 为方便不熟悉深度学习
+[INFO:swift] model: GOT-OCR-2.0-hf, messages: [{'role': 'user', 'content': 'OCR: '}, {'role': 'assistant', 'content': '简介 SWIFT支持250+LLM和35+MLLM（多模态大模型）的训练、推理、 评测和部署。开发者可以直接将我们的框架应用到自己的Research和 生产环境中，实现模型训练评测到应用的完整链路。我们除支持了 PEFT提供的轻量训练方案外，也提供了一个完整的Adapters库以支持 最新的训练技术，如NEFTune、LoRA+、LLaMA-PRO等，这个适配器 库可以脱离训练脚本直接使用在自己的自定流程中。 为方便不熟悉深度学习'}]
+.
+=============================== warnings summary ===============================
+frozen-job-source/test_vision_original.py: 24 warnings
+  /home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/linalg/contractions.py:40: DeprecationWarning: numpy.core is deprecated and has been renamed to numpy._core. The numpy._core namespace contains private NumPy internals and its use is discouraged, as NumPy internals can change without warning in any release. In practice, most real-world usage of numpy.core is to access functionality in the public NumPy API. If that is the case, use the public NumPy API. If not, you are using NumPy internals. If you would still like to access an internal attribute, use numpy._core.einsumfunc.
+    in_subs_str, out_sub, _ = np_cpu.core.einsumfunc._parse_einsum_input(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r17-meta-factories/job-260907/original/jittor-junit.xml -
+1 passed, 24 warnings in 448.31s (0:07:28)

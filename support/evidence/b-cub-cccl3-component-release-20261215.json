@@ -1,0 +1,207 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "scope_kind": "bounded_CUB_component_and_release_gates_only",
+  "official_Swift_new_levels": 0,
+  "official_Swift_new_complete_nodes": 0,
+  "default_install_certified": false,
+  "core_release_gates": {
+    "final_tree": "fad68450cfc2b620c7978882d1ec2c387ee9fea5",
+    "validated_GPU_runtime_tree": "353a636f77ef02ac0bd8a10b1261848c8950937e",
+    "only_post_GPU_delta": "approved wheel baseline kernel+RECORD hashes",
+    "structure": {
+      "complete": true,
+      "GPU_used": 0,
+      "official_credit": false,
+      "source_tree": "fad68450cfc2b620c7978882d1ec2c387ee9fea5",
+      "phase": "required_repository_layout_and_structure",
+      "stages": [
+        {
+          "name": "layout",
+          "exit": 0
+        },
+        {
+          "name": "structure",
+          "exit": 0
+        }
+      ],
+      "passed": true,
+      "seconds": 511.2594861984253
+    },
+    "structure_passed": 1588,
+    "structure_skipped": 6,
+    "packages": {
+      "complete": true,
+      "passed": true,
+      "GPU_used": 0,
+      "official_credit": false,
+      "source_tree": "fad68450cfc2b620c7978882d1ec2c387ee9fea5",
+      "validated_GPU_runtime_tree": "353a636f77ef02ac0bd8a10b1261848c8950937e",
+      "only_post_GPU_delta": "tools/release/baselines/wheel-contents-final.txt",
+      "rows": [
+        {
+          "name": "normal-core-build",
+          "exit": 0,
+          "seconds": 1.9965276718139648
+        },
+        {
+          "name": "normal-wheel-audit",
+          "exit": 0,
+          "seconds": 0.06422019004821777
+        },
+        {
+          "name": "normal-wheel-approved-baseline-compare",
+          "exit": 0,
+          "seconds": 0.06777191162109375
+        },
+        {
+          "name": "normal-sdist-audit",
+          "exit": 0,
+          "seconds": 0.1233680248260498
+        }
+      ],
+      "normal_baseline_compare_without_allowlist": true,
+      "source_and_final_baseline_in_sdist_exact": true,
+      "compat_artifacts_unchanged_reused": true,
+      "original_model_acceptance_not_granted": true,
+      "artifacts": [
+        {
+          "name": "jittor-2.0.2-py3-none-any.whl",
+          "SHA256": "b97399e75fc298ce32196e82e40b059d3bab618fa7630cbee0702825ae407712",
+          "bytes": 2747896
+        },
+        {
+          "name": "jittor-2.0.2.tar.gz",
+          "SHA256": "9e72d6d388890ef11b95654edd9d146f6012e7e1bb343af0e7ee19bfe7108921",
+          "bytes": 4296376
+        }
+      ]
+    },
+    "normal_core_CPU": {
+      "complete": true,
+      "phase": "normal_repository_core_entry_terminal",
+      "GPU_used": 0,
+      "Slurm_jobs_created": 0,
+      "official_credit": false,
+      "source_tree": "fad68450cfc2b620c7978882d1ec2c387ee9fea5",
+      "source": "/tmp/b-CUB-final-CPU-v1-20261215/source",
+      "venv": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-b/private-runtime/core-final-CPU-gate-env-v2-20261214",
+      "normal_command": [
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-b/private-runtime/core-final-CPU-gate-env-v2-20261214/bin/python",
+        "-B",
+        "/tmp/b-CUB-final-CPU-v1-20261215/source/tools/run_test_suite.py",
+        "--tier",
+        "core",
+        "--backend",
+        "cpu",
+        "--jobs",
+        "1"
+      ],
+      "lab_root": "/dev/shm/b-CUB-final-normal-core-CPU-v1-20261215",
+      "normal_nox_pinned_dependencies": true,
+      "Native_Torch_distribution_absent": true,
+      "started_unix": 1797308065.498726,
+      "PID": 4162408,
+      "exit": 0,
+      "passed": true,
+      "seconds": 624.9810948371887,
+      "source_unchanged": true,
+      "counts": {
+        "Native": {
+          "passed": 98,
+          "skipped": 44,
+          "xfailed": 1,
+          "collected": 143
+        },
+        "Torch": {
+          "passed": 230,
+          "skipped": 1,
+          "collected": 231
+        }
+      }
+    },
+    "PR": "https://github.com/King-Wood-Shen/jittor/pull/12",
+    "head": "3e3940943228e8982535eae62a1678780ca8733b",
+    "draft": false,
+    "merged": true,
+    "official_credit": false,
+    "publication_readback": {
+      "complete": true,
+      "PR": 12,
+      "merge_commit": "acec05fbd63fe5e6d2a723741aae4e925aed6ae5",
+      "tree": "fad68450cfc2b620c7978882d1ec2c387ee9fea5",
+      "files": [
+        {
+          "file": "backends/cuda/kernels/cub/cub_where_op.cc",
+          "SHA256": "a12312e2a66668c1785dbab52d367766bf6958f03fe37d22f90c0c3ff495adec"
+        },
+        {
+          "file": "tests/ops/test_where_op.py",
+          "SHA256": "c1bc399d585bcee7be72e990b17a40a798da7acaef7975f9a266529dbf20141c"
+        },
+        {
+          "file": "tools/release/baselines/wheel-contents-final.txt",
+          "SHA256": "7b2f2c528028375b6f8fc3b8c29e83531d2ed4d7d97516b7e90313bd8da9da09"
+        }
+      ],
+      "official_credit": false
+    }
+  },
+  "GPU_component": {
+    "actual_step": "265477.0",
+    "GPU_count": 1,
+    "device": "RTX 4090",
+    "node": "cscg-qh04",
+    "passed": 8,
+    "skipped": 0,
+    "source_tree": "353a636f77ef02ac0bd8a10b1261848c8950937e",
+    "loaded_core_SHA256": "3ab3496489fdc2a90bcb19ea1cdc8ca495d8cf4413ff12f09cd187a7a494a23e",
+    "test_ids": [
+      "tests.ops.test_where_op.TestWhereOpCub::test",
+      "tests.ops.test_where_op.TestWhereOpCub::test_binary_dep",
+      "tests.ops.test_where_op.TestWhereOpCub::test_doc",
+      "tests.ops.test_where_op.TestWhereOpCub::test_image_mask_preserves_order_and_index_width",
+      "tests.ops.test_where_op.TestWhereOpCub::test_numeric_nonzero_flags_include_nan",
+      "tests.ops.test_where_op.TestWhereOpCub::test_reduce_dep",
+      "tests.ops.test_where_op.TestWhereOpCub::test_reindex_dep",
+      "tests.ops.test_where_op.TestWhereOpCub::test_self_dep"
+    ],
+    "JUnit_SHA256": "407b3cc096bafd72dc31b5378d00d8a8bed1060fe9ca1f37175b6ceca6ddde5a"
+  },
+  "offline_compile": {
+    "CUDA13_CXX17_new_pass": true,
+    "CUDA13_old_APIs_fail": true,
+    "CUDA12_2_CXX14_new_pass": true,
+    "CUDA12_2_CXX17_new_pass": true,
+    "CUDA12_runtime_claimed": false
+  },
+  "full_model_boundary": {
+    "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+    "Step": "265477.0",
+    "GPU_count": 1,
+    "job_state": "FAILED",
+    "exit_code": "2:0",
+    "archive_exit": 0,
+    "private_eager_control": true,
+    "original_full_generations_completed": true,
+    "observer_common_prefix_controls_passed": true,
+    "original_GPU_parameters_exact": 541,
+    "full_logit_vectors": 12,
+    "vocabulary": 32020,
+    "all_vectors_failed": true,
+    "outside_original_atol_rtol": 116056,
+    "total_elements": 384240,
+    "max_abs": 0.25,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "original_Native_reference": "254242.1",
+    "reference_scope": "stored post-forward last-position logits; not newly captured Native consumer boundary",
+    "official_L2_pass": false
+  },
+  "evidence_digests": {
+    "CUB-core-PR12-cuda-readback-20261215.json": "e0da56053f2c2ee99a1be7b27fca4ad68abfae9e9ce2d7944cfa34a2d676b2b4",
+    "CUB-final-normal-core-CPU-v1-20261215-independent-small/double-read-manifest.json": "624d0875bae30de5b578c956f86d3caa07f524bc745a558c2dbc099cecc4e280",
+    "mini4b-cub-eager-v12-265477-independent-small/double-read-manifest.json": "169edad6fd250e360217ffcf52b1f7e4a14a90e2c58a4bcb64a327bde2be84fe"
+  }
+}

@@ -1,0 +1,9 @@
+# Group A Qwen3 effective-greedy reference and remaining numerical gap
+
+[Machine record](a-qwen3-greedy-reference-20261212.json). Actual **257281.0, one RTX 4090**, source fa1a497. The job is FAILED/21:0 at the numerical/coverage gates. Native, Jittor control, and observed Jittor all pass the unchanged Swift/Jinja assertions.
+
+The collector preserves the original generate signature. Original Swift supplies `use_model_defaults=False`, and all four effective modes are greedy. Native reproduces all four bare-original253416.0 sequences exactly. All154 complete logit vectors (about44.9MiB) are archived inside the fixed entry before Jittor starts. Candidate control and observation agree on inputs, configuration, complete generated sequences, and parameter/buffer state. All399 parameters match Native identity. The single RoPE buffer passes the existing float32 tolerance; bitwise identity is not claimed.
+
+The numerical gap remains. On the first actual13-token prefill, input IDs, attention mask, position IDs, cache positions and DynamicCache contracts agree. Among151936 logits,87418 exceed pinned Torch BF16 diagnostic bounds and92459 exceed the additional0.01/0.01 observation guard; maximum absolute difference is0.3125 and relativeL2 is about0.02012. Both choose token108386. Requests1 and3 first have different prefixes at decode index46 (zero based); logits with differing input prefixes are not compared.
+
+These bounds are diagnostics, not a universal model-quality budget. Passing the original does not establish numerical acceptance. No newL1/L2/L4 or complete-node credit is granted: complete42, remaining66. Historical sampling-path failures and independent operator findings retain their [corrected scope](a-gpu-unit-runtime-journal-20261212.en.md). The next reproduction uses this actual13-token first step and must reproduce each backend's own output before operator attribution; no arbitrary RMSNorm, argmax, or tolerance patch is made.

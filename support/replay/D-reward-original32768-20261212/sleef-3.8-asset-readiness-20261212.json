@@ -1,0 +1,13 @@
+{
+  "tag": "3.8",
+  "commit": "5a1d179df9cf652951b59010a2d2075372d67f68",
+  "source": "https://github.com/shibatch/sleef/tree/3.8",
+  "files": {
+    "CMakeLists.txt": "09082256da24cd83f638e37c0db5c1376bb4c5267323d72ed13018fb87b061cc",
+    "src/libm/sleefsimdsp.c": "726d962aaa9cfb0b1696122f4d26765495491c0cbc26c084c899704de46b2f5c",
+    "LICENSE.txt": "c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566"
+  },
+  "gpu_used": 0,
+  "purpose": "offline source preparation only, no math path changed",
+  "time_utc": "2026-12-11T16:22:26.222835+00:00"
+}

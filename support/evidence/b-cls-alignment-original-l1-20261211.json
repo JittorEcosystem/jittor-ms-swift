@@ -1,0 +1,677 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_cls.py::test_llm",
+  "upstream_test_and_helpers_sha256": "d22f650f93251e3a2b05c7361f0b4a174c794967ac11600720e1345a40ca788a",
+  "native_step": "253452.0",
+  "native_reference_reused": true,
+  "candidate_step": "254195.2",
+  "candidate_job_state": "COMPLETED",
+  "candidate_job_exit_code": "0:0",
+  "hardware": "RTX 4090",
+  "gpu_count_each": 1,
+  "native_torch": "2.13.0+cu130",
+  "transformers_each": "4.56.2",
+  "candidate_package_versions": {
+    "transformers": "4.56.2",
+    "peft": "0.19.1",
+    "accelerate": "1.16.0",
+    "datasets": "3.6.0",
+    "numpy": "1.26.4"
+  },
+  "candidate_source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+  "candidate_source_tree_kind": "unpublished core/compat repair snapshot; Git tree object, not an installable source commit",
+  "candidate_source_base_commit": "d951e1b291beeb90ec90a9c02bf65f2559f9dd25",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_sha256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "production_source_changed": true,
+  "product_source_scope": "Includes public clip-norm API and other core/compat repairs; this record does not release those changes or isolate individual causality",
+  "runtime_math_override": false,
+  "original_function_and_helpers_unchanged": true,
+  "entrypoint_setup": "Exact private model/data resolution and cache-metadata routing preserving original IDs/data/arguments",
+  "observation_present": true,
+  "observation_scope": "Read-only sys.setprofile call/return observation and Trainer metadata/trainable-parameter hash snapshots; no training/inference function replacement",
+  "original_assertion_scope": "The pinned test runs four training configurations and eight inference calls, calculates and prints accuracy; it has no fixed accuracy threshold assertion. L1 certifies completion of this unchanged workflow only.",
+  "original_pytest_each": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "exit_code": 0
+  },
+  "distinct_model_ids": 3,
+  "original_training_configurations": 4,
+  "original_inference_calls": 8,
+  "inference_response_counts_each": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "original_training_arguments": {
+    "per_device_train_batch_size": 4,
+    "per_device_eval_batch_size": 4,
+    "gradient_accumulation_steps": 4,
+    "num_train_epochs": 1,
+    "save_steps": 100,
+    "max_length": 512,
+    "split_dataset_ratio": 0.1
+  },
+  "original_inference_arguments": {
+    "load_data_args": true,
+    "truncation_strategy": "right",
+    "max_batch_size_variants": [
+      1,
+      16
+    ]
+  },
+  "training_configurations": [
+    {
+      "configuration": 1,
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "task_type": "seq_cls",
+      "dataset": [
+        "DAMO_NLP/jd:cls#2000"
+      ],
+      "train_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "max_length": 512,
+      "train_encoded_rows": 1789,
+      "eval_encoded_rows": 198,
+      "global_step_before": 0,
+      "global_step_after": 112,
+      "trainable_parameter_aggregate_sha256_before": "df226647baccc631e5376a6e9c7e79f0fbffa84d3fbdef36159eaad748a627ae",
+      "trainable_parameter_aggregate_sha256_after": "2b4785d0f684b5e39e33b681bcef939b3829e09b6fdf959ae881c8779249e3b2",
+      "trainable_parameter_aggregate_changed": true,
+      "trainable_observed_dtype_tensor_counts": {
+        "torch.float32": 336,
+        "torch.bfloat16": 1
+      },
+      "trainable_observed_device_tensor_counts": {
+        "cuda:0": 337
+      }
+    },
+    {
+      "configuration": 2,
+      "model_id": "Qwen/Qwen2.5-0.5B",
+      "task_type": "seq_cls",
+      "dataset": [
+        "DAMO_NLP/jd:cls#2000"
+      ],
+      "train_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "max_length": 512,
+      "train_encoded_rows": 1789,
+      "eval_encoded_rows": 198,
+      "global_step_before": 0,
+      "global_step_after": 112,
+      "trainable_parameter_aggregate_sha256_before": "df226647baccc631e5376a6e9c7e79f0fbffa84d3fbdef36159eaad748a627ae",
+      "trainable_parameter_aggregate_sha256_after": "6591aae4f2818ae484971b6580fb29fd090494025bc21fc25bc6d0ad41a83325",
+      "trainable_parameter_aggregate_changed": true,
+      "trainable_observed_dtype_tensor_counts": {
+        "torch.float32": 336,
+        "torch.bfloat16": 1
+      },
+      "trainable_observed_device_tensor_counts": {
+        "cuda:0": 337
+      }
+    },
+    {
+      "configuration": 3,
+      "model_id": "AI-ModelScope/bert-base-chinese",
+      "task_type": "seq_cls",
+      "dataset": [
+        "DAMO_NLP/jd:cls#2000"
+      ],
+      "train_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "max_length": 512,
+      "train_encoded_rows": 1786,
+      "eval_encoded_rows": 199,
+      "global_step_before": 0,
+      "global_step_after": 112,
+      "trainable_parameter_aggregate_sha256_before": "92b8d2915d893d2b9b06b319ef6a17a10dd95709b5bd43f2c2489a996b58cdbd",
+      "trainable_parameter_aggregate_sha256_after": "b92e6e246bd7c4fa10cb87e8d386cb2fec41a8ab15206b70c9ca8609c5e1e722",
+      "trainable_parameter_aggregate_changed": true,
+      "trainable_observed_dtype_tensor_counts": {
+        "torch.float32": 146,
+        "torch.bfloat16": 2
+      },
+      "trainable_observed_device_tensor_counts": {
+        "cuda:0": 148
+      }
+    },
+    {
+      "configuration": 4,
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "task_type": "causal_lm",
+      "dataset": [
+        "DAMO_NLP/jd#2000"
+      ],
+      "train_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "num_train_epochs": 1,
+      "max_length": 512,
+      "train_encoded_rows": 1792,
+      "eval_encoded_rows": 199,
+      "global_step_before": 0,
+      "global_step_after": 112,
+      "trainable_parameter_aggregate_sha256_before": "6d190efaa7b2613f356d53031ccf5713970880a40a9344b193850a6de9741726",
+      "trainable_parameter_aggregate_sha256_after": "40e81f9626c51f353b036862ad477dcd600bc89c5103ffa17dbcf54a71310dfb",
+      "trainable_parameter_aggregate_changed": true,
+      "trainable_observed_dtype_tensor_counts": {
+        "torch.float32": 336
+      },
+      "trainable_observed_device_tensor_counts": {
+        "cuda:0": 336
+      }
+    }
+  ],
+  "model_runtime_files": {
+    "Qwen/Qwen2.5-0.5B-Instruct": [
+      {
+        "file": "config.json",
+        "bytes": 659,
+        "sha256": "18e18afcaccafade98daf13a54092927904649e1dd4eba8299ab717d5d94ff45"
+      },
+      {
+        "file": "generation_config.json",
+        "bytes": 242,
+        "sha256": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6"
+      },
+      {
+        "file": "merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      {
+        "file": "model.safetensors",
+        "bytes": 988097824,
+        "sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+      },
+      {
+        "file": "tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      {
+        "file": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "Qwen/Qwen2.5-0.5B": [
+      {
+        "file": "config.json",
+        "bytes": 681,
+        "sha256": "479dcf0c5286339e41ad3992cd08ae88a467c4187587936248e2b7c96283484b"
+      },
+      {
+        "file": "configuration.json",
+        "bytes": 2,
+        "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+      },
+      {
+        "file": "generation_config.json",
+        "bytes": 138,
+        "sha256": "8c970692323e3ea0e9b8b0a4dca79388d31226e41f83c9fd6014804280ebf6e8"
+      },
+      {
+        "file": "merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      {
+        "file": "model.safetensors",
+        "bytes": 988097824,
+        "sha256": "88c142557820ccad55bb59756bfcfcf891de9cc6202816bd346445188a0ed342"
+      },
+      {
+        "file": "tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "bytes": 7228,
+        "sha256": "c91efca15ceff6e9ee9424db58a6f59cd41294e550a86cbd07e3c1fb500b34f9"
+      },
+      {
+        "file": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    ],
+    "AI-ModelScope/bert-base-chinese": [
+      {
+        "file": "config.json",
+        "bytes": 624,
+        "sha256": "88af762cfb15fa9ce183c84dcbfdc9d635196ba635dfe81f265fdd21d67f4c4c"
+      },
+      {
+        "file": "configuration.json",
+        "bytes": 73,
+        "sha256": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9"
+      },
+      {
+        "file": "model.safetensors",
+        "bytes": 411553788,
+        "sha256": "3404a1ffd8da507042e8161013ba2a4fc49858b4e3f8fbf5ce5724f94883aec3"
+      },
+      {
+        "file": "tokenizer.json",
+        "bytes": 268943,
+        "sha256": "55c5edcfb8936895e019b2d8f97dcb547734f25b29f95009155f4c8c15649aae"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "bytes": 29,
+        "sha256": "adac4eb1158c23ecf85b5215105c1d0bcc42e34d6a9f82d637018f4b7f0b1aa2"
+      },
+      {
+        "file": "vocab.txt",
+        "bytes": 109540,
+        "sha256": "45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c"
+      }
+    ]
+  },
+  "model_identity_scope": "Exact runtime-file hashes reused from preserved private asset preflight; no new model download or immutable model revision claim in this publication",
+  "candidate_fallback_after": 0,
+  "candidate_trainable_aggregate_hash_changed_each": true,
+  "candidate_checkpoints_and_inference_artifacts_preserved": false,
+  "candidate_inference_jsonl_files": [
+    {
+      "file": "Qwen2.5-0.5B/v0-20261210-222659/checkpoint-112/infer_result/20261210-223518.jsonl",
+      "bytes": 86945,
+      "sha256": "fb1ceb424c61f1e4a18d2c7068a1f089fd0d5453c0894aae24ea4fc1763c2966",
+      "archived": true
+    },
+    {
+      "file": "Qwen2.5-0.5B/v0-20261210-222659/checkpoint-112/infer_result/20261210-223615.jsonl",
+      "bytes": 86964,
+      "sha256": "e14de78818e16969e9126002963215a161d9b2a32472b53ecfe50349a2ca32f7",
+      "archived": true
+    },
+    {
+      "file": "Qwen2.5-0.5B-Instruct/v0-20261210-213259/checkpoint-112/infer_result/20261210-221252.jsonl",
+      "bytes": 87643,
+      "sha256": "fa986666815bbdee0e886559c8df93b15cfe74e02ab9d47b3ff43f8003578626",
+      "archived": true
+    },
+    {
+      "file": "Qwen2.5-0.5B-Instruct/v0-20261210-213259/checkpoint-112/infer_result/20261210-222142.jsonl",
+      "bytes": 87552,
+      "sha256": "f58e9432efb67ac543fa14b4a85b8b52c9870a2d81e1eeb3d2bb5bbf30bad084",
+      "archived": true
+    },
+    {
+      "file": "Qwen2.5-0.5B-Instruct/v1-20261210-233437/checkpoint-112/infer_result/20261210-235008.jsonl",
+      "bytes": 82828,
+      "sha256": "e4d54362ccdf32aca286ab39c9310c324ec574fcab1af34e3bc7e723612609c1",
+      "archived": true
+    },
+    {
+      "file": "Qwen2.5-0.5B-Instruct/v1-20261210-233437/checkpoint-112/infer_result/20261210-235925.jsonl",
+      "bytes": 82828,
+      "sha256": "0397d3766aa9405e85917bef7734957a39a72a689fd9b9fdb3b1e5100bb4d283",
+      "archived": true
+    },
+    {
+      "file": "bert-base-chinese/v0-20261210-223636/checkpoint-112/infer_result/20261210-231547.jsonl",
+      "bytes": 92197,
+      "sha256": "c805f19ef271fcb4a0f8a30cc14ed1d6278e396a137d3cde4cd08dede05045c7",
+      "archived": true
+    },
+    {
+      "file": "bert-base-chinese/v0-20261210-223636/checkpoint-112/infer_result/20261210-232921.jsonl",
+      "bytes": 92164,
+      "sha256": "c38d400c578fb5b0028cd73e73a2c92ae848b9963803dbf2650e77b876b945e3",
+      "archived": true
+    }
+  ],
+  "L1": "Accepted for the recorded complete unchanged four-training/eight-inference official workflow; independent Native reference reused",
+  "L2": "Not accepted; independent cross-backend output/task-quality/numerical verification remains incomplete",
+  "L3": "Accepted only within the original four SFT configurations, real updates, checkpoint saving and checkpoint inference on the recorded3305/C617 runtime; no resume invocation in original. Native Torch optimizer/RNG interoperability and independent numerical L2 are not granted.",
+  "L4": "N/A pinned original source has no explicit performance threshold; elapsed/memory serve scheduling only",
+  "prior_failures": {
+    "dataset_cache_first_error": "254028 retained; not a pass",
+    "metadata_preflight_failures": "Retained separately; not original-workflow passes",
+    "superseded_failures_not_erased": true
+  },
+  "default_installation_certified": false,
+  "whole_node_accepted": false,
+  "whole_inventory_complete": false,
+  "additional_cuda_l1_count_delta": 0,
+  "aggregate_full_count_delta": 0,
+  "L2_L3_L4_count_delta": 1,
+  "raw_artifacts_location": "Outside repository on preserved execution storage; original logs, JUnit, full runtime receipts, checkpoints, model/data assets, eight inference outputs and prior failures retained",
+  "evidence_files": [
+    {
+      "backend": "candidate",
+      "file": "official-original.xml",
+      "bytes": 304,
+      "sha256": "01a06629c2c348cd5d9e66f118b0c3b2a7a6fc38a9232bafc89526c48aff87c2"
+    },
+    {
+      "backend": "candidate",
+      "file": "official-original.log",
+      "bytes": 1916721,
+      "sha256": "f41c78a0d9da9fab53a32a96bd4aa7ce24ee5dfcf26be1366ee0e6ff0d65376d"
+    },
+    {
+      "backend": "candidate",
+      "file": "runtime-end.json",
+      "bytes": 874366,
+      "sha256": "4e23d0040ec9cb0164291b9d77b3b95a0ff60741b0ab01bd4bb549ae5ccf474b"
+    },
+    {
+      "backend": "candidate",
+      "file": "archive-verification.json",
+      "bytes": 16278,
+      "sha256": "47a5c6b2b7ab69f881f35e8851cc82dd987b34213b1db072ef2f59530df59022"
+    },
+    {
+      "backend": "native-reused",
+      "file": "official-original.xml",
+      "bytes": 302,
+      "sha256": "a6ec819545782d6d116dbeef4a62542704077b668c3054ba7fd08355e1fa2e72"
+    },
+    {
+      "backend": "native-reused",
+      "file": "official-original.log",
+      "bytes": 362676,
+      "sha256": "36fd7e453117791bef64160020217bf74d5b3b2b500d72b5d48007dce8841162"
+    },
+    {
+      "backend": "native-reused",
+      "file": "runtime-end.json",
+      "bytes": 1104,
+      "sha256": "f80cc7112a8fa206e9ade1000f3cf6b0367ba45c5b68a9369818b0c3040f9d21"
+    },
+    {
+      "backend": "independent-stage-verification",
+      "file": "cls-original-final-verification-254195.json",
+      "bytes": 3950,
+      "sha256": "0918fc8a22812ab16a18778767bd04fb8b01eba8ccd78abd1803d916fc74d884"
+    }
+  ],
+  "candidate_checkpoint_payload_scope": {
+    "historical_254195_archive": {
+      "adapter_checkpoints_and_eight_inference_artifacts_retained": true,
+      "all_optimizer_scheduler_payloads_preserved": false,
+      "optimizer_scheduler_payloads_retained_configurations": [
+        1,
+        2,
+        3
+      ],
+      "missing_payload_configuration": 4,
+      "missing_payloads": [
+        "checkpoint-100/optimizer.pt",
+        "checkpoint-100/scheduler.pt",
+        "checkpoint-112/optimizer.pt",
+        "checkpoint-112/scheduler.pt"
+      ],
+      "missing_payload_hashes_retained": true,
+      "missing_values_recoverable_from_hashes": false,
+      "missing_payloads_replayed": false
+    },
+    "missing_old_fourth_payloads_recovered": false,
+    "new_fourth_original_save_stage_replay": "255394.2",
+    "selected_four_config_checkpoint100_and112_payloads_preserved": true,
+    "new_adapters_differ_from_old": true,
+    "both_new_original_inference_calls_reexecuted": true
+  },
+  "independent_saved_state_audit": {
+    "original_candidate_step": "254195.2",
+    "CPU_only": true,
+    "frameworks_imported": false,
+    "source_payload_bytes_unchanged": true,
+    "configurations": [
+      {
+        "configuration": 1,
+        "state_entries_per_checkpoint": 337,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 2,
+        "state_entries_per_checkpoint": 337,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 3,
+        "state_entries_per_checkpoint": 148,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      },
+      {
+        "configuration": 4,
+        "source_step": "255394.2",
+        "state_entries_per_checkpoint": 336,
+        "checkpoint_steps": [
+          100,
+          112
+        ],
+        "optimizer_steps_verified": [
+          100,
+          112
+        ],
+        "all_moment_arrays_finite": true,
+        "both_moments_changed_for_every_state": true,
+        "scheduler_last_epoch": [
+          100,
+          112
+        ],
+        "scheduler_step_count": [
+          101,
+          113
+        ],
+        "optimizer_scheduler_learning_rates_match": true
+      }
+    ],
+    "reader": "bounded NumPy-only numeric reader; three ndarray construction globals only; rejects unknown globals, persistent IDs, object/structured dtypes, cycles, trailing bytes and oversized arrays",
+    "reader_boundary_selfchecks": 8,
+    "reader_sha256": "cc9cbc5910a25206683ff777159358f905edf26dfe0e8ee268039ce5c05c4019",
+    "proof_sha256": "1a3d29c06bdd4d5c6dc2c93f8031e4ae07f52c3b7130b1c54abef6fe14c586f4",
+    "summary_sha256": "832d5f601d44cc1cf0463abfb70acf107a79bf2ae64533c873057b70162500da",
+    "Native_Torch_interoperability_established": false,
+    "L2_granted": false,
+    "L3_granted": false,
+    "fourth_component_proof_sha256": "808c409183c27121cdc60ec0d0f92e2b821eafe01732a60c13a2bacac7bb8328",
+    "scope": "Numeric checkpoint component alone; L3 requires the separate complete-original composite below"
+  },
+  "original_training_L3_composite_acceptance": {
+    "node_id": "tests/test_align/test_cls.py::test_llm",
+    "complete": true,
+    "L3_training_save_checkpoint_inference_scope_pass": true,
+    "requirements_source": "r2/B.json: original sft_main updates/state; resume applies only when original requires it",
+    "source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+    "loaded_core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+    "full_official_pytest_reused_from": "254195.2",
+    "independent_Native_L1_reused_from": "253452.0",
+    "new_fourth_save_replay_step": "255394.2",
+    "actual_GPU_count_each": 1,
+    "original_configurations": 4,
+    "original_updates_total": 448,
+    "saved_state_observations": 2316,
+    "selected_inference_calls": 8,
+    "selected_response_count": 1600,
+    "criteria": {
+      "original_source_and_arguments": true,
+      "complete_original_four_training_configs_reused": true,
+      "each_config_112_updates_and_all_initial_final_parameters_changed": true,
+      "all_2316_saved_optimizer_states_numeric_checked": true,
+      "real_checkpoint_parameters_match_recorded_live_final": true,
+      "all_eight_checkpoints_payloads_preserved": true,
+      "six_original_inference_calls_reused_and_two_matching_new_checkpoint_calls_completed": true,
+      "recorded_GPU_runtime_no_fallback": true
+    },
+    "configurations": [
+      {
+        "configuration": 1,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 337,
+        "checkpoint100_to112_parameter_tensors_changed": 337,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 337,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 2,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 337,
+        "checkpoint100_to112_parameter_tensors_changed": 337,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 337,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 3,
+        "source_step": "254195.2",
+        "trainable_initial_to_final_changed": 148,
+        "checkpoint100_to112_parameter_tensors_changed": 147,
+        "unchanged_late_tensors": [
+          {
+            "name": "base_model.model.classifier.bias",
+            "shape": [
+              2
+            ],
+            "dtype": "BF16",
+            "sha256": "d95bba110d4a67ee5764248aaf94e597553e63d734c2c04733e3be36031ad747",
+            "float32_sha256": "ba992c674a05611ceedadb9ae682ef0d504b48c50213191227608132e4550791"
+          }
+        ],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 148,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      },
+      {
+        "configuration": 4,
+        "source_step": "255394.2",
+        "trainable_initial_to_final_changed": 336,
+        "checkpoint100_to112_parameter_tensors_changed": 336,
+        "unchanged_late_tensors": [],
+        "checkpoint112_matches_live_final": true,
+        "optimizer_states_each_checkpoint": 336,
+        "all_optimizer_steps_100_to112": true,
+        "both_moments_changed_and_finite": true,
+        "scheduler_matches_optimizer_and_step": true
+      }
+    ],
+    "BF16_caveat": "One BERT BF16 bias is unchanged at100/112, while its moments/counts advance and initial/final bytes differ. Per-tensor bit changes at every subinterval are not an original assertion. The last-step rounding example is not proof of all intermediate gradients.",
+    "L2_granted": false,
+    "L4_granted": false,
+    "resume_execution_validated": false,
+    "RNG_restore_validated": false,
+    "Native_Torch_interoperability_validated": false,
+    "default_install_certified": false,
+    "whole_node_accepted": false,
+    "counts_delta": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 1,
+      "L4": 0,
+      "whole_nodes": 0
+    },
+    "evidence_SHA256": {
+      "cls-original-public-v3-254195/runtime-end.json": "4e23d0040ec9cb0164291b9d77b3b95a0ff60741b0ab01bd4bb549ae5ccf474b",
+      "cls-fourth-save-replay-255394/runtime-end.json": "edd78fb7deb309744c9d91288e66c6f78b3e3147c0bff5bd90f7b3e7473c5c90",
+      "cls-portable-optimizer-restricted-audit-20261211-v1/proof.json": "1a3d29c06bdd4d5c6dc2c93f8031e4ae07f52c3b7130b1c54abef6fe14c586f4",
+      "cls-fourth-save-posthoc-255394-20261211.json": "808c409183c27121cdc60ec0d0f92e2b821eafe01732a60c13a2bacac7bb8328",
+      "cls-four-config-parameter-checkpoints-v3-20261211.json": "fdbb872f7dc45a0aad8d0c1cf6b774cdded91accc4ca2951c51a227147fc6f24",
+      "cls-bf16-bias-last-step-rounding-20261211.json": "2d516a16afaef674fa643924d24d520a0f0c6c20380050e23451ed5f82c12327",
+      "cls-composite-source-and-output-recheck-20261211.json": "5608f8256c54f861d1f8f95ee235df24b0768ec06583ad21b4e75f0c6379011d",
+      "cls-all8-checkpoint-payload-presence-20261211.json": "00c5487f4d2f383669914a5607b80aaa615dcd62a16d7685df6c6e528a3ff286"
+    },
+    "composite_private_proof_sha256": "152ad0eb9b189cd1c5fdbf980d3f64aabeac180593875280e49739ce1edd35e4",
+    "fourth_replay_is_new_complete_original_pytest": false,
+    "fourth_replay_gpu_count": 1,
+    "fourth_replay_device": "NVIDIA GeForce RTX4090",
+    "fourth_replay_GPU_UUID": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "fourth_replay_root_and_step_exit": "COMPLETED0:0",
+    "fourth_replay_archived_files": 73,
+    "fourth_replay_archived_bytes": 107999787
+  },
+  "historical_original_L1_publication_count_delta": 1,
+  "current_supplement_stage_count_deltas": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 1,
+    "L4": 0,
+    "whole_nodes": 0
+  },
+  "L1_registry_location": "unit_tests.categories[id=cls_alignment], migrated from supplemental L1 without changing total"
+}

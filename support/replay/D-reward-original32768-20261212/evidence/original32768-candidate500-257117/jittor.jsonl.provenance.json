@@ -1,0 +1,23 @@
+{
+  "config_sha256": "fc42b988b04e2cbb906738e437d68be3b69e4454e8afc86f2db5ca524b63ff05",
+  "cuda_visible_devices": "0",
+  "first_packed_qzero_after_load_hex": "0x88888888",
+  "frozen_input_sha256": "2c26cd16905164b08054d031eb0abbc183b205aa8668af46fa2965af1bcf0856",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "in_memory_loader_checkpoint_format": "gptq",
+  "model_dir": "/tmp/support-unit-sol-d-reward-export-257117/internlm2-1_8b-reward-gptq-int4",
+  "pairs": 500,
+  "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+  "raw_scores_sha256": "ab657c207852b8141d61b6ce97b27a5fa21ade5cbbbcb30fd877723f3b2dd014",
+  "scope": "D-private corrected-format raw scores; L2/L4 require metric and independent provenance review; original L1 reused",
+  "side": "jittor",
+  "slurm_job_id": "257117",
+  "slurm_step_id": "1",
+  "torch": "2.11.0+cu130",
+  "weight_files": {
+    "model.safetensors": {
+      "bytes": 1165362261,
+      "sha256": "ca85f69b42ace6860f4243b13583b70cd9a5f6baf40267e020141e57b50c2fa1"
+    }
+  }
+}

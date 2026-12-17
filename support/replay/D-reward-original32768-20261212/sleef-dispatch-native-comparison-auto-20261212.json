@@ -1,0 +1,166 @@
+{
+  "variant": "auto",
+  "diagnostic_only": true,
+  "official_pass_credit": false,
+  "gpu_used": 0,
+  "library_sha256": "88e4e34e938e5bfccbabec460cfdbef8c283cbeb4a58476267d0f89b0cb888d0",
+  "original_pow_all64_bitwise": true,
+  "original_inverse_all64_bitwise": true,
+  "rows": [
+    {
+      "name": "positive_tail_0",
+      "n": 0,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_1",
+      "n": 1,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_15",
+      "n": 15,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_16",
+      "n": 16,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_17",
+      "n": 17,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_31",
+      "n": 31,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_32",
+      "n": 32,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_33",
+      "n": 33,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_48",
+      "n": 48,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_63",
+      "n": 63,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_64",
+      "n": 64,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_65",
+      "n": 65,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_127",
+      "n": 127,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_128",
+      "n": 128,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_129",
+      "n": 129,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_4096",
+      "n": 4096,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_4097",
+      "n": 4097,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_32769",
+      "n": 32769,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "positive_tail_65536",
+      "n": 65536,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "negative_integer_exponents",
+      "n": 1025,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "exceptional_values",
+      "n": 129,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    },
+    {
+      "name": "original_rope_64",
+      "n": 64,
+      "unequal_excluding_nan_payloads": 0,
+      "nan_locations_equal": true,
+      "first": null
+    }
+  ],
+  "passed": true
+}

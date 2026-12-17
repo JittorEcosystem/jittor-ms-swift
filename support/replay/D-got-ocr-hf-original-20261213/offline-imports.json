@@ -1,0 +1,15 @@
+{
+  "GPU_used": 0,
+  "original_node_collected": true,
+  "BF16_owned_constructor_pass": true,
+  "transformers": "5.13.0",
+  "transformers_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/__init__.py",
+  "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+  "packages": {
+    "numpy": "2.3.5",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "accelerate": "1.16.0",
+    "pytest": "7.4.4"
+  }
+}

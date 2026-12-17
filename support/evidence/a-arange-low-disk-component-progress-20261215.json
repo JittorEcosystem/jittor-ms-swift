@@ -1,0 +1,94 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "Public arange component validation only; original GPTQ model L2 remains open",
+  "Native": {
+    "Step": "265729.0",
+    "GPU_count": 1,
+    "node": "cscg-qh06",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "GPU_UUID": "GPU-512507f1-db1c-3f95-b2c0-081a7f1f1780",
+    "cases": 32,
+    "skips": 0,
+    "genuine": true,
+    "Jittor_imported": false,
+    "raw_result_SHA256": "618de82c20c38d431a77d61c521fc2e549dbd17707553da36596bac0c962e7e0",
+    "raw_manifest_SHA256": "bc9b21d45c1f16cc1636b4b8acd6f8b9d38294acd41646e55850cc614b6bf7de"
+  },
+  "Candidate_CPU": {
+    "scope": "Source CPU regression only, not CPU-only official acceptance",
+    "host": "Mac ARM64",
+    "baseline": "6bdefc37ec5025c474d2840c4575914c53b26ad8",
+    "required_Mac_binding_fix": "bb7bd8835f5e80e6007bcdbcadaec7c34c7a61cc",
+    "same_Python_arange_files_as_GPU_spec": true,
+    "source_files_SHA256": {
+      "compat/torch/installers/factories.py": "dee04c56702c35fa1f64c612c2fd1e9ee3913d7794ed628807cccbfa35039beb",
+      "compat/tests/torch/test_factory_redundant_cast.py": "9bcb4145fd025c7f81f3ae8e3dca09c4e5caf143a942f4c37abec5a230e03411",
+      "compat/tests/torch/test_torch_compat_dtype.py": "a0595699993a6c0d0a5fa38f346fbaf777cb9b1e175d4517600f713837d07d4f"
+    },
+    "passed": 88,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "Junit_SHA256": "7241440c42df6747859eaa322111f51f42f0bf07f58588c8b33c9d2b9c20b91d",
+    "console_SHA256": "5d9f68b8390d855744ecce899e251469a96494a10fdf27650d58a8c5a33fc84a",
+    "official_acceptance": false,
+    "GPU_count": 0,
+    "exact_C9_GPU_validation_pending": true,
+    "adjacent_dtype_file": {
+      "passed": 31,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "Junit_SHA256": "b7f124c5993fd6f1c4d1ce31e99ee5d4643ae69595503d5ea5bd6d34cc3e4f1d"
+    },
+    "native_frontend_boundary_probe": {
+      "native_Jittor_arange_dtype": "int32",
+      "public_Torch_arange_dtype": "int64",
+      "exact_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "fallback_count": 0,
+      "console_SHA256": "51d6ef8298c97b1040f5a7ff51d8c4c6b68156fbd8332267ca3718e6a719a067"
+    },
+    "execution_count_not_unique": 119,
+    "unique_tests": 118,
+    "overlap": "TestConstructorDtype::test_arange_dtype appears in both runs"
+  },
+  "Candidate_CUDA": {
+    "old_Step": "265697.0",
+    "old_GPU_count": 1,
+    "old_state": "FAILED1:0",
+    "old_first_error": "Evidence pytest hook signature r instead of report before collection",
+    "old_component_tests_executed": 0,
+    "new_Job": "266440",
+    "new_Step": null,
+    "GPU_requested": 1,
+    "actual_GPU_count": null,
+    "state": "PENDING Priority",
+    "plugin_registration_pass": true,
+    "source_production_unchanged": true
+  },
+  "source_publication": "NOT_YET: Candidate CUDA regressions pending",
+  "official_acceptance": false,
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "CPU_complete": 14,
+  "CPU_total": 22,
+  "checkpoint_bytes": 0,
+  "model_downloads": 0,
+  "persistent_space_latest": {
+    "available_human": "4.8GiB",
+    "SFT_required_GiB": 18,
+    "decision": "Defer SFT with unchanged guards; model-free CUDA component validation continues"
+  },
+  "goal_interface": {
+    "status": "blocked",
+    "execution": "Continuing under explicit user resume",
+    "resume_api_supported": false
+  }
+}

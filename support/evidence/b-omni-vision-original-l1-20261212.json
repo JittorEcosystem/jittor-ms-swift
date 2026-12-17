@@ -1,0 +1,114 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "Qwen/Qwen2.5-Omni-7B",
+  "model_revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "Native_step": "256447.0",
+  "Native_reference_reused": true,
+  "candidate_step": "258356.4",
+  "candidate_root_and_step_state": "COMPLETED0:0",
+  "GPU_count_each": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_GPU_UUID": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
+  "candidate_source_tree": "1130e5454c7f0dcbe5a126a1ed0b5026c807625d",
+  "candidate_source_tree_kind": "unpublished core/compat repair snapshot; Git tree object, not an installable source commit",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "Native_torch": "2.13.0+cu130",
+  "candidate_torch": "2.0.2",
+  "transformers_each": "4.56.2",
+  "original_request_max_tokens": 128,
+  "original_request_temperature": 0,
+  "original_request_seed": 42,
+  "default_and_jinja_both_complete": true,
+  "input_token_lengths": [
+    20,
+    771,
+    20,
+    771
+  ],
+  "generated_token_lengths": [
+    9,
+    25,
+    9,
+    25
+  ],
+  "all_four_input_ID_sequences_match_Native": true,
+  "all_four_generated_ID_sequences_match_Native": true,
+  "all_four_generated_texts_match_Native": true,
+  "parameter_dtype_groups": {
+    "thinker/bfloat16": {
+      "parameters": 1346,
+      "elements": 8931813888,
+      "bytes": 17863627776
+    },
+    "talker/bfloat16": {
+      "parameters": 293,
+      "elements": 1351360256,
+      "bytes": 2702720512
+    },
+    "token2wav/float32": {
+      "parameters": 808,
+      "elements": 449051264,
+      "bytes": 1796205056
+    }
+  },
+  "all_original_audio_modules_retained": true,
+  "all_original_parameters_physical_CUDA0": true,
+  "all5weight_shards_loaded": true,
+  "original_assertions_and_function_and_helpers_unchanged": true,
+  "model_constructor_kwargs_overridden": false,
+  "forward_hooks_installed": false,
+  "runtime_math_overrides": false,
+  "product_source_scope": "Public device/metadata/dtype source repairs are present in a frozen integration snapshot. This record does not publish all repairs or certify the default installation.",
+  "parameter_value_bitwise_comparison_granted": false,
+  "original_pytest_each": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_fallback_count": 0,
+  "L1_official_assertions_passed": true,
+  "numerical_L2_granted": false,
+  "L3_granted": false,
+  "L4_granted": false,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "additional_cuda_l1_count_delta": 1,
+  "aggregate_full_count_delta": 0,
+  "L2_L3_L4_count_delta": 0,
+  "prior_official_failures_retained": [
+    "256664.1",
+    "256684.4",
+    "257912.4",
+    "258313.4"
+  ],
+  "new_grid_factory_component": {
+    "candidate_before": "258356.1",
+    "candidate_before_tests": 19,
+    "candidate_before_failures": 5,
+    "Native": "258356.2",
+    "candidate_after": "258356.3",
+    "passed_each": 19,
+    "skipped_each": 0,
+    "fallback_after": 0
+  },
+  "archive": {
+    "files": 74,
+    "bytes": 1285728,
+    "all_file_SHA256_verified": true
+  },
+  "sampled_process_peak_MiB": 22658,
+  "peak_scope": "context-inclusive sampled lower bound, not an exact transient peak or L4",
+  "raw_evidence_storage": "outside source repository",
+  "receipt_SHA256": {
+    "candidate_runtime": "f938d164e3d70b4be3db5445666f72f5f46723c8c08d07da4cf4bf3fd6a24914",
+    "candidate_JUnit": "aae9cb3bff5ed2386626457ca5c802d818e52cd0238b178bc46c1f504255a125",
+    "Native_runtime": "110b747b3ecf77fbc0e6fa282e52d0152ebd3187d5c63ac035ba4da776202971",
+    "Native_JUnit": "c19df3cdc548fe7d100db43737353bad15852842ba6f5cc7271bf1b600ddc542",
+    "candidate_parameter_inventory": "9a78d39f419083f4eb171e98eb6f90c4e6d5599b6d082cbab9a29020f7c92b53"
+  }
+}

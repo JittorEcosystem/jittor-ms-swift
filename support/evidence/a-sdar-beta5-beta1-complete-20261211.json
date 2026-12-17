@@ -1,0 +1,142 @@
+{
+  "utc": "2026-12-11T13:13:43.655115+00:00",
+  "kind": "combined applicable-original-stage acceptance audit; no new GPU execution",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "upstream_test_SHA256": "d09fcb1911b31a17385ab42cfb64a3e91fe7993a8755d494a3edfea0bf96f0c4",
+  "advantage_SHA256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+  "nodes": [
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+      "L1": {
+        "status": "PASS",
+        "Step": "253799.0",
+        "both_backends_setup_call_teardown_pass": true
+      },
+      "L2": {
+        "status": "PASS",
+        "Step": "253799.0",
+        "actual_input_arrays_equal": true,
+        "input_requires_grad": {
+          "student": false,
+          "teacher": false,
+          "mask": false
+        },
+        "loss_requires_grad": false,
+        "parameters_and_buffers": "none: original calls stateless function",
+        "gradient_requirement": "No differentiable original input/output graph; no original backward call. Do not add a new gradient workload as a prerequisite.",
+        "actual_loss_and_four_metrics_maxabs": 0.0,
+        "atol": 1e-05,
+        "rtol": 1e-05
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Pure function reference check; no optimizer, training trajectory or checkpoint"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "256106.0",
+        "GPU_count": 1,
+        "comparison": {
+          "candidate_median_seconds": 0.001404786016792059,
+          "candidate_over_native_median_ratio": 2.6920818523598458,
+          "candidate_over_native_peak_ratio": 0.6435395021267694,
+          "candidate_peak_allocated_bytes": 4725248,
+          "contract_sha256": "6eb319b15641aa70d5378e77405406a9e42f54acb4795d61d9bb07a163ef4e0f",
+          "memory_pass": true,
+          "native_median_seconds": 0.0005218214355409145,
+          "native_peak_allocated_bytes": 7342592,
+          "numerical_comparison": "pass",
+          "peak_threshold": 2.0,
+          "target": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta only; exact pinned gate_beta=5.0 token-mean; missing L4 independent native companion",
+          "time_pass": true,
+          "time_threshold": 3.0
+        }
+      },
+      "applicable_original_levels_complete": true,
+      "default_installation_certified": false
+    },
+    {
+      "node_id": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+      "L1": {
+        "status": "PASS",
+        "Step": "253799.0",
+        "both_backends_setup_call_teardown_pass": true
+      },
+      "L2": {
+        "status": "PASS",
+        "Step": "253799.0",
+        "actual_input_arrays_equal": true,
+        "input_requires_grad": {
+          "student": false,
+          "teacher": false,
+          "mask": false
+        },
+        "loss_requires_grad": false,
+        "parameters_and_buffers": "none: original calls stateless function",
+        "gradient_requirement": "No differentiable original input/output graph; no original backward call. Do not add a new gradient workload as a prerequisite.",
+        "actual_loss_and_four_metrics_maxabs": 0.0,
+        "atol": 1e-05,
+        "rtol": 1e-05
+      },
+      "L3": {
+        "status": "N/A",
+        "reason": "Pure function reference check; no optimizer, training trajectory or checkpoint"
+      },
+      "L4": {
+        "status": "PASS",
+        "Step": "256106.0",
+        "GPU_count": 1,
+        "comparison": {
+          "candidate_median_seconds": 0.0012527084909379482,
+          "candidate_over_native_median_ratio": 2.7454674601141593,
+          "candidate_over_native_peak_ratio": 0.6435395021267694,
+          "candidate_peak_allocated_bytes": 4725248,
+          "contract_sha256": "f8fd9fdc77cff75acccf69aa7f90c78213d5cdd552ace6159e3679333d11b1cb",
+          "memory_pass": true,
+          "native_median_seconds": 0.0004562824033200741,
+          "native_peak_allocated_bytes": 7342592,
+          "numerical_comparison": "pass",
+          "peak_threshold": 2.0,
+          "target": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta only; exact pinned gate_beta=1.0 token-mean; missing L4 companion",
+          "time_pass": true,
+          "time_threshold": 3.0
+        }
+      },
+      "applicable_original_levels_complete": true,
+      "default_installation_certified": false
+    }
+  ],
+  "GPU_original_acceptance_added": 2,
+  "old_level_counts_duplicated": false,
+  "diagnostic256155_counted_as_pass": false,
+  "other_nodes_granted_by_shared_operator": false,
+  "raw_capture_SHA256": {
+    "torch": "791ae8e4125547e4a06d7aece038ea99fd11bf58a011361a13b9a02fe5801536",
+    "jittor": "39840fdc2aa0cbb6df50f9e1d7bc2a3c4576ea4b826c1410eca8df9999b3a09b"
+  },
+  "source_specific_L4_receipt_SHA256": "42471bc86d07a8e3eda975b6fc81b3eaf50b459ebcd6a454eb23bc390811008f",
+  "no_new_jobs": true,
+  "limitations": [
+    "Only the two exact original no-grad token-mean cases are accepted in the frozen-input/public-Core20a override configuration.",
+    "L4 remains its frozen64x2048 beta5/beta1 companion workload; not a claim for every input or loss variant.",
+    "Other SDAR nodes and the old seqsum norm failure remain in their own scopes.",
+    "No default-installation or full-library certification."
+  ],
+  "external_combined_audit_SHA256": "4021f029fb515223422cbd5d5924299e0c343d0c68022522679ed5a30d06c37b",
+  "candidate_fallback_before_after": [
+    0,
+    0
+  ],
+  "prior_original_returns_evidence": "a-sdar-beta-modes-return-metrics-20261210.json",
+  "current_source_L4_evidence": "a-sdar-current-paired-l4-20261211.json",
+  "accepted_GPU_count_A_before": 36,
+  "accepted_GPU_count_A_after": 38,
+  "remaining_GPU_scope_before": 72,
+  "remaining_GPU_scope_after": 70,
+  "collected_A_unchanged": 141,
+  "collection_pending_A_unchanged": 5,
+  "CPU_only_retested": false,
+  "accepted_level_counts_changed": false,
+  "default_installation_certified": false
+}

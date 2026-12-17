@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "node_id": "tests/export/test_quant.py::test_lora_merge_export_minimal",
+  "upstream_swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "accepted_scope": "current original-config Native first optimizer/scheduler-step reference qualification only",
+  "step": "269884.0",
+  "GPU_count": 1,
+  "device": "RTX 4090",
+  "GPU_UUID": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+  "original_max_steps": 2,
+  "intentional_stop_global_step": 1,
+  "original_optimizer": "adamw_torch_fused",
+  "Native_git": "cf30153c4c131c8164ee7798e5022d810682e2cb",
+  "Native_C_SHA256": "819a187ea3b1f4d781200fe73fba3264689835d2285f7e6d10b986257a802dce",
+  "transformers": "4.56.2",
+  "peft": "0.19.1",
+  "accelerate": "1.16.0",
+  "numpy": "1.26.4",
+  "own_controls": "plain-before / observer / plain-after; endpoints bitwise and original identity/RNG equal",
+  "adapter_parameters": 336,
+  "adapter_F32_elements": 4399104,
+  "preclip_gradients": 336,
+  "postclip_gradients": 336,
+  "Adam_complete_states": 336,
+  "Adam_step": 1,
+  "actual_loss": 0.9942354559898376,
+  "actual_clip_norm": 8.554240226745605,
+  "firststep_used_LRs": [
+    0.0001,
+    0.0001
+  ],
+  "post_scheduler_LRs": [
+    5e-05,
+    5e-05
+  ],
+  "gradient_diagnostics": {
+    "postclip": {
+      "count": 336,
+      "F64_norm": 0.9999999572839893,
+      "A_zero_tensors": 168
+    },
+    "preclip": {
+      "count": 336,
+      "F64_norm": 8.554240737379823,
+      "A_zero_tensors": 168
+    }
+  },
+  "diagnostic_F32_clip_recipe_bitdiff": 0,
+  "saved_gradient_checkpointing": true,
+  "effective_Trainer_gradient_checkpointing": false,
+  "original_Swift_GC_route_unchanged": true,
+  "prior_firstdropout_raw_bitwise_equal": true,
+  "raw_archive_SHA256": "a77e4c9e635eac01dc2e9b7c357c0df7eb9c7699775acf4feaff7f2deadc3227",
+  "raw_archive_bytes": 65406238,
+  "server_independent_audit_SHA256": "43fd16f462c0516554a9cf63dce31a386aa9bfcdb4a34453b2983d54c2a395ae",
+  "persistent_gold_manifest_SHA256": "9a5ab197ae77a85eaac366e8775849755dc93ae85b8c6c4b8ded8943203e9dd2",
+  "candidate_firstupdate_executed": false,
+  "logits_captured": false,
+  "new_complete_official_nodes": 0,
+  "new_unique_L1": 0,
+  "whole_L2_pass": false,
+  "L3_pass": false,
+  "L4_pass": false,
+  "default_install_certified": false,
+  "prior_L1_unchanged": true,
+  "old_reference_scope": "234614 retains partial diagnostic scope; optimizer adamw_torch differs from current adamw_torch_fused",
+  "full_training_merge_export_accepted": false,
+  "timing_and_peak_scope": "88 seconds and whole-card 1756MiB sampled peak are scheduling evidence only, not L4"
+}

@@ -1,0 +1,169 @@
+{
+  "step": "261076.0",
+  "actual_gpus": 1,
+  "GPU_UUID": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+  "device": "NVIDIA GeForce RTX 4090",
+  "diagnostic_only": true,
+  "official_acceptance_credit": false,
+  "original_max_tokens": 4096,
+  "actual_input_tokens": 933,
+  "input_ids_exact_native": true,
+  "intentional_stop_after_original_prefill": true,
+  "diagnostic_pytest_exit": 1,
+  "records": [
+    {
+      "stage": "model-pixel_values",
+      "shape": [
+        3224,
+        1536
+      ],
+      "source_dtype": "torch.float32",
+      "values_sha256": "9ca9f5cee79ee7fc6b0962d4d5ef080dd4fe09c0a08c59f8b233f0e379efb807",
+      "different": 0,
+      "max_abs": 0.0
+    },
+    {
+      "stage": "model-input_ids",
+      "shape": [
+        1,
+        933
+      ],
+      "source_dtype": "torch.int64",
+      "values_sha256": "58ef3c38631aace018e4ecb159af46e978938a131c8fc48d44b44f92fd00ab55"
+    },
+    {
+      "stage": "model-image_grid_thw",
+      "shape": [
+        1,
+        3
+      ],
+      "source_dtype": "torch.int64",
+      "values_sha256": "7a6552b985c23532fe5ba5c46f776a1a6ce0370fc9baec664ac0c0993b729731"
+    },
+    {
+      "stage": "vision-patch-input",
+      "shape": [
+        3224,
+        1536
+      ],
+      "source_dtype": "torch.bfloat16",
+      "values_sha256": "4d5afd4b4b05376f354f40d3dd31b444cb81c050ce7cb18c28b8c16926fa0940",
+      "different": 0,
+      "max_abs": 0.0
+    },
+    {
+      "stage": "vision-patch-output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "values_sha256": "9d4edd858f2b86df594372b2bb48ca08c84a378d8c8135be6a926f98fe8799b8",
+      "different": 307,
+      "max_abs": 0.015625
+    },
+    {
+      "stage": "vision-rotary-input",
+      "shape": [
+        3224,
+        2
+      ],
+      "source_dtype": "torch.int32",
+      "values_sha256": "3cf4c6190f5ea87d40581828136da16af25b0733aa4233c8fbf4511e65cc7855"
+    },
+    {
+      "stage": "vision-rotary-output",
+      "shape": [
+        3224,
+        32
+      ],
+      "source_dtype": "torch.float32",
+      "values_sha256": "0fa62684bda6cf4ed495cec36088238ca6b2a50f8936e41d206649cc571c7e29"
+    },
+    {
+      "stage": "vision-rotary-inv_freq",
+      "shape": [
+        16
+      ],
+      "source_dtype": "torch.float32",
+      "values_sha256": "9cc63b858a37a16bf14e559754d6fee5f50ae74aabfce29fec9097b70902849c"
+    },
+    {
+      "stage": "vision-block0-input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "values_sha256": "562ed73681faddde5460654615c8f47a2905e9aa7c4e86eb9a1fcbc0d0d51073",
+      "different": 325,
+      "max_abs": 0.015625
+    },
+    {
+      "stage": "vision-block0-output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "values_sha256": "8816c9c0be0aaf24530438de55c07993a4cc9d76175c31dd0a3f0c74fde21ffb",
+      "different": 1142899,
+      "max_abs": 0.03125
+    },
+    {
+      "stage": "first-logits",
+      "shape": [
+        1,
+        248320
+      ],
+      "source_dtype": "torch.bfloat16",
+      "values_sha256": "1b00f46f04ad5166dc9027241f91815782313c8d955564f9857a6f05339e3ff1",
+      "different": 230596,
+      "max_abs": 0.1875
+    }
+  ],
+  "first_token_top8": [
+    [
+      19479,
+      22.125
+    ],
+    [
+      550,
+      21.5
+    ],
+    [
+      99936,
+      17.875
+    ],
+    [
+      13962,
+      15.375
+    ],
+    [
+      2,
+      14.0
+    ],
+    [
+      794,
+      13.5
+    ],
+    [
+      760,
+      13.25
+    ],
+    [
+      16,
+      12.5
+    ]
+  ],
+  "expected_native_token": 19479,
+  "fallback": 0,
+  "parameter_devices": {
+    "cuda:0": 473
+  },
+  "parameter_dtypes": {
+    "torch.bfloat16": 473
+  },
+  "patch_weight_dtype": "torch.bfloat16",
+  "source_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17"
+}

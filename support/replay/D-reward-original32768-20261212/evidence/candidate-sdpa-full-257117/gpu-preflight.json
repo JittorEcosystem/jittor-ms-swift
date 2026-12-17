@@ -1,0 +1,10 @@
+{
+  "name": "NVIDIA GeForce RTX 4090",
+  "total_MiB": 24564,
+  "free_MiB": 24080,
+  "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+  "step": "257117.0",
+  "physical_gpu": "6",
+  "required_free_MiB": 18432,
+  "actual_gpus": 1
+}

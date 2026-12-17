@@ -1,0 +1,15 @@
+# Group A classification-mask observer first error
+
+[Machine record](a-cls-mask-first-error-20261212.json). Actual **257893.0, qh06, one RTX4090**, FAILED/1:0. Environment bootstrap passed. The first2x54x1536 BF16 no-grad case failed observer fidelity before any Native/Jittor model-numerical acceptance.
+
+Baseline/observed/baseline outputs and final CPU RNG states are identical. CUDA RNG states differ. Independent SHA256 reconstruction using the original public snapshot encoding matches baseline offset165888 and observed offset497664(3x). Both actual mask-return events come from original Dropout.execute. Masks were not inferred from zero input/output, and no production dropout-math defect is attributed.
+
+Source shows the second matching invocation of the same standalone top-level no-grad module attempts default automatic replay. Original LoRA dropout is nested; this probe context is not equivalent. Retained mask graphs may materialize random work from refused capture, requiring GPU verification. Task-onlyv3 gives each arm a fresh identical stateless Dropout, preserving default replay flags, originalp/shapes/dtype/RNG restore, and exact output/gradient/RNG equality. It additionally requires no replay creation. Production code and original tests are unchanged.
+
+Subsequent **257962.0, qh13, one RTX 4090, COMPLETED/0:0** passed four isolated BF16 cases with byte-identical outputs, applicable gradients and CPU/CUDA RNG states; fallback was zero. This certifies only the isolated observer cases, not real training.
+
+The real first microstep **258328.0, qh04, one RTX 4090, FAILED/1:0** captured all 196 original-forward and 196 checkpoint-recompute masks. Actual Dropout inputs were float32; each module reproduced its own checkpoint mask. Baseline/observed logits, model loss, Trainer loss and 197 gradients matched exactly; 196 LoRA_B gradients and final CUDA RNG states differed. All 88,220,434 bytes of evidence were archived inside the allocation with per-file SHA256 verification. Full-training observer fidelity still failed; official L2 remains unpassed.
+
+Independent reconstruction of the public RNG encoding gives baseline offset 54,966,272 versus observed 54,964,224, a difference of 2,048. The first cuDNN support probe creates two random placeholders although its support interface reads only metadata, accounting for the extra consumption. The minimal source fix replaces those placeholders with zeros while preserving shape, dtype, device and support decisions. Attention/Dropout mathematics and tolerances are unchanged. Frozen source commit `aac680cfa6941e2beea08ee1b2ae6b90cb9b2417` is not yet published or CUDA-verified for this repair.
+
+Repair Job **258462** requests one RTX 4090 and remains pending on Priority. It first verifies old consumption of 2,048 versus fixed consumption of zero, then runs two permanent regressions, existing math regressions and the real microstep. There is no actual Step or new pass yet. Historical failures remain; complete 42 and remaining 66 are unchanged.

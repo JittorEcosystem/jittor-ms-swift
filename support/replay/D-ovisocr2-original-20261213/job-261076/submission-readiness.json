@@ -1,0 +1,43 @@
+{
+  "ready": true,
+  "CPU_import_and_original_collection_passed": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "requested_gpus": 1,
+  "native_original_step_reused": "255065.0",
+  "source_files": {
+    "test_vision_original.py": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5",
+    "original_driver.py": "8d5d541e44f1ffd8883870487c251a428713e80c24d64fdd4d009db9c15ff342",
+    "run_original_observed.py": "ce985d87d15b120c6299c2a09d2d79eed63f2f7ff3e9d903d1fc01b9f4463837",
+    "probe_first_prefill.py": "cfbc571f77cb75b2245291fbed2227a5129293d7284adb634b5af271687a416a",
+    "assets-reverified.json": "c0e9a7ecfc35eb22485b3f1ab7dd9cb7130d25ef0442a13f52105b6ba563db78",
+    "canonical_resize_worker.py": "bca462a7575f75c761d5222ac7f343f158df1136bc7a31b85743f21b1a514519",
+    "install_torch_checks.py": "170a82202d3449ca63b718b3e773ff69db5e9e56a41fadbee5bbd5f61d8a48f9",
+    "preflight_gpu_runtime.py": "18d87e52059b6b4a9d4bd0792d7fd2d1e23bf688ff5d21b7e0b66f269f6d0213",
+    "save_runtime_cache.py": "60b7e3ede0190c66fc9391b58d3eb6d1e034ed0f11f566ef36d5a1a6fc25a9ca",
+    "run_gpu_step.sh": "eca378d11910fba15ed293b890f5ca46d1c152d72f6f086f22b40207fbe67713",
+    "run_single_gpu.sbatch": "c91324ada7cf81191a5b6ae4c72adda35ad4d08b47c84642873095bb491aecbd"
+  },
+  "core_identity": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/ovisocr2-extra-20261213/r1-reuse-got-r17/source-identity-r17.json",
+  "core_identity_sha256": "3cb92587b1e0dfbd7d26634ed6c698a3b11edccdfaa2f21502e7b560af1001e9",
+  "original_max_tokens": 4096,
+  "native_original_peak_allocated_bytes": 1863242752,
+  "minimum_free_GPU_bytes": 8589934592,
+  "minimum_node_scratch_bytes": 21474836480,
+  "minimum_persistent_free_bytes": 1073741824,
+  "core_unchanged_from_accepted_GOT_r17": true,
+  "source_fingerprint": "52084f57e66d",
+  "GPU_checks_remaining": [
+    "Actual1RTX4090/runtime13/free8GiB",
+    "Same original input first-prefill only;trace prior vision boundaries and compare Native first token19479;diagnostic no original credit",
+    "On gate pass run complete unchanged4096-token original in same allocation"
+  ],
+  "scheduling": {
+    "maximum_minutes": 40,
+    "minimum_minutes": 20,
+    "native_warm_case_seconds": 17.112,
+    "reason": "Reuse compatible accepted CUDA framework cache;new Qwen3.5/vision operator products may still compile on GPU host.No performance claim."
+  },
+  "seed_sha256": "d9731807b1282c7d18b9c819b2944fd8cb516bd40caa6eda2e8079d1ca5c5788",
+  "seed_bytes": 55229732,
+  "cache_bootstrap_sha256": "53ed402143eba7641609c2d1b6518ad5fb7f5c292064476d64d5876d7ee9cfa8"
+}

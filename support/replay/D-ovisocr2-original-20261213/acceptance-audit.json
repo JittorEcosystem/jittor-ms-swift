@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "acceptance_level": "L1 original official CUDA",
+  "candidate_step": "261076.0",
+  "native_step_reused": "255065.0",
+  "candidate_junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "native_junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "actual_gpus": 1,
+  "GPU_UUID": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+  "parameters_cuda_BF16": 473,
+  "original_max_tokens": 4096,
+  "original_assertion_characters": 480,
+  "original_full_OCR_assertion_exact": true,
+  "actual_output_sha256": "16167ca4fac07a074ecf090049d2968a46c69cb257e6cd88f3ffc4a39f6342d2",
+  "actual_input_tokens": 933,
+  "input_ids_exact_native": true,
+  "peak_allocated_bytes": 1861766144,
+  "fallback": 0,
+  "recorded_private_profile": true,
+  "default_installation_certified": false,
+  "full_model_numerical_L2": false,
+  "L3_applicable": false,
+  "L4_required": false,
+  "diagnostic_note": "The intentional prefill stop is not an official pass. Nonzero intermediate differences remain; only unchanged original functional assertions are accepted."
+}

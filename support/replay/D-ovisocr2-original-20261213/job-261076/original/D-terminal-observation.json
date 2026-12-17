@@ -1,0 +1,24 @@
+{
+  "step": "261076.0",
+  "pytest_exit": 0,
+  "actual_gpus": 1,
+  "GPU_UUID": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+  "device": "NVIDIA GeForce RTX 4090",
+  "calls": [
+    {
+      "responses": [
+        "<think>\n\n</think>\n\n<img src=\"images/bbox_47_38_89_90.jpg\" />\n\n## 简介\n\nSWIFT支持250+ LLM和35+ MLLM（多模态大模型）的训练、推理、评测和部署。开发者可以直接将我们的框架应用到自己的Research和生产环境中，实现模型训练评测到应用的完整链路。我们除支持了PEFT提供的轻量训练方案外，也提供了一个完整的Adapters库以支持最新的训练技术，如NEFTune、LoRA+、LLaMA-PRO等，这个适配器库可以脱离训练脚本直接使用在自己的自定流程中。\n\n为方便不熟悉深度学习的用户使用，我们提供了一个Gradio的web-ui用于控制训练和推理，并提供了配套的深度学习课程和最佳实践供新手入门。\n\n此外，我们也在拓展其他模态的能力，目前我们支持了AnimateDiff的全参数训练和LoRA训练。\n\nSWIFT具有丰富的文档体系，如有使用问题请请查看这里.\n\n可以在Huggingface space 和 ModelScope创空间 中体验SWIFT web-ui功能了。"
+      ],
+      "parameter_devices": {
+        "cuda:0": 473
+      },
+      "parameter_dtypes": {
+        "torch.bfloat16": 473
+      }
+    }
+  ],
+  "fallback": 0,
+  "channels_last_filters": false,
+  "source_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+  "original_max_tokens": 4096
+}

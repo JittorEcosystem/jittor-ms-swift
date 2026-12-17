@@ -1,0 +1,5 @@
+# Group B classification alignment: original L1 and scoped training L3
+
+Complete original L1 reuses Native253452.0/candidate254195.2. Configurations1–3 saved states are reused; fourth-config255394.2 completes the original112updates, complete checkpoints100/112 and both 200-response inference calls. All 337/337/148/336 states advance100→112 with finite, changing moments; all trainable initial/final values differ and saved parameters match live final values.
+
+Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained; the original has no every-tensor/every-subinterval bit-change assertion. L2, resume, RNG restoration, Torch interoperability and default installation remain uncertified; source is unpublished3305/C617. Only one L3 is added; existing L1 and complete nodes are not counted again. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md) and the [machine receipt](../support/evidence/b-cls-alignment-original-l1-20261211.json). [中文](validation-b-cls-alignment-l1-20261211.md).

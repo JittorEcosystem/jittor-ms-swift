@@ -1,0 +1,75 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "configuration": "Explicit CUDA device fixture; original source, model, precision, algorithm and assertions retained.",
+  "overall_C_goal_complete": false,
+  "results": [
+    {
+      "label": "Adapter",
+      "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward",
+      "native_step": "246938.0",
+      "jittor_step": "246984.3",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "actual_assertion_operand_device": "cuda:0",
+      "assertion_kind": "allclose",
+      "assertions_per_backend": 3,
+      "candidate_actual_source_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+      "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+      "candidate_fallback": [
+        0,
+        0
+      ],
+      "L1": "configured original functional assertions passed on both backends",
+      "L2": "original within-backend numerical assertions passed; independent raw cross-backend parity not measured",
+      "L4": "not measured; original has no performance requirement",
+      "raw_hashes": {
+        "torch": {
+          "official.json": "2cd306f3e7fc86ce8b7abd909c08c43ef5a9450eecf9e5278d597c623a08fae0",
+          "cuda-placement.jsonl": "07fcc540408d57b8552cc8dc90f7d86413ac3451946ec6e395ad80c5ac966a06",
+          "console.log": "66bcf57f83d5a1c43d74e24d828b4fa90fed544e4766762be63805e45fd8adc6"
+        },
+        "jittor": {
+          "official.json": "628aa5589e2e384e87980b45ddc9dab0b86493e1fe4623856b264cf4083453b0",
+          "cuda-placement.jsonl": "07fcc540408d57b8552cc8dc90f7d86413ac3451946ec6e395ad80c5ac966a06",
+          "console.log": "a680192a4e37a3ff822a895a04b94348d9ce5209ffcbe28827f3b871fefaf75a"
+        }
+      },
+      "fixture_sha256": "a0a1f7242090a87568681fda524c6a27536b2890437d4ec3db66a1db6a528476",
+      "fixture": "../../tools/unit_adapter_peft_cuda/adapter.py"
+    },
+    {
+      "label": "PEFT LoRA",
+      "node_id": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection",
+      "native_step": "246894.1",
+      "jittor_step": "246955.0",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "actual_assertion_operand_device": "cuda:0",
+      "assertion_kind": "isclose",
+      "assertions_per_backend": 274,
+      "candidate_actual_source_commit": "54ebc4811be472db3816185bb03e17cae02b9b05",
+      "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+      "candidate_fallback": [
+        0,
+        0
+      ],
+      "L1": "configured original functional assertions passed on both backends",
+      "L2": "original within-backend numerical assertions passed; independent raw cross-backend parity not measured",
+      "L4": "not measured; original has no performance requirement",
+      "raw_hashes": {
+        "torch": {
+          "peft-lora-official.json": "9801e32d88aa77ce716ef3841e66aa9ca78d555b90d2dc31e5a955749384c01c",
+          "peft-lora-placement.jsonl": "4d0a38898e0d810793a6a2d26788c651264e1d242ca00a5d9ee0084fd0a94a32",
+          "peft-lora-console.log": "8624b9f44a591a771ffb90e6f8e8e6111352b793970acd181e7effb516f704f7"
+        },
+        "jittor": {
+          "official.json": "62644d15d0b660eb0b4f62d07e66c9fe2dcbd7856fe8ec9c4d6911b6b7ef918b",
+          "cuda-placement.jsonl": "4d0a38898e0d810793a6a2d26788c651264e1d242ca00a5d9ee0084fd0a94a32",
+          "console.log": "ca4eddd1193c9e0a974e82d33ce315f87541633adc53149559a4f6678c946427"
+        }
+      },
+      "fixture_sha256": "a82fb12a0d2084e0020f55a1155e0f7b41a70dde2849a8494b8af57f2813ebf9",
+      "fixture": "../../tools/unit_adapter_peft_cuda/peft.py"
+    }
+  ]
+}

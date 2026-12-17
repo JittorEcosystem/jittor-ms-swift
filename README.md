@@ -12,7 +12,7 @@
 |---|---|
 | ms-swift | 4.5.2（固定官方提交） |
 | Jittor / jittor-compat | 2.0.2 |
-| Transformers / PEFT / Accelerate | 4.57.6 / 0.17.1 / 1.10.1 |
+| Transformers / PEFT / Accelerate | 4.56.2 / 0.17.1 / 1.10.1 |
 | TRL | 0.26.2（独立配方） |
 | 本集成包 | 2.0.0.dev1（开发版） |
 
@@ -20,7 +20,7 @@
 REAL 的 [RTX 4090 实测与暂停记录](docs/cuda-evidence/real-4090-run.md) 已公开。REAL 和 FIPO 因 48 小时运行预算不足，暂缓全量验证。
 
 **HW / Ascend：19 项官方任务直接复用，另有 1 项 Ollama 导出流程；新仓对应测试仍待核。** 原配置、源码版本及剩余缺口见[HW 状态与交接](docs/legacy-ascend-hw-handover.md)和[复用证据索引](support/ascend-direct-reuse.json)。646 个无法找回的历史条目继续保留为缺失。
-缓存数据集 CUDA 的单项运行记录见[限定配置验证](docs/cached-dataset-runtime.md)；不改变总体硬件支持状态或当前 507742d pin。
+缓存数据集 CUDA 的单项运行记录见[限定配置验证](docs/cached-dataset-runtime.md)；不改变总体硬件支持状态或当前 77236a pin。
 
 ## 开始使用
 

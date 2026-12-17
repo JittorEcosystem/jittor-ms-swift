@@ -1,0 +1,688 @@
+{
+  "node_id": "tests/train/test_embedding.py::test_embedding",
+  "Job": "267216",
+  "Step": "267216.0",
+  "GPU_count": 1,
+  "allocation": {
+    "job": "267216",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "4",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "state": "INDEPENDENT_NATIVE_ORIGINAL_L1_L3_AUDIT_PASS",
+  "official_whole_node_acceptance": false,
+  "Native_original_L1_L3_ready": true,
+  "Candidate_original_pending": true,
+  "L2_pass": false,
+  "L4_pass": false,
+  "microsteps": 437,
+  "updates": 110,
+  "checkpoint_steps": [
+    5,
+    10,
+    15,
+    20,
+    25,
+    30,
+    35,
+    40,
+    45,
+    50,
+    55,
+    60,
+    65,
+    70,
+    75,
+    80,
+    85,
+    90,
+    95,
+    100,
+    105,
+    110
+  ],
+  "checkpoint_files_bytes": 1341900181,
+  "evidence_files": 35,
+  "evidence_bytes": 19745499,
+  "Flash_calls": {
+    "fwd": 616,
+    "bwd": 0,
+    "varlen_fwd": 34328,
+    "varlen_bwd": 12236
+  },
+  "independently_verified_optimizer_step_counters": true,
+  "finite_training_logs": [
+    {
+      "loss": 0.01754034,
+      "grad_norm": 0.37289146,
+      "learning_rate": 9.998e-05,
+      "epoch": 0.01,
+      "global_step/max_steps": "1/110",
+      "elapsed_time": "6s",
+      "remaining_time": "11m 47s",
+      "memory(GiB)": 1.25,
+      "train_speed(s/it)": 6.487562
+    },
+    {
+      "loss": 0.00502631,
+      "grad_norm": 0.04792063,
+      "learning_rate": 9.949e-05,
+      "epoch": 0.05,
+      "global_step/max_steps": "5/110",
+      "elapsed_time": "11s",
+      "remaining_time": "4m 1s",
+      "memory(GiB)": 1.28,
+      "train_speed(s/it)": 2.294731
+    },
+    {
+      "loss": 0.00294628,
+      "grad_norm": 0.03002462,
+      "learning_rate": 9.797e-05,
+      "epoch": 0.09,
+      "global_step/max_steps": "10/110",
+      "elapsed_time": "21s",
+      "remaining_time": "3m 27s",
+      "memory(GiB)": 1.29,
+      "train_speed(s/it)": 2.073717
+    },
+    {
+      "loss": 0.00311431,
+      "grad_norm": 0.04451641,
+      "learning_rate": 9.548e-05,
+      "epoch": 0.14,
+      "global_step/max_steps": "15/110",
+      "elapsed_time": "30s",
+      "remaining_time": "3m 9s",
+      "memory(GiB)": 1.29,
+      "train_speed(s/it)": 1.986578
+    },
+    {
+      "loss": 0.00261262,
+      "grad_norm": 0.01608525,
+      "learning_rate": 9.206e-05,
+      "epoch": 0.18,
+      "global_step/max_steps": "20/110",
+      "elapsed_time": "39s",
+      "remaining_time": "2m 56s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.952162
+    },
+    {
+      "loss": 0.00168945,
+      "grad_norm": 0.02222945,
+      "learning_rate": 8.779e-05,
+      "epoch": 0.23,
+      "global_step/max_steps": "25/110",
+      "elapsed_time": "48s",
+      "remaining_time": "2m 44s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.927667
+    },
+    {
+      "loss": 0.00292168,
+      "grad_norm": 0.01181671,
+      "learning_rate": 8.274e-05,
+      "epoch": 0.27,
+      "global_step/max_steps": "30/110",
+      "elapsed_time": "57s",
+      "remaining_time": "2m 33s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.909012
+    },
+    {
+      "loss": 0.00132737,
+      "grad_norm": 0.00883682,
+      "learning_rate": 7.703e-05,
+      "epoch": 0.32,
+      "global_step/max_steps": "35/110",
+      "elapsed_time": "1m 6s",
+      "remaining_time": "2m 22s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.897562
+    },
+    {
+      "loss": 0.00128133,
+      "grad_norm": 0.01027424,
+      "learning_rate": 7.077e-05,
+      "epoch": 0.37,
+      "global_step/max_steps": "40/110",
+      "elapsed_time": "1m 16s",
+      "remaining_time": "2m 12s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.891702
+    },
+    {
+      "loss": 0.00094112,
+      "grad_norm": 0.00344355,
+      "learning_rate": 6.409e-05,
+      "epoch": 0.41,
+      "global_step/max_steps": "45/110",
+      "elapsed_time": "1m 25s",
+      "remaining_time": "2m 2s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.883507
+    },
+    {
+      "loss": 0.00124111,
+      "grad_norm": 0.00462134,
+      "learning_rate": 5.712e-05,
+      "epoch": 0.46,
+      "global_step/max_steps": "50/110",
+      "elapsed_time": "1m 34s",
+      "remaining_time": "1m 52s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.87191
+    },
+    {
+      "loss": 0.01891178,
+      "grad_norm": 0.03102741,
+      "learning_rate": 5e-05,
+      "epoch": 0.5,
+      "global_step/max_steps": "55/110",
+      "elapsed_time": "1m 43s",
+      "remaining_time": "1m 43s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.8657
+    },
+    {
+      "loss": 0.00100849,
+      "grad_norm": 0.00765289,
+      "learning_rate": 4.288e-05,
+      "epoch": 0.55,
+      "global_step/max_steps": "60/110",
+      "elapsed_time": "1m 52s",
+      "remaining_time": "1m 33s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.861087
+    },
+    {
+      "loss": 0.00138701,
+      "grad_norm": 0.0242823,
+      "learning_rate": 3.591e-05,
+      "epoch": 0.59,
+      "global_step/max_steps": "65/110",
+      "elapsed_time": "2m 0s",
+      "remaining_time": "1m 23s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.85319
+    },
+    {
+      "loss": 0.00142769,
+      "grad_norm": 0.02195161,
+      "learning_rate": 2.923e-05,
+      "epoch": 0.64,
+      "global_step/max_steps": "70/110",
+      "elapsed_time": "2m 9s",
+      "remaining_time": "1m 14s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.84697
+    },
+    {
+      "loss": 0.00381476,
+      "grad_norm": 0.00483716,
+      "learning_rate": 2.297e-05,
+      "epoch": 0.69,
+      "global_step/max_steps": "75/110",
+      "elapsed_time": "2m 18s",
+      "remaining_time": "1m 4s",
+      "memory(GiB)": 1.3,
+      "train_speed(s/it)": 1.841861
+    },
+    {
+      "loss": 0.01260035,
+      "grad_norm": 0.02196353,
+      "learning_rate": 1.726e-05,
+      "epoch": 0.73,
+      "global_step/max_steps": "80/110",
+      "elapsed_time": "2m 27s",
+      "remaining_time": "55s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.840393
+    },
+    {
+      "loss": 0.00150941,
+      "grad_norm": 0.06082453,
+      "learning_rate": 1.221e-05,
+      "epoch": 0.78,
+      "global_step/max_steps": "85/110",
+      "elapsed_time": "2m 36s",
+      "remaining_time": "46s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.838052
+    },
+    {
+      "loss": 0.00118604,
+      "grad_norm": 0.01911047,
+      "learning_rate": 7.94e-06,
+      "epoch": 0.82,
+      "global_step/max_steps": "90/110",
+      "elapsed_time": "2m 45s",
+      "remaining_time": "37s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.836104
+    },
+    {
+      "loss": 0.00088637,
+      "grad_norm": 0.01610996,
+      "learning_rate": 4.52e-06,
+      "epoch": 0.87,
+      "global_step/max_steps": "95/110",
+      "elapsed_time": "2m 54s",
+      "remaining_time": "27s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.832184
+    },
+    {
+      "loss": 0.00194042,
+      "grad_norm": 0.03574111,
+      "learning_rate": 2.03e-06,
+      "epoch": 0.92,
+      "global_step/max_steps": "100/110",
+      "elapsed_time": "3m 3s",
+      "remaining_time": "18s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.829856
+    },
+    {
+      "loss": 0.00256791,
+      "grad_norm": 0.01822326,
+      "learning_rate": 5.1e-07,
+      "epoch": 0.96,
+      "global_step/max_steps": "105/110",
+      "elapsed_time": "3m 12s",
+      "remaining_time": "9s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.829471
+    },
+    {
+      "loss": 0.00099348,
+      "grad_norm": 0.0,
+      "learning_rate": 0.0,
+      "epoch": 1.0,
+      "global_step/max_steps": "110/110",
+      "elapsed_time": "3m 20s",
+      "remaining_time": "0s",
+      "memory(GiB)": 1.36,
+      "train_speed(s/it)": 1.821555
+    }
+  ],
+  "raw_checkpoints_scope": "Fully read back during allocation; scratch may be cleaned after successful run. Permanent raw retention not claimed.",
+  "package": {
+    "archive": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/embedding-native-original-267216-0.tar.gz",
+    "archive_bytes": 2404019,
+    "archive_SHA256": "5c479a51a775d7294f3860c6d68a34e9f97af856b0f7ff3184182081b08c5552",
+    "raw_files": 36,
+    "raw_bytes": 19751173,
+    "peak_allocated_bytes": 1387915264,
+    "peak_reserved_bytes": 1455423488,
+    "adapter_tensors": 392,
+    "train_configuration": {
+      "max_steps": 110,
+      "batch": 4,
+      "accumulation": 4,
+      "epochs": 1,
+      "bf16": true,
+      "fp16": false,
+      "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+      "actual_attention": "flash_attention_2",
+      "trainable_elements": 5046272,
+      "output_dir": "/dev/shm/a146-embedding-native-v1-267216.ShOOLvXq/output/Qwen3-Embedding-0.6B/v0-20261215-235312"
+    },
+    "actual_microbatches": [
+      {
+        "microstep": 1,
+        "shape": [
+          8,
+          39
+        ],
+        "device": "cuda:0"
+      },
+      {
+        "microstep": 2,
+        "shape": [
+          8,
+          14
+        ],
+        "device": "cuda:0"
+      },
+      {
+        "microstep": 3,
+        "shape": [
+          8,
+          24
+        ],
+        "device": "cuda:0"
+      },
+      {
+        "microstep": 4,
+        "shape": [
+          8,
+          13
+        ],
+        "device": "cuda:0"
+      },
+      {
+        "microstep": 437,
+        "shape": [
+          2,
+          26
+        ],
+        "device": "cuda:0"
+      }
+    ],
+    "optimizer_state_counters": 392,
+    "Slurm": "267216|COMPLETED|0:0|00:05:28|2026-12-15T23:51:18|2026-12-15T23:56:46|cscg-qh04|billing=8,cpu=8,gres/gpu=1,mem=64G,node=1\n267216.batch|COMPLETED|0:0|00:05:28|2026-12-15T23:51:18|2026-12-15T23:56:46|cscg-qh04|cpu=8,gres/gpu=1,mem=64G,node=1\n267216.extern|COMPLETED|0:0|00:05:28|2026-12-15T23:51:18|2026-12-15T23:56:46|cscg-qh04|billing=8,cpu=8,gres/gpu=1,mem=64G,node=1\n267216.0|COMPLETED|0:0|00:05:26|2026-12-15T23:51:20|2026-12-15T23:56:46|cscg-qh04|cpu=8,gres/gpu=1,mem=64G,node=1\n"
+  },
+  "raw_evidence_manifest": {
+    "files": [
+      {
+        "path": "console.log",
+        "bytes": 71410,
+        "SHA256": "3cd18cb0b84527f71870957b9212a242d93219a6d2bcf3290466bc53e2821bf2"
+      },
+      {
+        "path": "checkpoint-30-integrity.json",
+        "bytes": 830752,
+        "SHA256": "d0cf8de2ee7b71a14689eee314b639e705eb881e85f16809f4f75976632e8578"
+      },
+      {
+        "path": "checkpoint-15-integrity.json",
+        "bytes": 830752,
+        "SHA256": "6f1e90371c5230234ce6d7c564a293db8bad770b992b1bf2b9119519f3be7f47"
+      },
+      {
+        "path": "checkpoint-20-integrity.json",
+        "bytes": 830752,
+        "SHA256": "a1a4e1a96f8d69ff2570f18528a2338f57123233fd49342e00940aa722cf9d2c"
+      },
+      {
+        "path": "allocation.txt",
+        "bytes": 94,
+        "SHA256": "1a35e489afb438347d56cc5e27eb765d55951e2beb9cdacb0fc2c5f2e43614dd"
+      },
+      {
+        "path": "checkpoint-35-integrity.json",
+        "bytes": 830752,
+        "SHA256": "373d00764e165ed9acb9871046af86adc390ac379be637c8f6684f78fe1c897e"
+      },
+      {
+        "path": "checkpoint-10-integrity.json",
+        "bytes": 830752,
+        "SHA256": "33cf66e7f6aabb34320a750520bc59ade9d9d15ffc317fdadc08cfd05402bb47"
+      },
+      {
+        "path": "checkpoint-25-integrity.json",
+        "bytes": 830752,
+        "SHA256": "3851e2e54493d8d514582f6fef9dcf0c9a88144cb210089ed070eed7ae4a03c4"
+      },
+      {
+        "path": "checkpoint-5-integrity.json",
+        "bytes": 830748,
+        "SHA256": "047a10d4b5f3edbc9ad0843314ec7fb004e773a614e6fb6706245ea790b9e866"
+      },
+      {
+        "path": "payload-guard.txt",
+        "bytes": 1222731,
+        "SHA256": "05549b08713579f2409040c133a86821c9661e741474addb895e62e450481f6a"
+      },
+      {
+        "path": "native-flash-preflight.log",
+        "bytes": 1128,
+        "SHA256": "a56dcc880f869cf977244a1864316e53eea43a4d191d0e8f442d31069fd612ea"
+      },
+      {
+        "path": "checkpoint-80-integrity.json",
+        "bytes": 830752,
+        "SHA256": "4fdb93a640557ddeea775e78183e28015019801330853c013320d3d5e8371035"
+      },
+      {
+        "path": "checkpoint-45-integrity.json",
+        "bytes": 830752,
+        "SHA256": "caa9b36fcb3f0003d7495b5fa3a588435d65052f9672cf8c918dae6121ad86d6"
+      },
+      {
+        "path": "acceptance-gate.exit",
+        "bytes": 2,
+        "SHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "official.exit",
+        "bytes": 2,
+        "SHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "checkpoint-100-integrity.json",
+        "bytes": 830763,
+        "SHA256": "fa9915cbbf4dd22c17e864f0fbd493d6475dc2fc8c73acbc3655811efe27be24"
+      },
+      {
+        "path": "checkpoint-60-integrity.json",
+        "bytes": 830752,
+        "SHA256": "33634d37c495c0dfeb1912e3bb5d52accd05353e1470604db4ec201b4abb81ea"
+      },
+      {
+        "path": "checkpoint-55-integrity.json",
+        "bytes": 830656,
+        "SHA256": "c58fb58b7b6993bbeed27ee368c80801f46695a95cdd6b37f9c4d090be05c21f"
+      },
+      {
+        "path": "checkpoint-90-integrity.json",
+        "bytes": 830753,
+        "SHA256": "f26d3a528c28da143793df8585ca91410599df3d7d088af98959d22acbf0223b"
+      },
+      {
+        "path": "acceptance-ready.json",
+        "bytes": 156,
+        "SHA256": "b60c5c99905e9624e5a59f3ac310f45131668daf7dabea18a8484973a60ed61b"
+      },
+      {
+        "path": "gpu.txt",
+        "bytes": 91,
+        "SHA256": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08"
+      },
+      {
+        "path": "gpu-allocation-verified.json",
+        "bytes": 430,
+        "SHA256": "0243ea908ac8b2a74c3de036ac8f09ee70dbf5ad9a2c3bfba6429116bd886595"
+      },
+      {
+        "path": "native-flash-preflight.json",
+        "bytes": 1362,
+        "SHA256": "026ee1f5b8c720e516d1671caaf355062d6859b354f7e477ddcc931ad09d8380"
+      },
+      {
+        "path": "checkpoint-70-integrity.json",
+        "bytes": 830758,
+        "SHA256": "fa34f9c1481ac1af0a7e96e5b3e32a4fe35c86aca6e328358aea6490430bf9c9"
+      },
+      {
+        "path": "checkpoint-110-integrity.json",
+        "bytes": 830649,
+        "SHA256": "c5821104db297ba2933eac9ad7a6880f59f0891d2b83d88b2e638a2c1087cf1e"
+      },
+      {
+        "path": "observer-result.json",
+        "bytes": 171399,
+        "SHA256": "5bdc94e0f57b6af52db2ef99b93969a4dd83a3df952c1036b2edf41d2eb19732"
+      },
+      {
+        "path": "checkpoint-85-integrity.json",
+        "bytes": 830758,
+        "SHA256": "26d8333fd3b83e8565ccd785d4b766cf40c5f7e04fdac698496604e555fa51d8"
+      },
+      {
+        "path": "preflight.exit",
+        "bytes": 2,
+        "SHA256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+      },
+      {
+        "path": "checkpoint-40-integrity.json",
+        "bytes": 830752,
+        "SHA256": "c98a8160c7a4ba4b68dee19c5349078c3e2e2dd25cffe3a0de2f5a3ac3ffa8b6"
+      },
+      {
+        "path": "checkpoint-65-integrity.json",
+        "bytes": 830752,
+        "SHA256": "78581d5fc675c3ddaeb705ef6fdce2799f87b35958a91038af5cd9e0cfd0afaa"
+      },
+      {
+        "path": "checkpoint-105-integrity.json",
+        "bytes": 830757,
+        "SHA256": "5381d90ee8aeafaa12426b5a8fe7fabf958bb1c81723a7f480578b388acac726"
+      },
+      {
+        "path": "checkpoint-50-integrity.json",
+        "bytes": 830758,
+        "SHA256": "95977ea4748380080b3172926a2b4c22ff66f79f910fef7faff54f9ad62eeb1d"
+      },
+      {
+        "path": "junit.xml",
+        "bytes": 309,
+        "SHA256": "09e675afffce091f7b242a0154fbc8f448722c6dd186677d603f5c1682a63f36"
+      },
+      {
+        "path": "checkpoint-95-integrity.json",
+        "bytes": 830759,
+        "SHA256": "a0ef0ff679ce5247d9ec9db21971d542c348a47939d5fade4234ede1ea703e81"
+      },
+      {
+        "path": "checkpoint-75-integrity.json",
+        "bytes": 830752,
+        "SHA256": "aa9fc8871efe160c29170b698d636899060674f5f5aa391a17aed0a2e9e8e7e4"
+      }
+    ],
+    "bytes": 19745499,
+    "free_after": 13209960448
+  },
+  "local_transport_all_files_verified": true,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original_source_SHA256": "e55239be19717f3317349ed5552cda0c6b3af55636ddfcdcd9965d0c7df86d93",
+  "payload_manifest_SHA256": "4bb42668cc5ffd89ebd7964813ead65c1f73622f41d4192926c7b85564c9758c",
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "CPU_complete": 14,
+  "CPU_total": 22,
+  "whole_goal_complete": false,
+  "adapter_update_counts": [
+    {
+      "step": 5,
+      "changed_from_initial": 392,
+      "changed_from_previous": null
+    },
+    {
+      "step": 10,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 15,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 20,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 25,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 30,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 35,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 40,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 45,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 50,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 55,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 60,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 65,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 70,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 75,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 80,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 85,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 90,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 95,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 100,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 105,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    },
+    {
+      "step": 110,
+      "changed_from_initial": 392,
+      "changed_from_previous": 392
+    }
+  ]
+}

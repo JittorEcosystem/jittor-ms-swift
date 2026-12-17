@@ -1,0 +1,370 @@
+diff --git a/compat/tests/torch/test_torch_compat_library.py b/compat/tests/torch/test_torch_compat_library.py
+index 0ca6081..e52d615 100644
+--- a/compat/tests/torch/test_torch_compat_library.py
++++ b/compat/tests/torch/test_torch_compat_library.py
+@@ -184,5 +184,121 @@ class TestInferSchema(unittest.TestCase):
+             torch.library.infer_schema(bad_mutation, mutates_args="all")
+ 
+ 
++
++
++class TestPublicLibraryDefine(unittest.TestCase):
++    def test_public_define_selects_device_kernel_over_default_and_fake(self):
++        name = "jittor_public_define::offset"
++        self.assertIsNone(torch.library.define(name, "(Tensor value) -> Tensor"))
++        torch.library.register_kernel(name, "default", lambda value: value + 100)
++        torch.library.register_kernel(name, "cpu", lambda value: value + 2)
++        torch.library.register_kernel(name, "cuda", lambda value: value + 3)
++        def fake(value):
++            raise AssertionError("fake kernel executed for real tensor")
++        torch.library.register_fake(name, fake)
++        import jittor as jt
++        value = torch.tensor([4.0], device="cuda" if jt.flags.use_cuda else "cpu")
++        print("PUBLIC_DEFINE_ACTUAL_DEVICE", value.device)
++        expected = 7.0 if value.device.type == "cuda" else 6.0
++        self.assertEqual(torch.ops.jittor_public_define.offset(value).tolist(), [expected])
++
++    def test_public_define_preserves_overload_and_none_device_registration(self):
++        lib = torch.library.Library("jittor_public_define_overload", "FRAGMENT")
++        torch.library.define("jittor_public_define_overload::scale.out",
++                             "(Tensor value) -> Tensor", lib=lib,
++                             tags=(torch.Tag.pointwise,))
++        op = torch.ops.jittor_public_define_overload.scale.out
++        torch.library.register_kernel(op, None, lambda value: value * 2)
++        self.assertEqual(op(torch.tensor([3.0])).tolist(), [6.0])
++        self.assertEqual(op._tags, (torch.Tag.pointwise,))
++
++    def test_public_define_rejects_missing_namespace_and_named_schema(self):
++        with self.assertRaises(ValueError):
++            torch.library.define("missing_namespace", "(Tensor x) -> Tensor")
++        with self.assertRaises(ValueError):
++            torch.library.define("jittor_public_invalid::f", "f(Tensor x) -> Tensor")
++
++
++    def test_version_comparison_preserves_reported_text(self):
++        from packaging.version import Version
++        value = torch.__version__
++        self.assertIsInstance(value, str)
++        self.assertEqual(value >= (2, 6), Version(str(value)) >= Version("2.6"))
++        self.assertEqual(value < [99, 0], Version(str(value)) < Version("99.0"))
++        self.assertEqual(value, Version(str(value)))
++        self.assertEqual(str(value), str(torch.__version__))
++
++
++    def test_xpu_build_capability_is_explicitly_unavailable(self):
++        self.assertIs(torch._C._has_xpu, False)
++
++
++class TestModuleSaveExtension(unittest.TestCase):
++    def _child(self, events=None):
++        import jittor as jt
++        device = "cuda" if jt.flags.use_cuda else "cpu"
++        class QuantizedState(torch.nn.Module):
++            def __init__(self):
++                super().__init__()
++                self.weight = torch.nn.Parameter(torch.tensor([1., 2.], device=device))
++                self.register_buffer("persistent", torch.tensor([4.], device=device))
++                self.register_buffer("temporary", torch.tensor([5.], device=device), persistent=False)
++                self.quant_state = {"absmax": torch.tensor([3.], device=device)}
++            def _save_to_state_dict(self, destination, prefix, keep_vars):
++                if events is not None:
++                    events.append("save:" + prefix)
++                super()._save_to_state_dict(destination, prefix, keep_vars)
++                value = self.quant_state["absmax"]
++                destination[prefix + "weight.absmax"] = value if keep_vars else value.detach()
++        return QuantizedState()
++
++    def test_child_extension_prefix_destination_and_persistent_buffers(self):
++        from collections import OrderedDict
++        root = torch.nn.Module()
++        root.child = self._child()
++        destination = OrderedDict(existing="preserved")
++        state = root.state_dict(destination=destination, prefix="outer.", keep_vars=False)
++        self.assertIs(state, destination)
++        self.assertEqual(set(state), {"existing", "outer.child.weight", "outer.child.persistent", "outer.child.weight.absmax"})
++        self.assertEqual(state["outer.child.weight.absmax"].tolist(), [3.])
++        self.assertFalse(state["outer.child.weight"].requires_grad)
++        self.assertEqual(state["existing"], "preserved")
++
++    def test_extension_runs_before_existing_child_parent_post_hooks(self):
++        events = []
++        root = torch.nn.Module()
++        root.child = self._child(events)
++        def child_hook(module, state, prefix, metadata):
++            self.assertIn(prefix + "weight.absmax", state)
++            events.append("child:" + prefix)
++        def parent_hook(module, state, prefix, metadata):
++            self.assertIn(prefix + "child.weight.absmax", state)
++            events.append("parent:" + prefix)
++        root.child.register_state_dict_post_hook(child_hook)
++        root.register_state_dict_post_hook(parent_hook)
++        root.state_dict(prefix="outer.")
++        self.assertEqual(events, ["save:outer.child.", "child:outer.child.", "parent:outer."])
++
++    def test_default_keep_vars_and_numpy_conversion_cover_extra_state(self):
++        import numpy as np
++        child = self._child()
++        self.assertIs(child.state_dict()["weight"], child.weight)
++        self.assertIs(child.state_dict(keep_vars=True)["weight"], child.weight)
++        state = child.state_dict(to="numpy", prefix="p.")
++        self.assertIsInstance(state["p.weight.absmax"], np.ndarray)
++        np.testing.assert_array_equal(state["p.weight.absmax"], [3.])
++        self.assertNotIn("p.temporary", state)
++
++    def test_shared_module_exports_extension_under_each_registered_name(self):
++        root = torch.nn.Module()
++        root.first = self._child()
++        root.second = root.first
++        state = root.state_dict()
++        self.assertIn("first.weight.absmax", state)
++        self.assertIn("second.weight.absmax", state)
++        np = __import__("numpy")
++        np.testing.assert_array_equal(state["first.weight.absmax"].numpy(), state["second.weight.absmax"].numpy())
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/compat/torch/core_install_api.py b/compat/torch/core_install_api.py
+index 59df64d..c3c9465 100644
+--- a/compat/torch/core_install_api.py
++++ b/compat/torch/core_install_api.py
+@@ -9,6 +9,42 @@ from ..diagnostics import EXPECTED, swallowed
+ from ..transaction import set_attr
+ 
+ 
++class _ComparableVersion(str):
++    """Keep version text while supporting Torch's tuple/version comparisons."""
++    __hash__ = str.__hash__
++
++    def _compare(self, other, operation):
++        from collections.abc import Iterable
++        from packaging.version import InvalidVersion, Version
++        try:
++            if isinstance(other, Version):
++                parsed = other
++            elif isinstance(other, str):
++                parsed = Version(other)
++            elif isinstance(other, Iterable):
++                parsed = Version(".".join(str(part) for part in other))
++            else:
++                return NotImplemented
++            return getattr(Version(str(self)), operation)(parsed)
++        except InvalidVersion:
++            return getattr(str, operation)(self, other)
++
++    def __lt__(self, other):
++        return self._compare(other, "__lt__")
++
++    def __le__(self, other):
++        return self._compare(other, "__le__")
++
++    def __eq__(self, other):
++        return self._compare(other, "__eq__")
++
++    def __ge__(self, other):
++        return self._compare(other, "__ge__")
++
++    def __gt__(self, other):
++        return self._compare(other, "__gt__")
++
++
+ def compat_allow_stub(value=None):
+     if value is not None:
+         set_allow_stub(value)
+@@ -20,7 +56,7 @@ def compat_report_torch_api_version(enable=True):
+     target = context.target_namespace
+     native = getattr(target, "__jittor_version__", None) or context.state["core_install_api"]["native_version"]
+     api = getattr(target, "__torch_version__", None)
+-    set_attr(target, "__version__", api if enable and api is not None else native, context=context)
++    set_attr(target, "__version__", _ComparableVersion(api if enable and api is not None else native), context=context)
+     return target.__version__
+ 
+ 
+diff --git a/compat/torch/installers/cuda/bindings.py b/compat/torch/installers/cuda/bindings.py
+index f91a314..908e2c8 100644
+--- a/compat/torch/installers/cuda/bindings.py
++++ b/compat/torch/installers/cuda/bindings.py
+@@ -349,6 +349,8 @@ def _install_cuda(g, registry=None):
+         _modules["torch._C._nn"] = nn_c
+         _modules["torch._C._functorch"] = functorch_c
+     g._C = _modules["torch._C"]
++    # This build has no Intel XPU backend; keep capability probes explicit.
++    g._C._has_xpu = False
+     if not hasattr(g._C, "_autograd"):
+         g._C._autograd = _types.SimpleNamespace()
+     g._C._autograd._push_saved_tensors_default_hooks = _api_g__C__autograd__push_saved_tensors_default_hooks
+diff --git a/compat/torch/library.py b/compat/torch/library.py
+index 2f38206..30bb5d6 100644
+--- a/compat/torch/library.py
++++ b/compat/torch/library.py
+@@ -9,6 +9,7 @@ from __future__ import absolute_import
+ import collections
+ import enum
+ import inspect
++import re
+ import types
+ import typing
+ from typing import Any, Optional, Tuple, cast
+@@ -277,7 +278,7 @@ class _RegisteredOp:
+                object.__getattribute__(self, "name"), name))
+ 
+     def overloads(self):
+-        names = ["default"]
++        names = ["default"] if self._schema is not None or self._implementations else []
+         namespace = self._namespace_obj
+         if namespace is not None:
+             ops = object.__getattribute__(namespace, "_ops")
+@@ -298,6 +299,8 @@ class _OpNamespace:
+     def get_or_create(self, name):
+         with InstallTransaction._lock:
+             ops = object.__getattribute__(self, "_ops")
++            if "." in name:
++                self.get_or_create(name.split(".", 1)[0])
+             if name not in ops:
+                 _set_item(ops, name, _RegisteredOp(
+                     object.__getattribute__(self, "_namespace"), name, self))
+@@ -411,6 +414,29 @@ class Library:
+         return None
+ 
+ 
++def define(qualname, schema, *, lib=None, tags=()):
++    """Define a named schema in the installation-owned operator dispatcher."""
++    if not isinstance(qualname, str) or qualname.count("::") != 1:
++        raise ValueError("operator name must have the form namespace::name")
++    namespace, name = qualname.split("::")
++    if not namespace or not name:
++        raise ValueError("operator name must have the form namespace::name")
++    if not isinstance(schema, str) or re.fullmatch(r"\(.*\) -> .*", schema) is None:
++        raise ValueError("define expects a nameless schema '(arguments) -> result'")
++    target = lib or Library(namespace, "FRAGMENT")
++    # Context state owns dispatcher registrations, so no module-global lifetime
++    # list is needed. Preserve tags and overload names through Library.define.
++    target.define(name + schema, alias_analysis="", tags=tags)
++    return None
++
++
++def _device_dispatch_key(key):
++    return {"default": "CompositeExplicitAutograd", "cpu": "CPU",
++            "cuda": "CUDA", "meta": "Meta", "mps": "MPS",
++            "xpu": "XPU", "hpu": "HPU", "ipu": "IPU",
++            "privateuseone": "PrivateUse1"}.get(key, key)
++
++
+ def custom_op(name=None, fn=None, *args, **kwargs):
+     """torch.library.custom_op -- a generic registration API.
+ 
+@@ -460,7 +486,7 @@ def impl(qualname, dispatch_types, func=None, *, lib=None):
+         target = lib or Library(namespace, "FRAGMENT")
+         keys = (dispatch_types,) if isinstance(dispatch_types, str) else tuple(dispatch_types)
+         for key in keys:
+-            target.impl(name, function, dispatch_key=key)
++            target.impl(name, function, dispatch_key=_device_dispatch_key(key))
+         return function
+ 
+     return decorator(func) if func is not None else decorator
+@@ -521,7 +547,11 @@ def infer_schema(prototype_function, *, mutates_args, op_name=None):
+                          _library_state()["torch_module"])
+ 
+ 
+-register_kernel = impl
++def register_kernel(op, device_types, func=None, *, lib=None):
++    if isinstance(op, _RegisteredOp):
++        op = "%s::%s" % (op.namespace, op.name)
++    return impl(op, "default" if device_types is None else device_types,
++                func, lib=lib)
+ 
+ 
+ def install_torch_library(torch_module, modules):
+@@ -539,7 +569,7 @@ def install_torch_library(torch_module, modules):
+         state = {"dispatcher": dispatcher, "torch_module": torch_module}
+         ctx.state["library_api"] = state
+     library_module = ctx.registry.ensure("torch.library")
+-    for name in ("Library", "Tag", "custom_op", "infer_schema", "register_fake",
++    for name in ("Library", "Tag", "define", "custom_op", "infer_schema", "register_fake",
+                  "register_kernel", "impl", "register_autograd",
+                  "register_torch_dispatch", "register_vmap", "opcheck", "get_ctx"):
+         setattr(library_module, name, globals()[name])
+@@ -558,7 +588,7 @@ def install_torch_library(torch_module, modules):
+     if torch_c is not None:
+         torch_c.Tag = Tag
+     register_api_bindings(library_module, "torch.library",
+-                          ("Library", "Tag", "custom_op", "infer_schema", "register_fake",
++                          ("Library", "Tag", "define", "custom_op", "infer_schema", "register_fake",
+                            "register_kernel", "impl", "register_autograd"),
+                           Fidelity.APPROXIMATE,
+                           "Context-owned dispatcher uses actual tensor CPU/CUDA residency and "
+@@ -793,6 +823,6 @@ def make_infer_schema(torch_module):
+     return infer_schema
+ 
+ 
+-__all__ = ["Tag", "Library", "custom_op", "infer_schema", "register_fake",
++__all__ = ["Tag", "Library", "define", "custom_op", "infer_schema", "register_fake",
+            "register_kernel", "impl", "register_autograd", "register_torch_dispatch",
+            "register_vmap", "opcheck", "get_ctx", "install_torch_library", "make_infer_schema"]
+diff --git a/compat/torch/native_api.py b/compat/torch/native_api.py
+index 89f6f0f..6833fea 100644
+--- a/compat/torch/native_api.py
++++ b/compat/torch/native_api.py
+@@ -149,6 +149,8 @@ def install(context):
+     # Version identity must not fall through to the backend after publication.
+     if "__version__" not in vars(target):
+         target.__version__ = getattr(target, "__jittor_version__", "")
++    from .core_install_api import _ComparableVersion
++    target.__version__ = _ComparableVersion(target.__version__)
+     target.__all__ = tuple(sorted(name for name in vars(target) if not name.startswith("_")))
+     target._seal()
+ 
+diff --git a/python/jittor/_core/module.py b/python/jittor/_core/module.py
+index 5647e14..0a28ba3 100644
+--- a/python/jittor/_core/module.py
++++ b/python/jittor/_core/module.py
+@@ -425,6 +425,11 @@ class Module:
+         '''
+         return [v for _, v in self._named_vars("parameters", recurse)]
+ 
++    def _save_to_state_dict(self, destination, prefix, keep_vars):
++        """Write this module's own persistent state; subclasses may append state."""
++        for name, value in self._named_vars("state", False, remove_duplicate=False):
++            destination[prefix + name] = value.detach() if keep_vars is False else value
++
+     def state_dict(self, to=None, recurse=True, destination=None, prefix="",
+                    keep_vars=None):
+         ''' Returns a dictionary containing
+@@ -466,11 +471,10 @@ class Module:
+         # A tied weight is written under EVERY name it is registered as, like
+         # torch. De-duplicating by id kept only whichever name ``__dict__`` order
+         # happened to reach first, so the checkpoint silently lost the other key.
+-        ps = dict(self._named_vars("state", recurse, remove_duplicate=False))
+-        if keep_vars is False:
+-            for k, v in ps.items():
+-                if isinstance(v, Var):
+-                    ps[k] = v.detach()
++        ps = {}
++        for name, module in _walk(self, recurse):
++            path = prefix + name + ("." if name else "")
++            module._save_to_state_dict(ps, path, keep_vars)
+         if to == "numpy":
+             for k,v in ps.items():
+                 if isinstance(v, Var):
+@@ -489,8 +493,6 @@ class Module:
+                     # v.numpy() returns is already a fresh copy, so sharing its
+                     # storage costs nothing.
+                     ps[k] = torch.from_numpy(v.numpy())
+-        if prefix:
+-            ps = {prefix + k: v for k, v in ps.items()}
+         if destination is not None:
+             destination.update(ps)
+             ps = destination
+diff --git a/tests/nn/test_state_dict_dtypes.py b/tests/nn/test_state_dict_dtypes.py
+index cca9474..5455c8c 100644
+--- a/tests/nn/test_state_dict_dtypes.py
++++ b/tests/nn/test_state_dict_dtypes.py
+@@ -36,6 +36,8 @@ def _torch_name_is_importable():
+     """
+     module = __import__("sys").modules.get("torch")
+     if module is not None:
++        if hasattr(module, "_torch_compat_install_context"):
++            return True
+         # A module imported from a same-named directory (a namespace package)
+         # is not an owner of the name; see `torch_runtime.installed_spec`.
+         return not torch_runtime._is_namespace_spec(getattr(module, "__spec__", None))

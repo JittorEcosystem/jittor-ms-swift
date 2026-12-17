@@ -14,7 +14,7 @@ RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行�
 
 | 任务 | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|
-| [单测](testing.md) | [部分验证 · 56 节点](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [完整验收合计 229/634 项](validation.md#fully-accepted-unit-tests)<br>[CPU / 主机完整验收 108 项](validation.md#fully-accepted-unit-tests)<br>[CUDA 完整验收 121/634 项](validation.md#fully-accepted-unit-tests)<br>[L1 147 · L2 91 · L3 5 · L4 21 通过](validation.md#fully-accepted-unit-tests)<br>[12 月 13 日复测进度](validation-status-20261213.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [LoRA 高效微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora) | [历史通过 · 2 配置](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) | [未验证](validation.md#examples-train-tuners-lora) |
 | [全参数微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full) | [历史通过 · 1 配置](validation.md#examples-train-full)<br>[1 个脚本资源不足](validation.md#cuda-4090-examples-train-full) · [`qwen2_5_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/qwen2_5_32b.sh)<br>[1 个原并行配置需调整](validation.md#cuda-4090-examples-train-full) · [`train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | [未验证](validation.md#examples-train-full) | [待复验](validation.md#examples-train-full) |
 | [量化 LoRA 微调](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora) | [历史通过 · 1 配置](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) | [未验证](validation.md#examples-train-qlora) |
@@ -155,7 +155,7 @@ RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行�
 | [GLM-4.6V 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v) | [未验证](validation.md#examples-models-glm-4-6v)<br>[1 个脚本资源不足](validation.md#cuda-4090-examples-models-glm-4-6v) · [`mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v/mcore.sh) | [未验证](validation.md#examples-models-glm-4-6v) | [未验证](validation.md#examples-models-glm-4-6v) |
 | [GPT-OSS 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gpt_oss) | [未验证](validation.md#examples-models-gpt-oss) | [未验证](validation.md#examples-models-gpt-oss) | [未验证](validation.md#examples-models-gpt-oss) |
 | [Hunyuan-OCR 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/hunyuan_ocr) | [已验证 · 1 配置](validation.md#examples-models-hunyuan-ocr) | [未验证](validation.md#examples-models-hunyuan-ocr) | [未验证](validation.md#examples-models-hunyuan-ocr) |
-| [InternVL3 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/internvl3) | [未验证](validation.md#examples-models-internvl3) | [未验证](validation.md#examples-models-internvl3) | [未验证](validation.md#examples-models-internvl3) |
+| [InternVL3 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/internvl3) | [已验证 · 1 配置](validation.md#examples-models-internvl3) | [未验证](validation.md#examples-models-internvl3) | [未验证](validation.md#examples-models-internvl3) |
 | [Keye 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/keye) | [未验证](validation.md#examples-models-keye) | [未验证](validation.md#examples-models-keye) | [未验证](validation.md#examples-models-keye) |
 | [Llama 4 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4) | [未验证](validation.md#examples-models-llama4)<br>[1 个脚本资源不足](validation.md#cuda-4090-examples-models-llama4) · [`mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4/mcore.sh) | [未验证](validation.md#examples-models-llama4) | [未验证](validation.md#examples-models-llama4) |
 | [MiniCPM-V 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/minicpmv) | [已验证 · 1 配置](validation.md#examples-models-minicpmv) | [未验证](validation.md#examples-models-minicpmv) | [未验证](validation.md#examples-models-minicpmv) |
@@ -169,3 +169,13 @@ RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行�
 | [Qwen3-VL 模型示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl) | [部分验证 · 2/5 脚本](validation.md#examples-models-qwen3-vl)<br>[3 个脚本资源不足](validation.md#cuda-4090-examples-models-qwen3-vl) · [`mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore.sh), [`mcore_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore_full.sh), [`transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/transformers.sh) | [未验证](validation.md#examples-models-qwen3-vl) | [未验证](validation.md#examples-models-qwen3-vl) |
 
 固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。
+
+[Reward GPTQ 限定8192产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。
+
+[D 组 logprobs CUDA 原函数](validation.md#d-logprobs-original-cuda-20261209)：双端原函数与候选返回字段在限定配置通过，不计独立概率数值对齐。
+
+[D 组 Qwen1.5 GPTQ 原两提示完整 L2](validation.md#d-qwen15-original-l2-20261211)：限定私有 CUDA 配置下原两提示完整数组均与 Native 逐位一致。
+
+[D 组 MiniMind2 原冻结提示完整 L2](validation.md#d-minimind2-original-l2-20261211)：保留原 L1，限定私有 CUDA 配置下6400个logits与独立Native逐位一致。
+
+[D 组 Reward 原32768完整导出与冻结500对L2](validation.md#d-reward-original32768-frozen500-20261212)：257117.0/257117.1单张RTX4090通过，531份张量载荷及完整评分文件逐位同Native；D组20/20适用GPU项均按各自记录配置验收。

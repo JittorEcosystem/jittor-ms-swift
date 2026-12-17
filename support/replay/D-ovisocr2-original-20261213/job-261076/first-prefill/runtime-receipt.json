@@ -1,0 +1,40 @@
+{
+  "nodeid": "/tmp/support-unit-sol-d-got-bf16-r5-20261212/frozen-job-source/test_vision_original.py::test_ovis_ocr2",
+  "job_id": "261076",
+  "step_id": "0",
+  "node": "cscg-qh04",
+  "slurm_job_gpus": "1",
+  "slurm_step_gpus": "1",
+  "original_media_url": "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+  "media_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+  "device_before": {
+    "exit_code": 0,
+    "stdout": "0, NVIDIA GeForce RTX 4090, GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea, 24564, 410\n",
+    "stderr": ""
+  },
+  "pytest_exit_code": 1,
+  "device_after": {
+    "exit_code": 0,
+    "stdout": "0, NVIDIA GeForce RTX 4090, GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea, 24564, 2336\n",
+    "stderr": ""
+  },
+  "media_fetches": [
+    {
+      "url": "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+      "size": 626604,
+      "sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+    }
+  ],
+  "torch_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/compat/shim/resources/torch/__init__.py",
+  "torch_version": "2.0.2",
+  "device_count": 1,
+  "devices": [
+    "NVIDIA GeForce RTX 4090"
+  ],
+  "peak_allocated_bytes": [
+    1886965248
+  ],
+  "peak_reserved_bytes": [
+    1961885696
+  ]
+}

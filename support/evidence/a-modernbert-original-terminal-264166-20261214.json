@@ -1,0 +1,11 @@
+{
+  "Step": "264166.0",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "state": "FAILED",
+  "exit_code": "1:0",
+  "official_acceptance": false,
+  "original_test_started": false,
+  "first_error": "Traceback (most recent call last):\n  File \"/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/restore_owned_modernbert_cache_v1_20261214.py\", line 11, in main\n    scratch=Path((run/'retained-own-scratch-path.txt').read_text().strip());assert scratch.parent==Path('/dev/shm') and scratch.name.startswith('a146-modernbert-candidate-v3-264126.') and scratch.stat().st_uid==os.getuid() and not scratch.is_symlink()\n  File \"/usr/lib64/python3.9/pathlib.py\", line 1160, in stat\n    return self._accessor.stat(self)\nFileNotFoundError: [Errno 2] No such file or directory: '/dev/shm/a146-modernbert-candidate-v3-264126.o6Tm1yGI'\n",
+  "recovery": "Fresh cold cache or verified persistent archive in same allocation; allocation-local /dev/shm may disappear after release; deferred, no repeated fixed-slot submission"
+}

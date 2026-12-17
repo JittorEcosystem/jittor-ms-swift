@@ -1,0 +1,28 @@
+{
+  "user_confirmation": "Explicit user \u786e\u8ba4 after meta factory/HF RoPE proposal",
+  "recorded_utc": "2026-12-13T03:09:24.423119+00:00",
+  "old_core_unchanged": true,
+  "parent_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-ln-bf16-linear-match-38696f73-20261212-r13",
+  "core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+  "compared_source_files": 2830,
+  "changed_source_files": [
+    "compat/torch/types.py",
+    "compat/torch/installers/factories.py",
+    "compat/torch/installers/tensor/__init__.py"
+  ],
+  "source_files": {
+    "compat/torch/types.py": {
+      "before_sha256": "e65b0bf9aa79819dcc54a771ef8de9c18dd2d576a6c70b40d90b88c6d4bdf490",
+      "after_sha256": "13b861758f0fc9451d6be1e0e457561318b9883e9069f46ae1515e8cccdf4d54"
+    },
+    "compat/torch/installers/factories.py": {
+      "before_sha256": "b4b9f31b9e7907b34cb431d8f707740ad829ca71b23b5e6f03cb0401c0aab51f",
+      "after_sha256": "73f55223705349b40c666cac068854a20a6dba59ca82ca1e8264c1bbb7bd4f18"
+    },
+    "compat/torch/installers/tensor/__init__.py": {
+      "before_sha256": "0c660344fb35102b9630e9177d0c5e2fa1022ef566021bf76a39c7ff2dcd98ec",
+      "after_sha256": "7ae4dfb75101f8399c9aa62974e48e5af233cd1ca5ecf8ab59dbab0d6a10ed37"
+    }
+  },
+  "official_acceptance_credit": false
+}

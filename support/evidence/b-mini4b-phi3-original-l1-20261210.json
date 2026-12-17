@@ -1,0 +1,368 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "upstream_test_and_helpers_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+  "exact_model_file_count": 18,
+  "exact_model_bytes": 8294481852,
+  "model_files": [
+    {
+      "file": "added_tokens.json",
+      "bytes": 469,
+      "sha256": "e71a94a0bd27f373bf0be1eefa963aeba6a8fd59fe5495b8cea5214f83f7c439"
+    },
+    {
+      "file": "config.json",
+      "bytes": 6648,
+      "sha256": "b8c520caff7ad388982391d9f23ae91d7604d98091970da729e75e9de6b803ee"
+    },
+    {
+      "file": "configuration.json",
+      "bytes": 83,
+      "sha256": "af4c166b06ce60b95004f39375a8f373f7dda8acb99aaedaf1cbbb5849755363"
+    },
+    {
+      "file": "configuration_intern_vit.py",
+      "bytes": 5548,
+      "sha256": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8"
+    },
+    {
+      "file": "configuration_internvl_chat.py",
+      "bytes": 4063,
+      "sha256": "44f65dfc124bb2b70283575d44e26d3bddce39befe824d33545d0475679a1091"
+    },
+    {
+      "file": "configuration_phi3.py",
+      "bytes": 10396,
+      "sha256": "708af17dfd7133bad59f97d5ccc934a98583845ed38b055a055fb02513166e6a"
+    },
+    {
+      "file": "conversation.py",
+      "bytes": 13507,
+      "sha256": "c7b11feef6e2397da1adde518ca34a2f530cc84e56066b56d02114388f6a0e4e"
+    },
+    {
+      "file": "generation_config.json",
+      "bytes": 122,
+      "sha256": "cd453b41e3432e40e51224c4d77e1f17d352ee46bb50a387f9ab30b970e1ac0b"
+    },
+    {
+      "file": "model-00001-of-00002.safetensors",
+      "bytes": 4957392176,
+      "sha256": "ceea2c6af60bead02f2d1f7c54fd0195906e59bc496589de8ca603562e586ca7"
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "bytes": 3336385864,
+      "sha256": "0191d413ddd6d67b2f2a5c626c5cf957ce6760d4a7a4848b06609072a600a20e"
+    },
+    {
+      "file": "model.safetensors.index.json",
+      "bytes": 48839,
+      "sha256": "8d6b962de4a7d496ae79de35b471af79f40cb7e7b41cb5a0c157548f771f2d8c"
+    },
+    {
+      "file": "modeling_intern_vit.py",
+      "bytes": 18106,
+      "sha256": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b"
+    },
+    {
+      "file": "modeling_internvl_chat.py",
+      "bytes": 15969,
+      "sha256": "5896247856744a783efcdd5f27d4276b1c2e5227e594cfc702909a3978d9f6a5"
+    },
+    {
+      "file": "modeling_phi3.py",
+      "bytes": 74421,
+      "sha256": "102b0184a7869cba039af52fe650319aa9521af87ea4dcc1a33568b659f9b431"
+    },
+    {
+      "file": "preprocessor_config.json",
+      "bytes": 287,
+      "sha256": "0658115064c561026539aeeead9ed3b1a8e0cc90967df8c142849199f955d2b4"
+    },
+    {
+      "file": "special_tokens_map.json",
+      "bytes": 717,
+      "sha256": "f877c545fc2db4e95a6afb134d6f3072ae9207af1c8160f7ebbb627e5f5da4ad"
+    },
+    {
+      "file": "tokenizer.model",
+      "bytes": 499723,
+      "sha256": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+    },
+    {
+      "file": "tokenizer_config.json",
+      "bytes": 4914,
+      "sha256": "1b2b12d860f811e4603fa3f83a865efc4b82c1edd08da8c10fea56bc0c6c1733"
+    }
+  ],
+  "model_identity_scope": "Exact file hashes, including original remote model code; no immutable model revision asserted by this record",
+  "image_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count_each": 1,
+  "parameter_count_each": 4146855936,
+  "dtype": "bfloat16",
+  "native_step": "253541.0",
+  "candidate_step": "254019.4",
+  "native_torch": "2.13.0+cu130",
+  "transformers_each": "4.46.3",
+  "candidate_source_tree": "3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa",
+  "candidate_source_tree_kind": "unpublished repair snapshot; Git tree object, not an installable source commit",
+  "candidate_source_base_commit": "d951e1b291beeb90ec90a9c02bf65f2559f9dd25",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_sha256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "production_source_changed": true,
+  "runtime_math_override": false,
+  "production_changes_scope": "Core/compat repairs, including RMSNorm, Linear, public FlashAttention and native-Var CPU cat placement; the L1 record neither releases those repairs nor isolates their individual effects",
+  "official_function_and_helpers_unchanged": true,
+  "entrypoint_setup": "Restore the pinned __main__ imports/bindings; resolve exact private model/media fixtures; read-only constructor metadata audit",
+  "candidate_module_forward_hooks": false,
+  "candidate_tensor_hooks": false,
+  "original_pytest_each": {
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "xfail": 0,
+    "setup": "passed",
+    "call": "passed",
+    "teardown": "passed",
+    "exit_code": 0
+  },
+  "original_calls_each": 4,
+  "template_paths": [
+    "swift-default greeting",
+    "swift-default image",
+    "jinja greeting",
+    "jinja image"
+  ],
+  "original_request_config": {
+    "max_tokens": 128,
+    "temperature": 0,
+    "repetition_penalty": 1,
+    "seed": 42,
+    "system": ""
+  },
+  "original_assertion_scope": "This function has no response-equality or fixed-text assertion; L1 means the unchanged four-call workflow completed without error",
+  "input_tokens_each": [
+    6,
+    1320,
+    6,
+    1319
+  ],
+  "matched_input_ids": true,
+  "generated_tokens_native": [
+    21,
+    104,
+    21,
+    128
+  ],
+  "generated_tokens_candidate": [
+    21,
+    128,
+    21,
+    122
+  ],
+  "matched_generated_ids_by_call": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "first_generated_difference_one_based_by_call": [
+    null,
+    12,
+    null,
+    45
+  ],
+  "candidate_fallback_after": 0,
+  "L1": "Accepted only for this unchanged official workflow on the recorded Native and unpublished repaired Jittor environments",
+  "L2": "Pending applicable numerical/task-quality evidence; greeting generated IDs match, image replies diverge at token12/45. Wording divergence alone neither establishes numerical failure nor grants parity.",
+  "L3": "N/A original inference-only source has no training/restoration requirement",
+  "L4": "N/A original source has no explicit performance threshold; elapsed/memory used only for scheduling",
+  "default_installation_certified": false,
+  "whole_node_accepted": false,
+  "whole_inventory_complete": false,
+  "aggregate_full_count_delta": 0,
+  "additional_cuda_l1_count_delta": 1,
+  "raw_artifacts_location": "Outside repository; original logs, JUnit, devices, loaded-core receipts, model/media assets and old failures retained",
+  "evidence_files": [
+    {
+      "backend": "native",
+      "file": "official-original.xml",
+      "bytes": 328,
+      "sha256": "f378c8dde633b6930ef571b5b6689af16ff0736a52fb8dbbbe3ce18a068a0c35"
+    },
+    {
+      "backend": "native",
+      "file": "official-original.log",
+      "bytes": 28982,
+      "sha256": "4c0173a4058766b5895050cbeb79473654d5f16b6881ca4b4b437d21261999a9"
+    },
+    {
+      "backend": "native",
+      "file": "runtime-end.json",
+      "bytes": 1645,
+      "sha256": "5e66d5eeb942dd6cac5420d914e5b5a1a69daf15da4f1809149f97fb304b479b"
+    },
+    {
+      "backend": "candidate",
+      "file": "official-original.xml",
+      "bytes": 330,
+      "sha256": "a39a4468784407391ab869d767c9c7c6a1d071f5399335691d09ececb0e619ae"
+    },
+    {
+      "backend": "candidate",
+      "file": "official-original.log",
+      "bytes": 30810,
+      "sha256": "37e5115f3a55ded37eb0f69c18ae82ae1f61eb412b321eb45106c5e67fb6cf92"
+    },
+    {
+      "backend": "candidate",
+      "file": "runtime-end.json",
+      "bytes": 2164,
+      "sha256": "1f3fe327c8285a3d55de993af629ae2ae0f7499f4f1176ed7bd8ed138f5836c7"
+    }
+  ],
+  "embedding_repaired_source_retest": {
+    "candidate_step": "254377.1",
+    "job_exit": "COMPLETED 0:0",
+    "actual_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "candidate_source_tree": "8e831399d3b3b4f240f81723b9c08f1807b4a418",
+    "candidate_source_tree_kind": "unpublished repair tree; not an installable commit",
+    "candidate_installable_commit": null,
+    "candidate_loaded_core_sha256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+    "source_delta_from_original_L1_tree": "only approved Embedding padding gradient gate: boolean selection plus independent detached holder; preserve forward dtype and values",
+    "source_delta_sha256": "e26a808f55979242bb782ad40176e3812c32c37d26853910d7a7b582c7ac41e3",
+    "original_function_and_helpers_unchanged": true,
+    "runtime_math_override": false,
+    "module_forward_hooks": false,
+    "candidate_fallback_after": 0,
+    "original_pytest": {
+      "tests": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "original_calls": 4,
+    "input_tokens": [
+      6,
+      1320,
+      6,
+      1319
+    ],
+    "input_ids_match_reused_native": true,
+    "generated_tokens_candidate": [
+      21,
+      128,
+      21,
+      54
+    ],
+    "first_generated_difference_one_based_by_call": [
+      null,
+      12,
+      null,
+      16
+    ],
+    "native_step_reused": "253541.0",
+    "component_before": {
+      "native_step": "254306.1",
+      "candidate_step": "254306.2",
+      "original_weight_shape": [
+        32020,
+        3072
+      ],
+      "original_ids_shape": [
+        1,
+        1320
+      ],
+      "padding_idx": 32000,
+      "native_output_dtype": "bfloat16",
+      "old_candidate_output_dtype": "float32"
+    },
+    "component_after": {
+      "candidate_step": "254338.1",
+      "native_step_reused": "254306.1",
+      "original_forward_values_exact": true,
+      "logical_and_raw_dtype_bfloat16": true,
+      "controlled_gradient_exact": true,
+      "fallback_after": 0
+    },
+    "product_regression": {
+      "step": "254338.2",
+      "CUDA_tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "dtypes": [
+        "float32",
+        "bfloat16",
+        "float16"
+      ],
+      "scope": [
+        "padding forward with Inf/NaN/signed zero",
+        "repeated indices and gradient masking",
+        "module negative padding index",
+        "existing finite max_norm values and derivatives"
+      ]
+    },
+    "asset_preparation": {
+      "files": 18,
+      "bytes": 8294481852,
+      "full_SHA_verified_before_GPU": true,
+      "offline_verification_receipt_sha256": "fb669c3beae85ba1b55c09f6458588def1672c72985205c7f23b372992b67aa3",
+      "optional_CUTT_source_prepositioned_for_this_original": true
+    },
+    "L1": "Revalidated on repaired Embedding source; existing node count reused once",
+    "L2": "Not accepted. Image generations still differ; no numerical tolerance is inferred from wording or copied from another model.",
+    "L3": "N/A original inference-only test",
+    "L4": "N/A no explicit original performance threshold",
+    "default_installation_certified": false,
+    "whole_node_accepted": false,
+    "additional_cuda_l1_count_delta_this_retest": 0,
+    "aggregate_full_count_delta": 0,
+    "raw_evidence": [
+      {
+        "file": "official-original.xml",
+        "bytes": 330,
+        "sha256": "520e2a98e1ebd26d922c7208b9a0a5f5ddc2d11a1d62f5d3f85dc768b55a2e90"
+      },
+      {
+        "file": "official-original.log",
+        "bytes": 30073,
+        "sha256": "131bfa8a7e23651d09d646c7808bd717c2e3e0d0b9686b8cc127b2e63af56c23"
+      },
+      {
+        "file": "runtime-end.json",
+        "bytes": 2164,
+        "sha256": "9e8944dd14ad18a2d6cddbaa565d8390d8663ea16e2cc5ec36d662567a752bca"
+      },
+      {
+        "file": "new-source-four-call-cleanbaseline.json",
+        "bytes": 38152,
+        "sha256": "82028ece1ecad711390569d901400f98d925443a8dbf925afedff708f138dee0"
+      },
+      {
+        "file": "archive-verification.json",
+        "bytes": 5389,
+        "sha256": "1740b75dcc2412cdd412ee0bd0e3b5ac86a6ca624cd686c5de30f1cd14c4a227"
+      }
+    ]
+  },
+  "current_source_revalidation_20261216": {
+    "actual_step": "268644.0",
+    "GPU_count": 1,
+    "source_tree": "56ccac15cb9a32099e079fa5abe927c60a7d8982",
+    "core_sha256": "79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda",
+    "four_generate_calls_verified": true,
+    "whole_L2_pass": false,
+    "JUnit_SHA256": "63db5b9939cd1548c01713321784e5292ffd8cf071b350a0306841b153994e29",
+    "runtime_receipt_SHA256": "f84c0ea31742584ff76068240f919cb12f579c8ac73658daf5c52201cec535c3",
+    "candidate_installable_commit": null,
+    "evidence": "b-mini4b-default-revalidation-20261216.json"
+  }
+}

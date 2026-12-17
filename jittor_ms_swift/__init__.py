@@ -11,7 +11,7 @@ try:
 except PackageNotFoundError:
     __version__ = '2.0.0.dev1'
 
-RECIPE = {'ms-swift':'4.5.2','transformers':'4.57.6','peft':'0.17.1','accelerate':'1.10.1','trl':'0.26.2','msgspec':'0.19.0','numpy':'2.2.2','pyarrow':'19.0.1','datasets':'3.6.0'}
+RECIPE = {'ms-swift':'4.5.2','transformers':'4.56.2','peft':'0.17.1','accelerate':'1.10.1','trl':'0.26.2','msgspec':'0.19.0','numpy':'1.26.4','pyarrow':'19.0.1','datasets':'3.6.0'}
 
 # These are physical Native wheel distributions used only as dependencies;
 # they are not the Jittor backend or the public TorchNamespace version.

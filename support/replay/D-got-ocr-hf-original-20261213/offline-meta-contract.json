@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "GPU_used": 0,
+  "context_cases_exact": 15,
+  "meta_leaf_dtype_gradient_checks": [
+    "torch.float16",
+    "torch.bfloat16",
+    "torch.float32",
+    "torch.float64"
+  ],
+  "thread_local_context_isolation": true,
+  "HF_tiny_actual_meta_constructor_and_buffer_restore": true,
+  "HF_rope_frequency_max_abs": 3.725290298461914e-09,
+  "source_core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+  "actual_helper_modules": [
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/types.py",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/factories.py",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/tensor/__init__.py"
+  ],
+  "official_acceptance_credit": false
+}

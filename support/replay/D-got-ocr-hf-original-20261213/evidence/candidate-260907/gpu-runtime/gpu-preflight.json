@@ -1,0 +1,8 @@
+{
+  "step": "260907.0",
+  "actual_gpus": 1,
+  "gpu_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+  "nvidia_smi": "0, GPU-4b797e8c-3982-9b01-dc17-43d77960643c, NVIDIA GeForce RTX 4090, 24564 MiB",
+  "free_bytes": 24836308992,
+  "total_bytes": 25250627584
+}

@@ -1,0 +1,225 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "scope_kind": "BF16_CUDA_register_softmax_backward_only",
+  "official_Swift_new_levels": 0,
+  "official_Swift_new_complete_nodes": 0,
+  "default_install_certified": false,
+  "core_release": {
+    "complete": true,
+    "PR": 15,
+    "url": "https://github.com/King-Wood-Shen/jittor/pull/15",
+    "target_branch": "cuda",
+    "merge_commit": "e4217614af297cb75700ba333d64e9bed0d8eaad",
+    "head": "0fdbce5fe4cb9cd5262780b7a435b17ae74fcde9",
+    "tree": "2b457cc065e47addfc96fa301dec9307f0a2f473",
+    "files": [
+      {
+        "file": "backends/cuda/kernels/nn/softmax_cuda.py",
+        "SHA256": "702872d7715a2804d5adcb6584ca2bec6d5beb1eb236db7b7587561d76e53a1a"
+      },
+      {
+        "file": "tests/backends/cuda/test_bfloat16_softmax_opmath.py",
+        "SHA256": "15d9ddf5ef2e89138bed9dbd8d7a43eafbc90c933fbfaded02bf9df68485a5e6"
+      },
+      {
+        "file": "tools/release/baselines/wheel-contents-final.txt",
+        "SHA256": "3a2628e861f621207369054ecc64cfab8c78b9496887346b79666555ecdd0723"
+      }
+    ]
+  },
+  "validated_runtime_tree": "d6103dffec2b2fde563c7e1cb2865755913dc338",
+  "post_runtime_deltas": [
+    {
+      "path": "backends/cuda/kernels/nn/softmax_cuda.py",
+      "kind": "comment_only_full_module_AST_exact",
+      "proof": "softmax-v4-final-comment-only-AST-proof-20261215.json"
+    },
+    {
+      "path": "tools/release/baselines/wheel-contents-final.txt",
+      "kind": "normal_generated_package_checksum_baseline"
+    }
+  ],
+  "GPU": {
+    "actual_step": "266828.0",
+    "GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "node": "cscg-qh04",
+    "UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "actual_core_SHA256": "236bd843f47f92701cab59b8d74ed0b396320616adcc3a62ce0cf9d6781f1755",
+    "state": "COMPLETED",
+    "exit": "0:0",
+    "archive_exit": 0,
+    "original_and_dense_gradient_pytest": {
+      "passed": 44,
+      "skipped": 0,
+      "failed": 0
+    },
+    "extra_long_ILP_dense_gradient_checks": [
+      {
+        "length": 256,
+        "log": false,
+        "passed": true,
+        "seconds": 13.889166183769703
+      },
+      {
+        "length": 256,
+        "log": true,
+        "passed": true,
+        "seconds": 13.056578048039228
+      },
+      {
+        "length": 512,
+        "log": false,
+        "passed": true,
+        "seconds": 12.81119117513299
+      },
+      {
+        "length": 512,
+        "log": true,
+        "passed": true,
+        "seconds": 12.945403701160103
+      },
+      {
+        "length": 4096,
+        "log": false,
+        "passed": true,
+        "seconds": 26.79344087326899
+      },
+      {
+        "length": 4096,
+        "log": true,
+        "passed": true,
+        "seconds": 18.148787687066942
+      },
+      {
+        "length": 16384,
+        "log": false,
+        "passed": true,
+        "seconds": 18.537846789695323
+      },
+      {
+        "length": 16384,
+        "log": true,
+        "passed": true,
+        "seconds": 18.37810680968687
+      },
+      {
+        "length": 49152,
+        "log": false,
+        "passed": true,
+        "seconds": 19.109339742921293
+      },
+      {
+        "length": 49152,
+        "log": true,
+        "passed": true,
+        "seconds": 18.740070395171642
+      },
+      {
+        "length": 65536,
+        "log": false,
+        "passed": true,
+        "seconds": 19.45931443106383
+      },
+      {
+        "length": 65536,
+        "log": true,
+        "passed": true,
+        "seconds": 19.452081966679543
+      }
+    ],
+    "independent_Native_pairs": {
+      "total": 44,
+      "all_input_upstream_output_gradient_checks_pass": true,
+      "forward_bitwise_equal": 44,
+      "gradient_bitwise_equal": 21,
+      "FP32_gradient_tolerance": {
+        "atol": 1e-06,
+        "rtol": 5e-05
+      },
+      "BF16_gradient_tolerance": {
+        "atol": 0.0001,
+        "rtol": 0.016
+      }
+    },
+    "fallback_count": 0
+  },
+  "causal_diagnosis": {
+    "failed_prior_step": "266635.0",
+    "prior_BF16_softmax_gradient_failures": 4,
+    "sealed_array_NumPy_replay": "F32 product reproduces Candidate bitwise; required BF16 product temporary reproduces all four Native gradients bitwise",
+    "Native_callsite": "fixed Native CF30153 SoftMax.cu forms tmp=grad*output before accumulated backward",
+    "original_assertions_and_tolerances_unchanged": true,
+    "new_dense_reference_corrects_tmp_storage_semantics": true
+  },
+  "release_gates": {
+    "layout_and_structure": {
+      "passed": 1588,
+      "skipped": 6,
+      "failed": 0,
+      "runtime_tree": "d6103dffec2b2fde563c7e1cb2865755913dc338"
+    },
+    "offline_changed_generated_kernels": {
+      "compiled": 12,
+      "GPU_used": 0,
+      "nvcc": "13.0.88",
+      "target": "sm89"
+    },
+    "unchanged_CPU_core_reused": {
+      "Native_passed": 98,
+      "Native_skipped": 44,
+      "Native_xfailed": 1,
+      "Torch_passed": 230,
+      "Torch_accelerator_skipped": 1,
+      "normal_exit": 0
+    },
+    "unchanged_CPU_core_runtime_tree": "e1377b890cad35e6eda97cd4677425459634b96d",
+    "prior_CPU_smoke_reuse_scope": "unchanged CPU execution only",
+    "normal_package_build_and_audits_passed": true,
+    "default_baseline_compare_without_allowlist": true,
+    "package_artifacts": [
+      {
+        "name": "jittor-2.0.2-py3-none-any.whl",
+        "SHA256": "b9c52c85f227402aef0b2a41ef7e938829f2b69d021005cfb6cb9634d542209e",
+        "bytes": 2749228
+      },
+      {
+        "name": "jittor-2.0.2.tar.gz",
+        "SHA256": "11afab26f2a14c2329e521693218d54dc24bede33d2d91678e2302d6397f2cc9",
+        "bytes": 4297089
+      }
+    ]
+  },
+  "scope_limits": {
+    "streaming_backward_math_unchanged_and_no_new_Native_acceptance": true,
+    "other_dtypes_forward_schedules_unchanged": true,
+    "gradient_bitwise_not_universal": true,
+    "components_not_official_nodes": true
+  },
+  "whole_model_retained_failure": {
+    "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+    "actual_step": "266603.0",
+    "GPU_count": 1,
+    "state": "FAILED",
+    "exit": "2:0",
+    "private_matched_eager_diagnostic": true,
+    "original_requests_and_complete_generations": 2,
+    "observed_unobserved_full_sequences_equal": true,
+    "actual_GPU_parameters_verified": 541,
+    "failed_vectors": 12,
+    "total_vectors": 12,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "outside": 109878,
+    "total_elements": 384240,
+    "max_abs": 0.296875,
+    "reference_reused": "Native254242.1 post-forward last-position vectors; no newly captured Native consumer boundary",
+    "whole_node_accepted": false
+  },
+  "evidence_archive": {
+    "small_manifest_SHA256": "c1dbd2ab3ed5d7e52f0a7fee1f1204e6e85bbe4b70cd165784f46d8449333cfa",
+    "raw_arrays_cache_and_logs": "outside repository; original_exit0 archive_exit0"
+  }
+}

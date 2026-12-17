@@ -1,0 +1,288 @@
+{
+  "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_part",
+  "passed": true,
+  "operand_pairs": [
+    {
+      "index": 0,
+      "original_line": 309,
+      "side": "left",
+      "shape": [
+        768,
+        768
+      ],
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 0,
+      "original_line": 309,
+      "side": "right",
+      "shape": [
+        768,
+        768
+      ],
+      "passed": true,
+      "max_abs_error": 0.0
+    },
+    {
+      "index": 1,
+      "original_line": 320,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 1,
+      "original_line": 320,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 2,
+      "original_line": 321,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "index": 2,
+      "original_line": 321,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 3,
+      "original_line": 327,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 3,
+      "original_line": 327,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.172325134277344e-07
+    },
+    {
+      "index": 4,
+      "original_line": 328,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "index": 4,
+      "original_line": 328,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.172325134277344e-07
+    },
+    {
+      "index": 5,
+      "original_line": 334,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 5,
+      "original_line": 334,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 6,
+      "original_line": 335,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "index": 6,
+      "original_line": 335,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 7,
+      "original_line": 358,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 7,
+      "original_line": 358,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 8,
+      "original_line": 359,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "index": 8,
+      "original_line": 359,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 9,
+      "original_line": 371,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 1.1920928955078125e-07
+    },
+    {
+      "index": 9,
+      "original_line": 371,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.172325134277344e-07
+    },
+    {
+      "index": 10,
+      "original_line": 372,
+      "side": "left",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.76837158203125e-07
+    },
+    {
+      "index": 10,
+      "original_line": 372,
+      "side": "right",
+      "shape": [
+        1,
+        2
+      ],
+      "passed": true,
+      "max_abs_error": 4.172325134277344e-07
+    }
+  ],
+  "independent_operand_pairs": 22,
+  "rtol": 1e-05,
+  "atol": 1e-08,
+  "native_hashes": {
+    "test_part-official.json": "611e1e8c6a481a512f21efac44e391d38c2d19b8ec6de4b7ddd64684212b893e",
+    "test_part-placement.jsonl": "e2899fd7cb358f8a93a1a0fca6f660334ab1db61a8f6853b4d605d3d98b03c5c",
+    "structbert-asset.jsonl": "6cb13aaf84e633020e92968a8fe670373beeff7379f3a4dc8a57b4114ade5ac5"
+  },
+  "candidate_hashes": {
+    "test_part-official.json": "d5070535c9ba3669e289f289968e64fe3c6716731471895a2ca91a53b8fe9f95",
+    "test_part-placement.jsonl": "d8a3abc30f1005f74b2d5cd7f2ffa1f13c617972c0639c05169845aef1d4d630",
+    "asset-placement.jsonl": "d02a556adb8669215c8eaac463608cefa626c571452318646f276f0eee951f92"
+  },
+  "actual_candidate_source": "c78fb259437ad0a6d1dcef35aa9b701aa3c60271",
+  "initialization": "pinned pretrained base; original explicit ones Part weight; no random adapter contributes to asserted forward outputs",
+  "whole_C_goal_complete": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native_step": "250347.0",
+  "candidate_step": "250511.3",
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "nodes": {
+    "250347.0": "cscg-qh06",
+    "250511.3": "cscg-qh04"
+  },
+  "declared_recipe_source": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "candidate_fallback_before": 0,
+  "candidate_fallback_after": 0,
+  "maximum_absolute_difference": 4.76837158203125e-07,
+  "L1": "Both original setup/call/teardown phases pass;existing CUDA L1 reused",
+  "L2": "All22 original operands independently compared at original rtol1e-5/atol1e-8;weights and forward logits",
+  "L2_gradients": "N/A original has no loss/backward/gradient assertion",
+  "L3": "N/A original has no optimizer/training/resume trajectory",
+  "L4": "N/A original has no performance requirement",
+  "default_pin_acceptance": false,
+  "runtime_release": "PR3 Draft;full CUDA smoke and targeted gate follow-up remain incomplete",
+  "tool_sha256": {
+    "run_gpu_fixture.py": "98b8981c88e4a0312ad868ec120592d74a76b6e1d317a28053e817d5fac9796b",
+    "compare.py": "5a45cf2b45ccb0bf0d4392a3a1360dae960feeba0a1069a7487d62ecafab2788"
+  }
+}

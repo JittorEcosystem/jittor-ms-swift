@@ -4006,6 +4006,1235 @@
       "level_note": "Original official CPU assertion only. Same pinned StructBERT model and checkpoint on both sides; Jittor model parameters observed on CPU. GPU allocation for the candidate is not CUDA computation. No independent numerical L2 or performance L4 claim.",
       "failure_summary": null,
       "public_summary_anchor": "execution-c-find-sub-module-jittor-cpu"
+    },
+    {
+      "id": "c-topk4-torch-cuda-20261208",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "PYTHONPATH=\"$PWD/tools\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/trace.jsonl\" \"$PY\" tools/unit_topk4_cuda/run_gpu_fixture.py --backend torch --output \"$EVIDENCE/official.json\"",
+      "launcher": "tools/unit_topk4_cuda/run_gpu_fixture.py",
+      "command_status": "Published device fixture; controlled backend environment and output directory supplied by caller.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-topk4-torch-cuda-20261208"
+    },
+    {
+      "id": "c-topk4-jittor-cuda-20261208",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+        "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "54ebc4811be472db3816185bb03e17cae02b9b05",
+      "command": "PYTHONPATH=\"$PWD/tools\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/trace.jsonl\" \"$PY\" tools/unit_topk4_cuda/run_gpu_fixture.py --backend jittor --output \"$EVIDENCE/official.json\"",
+      "launcher": "tools/unit_topk4_cuda/run_gpu_fixture.py",
+      "command_status": "Published device fixture; controlled backend environment and output directory supplied by caller.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-topk4-jittor-cuda-20261208"
+    },
+    {
+      "id": "c-swift-forward4-shared-init-torch-cuda-20261208",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "PYTHONPATH=\"$PWD/tools:$PYTHONPATH\" C_GPU_SHARED_INITIALIZATION_MODE=capture C_GPU_SHARED_INITIALIZATION_DIR=\"$SHARED_INIT\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/$CASE-placement.jsonl\" \"$PY\" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend torch --node \"tests/tuners/test_swift_base.py::TestSwift::$CASE\" --output \"$EVIDENCE/$CASE-official.json\"",
+      "launcher": "tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py",
+      "command_status": "Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-swift-forward4-shared-init-torch-cuda-20261208"
+    },
+    {
+      "id": "c-swift-forward4-shared-init-jittor-cuda-20261208",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+        "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+      "command": "PYTHONPATH=\"$PWD/tools:$PYTHONPATH\" C_GPU_SHARED_INITIALIZATION_MODE=replay C_GPU_SHARED_INITIALIZATION_DIR=\"$SHARED_INIT\" C_GPU_PLACEMENT_TRACE=\"$EVIDENCE/$CASE-placement.jsonl\" \"$PY\" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend jittor --node \"tests/tuners/test_swift_base.py::TestSwift::$CASE\" --output \"$EVIDENCE/$CASE-official.json\"",
+      "launcher": "tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py",
+      "command_status": "Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": false,
+      "console_retained_privately": true,
+      "level_note": "Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-swift-forward4-shared-init-jittor-cuda-20261208"
+    },
+    {
+      "id": "a-math15b-original-torch-20261209",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5_math"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen2_5_math\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 252416.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-math15b-original-torch-20261209"
+    },
+    {
+      "id": "a-math15b-original-jittor-20261209",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen2_5_math"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5_math",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen2_5_math\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 252421.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-math15b-original-jittor-20261209"
+    },
+    {
+      "id": "a-sdar-two-returns-jittor-cuda-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+        "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss\" \"tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate\" --junitxml=\"$EVIDENCE/jittor-junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual selected original arguments with normalized roots; unpublished read-only return observer and retained frozen input bridge. Recorded isolated CUDA runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253395.0: complete3loss/12metric L2 against completed independent Native253361.0 component; Native later launcher preflight failed and remains failed. Inputs exactly match retained oracle; float32 atol=rtol1e-5, maximum absolute error0, fallback0. Old original L1 reused; no new level-count duplication, backward, performance or default-pin certification. See support/evidence/a-sdar-two-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-two-returns-jittor-cuda-20261210"
+    },
+    {
+      "id": "a-qwen3-4b-original-torch-20261210",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen3"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen3\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 253416.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-qwen3-4b-original-torch-20261210"
+    },
+    {
+      "id": "a-qwen3-4b-original-jittor-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_qwen3"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/test_align/test_template/test_llm.py::test_qwen3\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": null,
+      "command_status": "Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original 253434.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-qwen3-4b-original-jittor-20261210"
+    },
+    {
+      "id": "a-sdar-three-returns-torch-cuda-20261210",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula\" \"tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta\" \"tests/train/test_sdar_loss.py::test_metrics_keys_present\" --junitxml=\"$EVIDENCE/native-junit.xml\"",
+      "launcher": null,
+      "command_status": "Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-three-returns-torch-cuda-20261210"
+    },
+    {
+      "id": "a-sdar-three-returns-jittor-cuda-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+        "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+        "tests/train/test_sdar_loss.py::test_metrics_keys_present"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_metrics_keys_present",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula\" \"tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta\" \"tests/train/test_sdar_loss.py::test_metrics_keys_present\" --junitxml=\"$EVIDENCE/jittor-junit.xml\"",
+      "launcher": null,
+      "command_status": "Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-three-returns-jittor-cuda-20261210"
+    },
+    {
+      "id": "a-sdar-beta-modes-returns-torch-cuda-20261210",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_matches_reference_default_beta\" \"tests/train/test_sdar_loss.py::test_matches_reference_other_beta\" \"tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference\" --junitxml=\"$EVIDENCE/native-junit.xml\"",
+      "launcher": null,
+      "command_status": "Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-beta-modes-returns-torch-cuda-20261210"
+    },
+    {
+      "id": "a-sdar-beta-modes-returns-jittor-cuda-20261210",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+        "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+        "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 3,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p \"$LOCAL_WRAPPER\" \"tests/train/test_sdar_loss.py::test_matches_reference_default_beta\" \"tests/train/test_sdar_loss.py::test_matches_reference_other_beta\" \"tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference\" --junitxml=\"$EVIDENCE/jittor-junit.xml\"",
+      "launcher": null,
+      "command_status": "Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-sdar-beta-modes-returns-jittor-cuda-20261210"
+    },
+    {
+      "id": "b-cls-align-native-original-20261211",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_cls.py::test_llm"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_cls.py::test_llm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -S \"$LOCAL_WRAPPER\"",
+      "launcher": "$LOCAL_SLURM_SCRIPT",
+      "command_status": "Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Reused complete original 253452.0 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-b-cls-align-native-original-20261211"
+    },
+    {
+      "id": "b-cls-align-jittor-original-20261211",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_cls.py::test_llm"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_cls.py::test_llm",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": null,
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "$LOCAL_SLURM_SCRIPT",
+      "command_status": "Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Reused complete original 254195.2 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-b-cls-align-jittor-original-20261211"
+    },
+    {
+      "id": "c-pt-original-matched-l2-258905",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_pt.py::test_pretrain_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace \"$UPSTREAM/tests/train/test_pt.py::test_pretrain_minimal\" --junitxml=\"$EVIDENCE/PT-junit.xml\"",
+      "launcher": "release-route-gpu.sbatch",
+      "command_status": "Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 258905.3, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-pt-original-matched-l2-258905"
+    },
+    {
+      "id": "c-sft-original-matched-l2-258905",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_sft.py::test_lora_sft_minimal"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_sft.py::test_lora_sft_minimal",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+      "command": "\"$CANDIDATE_PY\" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace -p sft_inference_capture \"$UPSTREAM/tests/train/test_sft.py::test_lora_sft_minimal\" --junitxml=\"$EVIDENCE/SFT-junit.xml\"",
+      "launcher": "release-route-gpu.sbatch",
+      "command_status": "Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 258905.4, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; all 12 actual prefill/decode calls pass. L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-sft-original-matched-l2-258905"
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "f-omni-audio-native-260902",
+      "backend": "torch",
+      "torch_version": "2.13.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "command": "\"$ORACLE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "run_qwen2p5_omni_audio_native_exact_shared_deps_v2.sbatch",
+      "command_status": "Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command.",
+      "level_note": "Independent native original L1: numeric Slurm Step 260902.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22422848000 bytes. Isolated qwen-omni-utils 0.0.9 dependency; no Jittor acceptance credit from this native reference.",
+      "public_summary_anchor": "execution-f-omni-audio-native-260902"
+    },
+    {
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_5_omni",
+          "setup": null,
+          "call": "passed",
+          "teardown": null
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": null,
+      "core_commit": null,
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "failure_summary": null,
+      "id": "f-omni-audio-jittor-261041",
+      "backend": "jittor",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "command": "\"$CANDIDATE_PY\" \"$LOCAL_WRAPPER\"",
+      "launcher": "run_qwen2p5_omni_audio_jittor_transpose_fix.sbatch",
+      "command_status": "Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command.",
+      "level_note": "Jittor original L2: numeric Slurm Step 261041.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22416923136 bytes. Task-private one-operation audio-pool transpose compatibility fix; earlier 260927.0 host-memory/shape failure retained privately. This certifies only the exact source, asset, input and runtime. L3 training and L4 performance are inapplicable to this original assertion; no default-installation or full-library claim.",
+      "public_summary_anchor": "execution-f-omni-audio-jittor-261041"
+    },
+    {
+      "id": "c-streaming4-native-nccl2-261025",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "2 × NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "timeout --signal=TERM --kill-after=30s 300s srun --job-name=c-streaming4-native-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --kill-on-bad-exit=1 --output=\"$EVIDENCE/native-rank-%t.log\" \"$ORACLE_PY\" \"$LOCAL_WRAPPER/run_streaming_rank.py\"",
+      "launcher": "streaming2rank.sbatch",
+      "command_status": "Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 261025.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-streaming4-native-nccl2-261025"
+    },
+    {
+      "id": "c-streaming4-candidate-nccl2-262370",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "2 × NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+        "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        },
+        {
+          "nodeid": "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+      "command": "timeout --signal=TERM --kill-after=30s 480s srun --job-name=c-streaming4-jittor-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --gres-flags=allow-task-sharing --kill-on-bad-exit=1 --output=\"$EVIDENCE/candidate-rank-%t.log\" \"$CANDIDATE_PY\" -I -S \"$LOCAL_WRAPPER/raw_rank_preflight.py\"",
+      "launcher": "streaming2rank.sbatch",
+      "command_status": "Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step 262370.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-c-streaming4-candidate-nccl2-262370"
+    },
+    {
+      "id": "e-ernie-jittor-original-262373",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/test_align/test_template/test_llm.py::test_ernie"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/test_align/test_template/test_llm.py::test_ernie",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": "2.0.2",
+      "compat_version": "2.0.2",
+      "core_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+      "command": "timeout --signal=TERM --kill-after=15s 25m \"$CANDIDATE_PY\" \"$E_PRIVATE/ernie_jittor_candidate.py\" --output \"$EVIDENCE/official.json\"",
+      "launcher": "ernie_jittor_candidate.py",
+      "command_status": "Original ff512877 pytest node and assertion on one RTX 4090; exact-ID 13-file model resolver and fixed 4b92 runtime. Private wrapper and raw logs are retained outside the repository.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Job/Step 262373/262373.0 on cscg-qh04, one physical RTX 4090 GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea (physical1, cgroup-visible0), original one-case JUnit passed, Jittor CUDA fallback 0, sampled peak 1584 MiB, terminal Job and Step COMPLETED 0:0. Independent native original Step248023.0 passed on the same physical GPU; original Swift/Jinja response-equality assertion is the source-required functional comparison. No independent numerical L2 or speed claim. Detailed scope and preserved first failure: [中文证据](../support/evidence/e-ernie-official-cuda-20261214.md) / [English evidence](../support/evidence/e-ernie-official-cuda-20261214.en.md).",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-e-ernie-jittor-original-262373"
+    },
+    {
+      "id": "a-nemotron-supported-profile-original-262933",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/llm/test_custom.py::TestCustom::test_custom_model"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/llm/test_custom.py::TestCustom::test_custom_model",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.0.2",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": "1753e7c8562a1c4ed4de826e45d1b1e671a451fd",
+      "command": "\"$CANDIDATE_PY\" -s -B -m pytest -q --rootdir=\"$SWIFT_SOURCE\" -p no:cacheprovider -p nemo_supported_official_pytest_v4_20261214 \"$SWIFT_SOURCE/tests/llm/test_custom.py::TestCustom::test_custom_model\" --junitxml=\"$EVIDENCE/official/junit.xml\"",
+      "launcher": "run_nemo_supported_official_v4_20261214.sh",
+      "command_status": "Original pytest node with exact checkpoint resolver and readonly model/input/device metadata plugin; public torch_sdpa profile. Raw private launcher and evidence are retained.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Step262933.0 on qh07,oneRTX4090,COMPLETED0:0. Original default/Jinja max_tokens512 assertion passes. Same-allocation L4 uses2warmups/5measurements perpath:latency ratios2.239344938/2.245033817<=3;peak ratios0.999135975<=2,all replies match Native.324FP16 CUDA parameters and6original build metadata files perCandidate process verified,fallback0. Existing last-position[1,256000]bounded-prefill L2 is reused,not recollected. Source1753 broadQA is not allgreen;no default installation/Core-main certification or whole-node publication claim.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-nemotron-supported-profile-original-262933"
+    },
+    {
+      "id": "a-embedding-original-torch-20261216",
+      "backend": "torch",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_embedding.py::test_embedding"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_embedding.py::test_embedding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": null,
+      "fallback_after": null,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": "2.11.0+cu130",
+      "jittor_version": null,
+      "compat_version": null,
+      "core_commit": null,
+      "command": "\"$ORACLE_PY\" -s -B -m pytest -q -s --rootdir=\"$SOURCE\" -p no:cacheprovider -p observe_embedding_native_original_20261215 \"$SOURCE/tests/train/test_embedding.py::test_embedding\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_embedding_native_original_20261215.sbatch",
+      "command_status": "Actual original pytest arguments with normalized roots; task-local SHA-verified asset resolver and read-only training/checkpoint observer; isolated recorded runtime required.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original267216.0: oneRTX4090; Native-only full437microsteps/110updates/22checkpoint readbacks,392optimizer counters exact at each save, actualBF16Flash forward/backward. Candidate original,L2/L4 pending; no default-runtime or whole-node credit.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-embedding-original-torch-20261216"
+    },
+    {
+      "id": "a-embedding-original-jittor-20261216",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_embedding.py::test_embedding"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_embedding.py::test_embedding",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": null,
+      "jittor_version": "2.0.2",
+      "compat_version": null,
+      "core_commit": "9896a64404ed52118a3f80b21935e9341c525e11",
+      "command": "\"$CANDIDATE_PY\" -s -B -m pytest -q -s --rootdir=\"$SOURCE\" -p no:cacheprovider -p observe_embedding_candidate_original_v3_20261216 \"$SOURCE/tests/train/test_embedding.py::test_embedding\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_embedding_candidate_original_v3_20261216.sbatch",
+      "command_status": "Actual unchanged original pytest with SHA-frozen assets and readonly checkpoint/physicalCUDA observer; pristine public cuda9896a644 but isolated task-local bootstrap,not a default-installation claim.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "Original269015.0 on qh17/oneRTX4090 completes437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at every original save;392FP32 adapter tensors change everycheckpoint,realBF16Flash forward/backward,fallback0. Native267216.0 reused. L1/L3only;L2/L4 remain open. Cold timing/allocator peaks are scheduling-only;existing one-thread DataLoader warning retained. Public source9896a644;no production patch or whole-node/default-installation credit.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-embedding-original-jittor-20261216"
+    },
+    {
+      "id": "a-modernbert-original-jittor-20261216",
+      "backend": "jittor",
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "nodes": [
+        "tests/train/test_cls.py::test_bert"
+      ],
+      "node_outcomes": [
+        {
+          "nodeid": "tests/train/test_cls.py::test_bert",
+          "setup": "passed",
+          "call": "passed",
+          "teardown": "passed"
+        }
+      ],
+      "selected_count": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "collection_errors": 0,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+      "swift_version": "4.5.2",
+      "torch_version": null,
+      "jittor_version": "2.0.2",
+      "compat_version": null,
+      "core_commit": "9896a64404ed52118a3f80b21935e9341c525e11",
+      "command": "\"$CANDIDATE_PY\" -s -B -m pytest -q -s --rootdir=\"$SOURCE\" -p no:cacheprovider -p observe_modernbert_candidate_original_v7_20261216 \"$SOURCE/tests/train/test_cls.py::test_bert\" --junitxml=\"$EVIDENCE/junit.xml\"",
+      "launcher": "run_modernbert_candidate_original_v7_20261216.sbatch",
+      "command_status": "Actual original invocation with isolated runtime and read-only evidence observer. CUDA 9896a644 plus the linked bundled FlashAttention publication patch.",
+      "public_reproduction_command": null,
+      "wrapper_unpublished": true,
+      "console_retained_privately": true,
+      "level_note": "269473.0, one RTX 4090. Original SDPA training and inference complete, 990 microsteps, 248 Trainer updates, five checkpoint readbacks and 20 CUDA inference samples, framework fallback zero. Native263929.0 reused. L1/L3 only.",
+      "failure_summary": null,
+      "public_summary_anchor": "execution-a-modernbert-original-jittor-20261216"
     }
   ],
   "performance": [

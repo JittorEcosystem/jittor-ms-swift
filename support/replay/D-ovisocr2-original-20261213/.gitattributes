@@ -1,0 +1,3 @@
+job-261076/**/*.log -text -whitespace
+native-reused/*.log -text -whitespace
+job-261076/**/*.xml -whitespace

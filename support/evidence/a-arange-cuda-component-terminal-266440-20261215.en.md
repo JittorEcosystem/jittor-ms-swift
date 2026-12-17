@@ -1,0 +1,7 @@
+# Group A: arange CUDA component validation and source publication
+
+Step266440.0 completed0:0 on qh04 with one RTX4090 in10m45s. All87 CUDA factory regressions passed, zero skips/errors/fallbacks. Eight raw files totaling118162bytes were independently verified by size and SHA. GPU UUID and actual loaded ELF hashes are in the machine evidence. Genuine Native265729.0's32 CUDA contracts and118 unique Mac CPU component regressions are reused without reruns.
+
+Source was published at [06e77be](https://github.com/King-Wood-Shen/jittor/commit/06e77be291177e768a2667e46e8402e530f9c6ae), branch `support-unit-a-arange-default-20261215`; source main is not merged. Layout and paired-document governance passed. The structural gate recorded1545 passes,16 failures and23 skips; all16 failing nodes reproduced on the unchanged baseline in the same environment. Patch files were then restored byte-for-byte. The complete structural gate is not claimed green.
+
+The old265697.0 runner failure is retained. Only its Pytest hook argument name was corrected before the missing CUDA retry. Original GPTQ model L2/L4 remain open; official counts stay GPU43 complete/65 remaining and CPU14 of22 complete. Next is the missing Candidate block0 final-state evidence, reusing Native264143.0; high-disk SFT remains deferred behind the unchanged18GiB gate. [Machine evidence](a-arange-cuda-component-terminal-266440-20261215.json).

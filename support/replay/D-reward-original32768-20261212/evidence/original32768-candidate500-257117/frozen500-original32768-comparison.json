@@ -1,0 +1,26 @@
+{
+  "acceptance_scope": "metrics only; model reload, raw-output provenance, Job/Step, asset trace and L4 require separate verification",
+  "accuracy": {
+    "jittor": 0.714,
+    "native": 0.714,
+    "reference": 0.726
+  },
+  "adaptation_accuracy_delta": 0.0,
+  "frozen_metric_budget_met": true,
+  "input_sha256": "2c26cd16905164b08054d031eb0abbc183b205aa8668af46fa2965af1bcf0856",
+  "jittor_margin_tie_excess": 10,
+  "jittor_minus_reference_accuracy": -0.01200000000000001,
+  "n_pairs": 500,
+  "native_margin_tie_excess": 10,
+  "native_minus_reference_accuracy": -0.01200000000000001,
+  "paired_bootstrap_95pct_delta_interval": [
+    0.0,
+    0.0
+  ],
+  "score_file_sha256": {
+    "jittor": "ab657c207852b8141d61b6ce97b27a5fa21ade5cbbbcb30fd877723f3b2dd014",
+    "native": "ab657c207852b8141d61b6ce97b27a5fa21ade5cbbbcb30fd877723f3b2dd014",
+    "reference": "4023523e3128cda40fc3acea768cd76872cd1f5a9daca34c3e35061bd324bf9a"
+  },
+  "spearman_native_jittor_margin": 1.0
+}

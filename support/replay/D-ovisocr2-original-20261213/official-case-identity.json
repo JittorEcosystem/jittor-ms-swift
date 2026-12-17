@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "canonical_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "overlay_sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5",
+  "function_AST_sha256": {
+    "_infer_model": "b85fec7afe36597039ed151efaea78c0517b485de2db54e1231df025c8b26ec3",
+    "test_ovis_ocr2": "2994d0e0178fa107540b8817727b81a5c8a16b5c5a430caf66e01061ff63f787"
+  },
+  "max_tokens": 4096,
+  "original_case_and_helper_unchanged": true
+}

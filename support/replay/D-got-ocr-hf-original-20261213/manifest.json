@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+  "upstream_snapshot": "ff512877",
+  "scope": "Recorded private CUDA L1 profile; original128-token configuration and200-character assertion unchanged",
+  "candidate_step": "260907.0",
+  "native_original_step_reused": "248066.0",
+  "actual_gpus": 1,
+  "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+  "source_fingerprint": "52084f57e66d",
+  "replay_prerequisite": "Restore the SHA-pinned complete source archive described in full-private-core-source-snapshot.json. The11 source-overrides are provided for review; partial patches alone do not reconstruct the full recorded framework.",
+  "recorded_entry": "run_single_gpu.sbatch -> run_gpu_step.sh -> frozen LM diagnostic gate -> run_original_observed.py -> original_driver.py -> original pytest node",
+  "original_only_entry": "run_original_observed.py with D_GOT_ORIGINAL_DRIVER=original_driver.py and F_GOT_OCR_HF_NODEID=test_vision_original.py::test_got_ocr_hf;restore the recorded source,environment,model and media identities first",
+  "assets": "Exact model revision and file SHAs are in assets-reverified-r17.json;model weights and compilation cache remain on server. Frozen diagnostic inputs are SHA-pinned in frozen-assets.json and are not substituted into the original OCR test.",
+  "preprocessing": "Fixed Native Torch2.13 cf30153 CPU antialiased uint8 bicubic resize;GPU_used0. All candidate model inference mathematics is Jittor CUDA.",
+  "runtime_configuration": {
+    "channels_last_filters": false,
+    "cuda_kernel_math": "strict",
+    "dtype": "bfloat16"
+  },
+  "not_claimed": [
+    "Default installation support",
+    "Full-model L2",
+    "Gradient or training coverage",
+    "L4 or a performance threshold"
+  ],
+  "metadata_note": "The recorded frozen LM raw report inherited a stale core-unchanged boolean. report-source-clarified.json preserves all numeric values and records the actual r17 identity;the raw report remains unchanged.",
+  "path_note": "Recorded scripts contain the original absolute environment and asset paths. Restore those paths or explicitly relocate source/environment paths and rebuild cache;do not rename cache keys.",
+  "source_archives": {
+    "preflight": {
+      "sha256": "a1cb21b10d728ec28b37085414b951d2d4358dc7153f561422e83cf9a02b1e0f"
+    },
+    "terminal": {
+      "sha256": "ce618f79a2da0e2a77544c6909b922e66d2d3df434cc0354075c7a27c3dea34d"
+    }
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 123,
+      "sha256": "16ffd540ce5a2f642390fc48f3daf1310994e29059b689fb35646e07576a657b"
+    },
+    "README.md": {
+      "bytes": 810,
+      "sha256": "a6ee27887fd3f9a3d3a119aabd99c670438f604aab58ed5e3c629eb6471ad4b6"
+    },
+    "assets-reverified-r17.json": {
+      "bytes": 1692,
+      "sha256": "d0be6e11cd9af32b7bf83be7a35cf91b556a7aecf924ee0821f4fab3bc508855"
+    },
+    "audit_original_acceptance.py": {
+      "bytes": 6488,
+      "sha256": "d96071cb17632c1b51d64e4793660eed89d997a9418a2ac212c0589c36ec9884"
+    },
+    "canonical_resize_worker.py": {
+      "bytes": 1902,
+      "sha256": "bca462a7575f75c761d5222ac7f343f158df1136bc7a31b85743f21b1a514519"
+    },
+    "check_helper_identity.py": {
+      "bytes": 917,
+      "sha256": "f348ff33e46672dd80c72a6f4f595ff17b0f6d0603c42482aadf2681ff55b829"
+    },
+    "check_offline_imports.py": {
+      "bytes": 2217,
+      "sha256": "f348aab8bbc2b669529564d79e1619c17c66225e0b91d136ffa8ede5f787933e"
+    },
+    "confirmed-meta-factory.patch": {
+      "bytes": 4356,
+      "sha256": "7b4c08ff2c43ce875c16d12156d4f3e92c6bf7d7eabf650e358c64217d6b8d7a"
+    },
+    "context-matrix-candidate-after.json": {
+      "bytes": 2311,
+      "sha256": "b5c1c2e76b3dfbe9723595116711d57fc47dd12afc4b32432abd0e74a466c741"
+    },
+    "context-matrix-native.json": {
+      "bytes": 2310,
+      "sha256": "971cf5e486af9958d9c0b40447bd3c89583beb28c5e88ab4db5bae738eefefa6"
+    },
+    "diagnose_context_matrix.py": {
+      "bytes": 1706,
+      "sha256": "2f49ba001dc554ffc0f7e4019497e63421c3e5810ca8e50f8ceab035b4ff3791"
+    },
+    "evidence/candidate-260907/canonical-CPU-resize-evidence/d5a9b57199abaf11e320f4a0abe895931981188bb64ae41bab37885498d77b13.json": {
+      "bytes": 495,
+      "sha256": "8885adc96a2ab5afc0a5a59e2d677a401b673ac5e8ee4bc19db5eaf208df06cd"
+    },
+    "evidence/candidate-260907/exit-status.txt": {
+      "bytes": 33,
+      "sha256": "341e6db94e5cc3a2e3d0e4280a2666ea916fd94af89734f7287aedd2368fbad7"
+    },
+    "evidence/candidate-260907/frozen-LM/frozen-LM-gate.json": {
+      "bytes": 496,
+      "sha256": "942e03a7dd615f2171cfb5eff036f2a3026912a3cccfdb09d22b9baa02be3112"
+    },
+    "evidence/candidate-260907/frozen-LM/gpu-preflight.json": {
+      "bytes": 272,
+      "sha256": "0a30c96c7af6799169bc2fbb67c263caf28bade205943e985043df31dc2abfa8"
+    },
+    "evidence/candidate-260907/frozen-LM/report-source-clarified.json": {
+      "bytes": 25352,
+      "sha256": "1a1aeaa3bab9a02a361a608bf7263be00ec3680bb7afb990099f81d2295fe9e8"
+    },
+    "evidence/candidate-260907/frozen-LM/report.json": {
+      "bytes": 24704,
+      "sha256": "94b356d0f08f7c26037a66b40f80946ebd8fc43eff6929dc171f803354fc4728"
+    },
+    "evidence/candidate-260907/frozen-LM-gate.console.log": {
+      "bytes": 472,
+      "sha256": "5e7c6dc75760d263e089faa46ef4a1efa6e0f18e5da5d171b14c806fd64b7279"
+    },
+    "evidence/candidate-260907/frozen-LM.console.log": {
+      "bytes": 41644,
+      "sha256": "4c8552fc55706d251eca21fbc41a6e4f36e63a4a154409434f48bcce9d4d8de3"
+    },
+    "evidence/candidate-260907/gpu-runtime/gpu-preflight.json": {
+      "bytes": 261,
+      "sha256": "19b8ab77501b093e9bfc7f96aa49f93115cb8a636632279017ad72271ea4adde"
+    },
+    "evidence/candidate-260907/gpu-runtime.console.log": {
+      "bytes": 247,
+      "sha256": "4a95ec7e07b2eb0cf8477b67eece90b808134be7d96562299a5f44862dd60cab"
+    },
+    "evidence/candidate-260907/job-source-snapshot.tar.gz": {
+      "bytes": 23289,
+      "sha256": "d625b069382f81a11325719dadac9f196312faa1f76832683de83e54c36a5ae6"
+    },
+    "evidence/candidate-260907/original/D-terminal-observation.json": {
+      "bytes": 1210,
+      "sha256": "403b14b1073cf55e58860d51b3391c73961ef546aa20edb8b42a53f709d14479"
+    },
+    "evidence/candidate-260907/original/compiled-runtime-cache.json": {
+      "bytes": 266,
+      "sha256": "9af2b1bd70718dd9d6097bcf0cb3bc627b591296cc8ee7e0db3b64385102b64b"
+    },
+    "evidence/candidate-260907/original/jittor-junit.xml": {
+      "bytes": 322,
+      "sha256": "04d845bd44491547c294610311c6b9ca45b3f1970f9d65d3af1a6f0bfc5f250f"
+    },
+    "evidence/candidate-260907/original/observed-outputs.json": {
+      "bytes": 678,
+      "sha256": "58095b14ca290652b9ce5e6ad9c17366cdcd2832b4e40a9afe6ef2de1c0d52af"
+    },
+    "evidence/candidate-260907/original/runtime-receipt.json": {
+      "bytes": 1081,
+      "sha256": "45c182a61efe011299873f30f43d60fab73aa03e4e40c0366029357a7c7270f5"
+    },
+    "evidence/candidate-260907/original-independent-acceptance-audit.json": {
+      "bytes": 1346,
+      "sha256": "f5650e272f522121316c15350c8ad00a40dad444f8e69c9bf595f18cc9231007"
+    },
+    "evidence/candidate-260907/original.console.log": {
+      "bytes": 10651,
+      "sha256": "fb4d76fe926fe61481af6a4fec19720ad38025b2080a76a5de5b72d1a27960bf"
+    },
+    "evidence/candidate-260907/sacct-terminal.raw.txt": {
+      "bytes": 323,
+      "sha256": "1040b1b487c00c6fafa0c47817a19a410384ff59e7398f4e262b9446b902f299"
+    },
+    "evidence/candidate-260907/step.console.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evidence/candidate-260907/submission-readiness.json": {
+      "bytes": 6413,
+      "sha256": "fcf1426361af642b9d724ed96cc90849d26006ed2a34d890b5f4a9ee5bbf4982"
+    },
+    "evidence/local-original-independent-acceptance.json": {
+      "bytes": 1740,
+      "sha256": "b65f9981429202033a91c3ed3ed0b4ba55533859f948f69d6838c1b9a0cbe870"
+    },
+    "evidence/native-248066/gotocrhf-native-248066/exit-status.txt": {
+      "bytes": 56,
+      "sha256": "e29272f099f3f589c580c9d4cc4d752a973f7da7b780f114978d4a74c2d56775"
+    },
+    "evidence/native-248066/gotocrhf-native-248066/native-console.log": {
+      "bytes": 6935,
+      "sha256": "df36d181b135bb3a30e215eb8c4332d58fc32c4f12dcc261bee61da7b62147c8"
+    },
+    "evidence/native-248066/gotocrhf-native-248066/native-junit.xml": {
+      "bytes": 292,
+      "sha256": "1c87f70c955e073542292552c855ef601e1521d3e09fb1580ce6d7ea5e8bc04e"
+    },
+    "evidence/native-248066/gotocrhf-native-248066/runtime-receipt.json": {
+      "bytes": 1205,
+      "sha256": "8d92f71b0090694d1bb733510829bd33be150290da7d61f52e725de44ab10f28"
+    },
+    "evidence/native-248066/gotocrhf-native-248066-accepted-20261208.json": {
+      "bytes": 1423,
+      "sha256": "5cc06584545db4f868b20cae86490924dcd4fafd5b5eb227472c934fce970f0f"
+    },
+    "evidence/native-248066/gotocrhf-native-submitted-248066-20261208.json": {
+      "bytes": 1524,
+      "sha256": "f01a4d60c3e78da8685ec2c22a17ccd0513a65d1b779b3e6578ff187a1c7c7ac"
+    },
+    "evidence/native-reuse-independent-audit.json": {
+      "bytes": 371,
+      "sha256": "c3d27359e98e2f4dd7d113d228ce2b48202f779bc59fdbe1688a61178ecc0641"
+    },
+    "frozen-assets.json": {
+      "bytes": 1405,
+      "sha256": "ddbe4ffa4a30695f64e8ee3bb26b5c59ab6ac35462edf8708e8de0fc790cb792"
+    },
+    "full-private-core-source-snapshot.json": {
+      "bytes": 551035,
+      "sha256": "7579606c5d52659127b6d6dac886283bdd42eff073bc4e3aa00eccb0fc88d555"
+    },
+    "gate_frozen_LM.py": {
+      "bytes": 1250,
+      "sha256": "fe25b62e5839a7b8eec4518eb3e774e3f7d2988b71f960289bb1994e21a8df56"
+    },
+    "install_torch_checks.py": {
+      "bytes": 1468,
+      "sha256": "170a82202d3449ca63b718b3e773ff69db5e9e56a41fadbee5bbd5f61d8a48f9"
+    },
+    "meta-rope-candidate.json": {
+      "bytes": 1147,
+      "sha256": "9e898039aee05d83a0bb34c542837a58639d0b31d711c7c17dfaf250f8d0ac6d"
+    },
+    "meta-rope-native.json": {
+      "bytes": 1146,
+      "sha256": "2b89a807c481d26bdc8e9b5ceb49f908b865c36204b0402931865b2ae7f15733"
+    },
+    "offline-helper-identity.json": {
+      "bytes": 642,
+      "sha256": "9a964a6ca3e081e6034b06bc8387dc648dae8bb3ac6b756927809410f692861e"
+    },
+    "offline-imports.json": {
+      "bytes": 518,
+      "sha256": "61295a9003786455bddb461b76d941ff07f7aac6890470eb69bd68c4cc7d91e8"
+    },
+    "offline-meta-contract.json": {
+      "bytes": 1246,
+      "sha256": "abec9844a3cab42c75d537bb675c3a57945324131ec237727645d629cc7a172e"
+    },
+    "original_driver.py": {
+      "bytes": 2546,
+      "sha256": "70689a88b9b3b93cc04a089b7e87ca53a24e641e8c652fd6d92ea629aa8a274c"
+    },
+    "preflight_gpu_runtime.py": {
+      "bytes": 1503,
+      "sha256": "18d87e52059b6b4a9d4bd0792d7fd2d1e23bf688ff5d21b7e0b66f269f6d0213"
+    },
+    "private-repair-receipt.json": {
+      "bytes": 1474,
+      "sha256": "7517f15d17bfd16f32629aad71463f76e6112041626698789ba8756fdb2289a4"
+    },
+    "probe_frozen_lm.py": {
+      "bytes": 6478,
+      "sha256": "0142c230e50a40919d5a7e24446ca7a034318a670894c4538262537efdb3d2f0"
+    },
+    "repro_meta_rope.py": {
+      "bytes": 1598,
+      "sha256": "b1f728b2298264afe257b59a28e434d97f16c63742aef442b624f89e0241a0f6"
+    },
+    "run_gpu_step.sh": {
+      "bytes": 721,
+      "sha256": "293f1908f0075e79b76b11727b8f68249d021ac9fe6f9b4e34e64cc3577ec9f9"
+    },
+    "run_offline_entry.sh": {
+      "bytes": 1879,
+      "sha256": "08b93d37bf3da635ae3eb1f3a4e5f3d4dc8c11a08cdbfe18f10a4f91bb2494e2"
+    },
+    "run_offline_meta_contract.sh": {
+      "bytes": 1887,
+      "sha256": "36cecd873f8680c786dc1719fb8b175148b405ee88d13e260f28fe6b546bbf1f"
+    },
+    "run_original_observed.py": {
+      "bytes": 3618,
+      "sha256": "829c1c6279c85f585a96038d0eac5491bd94418cdcdb8d83ba43b626f634a11f"
+    },
+    "run_single_gpu.sbatch": {
+      "bytes": 5294,
+      "sha256": "f98b67eabf9febb1b77397e671802fc29b98db375ac1cf60a560fbdeeef86ece"
+    },
+    "source-identity-r17.json": {
+      "bytes": 4592,
+      "sha256": "3cb92587b1e0dfbd7d26634ed6c698a3b11edccdfaa2f21502e7b560af1001e9"
+    },
+    "source-overrides/backends/cuda/kernels/cublas/lt_linear_cuda.py": {
+      "bytes": 36156,
+      "sha256": "4950e0c20728b351f6943a1e8dbcf7c4ecc0fc75bf54101681f5a9231eb56db5"
+    },
+    "source-overrides/backends/cuda/kernels/nn/layer_norm_cuda.py": {
+      "bytes": 24516,
+      "sha256": "56ec1bfa5a12ad860d3e2deebf9f792ac56828ea2e7af605770f0691bee81cc6"
+    },
+    "source-overrides/compat/shim/resources/stubs/torchvision/__init__.py": {
+      "bytes": 19909,
+      "sha256": "21e99e992b691d31c9b0cc73254817eb1876d17e03505d3c828ae54f64dd0169"
+    },
+    "source-overrides/compat/torch/installers/factories.py": {
+      "bytes": 29343,
+      "sha256": "73f55223705349b40c666cac068854a20a6dba59ca82ca1e8264c1bbb7bd4f18"
+    },
+    "source-overrides/compat/torch/installers/nn/functional.py": {
+      "bytes": 19496,
+      "sha256": "89e5acc962274429f6e9820aece3fcc533b801a01de30d6013aebaad58e24380"
+    },
+    "source-overrides/compat/torch/installers/tensor/__init__.py": {
+      "bytes": 49205,
+      "sha256": "7ae4dfb75101f8399c9aa62974e48e5af233cd1ca5ecf8ab59dbab0d6a10ed37"
+    },
+    "source-overrides/compat/torch/nn_frontend.py": {
+      "bytes": 17830,
+      "sha256": "4bdc28b42678d8a3e4635b9b22964f6c2404d8f099b100ca45d8a96b9edfb224"
+    },
+    "source-overrides/compat/torch/types.py": {
+      "bytes": 32388,
+      "sha256": "13b861758f0fc9451d6be1e0e457561318b9883e9069f46ae1515e8cccdf4d54"
+    },
+    "source-overrides/python/jittor/build/compiler.py": {
+      "bytes": 69992,
+      "sha256": "b29af55f7bdc3dc742c4b70c30a53224f24a79bcdffa941c368806e1f4325f44"
+    },
+    "source-overrides/src/bindings/pyjt/py_kernel_select.cc": {
+      "bytes": 19350,
+      "sha256": "eb029e0610b9fcfb9e3431feda2f51e42d570d54004fa2e5907eef4103757379"
+    },
+    "source-overrides/src/bindings/pyjt/py_module_call.cc": {
+      "bytes": 61784,
+      "sha256": "fa8922ae36b1135af850981ad8639aa2b13956ccf250127126716ae9bbaf447b"
+    },
+    "submission-readiness.json": {
+      "bytes": 6413,
+      "sha256": "fcf1426361af642b9d724ed96cc90849d26006ed2a34d890b5f4a9ee5bbf4982"
+    },
+    "test_vision_original.py": {
+      "bytes": 64563,
+      "sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5"
+    },
+    "upstream-overlay-identity.json": {
+      "bytes": 639,
+      "sha256": "dac636281beaa0a275c7a68ecac9f41fb26cbe502807a7732b4e75dc1ef3a80d"
+    },
+    "validate_meta_contract.py": {
+      "bytes": 2847,
+      "sha256": "1b0a237225842db8633471d7193ad58a5ac49caa93f9b83b6560890a05fb857a"
+    },
+    "validate_offline_entry.py": {
+      "bytes": 281,
+      "sha256": "3ab943c3da58d25c3b0476ab1c0c52f25686b72662023a4ff7bb6922537e2e65"
+    }
+  }
+}

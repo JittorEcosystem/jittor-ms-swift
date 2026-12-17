@@ -1,0 +1,210 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+  "acceptance": "Four unchanged official originals, real two-rank/two-distinct-GPU NCCL functional stage",
+  "nodes": [
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing",
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly",
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags",
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming"
+  ],
+  "native_step": "261025.1",
+  "candidate_step": "262370.1",
+  "candidate_archive_sha256": "05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df",
+  "verified_archive_files": 42,
+  "root_acceptance_receipt_sha256": "ee7d3381777be0abd52f0ac33f1baabc8833afab8341d07d281bc7448453570a",
+  "original_assertions_unchanged": true,
+  "source_or_core_changed": false,
+  "versions": {
+    "native_torch": "2.11.0+cu130",
+    "candidate_torch_shim": "2.0.2",
+    "candidate_cuda": "12.2",
+    "candidate_NCCL": "2.18.3",
+    "native_NCCL": "2.28.9"
+  },
+  "scope": {
+    "ranks": 2,
+    "GPUs": 2,
+    "unique_nodes_per_runtime": 4,
+    "rank_local_calls_per_runtime": 8,
+    "barriers_per_rank": 40,
+    "barriers_per_node_per_rank": {
+      "test_streaming_fetch_by_routing": 8,
+      "test_streaming_injected_tags_route_correctly": 8,
+      "test_streaming_interleave_preserves_per_dataset_tags": 8,
+      "test_streaming_routing_matches_non_streaming": 16
+    },
+    "NCCL_environment": {
+      "NCCL_P2P_DISABLE": "1",
+      "NCCL_IB_DISABLE": "1",
+      "NCCL_SHM_DISABLE": "1"
+    },
+    "candidate_fallback_before": 0,
+    "candidate_fallback_after": 0,
+    "barrier_marker": {
+      "device": "cuda:0",
+      "dtype": "int32",
+      "shape": [
+        1
+      ],
+      "actual_sum_after_original_sync": [
+        1
+      ]
+    },
+    "L1_added": 4,
+    "L2_added": 0,
+    "L3_added": 0,
+    "L4_added": 0,
+    "unique_accepted_added": 0
+  },
+  "configuration_boundaries": {
+    "JT_MPI": "0",
+    "Slurm_gres_flags": "allow-task-sharing",
+    "no_manual_CUDA_VISIBLE_DEVICES_override": true,
+    "NO_BUILD": true,
+    "precise_per_rank_cache_sha_verified": true,
+    "private_project_cwd_and_root_before_import": true,
+    "original_find_spec_vllm_after_torch_import": null,
+    "cwd_pollution_root_cause": "Home-wide native-source auto scan picked up external jittor_vllm.egg-info, which triggered an optional-vllm adapter metadata guard; restrict task cwd/project root without changing finder/metadata/core.",
+    "no_default_SHM_support_claim": true,
+    "no_default_install_or_full_library_claim": true
+  },
+  "runtime_evidence": {
+    "native": [
+      {
+        "rank": 0,
+        "step": "261025.1",
+        "device": "cuda:0",
+        "passed": 4,
+        "barriers": 40,
+        "summary_sha256": "4db62e38d5b38369e2ceae2568d18baff53cbbc624d8b88fdbb6680b7608e872",
+        "JUnit_sha256": "f7d2ff1c18d5bf0f41b8eec118e0c1f1be0a5ab8f488616949841cda15d29a20",
+        "barriers_sha256": "28a21409c80a7b90db4961be26141544b69f5996160a1f54bbeb1d7902de3cd7",
+        "log_sha256": "392fa902debfc97227636c928e1f23a01f820aa7c77dead6dcbd12576688ed74"
+      },
+      {
+        "rank": 1,
+        "step": "261025.1",
+        "device": "cuda:0",
+        "passed": 4,
+        "barriers": 40,
+        "summary_sha256": "508275de448beec6c22484df2db5fd080fc1681178eea20e0baf258a268da215",
+        "JUnit_sha256": "1d1cb00615fd8ec10e9ebaabe4bb355603eeafab6d768926b6b297aba76c8217",
+        "barriers_sha256": "ec7e04bf187d3c9172a9d4490c44952cb815929b29f7ff643b623c17582a7f28",
+        "log_sha256": "ffe1b1735a904da14c92eddf76404a1e8bee13f30f2d01a014a147ffa3565bd6"
+      }
+    ],
+    "candidate": [
+      {
+        "rank": 0,
+        "step": "262370.1",
+        "device": "cuda:0",
+        "passed": 4,
+        "barriers": 40,
+        "summary_sha256": "23eb1cff640f91f02338ec28daaf6d5a82dde2f5963fe044cfd35fbf0f1ab44c",
+        "JUnit_sha256": "9ccfd5824321f86831eb0c8dded67575910131784accb3bd01fe3b8a4f13bfed",
+        "barriers_sha256": "56407a5ae837261c55e39a266734f6cc05e076db50995e255c1e57bcbdb4d4de",
+        "log_sha256": "c5b83a715ee8064161dca6c040fe08ab2ba673eaff55f909dbaef4df95b53fbf"
+      },
+      {
+        "rank": 1,
+        "step": "262370.1",
+        "device": "cuda:0",
+        "passed": 4,
+        "barriers": 40,
+        "summary_sha256": "ff0b9c41462f9b77367a4cae755e394051114e64c4a8b3e47f1ed92c7ae61a89",
+        "JUnit_sha256": "634ff5865115787e86b89813c53d87d87a9d3d77e8c77eed11f7fbcee56feef1",
+        "barriers_sha256": "6d5077f5ccf1ef1c8edb753c5b253d717a23df4ec4b0f4c80e7435b04171104a",
+        "log_sha256": "edededf3ad44bcdc816d437d0a039acd46b4989611fb6187502f54b28be1fdf0"
+      }
+    ],
+    "candidate_NO_BUILD": [
+      {
+        "rank": 0,
+        "core_sha256": "4541e01c6bed3194cccb4903c505e5782a28e7ba07779be00c0ac4e37fa8b071",
+        "compiled_NCCL_sha256": "8888b06da09c23b11e339734b3835dd31a9096dcc0d32484416e8dca0e9447d3",
+        "warm_step": "262133.7"
+      },
+      {
+        "rank": 1,
+        "core_sha256": "004ab6810f83c74d84721ca606cb5ef48a7cf36b49a7505be79dcdcccf8a8a69",
+        "compiled_NCCL_sha256": "13ff837e8df7b51699e5a7afefafb405fb896d1c806001ab361f718118bb0bfc",
+        "warm_step": "262133.11"
+      }
+    ]
+  },
+  "previous_failed_jobs": [
+    {
+      "job": 260946,
+      "original_batch_exit": 3,
+      "archive_sha256": "5172fbfcebd25969b71e1b1392032a962e7c7df114620ca00b5f20bd2e9057b2",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 260963,
+      "original_batch_exit": 3,
+      "archive_sha256": "68fdce2b504eb595810ca5014f4d1e36364ef0205df3685bd925f15d95c53efd",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 260968,
+      "original_batch_exit": 3,
+      "archive_sha256": "b34d568e284bb7345413c84dc40cd5357ad0656cf4d51a1ecbb138f068f160ff",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 260997,
+      "original_batch_exit": 134,
+      "archive_sha256": "95c013edc99e9b5a46bff279aaf1f53bb8270b54b39a4cd0b7fcb46ffdc31f4b",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 261025,
+      "original_batch_exit": 1,
+      "archive_sha256": "421c04157bdd4290ef1eae285c21be81661e7bda98d51706df4a9af099c40eb5",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 261089,
+      "original_batch_exit": 1,
+      "archive_sha256": "d92a028db8d42c884f0abae117b403a253fdd73ef87a500d629c9a7b89f00f04",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 262168,
+      "original_batch_exit": 3,
+      "archive_sha256": "9bb0c91e8ad2f8ed1a93c41289a12abf3c0a64863d6c07ae9206a94f2742e54c",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 262184,
+      "original_batch_exit": 3,
+      "archive_sha256": "1aed1ed21f4fdac364922c0db2d24b4a95fa03802a766710cfe908fc81c36c50",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 262219,
+      "original_batch_exit": 3,
+      "archive_sha256": "ca5c2a717da349065997a8eef5673643e89e27104ce7a56895c8282a4003c50b",
+      "status": "original failure retained; not rewritten as pass"
+    },
+    {
+      "job": 262266,
+      "original_batch_exit": 1,
+      "archive_sha256": "4ab82227845c918af1eddc6dea6f81dc596fc0cee90dd9d2a4ab85dfb8b4b876",
+      "status": "original failure retained; not rewritten as pass"
+    }
+  ],
+  "historical_CPU63_passes_retained": true,
+  "public_reproduction_command": null,
+  "wrapper_unpublished": true,
+  "source_hashes": {
+    "tests/utils/test_multi_teacher.py": "5339535203b69773e76a5833163494048fc33cdd52276735779fa7efe10a78ad",
+    "swift/utils/torch_utils.py": "f4a70494540046bf3c82943868dfa5dca8ea365a47d46d32f9da04fbb7fa684d",
+    "swift/dataset/loader.py": "bfd75ce24bf0b2ba2fe414a37afd1ce2465575269689325791481eb2bef6d9b4",
+    "swift/dataset/preprocessor/core.py": "576747dedd1f1d688b3a74aebfb4da7bce39baf607e2e35a183ba4b27cfcadd0",
+    "swift/dataset/dataset_meta.py": "e0869a4b370b377585afb801cd5e4121d5ad137cb34ca6c36971bc5b5dad2d7e",
+    "swift/rl_core/data.py": "348942ee9e98237ca8fde99ef8d56d05f5f384367679e7fc632eca50b8aa03f0",
+    "swift/rlhf_trainers/gkd_helpers.py": "e4b952df99db9be882e275e128fd21d9d23d059ea3b72647d54de95cbc431b9a"
+  }
+}

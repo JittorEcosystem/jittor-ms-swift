@@ -1,0 +1,4 @@
+260907|COMPLETED|0:0|00:18:56|billing=4,cpu=4,gres/gpu=1,mem=32G,node=1|cscg-qh04
+260907.batch|COMPLETED|0:0|00:18:56|cpu=4,gres/gpu=1,mem=32G,node=1|cscg-qh04
+260907.extern|COMPLETED|0:0|00:18:56|billing=4,cpu=4,gres/gpu=1,mem=32G,node=1|cscg-qh04
+260907.0|COMPLETED|0:0|00:18:53|cpu=4,gres/gpu=1,mem=32G,node=1|cscg-qh04

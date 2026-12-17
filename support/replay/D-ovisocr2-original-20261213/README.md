@@ -1,0 +1,9 @@
+# OvisOCR2 original CUDA replay record
+
+Only the unchanged official `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` L1 functional assertion is accepted. Native255065.0 is reused; Jittor261076.0 passes on one RTX4090. Run `python audit_original_acceptance.py` here to verify retained source and receipts without GPU.
+
+Restore the exact core described by [the previously accepted source profile](../D-got-ocr-hf-original-20261213/manifest.json), its complete source archive and eleven published source overrides. This run changes no core source. Assets and dependencies are pinned in assets-reverified.json. Model weights, compiled caches and large diagnostic arrays remain on the server. Historical scripts retain absolute paths; relocate explicitly and rebuild incompatible caches rather than renaming cache keys.
+
+The recorded entry is `run_single_gpu.sbatch -> run_gpu_step.sh -> probe_first_prefill.py -> run_original_observed.py -> original_driver.py -> test_vision_original.py::test_ovis_ocr2`. The diagnostic intentionally stops after the original first prefill and its failed JUnit is not an official failure or pass. The separate original directory contains the complete passing original. Read-only observations neither replace model values nor inject Native tensors. The byte-identical original PNG is served locally at the original HTTP URL. Fixed Native CPU image resize support is inherited from the accepted profile; all model inference uses Jittor CUDA.
+
+BF16, the full prompt and image, max_tokens4096, three model/template assertions and the exact480-character OCR assertion are unchanged. Intermediate numerical differences remain; no full-model numerical L2, training, performance or default-installation certification is awarded. The original asks for no L4 measurement. Elapsed time is scheduling evidence only.

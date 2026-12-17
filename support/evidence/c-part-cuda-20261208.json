@@ -1,0 +1,55 @@
+{
+  "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_part",
+  "actual_candidate_source": "0de4584ce2be7d824ab7494333fec8ecfdf5f335",
+  "records": [
+    {
+      "step": "247126.0",
+      "checks": 11,
+      "cuda_operands": true,
+      "fallback_before": null,
+      "fallback_after": null,
+      "report_sha256": "611e1e8c6a481a512f21efac44e391d38c2d19b8ec6de4b7ddd64684212b893e",
+      "trace_sha256": "caa9a241af1fe581a55d60fb01d19f83a81f0f3fa24727777fbf8dc4f41df867",
+      "restore_boundary_count": 0
+    },
+    {
+      "step": "248458.4",
+      "checks": 11,
+      "cuda_operands": true,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "report_sha256": "50db79568c23af08c8aa29c32d5c4f051a6ae36d19cad24dc40af305eeaf48f7",
+      "trace_sha256": "f1bc1ec8a1236f2396acc35029e78763413cac64b0f06938a5bf84091e3ab1b8",
+      "restore_boundary_count": 288,
+      "restore_devices_before": [
+        "meta"
+      ],
+      "restore_devices_after": [
+        "cpu"
+      ],
+      "all_restored_parameters_materialized": true,
+      "restore_trace_retained_privately": true
+    }
+  ],
+  "level": "paired configured CUDA L1 original passed, independent raw L2 not asserted",
+  "original_meta_and_cpu_offload": "preserved",
+  "whole_goal_complete": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "fixture_sha256": "26e68c2a32c0288df8852909f7bb9bc1990689ff0c82f05656744c8a64f7ef47",
+  "allocated_gpu_per_step": 1,
+  "native_node": "cscg-qh04",
+  "candidate_node": "cscg-qh17",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "default_pin_acceptance": false,
+  "L1": "paired original configured CUDA functional assertions passed",
+  "L2": "within-backend original comparisons passed; independent raw cross-backend alignment not established",
+  "L3": "original adapter persistence/activation assertions passed; no optimizer/training/resume acceptance claimed",
+  "L4": "no performance requirement in original; not measured",
+  "regression": {
+    "step": "248458.3",
+    "result": "6 passed, zero skipped",
+    "source": "0de4584ce2be7d824ab7494333fec8ecfdf5f335"
+  },
+  "runtime_publication": "Actual source recorded; this evidence does not establish public runtime landing or default-pin acceptance"
+}

@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "kind": "C exact original CUDA training L2 acceptance and published core binding",
+  "date": "2026-12-12",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "swift_version": "4.5.2",
+  "downstream_base_commit": "a4dd1ecd16cce0bfc137f757942e59ddbb0f543f",
+  "runtime_binding": {
+    "base_commit": "17197d85732019a0f947324830fb3e249afdf8fd",
+    "dirty_source_bundle_sha256": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+    "base_commit_is_not_fix_commit": true,
+    "source_file_count": 65,
+    "tested_GPU_bundle_sha256": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "release_candidate_bundle_sha256": "0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae",
+    "source_file_count_role": "actual GPU-tested source702 bundle",
+    "core_remote": "https://github.com/King-Wood-Shen/jittor.git",
+    "core_branch": "cuda",
+    "core_remote_readback": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+    "core_publication_complete": true
+  },
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "logical_device": "cuda:0",
+  "job": 258905,
+  "scope": {
+    "collected": 103,
+    "retained_original_GPU": 33,
+    "new_GPU_nodes": 2,
+    "retained_host": 63,
+    "official_skips": 5,
+    "applicable_GPU": 35,
+    "published_CUDA_membership_before": 33,
+    "accepted_level_count_changes_applied": true,
+    "registered_CUDA_membership_after_this_evidence": 35
+  },
+  "nodes": [
+    {
+      "nodeid": "tests/train/test_pt.py::test_pretrain_minimal",
+      "step": "258905.3",
+      "native_training_reference_step": "252257.4",
+      "native_reference_sha256": "ef36c2b0244cfcdfa140ebb7d7986ba0366dccb37c9c2bee281b649c49592915",
+      "upstream_test_sha256": "81320cd2d64de5b004e3dcbe480ee94fde3ac2451ec2a0be56de77cc9817c872",
+      "original_L1": "passed; existing public L1 is reused without increment",
+      "L2": "passed complete independent matched training comparison",
+      "L3": "passed by audited initial/update1/update2 parameters, loss, gradients and optimizer state",
+      "L4": "not applicable: unchanged original has no performance assertion or threshold",
+      "input_gradient": "not applicable to integer token IDs/labels",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721"
+    },
+    {
+      "nodeid": "tests/train/test_sft.py::test_lora_sft_minimal",
+      "step": "258905.4",
+      "native_training_reference_step": "253685.1",
+      "native_reference_sha256": "fc2ff0d8262a376914112f8d2310153bfc2b378fd9d536f5cb4500f51171b722",
+      "native_inference_reference_step": "253806.1",
+      "native_inference_reference_sha256": "116a5917890eecf53f8cd9ad3a11476e2760d1ad4cd6ba8ecc5818a98bac5b19",
+      "upstream_test_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+      "original_L1": "passed; existing public L1 reused without increment",
+      "L2": "passed complete independent matched training and all 12 actual inference calls",
+      "L3": "retained 251923.0 original L3; additionally audited full current two-step trajectory",
+      "retained_L3_evidence": "a-lora-sft-minimal-state-20261209.json",
+      "L4": "not applicable: unchanged original has no performance assertion or threshold",
+      "input_gradient": "not applicable to integer token IDs/labels",
+      "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721"
+    }
+  ],
+  "training": {
+    "PT": {
+      "mode": "replay",
+      "stage": "completed",
+      "official_call_passed": true,
+      "complete": true,
+      "training_steps": [
+        1,
+        2
+      ],
+      "optimizer_steps": [
+        1,
+        2
+      ],
+      "failures": [],
+      "flash_compile_flags": {
+        "common": [
+          "-O3",
+          "-std=c++17",
+          "-DFLASHATTENTION_DISABLE_ALIBI",
+          "-DFLASHATTENTION_DISABLE_SOFTCAP",
+          "-DUNFUSE_FMA"
+        ],
+        "cuda": [
+          "-O3",
+          "-std=c++17",
+          "-U__CUDA_NO_HALF_OPERATORS__",
+          "-U__CUDA_NO_HALF_CONVERSIONS__",
+          "-U__CUDA_NO_HALF2_OPERATORS__",
+          "-U__CUDA_NO_BFLOAT16_CONVERSIONS__",
+          "--expt-relaxed-constexpr",
+          "--expt-extended-lambda",
+          "--use_fast_math",
+          "--prec-div=true",
+          "-DFLASHATTENTION_DISABLE_ALIBI",
+          "-DFLASHATTENTION_DISABLE_SOFTCAP",
+          "-DUNFUSE_FMA"
+        ]
+      },
+      "job": "258905",
+      "step": "3",
+      "gpu_count": 1,
+      "device": "cuda:0",
+      "torch_version": "2.0.2",
+      "precision": {
+        "tf32": false,
+        "bf16_reduced": false,
+        "bf16_split_k": false
+      },
+      "input_gradient": "N/A: integer token IDs and labels",
+      "versions": {
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "peft": "0.17.1",
+        "datasets": "3.6.0"
+      },
+      "initial_trainable_tensors": 336,
+      "base_state_entries": 291,
+      "fallback_count": 0,
+      "pytest_exitstatus": 0
+    },
+    "SFT": {
+      "mode": "replay",
+      "stage": "completed",
+      "official_call_passed": true,
+      "complete": true,
+      "training_steps": [
+        1,
+        2
+      ],
+      "optimizer_steps": [
+        1,
+        2
+      ],
+      "failures": [],
+      "flash_compile_flags": {
+        "common": [
+          "-O3",
+          "-std=c++17",
+          "-DFLASHATTENTION_DISABLE_ALIBI",
+          "-DFLASHATTENTION_DISABLE_SOFTCAP",
+          "-DUNFUSE_FMA"
+        ],
+        "cuda": [
+          "-O3",
+          "-std=c++17",
+          "-U__CUDA_NO_HALF_OPERATORS__",
+          "-U__CUDA_NO_HALF_CONVERSIONS__",
+          "-U__CUDA_NO_HALF2_OPERATORS__",
+          "-U__CUDA_NO_BFLOAT16_CONVERSIONS__",
+          "--expt-relaxed-constexpr",
+          "--expt-extended-lambda",
+          "--use_fast_math",
+          "--prec-div=true",
+          "-DFLASHATTENTION_DISABLE_ALIBI",
+          "-DFLASHATTENTION_DISABLE_SOFTCAP",
+          "-DUNFUSE_FMA"
+        ]
+      },
+      "job": "258905",
+      "step": "4",
+      "gpu_count": 1,
+      "device": "cuda:0",
+      "torch_version": "2.0.2",
+      "precision": {
+        "tf32": false,
+        "bf16_reduced": false,
+        "bf16_split_k": false
+      },
+      "input_gradient": "N/A: integer token IDs and labels",
+      "versions": {
+        "transformers": "4.56.2",
+        "accelerate": "1.10.1",
+        "peft": "0.17.1",
+        "datasets": "3.6.0"
+      },
+      "initial_trainable_tensors": 336,
+      "base_state_entries": 291,
+      "fallback_count": 0,
+      "pytest_exitstatus": 0
+    }
+  },
+  "inference": {
+    "mode": "replay",
+    "complete": true,
+    "stage": "completed",
+    "calls": [
+      {
+        "index": 0,
+        "phase": "prefill",
+        "cache_length_before": 0,
+        "cache_length_after": 27,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 1,
+        "phase": "decode",
+        "cache_length_before": 27,
+        "cache_length_after": 28,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 2,
+        "phase": "decode",
+        "cache_length_before": 28,
+        "cache_length_after": 29,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 3,
+        "phase": "decode",
+        "cache_length_before": 29,
+        "cache_length_after": 30,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 4,
+        "phase": "decode",
+        "cache_length_before": 30,
+        "cache_length_after": 31,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 5,
+        "phase": "decode",
+        "cache_length_before": 31,
+        "cache_length_after": 32,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 6,
+        "phase": "decode",
+        "cache_length_before": 32,
+        "cache_length_after": 33,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 7,
+        "phase": "decode",
+        "cache_length_before": 33,
+        "cache_length_after": 34,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 8,
+        "phase": "decode",
+        "cache_length_before": 34,
+        "cache_length_after": 35,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 9,
+        "phase": "decode",
+        "cache_length_before": 35,
+        "cache_length_after": 36,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 10,
+        "phase": "decode",
+        "cache_length_before": 36,
+        "cache_length_after": 37,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      },
+      {
+        "index": 11,
+        "phase": "decode",
+        "cache_length_before": 37,
+        "cache_length_after": 38,
+        "logits_shape": [
+          1,
+          1,
+          151936
+        ]
+      }
+    ],
+    "failures": [],
+    "infer_invocations": 1,
+    "generation_calls": 1,
+    "comparison_scope": "all actual prefill and decode calls",
+    "job": "258905",
+    "step": "4",
+    "gpu_count": 1,
+    "device": "cuda:0",
+    "torch_version": "2.0.2",
+    "versions": {
+      "transformers": "4.56.2",
+      "accelerate": "1.10.1",
+      "peft": "0.17.1",
+      "datasets": "3.6.0"
+    },
+    "precision": {
+      "tf32": false,
+      "bf16_reduced": false
+    },
+    "actual_generation": {
+      "do_sample": false,
+      "temperature": 1.0,
+      "max_new_tokens": 131045,
+      "num_beams": 1
+    },
+    "lora_tensors": 336,
+    "base_entries": 291,
+    "result_rows": 1,
+    "fallback_count": 0,
+    "pytest_exitstatus": 0
+  },
+  "L3_raw_array_audit": {
+    "archive_sha256": "25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3",
+    "source_input_sha256": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "numpy_version": "1.26.4",
+    "thread_limits": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "job": 258905,
+    "kind": "raw first/second update L3 audit, not a framework/GPU execution",
+    "framework_imported": false,
+    "phases": {
+      "PT": {
+        "slurm_step_id": "258905.3",
+        "GPU_count": 1,
+        "device": "cuda:0",
+        "initial_trainable_tensors": 336,
+        "losses": [
+          1.2333197593688965,
+          2.1531383991241455
+        ],
+        "updates": [
+          {
+            "step": 1,
+            "updated_parameters": 336,
+            "changed_from_previous": 336,
+            "gradient_tensors": 336,
+            "optimizer_moment_tensors": 672,
+            "finite": true,
+            "counter_entries": 336,
+            "counters_exact": 1
+          },
+          {
+            "step": 2,
+            "updated_parameters": 336,
+            "changed_from_previous": 336,
+            "gradient_tensors": 336,
+            "optimizer_moment_tensors": 672,
+            "finite": true,
+            "counter_entries": 336,
+            "counters_exact": 2
+          }
+        ],
+        "changed_initial_to_final": 336,
+        "passed": true
+      },
+      "SFT": {
+        "slurm_step_id": "258905.4",
+        "GPU_count": 1,
+        "device": "cuda:0",
+        "initial_trainable_tensors": 336,
+        "losses": [
+          0.9947755932807922,
+          2.081549882888794
+        ],
+        "updates": [
+          {
+            "step": 1,
+            "updated_parameters": 336,
+            "changed_from_previous": 336,
+            "gradient_tensors": 336,
+            "optimizer_moment_tensors": 672,
+            "finite": true,
+            "counter_entries": 336,
+            "counters_exact": 1
+          },
+          {
+            "step": 2,
+            "updated_parameters": 336,
+            "changed_from_previous": 336,
+            "gradient_tensors": 336,
+            "optimizer_moment_tensors": 672,
+            "finite": true,
+            "counter_entries": 336,
+            "counters_exact": 2
+          }
+        ],
+        "changed_initial_to_final": 336,
+        "passed": true
+      }
+    },
+    "passed": true,
+    "production_published": false,
+    "whole_goal_complete": false
+  },
+  "numerical_contract": {
+    "BF16": {
+      "rtol": 0.016,
+      "atol": 1e-05
+    },
+    "FP32": {
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    "input_ids_labels_and_masks": "exact matched original inputs",
+    "TF32": false,
+    "BF16_reduced_precision_reduction": false,
+    "BF16_split_K": false,
+    "optimizer_counters": "exact semantic integer 1 then 2 with raw native/candidate representations retained",
+    "inference": "all actual prefill/decode inputs, full returned logits and cache; no text-equality substitution",
+    "original_assertions_unchanged": true,
+    "thresholds_unchanged": true
+  },
+  "raw_evidence": {
+    "archive_sha256": "25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3",
+    "files_verified": 248,
+    "accepted_receipt_sha256": "24da8f52434eee24ea0b62f23762fa16257489c582f08a8e91b4483c0db80ce8",
+    "batch_exit_code": 0,
+    "PT_junit_sha256": "17da94823ab634efe0f9a722c7b30dc3f2e2f4c1d2e8d7d5836eac018cbcf145",
+    "SFT_junit_sha256": "02ca8e5e54fd133aa391e3fdf2bd5f2c112f80afaedb7b608604b5da65f5079a",
+    "PT_summary_sha256": "9436aceb84fcfb9fd608aabcaed9cd06eb7910d2a3bff8e9c1cf2a7bfaf52bb8",
+    "SFT_summary_sha256": "89dc5e29abceae8aa608ee08f38665ab99d4a279df4c05ae85eff16ee1100a2b",
+    "inference_summary_sha256": "0db28996022e65cb7c737d0e801a89e21da59a5615e1473dbd2a5ac81bb274e1",
+    "executed_batch_sha256": "e51e7afdfd9e45fee5bca3ff3fe1e03f7ed833909e64a39fd4a994ab007c193b"
+  },
+  "historical_failures_preserved": {
+    "public_execution_rows_unchanged": 82,
+    "prior_pretrain_SummaryWriter_failure": true,
+    "prior_native_resolution_and_dtype_failures": true,
+    "earlier_matched_L2_failures": true,
+    "earlier_failed_or_unqualified_observers": true
+  },
+  "publication_schema_boundary": {
+    "fixed_historical_batch_count": 82,
+    "current_row_whitelist_preserved": true,
+    "default_installation_certified": false,
+    "full_library_support": false,
+    "registered_candidate_batch_count": 84,
+    "original_historical_batches_preserved": 82,
+    "added_current_execution_rows": 2
+  },
+  "reproduction": {
+    "public_reproduction_command": null,
+    "certified_public_reproduction": false,
+    "generic_runner_core_pin": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "generic_runner_matches_this_runtime": false,
+    "generic_runner_replays_private_matched_assets": false,
+    "private_wrapper_unpublished": true,
+    "boundary": "The public generic runner requires its older fixed core recipe and is not certified for this new runtime binding. It does not reproduce the private exact-assets or matched-training/inference capture protocol. Actual archived pytest CLI is retained; no public current-acceptance reproduction command is claimed.",
+    "actual_archived_cli": {
+      "PT": "\"$CANDIDATE_PY\" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace \"$UPSTREAM/tests/train/test_pt.py::test_pretrain_minimal\" --junitxml=\"$EVIDENCE/PT-junit.xml\"",
+      "SFT": "\"$CANDIDATE_PY\" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace -p sft_inference_capture \"$UPSTREAM/tests/train/test_sft.py::test_lora_sft_minimal\" --junitxml=\"$EVIDENCE/SFT-junit.xml\""
+    },
+    "paths_redacted_as_variables": true
+  },
+  "publication_base_commit": "b2eba963e9a2b96a84fb7597f330e7e093f4f5d4",
+  "superseded_pending_acceptance": {
+    "job": 258372,
+    "runtime_binding": {
+      "base_commit": "17197d85732019a0f947324830fb3e249afdf8fd",
+      "dirty_source_bundle_sha256": "06a08756303e60b270c9871bdd532687265f696244fee7031fd8174085cc6bb3",
+      "core_commit": null,
+      "publication_pending": true,
+      "publication_complete": false,
+      "CPU_publication_gate_job": 258448,
+      "CPU_publication_gate_at_preparation": "running",
+      "base_commit_is_not_fix_commit": true
+    },
+    "raw_evidence": {
+      "archive_sha256": "d7d9dd2c6911969d34537e817d30829396d7f8bbea9c3367ad13a1a6afe0b9f3",
+      "files_verified": 262,
+      "accepted_receipt_sha256": "1c4741c20f45f543b80694b36d594fdcf6cb7a1b6b07dfc42579ae273863c22c",
+      "batch_exit_code": 0,
+      "PT_junit_sha256": "b87a04fe626ab7820bf174d0b7b76dea038f9d545f47ee8999e9e9600cfe654e",
+      "SFT_junit_sha256": "b2e71b5a4bc3df119e689cb6e840870d26697de68d9fb0548f472ac455fadd33",
+      "PT_summary_sha256": "49e198f9e5f812291ce94f0f2bf7e9daf3f7dd7e24b9146a925ffd49e1ecabfa",
+      "SFT_summary_sha256": "8af9316ce02cb4ec45a6bd561df5a84fe47bbf925a87d90f2881d588f99216d2",
+      "inference_summary_sha256": "88d44d66c305cd4c80620067796ccbd977a8dc06363a060ff1292b2b30168c10",
+      "executed_batch_sha256": "85f81021b88657690e98284f8df2e7526bf4ab1cee44d68d7d93ad757fc88809"
+    },
+    "L3_raw_array_audit": {
+      "job": 258372,
+      "kind": "raw first/second update L3 audit, not a framework/GPU execution",
+      "framework_imported": false,
+      "phases": {
+        "PT": {
+          "initial_trainable_tensors": 336,
+          "losses": [
+            1.2333197593688965,
+            2.1531383991241455
+          ],
+          "updates": [
+            {
+              "step": 1,
+              "updated_parameters": 336,
+              "changed_from_previous": 336,
+              "gradient_tensors": 336,
+              "optimizer_moment_tensors": 672,
+              "finite": true,
+              "counter_entries": 336,
+              "counters_exact": 1
+            },
+            {
+              "step": 2,
+              "updated_parameters": 336,
+              "changed_from_previous": 336,
+              "gradient_tensors": 336,
+              "optimizer_moment_tensors": 672,
+              "finite": true,
+              "counter_entries": 336,
+              "counters_exact": 2
+            }
+          ],
+          "changed_initial_to_final": 336,
+          "passed": true
+        },
+        "SFT": {
+          "initial_trainable_tensors": 336,
+          "losses": [
+            0.9947755932807922,
+            2.081549882888794
+          ],
+          "updates": [
+            {
+              "step": 1,
+              "updated_parameters": 336,
+              "changed_from_previous": 336,
+              "gradient_tensors": 336,
+              "optimizer_moment_tensors": 672,
+              "finite": true,
+              "counter_entries": 336,
+              "counters_exact": 1
+            },
+            {
+              "step": 2,
+              "updated_parameters": 336,
+              "changed_from_previous": 336,
+              "gradient_tensors": 336,
+              "optimizer_moment_tensors": 672,
+              "finite": true,
+              "counter_entries": 336,
+              "counters_exact": 2
+            }
+          ],
+          "changed_initial_to_final": 336,
+          "passed": true
+        }
+      }
+    },
+    "historical_record_preserved": true
+  },
+  "source702_GPU_regression": {
+    "passed": true,
+    "phases": {
+      "native-helpers": {
+        "passed": 67,
+        "seconds": 108.40899999999995
+      },
+      "torch-silu-helpers": {
+        "passed": 41,
+        "seconds": 26.269000000000005
+      }
+    },
+    "math_unchanged": true,
+    "official_reference_reused_from_job": 258372,
+    "final_source_L2_follows": true,
+    "scope": "shared helpers and lazy SiLU route"
+  },
+  "source_compatibility": {
+    "tested_GPU_bundle_sha256": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "tested_GPU_bundle_files": 65,
+    "release_candidate_bundle_sha256": "0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae",
+    "release_candidate_bundle_files": 66,
+    "GPU_job": 258905,
+    "GPU_archive_sha256": "25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3",
+    "GPU_steps": {
+      "PT": "258905.3",
+      "SFT": "258905.4"
+    },
+    "GPU_snapshot_not_relabelled_as_release_candidate_execution": true,
+    "runtime_changes": [
+      "checkpoint1 + loss2 amp_reg constant0 -> existing jt.amp_flags.disabled=0"
+    ],
+    "AST_resolved_zero_equivalent": true,
+    "test_fixture_changes": "owned CPU non-BLAS DSO; original3assertions byte/AST identical",
+    "all_CUDA_Cpp_bytes_identical": true,
+    "proof_receipts_SHA256": {
+      "amp-disabled-source-fix-receipt.json": "48e3ca832669e64d40de7386d71a5e62ecd83bf04d5a7f4fbe4ff8493b8e381f",
+      "complex-matmul-nonblas-fixture-fix-receipt.json": "b30a2de4a8ae581dcc2d051f63fbeeb45dfe37ebcef4115f7e534a430088ec2a",
+      "source0be-review/build0be-four-artifact-audit-receipt.json": "63d45679e3abba84bcf9e1738601722907a5452586b86f290129223eb9ad994c",
+      "source0be-review/strict-702-to-0be-delta-review.json": "c6008704f12577098f54f8d0d810a6027ca9faa517d40adcb77727629e15740b"
+    },
+    "proofs_do_not_create_new_GPU_execution_credit": true,
+    "published_core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721"
+  },
+  "CPU258975_mode_limited_record": {
+    "job": 258975,
+    "source": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "command_records": {
+      "core": "328passed (98native selections +230Torch selections),45skip,1xfail",
+      "structure": "1743pass,4skip",
+      "packaging_exit": 0
+    },
+    "native_activated_by_global_RUNTIME_ROOT": true,
+    "pure_native_pass_credit": false,
+    "archive_sha256": "c90516768adc2501ecd35504731664d571c13190f85a8e26235a3cfc99bec1ec",
+    "files_verified": 40
+  },
+  "full_smoke259068_failed": {
+    "job": 259068,
+    "source": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+    "state": "FAILED1:0",
+    "native": {
+      "passed": 4485,
+      "failed": 18,
+      "errors": 87
+    },
+    "torch": {
+      "passed": 5259,
+      "failed": 17,
+      "skipped": 2283,
+      "errors": 1
+    },
+    "correct_native_supplement": {
+      "step": "259068.45",
+      "state": "CANCELLED0:15",
+      "complete": false,
+      "passed": false
+    },
+    "whole_smoke_pass": false,
+    "baseline_concat_issue": "KI-TEST-020",
+    "unverified_failures_not_blanket_baseline": true
+  },
+  "CPU259526_partial": {
+    "job": 259526,
+    "source": "0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae",
+    "core_native": {
+      "step": "259526.1",
+      "passed": 98,
+      "skipped": 44,
+      "xfailed": 1,
+      "mode": "pure native; activation keys absent; no Torch import",
+      "actual_compute": "CPU",
+      "job_GPU_count": 1,
+      "step_GPU_count": 0,
+      "GPU_pass_credit": false,
+      "accepted_scoped_CPU_core": true
+    },
+    "focus_native": {
+      "step": "259526.2",
+      "first_error": "pytest-timeout plugin duplicate registration",
+      "collected": 0,
+      "passed": false,
+      "credit": false
+    },
+    "archive_sha256": "4806226f4ec94b660245a810b80d033626a76f20e598f2ab42bbcad58b6ecead",
+    "files_verified": 38
+  },
+  "ABI_reuse_scope": {
+    "job_step": "255417.3",
+    "GPU_count": 1,
+    "ABI_passed": 14,
+    "dispatch_passed": 7,
+    "fallback": 0,
+    "scope": "unchanged dispatch/conversion functions and identical3eebheader",
+    "old_cpp": "4bca35a9",
+    "current_cpp": "b7b848e9",
+    "not_full_b7_execution": true,
+    "new_sum_out": "separate existing GPU regression/L2 proofs retained"
+  },
+  "qualified_scope": {
+    "source_sha256": "0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae",
+    "qualified_CPU_stages": {
+      "core_native": {
+        "step": "259526.1",
+        "passed": true,
+        "GPU_count": 0,
+        "compute": "CPU",
+        "archive_sha256": "4806226f4ec94b660245a810b80d033626a76f20e598f2ab42bbcad58b6ecead"
+      },
+      "focus_native": {
+        "step": "259591.1",
+        "passed": true,
+        "GPU_count": 0,
+        "compute": "CPU",
+        "archive_sha256": "6553fbd14feb9c917c7b8ea0bafeaa06918579763b8025cb854dfd33d8bc3604"
+      },
+      "core_torch": {
+        "step": "259591.2",
+        "passed": true,
+        "GPU_count": 0,
+        "compute": "CPU",
+        "archive_sha256": "6553fbd14feb9c917c7b8ea0bafeaa06918579763b8025cb854dfd33d8bc3604"
+      },
+      "structure": {
+        "step": "259591.4",
+        "passed": true,
+        "GPU_count": 0,
+        "compute": "CPU",
+        "archive_sha256": "6553fbd14feb9c917c7b8ea0bafeaa06918579763b8025cb854dfd33d8bc3604"
+      },
+      "packaging": {
+        "step": "259591.6",
+        "passed": true,
+        "GPU_count": 0,
+        "compute": "CPU",
+        "archive_sha256": "6553fbd14feb9c917c7b8ea0bafeaa06918579763b8025cb854dfd33d8bc3604"
+      }
+    },
+    "counts": {
+      "core_native_passed": 98,
+      "core_native_skipped": 44,
+      "core_native_xfailed": 1,
+      "focus_native_passed": 159,
+      "focus_native_skipped": 0,
+      "core_torch_passed": 230,
+      "core_torch_skipped": 1,
+      "structure_passed": 1743,
+      "structure_skipped": 4
+    },
+    "packaging": "sdist/wheel audit and installed outside-source CPU core selftest plus core/compat torch backward passed",
+    "host_cpp_CPU": {
+      "passed": false,
+      "failed": 2,
+      "skip": 0,
+      "stage": "259591.7",
+      "first_error": "CUDA bridge architecture unavailable in intentionally CPU-only build;failed before compiling clients",
+      "raw_failures_retained": true
+    },
+    "retained_GPU_ABI": {
+      "step": "255417.3",
+      "passed": 14,
+      "dispatch_passed": 7,
+      "source_scope": "same header and unchanged dispatch/Parameter functions;new sum_out narrow branch separately exercised by actual GPU training",
+      "no_claim_full_current_cpp_rerun": true
+    },
+    "official_GPU": {
+      "accepted": 35,
+      "reused": 33,
+      "new_L2": 2,
+      "tested_source_sha256": "702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208",
+      "job": 258905,
+      "PT": "258905.3",
+      "SFT": "258905.4",
+      "fallback_count": 0
+    },
+    "source_compatibility": "release66 differs from GPUtested65 only3 namedzero expressions(existingdisabled0),CPUfixture setup;CUDA/Cpp identical",
+    "whole_framework_smoke_passed": false,
+    "baseline_native_concat": "KI-TEST-020;original failure kept;outside C103",
+    "core_published": true,
+    "core_commit": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+    "core_remote_readback": "bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721",
+    "core_remote": "https://github.com/King-Wood-Shen/jittor.git",
+    "core_branch": "cuda",
+    "commit_source66_sha_verified": true,
+    "updated_at": "2026-12-12T23:59:22.366038+08:00"
+  },
+  "qualified_scope_receipt_sha256": "33cc30929b9b0ca4d6dfd7bf4ee594b7095794aff206cd5a96a82641afeffcfa",
+  "core_source66_manifest_verified_against_commit": true,
+  "whole_framework_smoke_passed": false,
+  "publication_tracking": "This report records acceptance and independently verified published core/source binding. Downstream publication is verified by the main Git history containing this evidence and the external C board; no self-referential downstream main SHA or temporary release-queue boolean is stored."
+}

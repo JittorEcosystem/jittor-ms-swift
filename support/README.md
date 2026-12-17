@@ -16,6 +16,16 @@
 
 <a id="validation-template"></a>
 
+## 当前固定版本 B 组 Qwen2.5 工具模板原例
+
+- [单卡原生与 Jittor 官方原例及适用等级边界](evidence/b-qwen25-tool-original-cuda-20261208.md)。仅此精确 node 的 L1 通过；原例没有张量数值对照，L3/L4 不适用。
+- [验证页](../docs/validation-b-qwen25-tool-original-cuda-20261208.md)。
+
+## 当前固定版本 B 组 InternVL2 视觉原例
+
+- [单卡原生与 Jittor 官方原例证据](evidence/b-internvl2-original-cuda-20261208.md)。仅此精确节点 L1；不声称张量 L2；L3/L4 不适用。
+- [验证边界](../docs/validation-b-internvl2-original-cuda-20261208.md)。
+
 ## 既有公开记录索引
 
 - [Qwen2.5 自我认知默认安装 CUDA 记录](evidence/self-cognition-qwen25-default-cuda.md)
@@ -49,3 +59,56 @@
 
 - [SGLang engine 与交互 infer 两条原官方节点的独立 PyTorch 单卡记录](evidence/d-sglang-engine-infer-original-20261206.md)。原 stream 输入仅返回 EOS，Jittor CUDA 与适用等级另行验收。
 - [两条原例的验证边界](../docs/validation-d-sglang-engine-infer-original-20261206.md)。
+
+## 当前固定版本 B 组 OpenCompass 评估原例
+
+- [ARC-c 原官方节点双语证据](evidence/b-eval-llm-original-cuda-20261208.md)：独立原生与 Jittor 修复分支各在单张 RTX 4090 完成 10 条预测，准确率均为 80%；仅原例限定范围。
+- [该原例的验证边界](../docs/validation-b-eval-llm-original-cuda-20261208.md)。
+
+- [2026-12-09 CUDA 单测验收台账及经验](unit-acceptance-ledger-20261209.md)
+
+## 当前固定版本 B 组 Mini-InternVL/Phi3 原例 L1
+
+- [官方原例 CUDA L1 记录](evidence/b-mini4b-phi3-original-l1-20261210.md) · [验证边界](../docs/validation-b-mini4b-phi3-l1-20261210.md)。独立 Native 与 Jittor 各在单张 RTX 4090 完成未修改的四次生成原例。数值 L2 与当前默认安装仍未验收，完整节点计数不变。
+
+## 当前固定版本 B 组 InternVL2.5-MPO 原例 L1
+
+- [候选官方原例 L1](evidence/b-internvl25-mpo-original-l1-20261210.md) · [验证边界](../docs/validation-b-internvl25-mpo-l1-20261210.md)。单张 RTX 4090 两条原固定 gold 通过；Job 因 pytest 后元数据采集失败。Native 中文 gold 失败，L2 与默认安装未验收，完整节点计数不变。
+
+## D 组 Reward 原32768阶段更新
+
+- [原完整导出功能通过与新产物质量失败](evidence/d-reward-original32768-functional-quality-20261210.md) · [验证边界](../docs/validation-d-reward-original32768-20261210.md)。原32768/256已恢复，不授完整节点/默认安装验收，不重复计数。
+
+## 当前固定版本 B 组分类对齐原流程 L1 与适用训练 L3
+
+- [完整原流程 CUDA L1](evidence/b-cls-alignment-original-l1-20261211.md) · [验证边界](../docs/validation-b-cls-alignment-l1-20261211.md)。单张 RTX 4090完成四个训练配置和八次推理，独立Native原例复用。已有L1复用，新增适用训练L3，L2未验收，完整接受与默认安装未认证。
+
+分类保存阶段补证：第四配置255394.2完成112步及两组各200条推理，四配置保存状态/现场参数组合核对后，仅原训练、保存、checkpoint推理范围L3通过；L2和默认安装仍未验收，L1不重计。详见[更新证据](evidence/b-cls-alignment-original-l1-20261211.md)。
+
+## 当前固定版本 B 组 LoRA 合并保存状态复验
+
+- [无训练观察钩子的官方原例复验与保存状态组件](evidence/b-lora-merge-unobserved-state-20261211.md) · [验证边界](../docs/validation-b-lora-merge-unobserved-state-20261211.md)。`255404.1` 单张 RTX 4090 完成原两步训练、合并与推理，336 项优化器计数全部为 2；旧六项计数缺口保留。仅复验已有 L1 并补充保存状态组件，不授予 L2/L3 或默认安装，不增加聚合与完整节点计数。
+
+## A146执行队列
+
+- [后置未完成项、恢复条件与剩余队列](evidence/a-deferred-gpu-queue-20261211.md) · [机器可读记录](evidence/a-deferred-gpu-queue-20261211.json)。本次不新增通过或官方skip。
+
+## A组YuFeng Guard配对L4
+
+- [同分配实测及比较器首错修复](evidence/a-yufeng-paired-l4-20261211.md)。限定测量通过，Job FAILED1:0和L2失败保留，不增加整节点通过。
+
+## SDAR同版本配对L4
+
+- [两条限定L4及来源边界](evidence/a-sdar-current-paired-l4-20261211.md)
+
+## SDAR完整梯度首错定位
+
+- [完整梯度相同及原范数失败边界](evidence/a-sdar-full-gradient-first-error-20261211.md)
+
+## SDAR β5／β1两项完整验收
+
+- [原断言、适用等级与同版本完整证据](evidence/a-sdar-beta5-beta1-complete-20261211.md)
+
+## Qwen3第0块首差定位
+
+- [原参考复现与分层诊断边界](evidence/a-qwen3-layer-boundary-20261211.md)

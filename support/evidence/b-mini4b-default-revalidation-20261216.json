@@ -1,0 +1,51 @@
+{
+  "complete": true,
+  "passed_functional_stage": true,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "actual_step": "268644.0",
+  "GPU_count": 1,
+  "node": "cscg-qh07",
+  "GPU_UUID": "GPU-7665ff40-395a-ece9-e661-0cb17270b4b7",
+  "source_tree": "56ccac15cb9a32099e079fa5abe927c60a7d8982",
+  "core_sha256": "79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda",
+  "four_generate_calls_verified": true,
+  "generated_ID_counts_and_SHA256": [
+    {
+      "count": 21,
+      "SHA256": "1a522908a047ac640ac48120d67b9085cd81fb987ebc1916cc4031e9ca2b3a7d"
+    },
+    {
+      "count": 128,
+      "SHA256": "ddb4027033418475dd8260c963d17ef94219156f843268c52fd43e12f939979b"
+    },
+    {
+      "count": 21,
+      "SHA256": "1a522908a047ac640ac48120d67b9085cd81fb987ebc1916cc4031e9ca2b3a7d"
+    },
+    {
+      "count": 54,
+      "SHA256": "51ecdbc7f4947dc5604f0b4ea2d602df8f293974f9d14da749fec6a67e278caa"
+    }
+  ],
+  "original_constructor_unchanged": true,
+  "official_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "post_all_parameters_device_backed": true,
+  "current_values_reread": false,
+  "whole_L2_pass": false,
+  "official_credit_scope": "functional L1 revalidation on exact source56 only; full acceptance and release remain incomplete",
+  "component_CUDA4_passed": 4,
+  "whole_card_sampled_peak_MiB": 10322,
+  "whole_card_peak_not_allocator_peak": true,
+  "JUnit_SHA256": "63db5b9939cd1548c01713321784e5292ffd8cf071b350a0306841b153994e29",
+  "runtime_receipt_SHA256": "f84c0ea31742584ff76068240f919cb12f579c8ac73658daf5c52201cec535c3",
+  "archive_status": "original_exit=0 archive_exit=0 actual_step=268644.0 GPU_count=1 phase=original_function_complete_L2_separate",
+  "observed_utc": "2026-12-15T23:47:56.213225+00:00",
+  "candidate_installable_commit": null,
+  "candidate_source_tree_kind": "unpublished Git tree; this evidence does not release core changes",
+  "new_unique_L1": 0,
+  "new_full_nodes": 0,
+  "L2": "pending; no logits or task-quality parity awarded",
+  "L3": "not applicable to original inference function",
+  "L4": "not applicable; no explicit original performance threshold",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2"
+}

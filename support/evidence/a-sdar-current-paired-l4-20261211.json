@@ -1,0 +1,125 @@
+{
+  "kind": "bounded-same-version-SDAR-paired-L4",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "advantage_source_SHA256": "2661cc49c24e3d9f6ca96b9e81297c71636d72f697f3d7bd4deaa535543bb788",
+  "nodes": [
+    "tests/train/test_sdar_loss.py::test_matches_reference_default_beta",
+    "tests/train/test_sdar_loss.py::test_matches_reference_other_beta"
+  ],
+  "actual_Step": "256106.0",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "same_physical_GPU_verified_by_driver_UUID": true,
+  "Slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "job_walltime_for_scheduling_only": "00:09:08",
+  "runtime": "Native Torch2.11.0+cu130/Transformers4.56.2; Jittor2.0.2/Core20a/Transformers4.56.2",
+  "original_workload": {
+    "shape": [
+      64,
+      2048
+    ],
+    "active_tokens_per_sample": 1536,
+    "dtype": "float32",
+    "loss_agg_mode": "token-mean",
+    "gate_beta": [
+      5.0,
+      1.0
+    ],
+    "warmup": 20,
+    "iterations": 20,
+    "synchronize_each_iteration": true,
+    "reset_peak_allocated_after_warmup": true
+  },
+  "unchanged_benchmark_SHA256": "a064ffdd1beab9c5be7ffab74b3ec9feaaeef8002dfbe6de5f79e33e8f4406e4",
+  "unchanged_comparator_SHA256": "7a488b4d111ec813cc5a57e1f7f6d407629ead1de9ac31816551615ed0e3ce59",
+  "comparison_tolerance": {
+    "atol": 0.0001,
+    "rtol": 1e-05
+  },
+  "comparison_scope": [
+    "loss",
+    "four actual returned metrics",
+    "student gradient first16, sum and norm",
+    "teacher gradient absent or zero",
+    "zero candidate fallback"
+  ],
+  "comparisons": {
+    "beta5": {
+      "candidate_median_seconds": 0.001404786016792059,
+      "candidate_over_native_median_ratio": 2.6920818523598458,
+      "candidate_over_native_peak_ratio": 0.6435395021267694,
+      "candidate_peak_allocated_bytes": 4725248,
+      "contract_sha256": "6eb319b15641aa70d5378e77405406a9e42f54acb4795d61d9bb07a163ef4e0f",
+      "memory_pass": true,
+      "native_median_seconds": 0.0005218214355409145,
+      "native_peak_allocated_bytes": 7342592,
+      "numerical_comparison": "pass",
+      "peak_threshold": 2.0,
+      "target": "tests/train/test_sdar_loss.py::test_matches_reference_default_beta only; exact pinned gate_beta=5.0 token-mean; missing L4 independent native companion",
+      "time_pass": true,
+      "time_threshold": 3.0
+    },
+    "beta1": {
+      "candidate_median_seconds": 0.0012527084909379482,
+      "candidate_over_native_median_ratio": 2.7454674601141593,
+      "candidate_over_native_peak_ratio": 0.6435395021267694,
+      "candidate_peak_allocated_bytes": 4725248,
+      "contract_sha256": "f8fd9fdc77cff75acccf69aa7f90c78213d5cdd552ace6159e3679333d11b1cb",
+      "memory_pass": true,
+      "native_median_seconds": 0.0004562824033200741,
+      "native_peak_allocated_bytes": 7342592,
+      "numerical_comparison": "pass",
+      "peak_threshold": 2.0,
+      "target": "tests/train/test_sdar_loss.py::test_matches_reference_other_beta only; exact pinned gate_beta=1.0 token-mean; missing L4 companion",
+      "time_pass": true,
+      "time_threshold": 3.0
+    }
+  },
+  "independent_recomputation": "PASS",
+  "bounded_L4_pass": true,
+  "candidate_fallback_before_after": [
+    0,
+    0
+  ],
+  "old_optimized_source_L4_preserved": true,
+  "new_original_L1_L2_passes": 0,
+  "full_gradient_collector_added": false,
+  "full_node_count_changed": false,
+  "default_installation_certified": false,
+  "marker_caveat": "jittor_token_mean_branch_selected is an inherited environment-derived report label, not proof of the historical optimized branch; actual inspected source is original2661 on both sides. No optimized branch claim.",
+  "retained_file_SHA256": {
+    "native-beta1.json": "a156ffffc424cc4b27ade21907d42d142f0620f3787cfe6861a2a0bdb48a2580",
+    "candidate-runtime-identity.json": "b1acf69a93ce21322119aa172eb0bd5c7b1d39e811e89ed6aa7e867ef700a775",
+    "native-beta1.console.log": "80c47cbfb11451ea89aa289fa5d26ddbd23af5b5d304a937376b4f8a25e632b2",
+    "native-beta5.json": "c382b72b35d5bc84c6905962742744253eb91dba1a5081ca1d3a957191284757",
+    "candidate-beta5.json": "c9e71357244067ab9dfe2665052c204da816c54a2d56d8ca11ba909baf3e6df1",
+    "native-runtime-identity.json": "497ad658b41e1cebb01bc0c4187a5664f19e5ff9975c6e02cc80019588df0722",
+    "candidate-beta1.json": "e247b70e868f706273be8d8e347ecead0be6f281fb99e3429f1bacf68ec2b17e",
+    "comparison-beta1.json": "487a630ae39fa3a4edadc9ee460b59dcf5bda68a488e14a853b729b2e51876f8",
+    "native-beta5.console.log": "54cfe840daa28620404412aafae62ac0094aeb1408db9ea3f71c2545d2d91fd5",
+    "payload-inputs.sha256": "544bcd4b51a097278a355a2a2d77a0f478fa1178eb3025fdf5fb534b663b0a77",
+    "comparison-beta5.json": "d01af914cedea53ddc1194765769b9cacc92c03f1520e94cff961c276f7432eb",
+    "gpu-memory-scheduling-only.csv": "5739892481b717146f02722c20d9b81efc254cbda58ed41d829735677031daae",
+    "gpu-allocation-verified.json": "64b7ad8c67cea25e549818b2b5af16d84d919a92c8d62b8ffa26b0c8f99478fb",
+    "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+    "candidate-beta1.console.log": "7ce5563a82c86ac35367e18548510cd2656f32088327f91c151867762363ec4a",
+    "comparison-beta1.console.log": "f51f6e49e8c055a83565a8d0124a7f22113751b1ac04e0af2d19cc058a2e69bd",
+    "bootstrap-1.log": "c561bf89915ccd5e577cbee77b8f0c5b5e651772e3fdd546dabfdd4e16ae3389",
+    "allocation.txt": "5197c7f05ac60379583b8e0a8f90088cffba49012b94232b47793c498d716eac",
+    "scratch-candidates.txt": "9e9da21fa12cc22f65f3aba540f77f088c92dce3278b557c18a33c8320313152",
+    "candidate-beta5.console.log": "4336bb25c760abd4f64047f561a96859af8a24a6bad3284109c8c317096a5311",
+    "payload-guard.txt": "7659aa620b58d7428d7691d9a54f53bf19bd104e4a7a9926c2e6e5bc91e49804",
+    "comparison-beta5.console.log": "268fb31c817af035b9bebf7ddd6055128b172c7e1b3e4d9c087e77b008b61638",
+    "gpu.txt": "69e7b33a70494a416e1d84944eb521ca5878c6da1488c01556bcf1645bfffea4"
+  },
+  "terminal_receipt_SHA256": "42471bc86d07a8e3eda975b6fc81b3eaf50b459ebcd6a454eb23bc390811008f",
+  "limitations": [
+    "Only the frozen beta5/beta1 token-mean performance and gradient-summary contracts are accepted.",
+    "Existing small-input original L1/L2 are reused within their retained source/runtime scopes. No complete-gradient observer or new complete-node count.",
+    "Earlier optimized Swift5bc/advantage7ba L4 remains separate; current inspected source is originalff512877/2661 on both sides.",
+    "Job walltime includes compilation and preparation and is not a performance measurement.",
+    "The tested Core20a override does not certify the default dependency pin. Raw logs, reports and caches remain outside this repository."
+  ]
+}

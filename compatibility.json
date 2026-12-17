@@ -9,19 +9,19 @@
     "4.5.2"
   ],
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
-  "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
   "framework_version": "2.0.2",
   "compat_version": "2.0.2",
   "private_adapter_required": false,
   "full_library_support": false,
   "recipe_versions": {
     "ms-swift": "4.5.2",
-    "transformers": "4.57.6",
+    "transformers": "4.56.2",
     "peft": "0.17.1",
     "accelerate": "1.10.1",
     "trl": "0.26.2",
     "msgspec": "0.19.0",
-    "numpy": "2.2.2",
+    "numpy": "1.26.4",
     "pyarrow": "19.0.1",
     "datasets": "3.6.0"
   }

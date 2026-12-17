@@ -1,0 +1,74 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "model": "OpenGVLab/InternVL3_5-1B-HF",
+  "source_tree": "af3a4fd130ee6cb4fae6b7f2efcfd86092027703",
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "GPU_count": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "node": "cscg-qh04",
+  "antialias_component": {
+    "contracts": 30,
+    "outputs_and_gradients": 38,
+    "passed": true,
+    "reused_Native_step": "258674.1",
+    "reused_candidate_passed_step": "258674.2",
+    "reused_outputs": 30,
+    "new_candidate_step": "258711.1",
+    "new_float64_outputs": 8,
+    "new_max_abs_error": 1.2212453270876722e-15,
+    "original_uint8_pixels_bitwise": true
+  },
+  "original_processor": {
+    "actual_step": "258711.2",
+    "all_metadata_and_values_bitwise": true,
+    "pixel_shape": [
+      5,
+      3,
+      448,
+      448
+    ],
+    "pixel_dtype": "float32",
+    "pixel_max_abs_error": 0.0,
+    "input_ID_and_mask_shape": [
+      1,
+      1297
+    ],
+    "input_ID_and_mask_dtype": "int64",
+    "fallback_count": 0
+  },
+  "official_original": {
+    "actual_step": "258711.3",
+    "tests": 1,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "first_error": "Original response == response2 assertion fails; both original SDK and HF responses are repetitive",
+    "original_input_dtype_config_assertions_preserved": true,
+    "L1_granted": false,
+    "L2_granted": false,
+    "whole_node_accepted": false
+  },
+  "parameter_values": {
+    "prior_actual_value_bridge": "258387.4",
+    "parameters": 753,
+    "values_rechecked_this_job": false,
+    "metadata_rechecked_this_job": true
+  },
+  "archive": {
+    "files": 57,
+    "bytes": 3334369,
+    "all_file_SHA256_verified": true
+  },
+  "scope": "Frozen private core/compat integration snapshot; component and preprocessing evidence only",
+  "L1_L2_L3_L4_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "receipt_SHA256": {
+    "AA-component-comparison.json": "acfc06b6887761045bd0e91a53128624f4cecad46fbc4d688144342a0903fdce",
+    "processor/processor-comparison.json": "6948592f12618300ad08fdfcb373ee2a2418c4c25afc88d01625b7692428e8fc",
+    "official-original.xml": "d9b4fd51297c10ca1d93e72e7a43a8fe6abd309bf67d3f6bc0bf67e10b935a0c",
+    "model-device-audit.json": "f2b0687addb983b1232ffb90881037c88751cc52f64a1f98bf8d6c1be66384a7"
+  }
+}

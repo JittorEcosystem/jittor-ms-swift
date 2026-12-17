@@ -34,8 +34,20 @@
         "en": "LLM template inference",
         "cpu_host": 0,
         "cuda": {
-          "L1": 1,
-          "L2": 0,
+          "L1": 2,
+          "L2": 1,
+          "L3": 0,
+          "L4": 1
+        }
+      },
+      {
+        "id": "math_template",
+        "zh": "Math / Qwen3 模板原例",
+        "en": "Math / Qwen3 original templates",
+        "cpu_host": 0,
+        "cuda": {
+          "L1": 3,
+          "L2": 1,
           "L3": 0,
           "L4": 0
         }
@@ -58,8 +70,8 @@
         "en": "Alignment loss",
         "cpu_host": 0,
         "cuda": {
-          "L1": 4,
-          "L2": 4,
+          "L1": 5,
+          "L2": 5,
           "L3": 0,
           "L4": 4
         }
@@ -71,8 +83,8 @@
         "cpu_host": 0,
         "cuda": {
           "L1": 34,
-          "L2": 31,
-          "L3": 0,
+          "L2": 33,
+          "L3": 4,
           "L4": 8
         }
       },
@@ -82,17 +94,101 @@
         "en": "Utility computation",
         "cpu_host": 8,
         "cuda": {
-          "L1": 5,
-          "L2": 5,
+          "L1": 14,
+          "L2": 9,
           "L3": 0,
           "L4": 5
+        }
+      },
+      {
+        "id": "tuners",
+        "zh": "适配器前向",
+        "en": "Adapter forward",
+        "cpu_host": 0,
+        "cuda": {
+          "L1": 20,
+          "L2": 20,
+          "L3": 0,
+          "L4": 0
+        }
+      },
+      {
+        "id": "cls_alignment",
+        "zh": "分类训练对齐",
+        "en": "Classification training alignment",
+        "cpu_host": 0,
+        "cuda": {
+          "L1": 1,
+          "L2": 0,
+          "L3": 1,
+          "L4": 0
         }
       }
     ],
     "additional_cuda_l1": [
       {
-        "nodeid": "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "evidence": "support/evidence/unit-review-20261206.md#nemotron"
+        "nodeid": "tests/test_align/test_template/test_video.py::test_ovis2_5",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_mllm",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec11-update"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_qwen2_vl",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md#dec10-efg"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_florence",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_native",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_qwen_zh",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_react_en",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_react_zh",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_toolbench",
+        "evidence": "support/evidence/seven-group-unit-sync-20261209.md"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_llm",
+        "evidence": "docs/validation-b-eval-llm-original-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2",
+        "evidence": "docs/validation-b-internvl2-original-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_tool.py::test_qwen2_5",
+        "evidence": "docs/validation-b-qwen25-tool-original-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
+        "evidence": "support/evidence/f-vision-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava_onevision_hf",
+        "evidence": "support/evidence/f-vision-cuda-20261209.md"
       },
       {
         "nodeid": "tests/export/test_quant.py::test_bert",
@@ -104,7 +200,241 @@
       },
       {
         "nodeid": "tests/export/test_quant.py::test_reward_model",
-        "evidence": "docs/validation-d-export-reward-gptq-native-20261205.md"
+        "evidence": "support/evidence/d-reward-original32768-frozen500-20261212.md"
+      },
+      {
+        "nodeid": "tests/train/test_cls.py::test_llm",
+        "evidence": "support/evidence/a-cls-llm-prefetch-fixed-20261209.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_resume_from_checkpoint",
+        "evidence": "support/evidence/a-sft-originals-20261208.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_template",
+        "evidence": "support/evidence/a-sft-originals-20261208.md"
+      },
+      {
+        "nodeid": "tests/train/test_rlhf.py::test_dpo_minimal",
+        "evidence": "support/evidence/a-dpo-minimal-original-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_cli",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_mllm.py::test_stream",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+        "evidence": "support/evidence/c-swift-state-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_mllm.py::test_infer",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_cli_jinja",
+        "evidence": "support/evidence/d-infer-cli-stream-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
+        "evidence": "support/evidence/c-extra-state-vit-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+        "evidence": "support/evidence/c-switching-l2-bf16-cuda-20261208.md"
+      },
+      {
+        "nodeid": "tests/infer/test_infer.py::test_stream",
+        "evidence": "support/evidence/d-original-gpu-six-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_logprobs.py::test_infer",
+        "evidence": "support/evidence/d-logprobs-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_logprobs.py::test_stream",
+        "evidence": "support/evidence/d-logprobs-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_infer.py::test_infer",
+        "evidence": "support/evidence/d-plain-full100-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/train/test_cls.py::test_mllm",
+        "evidence": "support/evidence/a-cls-mllm-prefetch-fixed-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_engine_stream",
+        "evidence": "support/evidence/d-sglang-stream-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_infer",
+        "evidence": "support/evidence/d-sglang-pair-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_engine",
+        "evidence": "support/evidence/d-sglang-pair-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_vlm_bnb_quant",
+        "evidence": "support/evidence/d-vlm-nf4-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_max_memory.py::test_max_memory",
+        "evidence": "support/evidence/d-maxmemory-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/infer/test_sglang.py::test_eval",
+        "evidence": "support/evidence/d-sglang-arc-original-cuda-20261209.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_audio_quant",
+        "evidence": "support/evidence/d-awq-original-cuda-20261210.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_llm_quant",
+        "evidence": "support/evidence/d-awq-original-cuda-20261210.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_vlm_quant",
+        "evidence": "support/evidence/d-vlm-awq-original-cuda-20261210.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+        "evidence": "docs/validation-b-mini4b-phi3-l1-20261210.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo",
+        "evidence": "support/evidence/b-internvl25-mpo-original-l1-20261210.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+        "evidence": "support/evidence/b-omni-vision-original-l1-20261212.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+        "evidence": "support/evidence/b-hf-original-consistency-l1-20261212.md"
+      },
+      {
+        "nodeid": "tests/train/test_train_eval.py::test_train_eval_loop",
+        "evidence": "support/evidence/a-operator-localization-20261212.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+        "evidence": "support/evidence/d-got-ocr-hf-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_paddle_ocr",
+        "evidence": "support/evidence/f-paddle-ocr-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_glm_edge_v",
+        "evidence": "support/evidence/f-glm-edge-v-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr",
+        "evidence": "support/evidence/f-got-ocr2p0-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_internvl2_5",
+        "evidence": "support/evidence/f-internvl2p5-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_qwen3_vl",
+        "evidence": "support/evidence/f-qwen3vl-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen3_asr",
+        "evidence": "support/evidence/f-qwen3asr-audio-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+        "evidence": "support/evidence/d-ovisocr2-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+        "evidence": "support/evidence/b-internvl3-hf-original-l1-20261213.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_logprobs.py::test_pt",
+        "evidence": "docs/validation-b-qwen2-7b-logprobs-original-l1-20261214.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis2_5",
+        "evidence": "support/evidence/f-ovis2p5-vision-original-cuda-20261216.md"
+      }
+    ],
+    "additional_cuda_l2": [
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_deepseek_vl",
+        "evidence": "support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_florence",
+        "evidence": "support/evidence/f-florence-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_llava_onevision_hf",
+        "evidence": "support/evidence/f-llava-onevision-hf-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_paddle_ocr",
+        "evidence": "support/evidence/f-paddle-ocr-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_glm_edge_v",
+        "evidence": "support/evidence/f-glm-edge-v-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_got_ocr",
+        "evidence": "support/evidence/f-got-ocr2p0-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mineru2_5_pro",
+        "evidence": "support/evidence/f-mineru2p5pro-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_ovis2_5",
+        "evidence": "support/evidence/f-ovis2p5-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_internvl2_5",
+        "evidence": "support/evidence/f-internvl2p5-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_qwen3_vl",
+        "evidence": "support/evidence/f-qwen3vl-video-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen3_asr",
+        "evidence": "support/evidence/f-qwen3asr-audio-original-cuda-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_batch_infer",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "evidence": "support/evidence/b-qwen-original-l2-20261213.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+        "evidence": "support/evidence/b-internvl3-hf-original-l2-20261214.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+        "evidence": "support/evidence/b-internvl35-hf-original-l2-20261215.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis2_5",
+        "evidence": "support/evidence/f-ovis2p5-vision-original-cuda-20261216.md"
       }
     ]
   },
@@ -1751,7 +2081,20 @@
       }
     },
     "examples/models/internvl3": {
-      "devices": {}
+      "devices": {
+        "cuda": {
+          "status": "tested",
+          "config_count": 1,
+          "configurations": [
+            {
+              "model": "InternVL3-8B",
+              "precision": "BF16",
+              "backend": "transformers"
+            }
+          ],
+          "source_version": "pinned-swift"
+        }
+      }
     },
     "examples/models/keye": {
       "devices": {}

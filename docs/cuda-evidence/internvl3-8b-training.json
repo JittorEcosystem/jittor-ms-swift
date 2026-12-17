@@ -1,0 +1,26 @@
+{
+  "optimizer_steps": 1249,
+  "scope": "official_full_training",
+  "training_world_size": 2,
+  "nonzero_lora_b_matrices": 196,
+  "epoch": 0.9998999299509657,
+  "evaluations": 25,
+  "final_eval_loss": 9.005363972391933e-05,
+  "validation_rows": 13,
+  "checkpoint_files_sha256": {
+    "adapter_model.safetensors": "71ff34337c90bb60795f0c76ade003f683b444798e7f10a9abc09065835c263d",
+    "adapter_config.json": "36de0cf6a57a20f48df1f442d26f686d33f1e4096ddd4b21c6b42b6ff360dd4c",
+    "trainer_state.json": "57c5e5793ae9b22b671a184904e0431ec9daf9352865b6def0cbc480d4fc95a6",
+    "args.json": "718570690042b98fb20c639388e828772c05654c3ed872c38a0c138a9ab069ff",
+    "latest": "4a3dec415da53cd7d22eb340f31487c286c726970a60bef285d1bc8d0da3b8cd",
+    "rng_state_0.pth": "8c8a39fe4e7d8bab6f9729c01f66bceeef7db43fffbca607e765ae3b4300f4fa",
+    "rng_state_1.pth": "11c1f772bffbbac3858fc468a882f5890db2b1627add49c0e8f0f1ffea0ce501",
+    "global_step1249/bf16_zero_pp_rank_0_mp_rank_00_optim_states.pt": "c450aa097e70fb7f0a3c86886852abd6a7580029206ddf86b90b5ce84eb13996",
+    "global_step1249/bf16_zero_pp_rank_1_mp_rank_00_optim_states.pt": "9aa658dcd0b1cb650cf087a18d8a29605bf2a172d60f15618e2184542bc1f0f9",
+    "global_step1249/zero_pp_rank_0_mp_rank_00_model_states.pt": "7cbdd27e097b4ff1b8384fd6e0c190d818b7806e4cbd566009ebc079636e367f",
+    "global_step1249/zero_pp_rank_1_mp_rank_00_model_states.pt": "382aecd9b9d659511f63bb257cc50ed58cc14e0b3ba59462ab82612190fb3917",
+    "scheduler.pt": "eeada705bf6672e72a17bba1741504d16eb082fc03555405fac16dcc8a7afbf4"
+  },
+  "prediction": "\\int \\left( 2 ^ { x } - 3 e ^ { x } \\right) d x",
+  "reference": "\\int \\left( 2 ^ { x } - 3 e ^ { x } \\right) d x"
+}

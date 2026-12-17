@@ -1,0 +1,234 @@
+--- a/compat/torch/installers/compiler.py
++++ b/compat/torch/installers/compiler.py
+@@ -388,6 +388,11 @@
+ def _api_rsqrt(x):
+     from ..amp import _preserve_autocast_arithmetic
+     from jittor._core.dtypes import dtype_name
++    from jittor.backends.cuda.kernels.math.torch_fp32_cuda import (
++        _cuda_fp32, rsqrt_cuda)
++    if _cuda_fp32(x):
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            return rsqrt_cuda(x)
+     if (_preserve_autocast_arithmetic()
+             and dtype_name(x.dtype) == "float32"):
+         with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
+--- a/compat/torch/installers/tensor/method_api.py
++++ b/compat/torch/installers/tensor/method_api.py
+@@ -2375,7 +2375,8 @@
+ 
+ 
+ def _api_rsqrt_(self):
+-    return _ip(self, 1.0 / _owner.jt.sqrt(self))
++    namespace = get_install_context(_owner.jt).target_namespace
++    return _ip(self, namespace.rsqrt(self))
+ 
+ 
+ _UNARY_INPLACE_APIS = {
+--- a/backends/cuda/kernels/nn/full_reduce_cuda.py
++++ b/backends/cuda/kernels/nn/full_reduce_cuda.py
+@@ -260,6 +260,8 @@
+             continue
+         setattr(jt, name, _route(native, mean=is_mean))
+     jt.Var._full_reduce_fast_path = True
++    from ..math.torch_fp32_cuda import install_row_mean
++    install_row_mean()
+ 
+ 
+ __all__ = ["_full_reduce_cuda", "install_full_reduce_fast_path"]
+--- a/python/jittor/ops/numerical.py
++++ b/python/jittor/ops/numerical.py
+@@ -345,6 +345,11 @@
+ 
+ def rsqrt(x):
+     import jittor as jt
++    from jittor.backends.cuda.kernels.math.torch_fp32_cuda import (
++        _cuda_fp32, rsqrt_cuda)
++    if _cuda_fp32(x):
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            return rsqrt_cuda(x)
+     return 1/jt.sqrt(x)
+ 
+ 
+--- a/backends/cuda/kernels/math/torch_fp32_cuda.py
++++ b/backends/cuda/kernels/math/torch_fp32_cuda.py
+@@ -0,0 +1,180 @@
++"""CUDA FP32 arithmetic with the pinned ATen reduction order.
++
++The arithmetic is backend owned. Routing never inspects a model or input value.
++The vectorized mean follows ATen Reduce.cuh at 70d99e998b49 (BSD license):
++four independent accumulators, then descending CUDA warp shuffle offsets.
++"""
++from functools import lru_cache
++import math
++import jittor as jt
++from jittor._core.dtypes import dtype_name
++from jittor._runtime.dispatch import dispatch_context, optional_kernel
++
++
++def _cuda_fp32(x):
++    return (isinstance(x, jt.Var) and dtype_name(x.dtype) == "float32"
++            and dispatch_context(x).backend == "cuda")
++
++
++def _supports_row_mean(x, dim, keepdims=False):
++    if not _cuda_fp32(x) or not x.shape or not x.is_contiguous():
++        return False
++    if isinstance(dim, bool) or not isinstance(dim, int) or dim not in (-1, len(x.shape) - 1):
++        return False
++    width = int(x.shape[-1])
++    return (128 <= width <= 4096 and not (width & (width - 1))
++            and all(int(n) > 0 for n in x.shape)
++            and math.prod(int(n) for n in x.shape) < 2**31)
++
++
++@lru_cache(maxsize=32)
++def _row_mean_class(shape, keepdims):
++    width = shape[-1]
++    rows = math.prod(shape[:-1])
++    # ATen's contiguous last-axis reduction uses input_vec_size=4,
++    # output_vec_size=1 and MAX_NUM_THREADS=512 for float32.
++    dim0 = width // 4
++    dim1_pow2 = 1 << (rows.bit_length() - 1)
++    block_width = min(dim0, 32)
++    block_height = min(dim1_pow2, 512 // block_width)
++    block_width = min(dim0, 512 // block_height)
++    output_shape = shape[:-1] + ((1,) if keepdims else ())
++
++    class RowMeanCUDA(jt.Function):
++        def execute(self, x):
++            out = jt.code(
++                [rows], "float32", [x],
++                cuda_header="#include <cuda_runtime.h>",
++                cuda_src=_row_mean_source(rows, width, block_width, block_height),
++            )
++            return out.reshape(output_shape)
++
++        def grad(self, grad_out):
++            kept = grad_out.reshape(shape[:-1] + (1,))
++            return (kept / float(width)).broadcast(shape)
++
++    return RowMeanCUDA
++
++
++@optional_kernel("math.aten_order_row_mean", ("cuda",), dtypes=("float32",),
++                 supports=_supports_row_mean)
++def row_mean_cuda(x, dim, keepdims=False):
++    return _row_mean_class(tuple(int(n) for n in x.shape), bool(keepdims)).apply(x)
++
++
++class _RsqrtCUDA(jt.Function):
++    def execute(self, x):
++        self.output = jt.code(
++            x.shape, "float32", [x.contiguous()],
++            cuda_header="#include <cuda_runtime.h>\n#include <math.h>",
++            cuda_src="""
++            __global__ static void fp32_rsqrt(const float* x,float* y,int count) {
++                for (int i=blockIdx.x*blockDim.x+threadIdx.x;
++                     i<count;i+=blockDim.x*gridDim.x) y[i]=rsqrtf(x[i]);
++            }
++            int blocks=(in0->num+255)/256;
++            if (blocks>4096) blocks=4096;
++            if (blocks>0) fp32_rsqrt<<<blocks,256>>>(in0_p,out0_p,in0->num);
++            CHECK(0 == cudaGetLastError());
++            """,
++        )
++        return self.output
++
++    def grad(self, grad_out):
++        return (-0.5 * grad_out * self.output) * self.output * self.output
++
++
++@optional_kernel("math.rsqrt_primitive", ("cuda",), dtypes=("float32",),
++                 supports=_cuda_fp32)
++def rsqrt_cuda(x):
++    return _RsqrtCUDA.apply(x)
++
++
++def _mean_route(native):
++    def mean(x, *args, **kwargs):
++        # Decline unhandled signatures without changing native validation.
++        if not _cuda_fp32(x) or len(args) > 2:
++            return native(x, *args, **kwargs)
++        if any(k not in {"dim", "dims", "axis", "keepdim", "keepdims"}
++               for k in kwargs):
++            return native(x, *args, **kwargs)
++        if "keepdim" in kwargs and "keepdims" in kwargs:
++            return native(x, *args, **kwargs)
++        dimensions = [kwargs[k] for k in ("dim", "dims", "axis") if k in kwargs]
++        if len(dimensions) + bool(args) != 1:
++            return native(x, *args, **kwargs)
++        dim = args[0] if args else dimensions[0]
++        if isinstance(dim, (tuple, list)) and len(dim) == 1:
++            dim = dim[0]
++        kept = kwargs.get("keepdims", kwargs.get("keepdim", False))
++        if len(args) == 2:
++            if "keepdim" in kwargs or "keepdims" in kwargs:
++                return native(x, *args, **kwargs)
++            kept = args[1]
++        if not isinstance(kept, bool) or not _supports_row_mean(x, dim, kept):
++            return native(x, *args, **kwargs)
++        return row_mean_cuda(x, dim, kept)
++    mean.__name__ = getattr(native, "__name__", "mean")
++    mean.__doc__ = getattr(native, "__doc__", None)
++    return mean
++
++
++def install_row_mean():
++    if getattr(jt.Var, "_aten_order_row_mean", False):
++        return
++    jt.Var.mean = _mean_route(jt.Var.mean)
++    jt.mean = _mean_route(jt.mean)
++    jt.Var._aten_order_row_mean = True
++
++
++_ROW_REDUCE_HEADER = r"""
++__device__ __forceinline__ float aten_order_reduce4(
++        const in0_type* x,int width,int row,int rows,float* partial,bool squared) {
++    const int lane=threadIdx.x;
++    float a0=0.0f,a1=0.0f,a2=0.0f,a3=0.0f;
++    if (row<rows) {
++        for (int i=lane*4;i<width;i+=blockDim.x*4) {
++            float v0=static_cast<float>(x[row*width+i]);
++            float v1=static_cast<float>(x[row*width+i+1]);
++            float v2=static_cast<float>(x[row*width+i+2]);
++            float v3=static_cast<float>(x[row*width+i+3]);
++            if (squared) {
++                v0=__fmul_rn(v0,v0);v1=__fmul_rn(v1,v1);
++                v2=__fmul_rn(v2,v2);v3=__fmul_rn(v3,v3);
++            }
++            a0=__fadd_rn(a0,v0);a1=__fadd_rn(a1,v1);
++            a2=__fadd_rn(a2,v2);a3=__fadd_rn(a3,v3);
++        }
++    }
++    float value=__fadd_rn(__fadd_rn(__fadd_rn(a0,a1),a2),a3);
++    const int address=threadIdx.y*blockDim.x+lane;
++    partial[address]=value;
++    for (int offset=blockDim.x/2;offset>=32;offset>>=1) {
++        __syncthreads();
++        if (lane<offset) {
++            value=__fadd_rn(value,partial[address+offset]);
++            partial[address]=value;
++        }
++    }
++    __syncthreads();
++    for (int offset=16;offset>0;offset>>=1)
++        value=__fadd_rn(value,__shfl_down_sync(0xffffffffu,value,offset));
++    return value;
++}
++"""
++
++
++def _row_mean_source(rows, width, block_width, block_height):
++    return _ROW_REDUCE_HEADER + f"""
++    __global__ static void aten_order_row_mean(const float* x,float* out) {{
++        const int row=blockIdx.x*{block_height}+threadIdx.y;
++        __shared__ float partial[512];
++        float value=aten_order_reduce4(x,{width},row,{rows},partial,false);
++        if (threadIdx.x==0 && row<{rows}) out[row]=__fmul_rn(value,{1.0/width!r}f);
++    }}
++    aten_order_row_mean<<<{(rows+block_height-1)//block_height},
++        dim3({block_width},{block_height})>>>(in0_p,out0_p);
++    CHECK(0 == cudaGetLastError());
++    """
++
++
