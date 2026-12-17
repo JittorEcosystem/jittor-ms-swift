@@ -365,6 +365,14 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis2_5",
         "evidence": "support/evidence/f-ovis2p5-vision-original-cuda-20261216.md"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_url",
+        "evidence": "support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#eval-url"
+      },
+      {
+        "nodeid": "tests/test_align/test_vllm_vlm.py::test_ovis2",
+        "evidence": "support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#ovis2"
       }
     ],
     "additional_cuda_l2": [
