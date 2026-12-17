@@ -1,8 +1,8 @@
 """Opt-in pytest support for pinned remote models using pre-4.50 generation APIs."""
 import hashlib
 import importlib.machinery
-import sys
 import inspect
+import sys
 from pathlib import Path
 
 import pytest
@@ -29,13 +29,28 @@ def _legacy_past(self, outputs, standardize_cache_format=False):
     return cache
 
 
+def expand_dimensions(source):
+    """Pass shape components explicitly when Tensor.shape is a NanoVector."""
+    for name in (b'q', b'k'):
+        expr = b'.expand(' + name + b'.shape)'
+        if source.count(expr) != 2:
+            raise ValueError('Unexpected InternLM rotary expansion')
+        source = source.replace(expr, b'.expand(*' + name + b'.shape)')
+    return source
+
+
 def glm_loader(original):
-    """Feature-detect private TorchScript flags in the remote module only."""
+    """Adapt only the two pinned remote module families."""
     def get_code(loader, fullname):
-        if not fullname.endswith('.modeling_chatglm') or not fullname.startswith('transformers_modules.'):
+        if not fullname.endswith(('.modeling_chatglm', '.modeling_internlm')) or not fullname.startswith('transformers_modules.'):
             return original(loader, fullname)
         source = Path(loader.path).read_bytes()
         digest = hashlib.sha256(source).hexdigest()
+        if fullname.endswith('.modeling_internlm'):
+            if digest not in SOURCES['InternLMForCausalLM']:
+                return original(loader, fullname)
+            print('InternLM explicit rotary expand dimensions:', digest, file=sys.stderr)
+            return compile(expand_dimensions(source), loader.path, 'exec', dont_inherit=True)
         if digest not in SOURCES['ChatGLMForConditionalGeneration']:
             return original(loader, fullname)
         guard = b"if sys.platform != 'darwin' and not is_torch_npu_available():"

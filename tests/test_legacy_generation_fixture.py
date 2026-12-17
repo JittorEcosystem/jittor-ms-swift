@@ -46,3 +46,12 @@ def test_glm_import_is_source_and_module_scoped(tmp_path, monkeypatch):
     assert '_jit_set_profiling_mode' in code.co_consts
     assert path.read_bytes() == source
     assert fixture._legacy_past(None, {'past_key_values': (1,)}) == (1,)
+
+
+def test_explicit_rotary_dimensions():
+    import pytest
+
+    source = b'a.expand(q.shape) + b.expand(k.shape)\n' * 2
+    assert fixture.expand_dimensions(source) == b'a.expand(*q.shape) + b.expand(*k.shape)\n' * 2
+    with pytest.raises(ValueError):
+        fixture.expand_dimensions(source.splitlines()[0])
