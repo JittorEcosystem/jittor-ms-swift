@@ -469,6 +469,10 @@
       {
         "nodeid": "tests/train/test_multilabel.py::test_reg_mllm",
         "evidence": "support/evidence/e-reg-mllm-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_internlm2",
+        "evidence": "support/evidence/e-astra3-internlm2-20261217.md"
       }
     ],
     "additional_cuda_l2": [
