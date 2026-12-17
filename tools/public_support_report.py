@@ -619,11 +619,12 @@ def unit_lines(registry,lock,english):
     lines=accepted_unit_lines(lock, total, english)
     lines += ['<a id="astra3-repaired-templates"></a>', '',
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
-              ('These functional checks use separate Swift revisions and are excluded from pinned counts.'
-               if english else '下列功能验收各用独立 Swift 修复版本，固定版统计保持不变。'), '']
+              ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
+               if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
     for model, slug in [('DeepSeek-R1-Distill', 'deepseek-r1'), ('MiniCPM4', 'minicpm4')]:
         suffix = '.en' if english else ''
         lines.append(f'- [{model}](../support/evidence/e-astra3-{slug}-profile-20261217{suffix}.md)')
+    lines.append(f'- [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217{suffix}.md)')
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',

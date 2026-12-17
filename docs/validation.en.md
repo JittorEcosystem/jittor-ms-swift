@@ -30,10 +30,11 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### Repaired CUDA templates
 
-These functional checks use separate Swift revisions and are excluded from pinned counts.
+These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
 
 - [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md)
 - [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md)
+- [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md)
 
 ### Pinned test records
 
