@@ -1,4 +1,4 @@
-"""Host-only checks for narrowly pinned default f4 archive identity.
+"""Host-only checks for narrowly pinned default framework archive identity.
 
 Fixtures use temporary package metadata and tiny files only. They do not import,
 install, compile, or execute Jittor or Torch.
@@ -17,9 +17,9 @@ from protocol_runtime import _distribution_identity, validate_framework_identity
 from unit_recipe import default_framework_archives
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '4b92e2e735942dc234b80c2c058a1092a4bfe7fb'
+PIN = 'ece4bfbc079a8f5e2b2c6b0b827ae1625b115234'
 CORE_URL = f'https://codeload.github.com/King-Wood-Shen/jittor/tar.gz/{PIN}'
-ARCHIVE_SHA256 = 'd45864521f6107b634eb11f19f9d74a6bd8a87a02bd8d092e72f74fb08349989'
+ARCHIVE_SHA256 = '563f2a4bed6bc11b92363abb63cfe98024697642a7f23e12ab0350cb907fb70b'
 
 
 def _digest(data):

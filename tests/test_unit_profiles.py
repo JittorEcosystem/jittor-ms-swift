@@ -29,7 +29,7 @@ def test_default_is_an_owned_unchanged_recipe_and_modern_changes_only_declared_v
  modern,binding=profiles.resolve(CONFIG,NAME,FILES,backend="torch")
  assert modern['recipe_versions']==dict(CONFIG['recipe_versions'],transformers='5.15.1',peft='0.19.1',numpy='1.26.4')
  assert modern['_unit_extra_versions']=={'huggingface-hub':'1.5.0'}
- assert CONFIG['recipe_versions']['transformers']=='4.57.6' and CONFIG['recipe_versions']['trl']=='0.26.2' and CONFIG['recipe_versions']['numpy']=='2.2.2' and modern['recipe_versions']['numpy']=='1.26.4'
+ assert CONFIG['recipe_versions']['transformers']=='4.56.2' and CONFIG['recipe_versions']['trl']=='0.26.2' and CONFIG['recipe_versions']['numpy']=='1.26.4' and modern['recipe_versions']['numpy']=='1.26.4'
  assert sum(len(v['nodes']) for v in binding['declaration']['files'].values())==24
 
 
@@ -111,7 +111,7 @@ def test_actual_candidate_requires_dist_conflict_is_rejected_without_framework(m
  for n,v in [('jittor','2.0.2'),('jittor-compat','2.0.2'),(item.config['package'],item.config['version'])]:
   item.paths[n]=distribution(item.root/'site',n,v)
  p=item.paths[item.config['package']]/'METADATA'
- with p.open('a') as stream:stream.write('Requires-Dist: transformers==4.57.6\nRequires-Dist: peft==0.17.1\n')
+ with p.open('a') as stream:stream.write('Requires-Dist: transformers==4.56.2\nRequires-Dist: peft==0.17.1\n')
  r={}
  with pytest.raises(ValueError,match='Requires-Dist conflicts'):
   with runtime.runtime('jittor','cpu','ms-swift','4.5.2',r,profile=NAME,selected_nodes=[FILES[0]]):

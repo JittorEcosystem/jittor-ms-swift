@@ -54,7 +54,7 @@ def receipt(item):
 
 def test_exact_optional_recipe_is_native_without_a_recipe_distribution(native_installation, monkeypatch):
     item = native_installation
-    assert item.config['recipe_versions'] == dict(CONFIG['recipe_versions'], numpy='1.26.0')
+    assert item.config['recipe_versions'] == dict(CONFIG['recipe_versions'], transformers='4.57.6', numpy='1.26.0')
     assert item.config['package'] == CONFIG['package'] and item.config['_unit_integration'] is None
     assert item.binding['integration_source_sha256'] == {}
     assert item.binding['declaration']['allowed_backends'] == ['torch']

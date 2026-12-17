@@ -88,7 +88,7 @@
     },
     "tools/provision_training.py": {
       "historical_sha256": "361636fd6fff6d90cdf26486991fd8ad731fb80f46dda0e3a2a171081ec857d6",
-      "current_sha256": "2c890ae107a3a3d75ff4e309ce5d6878370bc6f0eaa7b292ed1aceed65de02ef"
+      "current_sha256": "51c0c408bb984530f338a078dd11cf7292d2a21247245fba48b18bc805806fcf"
     },
     "tools/run_upstream_tests.py": {
       "historical_sha256": "d315d1d1c900d67d842dd1aaae332536915ae6777091cd8c0dadb558b95cbc78",
@@ -128,7 +128,7 @@
     },
     "tests/test_unit_profiles.py": {
       "historical_sha256": "f17f9173661e77d676593078b7436a93ed6d8ad966e038df27fd3f63782146bb",
-      "current_sha256": "334a28031d81b2d3d5bdbd3df19965c0c036d46c9231ae266ac316cec675f0e4"
+      "current_sha256": "33645cadd0d85d8fce561d762b1e330e3c8efdb88b2662c2abec8d77fcc3457d"
     },
     "tests/test_unit_integration.py": {
       "historical_sha256": "4f2ac225fc2ef467c04604d5ccf8e2699c11acbe385f8091a939ab42c87e1bbe",
@@ -136,15 +136,19 @@
     },
     "tests/test_optional_unit_profile.py": {
       "historical_sha256": "402cae47d9b97e8903e2a5b10437da8a70dc6271dc992e75294997d3a809d291",
-      "current_sha256": "eabc00d5aa55e83cb7aefbafa0b1f3ece2365ba6505a962d49803b6b53e22d40"
+      "current_sha256": "6c66882ed2c03b42c744cf7b454ee663065129d17a63bd9433b8e2bb1f81efcc"
     },
     "support/default-framework-archive.json": {
       "historical_sha256": "cf334595eb8f7faee75626855bc69af513dd756028c53a5bb35e3321a4232dff",
-      "current_sha256": "b05628fe35756bb605f245345def553c27d1af33e3ecb5aea82676ea671a69de"
+      "current_sha256": "f842fd900ddb392524e6639cbe1eb78ed1bb2d5ede8fe9be1b398adf8aace36b"
     },
     "tests/test_default_framework_archive_identity.py": {
       "historical_sha256": "0f6d2db60c0c3ee8b01cb9213d4328707d7bd13b8a0d11203c1a535aa7e2a60e",
-      "current_sha256": "83e86cc9a12ed129c84c272b09f93c99adc6b36cc4a869c612910aae5dfcd3f5"
+      "current_sha256": "8fc2e05a21ef2822a7fa1c6f190b5c29491d59cf99c192aa7f76782cb299b654"
+    },
+    "tests/test_runtime_installation.py": {
+      "historical_sha256": "39095357ee8c031fedebac055ef73afab0d5420f6400ff5800f88eb41e653776",
+      "current_sha256": "599bab401658cacb54b217f262ca6d3dd22712766ca4ed33453ad9d96f5ee7b3"
     }
   },
   "current_source_qualification": {

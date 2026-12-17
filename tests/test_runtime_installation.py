@@ -68,7 +68,7 @@ def test_same_version_root_replacement_is_visible(installed,monkeypatch):
     record = {}
     with pytest.raises(RuntimeError, match='installation identity changed'):
         with runtime._installation_guard(installed.config, record):
-            installed.paths['transformers'] = distribution(installed.root/'replacement', 'transformers', '4.57.6')
+            installed.paths['transformers'] = distribution(installed.root/'replacement', 'transformers', installed.config['recipe_versions']['transformers'])
             monkeypatch.syspath_prepend(str(installed.root/'replacement'))
     assert record['recipe_versions_before'] == record['recipe_versions_after']
     assert 'installation_root' in record['installation_identity_changes']['transformers']
