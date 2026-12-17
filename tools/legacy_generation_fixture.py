@@ -62,10 +62,18 @@ def rotary_cache_source(source):
 def glm_loader(original):
     """Adapt only the two pinned remote module families."""
     def get_code(loader, fullname):
-        if not fullname.endswith(('.modeling_chatglm', '.modeling_internlm')) or not fullname.startswith('transformers_modules.'):
+        if not fullname.endswith(('.modeling_chatglm', '.modeling_internlm', '.tokenization_chatglm')) or not fullname.startswith('transformers_modules.'):
             return original(loader, fullname)
         source = Path(loader.path).read_bytes()
         digest = hashlib.sha256(source).hexdigest()
+        if fullname.endswith('.tokenization_chatglm'):
+            if digest != '8665faf92970e7aab352a6014c22f014df8f243babfd09766da90dee7e5dc39c':
+                return original(loader, fullname)
+            # Both occurrences annotate return_tensors. Match the base tokenizer,
+            # which uses the Transformers enum, not the TorchScript IR type.
+            typed = source.replace(b'from torch import TensorType', b'from transformers.utils import TensorType')
+            print('CodeGeeX4 tokenizer annotation import:', digest, file=sys.stderr)
+            return compile(typed, loader.path, 'exec', dont_inherit=True)
         if fullname.endswith('.modeling_internlm'):
             if digest not in SOURCES['InternLMForCausalLM']:
                 return original(loader, fullname)
