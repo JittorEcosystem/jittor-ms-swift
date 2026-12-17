@@ -625,6 +625,7 @@ def unit_lines(registry,lock,english):
         suffix = '.en' if english else ''
         lines.append(f'- [{model}](../support/evidence/e-astra3-{slug}-profile-20261217{suffix}.md)')
     lines.append(f'- [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217{suffix}.md)')
+    lines.append(f'- [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217{suffix}.md)')
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',

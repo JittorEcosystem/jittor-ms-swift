@@ -35,6 +35,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 - [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md)
 - [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md)
 - [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md)
+- [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md)
 
 ### Pinned test records
 
