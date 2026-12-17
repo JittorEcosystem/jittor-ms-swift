@@ -45,11 +45,13 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 176, 'L2': 91, 'L3': 5, 'L4': 21}
+        'cpu_host': 32, 'L1': 176, 'L2': 91, 'L3': 6, 'L4': 21}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
         page = report.validation(registry, titles, lock, english)
+        state_file = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
+        assert '../support/evidence/' + state_file in page
         first, examples = page.split('<a id="examples-train-tuners-lora"></a>', 1)
         device = '| Device | Selected scope | Result | Evidence | Not covered |' if english else '| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |'
         scenario = '| Test scope | Selected nodes | Device record |' if english else '| 测试场景 | 选定节点数 | 设备记录 |'
@@ -57,9 +59,9 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
         assert '| NVIDIA / CUDA | 176' in first
-        assert 'L1 176, L2 91, L3 5, L4 21' in first
+        assert 'L1 176, L2 91, L3 6, L4 21' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 261 | 153 | 108 | 176 | 91 | 5 | 21 |' in summary
+        assert '| 634 | 261 | 153 | 108 | 176 | 91 | 6 | 21 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -72,7 +74,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
         assert '153/634' in cuda_cell
-        assert 'L1 176 · L2 91 · L3 5 · L4 21' in cuda_cell
+        assert 'L1 176 · L2 91 · L3 6 · L4 21' in cuda_cell
         assert '261/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
