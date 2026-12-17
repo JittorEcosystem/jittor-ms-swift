@@ -283,7 +283,9 @@
       "cuda": [
         "tests/eval/test_eval.py::test_eval_llm",
         "tests/eval/test_eval.py::test_eval_url",
-        "tests/test_align/test_vllm_vlm.py::test_ovis2"
+        "tests/test_align/test_vllm_vlm.py::test_ovis2",
+        "tests/infer/test_main.py::test_cli",
+        "tests/infer/test_main.py::test_cli_jinja"
       ]
     }
   }
