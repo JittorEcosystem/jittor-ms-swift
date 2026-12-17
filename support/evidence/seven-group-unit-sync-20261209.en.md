@@ -75,3 +75,5 @@ The G results add no Jittor CUDA credit. Group E's Llama 3.2 vLLM original at `2
 | F | `tests/test_align/test_template/test_video.py::test_ovis2_5` | The native `254041.0` and Jittor `254419.0` originals each passed on one RTX 4090. Full acceptance covers the tested configuration. |
 | F | `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` | The native `254376.0` and Jittor `254381.0` originals each passed on one RTX 4090. Full acceptance covers the tested configuration. |
 | G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` ran all 10 original RealWorldQA samples on one RTX 4090, generated 85 tokens in total, and recorded one JUnit pass with no worker exception. Native `250619.0` is reused. This update records original-function CUDA L1. |
+
+The five Agent entries above are included in the [original-scope review](g-agent-l1-20261217.en.md).

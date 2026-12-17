@@ -285,7 +285,17 @@
         "tests/eval/test_eval.py::test_eval_url",
         "tests/test_align/test_vllm_vlm.py::test_ovis2",
         "tests/infer/test_main.py::test_cli",
-        "tests/infer/test_main.py::test_cli_jinja"
+        "tests/infer/test_main.py::test_cli_jinja",
+        "tests/test_align/test_template/test_agent.py::test_hunyuan",
+        "tests/test_align/test_template/test_agent.py::test_qwen_en",
+        "tests/test_align/test_template/test_agent.py::test_qwen_zh",
+        "tests/test_align/test_template/test_agent.py::test_qwen_en_parallel",
+        "tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel",
+        "tests/test_align/test_template/test_agent.py::test_react_en",
+        "tests/test_align/test_template/test_agent.py::test_react_zh",
+        "tests/test_align/test_template/test_agent.py::test_hermes",
+        "tests/test_align/test_template/test_agent.py::test_toolbench",
+        "tests/test_align/test_template/test_agent.py::test_glm4"
       ]
     }
   }

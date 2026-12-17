@@ -1,0 +1,386 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "Original Agent tool sequence and answer only",
+  "nodes": {
+    "tests/test_align/test_template/test_agent.py::test_hunyuan": {
+      "native": {
+        "step": "254197.0",
+        "console_sha256": "dfa60a0f6990f9e5f2b4398e1ca7d7f5a88feeb4207f49bef868000010cd97df",
+        "junit_sha256": "a04ada705968e587b8d61d4acae38420cf863ef24df7410d17e329476fbdb5cf",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "254661.1",
+        "console_sha256": "3bcff7561992a73f6caba76adc88c570c145d0f701f1264467b37d5dfe05de4a",
+        "junit_sha256": "e33edeb5265b9797c8031b22d8e48b0d42afa541607c3562f0d39fb8d58ba6bb",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_qwen_en": {
+      "native": {
+        "step": "248427.0",
+        "console_sha256": "3c06663b1240c1d2437dc025282f0fdb1f92339990ff5b80428ba4d3dfbaa120",
+        "junit_sha256": "84d123aa829caf11fc2dd420c7d82df193c9aa5a22b7c8c78f0ce4c01eef57a9",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "249309.1",
+        "console_sha256": "66ee4f24c1bd1b43e94807a17abc86fcf2361bdf73fce7b501b0d81135feed8d",
+        "junit_sha256": "b2aeee167878d7dbf3db222fc66cb60497ec9fb301c5d7d35659556493c9cd8b",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_qwen_zh": {
+      "native": {
+        "step": "247843.0",
+        "console_sha256": "dd2ac5f99551548a1b6ab5d5bad9d6b017ff5c3d82f100f1015b504eaf26e7d9",
+        "junit_sha256": "e4381a68f328c042c68db21d3e05d8273723348c80505895ce5b0de2ebc2692e",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "247909.1",
+        "console_sha256": "c404cf945f4ca3707553568d7157057cf89b77bcb76c2713b511c7c2de0ceba2",
+        "junit_sha256": "233924d72a83bb9526e182394c4c0ecc405434e97d95d6f4bf9ecfca957046e9",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_qwen_en_parallel": {
+      "native": {
+        "step": "248436.0",
+        "console_sha256": "b7ef2776b49e071218f5adafaed562d62075656a206dba451db4fde787629740",
+        "junit_sha256": "5dedbadf7b18275e03c6e53533a7105ebe3bee56d7d8bae2da3f048dcd162acc",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "249371.1",
+        "console_sha256": "e4fc2675874c438089934f8def436dd9315268d80c1335d3df4aa2ffff04bedf",
+        "junit_sha256": "38cd3cb4007dc611aa7775db575fa5e0678b59d7c1fc30684cc12dc58707e6c7",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel": {
+      "native": {
+        "step": "248143.0",
+        "console_sha256": "1344607b95e6e1f7769c5ebb99cce8a6fd6905ff9cd0ed6e9d4bd1c03d1ae698",
+        "junit_sha256": "be4768ea0d313b2be1a16af4a0328e1fb26e2ed54eb8e6a5b8754103915ba61b",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "248426.1",
+        "console_sha256": "a5f51b6e0c762c630feec9baf5b8b5d3abcb6c26054fe53c63cb5d9ddfeee8da",
+        "junit_sha256": "dab2a72dd8a338b87b34dc749e280fe597a6028031b69101749b13e03e95508d",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_react_en": {
+      "native": {
+        "step": "249423.0",
+        "console_sha256": "95f1ed8925fb2c0f17e0a53fb5c73da00fbbdf88c2afc299f9c6ea354b68ecf0",
+        "junit_sha256": "bffb03c26ed4cf83266574d53ab22b98347179cbff98f3c839c7a7685db0a371",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "249480.1",
+        "console_sha256": "124ee5009bc1f531ddf1c765c9f24167c1be72460e4e9774daf6531224b089e2",
+        "junit_sha256": "cda8f7a487f3c812e7536ad3d2fa87d554eab2280182b7852fa37c99e6c27011",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_react_zh": {
+      "native": {
+        "step": "248448.0",
+        "console_sha256": "c8349818474eb9491b6203c22b59caaa259b33600697cd044d1787c718e08263",
+        "junit_sha256": "71701a73d288ac0dfb8ff68ecdb0cf1e1a35335620344c4668472c99cfbd47a8",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "248497.1",
+        "console_sha256": "fb24a0d62a1292b04f4f4d8981877f175fbf3f991760650eb56967770a670f27",
+        "junit_sha256": "1975fa6c079a1b88c327a7d4347d6539f2961d5b1553f585a11569e58993eba9",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_hermes": {
+      "native": {
+        "step": "249573.0",
+        "console_sha256": "22aa66cd396d63a58acca50727ccee388950b649dc57777deb948d425ab2f835",
+        "junit_sha256": "91a7d4c84a73ffa335852ab9f9f84d2ced7e950ff5bc4f363a42448b8b605b6a",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          },
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "249865.1",
+        "console_sha256": "5cd469051592c0b8415fea27efe71a9fafe4ef26d4c179f8abfd43972044fa9b",
+        "junit_sha256": "0a7643eaa9109a06268a34cdc230746a8c2bbb9eb684eacf90e8490dd3a02882",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          },
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing, China",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_toolbench": {
+      "native": {
+        "step": "249494.0",
+        "console_sha256": "1bb2e70dd7050320065d3330223f3f9306357de4fd74a8c24a807b87d101d6b7",
+        "junit_sha256": "3f10463c3b2a6dcf44d3dc8f34db6b237ea63ad1a523c7074fc2912f08efcc80",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      },
+      "jittor": {
+        "step": "249517.1",
+        "console_sha256": "0c2da6c9c90c6e27fd636e94bbaa77c30e38df90276753b84ee0d9ce458f02c5",
+        "junit_sha256": "263e6141f04d6318c2ea787f23194f102ef9bf1ab69b7abd87768abba1114448",
+        "calls": [
+          {
+            "tool": "get_current_weather",
+            "arguments": {
+              "location": "Beijing",
+              "unit": "celsius"
+            },
+            "temperature": 32,
+            "humidity_percent": 50,
+            "condition": "sunny"
+          }
+        ]
+      }
+    },
+    "tests/test_align/test_template/test_agent.py::test_glm4": {
+      "native": {
+        "step": "271424.2",
+        "console_sha256": "7fc24216ce6819cd70f7ad4c940ab03b9fa3726eac6990f4ba3a5d2059084665",
+        "junit_sha256": "0a4dc17f8185200df3f20e49e14f54470e033273e5c202f20ed87bf82eb54432",
+        "calls": [
+          {
+            "tool": "realtime_aqi",
+            "ordered_cities": [
+              "北京",
+              "上海"
+            ],
+            "aqi": [
+              10,
+              72
+            ]
+          }
+        ]
+      },
+      "jittor": {
+        "step": "271448.2",
+        "console_sha256": "4aa8ce8407db92a7fde2e460c819467d06fd23a182821acf7c7dccc024307511",
+        "junit_sha256": "735c9999a011e7da601225a8501b7e5895c4cb024b66e4746405a80c54e9dac4",
+        "calls": [
+          {
+            "tool": "realtime_aqi",
+            "ordered_cities": [
+              "北京",
+              "上海"
+            ],
+            "aqi": [
+              10,
+              72
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
