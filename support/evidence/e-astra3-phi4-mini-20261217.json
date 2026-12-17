@@ -1,0 +1,30 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_phi4_mini",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "LLM-Research/Phi-4-mini-instruct",
+  "verified_files": 22,
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpus_per_step": 1,
+  "native": {
+    "step": "247748.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "junit_sha256": "cc865ba903aa242257311aadf00387e602bf602aea3b56345b0421efb10c80e5",
+    "sampled_peak_mib": 7824
+  },
+  "jittor": {
+    "step": "273882.5",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "physical_gpu": 1,
+    "probe_device": "cuda:0",
+    "framework_and_compat": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+    "junit_sha256": "cbd229594af20cdaa0986befb3636270ab4e5816498a438be50af3f7c98a93ea",
+    "official_json_sha256": "cbcae38e4b30681a276549974b2fb4e2daa94deba66ab0da190860fd72e74a11",
+    "raw_log_sha256": "681e45b86a029eca8356382cc35b10ad9a0c8a619671475cdc15817738881e5e",
+    "sampled_peak_mib": 7806,
+    "fallback_before": 0,
+    "fallback_after": 0
+  }
+}
