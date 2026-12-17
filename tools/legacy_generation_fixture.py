@@ -39,6 +39,26 @@ def expand_dimensions(source):
     return source
 
 
+def rotary_cache_source(source):
+    """Keep the configured cache storage dtype independent of scalar promotion."""
+    init = b'self.register_buffer("inv_freq", inv_freq)'
+    forward = b'max_seq_len, self.dim, dtype=self.inv_freq.dtype, device=self.inv_freq.device'
+    if source.count(init) != 1 or source.count(forward) != 1:
+        raise ValueError('Unexpected GLM frequency buffer')
+    # forward_impl computes trigonometry in FP32 and already handles the
+    # final cache conversion. Preserve its caller's declared storage dtype.
+    source = source.replace(init, init + b'\n        self.cache_dtype = dtype')
+    call = b'        return self.forward_impl('
+    if source.count(call) != 1:
+        raise ValueError('Unexpected GLM rotary forward')
+    report = (b'        if not hasattr(self, "_reported_cache_dtype"):\n'
+              b'            print("GLM inv_freq and requested cache dtype:", self.inv_freq.dtype, self.cache_dtype, flush=True)\n'
+              b'            self._reported_cache_dtype = True\n')
+    source = source.replace(call, report + call)
+    return source.replace(forward, forward.replace(
+        b'dtype=self.inv_freq.dtype', b'dtype=self.cache_dtype if self.cache_dtype is not None else self.inv_freq.dtype'))
+
+
 def glm_loader(original):
     """Adapt only the two pinned remote module families."""
     def get_code(loader, fullname):
@@ -58,7 +78,8 @@ def glm_loader(original):
             raise ValueError('Unexpected TorchScript configuration block')
         optional = guard[:-1] + b" and hasattr(torch._C, '_jit_set_profiling_mode'):"
         print('GLM eager-mode TorchScript feature guard:', digest, file=sys.stderr)
-        return compile(source.replace(guard, optional), loader.path, 'exec', dont_inherit=True)
+        guarded = source.replace(guard, optional)
+        return compile(rotary_cache_source(guarded), loader.path, 'exec', dont_inherit=True)
 
     return get_code
 
