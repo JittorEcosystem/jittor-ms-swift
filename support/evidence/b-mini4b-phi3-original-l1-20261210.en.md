@@ -33,3 +33,8 @@ The source is unpublished Git tree `56ccac15cb9a32099e079fa5abe927c60a7d8982`, b
 Reuse the 76 passed CUDA components from `268437.0`. The four missing BF16 model-head shape nodes now pass with no skips on this Step. These tests explicitly disable the external native FlashAttention entry and validate the public facade CUDA SDPA fallback boundary; they do not certify fused FA2 kernels. Prior failures and loading errors remain retained.
 
 This supplements the existing L1 revalidation without adding unique L1 or fully accepted nodes. Complete numerical L2 remains open; L3/L4 are source-inapplicable. The sampled whole-card peak of 10,322 MiB is scheduling evidence, not allocator peak or a performance pass. See the [public fields](b-mini4b-default-revalidation-20261216.json) for JUnit, generated-ID summaries and receipt hashes. Raw logs, assets and caches remain outside the repository.
+
+
+## Actual input-layout diagnostic (no new acceptance)
+
+270550.0 qualifies five raw NPY/layout/no-alias and archive hashes for the actual layout7 forced-materialization snapshot. All five roles lack independent pre-sync raw records and their pre-sync value bits are UNKNOWN; only V/bias lacked resident storage. Fusion changed; no plain fidelity, complete-model L2 or root-cause exclusion is granted. Existing L1 is reused with level counts and denominators unchanged. See [diagnostic limits](b-mini4b-actual-layout7-diagnostic-20261216.en.md).

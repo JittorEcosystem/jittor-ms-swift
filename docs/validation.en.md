@@ -524,6 +524,8 @@ LoRA Native269884.0 (one RTX 4090) qualifies only the first-update reference thr
 
 Bounded NoInit/CPU MT/contiguousFP32 CUDA Dropout source merged via corePR19 at ece4bfbc079a8f5e2b2c6b0b827ae1625b115234, with42-file remote readback and four-package validation. Prefix scope is unchanged; original smoke failures and targeted revalidation remain separate. Default pins remain4b92e2e: no new complete node/L2/L3/L4/default-install credit. See [source publication](../support/evidence/b-lora-noinit-mt-dropout-core-published-20261216.en.md).
 
+Mini4B 270550.0 (one RTX4090) completes original four calls/JUnit1P0skip but records only an actual layout7 diagnostic packet, distinct from synthetic270133/layout0. Forced clone+sync changes fusion; all five roles lack independent pre-sync raw records/value bits are UNKNOWN; only V/bias lacked resident storage, so post-sync equality grants no plain fidelity. Seed42 is source-bound without extra RNGstate. Reuse existing L1; no new official node/L2/denominator or root-cause exclusion. See [actual layout and limits](../support/evidence/b-mini4b-actual-layout7-diagnostic-20261216.en.md).
+
 <a id="unit-execution-train"></a>
 
 #### Training, loss and sampling

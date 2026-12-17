@@ -524,6 +524,8 @@ LoRA Native269884.0（单4090）首次更新参考通过独立原值与三轮自
 
 NoInit/CPU MT/连续FP32 CUDA Dropout限定源码已由core PR19发布至ece4bfbc079a8f5e2b2c6b0b827ae1625b115234，42文件远端回读、四包验证通过；首Dropout前缀范围不扩大，原smoke失败与定向补缺分别保留。默认依赖仍锁4b92e2e，未授完整节点/L2/L3/L4或默认安装认证。见[源码发布](../support/evidence/b-lora-noinit-mt-dropout-core-published-20261216.md)。
 
+Mini4B 270550.0（单RTX4090）完成原4calls/JUnit1P0skip，只登记实际layout7诊断packet；不同于synthetic270133/layout0。force clone+sync改变fusion，五项同步前均无独立raw记录、数值位均UNKNOWN，仅V/bias当时未驻留，同步后原/clone相等不授plain保真；seed42仅源码绑定，无额外RNGstate。既有L1复用，不增加官方节点/L2/分母或排除根因。见[实际布局与边界](../support/evidence/b-mini4b-actual-layout7-diagnostic-20261216.md)。
+
 <a id="unit-execution-train"></a>
 
 #### 训练、损失与采样
