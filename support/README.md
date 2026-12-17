@@ -104,3 +104,8 @@
 ## Qwen3第0块首差定位
 
 - [原参考复现与分层诊断边界](evidence/a-qwen3-layer-boundary-20261211.md)
+
+## 当前固定版本 B 组限定原例
+
+- [主机解析与 ARC 原官方单测公开记录](evidence/b-host-arc-original-20261204.md)：两条 B 组节点；ARC 原流程 L1 通过，输出等价 L2 失败。
+- [中文验证边界](../docs/validation-b-host-arc-20261204.md) · [English validation boundary](../docs/validation-b-host-arc-20261204.en.md)。
