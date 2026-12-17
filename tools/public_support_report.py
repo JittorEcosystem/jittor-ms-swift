@@ -644,6 +644,11 @@ def unit_lines(registry,lock,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence in {
+            'support/evidence/g-app-llm-20261217.md', 'support/evidence/g-dataset-stream-20261217.md',
+            'support/evidence/e-reg-llm-20261217.md', 'support/evidence/e-reg-mllm-20261217.md',
+        }:
+            evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence.startswith('support/evidence/e-astra2-'):
             evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence.startswith('support/evidence/e-astra3-'):
@@ -726,6 +731,10 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+    full_sft = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
+    lines.append('- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · ['
+                 + ('One update and checkpoint readback' if english else '单步更新与检查点读回')
+                 + '](../support/evidence/' + full_sft + ')')
     topk_file = 'c-topk4-cuda-20261208.en.md' if english else 'c-topk4-cuda-20261208.md'
     lines += ['<a id="c-topk4-cuda-20261208"></a>', '', '### ' + ('Group C: four top-k CUDA output-device cases' if english else 'C 组：4 项 top-k CUDA 输出设备配置'), '', ('Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + topk_file + ')', '']
     merged_file = 'c-merged-linear-cuda-20261208.en.md' if english else 'c-merged-linear-cuda-20261208.md'
