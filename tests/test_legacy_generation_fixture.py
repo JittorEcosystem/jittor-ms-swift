@@ -30,3 +30,19 @@ def test_legacy_generation_is_source_pinned(monkeypatch):
     assert not adapted._supports_default_dynamic_cache()
     assert not hasattr(Legacy, 'generate')
     assert resolve(Legacy, Generation, lambda cls: adapted) is adapted
+
+
+def test_glm_import_is_source_and_module_scoped(tmp_path, monkeypatch):
+    source = b"if sys.platform != 'darwin' and not is_torch_npu_available():\n    raise RuntimeError\n"
+    path = tmp_path / 'modeling_chatglm.py'
+    path.write_bytes(source)
+    loader = fixture.importlib.machinery.SourceFileLoader('test', str(path))
+    get_code = fixture.glm_loader(lambda loader, name: None)
+    name = 'transformers_modules.model.modeling_chatglm'
+    assert get_code(loader, name) is None
+    monkeypatch.setitem(fixture.SOURCES, 'ChatGLMForConditionalGeneration', {hashlib.sha256(source).hexdigest()})
+    assert get_code(loader, 'other.modeling_chatglm') is None
+    code = get_code(loader, name)
+    assert '_jit_set_profiling_mode' in code.co_consts
+    assert path.read_bytes() == source
+    assert fixture._legacy_past(None, {'past_key_values': (1,)}) == (1,)
