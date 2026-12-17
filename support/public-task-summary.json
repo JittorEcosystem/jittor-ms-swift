@@ -453,6 +453,10 @@
       {
         "nodeid": "tests/app/test_app.py::test_mllm",
         "evidence": "support/evidence/g-app-mllm-20261217.md"
+      },
+      {
+        "nodeid": "tests/app/test_app.py::test_audio",
+        "evidence": "support/evidence/g-app-audio-20261217.md"
       }
     ],
     "additional_cuda_l2": [

@@ -1,0 +1,42 @@
+{
+  "node_id": "tests/app/test_app.py::test_audio",
+  "model": "Qwen/Qwen2-Audio-7B-Instruct",
+  "revision": "96cacd1ebda59dba34044b837fd4cac3a2c1265f",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native": {
+    "step": "262932.0",
+    "gpu_uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "peak_mib": 16534,
+    "model_api": 200,
+    "ui": 200,
+    "body_bytes": 70183,
+    "closed": true,
+    "junit_sha256": "ecc44c9d2ed4100d1906e18fc5d0bcbb1c8a8260ff6c7ef0446519d07b22ba4a",
+    "lifecycle_sha256": "c75339aa3e5f0b3cb814057ec8c9e575b591fd28e9dfce43a84ccb9f52c7ffb7",
+    "console_sha256": "76dc42757340d79e3fe2c6cbe178e1dc8ef7dd79e52f7c31830a9764c9159985",
+    "asset_trace_sha256": "64ace058fc3dcd3627c953d34cbb7cfa11d6f6e8cd0b41fe35a7f8ff0e9b29fe",
+    "resource_tracker_warning": true
+  },
+  "first_step": {
+    "step": "273962.0",
+    "state": [
+      "FAILED",
+      "3:0"
+    ],
+    "log_sha256": "255619089d2e7f1f5285995bf5cec7c74236fe8d87bb8d12533bffefac95d6c5"
+  },
+  "jittor": {
+    "step": "273962.1",
+    "gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "peak_mib": 15345,
+    "model_api": 200,
+    "ui": 200,
+    "body_bytes": 70183,
+    "closed": true,
+    "junit_sha256": "1daf2c9fc1955fa4b9b93e7a47079e1747e170e45f2734ad57718f01d8ed7c5e",
+    "lifecycle_sha256": "c75339aa3e5f0b3cb814057ec8c9e575b591fd28e9dfce43a84ccb9f52c7ffb7",
+    "console_sha256": "d4f57c880055c7c74340debf43fead4535db4dc8cf6d366ca593f03a1bd57610",
+    "asset_trace_sha256": "d65d11a96ea86016bbe55b91b78258c0af91f8c060959db59e2731fb5753a101",
+    "resource_tracker_warning": true
+  }
+}
