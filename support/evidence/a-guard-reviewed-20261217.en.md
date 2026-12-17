@@ -31,3 +31,11 @@ The two Qwen3Guard increments together exceeded tolerance. Both YuFeng MLP outpu
 Among ten sampled normalization boundaries, the earliest crossing occurred after attention in the second block at coordinate 27 for Qwen3Guard and at the fourth block's input normalization at coordinate 22 for YuFeng. FP64 recomputation using each backend's own inputs and two BF16 rounding steps reproduced the sets of out-of-tolerance coordinates at all ten boundaries per model. Four native YuFeng values differed from this reference. All other values matched. The cause of the full-model divergence remains unresolved.
 
 Step 274719.2 exited after recompilation and the job ended FAILED 3:0. After 274728.0 completed, the resource gate held the next step and the job ended FAILED 88:0. Step 274796.0 and its job completed successfully. The [step and tensor summary](a-guard-residuals-20261218.json) is diagnostic only. Neither the original tests nor L4 were rerun. L2 remains open.
+
+## Backend comparison with frozen first-layer inputs
+
+Step 274818.0 replayed both sets of retained BF16 queries, keys and values with PyTorch 2.11.0+cu130 on one RTX 4090 at cscg-qh04. Each model covered eight layouts, two input sets and three backend settings. Each combination ran twice. Every output was repeatable and independent of layout.
+
+The default selected FlashAttention and matched the explicit FlashAttention run. On native inputs FlashAttention reproduced the native output exactly. On candidate inputs cuDNN reproduced the candidate output exactly. On the 14 query heads with identical inputs, switching backends reproduced all 25,013 differences for Qwen3Guard and 21,552 for YuFeng. Keys differed for the other two heads. The two input sets still produced different output hashes with FlashAttention on both sides.
+
+The [replay summary](a-guard-sdpa-20261218.json) records backend choices and hashes for this run. The replay does not establish historical native dispatch or full-model L2 parity.
