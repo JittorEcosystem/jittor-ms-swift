@@ -77,3 +77,5 @@ The G results add no Jittor CUDA credit. Group E's Llama 3.2 vLLM original at `2
 | G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` ran all 10 original RealWorldQA samples on one RTX 4090, generated 85 tokens in total, and recorded one JUnit pass with no worker exception. Native `250619.0` is reused. This update records original-function CUDA L1. |
 
 The five Agent entries above are included in the [original-scope review](g-agent-l1-20261217.en.md).
+
+Group E adds [Hunyuan-4B template parity](e-hunyuan4b-20261217.en.md).

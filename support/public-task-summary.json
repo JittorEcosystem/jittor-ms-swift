@@ -413,6 +413,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
         "evidence": "support/evidence/a-guard-reviewed-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_hunyuan",
+        "evidence": "support/evidence/e-hunyuan4b-20261217.md"
       }
     ],
     "additional_cuda_l2": [

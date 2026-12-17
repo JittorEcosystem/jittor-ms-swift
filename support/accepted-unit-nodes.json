@@ -249,7 +249,8 @@
     "E": {
       "cpu_host": [],
       "cuda": [
-        "tests/test_align/test_template/test_llm.py::test_ernie"
+        "tests/test_align/test_template/test_llm.py::test_ernie",
+        "tests/test_align/test_template/test_llm.py::test_hunyuan"
       ]
     },
     "F": {

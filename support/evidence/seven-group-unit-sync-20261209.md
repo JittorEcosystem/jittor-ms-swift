@@ -77,3 +77,5 @@ G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA �
 | G | `tests/eval/test_eval.py::test_eval_mllm` | Jittor `254758.0` 使用一张 RTX 4090，原定 RealWorldQA 10/10 样本实际运行，共生成 85 个 token，无 worker 异常，JUnit 1 项通过。复用原生 `250619.0`。本轮登记原例功能 CUDA L1。 |
 
 上表五个 Agent 节点已纳入[原例范围复核](g-agent-l1-20261217.md)。
+
+E 组新增 [Hunyuan-4B 双模板验收](e-hunyuan4b-20261217.md)。
