@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 236 | 128 | 108 | 150 | 91 | 5 | 21 |
+| 634 | 236 | 128 | 108 | 157 | 91 | 5 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -29,7 +29,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 150 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 157 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -120,6 +120,13 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/eval/test_eval.py::test_eval_url` · [复核证据](../support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#eval-url)
 - `tests/test_align/test_vllm_vlm.py::test_ovis2` · [复核证据](../support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#ovis2)
 - `tests/infer/test_main.py::test_dataset` · [复核证据](../support/evidence/g-dataset-stream-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_hunyuan` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_llama3` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_en` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_en_parallel` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_hermes` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_chatglm4` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
+- `tests/test_align/test_template/test_agent.py::test_glm4` · [复核证据](../support/evidence/g-agent-l1-20261217.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -369,7 +376,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 150, L2 91, L3 5, L4 21; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 157, L2 91, L3 5, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

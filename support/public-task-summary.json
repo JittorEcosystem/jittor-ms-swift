@@ -377,6 +377,34 @@
       {
         "nodeid": "tests/infer/test_main.py::test_dataset",
         "evidence": "support/evidence/g-dataset-stream-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_hunyuan",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_llama3",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_qwen_en",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_qwen_en_parallel",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_hermes",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_agent.py::test_glm4",
+        "evidence": "support/evidence/g-agent-l1-20261217.md"
       }
     ],
     "additional_cuda_l2": [
