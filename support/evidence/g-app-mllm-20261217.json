@@ -1,0 +1,42 @@
+{
+  "node_id": "tests/app/test_app.py::test_mllm",
+  "model": "Qwen/Qwen2-VL-7B-Instruct",
+  "revision": "ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native": {
+    "step": "250969.0",
+    "gpu_uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+    "peak_mib": 16496,
+    "model_api": 200,
+    "ui": 200,
+    "body_bytes": 70180,
+    "closed": true,
+    "junit_sha256": "1a8f9cd06c7bff2a01c3e825c0943c9af9798142543754a8b63de6a765d97775",
+    "lifecycle_sha256": "b674b2c11b8281df393f2abab7e73d2e07beedf483c5f1c0587242605bd59399",
+    "console_sha256": "ea2c7e6ae3699244fae0495390d571ba48464e0e748e0e4e7a0f81054ca2919f",
+    "asset_trace_sha256": "1e6caba98a4e19e389006a9f121748dd873aa276e5dc4955796cfb0c36902913",
+    "resource_tracker_warning": true
+  },
+  "first_step": {
+    "step": "273929.0",
+    "state": [
+      "FAILED",
+      "3:0"
+    ],
+    "log_sha256": "bfe434b476efc18e920657ede6122be790d2847f8c9bf069f5cf88dc274a55df"
+  },
+  "jittor": {
+    "step": "273929.1",
+    "gpu_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "peak_mib": 16967,
+    "model_api": 200,
+    "ui": 200,
+    "body_bytes": 70180,
+    "closed": true,
+    "junit_sha256": "4b5402bf17bede0eec4adc995810c01d7e3adb2849e60a1c470056517995d46e",
+    "lifecycle_sha256": "b674b2c11b8281df393f2abab7e73d2e07beedf483c5f1c0587242605bd59399",
+    "console_sha256": "d860e0e99406bed92d979286af769255bc65d9ac3009ca9ece4ccaf7aaa1a4e2",
+    "asset_trace_sha256": "5a27aea2bdfe63c0261c5dd77455f91b35d74cd8e00d32703e1253619f6fde3a",
+    "resource_tracker_warning": true
+  }
+}

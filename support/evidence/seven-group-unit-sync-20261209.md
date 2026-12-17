@@ -81,3 +81,5 @@ G 组两项的证据限定于上述引擎执行范围，未增加 Jittor CUDA �
 E 组新增 [Hunyuan-4B 双模板验收](e-hunyuan4b-20261217.md)。
 
 G 组新增 [Youtu 原例工具调用验收](g-youtu-20261217.md)。
+
+G 组新增 [Qwen/Qwen2-VL-7B-Instruct 启动验收](g-app-mllm-20261217.md)。

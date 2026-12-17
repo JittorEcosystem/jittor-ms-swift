@@ -642,6 +642,8 @@ def unit_lines(registry,lock,english):
             evidence = 'support/evidence/e-prover-v2-l1-20261217.en.md'
         if english and evidence == 'support/evidence/g-youtu-20261217.md':
             evidence = 'support/evidence/g-youtu-20261217.en.md'
+        if english and evidence == 'support/evidence/g-app-mllm-20261217.md':
+            evidence = 'support/evidence/g-app-mllm-20261217.en.md'
         if english and evidence == 'support/evidence/e-hunyuan4b-20261217.md':
             evidence = 'support/evidence/e-hunyuan4b-20261217.en.md'
         if english and evidence == 'support/evidence/a-guard-reviewed-20261217.md':

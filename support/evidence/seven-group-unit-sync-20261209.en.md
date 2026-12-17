@@ -81,3 +81,5 @@ The five Agent entries above are included in the [original-scope review](g-agent
 Group E adds [Hunyuan-4B template parity](e-hunyuan4b-20261217.en.md).
 
 Group G adds [Youtu tool-call acceptance](g-youtu-20261217.en.md).
+
+Group G adds [Qwen/Qwen2-VL-7B-Instruct app startup](g-app-mllm-20261217.en.md).
