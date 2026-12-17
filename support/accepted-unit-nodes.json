@@ -104,6 +104,8 @@
       "cuda": [
         "tests/test_align/test_template/test_tool.py::test_qwen2_5",
         "tests/test_align/test_template/test_vision.py::test_internvl2",
+        "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+        "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
         "tests/infer/test_transformers_engine.py::test_batch_infer",
         "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
         "tests/infer/test_transformers_engine.py::test_stream_infer"
