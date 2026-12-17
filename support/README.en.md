@@ -81,3 +81,8 @@ Classification save-stage supplement: 255394.2 completes 112 updates and both 20
 ## Qwen3 first difference at block0
 
 - [Reference reproduction and diagnostic boundaries](evidence/a-qwen3-layer-boundary-20261211.en.md)
+
+## B group bounded original tests at the current pin
+
+- [Host parser and ARC original-test record](evidence/b-host-arc-original-20261204.md): two B-owned nodes; the ARC original workflow passed L1 while output equivalence L2 failed.
+- [English validation boundary](../docs/validation-b-host-arc-20261204.en.md) · [中文验证边界](../docs/validation-b-host-arc-20261204.md).
