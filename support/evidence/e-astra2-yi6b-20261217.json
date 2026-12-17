@@ -1,0 +1,39 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_yi",
+  "model": "01ai/Yi-6B-Chat",
+  "files_verified": 14,
+  "native": {
+    "step_id": "253539.0",
+    "physical_gpu_uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+    "sampled_peak_mib": 12066,
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "junit_sha256": "0aadba0605c5a1470d42d509a26fed6826d510180c19de919367f94013bf2117",
+    "placement_sha256": "e0ec3c8cb2ae8dde020d49e5d972a68b99481ca0097ddcd5bcc11b8c0273dd03",
+    "target_and_helper_ast_equal": true,
+    "node": "cscg-qh04"
+  },
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "jittor": {
+    "allocated_gpu_count": 1,
+    "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "job_id": 274052,
+    "junit_sha256": "351e46e00fb329317f3393a19e6b1132d0c069f530bc5942f21164564eae2df6",
+    "l2_capture_sha256": "b72cd43084547006fd00c63565995d6e9e72002133e2295a5ba8d3651e1650ab",
+    "native_l1_reused_step": "253539.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_yi",
+    "official_json_sha256": "eec96b8a25e307771e3c337eeee8497194b640e1cae702631f4af3a53f0858a9",
+    "physical_gpu_uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "sacct_job_and_step": "COMPLETED 0:0",
+    "sampled_peak_mib": 12060,
+    "scope": "adapted original assertion; full per-node applicable stages must be adjudicated",
+    "slurm_node": "cscg-qh04",
+    "slurm_physical_gpu_index": 1,
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "stage": "adapted_original_Jittor_CUDA",
+    "step_id": "274052.0"
+  },
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sender_receipt_sha256": "d52f3a17c7406c83ec131244e95224d32ae799a10ebfce49337bf1b85503b374",
+  "isolation_sha256": "a761d4fda79ff72e1a6b52d67f06d262484522a1457cd424dc58599e7955ae96"
+}

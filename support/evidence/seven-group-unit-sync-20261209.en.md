@@ -85,3 +85,5 @@ Group G adds [Youtu tool-call acceptance](g-youtu-20261217.en.md).
 Group G adds [Qwen/Qwen2-VL-7B-Instruct app startup](g-app-mllm-20261217.en.md).
 
 Group G adds [Qwen/Qwen2-Audio-7B-Instruct app startup](g-app-audio-20261217.en.md).
+
+Group E adds [01ai/Yi-6B-Chat template acceptance](e-astra2-yi6b-20261217.en.md).

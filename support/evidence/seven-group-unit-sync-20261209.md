@@ -85,3 +85,5 @@ G 组新增 [Youtu 原例工具调用验收](g-youtu-20261217.md)。
 G 组新增 [Qwen/Qwen2-VL-7B-Instruct 启动验收](g-app-mllm-20261217.md)。
 
 G 组新增 [Qwen/Qwen2-Audio-7B-Instruct 启动验收](g-app-audio-20261217.md)。
+
+E 组新增 [01ai/Yi-6B-Chat 模板验收](e-astra2-yi6b-20261217.md)。
