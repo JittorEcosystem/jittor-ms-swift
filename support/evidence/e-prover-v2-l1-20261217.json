@@ -1,0 +1,61 @@
+{
+  "collected": [
+    "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2"
+  ],
+  "reports": [
+    {
+      "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2",
+      "when": "setup",
+      "outcome": "passed",
+      "wasxfail": null,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2",
+      "when": "call",
+      "outcome": "passed",
+      "wasxfail": null,
+      "detail": null
+    },
+    {
+      "nodeid": "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2",
+      "when": "teardown",
+      "outcome": "passed",
+      "wasxfail": null,
+      "detail": null
+    }
+  ],
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "backend": "jittor",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+  "probe_device": "cuda:0",
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "exit_code": 0,
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "raw_sha256": {
+    "253914.0": {
+      "junit.xml": "36c78cf0b07f1f7767b0a6bce05ba3b87930dcf428293ea8a7f62e1051839530",
+      "placement.txt": "5a181bc4d70286a28e30bd28c723fb68e6da5a07e6028b05cb55ea23f0cffc3a",
+      "snapshot-verification.json": "46721e78e795e2211e8d3aaaa1a9dc63d75c688388b81aa530a9998d8b1ea614",
+      "source-sha.txt": "12f1c42109938fdccd3790004c1638a297b5ccddbd42b830584a41a27bff9241"
+    },
+    "273913.0": {
+      "official.json": "7cc8cea6a7f90521eac93849ce2d25406c5f9a806aef4c19e210740588ce9c2c",
+      "console.log": "b5a9c3732f63915aa78665387b2e47a327ab35b8ccac98a9a7e0a42ab52a2760",
+      "gpu-memory-mib.csv": "28964c0db0d2cc7f8ec55b7bd9b816cadea1fb0790416f6f4fabbf0da4b6943b",
+      "placement.txt": "cc59723c9cbd978339c943ec0a58268116ce9553fc7809ffbca59a29ccb3e63c",
+      "isolation.txt": "f8da8c8a79cab37230ab023e851576085c8fe5ae760b913fa1518ad7da029ae6",
+      "runtime-import.json": "ce61d4ae2919dbd85397a496ee97a723e159c846f8693a60056898deed82cf7f",
+      "runtime-preflight.json": "6cf3f4a2051f2b07354200435144d323fa3c47dcc2bbe7f18556907a14eb6f1c",
+      "compute-exit.txt": "e9d858ed4766898a32581674d348250b940318255c8df081fe3398bba425d417",
+      "cgroup.txt": "017f5129bde27082007562e99c18a6d834413e1aab1858ba10347c044f2820d0",
+      "sender-finished.json": "d27c8da570549e5807b6de4e75b27855856cfb95128be5f1a5a6633dde5fbdbe",
+      "receiver.json": "26ccb46c3c31dcdbcdcfa206815960256bb2388297470ce29fb4aa02cf67cafc"
+    }
+  },
+  "candidate_junit": null,
+  "candidate_review": "Original JSON passed. The separate terminal verifier failed because junit.xml was absent."
+}
