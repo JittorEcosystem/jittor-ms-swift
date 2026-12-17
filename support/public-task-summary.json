@@ -405,6 +405,14 @@
       {
         "nodeid": "tests/test_align/test_template/test_agent.py::test_glm4",
         "evidence": "support/evidence/g-agent-l1-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+        "evidence": "support/evidence/a-guard-reviewed-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+        "evidence": "support/evidence/a-guard-reviewed-20261217.md"
       }
     ],
     "additional_cuda_l2": [
