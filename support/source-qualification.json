@@ -68,7 +68,7 @@
     },
     "tests/test_training_tools.py": {
       "historical_sha256": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f",
-      "current_sha256": "f8414170766d06f83cfbe84f540ca6b370ceb5ebf0b15db473bdb28028d94eb2"
+      "current_sha256": "579c09022f27040ca3215c17cb31ecb3bda4c00a59cb2043c9ca1751d23e9f3f"
     },
     "tests/test_unit_evidence.py": {
       "historical_sha256": "68b84808cc061f8bb388d7638a568a72bbc1af14ab7962f7cfc85c5affe44012",

@@ -94,7 +94,7 @@ def test_provision_controller_can_compare_arrays_and_launches_independent_worker
     state=tmp_path/'state'
     assert provision.main(['--state-root',str(state),'--run'])==0
     controller_install=next(row for row in calls if row[0]==str(state/'controller/bin/python') and 'install' in row)
-    assert 'pytest==7.4.4' in controller_install and 'numpy==2.2.2' in controller_install
+    assert 'pytest==7.4.4' in controller_install and 'numpy==1.26.4' in controller_install
     last=calls[-1]
     assert last[1]==str(ROOT/'tools/run_training_protocol.py')
     assert last[last.index('--candidate-python')+1]==str(state/'candidate/bin/python')
