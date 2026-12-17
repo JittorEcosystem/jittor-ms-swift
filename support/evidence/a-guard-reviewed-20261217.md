@@ -39,3 +39,5 @@ Qwen3Guard 的两个增量叠加后越线。YuFeng 的 MLP 在该维度两端均
 默认设置选择 FlashAttention，与显式选择该后端的结果相同。使用原生输入时，FlashAttention 精确复现原生输出。使用候选输入时，cuDNN 精确复现候选输出。在输入完全相同的 14 个查询头上，切换后端复现了 Qwen3Guard 的 25,013 处差异和 YuFeng 的 21,552 处差异。另两个头的键存在差异，即使统一使用 FlashAttention，两组输入的输出哈希仍不同。
 
 [回放摘要](a-guard-sdpa-20261218.json)记录了本次后端选择和哈希。回放无法确认历史原生调度，也未验证整模型 L2。
+
+随后在 Jittor 核心 `1adf60a` 强制要求 FlashAttention，禁止静默切换后端。两次诊断各用一张 RTX 4090。274833.0 在 cscg-qh13 编译 `843bf0b` 的 `flash_api.cpp` 时因生成器接口等不兼容失败。相同兼容层头文件下，C++ 语法检查复现该错误，`060c9188` 通过语法检查。改用后者的 274867.0 在 cscg-qh06 达到 15 分钟上限，父作业 TIMEOUT，步骤 CANCELLED 0:15。两次均无可比较的 Jittor FlashAttention 输出。

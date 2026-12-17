@@ -180,5 +180,70 @@
         ]
       }
     ]
-  }
+  },
+  "jittor_attempts": [
+    {
+      "core": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+      "flash_attention": "843bf0b86bda1c92edc440ec58f9b5194609abac",
+      "cutlass": "7127592069c2fe01b041e174ba4345ef9b279671",
+      "flash_api_syntax_exit": 1,
+      "step": "274833.0",
+      "step_state": [
+        "FAILED",
+        "1:0"
+      ],
+      "parent_state": [
+        "FAILED",
+        "1:0"
+      ],
+      "node": "cscg-qh13",
+      "gpu": "1 RTX 4090",
+      "elapsed": "00:07:05",
+      "output_available": false,
+      "sha256": {
+        "fa.py": "bcfdc6338b0ffa0af79299713e2a700bfef76cec64c204b5124c93485aaf8834",
+        "fa.sbatch": "ba6d8dde76a7a53b79f8e9f79c15427abf8eea4237aec296686c039e8240e41f",
+        "274833/candidate-yufeng-gate.json": "53d44f5f62ff4641f7cfc3fa39b7a6e1cae3f4cdeb3a7ac8b5c59ca8e0a226ed",
+        "274833/candidate-yufeng-isolation": "fcb9332f36089c7ca26e7fbce0e041cd047a289e64165ce4e732b3374190bbdb",
+        "274833/candidate-yufeng.log": "645e3a7824f8d566415c732060bcaad85fb67005ddf75d37fad443abbf580509",
+        "274833/candidate-yufeng-placement": "19bce4da1eaa60bf295a3d7f4f6eff2a80cc7a3505f362137fbfbfcd5e42eb5d",
+        "274833/candidate-yufeng-preload.log": "479219e131a6cab599d3b26d41ffd9b926d0a11a7bf6f8f2fec692633b4a84d1",
+        "274833/record.psv": "4932746a5f1c3d3c4e43b540abc1c25d40751c58f74bf371eb60f89b8e945b04",
+        "274833.batch.log": "881808b09c528014b0faa4c98225244a605e7bf9bc2c2ebf56e469e0222e4614"
+      }
+    },
+    {
+      "core": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+      "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+      "cutlass": "dc4817921edda44a549197ff3a9dcf5df0636e7b",
+      "flash_api_syntax_exit": 0,
+      "step": "274867.0",
+      "step_state": [
+        "CANCELLED",
+        "0:15"
+      ],
+      "parent_state": [
+        "TIMEOUT",
+        "0:0"
+      ],
+      "node": "cscg-qh06",
+      "gpu": "1 RTX 4090",
+      "elapsed": "00:15:00",
+      "output_available": false,
+      "sha256": {
+        "fa.py": "bcfdc6338b0ffa0af79299713e2a700bfef76cec64c204b5124c93485aaf8834",
+        "fa2.sbatch": "890f6efc385db9c6db1d1373b64725c9856c59473d7fcf1ed25bde3a217816f2",
+        "syntax-new.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syntax-old.log": "4e934456cb7872f60bed29213b9984b64d6dfdf79caef07f0832f4b2799d8766",
+        "syntax.py": "b3504cf4ca57c6e52f07364c76b0354c6f52d7548250c6e90ac79b0b9449ec7b",
+        "274867/candidate-yufeng-gate.json": "858020748198b97ff364fe0773aa119cd57e07ebd746f2538ca3cc2742e07c9e",
+        "274867/candidate-yufeng-isolation": "c2c62e2c7902022af286b1ebc1d229ac0b116b8d45cb1cdedd4d496f3dc26ba7",
+        "274867/candidate-yufeng.log": "fd98b3e29ae5cff04207aaec5f1d3c31bc293030dafa3e47652bc820726b6187",
+        "274867/candidate-yufeng-placement": "add62ad81838bdaf6b19e23c713f3b9b0491da6f0f884ddaae38ab333c40e49a",
+        "274867/candidate-yufeng-preload.log": "d4d255f78b9dcf68d142a603242b41ff876de49ce6cc01642b7a9e1019788fb6",
+        "274867/record.psv": "907c400908f96bef2748837d510249e250ac8395965e0e156537c19fd1a4c65b",
+        "274867.batch.log": "56f6ad274390973a4ee6c152ce2015c638dc71a1e9cbaadc18c634b2befadd6e"
+      }
+    }
+  ]
 }
