@@ -373,6 +373,10 @@
       {
         "nodeid": "tests/test_align/test_vllm_vlm.py::test_ovis2",
         "evidence": "support/evidence/g-eval-url-ovis2-original-cuda-20261216.md#ovis2"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_dataset",
+        "evidence": "support/evidence/g-dataset-stream-20261217.md"
       }
     ],
     "additional_cuda_l2": [
