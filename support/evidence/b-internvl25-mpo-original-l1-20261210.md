@@ -13,3 +13,9 @@
 | L2 / L3 / L4 | L2 未验收：候选固定 gold 通过不证明 Native 数值或任务质量对齐。原源码没有训练／恢复要求或明确性能阈值，L3/L4 不适用；耗时和显存只用于排程 |
 
 仅增加该节点 CUDA L1 一条；完整节点验收和 `aggregate_full` 计数不变，默认安装未认证。原日志、JUnit、失败 Job 状态、模型／媒体、Native 失败及衍生核验均仓外留存。[验证摘要](../../docs/validation-b-internvl25-mpo-l1-20261210.md) · [English](b-internvl25-mpo-original-l1-20261210.en.md)。
+
+## 2026 年 12 月 17 日原生复测
+
+PyTorch 2.13.0+cu130、Transformers 4.46.3 与 FlashAttention 2.8.3.post2 在 cscg-qh06 单张 RTX 4090 上通过 `274557.0`，耗时 44 秒。保留旧模型类型别名和入口导入，原函数与辅助函数 AST 一致。25 份输入校验通过，637 个 BF16 参数张量均在 cuda:0。英文问候和图片中文三句全文均与官方预期一致。旧原生 `248957.0` 缺少 FlashAttention 2，未生成第三句。
+
+复用候选 `254192.2` 通过的文本断言。其 UUID 采集失败状态保留。两端尚缺完整逐步 logits 和缓冲区比对，L1 不重复计数，L2 和完整节点计数不变。 [设备与回执摘要](b-internvl25-mpo-native-274557.json)

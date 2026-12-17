@@ -114,7 +114,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 - `tests/export/test_quant.py::test_llm_quant` · [Reviewed evidence](../support/evidence/d-awq-original-cuda-20261210.en.md)
 - `tests/export/test_quant.py::test_vlm_quant` · [Reviewed evidence](../support/evidence/d-vlm-awq-original-cuda-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
-- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/b-omni-vision-original-l1-20261212.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [Reviewed evidence](../support/evidence/b-hf-original-consistency-l1-20261212.md)
 - `tests/train/test_train_eval.py::test_train_eval_loop` · [Reviewed evidence](../support/evidence/a-operator-localization-20261212.en.md)

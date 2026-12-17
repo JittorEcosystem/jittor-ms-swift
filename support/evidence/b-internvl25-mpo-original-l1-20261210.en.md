@@ -13,3 +13,9 @@ For pinned [MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/comm
 | L2 / L3 / L4 | L2 remains unaccepted: candidate fixed-gold success does not establish Native numerical or task-quality parity. The pinned inference source has no training/restoration requirement or explicit performance threshold, so L3/L4 are inapplicable. Timing/memory serve scheduling only |
 
 Only one CUDA L1 node is added. Whole-node acceptance and `aggregate_full` totals remain unchanged; default installation is not certified. Raw logs, JUnit, failed-job status, model/media assets, Native failure and derived verification remain outside the repository. [Validation summary](../../docs/validation-b-internvl25-mpo-l1-20261210.en.md) · [中文](b-internvl25-mpo-original-l1-20261210.md).
+
+## Native rerun on December 17, 2026
+
+Step `274557.0` passed in 44 seconds on one RTX 4090 at cscg-qh06 with PyTorch 2.13.0+cu130, Transformers 4.46.3 and FlashAttention 2.8.3.post2. The legacy model type alias and entry imports were retained. The original test and helper ASTs matched. All 25 input checks passed and all 637 BF16 parameter tensors were on cuda:0. Both the English greeting and all three Chinese caption sentences matched the original assertions. Earlier native step `248957.0` lacked FlashAttention 2 and omitted the last sentence.
+
+The candidate text assertions from `254192.2` were reused. Its UUID collection failure remains on record. Full per-step logits and buffer comparisons are outstanding. L1, L2 and whole-node counts remain unchanged. [Receipt](b-internvl25-mpo-native-274557.json)
