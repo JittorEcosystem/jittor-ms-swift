@@ -1,0 +1,5 @@
+# Youtu single-turn template comparison
+
+`tests/test_align/test_template/test_llm.py::test_youtu_llm` used the original model and prompt “你好”. Native 249096.0 and Jittor 274115.0 each used one RTX 4090 and completed with exit 0:0. Each backend passed the original default versus Jinja response equality assertion with one JUnit pass. The historical Native file placed imports differently. The test and `_infer_model` have identical syntax trees in both files.
+
+Step 274046.0 failed on a meta device conversion during RoPE initialization with Transformers 5.13.0. The passing configuration used Transformers 5.2.0 and a private Jittor environment. The runner supplied entry point imports, resolved the original model ID to 14 verified files and verified that the `torch.types._dtype` annotation alias pointed to `torch.dtype`. Both visibility settings exposed the same single GPU. Fallbacks stayed at zero. Full acceptance covers CUDA L1 functionality for this configuration only. The original requires no cross-framework numerical comparison, training or performance test. See the [receipt summary](e-astra3-youtu-20261217.json).

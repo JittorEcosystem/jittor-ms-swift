@@ -461,6 +461,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_yi",
         "evidence": "support/evidence/e-astra2-yi6b-20261217.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_youtu_llm",
+        "evidence": "support/evidence/e-astra3-youtu-20261217.md"
       }
     ],
     "additional_cuda_l2": [
