@@ -257,7 +257,8 @@
         "tests/test_align/test_template/test_llm.py::test_phi4_mini",
         "tests/test_align/test_template/test_llm.py::test_yi",
         "tests/test_align/test_template/test_llm.py::test_youtu_llm",
-        "tests/test_align/test_template/test_llm.py::test_internlm2"
+        "tests/test_align/test_template/test_llm.py::test_internlm2",
+        "tests/test_align/test_template/test_llm.py::test_olmoe"
       ]
     },
     "F": {
