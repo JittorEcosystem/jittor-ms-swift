@@ -1,0 +1,30 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_glm_edge",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "ZhipuAI/glm-edge-1.5b-chat",
+  "verified_files": 10,
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpus_per_step": 1,
+  "native": {
+    "step": "247863.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "junit_sha256": "df04eb03252494dea8502c26d66aa95934c6814caadd11fbb9ac1bf0f7a9711d",
+    "sampled_peak_mib": 3522
+  },
+  "jittor": {
+    "step": "273882.3",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "physical_gpu": 1,
+    "probe_device": "cuda:0",
+    "framework_and_compat": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
+    "junit_sha256": "d38272921db39aa2585a457e1d4d9e693d0084c8ce2fab56879b0c15dee8e20f",
+    "official_json_sha256": "dd46e07a05d47f7a719e2fb7f77f1038ad2a8d2cf1148eb2856a5af27ab39aee",
+    "raw_log_sha256": "298e9781978ac7c30d0368d1b4f8a79bc223a1df854923675068aeec4d785bf0",
+    "sampled_peak_mib": 3282,
+    "fallback_before": 0,
+    "fallback_after": 0
+  }
+}

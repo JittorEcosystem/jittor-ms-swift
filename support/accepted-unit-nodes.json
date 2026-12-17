@@ -251,7 +251,9 @@
       "cuda": [
         "tests/test_align/test_template/test_llm.py::test_ernie",
         "tests/test_align/test_template/test_llm.py::test_hunyuan",
-        "tests/test_align/test_template/test_llm.py::test_yi_coder"
+        "tests/test_align/test_template/test_llm.py::test_yi_coder",
+        "tests/test_align/test_template/test_llm.py::test_glm_edge",
+        "tests/test_align/test_template/test_llm.py::test_minicpm5"
       ]
     },
     "F": {
