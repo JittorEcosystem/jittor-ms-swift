@@ -16,3 +16,18 @@ The Qwen3Guard measurements reuse 239519.0 / 241878.0 on the same GPU. Five sync
 We verified the retained arrays against each backend's report. Both models had identical key projections and three differences after key normalization. We computed the mean square and reciprocal square root in FP64, rounding to BF16 after normalization and again after weight multiplication. Native outputs matched this reference for both models. Each candidate differed in three values.
 
 We mapped 16 query heads to eight key/value heads and excluded the entire query pair affected by key differences. The remaining 14 heads had identical Q, K and V across the full sequence for each model. Attention outputs still differed in 25,013 of 542,976 values for Qwen3Guard and 21,552 of 564,480 for YuFeng, all within the original tolerances. Key normalization alone cannot explain all first-layer differences. The cause of the later tolerance crossing remains open. The [array hashes and head statistics](a-guard-heads-20261218.json) are diagnostic only and leave acceptance counts unchanged.
+
+## Residual diagnostics for the first five decoder blocks
+
+Each allocation used one RTX 4090 on cscg-qh04. The probe stopped before attention in the sixth block. All six last-token checkpoints matched each backend's retained trace exactly, with zero candidate fallback. Differences below are candidate minus native. Coordinates are zero-based. The attention increment includes BF16 rounding of the residual addition.
+
+| Model | Native / candidate Step | GPU pairing | Fifth-block coordinate | Input difference | Attention increment difference | MLP increment difference | Output difference |
+|---|---|---|---:|---:|---:|---:|---:|
+| Qwen3Guard | 274719.0 / 274728.0 | Same GPU | 401 | 0 | 0.005859375 | 0.005859375 | 0.01171875 |
+| YuFeng | 274719.1 / 274796.0 | Different GPUs | 5 | -0.0087890625 | -0.00146484375 | 0 | -0.01025390625 |
+
+The two Qwen3Guard increments together exceeded tolerance. Both YuFeng MLP outputs at this coordinate were 0.0751953125, leaving the absolute difference unchanged. The native value moved from -0.0966796875 to -0.021484375, reducing the original allowed difference from about 0.010967 to 0.010215.
+
+Among ten sampled normalization boundaries, the earliest crossing occurred after attention in the second block at coordinate 27 for Qwen3Guard and at the fourth block's input normalization at coordinate 22 for YuFeng. FP64 recomputation using each backend's own inputs and two BF16 rounding steps reproduced the sets of out-of-tolerance coordinates at all ten boundaries per model. Four native YuFeng values differed from this reference. All other values matched. The cause of the full-model divergence remains unresolved.
+
+Step 274719.2 exited after recompilation and the job ended FAILED 3:0. After 274728.0 completed, the resource gate held the next step and the job ended FAILED 88:0. Step 274796.0 and its job completed successfully. The [step and tensor summary](a-guard-residuals-20261218.json) is diagnostic only. Neither the original tests nor L4 were rerun. L2 remains open.
