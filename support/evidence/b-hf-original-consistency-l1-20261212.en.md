@@ -1,0 +1,11 @@
+# InternVL3.5-HF original consistency CUDA L1
+
+The unchanged ff512877 node `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` passes its SDK/HF text-equality assertion at259309.5: one pass,zero failures/errors/skips,one RTX4090 and zero fallbacks. Original function,helpers,image,BF16,configuration and128-token limit are retained. Complete Native253447.0 is reused.
+
+**This L1 establishes only the original SDK/HF consistency assertion. Answer quality and Native numerical acceptance remain open.** With the same1297 SDK input IDs,Native produces a normal kitten description in87tokens; candidate produces128tokens beginning with repetitive “light”,first token4145 versus Native785. Equal candidate paths do not establish a correct answer or replace.01/.01 numerical checks. Only this node's candidate L1 increases; L2/L3/L4 and complete-node counts do not.
+
+The BF16 no-gradient LayerNorm dispatch repair restores full vision-layer0 repeatability; normal FA2 reduces its out-of-tolerance elements from four to zero. Then259257.1 hits the C++shim Tensor::transpose placeholder at the first GQA decode. The private MODULE entry loaded only the low-level FA2 ELF,omitting the standard loader's packed-I/O dependency. Completing the existing same-version ELF pair and standard_make_official_backend(low,root,packed) changes no public Tensor/CUDA arithmetic,repeats no KV heads and shrinks no original model/input.
+
+Independent Native259309.1 and candidate259309.2 pass repeatable BF16 GQA numeric gates at the original1297-token prefill/first-decode shapes under.01/.01. These explicitly use synthetic diagnostic values,not official inputs. Affected actual vision layer259309.3 still has zero out-of-tolerance elements,bitwise full repeats and decomposition. The same allocation then immediately runs original259309.5,recording7216 actual FA2 hits,one current core and no misses/casts. Metadata for753 parameters is rechecked; actual-value bridge258387.4 is reused.
+
+Private snapshot145afbb/C617 is not a certified default installation. All69 raw files/90030146bytes are SHA256-verified and retained outside the repository. Earlier failures remain preserved. Follow-up covers missing numerical/release stages without repeating passed L1. See [structured evidence](b-hf-original-consistency-l1-20261212.json).

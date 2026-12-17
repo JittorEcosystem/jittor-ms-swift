@@ -1,0 +1,153 @@
+{
+  "nodeids": [
+    "tests/infer/test_logprobs.py::test_infer",
+    "tests/infer/test_logprobs.py::test_stream"
+  ],
+  "status": "pass_two_original_gpu_scopes_under_recorded_private_environment",
+  "candidate_step": "251643.4",
+  "native_steps_reused": [
+    "247332.0",
+    "247338.0"
+  ],
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "node": "cscg-qh04",
+  "allocated_gpus": 1,
+  "parameter_count": 339,
+  "dtype": "bfloat16",
+  "model_device": "cuda:0",
+  "logits_device": "cuda:0",
+  "forward_count": 689,
+  "per_node_forward_counts": {
+    "tests/infer/test_logprobs.py::test_infer": 369,
+    "tests/infer/test_logprobs.py::test_stream": 320
+  },
+  "fallback": 0,
+  "usage": [
+    {
+      "num_prompt_tokens": 49,
+      "num_generated_tokens": 369,
+      "num_samples": 2,
+      "runtime": 445.98412605095655,
+      "samples/s": 0.004484464542963323,
+      "tokens/s": 0.8273837081767331
+    },
+    {
+      "num_prompt_tokens": 25,
+      "num_generated_tokens": 320,
+      "num_samples": 1,
+      "runtime": 55.40624362928793,
+      "samples/s": 0.01804850743340046,
+      "tokens/s": 5.775522378688147
+    }
+  ],
+  "probability_field_observations": {
+    "nonstream": [
+      {
+        "returned_token_entries": 322,
+        "returned_probability_scalars": 966,
+        "all_returned_scalars_finite": true,
+        "top_logprobs_count_distribution": {
+          "2": 322
+        },
+        "null_or_empty_chunks": 0,
+        "minimum_returned_logprob": -19.25,
+        "maximum_returned_logprob": 0.0
+      },
+      {
+        "returned_token_entries": 47,
+        "returned_probability_scalars": 141,
+        "all_returned_scalars_finite": true,
+        "top_logprobs_count_distribution": {
+          "2": 47
+        },
+        "null_or_empty_chunks": 0,
+        "minimum_returned_logprob": -18.5,
+        "maximum_returned_logprob": 0.0
+      }
+    ],
+    "stream": {
+      "returned_token_entries": 320,
+      "returned_probability_scalars": 960,
+      "all_returned_scalars_finite": true,
+      "top_logprobs_count_distribution": {
+        "2": 320
+      },
+      "null_or_empty_chunks": 0,
+      "minimum_returned_logprob": -17.73809814453125,
+      "maximum_returned_logprob": 0.0
+    }
+  },
+  "observer_revision": "logprob-field-capture-r2-20261209",
+  "preimport_observer_update": {
+    "job": 251643,
+    "observer_change": "read-only probability-field return capture before identity/pytest startup; original test and requests unchanged",
+    "before_sha256": "f8e8c8bade03d79c46c34c2ec3596c25bad9fa61c3c28a307c18fd6379e7e734",
+    "after_sha256": "ec861441d9c54296ac0cf54f7e11b0aa8f3443269aa9bac535fd06c5da430055",
+    "revision": "logprob-field-capture-r2-20261209",
+    "identity_not_created_after_update": true,
+    "pytest_not_started_after_update": true,
+    "time_utc": "2026-12-09T01:51:10.820824+00:00",
+    "payload_unchanged": true,
+    "rerun": false
+  },
+  "process_observer": {
+    "slurm_job_id": "251643",
+    "slurm_step_id": "251643.4",
+    "slurm_node_name": "cscg-qh04",
+    "slurm_step_gpus": "3",
+    "cuda_visible_devices": "0",
+    "scorer_pid": 2918562,
+    "scorer_exit_code": 0,
+    "elapsed_wall_seconds": 572.9570510201156,
+    "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+      "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa": 15556
+    },
+    "tracked_scorer_descendant_pids": [
+      2918562
+    ],
+    "sample_count": 1089,
+    "poll_ms": 500,
+    "query_errors": [],
+    "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+    "gpu_accounted_tracked_pids": [],
+    "gpu_accounting_error": null,
+    "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+    "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+  },
+  "output_review": {
+    "nonstream": "two original replies are nonempty and address the original Chinese sleep question and English identity question",
+    "stream": "original first streamed reply addresses Chinese question; only first stream consumed; second unawaited coroutine/warning remains",
+    "identity": "same exact original2 requests, model revision and protocol; no output rewrite",
+    "differences_retained": "candidate nonstream369/native367 generatedtokens; candidate stream320/native324; no exact-text/all-token/probability parity claim"
+  },
+  "scope": "two original functions; nonstream2 responses, stream first text only; probability shape/finiteness checks are returned-field observations, not independent numeric parity; default pins unverified",
+  "artifact_sha256": {
+    "identity.log": "0500af57ffa00664e2c99ddc0b6176eeaea63b405bc7f2afc13b80780c1fc39f",
+    "official-junit.xml": "cd2789a17c2b60ae8160236305ab63c008dbfee77d0b63420cc14182053d843c",
+    "official.console.log": "9897238438f7e4bc70f046526f6d470fd0a0b87cb76f68416dda0c1171c119f0",
+    "model-device-and-forward.jsonl": "70571cf7d7e979b68aeee91c70ca7ca33d74fd7d43840970a2affe0a16f1643c",
+    "qwen2-joblocal-asset-receipt.json": "8c7ab27a559457d5fcbaa1c52cad0da956480ea1f2f83af5dd0dabf1ed2980e7",
+    "process-tree-observer.json": "34262ad202584bd84c5fa24e31370c964011f4bc6f94c38dece4248714d224b3"
+  },
+  "levels": {
+    "L1": "both unchanged original functions and meaningful returned probability fields passed on1RTX4090, all parameters/logitsCUDA, fallback0",
+    "L2": "independent probability/model-output numerical parity unmeasured; original functions have no numerical reference/assertion; field structure/finiteness is API functionality, not numeric equivalence; no added matrix",
+    "L3": "not applicable: no training or recovery",
+    "L4": "not applicable: no original/requested performance benchmark or performance claim"
+  },
+  "source_sha256": "325e97af184702af9c09867a5cb77c174f8ff2f3d7b47a86b8662ad706d2ee12",
+  "text_sha256": [
+    "2af6117edae4a2a06285cff6df94216d678c2a506076983e9fb73126ce9ea0a9",
+    "9917fe44e4df238b5d0015ac606b44322d83b28639fe08502f8fa7971cd1b79e"
+  ],
+  "default_pins_verified": false,
+  "acceptance_receipt_sha256": "73c5a21149820aa4fcd743d9ddd1824f9ab26c2a80a363f322b6ba750fe7c9ba",
+  "scope_counts_at_batch": {
+    "current_D_tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_original_scopes_covered": 7,
+    "GPU_remaining": 11,
+    "official_skips": 0
+  }
+}

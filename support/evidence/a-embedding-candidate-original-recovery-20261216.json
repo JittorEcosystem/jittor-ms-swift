@@ -1,0 +1,130 @@
+{
+  "node_id": "tests/train/test_embedding.py::test_embedding",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "Native_reused_Step": "267216.0",
+  "Native_reused_main": "22a6b8e325395f4a538c82bc7741f4569be30e45",
+  "Candidate_original_L1_L3_pass": false,
+  "L2_pass": false,
+  "L4_pass": false,
+  "whole_node_complete": false,
+  "current_attempt": {
+    "Job": "269015",
+    "Step": "269015.0",
+    "GPU_count": 1,
+    "node": "cscg-qh17",
+    "GPU_UUID": "GPU-03f24f7f-9514-c906-f455-97cd5021f68e",
+    "state": "RUNNING_AT_SNAPSHOT",
+    "manifest_SHA256": "fa39aab1cf5eadd2baac73c87ff717b625f57d4d31b95b47e4a3e851a7f183eb"
+  },
+  "source_boundary": "Current attempt pins clean public cuda9896a644; failed attempts used privateC9 plus validated arange edits. Snapshot is not GPU acceptance for the new runtime.",
+  "original_contract": {
+    "batch": 4,
+    "accumulation": 4,
+    "train_rows": 1745,
+    "validation_rows": 17,
+    "microsteps": 437,
+    "updates": 110,
+    "checkpoint_steps": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110
+    ]
+  },
+  "count_boundary": {
+    "GPU_complete": 43,
+    "GPU_remaining": 65
+  },
+  "snapshot_utc": "2026-12-16T01:09:04.738361+00:00",
+  "failed_preflight_history": [
+    {
+      "Step": "268858.0",
+      "GPU_count": 1,
+      "allocation": {
+        "job": "268858",
+        "step": "0",
+        "nvml_visible_index": "0",
+        "slurm_allocated_gpu_id": "3",
+        "physical_index_mapping_verified": false,
+        "cuda_uuid": "GPU-441d4e27-c737-30fa-43d1-19eb707a66be",
+        "cuda_visible_count": 1,
+        "NVML_rows_visible": 1,
+        "logical_index": 0,
+        "uuid": "GPU-441d4e27-c737-30fa-43d1-19eb707a66be",
+        "name": "NVIDIA GeForce RTX 4090",
+        "gpu_count": 1,
+        "total_memory": "24564 MiB",
+        "free_memory_before_model": "24080 MiB"
+      },
+      "state": "FAILED1:0",
+      "first_error": "AttributeError: module 'torch.cuda' has no attribute 'init'",
+      "original_test_executed": false,
+      "archive_SHA256": "74eb4ea3720afd8dfa8f003f015350caf319349b65d93c47ec0ca4c29a89f023",
+      "archive_bytes": 132879,
+      "manifest_files_verified": 7,
+      "manifest_bytes_verified": 3268790
+    },
+    {
+      "Step": "268911.0",
+      "GPU_count": 1,
+      "allocation": {
+        "job": "268911",
+        "step": "0",
+        "nvml_visible_index": "0",
+        "slurm_allocated_gpu_id": "6",
+        "physical_index_mapping_verified": false,
+        "cuda_uuid": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
+        "cuda_visible_count": 1,
+        "NVML_rows_visible": 1,
+        "logical_index": 0,
+        "uuid": "GPU-6fc8f6ac-0168-ff2f-408e-cc1e084f126c",
+        "name": "NVIDIA GeForce RTX 4090",
+        "gpu_count": 1,
+        "total_memory": "24564 MiB",
+        "free_memory_before_model": "24080 MiB"
+      },
+      "state": "FAILED1:0",
+      "first_error": "RuntimeError: at::sum_out is not implemented in the Jittor torch shim",
+      "original_test_executed": false,
+      "archive_SHA256": "7ed66c6ae31ab7fb3e7f57ec6d2ae2f201f41b008e01d0c8be6abd3667018d08",
+      "archive_bytes": 132473,
+      "manifest_files_verified": 7,
+      "manifest_bytes_verified": 3269957
+    }
+  ],
+  "recovery": {
+    "cause": "Old privateC9 runtime retained throwing sum_out placeholder used by real dense GQA Flash backward",
+    "bounded_existing_owner": "compat/shim/cpp_extension/src/jtorch_aten.cu",
+    "public_cuda_commit": "9896a64404ed52118a3f80b21935e9341c525e11",
+    "source_clean": true,
+    "production_patch_created": false,
+    "source_url": "https://github.com/King-Wood-Shen/jittor/blob/9896a64404ed52118a3f80b21935e9341c525e11/compat/shim/cpp_extension/src/jtorch_aten.cu#L1045",
+    "contract": "Existing CUDA BF16/FP32 sum_out validates shape,dtype,device and contiguity; FP32 accumulation and native copy_into preserve out storage/aliases. No rebinding-only legacy patch.",
+    "frozen_files": 17486,
+    "Native_rerun": false
+  },
+  "observer_sources_SHA256": {
+    "observe_embedding_candidate_original_v3_20261216.py": "8dead60472622e63fa906c765a4298d3baa62a695daf70b33f76f03787adf9ed",
+    "preflight_embedding_candidate_flash_v3_20261216.py": "664fe2cdf22a18013e99df27db6dcc1575583ed14e88b83e169c781d51891437",
+    "run_embedding_candidate_original_v3_20261216.sh": "9cc0c0df3835243d7597bc2f7710b9d69270c20471731396ed95a39851e1d7fd",
+    "run_embedding_candidate_original_v3_20261216.sbatch": "9e260ab5cc5d44d94896ce77910064683adcefa9e23957262fc6e1a573e9c494"
+  }
+}

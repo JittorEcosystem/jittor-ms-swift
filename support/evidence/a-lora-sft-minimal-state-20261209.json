@@ -1,0 +1,132 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/train/test_sft.py::test_lora_sft_minimal",
+  "upstream_test_sha256": "ec4842aba0f418e9329802be7f67d0ad77c49f7223d0010fd2c93ec15306ddf3",
+  "scope": "Exact original L1/L3 in the recorded task-local runtime; L2 and L4 not granted",
+  "native_reused_step": "190689.89",
+  "candidate_step": "251923.0",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "logical_device": "cuda:0",
+  "node": "cscg-qh15",
+  "source_delivery_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "source_delivery_url": "https://github.com/King-Wood-Shen/jittor/commit/20a684b22332f1909e89b0ac3b0a485d46274238",
+  "core_baseline": "14ddb23eb445ad1a2b6192ecd3e5276df7beee78",
+  "reused_public_fix": "e3304d0b9e4c139c2cfb8af5b168307305d04757",
+  "candidate_data_source_sha256": "1cf12b237846ed5058126576495b3a4ad8ba192db5a194d2aa3a2af81569aadc",
+  "source_production_changes_in_this_batch": false,
+  "original_JUnit": {
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 877.885,
+    "sha256": "e8ef6a9d86c79ada40b8ab8a96d3f9ee61a861479e2bef76c0946de6de5aa691"
+  },
+  "native_JUnit_reused": {
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 36.052,
+    "sha256": "e91e82e39910add214be2b54c9b1e6e25df0e5a981704427d10372d5f561c0f2"
+  },
+  "candidate_step_exit_code": "0:0",
+  "root_job_exit_code": "0:0",
+  "root_derived_exit_code": "0:0",
+  "training_updates": 2,
+  "training_microsteps": 2,
+  "optimizer_states": 336,
+  "all_states_match_every_global_step": true,
+  "all_training_entries_grad_enabled": true,
+  "prepared_training_tensor_events": 2,
+  "checkpoints": {
+    "2": {
+      "adapter_tensors": 336,
+      "optimizer_steps": {
+        "2.0": 336
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "6a14e9d2c70057cf66ec6c3b2ec12e31227ac3ba42e8429926e1a1d3188d979b",
+        "adapter_config.json": "57a29ddb300b6762b1001a28241f357aa372dcbc0ba61438ad5492c72ef38948",
+        "optimizer.pt": "5ae1e88bdf76016baba27e2a6ab81396763332831dde4cb52607081c196f8792",
+        "scheduler.pt": "6486aeb715578746636de62f79f2ed1d37991a8576e22e8f1d78b3f0c63a26e5",
+        "rng_state.pth": "f9dcff3ac2f9cc5098f6f07f9c47638dde35cadd468d594a6798bcbce7b4e961",
+        "trainer_state.json": "3bdd2b1bf0a2b9331e8458a5697735e9317ac44e8562985adebdcea8c8fc60bb",
+        "args.json": "91f389d0e86b593ced27eb2027694b12631e71dd71cabd5adea8826cfd9593b8"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2-0.5B",
+        "dataset": [
+          "AI-ModelScope/alpaca-gpt4-data-zh#20"
+        ],
+        "max_steps": 2,
+        "per_device_train_batch_size": 1,
+        "gradient_accumulation_steps": 1,
+        "save_steps": 2,
+        "split_dataset_ratio": 0.01,
+        "tuner_type": "lora"
+      },
+      "loaded_moment_devices": {
+        "cuda:0": 672
+      },
+      "loaded_counter_devices": {
+        "cuda:0": 336
+      }
+    }
+  },
+  "changed_adapter_tensors": 336,
+  "inference_rows": 1,
+  "actual_CUDA_inference_events": 1,
+  "inference_sha256": "f5b119eb799b977872dedfdd25e0374f6144111f879d92037f3f4cc662818df6",
+  "validation_prompt_difference_rows": 0,
+  "validation_label_difference_rows": 0,
+  "independently_trained_response_difference_rows": 1,
+  "comparison_boundary": "Saved messages contain a trailing generated assistant response; compare prompts only after removing that exact response. Equal class labels do not prove matched-state numerical L2.",
+  "native_generated_tokens": 12,
+  "candidate_generated_tokens": 292,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sampled_peak_MiB": 2532,
+  "gpu_samples": 641,
+  "gpu_memory_trace_sha256": "98801eb74762fecfeb1f3ef2be9d6e59ff2db701ab3b6a7edd370c7c08cbe477",
+  "terminal_private_audit_sha256": "1146940c1be27a72c7bbd26c73f048f69b46cefad3b398c5be7cec1b04f27aa9",
+  "prompt_comparison_private_audit_sha256": "9c6f972ce8be739a2b02b1160a6288955d14fb89bb014ad2aeeb234c59b8aa23",
+  "raw_artifact_sha256": {
+    "console.log": "eca209a5c35ae8a0475e524ab4ac2cfd24f41e12fee3d091ccee0b9e95755989",
+    "junit.xml": "e8ef6a9d86c79ada40b8ab8a96d3f9ee61a861479e2bef76c0946de6de5aa691",
+    "state-acceptance.json": "a85d08846fd42d8d4082584a81528ac3a5b1106f4de51da0f8d1f9500618fc68",
+    "state-observer.jsonl": "a9d5458e10441ec79a7f4289b7024b274072f0d4b73c70ae2be095c014fbc730",
+    "gpu-memory.csv": "98801eb74762fecfeb1f3ef2be9d6e59ff2db701ab3b6a7edd370c7c08cbe477",
+    "gpu-allocation-verified.json": "461e671d652844ef4b9bde60181087d728e18d8f9d5f5cecef92bacd3eae387a",
+    "exact-assets.jsonl": "179305f92e188e903a9f7e5e54b014b3bc9f4c54d30c99f8bf7920f94e60f4f1",
+    "source-identity.json": "73b5c6eb0f4a97f2b95204d4903ca2c0ca753f06b4f13cf67591818f60771c50",
+    "tensorboard-writer-guard.json": "be4cb71b915b8600787aab2f582357521dd9bf420980d98466977399d7dc182e"
+  },
+  "L1": "accepted unchanged original setup/call/teardown in the recorded CUDA runtime",
+  "L3": "accepted original complete updates/checkpoint/inference; no added resume scenario",
+  "L2": "not granted; initial LoRA, actual training batches, dropout and trajectory not matched",
+  "L4": "not applicable to this original: no performance assertion or explicit threshold; scheduling metrics are not L4",
+  "default_installation_certified": false,
+  "full_inventory_complete": false,
+  "broader_core_gate": "Historical 1574 passed, 6 failed, 4 skipped; later manifest/layout checks passed. The complete suite was not repeated or certified.",
+  "reused_single_worker_boundary": "No thread-local gradient flag implementation; no extrapolation to multiple workers or concurrent iterators",
+  "historical_partial_candidate": "190689.91: original training CUDA path retained, checkpoint bytes absent and inference model/token placement not observed",
+  "model_id": "Qwen/Qwen2-0.5B",
+  "modelscope_revision": "64c24a46f4b9bed1f6b918e328cd1e4554784ce7",
+  "hf_crosscheck_revision": "91d2aff3f957f99e4c74c962f2f408dcc88a18d8",
+  "exact_model_files": 11,
+  "exact_model_bytes": 999593536,
+  "weights_downloaded": false,
+  "exact_model_manifest_sha256": "d68765859888f4c8d836d6ef384a757450f0bda97cf64671a03d86bd09be86bf",
+  "model_weight_sha256": "9cd8fc8c85a197b8c551d6b931b5709fe2611889d6b44945876472fecdf77cad",
+  "dataset_csv_sha256": "8383d6dacfd4f03a99b29ecf0e18a21b13fc46e46acf57a7436d1562fb144a0d",
+  "changed_adapter_comparison": "actual initial state to checkpoint 2",
+  "loaded_optimizer_moment_devices": {
+    "cuda:0": 672
+  },
+  "loaded_optimizer_counter_devices": {
+    "cuda:0": 336
+  }
+}

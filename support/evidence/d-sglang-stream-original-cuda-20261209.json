@@ -1,0 +1,87 @@
+{
+  "nodeid": "tests/infer/test_sglang.py::test_engine_stream",
+  "status": "pass_original_gpu_function_under_recorded_private_adapter",
+  "candidate_step": "251750.0",
+  "native_step_reused": "241827.0",
+  "node": "cscg-qh04",
+  "allocated_gpus": 1,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "physical_gpu_index": 5,
+  "logical_gpu": "cuda:0",
+  "model_class": "Qwen2ForCausalLM",
+  "parameter_count": 170,
+  "dtype": "bfloat16",
+  "model_device": "cuda:0",
+  "forward_count": 1,
+  "logits_device": "cuda:0",
+  "logits_dtype": "float32",
+  "fallback": 0,
+  "process_observer": {
+    "slurm_job_id": "251750",
+    "slurm_step_id": "251750.0",
+    "slurm_node_name": "cscg-qh04",
+    "slurm_step_gpus": "5",
+    "cuda_visible_devices": "0",
+    "scorer_pid": 2998416,
+    "scorer_exit_code": 0,
+    "elapsed_wall_seconds": 793.8939153579995,
+    "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+      "GPU-4b797e8c-3982-9b01-dc17-43d77960643c": 21714
+    },
+    "tracked_scorer_descendant_pids": [
+      2998416,
+      3006187,
+      3006188
+    ],
+    "sample_count": 1522,
+    "poll_ms": 500,
+    "query_errors": [],
+    "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+    "gpu_accounted_tracked_pids": [],
+    "gpu_accounting_error": null,
+    "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+    "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+  },
+  "original_scope": "original #1 full-conversation dataset including gold assistant; max_tokens1024 and original test unchanged",
+  "output_scope": "candidate original stream prints no visible text; native first token EOS151645 also has no visible text; candidate sampled token/finish metadata not captured, so no candidate EOS-ID, nonempty-content or numerical-equivalence claim",
+  "server_args_selected": {
+    "context_length": null,
+    "mem_fraction_static": 0.88,
+    "attention_backend": "torch_native",
+    "sampling_backend": "pytorch",
+    "disable_overlap_schedule": true
+  },
+  "context_selected": 32768,
+  "kv_token_capacity": 1609059,
+  "model_asset_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+  "dataset_asset_sha256": "8383d6dacfd4f03a99b29ecf0e18a21b13fc46e46acf57a7436d1562fb144a0d",
+  "private_environment": "Jittor/compat2.0.2 existing candidate-device-enum site; SGLang0.4.6 and Transformers4.51.1 reference environment; bootstrap201406 tensor-native attention/sampling and dense norm/RoPE implementations reused, model/data resolver unchanged",
+  "default_pins_verified": false,
+  "levels": {
+    "L1": "unchanged original function and actual candidate CUDA model forward passed; no nonempty-output assertion added",
+    "L2": "independent model-output numerical parity unmeasured, no original numerical assertion; no new matrix",
+    "L3": "not applicable: no training/recovery",
+    "L4": "not applicable: no requested benchmark/performance claim"
+  },
+  "artifact_sha256": {
+    "evidence/sglang-stream/candidate-stream-251750/identity.log": "cc0f47cd8af3841d9d530752a7de4b61fdeb42531ee3d14e31ab9c90cd26f2b3",
+    "evidence/sglang-stream/candidate-stream-251750/official.console.log": "a3024e0bc6467d0572e93e9fc293ed70587c4e2fe8576ab3ecf4bc0d39042714",
+    "evidence/sglang-stream/candidate-stream-251750/official-junit.xml": "660db60255a19832a92d3b1a82878a4e448e0e964c49930f98e5e6bc4973bac9",
+    "evidence/sglang-stream/candidate-stream-251750/process-tree-observer.json": "9289b563a5573d4dc9eed10a8380e857c804934fe897b7c279c1ba0b04a656e8",
+    "evidence/sglang-stream/candidate-stream-251750/asset-trace.jsonl": "0d04fb59a56dc6e0055fbe2c51b2023839c71d4b10d0e808e83229198c2283eb",
+    "evidence/sglang-stream/candidate-stream-251750/worker-3006188.jsonl": "66f3be60ac0bd54bf0ddc9bcc61ea9cb5a7ffd4721f91220c9d978ea520f011e",
+    "evidence/sglang-stream/candidate-stream-251750/worker-3006187.jsonl": "a2a01e27b9e29adcedf31f264344be3bf9a9ecd5eb2de9c7727697bf62acc375",
+    "evidence/sglang-stream/candidate-stream-251750/worker-2998416.jsonl": "e3e1043f58dbf40a7c4533f01da6261d4f4ea435e1f6533c433f9273fe8a8434"
+  },
+  "native_receipt_sha256": "c61ffc32f46e3828abcce9415552369ab7ed5b9849fe6bf93a53f6a2f698287c",
+  "runner_sha256": "ca9e96c2ede6aee47ceab1f71fe4acec195484036f77c4ed052bfdae92e77129",
+  "acceptance_receipt_sha256": "18532e8b89d7299141ea7ef4e304ab068ea98e990d9f6af9d805ea7d6f36a4a8",
+  "scope_counts_at_batch": {
+    "current_D_tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_original_scopes_covered": 9,
+    "GPU_remaining": 9,
+    "official_skips": 0
+  }
+}

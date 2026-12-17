@@ -1,0 +1,49 @@
+{
+  "scope": "Original two MLLM GPU functions, no added experiment; does not grant independent numerical parity, current default pins or performance",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "92b3bf38c51ab5b58a0a631f957259d540dc3eb5123e64b078bbfe3f6ecab7c5",
+  "policy_sha256": "f40e293920b2b80290ac11dacb3bf536472063e48647ce214e4eb5b7796d7b2c",
+  "checked_at_utc": "2026-12-08T14:21:11.818561+00:00",
+  "rows": [
+    {
+      "nodeid": "tests/infer/test_mllm.py::test_infer",
+      "native_step": "243418.0",
+      "jittor_step": "247187.0",
+      "original_body": "two printed responses and usage; no numerical reference/assertion",
+      "manual_original_output_review": "Both text answers address the insomnia prompt; both image replies identify the frozen image as a blue-eyed fluffy kitten with mixed black/white/gray fur. Natural-language wording and token count differ; no exact-text requirement imposed.",
+      "quality_scope": "original inputs only; no general model quality score",
+      "remaining_original_GPU_stage": "none under recorded private fixtures/branches",
+      "independent_numerical_L2": "unmeasured; no extra original requirement found",
+      "L3": "not applicable: no training/state or resume",
+      "L4": "not applicable: no original/requested performance benchmark or claim"
+    },
+    {
+      "nodeid": "tests/infer/test_mllm.py::test_stream",
+      "native_step": "243429.0",
+      "jittor_step": "247032.0",
+      "original_body": "two calls consume gen_list[0] text only; image coroutine unconsumed; original warnings retained",
+      "manual_original_output_review": "First printed native/candidate text addresses original prompt. Candidate console contains interleaved Transformers cache warning, which is not evidence that the model generated the warning. Cumulative usage is 2 text samples in each run. No image-stream or second-stream-text comparison claim.",
+      "quality_scope": "consumed original text streams only; no all-token/logprobs parity",
+      "remaining_original_GPU_stage": "none under recorded private fixtures/branches",
+      "independent_numerical_L2": "unmeasured; exact wording mismatch is retained and not treated as a numerical failure or pass",
+      "L3": "not applicable: no training/state or resume",
+      "L4": "not applicable: no original/requested performance benchmark or claim"
+    }
+  ],
+  "artifacts": {
+    "slurm-243418.out": "9a2b3e596059b2f964fe233198fd679f6fd6d5421586f6644fbf0106455d4ea0",
+    "slurm-243429.out": "7d4d85c2b85461812b1097940dec020136b713d564f435298fdf59f60518649d",
+    "jittor-247187/official.console.log": "cc554572937e4f18f6b3b5bce983ab5aa308fe02ab2e0a227e2a02474aa947ff",
+    "jittor-stream-247032/official.console.log": "8a4765e384f12eedaabdd20f5a12469baeb9f6d284316bffe603beb7979f3f1f",
+    "jittor-247187/official-junit.xml": "d3a3f5cf79c6b9222d8c95208866bab4c672effa115bb0369a60f86bbc70a715",
+    "jittor-stream-247032/official-junit.xml": "ac3ed39355a15ca9f002c4b10807cc063640e62d2ce7e8a6285ad028027a4645"
+  },
+  "retained_conditions": [
+    "exact model revision ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+    "frozen cat bytes c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+    "Jittor private core38696f73 plus recorded fixture and generation position bridge",
+    "candidate Transformers4.48.3; default version not certified",
+    "each GPU job1 RTX4090; 730 candidate parameters/logits CUDA and fallback0 verified in original L1 receipts"
+  ],
+  "decision": "reuse original-scope functional/printed-output evidence; do not schedule an invented numerical/quality matrix; do not relabel any old failure or count extra L1 nodes"
+}

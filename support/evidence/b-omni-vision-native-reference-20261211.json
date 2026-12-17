@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "native-reference-only",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model_id": "Qwen/Qwen2.5-Omni-7B",
+  "model_revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "model_manifest_SHA256": "f7384695d29b0fd929dfcace52c99da2039af2507c57549c313916ec2a36bda4",
+  "Native_torch_version": "2.13.0+cu130",
+  "transformers_version": "4.56.2",
+  "no_Jittor_import": true,
+  "Slurm": {
+    "job_id": 256447,
+    "step_id": "256447.0",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "actual_GPU_count": 1,
+    "node": "cscg-qh10",
+    "device": "NVIDIA GeForce RTX 4090",
+    "GPU_UUID": "ebdb6eb9-8203-2d71-1a73-881ba8350211"
+  },
+  "pytest": {
+    "passed": 1,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collected_only": false
+  },
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "original_body_helpers_and_assertion_unchanged": true,
+  "constructor_kwargs_overridden": false,
+  "fixture": "original main imports and Slurm visibility restored after collection; exact local asset alias and HTTP proxy for unchanged cat URL; read-only post-construction metadata; no forward hooks",
+  "enable_audio_output": true,
+  "talker_retained": true,
+  "token2wav_retained": true,
+  "parameter_groups": {
+    "thinker/torch.bfloat16": {
+      "parameters": 1346,
+      "elements": 8931813888,
+      "bytes": 17863627776
+    },
+    "talker/torch.bfloat16": {
+      "parameters": 293,
+      "elements": 1351360256,
+      "bytes": 2702720512
+    },
+    "token2wav/torch.float32": {
+      "parameters": 808,
+      "elements": 449051264,
+      "bytes": 1796205056
+    }
+  },
+  "all_parameters_cuda0": true,
+  "output_coverage": {
+    "default_jinja_histories": 2,
+    "original_greeting_then_image_completed_both": true,
+    "original_image_responses_equal": true,
+    "response_lengths": [
+      35,
+      35
+    ],
+    "original_input_markers": 4,
+    "greeting_response": "你好！有什么我可以帮助你的吗？",
+    "image_response": "这是一张小猫的图片。小猫有着灰色和白色的毛发，大大的眼睛和可爱的表情。"
+  },
+  "job_elapsed_seconds": 46,
+  "torch_peak_allocated_bytes": 22686735360,
+  "torch_peak_reserved_bytes": 22972203008,
+  "resource_record_not_L4": true,
+  "raw_evidence_retained_outside_repository": true,
+  "raw_archive_files": 16,
+  "raw_archive_all_SHA256_verified": true,
+  "raw_evidence_SHA256": {
+    "asset-proof-SHA256.txt": "cdf7934b8d00b1ad807c062333bec8a57494359738e691ec29e0c5f75b1f3e47",
+    "assets-offline-proof.json": "187d18dd5633ca14fd686fe3b8551561e599d15b82e24e648ca2a7df4dae598b",
+    "batch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "devices.csv": "8db60990aefd333e5312e188f490200254bf4d95410fdf37cddba8061961e649",
+    "exit-status.txt": "a40a2a7f0bb873a502e2279702849e8729ff1b23448e5c9b1a639a0f321eba71",
+    "media-proxy.log": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b",
+    "media-proxy.port": "41bef22aa161a8115e33d7db8ec3b25d5d103f9100c6962d8dbb811728b101cd",
+    "model-device-audit.json": "e2df79b12594282e2314ac84a2d8dae0631f61ab827b0ed07e65e34a859dbb36",
+    "official-original.log": "e341d833f61d53d7bf79e75917a96e59e3a6ef72092cca812f02e46103839282",
+    "official-original.xml": "c19df3cdc548fe7d100db43737353bad15852842ba6f5cc7271bf1b600ddc542",
+    "official-source.py.txt": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "runner.py.txt": "4cdc7d697bbcf8b747ae872389d6a0e30c11cd00d9b23fc6f02259383f31ffa5",
+    "runtime-end.json": "110b747b3ecf77fbc0e6fa282e52d0152ebd3187d5c63ac035ba4da776202971",
+    "runtime-start.json": "ef03758481ced40fdb41effeb97f27ca9d2ef94e797ac9ed14471b119eccbc52",
+    "slurm-job.txt": "1f00da317c58576da432cee8e8f7f90de435cc140c2cd2c255aee5cb95a117cb",
+    "submitted-script.txt": "6bda89dc1ad34cab149f61fefab64f9736dd558261205ab389440c712dde788f"
+  },
+  "candidate_GPU_acceptance": false,
+  "whole_node_acceptance": false,
+  "L2": false,
+  "L3": "not applicable to this inference source",
+  "L4": "no explicit performance assertion; not granted",
+  "default_installation_certified": false,
+  "new_candidate_counts": {
+    "L1": 0,
+    "L2": 0,
+    "L3": 0,
+    "L4": 0
+  }
+}

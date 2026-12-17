@@ -1,0 +1,90 @@
+{
+  "utc": "2026-12-08T17:00:44.466897+00:00",
+  "kind": "retained evidence audit only; no model execution",
+  "nodeids": [
+    "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_aligns_by_mask_across_lengths",
+    "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+    "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_uses_student_labels",
+    "tests/megatron/test_ray_gkd.py::test_extract_active_non_opsd_full_logits"
+  ],
+  "original_steps": [
+    "190689.42",
+    "190689.46"
+  ],
+  "matched_input_steps": [
+    "190689.47",
+    "190689.48"
+  ],
+  "gpu_count_per_step": 1,
+  "hardware": "RTX4090",
+  "L1": "reuse prior accepted unchanged original four calls",
+  "L2": {
+    "matching_tensor_count": 29,
+    "scalar_elements": 447,
+    "per_node_elements": {
+      "test_extract_active_opsd_aligns_by_mask_across_lengths": 125,
+      "test_extract_active_opsd_count_mismatch_raises": 87,
+      "test_extract_active_non_opsd_uses_student_labels": 118,
+      "test_extract_active_non_opsd_full_logits": 117
+    },
+    "raw_trace_bytes_identical": true,
+    "max_abs_diff": 0
+  },
+  "L3": "pure extraction/mask assertions; no optimizer or training state in original",
+  "L4_companions": [
+    {
+      "contract": "l4-contract.json",
+      "latency_ratio": 2.0340829931593687,
+      "peak_allocated_ratio": 0.8352404902558913,
+      "scope": "Ray extract_active top-k companion at declared shape only; not full row"
+    },
+    {
+      "contract": "l4-full-logits-contract.json",
+      "latency_ratio": 1.8993446038125439,
+      "peak_allocated_ratio": 0.833952420542,
+      "scope": "Ray extract_active full-logit companion at declared shape only; not full row"
+    },
+    {
+      "contract": "l4-opsd-contract.json",
+      "latency_ratio": 1.916145762505217,
+      "peak_allocated_ratio": 0.836991787613766,
+      "scope": "Ray extract_active OPSD equal-count companion at declared shape only; not full row"
+    }
+  ],
+  "source_runtime_hashes_match_pin": true,
+  "sha256": {
+    "oracle-cuda4.json": "7e041694840107711028858713a622cee72a74004db803e6f002d3a6b16ee0a5",
+    "candidate-cuda4-v2.json": "2dd5d551dbf73a865d45ec370ccfe10576904698e4787f90a4ed2974e75f7570",
+    "oracle-cuda4-l2.json": "7e041694840107711028858713a622cee72a74004db803e6f002d3a6b16ee0a5",
+    "candidate-cuda4-l2.json": "2dd5d551dbf73a865d45ec370ccfe10576904698e4787f90a4ed2974e75f7570",
+    "l4-contract.json": "7472511f435c84f69da38a3894edd3a1a80bc919c01de6935425929603bf020a",
+    "l4-torch-v2.json": "7a9742778196557ec4ac0c50acea7ea98601ceb32582bf9d503608e0273a58f5",
+    "l4-jittor-v2.json": "93aafe192643a6c0fc570a85e7bc87a619eddbeda3ff97f9627f34335a7a51d8",
+    "l4-comparison.json": "1f6f36079b05b93f352ef91927583e9b4027041c318ced3a4b8b3627eb20132f",
+    "l4-full-logits-contract.json": "2bc4dd9061b48d9159448b98fbcc3870f7b5aa35c429d608cf5e72a855c347cf",
+    "l4-full-logits-torch.json": "5eee66efdfd2c5081563a298292318b5fcbddeb2b6435521398dc9e3b82716f4",
+    "l4-full-logits-jittor.json": "9b7a59a8b0c0668592becbb2300dd45714d6a212f960875611243881e56eac7f",
+    "l4-full-logits-comparison.json": "b0db2149b23fa125319fc97ad8f56b4bf26a7645b8049e8ff19b9072fd87328f",
+    "l4-opsd-contract.json": "ef20c9670dd07e020e787228ace4b5a2d7a2ffbd53a571d5cf93b6b100a65bc2",
+    "l4-opsd-torch.json": "3cfed1f63063740845cbd4ea6c7d0ab5b59bb8c5ee09b157e2cc79b5e1be8fb8",
+    "l4-opsd-jittor.json": "9f2d71527aa3354798efcf3e504af49caf75dc47e23fd57b398ce03d538a0472",
+    "l4-opsd-comparison.json": "4b4c0f53b82d9f6010fd03d2445cc061642e0f9d853e5a11aab5ce951003a69a",
+    "l2-contract.json": "b5f5653b2070345ef8ad4bdc83ea4b22e4744e65bab48fca87c2299a204fc0c7",
+    "l2-comparison.json": "64dc9f6aeeb7efc7da90e2399282eef02c121cb73f44b4f40a4b44c962883089",
+    "oracle-cuda4-l2-device-trace.jsonl": "d74d046851783115774d173100ceb25a33cff2fe18cc26e2f9d91ef3fff11fcc",
+    "candidate-cuda4-l2-device-trace.jsonl": "d74d046851783115774d173100ceb25a33cff2fe18cc26e2f9d91ef3fff11fcc"
+  },
+  "new_gpu_runs": 0,
+  "new_gpu_passes": 0,
+  "whole_row_or_goal_complete": false,
+  "private_audit_sha256": "4df611d35a3b7e1c78200b51113a1376177cbff76fbb232555e2ee9e9e496b8b",
+  "publication_baseline": "82a39d8c5405b08d8bd308df1b9a4ad37ea3fc3d",
+  "exception_evidence_limit": {
+    "node": "tests/megatron/test_ray_gkd.py::test_extract_active_opsd_count_mismatch_raises",
+    "retained_tensors": 5,
+    "retained_input_elements": 87,
+    "actual_exception_event_recorded": false,
+    "reason": "Original try/except also accepts its own sentinel AssertionError. Retained original pass and equal inputs do not independently prove the callee raised."
+  },
+  "aggregation_counts_changed": false
+}

@@ -1,0 +1,10 @@
+{
+  "step": "260907.0",
+  "actual_gpus": 1,
+  "gpu_uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+  "native": false,
+  "device": "NVIDIA GeForce RTX 4090",
+  "diagnostic_only": true,
+  "official_acceptance_credit": false,
+  "core_unchanged_from_confirmed_r13": true
+}

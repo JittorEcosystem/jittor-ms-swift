@@ -1,0 +1,13 @@
+# Short-row CUDA softmax forward and empty-launch guards
+
+Core [PR #14](https://github.com/King-Wood-Shen/jittor/pull/14) is merged into `cuda` as `3f3d5cd576dd3da284650c3ad5c305cc2bd5e824`; all three files were read back exactly. CUDA FP32/BF16 rows up to 2048 use a fixed sub-warp XOR reduction with FP32 intermediates and the requested storage dtype. Zero-row register/stream forward/backward launches are guarded. Other devices, dtypes, schedules and backward mathematics retain their implementation.
+
+Actual Step `266468.0`, qh13, one RTX4090: **107 original regressions pass with zero skips**, as do all 24 empty routes. All **44 independent Native forward outputs are bitwise equal**. All 84,050,000 original `[5,16,1025,1025]` attention probabilities and all 16 boundaries of the complete first vision layer replay on sealed Native layer input are bitwise equal. That conditioned replay does not establish the actual whole-model upstream input. Runtime tree `e1377b890cad35e6eda97cd4677425459634b96d`, genuine core SHA `1e36086e4ccc78ab67444dc581262b96df633e9f00a388126b2bbf80ce1a406c`, fallback zero.
+
+The aggregate Job remains **FAILED 1:0** because 16 independent BF16 gradient comparisons fail. This release does not change their mathematics or mark the full matrix passed. The separate backward repair and Job266828 still await GPU acceptance.
+
+Final tree `dc6aebfe5b81a1c0b10e9ecdf6eae2b4207011ad` adds only the reviewed package baseline to the GPU tree. Layout/structure: 1,588 passed / 6 skips. Normal CPU core: Native 98 passed / 44 skips / 1 xfail; Torch 230 passed / 1 accelerator skip. Prior CPU smoke is reused only for unchanged CPU execution paths. Normal wheel/sdist builds, contents audits and default baseline comparison without allowances pass. The initial sdist harness failed outside a Git checkout; the canonical real-checkout audit passes on the same artifacts, retaining the earlier failure.
+
+Both complete original-request Mini4B private matched-eager generations at `266603.0` pass observer/common-prefix controls and all 541 actual GPU-parameter checks, but **12/12 original `.01/.01` logit comparisons still fail**: 109,878 / 384,240 outside, max abs 0.296875; retain FAILED 2:0. Native254242.1 post-forward last-position artifacts are reused; no newly captured Native consumer boundary or official default-route certification is claimed.
+
+[Structured evidence](b-short-softmax-forward-component-20261215.json) limits the accepted component scope. No official level, complete node, default-install or L4 count changes. B131 and the full-model numerical gap remain incomplete.

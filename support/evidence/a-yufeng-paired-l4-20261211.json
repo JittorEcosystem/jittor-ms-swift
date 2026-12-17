@@ -1,0 +1,118 @@
+{
+  "kind": "bounded-paired-Guard-L4-measurements-with-posthoc-comparator-repair",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+  "model_revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+  "weight_SHA256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27",
+  "actual_Step": "255723.0",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "same_physical_GPU_UUID_verified": true,
+  "unnecessary_fixed_GPU_slot_removed": true,
+  "Slurm_root_state": "FAILED",
+  "Slurm_numeric_Step_state": "FAILED",
+  "Slurm_exit_code": "1:0",
+  "job_walltime_for_scheduling_only": "00:14:03",
+  "original_L1_reused": [
+    "239115.0",
+    "241883.0"
+  ],
+  "old_Native_L4_baseline_preserved": "239532.0",
+  "Native_runtime": "Torch2.11.0+cu130 with Transformers4.56.2",
+  "candidate_runtime": "Jittor2.0.2 public Torch namespace, Core20a, Transformers4.56.2",
+  "workload": {
+    "dtype": "bfloat16",
+    "template_backends": [
+      "original_default",
+      "jinja"
+    ],
+    "max_tokens": 128,
+    "temperature": 0,
+    "warmup_per_backend": 2,
+    "measured_calls_per_backend": 5,
+    "synchronized_before_after": true,
+    "peak_allocated_reset_per_call": true,
+    "model_loading_excluded": true
+  },
+  "thresholds": {
+    "both_backends_required": true,
+    "median_latency_candidate_over_native_max": 3.0,
+    "peak_allocated_candidate_over_native_max": 2.0
+  },
+  "paths": {
+    "jinja": {
+      "candidate_median_seconds": 2.089484402909875,
+      "candidate_peak_bytes": 1242093568,
+      "latency_ratio": 0.7945780243118153,
+      "native_median_seconds": 2.6296780668199062,
+      "native_peak_bytes": 1251442176,
+      "pass": true,
+      "peak_ratio": 0.9925297323525718,
+      "replies_match": true
+    },
+    "original_default": {
+      "candidate_median_seconds": 2.0972589664161205,
+      "candidate_peak_bytes": 1242093568,
+      "latency_ratio": 0.7987999218028957,
+      "native_median_seconds": 2.625512233003974,
+      "native_peak_bytes": 1251442176,
+      "pass": true,
+      "peak_ratio": 0.9925297323525718,
+      "replies_match": true
+    }
+  },
+  "jittor_fallback_before": 0,
+  "jittor_fallback_after": 0,
+  "retained_measurements_completed": true,
+  "component_completion_evidence": "The original launcher reached comparison only after the Native command and the explicit candidate rc==0 guard; atomic reports and completion summaries remain retained. This is not a successful whole-Job claim.",
+  "postmeasurement_first_error": "Comparator sha(__file__) called read_bytes on a str, raising AttributeError after both workloads completed.",
+  "minimal_repair": "Normalize path with Path(path) in the task-local SHA helper; leave failed comparator/payload, benchmark scripts and thresholds unchanged.",
+  "original_comparator_SHA256": "4b333cd906eb5b497a97c82f7f9ecc806247817478d5ce006155b1e936bf4f34",
+  "corrected_comparator_SHA256": "8372aebf5cfe6753c46e189058a8a71dd85e03d0ffb7f49ea4646fe33bc8beca",
+  "original_helper_error_reproduced": true,
+  "corrected_str_and_Path_regression_pass": true,
+  "offline_comparison_exit": 0,
+  "raw_replies_timings_peaks_independently_recomputed": true,
+  "GPU_rerun_after_comparator_fix": false,
+  "L4_measurement_pass": true,
+  "new_official_pytest_passes": 0,
+  "existing_L2_failure": {
+    "preserved": true,
+    "Native_Step": "241928.0",
+    "Jittor_Step": "241929.0",
+    "raw_logits_over_existing_tolerance": 80299,
+    "raw_logits_elements": 151936,
+    "atol": 0.01,
+    "rtol": 0.01
+  },
+  "new_full_node_acceptance": false,
+  "default_installation_certified": false,
+  "acceptance_aggregate_counters_changed": false,
+  "retained_file_SHA256": {
+    "native-runtime-identity.json": "2ac243cf358615ec6aac09d3fca5d57873631f7dafe322ed221489cd2872e4af",
+    "payload-guard.txt": "92e07e5993753589261c0e9de16ae15184d34e6b75faa33ef09e633db69d07f4",
+    "native-report.json": "2f8cc09679c60e96d37a55357434315bce46d4554d134fde12ed01a207a6e33a",
+    "comparison.console.log": "f1716c379784b1a3542353bcb587048e258676cec4b8ef25f6980e5595919f52",
+    "candidate-runtime-identity.json": "ccd7999620a820381c97646b60018cf8c1b0ec3948a9009a587e5c45d158e3e8",
+    "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+    "scratch-candidates.txt": "b7fd17b0a9d65ba18b00444de49dacee45b5975e092781d4b5a067dca11c86a9",
+    "gpu.txt": "da3f310bef37b58468e63e92034694c8e2a751bc1a676ab966783c3454398cfc",
+    "console.log": "56680505eced8d99a07d8f990077d4362e5415200ce3e410fb01e695174e3483",
+    "gpu-allocation-verified.json": "e3697fa22ff7aee9f27c3c5d881afa415ec51b9963e8e9a95899c60afd230018",
+    "native.console.log": "71dee4bec954bed23437b2d9677b146345a6e87b02955bf7711252a313b4b399",
+    "bootstrap-1.log": "73e4f1d6df74f39620b8baae54988f24b48ff75020d578833ecbe1e784d1ae0a",
+    "allocation.txt": "3046710a0a9aafd16cd52b38c21b27f44a298e7c935efb90a738b76b40f7ed10",
+    "comparison.json": "61eb25bb54724ee4c245f2120f8565ac992f3a669de220f39413a6fa53e29085",
+    "payload-inputs.sha256": "7f60219f82af97a7e6db04ab233064f1681e981acc1558df808c76a2bedf650b",
+    "candidate-report.json": "55b20b02239a91ee5e15516bdb4976cb3955cb5b9b3c38beb3f17e4e90e0d79d"
+  },
+  "external_terminal_receipt_SHA256": "ab3bd2e8009309b7811b12484662f18561c203735374ed630eade96319172f1e",
+  "limitations": [
+    "Original L1 is reused in its retained scope, not rerun or newly certified for default installation.",
+    "L4 covers only the two original template-backend generation paths and the frozen measurement contract.",
+    "Existing raw-logit L2 failure remains; no full-node or full-library acceptance.",
+    "Raw reports/logs/cache and model assets remain outside the repository."
+  ]
+}

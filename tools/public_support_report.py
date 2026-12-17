@@ -30,12 +30,20 @@ THINK_MODEL_TASK = 'examples/train/think_model'
 ACTIVATION_OFFLOAD_TASK = 'examples/ascend/activation_cpu_offload'
 QWEN3_VL_TASK = 'examples/models/qwen3_vl'
 QWEN3_VL_EVIDENCE = 'qwen3-vl-training-4090.md'
+MINICPMV_TASK = 'examples/models/minicpmv'
+MINICPMV_EVIDENCE = 'minicpmv-official-cuda'
+QWEN3_TTS_TASK = 'examples/models/qwen3_tts'
+QWEN3_TTS_EVIDENCE = 'qwen3-tts-official-cuda'
+OVIS2_TASK = 'examples/models/ovis2'
+OVIS2_EVIDENCE = 'ovis2-official-cuda'
 DEEPSEEK_VL2_TASK = 'examples/models/deepseek_vl2'
 DEEPSEEK_VL2_EVIDENCE = 'deepseek-vl2-official-cuda'
 HUNYUAN_OCR_TASK = 'examples/models/hunyuan_ocr'
 HUNYUAN_OCR_EVIDENCE = 'hunyuan-ocr-216655'
 PADDLE_OCR_TASK = 'examples/models/paddle_ocr'
 PADDLE_OCR_EVIDENCE = 'paddleocr-vl16-215899'
+OCR_NOTEBOOK_TASK = 'examples/notebook/qwen2vl-ocr'
+GROUNDING_NOTEBOOK_TASK = 'examples/notebook/qwen2_5-vl-grounding'
 SELF_COGNITION_TASK = 'examples/notebook/qwen2_5-self-cognition'
 SELF_COGNITION_EVIDENCE = '../support/evidence/self-cognition-qwen25-default-cuda.md'
 BERT_SOURCE = 'https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py'
@@ -54,17 +62,20 @@ NAMES = {'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend
 UNIT_SCENES = {
     'general': 'tests/general/test_data_preprocess.py',
     'infer': 'tests/infer/test_infer_engine_limits.py; tests/infer/test_transformers_engine.py',
-    'llm': 'tests/llm/test_template.py',
+    'llm': 'tests/llm/test_template.py; tests/llm/test_custom.py',
+    'math_template': 'tests/test_align/test_template/test_llm.py',
     'megatron': 'tests/megatron/test_ray_gkd.py',
     'align': 'tests/test_align/test_rlhf_loss.py',
     'train': 'tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py',
-    'utils': 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py',
+    'utils': 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py',
+    'tuners': 'tests/tuners/test_swift_base.py',
+    'cls_alignment': 'tests/test_align/test_cls.py',
 }
 UNIT_DEVICE_SCENES = {
     ('infer','cpu'): 'tests/infer/test_infer_engine_limits.py',
     ('infer','cuda'): 'tests/infer/test_transformers_engine.py',
-    ('utils','cpu'): 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py',
-    ('utils','cuda'): 'tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py',
+    ('utils','cpu'): 'tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_torch_utils.py',
+    ('utils','cuda'): 'tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_assemble_teacher_topk_logprobs.py',
 }
 
 # Links to results already public on main. Each entry is one selected official
@@ -73,6 +84,12 @@ PUBLISHED_OFFICIAL_CASES = {
     LMDEPLOY_TASK: [(f'{LMDEPLOY_TASK}/{script}', 'lmdeploy-official-cuda.en.md', section)
                     for script, section in (('batch_ddp.sh', 'batch-ddp'), ('mllm_tp.sh', 'mllm-tp'))],
     EMBEDDING_INFER_TASK: [(EMBEDDING_INFER_TASK, EMBEDDING_INFER_EVIDENCE)],
+    MINICPMV_TASK: [(f'{MINICPMV_TASK}/train.sh', MINICPMV_EVIDENCE + '.en.md')],
+    QWEN3_TTS_TASK: [(f'{QWEN3_TTS_TASK}/{script}', QWEN3_TTS_EVIDENCE + '.en.md', section)
+                    for script, section in (('prepare_data.py', 'Audio encoding'),
+                                            ('train.sh', 'Full fine-tuning'),
+                                            ('infer.py', 'Checkpoint synthesis'))],
+    OVIS2_TASK: [(f'{OVIS2_TASK}/train.sh', OVIS2_EVIDENCE + '.en.md')],
     DEEPSEEK_VL2_TASK: [(f'{DEEPSEEK_VL2_TASK}/train.sh', DEEPSEEK_VL2_EVIDENCE + '.en.md')],
     HUNYUAN_OCR_TASK: [(f'{HUNYUAN_OCR_TASK}/train.sh', HUNYUAN_OCR_EVIDENCE + '.en.md')],
     PADDLE_OCR_TASK: [(f'{PADDLE_OCR_TASK}/train.sh', PADDLE_OCR_EVIDENCE + '.en.md')],
@@ -156,6 +173,10 @@ PUBLISHED_OFFICIAL_CASES = {
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-piecewise-200504.md', 'vLLM PIECEWISE'),
         ('examples/eval/vlm/eval.sh', 'realworldqa-vllm-eager-200113.md', 'vLLM eager'),
     ],
+    OCR_NOTEBOOK_TASK: [
+        (f'{OCR_NOTEBOOK_TASK}/{name}', 'ocr-notebook-cuda.en.md')
+        for name in ('ocr-sft.ipynb', 'infer.ipynb')
+    ],
     SELF_COGNITION_TASK: [
         (f'{SELF_COGNITION_TASK}/{name}', SELF_COGNITION_EVIDENCE)
         for name in ('sft.sh', 'infer.sh', 'self-cognition-sft.ipynb', 'infer.ipynb')
@@ -200,6 +221,11 @@ LABELS = {
 VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     HUNYUAN_OCR_TASK,
     DEEPSEEK_VL2_TASK,
+    OVIS2_TASK,
+    "examples/models/deepseek_ocr",
+
+    MINICPMV_TASK,
+    QWEN3_TTS_TASK,
     PADDLE_OCR_TASK,
     REFT_TASK,
     AGENT_DEPLOY_TASK,
@@ -220,6 +246,9 @@ VERIFIED_OFFICIAL_CUDA_WORKFLOWS = {
     'examples/train/multimodal/ocr.sh',
 }
 REVIEWED_TESTED_CONFIGS = VERIFIED_OFFICIAL_CUDA_WORKFLOWS | {
+    GROUNDING_NOTEBOOK_TASK,
+    'examples/models/internvl3',
+    OCR_NOTEBOOK_TASK,
     LMDEPLOY_TASK,
     EMBEDDING_INFER_TASK,
     EMBEDDING_SERVICE_TASK,
@@ -259,8 +288,38 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2'}:
         raise ValueError('Invalid official unit inventory')
+    batches = load_records()['batches']
+    existing_cuda = {
+        outcome['nodeid']
+        for batch in batches if batch['backend'] == 'jittor' and batch['device'] == 'cuda'
+        for outcome in batch['node_outcomes'] if outcome['call'] == 'passed'
+    }
+    pinned_sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    for record in registry['unit_tests']['additional_cuda_l1']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA unit record')
+        nodeid = record['nodeid']
+        source, separator, _ = nodeid.partition('::')
+        if not separator or not source.startswith('tests/') or source not in pinned_sources or nodeid in existing_cuda:
+            raise ValueError('Invalid or duplicate supplemental CUDA node: ' + nodeid)
+        evidence = record['evidence'].split('#', 1)[0]
+        if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
+            raise ValueError('Missing reviewed CUDA unit evidence: ' + evidence)
+        existing_cuda.add(nodeid)
+    seen_l2 = set()
+    for record in registry['unit_tests']['additional_cuda_l2']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA L2 record')
+        nodeid = record['nodeid']
+        source, separator, _ = nodeid.partition('::')
+        if not separator or not source.startswith('tests/') or source not in pinned_sources or nodeid in seen_l2:
+            raise ValueError('Invalid or duplicate supplemental CUDA L2 node: ' + nodeid)
+        evidence = record['evidence'].split('#', 1)[0]
+        if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
+            raise ValueError('Missing reviewed CUDA L2 evidence: ' + evidence)
+        seen_l2.add(nodeid)
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for device,record in row['devices'].items():
@@ -268,7 +327,7 @@ def inputs():
             if record['status'] not in LABELS:raise ValueError('Invalid task status')
             if record['status']=='bounded' and (device!='cuda' or task!=BERT_TASK or record['config_count']!=1):
                 raise ValueError('Unreviewed bounded task status')
-            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK)):
+            if record['status']=='partial' and (device!='cuda' or task not in ('examples/deploy/bert','examples/deploy/lora','examples/deploy/embedding','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/infer/demo_grounding.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url','examples/train/tuners/reft','examples/train/multimodal/rlhf/dpo',AGENT_TRAIN_TASK,SELF_COGNITION_TASK,VLLM_INFER_TASK,QWEN3_VL_TASK,GROUNDING_NOTEBOOK_TASK)):
                 raise ValueError('Unreviewed partial task status')
             count=record['config_count']
             counted_partial = (task == EMBEDDING_SERVICE_TASK and device == 'cuda'
@@ -279,7 +338,7 @@ def inputs():
             for config in record['configurations']:
                 if not set(config)<= {'model','precision','backend'} or not config.get('model'):
                     raise ValueError('Non-whitelisted configuration')
-                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny'}:
+                if config['model'] not in {'BERT','InternLM2 reward','Qwen2.5-0.5B-Instruct','Qwen2.5-1.5B','Qwen2.5-3B-Instruct','Qwen2-0.5B','Qwen2 sequence classifier','TinyLlama','synthetic tiny Llama','BAAI/bge-reranker-v2-m3','Qwen3-Reranker-0.6B','Qwen3-Reranker-4B','Qwen3-VL-Reranker-2B','Qwen3-8B','Qwen3-Embedding-0.6B','Qwen3-Embedding-4B','Qwen3-VL-Embedding-2B','InternVL2.5-1B','InternVL3-8B','Qwen2.5-VL-7B-Instruct','Qwen2.5-VL-3B-Instruct','Qwen2.5-7B-Instruct','Qwen2-Audio-7B-Instruct','Qwen2-VL-2B-Instruct','Qwen2-VL-7B-Instruct','Phi-4-multimodal-instruct','Qwen2.5-Omni-7B','PaddleOCR-VL-1.6','HunyuanOCR','DeepSeek-VL2 Tiny','MiniCPM-V-4.6','Ovis2.5-2B','DeepSeek-OCR','Qwen3-TTS-12Hz-1.7B-Base'}:
                     raise ValueError('Unknown public model family')
                 if config.get('backend') not in (None,'vllm','sglang','transformers'):
                     raise ValueError('Unknown public backend')
@@ -299,7 +358,10 @@ def unit_totals(unit):
     total={'cpu_host':sum(x['cpu_host'] for x in cats)}
     for level in ('L1','L2','L3','L4'):
         total[level]=sum(x['cuda'][level] for x in cats)
+    total['L1'] += len(unit['additional_cuda_l1'])
+    total['L2'] += len(unit['additional_cuda_l2'])
     return total
+
 
 def status(record,english):
     if not record:return LABELS['unverified'][int(english)]
@@ -324,17 +386,74 @@ def quantization_coverage():
     return len(published), len(official), pending
 
 
+def cuda_4090_limits(titles):
+    from task_sources import TASK_SOURCES
+
+    audited = json.loads((ROOT / 'support/cuda-4090-limits.json').read_text())
+    owners = {path: task for task in titles for path in TASK_SOURCES.get(task, ())}
+    missing = audited.keys() - owners.keys()
+    if missing:
+        raise ValueError(f'CUDA resource notes lack a public task: {sorted(missing)}')
+    by_task = {}
+    for path, row in audited.items():
+        by_task.setdefault(owners[path], {})[path] = row
+    return by_task
+
+
+def cuda_4090_lines(key, rows, lock, english):
+    language = 'en' if english else 'zh'
+    lines = ['', '<a id="cuda-4090-' + anchor(key) + '"></a>', '',
+             '### ' + ('RTX 4090 original configurations' if english else 'RTX 4090 原配置限制'), '',
+             '| ' + ('Official script | RTX 4090 × ≤8 | Reason' if english else '官方脚本 | RTX 4090 × ≤8 | 原因') + ' |',
+             '|---|---|---|']
+    for path, row in rows.items():
+        url = task_url(path, lock)
+        if row.get('pending'):
+            label = 'Multi-node allocation pending' if english else '多机资源待确认'
+        elif row.get('repartition'):
+            label = 'Original GPU layout needs adjustment' if english else '原并行配置需调整'
+        elif row.get('time_budget'):
+            label = 'Insufficient runtime budget' if english else '运行时长资源不足'
+        else:
+            label = 'Insufficient hardware' if english else '硬件资源不足'
+        reason = row[language]
+        lines.append(f'| [`{path}`]({url}) | {label} | {reason} |')
+    return lines + ['']
+
+
 def support(registry,titles,lock,english):
     suffix='.en' if english else ''
     total=unit_totals(registry['unit_tests'])
+    limits = cuda_4090_limits(titles)
+    audit_link = '[RTX 4090 audit by script](cuda-4090-audit.en.md)' if english else '[RTX 4090 全量逐脚本盘点](cuda-4090-audit.md)'
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
            ('Device cells show only a bounded status and deduplicated coverage. Click for configuration, evidence and exclusions.' if english else '设备格仅显示限定状态与去重覆盖数；点击查看配置、证据和未覆盖范围。'),'',
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
-           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
+           ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory or runtime budget, or require an unavailable CUDA kernel. Layout notes flag scripts that need a different GPU split. Unmarked scripts still need runtime verification.'
+            if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行时长预算，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
+           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
-    unit='Partially verified · '+str(total['L1'])+' nodes' if english else '部分验证 · '+str(total['L1'])+' 节点'
-    lines.append('| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | ['+unit+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) | ['+status(None,english)+'](validation'+suffix+'.md#unit-tests) |')
+    accepted = accepted_unit_totals(lock)
+    coverage = f"{accepted['cuda']}/{accepted['collected']}"
+    unit = f'CUDA fully accepted {coverage}' if english else f'CUDA 完整验收 {coverage} 项'
+    levels = ' · '.join(f'{level} {total[level]}' for level in ('L1', 'L2', 'L3', 'L4'))
+    levels = f'{levels} passed' if english else f'{levels} 通过'
+    validation = 'validation' + suffix + '.md'
+    host = accepted['cpu_host']
+    host_label = f'CPU / host fully accepted: {host}' if english else f'CPU / 主机完整验收 {host} 项'
+    summary_link = validation + '#fully-accepted-unit-tests'
+    complete = accepted['cuda'] + host
+    overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
+               else f"完整验收合计 {complete}/{accepted['collected']} 项")
+    cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
+    snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
+    cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
+    task_label = 'Unit tests' if english else '单测'
+    task_cell = f'[{task_label}](testing{suffix}.md)'
+    lines.append('| ' + task_cell + ' | '
+                 + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
+                 + status(None,english) + '](' + validation + '#unit-tests) |')
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -357,18 +476,146 @@ def support(registry,titles,lock,english):
                     and registry['tasks'][key]['devices'].get(dev, {}).get('status') == 'tested'):
                 value = 'Verified · 1 single-GPU configuration' if english else '已验证 · 1 单卡配置'
                 target = 'adaptation-execution-qwen3-reasoning-parser-201895'
-            cells.append('['+value+'](validation'+suffix+'.md#'+target+')')
+            cell = '['+value+'](validation'+suffix+'.md#'+target+')'
+            if dev == 'cuda' and key in limits:
+                for kind in ('blocked', 'repartition', 'pending'):
+                    paths = [
+                        path for path, row in limits[key].items()
+                        if (kind == 'blocked' and not row.get('pending') and not row.get('repartition'))
+                        or (kind != 'blocked' and row.get(kind))
+                    ]
+                    if not paths:
+                        continue
+                    if kind == 'pending':
+                        label = f'{len(paths)} multi-node pending' if english else f'{len(paths)} 个多机待确认'
+                    elif kind == 'repartition':
+                        label = f'{len(paths)} GPU layouts need adjustment' if english else f'{len(paths)} 个原并行配置需调整'
+                    else:
+                        label = f'{len(paths)} scripts exceed resources' if english else f'{len(paths)} 个脚本资源不足'
+                    resource_link = f'validation{suffix}.md#cuda-4090-{anchor(key)}'
+                    scripts = []
+                    for path in paths:
+                        name = path.removeprefix(key + '/') if path.startswith(key + '/') else path.removeprefix('examples/')
+                        scripts.append(f'[`{name}`]({task_url(path, lock)})')
+                    cell += f'<br>[{label}]({resource_link}) · ' + ', '.join(scripts)
+            cells.append(cell)
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
             task_cell+=(' (Export does not require a GPU)' if english else '（导出不需要 GPU）')
         lines.append('| '+task_cell+' | '+' | '.join(cells)+' |')
     lines += ['', ('The linked [Ollama export case](validation.en.md#examples-export-ollama-sh) is complete for CPU Modelfile generation with zero program GPUs; its NVIDIA/CUDA cell remains unverified. Ollama create/run and GGUF conversion are separate workflows.' if english else '固定链接内的 [Ollama 导出 case](validation.md#examples-export-ollama-sh) 已在 CPU 上完成 Modelfile 生成，程序实际用卡 0；NVIDIA/CUDA 格仍为未验证。Ollama create/run 与 GGUF 转换属于独立流程。')]
+    lines += ['', ('[Reward GPTQ bounded 8192 artifact: L1 and frozen 500-pair L2](validation.en.md#d-reward-gptq-fixed-500-20261208); private branch conditions, no duplicate count.' if english else '[Reward GPTQ 限定8192产物：L1 与冻结 500 对 L2](validation.md#d-reward-gptq-fixed-500-20261208)；限定私有分支，不重复计数。')]
+    lines += ['', ('[D logprobs original CUDA functions](validation.en.md#d-logprobs-original-cuda-20261209): native/Jittor originals and candidate returned fields pass in the recorded configuration; no independent probability-parity credit.' if english else '[D 组 logprobs CUDA 原函数](validation.md#d-logprobs-original-cuda-20261209)：双端原函数与候选返回字段在限定配置通过，不计独立概率数值对齐。')]
+    lines += ['', ('[D Qwen1.5 GPTQ original two-prompt L2](validation.en.md#d-qwen15-original-l2-20261211): both complete original prompt arrays match Native bitwise in the recorded private CUDA configuration.' if english else '[D 组 Qwen1.5 GPTQ 原两提示完整 L2](validation.md#d-qwen15-original-l2-20261211)：限定私有 CUDA 配置下原两提示完整数组均与 Native 逐位一致。')]
+    lines += ['', ('[D MiniMind2 original frozen-prompt L2](validation.en.md#d-minimind2-original-l2-20261211): retained original L1 and bitwise native parity for all6400 logits in the recorded private CUDA configuration.' if english else '[D 组 MiniMind2 原冻结提示完整 L2](validation.md#d-minimind2-original-l2-20261211)：保留原 L1，限定私有 CUDA 配置下6400个logits与独立Native逐位一致。')]
+    lines += ['', (
+        '[D Reward original 32768 export and frozen 500-pair L2](validation.en.md#d-reward-original32768-frozen500-20261212): '
+        'steps 257117.0/257117.1 pass on one RTX 4090; all 531 tensor payloads and the complete score file match Native bitwise. '
+        'D has 20/20 applicable GPU nodes accepted under their recorded configurations.'
+        if english else
+        '[D 组 Reward 原32768完整导出与冻结500对L2](validation.md#d-reward-original32768-frozen500-20261212)：'
+        '257117.0/257117.1单张RTX4090通过，531份张量载荷及完整评分文件逐位同Native；'
+        'D组20/20适用GPU项均按各自记录配置验收。')]
     return '\n'.join(lines)+'\n'
 
-def unit_lines(registry,english):
+def accepted_unit_totals(lock):
+    data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
+        raise ValueError('Complete unit inventory differs from its upstream revision or groups')
+    sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    seen = set()
+    totals = {'collected': sum(data['collected'].values()), 'cpu_host': 0, 'cuda': 0}
+    for group, devices in data['groups'].items():
+        if set(devices) != {'cpu_host', 'cuda'}:
+            raise ValueError('Invalid complete unit device categories')
+        for nodes in devices.values():
+            for node in nodes:
+                source, separator, _ = node.partition('::')
+                if not separator or not source.startswith('tests/') or source not in sources or node in seen:
+                    raise ValueError('Invalid or duplicate accepted unit node: ' + node)
+                seen.add(node)
+        cpu, cuda = len(devices['cpu_host']), len(devices['cuda'])
+        count, collected = cpu + cuda, data['collected'][group]
+        if count > collected:
+            raise ValueError('Complete unit count exceeds the collected inventory')
+        totals['cpu_host'] += cpu
+        totals['cuda'] += cuda
+    return totals
+
+
+def accepted_unit_lines(lock, levels, english):
+    accepted = accepted_unit_totals(lock)
+    collected, host, cuda = (accepted[key] for key in ('collected', 'cpu_host', 'cuda'))
+    values = [collected, host + cuda, cuda, host, *(levels[level] for level in ('L1', 'L2', 'L3', 'L4'))]
+    lines = [
+        '<a id="fully-accepted-unit-tests"></a>',
+        '',
+        '### ' + ('Official unit test progress' if english else '官方单测总进度'),
+        '',
+        ('| Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |'
+         if english else '| 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |'),
+        '|---:|---:|---:|---:|---:|---:|---:|---:|',
+        '| ' + ' | '.join(map(str, values)) + ' |',
+        '',
+        ('The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.'
+         if english else '总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。'),
+        '',
+        '[' + ('Deduplicated accepted node IDs' if english else '去重后的已验收用例 ID')
+        + '](../support/accepted-unit-nodes.json)',
+        '',
+        ('[December 13 rerun status](validation-status-20261213.en.md)'
+         if english else '[12 月 13 日复测进度](validation-status-20261213.md)'),
+        '',
+    ]
+    return lines
+
+
+def reviewed_c_unit_sections():
+    """Load the reviewed C pages without recasting mixed jobs as single-node runs."""
+    data=json.loads((ROOT/'support/public-c-reviewed-sections.json').read_text())
+    if data['schema_version'] != 1 or data['selected_cpu_host_count'] != 68:
+        raise ValueError('Unexpected reviewed C unit inventory')
+    anchors=data['reviewed_anchors']
+    if len(anchors) != 8 or len(set(anchors)) != 8:
+        raise ValueError('Unexpected reviewed C section anchors')
+    selected=set(data['selected_cpu_host_node_ids'])
+    if len(selected) != 68:
+        raise ValueError('Duplicate reviewed C node')
+    if data['split1_original_mixed_batch']['original_collected_count'] != 5 or data['split1_original_mixed_batch']['c_selected_count'] != 1:
+        raise ValueError('Mixed split batch boundary changed')
+    for language in ('zh','en'):
+        record=data['languages'][language]
+        body=record['sections_markdown']
+        if len(record['table_rows']) != 6 or any(body.count('<a id="'+anchor+'"></a>') != 1 for anchor in anchors):
+            raise ValueError('Reviewed C sections missing or duplicated')
+        passed=body.split('<a id="unit-execution-c-bounded-peft-state-20261205"></a>',1)[0]
+        body_nodes=re.findall(r'\[`(tests/[^`]+)`\]\(',passed)
+        if len(body_nodes) != 68 or set(body_nodes) != selected:
+            raise ValueError('Reviewed C exact nodes changed')
+    return data
+
+
+def reviewed_unit_notes():
+    """Keep previously published unit notes when rebuilding both languages."""
+    data=json.loads((ROOT/'support/public-unit-reviewed-notes.json').read_text())
+    if data['schema_version'] != 1:
+        raise ValueError('Unexpected reviewed unit note schema')
+    for language in ('zh','en'):
+        notes=data['languages'][language]['notes']
+        if set(notes) != {'align','train','utils','llm','megatron','math_template','cls_alignment'} or any(not value.strip() for value in notes.values()):
+            raise ValueError('Previously published unit notes missing')
+    return data
+
+
+def unit_lines(registry,lock,english):
     unit=registry['unit_tests'];total=unit_totals(unit)
+    reviewed_c=reviewed_c_unit_sections()
+    notes=reviewed_unit_notes()
+    language='en' if english else 'zh'
+    total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
-    lines=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
+    lines=accepted_unit_lines(lock, total, english)
+    lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
            '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
            '| AMD / ROCm | — | '+LABELS['unverified'][int(english)]+' | — | '+('No selected nodes' if english else '尚无选定节点')+' |',
@@ -381,6 +628,183 @@ def unit_lines(registry,english):
         if cat['cuda']['L1']:
             scene=unit_scene(cat['id'],'cuda')
             lines.append('| `'+scene.replace('; ','`<br>`')+'`<br>'+batch_links(batches,scene,'cuda',english)+' | '+str(cat['cuda']['L1'])+' | NVIDIA / CUDA |')
+    lines.extend(reviewed_c['languages'][language]['table_rows'])
+    review = 'unit-review-20261206.en.md' if english else 'unit-review-20261206.md'
+    lines += ['', '[' + ('December 6 review and additional CUDA nodes' if english else '12 月 6 日复核与新增 CUDA 节点')
+              + '](../support/evidence/' + review + ')', '']
+    for record in unit['additional_cuda_l1']:
+        evidence = record['evidence']
+        if english and evidence == 'support/evidence/d-reward-original32768-frozen500-20261212.md':
+            evidence = 'support/evidence/d-reward-original32768-frozen500-20261212.en.md'
+        if english and evidence == 'support/evidence/d-vlm-awq-original-cuda-20261210.md':
+            evidence = 'support/evidence/d-vlm-awq-original-cuda-20261210.en.md'
+        if english and evidence == 'support/evidence/d-awq-original-cuda-20261210.md':
+            evidence = 'support/evidence/d-awq-original-cuda-20261210.en.md'
+        if english and evidence == 'support/evidence/d-sglang-arc-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-sglang-arc-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-maxmemory-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-maxmemory-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-vlm-nf4-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-vlm-nf4-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-sglang-pair-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-sglang-pair-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-sglang-stream-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-sglang-stream-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-plain-full100-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-plain-full100-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-logprobs-original-cuda-20261209.md':
+            evidence = 'support/evidence/d-logprobs-original-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/d-original-gpu-six-20261209.md':
+            evidence = 'support/evidence/d-original-gpu-six-20261209.en.md'
+        if english and evidence.split('#', 1)[0] == 'support/evidence/seven-group-unit-sync-20261209.md':
+            evidence = evidence.replace('seven-group-unit-sync-20261209.md', 'seven-group-unit-sync-20261209.en.md', 1)
+        if english and evidence.startswith('docs/validation-b-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
+        if english and evidence == 'support/evidence/a-operator-localization-20261212.md':
+            evidence = 'support/evidence/a-operator-localization-20261212.en.md'
+        if english and evidence == 'support/evidence/f-vision-cuda-20261209.md':
+            evidence = 'support/evidence/f-vision-cuda-20261209.en.md'
+        if english and evidence == 'support/evidence/c-switching-l2-bf16-cuda-20261208.md':
+            evidence = 'support/evidence/c-switching-l2-bf16-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-switching-cuda-20261208.md':
+            evidence = 'support/evidence/c-switching-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-part-cuda-20261208.md':
+            evidence = 'support/evidence/c-part-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-extra-state-vit-cuda-20261208.md':
+            evidence = 'support/evidence/c-extra-state-vit-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-peft-reload-cuda-20261208.md':
+            evidence = 'support/evidence/c-peft-reload-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-neft-cuda-20261208.md':
+            evidence = 'support/evidence/c-neft-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/d-infer-cli-stream-cuda-20261208.md':
+            evidence = 'support/evidence/d-infer-cli-stream-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-swift-state-cuda-20261208.md':
+            evidence = 'support/evidence/c-swift-state-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-swift-forward4-cuda-20261208.md':
+            evidence = 'support/evidence/c-swift-forward4-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-adapter-peft-cuda-20261208.md':
+            evidence = 'support/evidence/c-adapter-peft-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/c-merged-linear-cuda-20261208.md':
+            evidence = 'support/evidence/c-merged-linear-cuda-20261208.en.md'
+        if english and evidence == 'support/evidence/unit-review-20261206.md#nemotron':
+            evidence = 'support/evidence/unit-review-20261206.en.md#nemotron'
+        lines.append('- `' + record['nodeid'] + '` · ['
+                     + ('Reviewed evidence' if english else '复核证据') + '](../' + evidence + ')')
+    for record in unit['additional_cuda_l2']:
+        evidence = record['evidence']
+        if english and evidence.endswith('.md'):
+            evidence = evidence[:-3] + '.en.md'
+        lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
+                     + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+    topk_file = 'c-topk4-cuda-20261208.en.md' if english else 'c-topk4-cuda-20261208.md'
+    lines += ['<a id="c-topk4-cuda-20261208"></a>', '', '### ' + ('Group C: four top-k CUDA output-device cases' if english else 'C 组：4 项 top-k CUDA 输出设备配置'), '', ('Four original assertions pass under the CUDA device fixture on independent PyTorch and Jittor, with matching outputs and zero Jittor fallback. Assembly remains on CPU before the output transfer to CUDA. No GPU-only assembly or L4 claim. The other C GPU candidates remain open. ' if english else '独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + topk_file + ')', '']
+    merged_file = 'c-merged-linear-cuda-20261208.en.md' if english else 'c-merged-linear-cuda-20261208.md'
+    lines += ['<a id="c-merged-linear-cuda-20261208"></a>', '', '### ' + ('Group C: MergedLinear configured CUDA functional pass' if english else 'C 组：MergedLinear CUDA 配置功能通过'), '', ('Independent PyTorch and Jittor pass the activation/deactivation/reactivation and merge assertions with CUDA operands. Jittor fallback is zero. Original L1 is retained; controlled shared-initialization L2 is accepted below. Performance is not claimed; other C candidates remain open. ' if english else '独立 PyTorch 与 Jittor 均通过激活、停用、重启与合并原断言，操作数为 CUDA，Jittor fallback 为零。原L1保留，共享初始化的受控L2在下文通过；不扩展性能结论，C组其余缺项继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + merged_file + ')', '']
+    extra_file = 'c-adapter-peft-cuda-20261208.en.md' if english else 'c-adapter-peft-cuda-20261208.md'
+    lines += ['<a id="c-adapter-peft-cuda-20261208"></a>', '', '### ' + ('Group C: Adapter and PEFT configured CUDA functional passes' if english else 'C 组：Adapter 与 PEFT CUDA 配置功能通过'), '', ('Both independent backends pass the original CUDA assertions; zero Jittor fallback. Original L1 retained. Adapter forward L2 is accepted below; PEFT LoRA numerical scope remains open. ' if english else '独立双后端均通过 CUDA 原断言，Jittor fallback 为零。保留原L1；Adapter前向L2在下文通过，PEFT LoRA数值缺项继续开放。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + extra_file + ')', '']
+    forward_file = 'c-swift-forward4-l2-cuda-20261208.en.md' if english else 'c-swift-forward4-l2-cuda-20261208.md'
+    lines += ['<a id="c-swift-forward4-cuda-20261208"></a>', '', '### ' + ('Group C: four Swift configured CUDA forward passes' if english else 'C 组：四项 Swift CUDA 配置前向通过'), '', ('Both backends pass original CUDA assertions with zero Jittor fallback. The controlled shared-initialization comparison passes L1/L2; previous independently initialized results remain in the historical evidence. ' if english else '两后端均通过原 CUDA 断言，Jittor fallback 为零。共享初始化的受控对照已通过 L1/L2；此前各自初始化的记录保留。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + forward_file + ')', '']
+    d_file = 'd-infer-cli-stream-cuda-20261208.en.md' if english else 'd-infer-cli-stream-cuda-20261208.md'
+    lines += ['<a id="d-infer-cli-stream-cuda-20261208"></a>', '', '### ' + ('Group D: CLI and multimodal CUDA functional L1' if english else 'D 组：CLI 与多模态 CUDA 功能 L1'), '', ('Four original nodes pass on native and Jittor with CUDA parameters/logits and zero Jittor fallback: both CLI templates, text streaming, and non-streaming text/image requests. Private fixture and generation-boundary conditions remain explicit; default pins and L2 are not certified. The stream original consumes text only. ' if english else '四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。') + '[' + ('Configuration and evidence' if english else '配置与证据') + '](../support/evidence/' + d_file + ')', '']
+    minimind_file = 'd-minimind2-original-l2-20261211.en.md' if english else 'd-minimind2-original-l2-20261211.md'
+    lines += ['<a id="d-minimind2-original-l2-20261211"></a>', '', '### ' + ('Group D: MiniMind2 original frozen-prompt L2' if english else 'D 组：MiniMind2 原冻结提示完整 L2'), '', ('Original pytest L1 is reused from Native242260.0/Jittor243323.0. Candidate255838.1 on one RTX4090 matches all6400 logits of the original25-token FP16 prompt bitwise to Native242345.0, with zero fallback and unchanged0.01/0.01 budget. All57 SiLU CUDA guards pass. The task-private RMS/SiLU/official-Flash configuration is recorded; L3 is inapplicable and no L4 or default-installation claim is added. ' if english else '复用 Native242260.0/Jittor243323.0 的原 pytest L1。候选255838.1在单张RTX4090上完成原25token FP16提示，6400个logits与Native242345.0逐位一致，fallback0，原0.01/0.01预算不变；57项SiLU CUDA门禁均通过。保留任务私有RMS/SiLU/官方Flash配置边界；L3不适用，不新增L4或默认安装信用。') + '[' + ('Evidence' if english else '验收证据') + '](../support/evidence/' + minimind_file + ')', '']
+    qwen_file = 'd-qwen15-original-l2-20261211.en.md' if english else 'd-qwen15-original-l2-20261211.md'
+    lines += ['<a id="d-qwen15-original-l2-20261211"></a>', '', '### ' + ('Group D: Qwen1.5 GPTQ original two-prompt L2' if english else 'D 组：Qwen1.5 GPTQ 原两提示完整 L2'), '', ('Original pytest L1 Native242461.0/Jittor244340.0 is retained. Candidate255918.0 on one RTX4090 matches both151936-logit arrays bitwise to Native244952.0; zero fallback,168 genuine GPTQ layers,48 official Flash calls and57 SiLU guards pass. Original0.01/0.01 budget and task-private mean/rsqrt/RMS/SiLU/Flash configuration retained; no L3/L4 or default-install claim. ' if english else '复用原pytest L1 Native242461.0/Jittor244340.0。候选255918.0在单张RTX4090上完成原两提示，两组各151936个logits均逐位同Native244952.0；fallback0，168个真实GPTQ层、48次官方Flash调用，57项SiLU门禁通过。原0.01/0.01预算及私有mean/rsqrt/RMS/SiLU/Flash条件保留；不新增L3/L4或默认安装信用。') + '[' + ('Evidence' if english else '验收证据') + '](../support/evidence/' + qwen_file + ')', '']
+    reward_file = 'd-reward-gptq-fixed-500-20261208.en.md' if english else 'd-reward-gptq-fixed-500-20261208.md'
+    lines += ['<a id="d-reward-gptq-fixed-500-20261208"></a>', '', '### ' + ('Group D: bounded 8192 Reward GPTQ artifact L2' if english else 'D 组：限定8192的Reward GPTQ产物L2'), '', ('The bounded 8192 export passes its functional L1 and unchanged frozen 500-pair quality budget; this does not certify the original 32768 profile. Private branch and loader conditions apply; old failure retained, no duplicate L1 count, no default-pin or performance certification. ' if english else '限定8192产物通过该配置功能L1与原冻结500对质量预算；不覆盖原32768配置。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_file + ')', '']
+    reward_pass_file = 'd-reward-original32768-frozen500-20261212.en.md' if english else 'd-reward-original32768-frozen500-20261212.md'
+    lines += [
+        '<a id="d-reward-original32768-frozen500-20261212"></a>', '',
+        '### ' + ('Group D: original 32768 Reward export and frozen500 acceptance'
+                  if english else 'D 组：Reward原32768完整导出与冻结500验收'), '',
+        ('Original 32768/256 export 257117.0 and independent artifact evaluation 257117.1 pass on one RTX 4090 each. '
+         'All 144 full-length forwards complete with zero fallback. All 531 tensor payloads, including all 480 quantization arrays, '
+         'match Native; both complete 500-pair score files have the same SHA. Accuracy is 0.714, delta 0, bootstrap interval [0,0], '
+         'and Spearman 1.0 under the unchanged budget. Archive transfer 257117.2 uses zero GPUs; qh00 independently verifies '
+         'all members and recomputes metrics. D has 20/20 applicable GPU nodes accepted; five CPU-only nodes are retained without '
+         'retesting. Recorded private-core/SLEEF/Efficient-Attention prerequisites apply; no default-installation or L4 claim. '
+         if english else
+         '原32768/256完整导出257117.0及独立产物评测257117.1各用单张RTX4090通过；144次完整长度前向，fallback0。'
+         '531份张量载荷（含全部480份量化数组）同Native，两份500对完整评分文件SHA相同；准确率0.714、差值0、'
+         'bootstrap区间[0,0]、Spearman1.0，原预算不变。归档传输257117.2用卡0，qh00另行回读全部成员并重算指标。'
+         'D组20/20适用GPU项完成；5个CPU-only项保留不补测。适用记录的私有核心/SLEEF/Efficient Attention前置，'
+         '不外推默认安装或L4。')
+        + '[' + ('Evidence' if english else '验收证据') + '](../support/evidence/' + reward_pass_file + ')', '',
+    ]
+    reward_original_file = 'd-reward-original32768-functional-quality-20261210.en.md' if english else 'd-reward-original32768-functional-quality-20261210.md'
+    lines += ['<a id="d-reward-original32768-20261210"></a>', '', '### ' + ('Group D: historical original32768 functional pass and quality failure' if english else 'D 组历史记录：Reward原32768功能通过与质量失败'), '', ('Native251902.0 and candidate253822.0 pass the unchanged 32768/256 export on one RTX4090 each. Independent frozen500 evaluation254034.0 fails: delta-0.006, CI[-0.028,0.016], below the unchanged lower bound-0.02. The 8192 pass remains separate; no additional full-node, default-install or performance credit. ' if english else 'Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + reward_original_file + ')', '']
+    d_maxmemory_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
+    lines += ['<a id="d-maxmemory-original-cuda-20261209"></a>', '', '### ' + ('Group D: original MaxMemory CUDA interaction' if english else 'D 组：原官方MaxMemory CUDA交互'), '', ('Native251944.0 and candidate251944.1 complete unchanged original CLI generation with two visible RTX4090 GPUs. All model parameters/forwards remain on logicalcuda:0 under the original sequential mapper; candidate fallback0. This is not a50GB hardware or distributed-compute claim. ' if english else '原函数Native251944.0与候选251944.1完整交互通过，实配两张RTX4090。原sequential映射将模型参数/前向放逻辑cuda:0，候选fallback0；不代表50GB物理显存或两卡分布计算。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_maxmemory_file + ')', '']
+    d_nf4_file = 'd-vlm-nf4-original-cuda-20261209.en.md' if english else 'd-vlm-nf4-original-cuda-20261209.md'
+    lines += ['<a id="d-vlm-nf4-original-cuda-20261209"></a>', '', '### ' + ('Group D: repaired original NF4 CUDA export' if english else 'D 组：修复后的原官方NF4 CUDA导出'), '', ('Original251853.1 passes with196actual CUDA NF4 conversions and complete1710-entry persisted state, fallback0. The private native serialization patch and16executed regressions are recorded; inference quality, numerical parity and default pins remain unverified. ' if english else '原函数251853.1通过，196次真实CUDA NF4量化、1710项完整持久状态、fallback0。记录私有原生序列化补丁及16项实际回归；不计推理质量、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_nf4_file + ')', '']
+    d_sglang_pair_file = 'd-sglang-pair-original-cuda-20261209.en.md' if english else 'd-sglang-pair-original-cuda-20261209.md'
+    lines += ['<a id="d-sglang-pair-original-cuda-20261209"></a>', '', '### ' + ('Group D: original SGLang interactive and full-batch CUDA' if english else 'D 组：SGLang交互与完整批量原官方CUDA'), '', ('Both originals pass: CLI Hello returns a nonempty greeting; the batch original completes20requests twice. Actual170BF16 CUDA parameters/logits and worker fallback0; factual quality, independent numerical parity and default pins remain unverified. ' if english else '两条原函数通过：原CLI Hello得到非空问候，原批量20请求完整执行两次。170个BF16参数和实际logits在CUDA、worker fallback0；不计事实质量、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_sglang_pair_file + ')', '']
+    d_sglang_file = 'd-sglang-stream-original-cuda-20261209.en.md' if english else 'd-sglang-stream-original-cuda-20261209.md'
+    lines += ['<a id="d-sglang-stream-original-cuda-20261209"></a>', '', '### ' + ('Group D: original SGLang streaming CUDA function' if english else 'D 组：SGLang原流式CUDA函数'), '', ('Native original reused; candidate original passes at251750.0 with170BF16 CUDA parameters, actual CUDA logits and worker fallback0. No nonempty-content, independent numerical-parity or default-pin credit. ' if english else '复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_sglang_file + ')', '']
+    d_full_file = 'd-plain-full100-original-cuda-20261209.en.md' if english else 'd-plain-full100-original-cuda-20261209.md'
+    lines += ['<a id="d-plain-full100-original-cuda-20261209"></a>', '', '### ' + ('Group D: original full100-request CUDA inference' if english else 'D 组：完整100请求原官方CUDA推理'), '', ('The unchanged original passes at251668.3:100 meaningful materialized replies,339BF16 CUDA parameters/logits and fallback0. Adds one L1 node; independent numerical parity remains unmeasured. ' if english else '原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_full_file + ')', '']
+    d_probability_file = 'd-logprobs-original-cuda-20261209.en.md' if english else 'd-logprobs-original-cuda-20261209.md'
+    lines += ['<a id="d-logprobs-original-cuda-20261209"></a>', '', '### ' + ('Group D: two original logprobs CUDA functions' if english else 'D 组：两条 logprobs CUDA 原函数'), '', ('Both originals pass with native references reused;339BF16 candidate parameters/logits are CUDA, fallback0. All2067 returned probability scalars are finite with two top candidates per token. This adds two L1 nodes, without independent probability-parity or performance credit. ' if english else '复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + d_probability_file + ')', '']
+    d_native_file = 'd-logprobs-native-cuda-20261208.en.md' if english else 'd-logprobs-native-cuda-20261208.md'
+    lines += ['<a id="d-logprobs-native-cuda-20261208"></a>', '', '### ' + ('Group D: native logprobs reference stage' if english else 'D 组：logprobs 原生参考阶段'), '', ('Earlier native-only reference stage; candidate originals and returned probability fields are now covered by the December9record above. This historical section itself adds no count. ' if english else '此前原生参考阶段；候选原函数与返回概率字段现已由上方12月9日记录补齐。本历史段落本身不增加计数。') + '[' + ('Configuration and evidence' if english else '限定配置与证据') + '](../support/evidence/' + d_native_file + ')', '']
+    state_file = 'c-swift-state-cuda-20261208.en.md' if english else 'c-swift-state-cuda-20261208.md'
+    lines += ['<a id="c-swift-state-cuda-20261208"></a>', '', '### ' + ('Group C: five Swift serialization/reload CUDA originals' if english else 'C 组：五项 Swift 保存重载 CUDA 原例'), '', ('Five paired L1 original passes with zero candidate fallback. Numerical scope and weak original control-flow assertions are documented; BF16 L1 is now accepted below; independent BF16 L2 remains open. ' if english else '五项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 L1 已在下文通过，独立BF16 L2继续开放。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + state_file + ')', '']
+    neft_file = 'c-neft-cuda-20261208.en.md' if english else 'c-neft-cuda-20261208.md'
+    lines += ['<a id="c-neft-cuda-20261208"></a>', '', '### ' + ('Group C: NEFT and NEFT-LoRA CUDA functional passes' if english else 'C 组：NEFT 与 NEFT-LoRA CUDA 功能通过'), '', ('Both independent backends pass original CUDA assertions, with zero candidate fallback. Bounded L1 evidence; raw cross-backend output parity remains unestablished. ' if english else '独立双后端均通过原 CUDA 断言，候选 fallback 为零。限定 L1 功能证据；尚未建立跨框架逐值输出对齐。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + neft_file + ')', '']
+    peft_file = 'c-peft-reload-cuda-20261208.en.md' if english else 'c-peft-reload-cuda-20261208.md'
+    lines += ['<a id="c-peft-reload-cuda-20261208"></a>', '', '### ' + ('Group C: PEFT reload, AdaLoRA and dtype CUDA originals' if english else 'C 组：PEFT 重载、AdaLoRA 与 dtype CUDA 原例'), '', ('Three paired original L1 passes with CUDA comparison operands and zero candidate fallback. Raw cross-backend numerical alignment is not claimed. ' if english else '三项双端原例 L1 通过，比较操作数为 CUDA，候选 fallback 为零。不宣称独立跨框架逐值对齐。') + '[' + ('Evidence' if english else '证据') + '](../support/evidence/' + peft_file + ')', '']
+    extra_vit_file = 'c-extra-state-vit-cuda-20261208.en.md' if english else 'c-extra-state-vit-cuda-20261208.md'
+    lines += ['<a id="c-extra-state-vit-cuda-20261208"></a>', '', '### ' + ('Group C: extra state and ViT CUDA originals' if english else 'C 组：Extra-state 与 ViT CUDA 原例'), '', ('Three paired original L1 passes, CUDA comparisons and zero candidate fallback. Two extra-state classifier L2 checks are now accepted below; ViT TF32-off L2 is accepted below; earlier default-precision failures remain. ' if english else '三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零。下文新增两项 extra-state classifier L2 通过；ViT关闭TF32的L2在下文通过；旧默认精度失败保留。') + '[Evidence / 证据](../support/evidence/' + extra_vit_file + ')', '']
+    part_file = 'c-part-cuda-20261208.en.md' if english else 'c-part-cuda-20261208.md'
+    lines += ['<a id="c-part-cuda-20261208"></a>', '', '### ' + ('Group C: Part CUDA original' if english else 'C 组：Part CUDA 原例'), '', ('Paired L1 with original meta restoration and CUDA comparisons; independent L2 and runtime publication remain open. ' if english else '双端 L1 通过，保留原 meta 恢复及 CUDA 比较；独立 L2 和运行时公开落地仍未完成。') + '[Evidence / 证据](../support/evidence/' + part_file + ')', '']
+    switching_file = 'c-switching-cuda-20261208.en.md' if english else 'c-switching-cuda-20261208.md'
+    lines += ['<a id="c-switching-cuda-20261208"></a>', '', '### ' + ('Group C: multi-adapter switching CUDA original' if english else 'C 组：多适配器切换 CUDA 原例'), '', ('Paired L1 with original meta offload and two CUDA comparisons; default thread scope. Independent switching L2 is accepted below; runtime publication remains open. ' if english else '双端 L1 通过，保留原 meta 卸载及两次 CUDA 比较，覆盖默认线程配置；独立切换L2在下文通过，运行时公开落地未完成。') + '[Evidence / 证据](../support/evidence/' + switching_file + ')', '']
+    extra_l2_file = 'c-extra-state2-l2-cuda-20261208.en.md' if english else 'c-extra-state2-l2-cuda-20261208.md'
+    lines += ['<a id="c-extra-state2-l2-cuda-20261208"></a>', '', '### ' + ('Group C: two extra-state CUDA L2 passes' if english else 'C 组：两项 Extra-state CUDA L2 通过'), '', ('Strict independent numerical equality of original classifier persistence operands. L1 reused; no gradient/training/performance claim. ' if english else '原 classifier 持久化张量双端独立捕获并严格逐值相等，复用 L1；无梯度、训练或性能扩展结论。') + '[Evidence / 证据](../support/evidence/' + extra_l2_file + ')', '']
+    bf16_file = 'c-switching-l2-bf16-cuda-20261208.en.md' if english else 'c-switching-l2-bf16-cuda-20261208.md'
+    lines += ['<a id="c-switching-l2-bf16-cuda-20261208"></a>', '', '### ' + ('Group C: switching CUDA L2 and BF16 L1' if english else 'C 组：切换 CUDA L2 与 BF16 L1'), '', ('Four retained CUDA operand pairs pass independent numerical comparison; the BF16 original passes with actual BF16 CUDA logits. Runtime release and BF16 independent L2 remain open. ' if english else '四组已留存 CUDA 操作数独立数值对照通过；BF16 原例以真实 BF16 CUDA logits 通过。运行时发布及BF16独立L2继续开放。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
+    merged_l2_file = 'c-merged-adapter-l2-cuda-20261209.en.md' if english else 'c-merged-adapter-l2-cuda-20261209.md'
+    lines += ['<a id="c-merged-adapter-l2-cuda-20261209"></a>', '', '### ' + ('Group C: MergedLinear and Adapter CUDA L2' if english else 'C 组：MergedLinear与Adapter CUDA L2'), '', ('Two originals with shared native initialization pass14 independent CUDA operand pairs;L1 reused without double counting. ' if english else '两项原例共享原生初始化，14组CUDA操作数独立数值对照通过，复用L1不重复计数。') + '[Evidence / 证据](../support/evidence/' + merged_l2_file + ')', '']
+    reload_file = 'c-peft-reload-l2-cuda-20261209.en.md' if english else 'c-peft-reload-l2-cuda-20261209.md'
+    lines += ['<a id="c-peft-reload-l2-cuda-20261209"></a>', '', '### ' + ('Group C: PEFT LoRA reload CUDA L2' if english else 'C 组：PEFT LoRA reload CUDA L2'), '', ('All144 independent CUDA operand pairs match exactly; original L1 reused. ' if english else '144组CUDA原始操作数独立对拍完全一致，复用既有L1。') + '[Evidence / 证据](../support/evidence/' + reload_file + ')', '']
+    part_l2_file = 'c-part-l2-cuda-20261209.en.md' if english else 'c-part-l2-cuda-20261209.md'
+    lines += ['<a id="c-part-l2-cuda-20261209"></a>', '', '### ' + ('Group C: Part CUDA L2' if english else 'C 组：Part CUDA L2'), '', ('All22 independent original CUDA operand pairs pass, including the saved768x768 Part weight and adapter offload/switching logits. ' if english else '22组原始CUDA操作数独立对照通过，覆盖保存的768x768 Part权重及适配器卸载／切换logits。') + '[Evidence / 证据](../support/evidence/' + part_l2_file + ')', '']
+    neft_api_file = 'c-neft-l2-api-cuda-20261209.en.md' if english else 'c-neft-l2-api-cuda-20261209.md'
+    lines += ['<a id="c-neft-l2-api-cuda-20261209"></a>', '', '### ' + ('Group C: NEFT-LoRA CUDA L2 and negative API scope' if english else 'C 组：NEFT-LoRA CUDA L2 与负向 API 原断言范围'), '', ('All154 independent NEFT-LoRA operand pairs pass; two original API-only GPU scopes are reused with their weak-assertion limitation stated. ' if english else 'NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断言的GPU原例并注明断言局限。') + '[Evidence / 证据](../support/evidence/' + neft_api_file + ')', '']
+    multiple_l2_file = 'c-multiple-adapters-l2-cuda-20261209.en.md' if english else 'c-multiple-adapters-l2-cuda-20261209.md'
+    lines += ['<a id="c-multiple-adapters-l2-cuda-20261209"></a>', '', '### ' + ('Group C: multiple-adapter CUDA L2' if english else 'C 组：多适配器 CUDA L2'), '', ('All240 independent original adapter-state operand pairs are bitwise equal under genuine native initialization. ' if english else '全部240组原始适配器状态操作数在原生实际初始化控制下独立对照逐字节一致。') + '[Evidence / 证据](../support/evidence/' + multiple_l2_file + ')', '']
+    peft_state_link = 'c-peft-state-find-cuda-20261209.en.md' if english else 'c-peft-state-find-cuda-20261209.md'
+    lines += ['<a id="c-peft-state-find-cuda-20261209"></a>', '', '### ' + ('Group C: PEFT state CUDA L2 and model lookup' if english else 'C 组：PEFT状态CUDA L2与模型查找'), '', ('All548 original PEFT state operands are bitwise equal; original CUDA model lookup passes with all201 parameters,2 buffers and12 query modules on CUDA. Lookup has no numeric L2 requirement. ' if english else '548组原始PEFT状态操作数逐字节一致；模型查找原例的201个参数、2个buffer和12个query模块均在CUDA。查找协议不计数值L2。') + '[Evidence / 证据](../support/evidence/' + peft_state_link + ')', '']
+    plain_neft_file = 'c-neft-plain-l2-cuda-20261209.en.md' if english else 'c-neft-plain-l2-cuda-20261209.md'
+    lines += ['<a id="c-neft-plain-l2-cuda-20261209"></a>', '', '### ' + ('Group C: ordinary NEFT CUDA L2' if english else 'C 组：普通NEFT CUDA L2'), '', ('All800 original NEFT operands pass independent comparison under genuine native noise replay. ' if english else '原生实际噪声重放下，800组原始NEFT操作数独立对照全部通过。') + '[Evidence / 证据](../support/evidence/' + plain_neft_file + ')', '']
+    ada_dtype_dora_file = 'c-peft-ada-dtype-dora-cuda-20261209.en.md' if english else 'c-peft-ada-dtype-dora-cuda-20261209.md'
+    lines += ['<a id="c-peft-ada-dtype-dora-cuda-20261209"></a>', '', '### ' + ('Group C: AdaLoRA, dtype and DoRA CUDA L2' if english else 'C 组：AdaLoRA、dtype与DoRA CUDA L2'), '', ('All2104 original complete operands pass independent comparison; DoRA derived magnitudes are never replayed. ' if english else '2104组原始完整操作数独立对照全部通过；DoRA派生magnitude不重放。') + '[Evidence / 证据](../support/evidence/' + ada_dtype_dora_file + ')', '']
+    ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
+    lines += [
+        '<a id="abc-unit-acceptance-20261209"></a>', '',
+        '### ' + ('Groups A/B/C official unit acceptance' if english else 'A/B/C 组官方单测验收'), '',
+        ('The ledger includes existing A and C evidence and three newly registered B CUDA L1 originals. '
+         if english else '台账收录 A、C 组既有证据，并补登记 B 组三项 CUDA L1 原例。')
+        + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + '#abc-unit-acceptance)', '',
+    ]
+    lines += [
+        '<a id="efg-unit-acceptance-20261209"></a>', '',
+        '### ' + ('Groups E/F/G official unit acceptance' if english else 'E/F/G 组官方单测验收'), '',
+        ('The ledger records 11 official nodes. This update adds the two verified Jittor CUDA originals, Janus and LLaVA-OneVision, to CUDA L1. '
+         if english else '台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。')
+        + ('[Acceptance ledger]' if english else '[验收台账]') + '(../support/' + ledger_file + ')', '',
+        ('G also has five reviewed CPU-only Agent template originals (5/5, zero GPU), with preserved assertions and no CUDA L1 credit. ' if english else 'G 组五项 Agent 模板 CPU-only 原例已逐份复核 JUnit 与退出码，5/5 通过、用卡 0，不计 CUDA L1。')
+        + ('[CPU evidence (Chinese)]' if english else '[CPU 验收证据]') + '(../support/evidence/g-cpu-agent-five-20261214.md)', '',
+    ]
+    precision_file = 'c-approved-precision-l2-cuda-20261209.en.md' if english else 'c-approved-precision-l2-cuda-20261209.md'
+    lines += ['<a id="c-approved-precision-l2-cuda-20261209"></a>', '', '### ' + ('Group C: FP32 injection and ViT CUDA L2' if english else 'C 组：FP32 注入与 ViT CUDA L2'), '', ('All150 independent original operands pass under the reviewed FP32 precision contract; The prior BF16 failure is retained; subsequent bounded acceptance is recorded below. ' if english else '统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。') + '[Evidence / 证据](../support/evidence/' + precision_file + ')', '']
+    bf16_file = 'c-bf16-injection-l2-cuda-20261209.en.md' if english else 'c-bf16-injection-l2-cuda-20261209.md'
+    lines += ['<a id="c-bf16-injection-l2-cuda-20261209"></a>', '', '### ' + ('Group C: BF16 injection CUDA L1/L2' if english else 'C 组：BF16 注入 CUDA L1/L2'), '', ('Unchanged original assertions and all146 independent operand pairs pass on the bounded public source. C now has33 accepted GPU nodes,63 host nodes and5 official skips. ' if english else '限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。') + '[Evidence / 证据](../support/evidence/' + bf16_file + ')', '']
+    sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
+    sync_label = 'Latest seven-group verification records' if english else '七组最新验证记录'
+    lines += [f'[{sync_label}](../support/evidence/{sync_file})', '']
+    d_scope_file = 'd-maxmemory-original-cuda-20261209.en.md' if english else 'd-maxmemory-original-cuda-20261209.md'
+    lines += [('D original-scope GPU acceptance is limited to thirteen unchanged-workload original configurations; bounded8192-block Reward quality is separate; the historical balanced D scope in this evidence contains 23 IDs. ' if english else 'D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。') + '[' + ('Scope and evidence' if english else '范围与证据') + '](../support/evidence/' + d_scope_file + ')', '']
     lines+=['', '| '+('Configuration / device | Selection and reproducibility | State / limitation' if english else '配置 / 设备 | 选择依据与复现命令 | 状态 / 限制')+' |','|---|---|---|']
     lines.append('| '+('Selected official host nodes / CPU' if english else '选定官方主机节点 / CPU')+' | '+('Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md).' if english else '各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。')+' | '+LABELS['partial'][int(english)]+'; '+('raw logs retained privately' if english else '原始日志仓外留存')+' |')
     lines.append('| '+('Selected official nodes / NVIDIA CUDA' if english else '选定官方节点 / NVIDIA CUDA')+' | '+('Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md).' if english else '原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。')+' | L1 '+str(total['L1'])+', L2 '+str(total['L2'])+', L3 '+str(total['L3'])+', L4 '+str(total['L4'])+'; '+('levels overlap; full row open' if english else '等级有交集；整行仍未验收')+' |')
@@ -396,6 +820,11 @@ def unit_lines(registry,english):
         lines+=['<a id="unit-execution-'+cat['id']+'"></a>','', '#### '+cat['en' if english else 'zh'],'',
                 ('Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: ' if english else '上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：')+'`'+UNIT_SCENES[cat['id']]+'`。' if not english else 'Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `'+UNIT_SCENES[cat['id']]+'`.','',
                 ('Selected CPU/host: ' if english else '选定 CPU/主机：')+str(cat['cpu_host'])+('; CUDA L1/L2/L3/L4: ' if english else '；CUDA L1/L2/L3/L4：')+'/'.join(str(cat['cuda'][l]) for l in ('L1','L2','L3','L4'))+('. Original Jittor/native batches: ' if english else '。原始 Jittor/原生批次：')+'; '.join(group_links)+('. Raw logs retained privately; source links alone are not execution evidence.' if english else '。原始日志仓外留存；源码链接单独不构成执行证据。'),'']
+        note=notes['languages'][language]['notes'].get(cat['id'])
+        if note:
+            lines.extend([note,''])
+    lines.extend(reviewed_c['languages'][language]['sections_markdown'].rstrip('\n').splitlines())
+    lines.append('')
     return lines
 
 def validation(registry,titles,lock,english):
@@ -405,12 +834,17 @@ def validation(registry,titles,lock,english):
            ('CUDA acceptance v2 is a separate assessment of existing evidence; earlier test outcomes and failures remain in their original records. Acceptance follows each fixed upstream example and explicitly requested configuration; optional extensions do not block completion. No task status is promoted from the policy change alone. See [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在原记录中。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项。仅改变规则不提升任务状态。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
-    lines+=unit_lines(registry,english)
+    lines+=unit_lines(registry,lock,english)
     details=load_details(set(titles))
+    limits = cuda_4090_limits(titles)
     for key,title in titles.items():
         task_details=[row for row in details if row['task']==key]
         lines+=['<a id="'+anchor(key)+'"></a>','','## '+title['en' if english else 'zh'],'',
                 '['+('Official example' if english else '官方示例')+']('+task_url(key,lock)+')','',
+                ]
+        if key in limits:
+            lines += cuda_4090_lines(key, limits[key], lock, english)
+        lines += [
                 '| '+('Device | Selected configuration / source | Result | Evidence | Not covered' if english else '设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for dev in ALL_DEVICES:
             record=registry['tasks'][key]['devices'].get(dev)
@@ -690,6 +1124,50 @@ def validation(registry,titles,lock,english):
                             'Independent PyTorch CUDA comparison covered 211 positions with zero argmax mismatches.'
                             if english else '两条默认分支在已测 Jittor 构建上通过，CUDA fallback 为 0。'
                             '独立 PyTorch CUDA 对照覆盖 211 个位置，最高分 token 全部一致。')
+            if dev == 'cuda' and key == QWEN3_TTS_TASK and record['status'] == 'tested':
+                page = QWEN3_TTS_EVIDENCE + ('.en.md' if english else '.md')
+                label = 'Qwen3-TTS CUDA evidence' if english else 'Qwen3-TTS CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/{page})'
+                boundary = ('Two RTX 4090s, 103 BF16 full-training updates and synthesis from the final checkpoint. '
+                            'Codec parity was tested separately with cuDNN TF32 disabled.'
+                            if english else '双 RTX 4090 完成 103 次 BF16 全参更新和最终检查点合成。'
+                            '音频 codec 另在关闭 cuDNN TF32 的配置下对照。')
+            if dev == 'cuda' and key == MINICPMV_TASK and record['status'] == 'tested':
+                page = MINICPMV_EVIDENCE + ('.en.md' if english else '.md')
+                label = 'MiniCPM-V CUDA evidence' if english else 'MiniCPM-V CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/{page})'
+                boundary = ('One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations.'
+                            if english else '单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。')
+            if dev == 'cuda' and key == OCR_NOTEBOOK_TASK and record['status'] == 'tested':
+                suffix = '.en.md' if english else '.md'
+                label = 'OCR Notebook CUDA evidence' if english else '文字识别 Notebook CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/ocr-notebook-cuda{suffix})'
+                boundary = ('One RTX 4090 for each stage. One training epoch on the original LaTeX OCR split, followed by fresh-process checkpoint reload and all ten Notebook predictions.'
+                            if english else '训练和推理分别使用单张 RTX 4090。完成原 LaTeX OCR 划分的一轮训练，独立进程重载最终检查点并完成 Notebook 十条预测。')
+            if dev == 'cuda' and key == 'examples/models/internvl3' and record['status'] == 'tested':
+                label = 'Training and reload evidence' if english else '训练和重载证据'
+                suffix = '.en.md' if english else '.md'
+                evidence = f'[{label}](cuda-evidence/internvl3-8b-training{suffix})'
+            if dev == 'cuda' and key == GROUNDING_NOTEBOOK_TASK and record['status'] == 'tested':
+                suffix = '.en.md' if english else '.md'
+                train_label = 'Training and fresh-process reload' if english else '训练与独立重载验收'
+                infer_label = 'Original public adapter inference' if english else '原公开 adapter 推理验收'
+                evidence = (f'[{train_label}](cuda-evidence/grounding-notebook-training-cuda{suffix}) · '
+                            f'[{infer_label}](cuda-evidence/grounding-notebook-cuda{suffix})')
+                boundary = ('One RTX 4090 per stage. The original 124-step training completed and the final adapter was reloaded in a fresh process for all 20 validation requests and box rendering. The original public adapter has separate evidence.'
+                            if english else '各阶段单张 RTX 4090。原训练完成 124 步，独立进程重载最终 adapter，完成验证集 20 条推理和绘框。原公开 adapter 另有验收证据。')
+            if dev == 'cuda' and key == 'examples/models/deepseek_ocr' and record['status'] == 'tested':
+                suffix = '.en.md' if english else '.md'
+                label = 'DeepSeek-OCR CUDA evidence' if english else 'DeepSeek-OCR CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/deepseek-ocr-official-cuda{suffix})'
+                boundary = ('Recorded training and base-model inference configurations. Training completed 1,249 updates and 25 evaluations.'
+                            if english else '覆盖记录中的训练及底模推理配置。训练完成 1,249 次更新和 25 次评估。')
+            if dev == 'cuda' and key == OVIS2_TASK and record['status'] == 'tested':
+                page = OVIS2_EVIDENCE + ('.en.md' if english else '.md')
+                label = 'Ovis2 CUDA evidence' if english else 'Ovis2 CUDA 验收证据'
+                evidence = f'[{label}](cuda-evidence/{page})'
+                boundary = ('One RTX 4090, official BF16 LoRA run with 1,250 updates and 25 evaluations.'
+                            if english else '单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。')
             if dev == 'cuda' and key == DEEPSEEK_VL2_TASK and record['status'] == 'tested':
                 page = DEEPSEEK_VL2_EVIDENCE + ('.en.md' if english else '.md')
                 label = 'DeepSeek-VL2 CUDA evidence' if english else 'DeepSeek-VL2 CUDA 验收证据'
@@ -754,6 +1232,10 @@ def validation(registry,titles,lock,english):
             elif record['status']=='tested' and key==ACTIVATION_OFFLOAD_TASK and dev=='cuda':
                 boundary = ('Two optimizer steps passed with the same batches as native PyTorch, sharded model and optimizer readback, and fresh-process resume. Evidence covers the selected two-step configuration with its task-local runtime.'
                             if english else '同批输入通过两步 PyTorch 对照、模型和优化器分片读回及独立进程续训。证据限于选定的两步配置及其任务局部运行时。')
+            elif record['status'] == 'tested' and key == OCR_NOTEBOOK_TASK and dev == 'cuda':
+                pass  # The evidence above specifies the covered notebook cells.
+            elif record['status'] == 'tested' and key == GROUNDING_NOTEBOOK_TASK and dev == 'cuda':
+                pass  # The evidence above specifies the scope of both runs.
             elif record['status']=='tested' and key==SELF_COGNITION_TASK and dev=='cuda':
                 pass  # The default-installation evidence is scoped to its exact tested pin.
             elif record['status']=='tested':
@@ -790,7 +1272,7 @@ def validation(registry,titles,lock,english):
                       '| '+('Official entrypoint | Published result' if english else '官方入口 | 已公开结果')+' |', '|---|---|']
             for item in PUBLISHED_OFFICIAL_CASES[key]:
                 script, evidence_page = item[:2]
-                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK) and not english:
+                if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) and not english:
                     evidence_page = evidence_page.replace('.en.md', '.md')
                 if key == QWEN3_VL_TASK and not english:
                     evidence_page = evidence_page.replace('.md', '.zh.md')
@@ -798,7 +1280,7 @@ def validation(registry,titles,lock,english):
                 revision = '88d727951203256baa564c643c651b6f8d90fd7e' if script == 'examples/infer/demo_bert.py' else 'ff5128777dd3dc5538f1a95fbcc29442c327d7d2'
                 source_url = 'https://github.com/modelscope/ms-swift/blob/'+revision+'/'+script
                 evidence_link = evidence_page if evidence_page.startswith('../') else 'cuda-evidence/'+evidence_page
-                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK) else (
+                label = ('Verified' if english else '已验证') if key in (AGENT_INFER_TASK, PADDLE_OCR_TASK, HUNYUAN_OCR_TASK, LMDEPLOY_TASK, DEEPSEEK_VL2_TASK, MINICPMV_TASK, OVIS2_TASK, QWEN3_TTS_TASK, OCR_NOTEBOOK_TASK) else (
                     'Bounded result' if english else '限定结果')
                 lines.append('| [`'+script+'`]('+source_url+') | ['+label+']('+evidence_link+fragment+') |')
             if key == AGENT_INFER_TASK:
@@ -815,7 +1297,7 @@ def validation(registry,titles,lock,english):
                    (key in ('examples/infer/demo_grounding.py','examples/deploy/bert','examples/deploy/lora','examples/deploy/reranker','examples/deploy/seq_cls','examples/sampler/sample','examples/sampler/distill','examples/app','examples/export/quantize','examples/infer/demo_reranker.py','examples/custom','examples/infer/demo_agent.py','examples/infer/demo_embedding.py','examples/infer/transformers','examples/eval/eval_url') and dev=='cuda' and registry['tasks'][key]['devices'][dev]['status']=='partial'))]
         if key=='examples/export/ollama.sh':
             lines += ['', ('The sole fixed-link `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case is complete for CPU Modelfile generation. The actual public Swift export path used `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` to disambiguate the complete local copy of the same public model. Both candidate and independent native Torch Swift exports exited zero; their 516-byte Modelfiles matched byte for byte. The program used zero GPUs, although its compute allocation reserved one. The earlier zero-GPU allocation refusal and two failed type/template selections remain in private original records. Ollama create/run and GGUF conversion are separate, untested workflows; CUDA model execution is unverified.' if english else '固定链接内唯一的 `swift export --model Qwen/Qwen2.5-1.5B-Instruct --to_ollama true` case 已完成 CPU Modelfile 导出。实跑公开 Swift 导出路径以同一公开模型的完整本地副本为输入，使用 `--model $MODEL_DIR --model_type qwen2 --template qwen2_5 --to_ollama true --output_dir $OUTPUT_DIR` 消除本地目录名歧义。候选端和独立原生 Torch Swift 均退出 0，所产 516 字节 Modelfile 逐字节一致；虽计算份额预留一张卡，程序实际用卡 0。此前零卡资源申请拒绝及两次类型/模板选择失败保留在仓外原件。Ollama create/run 与 GGUF 转换为独立未测流程，CUDA 模型执行未验证。'), '']
-        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK):
+        if recorded and key not in (REFT_TASK, SELF_COGNITION_TASK, OCR_NOTEBOOK_TASK, GROUNDING_NOTEBOOK_TASK, 'examples/models/internvl3'):
             lines += [('Selected configurations:' if english else '已选配置：'), '',
                       '| '+('Configuration | Model / input / precision / version | Reference / tolerance | Scope and limit' if english else '配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制')+' |',
                       '|---|---|---|---|']
@@ -858,10 +1340,17 @@ def validation(registry,titles,lock,english):
     return '\n'.join(lines)+'\n'
 
 def render(update=False):
+    from cuda_resource_audit import render as render_cuda_audit
+
     registry,titles,lock=inputs()
+    limits = cuda_4090_limits(titles)
     for english in (False,True):
         suffix='.en' if english else ''
-        for name,content in [('support',support(registry,titles,lock,english)),('validation',validation(registry,titles,lock,english))]:
+        for name,content in [
+            ('support',support(registry,titles,lock,english)),
+            ('validation',validation(registry,titles,lock,english)),
+            ('cuda-4090-audit',render_cuda_audit(titles,lock,limits,english)),
+        ]:
             path=ROOT/'docs'/(name+suffix+'.md')
             if update:path.write_text(content)
             elif path.read_text()!=content:raise ValueError('Stale public '+name+' page: '+path.name)

@@ -1,0 +1,264 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_hf",
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model_id": "OpenGVLab/InternVL3-1B-hf",
+  "candidate_step": "262271.2",
+  "candidate_root_and_step_state": "FAILED1:0",
+  "original_pytest": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suite_time_seconds": 243.261,
+    "testcase_time_seconds": 243.24
+  },
+  "actual_GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "slurm_JOB_GPUS_token": "4; device identifier, not GPU count",
+  "candidate_source_tree": "dc1870a50a69fe6df7e55cf8f96c2f7135e41aeb",
+  "candidate_source_tree_kind": "unpublished core/compat Git tree, not installable commit",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_SHA256": "746f2f652326253c162ed010d5f4ca70d84a54a403cc80c95eeb6ad74c7fbdd5",
+  "candidate_loaded_utils_SHA256": "e17e82f427e4b972d9f9722a9d0e3aae134232e02b71bd6b17bc610eae4bd686",
+  "transformers": "5.13.0",
+  "original_max_new_tokens": 128,
+  "original_SDK_temperature": 0,
+  "original_SDK_seed": 42,
+  "original_HF_do_sample": false,
+  "original_query": "Please describe the image explicitly.",
+  "original_image_URL": "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+  "original_function_helpers_inputs_config_assertion_unchanged": true,
+  "namespace_fixture": "restore original __main__ imports; constructor wraps only read-only checkpoint/device audit",
+  "module_forward_hooks": false,
+  "tensor_hooks": false,
+  "runtime_math_overrides": false,
+  "candidate_SDK_generated_ids_visible": [
+    151645
+  ],
+  "candidate_SDK_decoded_text": "",
+  "candidate_HF_decoded_text": "",
+  "candidate_SDK_HF_texts_equal": true,
+  "candidate_output_equals_Native": false,
+  "Native_reference_step": "248972.0",
+  "Native_output_nonempty": true,
+  "Native_numerical_acceptance_granted": false,
+  "empty_text_not_quality_acceptance": true,
+  "parameter_values": {
+    "actual_parameters_checked": 733,
+    "dtype": "bfloat16",
+    "device": "cuda:0",
+    "all_actual_values_equal_original_checkpoint": true,
+    "actual_model_FP32_value_SHA256": "42ce1f714cae4d3327bfdd0a02423d876ec12a907e0dab974eedcdc861dbf7a7",
+    "checkpoint_FP32_value_SHA256": "42ce1f714cae4d3327bfdd0a02423d876ec12a907e0dab974eedcdc861dbf7a7",
+    "checkpoint_file_SHA256": "fdf8d51c7db5e31938300642b1bebce7f28592a2adefafc931cb8c21a8395517",
+    "no_forced_dtype_cast": true,
+    "elements": 938193024
+  },
+  "post_pytest_control_flow_evidence": {
+    "runner_SHA256": "5e74c7a7c753c58786b8f984baa44f5a7d18bc0e9617a60c3f98616ccf4442ef",
+    "official_source_byte_assert_line": 82,
+    "same_core_and_fallback0_assert_line": 84,
+    "uuid_exception_line": 85,
+    "exception": "AttributeError: '_DeviceProps' object has no attribute 'uuid'",
+    "same_core_and_fallback0_provenance": "reaching line85 traceback proves preceding line84 assertion completed; not an emitted runtime JSON",
+    "candidate_fallback_count": 0,
+    "raw_official_runtime_receipt_written": false,
+    "synthetic_replacement_raw_receipt_created": false,
+    "FA2_total_hits": null,
+    "FA2_hits_not_measured_or_claimed": true,
+    "raw_after_core_dictionary_persisted": false,
+    "later_line86_and_line89_not_reached": true
+  },
+  "L1_scope": "Only unchanged official SDK/HF decoded-text equality; both are empty. No answer-quality/Native-equivalence/numerical acceptance.",
+  "L1_official_assertion_passed": true,
+  "L2_granted": false,
+  "L3_granted": false,
+  "L4_granted": false,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "installable_core_commit": null,
+  "additional_cuda_l1_count_delta": 1,
+  "L2_L3_L4_and_full_node_delta": 0,
+  "HF35_is_distinct_node_and_not_recounted": true,
+  "raw_archive_manifest": {
+    "files": [
+      {
+        "file": "admit.log",
+        "bytes": 5009,
+        "sha256": "31f7c8e66ac63e817d8bf0847795dac6ae4c91e3df1b013c4303e4a7a760bd47"
+      },
+      {
+        "file": "allocation.json",
+        "bytes": 207,
+        "sha256": "6c0997f6b91c4bfade11b5991a8bbf63e68697f260e99e7978b53dc936a4b1b1"
+      },
+      {
+        "file": "batch.log",
+        "bytes": 664,
+        "sha256": "5b5dd9ed0654b74d394cc572836dddd88870385a3a12ed5a7d609314c3929b2b"
+      },
+      {
+        "file": "compiled-cache.sha256",
+        "bytes": 238,
+        "sha256": "c705a9fa7861873a507e11d0be08ecbd1e2b220e997f0aa5a163ed92ae1ad1c6"
+      },
+      {
+        "file": "compiled-cache.tar.gz",
+        "bytes": 30627808,
+        "sha256": "9f5d8074b95d31119aedc9e595be70d448bcb7a999f3012ccf45db3380d759fd"
+      },
+      {
+        "file": "devices.csv",
+        "bytes": 166,
+        "sha256": "ba63b7b4e5c8216833b4f56bfe0bc6286fe4c68beb1afafcb5831817755af1ff"
+      },
+      {
+        "file": "exit-status.txt",
+        "bytes": 2,
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      {
+        "file": "loaded-checkpoint-value-verification.json",
+        "bytes": 195518,
+        "sha256": "a24d27c8e1e4bf5bc5ef535076a3552080a5a9febf54ef82988e310020834674"
+      },
+      {
+        "file": "media-proxy.log",
+        "bytes": 176,
+        "sha256": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b"
+      },
+      {
+        "file": "media-proxy.port",
+        "bytes": 6,
+        "sha256": "65e742f0d45b0b60b9a2a31ed45f7376bdae2877bd4b28a33818421f85e05b00"
+      },
+      {
+        "file": "model-device-audit.json",
+        "bytes": 604,
+        "sha256": "0b75119255eb2cc2b643636c7b19b68bcc02f0ff443059e4971523d0912b467b"
+      },
+      {
+        "file": "new-source-device-admission.json",
+        "bytes": 2908,
+        "sha256": "716f47c8a343872dd633ae30af210fa9e03bcdb1e8ea46a7b71388f730b6e496"
+      },
+      {
+        "file": "official-original.log",
+        "bytes": 30084,
+        "sha256": "47978c75bab4cc35d8d7950cd8d9332b6d104a97f67408d7b95ff42d3f91bf37"
+      },
+      {
+        "file": "official-original.xml",
+        "bytes": 328,
+        "sha256": "51ec698497ac6cb17239c90e3454985966d5132db70d1c59762ba88c2c8b281b"
+      },
+      {
+        "file": "official-source.py.txt",
+        "bytes": 64574,
+        "sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0"
+      },
+      {
+        "file": "sacct-final.txt",
+        "bytes": 441,
+        "sha256": "a6de7531782ab85c4f1abfc324b413ff7b8a9722203b819c7f1ce957765e86b3"
+      },
+      {
+        "file": "slurm-job.txt",
+        "bytes": 1801,
+        "sha256": "e62de9e27c7e75546c358f5d370b0d218ce7ed51325b9fa30cf97fcd3a6ab2c0"
+      },
+      {
+        "file": "tensor-contract-CUDA.log",
+        "bytes": 2941,
+        "sha256": "ecc9543dbccf9827d92cdb0e353903f32a8b250b772dddb1ea9694d7d003978f"
+      },
+      {
+        "file": "tensor-contract-CUDA.xml",
+        "bytes": 368,
+        "sha256": "9878c72bd15c194785f070f9e72602b10ad0bd3c4b2f13183a2419884cc701d2"
+      },
+      {
+        "file": "verified-CUDA13-loader.json",
+        "bytes": 1951,
+        "sha256": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+      }
+    ],
+    "total_bytes": 30935794,
+    "official_credit": false
+  },
+  "locally_present_original_files_SHA256": {
+    "admit.log": "31f7c8e66ac63e817d8bf0847795dac6ae4c91e3df1b013c4303e4a7a760bd47",
+    "allocation.json": "6c0997f6b91c4bfade11b5991a8bbf63e68697f260e99e7978b53dc936a4b1b1",
+    "batch.log": "5b5dd9ed0654b74d394cc572836dddd88870385a3a12ed5a7d609314c3929b2b",
+    "devices.csv": "ba63b7b4e5c8216833b4f56bfe0bc6286fe4c68beb1afafcb5831817755af1ff",
+    "exit-status.txt": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "loaded-checkpoint-value-verification.json": "a24d27c8e1e4bf5bc5ef535076a3552080a5a9febf54ef82988e310020834674",
+    "media-proxy.log": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b",
+    "model-device-audit.json": "0b75119255eb2cc2b643636c7b19b68bcc02f0ff443059e4971523d0912b467b",
+    "new-source-device-admission.json": "716f47c8a343872dd633ae30af210fa9e03bcdb1e8ea46a7b71388f730b6e496",
+    "official-original.log": "47978c75bab4cc35d8d7950cd8d9332b6d104a97f67408d7b95ff42d3f91bf37",
+    "official-original.xml": "51ec698497ac6cb17239c90e3454985966d5132db70d1c59762ba88c2c8b281b",
+    "slurm-job.txt": "e62de9e27c7e75546c358f5d370b0d218ce7ed51325b9fa30cf97fcd3a6ab2c0",
+    "tensor-contract-CUDA.log": "ecc9543dbccf9827d92cdb0e353903f32a8b250b772dddb1ea9694d7d003978f",
+    "tensor-contract-CUDA.xml": "9878c72bd15c194785f070f9e72602b10ad0bd3c4b2f13183a2419884cc701d2",
+    "verified-CUDA13-loader.json": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e"
+  },
+  "coverage_review_status": "RECOMMEND_SCOPED_L1_ONLY_INDEPENDENT_REVIEW_COMPLETE",
+  "historical_failures_preserved": true,
+  "job_failure_preserved": true,
+  "candidate_HF_empty_text_evidence": "Derived from unchanged response==response2 assertion passing with SDK empty text; HF raw generation IDs were not independently recorded.",
+  "candidate_HF_raw_generated_ids": null,
+  "independent_review_SHA256": "fad21eebff0499e44a110a4354a41af45806d3074d526e68d6b1529a97728618",
+  "SDK_inputs_direct_log_comparison": {
+    "candidate_token_count": 1297,
+    "Native_token_count": 1297,
+    "complete_ID_lists_exact_equal": true,
+    "canonical_JSON_tokenlist_SHA256_each": "dc6981c3ecb84d5daee1e511457af4b9e3a54f8576cf94c34cb07fa00b2ac99e",
+    "Native_generated_tokenlist_SHA256": "14dcdc031784835530fe869239c70b2a30893fb05e1ad394039d0d70aab559a4",
+    "candidate_generated_tokenlist_SHA256": "580af853441f1d705732a492fe363f022bdd177c37d2b8f82035cbdf9a604b8c",
+    "input_ID_equality_is_not_pixel_or_tensor_L2": true
+  },
+  "Native_reference_evidence": {
+    "Step": "248972.0",
+    "JUnit": {
+      "tests": 1,
+      "passed": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_seconds": 15.863,
+      "testcase_seconds": 8.678,
+      "SHA256": "cebcb3a1448660612d21ae076615963898952eb1aabdad40bdb35f813fcbc87c"
+    },
+    "runtime_receipt_SHA256": "3fc6ad8158f8f878400ee8850a761e5ca8f04ed728feebc331d7f19fad7a7e07",
+    "console_SHA256": "ae221f56d926b9034184001d07dcc7ce3acdad17e5915f8f8e13c0b1825a1bd2",
+    "generated_SDK_token_count_including_EOS": 90,
+    "first_token_ID": 785,
+    "last_token_ID": 151645,
+    "output": "Nonempty kitten image description; differsfromcandidateempty",
+    "same_original_template_equality_assertion_passed": true,
+    "not_new_execution": true
+  },
+  "FA2_evidence_boundary": {
+    "loader_receipt_SHA256": "7092fbada896ba8676846598504de1e953613d7151260fe9ab1061cde1f8882e",
+    "loader_actual_currentcore_ABI_verified": true,
+    "low_ELF_SHA256": "148351e6634a325bbb23e7301707d3996fa5eacc7ff05049f21c981c900f4ec1",
+    "packed_ELF_SHA256": "694d49de9dc147baba0ef44b7523c27edaf8e623d447cf93742ec83cfc6007ed",
+    "total_forward_hits": null,
+    "total_misses": null,
+    "total_casts": null,
+    "total_stats_not_captured": true,
+    "no_hits_or_all_native_path_claim": true,
+    "does_not_block_narrow_original_text_equality_L1": true
+  },
+  "archive_verification_scope": {
+    "files": 20,
+    "bytes": 30935794,
+    "manifest_SHA256": "e17d7370a311ecf118cc0fc7b162ef46c308dfe2c76408403e1e186c04f21281",
+    "parent_confirmed_full_archive_two_reads": true,
+    "reviewer_independently_verified_local_selected_files": 15,
+    "full_archive_not_mirrored_to_Mac": true
+  }
+}

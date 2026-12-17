@@ -1,0 +1,147 @@
+--- a/python/jittor/nn/functional/matrix.py
++++ b/python/jittor/nn/functional/matrix.py
+@@ -580,6 +580,32 @@
+     return kernel(a, b, trans_a, trans_b)
+ 
+ 
++def _cuda_fp32_dense_operand(x, transposed):
++    """Represent an owned column-dense operand through its contiguous alias.
++
++    The legacy BLAS factory otherwise makes a row-major copy. Re-expressing
++    the same storage with the inverse transpose flag preserves the caller's
++    physical GEMM layout, without choosing a BLAS algorithm or copying data.
++    """
++    rows, cols = map(int, x.shape)
++    if rows <= 1 or cols <= 1 or x._storage_is_contiguous():
++        return x, transposed
++    if tuple(x._storage_strides()) != (1, rows):
++        return x, transposed
++    alias = x._storage_permute([1, 0])
++    assert alias._storage_is_contiguous()
++    return alias, not transposed
++
++
++def _cuda_fp32_transpose_chain(x):
++    """Keep the live view history while composing terminal 2-D transposes."""
++    transposed = False
++    while x._is_last2_transpose_view():
++        x = x._transpose_view_source()
++        transposed = not transposed
++    return x, transposed
++
++
+ def _transpose_base_last2(x):
+     query = getattr(x, "_is_last2_transpose_view", None)
+     if query is not None and query():
+@@ -707,12 +733,20 @@
+             b_base = _transpose_base_last2(b)
+             aa = a_base if a_base is not None else a
+             bb = b_base if b_base is not None else b
+-            fast = _matmul_2d_cublas(
+-                aa,
+-                bb,
+-                1 if a_base is not None else 0,
+-                1 if b_base is not None else 0,
+-            )
++            trans_a, trans_b = a_base is not None, b_base is not None
++            # Only the approved highest-precision CUDA FP32 relay. AMP,
++            # other devices/dtypes and batched contractions keep their routes.
++            if (aa.dtype == bb.dtype and _jittor_dtype_name(aa.dtype) == "float32"
++                    and not _amp_retypes_output_to_half()
++                    and jt.core.float32_precision_state()[0] == "highest"
++                    and select_kernel("matmul", aa, bb, trans_a, trans_b) is _cublas_matmul):
++                from jittor._runtime.dispatch import dispatch_context
++                if dispatch_context(aa, bb).backend == "cuda":
++                    aa, trans_a = _cuda_fp32_transpose_chain(a)
++                    bb, trans_b = _cuda_fp32_transpose_chain(b)
++                    aa, trans_a = _cuda_fp32_dense_operand(aa, trans_a)
++                    bb, trans_b = _cuda_fp32_dense_operand(bb, trans_b)
++            fast = _matmul_2d_cublas(aa, bb, trans_a, trans_b)
+             if fast is not None:
+                 return _keep_operand_grads(a, b, aa, bb, fast)
+         if len_a >= 3 and len_a == len_b:
+--- a/python/jittor/compat/torch/installers/numerical/linalg.py
++++ b/python/jittor/compat/torch/installers/numerical/linalg.py
+@@ -175,7 +175,11 @@
+         # These transposes make the buffers column-major for cuBLAS.
+         a_col = triangle.transpose(-2, -1).contiguous()
+         b_col = B.transpose(-2, -1).contiguous()
+-        result = column_solve(a_col, b_col, upper, True).transpose(-2, -1).contiguous()
++        result = column_solve(a_col, b_col, upper, True).transpose(-2, -1)
++        # Preserve the column-major CUDA FP32 inference solution. Forcing
++        # row-major storage changes the reduction layout of later GEMMs.
++        if dtype_name(A.dtype) != "float32" or out is not None:
++            result = result.contiguous()
+     else:
+         from jittor.linalg.solving import _solve_triangular
+         if left:
+--- a/python/jittor/nn/functional/activation.py
++++ b/python/jittor/nn/functional/activation.py
+@@ -4,7 +4,7 @@
+ import numpy as np
+ 
+ import jittor as jt
+-from jittor._runtime.dispatch import try_dispatch
++from jittor._runtime.dispatch import dispatch_context, try_dispatch
+ from jittor.nn.functional._layout import channels_last_source
+ 
+ from ... import _arg_policy
+@@ -324,6 +324,21 @@
+     return jt.sigmoid(x)
+ 
+ 
++class _CudaSiluOpmath(jt.Function):
++    def execute(self, x):
++        self.x = x
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            wide = x.float32()
++            return (wide / (1 + (-wide).exp())).cast(x.dtype)
++
++    def grad(self, dy):
++        # The native opmath derivative stays finite when exp(-x) overflows.
++        with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++            wide = self.x.float32()
++            sigmoid = wide.sigmoid()
++            return (dy.float32() * (sigmoid * (1 + wide * (1 - sigmoid)))).cast(self.x.dtype)
++
++
+ def silu(x, inplace=False):     # inplace: accepted for torch/mmcv compat, ignored
+     r''' Applies the element-wise function:
+ 
+@@ -351,10 +366,15 @@
+     fast = try_dispatch("nn.silu", x, inplace=inplace)
+     if fast is not None:
+         return fast
+-    if _jittor_dtype_name(x.dtype) in ("float16", "bfloat16"):
+-        # SiLU rounds once at its public boundary. A narrow sigmoid followed
+-        # by a narrow multiply adds a rounding step absent from the opmath
+-        # implementation. Keep native AD connected through the widening cast.
++    dtype_name = _jittor_dtype_name(x.dtype)
++    if dispatch_context(x).backend == "cuda":
++        if dtype_name in ("float16", "bfloat16"):
++            return _CudaSiluOpmath.apply(x)
++        if dtype_name == "float32":
++            # SiLU is not an autocast-to-half operation for FP32 inputs.
++            with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
++                return x * x.sigmoid()
++    if dtype_name in ("float16", "bfloat16"):
+         dtype = x.dtype
+         with jt.flag_scope(amp_reg=jt.amp_flags.disabled):
+             wide = x.float32()
+--- a/src/bindings/pyjt/py_module_call.cc
++++ b/src/bindings/pyjt/py_module_call.cc
+@@ -566,6 +566,14 @@
+         }
+     }
+     if (kernel_op_registered(relu ? "nn.relu" : "nn.silu")) return nullptr;
++    // Share the validated CUDA SiLU opmath/autocast boundary with Python.
++    const bool cuda_input = v->placement.explicit_backend
++        ? v->placement.device.backend == BackendId::Cuda
++        : runtime_flag_use_cuda() && accelerator_backend_id() == BackendId::Cuda;
++    if (silu && cuda_input && (v->dtype() == ns_float16 || v->dtype() == ns_bfloat16
++            || (v->dtype() == ns_float32 && (amp_reg || auto_mixed_precision_level))))
++        return nullptr;
++
+     static auto make_unary_mc = op_constructor<VarPtr, Var*, NanoString>("unary");
+     if (relu) return wrap_like_input(x, make_unary_mc(v, ns_relu));
+     // `x.sigmoid()` is the native unary unless a kernel is registered for it.

@@ -1,0 +1,20 @@
+{
+  "files": {
+    "LM-call-inputs_embeds": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r15-layer-boundaries/job-259700/native-layers/LM-call-inputs_embeds.npy",
+      "sha256": "cff33d0a0df2406f5b43962997d302be3e6b4ea1ba8e2ec71e3b2190ec47d51c"
+    },
+    "LM-call-attention_mask": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r15-layer-boundaries/job-259700/native-layers/LM-call-attention_mask.npy",
+      "sha256": "f517fa0f7f8f61500c792ad9510ed9bc264023dcad324cc35ea04ef1ddda5f6e"
+    },
+    "LM-call-position_ids": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r15-layer-boundaries/job-259700/native-layers/LM-call-position_ids.npy",
+      "sha256": "abcb3e021521f3474e8b834482800371b801e746da07b520381c57fd3c7b7b19"
+    }
+  },
+  "original_native_reference": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/got-ocr-hf-extra-20261212/r15-layer-boundaries/job-259700/native-layers",
+  "source_step": "259700.0",
+  "diagnostic_only": true,
+  "official_acceptance_credit": false
+}

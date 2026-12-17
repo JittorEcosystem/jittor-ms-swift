@@ -1,0 +1,80 @@
+{
+  "node_id": "tests/train/test_cls.py::test_bert",
+  "Step": "269473.0",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "terminal": true,
+  "Native_L1_pass": false,
+  "Native_L3_pass": false,
+  "Candidate_L1_pass": true,
+  "Candidate_L3_pass": true,
+  "Native_accepted_stages_reused": "263929.0",
+  "whole_node_complete": false,
+  "L2_pass": false,
+  "L4_pass": false,
+  "A_complete": 43,
+  "A_remaining": 65,
+  "archive_files_verified": 20,
+  "archive_bytes_verified": 5395674,
+  "original_executed": 1,
+  "original_skips": 0,
+  "global_step": 248,
+  "training_microsteps": 990,
+  "actual_Adam_steps": 244.0,
+  "AMP_skips_observed": 4.0,
+  "optimizer_parameter_states": 138,
+  "peak_allocated_bytes_scheduling_only": 8024319488,
+  "peak_reserved_bytes_scheduling_only": 9911140352,
+  "FP32_parameters_FP16_AMP": true,
+  "parameter_elements": 149606402,
+  "GC_layers": 22,
+  "all5_checkpoint_integrity": [
+    {
+      "global_step": 50,
+      "model_tensors": 138,
+      "model_elements": 149606402,
+      "optimizer_leaves": 576,
+      "receipt_SHA256": "de0f97f3aee39ff37f95f58a79a5e1b48427e426f7757733b06458ccff4bbe1a"
+    },
+    {
+      "global_step": 100,
+      "model_tensors": 138,
+      "model_elements": 149606402,
+      "optimizer_leaves": 576,
+      "receipt_SHA256": "1ac45387cd4511c15016ad6e449047e2cee6d0d568eb773690e8c7b559c2789f"
+    },
+    {
+      "global_step": 150,
+      "model_tensors": 138,
+      "model_elements": 149606402,
+      "optimizer_leaves": 576,
+      "receipt_SHA256": "8dfde063745d838977509f3b977c44b44855c6bbae9ce9bf92033d6dcae3f037"
+    },
+    {
+      "global_step": 200,
+      "model_tensors": 138,
+      "model_elements": 149606402,
+      "optimizer_leaves": 576,
+      "receipt_SHA256": "8315381e1360268c94252c3ab6e0c960b376f05ba0be382060435a4982ffa362"
+    },
+    {
+      "global_step": 248,
+      "model_tensors": 138,
+      "model_elements": 149606402,
+      "optimizer_leaves": 576,
+      "receipt_SHA256": "39554e5e004ad64af7c5640b7307b3aeabd26ee3d267b0f22ab2ef69d4f94f6c"
+    }
+  ],
+  "last_checkpoint_original_inference_CUDA_samples": 20,
+  "observer_SHA256": "009975dcad9e098a7c935cd3711dd62cf6261992ce4a0736d92a0ce2356099a9",
+  "JUnit_SHA256": "798d6443a39ca519603ff2ad34576ea22605b6fe63449e45ba0f444f5aa5a3b2",
+  "next": "Reuse Native263929 and Candidate verified L1/L3; retain separate L2/L4 missing stages and no whole-node award",
+  "archive_transport_verified": true,
+  "transport_SHA256": "9a852972a31951e7badc744fcb07e4a2c282693147dcca0236f78dc0a34f8d66",
+  "transport_bytes": 404152,
+  "actual_attention": "sdpa",
+  "candidate_source_baseline": "9896a64404ed52118a3f80b21935e9341c525e11",
+  "fallback_count": 0
+}

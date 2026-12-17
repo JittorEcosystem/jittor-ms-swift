@@ -1,0 +1,64 @@
+{
+  "source_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_commit": "507742d6c03fcad9a8609d078811dc5c4f7eea00",
+  "nodes": [
+    "tests/megatron/test_ray_gkd.py::test_collate_padding_free_offbyone_single_token",
+    "tests/megatron/test_ray_gkd.py::test_collate_padding_free_drops_empty_placeholder",
+    "tests/megatron/test_ray_gkd.py::test_collate_non_padding_free_stacks_on_batch_dim",
+    "tests/megatron/test_ray_gkd.py::test_collate_opsd_keeps_teacher_length_not_student_target"
+  ],
+  "reused_original_Steps": {
+    "Native": "190689.43",
+    "Jittor": "190689.49"
+  },
+  "GPU_count": 0,
+  "device": "cpu_host",
+  "applicable_stages": {
+    "L1": "PASS unchanged original pytest3phases each",
+    "L2": "PASS exact16CPU tensors shape dtype values",
+    "L3": "N/A no training/state/checkpoint",
+    "L4": "N/A original functional CPU units have no specified performance benchmark/threshold"
+  },
+  "Native_batch_exit1_preserved": "Fifth concat node FAILED; only four individually passed nodes accepted",
+  "recipe_versions_match": {
+    "ms-swift": "4.5.2",
+    "transformers": "4.56.2",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "trl": "0.26.2",
+    "msgspec": "0.19.0",
+    "numpy": "1.26.4",
+    "pyarrow": "19.0.1",
+    "datasets": "3.6.0"
+  },
+  "source_before_after_and_cross_runtime_match": true,
+  "fallback_before_after": [
+    0,
+    0
+  ],
+  "tensor_records_matched": 16,
+  "files": {
+    "oracle-cpu5-device-trace.jsonl": {
+      "SHA256": "810f9e99ec31bda2284d995bcba9deda174a195c487722cc08e3c466ea68b178",
+      "bytes": 258353
+    },
+    "oracle-cpu5.json": {
+      "SHA256": "f55a5dba2022bb9bc31aa1333c2958ac0d913ea9134847539d52e2055c140047",
+      "bytes": 112490
+    },
+    "candidate-cpu4-device-trace.jsonl": {
+      "SHA256": "4e63f1a747b94aca11af0a306c011968d02da6b352e81b1843a260953e0274f0",
+      "bytes": 255486
+    },
+    "candidate-cpu4.json": {
+      "SHA256": "4432c8c595160ec92e2e5dd4080abc655092977d3799600f0959a530bc842672",
+      "bytes": 111146
+    }
+  },
+  "new_runs": 0,
+  "CPU_before": 8,
+  "CPU_after": 12,
+  "CPU_total": 22,
+  "CPU_remaining_after": 10,
+  "GPU_counts_unchanged": true
+}

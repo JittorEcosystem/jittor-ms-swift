@@ -1,0 +1,59 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_source": "851c9577781153dc8fadbba104b98cdc11bec8dd",
+  "nodes": [
+    {
+      "node_id": "tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection",
+      "passed": true,
+      "original_state_comparisons": 346,
+      "independent_operand_pairs": 692,
+      "bitwise_equal_pairs": 692,
+      "control": "genuine native full202base and144adapter state"
+    },
+    {
+      "node_id": "tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype",
+      "passed": true,
+      "original_state_comparisons": 274,
+      "independent_operand_pairs": 548,
+      "bitwise_equal_pairs": 548,
+      "control": "genuine native full202base and72adapter state"
+    },
+    {
+      "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok",
+      "passed": true,
+      "original_state_comparisons": 432,
+      "independent_operand_pairs": 864,
+      "passed_operand_pairs": 864,
+      "bitwise_equal_pairs": 576,
+      "max_abs_difference": 5.960464477539063e-08,
+      "rtol": 1e-05,
+      "atol": 1e-08,
+      "control": "first random base202 before prepare;random LoRAA/B144 only;all72derivedDoRA magnitudes computed independently,never replayed;originalBzero precondition checked"
+    }
+  ],
+  "fallback": 0,
+  "L1": "all original CUDA setup/call/teardown passed;previous configured L1 reused without double counting",
+  "L2": "all2104 original complete actual-dtype operands independently pass;original models,dtypes,algorithm and assertions unchanged",
+  "L3": "N/A originals have no optimizer trajectory",
+  "L4": "N/A originals have no performance requirement",
+  "tool_sha256": {
+    "run_gpu_fixture.py": "b25002ea0130799e1df05eda8c04de3cd92240b5ec747586cdb7200637a748bd",
+    "compare.py": "1245cb38171817e743a03fe70e5296ac5ff596760469349a4e6e9da513035ac1"
+  },
+  "accepted_C": {
+    "cuda": 30,
+    "cpu_host": 63,
+    "unique": 93,
+    "scope": 101,
+    "gpu_applicable": 33,
+    "gpu_missing": 3,
+    "official_skip": 5
+  },
+  "remaining_gpu_nodes": [
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16",
+    "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit"
+  ],
+  "runtime_release": "DraftPR3 public851c source;complete smoke pending;default pin unchanged",
+  "whole_C_goal_complete": false
+}

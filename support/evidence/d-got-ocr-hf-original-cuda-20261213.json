@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "node_id": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+  "upstream_commit": "ff512877",
+  "owner": "D extra single case;originally F",
+  "result": "passed",
+  "acceptance_level": "L1 original official CUDA",
+  "recorded_profile": true,
+  "default_installation_certified": false,
+  "candidate": {
+    "passed": true,
+    "node_id": "tests/test_align/test_template/test_vision.py::test_got_ocr_hf",
+    "scope": "Original official CUDA L1 only; diagnostics are not full-model L2/gradient/L4 acceptance",
+    "candidate_step": "260907.0",
+    "actual_gpus": 1,
+    "GPU_UUID": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "node": "cscg-qh04",
+    "native_original_step_reused": "248066.0",
+    "original_max_tokens": 128,
+    "original_assertion_characters": 200,
+    "original_assertion_exact": true,
+    "original_input_tokens": 289,
+    "actual_input_ids_bitwise_native": true,
+    "model_parameters_cuda_BF16": 471,
+    "backend_fallback": 0,
+    "frozen_LM_diagnostic_passed": true,
+    "CPU_meta_contract_passed": true,
+    "preprocessing": "Fixed Native Torch CPU uint8 antialiased bicubic resize bridge;zero GPU",
+    "candidate_model_mathematics": "Jittor CUDA",
+    "core": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17",
+    "source_identity_sha256": "3cb92587b1e0dfbd7d26634ed6c698a3b11edccdfaa2f21502e7b560af1001e9",
+    "junit_sha256": "04d845bd44491547c294610311c6b9ca45b3f1970f9d65d3af1a6f0bfc5f250f",
+    "actual_prefix_sha256": "f13ef1d9f0542385d69a66d9c880379db5d799b92495bc89b3c37e7f33d95678"
+  },
+  "native": {
+    "Native_step": "248066.0",
+    "junit_tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_GPUs": 1,
+    "original_200_character_prefix_in_raw_console": true,
+    "expected_characters": 200,
+    "media_SHA": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+    "torch_version": "2.13.0+cu130",
+    "model_bfloat16_cuda0_in_raw_console": true
+  },
+  "upstream_identity": {
+    "passed": true,
+    "upstream_snapshot": "ff512877",
+    "canonical_test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "recorded_import_overlay_sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5",
+    "case_and_helper_AST_identical": true,
+    "function_AST_sha256": {
+      "_infer_model": "b85fec7afe36597039ed151efaea78c0517b485de2db54e1231df025c8b26ec3",
+      "test_got_ocr_hf": "9d3950766b73dfaa635a38b6a944320ad2caefd54e7bb495b4454b2fb30ffd4f"
+    },
+    "actual_generated_tokens": 128,
+    "max_tokens_unchanged": 128,
+    "import_overlay_scope": "Only current Swift import entry;original case and helper AST identical"
+  },
+  "assets": {
+    "passed": true,
+    "GPU_used": 0,
+    "recorded_utc": "2026-12-13T03:16:00.285675+00:00",
+    "model_assets": {
+      "model.safetensors": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/model.safetensors",
+        "bytes": 1121114488,
+        "sha256": "6175ac7868a4e75735f5d59f78c465081ad3427eb4f312d072a0f1d16b333ba4"
+      },
+      "config.json": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/config.json",
+        "bytes": 608,
+        "sha256": "cbe8aacd6cd84a2d58eafcd0045c6ac40e02e3a448f24b8cee51cc81d8bdccf2"
+      },
+      "tokenizer.json": {
+        "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/GOT-OCR-2.0-hf/ec631d1955d459df12aada5b64ae21fd846d058d/tokenizer.json",
+        "bytes": 18702549,
+        "sha256": "36b382a3c48c9a143c30139dac6c8230ddfb0b46a3dc43082af6052abe99d9de"
+      }
+    },
+    "image": {
+      "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-f/private-assets/got-ocr-hf-media/ocr.png",
+      "sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+      "bytes": 626604
+    },
+    "original_assertion_characters": 200,
+    "original_source_head": "5562a754f173e8fcae62299413b9e8fa0e249517",
+    "official_snapshot": "ff512877",
+    "test_overlay_sha256": "467dd7091511b11f07860dd8d0eb9c21f831f3d46f324517715d5760c24ecdf5"
+  },
+  "source_profile": {
+    "manifest": "support/replay/D-got-ocr-hf-original-20261213/manifest.json",
+    "complete_source_snapshot_sha256": "ea012fc0907d3600fcbcdcf4c51cbe2c6e0f788d829a14758a6f3da79cd41c36",
+    "source_overrides": 11,
+    "meta_repair_changed_files": 3
+  },
+  "functional_contract": {
+    "max_tokens": 128,
+    "input_tokens": 289,
+    "actual_generated_tokens": 128,
+    "original_assertion_characters": 200,
+    "exact_original_prefix": true,
+    "parameter_devices": {
+      "cuda:0": 471
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 471
+    },
+    "fallback": 0
+  },
+  "preprocessing": {
+    "backend": "Fixed Native Torch CPU uint8 bicubic antialiased resize",
+    "GPU_used": 0,
+    "candidate_model_math": "Jittor CUDA"
+  },
+  "diagnostics": {
+    "CPU_meta_contract_passed": true,
+    "CPU_context_cases_exact": 15,
+    "HF_nonpersistent_RoPE_restored": true,
+    "frozen_input_RMS_and_QKV_exact": true,
+    "frozen_RoPE_cos_sin_exact": true,
+    "frozen_first_token_restored": 102335,
+    "official_acceptance_credit": false
+  },
+  "prior_D_scope": {
+    "collected": 25,
+    "GPU_fully_accepted": 20,
+    "CPU_host_retained": 5,
+    "unchanged": true
+  },
+  "not_claimed": [
+    "Default installation support",
+    "Full-model L2",
+    "Gradient or training coverage",
+    "L4 or a performance threshold"
+  ],
+  "raw_evidence": "support/replay/D-got-ocr-hf-original-20261213/evidence/candidate-260907",
+  "publication_note": "Raw runtime audits were captured before publication. Main commit/readback is recorded after push in the independent D group ledger;this document asserts the original CUDA L1 result only."
+}

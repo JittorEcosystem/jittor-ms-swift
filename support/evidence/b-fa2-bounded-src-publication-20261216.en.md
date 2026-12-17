@@ -1,0 +1,9 @@
+# Bounded explicit-SRC FA2 publication synchronization (2026-12-16)
+
+The public core repair merged through [PR18](https://github.com/King-Wood-Shen/jittor/pull/18) into cuda commit `0d92c923943ac3887c3dc9ccfe2ee5133bb3eb5d`, tree `f178eb2efc4e3f3eb6334503459e12413bef88b3`. This records existing acceptance and publication identity only. Downstream dependency pins, default-install certification, complete official Swift node counts and unique L1 counts are unchanged.
+
+Reuse the two formal Jittor/compat nodes from `268225.0`: BF16 head64/head128 with `[1,2,8,D]`, original forward and q/k/v gradient assertions at .03/.03, JUnit 2 passed and zero skipped. They are not new official Swift nodes.
+
+On one RTX 4090, `268806.0` exercised eight explicit official-SRC BF16 forward geometries with head64/128 in three independent processes: launch-observation preload disabled, enabled, and restored, totaling 24 executions. Independent float64 references from actual QKV have zero values outside .03/.03 and maximum absolute error 0.006955146789550781. Saved arrays have 80 cross-phase bitwise comparisons. Actual q1 long-k dispatch records split-K>1 plus combine without heuristic override; coverage includes non-square lower-right causal, noncausal controls and asymmetric windows. Fallback is zero. This does not retroactively certify old HF full-model dispatch, nor backward on the eight private geometries.
+
+The scope is restricted to those BF16 head dimensions and actual geometries. It excludes all-shape/dtype claims, all six external APIs, full-model L2, training L3 and performance L4. Earlier failures and incomplete stages remain retained. See [structured evidence](b-fa2-bounded-src-publication-20261216.json) for identities and hashes. Raw logs, assets, caches and bound loader receipts stay outside the repository.

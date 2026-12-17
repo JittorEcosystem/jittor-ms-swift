@@ -1,0 +1,54 @@
+{
+  "recorded_utc": "2026-12-11T18:01:41.344924+00:00",
+  "group": "D",
+  "official_node_id": "tests/export/test_quant.py::test_reward_model",
+  "ready_to_submit": true,
+  "requested_gpus": 1,
+  "cpu_isa_dispatch": [
+    "AVX512F",
+    "AVX2_FMA"
+  ],
+  "preferred_node": "cscg-qh13",
+  "warm_cache_source_job": "256867",
+  "minimum_allocation_minutes": 210,
+  "expected_peak_bound_GiB": 18,
+  "observed_previous_full_peak_bytes": 12961840640,
+  "expected_total_minutes_for_scheduling": 165,
+  "wall_minutes": 240,
+  "configuration": {
+    "max_length": 32768,
+    "quant_n_samples": 256,
+    "quant_batch_size": 1
+  },
+  "source_files": {
+    "run_reward_rope_efficient_original_full500_scratch_r2_20261212.sbatch": "f83b222f340847b926ff9750a7309586ebb9e87b98ce9d8507a61920de1e4320",
+    "run_reward_rope_efficient_full_step_r2_20261212.sh": "cf4340cb5216a6fd9bf59c9d7ad6994dc0ce114cd2fbc09abd5b2d2f793ade72",
+    "reward_private_math_pytest_plugin_r2_20261212.py": "4a2d6bb847232b2f4cd5db7f662431f5412b59f33d1e4a9c2eb96e5473e8ba50",
+    "reward_private_pow_sdpa_adapter_r2_20261212.py": "1c1400942bb16679b15bfab9ad71835acfe38d7aaf844d3a44f3b51c73c1c39d",
+    "gate_reward_private_math_components_r2_20261212.py": "fa03d6c6df4eed8c55f2005fb8f916516f47672b4590dc1be08a4de0cd3b5970",
+    "verify_reward_original32768_candidate_scratch_export_20261212.py": "f290be6ccd74167c4ca781cb65dd09e9c925bd4cc7939ce1ed1855eb1f6633c9",
+    "audit_reward_original_full500_scratch_r2_20261212.py": "9e4b18c718c6e4c5daef1db3a300727eea3f342435e38eb4a06a634140de571d",
+    "collect_reward_scratch_export_r2_20261212.py": "379609e68677801f1fa31ca11188a1f254fd4d8ac7bb216a25cd4ff83eaa04df",
+    "reward_sleef_pow_dispatch_20261212.c": "a5d83d54e9801d045d05f32e935030990497ebfed45686ad07244931adc07fd1",
+    "reward_efficient_attention_f16_r2_20261212.cu": "51fc83591d91b682dccc4c02240c6bd4f3e7daf485852bcd8e7333686ca3a718",
+    "efficient-standalone-build-command-r2-20261212.json": "e83c61ef3c2dd91aa7e4521a5da394a4a268cfdb523642710c1aeb376da71ca1",
+    "sleef-standalone-dispatch-linked-20261212.json": "f800cd2e8d00fa9bd4b5fde9d9dbeefd7f685b7acb468dbb041b903759f32cde"
+  },
+  "new_artifact_storage": {
+    "compute_node": "fresh job-specific /tmp export root",
+    "qh00_archive": "/tmp/support-unit-sol-d-reward-exports-20261212",
+    "qh00_archive_free_bytes": 5961468248064,
+    "home_free_bytes": 295698432,
+    "home_minimum_for_evidence_bytes": 67108864
+  },
+  "reused_silu_gate": "256109.0 57 cases on unchanged SiLU source",
+  "source_model_import_preflight": true,
+  "standalone_efficient_step": "256787.0",
+  "gpu_only_checks_remaining": [
+    "real Jittor tensor boundary full original32768 component",
+    "original full exporter",
+    "frozen500 original quality assertions"
+  ],
+  "published_gpu_nodes": 19,
+  "applicable_gpu_nodes": 20
+}

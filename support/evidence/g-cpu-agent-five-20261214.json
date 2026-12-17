@@ -1,0 +1,91 @@
+{
+  "at_utc": "2026-12-14T05:50:30.254074+00:00",
+  "scope": "G balanced-56 exact CPU-only five nodes; original assertion unchanged; no CUDA credit or new GPU work",
+  "source_head": "e2fc9bb1faceba2ae97aedf26603d24bc17de114",
+  "source_file_sha256": "7f87f11a4d876f041b70348d91ed327fcb791d4c83d08fd9024c39174fc1570a",
+  "nodes": [
+    {
+      "node_id": "tests/test_align/test_template/test_agent.py::test_deepseek_v3_1",
+      "junit": "evidence/g-agent-deepseek-v3-1-cpu-original-20261211/official-junit.xml",
+      "junit_sha256": "df46f7e09ffb96a23de1ff0a47ad0bd95a813c4c0d40bc60e600cefc3e633227",
+      "exit_file": "evidence/g-agent-deepseek-v3-1-cpu-original-20261211/exit.txt",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "allocated_gpus": 0,
+      "current_source_function_sha256": "8947985371a744e70c6f7664518065515d5edc6ed20bc1b85377e9a2b97a7d20",
+      "source_applicability": "TransformersEngine load_model=False; no CUDA operation in official test body"
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_agent.py::test_deepseek_v4",
+      "junit": "evidence/g-agent-deepseek-v4-cpu-original-20261211/official-junit.xml",
+      "junit_sha256": "2923f441c572234cf8f704d83378a06fe8fbb4518f2c86599c57e4c085a4c0fa",
+      "exit_file": "evidence/g-agent-deepseek-v4-cpu-original-20261211/exit.txt",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "allocated_gpus": 0,
+      "current_source_function_sha256": "24af4a51aff9e47c2e2e5be01bb2cec6aed846f103090c61285f86ea5516f75d",
+      "source_applicability": "TransformersEngine load_model=False; no CUDA operation in official test body"
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_agent.py::test_glm4_7",
+      "junit": "evidence/g-agent-glm47-cpu-original-20261211/official-junit.xml",
+      "junit_sha256": "b782a769668876326fcd0956a4ab176c99075e5871b52854c093ba6e4cd7629d",
+      "exit_file": "evidence/g-agent-glm47-cpu-original-20261211/exit.txt",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "allocated_gpus": 0,
+      "current_source_function_sha256": "467763dca631ccef004ead545a49651ed8427fd21dea1f31aef41607b76bb004",
+      "source_applicability": "TransformersEngine load_model=False; no CUDA operation in official test body"
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_agent.py::test_seed_oss",
+      "junit": "evidence/g-agent-seed-oss-cpu-original-20261211/official-junit.xml",
+      "junit_sha256": "1960fece430daa27b7a72a5e12630ee1495f0c0a87649ac42e36e048cc7fe7da",
+      "exit_file": "evidence/g-agent-seed-oss-cpu-original-20261211/exit-after-separated-preprocess.txt",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "allocated_gpus": 0,
+      "current_source_function_sha256": "912449c29f2875cc26ac2398f8ecc0e24eebb5d306e45ac8a3f37b4569b9efa3",
+      "source_applicability": "TransformersEngine load_model=False; no CUDA operation in official test body"
+    },
+    {
+      "node_id": "tests/test_align/test_template/test_agent.py::test_standalone_tool",
+      "junit": "evidence/g-standalone-tool-original-cpu-pure-torch-v2-20261210/junit.xml",
+      "junit_sha256": "985249668bc1ea4e444b22e4b467155e381edac0994c72d7e883948057074da9",
+      "exit_file": "evidence/g-standalone-tool-original-cpu-pure-torch-v2-20261210/exit-status.txt",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "allocated_gpus": 0,
+      "current_source_function_sha256": "c61aebef56db60bd7ec6bb08b7727bd0fd6c958c9b8723f14ea63e6132ed33c7",
+      "source_applicability": "TransformersEngine load_model=False; no CUDA operation in official test body"
+    }
+  ],
+  "accepted": 5,
+  "remaining_cpu_nodes": 0,
+  "reused_prior_execution": true
+}

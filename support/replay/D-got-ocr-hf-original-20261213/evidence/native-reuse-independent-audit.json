@@ -1,0 +1,13 @@
+{
+  "Native_step": "248066.0",
+  "junit_tests": 1,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "actual_GPUs": 1,
+  "original_200_character_prefix_in_raw_console": true,
+  "expected_characters": 200,
+  "media_SHA": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+  "torch_version": "2.13.0+cu130",
+  "model_bfloat16_cuda0_in_raw_console": true
+}

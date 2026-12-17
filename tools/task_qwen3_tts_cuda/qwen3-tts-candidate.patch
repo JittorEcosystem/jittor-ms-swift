@@ -1,0 +1,112 @@
+--- a/compat/torch/installers/nn/extra_api.py
++++ b/compat/torch/installers/nn/extra_api.py
+@@ -466,5 +466,5 @@
+-        self.kernel_size = g1(kernel_size)
+-        self.stride = g1(stride)
+-        self.padding = g1(padding)
+-        self.output_padding = g1(output_padding)
+-        self.dilation = g1(dilation)
++        self.kernel_size = (g1(kernel_size),)
++        self.stride = (g1(stride),)
++        self.padding = (g1(padding),)
++        self.output_padding = (g1(output_padding),)
++        self.dilation = (g1(dilation),)
+@@ -473 +473 @@
+-            [in_channels, out_channels // groups, self.kernel_size], dtype="float")
++            [in_channels, out_channels // groups, self.kernel_size[0]], dtype="float")
+@@ -475 +475 @@
+-            fan = (in_channels // groups) * self.kernel_size
++            fan = (in_channels // groups) * self.kernel_size[0]
+@@ -486,2 +486,2 @@
+-            x2, w2, None, (1, self.stride), (0, self.padding),
+-            (0, self.output_padding), self.groups, (1, self.dilation))
++            x2, w2, None, (1, self.stride[0]), (0, self.padding[0]),
++            (0, self.output_padding[0]), self.groups, (1, self.dilation[0]))
+--- a/src/ops/composite/reinterpret_view_op.cc
++++ b/src/ops/composite/reinterpret_view_op.cc
+@@ -87 +87,13 @@
+-    if (dtype_view_shape) {
++    const bool complex_input = x->dtype() == ns_complex64 || x->dtype() == ns_complex128;
++    bool appends_complex_components = complex_input
++        && yshape.size() == x->shape.size() + 1;
++    if (appends_complex_components) {
++        for (uint i=0; i<x->shape.size(); ++i)
++            appends_complex_components &= yshape[i] == x->shape[i];
++    }
++    if (appends_complex_components) {
++        vector<int64> strides(yshape.size(), 1);
++        for (uint i=0; i<x->shape.size(); ++i)
++            strides[i] = x->storage_stride(i) * (x->dsize() / ydsize);
++        y->set_storage_strides(strides);
++    } else if (dtype_view_shape) {
+--- a/nn/functional/complex.py
++++ b/nn/functional/complex.py
+@@ -204,0 +205,2 @@
++    if getattr(jt, "reinterpret_view", None) is not None:
++        return _complex_to_real2_raw(z)
+--- a/compat/torch/installers/numerical/signal.py
++++ b/compat/torch/installers/numerical/signal.py
+@@ -64,6 +64,8 @@
+-    return native_stft(
+-        input, n_fft, hop_length=hop_length, win_length=win_length,
+-        window=window, center=center, pad_mode=pad_mode,
+-        normalized=normalized, onesided=True if onesided is None else onesided,
+-        return_complex=return_complex,
+-    )
++    from jittor import flag_scope
++    with flag_scope(amp_reg=0, amp_level=0):
++        return native_stft(
++            input, n_fft, hop_length=hop_length, win_length=win_length,
++            window=window, center=center, pad_mode=pad_mode,
++            normalized=normalized, onesided=True if onesided is None else onesided,
++            return_complex=return_complex,
++        )
+--- a/compat/torch/grad.py
++++ b/compat/torch/grad.py
+@@ -142,0 +143,14 @@
++    elif p == 2.0:
++        local_sums = []
++        for grad in grads:
++            flat = grad.reshape((-1,))
++            for offset in range(0, int(flat.numel()), 1 << 22):
++                values = flat[offset:offset + (1 << 22)]
++                if "complex" in _jittor_dtype_name(values.dtype):
++                    values = values.abs()
++                values = values.cast(acc_dtype)
++                subtotal = (values * values).sum().reshape((1,))
++                subtotal.sync()
++                local_sums.append(subtotal)
++        local = jt.concat(local_sums).sum() if local_sums else jt.array(0.0).cast(acc_dtype)
++        total = jt.sqrt(_across(local, "sum"))
+--- a/compat/torch/optimizer_adam.py
++++ b/compat/torch/optimizer_adam.py
+@@ -0,0 +1 @@
++import os
+@@ -19,0 +21 @@
++    park_moments = decoupled_weight_decay and os.environ.get("JITTOR_ADAMW_PARK_MOMENTS") == "1"
+@@ -102 +104 @@
+-        if want_fused:
++        if want_fused and not park_moments:
+@@ -146,0 +149,5 @@
++                if park_moments:
++                    if v.location() == "cpu":
++                        _ = v.device_ptr_ready
++                    if m.location() == "cpu":
++                        _ = m.device_ptr_ready
+@@ -152,0 +160,6 @@
++                if park_moments:
++                    p.sync()
++                    m.sync()
++                    v.sync()
++                    m.migrate_to_cpu()
++                    v.migrate_to_cpu()
+--- a/backends/cuda/kernels/cub/cub_where_op.cc
++++ b/backends/cuda/kernels/cub/cub_where_op.cc
+@@ -21,0 +22,2 @@
++#include <thrust/iterator/counting_iterator.h>
++#include <thrust/iterator/transform_iterator.h>
+@@ -94,2 +96,2 @@
+-    cub::CountingInputIterator<To> counting_itr(0);
+-    cub::TransformInputIterator<bool, NonZeroOp<Ti>, Ti*> itr(cond->ptr<Ti>(), NonZeroOp<Ti>());
++    thrust::counting_iterator<To> counting_itr(0);
++    auto itr = thrust::make_transform_iterator(cond->ptr<Ti>(), NonZeroOp<Ti>());

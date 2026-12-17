@@ -1,0 +1,90 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_source": "851c9577781153dc8fadbba104b98cdc11bec8dd",
+  "configuration": "FP32;bothbackends highest matmul precision,matmulTF32=false,cuDNN_TF32=false;original fullmodels/dtype/input/algorithm/officialassertions unchanged",
+  "extra_L2_protocol": "PyTorch2.11 float32 assert_close defaults;explicitly reviewed before these runs",
+  "nodes": [
+    {
+      "node_id": "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection",
+      "passed": true,
+      "independent_operand_pairs": 146,
+      "max_abs_difference": 9.5367431640625e-06,
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    },
+    {
+      "node_id": "tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit",
+      "passed": true,
+      "independent_operand_pairs": 4,
+      "operand_pairs": [
+        {
+          "index": 1,
+          "side": "left",
+          "shape": [
+            1,
+            1000
+          ],
+          "dtype": "float32",
+          "passed": true,
+          "max_abs_error": 1.6689300537109375e-06
+        },
+        {
+          "index": 1,
+          "side": "right",
+          "shape": [
+            1,
+            1000
+          ],
+          "dtype": "float32",
+          "passed": true,
+          "max_abs_error": 1.6689300537109375e-06
+        },
+        {
+          "index": 2,
+          "side": "left",
+          "shape": [],
+          "dtype": "float32",
+          "passed": true,
+          "max_abs_error": 1.52587890625e-05
+        },
+        {
+          "index": 2,
+          "side": "right",
+          "shape": [],
+          "dtype": "float32",
+          "passed": true,
+          "max_abs_error": 1.52587890625e-05
+        }
+      ],
+      "rtol": 1.3e-06,
+      "atol": 1e-05
+    }
+  ],
+  "controls": "actual native72LoRA trainable tensors;ViT exactbasefullstate andthree original ones1x3x224x224 inputs,96newparams for each of twoResTuning variants;only random initialization replayed",
+  "fallback": 0,
+  "L1": "originalsetup/call/teardown passed independently on1RTX4090 perjob;alreadyrecordedL1 notdoublecounted",
+  "L2": "150 original complete operand pairs independently passed",
+  "L3": "N/A:original cases have no gradient/optimizer trajectory assertions",
+  "L4": "N/A:no original performance requirement",
+  "old_failures_retained": "Earlier defaultprecision/uniformrtol1e-5_atol1e-8 crossframework failures retained. New BF16 original save/reload allclose atline172 failed and is notaccepted;extraL2tolerance cannot override originalassertion.",
+  "remaining_gpu_nodes": [
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16"
+  ],
+  "accepted_C": {
+    "cuda": 32,
+    "cpu_host": 63,
+    "unique": 95,
+    "scope": 101,
+    "gpu_applicable": 33,
+    "gpu_missing": 1,
+    "official_skip": 5
+  },
+  "runtime_release": "bounded tested public851csource;fullruntime smoke anddefaultpinunchanged",
+  "whole_C_goal_complete": false,
+  "tool_sha256": {
+    "injection/run_gpu_fixture.py": "befcd3972f4ae93508da58b942c4c7fc975390a6baa0da8044d803ca4a0537ba",
+    "injection/compare.py": "56404e5d9b9cb1fbe27fc030d177366451963c24260064872614a4108c3a1f33",
+    "vit/run_gpu_fixture.py": "a7c9f9c95df40df740df38b454536f09967be12dc2cfb8e3d012dad428769841",
+    "vit/compare.py": "42fb4fbfe008c9173704d032ef63f041c65d6308e40b354fab2f4211050c5ead"
+  }
+}

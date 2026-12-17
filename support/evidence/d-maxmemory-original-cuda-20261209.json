@@ -1,0 +1,327 @@
+{
+  "nodeid": "tests/infer/test_max_memory.py::test_max_memory",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "verdict": "pass_original_two_visible_gpu_interactive_function_under_recorded_private_environment",
+  "job": "251944",
+  "job_elapsed": "00:23:51",
+  "allocated_gpus": 2,
+  "node": "cscg-qh04",
+  "partition": "s1",
+  "original_mapper_ceiling": {
+    "0": "50GB",
+    "1": "5GB"
+  },
+  "original_device_map": "sequential",
+  "actual_placement": "all339 BF16 model parameters and logits on logicalcuda:0; secondGPU has no parameters/recorded forward but candidate NVML context up to400MiB",
+  "scope": "original CLI functional L1 only; no50GB hardware claim or two-GPU compute distribution claim; independent numerical parity/defaultpins not tested; L3/L4 not applicable",
+  "source_sha256": "d8acda1a221314da87547b720ac70bc7c3ccc07a534eb0d21baaea448d59dff3",
+  "candidate_core": "38696f73a830918593b75053b4a59aa160a46508",
+  "candidate_core_patch_sha256": "6fdf2238fe0fa862e9fd7d61fbab21f5f36d724873b76e9dbfcc8baa3bf9c69e",
+  "transformers": "4.48.3",
+  "asset": {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "revision": "16c174980d8a1492910551634b4969e69cdc2444",
+    "job": "251944",
+    "node": "cscg-qh04",
+    "model_path": "/tmp/support-unit-sol-d-maxmemory-251944/assets/Qwen2.5-7B-Instruct-16c17498",
+    "files": [
+      {
+        "file": "model-00001-of-00004.safetensors",
+        "status": 206,
+        "bytes": 3945441440,
+        "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+        "header_bytes": 9368
+      },
+      {
+        "file": "model-00002-of-00004.safetensors",
+        "status": 206,
+        "bytes": 3864726352,
+        "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+        "header_bytes": 11080
+      },
+      {
+        "file": "model-00003-of-00004.safetensors",
+        "status": 206,
+        "bytes": 3864726424,
+        "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+        "header_bytes": 11152
+      },
+      {
+        "file": "model-00004-of-00004.safetensors",
+        "status": 206,
+        "bytes": 3556377672,
+        "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+        "header_bytes": 7232
+      },
+      {
+        "file": "config.json",
+        "bytes": 663,
+        "sha256": "7463bb0ea78315365e6c6b74de4e73bbcc8359dfb0c5a737584e077d42c0b03c"
+      },
+      {
+        "file": "generation_config.json",
+        "bytes": 243,
+        "sha256": "3a8f9087e486054c8a4a08dae2e5a3ba62e23da212b5b8c08bc42cb983c3459f"
+      },
+      {
+        "file": "tokenizer.json",
+        "bytes": 7031645,
+        "sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+      },
+      {
+        "file": "tokenizer_config.json",
+        "bytes": 7305,
+        "sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+      },
+      {
+        "file": "model.safetensors.index.json",
+        "bytes": 27752,
+        "sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028"
+      },
+      {
+        "file": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "file": "merges.txt",
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      }
+    ],
+    "elapsed_s": 501.0745758037083,
+    "scope": "current job private read-only assets; no GPU acceptance"
+  },
+  "phases": {
+    "native": {
+      "step": "251944.0",
+      "junit": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "6.079",
+        "timestamp": "2026-12-09T13:54:57.816766+08:00",
+        "hostname": "cscg-qh04"
+      },
+      "runtime": {
+        "event": "runtime",
+        "elapsed_s": 9.262960781808943,
+        "job": "251944",
+        "step": "0",
+        "node": "cscg-qh04",
+        "torch_origin": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/__init__.py",
+        "torch_version": "2.11.0+cu130",
+        "backend": "native",
+        "visible_gpus": [
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090"
+        ]
+      },
+      "parameter_count": 339,
+      "parameter_dtypes": [
+        "torch.bfloat16"
+      ],
+      "parameter_devices": [
+        "cuda:0"
+      ],
+      "hf_device_map": {
+        "": 0
+      },
+      "terminal": {
+        "event": "terminal",
+        "elapsed_s": 15.565398036967963,
+        "pytest_exit": 0,
+        "loaded": true,
+        "forward_count": 10,
+        "inputs": [
+          "Hello",
+          "exit"
+        ],
+        "text": "Hello! How can I assist you today?",
+        "fallback": null,
+        "peaks": [
+          {
+            "device": 0,
+            "allocated": 15297247744,
+            "reserved": 15420358656
+          },
+          {
+            "device": 1,
+            "allocated": 0,
+            "reserved": 0
+          }
+        ]
+      },
+      "observer": {
+        "slurm_job_id": "251944",
+        "slurm_step_id": "251944.0",
+        "slurm_node_name": "cscg-qh04",
+        "slurm_step_gpus": "0,1",
+        "cuda_visible_devices": "0,1",
+        "scorer_pid": 3140926,
+        "scorer_exit_code": 0,
+        "elapsed_wall_seconds": 17.910207866691053,
+        "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+          "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea": 15170
+        },
+        "tracked_scorer_descendant_pids": [
+          3140926
+        ],
+        "sample_count": 34,
+        "poll_ms": 500,
+        "query_errors": [],
+        "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+        "gpu_accounted_tracked_pids": [],
+        "gpu_accounting_error": null,
+        "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+        "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+      }
+    },
+    "candidate": {
+      "step": "251944.1",
+      "junit": {
+        "name": "pytest",
+        "errors": "0",
+        "failures": "0",
+        "skipped": "0",
+        "tests": "1",
+        "time": "483.577",
+        "timestamp": "2026-12-09T14:01:56.625695+08:00",
+        "hostname": "cscg-qh04"
+      },
+      "runtime": {
+        "event": "runtime",
+        "elapsed_s": 7.763732997234911,
+        "job": "251944",
+        "step": "1",
+        "node": "cscg-qh04",
+        "torch_origin": "/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-d-jittor-reward-cubwhere-20261205/compat/shim/resources/torch/__init__.py",
+        "torch_version": "2.0.2",
+        "backend": "jittor",
+        "visible_gpus": [
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090"
+        ]
+      },
+      "parameter_count": 339,
+      "parameter_dtypes": [
+        "torch.bfloat16"
+      ],
+      "parameter_devices": [
+        "cuda:0"
+      ],
+      "hf_device_map": {
+        "": 0
+      },
+      "terminal": {
+        "event": "terminal",
+        "elapsed_s": 491.5811731889844,
+        "pytest_exit": 0,
+        "loaded": true,
+        "forward_count": 10,
+        "inputs": [
+          "Hello",
+          "exit"
+        ],
+        "text": "Hello! How can I assist you today?",
+        "fallback": 0,
+        "peaks": [
+          {
+            "device": 0,
+            "allocated": 15243197440,
+            "reserved": 15417212928
+          },
+          {
+            "device": 1,
+            "allocated": 0,
+            "reserved": 0
+          }
+        ]
+      },
+      "observer": {
+        "slurm_job_id": "251944",
+        "slurm_step_id": "251944.1",
+        "slurm_node_name": "cscg-qh04",
+        "slurm_step_gpus": "0,1",
+        "cuda_visible_devices": "0,1",
+        "scorer_pid": 3146792,
+        "scorer_exit_code": 0,
+        "elapsed_wall_seconds": 504.923527920153,
+        "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+          "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea": 15152,
+          "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4": 400
+        },
+        "tracked_scorer_descendant_pids": [
+          3146792
+        ],
+        "sample_count": 948,
+        "poll_ms": 500,
+        "query_errors": [],
+        "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+        "gpu_accounted_tracked_pids": [],
+        "gpu_accounting_error": null,
+        "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+        "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+      }
+    }
+  },
+  "evidence_files": {
+    "identity.log": {
+      "bytes": 2743,
+      "sha256": "04f784115d2eaba074f9a7a9021dce94f86c25a95a83ebc0c848fd06ef987c2d"
+    },
+    "asset-ready.json": {
+      "bytes": 2318,
+      "sha256": "add126c1babbcd79389702101c63882ec3254713e27491b2c459ba21b664f03b"
+    },
+    "native/process-tree-observer.json": {
+      "bytes": 999,
+      "sha256": "312617264a90f64629ffe8fd502e3db56aea4373bc516653506019cddbd39dd7"
+    },
+    "native/model-device-and-forward.jsonl": {
+      "bytes": 43347,
+      "sha256": "ace2afd71644b4df029b32bb7fae78662e2a67d9e5bef36d1767d6bc2124ba4f"
+    },
+    "native/official-junit.xml": {
+      "bytes": 333,
+      "sha256": "88877223da49a5d65399570411c3c8f8e6ee5e0e04891c19204fc095be7f5657"
+    },
+    "native/official.console.log": {
+      "bytes": 8250,
+      "sha256": "72f63d21dbe522d63d4f591fee73e39e4e7fc80d44f86be26201bbb3151b9415"
+    },
+    "candidate/model-device-and-forward.jsonl": {
+      "bytes": 59751,
+      "sha256": "be2b24d82cf80f8d04983c6a72d816356c9f3097f7c3f01d123f5543c980b408"
+    },
+    "candidate/process-tree-observer.json": {
+      "bytes": 1051,
+      "sha256": "75b08e3b44a5c5a67d5d1890765d474e5d17d999fd4a323e584932dcf8eff144"
+    },
+    "candidate/official-junit.xml": {
+      "bytes": 337,
+      "sha256": "c88fd0b10ccf62d5f1cfd207ffdb7b9c81ad83ef8257e16c0c6392ad6711efdb"
+    },
+    "candidate/shim-deploy.log": {
+      "bytes": 23342,
+      "sha256": "0b5fbef16d357da622baa5d4b6d0ce47efbaf4abd69cc60b6e74b35903f24e2f"
+    },
+    "candidate/official.console.log": {
+      "bytes": 26868,
+      "sha256": "58ca551778b85045f011991dbb7880c1652d394e1c7d318b209adeb1591606b8"
+    }
+  },
+  "failed_attempt_preserved": "pair-251922-observer-first-error-20261209.json; original CLI body returned valid text but diagnostic wrong return hook made Step1:0; no credit",
+  "verified_utc": "2026-12-09T06:14:40.563145+00:00",
+  "acceptance_receipt_sha256": "dad96d33f4e6875c41709e0548f8925ebfd8eb5325482d44e5b19cba2658da09",
+  "scope_counts_at_batch": {
+    "current_D_tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_original_scopes_covered": 13,
+    "GPU_remaining": 5,
+    "official_skips": 0
+  }
+}

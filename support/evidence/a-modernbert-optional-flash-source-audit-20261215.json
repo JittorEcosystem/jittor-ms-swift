@@ -1,0 +1,59 @@
+{
+  "utc": "2026-12-15T14:51:16.179079+00:00",
+  "node_id": "tests/train/test_cls.py::test_bert",
+  "scope_revision": "seven-goals-20261209-r2/A.json",
+  "official_acceptance": false,
+  "GPU_jobs_submitted": 0,
+  "source_modified": false,
+  "first_error": "264355.0: ModuleNotFoundError flash_attn.layers before original collection",
+  "Native_original_reused": "263929.0",
+  "current_source_HEAD": "06e77be291177e768a2667e46e8402e530f9c6ae",
+  "integration_cuda_snapshot": "acec05fbd63fe5e6d2a723741aae4e925aed6ae5",
+  "checked_sources": [
+    {
+      "path": "compat/shim/deploy.py",
+      "local_SHA256": "f335215868583920da4e933dccd6a1df6bb2409c9e9d90d9660d72bc1ba316da",
+      "cuda_SHA256": "82c1ca00ec9bc2fba66139a6dfc9224713f876464b9bff4b5a8a8ea55b7cf966",
+      "identical": false
+    },
+    {
+      "path": "compat/shim/build.py",
+      "local_SHA256": "02e8fe8e76ddee06a1206ac31fe2c190779432519ddf5cef8ce2286e7efa138f",
+      "cuda_SHA256": "02e8fe8e76ddee06a1206ac31fe2c190779432519ddf5cef8ce2286e7efa138f",
+      "identical": true
+    },
+    {
+      "path": "compat/shim/runtime.py",
+      "local_SHA256": "dcc4ee284371c26b01c75c73ed9a405f5a5b1a24079c5e4202a671f0a4f349ad",
+      "cuda_SHA256": "dcc4ee284371c26b01c75c73ed9a405f5a5b1a24079c5e4202a671f0a4f349ad",
+      "identical": true
+    },
+    {
+      "path": "compat/torch/installers/utilities.py",
+      "local_SHA256": "9b7f2b116b065112d4e89eaac6464138b6ebf4d1fd8b3bf448a1620681f1b44a",
+      "cuda_SHA256": "9b7f2b116b065112d4e89eaac6464138b6ebf4d1fd8b3bf448a1620681f1b44a",
+      "identical": true
+    },
+    {
+      "path": "python/jittor/_runtime/env_report.py",
+      "local_SHA256": "2bfa7478390492c75202afdd0754ebecd9f5223dd979bae0fed5cb0272f4c39f",
+      "cuda_SHA256": "2a24dbbb92471f8e962139ab3cab4d8ee78a84c9ec0e51ee5a19925118cd0523",
+      "identical": false
+    }
+  ],
+  "findings": [
+    "Deployment _plan unconditionally copies flash_attn package and distribution metadata in both checked source snapshots",
+    "Bare frontend utilities unconditionally invokes _install_flash_attn_shim in both checked snapshots",
+    "No existing optional-Flash publication control found in these actual paths; cannot fix by selecting an existing job option",
+    "Must coordinate package/distribution/direct-import/runtime policy; removing only metadata or only a module would leave inconsistent availability",
+    "21 existing filesystem-only baseline tests passed; not evidence that the proposed new switch is implemented",
+    "Original 990 microbatches/248 global updates/5 checkpoints/20 inference samples remain required; existing Native reference reused"
+  ],
+  "implementation_gate": {
+    "pending_confirmation": true,
+    "reason": "latest user AGENTS.md Consultation First for new complex public configuration",
+    "proposal": "modernbert-public-optional-flash-proposal-20261215.json",
+    "no_private_monkeypatch": true,
+    "no_GPU_compile_or_download_on_login": true
+  }
+}

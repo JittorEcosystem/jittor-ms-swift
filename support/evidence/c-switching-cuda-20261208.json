@@ -1,0 +1,41 @@
+{
+  "nodeid": "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching",
+  "actual_candidate_source": "0de4584ce2be7d824ab7494333fec8ecfdf5f335",
+  "native_step": "247100.6",
+  "candidate_step": "248811.3",
+  "records": [
+    {
+      "step": "247100.6",
+      "checks": 2,
+      "cuda_operands": true,
+      "fallback_before": null,
+      "fallback_after": null,
+      "report_sha256": "3cfe59d009ccf2ff250f33f530089e26558921d9b9de3c42cb6b84968dfb9816",
+      "trace_sha256": "0c6eb8c21204490153035b3091da0cdc04181c35488d0f4a3170e744b4623a3e"
+    },
+    {
+      "step": "248811.3",
+      "checks": 2,
+      "cuda_operands": true,
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "report_sha256": "07bf23ec4cec2d7122c1c3dadde82eda9ab2fbb26caaf2fae3c15de89207ba13",
+      "trace_sha256": "4dfdaedd57b3ef89206ecf21f0fd42d069ff83b9e5862f6f2554f0a3fcb400ec"
+    }
+  ],
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "fixture_sha256": "376e66080e34d10fb956c4f2e8d6b5b5ec7b27023eba0fdaf4ad53b7c8e5c598",
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "native_node": "cscg-qh04",
+  "candidate_node": "cscg-qh04",
+  "declared_recipe_source": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "L1": "paired original CUDA functional assertions passed",
+  "L2": "raw logits retained, independent numerical acceptance not yet claimed",
+  "L3": "original adapter activation and meta offload preserved; no loss/backward/optimizer/training acceptance",
+  "L4": "original has no explicit performance requirement",
+  "thread_scope": "default USE_UNIQUE_THREAD; optional USE_UNIQUE_THREAD=0 thread branch not executed",
+  "default_pin_acceptance": false,
+  "whole_C_goal_complete": false,
+  "runtime_publication": "Draft PR3; not merged or certified at default pin"
+}

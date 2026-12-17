@@ -1,0 +1,79 @@
+{
+  "nodeid": "tests/infer/test_infer.py::test_infer",
+  "status": "pass_original_gpu_scope_under_recorded_private_environment",
+  "native_step_reused": "247363.0",
+  "candidate_step": "251668.3",
+  "node": "cscg-qh04",
+  "allocated_gpus": 1,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "parameter_count": 339,
+  "dtype": "bfloat16",
+  "model_device": "cuda:0",
+  "logits_device": "cuda:0",
+  "forward_count": 329,
+  "fallback": 0,
+  "usage": [
+    {
+      "num_prompt_tokens": 2400,
+      "num_generated_tokens": 4700,
+      "num_samples": 100,
+      "runtime": 898.8260884587653,
+      "samples/s": 0.1112562277442035,
+      "tokens/s": 5.229042703977565
+    }
+  ],
+  "process_observer": {
+    "slurm_job_id": "251668",
+    "slurm_step_id": "251668.3",
+    "slurm_node_name": "cscg-qh04",
+    "slurm_step_gpus": "1",
+    "cuda_visible_devices": "0",
+    "scorer_pid": 2940458,
+    "scorer_exit_code": 0,
+    "elapsed_wall_seconds": 970.6613736739382,
+    "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+      "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea": 15264
+    },
+    "tracked_scorer_descendant_pids": [
+      2940458
+    ],
+    "sample_count": 1856,
+    "poll_ms": 500,
+    "query_errors": [],
+    "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+    "gpu_accounted_tracked_pids": [],
+    "gpu_accounting_error": null,
+    "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+    "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+  },
+  "original_scope": "all100 original requests and100 materialized nonempty replies; max_batch_size16, BF16, unset max_tokens, original test unchanged",
+  "numeric_scope": "no independent numerical-parity or default-pin claim",
+  "quality_review": "All100 materialized replies reviewed through their identical unique text: nonempty coherent identity answer to original question. Native prints only first2 replies; no claim of cross-framework text equality for all100.",
+  "unique_returned_texts": {
+    "Hello! I'm an artificial intelligence designed to assist with information and tasks. You can think of me as a digital helper here to answer your questions, provide guidance, or help with various tasks. How can I assist you today?": 100
+  },
+  "artifact_sha256": {
+    "official-junit.xml": "038a74759696c0fdb0c950db8f066f9ebd32af18e8319e38b8d56032b8b88dcb",
+    "official.console.log": "c18883bdb51a62c10d301cc4dbe7a2fa5d2c5029182cc44fed6ea32ad09fa3a8",
+    "model-device-and-forward.jsonl": "3f1f9a079aaf057a052e1fc5bbb568f33243ebf56ee9afe67d1fde4e04934284",
+    "identity.log": "fd43e176c9eb34d788318fbba5871654cc5581b58bf2150828ff4db56a9fcd97",
+    "qwen2-joblocal-asset-receipt.json": "a68ec5f4a6c785cd72ba55d6e0e20b7d00ec3f5d31e303a421c4b3ab5d149f84",
+    "process-tree-observer.json": "80ad72dd84a32a1d0ec1446cf96ed7e646c629e72d1bec460bb2916544420134"
+  },
+  "default_pins_verified": false,
+  "levels": {
+    "L1": "unchanged original100 requests/batch16/BF16/unset max_tokens;100 meaningful replies; all model parameters/logits CUDA; fallback0",
+    "L2": "independent numerical parity unmeasured; original has no numerical reference/assertion; no added matrix",
+    "L3": "not applicable: no training or recovery",
+    "L4": "not applicable: no requested performance benchmark or performance claim"
+  },
+  "acceptance_receipt_sha256": "b6e57a0943dea469dc56549449a3625e32107d206f686843e863ad129cd3dbd1",
+  "scope_counts_at_batch": {
+    "current_D_tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_original_scopes_covered": 8,
+    "GPU_remaining": 10,
+    "official_skips": 0
+  }
+}

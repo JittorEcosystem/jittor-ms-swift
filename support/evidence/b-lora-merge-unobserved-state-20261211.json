@@ -1,0 +1,90 @@
+{
+  "complete": true,
+  "node_id": "tests/export/test_quant.py::test_lora_merge_export_minimal",
+  "step": "255404.1",
+  "actual_GPU_count": 1,
+  "actual_device": "NVIDIA GeForce RTX 4090",
+  "GPU_UUIDs": [
+    "GPU-3250e799-714f-2b11-3dab-5200f92d28f9"
+  ],
+  "source_tree": "8e831399d3b3b4f240f81723b9c08f1807b4a418",
+  "core_sha256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "archive_files": 77,
+  "archive_bytes": 1058926177,
+  "all_archive_SHA_verified": true,
+  "junit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "inference_rows": 1,
+  "nonempty_response_characters": 554,
+  "trainer_global_step": 2,
+  "optimizer_step_counts": {
+    "2.0": 336
+  },
+  "nonzero_moment_tensors": {
+    "exp_avg": 336,
+    "exp_avg_sq": 336
+  },
+  "scheduler": {
+    "verbose": false,
+    "base_lrs": [
+      0.0001,
+      0.0001
+    ],
+    "last_epoch": 2,
+    "_step_count": 3,
+    "_get_lr_called_within_step": false,
+    "_last_lr": [
+      0.0,
+      0.0
+    ],
+    "lr_lambdas": [
+      {},
+      {}
+    ]
+  },
+  "evidence_SHA256": {
+    "archive-verification.json": "d69963281fb9fb088bce0c3933da18c5018d3c323ef285c15c18a70557d80f5c",
+    "official/runtime-receipt.json": "8b80e322bb4fc7507906e3187232aa9f1d73d2f5b9e73b2c0fafcbd45f779687",
+    "official/original-junit.xml": "f8fa855bc44f49a3ade1fb1671f90d1b758d5284f5bdb245fea20759996038c8",
+    "posthoc-saved-state.json": "70cb4566fc9217cf1dc3288d05d248439a51301a3d9fffa051746b2847ccd692"
+  },
+  "saved_state_component_pass": true,
+  "L1_revalidation": true,
+  "new_L1_count": 0,
+  "L2_granted": false,
+  "L3_granted": false,
+  "L4_granted": false,
+  "default_install_certified": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "upstream_test_sha256": "8539fdab3ec359d8c67dcd424e3799ac52ae9a3edbb4d8a8c110fac228ed2f50",
+  "scope": "Original unchanged LoRA merge/export L1 revalidation plus independent saved-state component; no new aggregate credit",
+  "training_step_observer": false,
+  "runtime_math_override": false,
+  "asset_only_private_routing": true,
+  "source_is_unpublished_tree_not_installable_commit": true,
+  "prior_L1_reused_steps": [
+    "233605.0",
+    "234003.0"
+  ],
+  "historical_candidate_step_counts": {
+    "2": 330,
+    "1": 6
+  },
+  "current_step_counts": {
+    "2": 336
+  },
+  "causal_limit": "Historical14ddb23 and current8e831 bundles differ in multiple repairs; this unobserved original control does not isolate the deferred-loader change alone.",
+  "metadata_query_failure": {
+    "step": "255404.5",
+    "gpu_count": 0,
+    "reason": "NVML device unavailable in a no-GPU metadata step; original255404.1 and root255404 completed0:0; replaced by reading producer sampling in255404.6"
+  },
+  "aggregate_counts_changed": false,
+  "whole_node_acceptance_changed": false,
+  "raw_artifacts_private": true,
+  "independent_verifier_sha256": "9154cf4b34970151f6f6d5e0ecd04489f53957b366dccf244f154f75cc1df2e4"
+}

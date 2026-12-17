@@ -1,0 +1,30 @@
+diff --git a/compat/torch/installers/nn/module_methods.py b/compat/torch/installers/nn/module_methods.py
+index 561a758..94a9924 100644
+--- a/compat/torch/installers/nn/module_methods.py
++++ b/compat/torch/installers/nn/module_methods.py
+@@ -134,6 +134,9 @@ def _standard_rms_norm(self, args, kwargs):
+     if (
+         not cls_name.endswith("RMSNorm")
+         or cls_name.endswith("RMSNormGated")
++        # InternLM2's forward has its own FP32 reduction and FP16 rounding
++        # boundary. The generic fused selector changes its saved outputs.
++        or cls_name == "InternLM2RMSNorm"
+         or len(args) != 1
+         or kwargs
+         or "variance_epsilon" not in self.__dict__
+diff --git a/src/bindings/pyjt/py_module_call.cc b/src/bindings/pyjt/py_module_call.cc
+index dd6bf22..c16e880 100644
+--- a/src/bindings/pyjt/py_module_call.cc
++++ b/src/bindings/pyjt/py_module_call.cc
+@@ -168,7 +168,10 @@ const TypeInfo& info_of(PyTypeObject* type) {
+         return name.size() >= suffix.size()
+             && name.compare(name.size() - suffix.size(), suffix.size(), suffix) == 0;
+     };
+-    info.rms_named = ends_with("RMSNorm") && !ends_with("RMSNormGated");
++    // InternLM2's explicit forward uses a different reduction/rounding
++    // boundary than the generic fused RMS norm; preserve the module forward.
++    info.rms_named = ends_with("RMSNorm") && !ends_with("RMSNormGated")
++        && !ends_with("InternLM2RMSNorm");
+     try {
+         on_type_collected((PyObject*)type, forget_type_info);
+     } catch (...) {

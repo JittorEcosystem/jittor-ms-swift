@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-15T14:56:10.193508+00:00",
+  "scope": "seven-goals-20261209-r2/A.json",
+  "action": "bounded_existing_cache_readonly_audit",
+  "GPU_requested": 0,
+  "downloaded_bytes": 0,
+  "source_changed": false,
+  "official_acceptance": false,
+  "assets": [
+    {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-7B-Instruct-GPTQ-Int4",
+      "files": [
+        {
+          "name": ".mdl",
+          "bytes": 55,
+          "SHA256": "3a22062aeaa19cfa810c946e1a6e42c453344d43e25e14730b2170ecbab3ca6d"
+        }
+      ],
+      "complete_weights": false,
+      "restore_condition": "Locate complete provenance-verified original checkpoint and data plus compatible original runtime before any GPU request; directory existence alone is insufficient"
+    },
+    {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-7B-Instruct-AWQ",
+      "files": [
+        {
+          "name": ".mdl",
+          "bytes": 49,
+          "SHA256": "668985bcc49d9e46c2feb54cd1bc2883331cb6dad17f9278c33b0f1f2c659d09"
+        }
+      ],
+      "complete_weights": false,
+      "restore_condition": "Locate complete provenance-verified original checkpoint and data plus compatible original runtime before any GPU request; directory existence alone is insufficient"
+    },
+    {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen2-7B-Instruct",
+      "files": [
+        {
+          "name": ".mdl",
+          "bytes": 45,
+          "SHA256": "99bd9571a9a79a0a83af75ff424afbcdf91345e78183a462e72912a21bd0bacd"
+        }
+      ],
+      "complete_weights": false,
+      "restore_condition": "Locate complete provenance-verified original checkpoint and data plus compatible original runtime before any GPU request; directory existence alone is insufficient"
+    },
+    {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen3-Embedding-0___6B",
+      "files": [
+        {
+          "name": ".mdl",
+          "bytes": 50,
+          "SHA256": "1b393005d54ade6223bef9b6a571100246ba027fb972740752eb0eaa871ed200"
+        }
+      ],
+      "complete_weights": false,
+      "restore_condition": "Locate complete provenance-verified original checkpoint and data plus compatible original runtime before any GPU request; directory existence alone is insufficient"
+    },
+    {
+      "path": "/home/xinshen/.cache/modelscope/hub/models/Qwen/Qwen3-Reranker-4B",
+      "files": [
+        {
+          "name": ".mdl",
+          "bytes": 45,
+          "SHA256": "717d115101c22e83737b9bf94d43152a7ddd292018f2889ace91758589991ba8"
+        }
+      ],
+      "complete_weights": false,
+      "restore_condition": "Locate complete provenance-verified original checkpoint and data plus compatible original runtime before any GPU request; directory existence alone is insufficient"
+    }
+  ]
+}

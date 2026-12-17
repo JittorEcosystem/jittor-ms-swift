@@ -1,0 +1,81 @@
+{
+  "kind": "independently checked paired configured CUDA functional results",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_actual_source_commit": "54ebc4811be472db3816185bb03e17cae02b9b05",
+  "candidate_declared_recipe_source_commit": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "source_identity_basis": "Slurm source HEAD guard and actual torch_file shim path; recipe report commit is declared identity only.",
+  "fixture_sha256": "f96bd62e8dbc359bd3f32f99a7b277b722b799561224d7ccf5e64fd081fb232b",
+  "L1": "paired original functional assertions passed",
+  "L2": "original within-backend numerical assertions passed; independent raw cross-backend parity not established",
+  "L3": "no optimizer/training/resume acceptance claimed",
+  "L4": "not measured; original has no explicit performance requirement",
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_neft.py::TestNEFT::test_neft",
+      "native_step": "247008.0",
+      "jittor_step": "247018.0",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "cuda_comparison_operands": true,
+      "candidate_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "c91689a8ef21ba29a67a24fbb15d53048adc5cd596a109a464a2396162df6a3a",
+          "placement.jsonl": "f73be2a2657940493952923fd085c5f193affeac980b3c5e0210cbe0371cdfa2",
+          "console.log": "36c5662467bc3744eec9c70f6ab92946a00e154ae30a00675b84d748647a0d13"
+        },
+        "jittor": {
+          "official.json": "33736678cd2ebe86dea2f9757d376f43bd513d71ce6ad4248b5e89fcbbbefede",
+          "placement.jsonl": "f73be2a2657940493952923fd085c5f193affeac980b3c5e0210cbe0371cdfa2",
+          "console.log": "cc7eefd17d27630fc03358bb60afdaa95fc40e6af307625b0fdd8b7c5eef9369"
+        }
+      },
+      "torch_comparison_counts": {
+        "allclose": 2,
+        "isclose": 398
+      },
+      "jittor_comparison_counts": {
+        "allclose": 2,
+        "isclose": 398
+      }
+    },
+    {
+      "nodeid": "tests/tuners/test_neft.py::TestNEFT::test_neft_lora",
+      "native_step": "247008.1",
+      "jittor_step": "247018.1",
+      "allocated_gpu_per_step": 1,
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "cuda_comparison_operands": true,
+      "candidate_fallback": [
+        0,
+        0
+      ],
+      "raw_hashes": {
+        "torch": {
+          "official.json": "7b8cb209c4ccb2e79d6fcf67cff8f94a85bc0e8343256dbde3674571a67414f6",
+          "placement.jsonl": "01f0717ddd877f84d5c5da267482f34b6969b6c54a8b3002ac65e8c2130de0f3",
+          "console.log": "8155cb4d6e267f144071628b93eee06c32f3a48d6140af49ddbf43156ab75233"
+        },
+        "jittor": {
+          "official.json": "85fbb7b1df6859903fed190de7ad28235639e5906a7c83fdfae9d5a1827bdfc9",
+          "placement.jsonl": "01f0717ddd877f84d5c5da267482f34b6969b6c54a8b3002ac65e8c2130de0f3",
+          "console.log": "7ff3af4aaf2db86a1397e5695bd823f09d1b85091322c1f4dfdf90924e4f62c9"
+        }
+      },
+      "torch_comparison_counts": {
+        "allclose": 5,
+        "isclose": 72
+      },
+      "jittor_comparison_counts": {
+        "allclose": 5,
+        "isclose": 72
+      }
+    }
+  ],
+  "default_pin_acceptance": false,
+  "whole_C_goal_complete": false,
+  "checked_at": "2026-12-08T04:44:43.486787+00:00"
+}

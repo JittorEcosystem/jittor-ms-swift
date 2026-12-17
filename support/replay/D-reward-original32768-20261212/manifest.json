@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "node_id": "tests/export/test_quant.py::test_reward_model",
+  "scope": "Recorded private CUDA profile; original assertions and quality thresholds unchanged",
+  "replay_prerequisite": "Restore the SHA-pinned complete private-core source snapshot recorded in private-core-source-snapshot.json; partial patches alone do not reconstruct the default core.",
+  "files": {
+    "audit_reward_original_full500_scratch_r2_20261212.py": {
+      "bytes": 6647,
+      "sha256": "9e4b18c718c6e4c5daef1db3a300727eea3f342435e38eb4a06a634140de571d"
+    },
+    "audit_reward_sleef_pow_dispatch_cpu_20261212.py": {
+      "bytes": 2629,
+      "sha256": "01a7535b93f0c3c7ce48c156930ffc3c438ef27e0e425a9cdae7272538e3b53c"
+    },
+    "collect_reward_scratch_export_r2_20261212.py": {
+      "bytes": 4858,
+      "sha256": "379609e68677801f1fa31ca11188a1f254fd4d8ac7bb216a25cd4ff83eaa04df"
+    },
+    "efficient-standalone-build-command-r2-20261212.json": {
+      "bytes": 1092,
+      "sha256": "e83c61ef3c2dd91aa7e4521a5da394a4a268cfdb523642710c1aeb376da71ca1"
+    },
+    "evidence/candidate-sdpa-full-257117/candidate-original32768-export-verification.json": {
+      "bytes": 3810,
+      "sha256": "76b8eb6ab311568a0afe1a4d0edb78efd5c2abf7687d27a8084f9c6a3f2d80c4"
+    },
+    "evidence/candidate-sdpa-full-257117/candidate-original32768-four-array-sha256.json": {
+      "bytes": 222148,
+      "sha256": "7044d4b8283b23e7743702872fa2696b9f8b3182ab5644c96a76c66060216016"
+    },
+    "evidence/candidate-sdpa-full-257117/gpu-preflight.json": {
+      "bytes": 232,
+      "sha256": "dad232ed35df4e0ef28ca7c45f0bad8faba5bd91540918bd9d31911b13de0e7e"
+    },
+    "evidence/candidate-sdpa-full-257117/input-readiness.json": {
+      "bytes": 2836,
+      "sha256": "b7c8564a1b7ed7db27fee1dac669d61cab681d672db1e58f0a9c93c7010496a1"
+    },
+    "evidence/candidate-sdpa-full-257117/job-source-snapshot.tar.gz": {
+      "bytes": 20170,
+      "sha256": "40f2811d6a87fa729271161f3b5468b6b7293e88b4e5cf46111e806a5b9589a4"
+    },
+    "evidence/candidate-sdpa-full-257117/node-runtime-readonly-after-quota-recovery.json": {
+      "bytes": 1383,
+      "sha256": "b01c29195620b59a91bc970e81009582a28f161f8a82fc476c948cd7bfbe2212"
+    },
+    "evidence/candidate-sdpa-full-257117/official-junit.xml": {
+      "bytes": 311,
+      "sha256": "2b9b329e3ae15f8ca99936683f4c821fd800c4f7bcb305c58bc388910ea705c6"
+    },
+    "evidence/candidate-sdpa-full-257117/original-calibration-frame.json": {
+      "bytes": 197,
+      "sha256": "dde63138cd2fbdda69e43b21eb34f090d78450722b3108db690995cd9965c2a4"
+    },
+    "evidence/candidate-sdpa-full-257117/private-components/report.json": {
+      "bytes": 5233,
+      "sha256": "8f8fd25cceed7ddbdbb09898016c082594e0739229a0226e1167704cd2bfa5ff"
+    },
+    "evidence/candidate-sdpa-full-257117/private-math-original-export.json": {
+      "bytes": 402,
+      "sha256": "3bc1c59e03c6b80855cfde5993058b5e6e37ee1474b6133aa178ba7fec0137b4"
+    },
+    "evidence/candidate-sdpa-full-257117/process-tree-observer.json": {
+      "bytes": 1010,
+      "sha256": "67a029121a7d420b870c442b3411f2e1438b862805ca6b4e751a49255605dee8"
+    },
+    "evidence/candidate-sdpa-full-257117/root-qh00-archive-and-tensor-byte-audit.json": {
+      "bytes": 179136,
+      "sha256": "b8f222fea9a5601ab6a6c3c32747c8716b1acc05f4292ce6933e0e14d4f20718"
+    },
+    "evidence/candidate-sdpa-full-257117/scratch-collector-verified.json": {
+      "bytes": 2022,
+      "sha256": "232b99e61c5ee53720cca5c8d873b3ac4a60f982ba399794ad2bbf70d8582508"
+    },
+    "evidence/native-sdpa-full-251902/native-original32768-export-verification.json": {
+      "bytes": 3651,
+      "sha256": "d8f62c55ef7ee1c89983c1a2b62c08f6af758ccfe2c093171e15c8aaa65985aa"
+    },
+    "evidence/original32768-candidate500-257117/frozen500-original32768-comparison.json": {
+      "bytes": 971,
+      "sha256": "c4f3ba845bd212a44966f8d1e67cbf22ac772c8100c5246fdca292bd8723b162"
+    },
+    "evidence/original32768-candidate500-257117/jittor.jsonl.gpu-observation.json": {
+      "bytes": 230,
+      "sha256": "15bd21d52327a83e814d48817e3c131a9a58ec6a0d3993608c8feb141b470103"
+    },
+    "evidence/original32768-candidate500-257117/jittor.jsonl.provenance.json": {
+      "bytes": 1022,
+      "sha256": "fa747d316245d3ca5a778d48918ff509ab34b2545d25d4e5a17e52e897cc0396"
+    },
+    "evidence/original32768-candidate500-257117/process-tree-observer.json": {
+      "bytes": 994,
+      "sha256": "3994976eadf6156369c58aba6f6dbb5c8ba111a6ecd040eff37a8107453703ab"
+    },
+    "evidence/original32768-candidate500-257117/root-independent-provenance-audit.json": {
+      "bytes": 15586,
+      "sha256": "5ac6eca1640f3a8897c58e89db4ee6f863e238d66d8ce7cbea2ec93d3e11a0d3"
+    },
+    "evidence/original32768-candidate500-257117/root-qh00-independent-provenance-audit.json": {
+      "bytes": 15586,
+      "sha256": "4d75a519c158956d2f37db767968f1063e62e5fe0929deeda448375d506af77a"
+    },
+    "evidence/original32768-native500-251948/native.jsonl.provenance.json": {
+      "bytes": 1146,
+      "sha256": "bb4485c923b527b90f994d0a04c3eeaef93ee499bf56f4e72eee91f1ca206fe0"
+    },
+    "gate_reward_private_math_components_r2_20261212.py": {
+      "bytes": 6314,
+      "sha256": "fa03d6c6df4eed8c55f2005fb8f916516f47672b4590dc1be08a4de0cd3b5970"
+    },
+    "private-core-source-snapshot.json": {
+      "bytes": 550964,
+      "sha256": "7d29fe9349dac116618f93569f44641cde55e22dcb5313c82f4b74e7fb62f517"
+    },
+    "reward-original32768-layout-silu-cumulative-20261211.patch": {
+      "bytes": 6656,
+      "sha256": "37fc12c4eaf522801236f11dc3113f1cbc99ddc9d47bf845d3b2cca4ddd6e1ec"
+    },
+    "reward_efficient_attention_f16_r2_20261212.cu": {
+      "bytes": 2655,
+      "sha256": "51fc83591d91b682dccc4c02240c6bd4f3e7daf485852bcd8e7333686ca3a718"
+    },
+    "reward_private_math_pytest_plugin_r2_20261212.py": {
+      "bytes": 2184,
+      "sha256": "4a2d6bb847232b2f4cd5db7f662431f5412b59f33d1e4a9c2eb96e5473e8ba50"
+    },
+    "reward_private_pow_sdpa_adapter_r2_20261212.py": {
+      "bytes": 8175,
+      "sha256": "1c1400942bb16679b15bfab9ad71835acfe38d7aaf844d3a44f3b51c73c1c39d"
+    },
+    "reward_sleef_pow_dispatch_20261212.c": {
+      "bytes": 1839,
+      "sha256": "a5d83d54e9801d045d05f32e935030990497ebfed45686ad07244931adc07fd1"
+    },
+    "run_reward_rope_efficient_full_step_r2_20261212.sh": {
+      "bytes": 1128,
+      "sha256": "cf4340cb5216a6fd9bf59c9d7ad6994dc0ce114cd2fbc09abd5b2d2f793ade72"
+    },
+    "run_reward_rope_efficient_original_full500_scratch_r2_20261212.sbatch": {
+      "bytes": 15150,
+      "sha256": "f83b222f340847b926ff9750a7309586ebb9e87b98ce9d8507a61920de1e4320"
+    },
+    "sleef-3.8-asset-readiness-20261212.json": {
+      "bytes": 562,
+      "sha256": "ba3dffd716172af5d5a5fc67886a334833c12bb83f5d1aab5beabd2a7c6b95fb"
+    },
+    "sleef-dispatch-native-comparison-auto-20261212.json": {
+      "bytes": 3860,
+      "sha256": "c688ec1223c2f388e5d362b99edc49852151e44c55739add685ed31ac88b0690"
+    },
+    "sleef-dispatch-native-comparison-avx2-20261212.json": {
+      "bytes": 3860,
+      "sha256": "8481a45dff2d9bec6be87cbf760dcf2e85b56d5a7d27655dabb09fcfa87c5ff2"
+    },
+    "sleef-dispatch-native-comparison-avx512-20261212.json": {
+      "bytes": 3862,
+      "sha256": "5038d5b400f890864b92b214879220f5022f96ffdac3bdd2a2ae325118d3adcb"
+    },
+    "sleef-standalone-dispatch-linked-20261212.json": {
+      "bytes": 1827,
+      "sha256": "f800cd2e8d00fa9bd4b5fde9d9dbeefd7f685b7acb468dbb041b903759f32cde"
+    },
+    "source-identity.patch": {
+      "bytes": 8852,
+      "sha256": "f8f894373a1d6b351373614aeb63fba5c1e6bec3a422bb00f9d44124013dbe4d"
+    },
+    "verify_reward_original32768_candidate_scratch_export_20261212.py": {
+      "bytes": 5258,
+      "sha256": "f290be6ccd74167c4ca781cb65dd09e9c925bd4cc7939ce1ed1855eb1f6633c9"
+    },
+    ".gitattributes": {
+      "bytes": 89,
+      "sha256": "64512d16322670003d2d63bd12299729facc346f7d0095cbfcc0a06a65b36db7"
+    }
+  },
+  "patch_format": "Original unified-diff context markers are preserved byte-for-byte; local whitespace attributes apply only to these patch artifacts."
+}

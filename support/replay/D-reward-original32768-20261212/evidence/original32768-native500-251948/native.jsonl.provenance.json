@@ -1,0 +1,23 @@
+{
+  "config_sha256": "6f1725ef88951bc6967f6e8ddf1cebcc8222893ace543f2648780783827f51cf",
+  "cuda_visible_devices": "0",
+  "first_packed_qzero_after_load_hex": "0x88888888",
+  "frozen_input_sha256": "2c26cd16905164b08054d031eb0abbc183b205aa8668af46fa2965af1bcf0856",
+  "gpu_name": "NVIDIA GeForce RTX 4090",
+  "in_memory_loader_checkpoint_format": "gptq",
+  "model_dir": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/reward-gptq-original/native-sdpa-full-251902/work/internlm2-1_8b-reward-gptq-int4",
+  "pairs": 500,
+  "python": "3.11.15 (main, Jul 18 2026, 17:02:49) [Clang 22.1.3 ]",
+  "raw_scores_sha256": "ab657c207852b8141d61b6ce97b27a5fa21ade5cbbbcb30fd877723f3b2dd014",
+  "scope": "D-private corrected-format raw scores; L2/L4 require metric and independent provenance review; original L1 reused",
+  "side": "native",
+  "slurm_job_id": "251948",
+  "slurm_step_id": "0",
+  "torch": "2.11.0+cu130",
+  "weight_files": {
+    "model.safetensors": {
+      "bytes": 1165361912,
+      "sha256": "dffed1823d9db0c28dfcbbe29433574b14e15d693b1f861b5435a9ea5fafb7eb"
+    }
+  }
+}

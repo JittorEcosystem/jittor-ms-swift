@@ -1,0 +1,26 @@
+{
+  "node_id": "tests/tuners/test_neft.py::TestNEFT::test_neft",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_source": "c78fb259437ad0a6d1dcef35aa9b701aa3c60271",
+  "passed": true,
+  "original_allclose_calls": 2,
+  "original_isclose_calls": 398,
+  "independent_operand_pairs": 800,
+  "passed_operand_pairs": 800,
+  "control": "exact pretrained base-state hashes;genuine native original NEFT noise replay;original uniform call retained",
+  "rtol": 1e-05,
+  "atol": 1e-08,
+  "fallback": 0,
+  "L1": "existing configured CUDA original pass reused",
+  "L2": "all800 original complete actual-dtype operands independently verified;isclose operands bitwise equal;allclose raw operands within predeclared tolerance",
+  "L3": "N/A no optimizer trajectory",
+  "L4": "N/A no performance requirement",
+  "accepted_C": {
+    "cuda": 27,
+    "cpu_host": 64,
+    "unique": 91,
+    "scope": 101,
+    "gpu_missing": 6
+  },
+  "whole_C_goal_complete": false
+}

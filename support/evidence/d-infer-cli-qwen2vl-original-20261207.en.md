@@ -1,0 +1,7 @@
+# Group D Qwen2-VL CLI originals: one-turn CUDA function
+
+The pinned source is [MS-Swift 4.5.2 ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2), [`tests/infer/test_main.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/infer/test_main.py). The [validation detail](../../docs/validation-d-infer-cli-qwen2vl-original-20261207.en.md) identifies both original nodes.
+
+Jinja `test_cli_jinja` step `243440.0` and default-template `test_cli` step `243442.0` each completed on one RTX 4090 at cscg-qh06/s2. Each had one pytest pass and Slurm `COMPLETED 0:0`. Both loaded all five Qwen2-VL-7B-Instruct shards at revision `ddf2be4f398218a8bd809b0d73c4bbe193c48f9e`. The frozen `Hello`, `exit` interaction produced the nonempty reply “Hello! How can I help you today?” in each run.
+
+The pinned source lacks the `infer_backend` pytest fixture. A private bridge selects the Transformers backend shown by the source direct-entry examples, without editing the original test functions. Neither node has a numerical assertion. Credit is limited to one-turn text CUDA functional L1. There is no image, dataset, independent Jittor reference, quality L2, or performance L4 credit. Both 500 ms process-tree sampled memory peaks were 16,310 MiB, lower bounds only. Raw logs and weights remain outside this repository. Acceptance record SHA256: `d13e68c54c13147f32c6f7bdbf9f37caa6a8942eb3496d07a9d623e09240c89c`.

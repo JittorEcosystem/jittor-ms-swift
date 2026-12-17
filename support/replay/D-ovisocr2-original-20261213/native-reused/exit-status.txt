@@ -1,0 +1,4 @@
+job_id=255065
+node=cscg-qh13
+phase=complete
+exit_code=0

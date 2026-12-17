@@ -1,0 +1,158 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope_revision": "seven-goals-20261209-r2/B.json",
+  "responsibility_count": 131,
+  "scope_kind": "short_CUDA_softmax_forward_and_zero_row_launch_guards_only",
+  "official_Swift_new_levels": 0,
+  "official_Swift_new_complete_nodes": 0,
+  "default_install_certified": false,
+  "core_release": {
+    "complete": true,
+    "PR": 14,
+    "url": "https://github.com/King-Wood-Shen/jittor/pull/14",
+    "target_branch": "cuda",
+    "merge_commit": "3f3d5cd576dd3da284650c3ad5c305cc2bd5e824",
+    "head": "61e2eac8dcccf29fd40992de1d20aec355b255a8",
+    "tree": "dc6aebfe5b81a1c0b10e9ecdf6eae2b4207011ad",
+    "files": [
+      {
+        "file": "backends/cuda/kernels/nn/softmax_cuda.py",
+        "SHA256": "64ad75e9c3e755e34d62fcb07c49e2d59f220e2e4d6e65b9808586c89b1fc332"
+      },
+      {
+        "file": "tests/backends/cuda/test_bfloat16_softmax_opmath.py",
+        "SHA256": "c8d026abb2b42c4f7d7a32e52f90c5d97de6cf5498b0dff4bb02fe8569503ea2"
+      },
+      {
+        "file": "tools/release/baselines/wheel-contents-final.txt",
+        "SHA256": "e783c7afdf1af7c1026065384b40e15b3aad7f29f8e9a11f05e852ab3198819f"
+      }
+    ]
+  },
+  "validated_runtime_tree": "e1377b890cad35e6eda97cd4677425459634b96d",
+  "only_post_runtime_delta": "approved wheel baseline kernel+RECORD hashes",
+  "GPU": {
+    "actual_step": "266468.0",
+    "GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "node": "cscg-qh13",
+    "actual_core_SHA256": "1e36086e4ccc78ab67444dc581262b96df633e9f00a388126b2bbf80ce1a406c",
+    "original_CUDA_tests": {
+      "passed": 107,
+      "skipped": 0,
+      "failed": 0,
+      "errors": 0
+    },
+    "empty_register_stream_forward_backward_routes": {
+      "passed": 24,
+      "failed": 0
+    },
+    "independent_forward_outputs": {
+      "total_cases": 44,
+      "bitwise_equal": 44
+    },
+    "real_attention_probabilities": {
+      "shape": [
+        5,
+        16,
+        1025,
+        1025
+      ],
+      "elements": 84050000,
+      "bitwise_differences": 0,
+      "Native_and_Candidate_SHA256": "a9178b12024d6a89deb1fefddaaca1ae8d4825174b51524cc00406370720f0a4"
+    },
+    "conditioned_first_vision_layer": {
+      "boundaries": 16,
+      "bitwise_equal": 16,
+      "input": "sealed Native layer input",
+      "actual_whole_model_upstream_input_not_established": true
+    },
+    "fallback_count": 0,
+    "aggregate_job_state": "FAILED",
+    "aggregate_exit": "1:0",
+    "archive_exit": 0
+  },
+  "unresolved_backward": {
+    "unchanged_math_in_this_release": true,
+    "independent_BF16_gradient_failures": 16,
+    "full_matrix_not_passed": true,
+    "separate_fix_job": "266828",
+    "separate_fix_GPU_acceptance_pending": true
+  },
+  "release_gates": {
+    "layout_and_structure": {
+      "passed": 1588,
+      "skipped": 6,
+      "failed": 0
+    },
+    "normal_CPU_core": {
+      "Native_passed": 98,
+      "Native_skipped": 44,
+      "Native_xfailed": 1,
+      "Torch_passed": 230,
+      "Torch_accelerator_skipped": 1,
+      "normal_exit": 0
+    },
+    "prior_CPU_smoke_reuse_scope": "unchanged CPU execution paths only; not new CUDA numerical evidence",
+    "packages": {
+      "normal_wheel_and_sdist_build": true,
+      "audit_rows": [
+        {
+          "name": "normal-wheel-audit-v3",
+          "exit": 0
+        },
+        {
+          "name": "normal-wheel-baseline-compare-v3",
+          "exit": 0
+        },
+        {
+          "name": "normal-sdist-audit-real-checkout-v3",
+          "exit": 0
+        }
+      ],
+      "default_baseline_compare_without_allowlist": true,
+      "source_and_baseline_sdist_exact": true,
+      "artifacts": [
+        {
+          "name": "jittor-2.0.2-py3-none-any.whl",
+          "SHA256": "1ca68ca26afb70d6e85928d6347c8b7a86762d517e6c56ed33bb25345a127a6c",
+          "bytes": 2748913
+        },
+        {
+          "name": "jittor-2.0.2.tar.gz",
+          "SHA256": "e8ecb1f0724ace7c441b2ab6be15acc4d47754ba97950154199410d3b88d001a",
+          "bytes": 4296904
+        }
+      ],
+      "initial_sdist_audit_harness_failure_retained": "invoked from archive copy without Git; exit2 retained in original log",
+      "audit_correction": "canonical real checkout tool inventory; same built artifacts reused"
+    }
+  },
+  "whole_model_retained_failure": {
+    "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+    "actual_step": "266603.0",
+    "GPU_count": 1,
+    "state": "FAILED",
+    "exit": "2:0",
+    "private_matched_eager_diagnostic": true,
+    "original_requests_and_complete_generations": 2,
+    "observed_unobserved_full_sequences_equal": true,
+    "actual_GPU_parameters_verified": 541,
+    "failed_vectors": 12,
+    "total_vectors": 12,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "outside": 109878,
+    "total_elements": 384240,
+    "max_abs": 0.296875,
+    "reference_reused": "Native254242.1 post-forward last-position vectors; no newly captured Native consumer boundary",
+    "whole_node_accepted": false
+  },
+  "evidence_archive": {
+    "component_small_manifest_SHA256": "929d1357111498824b29fe242b8fd189d97817ddc80bb1dab76d03957c961b26",
+    "full_model_small_manifest_SHA256": "791406d71f2e2905a48bbfe9864092e6ebd969553c26f745011b674312116402",
+    "raw_arrays_and_logs": "retained outside repository",
+    "no_performance_threshold_pass_claim": true
+  }
+}

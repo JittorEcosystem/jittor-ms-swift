@@ -1,0 +1,24 @@
+{
+  "slurm_job_id": "257117",
+  "slurm_step_id": "257117.1",
+  "slurm_node_name": "cscg-qh06",
+  "slurm_step_gpus": "6",
+  "cuda_visible_devices": "0",
+  "scorer_pid": 1788714,
+  "scorer_exit_code": 0,
+  "elapsed_wall_seconds": 60.80545512586832,
+  "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+    "GPU-24010707-f9cc-f070-5393-02447b5c317e": 1686
+  },
+  "tracked_scorer_descendant_pids": [
+    1788714
+  ],
+  "sample_count": 117,
+  "poll_ms": 500,
+  "query_errors": [],
+  "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+  "gpu_accounted_tracked_pids": [],
+  "gpu_accounting_error": null,
+  "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+  "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+}

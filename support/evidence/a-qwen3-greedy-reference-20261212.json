@@ -1,0 +1,220 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "upstream": "ff512877",
+  "source_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+  "actual_Step": "257281.0",
+  "GPU_count": 1,
+  "device": {
+    "job": "257281",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "3",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "Slurm_state": "FAILED",
+  "exit_code": "21:0",
+  "original_assertions_both_pass": true,
+  "Candidate_control_observed_fidelity_pass": true,
+  "effective_generation_mode": "greedy_search",
+  "Swift_use_model_defaults_argument": false,
+  "Native_reference_sequences_match_bare_253416": true,
+  "Native_full_vectors_archived": 154,
+  "Native_archive_bytes": 47062840,
+  "actual_parameter_count_per_backend": 399,
+  "parameter_mismatched_names": [],
+  "buffer_count_per_backend": 1,
+  "buffer_comparison": "within existing dtype tolerance; no bitwise identity claim",
+  "comparison": {
+    "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+    "policy_id": "CUDA-ACCEPTANCE-V2-20261122",
+    "Native_Step": "257281.0",
+    "Candidate_Step": "257281.0",
+    "GPU_count": 1,
+    "source_commit": "fa1a497cc6709e6e01aa18bab336334f645addde",
+    "original_assertions_both_pass": true,
+    "trajectory_comparisons": [
+      {
+        "request": 0,
+        "Native_forwards": 10,
+        "Candidate_forwards": 10,
+        "compared_same_prefix_forwards": 10,
+        "outside_pinned_Torch_dtype_defaults": 760789,
+        "outside_additional_nonrelaxation_guard": 828018,
+        "generated_sequence_exact": true,
+        "first_nonmatching_prefix_step": null
+      },
+      {
+        "request": 1,
+        "Native_forwards": 67,
+        "Candidate_forwards": 55,
+        "compared_same_prefix_forwards": 46,
+        "outside_pinned_Torch_dtype_defaults": 3297375,
+        "outside_additional_nonrelaxation_guard": 3748760,
+        "generated_sequence_exact": false,
+        "first_nonmatching_prefix_step": 46
+      },
+      {
+        "request": 2,
+        "Native_forwards": 10,
+        "Candidate_forwards": 10,
+        "compared_same_prefix_forwards": 10,
+        "outside_pinned_Torch_dtype_defaults": 760789,
+        "outside_additional_nonrelaxation_guard": 828018,
+        "generated_sequence_exact": true,
+        "first_nonmatching_prefix_step": null
+      },
+      {
+        "request": 3,
+        "Native_forwards": 67,
+        "Candidate_forwards": 55,
+        "compared_same_prefix_forwards": 46,
+        "outside_pinned_Torch_dtype_defaults": 3297375,
+        "outside_additional_nonrelaxation_guard": 3748760,
+        "generated_sequence_exact": false,
+        "first_nonmatching_prefix_step": 46
+      }
+    ],
+    "actual_state": [
+      {
+        "kind": "parameters",
+        "Native_count": 399,
+        "Candidate_count": 399,
+        "mismatched_names": []
+      },
+      {
+        "kind": "buffers",
+        "Native_count": 1,
+        "Candidate_count": 1,
+        "mismatched_names": []
+      }
+    ],
+    "diagnostic_coverage_complete_under_predeclared_bounds": false,
+    "issues": [
+      "request0 numerical diagnostic bounds",
+      "request1 native_forward_count_equal",
+      "request1 partial numerical coverage after trajectory divergence",
+      "request1 actual forward-input/cache contract",
+      "request1 numerical diagnostic bounds",
+      "request2 numerical diagnostic bounds",
+      "request3 native_forward_count_equal",
+      "request3 partial numerical coverage after trajectory divergence",
+      "request3 actual forward-input/cache contract",
+      "request3 numerical diagnostic bounds"
+    ],
+    "dtype_rules": {
+      "float16": {
+        "rtol": 0.001,
+        "atol": 1e-05
+      },
+      "bfloat16": {
+        "rtol": 0.016,
+        "atol": 1e-05
+      },
+      "float32": {
+        "rtol": 1.3e-06,
+        "atol": 1e-05
+      },
+      "float64": {
+        "rtol": 1e-07,
+        "atol": 1e-07
+      }
+    },
+    "additional_nonrelaxation_guard": {
+      "atol": 0.01,
+      "rtol": 0.01,
+      "scope": "Additional diagnostic nonrelaxation guard only; previous0.01was a descriptive statistic,not a formal full-model budget."
+    },
+    "new_official_L2_acceptance": false,
+    "acceptance_boundary": "Retain original assertions. Generic dtype checks are diagnostics, not a universal model quality budget. Generated sequence exactness is descriptive; v2 permits differing text. Full-node grant requires separate task-specific evidence review. No acceptance on missing/diverged-prefix logits.",
+    "new_L1_L4_credit": false
+  },
+  "first_prefill": {
+    "step": 0,
+    "prefix_ids_SHA256": "d934a6bc443e2e38aac91ed20e26d16e2496032986c89abe04f776700626ec84",
+    "prefix_tokens": 13,
+    "dtype": "bfloat16",
+    "device": "cuda:0",
+    "logit_BF16_SHA256": "50a48060042da18deb340b7b1c8c9d6e9f90672b670a5d87667960fd6a9a73bb",
+    "reference_file": "r0-s0.npy",
+    "actual_input_contract": {
+      "input_ids": {
+        "shape": [
+          1,
+          13
+        ],
+        "dtype": "int64",
+        "device": "cuda:0",
+        "requires_grad": false,
+        "SHA256": "d934a6bc443e2e38aac91ed20e26d16e2496032986c89abe04f776700626ec84"
+      },
+      "attention_mask": {
+        "shape": [
+          1,
+          13
+        ],
+        "dtype": "int64",
+        "device": "cuda:0",
+        "requires_grad": false,
+        "SHA256": "e643d128879129246c169d590108d33572d98df92b6746e6fdee2ee0feea19ea"
+      },
+      "position_ids": {
+        "shape": [
+          1,
+          13
+        ],
+        "dtype": "int64",
+        "device": "cuda:0",
+        "requires_grad": false,
+        "SHA256": "2e67e70889cafae229c7288a576b2538aac397816569efaa9df65b070e269443"
+      },
+      "cache_position": {
+        "shape": [
+          13
+        ],
+        "dtype": "int64",
+        "device": "cuda:0",
+        "requires_grad": false,
+        "SHA256": "2e67e70889cafae229c7288a576b2538aac397816569efaa9df65b070e269443"
+      }
+    },
+    "cache_class": "DynamicCache",
+    "same_native_prefix": true,
+    "native_actual_inputs_equal": true,
+    "numerical_comparison_applicable": true,
+    "outside_predeclared_tolerance": 87418,
+    "outside_additional_nonrelaxation_guard": 92459,
+    "strict_different": 138878,
+    "max_abs": 0.3125,
+    "first_bad_artifact": "first-bad-r0-s0.npz"
+  },
+  "first_frozen_array_audit": {
+    "artifact": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/qwen3-4b-official/signature-preserved-257281-0/candidate/first-bad-r0-s0.npz",
+    "SHA256": "2e3e87b9c9491c702ebf4c3d12937ec493987b628101e0c524edce2bfe5459ed",
+    "elements": 151936,
+    "strict_different": 138878,
+    "max_abs": 0.3125,
+    "relative_L2": 0.02012427963786136,
+    "max_abs_index": 109915,
+    "Native_at_max": 8.9375,
+    "Candidate_at_max": 8.625,
+    "Native_argmax": 108386,
+    "Candidate_argmax": 108386
+  },
+  "external_receipt_SHA256": "af5d2659dfaa0924c9306641b2423e408dd6d4a1c2e8c0ef04a67528546e9e5e",
+  "first_difference_audit_SHA256": "64371ebe895e055eb82153f61df70bea1cc5762b3b6569d2c8fddd64b03b0ea3",
+  "new_official_L2_credit": false,
+  "new_L1_L4_credit": false,
+  "A_complete": 42,
+  "A_remaining": 66,
+  "next": "Reproduce each side own13-token first-prefill logits under corrected original mode, then locate earliest evidence-supported operator boundary. Independent CLS257293.0failed a collector count assumption; all-event/caller v2Job257328submitted, no official credit.",
+  "old_evidence_retained": true
+}

@@ -1,0 +1,481 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "source_tree": "1b2a53b3f095bf632787edc2a6a1a6d0d8bcc0b0",
+  "installable_source_commit": null,
+  "default_install_certified": false,
+  "actual_transformers_version": "5.13.0",
+  "core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "device": "NVIDIA GeForce RTX 4090",
+  "source_scope": "BF16 CUDA tensor affine width1024 only; original otherdtype/scalar/width/training preserved; FP64 overflow fallback retained",
+  "source_delta_SHA256": "4ae0e01d22df1f75a60d35751e3122c99c7811a0fb24912f5602c0185daf36f4",
+  "original_operands": {
+    "shape": [
+      5,
+      1025,
+      1024
+    ],
+    "dtype": "bfloat16",
+    "eps": 1e-06,
+    "input_origin": "259446.1 Native layer10 output, unchanged actual layer11 input",
+    "canonical_FP32_input_SHA256": "5399fbd02e271e947910df4835c46d34c577aa5b7bddea9ac39f901c9b21be80"
+  },
+  "arithmetic_diagnostic": {
+    "actual_step": "259523.1",
+    "Native_stats_reused": "259501.1",
+    "variants": [
+      {
+        "name": "public_current_baseline",
+        "output": {
+          "bitwise": false,
+          "different_elements": 57,
+          "max_abs_error": 0.0625,
+          "outside_original_tolerance": 0
+        },
+        "repeat_bitwise": true
+      },
+      {
+        "name": "pinned_native_stats_separate_affine",
+        "kind": 0,
+        "explicit_statistics_FMA": false,
+        "explicit_affine_FMA": false,
+        "private_cuda_SHA256": "0aeffcc54d5cb7346ba3e2cd63d0b146527c7fbd2f60f9e9dfe2acd0820af41a",
+        "output": {
+          "bitwise": false,
+          "different_elements": 31,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "pinned_native_stats_FMA_affine",
+        "kind": 0,
+        "explicit_statistics_FMA": false,
+        "explicit_affine_FMA": true,
+        "private_cuda_SHA256": "b7301ed70d1067147b1235b375ebe0d532b9baff15eea0dd2f4cd43d7d81777f",
+        "output": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "current_two_pass_separate_affine",
+        "kind": 1,
+        "explicit_statistics_FMA": false,
+        "explicit_affine_FMA": false,
+        "private_cuda_SHA256": "43f80dd60d78727e46ba36d78c051caf9ffc3f63ca92677c5045c208daf95567",
+        "output": {
+          "bitwise": false,
+          "different_elements": 57,
+          "max_abs_error": 0.0625,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": false,
+          "different_elements": 503,
+          "max_abs_error": 3.725290298461914e-09,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": false,
+          "different_elements": 1529,
+          "max_abs_error": 4.76837158203125e-07,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": true,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "Welford_separate_stats_separate_affine",
+        "kind": 2,
+        "explicit_statistics_FMA": false,
+        "explicit_affine_FMA": false,
+        "private_cuda_SHA256": "df6a32f1db324e2489d74748db5f965b5ecc1112ae77dd02f834783b56879105",
+        "output": {
+          "bitwise": false,
+          "different_elements": 38,
+          "max_abs_error": 0.0625,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": false,
+          "different_elements": 729,
+          "max_abs_error": 3.725290298461914e-09,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": false,
+          "different_elements": 462,
+          "max_abs_error": 2.384185791015625e-07,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "Welford_separate_stats_FMA_affine",
+        "kind": 2,
+        "explicit_statistics_FMA": false,
+        "explicit_affine_FMA": true,
+        "private_cuda_SHA256": "ffef6afeaa30e8b10211ed6cfaa4959fac4ec1763a4ecb82b3e2644144ff6700",
+        "output": {
+          "bitwise": false,
+          "different_elements": 8,
+          "max_abs_error": 0.0625,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": false,
+          "different_elements": 729,
+          "max_abs_error": 3.725290298461914e-09,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": false,
+          "different_elements": 462,
+          "max_abs_error": 2.384185791015625e-07,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "Welford_FMA_stats_separate_affine",
+        "kind": 2,
+        "explicit_statistics_FMA": true,
+        "explicit_affine_FMA": false,
+        "private_cuda_SHA256": "30e49a62563b5575ac9a079cdd03c1c42f94b199646a601c9380fad9da3231fe",
+        "output": {
+          "bitwise": false,
+          "different_elements": 31,
+          "max_abs_error": 0.0078125,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      },
+      {
+        "name": "Welford_FMA_stats_FMA_affine",
+        "kind": 2,
+        "explicit_statistics_FMA": true,
+        "explicit_affine_FMA": true,
+        "private_cuda_SHA256": "ec28481f83f56b3e3e778f4149272bf67c0b71f0c34537f4efd5f2001c6277bb",
+        "output": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "mean": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "rstd": {
+          "bitwise": true,
+          "different_elements": 0,
+          "max_abs_error": 0.0,
+          "outside_original_tolerance": 0
+        },
+        "bitwise_current_public_baseline": false,
+        "repeat_bitwise": true
+      }
+    ],
+    "all_repeats_bitwise": true
+  },
+  "public_regression": {
+    "complete": true,
+    "actual_step": "259567.1",
+    "actual_GPU_count": 1,
+    "source_tree": "1b2a53b3f095bf632787edc2a6a1a6d0d8bcc0b0",
+    "tests_run": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "successful": true,
+    "existing_BF16_specifications": 6,
+    "repeats_each": 4,
+    "new_extreme_BF16_rows": 3,
+    "FP16_FP32_scalar_and_other_widths_included": true,
+    "reference": "independent float64 NumPy on actual rounded BF16 operands",
+    "official_credit": false
+  },
+  "actual_public_norm": {
+    "complete": true,
+    "actual_step": "259567.2",
+    "actual_GPU_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "source_tree": "1b2a53b3f095bf632787edc2a6a1a6d0d8bcc0b0",
+    "Native_reference_reused": "259501.1",
+    "original_actual_operands_and_dtype_preserved": true,
+    "rows": [
+      {
+        "route": "functional",
+        "repeat": 0,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "functional",
+        "repeat": 1,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "functional",
+        "repeat": 2,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "functional",
+        "repeat": 3,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "module",
+        "repeat": 0,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "module",
+        "repeat": 1,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "module",
+        "repeat": 2,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "route": "module",
+        "repeat": 3,
+        "shape": [
+          5,
+          1025,
+          1024
+        ],
+        "dtype": "torch.bfloat16",
+        "device": "cuda:0",
+        "bitwise_Native": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      }
+    ],
+    "all8_outputs_bitwise_Native": true,
+    "official_credit": false
+  },
+  "actual_vision_layer11": {
+    "actual_step": "259567.4",
+    "original_parameter_count": 18,
+    "all_actual_parameter_values_match_checkpoint": true,
+    "max_abs_error": 0.015625,
+    "outside_original_tolerance": 0,
+    "within_original_tolerance": true,
+    "full_repeat_bitwise": true,
+    "manual_reproduces_full_bitwise": true,
+    "fixed_original_Native_input_operators": [
+      {
+        "operator": "norm_before",
+        "actual_Native_operand": true,
+        "bitwise": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "operator": "attention",
+        "actual_Native_operand": true,
+        "bitwise": false,
+        "max_abs_error": 0.001953125,
+        "outside_original_tolerance": 0
+      },
+      {
+        "operator": "norm_after",
+        "actual_Native_operand": true,
+        "bitwise": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      },
+      {
+        "operator": "mlp",
+        "actual_Native_operand": true,
+        "bitwise": true,
+        "max_abs_error": 0.0,
+        "outside_original_tolerance": 0
+      }
+    ]
+  },
+  "prior_layer11": {
+    "actual_step": "259446.2",
+    "outside_original_tolerance": 1,
+    "max_abs_error": 0.0625
+  },
+  "diagnostic_failure_retained": {
+    "actual_step": "259501.2",
+    "reason": "Private CUDA struct was placed in cuda_src rather than cuda_header; no candidate numerical result. Corrected and all seven variants compiled offline before candidate-only259523; Native259501.1 reused."
+  },
+  "archives": [
+    {
+      "job": "259501",
+      "files": 53,
+      "bytes": 9052940,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259523",
+      "files": 54,
+      "bytes": 67714328,
+      "all_file_SHA256_verified": true
+    },
+    {
+      "job": "259567",
+      "files": 63,
+      "bytes": 166982560,
+      "all_file_SHA256_verified": true
+    }
+  ],
+  "official_L1_reused": "259309.5; consistency-only L1 previously published",
+  "official_L2_PASS": false,
+  "official_level_count_delta": 0,
+  "complete_node_count_delta": 0,
+  "whole_node_accepted": false,
+  "receipt_SHA256": {
+    "hf-ln-welford-v1-259567/public-regression/receipt.json": "deaaf554b19229162ded7c98b27d12757a0c814c3b049a569cab9f480016c7c4",
+    "hf-ln-welford-v1-259567/actual-norm-after/receipt.json": "3b15d26177bbf04218cc14fa5da800ff50f09bb97ff8bbba5d0a054c781a40d4",
+    "hf-ln-welford-v1-259567/candidate/receipt.json": "cf7cbdd39a2f4fa6fdc267561219a5a60d60392cf44f346c70cef6f9d0f3c526",
+    "hf-ln-welford-v1-259567/native/receipt.json": "42cb834a9e339ddf6c8741cb3a36fe15dcfc160eb302c6511babad8f426bce8a",
+    "hf-ln11-stats-v2-259523/candidate/receipt.json": "e555cf28870b394108e9d54b683ec3ae60e7248dc195e76b7aaf295bc4dab7a9",
+    "hf-BF16-Welford-static-preservation-20261212.json": "1b35a1e2c27caa4f47a282905a845c31667eaac64a8d4c420399c7eae79231f6"
+  },
+  "whole24_vision_followup": {
+    "actual_step": "259581.1",
+    "source_tree": "1b2a53b3f095bf632787edc2a6a1a6d0d8bcc0b0",
+    "original_parameter_tensors": 436,
+    "all_parameter_values_checkpoint_bitwise_verified": true,
+    "full_repeat_bitwise": true,
+    "max_abs_error": 52.75,
+    "outside_original_tolerance": 2515017,
+    "Native_embedding_branch": {
+      "existing_actual_Native_embedding_SHA256": "b2b74b353960c30953ca2ff1d2281ae448f451e249e198da955b56c65d282f58",
+      "whole_encoder_24_layers_preserved": true,
+      "max_abs_error": 48.25,
+      "outside_original_tolerance": 2411312,
+      "repeat_bitwise": true,
+      "Native_original_final_bitwise_control": false
+    },
+    "actual_FA2_stats": {
+      "hits": 96,
+      "misses": {},
+      "casts": {},
+      "backend": "b_verified_existing_fa2_packed_backend_20261212"
+    },
+    "single_current_core_maps": true,
+    "numerical_PASS": false,
+    "Native_reference_reused": "259411.1"
+  }
+}

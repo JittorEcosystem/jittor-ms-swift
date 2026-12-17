@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-09",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "kind": "original-callflow-retained-training-update-defect",
+  "new_gpu_passes": 0,
+  "aggregate_counts_changed": false,
+  "nodes": [
+    {
+      "node_id": "tests/train/test_cls.py::test_llm",
+      "native_step": "239252.0",
+      "candidate_step": "246783.0",
+      "raw_original_junit_pass_preserved": true,
+      "trainer_global_step": 248,
+      "optimizer_parameter_states": 393,
+      "optimizer_actual_step_at_global50_and248": 50,
+      "adapter_checkpoints": [
+        {
+          "checkpoint": "checkpoint-50",
+          "sha256": "8598824606d0820db0368f2d570e733b1b75c9f59b96ca8f3bf8f4c19e0ac5ea",
+          "bytes": 36987284
+        },
+        {
+          "checkpoint": "checkpoint-150",
+          "sha256": "8598824606d0820db0368f2d570e733b1b75c9f59b96ca8f3bf8f4c19e0ac5ea",
+          "bytes": 36987284
+        },
+        {
+          "checkpoint": "checkpoint-200",
+          "sha256": "8598824606d0820db0368f2d570e733b1b75c9f59b96ca8f3bf8f4c19e0ac5ea",
+          "bytes": 36987284
+        },
+        {
+          "checkpoint": "checkpoint-248",
+          "sha256": "8598824606d0820db0368f2d570e733b1b75c9f59b96ca8f3bf8f4c19e0ac5ea",
+          "bytes": 36987284
+        },
+        {
+          "checkpoint": "checkpoint-100",
+          "sha256": "8598824606d0820db0368f2d570e733b1b75c9f59b96ca8f3bf8f4c19e0ac5ea",
+          "bytes": 36987284
+        }
+      ],
+      "quality_20_rows": [
+        {
+          "backend": "native",
+          "path": "evidence/cls-qwen15b-official/native-239252/output/Qwen2.5-1.5B-Instruct/v0-20261205-060406/checkpoint-247/infer_result/20261205-060834.jsonl",
+          "sha256": "8f02bf8c1c22f3c432181100cc73b3f5180ab11ef2858f22a505692549837988",
+          "rows": 20,
+          "correct": 18,
+          "labels": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "predictions": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "backend": "candidate",
+          "path": "evidence/cls-qwen15b-official/candidate-private-246783/output/Qwen2.5-1.5B-Instruct/v0-20261208-100358/checkpoint-248/infer_result/20261208-103351.jsonl",
+          "sha256": "455df78b90e89e528af173b18b057d7ab3a583ad9817d7e5a2860c44d47397b5",
+          "rows": 20,
+          "correct": 19,
+          "labels": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "predictions": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "strict_L2": "not established; versions/initial states/steps differ",
+      "L3": "not accepted complete training; parameter updates stalled after50",
+      "private_audit_sha256": "023ed2f70bb3ace6b1474c86a05ad41f80a11965bba76c37af8a189385bb81ea"
+    },
+    {
+      "node_id": "tests/train/test_cls.py::test_mllm",
+      "native_step": "247237.0",
+      "candidate_step": "248883.0",
+      "raw_original_junit_pass_preserved": true,
+      "trainer_global_step": 62,
+      "optimizer_parameter_states": 337,
+      "optimizer_actual_step_at_global50_and62": 25,
+      "optimizer_arrays_identical50_to62": 1011,
+      "adapter_50_and62_sha256": "2f0bd94e950a26430aff5e1daf5f5ea381109b7176983ffca36d1dafafd13904",
+      "quality_5_rows": [
+        {
+          "backend": "native",
+          "path": "evidence/cls-mllm-official/native-private-247237/output/InternVL2-1B/v0-20261208-130041/checkpoint-62/infer_result/20261208-130202.jsonl",
+          "sha256": "532abc45f146995799135401aa87feacfd24d8d1be7702cee1a588734b34e673",
+          "rows": 5,
+          "labels": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "predictions": [
+            1,
+            1,
+            1,
+            0,
+            0
+          ],
+          "correct": 5
+        },
+        {
+          "backend": "candidate",
+          "path": "evidence/cls-mllm-official/candidate-private-248883/output/InternVL2-1B/v0-20261208-234828/checkpoint-62/infer_result/20261209-001716.jsonl",
+          "sha256": "435763428dce87fbb310d0e30bc4939c51a71727ff1c853d6901930f4411b4af",
+          "rows": 5,
+          "labels": [
+            1.0,
+            1.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          "predictions": [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          "correct": 4
+        }
+      ],
+      "L3": "not accepted complete training; updates stalled after25",
+      "private_audit_sha256": "89301b9ff4d08834ffac4fe85dcbd164010523c911b91315929fab16e8c877c4"
+    }
+  ],
+  "cause": "not yet established for these jobs; candidate hypothesis is shared grad flags during threaded template inference_mode; existinge330repair not yet applied or validated here",
+  "scope": "historical private configurations and actual checkpoints only; no default-runtime/full training/trajectory/performance pass; all raw originals and old acceptance history preserved"
+}

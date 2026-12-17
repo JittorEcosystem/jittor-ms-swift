@@ -1,0 +1,193 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "nodes": [
+    {
+      "node": "tests/llm/test_custom.py::TestCustom::test_custom_dataset",
+      "Native": {
+        "device": "cpu",
+        "hardware": "x86_64",
+        "reused": true,
+        "original_receipt_SHA256": "de6c35fdb614562b941aed141c15cd6cfde9b930095f9a6d636edf66c39ea608"
+      },
+      "Candidate": {
+        "device": "cpu",
+        "hardware": "Apple ARM64",
+        "GPU_count": 0,
+        "three_phase_pass": true,
+        "zero_skip": true,
+        "namespace_is_Jittor": true,
+        "fallback_count": 0,
+        "framework": {
+          "HEAD": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+          "patch_SHA256": "602801b60cf2976507a184e980c9e3e0f4b880f96217c59960a9395e25581832",
+          "modified_files_SHA256": {
+            "src/bindings/pyjt/py_converter.h": "084db4a1de76352b64f2ee32b89d0b89324506ac784ff5f80f52797e53cc349e",
+            "src/codegen/jit_key.h": "c9adf7a10cacce02df917989d4c320f59e98a17f9656766f1ec6ad87e0ff439b"
+          }
+        }
+      },
+      "Swift_files_verified": 532,
+      "recipe_versions": {
+        "ms-swift": "4.5.2",
+        "transformers": "4.56.2",
+        "peft": "0.17.1",
+        "accelerate": "1.10.1",
+        "trl": "0.26.2",
+        "msgspec": "0.19.0",
+        "numpy": "1.26.4",
+        "pyarrow": "19.0.1",
+        "datasets": "3.6.0"
+      },
+      "stages": {
+        "L1": "PASS unchanged original assertions",
+        "L2": "Original host behavior parity limited to listed assertions; no differentiable numeric path",
+        "L3": "N/A no training or state trajectory",
+        "L4": "N/A no original performance benchmark or threshold"
+      },
+      "behavior_scope": "Original len=5749 and ordered columns [messages,dataset] assertions; no claim of unobserved full preprocessed-row equality",
+      "raw_files": {
+        "mac-official-cpu-custom-v3-20261214/result.json": {
+          "SHA256": "d1f41f9511c752c2ca507265a04ab01ec4c11f340acea6e5147a1d64f816c79c",
+          "bytes": 1670
+        },
+        "mac-official-cpu-custom-v3-20261214/console.log": {
+          "SHA256": "9928e6337f929566e9f30decdba6210b10498ca5373fa6ea74fe519a15d451bf",
+          "bytes": 2760
+        },
+        "mac-cpu-official-assets-20261214/stsb-native-official.json": {
+          "SHA256": "de6c35fdb614562b941aed141c15cd6cfde9b930095f9a6d636edf66c39ea608",
+          "bytes": 108526
+        },
+        "mac-official-cpu-custom-v3-20261214/stsb-trace.json": {
+          "SHA256": "10d804d7060c2803f3603cca73aeeb6f1e5c3a3a7c6e2b8ee7cde264920982a5",
+          "bytes": 488
+        }
+      }
+    },
+    {
+      "node": "tests/llm/test_template.py::TestTemplate::test_tool_message_join",
+      "Native": {
+        "device": "cpu",
+        "hardware": "x86_64",
+        "reused": true,
+        "original_receipt_SHA256": "f2393657620be4b9e33c51f9d0e7998db8d896e29be7dadc66d6c5ff008ae786"
+      },
+      "Candidate": {
+        "device": "cpu",
+        "hardware": "Apple ARM64",
+        "GPU_count": 0,
+        "three_phase_pass": true,
+        "zero_skip": true,
+        "namespace_is_Jittor": true,
+        "fallback_count": 0,
+        "framework": {
+          "HEAD": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+          "patch_SHA256": "602801b60cf2976507a184e980c9e3e0f4b880f96217c59960a9395e25581832",
+          "modified_files_SHA256": {
+            "src/bindings/pyjt/py_converter.h": "084db4a1de76352b64f2ee32b89d0b89324506ac784ff5f80f52797e53cc349e",
+            "src/codegen/jit_key.h": "c9adf7a10cacce02df917989d4c320f59e98a17f9656766f1ec6ad87e0ff439b"
+          }
+        }
+      },
+      "Swift_files_verified": 532,
+      "recipe_versions": {
+        "ms-swift": "4.5.2",
+        "transformers": "4.56.2",
+        "peft": "0.17.1",
+        "accelerate": "1.10.1",
+        "trl": "0.26.2",
+        "msgspec": "0.19.0",
+        "numpy": "1.26.4",
+        "pyarrow": "19.0.1",
+        "datasets": "3.6.0"
+      },
+      "stages": {
+        "L1": "PASS unchanged original assertions",
+        "L2": "Original host behavior parity limited to listed assertions; no differentiable numeric path",
+        "L3": "N/A no training or state trajectory",
+        "L4": "N/A no original performance benchmark or threshold"
+      },
+      "behavior_scope": "Original complete decoded string equals original ground truth for both react_zh and qwen_zh; no model weights, generation or gradient claim",
+      "raw_files": {
+        "mac-official-cpu-tool-v2-20261214/result.json": {
+          "SHA256": "a0f2d949dcfee844c5314938eeae8cbfd11fc20546e9a052583e462342f8fd79",
+          "bytes": 1698
+        },
+        "mac-official-cpu-tool-v2-20261214/console.log": {
+          "SHA256": "a234dee03ad092e5c4985f27ddb8511e8c9c3031e923f24b38ca3ab396d0ef16",
+          "bytes": 2037
+        },
+        "mac-cpu-official-assets-20261214/qwen-native-official.json": {
+          "SHA256": "f2393657620be4b9e33c51f9d0e7998db8d896e29be7dadc66d6c5ff008ae786",
+          "bytes": 108554
+        },
+        "mac-official-cpu-tool-v2-20261214/qwen-trace.json": {
+          "SHA256": "906c6f8821f93e6422e6f700902fab33b9143fd41b95b7b6450d8811d7c738c5",
+          "bytes": 896
+        }
+      }
+    }
+  ],
+  "CPU_before": 12,
+  "CPU_after": 14,
+  "CPU_total": 22,
+  "CPU_remaining": 8,
+  "GPU_count": 0,
+  "GPU_counts_unchanged": {
+    "complete": 43,
+    "remaining": 65
+  },
+  "source_publication_commit": "bb7bd8835f5e80e6007bcdbcadaec7c34c7a61cc",
+  "global_environment_unchanged": true,
+  "remaining_categories": {
+    "official_skip": 4,
+    "internal_early_return": 1,
+    "other_blocked": 3
+  },
+  "failures_preserved": [
+    "v1 both collection missing json_repair",
+    "v2 custom ModelScope cache default directory unwritable; v3 uses private MODELSCOPE_CACHE"
+  ],
+  "no_full_library_claim": true,
+  "source_validation": {
+    "storage_CPU_passed": 6,
+    "storage_CUDA_skipped_no_card": 6,
+    "jit_key_passed": 1,
+    "structure": {
+      "passed": 1545,
+      "failed": 16,
+      "skipped": 23
+    },
+    "core": {
+      "Native": {
+        "passed": 91,
+        "failed": 7,
+        "skipped": 44,
+        "xfailed": 1
+      },
+      "Torch": {
+        "passed": 225,
+        "failed": 6,
+        "skipped": 3
+      },
+      "combined": {
+        "passed": 316,
+        "failed": 13,
+        "skipped": 47,
+        "xfailed": 1
+      },
+      "pass": false,
+      "first_error_all13": "Apple clang rejects extension -fopenmp",
+      "unpatched_complete_baseline_rerun": false
+    },
+    "repository_layout": "PASS",
+    "source_baseline_remote_PR9_verified": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+    "core_Native_first_errors": "all7 reject literal extension -fopenmp with Apple clang; unpatched baseline full core not rerun",
+    "core_log_SHA256": "edfb5b774c456a085da16b2c4e3e3e7e68b12c2f6f2583e8fc423e51e3625406"
+  },
+  "source_publication_relation": "Executed production file hashes exactly match published commit; runtime raw receipt retains precommit dirty baseline and patch SHA, not rewritten.",
+  "source_branch": "support-unit-a-macos-cpu-entry-20261214",
+  "source_branch_readback": "bb7bd8835f5e80e6007bcdbcadaec7c34c7a61cc",
+  "source_PR_connector": "Connector422 retained; normal CLI verified repository owner King-Wood-Shen and created draftPR10 successfully",
+  "source_PR": "https://github.com/King-Wood-Shen/jittor/pull/10"
+}

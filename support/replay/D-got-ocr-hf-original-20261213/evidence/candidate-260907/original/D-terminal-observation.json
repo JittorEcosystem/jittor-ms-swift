@@ -1,0 +1,23 @@
+{
+  "step": "260907.0",
+  "pytest_exit": 0,
+  "actual_gpus": 1,
+  "device": "NVIDIA GeForce RTX 4090",
+  "calls": [
+    {
+      "responses": [
+        "简介 SWIFT支持250+LLM和35+MLLM（多模态大模型）的训练、推理、 评测和部署。开发者可以直接将我们的框架应用到自己的Research和 生产环境中，实现模型训练评测到应用的完整链路。我们除支持了 PEFT提供的轻量训练方案外，也提供了一个完整的Adapters库以支持 最新的训练技术，如NEFTune、LoRA+、LLaMA-PRO等，这个适配器 库可以脱离训练脚本直接使用在自己的自定流程中。 为方便不熟悉深度学习"
+      ],
+      "parameter_devices": {
+        "cuda:0": 471
+      },
+      "parameter_dtypes": {
+        "torch.bfloat16": 471
+      }
+    }
+  ],
+  "fallback": 0,
+  "channels_last_filters": false,
+  "private_core_change": "confirmed strict BF16 Lt plus implicit meta factory and ordered context restoration",
+  "lt_helper_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/backends/cuda/kernels/cublas/lt_linear_cuda.py"
+}

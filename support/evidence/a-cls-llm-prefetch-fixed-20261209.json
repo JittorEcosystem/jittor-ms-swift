@@ -1,0 +1,229 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/train/test_cls.py::test_llm",
+  "upstream_test_sha256": "9f61454334e526ef74b5ec2f67cd147bf5430b143100eb0030f46a7eefbed543",
+  "scope": "Exact original L1/L3 in the recorded task-local runtime; L2 and L4 not granted",
+  "native_reused_step": "239252.0",
+  "candidate_step": "251900.0",
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "gpu_count": 1,
+  "logical_device": "cuda:0",
+  "node": "cscg-qh15",
+  "source_delivery_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "source_delivery_url": "https://github.com/King-Wood-Shen/jittor/commit/20a684b22332f1909e89b0ac3b0a485d46274238",
+  "core_baseline": "14ddb23eb445ad1a2b6192ecd3e5276df7beee78",
+  "reused_public_fix": "e3304d0b9e4c139c2cfb8af5b168307305d04757",
+  "candidate_data_source_sha256": "1cf12b237846ed5058126576495b3a4ad8ba192db5a194d2aa3a2af81569aadc",
+  "source_production_changes_in_this_batch": false,
+  "original_JUnit": {
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 2389.221,
+    "sha256": "720ca41e79e97b54d0343deab061c41fa6b0d6e614a67d96ac001b97bc05347a"
+  },
+  "native_JUnit_reused": {
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 273.461,
+    "sha256": "34533d1ab0d0d32dc3010316f503a14165ed39da4ded2330a59e619f60d2fb90"
+  },
+  "candidate_step_exit_code": "0:0",
+  "root_job_exit_code": "0:0",
+  "root_derived_exit_code": "0:0",
+  "training_updates": 248,
+  "training_microsteps": 990,
+  "optimizer_states": 393,
+  "all_states_match_every_global_step": true,
+  "all_training_entries_grad_enabled": true,
+  "prepared_training_tensor_events": 990,
+  "checkpoints": {
+    "50": {
+      "adapter_tensors": 393,
+      "optimizer_steps": {
+        "50.0": 393
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "553239f4b3b7613c60294b37ba38b7b76396c28312c9e2083c342f8202be14e1",
+        "adapter_config.json": "6622ee449e013f12d74647938d31942ceea6ef7220899a2e8c7d12d8a00dafec",
+        "optimizer.pt": "c3ea0ddf7b34fd412f4a38cd9d7d2e564a0ff6baf419c841c43a30292a2879d1",
+        "scheduler.pt": "3d85f0b4f7668eec12c91d6f235ab31cc757683c5d52e5db76f44963ebee96fb",
+        "rng_state.pth": "f5f4a1c1de881309f4e008f87faa02b827b363ab7ba0bd14bd86f52965b3bc39",
+        "trainer_state.json": "9317ef16d4fb8adcb9c68703e2aaa3452e740244eec630d4f6bce030a5d748cd",
+        "args.json": "eee5e86e6dad1a5d8b1d786afe2def72636d0fc248566c05dad9fba2187d68c9"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dataset": [
+          "DAMO_NLP/jd:cls#2000"
+        ],
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "save_steps": 50,
+        "num_train_epochs": 1,
+        "split_dataset_ratio": 0.01,
+        "num_labels": 2
+      }
+    },
+    "100": {
+      "adapter_tensors": 393,
+      "optimizer_steps": {
+        "100.0": 393
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "3c3a15ba5bb5356904d2ff063e00b3a58992dcafa13f6c6f7cee39b82e6c1d65",
+        "adapter_config.json": "6622ee449e013f12d74647938d31942ceea6ef7220899a2e8c7d12d8a00dafec",
+        "optimizer.pt": "668ff3d76c10c5c39b9aa9cb966181a0a20f7f8b9de83b01c2d12330ab7f85e6",
+        "scheduler.pt": "20a746bed2624fe346f806b4807ceba833542ffe5289e531ed6c4e361dbd180e",
+        "rng_state.pth": "638d04ac98663a433e23ae56b759056bc583a969c19b96e1a6dee9b228f7de8c",
+        "trainer_state.json": "50f9c1691c460bb635a3237f8d59556b7f86d91374f7fa71137df136ffbd8c95",
+        "args.json": "eee5e86e6dad1a5d8b1d786afe2def72636d0fc248566c05dad9fba2187d68c9"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dataset": [
+          "DAMO_NLP/jd:cls#2000"
+        ],
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "save_steps": 50,
+        "num_train_epochs": 1,
+        "split_dataset_ratio": 0.01,
+        "num_labels": 2
+      }
+    },
+    "150": {
+      "adapter_tensors": 393,
+      "optimizer_steps": {
+        "150.0": 393
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "7d17c2b0acab9c9f3a8d3242e7239be524b66dd4e271167848f733de759be89e",
+        "adapter_config.json": "6622ee449e013f12d74647938d31942ceea6ef7220899a2e8c7d12d8a00dafec",
+        "optimizer.pt": "d1fc3b0e835e6a94b3e2579a780eeef488f4b513ae17b9dd016c070238fd289f",
+        "scheduler.pt": "054a098417a840f67db945348caaeda6d8c6295d3a4666c87e7bd475ec8f97a1",
+        "rng_state.pth": "6353566621e93b7e090d915a43ab6980f52d3a387ba20065e1d28863284a6166",
+        "trainer_state.json": "c0c50f5694f1ea291df9a8be4839211628623954fc55902eb1929d246c426fc7",
+        "args.json": "eee5e86e6dad1a5d8b1d786afe2def72636d0fc248566c05dad9fba2187d68c9"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dataset": [
+          "DAMO_NLP/jd:cls#2000"
+        ],
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "save_steps": 50,
+        "num_train_epochs": 1,
+        "split_dataset_ratio": 0.01,
+        "num_labels": 2
+      }
+    },
+    "200": {
+      "adapter_tensors": 393,
+      "optimizer_steps": {
+        "200.0": 393
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "6b61e5a196043096aff5240f1d9c9ab6f9cd6b068346cb35122236c2855d0ba5",
+        "adapter_config.json": "6622ee449e013f12d74647938d31942ceea6ef7220899a2e8c7d12d8a00dafec",
+        "optimizer.pt": "4cdb1e2630b063e980ae52b3c09d173e571a55e98127463c41aefc59e09be34e",
+        "scheduler.pt": "f464fd4bbc1ced9b8f0f9e105e7c97687f2b86810423db3f7352cd3e73388c99",
+        "rng_state.pth": "3255b1f2c5e72c7e4b226e7f6ca82e23d2beede9015ef6d2772adf32cdf182e6",
+        "trainer_state.json": "4f9670f1166eb7a650c09f7108d9d9ca7e60ecbe61dca2ce84ec44d366ac5c21",
+        "args.json": "eee5e86e6dad1a5d8b1d786afe2def72636d0fc248566c05dad9fba2187d68c9"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dataset": [
+          "DAMO_NLP/jd:cls#2000"
+        ],
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "save_steps": 50,
+        "num_train_epochs": 1,
+        "split_dataset_ratio": 0.01,
+        "num_labels": 2
+      }
+    },
+    "248": {
+      "adapter_tensors": 393,
+      "optimizer_steps": {
+        "248.0": 393
+      },
+      "required_file_sha256": {
+        "adapter_model.safetensors": "72d9b02b6a450905d5f231584cee7f474c95dfa9a67ccb807a3de56ce6276da0",
+        "adapter_config.json": "6622ee449e013f12d74647938d31942ceea6ef7220899a2e8c7d12d8a00dafec",
+        "optimizer.pt": "b3b091604cfa1981f387b440b04d759c42fb64425120cffd1b5cb8270635ed08",
+        "scheduler.pt": "11fccf5641c791729bac6d31ef91f1fe1e5f059cc8b5e2106946c242ed5a4b75",
+        "rng_state.pth": "f9f899010caeec4175e6da714c7f40d6ebf38cc11d1b85a4c67590cd53699b3f",
+        "trainer_state.json": "ee6bc7ca57a8b53a9e5256720909e702ecf6bb625d2a66c927aafac1898e0f06",
+        "args.json": "eee5e86e6dad1a5d8b1d786afe2def72636d0fc248566c05dad9fba2187d68c9"
+      },
+      "post_save_metadata_changes": {},
+      "explicit_original_arguments": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "dataset": [
+          "DAMO_NLP/jd:cls#2000"
+        ],
+        "per_device_train_batch_size": 2,
+        "gradient_accumulation_steps": 4,
+        "save_steps": 50,
+        "num_train_epochs": 1,
+        "split_dataset_ratio": 0.01,
+        "num_labels": 2
+      }
+    }
+  },
+  "changed_adapter_tensors": 393,
+  "inference_rows": 20,
+  "actual_CUDA_inference_events": 20,
+  "inference_sha256": "c1c2661650d3bf662db699ed1631d6d66dc0dec481d6db26ec2712a1eaf13eb6",
+  "validation_prompt_difference_rows": 0,
+  "validation_label_difference_rows": 0,
+  "independently_trained_response_difference_rows": 0,
+  "comparison_boundary": "Saved messages contain a trailing generated assistant response; compare prompts only after removing that exact response. Equal class labels do not prove matched-state numerical L2.",
+  "native_generated_tokens": 20,
+  "candidate_generated_tokens": 20,
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "sampled_peak_MiB": 7124,
+  "gpu_samples": 1388,
+  "gpu_memory_trace_sha256": "0cab8b2b2232a6b8a7c6d78229a16d92196acbf60be7c9c758656f41f317b267",
+  "terminal_private_audit_sha256": "23681c64a42e3688ebb7bd4e2324510b321047a8f1bec5fbca2e7d0160f88595",
+  "prompt_comparison_private_audit_sha256": "9c6f972ce8be739a2b02b1160a6288955d14fb89bb014ad2aeeb234c59b8aa23",
+  "raw_artifact_sha256": {
+    "console.log": "d0263e83a7110d6a24d0663576c39db11e30874e6303a9ea8dd35a451a43301c",
+    "junit.xml": "720ca41e79e97b54d0343deab061c41fa6b0d6e614a67d96ac001b97bc05347a",
+    "training-acceptance.json": "20f57ef42f352f33957ce7781312a9eb88792f0fb73749c9b81ae305a2a1b276",
+    "training-observer.jsonl": "6e6fa1584ebcad29f982713017bc0cf97bb191438f0ef920b62daa4b7392852c",
+    "gpu-memory.csv": "0cab8b2b2232a6b8a7c6d78229a16d92196acbf60be7c9c758656f41f317b267",
+    "gpu-allocation-verified.json": "a105617cd130cf5cfe2850be9f7a1def542b4683654ea20b53cd41ed0229d62b",
+    "exact-assets.jsonl": "c3bb367c8cc4316bcb6204891ad58e852f3e6e685ac586267896eef4dd720088",
+    "source-identity.json": "73b5c6eb0f4a97f2b95204d4903ca2c0ca753f06b4f13cf67591818f60771c50",
+    "tensorboard-writer-guard.json": "be4cb71b915b8600787aab2f582357521dd9bf420980d98466977399d7dc182e"
+  },
+  "L1": "accepted unchanged original setup/call/teardown in the recorded CUDA runtime",
+  "L3": "accepted original complete updates/checkpoint/inference; no added resume scenario",
+  "L2": "not granted; initial LoRA, actual training batches, dropout and trajectory not matched",
+  "L4": "not granted; no synchronized independent performance acceptance",
+  "default_installation_certified": false,
+  "full_inventory_complete": false,
+  "broader_core_gate": "Historical 1574 passed, 6 failed, 4 skipped; later manifest/layout checks passed. The complete suite was not repeated or certified.",
+  "reused_single_worker_boundary": "No thread-local gradient flag implementation; no extrapolation to multiple workers or concurrent iterators",
+  "historical_failed_candidate": "246783.0: all 393 optimizer states stalled at step 50",
+  "observer_failure_preserved": "251823.0 FAILED 1:0: bare model hook bypassed by PEFT BaseTuner.forward; original call returned but auxiliary completeness assertion failed",
+  "observer_root_verified": "251877.0 COMPLETED 0:0: bare hook 0, final PEFT hook 20, CUDA logits 20; all original output fields identical",
+  "observer_repair": "Read-only hook attached to final PEFT model in TransformersEngine._infer_forward, with actual Template.decode_seq_cls CUDA evidence; no model or test math change",
+  "changed_adapter_comparison": "checkpoint 50 to checkpoint 248",
+  "native_planned_steps": 247,
+  "candidate_planned_steps": 248,
+  "phase_boundary": "Native Transformers 4.48.3 vs candidate 4.56.2 remainder rules differ; not a matched-trajectory comparison"
+}

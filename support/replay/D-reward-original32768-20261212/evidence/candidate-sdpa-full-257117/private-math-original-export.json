@@ -1,0 +1,13 @@
+{
+  "step": "257117.0",
+  "pytest_exit": 0,
+  "stats": {
+    "cpu_pow_calls": 24,
+    "efficient_attention_calls": 144,
+    "cpu_pow_vector_width": 8,
+    "efficient_shared_bytes": 52224
+  },
+  "fallback": 0,
+  "sleef_library_sha256": "88e4e34e938e5bfccbabec460cfdbef8c283cbeb4a58476267d0f89b0cb888d0",
+  "efficient_library_sha256": "5c0439499f3e02dd76fdb2ca4b4b1672589436df2873140364c55f7f1bf0c8db"
+}

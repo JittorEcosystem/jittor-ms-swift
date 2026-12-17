@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "kind": "diagnostic_progress_not_acceptance",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl2_phi3",
+  "actual_step": "270550.0",
+  "GPU_count": 1,
+  "GPU_model": "NVIDIA GeForce RTX 4090",
+  "Slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 241,
+  "source_tree": "56ccac15cb9a32099e079fa5abe927c60a7d8982",
+  "core_SHA256": "79fed6fe4f97edb47a7a19803abaddfe1270329b887d03d51f637e17eb935cda",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "original_JUnit": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "names": [
+      "test_internvl2_phi3"
+    ]
+  },
+  "four_original_calls": [
+    {
+      "ordinal": 1,
+      "template": "default",
+      "kind": "text",
+      "input_length": 6,
+      "generated_length": 21
+    },
+    {
+      "ordinal": 2,
+      "template": "default",
+      "kind": "image",
+      "input_length": 1320,
+      "generated_length": 128
+    },
+    {
+      "ordinal": 3,
+      "template": "jinja",
+      "kind": "text",
+      "input_length": 6,
+      "generated_length": 21
+    },
+    {
+      "ordinal": 4,
+      "template": "jinja",
+      "kind": "image",
+      "input_length": 1319,
+      "generated_length": 54
+    }
+  ],
+  "original_request_policy": {
+    "model": "OpenGVLab/Mini-InternVL-Chat-4B-V1-5",
+    "constructor_kwargs": {},
+    "max_tokens": 128,
+    "temperature": 0,
+    "seed": 42,
+    "repetition_penalty": 1
+  },
+  "packet_SHA256": "795837d5375356bb9532c502b05f814bae0935d6c3b776598254bb51497d9f10",
+  "independent_audit_SHA256": "1a76940c02ecd762c0f049cb8a1eddb54f8a01141aa98992c76bb81297d2377e",
+  "inputs_qualified": true,
+  "diagnostic_only": true,
+  "actual_layout": 7,
+  "prior_synthetic_layout": 0,
+  "target": {
+    "call": 2,
+    "prediction": 49,
+    "consumer_events_completed": 48,
+    "layer": 0,
+    "logical_Q": [
+      1,
+      32,
+      1,
+      96
+    ],
+    "logical_KV": [
+      1,
+      32,
+      1368,
+      96
+    ],
+    "scale": 0.10206207261596575,
+    "scale_hex": "0x1.a20bd700c2c3ep-4",
+    "causal": false,
+    "training": false,
+    "owner_args": {
+      "dropout_p": 0.0,
+      "allow_reduced_precision": true
+    }
+  },
+  "physical_fields": {
+    "Q": {
+      "dtype": "bfloat16",
+      "physical_shape": [
+        1,
+        1,
+        32,
+        96
+      ],
+      "strides": [
+        3072,
+        3072,
+        96,
+        1
+      ],
+      "storage_offset": 0,
+      "clone_layout_changed": false,
+      "NPY_SHA256": "f0c86f4be14becc2051a88680b941cb095c58afbb2ca35a46e49bbf81e2dc913",
+      "raw_value_SHA256": "084b3be70edf4e259f70aa43d87b2f9131c9ce29ca7dc38e1eaf9422a9cff4c8",
+      "raw_value_bytes": 6144,
+      "encoding": "raw BF16 uint16",
+      "post_sync_original_matches_clone": true,
+      "noalias_to_all_originals": true,
+      "raw_NPY_and_layout_audit_pass": true,
+      "original_storage_materialized_before_sync": true,
+      "pre_sync_raw_values_captured": false,
+      "pre_sync_raw_value_bits": "UNKNOWN"
+    },
+    "K": {
+      "dtype": "bfloat16",
+      "physical_shape": [
+        1,
+        1368,
+        32,
+        96
+      ],
+      "strides": [
+        4202496,
+        3072,
+        96,
+        1
+      ],
+      "storage_offset": 0,
+      "clone_layout_changed": false,
+      "NPY_SHA256": "3a3a1d6b7ab560c8300f965f309551c397ace448c499cadc876e8ff782ff4760",
+      "raw_value_SHA256": "ddb59d1323ec88161e4b75cfeed7c4c6851640dd5730d75e8a531e80eb337207",
+      "raw_value_bytes": 8404992,
+      "encoding": "raw BF16 uint16",
+      "post_sync_original_matches_clone": true,
+      "noalias_to_all_originals": true,
+      "raw_NPY_and_layout_audit_pass": true,
+      "original_storage_materialized_before_sync": true,
+      "pre_sync_raw_values_captured": false,
+      "pre_sync_raw_value_bits": "UNKNOWN"
+    },
+    "V": {
+      "dtype": "bfloat16",
+      "physical_shape": [
+        1,
+        1368,
+        32,
+        96
+      ],
+      "strides": [
+        4202496,
+        3072,
+        96,
+        1
+      ],
+      "storage_offset": 0,
+      "clone_layout_changed": false,
+      "NPY_SHA256": "6ce7d1b1c71c45058c27e5b94e66f13333f99dc56b303155183d84f988d4d5bb",
+      "raw_value_SHA256": "d8e62d7c290ea2d5474d6fcb6d18b6bff2d1ace1e1cd305aa7cff730616f881f",
+      "raw_value_bytes": 8404992,
+      "encoding": "raw BF16 uint16",
+      "post_sync_original_matches_clone": true,
+      "noalias_to_all_originals": true,
+      "raw_NPY_and_layout_audit_pass": true,
+      "original_storage_materialized_before_sync": false,
+      "pre_sync_raw_values_captured": false,
+      "pre_sync_raw_value_bits": "UNKNOWN"
+    },
+    "mask": {
+      "dtype": "bool",
+      "physical_shape": [
+        1,
+        1368
+      ],
+      "strides": [
+        1368,
+        1
+      ],
+      "storage_offset": 0,
+      "clone_layout_changed": false,
+      "NPY_SHA256": "599567dcefdce1c79af9ae04f32cbc90233bd00e7e50b423a0a71b537a533a85",
+      "raw_value_SHA256": "967cf43e857b9510f1c8b7ddae2a16b6857b431c9bc2ff4fbf3c3341ca5c1a18",
+      "raw_value_bytes": 1368,
+      "encoding": "raw bool uint8",
+      "post_sync_original_matches_clone": true,
+      "noalias_to_all_originals": true,
+      "raw_NPY_and_layout_audit_pass": true,
+      "original_storage_materialized_before_sync": true,
+      "pre_sync_raw_values_captured": false,
+      "pre_sync_raw_value_bits": "UNKNOWN"
+    },
+    "bias": {
+      "dtype": "float32",
+      "physical_shape": [
+        1,
+        1,
+        1,
+        1368
+      ],
+      "strides": [
+        1368,
+        1368,
+        1368,
+        1
+      ],
+      "storage_offset": 0,
+      "clone_layout_changed": false,
+      "NPY_SHA256": "2adcd8b89b2fe55ae022167fe75b7a942dc39847b6f4e81eefcd56432b6e6bb5",
+      "raw_value_SHA256": "ed45644516359e85344fe032b4c93494333f09d8cf1a2b03b553b02ee3d165af",
+      "raw_value_bytes": 5472,
+      "encoding": "raw FP32",
+      "post_sync_original_matches_clone": true,
+      "noalias_to_all_originals": true,
+      "raw_NPY_and_layout_audit_pass": true,
+      "original_storage_materialized_before_sync": false,
+      "pre_sync_raw_values_captured": false,
+      "pre_sync_raw_value_bits": "UNKNOWN"
+    }
+  },
+  "materialization": {
+    "force_clone_and_sync": true,
+    "explicit_group_sync_calls": 1,
+    "changes_fusion": true,
+    "original_args_replaced": false,
+    "post_sync_equality_scope": "After forced materialization only; producer original-vs-clone equality, not a separately retained second original raw array. It does not establish unobserved/plain values or original-kernel consumption.",
+    "cross_request_QKV_refs_retained": 0,
+    "roles_without_materialized_storage_before_sync": [
+      "V",
+      "bias"
+    ],
+    "pre_sync_raw_values_captured": false,
+    "pre_sync_raw_value_bits": "UNKNOWN for all five roles"
+  },
+  "control_boundary": {
+    "before_plain_full_match": false,
+    "after_plain_full_match": true,
+    "shared_prefix_tokens_of_second_call": 48,
+    "first_divergent_prediction": 49,
+    "plain_fidelity": false,
+    "model_fidelity": false,
+    "unperturbed_kernel_input_claim": false,
+    "source_owner_consumed_same_bytes_claim": false
+  },
+  "RNG_scope": {
+    "original_seed": 42,
+    "original_source_and_helper_bound": true,
+    "separate_raw_RNG_state_captured": false,
+    "RNG_reproducibility_claim": false
+  },
+  "archive_SHA256": {
+    "jittor-home.tar.gz": "7082ac0fc648c19545b8a81da3b4ea424b9481d3baf98d90e88dbed4c00c6521",
+    "raw-work.tar.gz": "45647eca93a7f2e5b199960b72ea404428acec64ee321994404e54b525d1276d"
+  },
+  "archive_independent_SHA_match": true,
+  "runtime_library_build_id": "2a12a4a442f0edf6eab8241fdeedb40019c4256c",
+  "official_credit": false,
+  "new_unique_L1": 0,
+  "new_full_nodes": 0,
+  "whole_L2_pass": false,
+  "model_rootcause_proven": false,
+  "rootcause_excluded": false,
+  "L1_reused": "Existing PR50/source56 functional L1 only; no new node or level acceptance.",
+  "L3": "not applicable to original inference function",
+  "L4": "not applicable; elapsed time is scheduling data only",
+  "next": "Same-byte repeated component at actual physical layout7, then independent Native route-traced and FP64 component references; not executed or accepted by this record. No whole-model rerun.",
+  "large_raw_files_in_repository": false
+}

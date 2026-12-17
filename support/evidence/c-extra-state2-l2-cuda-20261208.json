@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "nodeid": "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict",
+      "strict_classifier_operands_equal": true,
+      "native_hashes": {
+        "test_swift_extra_state_dict-official.json": "c4d93a33d549052c811c19ebd7f11d6c032be1fff43cec5b5126b831a89b36c3",
+        "test_swift_extra_state_dict-placement.jsonl": "804cb4b759be8f35e82515c4cbf0540dabcefe411971d1c1c82494fb703cc2d8",
+        "test_swift_extra_state_dict-classifier-operands.npz": "462abb40080f1e087ec7ffe1f7c0c251342b1bc7abc080e13c0373dea37128d0"
+      },
+      "candidate_hashes": {
+        "test_swift_extra_state_dict-official.json": "78152bcf6de20a89bbaa3ef3bc69969fba25735ea5bcaf230776d369fe54c470",
+        "test_swift_extra_state_dict-placement.jsonl": "804cb4b759be8f35e82515c4cbf0540dabcefe411971d1c1c82494fb703cc2d8",
+        "test_swift_extra_state_dict-classifier-operands.npz": "462abb40080f1e087ec7ffe1f7c0c251342b1bc7abc080e13c0373dea37128d0"
+      }
+    },
+    {
+      "nodeid": "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save",
+      "strict_classifier_operands_equal": true,
+      "native_hashes": {
+        "test_swift_modules_to_save-official.json": "fa5eb129930e614844945e26e07a7644415d7330f4db6bb3943c61266544931e",
+        "test_swift_modules_to_save-placement.jsonl": "54b2cd7ccb5cbb9940f6d735909304c6cc2630d745d3ddd8ba2882584749a4fc",
+        "test_swift_modules_to_save-classifier-operands.npz": "462abb40080f1e087ec7ffe1f7c0c251342b1bc7abc080e13c0373dea37128d0"
+      },
+      "candidate_hashes": {
+        "test_swift_modules_to_save-official.json": "a9b2a67754b7b60c784702db17ce1ebc2a6a507e0727544af93623eae9ee36aa",
+        "test_swift_modules_to_save-placement.jsonl": "54b2cd7ccb5cbb9940f6d735909304c6cc2630d745d3ddd8ba2882584749a4fc",
+        "test_swift_modules_to_save-classifier-operands.npz": "462abb40080f1e087ec7ffe1f7c0c251342b1bc7abc080e13c0373dea37128d0"
+      }
+    }
+  ],
+  "scope": "original classifier save/reload operands only",
+  "gradient_applicability": "N/A: original checks tensor persistence, has no forward/loss/backward",
+  "training_optimizer_resume_claim": false,
+  "performance_claim": false,
+  "whole_C_goal_complete": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "actual_candidate_source": "1da1b1c5e1b572493fd71e52b61f7ff863c2e98a",
+  "declared_recipe_source": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "native_steps": [
+    "248474.0",
+    "248474.1"
+  ],
+  "candidate_steps": [
+    "248865.3",
+    "248865.4"
+  ],
+  "native_node": "cscg-qh04",
+  "candidate_node": "cscg-qh06",
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_fallback": [
+    0,
+    0
+  ],
+  "tensor_scope": {
+    "shape": [
+      2,
+      768
+    ],
+    "dtype": "float32",
+    "finite": true,
+    "all_values": 2.0,
+    "comparison": "strict array_equal for both original operands, independently captured per backend",
+    "device_at_original_assertion": "cuda:0"
+  },
+  "L1": "both exact official originals passed on independent native and candidate backends",
+  "L2": "original classifier persistence operand numerical equivalence passed",
+  "default_pin_acceptance": false,
+  "device_boundary": "Original CPU safetensors serialization and module offload preserved; original compared tensors CUDA; no GPU-only file I/O claim",
+  "tool_sha256": {
+    "run_extra_state_l2_fixture.py": "39bb35073b0504db1d18e58d95d891c5f0ad383512e2ce5034340dc8c6896285",
+    "compare_extra_state_l2.py": "1a7ff0ff943bcf9c3f769ff52f144f2eeb2c2a3f320fa68ae5822a8bac33bd2b"
+  }
+}

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="919.812" timestamp="2026-12-13T13:09:19.322272" hostname="cscg-qh04"><testcase classname="frozen-job-source.test_vision_original" name="test_ovis_ocr2" time="917.382"><failure message="CapturedOriginalPrefill: Intentional read-only stop;not an official pass">def test_ovis_ocr2():
+        engine = TransformersEngine('ATH-MaaS/OvisOCR2')
+        assert engine.model_info.model_type == 'ovis_ocr2'
+        assert engine.template.template_meta.template_type == 'ovis_ocr2'
+        assert engine.template.template_meta.is_thinking is False
+        ocr_prompt = (
+            '\nExtract all readable content from the image in natural human reading order and output the '
+            'result as a single Markdown document. For charts or images, represent them using an HTML image '
+            'tag: &lt;'  # noqa: E501
+            'img src="images/bbox_{left}_{top}_{right}_{bottom}.jpg" /&gt;, where left, top, right, '
+            'bottom are bounding box coordinates scaled to [0, 1000). Format formulas as LaTeX. Format tables '
+            'as HTML: &lt;table&gt;...&lt;/table&gt;. Transcribe all other text as standard Markdown. Preserve the '
+            'original text without translation or paraphrasing.')
+        images = ['http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png']
+&gt;       response = _infer_model(
+            engine, messages=[{
+                'role': 'user',
+                'content': f'&lt;image&gt;{ocr_prompt}'
+            }], images=images, max_tokens=4096)
+
+frozen-job-source/test_vision_original.py:1042: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+frozen-job-source/test_vision_original.py:30: in _infer_model
+    resp = engine.infer([{'messages': messages, 'images': images, **kwargs}], request_config=request_config)
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-f-swift-ff512877-20261208/swift/infer_engine/transformers_engine.py:599: in infer
+    res += self._infer(infer_requests_samples, request_config, adapter_request=adapter_request)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/grad.py:34: in wrapped
+    return func(*a, **k)
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-f-swift-ff512877-20261208/swift/infer_engine/transformers_engine.py:568: in _infer
+    res = infer_func(**kwargs)
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-f-swift-ff512877-20261208/swift/infer_engine/transformers_engine.py:419: in _infer_full
+    output = dict(self.template.generate(self.model, **generate_kwargs))
+/home/xinshen/projects/ms-swift-cuda/jittor-lab/worktrees/support-unit-sol-f-swift-ff512877-20261208/swift/template/base.py:817: in generate
+    return model.generate(*args, **kwargs)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/grad.py:34: in wrapped
+    return func(*a, **k)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/generation/utils.py:2645: in generate
+    result = decoding_method(
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/generation/utils.py:2845: in _sample
+    outputs = self._prefill(
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/tasks/DEPLOY-LORA-OFFICIAL-20261125/vllm29-env/lib/python3.11/site-packages/transformers/generation/utils.py:3896: in _prefill
+    return self(**model_inputs, return_dict=True)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/nn_frontend.py:45: in module_call
+    return native(module, args, kwargs)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/_core/module.py:263: in __call__
+    return self._dispatch_call(*args, **kw)
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/nn/module_methods.py:293: in _call
+    return _maybe_pipeline(_dispatch_module_call(self, *args, **kwargs))
+/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/got-meta-factories-38696f73-20261213-r17/python/jittor/compat/torch/installers/nn/module_methods.py:250: in _dispatch_module_call
+    return type(self).forward(self, *args, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = Qwen3_5ForConditionalGeneration(
+    model: Qwen3_5Model(
+        visual: Qwen3_5VisionModel(
+            patch_embed:...MSNorm((1024,), eps=1e-06)
+            rotary_emb: Qwen3_5TextRotaryEmbedding()
+        )
+    )
+    lm_head: Linear()
+)
+args = ()
+kwargs = {'attention_mask': jt.Var([[1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+         1 1 1 1 1...  13 248046    198 248045  74455    198 248068
+            271 248069    271]], dtype=int64), 'logits_to_keep': 1, ...}
+key = 'torch.bfloat16'
+result = Qwen3_5CausalLMOutputWithPast(loss=None, logits=jt.Var([[[ 7.8125      5.875      14.         ...  0.31640625  0.31445...yer, LinearAttentionLayer, LinearAttentionLayer, DynamicLayer]), hidden_states=None, attentions=None, rope_deltas=None)
+_ = 'model.language_model.norm.weight'
+value = jt.Var([-0.80078125  2.8125      2.765625   ...  3.5         3.5625
+         3.859375  ], dtype=bfloat16)
+
+    @functools.wraps(original)
+    def forward(self,*args,**kwargs):
+        for key in ['pixel_values','input_ids','image_grid_thw']:
+            if torch.is_tensor(kwargs.get(key)): refs['model-'+key]=kwargs[key]
+        result=original(self,*args,**kwargs)
+        refs['first-logits']=result.logits[..., -1, :]
+        state['captured']=True
+        state['parameter_devices']={}
+        state['parameter_dtypes']={}
+        for _,value in self.named_parameters():
+            key=str(value.device);state['parameter_devices'][key]=state['parameter_devices'].get(key,0)+1
+            key=str(value.dtype);state['parameter_dtypes'][key]=state['parameter_dtypes'].get(key,0)+1
+&gt;       raise CapturedOriginalPrefill('Intentional read-only stop;not an official pass')
+E       CapturedOriginalPrefill: Intentional read-only stop;not an official pass
+
+frozen-job-source/probe_first_prefill.py:66: CapturedOriginalPrefill</failure></testcase></testsuite></testsuites>

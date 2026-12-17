@@ -1,0 +1,284 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "six bounded GPU stage results; five unchanged-workload original scopes accepted; Reward32768-default remains missing",
+  "current_D_execution": {
+    "tracked": 23,
+    "GPU": 18,
+    "CPU_only": 5,
+    "GPU_accepted_original_scope": 5,
+    "GPU_remaining": 13,
+    "official_skips": 0,
+    "node_ids": [
+      "tests/export/test_quant.py::test_audio_quant",
+      "tests/export/test_quant.py::test_bert",
+      "tests/export/test_quant.py::test_fp8",
+      "tests/export/test_quant.py::test_llm_quant",
+      "tests/export/test_quant.py::test_reward_model",
+      "tests/export/test_quant.py::test_vlm_bnb_quant",
+      "tests/export/test_quant.py::test_vlm_quant",
+      "tests/infer/test_infer.py::test_infer",
+      "tests/infer/test_infer.py::test_stream",
+      "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode",
+      "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode",
+      "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context",
+      "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context",
+      "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space",
+      "tests/infer/test_logprobs.py::test_infer",
+      "tests/infer/test_logprobs.py::test_stream",
+      "tests/infer/test_max_memory.py::test_max_memory",
+      "tests/infer/test_mllm.py::test_infer",
+      "tests/infer/test_mllm.py::test_stream",
+      "tests/infer/test_sglang.py::test_engine",
+      "tests/infer/test_sglang.py::test_engine_stream",
+      "tests/infer/test_sglang.py::test_eval",
+      "tests/infer/test_sglang.py::test_infer"
+    ]
+  },
+  "rows": [
+    {
+      "nodeid": "tests/export/test_quant.py::test_bert",
+      "native_steps": [
+        "236600.0"
+      ],
+      "candidate_steps": [
+        "239500.0"
+      ],
+      "quality_steps": [
+        "239573.0",
+        "239573.1",
+        "239573.2"
+      ],
+      "quality": "frozen500 task-quality pass; paired upper additional drop -0.008 <=0.01; elementwise logits parity not claimed",
+      "receipt_sha256": "72834371a1bb4b6a27bdb8e17d9b4e33274d0d7f21d14a17a2a0bc243ca8c195",
+      "evidence": "../../docs/validation-d-export-bert-gptq-original-20261205.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "recorded fixed/private configurations only; default pins not certified; old failures retained",
+      "full_original_inventory_credit": true
+    },
+    {
+      "nodeid": "tests/export/test_quant.py::test_fp8",
+      "native_steps": [
+        "239507.0"
+      ],
+      "candidate_steps": [
+        "239604.0"
+      ],
+      "quality_steps": [
+        "244836.0",
+        "244838.0",
+        "244849.0"
+      ],
+      "quality": "frozen512 rows/63484 output tokens PPL budget passes; paired upper relative PPL loss -0.00175634 <=0.02",
+      "receipt_sha256": "3fdaad7e4701ca96b1c3fd9f3de9f7de91e3bf64b1d00256c53417670bfed6b2",
+      "evidence": "../../docs/validation-d-export-fp8-native-20261205.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "recorded fixed/private configurations only; default pins not certified; old failures retained",
+      "full_original_inventory_credit": true
+    },
+    {
+      "nodeid": "tests/export/test_quant.py::test_reward_model",
+      "native_steps": [
+        "239522.0"
+      ],
+      "candidate_steps": [
+        "247523.0"
+      ],
+      "quality_steps": [
+        "248469.0"
+      ],
+      "quality": "fixed export frozen500 paired accuracy interval[-0.018,0.018], Spearman0.9808456; unchanged budget passes",
+      "receipt_sha256": "74525d7a91f6828b4b011fa22ef28b5b112a6a90890052968179f9c66d6fd42d",
+      "evidence": "d-reward-gptq-fixed-500-20261208.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "8192-block private adaptation only; original32768 attention allocation32GiB OOM retained; not full default-original acceptance",
+      "full_original_inventory_credit": false,
+      "native_quality_steps": [
+        "241066.0",
+        "241892.0"
+      ],
+      "original_default_failed_step": "239516.0",
+      "original_default_calibration_block": 32768,
+      "bounded_calibration_block": 8192,
+      "original_default_complete": false
+    },
+    {
+      "nodeid": "tests/infer/test_mllm.py::test_infer",
+      "native_steps": [
+        "243418.0"
+      ],
+      "candidate_steps": [
+        "247187.0"
+      ],
+      "quality": "original text/image outputs reviewed; no original numerical equality assertion, no added experiment or numerical-parity credit",
+      "receipt_sha256": "d24e8ecf18149f331dafaaf0932ca9f5e1f949ead01f168da4e358f20dc42d22",
+      "evidence": "d-infer-cli-stream-cuda-20261208.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "recorded fixed/private configurations only; default pins not certified; old failures retained",
+      "full_original_inventory_credit": true
+    },
+    {
+      "nodeid": "tests/infer/test_mllm.py::test_stream",
+      "native_steps": [
+        "243429.0"
+      ],
+      "candidate_steps": [
+        "247032.0"
+      ],
+      "quality": "only first text stream consumed twice; original output review complete; image stream unconsumed; no numerical-parity credit",
+      "receipt_sha256": "d24e8ecf18149f331dafaaf0932ca9f5e1f949ead01f168da4e358f20dc42d22",
+      "evidence": "d-infer-cli-stream-cuda-20261208.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "recorded fixed/private configurations only; default pins not certified; old failures retained",
+      "full_original_inventory_credit": true
+    },
+    {
+      "nodeid": "tests/infer/test_infer.py::test_stream",
+      "native_steps": [
+        "247373.0"
+      ],
+      "candidate_steps": [
+        "251620.12"
+      ],
+      "quality": "first printed reply matches native and answers original prompt; two consumed streams; native86 vs candidate90 generated tokens retained; no all-token/logprobs parity",
+      "receipt_sha256": "c45ad5b21480d508e2e4729a109fc2ff84bc3748cedce1298a45dd9e06554326",
+      "evidence": "d-original-gpu-six-20261209.md",
+      "allocated_gpus_per_step": 1,
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "L3": "not applicable: original export/inference, no training or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim",
+      "scope": "recorded fixed/private configurations only; default pins not certified; old failures retained",
+      "full_original_inventory_credit": true
+    }
+  ],
+  "new_stream_receipt": {
+    "nodeid": "tests/infer/test_infer.py::test_stream",
+    "status": "pass_original_gpu_scope_under_recorded_private_environment",
+    "native_step_reused": "247373.0",
+    "candidate_step": "251620.12",
+    "node": "cscg-qh04",
+    "allocated_gpus": 1,
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "parameter_count": 339,
+    "dtype": "bfloat16",
+    "model_device": "cuda:0",
+    "logits_device": "cuda:0",
+    "forward_count": 90,
+    "fallback": 0,
+    "usage": [
+      {
+        "num_prompt_tokens": 24,
+        "num_generated_tokens": 43,
+        "num_samples": 1,
+        "runtime": 413.3877113009803,
+        "samples/s": 0.0024190365912254166,
+        "tokens/s": 0.10401857342269291
+      },
+      {
+        "num_prompt_tokens": 48,
+        "num_generated_tokens": 90,
+        "num_samples": 2,
+        "runtime": 424.4210674711503,
+        "samples/s": 0.004712301422539418,
+        "tokens/s": 0.21205356401427383
+      }
+    ],
+    "process_observer": {
+      "slurm_job_id": "251620",
+      "slurm_step_id": "251620.12",
+      "slurm_node_name": "cscg-qh04",
+      "slurm_step_gpus": "3",
+      "cuda_visible_devices": "0",
+      "scorer_pid": 2895534,
+      "scorer_exit_code": 0,
+      "elapsed_wall_seconds": 497.76010441733524,
+      "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+        "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa": 15202
+      },
+      "tracked_scorer_descendant_pids": [
+        2895534
+      ],
+      "sample_count": 947,
+      "poll_ms": 500,
+      "query_errors": [],
+      "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+      "gpu_accounted_tracked_pids": [],
+      "gpu_accounting_error": null,
+      "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+      "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+    },
+    "original_scope": "two calls of100 requests; original consumes first stream each call; not100/200 consumed responses; original unawaited coroutine warnings retained",
+    "numeric_scope": "no independent numerical-parity or default-pin claim",
+    "quality_review": {
+      "first_printed_original_response_nonempty": true,
+      "first_printed_response_equals_native": true,
+      "first_response_sha256": "c3884d2116679ab2d1bfad7977303cad70417bcf893a5c2a5eab3114ee08c907",
+      "review": "First original response addresses who-are-you prompt as an assistant; second original stream is consumed without printed text. Final stats2samples, candidate90/native86 generated tokens; no second-text or token/logprobs parity claim."
+    },
+    "artifact_sha256": {
+      "official-junit.xml": "298ecce2c8d8fd969cd35c7365b64af0be7eb24f128a8cfb6c68deae0856f980",
+      "official.console.log": "adce318c0364782ae68770fcd70442559867ef8a2247df88cfaa6d2d12c0f49c",
+      "model-device-and-forward.jsonl": "bdb4a806ef0f117b29ad6478d7c4809e93720d8ef814f5c46b54b85e9c51b139",
+      "identity.log": "e569471144feabceb08e58d19fb786f672c4c55431cd704e8f3978b6fdad1766",
+      "qwen2-joblocal-asset-receipt.json": "48e8094a9987be964e56f8770df2da75ec8fa0c99e1c8e5732af3e2cf09f0646",
+      "process-tree-observer.json": "f151ecd0319f0afeefc666377aa6cdc46f818317eee36efbd3538f30008b1682"
+    },
+    "levels": {
+      "L1": "pass native247373.0 and candidate251620.12 exact original under recorded fixed environment",
+      "L2": "independent numerical parity unmeasured; no original numerical reference/assertion; original printed-output review only, no extra matrix required",
+      "L3": "not applicable: no training, optimizer or recovery",
+      "L4": "not applicable: no original/requested performance benchmark or performance claim"
+    },
+    "conditions": [
+      "fixed Swift ff512877; test SHA c807eb79b698df8fdffc4f600205d4d0fc00c946729b48fd4d33e981e5f1970d",
+      "fixed Qwen2-7B-Instruct39693e977abe9d530648468641ad032a02ba93f7",
+      "Jittor38696f73a830918593b75053b4a59aa160a46508 plus recorded6fdf2238 private two-file InternLM2 dispatch patch",
+      "Transformers4.48.3 and original standalone-backend fixture; no Qwen2-VL position bridge",
+      "does not certify current default dependency pins or unconsumed99streams per call"
+    ]
+  },
+  "counts": "one new CUDA L1 node; existing bounded phases reused; five original-workload GPU scopes enter accepted inventory, Reward8192 artifact quality retained separately and no full32768 credit",
+  "reward_default_workload_boundary": {
+    "nodeid": "tests/export/test_quant.py::test_reward_model",
+    "audit_at_utc": "2026-12-09T01:44:52.338207+00:00",
+    "original_default_step": "239516.0",
+    "original_default_calibration_block": 32768,
+    "original_default_verdict": "GPU OOM; single requested attention allocation32GiB on24GB4090",
+    "original_junit_sha256": "0c2787d377265484b1b063ba6033d33c201941c072ad30445884d6d3c6037b2a",
+    "failure_message": "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 32.00 GiB. GPU 0 has a total capacity of 23.52 GiB of which 16.79 GiB is free. Including non-PyTorch memory, this process has 6.71 GiB memory in use. Of the allocated memory 6.11 GiB is allocated by PyTorch, and 152.92 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+    "bounded_native_pass_step": "239522.0",
+    "bounded_calibration_block": 8192,
+    "bound_source_commit": "4ee48ea6bf9e8417b3ddc31417f05c29121f972c",
+    "bound_source_statement": "block_size = min(block_size, 8192) only InternLM2 reward GPTQ",
+    "retained_fixed_export_step": "247523.0",
+    "retained_quality_step": "248469.0",
+    "retained_quality_scope": "existing frozen500 budget pass only on the8192-block fixed artifact",
+    "default_original_complete": false,
+    "full_inventory_credit": false,
+    "decision": "Preserve bounded8192 functional/quality result but do not extrapolate to original32768 calibration block. Original default remains missing/knownOOM and behind ready low-risk GPU cases.",
+    "restoration": "same original32768 calibration pressure with memory-equivalent attention implementation and original tests, or a larger suitable single GPU; no reducing block/sample budget to grant original pass."
+  },
+  "reward_boundary_receipt_sha256": "55489ced5fa325f70b6dc74de8f22632fb7de345b659b5125cd43fe206b540cf",
+  "subsequent_original32768_update": {
+    "as_of": "2026-12-10",
+    "evidence": "d-reward-original32768-functional-quality-20261210.md",
+    "original32768_export_function_passed": true,
+    "original32768_quality_passed": false,
+    "full_original_inventory_credit": false
+  },
+  "historical_batch_snapshot": true
+}

@@ -1,0 +1,89 @@
+{
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
+  "model_id": "OpenGVLab/InternVL3_5-1B-HF",
+  "checkpoint_SHA256": "11effd1da2fc0929957d56de4129d1e7d2aed044ea878d40bf83e95b63d38b39",
+  "candidate_step": "259309.5",
+  "Native_step": "253447.0",
+  "Native_reference_reused": true,
+  "candidate_root_and_step_state": "COMPLETED0:0",
+  "GPU_count_each": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_node": "cscg-qh07",
+  "candidate_source_tree": "145afbb0406ba72bcd0336d7c6ee336db09617c2",
+  "candidate_installable_commit": null,
+  "candidate_loaded_core_SHA256": "c617485b5dd077fc5172dcf8fc88263999b7b768abdbd14e2555a55aa5d73e2c",
+  "transformers_each": "5.13.0",
+  "original_max_new_tokens": 128,
+  "original_source_SHA256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "original_assertions_function_helpers_unchanged": true,
+  "original_pytest_each": {
+    "tests": 1,
+    "passed": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "candidate_fallback_count": 0,
+  "L1_official_assertions_passed": true,
+  "L1_scope": "Unchanged official SDK versus HF generated-text equality only; does not assert answer quality or Native equality",
+  "candidate_generated_text_repetitive": true,
+  "SDK_input_IDs_equal_Native": true,
+  "SDK_input_token_count": 1297,
+  "candidate_SDK_generated_token_count": 128,
+  "Native_SDK_generated_token_count": 87,
+  "candidate_first_token_ID": 4145,
+  "Native_first_token_ID": 785,
+  "candidate_output_equals_Native": false,
+  "candidate_SDK_HF_texts_equal": true,
+  "all_original_generation_calls_completed": true,
+  "FA2": {
+    "actual_hits": 7216,
+    "misses": {},
+    "casts": {},
+    "single_current_core_maps": true,
+    "low_ELF_SHA256": "28fcf559a872e6fafa9011c4fc7f25ce83d18615295b5850b052ef794100f189",
+    "packed_ELF_SHA256": "9eeb81600256eb66db0324d322dd78e31fc345aa8c4e7c1b5898f45e5429207e",
+    "packed_source_byte_identical_current_generator": true,
+    "public_kernel_math_not_modified": true
+  },
+  "affected_component": {
+    "Native_GQA_step": "259309.1",
+    "candidate_GQA_step": "259309.2",
+    "prefill_and_firstdecode_both_original_tolerance_PASS": true,
+    "synthetic_GQA_values_not_official_inputs": true,
+    "real_layer0_step": "259309.3",
+    "real_layer0_outside_original_tolerance": 0
+  },
+  "parameter_values": {
+    "metadata_rechecked": 753,
+    "actual_values_reused_from": "258387.4",
+    "values_rechecked_this_job": false
+  },
+  "numerical_L2_granted": false,
+  "L3_granted": false,
+  "L4_granted": false,
+  "whole_node_accepted": false,
+  "default_install_certified": false,
+  "additional_cuda_l1_count_delta": 1,
+  "aggregate_full_count_delta": 0,
+  "L2_L3_L4_count_delta": 0,
+  "prior_failures_retained": [
+    "258957.5",
+    "259199 batch before original",
+    "259210.1",
+    "259257.1"
+  ],
+  "raw_archive": {
+    "files": 69,
+    "bytes": 90030146,
+    "all_file_SHA256_verified": true
+  },
+  "receipt_SHA256": {
+    "official-receipt.json": "466e02689f964182b6d78e3412294f6c45b9fe192c85c8692dd2bca878f7ff76",
+    "official.xml": "2d8b6f9ae0c3e6d91c103ad226b2b3bca42145b5e97aaec48d9578225ba9bf64",
+    "actual-native-flash-provenance.json": "3d8aed2559518aa17679bb07319c7d7c7d0b10bb0335a94a8892a5744990b76c",
+    "GQA-candidate/receipt.json": "2f1d464523e16cf5d25a993f7036be7bf9f29a166e5de17eb466fde21c01d0fe",
+    "layer0/receipt.json": "7bc3c4ed1061e4ce7465322acd3781244f01659aacbba1e1d3ee21febfc798dd"
+  }
+}

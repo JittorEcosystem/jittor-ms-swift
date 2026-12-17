@@ -1,0 +1,9 @@
+# B 组 InternVL2.5-1B-MPO 原例 L1 验证
+
+[证据与完整适用范围](../support/evidence/b-internvl25-mpo-original-l1-20261210.md) · [公开字段](../support/evidence/b-internvl25-mpo-original-l1-20261210.json) · [去重验收统计](validation.md#fully-accepted-unit-tests)
+
+候选 `254192.2` 在一张 RTX 4090 完成未改动的 ff512877 官方节点 `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo`：1 passed、0 skipped，英文与图片中文两条原固定 gold 均精确通过。637 个 BF16 参数张量逐项与原 checkpoint 相同，Transformers 4.46.3；pytest 后原源码、C617 core 前后一致和 fallback=0 校验已执行。
+
+**Job 与 Step 仍为 FAILED**：pytest 后采集 UUID 回执时，缺失 `_DeviceProps.uuid` 导致 `AttributeError`。原 `runtime-end.json` 未写出且未补写。独立衍生核验检查32个原归档文件 SHA、JUnit 与 sacct Step，不把失败 Job 改称成功。Native `248957.0` 英文 gold 通过、图片中文 gold 失败，Native 原例未全过，不授予双端 L2。
+
+候选为含产品源码修复的未发布 Git tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa`，不是可安装 commit；没有运行时数学替换，默认安装未认证。L2 未验收，原源码的 L3/L4 不适用。仅 CUDA L1 增加一条，完整节点验收与 `aggregate_full` 不变。原件均仓外保留。[English](validation-b-internvl25-mpo-l1-20261210.en.md)。

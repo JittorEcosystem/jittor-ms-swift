@@ -1,0 +1,2241 @@
+{
+  "kind": "Qwen3 readonly layer-boundary diagnostic; no official acceptance",
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate_core_commit": "20a684b22332f1909e89b0ac3b0a485d46274238",
+  "model_id": "Qwen/Qwen3-4B",
+  "model_revision": "2c54d5a09e7e92d4f5126b92a5a457448c9593e6",
+  "model_files_SHA_verified": 14,
+  "actual_Step": "256229.0",
+  "GPU_count": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "same_GPU_UUID_verified": true,
+  "Slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "job_walltime_for_scheduling_only": "00:15:00",
+  "original_L1_reused": [
+    "253416.0",
+    "253434.0"
+  ],
+  "retained_reference_Steps": [
+    "253483.0",
+    "253486.0"
+  ],
+  "reference_gates": {
+    "native": {
+      "Native_repeated_boundary_arrays_equal": true,
+      "attention_matches_reference": true,
+      "backend": "native",
+      "boundary_arrays": 152,
+      "boundary_bytes": 29592576,
+      "checks": [
+        {
+          "cache_class_equal": true,
+          "cache_position_equal": true,
+          "generation_config_equal": true,
+          "max_abs_reference_logit_difference": 0.0,
+          "next_choice_equal": true,
+          "prefix_equal": true,
+          "reference_logits_byte_equal": true,
+          "repeat": 0
+        },
+        {
+          "cache_class_equal": true,
+          "cache_position_equal": true,
+          "generation_config_equal": true,
+          "max_abs_reference_logit_difference": 0.0,
+          "next_choice_equal": true,
+          "prefix_equal": true,
+          "reference_logits_byte_equal": true,
+          "repeat": 1
+        }
+      ],
+      "current_attention": "sdpa",
+      "current_cache_use": true,
+      "kind": "observer reproducibility gate; diagnostic only",
+      "new_official_acceptance": false,
+      "reference_gate_pass": true
+    },
+    "candidate": {
+      "Native_repeated_boundary_arrays_equal": null,
+      "attention_matches_reference": true,
+      "backend": "candidate",
+      "boundary_arrays": 76,
+      "boundary_bytes": 14796288,
+      "checks": [
+        {
+          "cache_class_equal": true,
+          "cache_position_equal": true,
+          "generation_config_equal": true,
+          "max_abs_reference_logit_difference": 0.0,
+          "next_choice_equal": true,
+          "prefix_equal": true,
+          "reference_logits_byte_equal": true,
+          "repeat": 0
+        }
+      ],
+      "current_attention": "sdpa",
+      "current_cache_use": true,
+      "kind": "observer reproducibility gate; diagnostic only",
+      "new_official_acceptance": false,
+      "reference_gate_pass": true
+    }
+  },
+  "runtime": "Native Torch2.11+cu130/TF4.56.2; Jittor2.0.2/Core20a/TF4.56.2",
+  "Qwen3_TF_source_SHA256_both": "4b95c371fd26d40c69083dab36ac1eafd8cf82b415a0bb827275097c5ad2305b",
+  "original_configuration": {
+    "dtype": "bfloat16",
+    "attention": "sdpa",
+    "cache": "DynamicCache",
+    "max_tokens": 128,
+    "temperature": 0,
+    "effective_do_sample": false,
+    "prefill_tokens": 37,
+    "frozen_cache_prefix_tokens": 82,
+    "original_warm_request_order_preserved": true,
+    "diagnostic_stop_after_first_difference_position": true
+  },
+  "comparison": {
+    "boundaries": [
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "embedding",
+        "byte_equal": true,
+        "elements": 94720,
+        "max_abs_difference": 0.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 0
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-00",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.015625,
+        "phase_tokens": 37,
+        "relative_L2": 0.0028581404999636476,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 40533
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-01",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.003925766191872677,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 61096
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-02",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.004391081333760534,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 70342
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-03",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.0053148192595856,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 74296
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-04",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.006027253117257384,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 76127
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-05",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.006864875685473532,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 76989
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-06",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.1875,
+        "phase_tokens": 37,
+        "relative_L2": 0.00012057129903846135,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 77207
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-07",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.1875,
+        "phase_tokens": 37,
+        "relative_L2": 0.00014065037586356003,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 78853
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-08",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.1875,
+        "phase_tokens": 37,
+        "relative_L2": 0.0001631620131319,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 79534
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-09",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.00017539538961721377,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 79939
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-10",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00018191669011500273,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 79714
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-11",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.4375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00019332586232424507,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 80168
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-12",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.4375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00020455253927774344,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 81118
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-13",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.4375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00021853570541990007,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 81707
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-14",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00024837070400448636,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 82462
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-15",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.375,
+        "phase_tokens": 37,
+        "relative_L2": 0.0002778954841287241,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83195
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-16",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.625,
+        "phase_tokens": 37,
+        "relative_L2": 0.00026919581538107333,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83225
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-17",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.5625,
+        "phase_tokens": 37,
+        "relative_L2": 0.000287638899889441,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83564
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-18",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.375,
+        "phase_tokens": 37,
+        "relative_L2": 0.00029224861138292275,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83679
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-19",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 37,
+        "relative_L2": 0.00033332634202967536,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83761
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-20",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 37,
+        "relative_L2": 0.000366896501933419,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84310
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-21",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.625,
+        "phase_tokens": 37,
+        "relative_L2": 0.00040923641782485853,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84355
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-22",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 37,
+        "relative_L2": 0.0004523951535637104,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84056
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-23",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.625,
+        "phase_tokens": 37,
+        "relative_L2": 0.0005363824378267159,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 83878
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-24",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.75,
+        "phase_tokens": 37,
+        "relative_L2": 0.0006358373158819912,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84078
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-25",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0007426925376911226,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84046
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-26",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 1.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.0008612710580775928,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84466
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-27",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 1.25,
+        "phase_tokens": 37,
+        "relative_L2": 0.0009738711542152907,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84531
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-28",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 1.5,
+        "phase_tokens": 37,
+        "relative_L2": 0.0011272094153139311,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84804
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-29",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 2.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0013095731605388225,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 84866
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-30",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 2.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0015334529188807285,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 85288
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-31",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 2.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0017642231975443943,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 85577
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-32",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 2.5,
+        "phase_tokens": 37,
+        "relative_L2": 0.0020757482577084055,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 85627
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-33",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 3.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0024113245566166927,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 85753
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-34",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 4.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.0034305340637303307,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 86126
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-35",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 11.0,
+        "phase_tokens": 37,
+        "relative_L2": 0.008818354440291292,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 86432
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "final-norm",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 1.875,
+        "phase_tokens": 37,
+        "relative_L2": 0.02303236753322767,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 85743
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "embedding",
+        "byte_equal": true,
+        "elements": 2560,
+        "max_abs_difference": 0.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.0,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 0
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-00",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.015625,
+        "phase_tokens": 82,
+        "relative_L2": 0.00416947502503801,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1434
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-01",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.015625,
+        "phase_tokens": 82,
+        "relative_L2": 0.005024342314060604,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1730
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-02",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.03125,
+        "phase_tokens": 82,
+        "relative_L2": 0.005802210742389082,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1836
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-03",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.03125,
+        "phase_tokens": 82,
+        "relative_L2": 0.006134869984287563,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1921
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-04",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.03125,
+        "phase_tokens": 82,
+        "relative_L2": 0.006656134263328157,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2009
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-05",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0390625,
+        "phase_tokens": 82,
+        "relative_L2": 0.0063387389242187476,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2029
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-06",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.046875,
+        "phase_tokens": 82,
+        "relative_L2": 0.006633505367780108,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2030
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-07",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.046875,
+        "phase_tokens": 82,
+        "relative_L2": 0.007022533468730246,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2060
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-08",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.046875,
+        "phase_tokens": 82,
+        "relative_L2": 0.006930888126741194,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1976
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-09",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.046875,
+        "phase_tokens": 82,
+        "relative_L2": 0.006931901821574579,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1981
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-10",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.006472819176037949,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1953
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-11",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.006675246837788711,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1965
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-12",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.006736570849601991,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1998
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-13",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.007080682093633505,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2008
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-14",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.007650332995795641,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2082
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-15",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.0625,
+        "phase_tokens": 82,
+        "relative_L2": 0.007830723812920463,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2130
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-16",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.007858785917891872,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2122
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-17",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.00823215541678502,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2153
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-18",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.00831829428381707,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2161
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-19",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.008037264906247352,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2201
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-20",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.008470921481805338,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2160
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-21",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.09375,
+        "phase_tokens": 82,
+        "relative_L2": 0.008506989427463993,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2141
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-22",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.008709268517760948,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2120
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-23",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.125,
+        "phase_tokens": 82,
+        "relative_L2": 0.008195097820912555,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2134
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-24",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.25,
+        "phase_tokens": 82,
+        "relative_L2": 0.008859045726453298,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2158
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-25",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 82,
+        "relative_L2": 0.009469057021684211,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2164
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-26",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 82,
+        "relative_L2": 0.009459790158705147,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2149
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-27",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.5,
+        "phase_tokens": 82,
+        "relative_L2": 0.009477627860704047,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2198
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-28",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.01042874361901547,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2177
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-29",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.009822540808420379,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2176
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-30",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.009662003073530644,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2167
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-31",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.009125671280652692,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2217
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-32",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 1.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.009101867549063059,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2237
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-33",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 2.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.009631065012203389,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2248
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-34",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 2.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.008604307795951087,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2291
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-35",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 4.0,
+        "phase_tokens": 82,
+        "relative_L2": 0.022862500464525926,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2278
+      },
+      {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "final-norm",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.4375,
+        "phase_tokens": 82,
+        "relative_L2": 0.017028442484115607,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 2292
+      }
+    ],
+    "comparison_tolerance_changed": false,
+    "first_strict_difference": {
+      "37": {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-00",
+        "byte_equal": false,
+        "elements": 94720,
+        "max_abs_difference": 0.015625,
+        "phase_tokens": 37,
+        "relative_L2": 0.0028581404999636476,
+        "shape": [
+          1,
+          37,
+          2560
+        ],
+        "strict_different_elements": 40533
+      },
+      "82": {
+        "actual_source_dtype": "bfloat16",
+        "boundary": "block-00",
+        "byte_equal": false,
+        "elements": 2560,
+        "max_abs_difference": 0.015625,
+        "phase_tokens": 82,
+        "relative_L2": 0.00416947502503801,
+        "shape": [
+          1,
+          1,
+          2560
+        ],
+        "strict_different_elements": 1434
+      }
+    },
+    "intermediate_threshold_invented": false,
+    "interpretation": "A strict BF16 layer-output difference locates a boundary, not automatically a mathematical defect or an official L2 failure/pass.",
+    "kind": "readonly Qwen3 layer boundaries; diagnostic only",
+    "new_official_acceptance": false,
+    "production_math_changed": false,
+    "reference_gates_pass": true
+  },
+  "boundary_dtype_audit": {
+    "GPU_exercised": false,
+    "Step": "256229.0",
+    "kind": "independent saved-boundary dtype/finite/hash audit",
+    "new_official_acceptance": false,
+    "results": {
+      "candidate": {
+        "affected": [],
+        "arrays": 76,
+        "elements": 3696640,
+        "values_not_exactly_BF16_representable": 0
+      },
+      "native": {
+        "affected": [],
+        "arrays": 152,
+        "elements": 7393280,
+        "values_not_exactly_BF16_representable": 0
+      }
+    }
+  },
+  "checkpoint_embedding_checks": [
+    {
+      "capture_SHA256": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "checkpoint_reference_SHA256": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "checkpoint_rows_byte_equal": true,
+      "max_abs_difference": 0.0,
+      "phase_tokens": 37,
+      "repeat": 0
+    },
+    {
+      "capture_SHA256": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+      "checkpoint_reference_SHA256": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+      "checkpoint_rows_byte_equal": true,
+      "max_abs_difference": 0.0,
+      "phase_tokens": 82,
+      "repeat": 0
+    },
+    {
+      "capture_SHA256": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "checkpoint_reference_SHA256": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "checkpoint_rows_byte_equal": true,
+      "max_abs_difference": 0.0,
+      "phase_tokens": 37,
+      "repeat": 1
+    },
+    {
+      "capture_SHA256": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+      "checkpoint_reference_SHA256": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+      "checkpoint_rows_byte_equal": true,
+      "max_abs_difference": 0.0,
+      "phase_tokens": 82,
+      "repeat": 1
+    }
+  ],
+  "candidate_fallback_after": 0,
+  "retained_files_SHA256": {
+    "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+    "payload-guard.txt": "2d84b0fb90fce5c35f96dbcf5ea332787dbb2a28614401da690c80cddebaaa0c",
+    "gpu-allocation-verified.json": "5dfac438e968995d2f46100e4bb8f4ae2cb6d7fe07cec649bf3ac89cef2998d4",
+    "payload-inputs.sha256": "78f73104d57a95eadc90d23e8bc8dc6f905224d209c859ee001e0347cdb7de6c",
+    "candidate-runtime-identity.json": "35358d814cb1707126b6b13ab404cab02dcd37543f0016fc9f251bac3619cb42",
+    "layer-comparison.console.log": "5f06e4dd7a4b7aa95b44b51e8290eca4e95e8ed9b563ab2f06dd277e3312efdd",
+    "native-runtime-identity.json": "c7440e27f953929f8a99c7ecc2aea58c1b7b7fdca886520e98128e9dc2a1de54",
+    "gpu.txt": "d3ffb3b2e431ded9138d362e81aaa7d07cf0520f0f6739943281addd898a2f08",
+    "scratch-candidates.txt": "bbd664c75396e6d802afaa5f947bb91eae0923e6eb44e99deec8c5cb3f54ab9f",
+    "gpu-memory-scheduling-only.csv": "46ae0a8461a5539936c7d1f84e50646200c9bd1b1c88d41e71ef1ac774d0be5c",
+    "layer-comparison.json": "00f72b51ff5b8dc07011b042ed8a128b8c5069497f0dc41a1bbc5a3fc8ccd993",
+    "bootstrap-1.log": "2cd326632269ee7e710b45daf8421a66acc54abdd6ebd902924928260cd81ad8",
+    "allocation.txt": "3f2ed92778f95a0c7ab5058cc2a8349af0b8c317f28621624ce2cc714c45e97e",
+    "native/boundary-r1-p37-block-11.npy": "857334164fc356f5bd097ef2f4c90ab75999d7fc6b2cc064171a865eb852d558",
+    "native/boundary-r1-p82-block-15.npy": "01431d9b7bfa9a04301bcfa596805ba98c5bd512163c3f9346f99d55b41c5a79",
+    "native/logits-repeat-0.pt": "07515bb943bb7b75679ee477eeed67894f3f99bd0cd67d9fc158841c158ff4cd",
+    "native/boundary-r0-p82-block-29.npy": "df4eb8d704a66a0064c1a7d71862987d36ed08a630db96fbb96ed8abd26c90c0",
+    "native/boundary-r1-p37-block-16.npy": "e265e9c21a9d1216bc8c372cf7920fca315dd2c954c0decaa81c24d73cf1e384",
+    "native/boundary-r1-p82-block-12.npy": "14fcce3ae6c65a966e1d5a1d4761fc5ebe57c306488baae9e0489f65748dd84b",
+    "native/boundary-r0-p37-block-24.npy": "889fdbc4c2e0f20e5ebe96b6ceeea826d8f3905bdea6ab73078ac725daa37e51",
+    "native/boundary-r0-p82-block-20.npy": "ffc935f1a0351de4df804cda75353a9021db86156de791f74cde03a88eb22209",
+    "native/boundary-r1-p37-block-18.npy": "997719f541e301da6b53f1d4227dc140d2a1ef6f053c0d2e8b0c68f636da3433",
+    "native/boundary-r0-p37-block-23.npy": "40aa9d6649c68e88c1b42441954566b60323a3ab313053459a0b7981a6d3a3eb",
+    "native/boundary-r0-p82-block-27.npy": "7860bd78a491a4ef5c1dede16271291e356144ce43ff9cca9a8b98f5bf502b83",
+    "native/boundary-r0-p82-block-12.npy": "14fcce3ae6c65a966e1d5a1d4761fc5ebe57c306488baae9e0489f65748dd84b",
+    "native/boundary-r0-p37-block-16.npy": "e265e9c21a9d1216bc8c372cf7920fca315dd2c954c0decaa81c24d73cf1e384",
+    "native/boundary-r0-p82-block-15.npy": "01431d9b7bfa9a04301bcfa596805ba98c5bd512163c3f9346f99d55b41c5a79",
+    "native/boundary-r0-p37-block-11.npy": "857334164fc356f5bd097ef2f4c90ab75999d7fc6b2cc064171a865eb852d558",
+    "native/boundary-r1-p82-block-29.npy": "df4eb8d704a66a0064c1a7d71862987d36ed08a630db96fbb96ed8abd26c90c0",
+    "native/boundary-r1-p82-block-27.npy": "7860bd78a491a4ef5c1dede16271291e356144ce43ff9cca9a8b98f5bf502b83",
+    "native/boundary-r1-p37-block-23.npy": "40aa9d6649c68e88c1b42441954566b60323a3ab313053459a0b7981a6d3a3eb",
+    "native/boundary-r1-p82-block-20.npy": "ffc935f1a0351de4df804cda75353a9021db86156de791f74cde03a88eb22209",
+    "native/boundary-r1-p37-block-24.npy": "889fdbc4c2e0f20e5ebe96b6ceeea826d8f3905bdea6ab73078ac725daa37e51",
+    "native/logits-repeat-1.pt": "732c77737cd9e9fe02bd472cf1ce1176d87ab44364e3dc39f2b7594fbef93e50",
+    "native/boundary-r0-p37-block-18.npy": "997719f541e301da6b53f1d4227dc140d2a1ef6f053c0d2e8b0c68f636da3433",
+    "native/boundary-r1-p37-block-35.npy": "f0710bc3bccde86e9043b8ff685d530f71f13d4d6334faacc1b72ebe504eeac8",
+    "native/boundary-r1-p82-block-31.npy": "49cd6ba18272fb8d8c078d00b02935ca88903b1b3638250c49768de6254e2fc3",
+    "native/boundary-r0-p37-block-09.npy": "babbcd7e34b45e03dc3fe7feb4fb263727047a9a2be9c7c6d790051e92f5e73c",
+    "native/boundary-r1-p37-block-32.npy": "5c39adc0f30c91d978788fbeb5a0c6decdcb4f52b7fac85d34ba43c2ba802b72",
+    "native/boundary-r0-p37-block-00.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+    "native/boundary-r0-p82-block-04.npy": "584afbf0547468c0f318cbb8647890598492c7888a69f3ca4cab25afaadd7be6",
+    "native/boundary-r0-p37-block-07.npy": "4bac92ba3ca1a49fd521bb92db0c058d9a8415ab475711d58ae2d4391b873388",
+    "native/boundary-r0-p82-block-03.npy": "eb6de4fc0984ff882862feed935e5dd99af423563dd83dd777ab46afb912b530",
+    "native/boundary-r0-p37-block-32.npy": "5c39adc0f30c91d978788fbeb5a0c6decdcb4f52b7fac85d34ba43c2ba802b72",
+    "native/boundary-r0-p82-block-31.npy": "49cd6ba18272fb8d8c078d00b02935ca88903b1b3638250c49768de6254e2fc3",
+    "native/boundary-r0-p37-block-35.npy": "f0710bc3bccde86e9043b8ff685d530f71f13d4d6334faacc1b72ebe504eeac8",
+    "native/boundary-r1-p37-block-09.npy": "babbcd7e34b45e03dc3fe7feb4fb263727047a9a2be9c7c6d790051e92f5e73c",
+    "native/boundary-r1-p82-block-03.npy": "eb6de4fc0984ff882862feed935e5dd99af423563dd83dd777ab46afb912b530",
+    "native/boundary-r1-p37-block-07.npy": "4bac92ba3ca1a49fd521bb92db0c058d9a8415ab475711d58ae2d4391b873388",
+    "native/boundary-r1-p82-block-04.npy": "584afbf0547468c0f318cbb8647890598492c7888a69f3ca4cab25afaadd7be6",
+    "native/boundary-r1-p37-block-00.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+    "native/boundary-r1-p82-block-21.npy": "1175e69b7c4d0d93eeaf3c526351c033852de80c691cfa0dad77ee55a9b9149a",
+    "native/boundary-r1-p37-block-25.npy": "2143a439c5175e027ae33e0849b059e1942705918d6a4bc794281ffe61cc8c5b",
+    "native/boundary-r0-p37-block-19.npy": "c6fb8cf04c5829116f4e8ae6c48cff6300057a01969948251d7b5751115b4d3c",
+    "native/boundary-r1-p82-block-26.npy": "e860376b6400d449479d9311334f774f2e6f8249878a3fd2771711be61e3fc66",
+    "native/boundary-r1-p37-block-22.npy": "d31a758fa292ec62b5f4ebc78c06e7bf6c4e8dc62a21071ce18e82f6b89113f3",
+    "native/boundary-r0-p82-block-14.npy": "f301ffeb1a69f5c2a04d95537f24c1f967d719ece9e4272538ce345cd30e59f5",
+    "native/boundary-r0-p37-block-10.npy": "f947318c4f39dcd462eb63c01026c4f2ce0a8532b31e03894e628e1957d374e2",
+    "native/boundary-r1-p82-block-28.npy": "f1af7f2cf9638317d48760d2de58324ee674fac058ceb762b2179d2320541025",
+    "native/boundary-r0-p82-block-13.npy": "62035575f75dd985a7023d26c195925ee94cf7ada4fece3d9c348bceb6af358a",
+    "native/boundary-r0-p37-block-17.npy": "5092ce8214923df1c7a0730e850ac5f1bd134f9c2cea30a5304ade488e3224de",
+    "native/boundary-r0-p37-block-22.npy": "d31a758fa292ec62b5f4ebc78c06e7bf6c4e8dc62a21071ce18e82f6b89113f3",
+    "native/boundary-r0-p82-block-26.npy": "e860376b6400d449479d9311334f774f2e6f8249878a3fd2771711be61e3fc66",
+    "native/boundary-r0-p37-block-25.npy": "2143a439c5175e027ae33e0849b059e1942705918d6a4bc794281ffe61cc8c5b",
+    "native/boundary-r0-p82-block-21.npy": "1175e69b7c4d0d93eeaf3c526351c033852de80c691cfa0dad77ee55a9b9149a",
+    "native/boundary-r1-p37-block-19.npy": "c6fb8cf04c5829116f4e8ae6c48cff6300057a01969948251d7b5751115b4d3c",
+    "native/boundary-r1-p37-block-17.npy": "5092ce8214923df1c7a0730e850ac5f1bd134f9c2cea30a5304ade488e3224de",
+    "native/boundary-r1-p82-block-13.npy": "62035575f75dd985a7023d26c195925ee94cf7ada4fece3d9c348bceb6af358a",
+    "native/boundary-r1-p37-block-10.npy": "f947318c4f39dcd462eb63c01026c4f2ce0a8532b31e03894e628e1957d374e2",
+    "native/boundary-r1-p82-block-14.npy": "f301ffeb1a69f5c2a04d95537f24c1f967d719ece9e4272538ce345cd30e59f5",
+    "native/boundary-r0-p82-final-norm.npy": "71875199f2ca65c6fa38e84ccea0650aca5555c51dbeaac8ec394eccd186339d",
+    "native/boundary-r0-p82-block-28.npy": "f1af7f2cf9638317d48760d2de58324ee674fac058ceb762b2179d2320541025",
+    "native/boundary-r1-p82-block-05.npy": "3643bc6474b54134eebd0e832eb205339983edac598d689700ff049bc188d790",
+    "native/boundary-r1-p37-block-01.npy": "c7cb21c05adb1fbe2325fbb3dc24c19ef37907c0438563fc79401599a26cb4b8",
+    "native/boundary-r1-p82-block-02.npy": "db6bb7dc162205d1e3992d2e32e1d8f62df657b5e077735356792d5639b5d3b1",
+    "native/boundary-r1-p37-block-06.npy": "6458cbc4fe2b4405e990e4ed9e20b6614ad2dacab5fee34ee5b088e9222ebf55",
+    "native/boundary-r0-p82-block-30.npy": "028130761476e68e4e1362f63c415bb74f332e661a4c7e28e8489c5a44e63862",
+    "native/boundary-r0-p37-block-34.npy": "de8818fe0f5b61a80dc3142da791c6cc1d34a5d3c54f118a0f110f04492da138",
+    "native/boundary-r1-p37-block-08.npy": "6d6cdf633dc0a6a98475b2323ca56fc3e40d14adefe17c4809b3fb0a23db04b3",
+    "native/boundary-r0-p37-block-33.npy": "94493e7080070653f9a17d843656534ff124d64a521bdde4046c9ed05e3ae4a4",
+    "native/boundary-r0-p37-block-06.npy": "6458cbc4fe2b4405e990e4ed9e20b6614ad2dacab5fee34ee5b088e9222ebf55",
+    "native/boundary-r0-p82-block-02.npy": "db6bb7dc162205d1e3992d2e32e1d8f62df657b5e077735356792d5639b5d3b1",
+    "native/boundary-r0-p37-block-01.npy": "c7cb21c05adb1fbe2325fbb3dc24c19ef37907c0438563fc79401599a26cb4b8",
+    "native/boundary-r0-p82-block-05.npy": "3643bc6474b54134eebd0e832eb205339983edac598d689700ff049bc188d790",
+    "native/boundary-r1-p37-final-norm.npy": "2ead57a82970ead241a499dd58d472dd013886233e41f569077faa68f488ed0b",
+    "native/reference-gate.console.log": "11e7e36c2711f771fc5f6581b87598ae1248ebb78ba7c2964113656217c5b232",
+    "native/boundary-r1-p37-block-33.npy": "94493e7080070653f9a17d843656534ff124d64a521bdde4046c9ed05e3ae4a4",
+    "native/boundary-r1-p37-block-34.npy": "de8818fe0f5b61a80dc3142da791c6cc1d34a5d3c54f118a0f110f04492da138",
+    "native/boundary-r1-p82-block-30.npy": "028130761476e68e4e1362f63c415bb74f332e661a4c7e28e8489c5a44e63862",
+    "native/boundary-r0-p37-block-08.npy": "6d6cdf633dc0a6a98475b2323ca56fc3e40d14adefe17c4809b3fb0a23db04b3",
+    "native/boundary-r1-p82-block-01.npy": "dd08c45970d4772c59297aa3afa973b87a36936780b7267a7b6d59678b7bee9a",
+    "native/boundary-r1-p37-block-05.npy": "a96ed09b5615320bc91994b4844e43107bbee469a6f4e1e22ebe6507190100ac",
+    "native/boundary-r1-p82-block-06.npy": "807c1f2cab3fc6eb3727af378bb81c857d33bfbc7e417896e5aed7bf8e4bf008",
+    "native/boundary-r1-p37-block-02.npy": "e7c8bc96da6c2ab23ed39d3c37ea0b7f4202899b83ef0e12336ebcc5ccd4cb76",
+    "native/boundary-r1-p37-embedding.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+    "native/boundary-r1-p82-block-08.npy": "53e92ea4ebfa5be399a39725cab4df7fe16d91e8512314b576fa19a7f05ef08e",
+    "native/boundary-r0-p82-block-34.npy": "04926a1ebae5125465890082cba21ef8d8ba749626d712d03f477665b1e46336",
+    "native/boundary-r0-p37-block-30.npy": "7d4846f9ba6c983867302dac4f9430ae2ec3c73eed84967c73abf739edf7c66a",
+    "native/boundary-r0-p82-block-33.npy": "a733a9f7debede749126cbde4bbd40d167afe8c1141912cdb7d7e986ea45ddcb",
+    "native/exact-assets.jsonl": "ef4fe8a1bb054f8f61305698fb7a5a3ddc12209fd945c7d4910b5c6edd4914c3",
+    "native/diagnostic-result.json": "36d060c603e94dbefbd377207b6a36f46010348f404a4e82284fef9d7fbffd5a",
+    "native/boundary-manifest.json": "ef3a07205176e85a18285513d478cdd66ba0cd26817d98312ed6f6e332817544",
+    "native/boundary-r0-p37-block-02.npy": "e7c8bc96da6c2ab23ed39d3c37ea0b7f4202899b83ef0e12336ebcc5ccd4cb76",
+    "native/boundary-r0-p82-block-06.npy": "807c1f2cab3fc6eb3727af378bb81c857d33bfbc7e417896e5aed7bf8e4bf008",
+    "native/boundary-r0-p37-final-norm.npy": "2ead57a82970ead241a499dd58d472dd013886233e41f569077faa68f488ed0b",
+    "native/boundary-r0-p37-block-05.npy": "a96ed09b5615320bc91994b4844e43107bbee469a6f4e1e22ebe6507190100ac",
+    "native/boundary-r0-p82-block-01.npy": "dd08c45970d4772c59297aa3afa973b87a36936780b7267a7b6d59678b7bee9a",
+    "native/boundary-r1-p82-block-33.npy": "a733a9f7debede749126cbde4bbd40d167afe8c1141912cdb7d7e986ea45ddcb",
+    "native/boundary-r0-p82-block-08.npy": "53e92ea4ebfa5be399a39725cab4df7fe16d91e8512314b576fa19a7f05ef08e",
+    "native/boundary-r1-p37-block-30.npy": "7d4846f9ba6c983867302dac4f9430ae2ec3c73eed84967c73abf739edf7c66a",
+    "native/boundary-r1-p82-block-34.npy": "04926a1ebae5125465890082cba21ef8d8ba749626d712d03f477665b1e46336",
+    "native/boundary-r0-p82-block-19.npy": "b2c44ec9d6c864bc6f576ed1b241ac99f62b7e170509976a0eb862a7668890ec",
+    "native/boundary-r1-p82-block-25.npy": "50e81bf18babbcd9baab2508a246ad01b47217a0b9332ab7ad982b984e0a3fdf",
+    "native/boundary-r1-p37-block-21.npy": "330412983ff66f0a3f1d2a1f6f0255ebf1f3a45c35b9eefc36c9c59105458167",
+    "native/boundary-r1-p82-block-22.npy": "427be869b9414a47d7d8ea38eef96e5eca0033c15ea6860d6d2fba802d8abdb0",
+    "native/boundary-r1-p37-block-26.npy": "f7b014c8f5fa3a898a46cbda9dc6c4d3a0706aadc459609324033c3941ee34f8",
+    "native/boundary-r1-p37-block-28.npy": "f3e643f898b67521454abced659b1e7905a9694f683535a58f57330166193dab",
+    "native/replay-records.json": "03a3685f0b67753e0a3a5c71430a975e8ae726435c75540287403103c75736eb",
+    "native/boundary-r0-p82-block-10.npy": "ec93d4cc882809679432020d9a67ef694edbab1f3aaa5ae629cc6585363eb665",
+    "native/boundary-r0-p37-block-14.npy": "98ea754a7d333f119a619c06e5bcd7314ffcee8107602c1e68bfe1749aeaef6f",
+    "native/boundary-r0-p82-block-17.npy": "96c24414d0e6a3301ceabf4d1cf78769387619b481496fe6523ea8dbc76ed1fb",
+    "native/boundary-r0-p37-block-13.npy": "15f35052897f9083608eb08e3dcf169560f1d0004032ad796857ecda60f865f5",
+    "native/boundary-r0-p37-block-26.npy": "f7b014c8f5fa3a898a46cbda9dc6c4d3a0706aadc459609324033c3941ee34f8",
+    "native/boundary-r0-p82-block-22.npy": "427be869b9414a47d7d8ea38eef96e5eca0033c15ea6860d6d2fba802d8abdb0",
+    "native/boundary-r1-p82-block-19.npy": "b2c44ec9d6c864bc6f576ed1b241ac99f62b7e170509976a0eb862a7668890ec",
+    "native/boundary-r0-p82-embedding.npy": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+    "native/boundary-r0-p37-block-21.npy": "330412983ff66f0a3f1d2a1f6f0255ebf1f3a45c35b9eefc36c9c59105458167",
+    "native/boundary-r1-p82-final-norm.npy": "71875199f2ca65c6fa38e84ccea0650aca5555c51dbeaac8ec394eccd186339d",
+    "native/boundary-r0-p82-block-25.npy": "50e81bf18babbcd9baab2508a246ad01b47217a0b9332ab7ad982b984e0a3fdf",
+    "native/boundary-r1-p37-block-13.npy": "15f35052897f9083608eb08e3dcf169560f1d0004032ad796857ecda60f865f5",
+    "native/boundary-r1-p82-block-17.npy": "96c24414d0e6a3301ceabf4d1cf78769387619b481496fe6523ea8dbc76ed1fb",
+    "native/boundary-r0-p37-block-28.npy": "f3e643f898b67521454abced659b1e7905a9694f683535a58f57330166193dab",
+    "native/boundary-r1-p37-block-14.npy": "98ea754a7d333f119a619c06e5bcd7314ffcee8107602c1e68bfe1749aeaef6f",
+    "native/boundary-r1-p82-block-10.npy": "ec93d4cc882809679432020d9a67ef694edbab1f3aaa5ae629cc6585363eb665",
+    "native/boundary-r0-p82-block-09.npy": "b1362680369616e06aa8721ed6a0c64809ce59a12c94edebc06fce9edf03e97b",
+    "native/boundary-r1-p37-block-31.npy": "a6c4516909aa4e53b38e30a1e199908fab01e747b591f804aad1ced0f0c47c45",
+    "native/boundary-r1-p82-block-35.npy": "825d1dda8c4b1872a5af840ab0dee027c1e835cdca027d6a07064b793cb88bf2",
+    "native/console.log": "279edcab38737d46c022c5dabd421b35fad6425876a21e0a1d991f6f67810b7b",
+    "native/boundary-r1-p82-block-32.npy": "7dba9959f78761680bfbb2366e10fdcbfa6f28d7ddeeeba2170e407020bd9911",
+    "native/boundary-r0-p37-embedding.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+    "native/boundary-r0-p37-block-04.npy": "582bc5e8fd51d12eccd5c8ab2654a3e72a6b3e7bf55cdccc1f4f07de4bfc38d0",
+    "native/boundary-r0-p82-block-00.npy": "6f80503ef9cab347627e4b4560a068559447c35824698470ce103fa11cce62c7",
+    "native/reference-gate.json": "69cd6ef9c509531efd0abd46c7ce2b2ebc0a2ba1bc8ca10a678bf04c0d13f54c",
+    "native/boundary-r0-p37-block-03.npy": "8784fbe3c2679579c86ead95779a3012c9f5d7ebbf4a7745c09c4acf3c43b498",
+    "native/boundary-r0-p82-block-07.npy": "f51d975dadaad35ea3760786aff5d8f0e46a861784c50ba79d529559b50cdf40",
+    "native/boundary-r0-p82-block-32.npy": "7dba9959f78761680bfbb2366e10fdcbfa6f28d7ddeeeba2170e407020bd9911",
+    "native/boundary-r1-p82-block-09.npy": "b1362680369616e06aa8721ed6a0c64809ce59a12c94edebc06fce9edf03e97b",
+    "native/boundary-r0-p82-block-35.npy": "825d1dda8c4b1872a5af840ab0dee027c1e835cdca027d6a07064b793cb88bf2",
+    "native/boundary-r0-p37-block-31.npy": "a6c4516909aa4e53b38e30a1e199908fab01e747b591f804aad1ced0f0c47c45",
+    "native/boundary-r1-p82-block-07.npy": "f51d975dadaad35ea3760786aff5d8f0e46a861784c50ba79d529559b50cdf40",
+    "native/boundary-r1-p37-block-03.npy": "8784fbe3c2679579c86ead95779a3012c9f5d7ebbf4a7745c09c4acf3c43b498",
+    "native/boundary-r1-p82-block-00.npy": "6f80503ef9cab347627e4b4560a068559447c35824698470ce103fa11cce62c7",
+    "native/boundary-r1-p37-block-04.npy": "582bc5e8fd51d12eccd5c8ab2654a3e72a6b3e7bf55cdccc1f4f07de4bfc38d0",
+    "native/boundary-r0-p37-block-29.npy": "0e03d08359d49526ea9c886c82e232755f8543d2681ce15f40be2f959282492c",
+    "native/boundary-r1-p37-block-15.npy": "c527c443b31d90e955f4b98fa210eb13fc2b6a6383dcfadc16774c9a7473baec",
+    "native/boundary-r1-p82-block-11.npy": "9ad1d39c01891e1f094d628b4d63dd9ab34fd5abc4410e9de86840730cf54f8a",
+    "native/boundary-r1-p37-block-12.npy": "356d02ed0df0a038889c805e07f8196ddd6a05548f7933ad7a4a531377fcd2a1",
+    "native/boundary-r1-p82-block-16.npy": "715dff5663d49d4be96b01e084be9c89faf3dc3ff1f0a57edeb45fba84ed7238",
+    "native/boundary-r1-p82-block-18.npy": "f6487a38f53a4f202bc0e5f498f6ef0be22b37ecff5f557b958eab979861504c",
+    "native/boundary-r0-p37-block-20.npy": "586f8434e0988675a80170fab2bfce05d2e55f5560dc5d899079b31298131059",
+    "native/boundary-r0-p82-block-24.npy": "5ad95b7caf92811a114f62e3afc9d8420898c12bb091efc9f171c05f24a92c20",
+    "native/boundary-r0-p37-block-27.npy": "b99ea18e7fa581858f11d94133c1fd9f44d3379c03697d4b4d82fb5f5d4302ff",
+    "native/boundary-r0-p82-block-23.npy": "789006d25ba1cde254fb54ffcbba60504f210d2095e0aed5aa8ab2664853c4d8",
+    "native/boundary-r0-p82-block-16.npy": "715dff5663d49d4be96b01e084be9c89faf3dc3ff1f0a57edeb45fba84ed7238",
+    "native/boundary-r0-p37-block-12.npy": "356d02ed0df0a038889c805e07f8196ddd6a05548f7933ad7a4a531377fcd2a1",
+    "native/boundary-r1-p37-block-29.npy": "0e03d08359d49526ea9c886c82e232755f8543d2681ce15f40be2f959282492c",
+    "native/boundary-r0-p82-block-11.npy": "9ad1d39c01891e1f094d628b4d63dd9ab34fd5abc4410e9de86840730cf54f8a",
+    "native/boundary-r0-p37-block-15.npy": "c527c443b31d90e955f4b98fa210eb13fc2b6a6383dcfadc16774c9a7473baec",
+    "native/boundary-r1-p82-block-23.npy": "789006d25ba1cde254fb54ffcbba60504f210d2095e0aed5aa8ab2664853c4d8",
+    "native/boundary-r1-p37-block-27.npy": "b99ea18e7fa581858f11d94133c1fd9f44d3379c03697d4b4d82fb5f5d4302ff",
+    "native/boundary-r1-p82-embedding.npy": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+    "native/boundary-r0-p82-block-18.npy": "f6487a38f53a4f202bc0e5f498f6ef0be22b37ecff5f557b958eab979861504c",
+    "native/boundary-r1-p82-block-24.npy": "5ad95b7caf92811a114f62e3afc9d8420898c12bb091efc9f171c05f24a92c20",
+    "native/boundary-r1-p37-block-20.npy": "586f8434e0988675a80170fab2bfce05d2e55f5560dc5d899079b31298131059",
+    "candidate/boundary-r0-p82-block-23.npy": "13fa9389e3e7662d0fc37ba89e680915c96dc2a3ee934202f6d4bceb44ff49a6",
+    "candidate/boundary-r0-p37-block-27.npy": "417327a619d46411740d948ad0e8533bc625a2647c7c57e97f22bbb8ccc92b82",
+    "candidate/boundary-r0-p82-block-24.npy": "caf84d20b965e333fcb802736cca375565cce1196ff6f6fb34e1085429368702",
+    "candidate/boundary-r0-p37-block-20.npy": "a14cdb9820e812cbce50bd21d57bda8d4801df8e4dff1272a4c7f7d7b1ccb46d",
+    "candidate/boundary-r0-p37-block-29.npy": "f1fb9354077087d9ce40651c2bed73ed0be68f4bb8f18c855bc0f12bb99917c9",
+    "candidate/boundary-r0-p82-block-18.npy": "d279d11da636abafaec6e079ac2ec4620010e13c9d74903bcf99a55b53fc1f6c",
+    "candidate/boundary-r0-p37-block-15.npy": "0cbdc22e53243bf3b0dbd319867b8a7ae47767aba72637fee4c9e588d8856225",
+    "candidate/boundary-r0-p82-block-11.npy": "c8e66a28e2f88055f3c6542762617a791c6875bfe2863688a0a45a995d1db8ff",
+    "candidate/boundary-r0-p37-block-12.npy": "34e269b3fc5685b46188ffa93e8dcf96043ba367d5b25cb411969b3dbab27bcb",
+    "candidate/boundary-r0-p82-block-16.npy": "fb7885c5a0bac11125ec53175e0ee877dc5649b7d1d5be2807d55b3321198734",
+    "candidate/boundary-r0-p82-block-07.npy": "48117213a74e7e3e2701b018f9c1693aa393bb81cad9dd320ad74f9b5356bf4e",
+    "candidate/boundary-r0-p37-block-03.npy": "b13223f4c9f51f9fce4ecd873d2297118fab1f9713a6b1c49f5afec3cde8df89",
+    "candidate/boundary-r0-p82-block-00.npy": "9f63371d466b6f49d4cfe9f0d0db51a11294b22a30ec789b5bf8f650e5114997",
+    "candidate/boundary-r0-p37-block-04.npy": "ce9a8cd192eb2bfb5cc36ad315ac007ea5399657c413848ed6d45fea06649c25",
+    "candidate/boundary-r0-p82-block-09.npy": "7a8624c786f16f5bebe62c5b625eb530df7f96e0baa67aacde4112ae81c3185b",
+    "candidate/boundary-r0-p37-block-31.npy": "d74f4816d358ad3f4e243226da3b3d3cc3817c81dd163083b3f882c791f6ecb7",
+    "candidate/boundary-r0-p82-block-35.npy": "d72e86f5228e73f5bffcbf4f5bdcde22b0b22db9da8962209c8db56db09bc7f5",
+    "candidate/boundary-r0-p82-block-32.npy": "b9e44ff2d48318d88aac1ddedaf08c9d952052b4abde9a7f9998ad95d3665042",
+    "candidate/boundary-r0-p37-block-13.npy": "ff7705fa9fe1261141b788ea15c4fcfb9edbb42e860b1eb3bb70c13cf34dfdfa",
+    "candidate/boundary-r0-p82-block-17.npy": "922bfac2b43fab94d4e93e0a5fa8411ec03883b076fd6c16f9d610179d6c5968",
+    "candidate/boundary-r0-p37-block-14.npy": "26ff8644d37a678ca4dc4c269f65f5ed2d456a725d2c5cce39de9b7e91d296da",
+    "candidate/boundary-r0-p82-block-10.npy": "df8100ee6f3771ae3fbe010054b1e7fa41a816562eec22e3d72d49137b72ddae",
+    "candidate/boundary-r0-p82-block-19.npy": "551dd57d3f39d56a56b583ed1b90cb9f3745363e92ac32352ef2d563b94f3251",
+    "candidate/boundary-r0-p37-block-28.npy": "0280dcc6dc8fb8cb006a407f8136e8cdff3c2a520bca9c4b5a50cb9e5e599e4a",
+    "candidate/boundary-r0-p82-block-25.npy": "c08c04dbe2aacc66cf4a77e08dc6f0e6a179dbf9b3018496890a77ee69d72721",
+    "candidate/boundary-r0-p37-block-21.npy": "8bfbe5d7e7132fac0bae392182fd9983da647c9e30c2f44e2996361f253b21c1",
+    "candidate/boundary-r0-p82-block-22.npy": "182265d39fa897d73502dbfcd9c06120641fb072d6914a45b348f77932f7751d",
+    "candidate/boundary-r0-p37-block-26.npy": "8e84a2028f3646d1ee7734f81abadcf4ad890139996fe4f9bf5a5df1b2c5ceea",
+    "candidate/boundary-r0-p82-block-33.npy": "5fd36a56cbae397361f7c9da338cf14b7a632a2f3154c0c5e9fede3720213d33",
+    "candidate/logits-repeat-0.npy": "caf84f0cb9ca5329d3b3185562d2d539cb1d0b2ecf1a53390ce5666aa8e8e9a1",
+    "candidate/boundary-r0-p37-block-30.npy": "5c464cda350b0ce9d1229be24d4d1a1bb8e0ba567862ae41c9c997676ee5eb3b",
+    "candidate/boundary-r0-p82-block-34.npy": "46f48281ae0b811860ba9b727145de112768e75449d9cdc20e4ee7ef7900ac66",
+    "candidate/boundary-r0-p82-block-08.npy": "c162bd0bf693a5c626c1b769ae2f22770368ed91598e1eb60a854588e37d847c",
+    "candidate/boundary-r0-p82-final-norm.npy": "d0f028ac5e7b5c2b78b51a7435bfda996b370b7114bccb23deb92c24f18aab67",
+    "candidate/boundary-r0-p82-block-01.npy": "badd24168217cf3d70d9e791d8b6a6bf552355a9189fb6f27c0d2eded824ee39",
+    "candidate/boundary-r0-p37-block-05.npy": "bd59e1b9f5f1901272ff560d75e0b5d6266114376a29a0cd5a3ade611dfc8d43",
+    "candidate/boundary-manifest.json": "3050ca2c6ea6724baa83b50ec64461a3ca91889c622788cfaf1d8dbcdf1c7caf",
+    "candidate/diagnostic-result.json": "9c751ae3ac26a14e0594e4c0def78f5f235deff850afd0bf057eb09c41d8ffad",
+    "candidate/boundary-r0-p82-block-06.npy": "fb788a9ebeb713d96ac608e07e93df893dd8aa4632b2b308bebb3485e900f959",
+    "candidate/boundary-r0-p37-block-02.npy": "072c68fea5495fa208d16ce0d9adfe9434e88d8489c1cc3c510cf6cca4d6872e",
+    "candidate/replay-records.json": "f7b725052eb231ff74fd00778865364595bf2753b2445208a8ef271013b13e4d",
+    "candidate/boundary-r0-p37-block-33.npy": "deaaa7ce527abf9b91c54d6c2a3132221f5a1e1fa7bd69441260bc444c91feeb",
+    "candidate/boundary-r0-p37-block-34.npy": "620c383b1fbee6e4fec527b535519c7e5c178bd68cd2aeba29873ebeb39ab720",
+    "candidate/boundary-r0-p37-embedding.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+    "candidate/boundary-r0-p82-block-30.npy": "cb7607df47c36bfeb7e55e269360e1b1f3ec6acf23ab19beb46fb1d6d9546be8",
+    "candidate/boundary-r0-p37-block-08.npy": "423f08dd93039dc545ab25b7d4f669b3b57cc491a50ba9dcb49936d6bb773101",
+    "candidate/boundary-r0-p82-block-05.npy": "fd42e02a54ef9410f56e4516af8d8274fca453d4df1df0ad82096011917be8fb",
+    "candidate/boundary-r0-p37-block-01.npy": "a8b3c4fed4f0cfc306c60b9a59240a5cc94cdbe0134e57e6059cd6fdba76741c",
+    "candidate/boundary-r0-p82-block-02.npy": "9b9d44b03236cb726a83be9cbb8356d9a5c51dcaa7969a0a8a02a096bc2d0af2",
+    "candidate/boundary-r0-p37-block-06.npy": "efc94519891670c8c298f0ef230e06aff9a39550de1447c127374cfb4cb80856",
+    "candidate/boundary-r0-p37-block-17.npy": "4c5fcbe82410465ca89581217e2dd0a9c6d760aa27cd0e0c83d48792358f4bb4",
+    "candidate/boundary-r0-p82-block-13.npy": "5b9584c869a16c8caadec32c85a844362d29a63cf5f522500cf26506db351753",
+    "candidate/boundary-r0-p37-block-10.npy": "291dd1dbd25daf6c03cffd6e1a856f9a32befb261c095d2cb1a315cdc4f3121e",
+    "candidate/boundary-r0-p82-block-14.npy": "c6c5396f34568f3fe723f42331aa472c95082f7d0e8e7630aff3e4455f7dfe9d",
+    "candidate/boundary-r0-p37-block-19.npy": "a628ffccfb36234f8b20612b837612b12bdf0b2adf60050703800be3c7404061",
+    "candidate/boundary-r0-p82-block-28.npy": "69c76203109b28c40cff91d27154865880477bf36e726d3ab0ba38435452b146",
+    "candidate/boundary-r0-p82-block-21.npy": "c7f7865cc12176cb26b236a54ae61ddb8df5ac4f0a3c884b5da50b42e5431fb8",
+    "candidate/boundary-r0-p37-block-25.npy": "9ab14ac4960ea34f7985f0cc30e3af3255950728fb4a9959f1bc804882343356",
+    "candidate/boundary-r0-p82-block-26.npy": "e3ef367b2b804fafeb831075614b0324253f4d9b2cdb0797ec2db3fa6353b2c9",
+    "candidate/boundary-r0-p37-block-22.npy": "ec7fe81f2347e9a7a60a8a68de3ad64f486c069f1c6301cb6638611606e5c43e",
+    "candidate/boundary-r0-p37-final-norm.npy": "4db009c752ab3852f5193ee865b2e98bfd245604227fe16ab133d750c9a13a59",
+    "candidate/boundary-r0-p82-block-03.npy": "98a3708aaeebf99d4af5e9b409b38b65d314abe56e9e30853fd4c7f64c2ac8f7",
+    "candidate/boundary-r0-p37-block-07.npy": "8866524ca4a6cef9832aa0df121b0fa8ba7f55a9c0b4fa2b60282094cc65df9a",
+    "candidate/boundary-r0-p82-block-04.npy": "565c6ee8e7cf3c1a036485f4db164a2f3717a0a8ef58a6638303dae2b1ffd69c",
+    "candidate/boundary-r0-p37-block-00.npy": "6bba39bbe873035ce075ea8575dbb4bb87484e4ff7b97405c3aa6e0d126b0d59",
+    "candidate/boundary-r0-p37-block-09.npy": "5e4e8971595a0674ec5bcc2ee30a74a59be5d4d91e6a44a3935833038461e102",
+    "candidate/exact-assets.jsonl": "ef4fe8a1bb054f8f61305698fb7a5a3ddc12209fd945c7d4910b5c6edd4914c3",
+    "candidate/boundary-r0-p37-block-35.npy": "893ce7ba3b665bdc92ed6b8972d910e2adaf818bf7a72fa0d0f0e52cd2e1e9bc",
+    "candidate/boundary-r0-p82-block-31.npy": "a9bd12016ed9014118f5410a017b9a29626f30cad4ebf688830eafa0b17311d3",
+    "candidate/console.log": "eab8404c95c5247a6cc7fd1bc52211a7888bd965e87450f97ab1eecd3f97f058",
+    "candidate/boundary-r0-p37-block-32.npy": "0b4481d009389e2e7122555fdf8e72ed3b0aa2f467c25a31b1c3ea417d9b6619",
+    "candidate/boundary-r0-p82-block-27.npy": "f22e120c9085f82c6141e654d71beb190c6c4899172e05c7f405faecc36f07ba",
+    "candidate/boundary-r0-p37-block-23.npy": "507d5aed782a6c3a832bdb39e353127ba72916f4a9d8b598e38dea5dfd09f8cf",
+    "candidate/reference-gate.json": "9ec4b2f9afe4e69c7d1f54e2869496aa7bb4c2f408a6697bf8fe1716f442bfb3",
+    "candidate/boundary-r0-p82-block-20.npy": "5554369ae760ce9b83640cff0517ad42c48c9ba26132959e32b65e1f1791556e",
+    "candidate/boundary-r0-p37-block-24.npy": "1e5e7607211816fc23af9e128416d69ebae5e0655bec1de4ef4ad5b697513b1d",
+    "candidate/boundary-r0-p82-block-29.npy": "c17d5a4f5a1c5e3d794ef85204b3ab33869f549274745eb5e845fae4fefcba5f",
+    "candidate/boundary-r0-p37-block-18.npy": "d52c45e48bef10af7aee82a4e7b023e94cbf31e66396ec63e161d175e0d0ea74",
+    "candidate/boundary-r0-p37-block-11.npy": "250acb37f7c6fe8e283fd7f536876a988a6164492f3ab48000befb7e26a6d743",
+    "candidate/boundary-r0-p82-embedding.npy": "c2d0e39c83ed2243ef62f9abada84a8e5f10972cc5f327e5ce3a62d621507914",
+    "candidate/boundary-r0-p82-block-15.npy": "eb3f8a69a09fcb046a45a352921e43be3cbe7db892b1fef60d08c9ffb4e338a3",
+    "candidate/reference-gate.console.log": "d583bf7cbf55cfecda255a28788994d1bbb471bffef8fe88a9a67d178038a740",
+    "candidate/boundary-r0-p37-block-16.npy": "5b92f7edefc6f13220bb0e9c3bfa0edd17ddcbb9601b65daeb6c324d6866b74b",
+    "candidate/boundary-r0-p82-block-12.npy": "93ff4e37e1c27dc814ad563faf22cb5be2713b28f86d59cc07d9e2c91f0a7419"
+  },
+  "terminal_receipt_SHA256": "f3d1aaa6356eb311933be7eaf0ad8e48cfc0d50e01f47405cea39055f861a89e",
+  "new_official_acceptance": false,
+  "aggregate_counters_changed": false,
+  "default_installation_certified": false,
+  "next_user_confirmed_minimal_replay": {
+    "block": 0,
+    "prefill_tokens": 37,
+    "parameter_tensors": 11,
+    "parameter_bytes": 201861632,
+    "per_backend_must_reproduce_full_model_block_output": true,
+    "implementation_state": "completed; both original full-model references reproduced;14modules per backend; first equal-input difference K RMSNorm",
+    "no_new_official_acceptance": true
+  },
+  "limitations": [
+    "Strict layer differences locate a boundary and do not automatically establish a mathematical defect or pass/fail a new numerical budget.",
+    "Existing Qwen3 L1 is reused; L2 remains unaccepted, L3/L4 source-inapplicable and not newly credited.",
+    "No original test, production math or acceptance tolerance change.",
+    "Only the recorded public Core20a/frozen original path; no default-installation/full-library certification.",
+    "Raw arrays, reports, logs and caches remain outside this repository."
+  ],
+  "single_block_initial_replay": {
+    "actual_Step": "256380.0",
+    "actual_GPU_count": 1,
+    "Slurm_state": "FAILED",
+    "exit_code": "13:0",
+    "elapsed": "00:09:16",
+    "native_reference_gate_pass": true,
+    "candidate_unobserved_reference_gate_pass": false,
+    "candidate_submodules_collected": false,
+    "parameter_fingerprints_matched": 11,
+    "first_error": "Candidate unobserved single-block output did not reproduce own full-model block0 reference. Diagnose replay context before mathematical attribution.",
+    "new_official_acceptance": false,
+    "hardware": "NVIDIA GeForce RTX 4090 on qh10",
+    "terminal_receipt_SHA256": "6472a4316e2f4e2f4ca036029f29fd4c8ade947e7f6ddb617f6b1e4eefba7322",
+    "preserved_source_behavior": "First frontend module call publishes its ID; subsequent warmed calls may take native shortcut. This is a replay-path hypothesis until the strict old-reference gate succeeds."
+  },
+  "single_block_warmed_replay": {
+    "actual_Step": "256434.0",
+    "actual_GPU_count": 1,
+    "Slurm_state": "COMPLETED",
+    "exit_code": "0:0",
+    "Native_evidence_reused_from": "256380.0",
+    "original_full_model_reference_gates_pass": true,
+    "same_11_parameter_fingerprints": true,
+    "module_captures_each": 14,
+    "comparison": {
+      "all_11_checkpoint_parameter_fingerprints_equal": true,
+      "causal_mask_is_none": {
+        "candidate": true,
+        "native": true
+      },
+      "context": [
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.int64",
+          "elements": 37,
+          "field": "position_ids",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.int64",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.int64",
+          "elements": 37,
+          "field": "attention_mask",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.int64",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.bfloat16",
+          "elements": 4736,
+          "field": "cos",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.bfloat16",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": true,
+          "candidate_actual_dtype": "torch.bfloat16",
+          "elements": 4736,
+          "field": "sin",
+          "max_abs_difference": 0.0,
+          "native_actual_dtype": "torch.bfloat16",
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        {
+          "byte_equal": false,
+          "elements": 64,
+          "field": "rotary_inv_freq",
+          "max_abs_difference": 2.9103830456733704e-11,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.7233261373646013e-11,
+          "strict_different_elements": 1
+        }
+      ],
+      "first_context_difference": {
+        "byte_equal": false,
+        "elements": 64,
+        "field": "rotary_inv_freq",
+        "max_abs_difference": 2.9103830456733704e-11,
+        "negative_infinity_masks_equal": true,
+        "positive_infinity_masks_equal": true,
+        "relative_L2": 1.7233261373646013e-11,
+        "strict_different_elements": 1
+      },
+      "first_same_input_strict_output_difference": {
+        "candidate_actual_input_dtype": "torch.bfloat16",
+        "candidate_actual_output_dtype": "torch.bfloat16",
+        "input": {
+          "byte_equal": true,
+          "elements": 37888,
+          "max_abs_difference": 0.0,
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        "module": "self_attn.k_norm",
+        "native_actual_input_dtype": "torch.bfloat16",
+        "native_actual_output_dtype": "torch.bfloat16",
+        "output": {
+          "byte_equal": false,
+          "elements": 37888,
+          "max_abs_difference": 0.03125,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.0870780558081259e-05,
+          "strict_different_elements": 2
+        }
+      },
+      "first_strict_module_output_difference": {
+        "candidate_actual_input_dtype": "torch.bfloat16",
+        "candidate_actual_output_dtype": "torch.bfloat16",
+        "input": {
+          "byte_equal": true,
+          "elements": 37888,
+          "max_abs_difference": 0.0,
+          "relative_L2": 0.0,
+          "strict_different_elements": 0
+        },
+        "module": "self_attn.k_norm",
+        "native_actual_input_dtype": "torch.bfloat16",
+        "native_actual_output_dtype": "torch.bfloat16",
+        "output": {
+          "byte_equal": false,
+          "elements": 37888,
+          "max_abs_difference": 0.03125,
+          "negative_infinity_masks_equal": true,
+          "positive_infinity_masks_equal": true,
+          "relative_L2": 1.0870780558081259e-05,
+          "strict_different_elements": 2
+        }
+      },
+      "interpretation": "Strict intermediate differences localize a boundary, not automatically a mathematical defect or a new acceptance verdict.",
+      "kind": "original37-token block0 minimal replay; diagnostic only",
+      "modules_in_runtime_return_order": [
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "input_layernorm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.q_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.q_norm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 151552,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.k_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.k_norm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 37888,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 1.0870780558081259e-05,
+            "strict_different_elements": 2
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn.v_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": true,
+            "elements": 37888,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 151552,
+            "max_abs_difference": 0.00048828125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00011345134330770638,
+            "strict_different_elements": 315
+          },
+          "module": "self_attn.o_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00031927654142628896,
+            "strict_different_elements": 1766
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": true,
+            "elements": 94720,
+            "max_abs_difference": 0.0,
+            "relative_L2": 0.0,
+            "strict_different_elements": 0
+          },
+          "module": "self_attn",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.00031927654142628896,
+            "strict_different_elements": 1766
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.00390625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0003455576321931593,
+            "strict_different_elements": 1216
+          },
+          "module": "post_attention_layernorm",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp.gate_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0010287334579694163,
+            "strict_different_elements": 37346
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0010287334579694163,
+            "strict_different_elements": 37346
+          },
+          "module": "mlp.act_fn",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.015625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.002951848856939767,
+            "strict_different_elements": 119895
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp.up_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.0078125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0011051096501785984,
+            "strict_different_elements": 38713
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 359936,
+            "max_abs_difference": 0.015625,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.002631109369853065,
+            "strict_different_elements": 126151
+          },
+          "module": "mlp.down_proj",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.003028332814270387,
+            "strict_different_elements": 49017
+          }
+        },
+        {
+          "candidate_actual_input_dtype": "torch.bfloat16",
+          "candidate_actual_output_dtype": "torch.bfloat16",
+          "input": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.0029296875,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.0005033882455028507,
+            "strict_different_elements": 1163
+          },
+          "module": "mlp",
+          "native_actual_input_dtype": "torch.bfloat16",
+          "native_actual_output_dtype": "torch.bfloat16",
+          "output": {
+            "byte_equal": false,
+            "elements": 94720,
+            "max_abs_difference": 0.03125,
+            "negative_infinity_masks_equal": true,
+            "positive_infinity_masks_equal": true,
+            "relative_L2": 0.003028332814270387,
+            "strict_different_elements": 49017
+          }
+        }
+      ],
+      "new_official_acceptance": false,
+      "original_full_model_reference_gates_pass": true,
+      "production_math_changed": false,
+      "tolerance_changed": false
+    },
+    "posthoc": {
+      "kind": "readonly posthoc audit of accepted replay gates; no acceptance",
+      "first_call_with_int64_equals_old_first_call_with_int32": true,
+      "first_call_matches_old_full_model": false,
+      "warmed_call_matches_old_full_model": true,
+      "warmup_to_hot_different_elements": 37882,
+      "first_same_input_output_difference": "self_attn.k_norm",
+      "same_input_and_weight_verified": true,
+      "differing_elements": [
+        {
+          "index": [
+            0,
+            23,
+            6,
+            28
+          ],
+          "input_value": -0.08349609375,
+          "weight": 1.96875,
+          "native": -1.7109375,
+          "candidate": -1.71875,
+          "FP64_variance": 0.009227946000578413,
+          "FP64_inverse_RMS": 10.409358058624772,
+          "FP64_then_explicit_BF16_normalize_and_weight": -1.71875,
+          "reference_scope": "Posthoc high-precision arithmetic only; not the Native F32 reduction contract or an acceptance threshold."
+        },
+        {
+          "index": [
+            0,
+            23,
+            6,
+            81
+          ],
+          "input_value": 0.1669921875,
+          "weight": 2.4375,
+          "native": 4.21875,
+          "candidate": 4.25,
+          "FP64_variance": 0.009227946000578413,
+          "FP64_inverse_RMS": 10.409358058624772,
+          "FP64_then_explicit_BF16_normalize_and_weight": 4.25,
+          "reference_scope": "Posthoc high-precision arithmetic only; not the Native F32 reduction contract or an acceptance threshold."
+        }
+      ],
+      "production_math_changed": false,
+      "new_official_acceptance": false
+    },
+    "new_official_acceptance": false,
+    "terminal_receipt_SHA256": "dfcb4dc2f22fe440abcc3be530ce6cc29af9b193ed345012467811c8128ebe5b",
+    "hardware": "one RTX4090 on qh10",
+    "job_elapsed_scheduling_only": "00:09:30",
+    "raw_file_SHA256": {
+      "block0-comparison.json": "8c8a965e07613ed29983fcd21d3b1b6b20d852e2f9a174a48fa9b8104452c341",
+      "candidate-runtime-identity.json": "62c5c4ff230dee07a4c95110b7f3fee6c009072a62b711ad95276af0fbd9c829",
+      "gpu-allocation-verified.json": "1c1f88797977bb50f04ef15fd909dbb8e057ef7821ee25169acbc276a851d90b",
+      "cache-verification.json": "00b59533316069f0de3f50f6ff14712dbcf3cd181101d3b2c15b3ea85a054833",
+      "native-runtime-identity.json": "a08c376c98af5f81f30c1f4b375b33caaf9396f96cc1d1d244d00dc07bf0c216",
+      "candidate/self_attn_o_proj-output.npy": "2892203d5b4a7445ef97699b0cbf5e9346c7fa25a8bbb2c0dc25d4d15216bc26",
+      "candidate/unobserved-block-output.npy": "6bba39bbe873035ce075ea8575dbb4bb87484e4ff7b97405c3aa6e0d126b0d59",
+      "candidate/observed-block-output.npy": "6bba39bbe873035ce075ea8575dbb4bb87484e4ff7b97405c3aa6e0d126b0d59",
+      "candidate/unobserved-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/self_attn_q_norm-input.npy": "31d1209fa26aeb73e46a2130a2a4668024fe7925b50be17df8891063168fac13",
+      "candidate/unobserved-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/self_attn-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/input_layernorm-input.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "candidate/self_attn-output.npy": "2892203d5b4a7445ef97699b0cbf5e9346c7fa25a8bbb2c0dc25d4d15216bc26",
+      "candidate/mlp_act_fn-output.npy": "502848fae1444ab9a2572524f0654cd0cf58c817f32ac87daca5ac23ff3039ba",
+      "candidate/unobserved-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/observed-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/warmup-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/observed-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/mlp-output.npy": "4df68ea796f43c103089736aeb9a267fdc7e84a0197c6aa7d1d8d5e52de4916d",
+      "candidate/warmup-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/mlp_act_fn-input.npy": "7ff214299a9a0b6481784c422963c83c87e7b68b4d564453c02d25758cb600bf",
+      "candidate/observed-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "candidate/self_attn_q_norm-output.npy": "76612149f552c01f3c97bd702559491eb7dd7cfd63859aaf637905f6f8458fd3",
+      "candidate/warmup-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "candidate/post_attention_layernorm-output.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/mlp_down_proj-output.npy": "4df68ea796f43c103089736aeb9a267fdc7e84a0197c6aa7d1d8d5e52de4916d",
+      "candidate/mlp_gate_proj-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/self_attn_q_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/unobserved-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/self_attn_o_proj-input.npy": "7be633be540fe75030a33ac4ea01fd3b436730cd05389a4032b2408f3b31a27b",
+      "candidate/input_layernorm-output.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/self_attn_v_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/post_attention_layernorm-input.npy": "e742d3061c0673b84ef7f3a38bd46fa8ebeb921e927346c12f69faa8e3e8c251",
+      "candidate/mlp_down_proj-input.npy": "96459aeaa243d13ac0dff77d5afbf36a98add3064adb415785c3a6255edb752c",
+      "candidate/self_attn_q_proj-output.npy": "be764ee513f55f10a7d37699ab23e90061f33bfade479168180860a28388df34",
+      "candidate/self_attn_k_norm-output.npy": "1d2be557dc2f974ac45ae2752f6b34a59fda8caf1bb807ee813e28f0bdce0bba",
+      "candidate/reference-gate.json": "548e27da380aa08ae56815aabfc191c76c3c28b0b78385d1adecd3238ea7fb67",
+      "candidate/mlp_gate_proj-output.npy": "7ff214299a9a0b6481784c422963c83c87e7b68b4d564453c02d25758cb600bf",
+      "candidate/warmup-block-output.npy": "fcb4f1580a38ec194d21d80e4748011b16d8ffd10e71d490f0aad9084872d279",
+      "candidate/mlp-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "candidate/mlp_up_proj-output.npy": "3cde35fe8eb846a19387c68cdd58d10d473211aca6380031347046cb9e128c01",
+      "candidate/self_attn_k_proj-output.npy": "582d77a57329b15843437fe2015bf25445e50dd8819fce1a1917f472a7e650c4",
+      "candidate/self_attn_k_norm-input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "candidate/self_attn_v_proj-output.npy": "7613a06a2703c801d609d6856e9c695f31d66f1fc27b0332123210e5364f061f",
+      "candidate/warmup-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "candidate/rotary-inv-frequency.npy": "40ffbecc2bedbf5fe40945e8a9a13bfb36b7be3e61e8bf08cd570657b9c3f32f",
+      "candidate/observed-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "candidate/self_attn_k_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "candidate/mlp_up_proj-input.npy": "7107ea30abc9689c3f1a5715701b25725cb64d5c7936542a1a0dea99ab6cfcb7",
+      "native/mlp_down_proj-output.npy": "bb5d8bd7600dcc713c44d1d27018577b09abfe2fb4115e5c38994f0e04e531ef",
+      "native/mlp_up_proj-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/self_attn_v_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_k_norm-output.npy": "9666407e73da089842ed2c6d2fb873b0f552881ecb663e858401000c753a430e",
+      "native/self_attn_q_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_o_proj-input.npy": "a34f356fe94f84a3f421da03f7ea5a2cedf98e7ae636a02e0639cb404ca36732",
+      "native/input_layernorm-output.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/unobserved-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "native/mlp_gate_proj-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/post_attention_layernorm-output.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/mlp-input.npy": "45f0799c4c4c473994046ea9f7b7e1aca83dc138c58cb6dbe87560eb34dc1982",
+      "native/mlp_down_proj-input.npy": "628d36ac25ca0358b339762c69a213d39d2d8c65c2a149e02a4fdb8e4586e220",
+      "native/self_attn_v_proj-output.npy": "7613a06a2703c801d609d6856e9c695f31d66f1fc27b0332123210e5364f061f",
+      "native/self_attn_k_proj-output.npy": "582d77a57329b15843437fe2015bf25445e50dd8819fce1a1917f472a7e650c4",
+      "native/unobserved-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "native/observed-block-output.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+      "native/unobserved-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "native/reference-gate.json": "ef82489cc015b5b4f3febc80bb51c891aa69d11a6b8fd72e4759cf2cbcc3b469",
+      "native/self_attn_q_norm-input.npy": "31d1209fa26aeb73e46a2130a2a4668024fe7925b50be17df8891063168fac13",
+      "native/input_layernorm-input.npy": "24ff7018104cfa36cabc6dc13420d7a857167b8218f89a3a75c102d27b2ac389",
+      "native/mlp_up_proj-output.npy": "19c0319685b098082b04bfb689f5a23f1796241fc422c8d0cfe690840a5fdd5d",
+      "native/observed-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "native/observed-rope-cos.npy": "5b9d76d5b1e2b2d72bfda3d66e49fbe45eca1fe8ab0e87a56bbb24681aae66fb",
+      "native/unobserved-block-output.npy": "e1fe436b2502007eb703a10cffd2887bf7c5665af433013260842960d5f5d2a5",
+      "native/observed-input-mask.npy": "f32f8a2a1a45c86de55c62ec2cca555a327104c288dffda91fbaa11d7400ff96",
+      "native/observed-rope-sin.npy": "717971df8676701a93a4cf4e0024e679966831eb6c4ef79bdf2369173f1a41d1",
+      "native/post_attention_layernorm-input.npy": "230e11421d9ca5442be08c9df96283ef6da4ebdb9e733b5994f99a51ef922fcc",
+      "native/self_attn_o_proj-output.npy": "fe58a5bdd5da8751ae7b7d16e1231d2945d1b349a856e93193f9f289f083c155",
+      "native/mlp_act_fn-input.npy": "7dc0c8c7e2b78322f0d9bfce60debdf5a0c20487456f9b1c0f1f3cbaf0a0e2a7",
+      "native/unobserved-position-ids.npy": "a2d798bb133ae45e784d757072fc0215f3402df43d7639371b64e313c5f5427c",
+      "native/rotary-inv-frequency.npy": "2e515831f0c14466976c2f486410ba482661afc7bdb8ae12d9a1f7d6f070cfeb",
+      "native/self_attn_k_proj-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/mlp-output.npy": "bb5d8bd7600dcc713c44d1d27018577b09abfe2fb4115e5c38994f0e04e531ef",
+      "native/self_attn_q_norm-output.npy": "76612149f552c01f3c97bd702559491eb7dd7cfd63859aaf637905f6f8458fd3",
+      "native/self_attn_k_norm-input.npy": "4cc62b041a62b740d5ca7a3265f175b55db8a30de1c4651b9a3bccf394599cac",
+      "native/mlp_act_fn-output.npy": "28569d9cd020a36c577baefb77f60cb4324d3f74924310ea3d8dc9c2be804f69",
+      "native/self_attn-input.npy": "d967dcd5e937e32566f1f443c957a72dbad03502ab1caa73d775d8b885c88174",
+      "native/self_attn_q_proj-output.npy": "be764ee513f55f10a7d37699ab23e90061f33bfade479168180860a28388df34",
+      "native/self_attn-output.npy": "fe58a5bdd5da8751ae7b7d16e1231d2945d1b349a856e93193f9f289f083c155",
+      "native/mlp_gate_proj-output.npy": "7dc0c8c7e2b78322f0d9bfce60debdf5a0c20487456f9b1c0f1f3cbaf0a0e2a7"
+    }
+  },
+  "generate_signature_scope_correction_20261212": {
+    "evidence": "a-generate-signature-scope-correction-20261212.json",
+    "generate_wrappers_dropped_signature": true,
+    "pre_prepare_greedy_flags_not_effective_mode_proof": true,
+    "affected_sampling_invocations_not_original_greedy": true,
+    "old_raw_evidence_and_failures_retained": true,
+    "frozen_operator_math_findings_retained_within_inputs": true,
+    "new_original_L2_or_production_regression_claim": false
+  }
+}

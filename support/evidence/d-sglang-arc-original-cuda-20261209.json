@@ -1,0 +1,114 @@
+{
+  "nodeid": "tests/infer/test_sglang.py::test_eval",
+  "verdict": "pass_original_complete_gpu_function_under_recorded_private_child_bridge",
+  "native_step_reused": "251964.0",
+  "candidate_step": "252386.1",
+  "gpus": 1,
+  "node": "cscg-qh06",
+  "physical_gpu": 2,
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "raw_dev_rows": 299,
+  "original_four_choice_rows": 295,
+  "predictions": 295,
+  "nonempty_predictions": 295,
+  "all_original_prompts_gold_and_order_verified": true,
+  "original_arguments": {
+    "model": "Qwen/Qwen2-7B-Instruct",
+    "infer_backend": "sglang",
+    "eval_backend": "OpenCompass",
+    "eval_dataset": [
+      "ARC_c"
+    ],
+    "eval_limit": null,
+    "local_dataset": false,
+    "eval_num_proc": 16,
+    "eval_generation_config": {},
+    "torch_dtype": "torch.bfloat16"
+  },
+  "candidate_accuracy_percent": 84.7457627118644,
+  "native_accuracy_percent": 87.45762711864407,
+  "accuracy_delta_percentage_points": -2.711864406779668,
+  "workers": [
+    {
+      "pid": 2044343,
+      "parameter_count": 199,
+      "dtype": "torch.bfloat16",
+      "device": "cuda:0",
+      "forward_count_observed_lower_bound": 906,
+      "logits_dtype": [
+        "torch.float32"
+      ],
+      "fallback": 0,
+      "server_args_selected": {
+        "context_length": null,
+        "mem_fraction_static": 0.88,
+        "attention_backend": "torch_native",
+        "sampling_backend": "pytorch",
+        "disable_overlap_schedule": true
+      }
+    }
+  ],
+  "junit": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "1",
+    "time": "1458.395",
+    "timestamp": "2026-12-09T21:17:39.551336+08:00",
+    "hostname": "cscg-qh06"
+  },
+  "process_observer": {
+    "slurm_job_id": "252386",
+    "slurm_step_id": "252386.1",
+    "slurm_node_name": "cscg-qh06",
+    "slurm_step_gpus": "2",
+    "cuda_visible_devices": "0",
+    "scorer_pid": 2024728,
+    "scorer_exit_code": 0,
+    "elapsed_wall_seconds": 1903.0732974950224,
+    "gpu_scorer_process_tree_peak_sampled_mib_by_uuid": {
+      "GPU-c7472e09-955b-7640-6cfd-b308890d9721": 21432
+    },
+    "tracked_scorer_descendant_pids": [
+      2024728,
+      2044034,
+      2044343,
+      2044344
+    ],
+    "sample_count": 3637,
+    "poll_ms": 500,
+    "query_errors": [],
+    "gpu_accounted_max_memory_mib_by_uuid_for_tracked_pids": {},
+    "gpu_accounted_tracked_pids": [],
+    "gpu_accounting_error": null,
+    "gpu_accounting_limit": "Accounting may be disabled or omit processes not observed during polling. A reported maximum is per tracked process context; it is not automatically an exact simultaneous process-tree peak.",
+    "peak_limit": "Sampled scorer-tree GPU memory can miss brief or orphaned descendants and is a lower bound on transient peak, not an exact full-process maximum."
+  },
+  "scheduler": "252386|COMPLETED|0:0|00:46:27|cscg-qh06\n252386.batch|COMPLETED|0:0|00:46:27|cscg-qh06\n252386.extern|COMPLETED|0:0|00:46:27|cscg-qh06\n252386.0|COMPLETED|0:0|00:00:02|cscg-qh06\n252386.1|COMPLETED|0:0|00:31:44|cscg-qh06\n",
+  "default_pins_verified": false,
+  "levels": {
+    "L1": "Unchanged full official GPU function passed; original 295 prompts/gold/order and real worker CUDA verified.",
+    "L2": "Independent accuracy is reported for both sides with the observed difference; no original parity threshold, no new numerical or quality-equivalence acceptance.",
+    "L3": "Not applicable: no training/recovery.",
+    "L4": "Not applicable: no original/requested benchmark threshold; duration/peak only scheduling evidence."
+  },
+  "source_adapter": "Private OpenCompass real infer/eval child entry bootstrap; real FX source, task bodies unchanged; sentence-transformers2.7.0, transformers4.51.1, SGLang0.4.6 and recorded T04 core; no default-pin claim.",
+  "artifact_sha256": {
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/official-junit.xml": "df440aec3ed25bb882fc7f656ca05ff8ed58259cf85326c3f21c6c18e0ea9791",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/original-eval-observation.jsonl": "0697e875d14c17cbdd69f1bc02e063b3b6713a1266e4a197a6666fc047d665f5",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/identity.log": "9732344b64dceb7a6c2299816b4b16a94bd86e5a5fe7c2ac78c5c821e877cc0e",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/process-tree-observer.json": "96672c69c397965cb48c72d33bf0336b3fe9aabf94258ab4f6eb84fca2914c94",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/work/eval_output/opencompass/20261209_211945/predictions/Qwen2-7B-Instruct/ARC-c.json": "a8a743943dfd78e1b12d6918e3134a307b35e5eb54d2ae8ebcaafa59e03bc5d3",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/work/eval_output/opencompass/20261209_211945/results/Qwen2-7B-Instruct/ARC-c.json": "a125783736153cde14a795e98ced7a6f292be32440b6fa20274c42e6f3880085",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/native-251964/work/eval_output/opencompass/20261209_140846/predictions/Qwen2-7B-Instruct/ARC-c.json": "2b70702b03fa0e0984b2bedeade849fa4a10406a15488b4830678e1ce1a69a8c",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/native-original-251964-acceptance-20261209.json": "97d32e32d67b59a084c4fbbb6dcd82ce6d956d22c339039717abd7c319a3c207",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/work/eval_output/opencompass/20261209_211945/logs/infer/Qwen2-7B-Instruct/ARC-c.out": "a824d97bd52c87cf6c0dd11e7b5b8593e05ae558b75413fdafa61c862e32cd51",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/worker-2044343.jsonl": "bccc165cd2bf0cd4487f20189fc27e5759022b189198a305358446cb0ed19649",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/worker-2044344.jsonl": "2f8777c07f1ee0d9557130f5168b04291abe648c69e4f59482c730aa0155b506",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/worker-2044034.jsonl": "7bd655f1fb5c6f1f0567e539932d682a522a0e610c2a86c53a155ae13e92d550",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/evidence/sglang-eval-original/candidate-r4-252386/attempt-a1/worker-2024728.jsonl": "91833e56b6b04126f1c2c243b013acbd396ff21b67d59d500f8ef9eb4f52d641",
+    "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol-d/runtime/sglang-opencompass-20261209/luna-eval-opencompass-r72-child-bridge-r4/child-entry-bridge-identity.json": "e5610670a9842d7dbe131e2e5b3604939f3bde32bbf05e5f3e00807b8b2376c0"
+  }
+}

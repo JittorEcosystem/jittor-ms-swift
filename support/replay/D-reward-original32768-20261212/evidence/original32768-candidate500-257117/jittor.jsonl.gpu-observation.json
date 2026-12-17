@@ -1,0 +1,14 @@
+{
+  "calls": 1000,
+  "logits_devices": [
+    "cuda:0"
+  ],
+  "job": "257117",
+  "step": "1",
+  "parameters": {
+    "cuda:0": 51
+  },
+  "allocator_peak_bytes": 1253805056,
+  "reserved_peak_bytes": 1281359872,
+  "completed": true
+}

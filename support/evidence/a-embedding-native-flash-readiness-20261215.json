@@ -1,0 +1,1464 @@
+{
+  "utc": "2026-12-15T15:43:40.340191+00:00",
+  "node_id": "tests/train/test_embedding.py::test_embedding",
+  "scope_revision": "seven-goals-20261209-r2/A.json",
+  "scope_count": 146,
+  "state": "NATIVE_FLASH_ABI_AND_OFFLINE_PREREQUISITES_VERIFIED_ORIGINAL_GPU_PENDING",
+  "official_acceptance": false,
+  "whole_node_complete": false,
+  "L1_pass": false,
+  "L2_pass": false,
+  "L3_pass": false,
+  "L4_pass": false,
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "Job": "267216",
+  "Step": null,
+  "GPU_requested": 1,
+  "actual_GPU_count": null,
+  "last_verified_scheduler_state": "PENDING / Priority",
+  "scheduler_GPU_allocation_snapshot": "80/80 s1 GPUs allocated; estimate not actual Step",
+  "original_preserved": {
+    "batch": 4,
+    "accumulation": 4,
+    "epochs": 1,
+    "train_rows": 1745,
+    "validation_rows": 17,
+    "microsteps_required": 437,
+    "updates_required": 110,
+    "checkpoint_steps_required": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100,
+      105,
+      110
+    ],
+    "max_length": 2048,
+    "attn_impl": "flash_attn"
+  },
+  "publisher": "Third-party community wheel; not an official Dao-AILab binary release",
+  "publisher_release": "https://github.com/alkemiik-coder/FlashAttention-2.8.3-Custom-Linux-Wheels/releases/tag/FA.2.8.3-custom-linux-wheels-x86_64",
+  "binary_source_attestation": "Not claimed.85 packaged Python files byte-match pinned upstream; actual CUDA execution still unproven.",
+  "evidence": {
+    "a-native-fa2-relay-download-audit-20261215.json": {
+      "utc": "2026-12-15T15:19:45.604118+00:00",
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130-cp311-cp311-linux_x86_64.whl",
+      "bytes": 242514064,
+      "SHA256": "e30c67ecd3c0f5994d70456f87bbb862b295a3e2dd19675343083721f8d8243a",
+      "route": "Mac network bytes relayed directly into qh00; no local wheel file",
+      "installed": false,
+      "imported": false,
+      "GPU_count": 0,
+      "official_acceptance": false
+    },
+    "a-native-fa2-prebuilt-static-audit-20261215.json": {
+      "utc": "2026-12-15T15:20:50.099050+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "wheel": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130-cp311-cp311-linux_x86_64.whl",
+      "wheel_SHA256": "e30c67ecd3c0f5994d70456f87bbb862b295a3e2dd19675343083721f8d8243a",
+      "RECORD_verified": true,
+      "files": [
+        {
+          "path": "flash_attn_2_cuda.cpython-311-x86_64-linux-gnu.so",
+          "bytes": 978177344,
+          "SHA256": "901715b7cf970c2ad76b9708609cde36d42008f46c19b52cb4f7e522b3a5f0fc"
+        },
+        {
+          "path": "flash_attn/__init__.py",
+          "bytes": 285,
+          "SHA256": "f1833af940ac1124e09dc05dd922308871411035e75b90bf4dbe3a831dc03b50"
+        },
+        {
+          "path": "flash_attn/bert_padding.py",
+          "bytes": 9930,
+          "SHA256": "805d449ac749f87a50f3a3114385710f0f926ff45521275000b74d9e80721e5c"
+        },
+        {
+          "path": "flash_attn/flash_attn_interface.py",
+          "bytes": 60677,
+          "SHA256": "e8da8127f7ebf5c5aeb7f35b316ff96394a70553378f125717ea174af912db13"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton.py",
+          "bytes": 41112,
+          "SHA256": "0eef35cdb87c2ecef413112c9b4d28a73886be31857dc642a190d43b6ceeb7d4"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_og.py",
+          "bytes": 11328,
+          "SHA256": "2e6bc38eeecb246fb039886847a65cd8099d3cada85b2075549a4c8d18675a71"
+        },
+        {
+          "path": "flash_attn/flash_blocksparse_attention.py",
+          "bytes": 7472,
+          "SHA256": "82c747f55b5869571370fd6bcd960fcb557fc14aa076f55cb01d61e0c93b446b"
+        },
+        {
+          "path": "flash_attn/flash_blocksparse_attn_interface.py",
+          "bytes": 7265,
+          "SHA256": "daa2b62af542b7ce75fe3f19cc7be34be68c7dd8150eed729deebbfa249c59fa"
+        },
+        {
+          "path": "flash_attn/cute/__init__.py",
+          "bytes": 234,
+          "SHA256": "7688e44d099a904c1203a63813d34aaecc11bf47af22d99a56780ce57fa216e6"
+        },
+        {
+          "path": "flash_attn/cute/ampere_helpers.py",
+          "bytes": 3644,
+          "SHA256": "18bc98c54181ae444381afe19297dd35aaade3f07a132c286168d7939badb541"
+        },
+        {
+          "path": "flash_attn/cute/blackwell_helpers.py",
+          "bytes": 30278,
+          "SHA256": "caf0294911fc349fc83990681fe0ba0917be427dd6ec6faddb6371425e940226"
+        },
+        {
+          "path": "flash_attn/cute/block_info.py",
+          "bytes": 3720,
+          "SHA256": "bcc745da0b1a700575e166bfd06044cfe59bc661ae50809a1804b1182bba4260"
+        },
+        {
+          "path": "flash_attn/cute/fast_math.py",
+          "bytes": 3106,
+          "SHA256": "5ea5d5bca2d2c570b773db4818bbca55159d3ec9a301afcee02d29966b1f674c"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd.py",
+          "bytes": 57284,
+          "SHA256": "b719e76bc002eb3fb8e4d90075b5521f3f414dd77cd30650eff5a39c12b48b1e"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd_postprocess.py",
+          "bytes": 12981,
+          "SHA256": "92b6a9fbd7c072d39a240d6f77566e6cf82ebf67ef2b0e3b5a84cccd1bdeae40"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd_preprocess.py",
+          "bytes": 12241,
+          "SHA256": "bcb39cac0c088568987cbb304373be71bdd876bb59aa02d3944dee4361bc341d"
+        },
+        {
+          "path": "flash_attn/cute/flash_fwd.py",
+          "bytes": 92341,
+          "SHA256": "ca27164a1aa05fbd7fdd46980ede30aa9b0e185245810e4102eb20b922f99169"
+        },
+        {
+          "path": "flash_attn/cute/flash_fwd_sm100.py",
+          "bytes": 98234,
+          "SHA256": "a3adee7c5cd4d7152ec07b9f6bf4db29dfa303bd2d56d0cdade649a1a33447b0"
+        },
+        {
+          "path": "flash_attn/cute/hopper_helpers.py",
+          "bytes": 1213,
+          "SHA256": "fac7510870cf330977b8f09fd2f5efbb26cfbd7e7caf070505ea3e30dcd2eeef"
+        },
+        {
+          "path": "flash_attn/cute/interface.py",
+          "bytes": 24131,
+          "SHA256": "7a14b0da31a083ff5e40865ef55fac6902a6d9f1fe9bc93965941244cec459f3"
+        },
+        {
+          "path": "flash_attn/cute/mask.py",
+          "bytes": 14209,
+          "SHA256": "656e4e91c8a287363d4bd4a7905abf269c3178e5a72506224729e76c38d4ff95"
+        },
+        {
+          "path": "flash_attn/cute/mma_sm100_desc.py",
+          "bytes": 10868,
+          "SHA256": "54535ae814de07cf7e40c2f84dde98f04371eafdb81403871677aa5a863237fc"
+        },
+        {
+          "path": "flash_attn/cute/named_barrier.py",
+          "bytes": 396,
+          "SHA256": "9a0470302a7bd8f155be312fe4e26af167ce9866af387e8796bb60a46e89c98c"
+        },
+        {
+          "path": "flash_attn/cute/pack_gqa.py",
+          "bytes": 7471,
+          "SHA256": "c3202dc709faf19cc9e44ed490877b176cb88ac0868e5a0bfe429c4026c12720"
+        },
+        {
+          "path": "flash_attn/cute/pipeline.py",
+          "bytes": 6610,
+          "SHA256": "e45ada71daa6ab6e83b1418b1f8cd5a803a577efcc0fb05a463dff0c95d2cd26"
+        },
+        {
+          "path": "flash_attn/cute/seqlen_info.py",
+          "bytes": 1393,
+          "SHA256": "c61763424d4f28fb84deb63fbac66813b4f36a63ddcedcfd18abe9a3a155554d"
+        },
+        {
+          "path": "flash_attn/cute/softmax.py",
+          "bytes": 11750,
+          "SHA256": "3eb9b9c3c71f23d43ffa67b43911285fa3aabadc66d95477c6e3815683e728e0"
+        },
+        {
+          "path": "flash_attn/cute/tile_scheduler.py",
+          "bytes": 25670,
+          "SHA256": "2abf04be0c97317ba828830bbe0f1db7ed9caf8f5f3c7b0f975f045652b9afa4"
+        },
+        {
+          "path": "flash_attn/cute/utils.py",
+          "bytes": 20586,
+          "SHA256": "38f3f23bdc097bf28b1db7d440bbf478bafe8f7ca7377092bc01c6a34807f318"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bench.py",
+          "bytes": 49218,
+          "SHA256": "3fbe50e8adc55fbbf48176a7f2d75f96cb305d68177f603f95ca15ed7e1c2140"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill.py",
+          "bytes": 26260,
+          "SHA256": "beebb3a589c000ae82e38e1a39d7241f367e4eb8dae9b856357e6588543dbbdd"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_fused.py",
+          "bytes": 126228,
+          "SHA256": "de9a8833d74c8d31e71961bdd282d0329e0f60e14e7e21e2ccf901ea0a1e8cc9"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_onekernel.py",
+          "bytes": 49605,
+          "SHA256": "ff843c3e5754e607adf7605abbe1e67f99d4280c9424507ddef9f098f407f86a"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_split.py",
+          "bytes": 57474,
+          "SHA256": "e44525904f5a9e9b3578c28a5acb4f450baa034676ad1af5eca8b4067a44335d"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_ref.py",
+          "bytes": 17362,
+          "SHA256": "3b54fe8317de4e11622ce40b6e7cc39515615e527bd0380bf3af3911e5373fc3"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fp8.py",
+          "bytes": 28735,
+          "SHA256": "d83b26d1546b1fb8e3b4a422e5a2aa38f70ab14279760d3ea174a41d0b1d07b4"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_decode.py",
+          "bytes": 29575,
+          "SHA256": "1f89b00b5c3f4e7d8678f05ec2ae6b4f9659a85620ba58eae24f98865960ff47"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_prefill.py",
+          "bytes": 33764,
+          "SHA256": "0205ca50fd19c7cadf7731dc5effc5748322d01938939e4efe0939463bc3e2f1"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_ref.py",
+          "bytes": 15115,
+          "SHA256": "86bc8a1929f03cfa74473390db0b3fd3830e0a76cd3481de42fa85a3f77d4b4d"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/interface_fa.py",
+          "bytes": 30949,
+          "SHA256": "d0ff887fd3481101e2cda88244aa2fc272bf53c18db981235d1d09b69b0e4e03"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/test.py",
+          "bytes": 34898,
+          "SHA256": "8bef6fb5f48c615194e517cfd49949de2312d7591a7996c91f6f09eec7cd9d19"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/train.py",
+          "bytes": 14760,
+          "SHA256": "099305c4cdafd27c356095f9270b7d00d9109b95a511685696ab66bb3bb88752"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/utils.py",
+          "bytes": 32221,
+          "SHA256": "5f1c1e7b4b3fa0a5c1fb02f587c75b4e5bec0b2220709a2e8c3872302f06f4af"
+        },
+        {
+          "path": "flash_attn/layers/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/layers/patch_embed.py",
+          "bytes": 2136,
+          "SHA256": "1f9f0280c13fa9238f4d92ce1b4f30160ad04b58f7e29bcdc0c3eb9138f7124e"
+        },
+        {
+          "path": "flash_attn/layers/rotary.py",
+          "bytes": 18412,
+          "SHA256": "a79cb42dfc33e126227bdba27ae7a024d7d5cc5c8fd7f7a5f26c68d501024e0a"
+        },
+        {
+          "path": "flash_attn/losses/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/losses/cross_entropy.py",
+          "bytes": 3197,
+          "SHA256": "b63e48a1e519b92cc0d7ff36505afba3ed56ba81f22807358154ba7d6cc06c34"
+        },
+        {
+          "path": "flash_attn/models/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/models/baichuan.py",
+          "bytes": 5730,
+          "SHA256": "785356c28450d360087903f43a82bca4dbd8c3476a9c73ac84b8a00903e40047"
+        },
+        {
+          "path": "flash_attn/models/bert.py",
+          "bytes": 33232,
+          "SHA256": "74c33af8f8fcd78a6041db0a92093083f82b359eec9ccda3b92828501d7847b4"
+        },
+        {
+          "path": "flash_attn/models/bigcode.py",
+          "bytes": 9383,
+          "SHA256": "9a461e22da09b665957f6c0a914b39a178f075b4dd192a39787c62d3ed66699f"
+        },
+        {
+          "path": "flash_attn/models/btlm.py",
+          "bytes": 4631,
+          "SHA256": "77c6038d84dad86d43bad62ef98b957f5e52fc39faa0a9fcf87cc44687abb0b0"
+        },
+        {
+          "path": "flash_attn/models/falcon.py",
+          "bytes": 6033,
+          "SHA256": "980df01afd5ae3385bad44a514d5559938158e25dcd6c1533a2e79798a6048fa"
+        },
+        {
+          "path": "flash_attn/models/gpt.py",
+          "bytes": 47669,
+          "SHA256": "40604c0b0fe8b310f854c323d6e0ba4cc95794ce652089f14942a6ab92799125"
+        },
+        {
+          "path": "flash_attn/models/gpt_neox.py",
+          "bytes": 5159,
+          "SHA256": "ffbd386bd290d8f727203f2e315ef26788208c6961d73647e60b33b9ee83d5b2"
+        },
+        {
+          "path": "flash_attn/models/gptj.py",
+          "bytes": 4436,
+          "SHA256": "9367aa30dc8c6d4ec225533f04706394ab74072173e884d2113a92d6625af3d8"
+        },
+        {
+          "path": "flash_attn/models/llama.py",
+          "bytes": 16581,
+          "SHA256": "6c3448df4f224697899e064bad094b4c66009b0628b6acd4c678c1322adf9fe9"
+        },
+        {
+          "path": "flash_attn/models/opt.py",
+          "bytes": 5164,
+          "SHA256": "2f464858aa523f8e257046e2542cd54fdba7ff98053005ba72f9d2dca1dc6fe0"
+        },
+        {
+          "path": "flash_attn/models/vit.py",
+          "bytes": 14074,
+          "SHA256": "ee2d16508fe366f4394cca1228f3f37fbed97323037c326e41a20dcd737f8905"
+        },
+        {
+          "path": "flash_attn/modules/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/modules/block.py",
+          "bytes": 17349,
+          "SHA256": "58b8bb24a8fdfd9a64f3da69cc2ed64c8a3290927b4cb3896d449978f3675b51"
+        },
+        {
+          "path": "flash_attn/modules/embedding.py",
+          "bytes": 8693,
+          "SHA256": "44255e7a2a269463642de403f06e9476f7b1f8d0c8ff1283e398578e067695b4"
+        },
+        {
+          "path": "flash_attn/modules/mha.py",
+          "bytes": 42108,
+          "SHA256": "881de9d2e0d6cb1ac406e2d138eaeb62f7193f42055bbfa5d302b2671b638305"
+        },
+        {
+          "path": "flash_attn/modules/mlp.py",
+          "bytes": 6033,
+          "SHA256": "1ba28f41a81f2aad43467ee1411277387ce71492d91e3fcf8a275913fcdc2e08"
+        },
+        {
+          "path": "flash_attn/ops/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/ops/activations.py",
+          "bytes": 3939,
+          "SHA256": "b79973360d489fc2cfe9b29e4e7c9e322cf0aa3bf6ec919b27aca53dd1af6588"
+        },
+        {
+          "path": "flash_attn/ops/fused_dense.py",
+          "bytes": 27915,
+          "SHA256": "06a4fc55348219d2c902387a581324091158add56874f7a8125581bc7e802330"
+        },
+        {
+          "path": "flash_attn/ops/layer_norm.py",
+          "bytes": 22443,
+          "SHA256": "cebecd5c89beda6b44ca74e9d424b47db14623632a769e35758e007c3585e844"
+        },
+        {
+          "path": "flash_attn/ops/rms_norm.py",
+          "bytes": 3988,
+          "SHA256": "5c49e285c8f46b8692cf82cee799b988a1959f81ca4de28df132321e3b838312"
+        },
+        {
+          "path": "flash_attn/ops/triton/__init__.py",
+          "bytes": 1,
+          "SHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "path": "flash_attn/ops/triton/cross_entropy.py",
+          "bytes": 12878,
+          "SHA256": "cb9ea79ae3ada5237133bb0365c512817288b0811ac9fbafad4f1b015a20fe7c"
+        },
+        {
+          "path": "flash_attn/ops/triton/k_activations.py",
+          "bytes": 4034,
+          "SHA256": "f99def2323b8264a81322a4ab0fbe1ce6c658ed05d221242b25fccfbf112a81a"
+        },
+        {
+          "path": "flash_attn/ops/triton/layer_norm.py",
+          "bytes": 42598,
+          "SHA256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba"
+        },
+        {
+          "path": "flash_attn/ops/triton/linear.py",
+          "bytes": 20841,
+          "SHA256": "3ad46f2b3f3176997eeefdeafd94da4bd7dd06df57af33326a9811af9d2e05b3"
+        },
+        {
+          "path": "flash_attn/ops/triton/mlp.py",
+          "bytes": 6076,
+          "SHA256": "b9603e0fb1f2b9152c393fb89e18b7bef0833599cd117c18707310d3651111f4"
+        },
+        {
+          "path": "flash_attn/ops/triton/rotary.py",
+          "bytes": 7088,
+          "SHA256": "d2037e623854c702fb075784fe4292d4a89d6b9ac1ae33cab3d6788f8f94f240"
+        },
+        {
+          "path": "flash_attn/utils/__init__.py",
+          "bytes": 0,
+          "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/utils/benchmark.py",
+          "bytes": 7369,
+          "SHA256": "243b73755845c8c210aacdde75b7177579e60dff8eed15699999a7d99142bc8d"
+        },
+        {
+          "path": "flash_attn/utils/distributed.py",
+          "bytes": 5825,
+          "SHA256": "aa17326d15edb25b2cb95f4b61a432dfb85a3da3ed925338614303c7d52f9e74"
+        },
+        {
+          "path": "flash_attn/utils/generation.py",
+          "bytes": 30694,
+          "SHA256": "f4854fbe47ff8656ecc425a0102500d37dbddea1f15f35831424c039da9b015a"
+        },
+        {
+          "path": "flash_attn/utils/library.py",
+          "bytes": 2679,
+          "SHA256": "9ca4c99801cd4aa737d20f79fcd3c3b6fab33f819681837404d874d79005cd83"
+        },
+        {
+          "path": "flash_attn/utils/pretrained.py",
+          "bytes": 3246,
+          "SHA256": "559eaa93dd2c04903b33cea04733ec35cfc29105e48f91f2ac9bf0974237e799"
+        },
+        {
+          "path": "flash_attn/utils/testing.py",
+          "bytes": 14405,
+          "SHA256": "2ff4e25f90bcab068a2725359314afa71400e517a7de92eb60f3b7c5638bfba0"
+        },
+        {
+          "path": "flash_attn/utils/torch.py",
+          "bytes": 647,
+          "SHA256": "ee6565585ac2184ed7b822cef681dae59f1ce073cb627134a2360e24787c2624"
+        },
+        {
+          "path": "hopper/__init__.py",
+          "bytes": 25,
+          "SHA256": "b45221a5025f42704c47335aca728a6de370bd23eb06c5790c510df730dc1aa7"
+        },
+        {
+          "path": "hopper/benchmark_attn.py",
+          "bytes": 20925,
+          "SHA256": "00eb8badcfbab51528fc36a6dac4dcbff22e0ac072a615607cdeb9f00cfc134c"
+        },
+        {
+          "path": "hopper/benchmark_flash_attention_fp8.py",
+          "bytes": 13271,
+          "SHA256": "e36b1741e7d61e7acbd1da9d69a977c1050aa9af3f7c802deec4b9bb6aa68e0a"
+        },
+        {
+          "path": "hopper/benchmark_mla_decode.py",
+          "bytes": 6719,
+          "SHA256": "e7b6e086b0d22e5b82a9cabafe9b5ee6fcd1fc2339a01310c76907bddafb5b1b"
+        },
+        {
+          "path": "hopper/benchmark_split_kv.py",
+          "bytes": 13264,
+          "SHA256": "0bc2eeba1fbe15cc8027a067261c6d1829cfd02aafbb8ce62f70890c9b8c77ca"
+        },
+        {
+          "path": "hopper/flash_attn_interface.py",
+          "bytes": 29676,
+          "SHA256": "69cfa291e4f21f1dc0c4281557fd2cb5fb349bfb68f12b2596d779ba473d6c4a"
+        },
+        {
+          "path": "hopper/generate_kernels.py",
+          "bytes": 10409,
+          "SHA256": "99b1d47053befd7cc4ca7e4c5c5a81c72e6f108979ccadd036f2b802ebb982eb"
+        },
+        {
+          "path": "hopper/padding.py",
+          "bytes": 2681,
+          "SHA256": "828925b355f3d901943ea9bd58c476586d884363dbb63755a4950f37a6695559"
+        },
+        {
+          "path": "hopper/setup.py",
+          "bytes": 30226,
+          "SHA256": "e186d06dce663a3550141f86a90daffbf77593b78a9a4c9ee409ccce2212ae7b"
+        },
+        {
+          "path": "hopper/test_attn_kvcache.py",
+          "bytes": 19539,
+          "SHA256": "2037877b25a99dbeb9f516609d8dec7a8d616412e6ae8b8d49d5052e079e38c0"
+        },
+        {
+          "path": "hopper/test_flash_attn.py",
+          "bytes": 55952,
+          "SHA256": "dcfc810a9082ca0fa71abc69a89a88abbe95edf7a183e6453ab3230a273ac1b2"
+        },
+        {
+          "path": "hopper/test_kvcache.py",
+          "bytes": 7612,
+          "SHA256": "47bb24f6676d87647eec152cb733e4f4de0123d712d8935bd6826017ebb11974"
+        },
+        {
+          "path": "hopper/test_util.py",
+          "bytes": 13693,
+          "SHA256": "b8f874b60ba1a01fe9f282528d562b200119eb34a0f912938e0a50351c56ca30"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/AUTHORS",
+          "bytes": 29,
+          "SHA256": "f3bf4144826a62841b7f9aebc5057f75da2d32a652a573edc67250ec94a377a7"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/LICENSE",
+          "bytes": 1558,
+          "SHA256": "8c9ccb96c065e706135b6cbad279b721da6156e51f3a5f27c6b3329af9416d73"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/METADATA",
+          "bytes": 23370,
+          "SHA256": "309e0d9fdf55c5c544ee1bb1def0c9dd496d9be20da7d51a93283222da18fa95"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/WHEEL",
+          "bytes": 104,
+          "SHA256": "f9506436181b5e78e08963a13db7d84ef01ba675c096f2fab6b49c1027604c43"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/top_level.txt",
+          "bytes": 36,
+          "SHA256": "0807d478033c4432c5e670e382199a24f340e5b38851b6077cc5cad2bbd58dcc"
+        },
+        {
+          "path": "flash_attn-2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130.dist-info/RECORD",
+          "bytes": 9626,
+          "SHA256": "6ddc2b612082d5b32f80bc63242f355a107906de9226f77462861646bd64f21e"
+        }
+      ],
+      "uncompressed_bytes": 980025338,
+      "wheel_metadata": "Wheel-Version: 1.0\nGenerator: setuptools (70.2.0)\nRoot-Is-Purelib: false\nTag: cp311-cp311-linux_x86_64\n\n",
+      "package_metadata_head": [
+        "Metadata-Version: 2.1",
+        "Name: flash_attn",
+        "Version: 2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130",
+        "Summary: Flash Attention: Fast and Memory-Efficient Exact Attention",
+        "Home-page: https://github.com/Dao-AILab/flash-attention",
+        "Author: Tri Dao",
+        "Author-email: tri@tridao.me",
+        "Classifier: Programming Language :: Python :: 3",
+        "Classifier: License :: OSI Approved :: BSD License",
+        "Classifier: Operating System :: Unix",
+        "Requires-Python: >=3.9",
+        "Description-Content-Type: text/markdown",
+        "License-File: LICENSE",
+        "License-File: AUTHORS",
+        "Requires-Dist: torch (==2.11.0)",
+        "Requires-Dist: einops",
+        "",
+        "# FlashAttention",
+        "This repository provides the official implementation of FlashAttention and",
+        "FlashAttention-2 from the",
+        "following papers.",
+        "",
+        "**FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness**  ",
+        "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré  ",
+        "Paper: https://arxiv.org/abs/2205.14135  "
+      ],
+      "upstream_source_commit": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+      "Python_source_comparisons": [
+        {
+          "path": "flash_attn/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "f1833af940ac1124e09dc05dd922308871411035e75b90bf4dbe3a831dc03b50"
+        },
+        {
+          "path": "flash_attn/bert_padding.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "805d449ac749f87a50f3a3114385710f0f926ff45521275000b74d9e80721e5c"
+        },
+        {
+          "path": "flash_attn/flash_attn_interface.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e8da8127f7ebf5c5aeb7f35b316ff96394a70553378f125717ea174af912db13"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "0eef35cdb87c2ecef413112c9b4d28a73886be31857dc642a190d43b6ceeb7d4"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_og.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "2e6bc38eeecb246fb039886847a65cd8099d3cada85b2075549a4c8d18675a71"
+        },
+        {
+          "path": "flash_attn/flash_blocksparse_attention.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "82c747f55b5869571370fd6bcd960fcb557fc14aa076f55cb01d61e0c93b446b"
+        },
+        {
+          "path": "flash_attn/flash_blocksparse_attn_interface.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "daa2b62af542b7ce75fe3f19cc7be34be68c7dd8150eed729deebbfa249c59fa"
+        },
+        {
+          "path": "flash_attn/cute/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "7688e44d099a904c1203a63813d34aaecc11bf47af22d99a56780ce57fa216e6"
+        },
+        {
+          "path": "flash_attn/cute/ampere_helpers.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "18bc98c54181ae444381afe19297dd35aaade3f07a132c286168d7939badb541"
+        },
+        {
+          "path": "flash_attn/cute/blackwell_helpers.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "caf0294911fc349fc83990681fe0ba0917be427dd6ec6faddb6371425e940226"
+        },
+        {
+          "path": "flash_attn/cute/block_info.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "bcc745da0b1a700575e166bfd06044cfe59bc661ae50809a1804b1182bba4260"
+        },
+        {
+          "path": "flash_attn/cute/fast_math.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "5ea5d5bca2d2c570b773db4818bbca55159d3ec9a301afcee02d29966b1f674c"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "b719e76bc002eb3fb8e4d90075b5521f3f414dd77cd30650eff5a39c12b48b1e"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd_postprocess.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "92b6a9fbd7c072d39a240d6f77566e6cf82ebf67ef2b0e3b5a84cccd1bdeae40"
+        },
+        {
+          "path": "flash_attn/cute/flash_bwd_preprocess.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "bcb39cac0c088568987cbb304373be71bdd876bb59aa02d3944dee4361bc341d"
+        },
+        {
+          "path": "flash_attn/cute/flash_fwd.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "ca27164a1aa05fbd7fdd46980ede30aa9b0e185245810e4102eb20b922f99169"
+        },
+        {
+          "path": "flash_attn/cute/flash_fwd_sm100.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "a3adee7c5cd4d7152ec07b9f6bf4db29dfa303bd2d56d0cdade649a1a33447b0"
+        },
+        {
+          "path": "flash_attn/cute/hopper_helpers.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "fac7510870cf330977b8f09fd2f5efbb26cfbd7e7caf070505ea3e30dcd2eeef"
+        },
+        {
+          "path": "flash_attn/cute/interface.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "7a14b0da31a083ff5e40865ef55fac6902a6d9f1fe9bc93965941244cec459f3"
+        },
+        {
+          "path": "flash_attn/cute/mask.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "656e4e91c8a287363d4bd4a7905abf269c3178e5a72506224729e76c38d4ff95"
+        },
+        {
+          "path": "flash_attn/cute/mma_sm100_desc.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "54535ae814de07cf7e40c2f84dde98f04371eafdb81403871677aa5a863237fc"
+        },
+        {
+          "path": "flash_attn/cute/named_barrier.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "9a0470302a7bd8f155be312fe4e26af167ce9866af387e8796bb60a46e89c98c"
+        },
+        {
+          "path": "flash_attn/cute/pack_gqa.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "c3202dc709faf19cc9e44ed490877b176cb88ac0868e5a0bfe429c4026c12720"
+        },
+        {
+          "path": "flash_attn/cute/pipeline.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e45ada71daa6ab6e83b1418b1f8cd5a803a577efcc0fb05a463dff0c95d2cd26"
+        },
+        {
+          "path": "flash_attn/cute/seqlen_info.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "c61763424d4f28fb84deb63fbac66813b4f36a63ddcedcfd18abe9a3a155554d"
+        },
+        {
+          "path": "flash_attn/cute/softmax.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "3eb9b9c3c71f23d43ffa67b43911285fa3aabadc66d95477c6e3815683e728e0"
+        },
+        {
+          "path": "flash_attn/cute/tile_scheduler.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "2abf04be0c97317ba828830bbe0f1db7ed9caf8f5f3c7b0f975f045652b9afa4"
+        },
+        {
+          "path": "flash_attn/cute/utils.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "38f3f23bdc097bf28b1db7d440bbf478bafe8f7ca7377092bc01c6a34807f318"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bench.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "3fbe50e8adc55fbbf48176a7f2d75f96cb305d68177f603f95ca15ed7e1c2140"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "beebb3a589c000ae82e38e1a39d7241f367e4eb8dae9b856357e6588543dbbdd"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_fused.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "de9a8833d74c8d31e71961bdd282d0329e0f60e14e7e21e2ccf901ea0a1e8cc9"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_onekernel.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "ff843c3e5754e607adf7605abbe1e67f99d4280c9424507ddef9f098f407f86a"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_prefill_split.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e44525904f5a9e9b3578c28a5acb4f450baa034676ad1af5eca8b4067a44335d"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/bwd_ref.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "3b54fe8317de4e11622ce40b6e7cc39515615e527bd0380bf3af3911e5373fc3"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fp8.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "d83b26d1546b1fb8e3b4a422e5a2aa38f70ab14279760d3ea174a41d0b1d07b4"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_decode.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "1f89b00b5c3f4e7d8678f05ec2ae6b4f9659a85620ba58eae24f98865960ff47"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_prefill.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "0205ca50fd19c7cadf7731dc5effc5748322d01938939e4efe0939463bc3e2f1"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/fwd_ref.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "86bc8a1929f03cfa74473390db0b3fd3830e0a76cd3481de42fa85a3f77d4b4d"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/interface_fa.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "d0ff887fd3481101e2cda88244aa2fc272bf53c18db981235d1d09b69b0e4e03"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/test.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "8bef6fb5f48c615194e517cfd49949de2312d7591a7996c91f6f09eec7cd9d19"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/train.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "099305c4cdafd27c356095f9270b7d00d9109b95a511685696ab66bb3bb88752"
+        },
+        {
+          "path": "flash_attn/flash_attn_triton_amd/utils.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "5f1c1e7b4b3fa0a5c1fb02f587c75b4e5bec0b2220709a2e8c3872302f06f4af"
+        },
+        {
+          "path": "flash_attn/layers/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/layers/patch_embed.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "1f9f0280c13fa9238f4d92ce1b4f30160ad04b58f7e29bcdc0c3eb9138f7124e"
+        },
+        {
+          "path": "flash_attn/layers/rotary.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "a79cb42dfc33e126227bdba27ae7a024d7d5cc5c8fd7f7a5f26c68d501024e0a"
+        },
+        {
+          "path": "flash_attn/losses/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/losses/cross_entropy.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "b63e48a1e519b92cc0d7ff36505afba3ed56ba81f22807358154ba7d6cc06c34"
+        },
+        {
+          "path": "flash_attn/models/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/models/baichuan.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "785356c28450d360087903f43a82bca4dbd8c3476a9c73ac84b8a00903e40047"
+        },
+        {
+          "path": "flash_attn/models/bert.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "74c33af8f8fcd78a6041db0a92093083f82b359eec9ccda3b92828501d7847b4"
+        },
+        {
+          "path": "flash_attn/models/bigcode.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "9a461e22da09b665957f6c0a914b39a178f075b4dd192a39787c62d3ed66699f"
+        },
+        {
+          "path": "flash_attn/models/btlm.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "77c6038d84dad86d43bad62ef98b957f5e52fc39faa0a9fcf87cc44687abb0b0"
+        },
+        {
+          "path": "flash_attn/models/falcon.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "980df01afd5ae3385bad44a514d5559938158e25dcd6c1533a2e79798a6048fa"
+        },
+        {
+          "path": "flash_attn/models/gpt.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "40604c0b0fe8b310f854c323d6e0ba4cc95794ce652089f14942a6ab92799125"
+        },
+        {
+          "path": "flash_attn/models/gpt_neox.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "ffbd386bd290d8f727203f2e315ef26788208c6961d73647e60b33b9ee83d5b2"
+        },
+        {
+          "path": "flash_attn/models/gptj.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "9367aa30dc8c6d4ec225533f04706394ab74072173e884d2113a92d6625af3d8"
+        },
+        {
+          "path": "flash_attn/models/llama.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "6c3448df4f224697899e064bad094b4c66009b0628b6acd4c678c1322adf9fe9"
+        },
+        {
+          "path": "flash_attn/models/opt.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "2f464858aa523f8e257046e2542cd54fdba7ff98053005ba72f9d2dca1dc6fe0"
+        },
+        {
+          "path": "flash_attn/models/vit.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "ee2d16508fe366f4394cca1228f3f37fbed97323037c326e41a20dcd737f8905"
+        },
+        {
+          "path": "flash_attn/modules/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/modules/block.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "58b8bb24a8fdfd9a64f3da69cc2ed64c8a3290927b4cb3896d449978f3675b51"
+        },
+        {
+          "path": "flash_attn/modules/embedding.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "44255e7a2a269463642de403f06e9476f7b1f8d0c8ff1283e398578e067695b4"
+        },
+        {
+          "path": "flash_attn/modules/mha.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "881de9d2e0d6cb1ac406e2d138eaeb62f7193f42055bbfa5d302b2671b638305"
+        },
+        {
+          "path": "flash_attn/modules/mlp.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "1ba28f41a81f2aad43467ee1411277387ce71492d91e3fcf8a275913fcdc2e08"
+        },
+        {
+          "path": "flash_attn/ops/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/ops/activations.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "b79973360d489fc2cfe9b29e4e7c9e322cf0aa3bf6ec919b27aca53dd1af6588"
+        },
+        {
+          "path": "flash_attn/ops/fused_dense.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "06a4fc55348219d2c902387a581324091158add56874f7a8125581bc7e802330"
+        },
+        {
+          "path": "flash_attn/ops/layer_norm.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "cebecd5c89beda6b44ca74e9d424b47db14623632a769e35758e007c3585e844"
+        },
+        {
+          "path": "flash_attn/ops/rms_norm.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "5c49e285c8f46b8692cf82cee799b988a1959f81ca4de28df132321e3b838312"
+        },
+        {
+          "path": "flash_attn/ops/triton/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+        },
+        {
+          "path": "flash_attn/ops/triton/cross_entropy.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "cb9ea79ae3ada5237133bb0365c512817288b0811ac9fbafad4f1b015a20fe7c"
+        },
+        {
+          "path": "flash_attn/ops/triton/k_activations.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "f99def2323b8264a81322a4ab0fbe1ce6c658ed05d221242b25fccfbf112a81a"
+        },
+        {
+          "path": "flash_attn/ops/triton/layer_norm.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "53e13d970888ee0354afe44933eeb07e4687ad594a691187fdafb18c891ec8ba"
+        },
+        {
+          "path": "flash_attn/ops/triton/linear.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "3ad46f2b3f3176997eeefdeafd94da4bd7dd06df57af33326a9811af9d2e05b3"
+        },
+        {
+          "path": "flash_attn/ops/triton/mlp.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "b9603e0fb1f2b9152c393fb89e18b7bef0833599cd117c18707310d3651111f4"
+        },
+        {
+          "path": "flash_attn/ops/triton/rotary.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "d2037e623854c702fb075784fe4292d4a89d6b9ac1ae33cab3d6788f8f94f240"
+        },
+        {
+          "path": "flash_attn/utils/__init__.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "flash_attn/utils/benchmark.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "243b73755845c8c210aacdde75b7177579e60dff8eed15699999a7d99142bc8d"
+        },
+        {
+          "path": "flash_attn/utils/distributed.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "aa17326d15edb25b2cb95f4b61a432dfb85a3da3ed925338614303c7d52f9e74"
+        },
+        {
+          "path": "flash_attn/utils/generation.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "f4854fbe47ff8656ecc425a0102500d37dbddea1f15f35831424c039da9b015a"
+        },
+        {
+          "path": "flash_attn/utils/library.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "9ca4c99801cd4aa737d20f79fcd3c3b6fab33f819681837404d874d79005cd83"
+        },
+        {
+          "path": "flash_attn/utils/pretrained.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "559eaa93dd2c04903b33cea04733ec35cfc29105e48f91f2ac9bf0974237e799"
+        },
+        {
+          "path": "flash_attn/utils/testing.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "2ff4e25f90bcab068a2725359314afa71400e517a7de92eb60f3b7c5638bfba0"
+        },
+        {
+          "path": "flash_attn/utils/torch.py",
+          "source_exists": true,
+          "byte_identical": true,
+          "source_SHA256": "ee6565585ac2184ed7b822cef681dae59f1ce073cb627134a2360e24787c2624"
+        }
+      ],
+      "ELFs": [
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/unpacked-static/flash_attn_2_cuda.cpython-311-x86_64-linux-gnu.so",
+          "SHA256": "901715b7cf970c2ad76b9708609cde36d42008f46c19b52cb4f7e522b3a5f0fc",
+          "required_versions": [
+            "CXXABI_1.3",
+            "CXXABI_1.3.2",
+            "CXXABI_1.3.3",
+            "CXXABI_1.3.5",
+            "CXXABI_1.3.9",
+            "GLIBCXX_3.4",
+            "GLIBCXX_3.4.11",
+            "GLIBCXX_3.4.18",
+            "GLIBCXX_3.4.20",
+            "GLIBCXX_3.4.21",
+            "GLIBCXX_3.4.9",
+            "GLIBC_2.14",
+            "GLIBC_2.2.5",
+            "GLIBC_2.3.4",
+            "GLIBC_2.32",
+            "GLIBC_2.4"
+          ],
+          "missing_from_host_default": [],
+          "NEEDED": [
+            "libc10.so",
+            "libtorch_cpu.so",
+            "libtorch_python.so",
+            "libcudart.so.13",
+            "libc10_cuda.so",
+            "libtorch_cuda.so",
+            "libstdc++.so.6",
+            "libgcc_s.so.1",
+            "libc.so.6"
+          ],
+          "RPATH_RUNPATH": []
+        }
+      ],
+      "host_GLIBC": "2.34",
+      "host_libstdcpp": "/usr/lib64/libstdc++.so.6.0.29",
+      "host_default_version_gate_passed": true,
+      "installed": false,
+      "imported": false,
+      "GPU_count": 0,
+      "official_acceptance": false
+    },
+    "a-native-fa2-prebuilt-import-audit-20261215.json": {
+      "utc": "2026-12-15T15:21:35.045569+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "GPU_count": 0,
+      "CUDA_VISIBLE_DEVICES": "",
+      "global_environment_changed": false,
+      "official_acceptance": false,
+      "static_audit_SHA256": "b219469cca3939f6283e158d816999911df430af21409f4215e81b26458d1001",
+      "Torch": "2.11.0+cu130",
+      "Torch_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/__init__.py",
+      "Torch_git": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+      "CXX11_ABI": true,
+      "CUDA_initialized_before": false,
+      "Flash_version": "2.8.3",
+      "Flash_metadata_version": "2.8.3+cu130torch2.11cxx11abiTRUEfullsm80sm90sm100sm120nvcc130",
+      "Flash_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/unpacked-static/flash_attn/__init__.py",
+      "extension_file": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/unpacked-static/flash_attn_2_cuda.cpython-311-x86_64-linux-gnu.so",
+      "CUDA_initialized_after": false,
+      "Jittor_imported": false,
+      "varlen_callable": true,
+      "dense_callable": true,
+      "loaded_library_paths": [
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/nvidia/cu13/lib/libcudart.so.13",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libc10.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libc10_cuda.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch_global_deps.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch_nvshmem.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/envs/oracle/lib/python3.11/site-packages/torch/lib/libtorch_python.so",
+        "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/unpacked-static/flash_attn_2_cuda.cpython-311-x86_64-linux-gnu.so",
+        "/usr/lib64/libstdc++.so.6.0.29"
+      ],
+      "status": "ISOLATED_NATIVE_IMPORT_PASS_NO_CUDA_INITIALIZATION",
+      "actual_CUDA_forward_backward_verified": false,
+      "remaining": [
+        "Actual allocated4090 CUDA/BF16 forward-backward",
+        "Unchanged original full110updates and22save/evaluation events; original L1/L3 still pending"
+      ]
+    },
+    "a-native-fa2-public-pipeline-help-v2-20261215.json": {
+      "utc": "2026-12-15T15:24:03.139882+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "GPU_count": 0,
+      "official_acceptance": false,
+      "previous_help_scope": "swift.cli.sft --help exits from preliminary tuner_backend parser; not proof of full SftArguments/pipeline import",
+      "public_pipeline_imported": true,
+      "SftArguments_module": "swift.arguments.sft_args",
+      "help_exit_code": 0,
+      "essential_flags_present": {
+        "--model": true,
+        "--dataset": true,
+        "--attn_impl": true,
+        "--per_device_train_batch_size": true,
+        "--gradient_accumulation_steps": true
+      },
+      "CUDA_initialized_after": false,
+      "Jittor_imported": false,
+      "status": "PUBLIC_SFT_PIPELINE_FULL_HELP_PASS_NO_CUDA_INITIALIZATION",
+      "help_log": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/dependencies/fa2-native-cu130-cp311-candidate-20261215/native-public-pipeline-help-v2.log",
+      "help_log_bytes": 85309,
+      "help_log_SHA256": "0a58789ae7920b35b86eed4a2c9ddbae14829852cd995602aee0223e1cc77f50"
+    },
+    "a-embedding-exact-assets-reverified-20261215.json": {
+      "utc": "2026-12-15T15:24:52.809687+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "model_files": 13,
+      "model_repo_commit": "unknown retained master download; no guessed immutable revision",
+      "model_content_identity_frozen": true,
+      "dataset_commit": "feb8fb722daa8c2fc249baf94e9c8e93b3345b7f",
+      "files": [
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/.gitattributes",
+          "bytes": 2127,
+          "SHA256": "f33c26d5a2361ddd22d41239e071765bb571b615526a27c245616a1363ce2e87"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/1_Pooling/config.json",
+          "bytes": 313,
+          "SHA256": "37bf193fa101f19101bfad9c31d3eb0f786e247b7b1e5cb7f007d730eed1ddbd"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/README.md",
+          "bytes": 17237,
+          "SHA256": "c34d9b7e5a267ad3fdd13227a253686bc90844ff4744a2a6a86c7c905e3d06f3"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/config.json",
+          "bytes": 727,
+          "SHA256": "b5bf1f51fc45be473a54718cef92448d90a1be001bf9b9a44b8c7f10a19feaa9"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/config_sentence_transformers.json",
+          "bytes": 215,
+          "SHA256": "10667c72ddb772627bf1780cb7f86af8e2ae0032b8c243c731172064105c6961"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/configuration.json",
+          "bytes": 73,
+          "SHA256": "f888421726665e8a84b738eed42a64875aed79de8be7daade851ac8bf4c0cef9"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/generation_config.json",
+          "bytes": 117,
+          "SHA256": "28396d421a2108acce96383f6a7de78008f7f1b17f807958f3c14c51dbfb65fb"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/merges.txt",
+          "bytes": 1671853,
+          "SHA256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/model.safetensors",
+          "bytes": 1191586416,
+          "SHA256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/modules.json",
+          "bytes": 349,
+          "SHA256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/tokenizer.json",
+          "bytes": 11423705,
+          "SHA256": "def76fb086971c7867b829c23a26261e38d9d74e02139253b38aeb9df8b4b50a"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/tokenizer_config.json",
+          "bytes": 9706,
+          "SHA256": "253153d0738ceb4c668d2eff957714dd2bea0b56de772a9fdccd96cbf517e6a0"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/qwen3-embedding-0.6b-ms-20261208/vocab.json",
+          "bytes": 2776833,
+          "SHA256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/sentence-transformers-stsb-feb8fb7/README.md",
+          "bytes": 1316,
+          "SHA256": "d1a862da025c91a1e9358ce8b6facb40f9dfb8f1d843bc33b172ebed91d6b807"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/sentence-transformers-stsb-feb8fb7/data/train-00000-of-00001.parquet",
+          "bytes": 470612,
+          "SHA256": "eae324ff1eac2d0ba769851736eb7232eda64f370a16eb20e74a2c5f8f5fafe0"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/sentence-transformers-stsb-feb8fb7/data/validation-00000-of-00001.parquet",
+          "bytes": 142187,
+          "SHA256": "9c6e0e9881f1b398abe3e439a482f4686305c3784568c462f6bba58bdff03b0a"
+        },
+        {
+          "path": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/assets/sentence-transformers-stsb-feb8fb7/data/test-00000-of-00001.parquet",
+          "bytes": 108100,
+          "SHA256": "8acbc291c50977d8655934952956016c3e049c2fe04f8a6c454c1bf6acc42ca1"
+        }
+      ],
+      "Home_free_bytes": 13954449408,
+      "GPU_count": 0,
+      "official_acceptance": false,
+      "original_test_executed": false
+    },
+    "embedding-native-original-offline-binding-probe-20261215.json": {
+      "utc": "2026-12-15T15:33:46.080067+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "exact_model_literal_resolved": true,
+      "raw_STSB_rows": 5749,
+      "checkpoint_record_BF16_FP32_scalar_roundtrip": true,
+      "CUDA_initialized": false,
+      "GPU_count": 0,
+      "official_acceptance": false
+    },
+    "embedding-native-original-v1-preflight-20261215.json": {
+      "utc": "2026-12-15T15:34:50.597246+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "payload_manifest": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/embedding-native-original-v1-inputs-20261215.sha256",
+      "payload_manifest_SHA256": "4bb42668cc5ffd89ebd7964813ead65c1f73622f41d4192926c7b85564c9758c",
+      "files": 6149,
+      "frozen_bytes": 2465267173,
+      "original_source_SHA256": "e55239be19717f3317349ed5552cda0c6b3af55636ddfcdcd9965d0c7df86d93",
+      "resources": {
+        "GPUs": 1,
+        "type": "RTX4090",
+        "cpus": 8,
+        "memory_GiB": 64,
+        "batch_minutes": 50,
+        "Step_minutes": 47,
+        "Home_min_GiB": 4,
+        "scratch_min_GiB": 32,
+        "evidence_cap_MiB": 32,
+        "GPU_free_min_MiB": 22528
+      },
+      "official_test_executed": false,
+      "official_acceptance": false,
+      "plan_user_confirmed": true
+    },
+    "desktop-A146-embedding-native-original-v1-submit-267216-20261215.json": {
+      "utc": "2026-12-15T15:36:03.070331+00:00",
+      "node_id": "tests/train/test_embedding.py::test_embedding",
+      "Job": "267216",
+      "Step": null,
+      "GPU_requested": 1,
+      "actual_GPU_count": null,
+      "state": "SUBMITTED",
+      "requested_GPUs_before": 9,
+      "prior_jobs_retained": [
+        {
+          "Job": "243954",
+          "name": "sft-B14-Native-input-r486",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "262884",
+          "name": "keye-zero3-resume",
+          "requested_GPUs": 2
+        },
+        {
+          "Job": "267201",
+          "name": "spear-soft-v2-auto-soft_prod_51-3",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "267200",
+          "name": "spear-soft-v2-auto-soft_prod_51-2",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "267199",
+          "name": "spear-soft-v2-auto-soft_prod_51-1",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "267198",
+          "name": "spear-soft-v2-auto-soft_prod_51-0",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "239982",
+          "name": "sft-B10-original-numeric-r346",
+          "requested_GPUs": 1
+        },
+        {
+          "Job": "241822",
+          "name": "sft-B11-growth-capacity-r396",
+          "requested_GPUs": 1
+        }
+      ],
+      "Home_free_bytes": 13709082624,
+      "payload_manifest_SHA256": "4bb42668cc5ffd89ebd7964813ead65c1f73622f41d4192926c7b85564c9758c",
+      "preflight": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/embedding-native-original-v1-preflight-20261215.json",
+      "output_pattern": "/home/xinshen/_state/jittor-ms-swift-cuda-20261102/server-codex/migration-20261108/workers/support-unit-sol/evidence/train-embedding-official/embedding-native-original-v1-267216-STEP",
+      "official_acceptance": false
+    }
+  },
+  "receipt_SHA256": {
+    "a-native-fa2-relay-download-audit-20261215.json": "59447adb798d19b9661fee18ebbbc2d0c78084572244b6f3039bb5376e3974a3",
+    "a-native-fa2-prebuilt-static-audit-20261215.json": "b219469cca3939f6283e158d816999911df430af21409f4215e81b26458d1001",
+    "a-native-fa2-prebuilt-import-audit-20261215.json": "d7443964b91cb5203eb49b7a701a2ca8a6e45378c543c8c6e00f96c049975a15",
+    "a-native-fa2-public-pipeline-help-v2-20261215.json": "8b43cb273a539bec23779bc90759c67e1f2e293a96eb33c6857210db1fabeed5",
+    "a-embedding-exact-assets-reverified-20261215.json": "96c4117737c594a11f82c8beafc8e2e0b9a3e1ae468b9ece6421497749dccc92",
+    "embedding-native-original-offline-binding-probe-20261215.json": "2100b85d2831017646ac14dfe3565a990affb2cbbb01f24a956fa259237f434b",
+    "embedding-native-original-v1-preflight-20261215.json": "a7e3ee21d35c43ae770361a16de841fe834878400edf1ef9f137a760ebd518c0",
+    "desktop-A146-embedding-native-original-v1-submit-267216-20261215.json": "8080268d6d88efc296b75a8fe0969b01c5ed9aca581f71b8097d70c588a777b0"
+  },
+  "terminal_verifier_SHA256": "5fe96cce42df730a8827db6b64e6bdd5301141a99dc18b4ce218c19daacb99b5",
+  "remaining": [
+    "Existing267216 actual numeric Step/GPU UUID/1card allocation",
+    "Dense and packed BF16 Flash forward/backward allocation preflight",
+    "Unchanged original entire epoch",
+    "All22checkpoint fullreadback, independent optimizer counter/log audit",
+    "Candidate original and all remaining applicable stages"
+  ]
+}

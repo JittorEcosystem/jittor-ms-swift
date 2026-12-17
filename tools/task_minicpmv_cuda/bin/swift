@@ -1,0 +1,23 @@
+#!/usr/bin/env python
+"""Pass the pinned official CLI arguments through to the selected Python."""
+
+import os
+from pathlib import Path
+import sys
+
+args = sys.argv[1:]
+assert args[:1] == ["sft"]
+model_index = args.index("--model") + 1
+assert args[model_index] == "OpenBMB/MiniCPM-V-4.6"
+args[model_index] = os.environ["MINI_MODEL_DIR"]
+args[args.index("--output_dir") + 1] = str(Path(os.environ["MINI_OUTPUT"]) / "output")
+os.environ["CUDA_VISIBLE_DEVICES"] = os.environ["MINI_ALLOCATED_GPU"]
+plugins = [os.environ[key] for key in ("MINI_DEPTHWISE_PLUGIN", "MINI_EXTERNAL_PLUGIN") if key in os.environ]
+if plugins:
+    args.extend(["--external_plugins", *plugins])
+if checkpoint := os.environ.get("MINI_RESUME_CHECKPOINT"):
+    assert Path(checkpoint).is_absolute()
+    assert (Path(checkpoint) / "trainer_state.json").is_file()
+    args.extend(["--resume_from_checkpoint", checkpoint])
+interpreter = os.environ["MINI_PYTHON"]
+os.execv(interpreter, [interpreter, "-u", "-m", "swift.cli.main", *args])

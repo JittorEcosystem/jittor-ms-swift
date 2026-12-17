@@ -1,0 +1,105 @@
+{
+  "Step": "266440.0",
+  "Job": "266440",
+  "GPU_count": 1,
+  "node": "cscg-qh04",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed_seconds": 645,
+  "allocation": {
+    "job": "266440",
+    "step": "0",
+    "nvml_visible_index": "0",
+    "slurm_allocated_gpu_id": "7",
+    "physical_index_mapping_verified": false,
+    "cuda_uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "cuda_visible_count": 1,
+    "NVML_rows_visible": 1,
+    "logical_index": 0,
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "total_memory": "24564 MiB",
+    "free_memory_before_model": "24080 MiB"
+  },
+  "real_executed": 87,
+  "skips": 0,
+  "errors": 0,
+  "fallback_count": 0,
+  "raw_files_verified": 8,
+  "raw_bytes_verified": 118162,
+  "raw_manifest_SHA256": "4444114f1709c1f9156bbdde3c9bd4f3809fc2a75ba609bc593c13dd0e34a18e",
+  "raw_result_SHA256": "dee4bcf56bf37e98a9b4e50a9113f19e9f6952f1c8416f960aa085bfb4630513",
+  "baseline": "c9f110a6e9b49687568ae68274e955a14ce1a5a3",
+  "source_patch_SHA256": "5da8fb97933878b4165919ee5cf404fea491ee3f000ec6d338ae5c6fc307a050",
+  "source_files_SHA256": {
+    "compat/torch/installers/factories.py": "dee04c56702c35fa1f64c612c2fd1e9ee3913d7794ed628807cccbfa35039beb",
+    "compat/tests/torch/test_factory_redundant_cast.py": "9bcb4145fd025c7f81f3ae8e3dca09c4e5caf143a942f4c37abec5a230e03411",
+    "compat/tests/torch/test_torch_compat_dtype.py": "a0595699993a6c0d0a5fa38f346fbaf777cb9b1e175d4517600f713837d07d4f"
+  },
+  "actual_loaded_modules": {
+    "jit_utils_core": {
+      "file": "/dev/shm/a146-arange-266440.g1VuQobY/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-arange-source/cfg53936e4c/jit_utils_core.cpython-311-x86_64-linux-gnu.so",
+      "SHA256": "44dfda7187bc2567c4e89d5b22190208533b00196cea2212706eace6597ab9b3"
+    },
+    "jittor_core": {
+      "file": "/dev/shm/a146-arange-266440.g1VuQobY/jittor/.cache/jittor/jt2.0/g++11.5.0/py3.11.15/Linux-6.1.188-xcc/arch4dd62c4bba/ea59d5c7e80d/a146-arange-source/cfg53936e4c/cu12.2.140_pipcu122_2d71d265ba1e_sm_89/jittor_core.cpython-311-x86_64-linux-gnu.so",
+      "SHA256": "44b1ba20737bf9ceaba5df18138e0ab17b6c61c25e3438c60a70654e6f3bed52"
+    }
+  },
+  "official_acceptance": false,
+  "L2_pass": false,
+  "L4_pass": false,
+  "Native_reference_reused": "265729.0",
+  "CPU_unique_tests_reused": 118,
+  "GPU_complete": 43,
+  "GPU_remaining": 65,
+  "CPU_complete": 14,
+  "CPU_total": 22,
+  "next": "candidate-only real-loader block0 missing final-state proofs; reuse Native264143.0; original whole-vector gate unchanged",
+  "terminal": true,
+  "source_publication": {
+    "commit": "06e77be291177e768a2667e46e8402e530f9c6ae",
+    "branch": "support-unit-a-arange-default-20261215",
+    "repository": "King-Wood-Shen/jittor",
+    "source_main_merged": false
+  },
+  "structure_gate": {
+    "candidate": {
+      "tests": 1584,
+      "failed": 16,
+      "skipped": 23,
+      "Junit_SHA256": "35fa5cb5a54fd9ce2086e0a3c5f17dbda705288c0b8e0ae5f34e5da5d2998612"
+    },
+    "baseline_failed_node_recheck": {
+      "tests": 16,
+      "failed": 16,
+      "skipped": 0,
+      "Junit_SHA256": "2d26c38bc46157afc6418a48c0e4d4c78c326338cd111988f47f733d6b73e388"
+    },
+    "all16_failures_reproduced_on_baseline": true,
+    "candidate_only_failures": [],
+    "baseline_commit": "6bdefc37ec5025c474d2840c4575914c53b26ad8",
+    "patch_restored_exactly": true,
+    "failure_nodes": [
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[False-batch10-batch20]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[False-batch11-batch21]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[False-batch12-batch22]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[False-batch13-batch23]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[True-batch10-batch20]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[True-batch11-batch21]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[True-batch12-batch22]",
+      "tests.structure.backends.acl.test_acl_bmm_shape_contract::test_broadcast_forward_and_gradients[True-batch13-batch23]",
+      "tests.structure.core.test_error_categories::test_py_array_user_boundary_migration_is_explicit_and_bounded",
+      "tests.structure.runtime.test_env_variable_registry.TestEnvVariableRegistry::test_every_literal_is_known",
+      "tests.structure.runtime.test_runtime_sync_state::test_runtime_float32_matmul_precision_is_a_live_writable_view_and_cpu_matmul_survives",
+      "tests.structure.runtime.test_shared_backend_consumers::test_shared_device_consumers_have_no_vendor_sdk_dependency",
+      "tests.structure.test_asv_entrypoints.TestAsvEntryPoints::test_source_config_is_executable_without_nox_path_rewriting",
+      "tests.structure.test_docs_structure.TestDocsStructure::test_every_page_is_reachable_and_every_toctree_entry_exists",
+      "tests.structure.test_no_private_paths.TestNoPrivatePaths::test_no_tracked_file_names_a_personal_machine",
+      "tests.structure.test_nox_environment::test_session_env_records_the_exact_cpu_affinity"
+    ],
+    "full_structure_gate_pass": false,
+    "official_acceptance": false
+  }
+}

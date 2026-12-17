@@ -1,0 +1,82 @@
+{
+  "node_id": "tests/train/test_cls.py::test_bert",
+  "source_readiness_only": true,
+  "source_change_implemented": false,
+  "confirmation_pending": true,
+  "baseline_unmodified_files_SHA256": {
+    "compat/shim/deploy.py": "f335215868583920da4e933dccd6a1df6bb2409c9e9d90d9660d72bc1ba316da",
+    "compat/shim/build.py": "02e8fe8e76ddee06a1206ac31fe2c190779432519ddf5cef8ce2286e7efa138f",
+    "compat/shim/runtime.py": "dcc4ee284371c26b01c75c73ed9a405f5a5b1a24079c5e4202a671f0a4f349ad",
+    "compat/torch/installers/utilities.py": "9b7f2b116b065112d4e89eaac6464138b6ebf4d1fd8b3bf448a1620681f1b44a",
+    "python/jittor/_runtime/env_report.py": "2bfa7478390492c75202afdd0754ebecd9f5223dd979bae0fed5cb0272f4c39f"
+  },
+  "existing_filesystem_tests": {
+    "modernbert-shim-deploy-baseline-v2-20261215.log": {
+      "tests_passed": 15,
+      "SHA256": "c4b291384fa0cc2dca67ec8b64635952be1810db8eab5e0aeb677e1b3c2a7f73"
+    },
+    "modernbert-shim-structure-baseline-v2-20261215.log": {
+      "tests_passed": 6,
+      "SHA256": "e11bbb630c1a6ea91f4322ac92d7ce2a6c043ad84d3e41ecf0d0f5a73e9c9fd0"
+    }
+  },
+  "tests_passed": 21,
+  "test_Python": "3.11.18 (main, Oct 25 2026, 19:41:29) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "test_TMPDIR": "/private/tmp",
+  "prior_systemPython3_9_test_failures_retained": [
+    "temporary path alias mismatch",
+    "missing tomllib/tomli"
+  ],
+  "Native_reused": "263929.0",
+  "Native_peak_allocated_bytes_scheduling_only": 3458391040,
+  "Native_peak_reserved_bytes_scheduling_only": 3537895424,
+  "original_raw_checkpoint_records": [
+    {
+      "step": 50,
+      "files": 12,
+      "bytes": 1799060492,
+      "model_tensors": 138,
+      "receipt_SHA256": "e8ae21550d89bec38447767963d5aaf65e89a332858d7d06980a08107cce842e"
+    },
+    {
+      "step": 100,
+      "files": 12,
+      "bytes": 1799062751,
+      "model_tensors": 138,
+      "receipt_SHA256": "114b113897228398e3f42582c5aeffd294a492f215ff5278e54ba5d32bffd45a"
+    },
+    {
+      "step": 150,
+      "files": 12,
+      "bytes": 1799065028,
+      "model_tensors": 138,
+      "receipt_SHA256": "99235c85d59641db783a8612487d7232358baa373f2feec42672f10c4178a691"
+    },
+    {
+      "step": 200,
+      "files": 12,
+      "bytes": 1799067311,
+      "model_tensors": 138,
+      "receipt_SHA256": "c62711b796f6590d1b3a66c513206e5db0df85dfd4ffb75e2ac10615d5589bab"
+    },
+    {
+      "step": 248,
+      "files": 12,
+      "bytes": 1799069363,
+      "model_tensors": 138,
+      "receipt_SHA256": "c614b0adc4af563b229d11d80f51f1e0602f57c7c8d0db2f882833086c5880aa"
+    }
+  ],
+  "original_raw_checkpoint_bytes_total": 8995324945,
+  "Candidate_original_storage_policy": {
+    "Home_min_GiB": 4,
+    "node_scratch_min_GiB": 32,
+    "durable_evidence_cap_MiB": 32,
+    "checkpoint_full_readback_and_original_inference_within_allocation": true
+  },
+  "GPU_jobs_submitted": 0,
+  "official_acceptance": false,
+  "L1_pass_added": false,
+  "L3_pass_added": false,
+  "next": "After approved public optional-package visibility design, implement configuration and regression gates, preflight all exact assets/deps/CLI, then actual singleGPU original; no known dependency fixes while allocated"
+}

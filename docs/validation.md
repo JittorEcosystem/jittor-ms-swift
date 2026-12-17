@@ -12,10 +12,24 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 ## 单测
 
+<a id="fully-accepted-unit-tests"></a>
+
+### 官方单测总进度
+
+| 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 634 | 229 | 121 | 108 | 147 | 91 | 5 | 21 |
+
+总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
+
+[去重后的已验收用例 ID](../support/accepted-unit-nodes.json)
+
+[12 月 13 日复测进度](validation-status-20261213.md)
+
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU / host | 99 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 51 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
+| NVIDIA / CUDA | 147 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -24,12 +38,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/general/test_data_preprocess.py`<br>[Jittor data-preprocess7-candidate-v1-official · 7/0/0](#execution-data-preprocess7-candidate-v1-official), [PyTorch data-preprocess7-native-v1-junit · 7/0/0](#execution-data-preprocess7-native-v1-junit), [Jittor messages-host4-candidate-v1-official · 4/0/0](#execution-messages-host4-candidate-v1-official), [PyTorch messages-host4-native-v1-junit · 4/0/0](#execution-messages-host4-native-v1-junit), [Jittor provider-messages-host3-candidate-v1-official · 3/0/0](#execution-provider-messages-host3-candidate-v1-official), [PyTorch provider-messages-host3-native-v1-junit · 3/0/0](#execution-provider-messages-host3-native-v1-junit) | 14 | CPU / host |
 | `tests/infer/test_infer_engine_limits.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle) | 3 | CPU / host |
 | `tests/infer/test_transformers_engine.py`<br>[Jittor transformers-engine-candidate · 0/0/0 · 收集错误](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2) | 3 | NVIDIA / CUDA |
+| `tests/llm/test_template.py`<br>`tests/llm/test_custom.py`<br>[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original), [Jittor a-nemotron-supported-profile-original-262933 · 1/0/0](#execution-a-nemotron-supported-profile-original-262933) | 2 | NVIDIA / CUDA |
+| `tests/test_align/test_template/test_llm.py`<br>[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373) | 3 | NVIDIA / CUDA |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
-| `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 4 | NVIDIA / CUDA |
-| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2) | 34 | NVIDIA / CUDA |
-| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4) | 7 | CPU / host |
-| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2) | 5 | NVIDIA / CUDA |
+| `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905) | 34 | NVIDIA / CUDA |
+| `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
+| `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208), [PyTorch c-streaming4-native-nccl2-261025 · 4/0/0](#execution-c-streaming4-native-nccl2-261025), [Jittor c-streaming4-candidate-nccl2-262370 · 4/0/0](#execution-c-streaming4-candidate-nccl2-262370) | 14 | NVIDIA / CUDA |
+| `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 20 | NVIDIA / CUDA |
+| `tests/test_align/test_cls.py`<br>[PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211) | 1 | NVIDIA / CUDA |
 | `tests/utils/test_async_rewards.py`<br>`tests/utils/test_file_utils.py`<br>`tests/utils/test_hub_utils.py`<br>`tests/utils/test_io_utils.py`<br>[Jittor C host11 · 11/0/0](#unit-execution-c-host11) | 11 | CPU / host |
 | `tests/utils/test_rewards.py`<br>[Jittor C rewards24 · 24/0/0](#unit-execution-c-rewards24) | 24 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>[Jittor C teacher24 · 20+4/0/0](#unit-execution-c-teacher24) | 24 | CPU / host |
@@ -37,10 +55,318 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | `tests/tuners/test_peft.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host5 · 5/0/0](#unit-execution-c-tuner-host5) | 5 | CPU / host |
 | `tests/tuners/test_extra_state_dict.py`<br>`tests/tuners/test_swift_base.py`<br>[Jittor C tuner host3 · 3/0/0](#unit-execution-c-tuner-host3-20261205) | 3 | CPU / host |
 
+[12 月 6 日复核与新增 CUDA 节点](../support/evidence/unit-review-20261206.md)
+
+- `tests/test_align/test_template/test_video.py::test_ovis2_5` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
+- `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
+- `tests/eval/test_eval.py::test_eval_mllm` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
+- `tests/test_align/test_template/test_video.py::test_qwen2_vl` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec10-efg)
+- `tests/test_align/test_template/test_vision.py::test_florence` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/eval/test_eval.py::test_eval_native` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_qwen_zh_parallel` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_react_en` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_react_zh` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/test_align/test_template/test_agent.py::test_toolbench` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md)
+- `tests/eval/test_eval.py::test_eval_llm` · [复核证据](../docs/validation-b-eval-llm-original-cuda-20261208.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2` · [复核证据](../docs/validation-b-internvl2-original-cuda-20261208.md)
+- `tests/test_align/test_template/test_tool.py::test_qwen2_5` · [复核证据](../docs/validation-b-qwen25-tool-original-cuda-20261208.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · [复核证据](../support/evidence/f-vision-cuda-20261209.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · [复核证据](../support/evidence/f-vision-cuda-20261209.md)
+- `tests/export/test_quant.py::test_bert` · [复核证据](../docs/validation-d-export-bert-gptq-original-20261205.md)
+- `tests/export/test_quant.py::test_fp8` · [复核证据](../docs/validation-d-export-fp8-native-20261205.md)
+- `tests/export/test_quant.py::test_reward_model` · [复核证据](../support/evidence/d-reward-original32768-frozen500-20261212.md)
+- `tests/train/test_cls.py::test_llm` · [复核证据](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md)
+- `tests/train/test_sft.py::test_resume_from_checkpoint` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
+- `tests/train/test_sft.py::test_template` · [复核证据](../support/evidence/a-sft-originals-20261208.md)
+- `tests/train/test_rlhf.py::test_dpo_minimal` · [复核证据](../support/evidence/a-dpo-minimal-original-20261208.md)
+- `tests/infer/test_main.py::test_cli` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+- `tests/infer/test_mllm.py::test_stream` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection` · [复核证据](../support/evidence/c-swift-state-cuda-20261208.md)
+- `tests/infer/test_mllm.py::test_infer` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+- `tests/infer/test_main.py::test_cli_jinja` · [复核证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+- `tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_vit` · [复核证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+- `tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16` · [复核证据](../support/evidence/c-switching-l2-bf16-cuda-20261208.md)
+- `tests/infer/test_infer.py::test_stream` · [复核证据](../support/evidence/d-original-gpu-six-20261209.md)
+- `tests/infer/test_logprobs.py::test_infer` · [复核证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
+- `tests/infer/test_logprobs.py::test_stream` · [复核证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
+- `tests/infer/test_infer.py::test_infer` · [复核证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
+- `tests/train/test_cls.py::test_mllm` · [复核证据](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md)
+- `tests/infer/test_sglang.py::test_engine_stream` · [复核证据](../support/evidence/d-sglang-stream-original-cuda-20261209.md)
+- `tests/infer/test_sglang.py::test_infer` · [复核证据](../support/evidence/d-sglang-pair-original-cuda-20261209.md)
+- `tests/infer/test_sglang.py::test_engine` · [复核证据](../support/evidence/d-sglang-pair-original-cuda-20261209.md)
+- `tests/export/test_quant.py::test_vlm_bnb_quant` · [复核证据](../support/evidence/d-vlm-nf4-original-cuda-20261209.md)
+- `tests/infer/test_max_memory.py::test_max_memory` · [复核证据](../support/evidence/d-maxmemory-original-cuda-20261209.md)
+- `tests/infer/test_sglang.py::test_eval` · [复核证据](../support/evidence/d-sglang-arc-original-cuda-20261209.md)
+- `tests/export/test_quant.py::test_audio_quant` · [复核证据](../support/evidence/d-awq-original-cuda-20261210.md)
+- `tests/export/test_quant.py::test_llm_quant` · [复核证据](../support/evidence/d-awq-original-cuda-20261210.md)
+- `tests/export/test_quant.py::test_vlm_quant` · [复核证据](../support/evidence/d-vlm-awq-original-cuda-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [复核证据](../docs/validation-b-mini4b-phi3-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [复核证据](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [复核证据](../support/evidence/b-omni-vision-original-l1-20261212.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [复核证据](../support/evidence/b-hf-original-consistency-l1-20261212.md)
+- `tests/train/test_train_eval.py::test_train_eval_loop` · [复核证据](../support/evidence/a-operator-localization-20261212.md)
+- `tests/test_align/test_template/test_vision.py::test_got_ocr_hf` · [复核证据](../support/evidence/d-got-ocr-hf-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr` · [复核证据](../support/evidence/f-paddle-ocr-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_edge_v` · [复核证据](../support/evidence/f-glm-edge-v-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_got_ocr` · [复核证据](../support/evidence/f-got-ocr2p0-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_internvl2_5` · [复核证据](../support/evidence/f-internvl2p5-video-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_qwen3_vl` · [复核证据](../support/evidence/f-qwen3vl-video-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen3_asr` · [复核证据](../support/evidence/f-qwen3asr-audio-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis_ocr2` · [复核证据](../support/evidence/d-ovisocr2-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · [复核证据](../support/evidence/b-internvl3-hf-original-l1-20261213.md)
+- `tests/deploy/test_logprobs.py::test_pt` · [复核证据](../docs/validation-b-qwen2-7b-logprobs-original-l1-20261214.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2_5` · [复核证据](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.md)
+- `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_paddle_ocr` · CUDA L2 · [双侧复核证据](../support/evidence/f-paddle-ocr-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_glm_edge_v` · CUDA L2 · [双侧复核证据](../support/evidence/f-glm-edge-v-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_got_ocr` · CUDA L2 · [双侧复核证据](../support/evidence/f-got-ocr2p0-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · CUDA L2 · [双侧复核证据](../support/evidence/f-mineru2p5pro-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_ovis2_5` · CUDA L2 · [双侧复核证据](../support/evidence/f-ovis2p5-video-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_internvl2_5` · CUDA L2 · [双侧复核证据](../support/evidence/f-internvl2p5-video-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_video.py::test_qwen3_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-qwen3vl-video-original-cuda-20261213.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen3_asr` · CUDA L2 · [双侧复核证据](../support/evidence/f-qwen3asr-audio-original-cuda-20261213.md)
+- `tests/infer/test_transformers_engine.py::test_batch_infer` · CUDA L2 · [双侧复核证据](../support/evidence/b-qwen-original-l2-20261213.md)
+- `tests/infer/test_transformers_engine.py::test_single_infer_with_system` · CUDA L2 · [双侧复核证据](../support/evidence/b-qwen-original-l2-20261213.md)
+- `tests/infer/test_transformers_engine.py::test_stream_infer` · CUDA L2 · [双侧复核证据](../support/evidence/b-qwen-original-l2-20261213.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_hf` · CUDA L2 · [双侧复核证据](../support/evidence/b-internvl3-hf-original-l2-20261214.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · CUDA L2 · [双侧复核证据](../support/evidence/b-internvl35-hf-original-l2-20261215.md)
+- `tests/test_align/test_template/test_vision.py::test_ovis2_5` · CUDA L2 · [双侧复核证据](../support/evidence/f-ovis2p5-vision-original-cuda-20261216.md)
+<a id="c-topk4-cuda-20261208"></a>
+
+### C 组：4 项 top-k CUDA 输出设备配置
+
+独立 PyTorch 与 Jittor 在 CUDA 设备夹具下均通过四项原断言，输出对照一致且 Jittor fallback 为零。组装仍在 CPU 完成后输出到 CUDA，不宣称内部全 GPU 或 L4 通过。其余 C 组 GPU 候选继续开放。[配置与证据](../support/evidence/c-topk4-cuda-20261208.md)
+
+<a id="c-merged-linear-cuda-20261208"></a>
+
+### C 组：MergedLinear CUDA 配置功能通过
+
+独立 PyTorch 与 Jittor 均通过激活、停用、重启与合并原断言，操作数为 CUDA，Jittor fallback 为零。原L1保留，共享初始化的受控L2在下文通过；不扩展性能结论，C组其余缺项继续开放。[配置与证据](../support/evidence/c-merged-linear-cuda-20261208.md)
+
+<a id="c-adapter-peft-cuda-20261208"></a>
+
+### C 组：Adapter 与 PEFT CUDA 配置功能通过
+
+独立双后端均通过 CUDA 原断言，Jittor fallback 为零。保留原L1；Adapter前向L2在下文通过，PEFT LoRA数值缺项继续开放。[配置与证据](../support/evidence/c-adapter-peft-cuda-20261208.md)
+
+<a id="c-swift-forward4-cuda-20261208"></a>
+
+### C 组：四项 Swift CUDA 配置前向通过
+
+两后端均通过原 CUDA 断言，Jittor fallback 为零。共享初始化的受控对照已通过 L1/L2；此前各自初始化的记录保留。[证据](../support/evidence/c-swift-forward4-l2-cuda-20261208.md)
+
+<a id="d-infer-cli-stream-cuda-20261208"></a>
+
+### D 组：CLI 与多模态 CUDA 功能 L1
+
+四条原节点的原生与 Jittor 功能侧通过：两种 CLI 模板、文本流及非流式文本/图像请求，参数和 logits 在 CUDA，Jittor fallback 为零。私有 fixture/生成边界条件保留；默认依赖与 L2 仍未验。流式原例只消费文本。[配置与证据](../support/evidence/d-infer-cli-stream-cuda-20261208.md)
+
+<a id="d-minimind2-original-l2-20261211"></a>
+
+### D 组：MiniMind2 原冻结提示完整 L2
+
+复用 Native242260.0/Jittor243323.0 的原 pytest L1。候选255838.1在单张RTX4090上完成原25token FP16提示，6400个logits与Native242345.0逐位一致，fallback0，原0.01/0.01预算不变；57项SiLU CUDA门禁均通过。保留任务私有RMS/SiLU/官方Flash配置边界；L3不适用，不新增L4或默认安装信用。[验收证据](../support/evidence/d-minimind2-original-l2-20261211.md)
+
+<a id="d-qwen15-original-l2-20261211"></a>
+
+### D 组：Qwen1.5 GPTQ 原两提示完整 L2
+
+复用原pytest L1 Native242461.0/Jittor244340.0。候选255918.0在单张RTX4090上完成原两提示，两组各151936个logits均逐位同Native244952.0；fallback0，168个真实GPTQ层、48次官方Flash调用，57项SiLU门禁通过。原0.01/0.01预算及私有mean/rsqrt/RMS/SiLU/Flash条件保留；不新增L3/L4或默认安装信用。[验收证据](../support/evidence/d-qwen15-original-l2-20261211.md)
+
+<a id="d-reward-gptq-fixed-500-20261208"></a>
+
+### D 组：限定8192的Reward GPTQ产物L2
+
+限定8192产物通过该配置功能L1与原冻结500对质量预算；不覆盖原32768配置。保留私有分支、加载器条件及旧失败；不重复增加 L1 计数，不外推默认版本或性能。[证据](../support/evidence/d-reward-gptq-fixed-500-20261208.md)
+
+<a id="d-reward-original32768-frozen500-20261212"></a>
+
+### D 组：Reward原32768完整导出与冻结500验收
+
+原32768/256完整导出257117.0及独立产物评测257117.1各用单张RTX4090通过；144次完整长度前向，fallback0。531份张量载荷（含全部480份量化数组）同Native，两份500对完整评分文件SHA相同；准确率0.714、差值0、bootstrap区间[0,0]、Spearman1.0，原预算不变。归档传输257117.2用卡0，qh00另行回读全部成员并重算指标。D组20/20适用GPU项完成；5个CPU-only项保留不补测。适用记录的私有核心/SLEEF/Efficient Attention前置，不外推默认安装或L4。[验收证据](../support/evidence/d-reward-original32768-frozen500-20261212.md)
+
+<a id="d-reward-original32768-20261210"></a>
+
+### D 组历史记录：Reward原32768功能通过与质量失败
+
+Native251902.0与候选253822.0各用一张RTX4090通过未修改32768/256完整导出。独立冻结500评测254034.0失败：差值-0.006，CI[-0.028,0.016]，低于原下界-0.02。8192通过记录单列；不新增完整节点、默认安装或性能验收。[证据](../support/evidence/d-reward-original32768-functional-quality-20261210.md)
+
+<a id="d-maxmemory-original-cuda-20261209"></a>
+
+### D 组：原官方MaxMemory CUDA交互
+
+原函数Native251944.0与候选251944.1完整交互通过，实配两张RTX4090。原sequential映射将模型参数/前向放逻辑cuda:0，候选fallback0；不代表50GB物理显存或两卡分布计算。[证据](../support/evidence/d-maxmemory-original-cuda-20261209.md)
+
+<a id="d-vlm-nf4-original-cuda-20261209"></a>
+
+### D 组：修复后的原官方NF4 CUDA导出
+
+原函数251853.1通过，196次真实CUDA NF4量化、1710项完整持久状态、fallback0。记录私有原生序列化补丁及16项实际回归；不计推理质量、独立数值对齐或默认依赖通过。[证据](../support/evidence/d-vlm-nf4-original-cuda-20261209.md)
+
+<a id="d-sglang-pair-original-cuda-20261209"></a>
+
+### D 组：SGLang交互与完整批量原官方CUDA
+
+两条原函数通过：原CLI Hello得到非空问候，原批量20请求完整执行两次。170个BF16参数和实际logits在CUDA、worker fallback0；不计事实质量、独立数值对齐或默认依赖通过。[证据](../support/evidence/d-sglang-pair-original-cuda-20261209.md)
+
+<a id="d-sglang-stream-original-cuda-20261209"></a>
+
+### D 组：SGLang原流式CUDA函数
+
+复用原生原例；候选251750.0原函数通过，170个BF16参数和实际logits在CUDA、worker fallback0。不计非空内容、独立数值对齐或默认依赖通过。[证据](../support/evidence/d-sglang-stream-original-cuda-20261209.md)
+
+<a id="d-plain-full100-original-cuda-20261209"></a>
+
+### D 组：完整100请求原官方CUDA推理
+
+原函数在251668.3通过：100条有效物化回复，339个BF16参数/logits在CUDA，fallback0。新增一项L1，独立数值对齐未测。[证据](../support/evidence/d-plain-full100-original-cuda-20261209.md)
+
+<a id="d-logprobs-original-cuda-20261209"></a>
+
+### D 组：两条 logprobs CUDA 原函数
+
+复用原生参考，两条候选原函数通过；339个BF16参数/logits在CUDA，fallback0。返回2067个概率标量均有限，每token两个top候选。本批新增两项L1，不计独立概率数值对齐或性能通过。[证据](../support/evidence/d-logprobs-original-cuda-20261209.md)
+
+<a id="d-logprobs-native-cuda-20261208"></a>
+
+### D 组：logprobs 原生参考阶段
+
+此前原生参考阶段；候选原函数与返回概率字段现已由上方12月9日记录补齐。本历史段落本身不增加计数。[限定配置与证据](../support/evidence/d-logprobs-native-cuda-20261208.md)
+
+<a id="c-swift-state-cuda-20261208"></a>
+
+### C 组：五项 Swift 保存重载 CUDA 原例
+
+五项双端 L1 原例通过，候选 fallback 为零。数值范围及原控制流断言限制见证据；BF16 L1 已在下文通过，独立BF16 L2继续开放。[证据](../support/evidence/c-swift-state-cuda-20261208.md)
+
+<a id="c-neft-cuda-20261208"></a>
+
+### C 组：NEFT 与 NEFT-LoRA CUDA 功能通过
+
+独立双后端均通过原 CUDA 断言，候选 fallback 为零。限定 L1 功能证据；尚未建立跨框架逐值输出对齐。[证据](../support/evidence/c-neft-cuda-20261208.md)
+
+<a id="c-peft-reload-cuda-20261208"></a>
+
+### C 组：PEFT 重载、AdaLoRA 与 dtype CUDA 原例
+
+三项双端原例 L1 通过，比较操作数为 CUDA，候选 fallback 为零。不宣称独立跨框架逐值对齐。[证据](../support/evidence/c-peft-reload-cuda-20261208.md)
+
+<a id="c-extra-state-vit-cuda-20261208"></a>
+
+### C 组：Extra-state 与 ViT CUDA 原例
+
+三项双端原例 L1 通过，CUDA 比较、候选 fallback 为零。下文新增两项 extra-state classifier L2 通过；ViT关闭TF32的L2在下文通过；旧默认精度失败保留。[Evidence / 证据](../support/evidence/c-extra-state-vit-cuda-20261208.md)
+
+<a id="c-part-cuda-20261208"></a>
+
+### C 组：Part CUDA 原例
+
+双端 L1 通过，保留原 meta 恢复及 CUDA 比较；独立 L2 和运行时公开落地仍未完成。[Evidence / 证据](../support/evidence/c-part-cuda-20261208.md)
+
+<a id="c-switching-cuda-20261208"></a>
+
+### C 组：多适配器切换 CUDA 原例
+
+双端 L1 通过，保留原 meta 卸载及两次 CUDA 比较，覆盖默认线程配置；独立切换L2在下文通过，运行时公开落地未完成。[Evidence / 证据](../support/evidence/c-switching-cuda-20261208.md)
+
+<a id="c-extra-state2-l2-cuda-20261208"></a>
+
+### C 组：两项 Extra-state CUDA L2 通过
+
+原 classifier 持久化张量双端独立捕获并严格逐值相等，复用 L1；无梯度、训练或性能扩展结论。[Evidence / 证据](../support/evidence/c-extra-state2-l2-cuda-20261208.md)
+
+<a id="c-switching-l2-bf16-cuda-20261208"></a>
+
+### C 组：切换 CUDA L2 与 BF16 L1
+
+四组已留存 CUDA 操作数独立数值对照通过；BF16 原例以真实 BF16 CUDA logits 通过。运行时发布及BF16独立L2继续开放。[Evidence / 证据](../support/evidence/c-switching-l2-bf16-cuda-20261208.md)
+
+<a id="c-merged-adapter-l2-cuda-20261209"></a>
+
+### C 组：MergedLinear与Adapter CUDA L2
+
+两项原例共享原生初始化，14组CUDA操作数独立数值对照通过，复用L1不重复计数。[Evidence / 证据](../support/evidence/c-merged-adapter-l2-cuda-20261209.md)
+
+<a id="c-peft-reload-l2-cuda-20261209"></a>
+
+### C 组：PEFT LoRA reload CUDA L2
+
+144组CUDA原始操作数独立对拍完全一致，复用既有L1。[Evidence / 证据](../support/evidence/c-peft-reload-l2-cuda-20261209.md)
+
+<a id="c-part-l2-cuda-20261209"></a>
+
+### C 组：Part CUDA L2
+
+22组原始CUDA操作数独立对照通过，覆盖保存的768x768 Part权重及适配器卸载／切换logits。[Evidence / 证据](../support/evidence/c-part-l2-cuda-20261209.md)
+
+<a id="c-neft-l2-api-cuda-20261209"></a>
+
+### C 组：NEFT-LoRA CUDA L2 与负向 API 原断言范围
+
+NEFT-LoRA的154组原始操作数独立对照通过；复用两项仅含API断言的GPU原例并注明断言局限。[Evidence / 证据](../support/evidence/c-neft-l2-api-cuda-20261209.md)
+
+<a id="c-multiple-adapters-l2-cuda-20261209"></a>
+
+### C 组：多适配器 CUDA L2
+
+全部240组原始适配器状态操作数在原生实际初始化控制下独立对照逐字节一致。[Evidence / 证据](../support/evidence/c-multiple-adapters-l2-cuda-20261209.md)
+
+<a id="c-peft-state-find-cuda-20261209"></a>
+
+### C 组：PEFT状态CUDA L2与模型查找
+
+548组原始PEFT状态操作数逐字节一致；模型查找原例的201个参数、2个buffer和12个query模块均在CUDA。查找协议不计数值L2。[Evidence / 证据](../support/evidence/c-peft-state-find-cuda-20261209.md)
+
+<a id="c-neft-plain-l2-cuda-20261209"></a>
+
+### C 组：普通NEFT CUDA L2
+
+原生实际噪声重放下，800组原始NEFT操作数独立对照全部通过。[Evidence / 证据](../support/evidence/c-neft-plain-l2-cuda-20261209.md)
+
+<a id="c-peft-ada-dtype-dora-cuda-20261209"></a>
+
+### C 组：AdaLoRA、dtype与DoRA CUDA L2
+
+2104组原始完整操作数独立对照全部通过；DoRA派生magnitude不重放。[Evidence / 证据](../support/evidence/c-peft-ada-dtype-dora-cuda-20261209.md)
+
+<a id="abc-unit-acceptance-20261209"></a>
+
+### A/B/C 组官方单测验收
+
+台账收录 A、C 组既有证据，并补登记 B 组三项 CUDA L1 原例。[验收台账](../support/unit-acceptance-ledger-20261209.md#abc-unit-acceptance)
+
+<a id="efg-unit-acceptance-20261209"></a>
+
+### E/F/G 组官方单测验收
+
+台账记录 11 个官方节点。本次将两项已核实的 Jittor CUDA 原例 Janus 和 LLaVA-OneVision 纳入 CUDA L1。[验收台账](../support/unit-acceptance-ledger-20261209.md)
+
+G 组五项 Agent 模板 CPU-only 原例已逐份复核 JUnit 与退出码，5/5 通过、用卡 0，不计 CUDA L1。[CPU 验收证据](../support/evidence/g-cpu-agent-five-20261214.md)
+
+<a id="c-approved-precision-l2-cuda-20261209"></a>
+
+### C 组：FP32 注入与 ViT CUDA L2
+
+统一FP32精度协议下，150组原始操作数独立对照全部通过；此前BF16保存重载失败保留；后续限定验收见下文。[Evidence / 证据](../support/evidence/c-approved-precision-l2-cuda-20261209.md)
+
+<a id="c-bf16-injection-l2-cuda-20261209"></a>
+
+### C 组：BF16 注入 CUDA L1/L2
+
+限定公开源码上，官方原断言及146组独立操作数全部通过。C组GPU33项、主机63项，5项官方跳过。[Evidence / 证据](../support/evidence/c-bf16-injection-l2-cuda-20261209.md)
+
+[七组最新验证记录](../support/evidence/seven-group-unit-sync-20261209.md)
+
+D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的8,192块质量单列；该证据对应历史 D 组 23 个责任标识。[范围与证据](../support/evidence/d-maxmemory-original-cuda-20261209.md)
+
+
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 51, L2 45, L3 0, L4 20; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 147, L2 91, L3 5, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
@@ -66,6 +392,42 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 选定 CPU/主机：3；CUDA L1/L2/L3/L4：3/0/0/0。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle); [Jittor transformers-engine-candidate · 0/0/0 · 收集错误](#execution-transformers-engine-candidate), [Jittor transformers-engine-candidate-v2 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v2), [Jittor transformers-engine-candidate-v3 · 0/0/0 · 收集错误](#execution-transformers-engine-candidate-v3), [Jittor transformers-engine-candidate-v5 · 3/0/0](#execution-transformers-engine-candidate-v5), [PyTorch transformers-engine-oracle · 3/0/0](#execution-transformers-engine-oracle), [PyTorch transformers-engine-oracle-placement-v2 · 3/0/0](#execution-transformers-engine-oracle-placement-v2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+<a id="unit-execution-llm"></a>
+
+#### LLM 模板推理
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/llm/test_template.py; tests/llm/test_custom.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：2/1/0/1。原始 Jittor/原生批次：[PyTorch gptq-native-original · 1/0/0](#execution-gptq-native-original), [Jittor gptq-jittor-original · 1/0/0](#execution-gptq-jittor-original), [Jittor a-nemotron-supported-profile-original-262933 · 1/0/0](#execution-a-nemotron-supported-profile-original-262933)。原始日志仓外留存；源码链接单独不构成执行证据。
+
+MiniMind2 既有原例已复核：原生 Step 242260.0 与 Jittor Step 243323.0 在同一张 RTX 4090 上各通过 1/1，候选回退为零。运行使用明确记录的私有资产解析、旧 minimind 注册别名和导入补全，不代表默认环境支持。冻结 logits 的 L2 仍失败（121/6400）；不授予整项或性能通过，不调整聚合计数。见[限定原例证据](../support/evidence/a-minimind-existing-original-20261208.md)。 下一Nemotron缺项260670.0已在qh04、1×4090实际运行。申请前11份精确资产（含8381129342字节权重）全SHA、依赖/CLI与15792份缓存身份已核；旧同配置steady peak约8.4GB，仅作排程依据。Native旧15-token/33stage/logits严格复现，17个全token内部边界约5.1MB，观察前后logits/stages逐字节一致。当前448c771 Candidate在同分配初始化；旧700275来源单列，不伪称同一基线，不重跑已验L1/L4。完整42／剩余66不变。 260670.0（qh04，1×4090）Native旧输入/33stage/logits及17边界观察器保真已过；Candidate在模型加载时触发32GiB主机cgroup OOM，MaxRSS33524940KiB，未进入前向，不记数值失败或GPU显存OOM。260700.0（qh10，1×4090）完成Native公开首Norm自身重放与真实aten GPU统计：FP16/FP32的mean/rstd相同，使用该统计量的分步仿射有57个FP16差异，最后一次IEEE FMA则全部46080个FP32/FP16值严格复现。260711.0（qh04，1×4090）原核及只读统计观察器严格等公开输出、fallback0；实际Jittor统计下，任务局部FMA使58个差异降为3个，Native统计加FMA为0。所有原件逐SHA核验；这些是诊断，不授官方L2。最小候选33d0587只使CUDA推理LayerNorm的仿射步骤显式FMA，保留归约及双精度溢出回退，新增公开接口的两种行布局/F16/F32回归，尚未GPU验收或发布源码。260745.0已在qh04、1×4090、64GiB主机内存运行：先四项CUDA源码回归和公开算子硬门，过后只补Candidate原15-token/FP16模型并复用Native260670.0，再跑Source Core CUDA；Core/Smoke未通过不冒称发布门已过。完整42／剩余66不变。 260745.0（qh04，1×4090）终态FAILED1:0：三项原CUDA回归通过、零跳过；新增回归在“输入必须区分舍入路径”的检查失败，尚未比较输出，原模型和Source Core均未启动。问题是新测试系数未覆盖实际GPU的舍入边界。df9765b只调整新回归的输入系数，所有断言、生产核和原三项测试不变；CPU验证目标倒数附近四个FP32值均有FMA/分步差异。260762.0已在qh04、1×4090、64GiB主机内存实际运行，只补新增用例，三项通过复用；过后同分配继续公开算子硬门、Candidate原配置L2和SourceCore。补核历史241060.0/241067.0主机峰值分别48741112/48727848KiB，原请求均64GiB；此前32GiB预设不足已登记。完整42／剩余66不变，源码仍待GPU验收与发布。 260762.0（qh04，1×4090）完成第四项CUDA回归和公开FMA算子硬门，原模型及只读观察器运行完成、逐字节保真且fallback为0；比较在参数身份门停止：四份LayerNorm参数仍FP32，Native为FP16，不计L2。查明旧已验1adf60a构造器修复未纳入当前源码，现已原样复用为8ffdc03，并新增默认/显式dtype回归4b2498c。260775.0已在qh04使用1×4090、64GiB主机内存实际运行，先验证构造器，再仅补Candidate原配置对照；Native260670与四项原回归复用。完整42／剩余66不变，Source Core/Smoke和源码发布尚未完成。 260775.0已终态FAILED1:0：原Nemo数值比较仍失败，47989/256000 logits超原atol=rtol=0.01；参数身份/观察器保真通过、fallback0。Layer21两次残差在两端各46080元素均严格等于精确求和后一次FP16舍入，不能据首次超差位置修改加法。Source Core最终为Torch CUDA234通过，Native CUDA130通过/1既有CPU回退策略冲突失败/10跳过/2预期失败；五项定向回归通过，但Core不能宣称全过，Smoke与源码发布仍待完成。 Nemo Welford诊断260886.0在qh04实际单4090失败：公开LayerNorm仍逐字节复现260711.0的FMA输出，与Native仅3个FP16元素不同；新核因任务局部自定义声明位于cuda_src而编译失败，尚未执行Welford，不能判数值失败或通过。仅将诊断声明移到cuda_header后复测；生产代码、冻结输入及容差均未改，Native260700.0统计直接复用。 v2的260900.0亦在新核执行前失败：整个核移到头部后，框架标量别名不可见。v3只将纯float结构体及辅助函数放入头部，主核保留cuda_src；两种独立CUDA语法检查在零GPU、无框架导入条件下通过，不算CUDA执行通过。 最新复测260914.0终态为COMPLETED，实际单4090；诊断完成=True。具体模式的均值、逆标准差和输出逐字节比较见JSON记录，不计官方L2/L4。 260914.0在qh04单4090以COMPLETED0:0结束，两变体的15个均值、15个逆标准差和46080个FP16输出均与260700.0原始CUDA参考逐字节一致，回退0，实际原始数组276720字节；原公开核的3个差异在任务局部Welford实验中降至0。生产修复与完整模型L2尚需独立复测，本诊断不授官方通过。 A完整42／剩余66不变，保留原完整模型L2失败与已过L1/L4。 260935.0（qh04，1×RTX4090）在基线4b2498c加两文件SHA锁定的未提交Welford补丁上，五个CUDA归一化回归全过／零跳过，公开首Norm的46080个FP16值逐字节等于Native。但原15-token完整模型L2仍失败：256000个logits有33047项超原atol=rtol=0.01，max_abs=0.0625；自身观察器保真、layer21参数指纹一致、fallback0。最后token的embedding相同，第0块输出已有394项细小差异（max_abs3.0517578125e-05），首次超容差采样阶段仍22。此为逐层线索，未证明首个内部算子；不能把首Norm修复外推整模型通过。Source Core仍在运行，结构门禁与Smoke尚未完成，源码补丁尚未提交发布。下一首块只读边界采集已离线就绪，复用这五个回归，核实际attention/mask/RoPE/cache及原参考保真后定位；同键260935仍在途，不重复提交。A完整42／剩余66不变。 终态更新：260935.0 的归一化五项 CUDA 回归通过，但整模型 L2 仍失败；Source Core 为 Native 130 过／1 失败／10 跳过／2 xfail、Torch 234 过，结构检查 1574 过／6 失败／4 跳过，layout 通过，Smoke 未跑。自有新增梯度路由登记漏项已在 Mac 修正、五条直接静态断言通过，正式复测待完成；其他失败保留，源码补丁未发布。260990.0（qh04，1×4090）两次真实分类微步的十份实际注意力反向张量逐字节一致，但393份参数梯度仍有181份不同，最高差异层为25，不能判观察器保真或归咎第26层cuDNN。261037.0（qh04，1×4090）完成首块采集：Native严格复现旧11边界；Candidate严格复现260935完整logits与stages；两端自身观察器保真、参数指纹一致、fallback0。embedding、首Norm、Q/K/V投影及cos/sin逐字节一致；首个已采差异为O投影输入174/46080个值、max_abs=6.103515625e-05。首个内部算子尚未确定，下一步无模型重放原RoPE／空DynamicCache／GQA／SDPA并先要求各端复现自身原输出。当前服务器Home可用0字节，本组没有在途CUDA作业；不申请无法可靠落盘的作业，先在Mac准备入口和保存终态，恢复条件为持久日志与证据预留空间核验通过。A完整42／剩余66，不新增官方通过。 随后空间恢复：Home离线预检可用3979345920字节，已核冻结输入、原TF源码、匹配缓存和三文件源码快照。262128.0已在qh04实际使用1张RTX4090、CUDA/NVML UUID一致，正在独占scratch初始化后执行无模型注意力重放及梯度路由正式pytest；无权重加载或下载，各端证据预算4MiB。先前0字节是已解除的空间快照，不能将本次运行中状态计为通过。
+
+Qwen2-0.5B三个官方原例L2通过：261093.4原断言3passed/0skip，261093.5复用Native248461.0，67次forward/268数组的全部末位置全词表logits逐字节相同、最大误差0，完整参数状态、tokens/masks/positions/argmax/响应一致；1张RTX4090、零回退。本次仅L2+3，已有L1保留，私有核心集成未发布可安装版本，不增加完整节点/default安装认证。[原例L2证据](../support/evidence/b-qwen-original-l2-20261213.md)。 262128.0终态COMPLETED／0:0（qh04，1×4090）：两端无模型注意力重放均严格复现各自261037原输出，自身观察器保真；RoPE后Q/K、空缓存更新后的K/V及GQA展开后K/V全部逐字节一致，首差确定在SDPA输出174/46080个FP16值，max_abs=6.103515625e-05，该局部差异无值超过既有0.01容差。它解释首个算子边界，不等于整模型L2通过；33047个最终logits超容差的原失败保留。Candidate fallback0，每端1413120字节原件已核SHA。梯度参考路由正式pytest18项全过、零跳过，自有登记缺口已补；原Core／结构其他失败与Smoke未完成继续保留。下一步先核实际SDPA后端，Native默认路径必须复现原输出，再记录CPU profiler算子事件及受控后端差异；Candidate只读后端身份，不改数学或原测试。A完整42／剩余66。 262160.0终态COMPLETED／0:0（qh04，1×4090）：Native CPU profiler确认默认aten::_scaled_dot_product_flash_attention，强制Flash逐字节复现默认输出；Candidate实际为_cudnn_fused_attention，Flash记录no_backend两次。Native强制cuDNN及Efficient两个输出均逐字节等于Candidate原输出，完整复现此前174值差异；两端自身参考、观察器均保真，fallback0。结论是本冻结输入的后端选择数值差异，不能据此把cuDNN实现判错。原L2最终logits失败保留、计数42完整／66剩余。已核现有Flash2.8.3的2595个源／头文件共55961516字节与旧SHA全部一致，FP16 hdim128源码齐备；下一步在独占环境启用现有公开可选Flash桥接器，比较同一冻结输入与原Native默认Flash，先不改生产数学，不重跑18项路由或五项归一化通过证据。 262180.0（qh04，1×4090）终态FAILED1:0，首错是只读采集器把Flash返回的原生jittor_core.Var当成带stride()的Torch对象。FP16扩展已经构建，未观察／观察两次输出逐字节一致；已保存标量记录为相对Native104个值不同、max_abs0.000244140625、局部原容差超限0，但完整原始数组／路由未落盘，不能授L2。旧失败保留。任务局部v2仅在存在可调用stride时读取它，否则记录null及真实类名；不改生产数学或容差。下一分配先完成该微项原件采集、actualFlashhits／fallback／自身保真门槛，通过后同一分配立即加载精确模型做完整原15tokenprefix的Candidate-onlylogits／stages对照；Native261037及Source5+18直接复用。A42完整／66剩余。 262230.0（qh04，1×4090）终态完成：FP16 Flash 观察器元数据修正已验证，自身输出逐字节一致、真实 Flash 命中2次、fallback0；但与 Native 仍有104项不同。接续同分配的原15-token整模型采集命中Flash64次，256000个logits仍有30651项超原atol=rtol=0.01，max_abs=0.0625，不能计L2通过。262274.0（qh04，1×4090）失败于任务观察器新增的生成buffer逐字节门槛，两次自身logits的SHA相同，但当次参数指纹尚未落盘，原断言未执行。纯文件复核历史257281：399参数全字节一致，唯一FP32 rotary buffer仅一个值差2.9103830456733704e-11，满足既定FP32容差；此历史核验不能替代当前参数证据。v2先保存当前原件，再严格核参数字节与既定buffer浮点容差，BF16 logits门槛保持不变。262390.0已在qh04实际使用1×4090运行，复用Native参考，不重跑已过L1。另从Native固定提交的上游构建文件查明其Flash带UNFUSE_FMA，而当前Candidate默认未带；262355.0在qh04实际使用1×4090，只增加这一任务局部编译宏并核编译对象，微算子先要求字节复现，成功才在同分配继续整模型。该宏尚未证明是完整根因，生产源码未改。两个在途Step均不计通过；A完整42／剩余66。 262355.0（qh04，1×4090）终态COMPLETED0:0，实际6个CUDA编译单元核实只增UNFUSE_FMA。注意力微重放及整模型中第0块的所有已采内部边界均逐字节等于Native，自身观察器保真且fallback0；但完整15-token前缀的256000个logits仍有46256项超原0.01容差，max_abs0.0625，L2仍失败。原始逐层末token数组的stage0–3相同，stage4首差1396项；它只定位末token采样阶段，未证明更早各层完整序列一致。接续262423.0已在qh04真实分配1×4090，保留原15-token输入和两端各自整模型输出复现门槛，采第3块内部及前四块完整序列边界；不重跑原L1。Qwen3的262390.0继续运行。原cuDNN/默认Flash失败和源码待验门禁均保留，A完整42／剩余66。 262390.0（qh04，1×4090）终态COMPLETED0:0，修正后的只读采集器严格复现旧自身logits，两arm逐字节相同；当次399参数与Native逐字节相同，生成FP32buffer仅一值差2.9103830456733704e-11且满足原容差，状态指纹及39份数值数组已保存并核SHA，实际Flash命中72次、fallback0，持久数值证据约5.67MB。数值验收仍失败：151936个logits中118796项超既定BF16 rtol0.016/atol1e-5，额外原诊断guard超123749项，max_abs0.46875。38边界离线比较确认embedding相同，block00输出431项不同，其中65项超原BF16门槛，未执行原完整断言。单宏受控对照已离线就绪并提交Job262443，请求1卡，提交时实际Step及分配卡数尚未确定；该版本只增加UNFUSE_FMA，保留模型、原前缀、生成配置、两arm自身保真门槛和既定容差，旧默认编译结果保留。另有262423.0在途；A完整42／剩余66。 262423.0（qh04，1×4090）终态COMPLETED0:0，两端各自完整模型输出及观察器均字节复现，实际单宏编译核验通过。完整序列证明decoder0、1块全字节一致，第2块已有283项不同、max_abs0.0001220703125、局部0项超0.01容差；其末token恰好相同，因此旧末token采样的stage4首差不等于首个完整序列差异。第3块输入已不同，不能据其后续差异认定算子首错。整模型L2仍失败46256项。262443.0（qh06，1×4090）单宏对照终态完成，399参数、两arm自身保真、生成buffer原容差、6个实际CUDA编译单元及fallback0均核验通过；Qwen3完整embedding和第0块恢复字节一致，首差移到第1块，但logits仍100143项超原BF16门槛、额外guard超106217项，max_abs0.3125，不能计L2通过或把该宏直接发布为全局修复。接续262464.0和262496.0均已在qh04各实际使用1×4090：前者只重放Nemo第2块，后者只重放当前Qwen第1块并复用已过Native258519；均以各端原完整块输出字节复现为前置。Nemo离线提取先因错误假设存储FP16而停止，核实原checkpoint为BF16后按原运行FP16转换重提取10参数、约164MB，首错和存储/运行SHA保留；Qwen11参数约202MB沿用原切片索引，不新复制权重。单块显存4GiB为保守估算，尚非实测峰值；不重跑原L1，不改生产默认数学或容差，A完整42／剩余66。 262464.0（qh04，1×4090）两端独立第2块均字节复现各自完整模型输出，观察器及各10份FP16参数通过；输入Norm和Q/K/V投影相同，首个已采差异是o_proj输入1个FP16值、max_abs1.9073486328125e-6。接续无模型262554.0（qh04，1×4090）终态COMPLETED0:0，严格复现原注意力输出；RoPE后Q/K、缓存K/V和GQA展开全字节一致，首差已定位SDPA输出1值，fallback0、6个实际UNFUSE_FMA编译单元核验通过。固定Native也使用Flash2.8.3，5个关键头文件与当前副本字节相同；这只证明所查源码身份，不证明二进制编译选项。262496.0（qh04，1×4090）CUDA第1块及14模块采集已通过保真门槛，但启动脚本将Native链接嵌入预建目录，离线比较FileNotFound导致原Job FAILED1:0；独立恢复目录已完成原数组比较，无新GPU，失败原件保留。Qwen的Norm/QKV/QKNorm和cos/sin相同，o_proj输入1个BF16值不同，当前旋转后Q/K尚未采。已原样保存约64.9MB/1115文件的部分CUDA缓存并核全部SHA；Flash运行库本体位于另一临时路径，未包含，不能宣称完整可迁移缓存。下一单轴262629.0已在qh04真实使用1×4090：仅去除use_fast_math，保留UNFUSE_FMA、SM89、原冻结SDPA输入和容差，复用Native/旧精度输出并核GPU输入传输及自身重复；新Flash库独立重编译，原例和整模型不重跑。生产源码未改，本批诊断均非官方通过，A完整42／剩余66。 262629.0（qh04，1×4090）终态COMPLETED0:0：原冻结Q/K/V的GPU传输及自身重复字节一致，保留UNFUSE_FMA与SM89，仅去除use_fast_math后，SDPA输出与Native全字节一致，原1个FP16差异归零、fallback0，6个真实CUDA编译单元均核实无fast_math。此结论仅覆盖该冻结算子，尚非整模型或官方L2通过。接续262675.0已在qh04实际使用1×4090，按同一精度设置运行原15-token完整Candidate prefill，复用Native261037和已通过的算子门槛；精确11资产、源补丁、运行环境、空间、配额与同键去重已离线通过，不重跑Native或原L1。Qwen下一步冻结合同已核9个当前输入边界与旧Native SHA一致，引用当前262496与原Native258519，尚未采当前旋转后Q/K；该准备不占GPU。生产源码和容差未改，本批不新增官方通过，A完整42／剩余66。 262675.0（qh04，1×4090）终态COMPLETED0:0：任务局部UNFUSE_FMA／无use_fast_math组合下，原15-token完整prefill的1×256000 logits、33×3072阶段输出及已采首块边界全与Native261037逐字节一致；自身观察器保真、参数指纹和全部原数组SHA通过，实际Flash命中64、fallback0、6个CUDA编译单元无fast_math。该结果支持继续实现可审计的显式扩展构建profile，尚未用受支持生产入口完成复测，未授官方L2／新L4，旧失败保留。分类下一诊断已离线限定到layer25 checkpoint局部VJP出入口；108-row无bias LoRA不满足两条专用Lt入口，不能泛称所有Linear已排除。完整梯度观察保真未过时只报告观察图内部边界。当前唯一在途262696.0（qh04，1×4090）继续Qwen3BF16冻结core的fast原输出保真与precise对照，不重跑原Native或L1。本批A完整42／剩余66不变。 262696.0（qh04，1×4090）原失败保留：warmup实际输出BF16、cuda:0，字节复现262496且Q/K Norm一致，但采集器要求torch.bfloat16字面串，而原生Var返回bfloat16，故元数据断言失败，未运行precise阶段。仅规范化dtype身份检查，复用该fast原件与Native258611，262734.0已实际使用1×4090补缺失precise采集，不重编译重跑已采fast臂。生产候选1753e7c已落在独立干净工作树：新增显式进程opt-in构建profile，默认official保持原flags，torch_sdpa使用UNFUSE_FMA且无fast_math，绑定真实flags与构建／缓存身份，拒绝不受控后端冒充；11项离线定向结构测试与layout通过，源码尚未发布。262749.0（qh04，1×4090）正通过正式生产配置入口复测完整prefill、真实epoch／身份查询，随后执行Core／Structure／Smoke，原始失败与退出码逐项保留。生产C2与在途Qwen旧源码工作树隔离；本批尚无新官方通过，完整42／剩余66。 新增终态核证：262734.0（qh04，1张4090）Qwen3第1块attention core的53,248个输出与Native258611逐字节一致，仅为局部诊断。262749.0通过正式torch_sdpa配置入口，Nemotron原15-token prefill的全部logits与33层保存输出和Native261037逐字节一致，参数、观察器及真实运行时身份检查通过；随后源码QA遇Slurm超时，Native Core为130通过、1个保留的基线失败、10跳过、2预期失败，Torch Core已启动但未完成，Structure和Smoke未执行。262792.0的Qwen3完整四请求原断言两端均通过，但首13-token prefill有98,280个值超出固定dtype标准，后续两请求在第46个解码位置分歧，正式L2仍失败。分类262768.0与262807.0五臂均完成；262807的2,319份归档SHA全核，两观察臂有181份梯度不一致，最高已采首差是第25层q投影LoRA-B的回传G，而输入X相同；无包装基线自身亦有差异，不能归因具体原路径算子。262822.0正用1张4090定位Qwen3分层首差；源码剩余QA已提交262833、请求1卡，尚未确认实际Step。所有诊断均不新增官方通过，完整42／剩余66，源码1753e7c尚未发布。 262822.0已在qh04单张4090完成（COMPLETED0:0）：两臂严格复现262792原logits，观察器逐字节保真、399参数一致、FP32 buffer在原容差内、fallback0；embedding及block00–09全部与Native258466逐字节一致，block索引10首次483值不同（85值超原dtype容差、0值超额外guard），block12开始超额外guard。实际logits_to_keep=1、lm_head输入[1,1,2560]，不支持以输出头M13几何解释本次失败。六份真实CUDA编译元数据已保存并逐SHA核验；尚未定位具体算子，不新增L2。下一项只重放第10块的完整13-token因果输入。源码262833.0已在qh06单张4090运行，Torch Core原10文件同会话234项通过、layout通过，Structure和Smoke继续；分类父输出U／LoRA-B输出G的五臂采集已提交262859，请求1卡，尚无确认Step。完整42／剩余66保持。 262863.0（qh04，1张4090）第10块两端原输出复现及观察器保真通过，首个同输入／不同输出边界是self_attn.k_norm：完整[1,13,8,128]仅[0,0,7,84]相差1个BF16 ULP，Native为-0.016357421875、Candidate为-0.0162353515625；输入Norm、Q投影／Norm和K投影此前均一致，后续才在attention的query token5和块输出传播。下一项仅补该RMSNorm实际归约／舍入单算子证据，不重跑Flash或完整块。分类262859.0（qh07，1卡）完成，2207份归档SHA全核；第25层父投影梯度U已不同，112组G均逐字节等于实际4×U，完整393保真仍失败。新的262887.0（qh06，1卡）按参数owner／Var.id／版本精确绑定第25层实际cuDNN backward，不用调用序号、不加Tensor hook。源码262833.0终态FAILED：Core234通过、layout通过，Structure1575通过／5个已核旧原因失败／4跳过；两Smoke因缺pytest-timeout／xdist插件在收集时失败，执行0项。已用声明精确版本在A任务局部overlay显式加载并离线严格marker收集验证；262878.0（qh07，1卡）只补两个Smoke，已进入真实执行。Nemotron旧15-token最后位置[1,256000]的0.01数值判据已满足，不外推全15位置或512解码；新profile原断言与L4仍待补。完整42／剩余66，无新官方通过。 262899.0（qh04，单4090）已从实际GPU核定位宽128 RMSNorm归约分组差异：104行中36行均值、17行inverse不同，仅1个最终BF16值不同；Native转换前值恰在BF16中点，两端RNE均正确。262915.0局部vec4原型使400行的均值、inverse、转换前值及51200个输出逐字节匹配已有Native，6个独立dtype/宽度对照均过原容差；原型不计官方通过。生产修复8d551f3已提交独立C3，262954.0（qh04，单4090）正在执行Native3、Torch5与冻结数值回归，尚未发布源码分支或授予通过。分类262887.0证实cuDNN backward的输入梯度已不同，不能归因该核；262910.0精确绑定28个checkpoint，最高第27层同hidden与incoming但returned仅差1个BF16值（4.55e-13），完整393梯度保真仍失败。正式L2审计排除Native版本栈差异，但当前196个mask、匹配update及三步数值state未齐；条件参考梯度相对L2约1.73%、前向logits最大差0.078125，仅作诊断，不放宽门槛。Source Smoke262878.0两阶段均超时，保留Native两个auto-flush失败标记，未取得最终traceback或完成证明，不计通过。Nemo262917.0因manifest路径不一致在CUDA前失败；v4实际跨文件门禁已修，262933.0（qh07，单4090）正补同分配Native基线、原Candidate断言与新profile L4。完整42／剩余66，无新官方通过。 生产回归262954.0（qh04，单4090）终态FAILED1:0：Native收集3项、执行1项、通过0项，首个jt.code因helper外层#if未被函数提取器提取，留进运行函数内形成非法嵌套定义，NVCC报expected semicolon；尚无数值比较，Torch5和400行／6对照均未执行。最小修复072edcf仅将guard移入helper体，保留调用guard与原归约，独立部署C4并保留C3失败原件。真实解析器旧版提取0函数／修复后3函数；无GPU的NVCC编译旧负控制复现失败，新8个plain/fused、128/96、BF16/F32对照全部编译成功，8个legacy预处理对照保留原树且无CUDA intrinsic。生产GPU回归及原Qwen L2仍待通过，不计新信用。 Nemotron262933.0（qh07，单4090）现已COMPLETED0:0：原pytest的setup/call/teardown及default/Jinja两次512上限请求断言通过。同一真实UUID、每路径2次预热+5次测量，default耗时比2.23934、Jinja2.24503均≤3，峰值比0.999136≤2，回复全等Native；324个FP16 CUDA参数及每Candidate进程6份原编译JSON已核，fallback0。原bounded last-position[1,256000]L2复用，不重采；源码QA仍非全绿，整行发布对账待完成。RMS修复072edcf的262963.0（qh04，单4090）与分类前向262959.0（qh06，单4090）已实际运行。 Nemotron原例及全部适用GPU阶段已在公开torch_sdpa/FP16/4090配置验收并发布源码，A43完整／65剩余；原L2最后位置范围及SourceQA非全绿边界保留。详见support/evidence/a-nemotron-scoped-gpu-accepted-20261214.md。 生产RMS回归262963.0（qh04，单4090）COMPLETED0:0：Native3项、Torch5项均零跳过通过，生产模块/provider/观察器在400行的mean、inverse、舍入前值与51200个输出均逐字节匹配Native；6个独立对照过原容差，三个H96输出另与旧262915原Candidate SHA完全一致。修复072edcf已发布至PR9特性分支，草稿及核心main未合并边界保留。原Qwen缺失L2已接续262987.0（qh04，单4090），只Candidate复用Native257281完整参考。分类262959.0（qh06，单4090）两端自身旧输出、bare/observed及393参数/RNG保真通过，70数组约19.9MB全SHA；embedding全等，decoder00有效88token有358值不同、最大.015625，实际两个pooling位置该块仍相同，下一块才超原dtype诊断。262991.0（qh13，单4090）只补真实mask/positions/RoPE与入口RNG配对控制，小于3MiB，不再采31边界或BWD。源码auto-flush262978.0两个原断言真实通过；旧Smoke失败未复现、上下文原因未明，仍不称整Smoke绿。A43完整／65剩余，无新的整行通过。 恢复核对：Qwen262987.0（qh04，单4090）终态FAILED21:0，原两臂断言通过，399参数／1buffer匹配；原13token请求0/2的各10步数值诊断与序列通过，37token请求1/3仍在decode46后轨迹分叉，最早首差已在prefill step0（95565个dtype诊断超限、maxabs.5）。不重跑已过请求，下一项只定位37token首差层。分类真实args262991.0（qh13，单4090）COMPLETED0:0，32原始记录2069270B全SHA核；hidden/mask/cos/sin完全一致，位置值相同但Nativeint64/Candidateint32差异保留，两个入口RNG干预控制及旧块／最终输出保真通过。实际26参数LoRA/checkpoint单块重放263244已提交请求1张4090，当前PENDING尚无Step，不重复原整模型采集。A43完整／65剩余。 分类实际LoRA/checkpoint单块263244.0（s1/qh04，单4090）COMPLETED0:0，两端baseline与observed都严格复现原decoder00，26参数身份/原真实输入不变；40数组24993792B全SHA。inputNorm及Q/K/V投影全等，首差为o_proj输入2个BF16值，maxabs0.00048828125，均未超现有dtype诊断；o_proj输入已差，不据此归因投影核。下一项先核有效位置及真实RoPE后Q/K/V、SDPA边界。Qwen263259.0（qh04，另一张单4090）已启动，Native37prefill两臂严格复现257281并采新38层，Candidate继续；A43完整／65剩余，不新增官方通过。 263259.0（qh04，单4090）两端37prefill原logits／观察保真／399参数／38层采集通过，末端旧CPU比较器因LongTensor/FloatTensor注解命名空间字符串不同FAILED1:0；原失败保留。独立CPU-v2仅规范这两个公开注解别名，真实参数名/default/maskdtype负控制全部拒绝，实际输入与cache合同仍严格。新参考证明embedding全等，block00首次5563值不同、maxabs.0078125；下一仅最小单块定位，不重采完整生成。分类263286.0（qh04，单4090）COMPLETED0:0，62原始数组29263248B全SHA，原块／旧18边界／观察保真全部通过；RoPE全等、真实SDPA Q/K/V/mask/scalars相同，输出仅2BF16值不同（valid1/PAD1/selected0，dtype诊断0超限）。不凭此改生产，不继续只追2值舍入；实际provider和任务质量／同噪声更新三步缺项独立保留。A43完整／65剩余。 Qwen37token第0块最小复现263324.0（qh04，单4090）COMPLETED0:0，两端各自原块输出、观察保真及11参数前后全部通过；108数组与6份真实FA编译记录全SHA，证据约21MB。inputNorm/QKV/QKnorm/postRoPE全等，首差在SDPA输出：QKV逻辑值一致，852/151552值不同、maxabs.00048828125、dtype诊断4超限而附加guard0超限。当前未记录SDPA非张量实参，保存stride属于clone后布局，不能假称live输入契约全部相同；下一仅补live布局/mask/scale/dropout/causal/GQA小记录及自身输出门，不重采14模块或完整模型，不凭此改数学。A43完整／65剩余。
+
+A组两条CPU原例数据集/工具消息均通过原断言，独立Native复用、Candidate实际CPU零回退；本组CPU完整验收14/22，GPU计数不变。限定5749行/字段与两种模板原完整字符串，不外推模型或性能。[验收证据](../support/evidence/a-cpu-data-template-original-20261214.md)。
+
+arange 默认dtype公共修复组件已验：266440.0（qh04，1张RTX4090）87项CUDA回归通过，零跳过/错误/fallback；复用Native265729.0的32项CUDA契约及Mac118项独立CPU回归。源码06e77be发布在独立分支、未合入源码main；16项结构失败在同环境原基线全部重现，整仓门禁未记通过。原GPTQ模型L2/L4与完整节点计数不变，下一项266543仅补Candidate最终状态诊断。[组件证据与发布边界](../support/evidence/a-arange-cuda-component-terminal-266440-20261215.md)。
+
+GPTQ arange修复后266543.0（qh04，1张RTX4090）真实block0重放完成：原整向量SHA严格复现，40个边界与复用Native264143.0逐字节相同；int64索引、实际33份字段/七个标志、前后注册身份和加载ELF SHA已补齐，108原件/13873163字节独立校验。仅诊断，不增加原模型L2/L4或完整节点；下一项266615只补Candidate38层，与Native264168.0对照。[终态审计](../support/evidence/a-gptq-arange-block0-terminal-266543-20261215.md)。
+
+GPTQ全层266615.0（qh13，1张RTX4090）因观察器计数假设失败：两次外部调用在默认auto_graph_replay=1下可产生三次Python捕获。两次整向量均复现，首次38层保存的首差block1仅作线索。CPU最小复现已证明根因；修正观察器保留默认策略，逐份核对所有实际捕获，不改数学或容差，已提交单卡266800补缺。旧失败及未完成的分层保真保留，不增官方L2/L4或完整节点。[失败与修复证据](../support/evidence/a-gptq-full-stages-266615-terminal-20261215.md)。
+
+GPTQ全层266800.0（qh04，1张RTX4090）完整诊断通过：保留默认replay1，两次外部调用对应三次内部捕获；38份首次及76份后续数组逐字节一致，两次旧整向量严格复现，Native264168.0复用。首差为第1号块733/61440个FP16元素、最大差0.001953125；只定位层，不授整模型L2/L4。143原件/19580295字节独立验真。实测分配峰值约9.73GiB，否定旧3GiB估算，后续同类全层入口至少留14GiB可用；无L4授级。保留266615失败和原模型数值失败。[完整实际捕获与资源审计](../support/evidence/a-gptq-all-trace-terminal-266800-20261215.md)。
+
+GPTQ 第 1 层单卡诊断 270496.0 已逐字节复现两端冻结参考。输入 RMSNorm 与 Q/K/V 一致，最早已观测差异为 o_proj 输出的 28 个 FP16 元素，具体算子及官方 L2 待定。 [Evidence](../support/evidence/a-gptq-block1-270496-20261216.md).
+
+<a id="unit-execution-math_template"></a>
+
+#### Math / Qwen3 模板原例
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_template/test_llm.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：3/1/0/0。原始 Jittor/原生批次：[PyTorch a-math15b-original-torch-20261209 · 1/0/0](#execution-a-math15b-original-torch-20261209), [Jittor a-math15b-original-jittor-20261209 · 1/0/0](#execution-a-math15b-original-jittor-20261209), [PyTorch a-qwen3-4b-original-torch-20261210 · 1/0/0](#execution-a-qwen3-4b-original-torch-20261210), [Jittor a-qwen3-4b-original-jittor-20261210 · 1/0/0](#execution-a-qwen3-4b-original-jittor-20261210), [Jittor e-ernie-jittor-original-262373 · 1/0/0](#execution-e-ernie-jittor-original-262373)。原始日志仓外留存；源码链接单独不构成执行证据。
+
+仅 `tests/test_align/test_template/test_llm.py::test_qwen2_5_math`：独立 Native 与 Jittor 各在单卡 RTX 4090 通过原始两模板响应断言；相同精确资产、两组 51-token 输入、两组 128-token 输出及响应文本完全吻合，候选回退 0。只授本原例的 L1/L2 输出验收；L3/L4 源码不适用，默认安装未验收。见[完整限定证据](../support/evidence/a-qwen25-math15b-template-20261209.md)。 另 `test_qwen3` 在 Native253416.0/Jittor253434.0 各单卡通过四次生成的原模板相等断言，精确 Qwen3-4B/BF16/回退0；只授 L1，L2 待数值或任务质量核对，措辞差异不直接判数值失败。见 [Qwen3 限定证据](../support/evidence/a-qwen3-4b-template-l1-20261210.md)。
+
+2026-12-11完成YuFeng Guard同分配单卡L4测量255723.0：默认／Jinja延迟比分别0.799／0.795，峰值分配比0.993，10条测量回复与Native一致，回退0。Job和Step保留FAILED1:0，因为测量后的比较器路径类型错误；只修离线比较器并重验留存报告，没有重跑GPU。仅接受此限定L4测量，既有L2失败和整节点未完成保留，不调整公开选定批次或完整节点计数。见[配对实测及首错修复](../support/evidence/a-yufeng-paired-l4-20261211.md)。
+
 <a id="unit-execution-megatron"></a>
 
 #### 教师输出与调度
@@ -74,15 +436,95 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/3。原始 Jittor/原生批次：[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4); [Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+`test_build_per_sample_teacher_output_uses_raw_input_length` 的既有 CUDA 原例已复核：独立原生与 Jittor 各通过 1/1，两侧两个输出张量均在 cuda:0，30 个标量完全一致，候选回退为零。原例只断言 raw_len=5、topk=3 的长度/形状和 labels；没有训练、恢复或性能要求，本节点 L3/L4 不适用，不授予性能通过。沿用历史固定 runtime 与私有 CUDA 驻留观察器的限定范围，不外推当前默认安装或分布式训练。见[原件与适用性证据](../support/evidence/a-ray-build-retained-20261208.md)。2026-12-10 重新核验原件后，将本节点补入去重完整验收清单：A 组 CUDA 完整节点 35→36，既有 L1/L2/L4 执行计数不变，无新 GPU 作业。见[补登记证据](../support/evidence/a-ray-build-complete-registration-20261210.md)。 另有四个 `extract_active` 原例的既有 CUDA 阶段完成复核：29 个张量、447 个标量的追踪逐字节一致，前三项保留实际输出；count-mismatch 项仅保留输入，原例 try/except 会接受自身 sentinel 断言，故不据绿测独立证明被测函数确实抛错。三条事前声明形状的限定 L4 比例复核一致，不外推异常路径、训练或整行。见[四节点证据与边界](../support/evidence/a-ray-extract4-retained-20261209.md)。无新运行，聚合计数不变。
+
+用户已恢复CPU-only补测。四条CPU拼接原例复用独立Native190689.43/Jittor190689.49通过证据，16份CPU张量形状、dtype、值完全相同、fallback0；Native同批第五条失败保留。A组CPU完整验收8→12／22，剩余10；GPU43／65不变。[限定验收证据](../support/evidence/a-cpu-collate4-retained-accepted-20261214.md)。
+
 <a id="unit-execution-align"></a>
 
 #### 对齐损失
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_rlhf_loss.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：4/4/0/4。原始 Jittor/原生批次：[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：5/5/0/4。原始 Jittor/原生批次：[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement)。原始日志仓外留存；源码链接单独不构成执行证据。
 
 这四个参数化节点的配套 L4 只覆盖 2×512×32000、float32/bfloat16、mean/sum 的同步前后向：独立 PyTorch 与 Jittor 各进行 20 次预热和 20 次测量；Jittor 延迟为原生的 1.14、1.15、2.39、2.39 倍（上限 3 倍），峰值显存为 0.21、0.21、0.20、0.14 倍（上限 2 倍），无回退。相同冻结输入的逐元素原始梯度复核中，两种精度各 32,768,000 个元素均在预设容差内，掩码、逐 token log 概率和约简输出亦吻合。此前以相消敏感的梯度总和进行比较而失败的记录保留；本次判断基于完整逐元素结果，不将旧比较改记为通过。性能基线与候选运行于不同的同型号 RTX 4090，数值复核则在同卡完成。仅计这四条路径的限定 L4，整行官方单测仍未验收；原始报告仓外留存。
+
+Qwen3-4B分层诊断256229.0（单4090）完成，两端均逐字节复现各自旧logits；embedding一致，首差为第0块（37-token最大差0.015625，相对L2为0.002858）。仅定位边界，未判定算子错误或授予L2；原L1复用，A38及剩余70不变。见[分层首差证据](../support/evidence/a-qwen3-layer-boundary-20261211.md)。
+
+Omni图片原例的Native参考256447.0已通过（1张RTX4090、1passed/0skip），默认/jinja两套问候和图片请求完整执行；保留audio=True、talker及FP32 token2wav，全部参数cuda:0。候选与独立L2未完成，本阶段不增加各等级或完整节点计数。见[Native参考证据](../support/evidence/b-omni-vision-native-reference-20261211.md)。
+
+Qwen3第0块最小复现256434.0（单4090）已通过两端整模型参考门禁，复用Native256380.0；预热状态解释了旧Jittor重放门禁失败，旧失败保留。首个同输入输出差异为K RMSNorm的2／37888个BF16元素，最大差0.03125；FP64事后值与候选一致，仍需核对Native FP32归约／舍入，未授L2。A38及剩余70不变。
+
+Omni 元数据修复已发布，实际处理器及原图预处理通过；256664.1（1张RTX4090）加载全部五分片后因5个thinker参数FP32/BF16不符而停止，尚未推理。原断言与dtype门禁保留，不增加候选L1/L2或完整节点计数。见[前端组件及失败边界](../support/evidence/b-omni-frontend-components-20261212.md)。
+
+Qwen3 K RMSNorm的Native256662.0／Jittor256672.0实际中间值均通过原参考门禁：关键均值与inverse差1FP32ULP，经BF16中点舍入产生2个输出差值，不据此改RMSNorm。Native SiLU256686.0同输入对照另定位预热模块快捷路径的额外舍入，最小公共分派修复正在定向回归；诊断不计L2。见[实际算子证据](../support/evidence/a-qwen3-knorm-internals-20261212.md)。
+
+Omni 构造dtype15项、数学委托放置12项和cat放置13项组件已通过，均单RTX4090、零跳过/回退；257912.4与258313.4原图原例仍因不同设备边界失败，原断言保留，不增官方或完整节点计数。见[组件验收及原例边界](../support/evidence/b-omni-placement-components-20261212.md)。
+
+Omni 258356.4 原图原例 L1 已通过（1张RTX4090、1passed/0skip、零回退），默认/jinja共四个输入与生成序列均逐token匹配Native256447.0。原dtype、audio/talker/token2wav、配置与断言保留，仅补候选L1；独立logits L2、默认安装与完整节点仍缺。见[原例L1证据](../support/evidence/b-omni-vision-original-l1-20261212.md)。
+
+12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
+
+InternVL3.5-HF 的30项抗锯齿合约/38输出梯度已验收，258711.2原五patch处理器全部输入与Native逐字节一致；258711.3仍失败于原SDK/HF文本断言。组件不计官方通过，等级与完整节点计数不变。见[阶段证据](../support/evidence/b-hf-antialias-stages-20261212.md)。
+
+PIL工厂设备归属已修复：Native258957.2和修后258957.3各12项通过，258957.4原SDK/HF五条输入路径全部逐字节匹配Native；258957.5仍失败于原文本断言。不增加官方或完整节点计数。见[修复与边界](../support/evidence/b-hf-pil-factory-stages-20261212.md)。
+
+Qwen3 原 Native Flash 与 Candidate cuDNN 的 provider 差异已核实；强制 cuDNN 的 Native 全53248值等 Candidate，但原参考不替换。Jittor Flash BF16 桥接 warmup 仍有49017值不同，数值未通过。见[持续首错证据](../support/evidence/a-operator-localization-20261212.md)。
+
+259111.0 已证实 Flash 外部边界布局缺陷：仅连续化输入将49017处差异降到1处，逻辑输入不变。保留1个BF16残差且不授L2，259191.0局部边界回归与冻结重放通过，但后续源码Core门超时；草稿PR6未合Core主分支。
+
+BF16 LayerNorm稳定性修复：259199.1六种核心规格和259199.2两处真实Norm均通过；259199.4整层稳定但仍4元素超原容差，259210.1官方文本断言仍失败。官方计数不增加。见[修复与边界](../support/evidence/b-hf-bf16-layernorm-stages-20261212.md)。
+
+HF原例259309.5的SDK/HF文本相等断言已通过（1GPU、1passed/0skip、零回退），仅增加候选L1。候选重复文本仍不同于Native，数值L2和完整节点未通过。见[一致性L1及边界](../support/evidence/b-hf-original-consistency-l1-20261212.md)。
+
+BF16 LayerNorm算术对齐：259567.1五项公开回归、259567.2真实Norm八次逐位Native、259567.4真实视觉层11原容差均通过。整模型L2/默认安装仍缺，官方计数不变。见[适用阶段及边界](../support/evidence/b-hf-bf16-welford-stages-20261212.md)。
+
+FA2精度阶段：259819.1/.2的9份真实attention输出逐位Native，259895.2固定Native embedding的完整24层编码器逐位Native，259949.2原输入projector原容差通过。原pixels视觉塔仍失败，整模型L2/默认安装仍缺，官方计数不变。[适用阶段及边界](../support/evidence/b-hf-fa2-encoder-projector-stages-20261213.md)。
+
+A146的`tests/test_align/test_template/test_llm.py::test_qwen2_5`原例使用Qwen/Qwen2.5-7B-Instruct-1M。离线核对17个定向缓存路径与小manifest，尚未证实完整精确1M资产；现存普通7B及其revision不能替代。此范围检查不证明服务器全局不存在。原例为seed42、每请求batch1、max_tokens128、temperature0，Swift/Jinja共4请求并断言最终response一致；未显式指定dtype/attention/revision，缺精确config时不宣称已绑定BF16。保留精确revision、全部shard/tokenizer/config SHA资产与setup/runtime/实际显存的恢复条件；不下载大模型、不授GPU通过或官方跳过，也不自行增加原例没有的性能阈值。
+
+
+
+CUDA13新核心阶段：260853.0/260866.0准入；260853.3实际Norm4096两次逐位Native，末层Linear两次原.01/.01内通过；260866.1原pixels的patch Conv两次原容差内通过；260874.0新CUDA13 FA2的真实第一层9组输出逐位Native。各用1张RTX4090、零回退；260877.0整塔在原list尺寸Conv构造前置失败，未进入数值；组件不计整模型L2，默认安装与完整节点仍缺，官方计数不变。[适用阶段及边界](../support/evidence/b-hf-native13-components-20261213.md)。
+
+F 组 Qwen2.5-Omni 原音频节点：固定原例 128-token、两次音频请求及 response==response2 不变；独立原生 L1 Step260902.0 与 Jittor L2 Step261041.0 各在一张 RTX4090 上原 JUnit 1 passed，Jittor 峰值分配22,416,923,136 B。私有兼容入口仅将音频池化结果非原地转置；旧失败保留。L3训练和L4性能非原例要求，不计；不外推默认安装。 [双侧证据](../support/evidence/f-omni-audio-original-cuda-20261213.md)。
+
+InternVL3-1B-hf 原节点262271.2仅补限定L1：原pytest1pass/0skip，但SDK/HF回复均为空，Native248972.0非空。Job/Step在pytest后读取私有uuid失败，FAILED保留；fallback0和相同core由错误前第84行断言的控制流证明，不伪造runtime回执，不填写未知FA2总次数。733个原BF16参数值核验通过，不授L2/质量/完整节点或默认安装。见[原例及失败边界](../support/evidence/b-internvl3-hf-original-l1-20261213.md)。
+
+262353.1仅补InternVL3.5视觉组件：436个原BF16参数值核验；封存Native embedding后的24encoder+原model.layernorm后处理两次5,248,000元素含signedzero逐字节Native259411.1。原pixel整塔两次仍有2,562,698超差、max57.375，非整模型L2。实际FA2总96hits、单currentcore、fallback0；默认route和install未认证，无projector/语言/生成，不增加任何等级或完整节点。见[条件阶段与失败边界](../support/evidence/b-hf-encoder24-conditional-stage-20261213.md)。
+
+DC组件原测试262624.0在1张RTX4090上9pass/0skip，含Torch兼容构造及图像边界6项、未激活TorchFacade的原生Jittor LayerNorm2项、BF16/head64 FA2前后向1项，各组fallback0。FA2走当前SRC重新编译后通过；运行ELF／构建metadata尚未保全，缓存重用未认证。不增官方等级或完整节点，不认证默认安装／stock baseline／整个core。见[组件限定证据](../support/evidence/b-dc-missing-components-20261214.md)。
+
+HF3.5原pixels视觉阶段262800.0（单RTX4090）在显式公共benchmark=False、底层-1→0后，完整24encoder＋原model.layernorm两次各10,496,000B BF16逐字节Native259411.1，含signedzero；436原参数值、原五tiles保留，48FA2hits／fallback0。旧默认262353的2,562,698超差／max57.375保留，默认策略仍未修；无projector／语言／生成，不授官方整模型L2或任何计数／默认安装／core发布结论。[限定阶段及策略边界](../support/evidence/b-hf-pixels-vision24-benchmark0-stage-20261214.md)。
+
+公共Conv默认策略阶段262862.0（单RTX4090）：无显式benchmark setter，Torch=False／Native=-1不变，实际Conv策略0。原五tile、436实际BF16参数、完整vision24＋final LayerNorm两次各10,496,000B逐字节Native259411.1，48FA2hits／fallback0。旧默认失败与显式设置器阶段保留；无projector／语言／生成，不授整模型L2、计数、默认安装或core pins提升。[阶段证据](../support/evidence/b-conv-owner-default-vision-stage-20261214.md)。
+
+Meta工厂修复后，HF3.5原完整生成控制262960.0（单RTX4090）匹配Native全文，753实际参数正确、fallback0；完整数值仍缺。HF3观察器控制与数值采集263001.0（单RTX4090）完成：733参数及RoPE32逐位正确，首prefill通过.01/.01，但首次decode的58311/151674 logits超差、maxAbs0.314453125；call44起token输入分叉。完整L2仍失败，无等级／完整node／默认安装提升。[阶段与首差](../support/evidence/b-hf-meta-generation-stage-20261214.md)。
+
+HF3原配置完整L2已通过：263720.0（qh07/单RTX4090）SDK与HF各90次全词表logits及原输入轨迹逐位匹配复用Native263001.0；733参数与RoPE32一致，完整生成/返回控制通过，零回退。仅增一个精确节点L2，旧失败保留，完整node/默认安装不提升。[验收与边界](../support/evidence/b-internvl3-hf-original-l2-20261214.md)。
+
+InternVL3.5-HF原配置完整L2通过：265176.0（qh06/单RTX4090），SDK/HF各87次全词表logits与原输入轨迹匹配Native263935.0，最大差0；753参数、完整生成/返回控制通过，零回退。仅增该node一个L2，核心发布/默认安装仍待完成。[验收与边界](../support/evidence/b-internvl35-hf-original-l2-20261215.md)。
+
+核心发布门禁已通过并合入Jittor cuda分支306c1567（PR11）：最终Torch CPU smoke5325passed/2309skipped、未知跳过0；结构1588passed、CLI定向86passed，复用未受影响的Native阶段及265251.0单4090核心/设备契约。76文件回读一致，compat包重建审计通过。仅完成核心发布阶段，不增加官方等级/完整节点，不认证默认安装，较后FA2/CUB修复仍分开验收。[发布范围及证据](../support/evidence/b-core-foundation-release-gates-20261215.md)。
+
+CUB CCCL3 核心PR12已发布回读：265477.0单4090原类8passed/0skip，最终CPU core及结构/包门禁通过。同Step完整Mini4B私有eager生成与541参数控制通过，但12/12原数值向量仍失败；保留FAILED2:0，不增官方等级/完整节点/默认安装。[组件与发布边界](../support/evidence/b-cub-cccl3-component-release-20261215.md)。
+
+短行CUDA softmax前向及空输入保护已发布core PR14：266468.0（1张4090）原107回归/24空路径通过，44个独立前向输出及84,050,000个原概率逐位一致；Native输入条件化首层16边界一致。整体作业仍FAILED1:0（16个BF16梯度失败），266603.0整模型12向量仍失败；不增官方、完整节点或L4。[组件与失败边界](../support/evidence/b-short-softmax-forward-component-20261215.md)。
+
+BF16 register softmax反向修复已发布core PR15：266828.0（1张4090）COMPLETED0:0，44梯度回归/12长行ILP/44组独立Native比较全通过，21梯度逐位一致，原容差不变。旧失败保留，整模型12向量仍失败；不增官方或完整节点计数。[限定反向验收](../support/evidence/b-softmax-backward-component-20261215.md)。
+
+Mini4B 当前源码默认配置复测268644.0（qh07，1张RTX4090）原函数1P0skip、四次完整生成通过；只补充既有L1。源码为未发布tree56ccac1，非安装commit；完整L2仍待验收，不新增计数。见[复测证据](../support/evidence/b-mini4b-phi3-original-l1-20261210.md)。
+
+FA2 显式 SRC 有限组件已发布至核心 cuda0d92c923：复用两个正式组件节点与268806.0八种forward几何×三阶段，不新增Swift完整节点、L1或默认安装信用。见[有限发布](../support/evidence/b-fa2-bounded-src-publication-20261216.md)。LoRA268833.0仅入口输入前缀一致；268875.0首dropout数值失败，既有L1与未完成数值阶段保持。见[诊断](../support/evidence/b-lora-firstbatch-firstdropout-diagnostic-20261216.md)。
+
+LoRA 269539.0（1张RTX4090）仅首个Dropout原模型前缀通过，复用Native268875.0，七份原始数组逐位一致；优化器更新为零，完整训练与合并导出尚未验收，旧失败保留，不增加完整节点或等级计数。实验核心源待发布。见[前缀证据](../support/evidence/b-lora-firstdropout-prefix-accepted-20261216.md)。
+
+LoRA Native269884.0（单4090）首次更新参考通过独立原值与三轮自身控制：336份梯度及Adam状态齐，实际LR1e-4→5e-5；候选侧尚未执行该阶段，第二步/完整训练与合并导出仍未验收，不增加完整节点或L2/L3/L4。见[参考证据](../support/evidence/b-lora-native-firstupdate-reference-20261216.md)。
+
+NoInit/CPU MT/连续FP32 CUDA Dropout限定源码已由core PR19发布至ece4bfbc079a8f5e2b2c6b0b827ae1625b115234，42文件远端回读、四包验证通过；首Dropout前缀范围不扩大，原smoke失败与定向补缺分别保留。默认依赖仍锁4b92e2e，未授完整节点/L2/L3/L4或默认安装认证。见[源码发布](../support/evidence/b-lora-noinit-mt-dropout-core-published-20261216.md)。
+
+Mini4B 270550.0（单RTX4090）完成原4calls/JUnit1P0skip，只登记实际layout7诊断packet；不同于synthetic270133/layout0。force clone+sync改变fusion，五项同步前均无独立raw记录、数值位均UNKNOWN，仅V/bias当时未驻留，同步后原/clone相等不授plain保真；seed42仅源码绑定，无额外RNGstate。既有L1复用，不增加官方节点/L2/分母或排除根因。见[实际布局与边界](../support/evidence/b-mini4b-actual-layout7-diagnostic-20261216.md)。
 
 <a id="unit-execution-train"></a>
 
@@ -90,20 +532,110 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`。
 
-选定 CPU/主机：0；CUDA L1/L2/L3/L4：34/31/0/8。原始 Jittor/原生批次：[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：34/33/4/8。原始 Jittor/原生批次：[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905)。原始日志仓外留存；源码链接单独不构成执行证据。
 
-`tests/train/test_sdar_loss.py::test_grad_only_through_student` 的配套 L4 仅覆盖 64×2048、float32、token-mean 的同步前后向。相同 RTX 4090 上两组交错次序的独立 PyTorch/Jittor 冻结比较均通过：延迟为原生的 2.70 倍与 2.61 倍（上限 3 倍），峰值显存为 0.64 倍（上限 2 倍）；损失、指标、学生梯度吻合，教师梯度未产生，Jittor 回退为零。先前跨卡比较的 3.07 倍延迟超限仍作为历史失败保留。同卡结果仅计此路径的 L4，不能外推其他 SDAR 路径或整行；原始报告仓外留存。
+`tests/train/test_sdar_loss.py::test_grad_only_through_student` 的配套 L4 仅覆盖 64×2048、float32、token-mean 的同步前后向。相同 RTX 4090 上两组交错次序的独立 PyTorch/Jittor 冻结比较均通过：延迟为原生的 2.70 倍与 2.61 倍（上限 3 倍），峰值显存为 0.64 倍（上限 2 倍）；损失、指标、学生梯度吻合，教师梯度未产生，Jittor 回退为零。先前跨卡比较的 3.07 倍延迟超限仍作为历史失败保留。同卡结果仅计此路径的 L4，不能外推其他 SDAR 路径或整行；原始报告仓外留存。 默认 beta5 与 beta1 的独立同卡比较也已复核，分别满足原定的延迟及显存门槛；精确配置与边界见[两条限定性能证据](../support/evidence/a-sdar-beta5-beta1-20261208.md)。本次补充不调整聚合计数。 16 个 importance sampling 原例的既有 CUDA L1/L2 已逐节点复核：60 个张量、265 个张量标量及 15 个指标标量的值、形状、dtype 和设备均吻合，候选零回退。阈值节点采用单独修复后的记录，旧 bool.sum dtype 失败保留。原文件只测试本地 MockGRPOTrainer/MockAccelerator 与指标函数，不导入生产 vLLM 引擎；本节点集合的 L3/L4 不适用，不授予生产 vLLM、训练或性能支持。见[16 节点限定证据](../support/evidence/a-importance16-retained-20261208.md)。本次不重跑、不调整聚合计数。 RLSD 7 项与 SDAR 9 项的既有原例 L1/L2 已重新核对保存的 CUDA 张量及梯度，共 88 个张量均满足原冻结容差和掩码要求；不重跑已过原例。各项只复用记录中的限定 L4 或有来源的不适用结论；SDAR 大输入 seq-sum 的旧梯度范数失败仍单列，不授予该大输入的完整数值通过。见[16 项原例与配套阶段边界](../support/evidence/a-loss16-retained-20261208.md)，聚合计数不变。
+
+12 月 9 日补充审计：两条分类原例虽完成原始 JUnit、保存和推理，但 checkpoint 证明后段参数更新停滞，完整训练 L3 暂不授予；保留原始执行事实与旧记录，不增加通过计数。见[分类训练更新停滞](../support/evidence/a-cls-training-update-stall-20261209.md)。
+
+后续修复验收：仅 `tests/train/test_cls.py::test_mllm` 在 `251685.0` 完成 62 次真实更新，全部 337 个优化器状态逐步达到 62、checkpoint 50/62 的 337 份适配器全部变化、最后 5 条推理完成，fallback 为 0。复用现有公共单 worker 预取修复，仅授予固定运行条件下的 L1/L3；旧停滞原件和 test_llm 缺项保留，L2/L4 及默认依赖未认证。完整结构门禁仍有 6 项失败。见[修复原例证据](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md)。
+
+12 月 9 日后续正式验收：分类 `251900.0` 原 pytest 通过，全部 393 个状态逐步到 248，五个 checkpoint 状态匹配、393 份 adapter 变化、20 次 CUDA 推理完成；关闭 test_llm 的完整更新缺陷。两步 LoRA SFT `251923.0` 原例通过，336 个状态逐步到 2、保存状态实际读到 CUDA、336 份 adapter 变化、原 1 条生成完成。两项仅授固定环境中的 L1/L3，L2 和默认依赖不授，耗时/显存不作 L4。旧失败、观察器失败和诊断保留。见[分类完整更新](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md)与[两步 LoRA SFT](../support/evidence/a-lora-sft-minimal-state-20261209.md)。
+
+12 月 10 日补齐两条 SDAR 返回指标：`test_zero_gap_gives_zero_loss` 与 `test_higher_beta_sharpens_gate` 的 3 个实际 loss / 12 个指标与独立 Native 全部吻合（预定 atol=rtol=1e-5，实测最大绝对差 0），输入/设备及原断言通过，候选回退 0。保留 Native 后续预检失败与首次观察器设备守卫失败，不将它们改记为通过。只增加两条完整 CUDA 节点记录，不重复累加既有 L1/张量 L2 等级计数；L3/L4 源码不适用。见[返回指标完整证据](../support/evidence/a-sdar-two-return-metrics-20261210.md)。
+
+同日补充三条 SDAR token-mean/gate/key 原例的实际返回指标：同卡 Native/Jittor253671.0 各3passed，3loss/12metrics 最大绝对差 0，实际冻结输入一致、回退0。既有等级/完整节点计数不变，历史L4只按原来源复用。见[三条返回指标证据](../support/evidence/a-sdar-three-return-metrics-20261210.md)。
+
+同日补充三条 SDAR beta5/beta1 与 beta3 三聚合模式原例的实际返回指标：同卡 Native/Jittor253799.0 各3passed，5loss/20metrics 最大绝对差 0，实际冻结输入一致、回退0。既有等级/完整节点计数不变，历史L4只按原来源复用。见[beta/聚合模式返回证据](../support/evidence/a-sdar-beta-modes-return-metrics-20261210.md)。
+
+2026-12-11按用户要求记录A146执行队列：15项受阻后置仍为未完成，已过阶段直接复用，CPU-only暂停补测；剩余57条逐项核前置后执行。146条含5条收集受阻标识，不改变141个已收集A组节点或既有验收计数。见[仓内队列及恢复条件](../support/evidence/a-deferred-gpu-queue-20261211.md)。 其中5条Megatron导出已实际执行无GPU收集预检，首错为缺少megatron模块，0条收集成功；分母和通过计数保持不变。
+
+12月11日，SDAR β5／β1的同版本限定L4在256106.0（1张4090）完成：原始Swiftff512877/source2661与Core20a，延迟比2.692／2.745、显存比0.644，原loss/指标/梯度摘要比较通过、回退0。旧优化源码L4独立保留；不增加完整节点计数。见[同版本配对证据](../support/evidence/a-sdar-current-paired-l4-20261211.md)。
+
+SDAR seq-sum的完整梯度首错诊断256155.0（1张4090）保存了全部131072个梯度和实际掩码，两端逐字节相同；旧范数断言仍失败，Native CPU可精确重现该后处理float32统计。保持Job FAILED1:0，诊断不增加任何官方等级／完整节点通过；不修改SDAR数学或容差。见[完整梯度首错证据](../support/evidence/a-sdar-full-gradient-first-error-20261211.md)。
+
+完整阶段复核后，仅SDAR默认β5／β1两项登记为记录配置下的完整CUDA原例：复用253799.0的当前原L1/L2及256106.0的同版本L4，原例输入／loss均requires_grad=False，L3源码不适用。A完整CUDA36→38，适用GPU未完成72→70；旧等级计数不重复增加，256155诊断仍不计通过。见[两项完整验收](../support/evidence/a-sdar-beta5-beta1-complete-20261211.md)。
+
+12月12日三条SDAR token-mean／gate／metric-key在256682.0补齐限定L4：同卡单4090，原源码2661/Core20a，延迟比2.3853、显存比0.64354，原数值比较通过／回退0。复用253671.0原L1/L2，L3源码不适用；A38→41、剩余70→67，不重复等级计数。见[完整证据](../support/evidence/a-sdar-three-complete-20261212.md)。
+
+12月12日补充β3聚合节点完整阶段审计：复用原例253799.0与已过seq-mode性能；256155.0保存的131072个真实梯度／掩码逐字节一致，独立解析参考最大差3.59e-10，在原容差内。旧范数断言FAIL和Job FAILED1:0不改记通过；独立全值审计闭合质量缺口，无新GPU或L4。A41→42、剩余67→66。见[阶段证据](../support/evidence/a-sdar-modes-complete-20261212.md)。
+
+A组采集范围更正：已在无GPU最小复现中证明generate包装器丢失签名，使Swift遗漏use_model_defaults=False并将Qwen3原greedy路径改为模型默认采样；相关失败不能归因生产原例回归。已保留全部旧记录，修复签名并核验最终生效模式后再采缺项。Guard256940.0rawforward仍103516个logits超原容差，原L1/L4复用。完整42、剩余66不变。见[实验回执和更正](../support/evidence/a-gpu-unit-runtime-journal-20261212.md)。
+
+修正后实际greedy的257281.0（单4090）通过Native/Jittor原断言与Jittor观察器保真门禁，399参数身份一致；首个13-token prefill仍有87418/151936份logits超诊断界限，最大差0.3125，后续存在前缀分叉。Job保留FAILED21:0，不授L2或新增计数，完整42／剩余66。见[真实模式参考](../support/evidence/a-qwen3-greedy-reference-20261212.md)。
+
+12月12日首错定位：cuDNN支持查询RNG副作用已修复并通过4条CUDA回归；无观察器真实训练三次控制仍有梯度重复差异。Qwen3首差缩到SDPA的3个BF16值，Native12次布局控制全复现自身，排除布局单独解释。分类及Qwen3 L2仍未通过；完整42／剩余66不变。见[分阶段证据](../support/evidence/a-operator-localization-20261212.md)。
+
+A 组后续诊断：Native 冻结 mask 自检995条逐字节一致；真实2×2 CE 在 AMP 下出现前向与梯度差异，公共 FP32 计算保护仍在验证。完整 structure 为1575通过/5失败/4跳过，不授全库认证。完整42、剩余66不变。
+
+259153.0 单4090的 CE 公共计算保护诊断24项全通过，原完整L2仍未通过；259191.0终态TIMEOUT且局部回归已通过。后继566fd88的259392.0通过8条CUDAsoftmax回归、CPU nativeCE1条与TorchCUDA Core231条，最终结构收集因运行器工作目录找不到benchmarks.asv而失败，1573收集/0执行；下一公共CE接口对照Job259475申请1卡、Priority排队，尚无实际Step。Native公开CE AMP实际为窄log-softmax加FP32NLL；公共接口桥接另行待验。源码草稿PR6/7未合Core主分支，完整42／剩余66不变。
+
+259475.0单4090完成96项公开CUDAAMP CE loss/dtype/完整输入梯度/shape对照及3项源码回归，均过且零回退；草稿PR8未合Core主分支。真实393参数首微步259544.0(qh04,1GPU)在途，旧248步L1/L3复用；诊断不计官方L2，完整42/剩余66不变。
+
+<a id="c-training-originals-l2-20261212"></a>
+
+C组PT/SFT原例在258905.3/.4完整L2及全部12次SFT推理通过，各单RTX4090/fallback0。实跑source702与已发布core `bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721` 的release0be经显式AST/源码等价关联，不伪称0beGPU重跑。限定CPU资格为native259526.1、focus259591.1、Torch.2、structure.4、packaging.6；hostcpp.7两失败保留，255417.3只按同header/未变函数复用。原smoke失败/.45取消、KI-TEST-020保留。本次验收登记C35/L2+2，B最新L1=129、原82历史/performance及其他组不变；下游发布以包含本证据的main提交为准，不宣称整框架全绿、默认安装或整库支持。见[证据](../support/evidence/c-training-originals-l2-20261212.md)。
+
+259544.0保留FAILED1:0：真实梯度保真未过(206/393逐字节一致)，同mask参考下模型logits差0.0625；CE同输入原算子已对齐。精确aa853的TorchCUDA Core234通过，structure1575通过/5基线失败/4跳过。下一分类层原配置边界259756.0(qh04,1GPU)运行，Native模型/完整108行GEMM复现。官方42完整/66剩余不变。
+
+259865.0（qh04，1×4090）终态COMPLETED0:0，fallback0。两端严格复现旧模型logits/loss；731份有效参数名称、dtype、shape与字节指纹全部一致。embedding和首个RMSNorm输入/输出一致，首个有效token差异位于decoder第0块输出：105616/135168值不同，最大差0.125；按259756已证pooling规则选取位置53、33。RoPE inv_freq仅第37值差1个F32 ULP（2.91e-11），尚未建立数值因果，未替换buffer。32边界每端约10.6MB，无backward/优化器更新；下一步先要求单块重放复现各自原输出，再定位内部算子。不授官方L2；完整42/剩余66保持不变。 [operator evidence](../support/evidence/a-operator-localization-20261212.md).
+
+259936.0（qh08，1×4090）终态FAILED1:0：Native独立块复现整模型第0块，25个边界约12.2MB且观察器保真；Candidate也复现旧块输出，但第二轮自动GraphReplay warmup/capture重复调用子模块hook，新增观察器唯一调用断言失败，尚无跨端子模块数值结论。259996仅补Candidate，申请1卡、Priority排队、尚无实际Step；Native259936.0直接复用。v2只加与259865原decoder边界一致的根输出hook，不改全局重放设置、生产数学或容差，须再次通过双保真硬门槛。完整42/剩余66不变。
+
+259996.0（qh04，1×4090）补采完成，fallback0；复用Native259936.0，双方独立块及观察版均严格复现各自旧输出。首差在Q投影，有效token50809/135168值不同、max0.5；K为7209/22528、max2，V为12321/22528、max0.03125。此前Norm输入/输出、RoPE cos/sin、mask和位置均逐字节相同。260055.0（qh04，1×4090）三条线性原算子两端严格复现，进一步证明无bias GEMM两端SHA全等；Candidate将该BF16 GEMM结果再加bias，三条又全部SHA等Native默认。Native默认True→False→True恢复后，原默认三SHA重新复现；False也改变无bias GEMM，故不能把策略干预仅解释为bias舍入或外推全部BF16 linear。参考固定Torch git70d99e9、已加载cuBLAS13.1.0，原默认参考/断言/容差不变，无官方L2信用。260107申请1GPU采Native默认BLAS/Lt API日志，最后调度快照为Priority排队、尚无实际Step；不更换provider或改生产数学。完整42/剩余66不变。
+
+260107.0（qh07，1×4090，31秒仅用于调度）完成，默认Q/K/V三SHA严格复现。实际cuBLASLt日志记录1MiB workspace、COMPUTE_32F及BIAS epilogue，算法21的Q选择split-K=2，K/V选择16，均使用OUTPUT_TYPE归约；日志约25KB，不推断物理kernel数。当前Jittor默认记录为split-K=1／无该归约，下一短项只做任务局部单heuristic与workspace/reduction对照，生产源码未改，所有原参考与验收标准保留。另已核ModernBERT6文件及JD资产；其248更新／五checkpoint的压力与双侧原件预算未核定，按大输出后置，旧提交审批边界保留；未证明OOM／不支持，未计官方跳过。完整42／剩余66不变。
+
+260221.0（qh08，1×4090）完成任务局部首heuristic对照：先严格复现三条旧Candidate投影，再在Native已记录的1MiB预算下请求单个vendor heuristic，Q/K/V输出共221184值全部SHA等原Native260055，max差0，两种fallback均0。记录的Q为算法21/split-K2，K/V为21/split-K16，归约值4；各算法所需workspace663552字节。属性查询与偏好设置返回状态未单独记录，保留该证据限制，不把数值对齐外推为所有偏好或运行时一致。原始数组仅884736字节，耗时仅用于调度。公共修复尚待完整梯度与checkpoint重算验收，未授官方L2，完整42／剩余66不变。
+
+260275.0（qh04，1×4090）以FAILED1:0终止：共享候选07b05bb的三条真实Q/K/V投影全部SHA等Native，fallback0；新增CUDA回归3通过、1失败、0跳过，checkpoint重算、后端策略切换及模块热图重捕获已通过。首错在单行输入的bias梯度，64/64值不同、最大差1.125，期望为1；尚未将根因归到原始folded BGRADB、包装层或读回。真实Trainer与后续Core/原生graph-replay门禁均未启动。260328保留原源码，只隔离rows1/32的folded、unfolded和公开F backward；申请1卡，当前Priority排队，尚无实际Step。原失败保留、已过阶段复用，不授官方L2，完整42／剩余66不变。
+
+260328.0（qh04，1×4090）COMPLETED0:0，原源码07b05bb未改。rows1/32的直接folded两遍与unfolded dW/db全部等精确数学参考；公开F backward仅rows1的db错误（max1.125），dx/dW正确，rows32三项均正确。此次显式全设备同步，不足以排除时序或生命周期问题，也不能把缺陷直接归为BGRADB。只读辅助260328.1分配0GPU，实际映射libcublas/Lt.so.12的SHA均匹配已安装12.2.5.6 wheel RECORD；Native13.1是独立环境。已归档823516825字节匹配缓存，仅算资产。260346申请1GPU，只观察真实g布局/dtype、回调返回db与叶子交接；原投影及3项回归不重跑。完整42／剩余66保持，不授官方L2。
+ 260346.0（qh04，1×4090）COMPLETED0:0，但冷启动公开反向的output/dx/dW复现旧SHA、db正确全1，属于未复现，不是修复。该入口遗漏260328的folded两遍→unfolded一次预热顺序；没有采到回调元数据，旧失败继续保留。260388补回顺序与存活引用，生产07b05bb不改，申请1GPU，当前Resources排队且无实际Step；观察器必须先保持四输出SHA才解释边界。已过投影/三项回归复用，正式完整42／剩余66不变。 260388.0（qh04，1×4090）COMPLETED0:0：恢复原预热顺序后，baseline四输出SHA全部复现260328，含坏db。观察器未保持完整SHA，故不解释其回调返回边界；但安装回调观察器之前的第二组raw folded两次已经错误，unfolded仍正确，排除仅wrapper出错的解释。完整原件132864字节、fallback0，生产源码07b05bb未改。下一步只在任务局部检查原API返回状态与db写入范围；不授官方L2，完整42／剩余66不变。 260421.0（qh04，1×4090）COMPLETED0:0：先严格复现旧baseline四SHA。任务局部哨兵控制中，K=1算法12两次返回成功、dW正确、所有CUDA/API状态0，但64个db值全部保留哨兵，未写入；rows32算法21两次则64值全部正确。指针均256字节对齐。保留额外填充/同步的时序边界；这与NVIDIA CUDA12.3Update1公布修复的K=1 BGRAD缺陷相符，当前Candidate实际库12.2.5.6。最小候选bbaaad5仅使单行db返回原上游梯度reshape、dW沿原unfoldedGEMM，新增非均匀梯度回归；260458申请1GPU，先补失败矩阵、新native回归和5guard，再真实Trainer两arm/196mask及conditioned参考比较。源码尚未GPU验收，不授L2；完整42／剩余66不变。 260458.0（qh04，1×4090）FAILED1:0：原失败Torch完整梯度矩阵通过，新native非均匀梯度回归通过，guard五项中4通过/1失败，无跳过。单行梯度修复已在这两项范围验证；嵌套warm replay的outer首输出为全1（15/16差异、max2），发生在policy变化之前，真实Trainer未启动、196mask未采。448c771只在外层host DAG捕获期间展开inner普通算子，以保留输入依赖；后续replay不全局关闭。260481申请1GPU，先冻结旧call配对，再原失败guard和新增变化输入测试，随后原Trainer两arm/196mask及conditioned比较；六个已过源码节点复用。完整42／剩余66不变，完整轨迹L2和独立分类L4继续单列。 260481.0（qh04，1×4090）FAILED1:0，新增采集器在torch存在性检查就停止，配对臂0、源码测试0、真实Trainer未启动；这不是数值失败。显式runtimeRoot可发布独立Torch命名空间，即使SHIM=0，不能据presence或owner单独断言jt原生入口被替换。v2保留原启动环境，核实际jt.Module/nn.Module/GraphReplay身份并记录Torch来源和owner，旧错复现与新路径精确门不变。260509申请1GPU继续，448源码未变；已过六项复用，完整42／剩余66不变。 260509.0（qh04，1×4090）已终态FAILED1:0：旧/新嵌套依赖配对通过，原失败guard与新增输入依赖测试2通过、0跳过，连同复用六项共八项定向源码节点通过；Core/Smoke全套尚未完成。真实Trainer两臂各393梯度，196前向及196重算mask全部采齐并与Native条件输入一致，但只有212份梯度字节相同、181份不同，观察器完整保真失败。260558.0（qh10，1×4090）COMPLETED0:0仅表示递进诊断完成：尚未安装mask观察器的两次基线已有183/393份LoRA_B梯度不一致，前向/loss/输入/RNG一致，因此没有继续空profile或mask保留臂，不能将差异直接归因于观察器。两基线仍共用原forward hook，并非完全无观察执行。无正式L2或L4新增，完整42／剩余66不变。下一260623.0已在qh04、1×4090运行：复用真实投影/RoPE/mask重建attention，先核旧前向，再对固定非随机合成dOut做八次完整backward重复；缺真实dOut，不冒称训练backward复现。 260623.0（qh04，1×4090）COMPLETED0:0：冻结投影沿原RoPE和真实mask重建后，attention前向SHA严格复现259996.0旧边界。重建provenance及另行物化两种构造实际layout均为0，各八次完整dQ/dK/dV逐字节相同，50份原件共16588800字节逐SHA核验，RNG未变、fallback0。dOut为固定非随机合成输入，因此仅证明此输入/布局/上游梯度下的内核自身重复性，不证明整模型或原训练backward。未启用deterministic选项、未改生产数学；实际loaded maps确认cuDNN库位置，安装版本frontend1.32.1/cuDNN9.27.0.42。下一260639.0（qh04，1×4090）检查三组原LoRA参数及原2×54×1536输入：直接/checkpoint、dropout关闭/0.05各八次，使用合成上游梯度、无mask观察器、不作优化器更新。正式完整42／剩余66不变。 260639.0与260661.0（均qh04，1×4090）已COMPLETED0:0：原首层三组LoRA参数和2×54×1536输入，以固定合成上游梯度分别检查三输出与单concat输出；直接/checkpoint、dropout0/0.05四组各八次，全部完整B梯度逐字节一致，A/输入梯度均为零，各96份原件/2MiB逐SHA核验。单输出复用同Candidate CUDA seed/offset，无dropout梯度严格等三输出参考；两协议均未复现整模型的183份差异。它们不是原训练backward或完整观察器保真，未改生产数学/dropout/容差、不授官方L2。分类保留失败及恢复条件：需要真实上游dOut或保留整模型依赖后继续；先切资产齐备的Nemotron。 260806.0（1×RTX4090）已COMPLETED0:0，补齐tests/train/test_train_eval.py::test_train_eval_loop独立Native侧L1/L3：原batch5、20updates、checkpoint5/10/15/20全部保留；四次真实GSM8K各10样本，指标0.1/0.2/0.3/0.4，没有被吞掉的EvalScope错误，JUnit1/1零跳过。最小兼容修复只在私有PYTHONPATH使用EvalScope1.0.2及ANTLR4.9.3，Native Torch2.11.0+cu130/Transformers4.48.3与原断言不变；旧252273评估失败保留。约4GiB检查点在节点scratch完成保存、SHA和CUDA optimizer存储元数据核验，持久保留458345字节必要证据。Native单侧通过不等于Jittor或整项通过；L2/L4继续开放，耗时与采样显存只供调度。完整42／剩余66不变。 tests/train/test_train_eval.py::test_train_eval_loop现已补齐两侧原例L1/L3：Native260806.0与Jittor260840.0均为实际1×RTX4090、COMPLETED0:0、JUnit1/1零跳过，原batch5/100样本/20updates/checkpoint5、10、15、20及四次各10样本GSM8K评估不变。Jittor676参数和1缓冲均CUDA，20微批最大编码长度366，最终fallback0，记录loss/grad_norm均有限且梯度范数非零。Jittor四次评估0.3/0.3/0.4/0.3，Native0.1/0.2/0.3/0.4；两条独立训练轨迹未受控对齐，不授L2。L4适用性/契约仍待核，冷启动耗时及采样显存不计性能通过。兼容修复仅私有EvalScope1.0.2/ANTLR4.9.3；真实Jittor优化器保存为portable pickle而非NativeZIP，后置归档器已在两种真实旧检查点验证后补格式识别，仅解析opcode、不反序列化执行，不改在途原测试或数学，旧版/新SHA及修订回执均保留。Jittor实际5.659GB检查点位于节点scratch，必要证据464849字节。源码功能分支support-unit-a-bf16-linear-vendor-20261213已推送并回读4b2498c，供复查；Smoke、PR与源码main合入尚未完成。完整42／剩余66保持不变。
+
+ModernBERT264355.0在qh06单4090完成冷编和真实writer预检，原测试收集前因公共Flash包缺少layers模块FAILED3:0；Native263929实际SDPA。物理缓存归档含旧scratchRPATH，不作可迁移命中证明。无新通过。[首错与恢复条件](../support/evidence/a-modernbert-original-terminal-264355-20261215.md)。
+
+Embedding0.6B 的 Native Flash ABI 前置已补齐：匹配 Torch2.11/cu130 的私有社区 wheel 已完整验SHA/RECORD，85个Python文件与固定上游相同，ELF及隔离真实Native导入通过且未初始化CUDA；完整SFT入口与精确资产绑定也已核验。Job267216仅申请1卡，记录时仍排队、无实际Step；完整原例及22份checkpoint尚未执行，不授任何官方阶段、不改43/65计数。见[依赖与执行边界](../support/evidence/a-embedding-native-flash-readiness-20261215.md)。
+
+Embedding Native原例267216.0已在qh04单4090完整通过437微步/110更新及22份checkpoint读回，392个优化器计数每次保存均匹配global_step，实际BF16Flash前后向已核验，独立审计与传输SHA均通过。仅Native侧L1/L3，Jittor完整原例及L2/L4仍缺；326秒与峰值allocated约1.293GiB仅供排程，43/65计数不变。见[Native完整训练证据](../support/evidence/a-embedding-native-original-267216-20261216.md)。
+
+Embedding候选268858.0/268911.0均在预检失败、未进入原训练；已定位旧私有C9缺少真实GQA反向所需sum_out，改复用干净公开cuda9896a644。269015.0在qh17/单4090运行的快照不计通过；Native267216.0继续复用，43/65不变。见[失败与恢复原件](../support/evidence/a-embedding-candidate-original-recovery-20261216.md)。
+
+Embedding原例269015.0现已在qh17/单4090通过Jittor L1/L3：437微步、110更新、22份完整保存读回，392个优化器计数在各保存步完全达到原global_step；392份FP32 adapter每份均变化，真实BF16Flash前后向、fallback0和独立终态/运输SHA核验通过。复用Native267216.0；L2/L4仍未授，43/65不变。公开cuda9896a644修复已复用，旧失败保留；冷耗时与allocator峰值仅排程。见[原例验收](../support/evidence/a-embedding-candidate-original-269015-20261216.md)。
+
+ModernBERT 原例 269473.0 在单张 4090 上通过 Jittor L1/L3。完整执行 990 微步、248 次 Trainer 更新、5 份保存读回及 20 条 CUDA 推理，复用 Native263929.0。L2/L4 待验收。 [Evidence](../support/evidence/a-modernbert-original-269473-20261216.md).
 
 <a id="unit-execution-utils"></a>
 
 #### 工具计算
 
-上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py`。
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/utils/test_assemble_teacher_topk_logprobs.py; tests/utils/test_max_reserved_memory.py; tests/utils/test_multi_teacher.py; tests/utils/test_teacher_advantage.py; tests/utils/test_torch_utils.py`。
 
-选定 CPU/主机：7；CUDA L1/L2/L3/L4：5/5/0/5。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2)。原始日志仓外留存；源码链接单独不构成执行证据。
+选定 CPU/主机：8；CUDA L1/L2/L3/L4：14/9/0/5。原始 Jittor/原生批次：[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu); [Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208), [PyTorch c-streaming4-native-nccl2-261025 · 4/0/0](#execution-c-streaming4-native-nccl2-261025), [Jittor c-streaming4-candidate-nccl2-262370 · 4/0/0](#execution-c-streaming4-candidate-nccl2-262370)。原始日志仓外留存；源码链接单独不构成执行证据。
 
+这四个原例分别为 `TestPacked::test_single_sample`、`TestPacked::test_two_samples`、`TestNonPacked::test_no_offset`、`TestNonPacked::test_with_offsets`（均属于 `tests/utils/test_assemble_teacher_topk_logprobs.py`，固定测试源码 SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`）。每项显式传入 `torch.device('cpu')`，仅断言至多两条样本、序列长度至多 9 的合成 top-k 值、索引和填充；原生 PyTorch 与 Jittor（[CPU 历史 Step 证据](../support/evidence/c-topk4-cpu-reference-20261208.json)） 的四项官方原例均通过，独立 CPU 对照涵盖 8 个输出张量、106 个标量及 `-Inf` mask。按[测试规则](testing.md#cuda-acceptance-v2)中同步真实规模速度、峰值内存和阈值的 L4 性能口径，四项**逐项 L4 不适用**，原例没有性能要求或性能主张；这不是性能测试通过，也不增加 CUDA 计数。两批作业虽各分配一张 GPU，原测试实际设备仍为 CPU。原始报告 SHA-256：PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`，Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`；源码/口径逐项审计仓外留存。
 
-这四个原例分别为 `TestPacked::test_single_sample`、`TestPacked::test_two_samples`、`TestNonPacked::test_no_offset`、`TestNonPacked::test_with_offsets`（均属于 `tests/utils/test_assemble_teacher_topk_logprobs.py`，固定测试源码 SHA-256 `d3bbc1696aef7a8eff5bf87f83c1b45cd778b55e29e3c26957874c9fc84664ba`）。每项显式传入 `torch.device('cpu')`，仅断言至多两条样本、序列长度至多 9 的合成 top-k 值、索引和填充；原生 PyTorch Step `190689.58` 与 Jittor Step `190689.59` 的四项官方原例均通过，独立 CPU 对照涵盖 8 个输出张量、106 个标量及 `-Inf` mask。按[测试规则](testing.md#cuda-acceptance-v2)中同步真实规模速度、峰值内存和阈值的 L4 性能口径，四项**逐项 L4 不适用**，原例没有性能要求或性能主张；这不是性能测试通过，也不增加 CUDA 计数。两批作业虽各分配一张 GPU，原测试实际设备仍为 CPU。原始报告 SHA-256：PyTorch `dff6cc735ea9880de6b06e3be0bb51c00ef93bf494c8ab02f2828c3bbbb7707c`，Jittor `24eb0f0c616cdc7c4e3aca983bc5f6a428354c7b9618d4267871613414efa1dc`；源码/口径逐项审计仓外留存。
+<a id="c-host63-reaudit-20261213"></a>
+
+C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分支已验。59项不代表API/库硬件CPU-only，也不以默认CPU排除GPU。Native261025.1复用，candidate262370.1（两张独立4090）原四例每rank4/4、40次原barrier通过；candidate实际CUDAint32[1]标记归约后为[1]、零fallback、精确NO_BUILD缓存。旧CPU63通过及全部失败原件保留，R7-R10失败不改记通过。限定JT_MPI=0、Slurm allow-task-sharing、私有cwd/project-root及原find_spec(vllm)=None；此前home扫描误纳外部jittor_vllm.egg-info所致可选依赖污染以任务目录边界修正，无core源码变更。Socket路径禁P2P/IB/SHM，不声称默认SHM、默认安装或整库支持。仅4原ID从C.host移至CUDA，C59/39；unique仍214，L1 140→144，L2/L3/L4不新增，执行86→88（两批各4unique，不将2rank8calls计8unique）。此前pending为dated历史，当前四GPU缺项已验；下游发布以包含本证据的main提交为准。见[63项审查](../support/evidence/c-host63-reaudit-20261213.md)、[中文简表](../support/evidence/c-host63-reaudit-20261213.checklist.zh.md)与[真实GPU证据](../support/evidence/c-streaming4-nccl2-262370.md)。
+
+<a id="unit-execution-tuners"></a>
+
+#### 适配器前向
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/tuners/test_swift_base.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：20/20/0/0。原始 Jittor/原生批次：[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208)。原始日志仓外留存；源码链接单独不构成执行证据。
+
+<a id="unit-execution-cls_alignment"></a>
+
+#### 分类训练对齐
+
+上游 Swift 源码：[ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2)；官方测试范围：`tests/test_align/test_cls.py`。
+
+选定 CPU/主机：0；CUDA L1/L2/L3/L4：1/0/1/0。原始 Jittor/原生批次：[PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211)。原始日志仓外留存；源码链接单独不构成执行证据。
+
+原例完整L1复用254195.2/253452.0；第四配置255394.2只补缺失保存阶段及其两组200条推理。四配置共448更新、2,316项保存状态观察核对；仅原训练/保存/checkpoint推理范围L3通过。一个BF16 bias尾段位模式未变单列，不授L2、续训、RNG恢复、Torch互操作或默认安装；完整节点计数不变。见[完整证据](../support/evidence/b-cls-alignment-original-l1-20261211.md)。
 
 <a id="unit-execution-c-host11"></a>
 
@@ -306,6 +838,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full)
 
+
+<a id="cuda-4090-examples-train-full"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/full/qwen2_5_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/qwen2_5_32b.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | 原并行配置需调整 | Qwen2.5-7B-Instruct BF16 全参，原单卡即使只计权重和 BF16 梯度也超过 24 GiB。需改为多卡分片后预检。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -351,6 +893,28 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## GRPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo)
+
+
+<a id="cuda-4090-examples-train-grpo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/external/grpo_32b_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_32b_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/grpo/external/grpo_7b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/grpo_7b.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/external/moe_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/moe_full.sh) | 原并行配置需调整 | Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。 |
+| [`examples/train/grpo/external/moe_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/external/moe_lora.sh) | 原并行配置需调整 | Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。外置 rollout 示例单卡加载。训练卡与推理卡必须重新分配。 |
+| [`examples/train/grpo/internal/moe_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/moe_full.sh) | 原并行配置需调整 | Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。 |
+| [`examples/train/grpo/internal/moe_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/moe_lora.sh) | 原并行配置需调整 | Qwen3-30B-A3B 的未量化 BF16 rollout 权重约 56 GiB。原 colocate rollout 为 TP=2，每卡仅权重约 28 GiB。提高 TP 后还需重算引擎预算。 |
+| [`examples/train/grpo/internal/vllm_72b_4gpu.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_72b_4gpu.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 55%，需增大 TP 并重算预算。 |
+| [`examples/train/grpo/internal/vllm_lora_qwenvl72b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/vllm_lora_qwenvl72b.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 134 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 50%，需增大 TP 并重算预算。 |
+| [`examples/train/grpo/multi_node/Qwen2_5_32B_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/Qwen2_5_32B_full.sh) | 硬件资源不足 | Qwen2.5-32B BF16 全参 + ZeRO-3，无卸载。按 Adam 的 FP32 一阶、二阶矩计算，仅优化器矩就约 238 GiB，超过 8 卡总显存。 |
+| [`examples/train/grpo/multi_node/colocate_multi_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node1.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/multi_node/colocate_multi_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/colocate_multi_node2.sh) | 硬件资源不足 | Qwen2.5-Math-7B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/grpo/multi_node/server_multi_node.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/server_multi_node.sh) | 多机资源待确认 | 原部署包含两个 rollout 节点和两个训练节点，共 16 卡。需确认能否在 8 卡内重新分配两类进程并保留多机通信。 |
+| [`examples/train/grpo/multi_node/train_dlc.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/multi_node/train_dlc.sh) | 多机资源待确认 | 原多机布局每节点 8 卡。需确认 DLC 能否按更少的每节点卡数联合分配，且 rollout 张量并行仍为 4。 |
+| [`examples/train/on_policy_distillation.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/on_policy_distillation.sh) | 硬件资源不足 | Qwen3-8B-Base BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 26.1 GiB，还未计梯度。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -420,6 +984,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## PPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo)
+
+
+<a id="cuda-4090-examples-train-rlhf-ppo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/rlhf/ppo/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/full.sh) | 硬件资源不足 | Swift 同时训练 8B 策略和由奖励 checkpoint 初始化的 8B 价值模型。两者的 BF16 权重、梯度、FP32 主权重及 Adam 矩保守估算已约 238 GiB，尚未计冻结的参考模型和奖励模型。 |
+| [`examples/train/rlhf/ppo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/lora.sh) | 硬件资源不足 | 策略和价值模型各约 8B BF16，ZeRO-2 下两份完整底座同卡约 30 GiB，未计冻结奖励模型。需要共享底座或 ZeRO-3 等能分片权重的方案。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -529,6 +1103,15 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## vLLM 推理
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm)
+
+
+<a id="cuda-4090-examples-infer-vllm"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/infer/vllm/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/vllm/mtp.sh) | 原并行配置需调整 | 原 vLLM TP=4，完整 BF16 权重约 149 GiB，分到每卡仍超过 24 GiB。原引擎预算为单卡显存的 90%，需增大 TP 并重算预算。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -862,6 +1445,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 ## SGLang 推理
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang)
+
+
+<a id="cuda-4090-examples-infer-sglang"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/infer/sglang/distill_qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/distill_qwen3_235b.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
+| [`examples/infer/sglang/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/sglang/mtp.sh) | 硬件资源不足 | [GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 为 106B。原 SGLang MTP 命令未量化或卸载，BF16 权重约 197.4 GiB，超出八卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1656,6 +2249,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset)
 
+
+<a id="cuda-4090-examples-train-cached-dataset"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/cached_dataset/dpo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/dpo.sh) | 硬件资源不足 | 缓存阶段之后，Megatron 用 Qwen3-VL-30B 做全参 DPO。训练权重、独立参考权重、FP32 梯度缓冲及未卸载的 Adam 状态同时占用 GPU，超过 8 卡。 |
+| [`examples/train/cached_dataset/vlm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/cached_dataset/vlm.sh) | 硬件资源不足 | 仅 [Omni 文本配置](https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/config.json) 的 28 层及两套词表矩阵已约 7.6B。八卡 ZeRO-2 每 rank 的 BF16 权重加分片 FP32 主权重/Adam 矩约 24.8 GiB，尚未计视觉音频权重和梯度。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2077,6 +2680,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/flash_attention_3)
 
+
+<a id="cuda-4090-examples-train-flash-attention-3"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/flash_attention_3/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/flash_attention_3/transformers.sh) | 硬件资源不足 | 原命令显式选择 FlashAttention 3，需要 Hopper。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2112,6 +2724,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## MoE 模型训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe)
+
+
+<a id="cuda-4090-examples-train-moe"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/moe/llama4.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe/llama4.sh) | 硬件资源不足 | Llama 4 Scout BF16 LoRA + ZeRO-3，无参数卸载。约 109B 总参数，仅 BF16 权重约 203 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3446,6 +4067,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh)
 
+
+<a id="cuda-4090-examples-train-grpo-internal-fipo-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/internal/fipo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/fipo.sh) | 运行时长资源不足 | 官方配方对约 7.24 万条 NuminaMath-TIR 做一轮训练，单卡 rollout，两卡序列并行，生成上限 4096。按每题 8 个候选计算，单卡 rollout 需在 48 小时内持续生成约 3.35 个候选/秒，还要留出训练、保存和动态重采样时间。按现有吞吐证据预估超预算，未提交运行。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3471,6 +4101,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## REAL 训练
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh)
+
+
+<a id="cuda-4090-examples-train-grpo-internal-real-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/grpo/internal/real.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/real.sh) | 运行时长资源不足 | 完整官方训练为 2500 步。RTX 4090 三卡实测约 2.7 分钟/步，预计仍需约 103 小时有效训练，超出 48 小时预算。见 [REAL 实测与暂停记录](cuda-evidence/real-4090-run.md)。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3521,6 +4160,22 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node)
 
+
+<a id="cuda-4090-examples-train-multi-node"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/train/multi-node/accelerate/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/accelerate/train_node1.sh) | 多机资源待确认 | 2 节点 × 4 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/accelerate/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/accelerate/train_node2.sh) | 多机资源待确认 | 2 节点 × 4 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/deepspeed/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/deepspeed/train.sh) | 多机资源待确认 | 原 hostfile 配置 2 节点 × 2 卡，需确认联合分配和节点间通信。 |
+| [`examples/train/multi-node/dlc/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/dlc/train.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/swift/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/swift/train_node1.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/swift/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/swift/train_node2.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/torchrun/train_node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/torchrun/train_node1.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+| [`examples/train/multi-node/torchrun/train_node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multi-node/torchrun/train_node2.sh) | 硬件资源不足 | Qwen2.5-7B-Instruct BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 24.8 GiB，还未计梯度。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3547,6 +4202,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron)
 
+
+<a id="cuda-4090-examples-megatron"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/multi-node/node1.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multi-node/node1.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
+| [`examples/megatron/multi-node/node2.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multi-node/node2.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3559,6 +4224,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron 稠密模型训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense)
+
+
+<a id="cuda-4090-examples-megatron-dense"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/dense/72b_offload.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense/72b_offload.sh) | 硬件资源不足 | Qwen2.5-72B 全参。CPU 接管优化器状态，GPU 仍持有 BF16 权重和梯度缓冲。即使都按 2 字节计也约 268 GiB。 |
+| [`examples/megatron/dense/qwen3_32b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/dense/qwen3_32b.sh) | 硬件资源不足 | Qwen3-32B Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 238 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3599,6 +4274,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8)
 
+
+<a id="cuda-4090-examples-megatron-fp8"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/fp8/benchmark.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/benchmark.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/llm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/llm.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/lora.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/quant.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/quant.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/megatron/fp8/vlm.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/fp8/vlm.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3625,6 +4313,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora)
 
+
+<a id="cuda-4090-examples-megatron-lora"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/lora/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/mtp.sh) | 硬件资源不足 | [GLM-4.5-Air](https://huggingface.co/zai-org/GLM-4.5-Air) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。 |
+| [`examples/megatron/lora/qwen3_235b.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/lora/qwen3_235b.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3638,6 +4336,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/mcore_bridge)
 
+
+<a id="cuda-4090-examples-megatron-mcore-bridge"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/mcore_bridge/full/moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/mcore_bridge/full/moe.sh) | 硬件资源不足 | Qwen3-30B-A3B-Instruct-2507 Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3650,6 +4357,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron MoE 训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe)
+
+
+<a id="cuda-4090-examples-megatron-moe"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/moe/deepseek_v3.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe/deepseek_v3.sh) | 硬件资源不足 | Moonlight-16B-A3B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 238 GiB。 |
+| [`examples/megatron/moe/qwen3_moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/moe/qwen3_moe.sh) | 硬件资源不足 | Qwen3-30B-A3B-Base Megatron 全参训练，默认 Adam，无优化器卸载。仅两份 FP32 Adam 矩约 224 GiB，超过 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3702,6 +4419,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron DPO 偏好优化
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/rlhf/dpo)
+
+
+<a id="cuda-4090-examples-megatron-rlhf-dpo"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/multimodal/moe/full_dpo_offload.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/multimodal/moe/full_dpo_offload.sh) | 硬件资源不足 | InternVL3.5-30B 全参 DPO 同时加载策略和参考模型，视觉与对齐层冻结。未卸载的语言模型 Adam 状态加上策略、梯度缓冲及独立参考权重，超过 8 卡预算。 |
+| [`examples/megatron/rlhf/dpo/moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/rlhf/dpo/moe.sh) | 硬件资源不足 | Qwen3-30B 全参 DPO。训练权重、FP32 梯度缓冲及独立参考权重约 224 GiB，即使优化器全部卸载也超限。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3793,6 +4520,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Megatron 对话微调
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/base_to_chat.sh)
+
+
+<a id="cuda-4090-examples-megatron-base-to-chat-sh"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/base_to_chat.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/base_to_chat.sh) | 硬件资源不足 | Qwen2.5-14B Megatron 全参 Adam，无卸载。即使梯度按 BF16 计，权重、梯度、FP32 主权重及优化器矩合计至少约 209 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3886,7 +4622,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2.5-VL-7B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [训练与独立重载验收](cuda-evidence/grounding-notebook-training-cuda.md) · [原公开 adapter 推理验收](cuda-evidence/grounding-notebook-cuda.md) | 各阶段单张 RTX 4090。原训练完成 124 步，独立进程重载最终 adapter，完成验证集 20 条推理和绘框。原公开 adapter 另有验收证据。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -3899,15 +4635,31 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen2-VL-2B-Instruct BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [文字识别 Notebook CUDA 验收证据](cuda-evidence/ocr-notebook-cuda.md) | 训练和推理分别使用单张 RTX 4090。完成原 LaTeX OCR 划分的一轮训练，独立进程重载最终检查点并完成 Notebook 十条预测。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/notebook/qwen2vl-ocr/ocr-sft.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2vl-ocr/ocr-sft.ipynb) | [已验证](cuda-evidence/ocr-notebook-cuda.md) |
+| [`examples/notebook/qwen2vl-ocr/infer.ipynb`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/notebook/qwen2vl-ocr/infer.ipynb) | [已验证](cuda-evidence/ocr-notebook-cuda.md) |
 <a id="examples-megatron-benchmark"></a>
 
 ## Megatron 训练测速
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/benchmark)
+
+
+<a id="cuda-4090-examples-megatron-benchmark"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/megatron/benchmark/deepspeed.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/megatron/benchmark/deepspeed.sh) | 硬件资源不足 | Qwen2.5-14B BF16 全参 ZeRO-2，无卸载。8 卡时，每卡完整低精度权重加 FP32 主权重和 Adam 矩分片就约 45.6 GiB，还未计梯度。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3925,9 +4677,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | DeepSeek-OCR BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [DeepSeek-OCR CUDA 验收证据](cuda-evidence/deepseek-ocr-official-cuda.md) | 覆盖记录中的训练及底模推理配置。训练完成 1,249 次更新和 25 次评估。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | DeepSeek-OCR BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-models-deepseek-ocr) |
 
 <a id="examples-models-deepseek-vl2"></a>
 
@@ -3980,6 +4742,17 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4)
 
+
+<a id="cuda-4090-examples-models-gemma4"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/gemma4/diffusion_gemma.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/diffusion_gemma.sh) | 硬件资源不足 | [DiffusionGemma](https://huggingface.co/google/diffusiongemma-26B-A4B-it)共 25.2B 参数。ZeRO-2 在每卡保留完整 BF16 底座，约 46.9 GiB/卡。 |
+| [`examples/models/gemma4/gemma4_unified.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/gemma4_unified.sh) | 硬件资源不足 | Gemma 4 Unified 约 11.95B 参数，音视频输入使用轻量投影。原 Megatron 全参 Adam 配方无卸载，FP32 梯度缓冲、主权重、Adam 矩和 BF16 权重合计约 200 GiB。 |
+| [`examples/models/gemma4/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/gemma4/mcore.sh) | 硬件资源不足 | Gemma 4 26B A4B 约 25.2B 总参数。冻结约 0.55B 的视觉编码器后，语言模型仍进行全参 Adam 更新，无卸载，仅两份 FP32 优化器矩和 BF16 权重就超过八卡预算。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3992,6 +4765,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## GLM-4.6V 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v)
+
+
+<a id="cuda-4090-examples-models-glm-4-6v"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/glm-4.6v/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/glm-4.6v/mcore.sh) | 硬件资源不足 | [GLM-4.6V](https://huggingface.co/zai-org/GLM-4.6V) 共 106B 参数。Megatron LoRA 使用未量化 BF16 底座，权重约 197.4 GiB，已超 8 卡总显存。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4066,7 +4848,7 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | InternVL3-8B BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [训练和重载证据](cuda-evidence/internvl3-8b-training.md) | 选定配置按其证据所登记的 Jittor/compat/Swift 版本通过；仅覆盖登记范围，不表示整套 L1–L4 或集成包全量通过。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 
@@ -4089,6 +4871,15 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4)
 
+
+<a id="cuda-4090-examples-models-llama4"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/llama4/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/llama4/mcore.sh) | 硬件资源不足 | Llama 4 Scout LoRA 的底座仍须加载约 109B 总参数。原 Megatron 配方无参数卸载或量化，BF16 权重约 203 GiB。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -4105,15 +4896,56 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | MiniCPM-V-4.6 BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [MiniCPM-V CUDA 验收证据](cuda-evidence/minicpmv-official-cuda.md) | 单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/minicpmv/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/minicpmv/train.sh) | [已验证](cuda-evidence/minicpmv-official-cuda.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `minicpmv-official-cuda` | OpenBMB/MiniCPM-V-4.6, 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条, 单张 RTX 4090，BF16 LoRA, Swift ff512877，Transformers 5.7.0，PEFT 0.18.1，任务局部 Jittor 2.0.2 | 独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估 | 单卡训练流程、按步指标对照、评估及 checkpoint 恢复; 第 100 步恢复后使用专用 CUDA 深度卷积，覆盖登记配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `minicpmv-official-cuda` | 固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验 | 完成 1,250 次更新和 25 次评估，372 个 LoRA 张量发生有限且非零的变化，后端回退为零; [批次摘要](#adaptation-execution-minicpmv-official-cuda) |
+
+<a id="adaptation-execution-minicpmv-official-cuda"></a>
+
+### 选定适配批次：minicpmv-official-cuda
+
+实际选定结果：完成 1,250 次更新和 25 次评估，372 个 LoRA 张量发生有限且非零的变化，后端回退为零. 单卡训练流程、按步指标对照、评估及 checkpoint 恢复.
+
+配置：OpenBMB/MiniCPM-V-4.6; 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条; 单张 RTX 4090，BF16 LoRA; Swift ff512877，Transformers 5.7.0，PEFT 0.18.1，任务局部 Jittor 2.0.2.
+
+对照与容差：独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估.
+
+实际工具 / 命令边界：固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验.
+
+限制：第 100 步恢复后使用专用 CUDA 深度卷积，覆盖登记配置.
+
+[本地限定证据](cuda-evidence/minicpmv-official-cuda.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-nemotron"></a>
 
 ## Nemotron 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/nemotron)
+
+
+<a id="cuda-4090-examples-models-nemotron"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/nemotron/lora_sft_hf.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/nemotron/lora_sft_hf.sh) | 硬件资源不足 | 30B BF16 LoRA + ZeRO-2。完整权重在每个 rank 复制，每卡仅底座权重约 56 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4131,9 +4963,41 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Ovis2.5-2B BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [Ovis2 CUDA 验收证据](cuda-evidence/ovis2-official-cuda.md) | 单张 RTX 4090，官方 BF16 LoRA 配置，1,250 次更新和 25 次评估。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/ovis2/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/ovis2/train.sh) | [已验证](cuda-evidence/ovis2-official-cuda.md) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| `ovis2-official-cuda` | AIDC-AI/Ovis2.5-2B, 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条, 单张 RTX 4090，BF16 LoRA, Swift ff512877，Transformers 4.51.3，任务局部 Jittor 2.0.2 | 独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估 | 单卡训练流程、按步指标对照、评估及 checkpoint 保存; 冻结视觉塔逐图执行，保留原 FlashAttention 与 padding-free 配置 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| `ovis2-official-cuda` | 固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验 | 完成 1,250 次更新和 25 次评估，392 个 LoRA 张量发生有限且非零的变化，后端回退为零; [批次摘要](#adaptation-execution-ovis2-official-cuda) |
+
+<a id="adaptation-execution-ovis2-official-cuda"></a>
+
+### 选定适配批次：ovis2-official-cuda
+
+实际选定结果：完成 1,250 次更新和 25 次评估，392 个 LoRA 张量发生有限且非零的变化，后端回退为零. 单卡训练流程、按步指标对照、评估及 checkpoint 保存.
+
+配置：AIDC-AI/Ovis2.5-2B; 官方 LaTeX OCR 手写子集，训练 19,987 条、评估 13 条; 单张 RTX 4090，BF16 LoRA; Swift ff512877，Transformers 4.51.3，任务局部 Jittor 2.0.2.
+
+对照与容差：独立原生 PyTorch CUDA 同任务整轮训练及 25 次评估.
+
+实际工具 / 命令边界：固定版本 train.sh、运行时审计、按步对照和 checkpoint 校验.
+
+限制：冻结视觉塔逐图执行，保留原 FlashAttention 与 padding-free 配置.
+
+[本地限定证据](cuda-evidence/ovis2-official-cuda.json). 原始运行日志仓外留存；源码或旧版链接只提供来源，不替代运行原件。
 
 <a id="examples-models-paddle-ocr"></a>
 
@@ -4185,6 +5049,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5)
 
+
+<a id="cuda-4090-examples-models-qwen3-5"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_5/fp8.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/fp8.sh) | 硬件资源不足 | Transformer Engine 的 FP8 blockwise 配方要求 Hopper 或更新架构。 |
+| [`examples/models/qwen3_5/packing.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_5/packing.sh) | 硬件资源不足 | Qwen3.5-35B 全参训练保留 BF16 底座、FP32 梯度缓冲，以及未卸载的约 36% Adam 状态。冻结视觉组件后仍超过 8 卡总显存。 |
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -4197,6 +5071,16 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## Qwen3-Next 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next)
+
+
+<a id="cuda-4090-examples-models-qwen3-next"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_next/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mcore.sh) | 原并行配置需调整 | [模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。 |
+| [`examples/models/qwen3_next/mtp.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_next/mtp.sh) | 原并行配置需调整 | [模型配置](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct/blob/main/config.json)中 48 层、每层 512 个专家，专家权重的 BF16 存储约 144 GiB。原 EP=4、专家 TP=1 时每卡至少 36 GiB，增加数据并行副本不会缩小专家分片。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4227,15 +5111,44 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
-| NVIDIA / CUDA | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+| NVIDIA / CUDA | Qwen3-TTS-12Hz-1.7B-Base BF16; [Swift 源码版本](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2) | 已验证 · 1 配置 | [Qwen3-TTS CUDA 验收证据](cuda-evidence/qwen3-tts-official-cuda.md) | 双 RTX 4090 完成 103 次 BF16 全参更新和最终检查点合成。音频 codec 另在关闭 cuDNN TF32 的配置下对照。 |
 | AMD / ROCm | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
 | Ascend | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
+
+
+已公开的选定入口证据（各自仅限链接中的配置）：
+
+| 官方入口 | 已公开结果 |
+|---|---|
+| [`examples/models/qwen3_tts/prepare_data.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_tts/prepare_data.py) | [已验证](cuda-evidence/qwen3-tts-official-cuda.md#audio-encoding) |
+| [`examples/models/qwen3_tts/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_tts/train.sh) | [已验证](cuda-evidence/qwen3-tts-official-cuda.md#full-fine-tuning) |
+| [`examples/models/qwen3_tts/infer.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_tts/infer.py) | [已验证](cuda-evidence/qwen3-tts-official-cuda.md#checkpoint-synthesis) |
+已选配置：
+
+| 配置 | 模型 / 输入 / 精度 / 版本 | 对照 / 容差 | 范围与限制 |
+|---|---|---|---|
+| NVIDIA / CUDA | Qwen3-TTS-12Hz-1.7B-Base BF16; 输入与实跑软件身份待补 | 独立对照及容差待补 | 仅所登记源码版本的选定配置；整套 L1–L4 与集成包全量未验收 |
+
+| 配置 | 实际工具 / 命令 | 结果与证据 |
+|---|---|---|
+| 旧版选定记录 | 实际工具、nodeid 与完整命令待补 | [固定旧版公开章节](https://github.com/JittorEcosystem/jittor-ms-swift/blob/c8517d65cdc47284eee86c89cbb06a353071625f/docs/validation.md#examples-models-qwen3-tts) |
 
 <a id="examples-models-qwen3-vl"></a>
 
 ## Qwen3-VL 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl)
+
+
+<a id="cuda-4090-examples-models-qwen3-vl"></a>
+
+### RTX 4090 原配置限制
+
+| 官方脚本 | RTX 4090 × ≤8 | 原因 |
+|---|---|---|
+| [`examples/models/qwen3_vl/mcore.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
+| [`examples/models/qwen3_vl/mcore_full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/mcore_full.sh) | 硬件资源不足 | 30B 级 BF16 全参训练，Adam 仅卸载 20%。以 30B 估算，权重加留在 GPU 的两份 FP32 Adam 矩约 235 GiB，超过 8 卡总显存。 |
+| [`examples/models/qwen3_vl/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/qwen3_vl/transformers.sh) | 硬件资源不足 | 235B 未量化权重按 BF16 约 438 GiB。原配方无参数卸载，超过 8 卡合计约 192 GiB。 |
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -6161,6 +7074,869 @@ fallback 数值为原父进程探针；工作器内张量驻留须另核原始 t
 原任务启动脚本：`run_oracle_transformers_engine_placement_v2.sh`。任务局部启动脚本未纳入本公开仓库。
 
 命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-gptq-native-original"></a>
+
+### 独立 PyTorch · gptq-native-original
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA CUDA, one GPU | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/llm/test_template.py::TestTemplate::test_template`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/llm/test_template.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+$ORACLE_PY -m pytest -q -s -p gptq_template_native_resolver "$SWIFT/tests/llm/test_template.py::TestTemplate::test_template" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`task-local GPU wrapper (unpublished)`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-gptq-jittor-original"></a>
+
+### Jittor · gptq-jittor-original
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA CUDA, one GPU | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+[Reviewed Jittor source repair](https://github.com/King-Wood-Shen/jittor/commit/700275e2933608dc3da6fbd6bbee648c4baf5a1d).
+
+精确公开模型 Qwen/Qwen2.5-3B-Instruct-GPTQ-Int4 修订 d7fdadddc1f49d915647a33696a10023602b528e；252 个量化层、74 个参数和 1117 个 buffer 实际驻留 CUDA。原例四条回复与独立原生原例一致，五次框架 fallback 检查均为零。AutoGPTQ 可选编译 CUDA 核不可用；逐元素 logits L2 与同步 L4 尚待验收。
+
+实际收集的完整官方 nodeid：
+
+- [`tests/llm/test_template.py::TestTemplate::test_template`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/llm/test_template.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+$CANDIDATE_PY -m pytest -q -s -p gptq_template_candidate_resolver "$SWIFT/tests/llm/test_template.py::TestTemplate::test_template" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`task-local GPU wrapper (unpublished)`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-find-sub-module-no-build-failure"></a>
+
+### Jittor · c-find-sub-module-no-build-failure
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 0 | 0 | 0 | 0 | 0 | 1 | 未检测 |
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+失败边界：首次 Jittor 运行在原节点收集前因精确核心未缓存而触发 BuildNotAllowed；后续 CPU 复测另行保留。
+
+未收集到官方节点；原收集失败保留。
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module" --output "$EVIDENCE/find-sub-module-no-build/official.json"
+```
+
+原任务启动脚本：`run_missing_jittor_no_build.sh`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-find-sub-module-native-cpu"></a>
+
+### 独立 PyTorch · c-find-sub-module-native-cpu
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_torch_utils.py)
+
+现存运行器无法独立还原当时实跑命令。
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：现存运行器不能独立还原历史原命令；此处仅列仓内复现入口.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-find-sub-module-jittor-cpu"></a>
+
+### Jittor · c-find-sub-module-jittor-cpu
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CPU · x86_64 / x86_64 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_torch_utils.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" tools/run_upstream_tests.py --backend jittor --device cpu --node "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module" --output "$EVIDENCE/find-sub-module-cpu/official.json"
+```
+
+原任务启动脚本：`run_official_cpu_compute_gpu_alloc_20261206.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-topk4-torch-cuda-20261208"></a>
+
+### 独立 PyTorch · c-topk4-torch-cuda-20261208
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+PYTHONPATH="$PWD/tools" C_GPU_PLACEMENT_TRACE="$EVIDENCE/trace.jsonl" "$PY" tools/unit_topk4_cuda/run_gpu_fixture.py --backend torch --output "$EVIDENCE/official.json"
+```
+
+原任务启动脚本：`tools/unit_topk4_cuda/run_gpu_fixture.py`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-topk4-jittor-cuda-20261208"></a>
+
+### Jittor · c-topk4-jittor-cuda-20261208
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+- [`tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_assemble_teacher_topk_logprobs.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+PYTHONPATH="$PWD/tools" C_GPU_PLACEMENT_TRACE="$EVIDENCE/trace.jsonl" "$PY" tools/unit_topk4_cuda/run_gpu_fixture.py --backend jittor --output "$EVIDENCE/official.json"
+```
+
+原任务启动脚本：`tools/unit_topk4_cuda/run_gpu_fixture.py`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-swift-forward4-shared-init-torch-cuda-20261208"></a>
+
+### 独立 PyTorch · c-swift-forward4-shared-init-torch-cuda-20261208
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+PYTHONPATH="$PWD/tools:$PYTHONPATH" C_GPU_SHARED_INITIALIZATION_MODE=capture C_GPU_SHARED_INITIALIZATION_DIR="$SHARED_INIT" C_GPU_PLACEMENT_TRACE="$EVIDENCE/$CASE-placement.jsonl" "$PY" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend torch --node "tests/tuners/test_swift_base.py::TestSwift::$CASE" --output "$EVIDENCE/$CASE-official.json"
+```
+
+原任务启动脚本：`tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-swift-forward4-shared-init-jittor-cuda-20261208"></a>
+
+### Jittor · c-swift-forward4-shared-init-jittor-cuda-20261208
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+- [`tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_base.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+PYTHONPATH="$PWD/tools:$PYTHONPATH" C_GPU_SHARED_INITIALIZATION_MODE=replay C_GPU_SHARED_INITIALIZATION_DIR="$SHARED_INIT" C_GPU_PLACEMENT_TRACE="$EVIDENCE/$CASE-placement.jsonl" "$PY" tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py --backend jittor --node "tests/tuners/test_swift_base.py::TestSwift::$CASE" --output "$EVIDENCE/$CASE-official.json"
+```
+
+原任务启动脚本：`tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器及输出路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-math15b-original-torch-20261209"></a>
+
+### 独立 PyTorch · a-math15b-original-torch-20261209
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_qwen2_5_math`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/test_align/test_template/test_llm.py::test_qwen2_5_math" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-math15b-original-jittor-20261209"></a>
+
+### Jittor · a-math15b-original-jittor-20261209
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_qwen2_5_math`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/test_align/test_template/test_llm.py::test_qwen2_5_math" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-sdar-two-returns-jittor-cuda-20261210"></a>
+
+### Jittor · a-sdar-two-returns-jittor-cuda-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 2 | 2 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss" "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate" --junitxml="$EVIDENCE/jittor-junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-qwen3-4b-original-torch-20261210"></a>
+
+### 独立 PyTorch · a-qwen3-4b-original-torch-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_qwen3`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/test_align/test_template/test_llm.py::test_qwen3" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-qwen3-4b-original-jittor-20261210"></a>
+
+### Jittor · a-qwen3-4b-original-jittor-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_qwen3`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/test_align/test_template/test_llm.py::test_qwen3" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-sdar-three-returns-torch-cuda-20261210"></a>
+
+### 独立 PyTorch · a-sdar-three-returns-torch-cuda-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula" "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta" "tests/train/test_sdar_loss.py::test_metrics_keys_present" --junitxml="$EVIDENCE/native-junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-sdar-three-returns-jittor-cuda-20261210"></a>
+
+### Jittor · a-sdar-three-returns-jittor-cuda-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_metrics_keys_present`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula" "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta" "tests/train/test_sdar_loss.py::test_metrics_keys_present" --junitxml="$EVIDENCE/jittor-junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-sdar-beta-modes-returns-torch-cuda-20261210"></a>
+
+### 独立 PyTorch · a-sdar-beta-modes-returns-torch-cuda-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/train/test_sdar_loss.py::test_matches_reference_default_beta" "tests/train/test_sdar_loss.py::test_matches_reference_other_beta" "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference" --junitxml="$EVIDENCE/native-junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-sdar-beta-modes-returns-jittor-cuda-20261210"></a>
+
+### Jittor · a-sdar-beta-modes-returns-jittor-cuda-20261210
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 3 | 3 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sdar_loss.py::test_matches_reference_default_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_matches_reference_other_beta`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+- [`tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sdar_loss.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p "$LOCAL_WRAPPER" "tests/train/test_sdar_loss.py::test_matches_reference_default_beta" "tests/train/test_sdar_loss.py::test_matches_reference_other_beta" "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference" --junitxml="$EVIDENCE/jittor-junit.xml"
+```
+
+原任务启动脚本：未能还原。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-b-cls-align-native-original-20261211"></a>
+
+### 独立 PyTorch · b-cls-align-native-original-20261211
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_cls.py::test_llm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_cls.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -S "$LOCAL_WRAPPER"
+```
+
+原任务启动脚本：`$LOCAL_SLURM_SCRIPT`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-b-cls-align-jittor-original-20261211"></a>
+
+### Jittor · b-cls-align-jittor-original-20261211
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_cls.py::test_llm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_cls.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER"
+```
+
+原任务启动脚本：`$LOCAL_SLURM_SCRIPT`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-pt-original-matched-l2-258905"></a>
+
+### Jittor · c-pt-original-matched-l2-258905
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_pt.py::test_pretrain_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace "$UPSTREAM/tests/train/test_pt.py::test_pretrain_minimal" --junitxml="$EVIDENCE/PT-junit.xml"
+```
+
+原任务启动脚本：`release-route-gpu.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-sft-original-matched-l2-258905"></a>
+
+### Jittor · c-sft-original-matched-l2-258905
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_sft.py::test_lora_sft_minimal`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -m pytest -q -s -p lora_sft_minimal_exact_assets_20261209 -p matched_training_trace -p sft_inference_capture "$UPSTREAM/tests/train/test_sft.py::test_lora_sft_minimal" --junitxml="$EVIDENCE/SFT-junit.xml"
+```
+
+原任务启动脚本：`release-route-gpu.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-f-omni-audio-native-260902"></a>
+
+### 独立 PyTorch · f-omni-audio-native-260902
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 版本未记录; native PyTorch 2.13.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_audio.py::test_qwen2_5_omni`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_audio.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" "$LOCAL_WRAPPER"
+```
+
+原任务启动脚本：`run_qwen2p5_omni_audio_native_exact_shared_deps_v2.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-f-omni-audio-jittor-261041"></a>
+
+### Jittor · f-omni-audio-jittor-261041
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 版本未记录; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_audio.py::test_qwen2_5_omni`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_audio.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" "$LOCAL_WRAPPER"
+```
+
+原任务启动脚本：`run_qwen2p5_omni_audio_jittor_transpose_fix.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-streaming4-native-nccl2-261025"></a>
+
+### 独立 PyTorch · c-streaming4-native-nccl2-261025
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 2 × NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+timeout --signal=TERM --kill-after=30s 300s srun --job-name=c-streaming4-native-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --kill-on-bad-exit=1 --output="$EVIDENCE/native-rank-%t.log" "$ORACLE_PY" "$LOCAL_WRAPPER/run_streaming_rank.py"
+```
+
+原任务启动脚本：`streaming2rank.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-c-streaming4-candidate-nccl2-262370"></a>
+
+### Jittor · c-streaming4-candidate-nccl2-262370
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · 2 × NVIDIA GeForce RTX 4090 | 4 | 4 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+- [`tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/utils/test_multi_teacher.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+timeout --signal=TERM --kill-after=30s 480s srun --job-name=c-streaming4-jittor-nccl2 --nodes=1 --ntasks=2 --cpus-per-task=4 --gpus-per-task=1 --gpu-bind=single:1 --gres-flags=allow-task-sharing --kill-on-bad-exit=1 --output="$EVIDENCE/candidate-rank-%t.log" "$CANDIDATE_PY" -I -S "$LOCAL_WRAPPER/raw_rank_preflight.py"
+```
+
+原任务启动脚本：`streaming2rank.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-e-ernie-jittor-original-262373"></a>
+
+### Jittor · e-ernie-jittor-original-262373
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / 2.0.2, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/test_align/test_template/test_llm.py::test_ernie`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_llm.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+timeout --signal=TERM --kill-after=15s 25m "$CANDIDATE_PY" "$E_PRIVATE/ernie_jittor_candidate.py" --output "$EVIDENCE/official.json"
+```
+
+原任务启动脚本：`ernie_jittor_candidate.py`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-nemotron-supported-profile-original-262933"></a>
+
+### Jittor · a-nemotron-supported-profile-original-262933
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat None / None, torch API 2.0.2; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/llm/test_custom.py::TestCustom::test_custom_model`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/llm/test_custom.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -s -B -m pytest -q --rootdir="$SWIFT_SOURCE" -p no:cacheprovider -p nemo_supported_official_pytest_v4_20261214 "$SWIFT_SOURCE/tests/llm/test_custom.py::TestCustom::test_custom_model" --junitxml="$EVIDENCE/official/junit.xml"
+```
+
+原任务启动脚本：`run_nemo_supported_official_v4_20261214.sh`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-embedding-original-torch-20261216"></a>
+
+### 独立 PyTorch · a-embedding-original-torch-20261216
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 未检测 |
+
+实测软件：Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_embedding.py::test_embedding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_embedding.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$ORACLE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_embedding_native_original_20261215 "$SOURCE/tests/train/test_embedding.py::test_embedding" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`run_embedding_native_original_20261215.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-embedding-original-jittor-20261216"></a>
+
+### Jittor · a-embedding-original-jittor-20261216
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / None, torch API None; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_embedding.py::test_embedding`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_embedding.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_embedding_candidate_original_v3_20261216 "$SOURCE/tests/train/test_embedding.py::test_embedding" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`run_embedding_candidate_original_v3_20261216.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
+
+等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
+
+<a id="execution-a-modernbert-original-jittor-20261216"></a>
+
+### Jittor · a-modernbert-original-jittor-20261216
+
+| 设备 | 选定 | 通过 | 失败 | 跳过 | 收集错误 | 退出码 | fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | 0 → 0 |
+
+fallback 数值为原父进程探针；工作器内张量驻留须另核原始 trace，不能仅由此字段推断。
+
+实测软件：Swift 4.5.2; Jittor/compat 2.0.2 / None, torch API None; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+实际收集的完整官方 nodeid：
+
+- [`tests/train/test_cls.py::test_bert`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_cls.py)
+
+实跑 CLI（路径根改用变量；省略标准输出重定向）：
+
+```bash
+"$CANDIDATE_PY" -s -B -m pytest -q -s --rootdir="$SOURCE" -p no:cacheprovider -p observe_modernbert_candidate_original_v7_20261216 "$SOURCE/tests/train/test_cls.py::test_bert" --junitxml="$EVIDENCE/junit.xml"
+```
+
+原任务启动脚本：`run_modernbert_candidate_original_v7_20261216.sbatch`。任务局部启动脚本未纳入本公开仓库。
+
+命令来源：已核实实跑 CLI 参数；私有解释器、输出与包装器路径根改用变量，省略 shell 输出重定向.
 
 等级边界：此处仅为原始官方 pytest 结果。数值对照和性能另列；整行单测尚未验收。
 

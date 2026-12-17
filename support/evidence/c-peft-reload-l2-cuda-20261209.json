@@ -1,0 +1,1481 @@
+{
+  "node_id": "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft",
+  "passed": true,
+  "original_comparisons": 72,
+  "independent_operand_pairs": 144,
+  "rtol": 1e-05,
+  "atol": 1e-08,
+  "shared_initialization_sha256": "983d756bac22742dce9e441a2124d7e798a0a27e52dc1b7ab3e8bf8813a96e9b",
+  "max_abs_error": 0.0,
+  "comparisons": [
+    {
+      "key": "bert.encoder.layer.0.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.0.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.1.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.10.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.11.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.2.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.3.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.4.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.5.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.6.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.7.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.8.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.key.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.key.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.key.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.key.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.query.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.query.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.query.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.query.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.value.lora_A.default.weight",
+      "operand": "left",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.value.lora_A.default.weight",
+      "operand": "right",
+      "shape": [
+        8,
+        768
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.value.lora_B.default.weight",
+      "operand": "left",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "key": "bert.encoder.layer.9.attention.self.value.lora_B.default.weight",
+      "operand": "right",
+      "shape": [
+        768,
+        8
+      ],
+      "max_abs_error": 0.0,
+      "passed": true
+    }
+  ],
+  "actual_candidate_source": "c78fb259437ad0a6d1dcef35aa9b701aa3c60271",
+  "whole_C_goal_complete": false,
+  "evidence_hashes": {
+    "native": {
+      "test_lora_reload_by_peft-official.json": "3263ad9636520583669ab6011f71dc2c3b5f39f7c9f3d2e812fbf664e3b5ad3f",
+      "test_lora_reload_by_peft-placement.jsonl": "3407ae92479aebcc0bf1e050811695832557a1170f0dda9bd76ddf16a6fce159"
+    },
+    "candidate": {
+      "test_lora_reload_by_peft-official.json": "28ce0236fd3cf58d6b41d2b22fbf5310dba15ba4687c51f18dd360829c11deba",
+      "test_lora_reload_by_peft-placement.jsonl": "4ee4b241ef1281c0de54dff7c20f14b50773f024d8803dd703cbd3adb297c322"
+    }
+  },
+  "native_step": "249628.0",
+  "candidate_step": "249716.3",
+  "allocated_gpu_per_step": 1,
+  "hardware": "NVIDIA GeForce RTX 4090",
+  "candidate_fallback_before": 0,
+  "candidate_fallback_after": 0,
+  "declared_recipe_source": "2656f4954c50a72e751c86ab014083036d97bcd0",
+  "L1": "original setup/call/teardown passed on both CUDA backends; existing L1 reused",
+  "L2": "72 LoRA tensors;both original operands independently compared;all144 pairs exact",
+  "L3": "N/A original has no loss/backward/optimizer trajectory",
+  "L4": "N/A no original performance requirement",
+  "default_pin_acceptance": false,
+  "runtime_release": "PR3 Draft;remaining CUDA core/smoke gates in progress",
+  "tool_sha256": {
+    "run_gpu_fixture.py": "8b6f4e2f0faab607c5384631ca2f36c1bdf4ce688da75841d38e023537878d1c",
+    "compare_reload_l2.py": "d30a9b640daad1cbccdb946ac48635366196987084b25b10f5ecd168c46dbb78"
+  }
+}

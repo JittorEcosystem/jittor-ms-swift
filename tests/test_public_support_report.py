@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 31, 'L1': 51, 'L2': 45, 'L3': 0, 'L4': 15}
+        'cpu_host': 32, 'L1': 147, 'L2': 91, 'L3': 5, 'L4': 21}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -55,9 +55,36 @@ def test_official_unit_counts_do_not_include_example_configurations():
         scenario = '| Test scope | Selected nodes | Device record |' if english else '| 测试场景 | 选定节点数 | 设备记录 |'
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
-        assert first.count('<a id="unit-execution-') == 7
-        assert '| NVIDIA / CUDA | 51' in first
-        assert 'L1 51, L2 45, L3 0, L4 15' in first
+        assert first.count('<a id="unit-execution-') == 19
+        assert '| NVIDIA / CUDA | 147' in first
+        assert 'L1 147, L2 91, L3 5, L4 21' in first
+        summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
+        assert '| 634 | 228 | 120 | 108 | 147 | 91 | 5 | 21 |' in summary
+        assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
+        sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
+        assert f'(../support/evidence/{sync_file})' in first
+        ledger_file = 'unit-acceptance-ledger-20261209.en.md' if english else 'unit-acceptance-ledger-20261209.md'
+        matrix = report.support(registry, titles, lock, english)
+        unit_row = next(line for line in matrix.splitlines() if '](testing' in line and line.startswith('| ['))
+        _, task_cell, cuda_cell, *_ = unit_row.split('|')
+        assert 'CPU /' not in task_cell
+        assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
+        assert '120/634' in cuda_cell
+        assert 'L1 147 · L2 91 · L3 5 · L4 21' in cuda_cell
+        assert '228/634' in cuda_cell
+        assert cuda_cell.count('#fully-accepted-unit-tests') == 4
+        snapshot_suffix = '.en' if english else ''
+        assert f'(validation-status-20261213{snapshot_suffix}.md)' in cuda_cell
+        assert '#abc-unit-acceptance-20261209' not in unit_row
+        assert '#efg-unit-acceptance-20261209' not in unit_row
+        assert '#c-bf16-injection-l2-cuda-20261209' not in unit_row
+        assert '<a id="c-topk4-cuda-20261208"></a>' in first
+
+        assert f'(../support/{ledger_file}#abc-unit-acceptance)' in first
+        for test in ('test_eval_llm', 'test_internvl2', 'test_qwen2_5'):
+            assert any(row['nodeid'].endswith('::' + test) for row in registry['unit_tests']['additional_cuda_l1'])
+        assert '<a id="efg-unit-acceptance-20261209"></a>' in first
+        assert f'(../support/{ledger_file})' in first
         assert 'tests/infer/test_transformers_engine.py`<br>' in first
         assert 'tests/infer/test_infer_engine_limits.py`<br>' in first
         assert 'Qwen2-0.5B' in examples
@@ -65,7 +92,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
 
 def test_original_execution_batches_are_linked_and_not_added_to_coverage():
     data = report.load_records()
-    assert len(data['batches']) == 62
+    assert len(data['batches']) == 93
     assert len(data['performance']) == 4
     assert any(row['failed'] and row['exit_code'] == 1 for row in data['batches'])
     assert any(row['collection_errors'] and row['exit_code'] == 2 for row in data['batches'])
@@ -83,7 +110,7 @@ def test_original_execution_batches_are_linked_and_not_added_to_coverage():
 def test_adapted_batches_stay_inside_their_formal_task():
     registry, titles, lock = report.inputs()
     details = load_details(set(titles))
-    assert len(details) == 52
+    assert len(details) == 54
     assert any(row['id'] == 'deepseek-vl2-official-cuda' and row['device'] == 'cuda'
                and row['task'] == 'examples/models/deepseek_vl2' for row in details)
     assert {row['id'] for row in details
@@ -109,12 +136,20 @@ def test_adapted_batches_stay_inside_their_formal_task():
                 evidence = 'activation-cpu-offload-qwen3-8b' + ('.en.md' if english else '.md')
                 assert '(cuda-evidence/' + evidence + ')' in section
                 assert 'Verified · 1 configuration' in section if english else '已验证 · 1 配置' in section
-            elif row['id'] in {'deepseek-vl2-official-cuda', 'hunyuan-ocr-216655', 'paddleocr-vl16-215899', 'loss-scale-cuda', 'phi4-tuner-cuda', 'seq-cls-http-qwen2', 'seq-cls-official-qwen2', 'sampler-sample-qwen2', 'sampler-sample-official-231143', 'unsloth-official-231655', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'agent-deploy-214691', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-gptq-qwen25', 'quantize-gptq-reward', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text', 'eval-url-gsm8k-qwen25-l2', 'grounding-animal-qwen25-vl', 'eval-llm-gsm8k100-two-backends', 'transformers-bert-official-cuda', 'merge-lora-simpo-cpu', 'sglang-demo-201406', 'sglang-tp-201477', 'qwen3-reasoning-parser-201895'}:
+            elif row['id'] in {'ovis2-official-cuda', 'minicpmv-official-cuda', 'deepseek-vl2-official-cuda', 'hunyuan-ocr-216655', 'paddleocr-vl16-215899', 'loss-scale-cuda', 'phi4-tuner-cuda', 'seq-cls-http-qwen2', 'seq-cls-official-qwen2', 'sampler-sample-qwen2', 'sampler-sample-official-231143', 'unsloth-official-231655', 'app-qwen2-loopback', 'sampler-distill-qwen2-local', 'bert-deploy-local', 'agent-deploy-214691', 'quantize-bnb-qwen2-nf4', 'quantize-bnb-qwen25-nf4', 'quantize-gptqv2-qwen25', 'quantize-gptq-qwen25', 'quantize-gptq-reward', 'quantize-bert-bnb-nf4', 'quantize-bnb-reward-nf4', 'reranker-qwen3-text', 'reranker-qwen3-vl-visual', 'custom-qwen2-bounded', 'agent-demo-qwen25-direct', 'embedding-infer-qwen2-text', 'eval-url-gsm8k-qwen25-l2', 'grounding-animal-qwen25-vl', 'eval-llm-gsm8k100-two-backends', 'transformers-bert-official-cuda', 'merge-lora-simpo-cpu', 'sglang-demo-201406', 'sglang-tp-201477', 'qwen3-reasoning-parser-201895'}:
                 assert '[batch summary](#adaptation-execution-' + row['id'] + ')' in section if english else '[批次摘要](#adaptation-execution-' + row['id'] + ')' in section
                 if row['id'] in {'loss-scale-cuda', 'phi4-tuner-cuda'}:
                     assert row['task'].startswith('examples/train/plugins/')
                     assert '(' + row['source'] + ')' in section
                     assert '| CPU |' not in section
+                if row['id'] == 'minicpmv-official-cuda':
+                    assert row['task'] == report.MINICPMV_TASK and row['device'] == 'cuda'
+                    assert 'examples/models/minicpmv/train.sh' in section
+                    assert '(cuda-evidence/minicpmv-official-cuda.json)' in section
+                if row['id'] == 'ovis2-official-cuda':
+                    assert row['task'] == report.OVIS2_TASK and row['device'] == 'cuda'
+                    assert 'examples/models/ovis2/train.sh' in section
+                    assert '(cuda-evidence/ovis2-official-cuda.json)' in section
                 if row['id'] == 'deepseek-vl2-official-cuda':
                     assert 'examples/models/deepseek_vl2/train.sh' in section
                     assert '(cuda-evidence/deepseek-vl2-official-cuda.json)' in section
