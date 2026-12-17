@@ -417,6 +417,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_hunyuan",
         "evidence": "support/evidence/e-hunyuan4b-20261217.md"
+      },
+      {
+        "nodeid": "tests/app/test_app.py::test_llm",
+        "evidence": "support/evidence/g-app-llm-20261217.md"
       }
     ],
     "additional_cuda_l2": [
