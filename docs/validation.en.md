@@ -26,6 +26,16 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 [December 13 rerun status](validation-status-20261213.en.md)
 
+<a id="astra3-repaired-templates"></a>
+
+### Repaired CUDA templates
+
+These functional checks use separate Swift revisions and are excluded from pinned counts.
+
+- [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md)
+
+### Pinned test records
+
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |

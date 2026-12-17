@@ -26,6 +26,16 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [12 月 13 日复测进度](validation-status-20261213.md)
 
+<a id="astra3-repaired-templates"></a>
+
+### CUDA 模板修复配置
+
+下列功能验收各用独立 Swift 修复版本，固定版统计保持不变。
+
+- [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md)
+
+### 固定版本测试记录
+
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |

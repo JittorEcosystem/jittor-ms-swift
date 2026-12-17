@@ -449,6 +449,8 @@ def support(registry,titles,lock,english):
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
+    profile_label = 'Repaired templates (separate)' if english else '模板修复配置（单列）'
+    cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
@@ -615,6 +617,14 @@ def unit_lines(registry,lock,english):
     total['cpu_host']+=reviewed_c['selected_cpu_host_count']
     batches=load_records()['batches']
     lines=accepted_unit_lines(lock, total, english)
+    lines += ['<a id="astra3-repaired-templates"></a>', '',
+              '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
+              ('These functional checks use separate Swift revisions and are excluded from pinned counts.'
+               if english else '下列功能验收各用独立 Swift 修复版本，固定版统计保持不变。'), '']
+    for model, slug in [('DeepSeek-R1-Distill', 'deepseek-r1')]:
+        suffix = '.en' if english else ''
+        lines.append(f'- [{model}](../support/evidence/e-astra3-{slug}-profile-20261217{suffix}.md)')
+    lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
            '| NVIDIA / CUDA | '+str(total['L1'])+(' selected L1 nodes' if english else ' 个选定 L1 节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes and current default pins' if english else '其他官方节点及当前默认固定版本')+' |',
