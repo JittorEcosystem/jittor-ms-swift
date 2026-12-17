@@ -33,6 +33,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 下列功能验收各用独立 Swift 修复版本，固定版统计保持不变。
 
 - [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md)
+- [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md)
 
 ### 固定版本测试记录
 

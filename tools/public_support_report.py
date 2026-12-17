@@ -621,7 +621,7 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate Swift revisions and are excluded from pinned counts.'
                if english else '下列功能验收各用独立 Swift 修复版本，固定版统计保持不变。'), '']
-    for model, slug in [('DeepSeek-R1-Distill', 'deepseek-r1')]:
+    for model, slug in [('DeepSeek-R1-Distill', 'deepseek-r1'), ('MiniCPM4', 'minicpm4')]:
         suffix = '.en' if english else ''
         lines.append(f'- [{model}](../support/evidence/e-astra3-{slug}-profile-20261217{suffix}.md)')
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']

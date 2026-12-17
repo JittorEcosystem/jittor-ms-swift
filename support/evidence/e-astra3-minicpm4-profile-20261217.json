@@ -1,0 +1,51 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_minicpm",
+  "model": "OpenBMB/MiniCPM4-0.5B",
+  "verified_files": 13,
+  "upstream_base": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "baseline_accepted": false,
+  "original_log_sha256": {
+    "273830.0": "89ebbce9751ac129c2d46ef2d6256485036c3292728f1f93562885222a6c2f2f",
+    "273907.0": "5fcb60a116215f8c4a30c513a123a513285447cebcde238d79d92ff9893423cc"
+  },
+  "historical_native_only": {
+    "step": "247885.0",
+    "host": "cscg-qh04",
+    "commit_prefix": "5fa1f1a29",
+    "uuid": "GPU-98ae29e5-fa7c-45fd-34d1-fe31214339a4",
+    "junit_sha256": "e3bd10ceedca96923c3732d41d51a01baf2f1ce3fd08be8e57e7220833d462e7"
+  },
+  "template_commit": "0b098d80ad0db418129270639e9b5241473c1a5c",
+  "template_sha256": "aa400a667d2a4d5770842eec2e36993d1a06033c6d44c9745603ed5b2923a85a",
+  "device": "NVIDIA GeForce RTX 4090",
+  "gpus_per_step": 1,
+  "jittor": {
+    "step": "274291.1",
+    "host": "cscg-qh09",
+    "uuid": "GPU-edf9a9ba-1a40-cda7-b857-2cfe9f1dc126",
+    "sampled_peak_mib": 1824,
+    "elapsed": "00:15:38",
+    "framework_and_compat": "24b800ba26238a0db30499697007d10d1dee8d25",
+    "versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "sha256": {
+      "junit.xml": "05b45fad207698d04ec90724bfde453c46fa56174e37dcdbe59647b24cb55678",
+      "raw.log": "c5c93d4dce7a115bc1303e9683f2082d20075fd2097734a875d8fe0dab5aaa7b",
+      "repaired.json": "92e58a72037eec30cb0fb04947ddad9b7c25f2fa99d49da429c8e7b126020218",
+      "memory.csv": "408ffeb90e2796684336a0830d635ee2124c9ecb3a524d25211c7278b727d238",
+      "step": "0ff60ed40e41453571425ae9632bd9f5a2529ca58a7037729445fd431d9247df"
+    }
+  }
+}
