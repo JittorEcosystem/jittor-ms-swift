@@ -51,6 +51,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md) | `test_interns1` | `276401.0` | 通过 |
 | [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | `test_deepseek_ocr_2` | `276486.0` | 通过 |
 | [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md) | `test_minicpmv` | `276631.0` | 通过 |
+| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | `test_llava_onevision1_5` | `276722.0` | 通过 |
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 
