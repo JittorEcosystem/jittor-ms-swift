@@ -1,0 +1,71 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_hunyuan_ocr",
+  "model": "Tencent-Hunyuan/HunyuanOCR",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "275348.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+    "elapsed": "00:00:27",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 4930,
+    "transformers": "4.57.1.dev0",
+    "official_json_sha256": "129341432e02b2de7d7d6435d46be207f3ab1bc4f675a0851f94992fdde12c99",
+    "raw_log_sha256": "64002834af5e074794253c86b312dcebf8760602d0bd41aec58ef1f9bfcdc431",
+    "junit_xml_sha256": "8c7e2fd3a55e012b1ef80eadaa24fcd3e223359fb2000849b5293b59368ec828",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.57.1.dev0",
+      "peft": "0.19.1",
+      "accelerate": "1.16.0",
+      "trl": "0.26.2",
+      "msgspec": "0.22.0",
+      "numpy": "2.3.5",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "image_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+  },
+  "jittor": {
+    "step": "275444.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-3250e799-714f-2b11-3dab-5200f92d28f9",
+    "elapsed": "00:25:01",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 4632,
+    "transformers": "4.57.1.dev0",
+    "official_json_sha256": "14658fc0e1c4bb4e5307500c33cffc12fcd06655d1066ef8dd90ea8c5760e0a8",
+    "raw_log_sha256": "8eaf0c832184512261d7f59efbb7abbc9f05d0f0f613ab35a455f5d516bebcc5",
+    "junit_xml_sha256": "fba0171cd21e3cfff15346bfcceaf517798632ba4cdce598de32aef09e43480a",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.57.1.dev0",
+      "peft": "0.17.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "image_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "ea0f1ac21a91a469cf8a023b9df1e918c4924750"
+  },
+  "files_verified": 10,
+  "prior_raw_log_sha256": {
+    "275349.0": "70c8bf45f5497bf6c7a1f96735a5dd47e86a4dc51932065d270b95891d98ad1f",
+    "275392.0": "4b62fa949a572723d133f6ac26492235aba4299dfeac241665c519f938889980",
+    "275397.0": "62c5e89d216c52efa4d739e9f967fa14714db50e3283727f81dad24e4ace9c60"
+  },
+  "scope": "CUDA functional check only. Original default and Jinja response equality within each backend.",
+  "transformers_commit": "82a06db03535c49aa987719ed0746a76093b1ec4"
+}

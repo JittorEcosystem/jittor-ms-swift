@@ -535,6 +535,7 @@ def repaired_templates(lock):
             ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
             ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
             ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
+            ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
