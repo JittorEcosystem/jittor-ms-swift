@@ -45,7 +45,7 @@ def test_agent_cuda_coverage_matches_published_entrypoints():
 def test_official_unit_counts_do_not_include_example_configurations():
     registry, titles, lock = report.inputs()
     assert report.unit_totals(registry['unit_tests']) == {
-        'cpu_host': 32, 'L1': 178, 'L2': 92, 'L3': 6, 'L4': 21}
+        'cpu_host': 32, 'L1': 179, 'L2': 92, 'L3': 6, 'L4': 21}
     assert registry['tasks']['examples/train/tuners/lora']['devices']['cuda']['config_count'] == 2
     assert registry['tasks']['examples/train/rlhf/gkd']['devices'].get('rocm') is None
     for english in (False, True):
@@ -58,10 +58,10 @@ def test_official_unit_counts_do_not_include_example_configurations():
         configuration = '| Configuration / device | Selection and reproducibility | State / limitation |' if english else '| 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |'
         assert first.index(device) < first.index(scenario) < first.index(configuration) < first.index('<a id="unit-execution-summaries"></a>')
         assert first.count('<a id="unit-execution-') == 19
-        assert '| NVIDIA / CUDA | 178' in first
-        assert 'L1 178, L2 92, L3 6, L4 21' in first
+        assert '| NVIDIA / CUDA | 179' in first
+        assert 'L1 179, L2 92, L3 6, L4 21' in first
         summary = first.split('<a id="fully-accepted-unit-tests"></a>', 1)[1].split(device, 1)[0]
-        assert '| 634 | 264 | 156 | 108 | 178 | 92 | 6 | 21 |' in summary
+        assert '| 634 | 264 | 156 | 108 | 179 | 92 | 6 | 21 |' in summary
         assert ('CUDA L2 passed' if english else 'CUDA L2 通过') in summary
         sync_file = 'seven-group-unit-sync-20261209.en.md' if english else 'seven-group-unit-sync-20261209.md'
         assert f'(../support/evidence/{sync_file})' in first
@@ -74,7 +74,7 @@ def test_official_unit_counts_do_not_include_example_configurations():
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
         assert '156/634' in cuda_cell
-        assert 'L1 178 · L2 92 · L3 6 · L4 21' in cuda_cell
+        assert 'L1 179 · L2 92 · L3 6 · L4 21' in cuda_cell
         assert '264/634' in cuda_cell
         assert cuda_cell.count('#fully-accepted-unit-tests') == 4
         snapshot_suffix = '.en' if english else ''
