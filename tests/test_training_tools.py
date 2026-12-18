@@ -99,7 +99,7 @@ def test_provision_controller_can_compare_arrays_and_launches_independent_worker
     assert last[1]==str(ROOT/'tools/run_training_protocol.py')
     assert last[last.index('--candidate-python')+1]==str(state/'candidate/bin/python')
     assert last[last.index('--oracle-python')+1]==str(state/'oracle/bin/python')
-    core_install=next(row for row in calls if any('git+https://github.com/Jittor/jittor.git@' in arg for arg in row))
-    pin=json.loads((ROOT/'support/training-protocol.json').read_text())['framework_source_commit']
-    assert core_install[-2:]==['git+https://github.com/Jittor/jittor.git@'+pin,
-                               'git+https://github.com/Jittor/jittor.git@'+pin+'#subdirectory=compat']
+    protocol=json.loads((ROOT/'support/training-protocol.json').read_text())
+    vcs='git+'+protocol['framework_repository']+'@'+protocol['framework_source_commit']
+    core_install=next(row for row in calls if vcs in row)
+    assert core_install[-2:]==[vcs,vcs+'#subdirectory=compat']

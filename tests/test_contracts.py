@@ -19,6 +19,7 @@ import support_matrix
 import check_support
 import benchmark
 import jittor_ms_swift
+from _installation_receipts import host_installation_receipt
 ROOT=Path(__file__).resolve().parents[1]
 
 def inputs():return upstream.catalog(),json.loads((upstream.SNAPSHOT/'source-tree.json').read_text())
@@ -87,13 +88,16 @@ def test_upstream_selection_rejects_escape(node):
 
 def test_official_runner_uses_external_test_only_tree(monkeypatch,tmp_path):
     target=tmp_path/'run.json';seen={}
-    def fake_run(command,cwd,env,check):
+    def fake_run(command,cwd,env,timeout):
         root=Path(cwd);seen['called']=True
         assert (root/'tests').is_dir() and not (root/'swift').exists() and not (root/'source').exists()
         assert str(upstream.SNAPSHOT) not in env['PYTHONPATH']
         assert env['PYTEST_DISABLE_PLUGIN_AUTOLOAD']=='1' and 'PYTEST_ADDOPTS' not in env and 'PYTEST_PLUGINS' not in env
-        return SimpleNamespace(returncode=0)
-    monkeypatch.setattr(subprocess,'run',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')
+        receipt=host_installation_receipt(tmp_path)
+        Path(json.loads(command[-1])[2]).write_text(json.dumps(dict(receipt,kind='official-tests',exit_code=0)),encoding='utf-8')
+        return {'returncode':0, 'worker_process_exit_code':0, 'error':None,
+                'error_type':None, 'process_control':{'closed':True}}
+    monkeypatch.setattr(run_upstream_tests,'run_worker',fake_run);monkeypatch.setenv('PYTEST_ADDOPTS','-k skip');monkeypatch.setenv('PYTEST_PLUGINS','foreign_plugin')
     monkeypatch.setattr(sys,'argv',['runner','--backend','torch','--suite','sampler-contracts','--output',str(target)])
     assert run_upstream_tests.main()==0 and seen['called']
 
@@ -161,8 +165,19 @@ def test_output_cannot_overwrite(tmp_path):
     with pytest.raises(ValueError):benchmark.external_new(path)
 
 def test_support_source_and_generated_pages():
-    assert check_support.runtime_inventory(ROOT,'jittor_ms_swift') == json.loads((ROOT/'support/results.json').read_text())['runtime_source_sha256']
-    scope=json.loads((ROOT/'support/scope.json').read_text());results=json.loads((ROOT/'support/results.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    pending_path=ROOT/'support/source-qualification.json'
+    if pending_path.is_file():
+        result_bytes=(ROOT/'support/results.json').read_bytes()
+        pending=json.loads(pending_path.read_text())
+        assert pending['status']=='pending'
+        assert check_support._pending_source(
+            ROOT, results, result_bytes, check_support.runtime_inventory(ROOT,'jittor_ms_swift')) is not None
+        assert pending['historical_runtime_source_sha256']==results['runtime_source_sha256']
+        assert check_support.runtime_inventory(ROOT,'jittor_ms_swift')==pending['current_runtime_source_sha256']
+    else:
+        assert check_support.runtime_inventory(ROOT,'jittor_ms_swift') == results['runtime_source_sha256']
+    scope=json.loads((ROOT/'support/scope.json').read_text())
     import public_support_report
     registry,titles,lock=public_support_report.inputs()
     for english in (False,True):

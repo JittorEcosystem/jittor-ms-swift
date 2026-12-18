@@ -168,9 +168,7 @@ def _select_device(torch, runtime, device, *, policy_stack=None):
             if not _test_capability.check_accelerator("acl", backend=jt).enabled:
                 raise SystemExit("ACL is unavailable in this Jittor build")
             policy_stack.enter_context(jt.runtime.scope(use_cuda=1, use_acl=1))
-            # Same residency issue as CUDA, but the ACL path is verified on the
-            # NPU gate rather than here; leave it identity until it can be run.
-            return lambda tensor: tensor
+            return lambda tensor: tensor.to('npu')
         else:
             policy_stack.enter_context(jt.runtime.scope(use_cuda=0))
         return lambda tensor: tensor

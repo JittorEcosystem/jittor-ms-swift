@@ -23,6 +23,67 @@ def lifecycle(run, nodes):
         if any(r.get('outcome') != 'passed' or r.get('wasxfail') for r in reports):
             raise ValueError('Skipped, xfailed or failed node cannot grant support')
 
+def _validate_ascend_counts(run, placement):
+    """Check the self-contained observation receipt without opening raw paths.
+
+    Native Torch observations expose native_storage; candidate Var observations
+    expose their actual location. Host/meta boundaries may coexist with NPU
+    work, but they cannot supply the positive NPU observation count.
+    """
+    def count(value, allow_zero=False):
+        return type(value) is int and value >= (0 if allow_zero else 1)
+
+    def reject(detail):
+        raise ValueError('Ascend per-node worker or observation counts contradict the receipt: ' + detail)
+
+    backend = run.get('backend')
+    if backend not in ('jittor', 'torch'):
+        reject('missing independent runtime backend')
+    threads = placement.get('threads')
+    if (not count(placement.get('pid')) or type(threads) is not list
+            or len(threads) != 1 or not count(threads[0])):
+        reject('single-process evidence requires one positive thread ID and PID')
+    for field in ('child_pids', 'spawn_events'):
+        if type(placement.get(field)) is not list or placement[field]:
+            reject(field)
+    if not count(placement.get('thread_spawn_events'), allow_zero=True) or placement['thread_spawn_events'] != 0:
+        reject('thread_spawn_events')
+    worlds = placement.get('configured_world_sizes')
+    world_names = {'WORLD_SIZE', 'OMPI_COMM_WORLD_SIZE', 'PMI_SIZE', 'SLURM_NTASKS'}
+    if (type(worlds) is not dict or set(worlds) - world_names
+            or any(type(value) is not str or value != '1' for value in worlds.values())):
+        reject('configured_world_sizes')
+
+    total = placement.get('tensor_observations')
+    qualifying = placement.get('qualifying_tensor_observations')
+    events = placement.get('trace_events')
+    if (not count(total) or not count(qualifying) or not count(events)
+            or qualifying != placement['tensors_observed'] or qualifying > total
+            or events < total + 5):
+        # The trace must contain every tensor observation, three lifecycle
+        # reports, node_start and node_finish. It may retain additional events.
+        reject('tensor/qualifying/trace event totals')
+    observed = placement.get('observed_devices')
+    if (type(observed) is not dict or not observed
+            or any(type(name) is not str or not re.fullmatch(r'(?:cpu|npu)(?::\d+)?|meta', name)
+                   or not count(value) for name, value in observed.items())
+            or sum(observed.values()) != total):
+        reject('observed_devices')
+    npu_count = sum(value for name, value in observed.items() if name.split(':', 1)[0] == 'npu')
+    if npu_count < qualifying:
+        reject('host/meta tensors cannot supply the NPU count')
+
+    physical = placement.get('physical_locations')
+    allowed_locations = {'cpu', 'device', 'none', 'disk'} if backend == 'jittor' else {'native_storage'}
+    if (type(physical) is not dict or not physical
+            or set(physical) - allowed_locations
+            or any(not count(value) for value in physical.values())
+            or sum(physical.values()) != total):
+        reject('physical_locations')
+    required_location = 'device' if backend == 'jittor' else 'native_storage'
+    if physical.get(required_location, 0) < qualifying:
+        reject('physical residency cannot supply the qualifying count')
+
 def validate_placement(run, nodes, device):
     for node in nodes:
         placement=run.get('node_placement',{}).get(node,{})
@@ -30,6 +91,35 @@ def validate_placement(run, nodes, device):
                 or placement['tensors_observed'] <= 0 or placement.get('worker_scope') != 'single_process'
                 or not re.fullmatch('[0-9a-f]{64}', placement.get('trace_sha256',''))):
             raise ValueError('Missing per-node tensor placement trace; parent probe cannot grant hardware support')
+        if device == 'ascend':
+            phases = placement.get('lifecycle', [])
+            sources = placement.get('source_sha256', {})
+            if (placement.get('placement_eligible') is not True
+                    or placement.get('device_pass_eligible') is not True
+                    or placement.get('lifecycle_complete') is not True
+                    or placement.get('host_only_or_no_qualifying_tensor') is not False
+                    or placement.get('observation_errors')
+                    or placement.get('unexpected_accelerator_devices')
+                    or placement.get('qualifying_tensor_observations') != placement['tensors_observed']
+                    or len(phases) != 3 or {p.get('when') for p in phases} != {'setup', 'call', 'teardown'}
+                    or any(p.get('outcome') != 'passed' or p.get('wasxfail') for p in phases)
+                    or not sources or any(not re.fullmatch('[0-9a-f]{64}', digest) for digest in sources.values())):
+                raise ValueError('Ascend per-node placement is incomplete, contradicted or not device-eligible')
+            _validate_ascend_counts(run, placement)
+
+
+def validate_official_test_bindings(run, nodes):
+    """Bind the observed test file itself to the unchanged official snapshot."""
+    from upstream_inventory import check
+    expected = check()['files_sha256']
+    for node in nodes:
+        name = node.split('::', 1)[0].replace('\\', '/')
+        digest = expected.get(name)
+        bindings = run.get('node_placement', {}).get(node, {}).get('source_sha256', {})
+        observed = {value for path, value in bindings.items() if isinstance(path, str)
+                    and path.replace('\\', '/').endswith('/' + name)}
+        if not digest or observed != {digest}:
+            raise ValueError('Ascend node test source differs from the locked official file: ' + name)
 
 def validate_claim(case, device, results, compatibility):
     run_id = case.get('runtime_evidence', {}).get(device)
@@ -38,6 +128,13 @@ def validate_claim(case, device, results, compatibility):
     nodes = case.get('test_nodes', [])
     if run.get('kind') != 'official-tests' or run.get('backend') != 'jittor' or run.get('device') != device:
         raise ValueError('Host evidence cannot promote a device without matching runtime evidence')
+    if device == 'ascend' and run.get('launcher_exit_code') != 0:
+        raise ValueError('Ascend requires a successful parent launcher receipt')
+    if device == 'ascend':
+        from unit_recipe import candidate_recipe
+        compatibility, profile = candidate_recipe(compatibility, device)
+        if run.get('framework_source_profile') != profile or run.get('framework_source_profile_after') != profile:
+            raise ValueError('Ascend candidate source does not match its local unit profile')
     probe_kind = {'cpu':'cpu', 'cuda':'cuda', 'rocm':'cuda', 'ascend':'npu'}[device]
     if run.get('probe_device', '').split(':')[0] != probe_kind or not run.get('hardware'):
         raise ValueError('Missing hardware or mismatched probe')
@@ -45,6 +142,9 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Hardware platform family differs from claim')
     if run.get('fallback_before') is None or run.get('fallback_after') != run.get('fallback_before'):
         raise ValueError('Fallback evidence missing or nonzero')
+    if device == 'ascend' and (type(run.get('fallback_before')) is not int
+            or type(run.get('fallback_after')) is not int or run['fallback_before'] < 0):
+        raise ValueError('Ascend fallback counters require actual nonnegative integer observations')
     if run.get('upstream_commit') != compatibility['upstream_commit'] or run.get('library_version') not in compatibility['upstream_versions']:
         raise ValueError('Upstream identity mismatch')
     if run.get('framework_source_commit') != compatibility['framework_source_commit'] or run.get('runtime_source_sha256') != results['runtime_source_sha256']:
@@ -59,7 +159,11 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Companion recipe versions mismatch')
     lifecycle(run, nodes)
     validate_placement(run,nodes,device)
+    if device == 'ascend':
+        validate_official_test_bindings(run, nodes)
     oracle = runs.get(run.get('oracle_run_id'), {})
+    if device == 'ascend' and oracle.get('launcher_exit_code') != 0:
+        raise ValueError('Ascend oracle requires a successful parent launcher receipt')
     if oracle.get('backend') != 'torch' or oracle.get('kind') != 'official-tests' or oracle.get('device') != device or oracle.get('platform_family') != device:
         raise ValueError('Missing independent same-platform PyTorch oracle')
     if oracle.get('hardware') != run['hardware'] or oracle.get('upstream_commit') != run['upstream_commit'] or oracle.get('library_version') != run['library_version']:
@@ -70,6 +174,8 @@ def validate_claim(case, device, results, compatibility):
         raise ValueError('Oracle actual source/recipe differs')
     lifecycle(oracle, nodes)
     validate_placement(oracle,nodes,device)
+    if device == 'ascend':
+        validate_official_test_bindings(oracle, nodes)
     comparison = run.get('comparison', {})
     if comparison.get('kind') != 'official_assertions' or not set(nodes) <= set(comparison.get('reviewed_nodes', [])):
         raise ValueError('Numerical assertion review does not cover claimed nodes')
@@ -200,7 +306,7 @@ def main():
     scope = refreshed
     validate(scope,results,compatibility)
     if a.update:
-        (ROOT/'support/scope.json').write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
+        (ROOT/'support/scope.json').write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n', encoding='utf-8', newline='\n')
     from public_support_report import render as render_public
     count = render_public(a.update)
     print('Validated support evidence and %d public bilingual task rows' % count)

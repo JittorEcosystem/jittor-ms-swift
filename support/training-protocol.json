@@ -4,10 +4,12 @@
   "upstream_repository": "https://github.com/modelscope/ms-swift",
   "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "upstream_version": "4.5.2",
-  "framework_source_commit": "77236a54b5c2a6241c947a9833ac63f22cffa53e",
+  "framework_repository": "https://github.com/King-Wood-Shen/jittor.git",
+  "framework_source_commit": "ece4bfbc079a8f5e2b2c6b0b827ae1625b115234",
   "devices": [
     "cpu",
-    "cuda"
+    "cuda",
+    "ascend"
   ],
   "source_migration_commit": "140dab6693972a01b31f21101879962d20db1763",
   "adapter_enabled": false,

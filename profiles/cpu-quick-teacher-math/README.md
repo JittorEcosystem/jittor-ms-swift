@@ -1,0 +1,7 @@
+# Matched CPU utility dependency profile
+
+This isolated dependency recipe pins private Swift `141650441446324af8d9e0ba5964fbe750f4f029` for the exact PushToHubMixin contract-stub fallback. Build fresh Native and Candidate prefixes for the failed original plain NEFT CPU node; keep all previously accepted prefixes and Native baselines frozen. The private Swift pin is not public SDK main. This SDK task source retains public main `7d9d8f18c51aa0c1dbb2b774641036a3bcb5c566` ancestry. Ordinary resolver installation, matched common dependency versions, new source map, genuine runtime and complete NoBuild API qualification remain required; this recipe grants no device or official test credit.
+
+Installation must preserve the pip report, `pip check`, complete distributions and RECORD payloads. Root checks that common Native/Candidate distribution versions match, protects the prior accepted prefixes, and verifies the explicit Compat-delivered Torch shim ownership without editing RECORD. The exact relative symlink shares the profile registry and the physical-wheel/Jittor namespace identity checks. A dependency recipe and successful installation do not by themselves qualify original tests, models, datasets, training, devices or performance.
+
+The profile explicitly pins `regex==2026.12.2` to match the accepted Native inventory after a newer transitive release was observed during resolution. The ordinary resolver still checks every common distribution version.

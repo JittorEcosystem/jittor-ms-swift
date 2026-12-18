@@ -37,9 +37,10 @@ def transfer_state(model,torch,path):
 
 def snapshot(model,torch,jt,device):
     from runtime_context import synchronize
+    from device_runtime import tensor_device
     synchronize(torch,jt,device)
     values=dict(model.named_parameters());values.update(dict(model.named_buffers()))
-    if not values or any(str(value.device).split(':')[0]!=device for value in values.values()):raise RuntimeError('Model placement differs from requested device')
+    if not values or any(str(value.device).split(':')[0]!=tensor_device(device) for value in values.values()):raise RuntimeError('Model placement differs from requested device')
     return {name:value.detach().cpu().numpy().copy() for name,value in values.items()}
 
 def state_hashes(arrays):
@@ -47,7 +48,7 @@ def state_hashes(arrays):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--backend',choices=('jittor','torch'),required=True);p.add_argument('--device',choices=('cpu','cuda'),default='cpu')
+    p.add_argument('--backend',choices=('jittor','torch'),required=True);p.add_argument('--device',choices=('cpu','cuda','ascend'),default='cpu')
     p.add_argument('--task',choices=('full-sft','lora-sft'),default='full-sft')
     p.add_argument('--model',type=Path,required=True);p.add_argument('--dataset',type=Path,required=True)
     p.add_argument('--batch',type=positive,default=1);p.add_argument('--max-length',type=positive,default=128)

@@ -31,6 +31,6 @@ def framework_receipts(site, pin):
         rows.append((relative + '/RECORD', '', ''))
         stream = io.StringIO()
         csv.writer(stream).writerows(rows)
-        (directory / 'RECORD').write_text(stream.getvalue())
+        (directory / 'RECORD').write_text(stream.getvalue(), encoding='utf-8', newline='')
         identities[name] = _distribution_identity(name, site / module, pin, dist=PathDistribution(directory))
     return identities

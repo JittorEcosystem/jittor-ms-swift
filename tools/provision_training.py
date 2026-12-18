@@ -123,7 +123,7 @@ def stage_build_source(source, build):
     if not build.exists():
         shutil.copytree(source, build, symlinks=True, ignore=shutil.ignore_patterns('.git'))
 TORCH = '2.11.0+cpu'
-DEPENDENCIES = ('numpy==1.26.4', 'accelerate==1.10.1', 'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0', 'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'datasets==3.6.0', 'pyarrow==19.0.1', 'modelscope==1.33.0', 'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3', 'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1', 'trl==0.21.0', 'transformers==4.56.2', 'peft==0.17.1')
+DEPENDENCIES = ('numpy==1.26.4', 'accelerate==1.10.1', 'huggingface-hub==0.35.3', 'tokenizers==0.22.2', 'safetensors==0.8.0', 'astunparse==1.6.3', 'pillow==11.0.0', 'tqdm==4.67.1', 'datasets==3.6.0', 'pyarrow==19.0.1', 'modelscope==1.33.0', 'addict==2.4.0', 'dacite==1.9.2', 'einops==0.8.1', 'pandas==2.2.3', 'simplejson==4.2.0', 'sentencepiece==0.2.1', 'rouge==1.0.1', 'trl==0.26.2', 'msgspec==0.19.0', 'transformers==4.56.2', 'peft==0.17.1')
 RUNTIME_SETUPTOOLS = 'setuptools==80.9.0'
 
 
@@ -167,7 +167,7 @@ def main(argv=None):
                  '--wheel-dir',wheels,'--find-links',wheels,*cached,*requirements)
     install_wheels(commands,candidate,oracle,wheels,requirements)
     commit=lock['framework_source_commit']
-    vcs='git+https://github.com/Jittor/jittor.git@'+commit
+    vcs='git+'+lock['framework_repository']+'@'+commit
     commands.run(candidate,'-m','pip','install','--no-deps','--no-build-isolation',vcs,vcs+'#subdirectory=compat')
     for side,interpreter in (('candidate',candidate),('oracle',oracle),('controller',controller)):
         commands.run(interpreter,'-m','pip','check')
