@@ -557,6 +557,7 @@ def repaired_templates(lock):
             ('gemma-4-E2B-it', 'f-astra3-gemma4-vision-profile-20261218'),
             ('Yi-VL-6B', 'f-astra3-yi-vl-profile-20261219'),
             ('mPLUG-Owl3-7B-241101', 'f-astra3-mplug-owl3-profile-20261219'),
+            ('medgemma-4b-it', 'f-astra3-medgemma3-vision-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']

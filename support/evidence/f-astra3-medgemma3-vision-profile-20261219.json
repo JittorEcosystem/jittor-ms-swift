@@ -1,0 +1,99 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_medgemma3_vision",
+  "model": "google/medgemma-4b-it",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276373.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:02:28",
+    "sampled_peak_mib": 11906,
+    "transformers": "4.56.2",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "5d5c88b15e2a1abe68c4cdaf55ab000c8c26f3b2",
+    "manifest_sha256": "5d12bb700ede37aa0318b3cc8e61f6776b97c5d6cf82a6a4b5ca445149dd62d2",
+    "files_verified": 16,
+    "media": [
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ],
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "42f13baddcb36b1b14b60949f90ccfad65460a7ceee89df9f86ea77d5bb11771",
+      "junit.xml": "b98441d5bcd85c0d1a31980d17b34e4b5ae01671eeece453cbf273a2df9f3236",
+      "receipt.json": "59e839c7d5086d213fdc513628d0cb1989424d9b353f951e4806b8bcbac6ec4f",
+      "received.json": "9963ae6f164bc04f7c251ad3179442c858c492b53c862747ed901a34cddfec48",
+      "step": "d3f035c64d3f618ca406dffdb3901ea2333574ba00665c5e4791b6b0fd6b5142",
+      "acct": "7c22bfb3164066c8cb2f63dd554ea6a641987a539e82e6853f690d273aefd0f3"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277723.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "elapsed": "00:02:43",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 11922,
+    "transformers": "4.56.2",
+    "official_json_sha256": "6f896e6c9ae30bf344a3779f5892ff0c38ade4eee24627a00269b92009e8841a",
+    "raw_log_sha256": "ffd5df71556843e6e5d4ab5fc80aa677be061c1b1066d3ad69807de2ea3bdb31",
+    "junit_xml_sha256": "f13865247fc067771d0f9bd3e2f76b93b2fbdf445a274a0e01d4fb6adc8c51bf",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ],
+      [
+        "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen-VL/assets/demo.jpeg",
+        "9eeaa87013b4e800930e8a411b58ff9e2fd5383906b1a022f4a712720af34cc2"
+      ]
+    ],
+    "receipt_sha256": "8632f0954481ae0224127a2e96a20e2f8cf28ca054104991259aa4e01305da8f",
+    "received_sha256": "3b81752be580b4dcae75cf2cf617b812f61af1b3d960ddd6406ae868c8797d53",
+    "lazy_execution": 0,
+    "native_sdpa": true,
+    "token_ids_sha256": "cf60f0be75702a7451e373741202dcd19c4c174cebfa435e146f6caa9c82a56c"
+  },
+  "prior_raw_log_sha256": {
+    "276434.0": "8a67b694a936857c9a0c315f9fa2b918235007f6e599bc603e961764797ef1cc",
+    "276496.0": "2bd6568e3b4a09a73894f61b50f5b860062664d6dfba3175a43f4095f295ba26",
+    "276606.0": "4b1ae1978d3d3e3f7f909085ebd7cdc95cfde0e4ffa35ae5e034d3711a49a203",
+    "276719.0": "84914184ce563d3055b51df88b8309622449410f8807e684899a70079507385a",
+    "276760.0": "9bc42189f66c59ab4f5900ac4147a62b8eba7518bb9630360a4cf17f9ccf3048",
+    "276822.0": "b162dd0c15d1072ae6db9791cb9763534f413f4222e199c6e4fc41029f9a1907",
+    "277232.0": "e5d5a10716e720a8bd778e32fc064af535da5e32093896b5dc0ed9adbc96fb06",
+    "277297.0": "74d678504ab023bb0e3035a74c1273259d8f132c80f29e2d4f6bdbe67722d25a",
+    "277340.0": "d7e7ed21ee590f6c0380fa0863118168f1c4ff6bf5afd284a9be49d69f6aeca8",
+    "277451.0": "f81f128b9f43346c3caeb8264a8025bb5ff182443496776361249abc0dc68e50",
+    "277569.0": "b3b01e8c3222c1ddba753a75ce89552c4098ac0a6d7783ad4c7538b1bac75f8b",
+    "277665.0": "55fe310a99477894e56f7c8f64357ea8f179d6831bc27ce4bd4e15234b1cf652"
+  },
+  "scope": "Default and Jinja replies passed the original equality assertion. Earlier runs differed at token 49, alternating between 12461 and 7217 even after changing reduction precision or attention settings. A separate diagnostic synchronized 32 vision checkpoints with identical results across both passes. The final run used `lazy_execution=0` with the optional FlashAttention extension disabled and no per-layer diagnostic hooks. All 128 generated token IDs matched across both templates and both backends in this run. Repeatability under default settings remains unverified."
+}
