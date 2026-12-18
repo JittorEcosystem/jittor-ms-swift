@@ -79,6 +79,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。
 
+[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.md) 在 278131.0 的 151,936 个末位值与 241928.0 逐位一致。两次分配的物理卡号不同，同卡比较失败，父作业保留 FAILED 1:0。
+
 <a id="got-ocr-supplement"></a>
 
 [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。沿用已有 L1 计数。视觉张量仍超差。

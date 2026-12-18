@@ -1,5 +1,7 @@
 # CUDA review of the two Guard cases
 
+[YuFeng-XGuard](a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.
+
 [Qwen3Guard](a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.
 
 The retained JUnit, device and response records add two L1 entries. Each step used one RTX 4090 and passed its original case. Both backends placed all 310 parameters and one buffer on cuda:0. Replies matched PyTorch for both templates and Jittor reported zero fallbacks. [Device records and digests](a-guard-reviewed-20261217.json) · [中文](a-guard-reviewed-20261217.md)

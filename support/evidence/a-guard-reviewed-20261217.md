@@ -1,5 +1,7 @@
 # 两项 Guard 原例的 CUDA 复核
 
+[YuFeng-XGuard](a-yufeng-splitkv-20261219.md) 在 278131.0 的 151,936 个末位值与 241928.0 逐位一致。两次分配的物理卡号不同，同卡比较失败，父作业保留 FAILED 1:0。
+
 [Qwen3Guard](a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。
 
 本次从留存的 JUnit、设备和回复记录补登两项 L1。每个 Step 均分配单张 RTX 4090，原始用例各通过一次。每端 310 个参数和一个缓冲区均在 cuda:0，两次模板推理的回复与原生一致，Jittor 回退计数为零。[设备与摘要](a-guard-reviewed-20261217.json) · [English](a-guard-reviewed-20261217.en.md)
