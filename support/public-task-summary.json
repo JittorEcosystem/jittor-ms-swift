@@ -581,6 +581,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_keye_vl_1_5",
         "evidence": "support/evidence/a-keye-vl-1-5-20261219.md"
+      },
+      {
+        "nodeid": "tests/train/test_embedding.py::test_reranker",
+        "evidence": "support/evidence/a-reranker-20261219.md"
       }
     ],
     "additional_cuda_l2": [
