@@ -609,6 +609,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_audio",
         "evidence": "support/evidence/a-qwen2-audio-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_qwen2_5_omni",
+        "evidence": "support/evidence/a-qwen2-5-omni-20261219.md"
       }
     ],
     "additional_cuda_l2": [
@@ -699,6 +703,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_audio.py::test_qwen2_audio",
         "evidence": "support/evidence/a-qwen2-audio-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_qwen2_5_omni",
+        "evidence": "support/evidence/a-qwen2-5-omni-20261219.md"
       }
     ]
   },
