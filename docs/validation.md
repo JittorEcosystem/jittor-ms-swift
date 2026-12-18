@@ -57,6 +57,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) | `test_megrez_omni` | `277131.0` | 通过 |
 | [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | `test_llava_hf` | `277165.0` | 通过 |
 | [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | `test_sensenova_si` | `277333.0` | 通过 |
+| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.md) | `test_llava` | `277314.0` | 通过 |
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 

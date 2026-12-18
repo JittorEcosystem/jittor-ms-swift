@@ -1,0 +1,95 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_llava",
+  "model": "AI-ModelScope/llava-v1.6-mistral-7b",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276932.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "elapsed": "00:04:08",
+    "sampled_peak_mib": 15976,
+    "transformers": "4.48.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "6460a469b3125641c91a5bc0aaae5ba9fead1229",
+    "manifest_sha256": "e924a527a2203deeff34aed8b80e3586e7f74109bb9782323ed762ec595730ca",
+    "files_verified": 16,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "50d367bafd5252ddf519a002761c70039b0214fba54aa26a87f2de0f4989f01c",
+      "junit.xml": "a9323aa20d04c6070d3f536d01999089e78d1a7b974fa4697de7305a66f3afd1",
+      "receipt.json": "af8a3d99dd0350fffc1f8803faa5ceed9d85c732a0fccdc933e566682634b2ab",
+      "received.json": "fd5f6e3016e21fc617efbcb6fccdb8ab72753b2d8fdf7455182468d0f2c35794",
+      "step": "e8f837a07b92ece0fe6d637783290dc9bf734530d40fc2fbcc85e03be177228c",
+      "acct": "a1c44f0d974a28fcc1b0cb88c9fc29a35a819f1d2f5e948eeaf64e06fc0c214f"
+    },
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "vendor_commit": "bce12e479bc4dfee2b9c50c88137b01ff51bd483",
+    "vision_tower": {
+      "model": "AI-ModelScope/clip-vit-large-patch14-336",
+      "revision": "ff5f616e6203df089a05407938e295f4de2bf7ed",
+      "files_verified": 12,
+      "sha": "6d96f9d8726d4ac71f3569a067a1dad7153c808cee67abe6e0d043f521fad053"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277314.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:09:35",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 15838,
+    "transformers": "4.48.3",
+    "official_json_sha256": "f7ffe454a22e346e385db477f16f755b9b20829a5bab713c0147122951d4c26c",
+    "raw_log_sha256": "39472aada29f56848453e97b48ad90e80de20dd0daff475a7923846968c48019",
+    "junit_xml_sha256": "559419190b2c397ae3db1f08a75e2a0026153290343cce085239598cfc441584",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.48.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "cdd3e5ea42041be8defa3843de962fd6d3e65a54",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "caf770ed7b1164e1095148a57fb49831253b79713522b5c75194ec19f103ca66",
+    "received_sha256": "ae49ed236287c2eb2d55657eaf0122b544e59756433aa19e0f99d52aeef4b620",
+    "vendor_commit": "bce12e479bc4dfee2b9c50c88137b01ff51bd483",
+    "vision_tower": {
+      "model": "AI-ModelScope/clip-vit-large-patch14-336",
+      "revision": "ff5f616e6203df089a05407938e295f4de2bf7ed",
+      "files_verified": 12,
+      "sha": "6d96f9d8726d4ac71f3569a067a1dad7153c808cee67abe6e0d043f521fad053"
+    }
+  },
+  "prior_raw_log_sha256": {
+    "277001.0": "f1a344eda5464e7679fd5ebade264f24158dfdb162b37f0f6146eae91eb467d4",
+    "277095.0": "c55bb7b588db5f2bf1d7fd15ac1caf6cf44d382544fea4996a6c42cbe7d9cda7",
+    "277135.0": "ec843609f6bbac7fa50415879161d1a3c2f6ef4511a23f473f0200a4da393313",
+    "277191.0": "b5d716eb20e18f3ee59c168cf52acb0006a8db9697b3d957992c715c594e06a5"
+  },
+  "scope": "Jittor cdd3e5ea4 loads local parameters and reports prefixed missing and unexpected keys to the caller. Public strict loading checks remain intact. The run used native CUDA SDPA with the optional FlashAttention extension disabled. Both runs used LLaVA-NeXT bce12e479 and the same CLIP tower. Native and Jittor reported 393 and 290 warnings respectively, including no-op copies to meta parameters. Logged greeting and image replies matched. The official inference-only node has no text assertion or Jinja switch. This result does not establish correct loading of every vision tower weight."
+}

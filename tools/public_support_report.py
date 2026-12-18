@@ -553,6 +553,7 @@ def repaired_templates(lock):
             ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
             ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
             ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
+            ('llava-v1.6-mistral-7b', 'f-astra3-llava-next-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
