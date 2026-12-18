@@ -557,6 +557,10 @@
       {
         "nodeid": "tests/models/test_llm.py::test_llama3",
         "evidence": "support/evidence/a-llama3-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_ppo.py::test_rm",
+        "evidence": "support/evidence/a-ppo-rm-20261218.md"
       }
     ],
     "additional_cuda_l2": [
