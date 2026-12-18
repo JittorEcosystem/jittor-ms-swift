@@ -1,0 +1,60 @@
+{
+  "native": {
+    "node": "tests/test_align/test_template/test_llm.py::test_megrez",
+    "model": "InfiniAI/Megrez-3b-Instruct",
+    "files": 24,
+    "step": "249347.0",
+    "uuid": "GPU-d973ad2b-4b4a-5756-03b2-19392112f1fa",
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "sampled_peak_mib": 6066,
+    "junit_sha256": "99c2f01f9ab52d468cf7156fbb52b66bc4de5aefff4f284a5a1e3aba1a3f0fac"
+  },
+  "candidate": {
+    "allocated_gpu_count": 1,
+    "cgroup_sha256": "ae1b3d82e1d109e6c3e04e27ac6c27413910b8e358005b321f48a2149923f6d6",
+    "cgroup_visible_index": 0,
+    "framework_source_commit": "4b92e2e735942dc234b80c2c058a1092a4bfe7fb",
+    "job_id": 275355,
+    "junit_sha256": "b04ae5c194dedaf9856762ee9f0d64411ecc4a15b4a7bae18b1b72664a174b0e",
+    "native_l1_reused_step": "249347.0",
+    "node_id": "tests/test_align/test_template/test_llm.py::test_megrez",
+    "official_json_sha256": "4620609d678a9c223d8b7746f0cfd1abccde4a702fae26998bed9f2301d0b850",
+    "physical_gpu_uuid": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+    "sacct_job_and_step": "COMPLETED 0:0",
+    "sampled_peak_mib": 7514,
+    "scope": "adapted original assertion; full applicable-stage scope must be adjudicated separately",
+    "slurm_node": "cscg-qh04",
+    "slurm_physical_gpu_index": 2,
+    "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "stage": "adapted_original_Jittor_CUDA",
+    "step_id": "275355.0"
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "fallback": [
+    0,
+    0
+  ],
+  "raw_sha256": {
+    "runtime-import.json": "211c8ac468bcf27317486d2c880a44acad1d5c9fc260585164763a60726c6e74",
+    "time-gate.txt": "3a6de78957d404bdad8c97ab73fa15e8067ee1ace3d1fdcccc94a3cfb3ee75ca",
+    "model-sbcast.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runtime-preflight.json": "174c20db29802db9c2f7cda209acd6d2df16b61eccf503de7dfb44a49060d5d2",
+    "gpu-memory-mib.csv": "3290e1b84792c6d97b038630a1c4fcfcc49045d46d7b38fb45628d869f6f8959",
+    "cgroup.txt": "ae1b3d82e1d109e6c3e04e27ac6c27413910b8e358005b321f48a2149923f6d6",
+    "console.log": "505208d5c4d9a224392acc931b035d4de42513b2720e2233d03bf18551167277",
+    "shared-space-gate.txt": "aa9a0a29058f669debd3ba679b7f4b9931c2ca3890d7d2b40be8b6af1d373761",
+    "isolation.txt": "39ce297414e33a5bd0416f6cc26babde9e8892f778d7e2615ced8f6745f575c0",
+    "receiver-exit.txt": "8c380141c8efa75e6fd8422e2106389c4ceec3686b26bc66560b5dce20ec959e",
+    "receiver.log": "5b18e9aa2f287c477b63b830ddb1ac4ab8bead8f0f96ea3634389ac845c57d8d",
+    "sender-finished.json": "6fdd9f12d5f032a5f88ad12710b3ab709a920ec56d5bd09108a39dbb8830d815",
+    "sender-source-preflight.json": "a3f7b2f88dbed34d54bb227d98afb5e8f7f04badd5368868921b50bb2dbe5e64",
+    "sender-exit.txt": "b809a9a510cc87c3d1c7c4a7d7f9686a6a60e48cc75ebd41e0f7f749261384de",
+    "receiver-ready.txt": "1f7012975a91fbbdc299c45f07c07562716ff8ac993073bbb884e245cd089fd3",
+    "compute-exit.txt": "9842229e813b7bc65d5f58492f40359489080641b269d0c1d129420e40e61bca",
+    "official.json": "4620609d678a9c223d8b7746f0cfd1abccde4a702fae26998bed9f2301d0b850",
+    "receiver.json": "5b18e9aa2f287c477b63b830ddb1ac4ab8bead8f0f96ea3634389ac845c57d8d",
+    "runtime-build.log": "940be4fcd6c3efb22e0a7dcbbbaa41ad4e24fea1ef9cb9d7f6d68dbb8377ff9b",
+    "junit.xml": "b04ae5c194dedaf9856762ee9f0d64411ecc4a15b4a7bae18b1b72664a174b0e",
+    "placement.txt": "012dedb6a8402b437759575e8717770ddd240aadfbcd68f60e3f0340c51c378e"
+  }
+}

@@ -89,3 +89,7 @@ Group G adds [Qwen/Qwen2-Audio-7B-Instruct app startup](g-app-audio-20261217.en.
 Group E adds [01ai/Yi-6B-Chat template acceptance](e-astra2-yi6b-20261217.en.md).
 
 Group E adds [allenai/OLMoE-1B-7B-0924-Instruct template acceptance](e-astra2-olmoe-20261217.en.md).
+
+Group E verified the original two-template assertion for [test_megrez](e-megrez-l1-20261217.en.md) (step 275355.0).
+
+Group E verified the original two-template assertion for [test_deepseek_prover_v2](e-prover-v2-l1-20261217.en.md) (step 275356.0).

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 261 | 153 | 108 | 176 | 91 | 6 | 21 |
+| 634 | 263 | 155 | 108 | 176 | 91 | 6 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -38,6 +38,8 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed |
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed |
+| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) | `test_codegeex4` | `275342.0` | Passed |
+| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.
 

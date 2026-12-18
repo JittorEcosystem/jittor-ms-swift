@@ -89,3 +89,7 @@ G 组新增 [Qwen/Qwen2-Audio-7B-Instruct 启动验收](g-app-audio-20261217.md)
 E 组新增 [01ai/Yi-6B-Chat 模板验收](e-astra2-yi6b-20261217.md)。
 
 E 组新增 [allenai/OLMoE-1B-7B-0924-Instruct 模板验收](e-astra2-olmoe-20261217.md)。
+
+E 组完成双模板原断言验收 [test_megrez](e-megrez-l1-20261217.md)（步骤 275355.0）。
+
+E 组完成双模板原断言验收 [test_deepseek_prover_v2](e-prover-v2-l1-20261217.md)（步骤 275356.0）。
