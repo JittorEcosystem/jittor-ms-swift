@@ -1,0 +1,106 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_valley",
+  "model": "bytedance-research/Valley-Eagle-7B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "277521.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:05:12",
+    "sampled_peak_mib": 18784,
+    "transformers": "4.55.2",
+    "torch": "2.5.1+cu124",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "4817fd0c59f2f5ba06622886093703c23029aa87",
+    "manifest_sha256": "363123b92b9a08995eb1a289906b766fd402a16cf8af1ff6d9e489de22a3f259",
+    "files_verified": 13,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "ea5aad4c9d0fcc9f8d0b03000a9028be201e89c57d8a5b37ec3f390745b00b9b",
+      "junit.xml": "52ad9a7151e24a519b816d5f2bdc87123cc1e7d65482f5cde6f2f6acddca0955",
+      "receipt.json": "60efe506ef896c6163878cb0ece17663f28037a0b148c154e7cf242dd1868796",
+      "received.json": "84490bfdeb7b70dbc140af2e8978b80a90be15e6778b69da13fab145f2645a95",
+      "step": "b8e6de986def179e125156fad0c9e98922f3f07a1c7c2fc608021d06ef1f2f19",
+      "acct": "03feb1df9112d166b078ec5b2f6b8574f57e1e52af4631907278b1951d8e83a0"
+    },
+    "vendor_commit": "17e564db1dc2ba0d41a14284725a42d38571db8e",
+    "auxiliary": {
+      "AI-ModelScope/siglip-so400m-patch14-384": {
+        "revision": "3000d1b13a18d2de2bc3872f48ccd699c6afd021",
+        "files_verified": 10,
+        "sha": "7f39a40b83ff3056b0b6f5402a267fc0516fb3cfbbc5bf03b8eb7dec6a477b14"
+      },
+      "Qwen/Qwen2-VL-7B-Instruct": {
+        "revision": "ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+        "files_verified": 18,
+        "sha": "dcbba7daf35298f1d4e174be511814fe83d6c75eb61c23e83a958f22eabd6232"
+      }
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277776.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:13:51",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 18618,
+    "transformers": "4.55.2",
+    "official_json_sha256": "726aacbdae179e34584281cdd25dbcad2007cfcfe30223ef97e43fed6a48afac",
+    "raw_log_sha256": "ccc25ea18d7e722b1dcfae98b2136592b7172523bf1d593b092edeb6fff3ab3e",
+    "junit_xml_sha256": "d346b6809fe6d4fa9f75eac4c67856477cf168dad1dd7839bc3acc11369114ca",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.55.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "d043d7ae3c8a65c776ee024a3deae3e41a64449f",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "4d9c1c6ce7c4001db4e33bdcab2e6ec148bbc302704a3e675b962cc4a822af88",
+    "received_sha256": "a6f3f8723c151e5fdf7501788fb6f5d00309f91728d6d0fb90591c044a50efa2",
+    "vendor_commit": "17e564db1dc2ba0d41a14284725a42d38571db8e",
+    "auxiliary": {
+      "AI-ModelScope/siglip-so400m-patch14-384": {
+        "revision": "3000d1b13a18d2de2bc3872f48ccd699c6afd021",
+        "files_verified": 10,
+        "sha": "7f39a40b83ff3056b0b6f5402a267fc0516fb3cfbbc5bf03b8eb7dec6a477b14"
+      },
+      "Qwen/Qwen2-VL-7B-Instruct": {
+        "revision": "ddf2be4f398218a8bd809b0d73c4bbe193c48f9e",
+        "files_verified": 18,
+        "sha": "dcbba7daf35298f1d4e174be511814fe83d6c75eb61c23e83a958f22eabd6232"
+      }
+    }
+  },
+  "prior_raw_log_sha256": {
+    "276060.0": "15c1162639ec382e20f4c1f21893a9ad31d500921a9493baf108258cc2b8b6c5",
+    "277425.0": "9932b7369fea3fb29f7641fa0e34fd8dda6b276be4e4b7462225f4d5234bfa16",
+    "277590.0": "29dee58b8005aab9a5b34317db757f0ce854d050f1d89a6650482c9b15b1b2d4",
+    "277691.0": "02c759058e944e007bf59a5e73991f8033f6434b0e04ded2a4a75cfe4e8ed25d"
+  },
+  "scope": "The image test used Valley 17e564db1 and the original cat image. Main, SigLIP and Qwen2-VL snapshot manifests matched across backends. After a transfer timeout, chunked staging preserved the original vision tower directory names. Step 277590.0 lacked DType in legacy attention annotations. The annotation check passed with d043d7ae3. Jittor disabled the optional FlashAttention extension. The default template produced matching greetings and image replies across backends. This test has no text assertion and does not invoke Jinja. The video node was not rerun."
+}
