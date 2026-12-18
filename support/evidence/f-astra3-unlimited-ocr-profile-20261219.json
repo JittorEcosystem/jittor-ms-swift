@@ -1,0 +1,85 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_unlimited_ocr",
+  "model": "PaddlePaddle/Unlimited-OCR",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "275395.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-802213e4-8931-05eb-d8d4-071c591407d8",
+    "elapsed": "00:00:44",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 12430,
+    "transformers": "4.46.3",
+    "official_json_sha256": "9b3097fd638796ff2461c6be5d40fbf967bbe78b21e5801ef9367b15b83dc644",
+    "raw_log_sha256": "f6d5429c68b9d38dd7c27124463117c2c907049f1f6068dc88e63ef73b48a493",
+    "junit_xml_sha256": "9cbc239c4a175a506759763dda9f27ff734ea76d37e72b7e530671ffbed2e65c",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.16.0",
+      "trl": "0.26.2",
+      "msgspec": "0.22.0",
+      "numpy": "2.3.5",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "cd0bb2cd523778810abb511e84013ca7823075db",
+    "files_verified": 16,
+    "manifest_sha256": "6dd7f927fe6c1944a490925b1f19743999ba6921b163eb1fac03537a622f1087",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ]
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278000.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "elapsed": "00:03:00",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 13920,
+    "transformers": "4.46.3",
+    "official_json_sha256": "6d5499435af3ce18879d2e9dd4c57fd3a181a337b8e8a2243af649e04bbd6e4b",
+    "raw_log_sha256": "c8cf20386356a2d232dc21afb81490cf38f7c7d577d6273c54129fcb3361d68a",
+    "junit_xml_sha256": "28e499bf4d9bd7070bd54c91d75849bb07fddc98627c575c3f4030c612b21c2f",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "e11e702936553af9fe8a2b992e0e6b6ad942538f",
+    "model_revision": "cd0bb2cd523778810abb511e84013ca7823075db",
+    "files_verified": 16,
+    "manifest_sha256": "6dd7f927fe6c1944a490925b1f19743999ba6921b163eb1fac03537a622f1087",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ]
+  },
+  "prior_raw_log_sha256": {
+    "275403.0": "88d9b5880f84dffc892ab6dc612214234aaa54c3c53b06b4f5b34349cfce65d7"
+  },
+  "scope": "All 16 model files matched individually. Both runs used the original image and the 256-token cap. Jittor e11e70293 reused the verified 64- and 128-dimensional BF16 kernels. The official test prints the reply without asserting text or coordinate equality. Both generated 256 tokens and stopped within the final coordinates. The first divergence was at token 27. The second header box was [97, 35, 186, 93] on native and [97, 36, 184, 93] on Jittor. This verifies execution of the original case only."
+}
