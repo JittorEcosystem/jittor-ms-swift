@@ -18,4 +18,4 @@
 | PyTorch | 169 | `d6a1ef0334547f519c5e6fdeb62aa53c896e2976854ff38e4664467556e6c31d` |
 | Jittor | 142 | `7dca8bc3f72a1340d5ead097d2a5e0dd3407fcc8653771e714f8ba7d5dd0d1d4` |
 
-Jittor `cca0a1e01ead3c384c2665a2a8540115066b0f70` · official.json SHA-256 `ddff4bee6f6668421d609ddd7de3066514fac9bb1a89965931b7cc911745b8c9`
+[Jittor `cca0a1e01ead3c384c2665a2a8540115066b0f70`](https://github.com/King-Wood-Shen/jittor/commit/cca0a1e01ead3c384c2665a2a8540115066b0f70) · official.json SHA-256 `ddff4bee6f6668421d609ddd7de3066514fac9bb1a89965931b7cc911745b8c9`
