@@ -521,6 +521,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_llm_gptq",
         "evidence": "support/evidence/a-gptq-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl",
+        "evidence": "support/evidence/g-astra2-qwen2-vl-20261218.md"
       }
     ],
     "additional_cuda_l2": [

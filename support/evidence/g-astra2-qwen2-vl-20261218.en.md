@@ -1,0 +1,18 @@
+# Qwen2-VL image question answering with LMDeploy · CUDA L1
+
+`tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
+
+`Qwen/Qwen2-VL-2B-Instruct` · ModelScope `210a052ed448fdc2886cde305b80c9c8b8cbfcd0` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
+
+| Step | CUDA | JUnit (s) | JUnit SHA-256 |
+|---|---|---:|---|
+| PyTorch 2.5.1+cu124 · `275892.0` | qh04 · 1 × RTX 4090 | 18.270 | `58388f1df91febed67e4e015c4ab64d7bb92812c657a864e3c01238018dd297b` |
+| [Jittor 2.0.2](https://github.com/King-Wood-Shen/jittor/commit/fd634e62eb3d000a5c73c5a98fd160035b392e1a) · `275807.0` | qh04 · 1 × RTX 4090 | 517.294 | `f6543a062108158f149cdbc08f27927ffed3cbe322a37ee1e89d5243cca1e69f` |
+
+Both runs used the unchanged file, pipeline before Swift, the original image and prompt, the 64-token limit and the exact reply equality assertion. Pytest setup supplied the three Swift names imported at script entry. Digests covered 15 model files. Each run passed one test with zero failures, errors or skips. Both emitted four pending-task warnings at teardown. Native run `275892.0` supersedes historical run `253711.0`, which explicitly closed the pipeline.
+
+Both used the LMDeploy 0.7.1 PyTorch engine in eager mode, with Transformers 4.48.3 for native and 4.56.2 for the candidate. Jittor provided the candidate Torch interface and executed the Triton 3.1 kernels through its CUDA bridge. Both vision forwards consumed Jittor BF16 tensors of shape `[2916,1176]` on `cuda:0` and returned `[729,1536]`. The trace contains 152 model forward returns. Fallback counts were zero at both vision observations and before and after execution. All 532 Swift digests stayed unchanged. Sampled native and candidate memory peaked at 22080 and 21480 MiB respectively.
+
+Retained failures cover missing dependencies `275485.0`, queue waiting `275521.0` and template selection `275564.0`. The private setup includes qwen_vl_utils 0.0.11, the original model name, deferred multiprocessing annotations, no graph pool in eager mode and propagation of producer failures. Single-image repetition lost the Tensor interface in `275604.0`. Step `275688.0` reproduced the error and verified personal fix `fd634e62e` before reaching a two-dimensional rotary kernel failure. Step `275751.0` verified the original CUDA kernel but reached the 380-second model timeout. Step `275807.0` used an 840-second outer model limit and took 16 minutes 03 seconds including compilation. This checks reply equality within each environment only. Cross-environment numerical parity, answer quality, performance and default installation remain unverified.
+
+Execution receipt SHA-256 `5e869e99ac044ac2519dbf235a2e0618324b7ec395cbfcef3b60ff9fb93380d8`, vision trace SHA-256 `1f841d69b64c109234a4f0267d9bec3b641e0090e65dbfa9c4cd37100df3eb0f`.

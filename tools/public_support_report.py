@@ -691,6 +691,7 @@ def unit_lines(registry,lock,english):
         evidence = record['evidence']
         if english and evidence in {
             'support/evidence/a-lmdeploy-20261218.md',
+            'support/evidence/g-astra2-qwen2-vl-20261218.md',
             'support/evidence/g-astra2-deepseek-vl-20261218.md',
             'support/evidence/a-hqq-20261218.md',
             'support/evidence/a-predict-with-generate-20261218.md',
