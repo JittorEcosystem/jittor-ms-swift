@@ -1,0 +1,18 @@
+# Qwen2.5-VL-3B image question answering · configured CUDA L1
+
+`tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
+
+`Qwen/Qwen2.5-VL-3B-Instruct` · ModelScope `1b5a7674d40a0ac9acef541a46fed12d710bd36b` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
+
+| Step | CUDA | JUnit (s) | JUnit SHA-256 |
+|---|---|---:|---|
+| PyTorch 2.5.1+cu124 · `275959.0` | qh04 · 1 × RTX 4090 | 20.668 | `3b262b4c62b657d69935860ffb3b4689b3d9c17df537884b002a3c4cd4b4e1c1` |
+| [Jittor 2.0.2](https://github.com/King-Wood-Shen/jittor/commit/1c765d63aebb24db79947283b78e54d9abbabbcd) · `276120.0` | qh04 · 1 × RTX 4090 | 530.944 | `0d0be531a2cfb0ad8505d2a2db33b0bf7a023d357aed808927f8a13eda466d81` |
+
+Each environment passed one test with zero failures, errors or skips. The unchanged test ran Swift before the LMDeploy pipeline with the original image, prompt, 64-token limit and exact reply equality assertion. Pytest setup supplied the three Swift names imported at script entry. Both runs checked 15 model file digests and used the LMDeploy 0.7.3 PyTorch engine in eager mode with Transformers 4.56.2. This version exceeds the engine's advertised range. Both runs emitted four pending-task warnings at teardown.
+
+Candidate `275963.0` mixed CPU and CUDA storage when concatenating window boundaries in unique_consecutive. Step `276051.0` reproduced the old failure on the same GPU and passed the index regression with personal fix `1c765d63a`, which places temporaries with the input. Replies still diverged after 60 matching characters. Native retained automatic template selection. The final candidate selected the existing qwen template instead of qwen2d5 for this model only. This removed an extra identity sentence and produced an exact match to the model's own rendered template.
+
+Jittor supplied the Torch interface and Triton 3.1 CUDA bridge. The private setup avoided graph pools in eager mode and propagated producer exceptions. Both vision forwards used Jittor BF16 inputs [2916,1176] and outputs [729,2048] on cuda:0. The trace recorded 130 model forward returns. All 532 source digests stayed unchanged. Fallback counters were zero before, after and at both vision observations. Sampled memory peaked at 22170 MiB native and 21708 MiB candidate.
+
+Only within-environment reply equality was verified. Cross-framework numerical parity, quality, performance and default setup remain unverified. Execution receipt SHA-256 `88f87e1b23704fd6c2373942784a03ec3d837a577db7406b43656ab78831fa38`, vision trace SHA-256 `77acc266a3b13d703a36fc58b13edc37afa08c7cb2d7a3cea16a4ff73cc0228d`.
