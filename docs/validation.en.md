@@ -50,6 +50,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.en.md) | `test_paligemma` | `276321.0` | Passed |
 | [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.en.md) | `test_interns1` | `276401.0` | Passed |
 | [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | `test_deepseek_ocr_2` | `276486.0` | Passed |
+| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | `test_minicpmv` | `276631.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
