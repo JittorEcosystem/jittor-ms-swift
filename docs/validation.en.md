@@ -43,6 +43,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.en.md) | `test_chatglm4` | `275416.0` | Passed |
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.en.md) | `test_hunyuan_ocr` | `275444.0` | Passed |
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) | `test_ui_tars` | `275619.0` | Passed |
+| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) | `test_dots_ocr` | `275802.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.
 

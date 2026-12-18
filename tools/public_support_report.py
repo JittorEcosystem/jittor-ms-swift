@@ -537,6 +537,7 @@ def repaired_templates(lock):
             ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
             ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
             ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
+            ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
