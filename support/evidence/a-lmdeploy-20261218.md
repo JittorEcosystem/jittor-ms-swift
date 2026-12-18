@@ -7,3 +7,5 @@
 候选使用[独立 Jittor 提交](https://github.com/King-Wood-Shen/jittor/commit/abe87ad57de70a886478fa296aa977fed9624922) 的 DLPack 接口。Step `275394.0` 两端各 3 项 DLPack 检查通过，但原例在权重转换后崩溃。Step `275410.0` 定位到显卡型号识别时的 C++ 正则析构。通过配置仅在子进程导入原 `_turbomind` 扩展时使用 `RTLD_NOW | RTLD_LOCAL | RTLD_DEEPBIND`，随后恢复加载标志。
 
 两端的模型列表及两次 `123*234=?` 请求均返回 HTTP 200。普通、流式合计各 54 个输入和 42 个生成 token，均打印 logprobs。两端普通回复中的 28622 算术有误，原例未检查答案正确性。仅记录该配置的服务功能，不授予全词表数值、性能、整项或默认环境通过。
+
+**实跑源码复核。** 私有配方和运行回执中的 `abe87ad57` 标识 DLPack 改动。实际构建归档另含 `ae4c71c1a` 和 `1514f4c1a` 的裁剪与算子注册改动。按 Git blob 逐文件核对，全部 3,475 个跟踪文件均与[实跑组合提交 a43b2fa77](https://github.com/King-Wood-Shen/jittor/commit/a43b2fa778116d73faf320bf04dcb5dce25c6756) 一致。该提交在运行后按源码归档复原，原回执保留。复用同一 Step，计数不变。
