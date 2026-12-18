@@ -481,6 +481,10 @@
       {
         "nodeid": "tests/train/test_multilabel.py::test_reg_llm",
         "evidence": "support/evidence/e-reg-llm-20261217.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_logprobs.py::test_lmdeploy",
+        "evidence": "support/evidence/a-lmdeploy-20261218.md"
       }
     ],
     "additional_cuda_l2": [
