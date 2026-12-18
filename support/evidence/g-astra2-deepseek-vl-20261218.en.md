@@ -1,0 +1,18 @@
+# DeepSeek-VL image question answering with LMDeploy · CUDA L1
+
+`tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
+
+`deepseek-ai/deepseek-vl-1.3b-chat` · ModelScope `ae7bb9b86f42d36582504dda6b123b7f7c80cbbc` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
+
+| Step | CUDA | JUnit (s) | JUnit SHA-256 |
+|---|---|---:|---|
+| PyTorch 2.5.1+cu124 · `275662.0` | qh04 · 1 × RTX 4090 | 12.316 | `0ef7d563716f98e237bd800629ed5f4be02a2f8181a2098469a380aeedc260a8` |
+| [Jittor 2.0.2](https://github.com/King-Wood-Shen/jittor/commit/b386c9923534a2504f23f39eb1b4d6530dc5c08b) · `275598.0` | qh04 · 1 × RTX 4090 | 145.630 | `9d60858adf79c4c86d3dcdfa9cb165f7f6a0f18e83a85afbc0a0b01cdf52cf6f` |
+
+Each run passed one test with no failures, errors or skips. Each compared Swift and LMDeploy 0.7.1 pipeline answers using the original image, prompt, 64-token limit and exact equality assertion. Pytest setup supplied the three Swift names imported by the script entry point. The offline directory retained the model name for original template selection. Transformers versions were 4.48.3 for native and 4.56.2 for the candidate.
+
+Both candidate paths ran the vision tower and projector on Jittor at `cuda:0`. Each FP16 input had shape `[1,3,384,384]`. FP32 encoder and projector outputs had shapes `[1,576,1024]` and `[1,576,2048]`. Fallback counts were zero at all four observations and before and after execution. All 532 Swift source digests stayed unchanged. Sampled candidate memory peaked at 21,042 MiB. TurboMind generated the text. The assertion compares paths within each environment. Cross-environment numerical parity, answer quality, performance and default installation remain unverified.
+
+Both private LMDeploy copies handle null architectures and use `seq=512` for GEMM startup tuning. The candidate limits `RTLD_DEEPBIND` to TurboMind loading and propagates asynchronous producer errors to the caller. Retained failures include meta reconstruction `275476.0` and PIL resizing `275499.0`, resolved by personal commits `fa5de0516` and `b386c9923`. Pipeline timeout `275526.0` was traced in `275563.0` to a missing model name during template selection. Historical native run `254804.0` set top_p explicitly. This review uses unmodified upstream run `275662.0`.
+
+Execution receipt SHA-256 `51c306b78f16c3f6ddfb7ce35ba48eba0347ed2538d490dcaff6eaba3e7ee5a4`, vision trace SHA-256 `8e5280331a0cab9e466aad793024ac31a9498b2add0753a84e96319f2cb977d7`.
