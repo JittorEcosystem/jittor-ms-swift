@@ -732,6 +732,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-ppo-rm-20261218.md',
             'support/evidence/a-llm-transformers-4-33-20261218.md',
             'support/evidence/a-gkd-multi-turn-20261219.md',
+            'support/evidence/a-keye-vl-1-5-20261219.md',
             'support/evidence/b-internvl25-mpo-original-l1-20261210.md',
             'support/evidence/g-app-llm-20261217.md', 'support/evidence/g-dataset-stream-20261217.md',
             'support/evidence/e-reg-llm-20261217.md', 'support/evidence/e-reg-mllm-20261217.md',
