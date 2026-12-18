@@ -559,6 +559,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_ovis2_5",
         "evidence": "support/evidence/f-ovis2p5-vision-original-cuda-20261216.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_logprobs.py::test_pt",
+        "evidence": "support/evidence/b-qwen2-7b-pt-l2-20261218.md"
       }
     ]
   },

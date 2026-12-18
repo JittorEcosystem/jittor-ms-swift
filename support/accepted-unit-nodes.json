@@ -108,7 +108,8 @@
         "tests/test_align/test_template/test_vision.py::test_internvl3_5_hf",
         "tests/infer/test_transformers_engine.py::test_batch_infer",
         "tests/infer/test_transformers_engine.py::test_single_infer_with_system",
-        "tests/infer/test_transformers_engine.py::test_stream_infer"
+        "tests/infer/test_transformers_engine.py::test_stream_infer",
+        "tests/deploy/test_logprobs.py::test_pt"
       ]
     },
     "C": {
