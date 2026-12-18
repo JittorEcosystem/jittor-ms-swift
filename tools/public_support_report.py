@@ -449,7 +449,9 @@ def support(registry,titles,lock,english):
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
-    profile_label = 'Repaired templates (separate)' if english else '模板修复配置（单列）'
+    count = len(repaired_templates(lock))
+    profile_label = (f'CUDA functional passes with fixes: {count} (separate)' if english
+                     else f'CUDA 修复配置功能通过 {count} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
@@ -519,6 +521,30 @@ def support(registry,titles,lock,english):
         '257117.0/257117.1单张RTX4090通过，531份张量载荷及完整评分文件逐位同Native；'
         'D组20/20适用GPU项均按各自记录配置验收。')]
     return '\n'.join(lines)+'\n'
+
+def repaired_templates(lock):
+    """Return distinct repaired-profile passes outside the pinned inventory."""
+    inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
+    seen = {node for group in inventory['groups'].values() for nodes in group.values() for node in nodes}
+    rows = []
+    for model, slug in [('DeepSeek-R1-Distill', 'astra3-deepseek-r1'), ('MiniCPM4', 'astra3-minicpm4'),
+                        ('InternLM3', 'astra2-internlm3'), ('InternLM-Chat-7B', 'astra2-internlm-chat7b')]:
+        stem = f'e-{slug}-profile-20261217'
+        record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        run = record['jittor']
+        node = record['node_id']
+        step = run.get('step_id', run.get('step'))
+        fallback = record if 'fallback_after' in record else run
+        if (node in seen or record['baseline_accepted'] is not False
+                or record.get('upstream_commit', record.get('upstream_base')) != lock['commit']
+                or run.get('allocated_gpu_count', record.get('gpus_per_step')) != 1
+                or not re.fullmatch(r'\d+\.\d+', step or '')
+                or fallback['fallback_before'] != 0 or fallback['fallback_after'] != 0):
+            raise ValueError('Review repaired template evidence: ' + stem)
+        rows.append((model, node.split('::')[-1], step, stem))
+        seen.add(node)
+    return rows
+
 
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
@@ -621,11 +647,14 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
-    for model, slug in [('DeepSeek-R1-Distill', 'deepseek-r1'), ('MiniCPM4', 'minicpm4')]:
-        suffix = '.en' if english else ''
-        lines.append(f'- [{model}](../support/evidence/e-astra3-{slug}-profile-20261217{suffix}.md)')
-    lines.append(f'- [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217{suffix}.md)')
-    lines.append(f'- [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217{suffix}.md)')
+    lines += [('| Model and evidence | Official test | CUDA Step | Functional check |' if english else
+               '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 |'), '|---|---|---|---|']
+    suffix = '.en' if english else ''
+    passed = 'Passed' if english else '通过'
+    for model, test, step, stem in repaired_templates(lock):
+        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
+    lines += ['', ('Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.'
+                  if english else '每项使用 1 张 RTX 4090，回退次数均为 0。这里仅核验官方功能断言，未据此认定数值或性能对齐。')]
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',

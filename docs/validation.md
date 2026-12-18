@@ -32,10 +32,14 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。
 
-- [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md)
-- [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md)
-- [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md)
-- [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md)
+| 模型与证据 | 官方用例 | CUDA Step | 功能验收 |
+|---|---|---|---|
+| [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 |
+| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 |
+| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 |
+| [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 |
+
+每项使用 1 张 RTX 4090，回退次数均为 0。这里仅核验官方功能断言，未据此认定数值或性能对齐。
 
 ### 固定版本测试记录
 
