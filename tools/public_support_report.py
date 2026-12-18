@@ -564,6 +564,7 @@ def repaired_templates(lock):
             ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
             ('DeepSeek-OCR', 'f-astra3-deepseek-ocr-profile-20261219'),
             ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
+            ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']

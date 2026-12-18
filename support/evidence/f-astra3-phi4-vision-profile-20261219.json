@@ -1,0 +1,88 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_phi4_vision",
+  "model": "LLM-Research/Phi-4-multimodal-instruct",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276767.0",
+    "host": "cscg-qh09",
+    "uuid": "GPU-9bd8132a-6548-f4e0-545a-9b93a323f3e0",
+    "elapsed": "00:01:26",
+    "sampled_peak_mib": 12794,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "40659037b8011dc9bf1b08ab449559a7b4e25768",
+    "manifest_sha256": "54af87773fca8f19ab4887bede466ed37aba50476d30ab4ecd38bdacba715c3a",
+    "files_verified": 56,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/weather.wav",
+        "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "33b3c39f381733b2f936c87391a0492cdc79fb7a6a3164a2595c6709997912d5",
+      "junit.xml": "39267c02fcf189a58e4df71528ca6b20e630a1cfe2919c0aae9ee2bef3be2b9a",
+      "receipt.json": "d080cbda519baf6ca1ae485b17f35005331b55e4ec523fe23a7ce13af1f5b2cc",
+      "received.json": "c6273ba7c092a3029023598dcd0587c7ca08ae6ccaaa7b6abd4df055533f0f6f",
+      "step": "1deb6edac72f980b829f80ad2d2b8d3820605df1a4a3811ad3aabb68819cb6ca",
+      "acct": "12a18c9e8aaf944eec702f9c3c26a6f84c5c5e2b4e3379ab4c135590c8e89521"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278044.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-3250e799-714f-2b11-3dab-5200f92d28f9",
+    "elapsed": "00:01:55",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 12920,
+    "transformers": "4.46.3",
+    "official_json_sha256": "5d68b1be9fd2f77b5fa9ac609955a432be3a78b309988f0416375056882f2cf5",
+    "raw_log_sha256": "9bf55be89278cbab53bdbf1bfb2fb64326f729ac422a288a12cd8b2038ef3391",
+    "junit_xml_sha256": "8de13500765ef40859df8b0961639ccfb46a8f70c0780b347e64b2a8928eab83",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "e23d4262375d2dced2e890a0e9f86bb59a0b93fc",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/weather.wav",
+        "cb86b70e0c77767a97c7a6faebf520cd0ac73b948540a497560d5b2fbef3744c"
+      ]
+    ],
+    "receipt_sha256": "c50bfbb016d8a2c98d7a2f2482bf727770c9e554e28fa0e7ecd345b093e31166",
+    "received_sha256": "902f9cf92ee3a25ecae4d77b16bc5f4cd01fd5f50826ed81b9dc5bad839ff239"
+  },
+  "prior_raw_log_sha256": {
+    "277841.0": "d629bfa2b9bd92d48c7f39cbddde46ea4d0ef0b26f9751a3017a2c2b1ade501e",
+    "277947.0": "5ebee5318642add19e9ae7bb16ea93195248af080b6e2adeaa1ab5bdf5ffbc6a",
+    "277973.0": "13c0d40ccee7bb1f999af5d4eeddbd52a6312b039a01e4d9a7a618ee807e44a6",
+    "278025.0": "e90e743ea3430d5614276a1c212e092adb716a0c7a450af27a5e10e433321dde"
+  },
+  "scope": "The complete image description and the audio transcript \u201c\u4eca\u5929\u5929\u6c14\u771f\u597d\u5440\u201d passed the original assertions. This profile supports multi-head attention and meta initialization and corrects device placement for internal nonzero index concatenation and scalar masked writes. The BF16 FlashAttention build includes the 96-wide kernel needed by 72-wide vision heads. Earlier device errors and the cold-cache timeout are preserved. The official test ran in 47.23 seconds with a warm cache."
+}
