@@ -1,0 +1,85 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_yi_vl",
+  "model": "01ai/Yi-VL-6B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276962.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-381c130e-e915-d4b7-0a6f-dce556f02e44",
+    "elapsed": "00:03:14",
+    "sampled_peak_mib": 13808,
+    "transformers": "4.48.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "ad4c640b329b297c2d24b55ba8f01ded0021a98f",
+    "manifest_sha256": "21f2bcc409aa9579afe7ba26bc36fa3969c0e375a760a98a6c200e15ce8bc501",
+    "files_verified": 26,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "1c7d3916d27cc3a60c7a34603df32838d27cc22fca2ad849ed83e749e05ff866",
+      "junit.xml": "f481fd0980ad12d360a85e7f060edac337760759b9fbee092923a558d289aa8c",
+      "receipt.json": "4dbdd3fa9cba46e3efd58cb898b505c824f29fe2d1ba719c1a948038f2567817",
+      "received.json": "2719223bd66804411b5192a1a62d469bbf8be2b4c662a48eedd28fc009bd58d7",
+      "step": "f251488a9f359d58b89c091d958e99c98a6646b74f29a1856a5f7b0775244c06",
+      "acct": "c33c9122fc0b4e9af7368bfb9acbe6d3ad725598beceab0c275d0cae8ae34dc9"
+    },
+    "swift_commit": "dc3048aa933f9471e1fa0881460574c3bfcf5341",
+    "vendor_commit": "f73194cc16e82df438bc01240b8e4b622209f3eb"
+  },
+  "jittor": {
+    "swift_commit": "dc3048aa933f9471e1fa0881460574c3bfcf5341",
+    "step": "277438.0",
+    "host": "cscg-qh11",
+    "uuid": "GPU-e229a37d-8cb8-71d8-4e20-bce197e69014",
+    "elapsed": "00:07:06",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 13674,
+    "transformers": "4.48.3",
+    "official_json_sha256": "f7b2c8757904a397928ae7b9125020ced2edc636b4402cd5b9da0b32904b44aa",
+    "raw_log_sha256": "7d1e23bdc26f3ec4e426f27b539b5b72d952affa08a0fe95003eef58efc580fc",
+    "junit_xml_sha256": "1c88ca2db1ad98a8fb0c05d00faa991647fefb0b905554f67c9b8e86c1607f1f",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.48.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "e945806ca7e0753ab73c76768b159a53c200a5480d9f48ae1b605932d4fb79ac",
+    "received_sha256": "3c920ba168bc5c5a55fc55947687a1d1441cbf2c61ad152fbe65406f27b357d1",
+    "vendor_commit": "f73194cc16e82df438bc01240b8e4b622209f3eb"
+  },
+  "prior_raw_log_sha256": {
+    "276924.0": "7aaac4af9bbec8c3cc0c0addd8bc40f8e09d0e87300bac16aca01c1a4bdca8ac",
+    "276984.0": "cf64d81a7e283b97288ee63b115aa09e907f171794e800e54d1f4fcd41400f65",
+    "277061.0": "73143c1df021a4f3ab1f136e2c65cdd27f25b925efb17345a9e6d7f2da26f44b",
+    "277168.0": "8571e0cde288ef2a8d3129953922ffc0c960061e827a5c6394eeaacdf2427ca2",
+    "277337.0": "cf65211ec9d3167a415a9de05a8407247b29995693cc0c3a29d175eb8aea4b1a"
+  },
+  "scope": "Native step 276924.0 failed when the loader received model_kwargs. Both runs used dc3048aa9 to accept and forward that argument with Yi pinned at f73194cc16. After repeated FlashAttention compilation timeouts, Jittor used CUDA SDPA with the optional extension disabled. The default template handled a greeting followed by a cat image with the conversation history. Both generated texts matched across backends, including repeated wording in the image reply. The official test has no text assertion and does not invoke Jinja.",
+  "loader_commit": "dc3048aa933f9471e1fa0881460574c3bfcf5341"
+}
