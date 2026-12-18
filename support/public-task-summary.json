@@ -545,6 +545,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_mplug3",
         "evidence": "support/evidence/a-mplug3-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_resume_only_model",
+        "evidence": "support/evidence/a-resume-only-model-20261218.md"
       }
     ],
     "additional_cuda_l2": [
