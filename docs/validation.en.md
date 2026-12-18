@@ -58,6 +58,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.en.md) | `test_llava_hf` | `277165.0` | Passed |
 | [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.en.md) | `test_sensenova_si` | `277333.0` | Passed |
 | [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.en.md) | `test_llava` | `277314.0` | Passed |
+| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.en.md) | `test_gemma4` | `277336.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 

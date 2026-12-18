@@ -1,0 +1,85 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_gemma4",
+  "model": "google/gemma-4-E2B-it",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276674.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-deaf0c66-ef84-f611-00d3-dd81224c380d",
+    "elapsed": "00:01:23",
+    "sampled_peak_mib": 10348,
+    "transformers": "5.13.0",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "8d46078a6a7635da2771a051ca04d8df6d390454",
+    "manifest_sha256": "cd8c7e5037406cd0f7307cd91e107dcdf9ce557059658c1cbd0654f2d12b186e",
+    "files_verified": 10,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "39ea507dc0763d871ed254050390b4f48768082a8fb75308e1c298da0d4bb5c8",
+      "junit.xml": "9d0121428200eba373c855df38339532d20e69dd12a85a42c0f6eef691b46b3c",
+      "receipt.json": "dcd39dac3ab74c234b6791053190cb5f6628e842bf1db5aef51053afd46a34f5",
+      "received.json": "482a6025fd822243346f4386d209954ae311c9b3f2da7e2f9b35cb26ebddd917",
+      "step": "6e6bab0c2d23b087c81ec985525e037728524e019afcf42ad66e62859704a068",
+      "acct": "202bf1f2a942cbfd9e07b28c2594b9a1ee86402e925b6f18ffc0bbfedba13d80"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277336.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:08:28",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 10500,
+    "transformers": "5.13.0",
+    "official_json_sha256": "f6d483abf3f761cb7a55d03b97b81a2a4ef8b2323cc9f88f75b9f76216e9dbb5",
+    "raw_log_sha256": "2de3e8b66b5cc66fcd7a966b2998d760018271b49760fedb9fc3ae3166550c8e",
+    "junit_xml_sha256": "461053f2f7024766f6e8e95b6b35bc02287c0164dee22998239ec2e085a22836",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "5.13.0",
+      "peft": "0.19.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "005ea2da8faf479fc35b4fd2ef6f0c24eb620bc8",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "dba749bb2e4a76694c0a93ee12d5f6ea55bfacf395068a46f763ec6c249b1fa8",
+    "received_sha256": "26448b3cc6b698301c249ffdfd2f7f028fcbde715b76693d66efc48463fe09be"
+  },
+  "prior_raw_log_sha256": {
+    "276721.0": "e6f1a4be69084328d94f30c4b441ef0050413e1dac1cef5fa8368356ff8eb87e",
+    "276772.0": "ea69176aacdf8f80fcafed7eedf136a5d9635b451ba135789b8b0ed97da729ff",
+    "276811.0": "7744675f4076692a3adde40e4aae1c538eeac47c2bf78d287a2c488400a1e960",
+    "276895.0": "c0436f9db0a2420e58f50c00ee974d82b0bc5e5f00253eb34a5e59db15a9004b",
+    "276923.0": "99cd2da64cdca9b30016c8bf73086e77dd576471017db60e395785d9985102c9",
+    "277003.0": "b8a2af4a9984ca1631ad9d56991d1e7c72d51974f336dbba96f63dd9a6ef970c",
+    "277059.0": "80e514107c095aeeebdee103fc6a14ff13116978bc0bbbcde1445e07a8f51369",
+    "277148.0": "21ecb464ad98cfbb1ad30ce51b050402b90f446634d2e3eb4970a3f7622ee427",
+    "277228.0": "3aadc8c593a904734b51a391b6e7aa1ebe860cdbacbd93da9ff3a41fc7cbf8fa"
+  },
+  "scope": "Jittor 005ea2da8 supports meta scalar operations, cloning and concatenation during RoPE initialization and implements torch._check_with for caller-selected exceptions. Step 277228.0 verified 64- and 256-dimensional BF16 FlashAttention CUDA kernels. The official node generates and prints one image description without a text assertion or Jinja switch. Both runs generated 128 tokens. The first difference was token 33, native 21549 and Jittor 3538. This check covers inference execution only."
+}
