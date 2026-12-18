@@ -493,6 +493,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_predict_with_generate",
         "evidence": "support/evidence/a-predict-with-generate-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_llm_bnb",
+        "evidence": "support/evidence/a-bnb-20261218.md"
       }
     ],
     "additional_cuda_l2": [
