@@ -543,6 +543,7 @@ def repaired_templates(lock):
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
             ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
             ('gemma-3-4b-it', 'f-astra3-gemma3-vision-profile-20261218'),
+            ('paligemma-3b-mix-224', 'f-astra3-paligemma-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']

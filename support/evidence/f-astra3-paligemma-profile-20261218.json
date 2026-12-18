@@ -1,0 +1,76 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_paligemma",
+  "model": "AI-ModelScope/paligemma-3b-mix-224",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276173.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:01:58",
+    "sampled_peak_mib": 11668,
+    "transformers": "4.56.2",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "879d6ae3373c95d0bc846eaba3c22fc1d6ceeb43",
+    "manifest_sha256": "cbc87f7c30767087b507ab888272a8077a8ab850e1d4b8ce5810d31d2c68fd1d",
+    "files_verified": 15,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "9d2ea177f3dea21b288012a37be363e976c9c295c17a10994018e4de6a7cc0fa",
+      "junit.xml": "51a4d2dd0ccdee77506d1facfcdb4ad4522380a0b375c14c37eb345e6d5101af",
+      "receipt.json": "a4ae863896b71c1ca24108e98ba8efaf913e08f161ed7ba837e624bc2d64b816",
+      "received.json": "d34c405e5bec51a6394925ddf699462a8bf74c2cd222ddf0ff640759953ea1c6",
+      "step": "ba1a0cd293ed29affaa205d5228287655bf5cff3cb4aaffc1fbf26b48ba218c4",
+      "acct": "00a60fefc635351025a4a6c320dfe33e70e4f3faf182e5dbfa131f1f19b6d039"
+    }
+  },
+  "jittor": {
+    "step": "276321.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "elapsed": "00:02:48",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 11838,
+    "transformers": "4.56.2",
+    "official_json_sha256": "7ac715da140ea693fb9da85f9145cd4109d4ecdd02567ab25561e09440e63704",
+    "raw_log_sha256": "e86ff20e370eef19dfd1b4c2cc69c629b5c46470ac4c26492328675f8a348af3",
+    "junit_xml_sha256": "5d3c313ddf6dd77262827e71fa933e3bc31f28c598fb946fd461c2c7b974308e",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "2382ef78485bac9c72c2efda43b1827c2fad819be8173b5b6b7dd44f6512ebb7",
+    "received_sha256": "176fe1472d47dacba8568b5a5b5c01b4456b6229b32953afe276d88ca4988a2b"
+  },
+  "prior_raw_log_sha256": {
+    "276232.0": "1832cdb7f0ae1f35fdc5da3bfe481e05ac01ea3258ea9ec60aca6273efe8879f"
+  },
+  "scope": "For the detect cat request on cat.png, each backend returned the exact expected string `<loc0000><loc0000><loc1022><loc1022> cat`. Step 276232.0 timed out in the vision forward pass after initial compilation. Step 276321.0 reused the compiler cache and completed the test in 84.86 seconds."
+}
