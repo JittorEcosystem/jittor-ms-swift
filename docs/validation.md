@@ -69,6 +69,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) | `test_deepseek_ocr` | `277991.0` | 通过 |
 | [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) | `test_unlimited_ocr` | `278000.0` | 通过 |
 | [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | `test_phi4_vision` | `278044.0` | 通过 |
+| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) | `test_gemma3` | `278070.0` | 通过 |
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 

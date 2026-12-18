@@ -69,6 +69,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.en.md) | `test_deepseek_ocr` | `277991.0` | Passed |
 | [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.en.md) | `test_unlimited_ocr` | `278000.0` | Passed |
 | [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.en.md) | `test_phi4_vision` | `278044.0` | Passed |
+| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) | `test_gemma3` | `278070.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
