@@ -485,6 +485,10 @@
       {
         "nodeid": "tests/deploy/test_logprobs.py::test_lmdeploy",
         "evidence": "support/evidence/a-lmdeploy-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_llm_hqq",
+        "evidence": "support/evidence/a-hqq-20261218.md"
       }
     ],
     "additional_cuda_l2": [
