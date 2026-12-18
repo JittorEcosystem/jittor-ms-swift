@@ -1,0 +1,24 @@
+# Liger · Qwen2.5-7B-Instruct · DDP · CUDA L1
+
+`tests/train/test_liger.py::test_sft` · MS-Swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA256 `9200f5362d60afcbef92022bceb7d2ecb40e2c6ba55513e3e38954c8c2c8552f`
+
+`Qwen/Qwen2.5-7B-Instruct` · 15 · 15,242,807,272 B · `swift/self-cognition#200`
+
+Each run used two RTX 4090s on cscg-qh04. Both ranks ran the same case with Liger enabled, batch size 2 per device, two accumulation steps and one epoch. Each JUnit report records one pass, zero failures, errors or skips.
+
+| Step | GPU IDs | Rank | JUnit (s) | JUnit SHA256 |
+|---|---|---|---:|---|
+| 251037.0 | 0,1 | 0 | 59.622 | `e34c9773823ba8bbe419389c7c97f18cc07290fa3c53ab4b02d41c9f068345d2` |
+| 251037.0 | 0,1 | 1 | 59.620 | `f9c1a3547426b18e94d10e28ab2abc26d9c72920c66ae5c524744ef11b562526` |
+| 276787.0 | 1,4 | 0 | 1006.124 | `746531d39edb7a0651e951aaa16e30689ad5ed3cbc2baf54bd2f226ec57fd227` |
+| 276787.0 | 1,4 | 1 | 1005.969 | `5b83cd3239bc0af086673fbc0cc8a2a226bd43205bcab7545487bf84d1c42d52` |
+
+[Jittor fea727d6a](https://github.com/King-Wood-Shen/jittor/commit/fea727d6a351852de61574de861516ffae68dd1a) · Liger Kernel 0.6.5 · Triton 3.6.0
+
+The candidate synchronized external CUDA operands during non-reentrant recomputation. Both ranks reported zero backend fallbacks. To free unreachable training state, the observer ran Python and Jittor garbage collection before inference. It verified that the returned checkpoint at step 25 was the adapter passed to the original inference call. The final logged gradient norm was 2.337956428527832. All 392 adapter tensors were finite and all 196 LoRA B matrices contained nonzero values. Sampled peaks were 23979 and 23221 MiB.
+
+Rank 0 collected the single validation response (39 generated tokens), rank 1 returned an empty list. The compatibility layer warned that data prefetch used a worker thread. The native run warned about NCCL teardown. The candidate reported repeated sampling for the requested dataset size. This records functional execution only. The native receipt lacks the training trajectory and retained checkpoint needed for numerical comparison.
+
+- `adapter_model.safetensors` SHA256 `153b667a45b5b5aa3d3cd4ee8913395056d3d2b14f77fe61ff659758023005b7`
+- `self_cognition.jsonl` SHA256 `e7b66784f02361cfa0ad4635dae12c0f810d197c22ac89a4b7837195dc4b7b23`
+- `raw.log` SHA256 `67413a48ca3e9fd1b89aa137dcc70a40d92ddd83dc4d078463f27e919fa47e63`

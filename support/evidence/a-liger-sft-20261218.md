@@ -1,0 +1,24 @@
+# Liger · Qwen2.5-7B-Instruct · DDP · CUDA L1
+
+`tests/train/test_liger.py::test_sft` · MS-Swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA256 `9200f5362d60afcbef92022bceb7d2ecb40e2c6ba55513e3e38954c8c2c8552f`
+
+`Qwen/Qwen2.5-7B-Instruct` · 15 · 15,242,807,272 B · `swift/self-cognition#200`
+
+两端在 cscg-qh04 各使用两张 RTX 4090。两个进程执行同一原例，启用 Liger，每卡批量 2，梯度累积 2 步，共 1 轮。每份 JUnit 记录 1 项通过，无失败、错误或跳过。
+
+| Step | 物理卡 | 进程 | JUnit 秒数 | JUnit SHA256 |
+|---|---|---|---:|---|
+| 251037.0 | 0,1 | 0 | 59.622 | `e34c9773823ba8bbe419389c7c97f18cc07290fa3c53ab4b02d41c9f068345d2` |
+| 251037.0 | 0,1 | 1 | 59.620 | `f9c1a3547426b18e94d10e28ab2abc26d9c72920c66ae5c524744ef11b562526` |
+| 276787.0 | 1,4 | 0 | 1006.124 | `746531d39edb7a0651e951aaa16e30689ad5ed3cbc2baf54bd2f226ec57fd227` |
+| 276787.0 | 1,4 | 1 | 1005.969 | `5b83cd3239bc0af086673fbc0cc8a2a226bd43205bcab7545487bf84d1c42d52` |
+
+[Jittor fea727d6a](https://github.com/King-Wood-Shen/jittor/commit/fea727d6a351852de61574de861516ffae68dd1a) · Liger Kernel 0.6.5 · Triton 3.6.0
+
+候选在非重入式重算期间同步外部 CUDA 操作数。两进程后端回退均为零。观察脚本在推理前调用 Python 和 Jittor 垃圾回收，释放已不可达的训练状态，核对原推理入口接收的适配器来自训练返回的第 25 步检查点。末次记录的梯度范数为 2.337956428527832。392 个适配器张量均为有限值，196 个 LoRA B 矩阵全部含非零值。两卡采样峰值分别为 23979 和 23221 MiB。
+
+进程 0 收集到唯一一条验证回复（生成 39 个 token），进程 1 返回空列表。兼容层提示使用工作线程预取数据。原生有 NCCL 退出清理警告，候选按原数据量重复采样并产生警告。原生回执缺少数值对照所需的训练轨迹和留存检查点，仅登记功能通过。
+
+- `adapter_model.safetensors` SHA256 `153b667a45b5b5aa3d3cd4ee8913395056d3d2b14f77fe61ff659758023005b7`
+- `self_cognition.jsonl` SHA256 `e7b66784f02361cfa0ad4635dae12c0f810d197c22ac89a4b7837195dc4b7b23`
+- `raw.log` SHA256 `67413a48ca3e9fd1b89aa137dcc70a40d92ddd83dc4d078463f27e919fa47e63`
