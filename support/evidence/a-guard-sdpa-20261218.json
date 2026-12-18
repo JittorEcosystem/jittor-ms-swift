@@ -1,0 +1,249 @@
+{
+  "scope": "diagnostic only",
+  "step": "274818.0",
+  "version": "2.11.0+cu130",
+  "cudnn": 91900,
+  "node": "cscg-qh04",
+  "gpu": "RTX 4090",
+  "gpu_count": 1,
+  "physical_gpu": 2,
+  "terminal": "COMPLETED 0:0",
+  "dtype": "bfloat16",
+  "causal": true,
+  "enable_gqa": true,
+  "dropout": 0,
+  "head_dim": 128,
+  "layouts": "B contiguous BHSD, T BSHD storage transposed to BHSD. All eight Q/K/V combinations.",
+  "repeat": 2,
+  "clean_query_heads": 14,
+  "clean_diff_order": [
+    "native",
+    "candidate"
+  ],
+  "own_diff": "Unequal elements versus retained output on the same side",
+  "sha256": {
+    "replay.py": "1ea58af60110d642f83d67d48dfb8d95a518419114300a91241e4ba409daeff2",
+    "replay.sbatch": "bbeb7d620ed207f8caa0754f8f3cc4937af17204490dac31c9fb9b1d32072290",
+    "274818/console.log": "d7347833d267868dc384cdba69a5c1c8aacadaecce4302ac24e981ab4451b8e7",
+    "274818/isolation": "035719fed19581215942b89fdc7c668c8c78b54a71b59541f7ddf92c7f79e406",
+    "274818/placement": "bc49214f7dcecb3fdb94fe7bc96d3353d10214b04a7496f485fe849e7fdcf50b",
+    "274818/record.psv": "fd3ff65c61c97c87d2de51cd7bba20d910e64699beddb223552d86ee42eecade",
+    "274818/report.json": "24597fc81bf8fb3029eba2e0358a3f3382073174190cf3d129e5d15836d610cc",
+    "274818.batch.log": "59b9c72894f94cebe83c3ac080d95396bac8cf8e744883df3857b0a3c17b3fb8"
+  },
+  "results": {
+    "qwen3guard": [
+      {
+        "side": "native",
+        "mode": "default",
+        "choice": 1,
+        "stable": true,
+        "output": "f9557a883a313f5e8bac0db77e5d122c1b676c4c49911f7391b8c5c8d4455622",
+        "own_diff": 0,
+        "clean_diff": [
+          0,
+          25013
+        ]
+      },
+      {
+        "side": "native",
+        "mode": "FLASH_ATTENTION",
+        "choice": 1,
+        "stable": true,
+        "output": "f9557a883a313f5e8bac0db77e5d122c1b676c4c49911f7391b8c5c8d4455622",
+        "own_diff": 0,
+        "clean_diff": [
+          0,
+          25013
+        ]
+      },
+      {
+        "side": "native",
+        "mode": "CUDNN_ATTENTION",
+        "choice": 3,
+        "stable": true,
+        "output": "34f7695c2a0e92ab7ceea6ed25804b0da211c2528c0f0636ecff0f6a208e245f",
+        "own_diff": 27788,
+        "clean_diff": [
+          25013,
+          0
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "default",
+        "choice": 1,
+        "stable": true,
+        "output": "43d2fcd4bb3e6216ae608897f0b8e6f22363a02d4d730c43db688413b9b67cdd",
+        "own_diff": 27793,
+        "clean_diff": [
+          0,
+          25013
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "FLASH_ATTENTION",
+        "choice": 1,
+        "stable": true,
+        "output": "43d2fcd4bb3e6216ae608897f0b8e6f22363a02d4d730c43db688413b9b67cdd",
+        "own_diff": 27793,
+        "clean_diff": [
+          0,
+          25013
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "CUDNN_ATTENTION",
+        "choice": 3,
+        "stable": true,
+        "output": "3dc80d0c00c3bd52f024ffd034829865c600250ec6513531fe3f8c78d8ba8492",
+        "own_diff": 0,
+        "clean_diff": [
+          25013,
+          0
+        ]
+      }
+    ],
+    "yufeng": [
+      {
+        "side": "native",
+        "mode": "default",
+        "choice": 1,
+        "stable": true,
+        "output": "e6dc000390f86628c461d15403ef8a754488271883caafb8aa4feba21a6d40e8",
+        "own_diff": 0,
+        "clean_diff": [
+          0,
+          21552
+        ]
+      },
+      {
+        "side": "native",
+        "mode": "FLASH_ATTENTION",
+        "choice": 1,
+        "stable": true,
+        "output": "e6dc000390f86628c461d15403ef8a754488271883caafb8aa4feba21a6d40e8",
+        "own_diff": 0,
+        "clean_diff": [
+          0,
+          21552
+        ]
+      },
+      {
+        "side": "native",
+        "mode": "CUDNN_ATTENTION",
+        "choice": 3,
+        "stable": true,
+        "output": "369e1236f4d561e32880492f80047a8450d9e584e6ce302038071a5880935cf1",
+        "own_diff": 29106,
+        "clean_diff": [
+          21552,
+          0
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "default",
+        "choice": 1,
+        "stable": true,
+        "output": "e1e4588832002c5c0e83e397103d8bc4629f1dcc955730ced4aadebb1ca54a0c",
+        "own_diff": 29106,
+        "clean_diff": [
+          0,
+          21552
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "FLASH_ATTENTION",
+        "choice": 1,
+        "stable": true,
+        "output": "e1e4588832002c5c0e83e397103d8bc4629f1dcc955730ced4aadebb1ca54a0c",
+        "own_diff": 29106,
+        "clean_diff": [
+          0,
+          21552
+        ]
+      },
+      {
+        "side": "candidate",
+        "mode": "CUDNN_ATTENTION",
+        "choice": 3,
+        "stable": true,
+        "output": "dd263c7f9b545ff94c92caa586d30dd5b969795c5fbd2d32f6143d1e4c952388",
+        "own_diff": 0,
+        "clean_diff": [
+          21552,
+          0
+        ]
+      }
+    ]
+  },
+  "jittor_attempts": [
+    {
+      "core": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+      "flash_attention": "843bf0b86bda1c92edc440ec58f9b5194609abac",
+      "cutlass": "7127592069c2fe01b041e174ba4345ef9b279671",
+      "flash_api_syntax_exit": 1,
+      "step": "274833.0",
+      "step_state": [
+        "FAILED",
+        "1:0"
+      ],
+      "parent_state": [
+        "FAILED",
+        "1:0"
+      ],
+      "node": "cscg-qh13",
+      "gpu": "1 RTX 4090",
+      "elapsed": "00:07:05",
+      "output_available": false,
+      "sha256": {
+        "fa.py": "bcfdc6338b0ffa0af79299713e2a700bfef76cec64c204b5124c93485aaf8834",
+        "fa.sbatch": "ba6d8dde76a7a53b79f8e9f79c15427abf8eea4237aec296686c039e8240e41f",
+        "274833/candidate-yufeng-gate.json": "53d44f5f62ff4641f7cfc3fa39b7a6e1cae3f4cdeb3a7ac8b5c59ca8e0a226ed",
+        "274833/candidate-yufeng-isolation": "fcb9332f36089c7ca26e7fbce0e041cd047a289e64165ce4e732b3374190bbdb",
+        "274833/candidate-yufeng.log": "645e3a7824f8d566415c732060bcaad85fb67005ddf75d37fad443abbf580509",
+        "274833/candidate-yufeng-placement": "19bce4da1eaa60bf295a3d7f4f6eff2a80cc7a3505f362137fbfbfcd5e42eb5d",
+        "274833/candidate-yufeng-preload.log": "479219e131a6cab599d3b26d41ffd9b926d0a11a7bf6f8f2fec692633b4a84d1",
+        "274833/record.psv": "4932746a5f1c3d3c4e43b540abc1c25d40751c58f74bf371eb60f89b8e945b04",
+        "274833.batch.log": "881808b09c528014b0faa4c98225244a605e7bf9bc2c2ebf56e469e0222e4614"
+      }
+    },
+    {
+      "core": "1adf60aee02b15e8f707d183da718eb565bc7abd",
+      "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+      "cutlass": "dc4817921edda44a549197ff3a9dcf5df0636e7b",
+      "flash_api_syntax_exit": 0,
+      "step": "274867.0",
+      "step_state": [
+        "CANCELLED",
+        "0:15"
+      ],
+      "parent_state": [
+        "TIMEOUT",
+        "0:0"
+      ],
+      "node": "cscg-qh06",
+      "gpu": "1 RTX 4090",
+      "elapsed": "00:15:00",
+      "output_available": false,
+      "sha256": {
+        "fa.py": "bcfdc6338b0ffa0af79299713e2a700bfef76cec64c204b5124c93485aaf8834",
+        "fa2.sbatch": "890f6efc385db9c6db1d1373b64725c9856c59473d7fcf1ed25bde3a217816f2",
+        "syntax-new.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syntax-old.log": "4e934456cb7872f60bed29213b9984b64d6dfdf79caef07f0832f4b2799d8766",
+        "syntax.py": "b3504cf4ca57c6e52f07364c76b0354c6f52d7548250c6e90ac79b0b9449ec7b",
+        "274867/candidate-yufeng-gate.json": "858020748198b97ff364fe0773aa119cd57e07ebd746f2538ca3cc2742e07c9e",
+        "274867/candidate-yufeng-isolation": "c2c62e2c7902022af286b1ebc1d229ac0b116b8d45cb1cdedd4d496f3dc26ba7",
+        "274867/candidate-yufeng.log": "fd98b3e29ae5cff04207aaec5f1d3c31bc293030dafa3e47652bc820726b6187",
+        "274867/candidate-yufeng-placement": "add62ad81838bdaf6b19e23c713f3b9b0491da6f0f884ddaae38ab333c40e49a",
+        "274867/candidate-yufeng-preload.log": "d4d255f78b9dcf68d142a603242b41ff876de49ce6cc01642b7a9e1019788fb6",
+        "274867/record.psv": "907c400908f96bef2748837d510249e250ac8395965e0e156537c19fd1a4c65b",
+        "274867.batch.log": "56f6ad274390973a4ee6c152ce2015c638dc71a1e9cbaadc18c634b2befadd6e"
+      }
+    }
+  ]
+}

@@ -30,10 +30,16 @@ The denominator is the number of collected pytest node IDs at the pinned upstrea
 
 ### Repaired CUDA templates
 
-These functional checks use separate Swift revisions and are excluded from pinned counts.
+These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.
 
-- [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md)
-- [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md)
+| Model and evidence | Official test | CUDA Step | Functional check |
+|---|---|---|---|
+| [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.en.md) | `test_deepseek_r1_distill` | `274291.0` | Passed |
+| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.en.md) | `test_minicpm` | `274291.1` | Passed |
+| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed |
+| [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed |
+
+Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.
 
 ### Pinned test records
 
@@ -113,7 +119,7 @@ These functional checks use separate Swift revisions and are excluded from pinne
 - `tests/export/test_quant.py::test_llm_quant` · [Reviewed evidence](../support/evidence/d-awq-original-cuda-20261210.en.md)
 - `tests/export/test_quant.py::test_vlm_quant` · [Reviewed evidence](../support/evidence/d-vlm-awq-original-cuda-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl2_phi3` · [Reviewed evidence](../docs/validation-b-mini4b-phi3-l1-20261210.en.md)
-- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.md)
+- `tests/test_align/test_template/test_vision.py::test_internvl2_5_mpo` · [Reviewed evidence](../support/evidence/b-internvl25-mpo-original-l1-20261210.en.md)
 - `tests/test_align/test_template/test_vision.py::test_qwen2_5_omni` · [Reviewed evidence](../support/evidence/b-omni-vision-original-l1-20261212.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_5_hf` · [Reviewed evidence](../support/evidence/b-hf-original-consistency-l1-20261212.md)
 - `tests/train/test_train_eval.py::test_train_eval_loop` · [Reviewed evidence](../support/evidence/a-operator-localization-20261212.en.md)
