@@ -501,6 +501,10 @@
       {
         "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
         "evidence": "support/evidence/g-astra2-deepseek-vl-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_llm_awq",
+        "evidence": "support/evidence/a-awq-20261218.md"
       }
     ],
     "additional_cuda_l2": [
