@@ -739,6 +739,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-minicpmv-20261218.md',
             'support/evidence/a-mplug3-20261218.md',
             'support/evidence/a-valley-20261218.md',
+            'support/evidence/a-qwen2-audio-20261219.md',
             'support/evidence/a-midashenglm-20261219.md',
             'support/evidence/a-resume-only-model-20261218.md',
             'support/evidence/a-liger-sft-20261218.md',

@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 267 | 159 | 108 | 207 | 95 | 6 | 21 |
+| 634 | 268 | 160 | 108 | 208 | 96 | 6 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -88,7 +88,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 207 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 208 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -236,6 +236,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · [Reviewed evidence](../support/evidence/a-keye-vl-20261219.en.md)
 - `tests/train/test_embedding.py::test_reranker2` · [Reviewed evidence](../support/evidence/a-reranker2-20261219.en.md)
 - `tests/test_align/test_template/test_video.py::test_interns1` · [Reviewed evidence](../support/evidence/a-interns1-20261219.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · [Reviewed evidence](../support/evidence/a-qwen2-audio-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-florence-original-cuda-20261213.en.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.en.md)
@@ -257,6 +258,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 - `tests/test_align/test_template/test_video.py::test_mplug3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-mplug3-20261218.en.md)
 - `tests/test_align/test_template/test_video.py::test_valley` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-valley-20261218.en.md)
 - `tests/test_align/test_template/test_audio.py::test_midashenglm` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-midashenglm-20261219.en.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-audio-20261219.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
@@ -490,7 +492,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 207, L2 95, L3 6, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 208, L2 96, L3 6, L4 21; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

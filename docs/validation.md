@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 267 | 159 | 108 | 207 | 95 | 6 | 21 |
+| 634 | 268 | 160 | 108 | 208 | 96 | 6 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -88,7 +88,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU / host | 100 个选定官方节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点 |
-| NVIDIA / CUDA | 207 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
+| NVIDIA / CUDA | 208 个选定 L1 节点 | 部分验证 | [原始执行摘要](#execution-results) | 其他官方节点及当前默认固定版本 |
 | AMD / ROCm | — | 未验证 | — | 尚无选定节点 |
 | Ascend | — | 未验证 | — | 尚无选定节点 |
 
@@ -236,6 +236,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · [复核证据](../support/evidence/a-keye-vl-20261219.md)
 - `tests/train/test_embedding.py::test_reranker2` · [复核证据](../support/evidence/a-reranker2-20261219.md)
 - `tests/test_align/test_template/test_video.py::test_interns1` · [复核证据](../support/evidence/a-interns1-20261219.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · [复核证据](../support/evidence/a-qwen2-audio-20261219.md)
 - `tests/test_align/test_template/test_vision.py::test_deepseek_vl` · CUDA L2 · [双侧复核证据](../support/evidence/f-janus-deepseek-vl-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_florence` · CUDA L2 · [双侧复核证据](../support/evidence/f-florence-original-cuda-20261213.md)
 - `tests/test_align/test_template/test_vision.py::test_llava_onevision_hf` · CUDA L2 · [双侧复核证据](../support/evidence/f-llava-onevision-hf-original-cuda-20261213.md)
@@ -257,6 +258,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_video.py::test_mplug3` · CUDA L2 · [双侧复核证据](../support/evidence/a-mplug3-20261218.md)
 - `tests/test_align/test_template/test_video.py::test_valley` · CUDA L2 · [双侧复核证据](../support/evidence/a-valley-20261218.md)
 - `tests/test_align/test_template/test_audio.py::test_midashenglm` · CUDA L2 · [双侧复核证据](../support/evidence/a-midashenglm-20261219.md)
+- `tests/test_align/test_template/test_audio.py::test_qwen2_audio` · CUDA L2 · [双侧复核证据](../support/evidence/a-qwen2-audio-20261219.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
 <a id="c-topk4-cuda-20261208"></a>
 
@@ -490,7 +492,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 207, L2 95, L3 6, L4 21; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 208, L2 96, L3 6, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
