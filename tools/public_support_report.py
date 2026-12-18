@@ -717,6 +717,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-gemma3n-20261218.md',
             'support/evidence/a-minicpmv-20261218.md',
             'support/evidence/a-mplug3-20261218.md',
+            'support/evidence/a-valley-20261218.md',
             'support/evidence/a-resume-only-model-20261218.md',
             'support/evidence/a-liger-sft-20261218.md',
             'support/evidence/a-llama3-20261218.md',
