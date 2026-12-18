@@ -1,0 +1,108 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_glyph",
+  "model": "ZhipuAI/Glyph",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "277580.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "elapsed": "00:02:23",
+    "sampled_peak_mib": 20968,
+    "transformers": "4.57.6",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "73089b8a0616d2714fae8278235fee578aca6b2f",
+    "manifest_sha256": "ae84ee0a674307923ba10e4a7f20163986261f7288a51614d009aa832dae7962",
+    "files_verified": 15,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "c1a2ed2349795c70bc09eda5b849d159283894643636cb54d3675c688d89d8cb",
+      "junit.xml": "cd0058e8f397b789eb3c430f87b28a0a800699e5b9cc226064a78db3ae7b3435",
+      "receipt.json": "e441bc7f317e73af55cb7e4a047783373fdc8882b9a28fa175c9eaf00b06d6b3",
+      "received.json": "604282578fcd165fc08a38651499caa99342b732bff4bb69ecb85962da7e8bd2",
+      "step": "792f378bb5fcf4d069ca173256aaa04681fa08064b201221f0573d578fe89327",
+      "acct": "cee07e549281edabf891e5f47324eaed9a6198d59b9f1f35daf80423d357ee81"
+    },
+    "swift_commit": "3376bb253227dd74ca1cb952cf5e1f66beb0aefe"
+  },
+  "jittor": {
+    "swift_commit": "3376bb253227dd74ca1cb952cf5e1f66beb0aefe",
+    "step": "277890.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:10:43",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 20620,
+    "transformers": "4.57.6",
+    "official_json_sha256": "5e73d89e7cccc92d4ba8b6bb8d85650960f7338207d5fb49c16cc4169c917e2f",
+    "raw_log_sha256": "73ad6ed481d0e9b71467fab7b2a14476d21a35e95c984befce5e2f6278f3b64c",
+    "junit_xml_sha256": "60e686292a74970e9719650e3fc6969e8b08b584e855f26dc23b7d0bdd2e41d3",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.57.6",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "3ac24a2ed0b341789d9d31b9af44aab3a915daa2",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/animal.png",
+        "a37e10f9f148e2a8a3e8555e99f1cec456e3251db7ef5058918f3366bb568c7f"
+      ]
+    ],
+    "receipt_sha256": "5625492d1c70ca0ed108e8938b76362c2bf81bde707420241406be6e3f8c1cf4",
+    "received_sha256": "9e690b51a7163cded667d7db2fa3b41ebda17bafe33b40f727ef379b6418ca6e"
+  },
+  "prior_raw_log_sha256": {
+    "277520.0": "8d4a268d8017b9a4cd204dbac287cfb90a0e63566f62910bcff9f9c19bf5d67e",
+    "277583.0": "2380fb7d278b2c8e237dcca5707a4f69471e8517a2e4c213141d1b7a289a0680",
+    "277689.0": "57961f8e19ab6125f626f62096ff844bd6507d9d4cafc006e24f326f6078bff8",
+    "277773.0": "95475d6fa190670972fbab1677198706cc15d4f3d01ff66631179e83f0920639",
+    "277804.0": "85396734f1e50bc7f47c69ca6a35a3c63ee7b8535dcdaff9d2f280d553fad257",
+    "277844.0": "b2231246798cff0c28b03a21e78d7def826d57e7600dbc76c0c8cc23f6ff4352"
+  },
+  "scope": "On the original source, 277520.0 recorded 1750 Swift tokens and 1751 Jinja tokens. Profile 3376bb253 follows the tokenizer template by appending /nothink to the user turn when thinking is disabled. Each two-image input contains that marker once and the two templates yield identical input IDs on each backend. Jittor 3ac24a2ed supports integral tensor repeat counts and 2D bicubic grid sampling with border padding, and allocates concatenation scratch space on the input device. Optional FlashAttention was disabled. Each backend passed the original Swift versus Jinja reply equality assertion. The descriptions differ across frameworks, so this records functional coverage for this profile only.",
+  "loader_commit": "3376bb253227dd74ca1cb952cf5e1f66beb0aefe"
+}

@@ -63,6 +63,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.en.md) | `test_mplug_owl3` | `277572.0` | Passed |
 | [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.en.md) | `test_medgemma3_vision` | `277723.0` | Passed |
 | [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) | `test_valley` | `277776.0` | Passed |
+| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
