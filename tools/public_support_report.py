@@ -550,6 +550,7 @@ def repaired_templates(lock):
             ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
             ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
             ('InternVL3-8B', 'b-astra2-internvl3-8b-profile-20261218'),
+            ('Qwen3-4B', 'a-astra2-qwen3-4b-profile-20261219'),
             ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
             ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
             ('SenseNova-SI-1.1-InternVL3-8B', 'f-astra3-sensenova-si-profile-20261218'),
