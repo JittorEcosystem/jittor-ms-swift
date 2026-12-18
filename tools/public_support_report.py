@@ -534,6 +534,7 @@ def repaired_templates(lock):
             ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
             ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
             ('MiMo-7B-RL-0530', 'e-astra2-mimo-profile-20261218'),
+            ('ChatGLM4', 'e-astra2-chatglm4-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
