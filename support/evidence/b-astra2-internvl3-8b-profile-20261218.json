@@ -1,0 +1,113 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_internvl3_8b",
+  "baseline_accepted": false,
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model": "OpenGVLab/InternVL3-8B",
+  "publisher_manifest_sha256": "c5322d2fa680e5525651d58987c326be2e0179e7b9d9504881d76421f652b8ea",
+  "weights": {
+    "model-00001-of-00004.safetensors": "7ea1f92eaae35cb927e7c7b0f87568ccc046a2446aa68066dfdccb7ebbe0c7f0",
+    "model-00002-of-00004.safetensors": "05f9f1bf63d946d2963bd68c9d1ee7f93bdc5fc05a9b39a3fb91734d5ef4362d",
+    "model-00003-of-00004.safetensors": "904aa0f2fbdbf504cd7bce1a8ec5633ee4e3e1769b48c5b3e08369a23875aaa1",
+    "model-00004-of-00004.safetensors": "50e048a88254db95e0aa397a4e4012a353eaf650a18d7b291e1522d16e83d389"
+  },
+  "media_sha256": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+  "transformers": "4.46.3",
+  "dtype": "bfloat16",
+  "parameters": 685,
+  "elements": 7944373760,
+  "native": {
+    "step": "249391.0",
+    "host": "cscg-qh04",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "peak_allocated_bytes": 16607407616,
+    "junit_seconds": 17.498,
+    "tests": 1,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "sha256": {
+      "log": "b6737f3a30b135eb7d42f508d00d834f51220237cd85df8b14fdb98837e5a0a4",
+      "junit": "898f2036799a08deb13733555d1e89e0ac0cee5a4613ef585a1dc17f99bf6e22",
+      "receipt": "c337231c6532b8250cc54fa8403f006b57087c10634df0cdb21805fb528d95f7",
+      "media": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b"
+    },
+    "input_ids_sha256": [
+      "47fdbd20db6fd8b5efd8b6b414e26f5a65cfd2a8ef05568838dc9130a6f272ec",
+      "69570bc0e6377afcfaefa757b5a046bf4b811db3b047a7fbafbee92983dd1b9a",
+      "47fdbd20db6fd8b5efd8b6b414e26f5a65cfd2a8ef05568838dc9130a6f272ec",
+      "69570bc0e6377afcfaefa757b5a046bf4b811db3b047a7fbafbee92983dd1b9a"
+    ],
+    "generate_ids_sha256": [
+      "8046115ad618e8af2b3f6eec273a8ca347ed03d29ec5f00585d84914995f37c3",
+      "5e33bd04e081eae9fb4c8526a3344f95975d53f92f199665d0c9157ba192316e",
+      "8046115ad618e8af2b3f6eec273a8ca347ed03d29ec5f00585d84914995f37c3",
+      "5e33bd04e081eae9fb4c8526a3344f95975d53f92f199665d0c9157ba192316e"
+    ]
+  },
+  "jittor": {
+    "step": "277208.0",
+    "host": "cscg-qh11",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "peak_allocated_bytes": 16103408640,
+    "junit_seconds": 774.564,
+    "tests": 1,
+    "skipped": 0,
+    "errors": 0,
+    "failures": 0,
+    "sha256": {
+      "log": "4810d9e43f1496bb278130042f2ea9827effb8d6ccefacd03eca76fd0ba6d983",
+      "junit": "08ca7b9aeb2e73d86b695d339568eac33341927f8e8d47c5543357f31d79c82e",
+      "receipt": "2b175777db7ce8015f44ed6355eba69ad75eec6e103b72ffd30a51d4a97948e0",
+      "media": "be19f266671cebf5c0a88681634946c5b770d22fd468119d78f3e9c5a351034b"
+    },
+    "input_ids_sha256": [
+      "47fdbd20db6fd8b5efd8b6b414e26f5a65cfd2a8ef05568838dc9130a6f272ec",
+      "69570bc0e6377afcfaefa757b5a046bf4b811db3b047a7fbafbee92983dd1b9a",
+      "47fdbd20db6fd8b5efd8b6b414e26f5a65cfd2a8ef05568838dc9130a6f272ec",
+      "69570bc0e6377afcfaefa757b5a046bf4b811db3b047a7fbafbee92983dd1b9a"
+    ],
+    "generate_ids_sha256": [
+      "8046115ad618e8af2b3f6eec273a8ca347ed03d29ec5f00585d84914995f37c3",
+      "5e33bd04e081eae9fb4c8526a3344f95975d53f92f199665d0c9157ba192316e",
+      "8046115ad618e8af2b3f6eec273a8ca347ed03d29ec5f00585d84914995f37c3",
+      "5e33bd04e081eae9fb4c8526a3344f95975d53f92f199665d0c9157ba192316e"
+    ],
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "source_base": "a39d4411488f1f7e125d51653db229a56600f34e",
+    "source_tree_before_flash": "d652330805f8018c38244ac3f51308979b7ea4b7",
+    "flash_resource_commit": "849ddeddccfd4391557eac7bab9f0e10abb6331f",
+    "flash_resource_sha256": "8248763b017ab4fba6532dd8d58c585ab63df208bc9762a93dce82c4e482979a",
+    "attention": "flash_attention_2",
+    "step_sha256": "9fa1fc242e5178f406293bd6f39a61e37f448e1ec0fd52aec766597747d0f2c8",
+    "cgroup_sha256": "bc4ee1b72f3b2920381d0b997413c2bfbfbb55854abaec1e3a5276924905e9f2",
+    "script_visibility_sha256": "c5bad8a045a1d43d589c10d00e37eae061f71ada8b58a0a692e152323587127a",
+    "runner_sha256": "89ccd160e53bd1417a451fa7c4818b4288346deec1065685e1fc8f2e272170d6"
+  },
+  "input_lengths": [
+    46,
+    1349,
+    46,
+    1349
+  ],
+  "generated_lengths": [
+    9,
+    33,
+    9,
+    33
+  ],
+  "exact_generated_ids": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "prior": {
+    "251371.1": "d18d291e6a37db50b828e696739166352beef9ec34e122b8b383e5e03db345b8",
+    "277058.0": "5df5c3e88ba4f3c424480e20898ee91a3f117c86014bdf03cf8400892bfe8b2d",
+    "277138.0": "190248f7e582e2fa98467c97d4748caca69030dfc389217e6fd57e7733a81d63"
+  }
+}
