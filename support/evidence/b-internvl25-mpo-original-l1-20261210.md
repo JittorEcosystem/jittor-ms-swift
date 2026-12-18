@@ -25,3 +25,9 @@ PyTorch 2.13.0+cu130、Transformers 4.46.3 与 FlashAttention 2.8.3.post2 在 cs
 原生 `274612.0` 与 Jittor `274618.0` 在 cscg-qh06 各使用一张 RTX 4090，原有两条文本断言均通过，两个 Step 均成功。候选回退为 0。首次采集 `274613.0` 因编译产物摘要不同在模型运行前结束。后续采集独立核验源码树 `3305bc2b`、补丁及重编译核心 `2535eca5`，保留原 L1 的设备采集失败记录。
 
 **L2 未通过。** 两端 637 个参数均匹配 checkpoint，25 个缓冲区逐值一致。按预先设定的绝对和相对容差各 0.01 比对，每步 151674 维的 logits 在 67 步中均有超差，最大绝对差 1.296875。原生记录 362 个数组，候选记录 361 个，缺少视觉输入 pixel_values。无法据此确定视觉差异的首个来源。此次只补充证据，保留既有 L1，完整验收计数不变。 [逐步比对](b-internvl25-mpo-comparison-274618.json)
+
+## 外部 FlashAttention 编译选项对照
+
+单张 RTX 4090 上的 275978.0 通过原始功能断言，回退 0 次。使用独立的 JITTOR_FLASH_ATTN_EXTERNAL_WHEEL_MATH=1 配置。与原生 274612.0 对照，637 个参数逐值匹配检查点，362 条记录齐全，25 个缓冲区及前 29 步纯文本 logits 完全相同。图像像素值相同，采集的 dtype 标签不同。视觉输出和图像嵌入超差，后 38 步 logits 也超过原有容差（rtol 和 atol 均为 0.01）。保留已有 L1 计数，L2 未通过。
+
+[8f5eb88d2](https://github.com/King-Wood-Shen/jittor/commit/8f5eb88d2c51c84e08aeb154c9071403cadaa96b) · [JSON](b-internvl25-mpo-comparison-275978.json)

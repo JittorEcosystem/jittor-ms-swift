@@ -25,3 +25,9 @@ The candidate text assertions from `254192.2` were reused. Its UUID collection f
 Native step `274612.0` and Jittor step `274618.0` each used one RTX 4090 on cscg-qh06. Both original text assertions and both steps passed with zero Jittor fallback. The first capture `274613.0` stopped before inference on a binary digest mismatch. The subsequent capture independently verified tree `3305bc2b`, its patch and rebuilt core `2535eca5`. The earlier L1 device receipt failure remains on record.
 
 **L2 failed.** All 637 parameters matched the checkpoint on both sides and 25 buffers matched exactly. With absolute and relative tolerances both fixed at 0.01, all 67 steps had mismatches among the 151674 logits per step. Maximum absolute difference was 1.296875. Native captured 362 arrays and the candidate captured 361, missing the vision input pixel_values. These data do not isolate the first source of the vision difference. Existing L1 and whole-node counts remain unchanged. [Comparison](b-internvl25-mpo-comparison-274618.json)
+
+## External FlashAttention build control
+
+Step 275978.0 passed the original assertions on one RTX 4090 with zero fallbacks under JITTOR_FLASH_ATTN_EXTERNAL_WHEEL_MATH=1. Against Native 274612.0, all 637 parameters matched the checkpoint and all 362 records were present. The 25 buffers and first 29 text-only logits matched exactly. Pixel values matched with different dtype labels. The vision output, image embeddings and remaining 38 logits exceeded the existing tolerance (rtol and atol both 0.01). The L1 count is unchanged. L2 remains open.
+
+[8f5eb88d2](https://github.com/King-Wood-Shen/jittor/commit/8f5eb88d2c51c84e08aeb154c9071403cadaa96b) · [JSON](b-internvl25-mpo-comparison-275978.json)
