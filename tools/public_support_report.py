@@ -527,9 +527,13 @@ def repaired_templates(lock):
     inventory = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     seen = {node for group in inventory['groups'].values() for nodes in group.values() for node in nodes}
     rows = []
-    for model, slug in [('DeepSeek-R1-Distill', 'astra3-deepseek-r1'), ('MiniCPM4', 'astra3-minicpm4'),
-                        ('InternLM3', 'astra2-internlm3'), ('InternLM-Chat-7B', 'astra2-internlm-chat7b')]:
-        stem = f'e-{slug}-profile-20261217'
+    for model, stem in [
+            ('DeepSeek-R1-Distill', 'e-astra3-deepseek-r1-profile-20261217'),
+            ('MiniCPM4', 'e-astra3-minicpm4-profile-20261217'),
+            ('InternLM3', 'e-astra2-internlm3-profile-20261217'),
+            ('InternLM-Chat-7B', 'e-astra2-internlm-chat7b-profile-20261217'),
+            ('CodeGeeX4', 'e-astra2-codegeex4-profile-20261218'),
+    ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
         node = record['node_id']
