@@ -65,6 +65,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.en.md) | `test_valley` | `277776.0` | Passed |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.en.md) | `test_glyph` | `277890.0` | Passed |
 | [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.en.md) | `test_keye_vl` | `277911.0` | Passed |
+| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.en.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 

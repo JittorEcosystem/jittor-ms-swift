@@ -65,6 +65,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.md) | `test_valley` | `277776.0` | 通过 |
 | [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 |
 | [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | `test_keye_vl` | `277911.0` | 通过 |
+| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 |
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 

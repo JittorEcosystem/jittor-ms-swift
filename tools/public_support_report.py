@@ -561,6 +561,7 @@ def repaired_templates(lock):
             ('Valley-Eagle-7B', 'f-astra3-valley-image-profile-20261219'),
             ('Glyph', 'f-astra3-glyph-profile-20261219'),
             ('Keye-VL-8B-Preview', 'f-astra3-keye-vl-profile-20261219'),
+            ('Qwen2.5-VL-7B-Instruct', 'f-astra3-qwen25-vl-batch-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
