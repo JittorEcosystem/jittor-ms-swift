@@ -509,6 +509,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_eval_strategy",
         "evidence": "support/evidence/a-eval-strategy-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sample.py::test_sampling",
+        "evidence": "support/evidence/a-sampling-20261218.md"
       }
     ],
     "additional_cuda_l2": [
