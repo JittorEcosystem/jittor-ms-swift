@@ -47,5 +47,40 @@
   "prior_raw_log_sha256": {
     "275702.0": "8ae265bad62b01a68c073fe5ff55ee88aca6ad332422f35a70ee1a6000c4313f",
     "275719.0": "da391071f4258041963c95cd96a8bd4a4261f5bd78a34289c5340099305926c5"
+  },
+  "processor_control": {
+    "step": "275834.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-512507f1-db1c-3f95-b2c0-081a7f1f1780",
+    "elapsed": "00:17:46",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 3752,
+    "transformers": "5.13.0",
+    "official_json_sha256": "fe9e4eb09634b3a778c97cf55957d13e5debd775f02f296da5f9b4bb09ac47e5",
+    "raw_log_sha256": "7f3607a7f99f7dab27588965febf8b65d94a8cd622cc28591987e622029d3b09",
+    "junit_xml_sha256": "ac289e1df74f2e5fddae1bdd78bd3d3c98de8acfbcb76fa6d3733ba7cb90e9fb",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "5.13.0",
+      "peft": "0.19.1",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "e06a804ad60bcccd259628efbe1d61558d44451d",
+    "patch_input_bitwise_equal": true,
+    "patch_output_outside_tolerance": 1,
+    "vision_block0_output_outside_tolerance": 105982,
+    "attention_input_outside_tolerance": 0,
+    "attention_output_outside_tolerance": 4760,
+    "recorded_logits_steps": 128
   }
 }
