@@ -1,0 +1,88 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_llava_hf",
+  "model": "llava-hf/llava-v1.6-mistral-7b-hf",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276791.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-512507f1-db1c-3f95-b2c0-081a7f1f1780",
+    "elapsed": "00:01:53",
+    "sampled_peak_mib": 15728,
+    "transformers": "4.56.2",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "1305dde2c87d77e471069536f40106289a721cb7",
+    "manifest_sha256": "5aae27a7007ad7c9408fab07e566cba7470009c6d937881306f655c50ed710d0",
+    "files_verified": 18,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "501a8412cf10a1b8f2f8514587845fbc0e43466ee3b94a2abe5a67d61d14438b",
+      "junit.xml": "3c469afe22f10d89ee79e459dbdb2cc5811483fed9b578fd807c156189923850",
+      "receipt.json": "6e38aed68438a987c259e467e65fa24c01b2be30181911e7ba6c882730891a62",
+      "received.json": "49b7b534d2b4928cdcb169408a2e5711069139cad102af2cfee80221609e7adb",
+      "step": "47e88f24a3ca4ccdabb71a8aaf99b95698373543bf55614e69474738679b6470",
+      "acct": "a69eba353bcf9f6d19da94abc5bcbe91918a554c40d32f73ad2465b44b441bbd"
+    }
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277165.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:04:31",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 15722,
+    "transformers": "4.56.2",
+    "official_json_sha256": "c3395be1f194746fb1b138865576794bc8e0300a5c7b9eeeed0fbb4069f600b4",
+    "raw_log_sha256": "6b350035e7e4c731245e6c4c1cbbba375c3f77ac20c833212f462c3a32364b34",
+    "junit_xml_sha256": "1aff449c0886af55b6a21a01441bb71a05a247e359492ab13694e9bbebe18adf",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "d9637571ed31a43b83e70242123924a453e4aeb0e9cdef34eb8b2b031cdf2815",
+    "received_sha256": "96b129804cdf7929edbafe54f9b05931a8217eb614af3fb28863c6373673a004"
+  },
+  "prior_raw_log_sha256": {
+    "276835.0": "a75397390aa659ef388d825a631a7c0c06a779fe8851b00a0eb472cad8cca70e",
+    "276930.0": "59d82623ce2bb8607068bab7dfb659adb448e75c109f53b5dff9e2f2ddfd1194",
+    "277026.0": "afecb75878e8a841f5c498efd4418f6c676cd53494f1b989ce60841b382f9535",
+    "277116.0": "a72bfcb405701848e4a4d447667bfa39c1c14399dfc7956a97404ac7cb72ae97"
+  },
+  "scope": "The default and Jinja templates each run a greeting followed by a question about an image. Both backends independently passed the original exact reply equality check. After cold builds timed out, step 277116.0 verified the 128- and 64-dimensional FP16 FlashAttention kernels on CUDA. The official run retained the original model precision, inputs and assertion."
+}

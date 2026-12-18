@@ -550,6 +550,7 @@ def repaired_templates(lock):
             ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
             ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
             ('Megrez-3B-Omni', 'f-astra3-megrez-omni-profile-20261218'),
+            ('llava-v1.6-mistral-7b-hf', 'f-astra3-llava-hf-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
