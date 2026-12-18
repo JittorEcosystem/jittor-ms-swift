@@ -553,6 +553,10 @@
       {
         "nodeid": "tests/train/test_liger.py::test_sft",
         "evidence": "support/evidence/a-liger-sft-20261218.md"
+      },
+      {
+        "nodeid": "tests/models/test_llm.py::test_llama3",
+        "evidence": "support/evidence/a-llama3-20261218.md"
       }
     ],
     "additional_cuda_l2": [
