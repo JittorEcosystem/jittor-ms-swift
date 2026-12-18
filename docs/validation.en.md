@@ -47,6 +47,10 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.
 
+<a id="got-ocr-supplement"></a>
+
+[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0. The existing L1 counts once. Vision tensors exceeded tolerance.
+
 ### Pinned test records
 
 | Device | Selected scope | Result | Evidence | Not covered |

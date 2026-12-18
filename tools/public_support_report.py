@@ -453,6 +453,8 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA functional passes with fixes: {count} (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
+    extra = 'GOT-OCR HF supplemental L1' if english else 'GOT-OCR HF 补充 L1'
+    cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
@@ -664,6 +666,9 @@ def unit_lines(registry,lock,english):
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.'
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。这里仅核验官方功能断言，未据此认定数值或性能对齐。')]
+    lines += ['', '<a id="got-ocr-supplement"></a>', '',
+              ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0. The existing L1 counts once. Vision tensors exceeded tolerance.'
+               if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 通过原始前 200 字符断言。沿用已有 L1 计数。视觉张量仍超差。')]
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',
