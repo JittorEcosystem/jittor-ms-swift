@@ -52,6 +52,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.en.md) | `test_deepseek_ocr_2` | `276486.0` | Passed |
 | [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.en.md) | `test_minicpmv` | `276631.0` | Passed |
 | [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.en.md) | `test_llava_onevision1_5` | `276722.0` | Passed |
+| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.en.md) | `test_phi3_vision` | `276841.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 

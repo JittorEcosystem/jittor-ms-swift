@@ -548,6 +548,7 @@ def repaired_templates(lock):
             ('DeepSeek-OCR-2', 'f-astra3-deepseek-ocr-2-profile-20261218'),
             ('MiniCPM-V-4', 'f-astra3-minicpm-v-4-profile-20261218'),
             ('LLaVA-OneVision-1.5-4B-Instruct', 'f-astra3-llava-onevision-15-profile-20261218'),
+            ('Phi-3.5-vision-instruct', 'f-astra3-phi35-vision-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
