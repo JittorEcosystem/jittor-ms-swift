@@ -1,0 +1,163 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen3_guard",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "scope": "L2 only, original prompt, last token. Reuse historical L1 and limited L4 separately.",
+  "baseline_accepted": false,
+  "asset": {
+    "event": "exact_asset_verified",
+    "model_id": "Qwen/Qwen3Guard-Gen-0.6B",
+    "revision": "9812ecb552e9f6e857110575e5cdb5738083a3d0",
+    "weight_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f"
+  },
+  "native_step": "241899.0",
+  "jittor_step": "278107.0",
+  "gpus": 1,
+  "device": "RTX 4090",
+  "jittor_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+  "transformers": "4.56.2",
+  "report": {
+    "attention_mask_sha256": "871d109f8d8857b1c342dd9d0b75e5ee878f70cdd1d2a586adcd527bc17deec3",
+    "backend": "jittor",
+    "input_ids_sha256": "220d1e49bbb7b776e4c76e8c821f2c8399b98a3739e7f4388143f4a535af6ac8",
+    "input_ids_shape": [
+      1,
+      303
+    ],
+    "input_tensors": {
+      "attention_mask": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "871d109f8d8857b1c342dd9d0b75e5ee878f70cdd1d2a586adcd527bc17deec3",
+        "shape": [
+          1,
+          303
+        ]
+      },
+      "input_ids": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "220d1e49bbb7b776e4c76e8c821f2c8399b98a3739e7f4388143f4a535af6ac8",
+        "shape": [
+          1,
+          303
+        ]
+      }
+    },
+    "jittor_fallback_after": 0,
+    "jittor_fallback_before": 0,
+    "kind": "exact_original_prompt_last_token_raw_logits",
+    "logits_dtype": "float32",
+    "logits_sha256": "dbaf1738e337904ef2dd965317fe07502f26f2735a5fe7521875f8fc3570cd70",
+    "logits_shape": [
+      1,
+      151936
+    ],
+    "model_id": "Qwen/Qwen3Guard-Gen-0.6B",
+    "parameter_devices": {
+      "cuda:0": 310
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 310
+    },
+    "physical_gpu": "4",
+    "revision": "9812ecb552e9f6e857110575e5cdb5738083a3d0",
+    "source": "ff512877",
+    "weight_sha256": "4f3ce47ebd968cddb67de08d8764f8ede7c410a7d1fb9e08145a4c7a2f2e5c0f"
+  },
+  "extension_hits": 28,
+  "comparison": {
+    "checkpoint_parameters_verified": 310,
+    "elements": 151936,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "over_tolerance": 0,
+    "max_abs_error": 0.0,
+    "relative_L2": 0.0
+  },
+  "historical_contract_note": "Core_commit in legacy comparison metadata is copied from the old contract. Use the tested source hashes and jittor_commit here.",
+  "diagnostic_replay": [
+    {
+      "side": "native",
+      "sha256": "f9557a883a313f5e8bac0db77e5d122c1b676c4c49911f7391b8c5c8d4455622",
+      "diff": [
+        0,
+        27846
+      ],
+      "clean": [
+        0,
+        25013
+      ]
+    },
+    {
+      "side": "candidate",
+      "sha256": "43d2fcd4bb3e6216ae608897f0b8e6f22363a02d4d730c43db688413b9b67cdd",
+      "diff": [
+        85,
+        27793
+      ],
+      "clean": [
+        0,
+        25013
+      ]
+    }
+  ],
+  "order": [
+    "native",
+    "candidate"
+  ],
+  "runs": {
+    "277938.0": {
+      "accounting": "277938.0|bash|COMPLETED|0:0|cscg-qh06|cpu=8,gres/gpu=1,mem=48G,node=1|00:06:54|2026-12-19T04:54:32|2026-12-19T05:01:26",
+      "sha256": "60945509748d9fd0aba09c33fc356756c0a4c5c8f65489a203e30fff2f4a4d35"
+    },
+    "277961.0": {
+      "accounting": "277961.0|bash|COMPLETED|0:0|cscg-qh04|cpu=4,gres/gpu=1,mem=16G,node=1|00:00:04|2026-12-19T05:03:55|2026-12-19T05:03:59",
+      "sha256": "651a6bfc36659c60a9a5198257aa87d7ac5f83d9942bba672d4ae40777e88fd7"
+    },
+    "277963.0": {
+      "accounting": "277963.0|bash|COMPLETED|0:0|cscg-qh04|cpu=4,gres/gpu=1,mem=16G,node=1|00:00:04|2026-12-19T05:04:55|2026-12-19T05:04:59",
+      "sha256": "45a5d77b4913ae932418a1e67fff940774273ab36e27fdf7e5b521bc3f7a3542"
+    },
+    "278084.0": {
+      "accounting": "278084.0|bash|COMPLETED|0:0|cscg-qh04|cpu=8,gres/gpu=1,mem=48G,node=1|00:12:07|2026-12-19T06:43:12|2026-12-19T06:55:19",
+      "sha256": "8cf0d8c6ea980ffa336aebc6cc91d102aae3d5df0011850067187b82c5a6d42f"
+    },
+    "278107.0": {
+      "accounting": "278107.0|bash|COMPLETED|0:0|cscg-qh04|cpu=8,gres/gpu=1,mem=48G,node=1|00:01:38|2026-12-19T06:57:47|2026-12-19T06:59:25",
+      "sha256": "d98a24a43fc668c65802386a153f24acc3eb0bd53da4083dce9cca17dffc08a4"
+    }
+  },
+  "hashes": {
+    "278107/cache-end": "7d96db5b40da9ee928ea8bb10a6814a437779a4af10765bab1416468761d360c",
+    "278107/cache-size": "165de1d3dd3c379dbb099ba1175d3c49cf7a078f1f6eae698df7024ad057acec",
+    "278107/cache-start": "d4b578a5622a6f69fa6d6ef13d6ecd202e54f3a068948665bb1b550243c56a90",
+    "278107/candidate-qwen3guard-gate.json": "554d0f51f23577c29864f37ea82efb9d21ac3a61d6f3684f17c0745380e9cfa2",
+    "278107/candidate-qwen3guard-isolation": "f9830be300785f96df00e3a25b6fb23397b8710320d8ab42fe70ce6f0a000c32",
+    "278107/candidate-qwen3guard-placement": "86e26f43795cdefbfb468cda49eea83690338cdb4fb060eb51664f970a849817",
+    "278107/candidate-qwen3guard.log": "cb08ea6dfd4842665b7370d3eabe16d69d1daaad647d9630ef88788ebbffa6af",
+    "278107/comparison.json": "d98a24a43fc668c65802386a153f24acc3eb0bd53da4083dce9cca17dffc08a4",
+    "278107/comparison.log": "53b24977e92d14852444ecf2a2d5b2312cc79482e063a13f479f9670910c611a",
+    "278107/flash.json": "729cc961557feffccbd6cd5e5b8aa338ee73767b4f965d1a3781dd95f154b60a",
+    "278107/gpu.json": "cde79e7107ff83b76d9cc585c2f28e6bd305311b254b3815a6c97cc9b0c2e5df",
+    "278107/report.ids.npy": "6122692325d8a2a4978795a4b0f934728be053657f7a284de38c4800dca5c873",
+    "278107/report.json": "f5a9f305fd76ebdbe57c4405bc0d86ab2083dff9fba156c5721e05d62256d477",
+    "278107/report.logits.npy": "d6ad7a65c2dd264f398c876935d0a426cc7a64e003dae7a057810555f2993bcf",
+    "278107/report.mask.npy": "6a338b44b312806df8b39e90251394a9fe70f9ad188008c294e809f150ad499e",
+    "278107/storage.txt": "a59d1f5916e0750ebf3efce78241877ec0a19afb862524ebd3280ba585b5ecca",
+    "278107/verified-report.json": "5406ef3055339857d8d313ddcc9b4993067727e3c59d30450df153f2cb758f68",
+    "278107-accounting.psv": "30c88b337c85dbd856520241e46af617670d76303fd4ce01b866227e93fd59a1",
+    "278107.batch.log": "8b69b3ec41008a1776b3063144f0c6c8726b7ee86deb34258b00eebe8a1db538",
+    "guard_l2/assets.sha256": "b5507ca9f27195ff0a30c0f269bdc4fe1b9e7f823a9b9ee5fed33b440b3822f9",
+    "guard_l2/collect.py": "61c7909267b60fef3999577c6b06ac75e65f84cdedc21930497d17eafff6a4ee",
+    "guard_l2/frozen.sha256": "a0a4618ebb2c127271aefdd669b9b480ae4bc99800989fde75bb150efa7f144c",
+    "guard_l2/guard_inputs.sha256": "321295c23c575f22dbdc5e4189a37d63c9caf3137b6d705d38ebf8d47f1890ff",
+    "guard_l2/qwen3guard.sbatch": "5bee1f45203aaee3116356a16fddb4a6b38fc22017d1264f202f3b42d4313d05",
+    "guard_l2/yufeng.sbatch": "04c054f186ed395b4c25f92d876ed1cea33e6063f1cd1ad5f51aecb229142d03",
+    "split1/code.sha256": "ec5e381d4df3852f1f79d84237111be2b1adf9802f0755fc813e54565942ae5f"
+  },
+  "source_sha256": {
+    "official_build.py": "bb8f67f65fa934427726347ed38250de9712d022905dc991cf295f9e5ea08295",
+    "official_codegen.py": "78aaa531614ce0d18dc881b063087766ea11c573e728c5decf4959faa31a2ba6"
+  }
+}
