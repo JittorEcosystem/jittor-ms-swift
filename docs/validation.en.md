@@ -45,6 +45,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.en.md) | `test_ui_tars` | `275619.0` | Passed |
 | [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.en.md) | `test_dots_ocr` | `275802.0` | Passed |
 | [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.en.md) | `test_deepseek_janus_pro_gene` | `275928.0` | Passed |
+| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.en.md) | `test_qwen3_vl` | `276128.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 

@@ -1,0 +1,7 @@
+# Qwen3-VL-4B-Instruct repaired configuration
+
+`tests/test_align/test_template/test_vision.py::test_qwen3_vl` · [ff3dc6e6b](https://github.com/King-Wood-Shen/jittor/commit/ff3dc6e6bfc2cb4206beaf2e2ad7190ae149e291) · [JSON](f-astra3-qwen3-vl-profile-20261218.json)
+
+Native step 271505.0 (qh09) and Jittor step 276128.0 (qh06) each used one RTX 4090. Each passed the original ff512877 assertion that the default template, Jinja and Hugging Face returned identical replies for the same cat.png. Jittor verified 12 model files, peaked at a sampled 9,148 MiB and recorded zero fallbacks.
+
+Steps 275795.0 and 275936.0 encountered device conflicts when joining position indices. Steps 275897.0 and 276079.0 reproduced the stack and cat allocation issues respectively. Scratch storage now follows the input device. When placement conflicts, native cat delegates to the input-scoped implementation. Step 276128.0 checked both placement directions and cat values before running the original test. This functional result leaves pinned counts unchanged. Cross-backend numerical agreement and performance remain unverified.

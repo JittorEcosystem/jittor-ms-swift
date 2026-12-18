@@ -541,6 +541,7 @@ def repaired_templates(lock):
             ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
             ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
             ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
+            ('Qwen3-VL-4B-Instruct', 'f-astra3-qwen3-vl-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
