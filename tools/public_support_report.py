@@ -708,6 +708,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-gptq-20261218.md',
             'support/evidence/a-gemma3n-20261218.md',
             'support/evidence/a-minicpmv-20261218.md',
+            'support/evidence/a-mplug3-20261218.md',
             'support/evidence/b-internvl25-mpo-original-l1-20261210.md',
             'support/evidence/g-app-llm-20261217.md', 'support/evidence/g-dataset-stream-20261217.md',
             'support/evidence/e-reg-llm-20261217.md', 'support/evidence/e-reg-mllm-20261217.md',
