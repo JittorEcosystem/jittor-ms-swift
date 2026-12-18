@@ -567,6 +567,7 @@ def repaired_templates(lock):
             ('Unlimited-OCR', 'f-astra3-unlimited-ocr-profile-20261219'),
             ('Phi-4-multimodal-instruct', 'f-astra3-phi4-vision-profile-20261219'),
             ('gemma-3-1b-it', 'f-astra3-gemma3-llm-profile-20261219'),
+            ('Keye-VL-1_5-8B', 'f-astra3-keye-vl-15-image-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
