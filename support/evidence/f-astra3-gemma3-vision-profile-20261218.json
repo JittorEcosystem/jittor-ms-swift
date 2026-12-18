@@ -1,0 +1,84 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_gemma3_vision",
+  "model": "LLM-Research/gemma-3-4b-it",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "276152.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:04:03",
+    "sampled_peak_mib": 12078,
+    "transformers": "4.56.2",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "338b898ce567db50811094e2d316198c2ef33f32",
+    "manifest_sha256": "a7119fdcf81121ae114f4ab6783f9e6932e498e33707074866e77a97063fba4b",
+    "files_verified": 16,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "7ba7d1e82ace301b7efc70c067d548576b4eb6f0d5b39a9294753ce33d35f313",
+      "junit.xml": "076222c6172f4a665a87833f04adca9cdabbb4eff4b9cd8a954aedf14408a191",
+      "receipt.json": "53d883bda1ba3d2983ca646e8b17ba872a2706ce6f859b427fb055153ac65072",
+      "received.json": "27bd8046ebdd31d669b3e6a5b9f1d6c99b604f6e12eef43ee673a5d2d23aa253",
+      "step": "d11b77f9e4369154241c3f1a617e96d3ee85405fade3b21452df94b730abc7e3",
+      "acct": "e5d09dda58c3b5a36ddf63d5a346bc78686daefa32e7e660c97ea86975c83357"
+    }
+  },
+  "jittor": {
+    "step": "276281.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "elapsed": "00:08:09",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 12458,
+    "transformers": "4.56.2",
+    "official_json_sha256": "1e7aa626f418051c6c77988cad254b194b6e14108b3961167717ab304622f0cb",
+    "raw_log_sha256": "9c4937c9991002d6eaa2a30b88cc303de7a73cc4d72d530f5ebe2141108a9e1b",
+    "junit_xml_sha256": "ad32a6f24b7a36d68750d05125a9cbe5ea73959b00cd9070e92981ead77a2e7f",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.56.2",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "5c876b06c65e555ee386da3efdba528c43e850b9",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "042a7b4d940a66e9d3777bc5668bf3d32a62b56c89b811df069e3dc66ff5b471",
+    "received_sha256": "83c0d6b992110ee1d8399badd078529c8767b7ab25c504f299acd8e0ee9fd1a1"
+  },
+  "prior_raw_log_sha256": {
+    "276199.0": "2a5165b8a1a71cbc1288d9949c7585c5e638a9a0a478cba66dc21c065a941538"
+  },
+  "scope": "The first 80 characters of both the default and Jinja replies matched the official expected text. Step 276199.0 timed out during the vision forward pass after initial compilation. Step 276281.0 reused the compiler cache and passed with unchanged inputs and assertions."
+}
