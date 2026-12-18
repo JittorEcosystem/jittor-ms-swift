@@ -517,6 +517,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_epoch",
         "evidence": "support/evidence/a-epoch-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_llm_gptq",
+        "evidence": "support/evidence/a-gptq-20261218.md"
       }
     ],
     "additional_cuda_l2": [
