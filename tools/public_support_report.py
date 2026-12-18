@@ -745,6 +745,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-minicpmv4-5-20261219.md',
             'support/evidence/a-keye-vl-20261219.md',
             'support/evidence/a-reranker2-20261219.md',
+            'support/evidence/a-interns1-20261219.md',
             'support/evidence/b-internvl25-mpo-original-l1-20261210.md',
             'support/evidence/g-app-llm-20261217.md', 'support/evidence/g-dataset-stream-20261217.md',
             'support/evidence/e-reg-llm-20261217.md', 'support/evidence/e-reg-mllm-20261217.md',
