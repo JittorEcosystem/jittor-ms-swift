@@ -1,0 +1,89 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_deepseek_ocr",
+  "model": "deepseek-ai/DeepSeek-OCR",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "274299.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "elapsed": "00:00:56",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 8196,
+    "transformers": "4.46.3",
+    "official_json_sha256": "76521d20dcff711c32c39cf6b25f60dff61bd96e8f9a49b52c1fb48602e20e2c",
+    "raw_log_sha256": "7afe64ee17d517a616be21b680da1ed51e4301eab6f0ac74bbf90636f2c2aed3",
+    "junit_xml_sha256": "d41f3371096abcb6408712c328559aad82f1c3a55192ec1aac012530d2f16086",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.16.0",
+      "trl": "0.26.2",
+      "msgspec": "0.22.0",
+      "numpy": "2.3.5",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "99e7e2063f5efd86e50e69c41d37f53b1438caad",
+    "files_verified": 13,
+    "manifest_sha256": "cf6efd4e8b38aac52b63c1f07c7868cba46236600b7716623a81178f5ec9a7ab",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ]
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "277991.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-f54b1242-12ae-0c83-66b0-1c08461046ec",
+    "elapsed": "00:07:54",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 8964,
+    "transformers": "4.46.3",
+    "official_json_sha256": "0d3c237efc6b3ddab1d507c1ce8008664c21bf80881bc377007ab94bd4fc28d3",
+    "raw_log_sha256": "034062401fc1113fe770025b5b1bbf5491196f3a6ce1f065175fa7c6d70d8fd5",
+    "junit_xml_sha256": "14fd9e754db6826c482204baaa772aa3f68bd9cf70dccbfabec8d3c04ff82c1d",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "e11e702936553af9fe8a2b992e0e6b6ad942538f",
+    "model_revision": "99e7e2063f5efd86e50e69c41d37f53b1438caad",
+    "files_verified": 13,
+    "manifest_sha256": "cf6efd4e8b38aac52b63c1f07c7868cba46236600b7716623a81178f5ec9a7ab",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ]
+  },
+  "prior_raw_log_sha256": {
+    "274364.0": "d93bbadafbb2e79da514849dd9c3f2916d1c4b3cb1af2177649f1116c61e1cbc",
+    "274396.0": "b589b5a1ab95a7f4191296a616e8a1ad04f23d1a2ed36cbdb114a0d102cd1503",
+    "274465.0": "38dbb245487bc47690507e12884366298ee77c53d2bdee962c62ac411b309164",
+    "274495.0": "9bee8339e18cb0361b4aa8e224f2e24872b878b86978df5e84215a643f916008",
+    "277950.0": "d7024435e42a8590d26d8261ae441a10b93e90caa08d5a51f80db689e387721e"
+  },
+  "scope": "The original image, FlashAttention 2, 256-token limit and full OCR text equality assertion were preserved. All 13 model files matched for snapshot 99e7e206. Jittor e11e70293 fixes 1D linear interpolation with explicit output length on a rank-three input. The eight interpolation regression checks had passed earlier. Step 277981.0 verified the 64- and 128-dimensional BF16 kernels before the official test reused the compiled extensions. Both responses matched the full expected text."
+}
