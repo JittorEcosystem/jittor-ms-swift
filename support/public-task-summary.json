@@ -561,6 +561,10 @@
       {
         "nodeid": "tests/train/test_ppo.py::test_rm",
         "evidence": "support/evidence/a-ppo-rm-20261218.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_llm_transformers_4_33",
+        "evidence": "support/evidence/a-llm-transformers-4-33-20261218.md"
       }
     ],
     "additional_cuda_l2": [
