@@ -259,7 +259,8 @@
         "tests/test_align/test_template/test_llm.py::test_youtu_llm",
         "tests/test_align/test_template/test_llm.py::test_internlm2",
         "tests/test_align/test_template/test_llm.py::test_olmoe",
-        "tests/test_align/test_template/test_llm.py::test_megrez"
+        "tests/test_align/test_template/test_llm.py::test_megrez",
+        "tests/test_align/test_template/test_llm.py::test_deepseek_prover_v2"
       ]
     },
     "F": {
