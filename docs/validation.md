@@ -44,8 +44,9 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 |
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 |
 | [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) | `test_dots_ocr` | `275802.0` | 通过 |
+| [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.md) | `test_deepseek_janus_pro_gene` | `275928.0` | 通过 |
 
-每项使用 1 张 RTX 4090，回退次数均为 0。这里仅核验官方功能断言，未据此认定数值或性能对齐。
+每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 
 <a id="got-ocr-supplement"></a>
 

@@ -540,6 +540,7 @@ def repaired_templates(lock):
             ('HunyuanOCR', 'f-astra3-hunyuanocr-profile-20261218'),
             ('UI-TARS-2B-SFT', 'f-astra3-ui-tars-profile-20261218'),
             ('dots.ocr', 'f-astra3-dots-ocr-profile-20261218'),
+            ('Janus-Pro-1B (interactive)', 'f-astra3-janus-profile-20261218'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -664,8 +665,8 @@ def unit_lines(registry,lock,english):
     passed = 'Passed' if english else '通过'
     for model, test, step, stem in repaired_templates(lock):
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
-    lines += ['', ('Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.'
-                  if english else '每项使用 1 张 RTX 4090，回退次数均为 0。这里仅核验官方功能断言，未据此认定数值或性能对齐。')]
+    lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
+                  if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
     lines += ['', '<a id="got-ocr-supplement"></a>', '',
               ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. The existing L1 counts once. Vision tensors exceeded tolerance.'
                if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。沿用已有 L1 计数。视觉张量仍超差。')]
