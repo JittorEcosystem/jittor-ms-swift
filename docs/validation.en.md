@@ -39,6 +39,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.en.md) | `test_internlm3` | `274404.0` | Passed |
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.en.md) | `test_internlm` | `274437.0` | Passed |
 | [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.en.md) | `test_codegeex4` | `275342.0` | Passed |
+| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.en.md) | `test_mimo` | `275377.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. These checks do not establish numerical or performance parity.
 
