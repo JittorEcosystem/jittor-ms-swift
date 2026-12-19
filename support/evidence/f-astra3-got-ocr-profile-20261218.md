@@ -15,3 +15,11 @@
 关闭 channels_last_activations，启用 JITTOR_GOT_OCR_WELFORD=1，并在一维线性插值后恢复 BF16。279367.0 的两项插值回归检查通过。两端采集 145 份数组，第 0、1 层输出逐值相同。第 2 层有 546 个值不同，其中 3 项超过原容差，最大绝对差 0.0625。128 步最高分词元全部相同，logits 最大绝对差 0.875。全模型 L2 未通过。
 
 [92db65d59](https://github.com/King-Wood-Shen/jittor/commit/92db65d5924dc93498675303fd0eda58b6449108) · [JSON](f-astra3-got-ocr-profile-20261218.json)
+
+### GOT-OCR 全局注意力归约
+
+279465.0 将首差定位到第 2 层的 softmax。保持原配置并启用 JITTOR_GOT_OCR_SOFTMAX=1，仅对推理时形状为 [12, 4096, 4096] 的 CUDA FP32 普通 softmax 使用有序归约。279675.0 复核 12 个头，转回 BF16 的概率、上下文和第 2 层输出差异分别从 1974、51 和 546 项降为零。
+
+279738.0 复用 279410.0 的原生结果，原始前 200 字符断言通过，回退为零。各步均用一张 RTX 4090。12 个视觉层输出逐值一致。128 步最高分词元全部一致，126 步的 logits 超出原容差，最大绝对差 0.453125。全模型 L2 仍未通过。
+
+[9a30e0d56](https://github.com/King-Wood-Shen/jittor/commit/9a30e0d568dca81e8244f9e9657c1244ddff9773) · [JSON](f-astra3-got-ocr-profile-20261218.json)

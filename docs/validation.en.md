@@ -140,7 +140,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 <a id="got-ocr-supplement"></a>
 
-[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance. L1 counts once.
+[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance in 279411.0. In 279738.0 all 12 vision layers matched exactly, while 126 steps exceeded logits tolerance. L1 counts once.
 
 ### Pinned test records
 

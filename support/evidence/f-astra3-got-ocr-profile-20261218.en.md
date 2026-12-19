@@ -15,3 +15,11 @@ Native 279410.0 and Jittor 279411.0 used one RTX 4090 each and Transformers 5.13
 The profile disables channels_last_activations, sets JITTOR_GOT_OCR_WELFORD=1 and restores BF16 after 1D linear interpolation. Both interpolation regression checks passed in 279367.0. The runs captured 145 arrays each. Layers 0 and 1 matched exactly. Layer 2 differed at 546 entries, including three outside tolerance. Its maximum absolute error was 0.0625. The top token matched for all 128 steps, but logits differed by up to 0.875. Full-model L2 remains unverified.
 
 [92db65d59](https://github.com/King-Wood-Shen/jittor/commit/92db65d5924dc93498675303fd0eda58b6449108) · [JSON](f-astra3-got-ocr-profile-20261218.json)
+
+### Global attention reduction in GOT-OCR
+
+279465.0 isolated the first difference to softmax in layer 2. The same profile with JITTOR_GOT_OCR_SOFTMAX=1 enables ordered reduction only for ordinary CUDA FP32 softmax in inference with shape [12, 4096, 4096]. In 279675.0 the mismatch counts across 12 heads dropped from 1,974 for BF16 probabilities, 51 for context and 546 for layer 2 output to zero in each case.
+
+279738.0 reused native reference 279410.0 and passed the original 200-character assertion with zero fallbacks. Each step used one RTX 4090. All 12 vision layer outputs matched exactly. The top token matched at all 128 steps. Logits exceeded the original tolerance at 126 steps with maximum absolute error 0.453125. Full-model L2 remains open.
+
+[9a30e0d56](https://github.com/King-Wood-Shen/jittor/commit/9a30e0d568dca81e8244f9e9657c1244ddff9773) · [JSON](f-astra3-got-ocr-profile-20261218.json)
