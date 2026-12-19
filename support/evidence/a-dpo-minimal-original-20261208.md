@@ -66,3 +66,18 @@ The linked fix changes only explicit fused CUDA FP32 decay. Step 278682.0 took 8
 |---|---|
 | fused=True | `63ed0613a8e53dd0209ab04e11718cd697c8bb0a4db421cd03596a7d83cb69e4` |
 | fused=None | `74db77dd438737e42df0fbfeec982241924816b5378d3d2947b8c9c6dc53b55d` |
+
+## 首层带偏置投影对照 / First-layer projections with bias
+
+278600.0 在 cscg-qh04 上记录参考模型首层。两个后端归一化输出相同。候选加观察器后，第二个分数未复现先前记录，因此以下结论限于固定张量。278671.0 在 cscg-qh06 上保存前五组原生结果，后续独立偏置实验因需要 cuBLASLt 中止。278738.0 在 cscg-qh04 上复用这五组并补齐带偏置投影。每步各用一张 RTX 4090。
+
+默认设置下，两端分别复现自身 Q、K、V。跨端 K、V 一致，Q 有 432,516 / 1,591,296 个值不同。两端同时将 `torch.backends.cuda.matmul.allow_bf16_reduced_precision_reduction` 设为 `False`，带偏置 Q、K、V 共 2,045,952 个值全部相同。此对照未验证默认训练 L2。
+
+Step 278600.0 on cscg-qh04 recorded identical normalized inputs in the reference model. The candidate observer did not reproduce the earlier second score, which limits this finding to fixed tensors. Step 278671.0 on cscg-qh06 saved five native results before a separate bias experiment required cuBLASLt and stopped. Step 278738.0 on cscg-qh04 reused those five results and completed the projections with bias. Each step used one RTX 4090.
+
+Both backends reproduced their own default Q, K and V. K and V matched across backends, while 432,516 of 1,591,296 Q values differed. With reduced-precision BF16 reduction disabled on both sides, all 2,045,952 projection values matched. Default training L2 remains open.
+
+原生和候选结果的 SHA-256 / Native and candidate result SHA-256
+
+- `4357528ef553208ba68a6491855e7167380687f073066df908e39a9e077797d5`
+- `a040d77d9651c4c20d42ab3639b64ad855f38bd4fefc6fa7fe96ef534812f712`
