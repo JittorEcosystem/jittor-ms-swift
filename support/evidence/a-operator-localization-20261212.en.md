@@ -182,3 +182,23 @@ Independently verified264143.0(qh04,oneRTX4090,COMPLETED0:0,44secondStep):121fil
 ModernBERT264126.0(qh04,oneRTX4090)FAILED1:0 because an observer called unexposed torch.cuda.init; original official test did not start. V5 uses existing public set_device0 plus actual CUDA residency/UUID probes, privately copying only the stopped owned264126 matching cfg after verification. The qh04 constraint is solely for this node-local cache. Slurm rejected v4 multi-managed-partition submission with noJob/Step; preserve the receipt and use individual partitions rather than multi-partition updates around that submission rule. Normal singles1 Job264166 requestedoneGPU and is PENDING/Priority. Original training/save/inference and accepted Native263929 evidence stay unchanged.
 
 Public torch.arange default dtype is separately localized to the compatibility factory. Independent Native24CPU contract preparation and extracted metadata-only inference checks passed, neither being Candidate execution nor official acceptance. A local patch,32new regressions, KI-COMPAT-027 and bilingual report are prepared; actual CPU/CUDA runtime regressions have not run, and the source patch is not published. A43complete/65remaining; diagnostics/preflights/queued jobs/unexecuted fixes add no passes.
+
+<a id="gsm8k-paired"></a>
+
+## Per-question comparison across four GSM8K evaluations
+
+`tests/train/test_train_eval.py::test_train_eval_loop` reused native step 260806.0 and candidate step 260840.0, each on one RTX 4090. All 16 prediction and review files matched their archived hashes. Each evaluation used the same ten questions, paired by input and target. Counts of matching extracted answers and full responses require exact equality of nonempty strings.
+
+| Update | Native correct | Candidate correct | Both correct | Matching answers | Matching responses |
+|---|---|---|---|---|---|
+| 5 | 1 | 3 | 1 | 4 | 0 |
+| 10 | 2 | 3 | 1 | 4 | 0 |
+| 15 | 3 | 4 | 2 | 2 | 1 |
+| 20 | 4 | 3 | 2 | 3 | 1 |
+
+Of 40 pairs, 13 matched on extracted answers and two on full responses. The independent training runs did not share controlled initialization and updates, so these counts cannot rank backend accuracy. L1/L3 remain unchanged. L2/L4 remain open.
+
+Native and candidate manifest SHA-256 hashes, respectively
+
+- `f8f7c0cfd8df0a748e87fd139f98a3f9c1942c7a495ac6a299eeaa03b715c42b`
+- `f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5`

@@ -459,6 +459,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{sft_pair_label}]({validation}#sft-paired-logits)'
     state_label = 'SFT checkpoint checks' if english else 'SFT 检查点核验'
     cuda_cell += f'<br>[{state_label}]({validation}#sft-state-readback)'
+    gsm_label = 'GSM8K during training' if english else '训练中 GSM8K 逐题对照'
+    cuda_cell += f'<br>[{gsm_label}]({validation}#gsm8k-paired)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
@@ -707,6 +709,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
               ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
                if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
+    lines += ['', '<a id="gsm8k-paired"></a>', '',
+              ('[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.'
+               if english else '[GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。')]
     lines += ['', '<a id="arc-predictions"></a>', '',
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]
