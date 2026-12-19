@@ -56,3 +56,9 @@ The candidate reused the shared classifier and the native forward reference from
 Before unscaling, the relative gradient error fell from 114.29% to 0.56% and the count of one-sided zeros fell from 793 to six. Three were in attention projections (layers 5, 17 and 20), one in the layer 13 MLP and two in the prediction head. All gradients were finite. This check stopped before the optimizer update. It does not close training L2.
 
 Jittor SHA-256 `8f9053e59910729e23a5cd2e641ca319adeda9982faca561a54f30cd364a87d1`
+
+## Mixed residual arithmetic
+
+At 280102.0, adding two FP16 increments of 0.5 to FP32 256.0625 under autocast returned 257.0 instead of 257.0625. With BF16 increments it returned 256.0. Both candidate outputs reported FP32. [Core d3d164c79](https://github.com/King-Wood-Shen/jittor/commit/d3d164c798659cf342ec3d578a787483d8fe5630) preserves the promoted arithmetic for mixed FP32 and half tensor sums and differences. The probe and four CUDA tests passed at 280164.0. Both steps used one RTX 4090 on cscg-qh04 for 450 and 925 seconds respectively.
+
+Reconstructing both residual additions in block 0 from each run's own operands gave 82,919 mismatches against FP32 at 280024.0 and none at 280164.0 across 82,944 values. This verifies arithmetic within the candidate. Compared to the native reference at 279953.0, relative error at block 15 fell from 0.2435% to 0.1381%, while classifier error rose from 0.2404% to 0.3499%. No optimizer step ran.
