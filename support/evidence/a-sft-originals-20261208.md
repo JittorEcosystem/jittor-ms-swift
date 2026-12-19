@@ -72,3 +72,24 @@ Step `278277.0` ran independent PyTorch and Jittor processes on a single RTX 409
 `278256.0` 与 `278258.0` 在 cscg-qh04 同一张 RTX 4090（卡 2）上使用 Transformers 4.56.2、PEFT 0.17.1 和 Accelerate 1.10.1。两端在首次裁剪和更新前停止。4 个微批次的 8 条样本顺序、输入、掩码、标签、损失分母 233 及 336 个初始参数张量一致。两端的 168 个 LoRA A 梯度均为零，168 个 B 梯度均有差异。累积梯度范数分别为 7.94437828 和 7.92688957。保留原 dropout 0.05，未验证随机掩码相同。训练 L2 仍待核验。
 
 Steps `278256.0` and `278258.0` used the same RTX 4090 (GPU 2, cscg-qh04), Transformers 4.56.2, PEFT 0.17.1 and Accelerate 1.10.1. Both stopped before clipping and the first update. The eight examples across four microbatches matched in order, inputs, masks and labels. The loss denominator was 233 on both sides and all 336 initial tensors matched. The 168 LoRA A gradients were zero on both sides. All 168 B gradients differed. Accumulated gradient norms were 7.94437828 and 7.92688957 respectively. Dropout remained at 0.05 and mask equality was not established. Training L2 remains open.
+
+### cuDNN 检查消耗的随机数 / Random draws in the cuDNN support check
+
+278955.0 在 cscg-qh04 单张 RTX 4090 上复现旧候选首微批损失与反向后的随机状态。首层 V 投影 dropout 后，CUDA 随机计数为 12。首次 cuDNN 支持检查创建两个形状为 `[1,2,16,64]` 的正态随机张量，使输出投影 dropout 前的计数变为 2,060。[168bd96c0](https://github.com/King-Wood-Shen/jittor/commit/168bd96c0b2c3b6cf8bc585410e1764a2d516900) 将检查用的输入改为同形状零张量。
+
+279026.0 在 cscg-qh04 单张 RTX 4090 上用时 18 分 40 秒，22 项 CUDA 回归通过，回退为零。复用原生 278256.0。四个微批次的输入、初值和分母一致。以原生梯度二范数为分母，累积梯度相对误差下降，但零值位置不一致数增加。168 个梯度张量仍有差异，未通过训练 L2。
+
+Step 278955.0 reproduced the previous candidate’s first microbatch loss and post-backward RNG state on one RTX 4090 at cscg-qh04. After the first V projection dropout the CUDA offset was 12. The first cuDNN support check drew two normal tensors of shape `[1,2,16,64]`, advancing the offset to 2,060 before the output projection dropout. The fix uses zeros of the same shape for that check.
+
+Step 279026.0 took 18 min 40 s on one RTX 4090 at cscg-qh04. All 22 CUDA regression checks passed with zero fallbacks. Inputs, initialization and loss denominator matched the four native microbatches from 278256.0. Relative accumulated gradient error, normalized by the native Euclidean norm, decreased while zero-mask mismatches increased. Differences remain in 168 gradient tensors. Training L2 remains open.
+
+| Step | 各微批结束的 CUDA 计数 / CUDA offsets after each microbatch | 相对误差 / Relative error | 零值位置差异 / Zero-mask mismatches |
+|---|---|---:|---:|
+| 278256.0 | 672, 1344, 2016, 2688 | 基准 / Reference | 0 |
+| 278258.0 | 2720, 3392, 4064, 4736 | 0.240572 | 933 |
+| 279026.0 | 672, 1344, 2016, 2688 | 0.029515 | 980 |
+
+轨迹与比较摘要 / Timeline and comparison SHA-256
+
+- `8113ae728d7b9701a78df4f410eedaf610584450e3c33ef59d3b42e79a2d0993`
+- `3faa9a53eb5a0688433448e3913740b6633f3d033ec318730f49b6f07f5b9eb1`
