@@ -145,6 +145,10 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 [YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.
 
+<a id="ovisocr2-vision"></a>
+
+[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.en.md) passed the full-text assertion in 280211.0. All 29 visual checkpoints matched. First-step logits exceeded tolerance. L1 counts once.
+
 <a id="got-ocr-supplement"></a>
 
 [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance in 279411.0. In 279738.0 all 12 vision layers matched exactly, while 126 steps exceeded logits tolerance. L1 counts once.

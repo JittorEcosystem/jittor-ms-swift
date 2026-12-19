@@ -1,0 +1,318 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis_ocr2",
+  "model": "ATH-MaaS/OvisOCR2",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native": {
+    "step": "269277.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-24010707-f9cc-f070-5393-02447b5c317e",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "media_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+    "hashes": {
+      "native-console.log": "a6d7094507b41d1cbefc2f0ce185beb3afa72909d15efeea3633a4be6316a44b",
+      "native-junit.xml": "92f2bc3fd5fd2e12e388aacdfb325ff1a1a12bd3dd7b6f5f21c68659052e2cba",
+      "runtime-receipt.json": "e4653565c5663fdbfc6e3591a3ee4775577204a2edac41d9ead50d0dedff1bce",
+      "stage-trace.jsonl": "3c6bb47e64c1af64db5c7cf309384b0fc55cb41959db1d0ba6eccfe90d708e3e",
+      "attention-inner.jsonl": "42646e0d39b8053dc972e5ca582d7886b0f792f7d2a068797274c3ef2cb62f60"
+    }
+  },
+  "jittor": {
+    "step": "280211.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "allocated_gpu_count": 1,
+    "media_sha256": "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69",
+    "hashes": {
+      "raw.log": "8a1a711f5af11d99a80c102dd812d736ba3edd1b27a922672b947777e02add8a",
+      "jittor-junit.xml": "b1998ba46bcf2ee6320ffd5e9ddbfbcba09ca57148df9a0dba1aadcd33ad7f75",
+      "runtime-receipt.json": "e20f8b47db8c873c634251bfe8917476d63398567977398a2883f60940aa7ead",
+      "stage-trace.jsonl": "eeb68b28553dd10b8b96b6519ff71c00ab63d1f86e359446086c2132fa7c0a20",
+      "attention-inner.jsonl": "42646e0d39b8053dc972e5ca582d7886b0f792f7d2a068797274c3ef2cb62f60"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "fallback_before_inferred_from_monotonic_counter": true
+  },
+  "jittor_commit": "a8924104d45e9177ca49243f94ea5fb9b3664bde",
+  "baseline_accepted": false,
+  "additional_L1_count": 0,
+  "full_model_L2_pass": false,
+  "input_tokens": 933,
+  "exact_checkpoints": [
+    {
+      "label": "norm1_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "9c029d9af31b0bc21cd9a6dfd68719a4980c6cafaab9780fc7ef6a623e8b5403"
+    },
+    {
+      "label": "norm1_weight",
+      "shape": [
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "d8ae15efafb968c628ed8c91421f51eadf883093bffd5fe7964a02d98de09799"
+    },
+    {
+      "label": "norm1_bias",
+      "shape": [
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "47472ffb0c577581609ce8d306390786799b5c2aa3d99b9f5626183e651c6bc3"
+    },
+    {
+      "label": "norm1_output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "6aab712c603e701a7c33a9b9b1ca9bb2d1b57938a1ed24ac80e971ce3853cd4c"
+    },
+    {
+      "label": "attn_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "6aab712c603e701a7c33a9b9b1ca9bb2d1b57938a1ed24ac80e971ce3853cd4c"
+    },
+    {
+      "label": "cu_seqlens",
+      "shape": [
+        2
+      ],
+      "source_dtype": "torch.int32",
+      "float32_sha256": "bc5d79874811039e1bda46bfa32ab314107b887f9404aaed3f13e2df1e702b0c"
+    },
+    {
+      "label": "position_cos",
+      "shape": [
+        3224,
+        64
+      ],
+      "source_dtype": "torch.float32",
+      "float32_sha256": "45edda48b063ce0687f24d16ed8d518ecc34c4834fd0750c4a15f2541a1fa137"
+    },
+    {
+      "label": "position_sin",
+      "shape": [
+        3224,
+        64
+      ],
+      "source_dtype": "torch.float32",
+      "float32_sha256": "bb5144879c8fa80d436d944d90bede2cdbfd1fcf6451c842ede536b4ce48299c"
+    },
+    {
+      "label": "qkv_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "6aab712c603e701a7c33a9b9b1ca9bb2d1b57938a1ed24ac80e971ce3853cd4c"
+    },
+    {
+      "label": "qkv_weight",
+      "shape": [
+        2304,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "8ea2ac041008e77c791e084131a01022dbd6ef8fad2146946d420d87e7d3c708"
+    },
+    {
+      "label": "qkv_bias",
+      "shape": [
+        2304
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "b432e3e189f254fa9794d9caaaf9fdcef915308fc035753b7218f7776afd7026"
+    },
+    {
+      "label": "qkv_output",
+      "shape": [
+        3224,
+        2304
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "bb50130df43334d8aebe6276f3c52c610e3cf929b86cb1b55e6e69e862e4191a"
+    },
+    {
+      "label": "rope_query_input",
+      "shape": [
+        3224,
+        12,
+        64
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "c893cbec638f1f48644cbffeee75c70126748de738c065de19d81fc056fc1b55"
+    },
+    {
+      "label": "rope_key_input",
+      "shape": [
+        3224,
+        12,
+        64
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "27c138d8986670a0a3476c6dcc31bc2a3821f77222225084ef03dd3840707664"
+    },
+    {
+      "label": "rope_cos",
+      "shape": [
+        3224,
+        64
+      ],
+      "source_dtype": "torch.float32",
+      "float32_sha256": "45edda48b063ce0687f24d16ed8d518ecc34c4834fd0750c4a15f2541a1fa137"
+    },
+    {
+      "label": "rope_sin",
+      "shape": [
+        3224,
+        64
+      ],
+      "source_dtype": "torch.float32",
+      "float32_sha256": "bb5144879c8fa80d436d944d90bede2cdbfd1fcf6451c842ede536b4ce48299c"
+    },
+    {
+      "label": "rope_query_output",
+      "shape": [
+        3224,
+        12,
+        64
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "5b2b51880bce5d19d8f9edf4e1d0f9d13d2c912c21ee3683d8de65f076ef7079"
+    },
+    {
+      "label": "rope_key_output",
+      "shape": [
+        3224,
+        12,
+        64
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "eeb962366adcb244acc80a56f550c916384e8cc73f14392ead2f7a7519262598"
+    },
+    {
+      "label": "proj_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "4931478886ce0bf6b718c39c2b5eb3d3b2d107591fc7cfcd04a60c811328b869"
+    },
+    {
+      "label": "proj_weight",
+      "shape": [
+        768,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "99d51b6903ba665f1002048ccb53f1b5abb300209892aa16c2d93ba825ec3189"
+    },
+    {
+      "label": "proj_bias",
+      "shape": [
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "8a248fda40a0946abb62a24dcb02a8e60eb64734a71f69618f9399bebc0fd68b"
+    },
+    {
+      "label": "proj_output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "7c69f3af5c81c0d121103c5284eb1f31016b3a8dd901bb65f46b14ff813a98b9"
+    },
+    {
+      "label": "model_pixel_values",
+      "shape": [
+        3224,
+        1536
+      ],
+      "source_dtype": "torch.float32",
+      "float32_sha256": "9ca9f5cee79ee7fc6b0962d4d5ef080dd4fe09c0a08c59f8b233f0e379efb807"
+    },
+    {
+      "label": "vision_patch_input",
+      "shape": [
+        3224,
+        1536
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "4d5afd4b4b05376f354f40d3dd31b444cb81c050ce7cb18c28b8c16926fa0940"
+    },
+    {
+      "label": "vision_patch_output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "8b6d0a9a4ae97e27b67d98590050b77e3a2d722fe3aef9d57e080f17209b2afa"
+    },
+    {
+      "label": "vision_block0_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "9c029d9af31b0bc21cd9a6dfd68719a4980c6cafaab9780fc7ef6a623e8b5403"
+    },
+    {
+      "label": "vision_block0_output",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "b72a2528ce8613d82a9bfb047878fc77d13fdd6c4411f83d7b14108c96b86e26"
+    },
+    {
+      "label": "vision_merger_input",
+      "shape": [
+        3224,
+        768
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "30732d89a66638432c195b64c015866a267d1d6eee98f5ce9095949b1ae9d508"
+    },
+    {
+      "label": "vision_merger_output",
+      "shape": [
+        806,
+        1024
+      ],
+      "source_dtype": "torch.bfloat16",
+      "float32_sha256": "e0addabf23cb144b427b61c02439a359f3f3edb365fe331e52da0232094dd70c"
+    }
+  ],
+  "first_step_logits": {
+    "elements": 248320,
+    "outside_tolerance": 113212,
+    "atol": 0.01,
+    "rtol": 0.01,
+    "maximum_absolute_error": 0.15625,
+    "top_token": 19479,
+    "native_sha256": "001d72c36864169af3769619989758d59f4c4a48a17fb01155fdffba8d97765c",
+    "candidate_sha256": "a9e39673a481cccc4741dc684ecc847bf8f31ccb5e26ce15f74538cf5ae047b8"
+  },
+  "profile": "CUDA 13, BF16, cuDNN 9.19, JITTOR_OVISOCR2_CUDA_LINSPACE=1, JITTOR_GOT_OCR_WELFORD=1, JITTOR_FLASH_ATTN_DIRECT_PACKED=1, JITTOR_FLASH_ATTN_HEAD_DIMS=64,256",
+  "failed_probe_log_sha256": "a83f62bfd0568328d0cd4572ea2dd18d3af9e4fd70dbef8b313a588863b4d25d",
+  "decode_probe_log_sha256": "7677212356c71e77f89d8eadfd71998454ab3cb2930ec84da88fe97861f800a8"
+}

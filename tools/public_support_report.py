@@ -481,6 +481,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF L1 and 12 vision layers' if english else 'GOT-OCR HF 补充 L1 与 12 层视觉对照'
     cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
+    ovis_label = 'OvisOCR2 vision checks' if english else 'OvisOCR2 视觉对照'
+    cuda_cell += f'<br>[{ovis_label}]({validation}#ovisocr2-vision)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
@@ -778,6 +780,9 @@ def unit_lines(registry,lock,english):
                   if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
     lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.'
                   if english else '[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.md) 在 278131.0 的 151,936 个末位值与 241928.0 逐位一致。两次分配的物理卡号不同，同卡比较失败，父作业保留 FAILED 1:0。')]
+    lines += ['', '<a id="ovisocr2-vision"></a>', '',
+              ('[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.en.md) passed the full-text assertion in 280211.0. All 29 visual checkpoints matched. First-step logits exceeded tolerance. L1 counts once.'
+               if english else '[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.md) 在 280211.0 通过全文断言，29 个视觉检查点全等，首步 logits 仍超差。沿用已有 L1 计数。')]
     lines += ['', '<a id="got-ocr-supplement"></a>', '',
               ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance in 279411.0. In 279738.0 all 12 vision layers matched exactly, while 126 steps exceeded logits tolerance. L1 counts once.'
                if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。279410.0 与 279411.0 也通过该断言。128 步最高分词元均相同，279411.0 的视觉第 2 层超差。279738.0 的 12 个视觉层均逐值一致，仍有 126 步 logits 超差。沿用已有 L1 计数。')]
