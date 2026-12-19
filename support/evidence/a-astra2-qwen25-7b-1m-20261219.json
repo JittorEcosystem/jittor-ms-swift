@@ -1,0 +1,102 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "framework_source_commit": "47ed94595d607460bf0f3c5d0ec88ea5dec080a6",
+  "baseline_accepted": false,
+  "level": "configured CUDA L1",
+  "native": {
+    "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+    "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "revision": "175138a8e0f757b8c9598e138b16aeb28e798660",
+    "step": "278867.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "4.51.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "n": 1,
+    "exit": 0,
+    "source_after": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "peak": 15249214464,
+    "reserved": 15260975104,
+    "jittor_loaded": false,
+    "host": "cscg-qh04",
+    "allocated_gpu_count": 1,
+    "files": 16,
+    "manifest_sha": "544f0bfa03e1ed4d1181a1d133f8eed6928fbd2bbf81ca69956f8dbce39d0066",
+    "bytes_verified": 15242858402,
+    "junit_seconds": "21.366",
+    "sha256": {
+      "ready.json": "b6c51f8c94c4f6339a16b4ad8a70edcee5e8f8fd1e4d4579febd031959208954",
+      "sent.json": "b6c51f8c94c4f6339a16b4ad8a70edcee5e8f8fd1e4d4579febd031959208954",
+      "received.json": "6a8a604097441d39f10ed57310f6e51b77a53eac33c23766a662bbe04f68dc82",
+      "receipt.json": "ba72a85881cffdaf804419f98c36872fc81df7d4adab0910ad586b7d9eed5c21",
+      "junit.xml": "4037f8294582b6d301826544a3046c9a6348d8514b55d4f4727ca2fb2e9ecf81",
+      "raw.log": "d7e5a54ca00d1feb6ac1a4180069a70a810f069efe3008dca21e19234c8a0924",
+      "step-full.txt": "148976bba2ae573394e1598e64cb671f9a793c3e00488fd76b950dc6f4b8deb0",
+      "cgroup.txt": "809b4bcd6b3f5831c661207d30f5358ba5a8fc0d72dd9b79cf48366bfd413c53",
+      "gpu.csv": "da3f310bef37b58468e63e92034694c8e2a751bc1a676ab966783c3454398cfc",
+      "script-visibility.txt": "2abfefc5e9cb19584aec2255adfcceb046c31c4982097e3c973a097581ab48ac"
+    },
+    "accounting_sha256": "77be24ae7e59fd75a6ee2e52e7376a51c55a73e2486c080cd82eb6bbaf6090fe",
+    "reply_sha256": [
+      "aa8bc576506205efe74463697ec394597c20011a030815066afb2fb7a26cbc76",
+      "aa8bc576506205efe74463697ec394597c20011a030815066afb2fb7a26cbc76"
+    ],
+    "runner_sha256": {
+      "native3.py": "3f77f9088c3492a227a7d0490a506f58cd9da114e1d681fb96be8dbfc3ec0777",
+      "native3.sbatch": "bffe41318445f3e31bcea2bc13bbfeb829133d409eaa40d7173cc22555f372b1",
+      "transfer.py": "f38b5ba5f517561daeeca20aea64896590f391c658a181af69ff2ad501f720a7"
+    }
+  },
+  "candidate": {
+    "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+    "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "revision": "175138a8e0f757b8c9598e138b16aeb28e798660",
+    "step": "278985.0",
+    "torch": "2.0.2",
+    "transformers": "4.51.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "n": 1,
+    "exit": 0,
+    "source_after": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "peak": 15237999616,
+    "reserved": 15413018624,
+    "jittor_loaded": true,
+    "fallback": 0,
+    "stats": {
+      "hits": 1736,
+      "misses": {},
+      "casts": {},
+      "backend": "flashattn_jittor_official"
+    },
+    "host": "cscg-qh06",
+    "allocated_gpu_count": 1,
+    "files": 16,
+    "manifest_sha": "544f0bfa03e1ed4d1181a1d133f8eed6928fbd2bbf81ca69956f8dbce39d0066",
+    "bytes_verified": 15242858402,
+    "junit_seconds": "77.351",
+    "sha256": {
+      "ready.json": "46e698c92571069ec0499ba9019b920a5a5f33b3e10e454591677967ea0a730a",
+      "sent.json": "46e698c92571069ec0499ba9019b920a5a5f33b3e10e454591677967ea0a730a",
+      "received.json": "19a8ff15cf2f94f4828b293eb6a58c25d7def6b947819036d33a5a48cb56febf",
+      "receipt.json": "86b290bf55273f52df9bc421c919f2a77e51cf18c17a7394f598e0befe8b3afa",
+      "junit.xml": "48db1ea3350dafdadf9db26cd55cf1b26349ce82050ea9c6263a435732ec6129",
+      "candidate-yufeng.log": "11ff05a93b3641b6ae7aed9fd6d264305cd95bd92a231a42ca6164204a108f07",
+      "candidate-yufeng-placement": "5250d78c69bb7cb04d9b3d6f3ffd6d8ebb478e4e2d902d7907ddeb6028a00798",
+      "candidate-yufeng-isolation": "4ab76336562b461f74f94f74104f444215d3f4af65c3ed37c9594a1ca7b76422"
+    },
+    "accounting_sha256": "e58e374435ad01f2ede337904bbbeab8ca2b5ec62a14394d7d2b9d7a2bc2a0ff",
+    "reply_sha256": [
+      "aa8bc576506205efe74463697ec394597c20011a030815066afb2fb7a26cbc76",
+      "aa8bc576506205efe74463697ec394597c20011a030815066afb2fb7a26cbc76"
+    ],
+    "flash_source": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+    "runner_sha256": {
+      "candidate3.py": "868cfed5bd897cbb4490bebd92c2a9ccacb7189deae52c07b94d3e0522602741",
+      "at17canb.sbatch": "e5c75740d23f4a25f0ee462de244ee9d88575b5d40a8bd64dc5252643c6ee6f4",
+      "transfer.py": "f38b5ba5f517561daeeca20aea64896590f391c658a181af69ff2ad501f720a7"
+    }
+  },
+  "equal_final_reply_hashes": true
+}

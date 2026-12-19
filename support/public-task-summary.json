@@ -633,6 +633,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
         "evidence": "support/evidence/b-astra2-internvl3-9b-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+        "evidence": "support/evidence/a-astra2-qwen25-7b-1m-20261219.md"
       }
     ],
     "additional_cuda_l2": [
