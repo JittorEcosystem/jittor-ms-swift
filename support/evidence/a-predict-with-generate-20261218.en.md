@@ -7,3 +7,15 @@ Native `274394.0` and candidate `275414.0` each used one RTX 4090 on qh04. Slurm
 The private recipe identifies the transpose and stride changes by `e756bae2c`. The runtime archive also includes clipping and operator registration from baseline `1514f4c1a`. All 3,475 tracked files matched [combined commit 459e89c13](https://github.com/King-Wood-Shen/jittor/commit/459e89c137e82ba0beb811d1e633e97b9b94769b). The candidate loaded the real FlashAttention CUDA extension with auto_flush_ops and async_flush_ops both set to zero. Warnings concerned threaded data prefetch and a deprecated jieba dependency.
 
 **The outer job exited 124.** Before timeout the official runner recorded passing setup, call and teardown, exit code 0, matching hashes for 532 sources and zero fallback counts before and after execution. Official report SHA256 `8c02337b7fb2bf084a61e33b0aa275a0441971e0a49938eb972ad04ce2b02a84`, separate receipt SHA256 `c8cf24949094c990ea98c8063bf8891cd0a48e8bdf758631a3624e19dd0c4d6c`. Slurm marked the Step failed and the final output inventory was unavailable. Archives for steps 5, 10 and 15 were independently verified. Step 17 weights remain unverified. This covers only the completed official API calls. Training step counts differed. L2, L3, performance, default configuration and full acceptance remain open.
+
+## Independent CUDA state readback
+
+Step `278353.0` used one RTX 4090 (GPU 6 on cscg-qh04) for 00:06:47. Jittor `e158a7fdc` reused checkpoints at steps 5, 10, 15. For each checkpoint, 11 file hashes matched. The check reconstructed 392 CUDA parameters in archive order and restored 784 AdamW moment tensors, checking device, dtype, finiteness and values. Optimizer steps, scheduler counters and learning rates for both groups matched. The fallback count was zero.
+
+Every adapter tensor changed between consecutive checkpoints. Step 17 and RNG restoration remain unverified. The check did not establish the mapping from parameter names to optimizer slots, validate the schedule formula or resume the full model. Acceptance levels remain unchanged.
+
+Receipt SHA-256 hashes
+
+- `checkpoint-5.json`  `c57ac58015da251de08f29e60cf0bbe506a31053aae93a98dd848f1128528911`
+- `checkpoint-10.json`  `27b4fbd5f109cb441881c4005c52162365e81c44a03be7f4486f3d6a031a5278`
+- `checkpoint-15.json`  `103b9a179710e4447734aae985166c044a71da6df4e124f350d7222d844aa46e`
