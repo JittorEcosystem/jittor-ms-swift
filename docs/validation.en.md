@@ -92,7 +92,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="dpo-frozen"></a>
 
-[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. Training L2 remains open.
+[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Training L2 remains open.
 
 <a id="arc-predictions"></a>
 

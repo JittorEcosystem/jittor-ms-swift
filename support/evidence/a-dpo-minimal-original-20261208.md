@@ -34,3 +34,20 @@ For either fixed adapter, all 151,936 last-position logits matched byte for byte
 |---|---|
 | 239459.0 | `b44f167695d9f8eefc23bb455a2eed3869bc986dfd6f83062edc437fb84053d7` |
 | 246916.0 | `c9a39c237b0225cd3678acd3688b5ddba03f4f04d884a6448a114978bdcf4fdc` |
+
+## 两步受控回放 / Controlled two-step replay
+
+原生 278559.0 在 cscg-qh10 卡 5 运行 1 分 28 秒，候选 278562.0 在 cscg-qh09 卡 4 运行 21 分 17 秒，各为一张 RTX 4090。使用固定上游的训练参数、Transformers 4.56.2 和 PEFT 0.17.1。原生观察器复现 239459.0 两步的损失、梯度范数、偏好对数概率及奖励差，最终 336 个适配器张量逐值一致。Jittor `db262668e` 零回退。实测 dropout 已禁用。
+
+两批输入、标签、掩码在替换前已匹配。回放固定这些数组、有效标签计数 1165 和 610 以及全部 4,399,104 个可训练初值，后续各自更新。首步 LoRA A 梯度均为零，168 个 LoRA B 梯度张量均有差异。下表相对误差按差值的二范数除以原生二范数计算，更新指相邻参数之差。跨节点诊断未重跑推理、未核验完整优化器状态，保留原 L1/L3，训练 L2 未通过。
+
+Native step 278559.0 used GPU 5 on cscg-qh10 for 1 min 28 s. Candidate step 278562.0 used GPU 4 on cscg-qh09 for 21 min 17 s. Each used one RTX 4090 with the pinned training arguments, Transformers 4.56.2 and PEFT 0.17.1. The native observer reproduced both steps of 239459.0 for loss, gradient norm, preference log probabilities and reward margin. All 336 final adapter tensors matched. Jittor `db262668e` reported zero fallbacks. Dropout was disabled.
+
+Both batches already matched on input IDs, labels and masks before replacement. The replay fixed these arrays, label counts of 1165 and 610, and all 4,399,104 trainable initial values. Each side then updated independently. All first-step LoRA A gradients were zero and all 168 LoRA B gradient tensors differed. Relative errors divide the norm of the difference by the native norm. Updates are differences between consecutive parameter snapshots. This cross-node diagnostic omitted inference and full optimizer state verification. L1/L3 stand and training L2 remains open.
+
+| 步 / Step | 原生损失 / Native loss | 候选损失 / Candidate loss | 原生梯度范数 / Native norm | 候选梯度范数 / Candidate norm | 梯度相对误差 / Gradient error | 更新相对误差 / Update error |
+|---|---|---|---|---|---|---|
+| 1 | 0.69314718 | 0.69315022 | 88.30466461 | 87.70753479 | 0.063241 | 0.266735 |
+| 2 | 0.62198955 | 0.57904541 | 85.87559509 | 81.08559418 | 0.084242 | 0.344086 |
+
+比较摘要 / Comparison SHA-256 `e5f589269cb987a434a9bb5048bbba94b3d563766002e7f3181dc8a683353e34`
