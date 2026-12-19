@@ -62,3 +62,7 @@ Jittor SHA-256 `8f9053e59910729e23a5cd2e641ca319adeda9982faca561a54f30cd364a87d1
 At 280102.0, adding two FP16 increments of 0.5 to FP32 256.0625 under autocast returned 257.0 instead of 257.0625. With BF16 increments it returned 256.0. Both candidate outputs reported FP32. [Core d3d164c79](https://github.com/King-Wood-Shen/jittor/commit/d3d164c798659cf342ec3d578a787483d8fe5630) preserves the promoted arithmetic for mixed FP32 and half tensor sums and differences. The probe and four CUDA tests passed at 280164.0. Both steps used one RTX 4090 on cscg-qh04 for 450 and 925 seconds respectively.
 
 Reconstructing both residual additions in block 0 from each run's own operands gave 82,919 mismatches against FP32 at 280024.0 and none at 280164.0 across 82,944 values. This verifies arithmetic within the candidate. Compared to the native reference at 279953.0, relative error at block 15 fell from 0.2435% to 0.1381%, while classifier error rose from 0.2404% to 0.3499%. No optimizer step ran.
+
+Step 280253.0 repeated only the candidate backward comparison after the residual repair, using the shared classifier and native 279905.0 reference. On one RTX 4090 on cscg-qh04 it took 1,137 seconds with zero backend fallbacks. The returned loss was 0.18367997. Relative gradient error went from 0.5627% to 0.5168%, while zero mismatches rose from six to nine. This is a first-microbatch diagnostic. Training L2 remains open.
+
+Jittor SHA-256 `279b2997df8cd600cd75e5f039ae15b545479da39cd139fa626469b68871e965`
