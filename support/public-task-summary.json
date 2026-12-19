@@ -743,6 +743,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
         "evidence": "support/evidence/a-astra2-qwen25-7b-1m-l2-20261220.md"
+      },
+      {
+        "nodeid": "tests/infer/test_main.py::test_dataset",
+        "evidence": "support/evidence/g-dataset-stream-20261217.md"
       }
     ]
   },

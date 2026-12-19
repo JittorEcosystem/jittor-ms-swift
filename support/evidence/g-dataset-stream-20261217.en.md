@@ -18,3 +18,20 @@ The original Transformers backend streamed ten frozen requests. Native PyTorch a
 Transformers 4.56.2 ran one uncached BF16 forward per context per backend with SDPA. All 1,520,640 last-position scores and all ten argmax IDs matched exactly with zero candidate backend fallbacks. This does not reproduce historical sampling or the full cached decoding sequence. The original replies differed on all ten requests.
 
 SHA-256 (NPY) `45643f804c3de5d73b090783dd8d00677735cb0f254735263b9eeb181f774676`
+
+## CUDA L2 for frozen cached decoding
+
+The two original CUDA L1 runs above remain unchanged. This numerical comparison uses Qwen2-7B-Instruct revision `39693e977abe9d530648468641ad032a02ba93f7`, Transformers 4.56.2, BF16, SDPA and seed 42. Each step below used one RTX 4090 on cscg-qh04.
+
+280596.0 saved the complete PyTorch reference before the candidate stopped at a buffer mismatch. All 339 parameter digests matched by name, shape, dtype and value after FP32 conversion. In 280612.0 the host initialization of the 64 FP32 RoPE frequencies followed by CUDA transfer reproduced the reference. At index 37 the power and reciprocal each differed by one FP32 unit in the last place. The frequency difference was 2.91e-11.
+
+280619.0 used [Jittor d3d164c79](https://github.com/King-Wood-Shen/jittor/commit/d3d164c798659cf342ec3d578a787483d8fe5630). It copied the verified reference frequencies into the existing nonpersistent buffer before decoding, preserving object identity and alias relationships. The parameter and buffer digests matched. The run used the ten original prompts (280 tokens) and retokenized the saved native responses with one EOS each. All ten texts round-tripped. Input IDs, masks and position IDs matched in order, with cache lengths checked at every step.
+
+Across 2,829 positions all 430,189,056 full-vocabulary scores were finite and identical after FP32 conversion. The maximum absolute error was zero with atol and rtol both 0.01. Zero masks and argmax IDs matched, with zero candidate fallbacks. This L2 covers next-token scores on the frozen paths only. The original sampled token IDs were unavailable. Independent sampling, the default buffer initialization and end-to-end acceptance remain outside this result. Inference requires no backward pass or training recovery, and the test has no performance requirement.
+
+| Step | JSON SHA-256 |
+|---|---|
+| 280596.0 PyTorch | `61ea33e55dc8b109fa2d82be018ce2784b69bdaeecf1b14081dfb544c4edf2e0` |
+| 280596.0 Jittor | `f2cb54450bf0b194d497c32e6f2e8ee0bc0990cc0cf7591e049f6d10aab4cc3c` |
+| 280612.0 RoPE | `897c79021144f67c5210a158ff45be718fc9d92e1d971b0a9fcd19090330503a` |
+| 280619.0 Jittor | `c804b79fe29fd11dda568728a06e8ff9f58c6d4c4ea060fd576cab46d89ffafe` |
