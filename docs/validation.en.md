@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 269 | 161 | 108 | 211 | 97 | 6 | 21 |
+| 634 | 269 | 161 | 108 | 212 | 97 | 6 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -121,7 +121,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU / host | 100 selected original nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes |
-| NVIDIA / CUDA | 211 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
+| NVIDIA / CUDA | 212 selected L1 nodes | Partially verified | [Original execution summaries](#execution-results) | Other official nodes and current default pins |
 | AMD / ROCm | — | Unverified | — | No selected nodes |
 | Ascend | — | Unverified | — | No selected nodes |
 
@@ -266,6 +266,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_embedding.py::test_reranker` · [Reviewed evidence](../support/evidence/a-reranker-20261219.en.md)
 - `tests/test_align/test_template/test_video.py::test_qwen2_5_vl` · [Reviewed evidence](../support/evidence/a-qwen2-5-vl-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · [Reviewed evidence](../support/evidence/f-astra2-minicpmo-image-20261219.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · [Reviewed evidence](../support/evidence/f-astra2-minicpmv46-image-20261219.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · [Reviewed evidence](../support/evidence/f-astra2-minicpmv45-image-20261219.en.md)
 - `tests/test_align/test_template/test_video.py::test_minicpmv4_5` · [Reviewed evidence](../support/evidence/a-minicpmv4-5-20261219.en.md)
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · [Reviewed evidence](../support/evidence/a-keye-vl-20261219.en.md)
@@ -529,7 +530,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 211, L2 97, L3 6, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 212, L2 97, L3 6, L4 21; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

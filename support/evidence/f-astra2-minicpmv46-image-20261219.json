@@ -1,0 +1,38 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
+  "model": "OpenBMB/MiniCPM-V-4.6",
+  "revision_prefix": "9e1c1e66",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "image_sha256": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e",
+  "native": {
+    "step": "250607.0",
+    "junit_seconds": "16.385",
+    "response_sha256": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642",
+    "generated_ids_sha256": "b75e6e308ff7d14806bc7819601708b5f8cbc8948deabbaf57db8fc842b848a6",
+    "sha256": {
+      "native-junit.xml": "467f93211043ef3637b9a17bd1a0a518d096772da5658545f71e5b70a79791c4",
+      "native-console.log": "3b3eb1a0f3fa850bc2a7a20d20039ebb77973fdfb87501362ab8fbcd24c576d6",
+      "runtime-receipt.json": "b5bdded2c84e4736a2a4256c278f04b9515cce56614a62ef0bba84a72754bd8a",
+      "media-proxy.log": "0772fc9cf84031015e0f46a699ff60f71f74e7a020d662f04b4d9cea50504fba"
+    }
+  },
+  "candidate": {
+    "step": "278688.0",
+    "junit_seconds": "249.572",
+    "response_sha256": "d188484c0b67d9dbf7e1c6412ff10532dbc1fd6834dea714bab4a1f75c33af4a",
+    "generated_ids_sha256": "8301e59f481f58daee8e9945b37e1a59c775003742204331feab84bf9dd63f8c",
+    "sha256": {
+      "junit.xml": "f8c65a16f9ed536457af3ed88bc941fcccc87ec55e7a6b4983fdab08420df082",
+      "raw.log": "c83216d831fffda646c21739d09fc08da6331e86539b798b8bacd27e66268c05",
+      "receipt.json": "120c5a385c0f396facbd3dc97192324493b6d1333e2c76a3e2abb534fdb86191",
+      "media-proxy.log": "0772fc9cf84031015e0f46a699ff60f71f74e7a020d662f04b4d9cea50504fba"
+    }
+  },
+  "input_ids_count": 231,
+  "input_ids_sha256": "c918738a02eca7b6ac6e08e5f53ff442222bb2e49b8357800c0fb3f4df013fa8",
+  "generated_ids_count": 128,
+  "first_different_generated_token_1based": 82,
+  "within_backend_equal": true,
+  "cross_backend_equal": false,
+  "fallback": 0
+}

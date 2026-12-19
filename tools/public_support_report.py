@@ -794,6 +794,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-reranker-20261219.md',
             'support/evidence/a-qwen2-5-vl-20261219.md',
             'support/evidence/f-astra2-minicpmo-image-20261219.md',
+            'support/evidence/f-astra2-minicpmv46-image-20261219.md',
             'support/evidence/f-astra2-minicpmv45-image-20261219.md',
             'support/evidence/a-minicpmv4-5-20261219.md',
             'support/evidence/a-keye-vl-20261219.md',

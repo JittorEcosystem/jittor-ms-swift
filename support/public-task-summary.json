@@ -595,6 +595,10 @@
         "evidence": "support/evidence/f-astra2-minicpmo-image-20261219.md"
       },
       {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
+        "evidence": "support/evidence/f-astra2-minicpmv46-image-20261219.md"
+      },
+      {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_5",
         "evidence": "support/evidence/f-astra2-minicpmv45-image-20261219.md"
       },
