@@ -39,3 +39,19 @@ The historical same-card comparisons with 68,804 and 73,448 outliers remain reco
 | 输入合同 / Input contract | `75dc76f6d36984a7abdaceb7d001afae567bdfda8bc154cbbe43c4df06f5f0cc` |
 | 两端数组 / Both arrays | `8f6d7e8642253ee6533c4bb984e86adf48b7305bc7c320ddc82f9ffe91b7ed94` |
 | 回执 / Receipt | `ffb3e159a8737b825efcce923b29c335379f21fbb6ef81ec8760d47ec1c39e0c` |
+
+## test_resume_from_checkpoint · 2026-12-19 · 同适配器复核 / Shared adapter check
+
+`278252.0` 在 cscg-qh04 单张 RTX 4090（卡 1）耗时 18 分 47 秒。[Jittor db262668e](https://github.com/King-Wood-Shen/jittor/commit/db262668e47e1c407fd2691fc79366ad7615a2d4) 通过固定 Swift 加载器读取原生第 10 步适配器，核对 8 个文件及 26 个输入 token。BF16 前向按原格式保存 FP16 数组，与原生 `245832.0`（卡 6）全部 151,936 个有限值逐位相同。最大绝对误差和回退次数均为零。
+
+保留原同卡比较的 121,512 个超差记录。本次跨作业跨卡，未满足原比较器的同作业同卡要求，也未比较两端独立训练所得适配器。原 L1/L3 不变。
+
+Step `278252.0` took 18 min 47 s on one RTX 4090 (GPU 1, cscg-qh04). Jittor `db262668e` loaded the native step-10 adapter through the pinned Swift loader and verified eight files and 26 input tokens. All 151,936 finite values of the BF16 forward, stored as FP16 in the original format, matched native `245832.0` (GPU 6) bit for bit. Maximum absolute error and fallback count were zero.
+
+The original same-card comparison with 121,512 outliers remains recorded. This cross-job, cross-GPU check did not satisfy the original placement requirement or compare independently trained adapters. L1/L3 are unchanged.
+
+| SHA-256 | 摘要 / Digest |
+|---|---|
+| 适配器 / Adapter | `4ec787264ddabfd3ade33af9aebde75a0779058aadb5d77faddf880bd9444801` |
+| 输入合同 / Input contract | `229bb40a3297f2cb397d87ecf05516651b12871bf400cf12ce80a4f444b62bb0` |
+| 两端数组 / Both arrays | `37a59a369f08fd8f684485c03ad47d9c1c0cd259e697fa61d017d697f84a104b` |
