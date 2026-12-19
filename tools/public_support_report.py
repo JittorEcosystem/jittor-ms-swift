@@ -461,6 +461,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{state_label}]({validation}#sft-state-readback)'
     gsm_label = 'GSM8K during training' if english else '训练中 GSM8K 逐题对照'
     cuda_cell += f'<br>[{gsm_label}]({validation}#gsm8k-paired)'
+    gptq_label = 'GPTQ attention replay' if english else 'GPTQ 注意力回放'
+    cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
@@ -712,6 +714,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="gsm8k-paired"></a>', '',
               ('[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.'
                if english else '[GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。')]
+    lines += ['', '<a id="gptq-attention-replay"></a>', '',
+              ('[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. One of 61,440 FP16 SDPA outputs differed. Full-model L2 remains open.'
+               if english else '[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，61,440 个 FP16 注意力输出中有一处差异。整模型 L2 仍待核验。')]
     lines += ['', '<a id="arc-predictions"></a>', '',
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]

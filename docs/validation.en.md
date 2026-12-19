@@ -83,6 +83,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.
 
+<a id="gptq-attention-replay"></a>
+
+[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. One of 61,440 FP16 SDPA outputs differed. Full-model L2 remains open.
+
 <a id="arc-predictions"></a>
 
 [ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.

@@ -83,6 +83,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。
 
+<a id="gptq-attention-replay"></a>
+
+[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，61,440 个 FP16 注意力输出中有一处差异。整模型 L2 仍待核验。
+
 <a id="arc-predictions"></a>
 
 [ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。
