@@ -137,7 +137,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="omni-text-component"></a>
 
-[文本复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 文本组件的 9 个预测与原生逐值相同，图文请求和官方 L2 仍待验证。
+[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同，官方 L2 仍待验证。
 
 <a id="sft-paired-logits"></a>
 

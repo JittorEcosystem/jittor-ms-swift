@@ -137,7 +137,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 <a id="omni-text-component"></a>
 
-[Text replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · All nine Qwen2.5-Omni text predictions matched the native logits exactly. The image request and official L2 remain open.
+[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Official L2 remains open.
 
 <a id="sft-paired-logits"></a>
 
