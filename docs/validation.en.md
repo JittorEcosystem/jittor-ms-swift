@@ -73,6 +73,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.en.md) | `test_gemma3` | `278070.0` | Passed |
 | [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.en.md) | `test_keye_vl_1_5` | `278096.0` | Passed |
 | [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.en.md) | `test_deepseek_janus` | `278399.0` | Passed |
+| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.en.md) | `test_sailvl2` | `278472.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
