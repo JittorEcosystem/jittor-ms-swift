@@ -773,6 +773,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
             'support/evidence/g-astra2-internvl2-20261218.md',
+            'support/evidence/g-astra2-internvl25-4b-20261219.md',
             'support/evidence/g-astra2-qwen2-vl-20261218.md',
             'support/evidence/g-astra2-deepseek-vl-20261218.md',
             'support/evidence/a-hqq-20261218.md',

@@ -1,0 +1,16 @@
+# InternVL2_5-4B image question answering · configured CUDA L1
+
+`tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
+
+`OpenGVLab/InternVL2_5-4B` · ModelScope `36c3b89d3cc5fb8d1187ff316e79c17cd56d3376` · `cat.png` SHA-256 `c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da`
+
+| Step | CUDA | JUnit (s) | JUnit SHA-256 |
+|---|---|---:|---|
+| PyTorch 2.5.1+cu124 · `278789.0` | cscg-qh04 · 1 × RTX 4090 | 17.849 | `29e20a75a987dcbc04d2aac433459ff8192c6e51f95b49eeaa220231e3abcaf1` |
+| [Jittor 2.0.2](https://github.com/King-Wood-Shen/jittor/commit/b386c9923534a2504f23f39eb1b4d6530dc5c08b) · `278808.0` | cscg-qh04 · 1 × RTX 4090 | 310.481 | `ecde851e597b595019a56be53b07274c0928f9436b95128050f8bbb317898840` |
+
+Each run passed one test with zero errors, failures or skips. The unchanged test ran Swift before the LMDeploy pipeline with the original image, prompt, 64-token limit and exact reply equality assertion. Pytest setup supplied the three Swift names imported at script entry. Both runs verified the same 17 model files.
+
+The candidate used LMDeploy 0.7.1 with a private vision loader. It checked the shard index and verified shapes, dtype and CUDA placement of 346 vision parameters on each load. The queue propagated asynchronous exceptions to the caller. TurboMind generated text. Both final extract_feature calls recorded Jittor FP16 inputs [5,3,448,448] and outputs [5,256,2048] with device storage, device index 0 and DLPack (2,0). All 532 source digests stayed unchanged. Fallback counters were zero before, during both observations and after execution. Sampled memory maxima were 21480 MiB native and 22298 MiB candidate. Short peaks may be missed.
+
+Only within-environment reply equality was verified. Cross-framework numerical parity, quality, default installation and Jittor-only text generation remain unverified. Execution receipt SHA-256 `7b794d50d1535a717b150eacb0f85ada2ab6abbaac98f3c55d7be73eb994b624`, vision trace SHA-256 `c3df38c8253c6920b7d65d1b137ec07abbf9b8cbbce0e4e74aea7817e709508b`.

@@ -1,0 +1,76 @@
+{
+  "node_id": "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5",
+  "baseline_accepted": false,
+  "level": "configured CUDA L1",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "test_sha256": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+  "model": "OpenGVLab/InternVL2_5-4B",
+  "revision": "36c3b89d3cc5fb8d1187ff316e79c17cd56d3376",
+  "files": {
+    "added_tokens.json": "e66b6bc948dec3421f01a8986f31632cf8d556aaa89f7b39c183b3dd4b5b2c83",
+    "config.json": "625422351ea507e22f25173cd894cb4c578c9c9b6edc52323aed39fb9ed9bfb7",
+    "configuration.json": "7f5e4dab8f262b1731914cb110764c86dbfc0459a136de7cc3ae4ae375edc828",
+    "configuration_intern_vit.py": "22dd687a5f142985407675fc6b1dc688c2ded93e54192543ecf28ef495a6efa8",
+    "configuration_internvl_chat.py": "6524e6deae6c318543d1022a599f011120f5a970eaa25f1118e7f5d0e346710c",
+    "conversation.py": "b1b9f280e9cb9211e519e2b8071002b57cc742aadb2f49b05fa674ee3c7d83ee",
+    "generation_config.json": "7b8d6e728b139fe0d93129e4f6c908efc9fb1e9981ebee68b509b082f3d761aa",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00002.safetensors": "72f05727287cf5fd7e3aaa2eff854940b33e5dd8745883df1b66713a779d9618",
+    "model-00002-of-00002.safetensors": "3fed9debed292a9466b38677f18a3ac16b5b61b6b65fd70588e86286fa6b5938",
+    "model.safetensors.index.json": "6941bd398657efa614fe6f28f859a4c02efcf1519235f7f1da2f053f4124853e",
+    "modeling_intern_vit.py": "1978e330ea5533dda4d1379096aded271fc741347fc48cb4924846b56a2a6a4b",
+    "modeling_internvl_chat.py": "5d8f26ccfeb8434c0bcc295050725add4b2f2b0ffb4d1ab550c877a648386597",
+    "preprocessor_config.json": "0658115064c561026539aeeead9ed3b1a8e0cc90967df8c142849199f955d2b4",
+    "special_tokens_map.json": "13a6dea522a937ef05172912c66214162c75165e723a3d6cf4ae2d09752013bf",
+    "tokenizer_config.json": "44ec7e967b6259306f6334e90dcb555833b5d2cf6558a86c6f25deb1bc1a0b6a",
+    "vocab.json": "87a257b04b17642a0688c98cd1df89c398bda4fee532d6f88b38a659ecb4ac8d"
+  },
+  "native": {
+    "step": "278789.0",
+    "host": "cscg-qh04",
+    "peak": 21480,
+    "time": "17.849",
+    "junit": "29e20a75a987dcbc04d2aac433459ff8192c6e51f95b49eeaa220231e3abcaf1",
+    "sha256": {
+      "raw.log": "0e07a27b31d837c7728daa8ddad26c45fc488abf2446e9d5a0b3e68ff06e5854",
+      "asset-trace.jsonl": "1e34cdec72be9c3b00e3cb2aab5ac25b48aa8ca5a562b31cfe92e5d161d51459",
+      "step-full.txt": "50bbcbf129a977515dde53e96fa0ee85f272fab6f9fc4d776065f08d989af115",
+      "cgroup.txt": "ebde81675ab6b55b6f483cc5cbf0582a93f86ffd17197249c059938a7ca957cd",
+      "ivsha.log": "03f5a229cc6caadc01f3806f92dc0b076ae114d6933542cabbc83c29155c5ddf",
+      "gpu-monitor.csv": "b126e1b825b91dc592773271b12ea36362d264014b0c536f2106df323063518a"
+    },
+    "one_gpu": true,
+    "accounting": "e797625df24fc3578822fe0597486b162288e6e7eb1b39656d7421324ca089b4"
+  },
+  "candidate": {
+    "step": "278808.0",
+    "host": "cscg-qh04",
+    "peak": 22298,
+    "time": "310.481",
+    "junit": "ecde851e597b595019a56be53b07274c0928f9436b95128050f8bbb317898840",
+    "vision": "c3df38c8253c6920b7d65d1b137ec07abbf9b8cbbce0e4e74aea7817e709508b",
+    "official": "7b794d50d1535a717b150eacb0f85ada2ab6abbaac98f3c55d7be73eb994b624",
+    "sha256": {
+      "raw.log": "f428d36aee52df8fff94d27a5572a258144ce1fe5f0ae20ec8462577b80de0f0",
+      "asset-trace.jsonl": "1e34cdec72be9c3b00e3cb2aab5ac25b48aa8ca5a562b31cfe92e5d161d51459",
+      "step-full.txt": "05c5f46d3b6bf718d170d80b22c0aa37b84fde58e6b9f96546497f9af2b5fd34",
+      "cgroup.txt": "87d1c6c03eec4eb60049bec976b17d1e15d987c0707dab2c5da2c8f7f8c4f714",
+      "ivsha.log": "03f5a229cc6caadc01f3806f92dc0b076ae114d6933542cabbc83c29155c5ddf",
+      "gpu-monitor.csv": "ef43bcffae989c5ae47ba54f3bca088d92ac0232c3d30ac7ce89d70bbe275c72"
+    },
+    "one_gpu": true,
+    "accounting": "3efc19b3a9b70fa0e2558d5b9b2992ae17e4c0cafe740029865ea1377e32f53d"
+  },
+  "core": "https://github.com/King-Wood-Shen/jittor/commit/b386c9923534a2504f23f39eb1b4d6530dc5c08b",
+  "vision_backend": "Jittor CUDA FP16",
+  "text_backend": "TurboMind",
+  "fallback_before": 0,
+  "fallback_after": 0,
+  "harness": {
+    "ivexact.py": "23c313866ca0ad5beaaf77e95f6080bb1a175b23997456e020aef462f87895df",
+    "observe.py": "b178d311cbce5e85c60bb1013dfd039db8620b38fb39881b23ce70e5ac997fe7",
+    "can36.py": "2f9ba5ecd8739ddd55ef81a0de6f14d0dd3480e7e483d11b7a048913233dfd33",
+    "load36.py": "4460bf3935cce385bdd96a3d74224340234a903df8a31586066f19fa587ebdb2",
+    "nat36.py": "fc5eb5d04aa57354e512711d4ffe79914c07a2c493ec835767ba268a3c80388a"
+  }
+}
