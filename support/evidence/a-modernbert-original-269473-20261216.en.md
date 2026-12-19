@@ -48,3 +48,11 @@ The candidate reused the shared classifier and the native forward reference from
 | `model.layers.15.0` | 0.2742708 | 0.002434812 |
 | `model.layers.21.0` | 0.282551 | 0.0023377 |
 | `classifier` | 0.8644872 | 0.002403693 |
+
+## Gradient check after the LayerNorm repair
+
+280053.0 on cscg-qh04 used one RTX 4090 for 1,052 seconds. Only the candidate ran, reusing the native gradients from 279905.0. All 138 starting parameter hashes and the first batch matched after loading the shared classifier. The candidate returned 0.18382153 versus native 0.18377686, with zero backend fallbacks.
+
+Before unscaling, the relative gradient error fell from 114.29% to 0.56% and the count of one-sided zeros fell from 793 to six. Three were in attention projections (layers 5, 17 and 20), one in the layer 13 MLP and two in the prediction head. All gradients were finite. This check stopped before the optimizer update. It does not close training L2.
+
+Jittor SHA-256 `8f9053e59910729e23a5cd2e641ca319adeda9982faca561a54f30cd364a87d1`
