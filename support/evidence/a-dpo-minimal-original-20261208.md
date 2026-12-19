@@ -51,3 +51,18 @@ Both batches already matched on input IDs, labels and masks before replacement. 
 | 2 | 0.62198955 | 0.57904541 | 85.87559509 | 81.08559418 | 0.084242 | 0.344086 |
 
 比较摘要 / Comparison SHA-256 `e5f589269cb987a434a9bb5048bbba94b3d563766002e7f3181dc8a683353e34`
+
+## 显式融合 AdamW 衰减 / Explicit fused AdamW decay
+
+278606.0 在 cscg-qh06 卡 3 单张 RTX 4090 上复现首步 LoRA A 零梯度更新。原生显式融合路径直接减去衰减量，默认路径先舍入乘数。旧候选在两种设置下均使用后者。1,966,080 个 FP32 值中，显式融合与原生有 333,433 处不同，最大绝对差约 3.73 × 10⁻⁹。
+
+[修复 c39ec72c1](https://github.com/King-Wood-Shen/jittor/commit/c39ec72c13a5531d2658f7667430bcdc80761a2d) 仅调整显式融合的 CUDA FP32 衰减。278682.0 在 cscg-qh04 卡 6 单张 RTX 4090 上耗时 8 分 11 秒。5 元素复现和全量归档对照中，显式融合和默认路径分别与原生逐值一致。3 项回归通过，零回退。仅验证该更新分量，不改变训练 L2 判定。
+
+Step 278606.0 reproduced the first zero-gradient LoRA A update on one RTX 4090 (GPU 3, cscg-qh06). Native explicit fusion subtracts the decay directly. The default path first rounds the multiplier. The old candidate used the latter in both modes. Explicit fusion differed on 333,433 of 1,966,080 FP32 values, with a maximum absolute difference of about 3.73 × 10⁻⁹.
+
+The linked fix changes only explicit fused CUDA FP32 decay. Step 278682.0 took 8 min 11 s on one RTX 4090 (GPU 6, cscg-qh04). Both explicit fusion and default mode matched their respective native results exactly on the five-element case and the full archived array. Three regressions passed with zero fallbacks. This covers one component of the update and leaves training L2 open.
+
+| FP32 | SHA-256 |
+|---|---|
+| fused=True | `63ed0613a8e53dd0209ab04e11718cd697c8bb0a4db421cd03596a7d83cb69e4` |
+| fused=None | `74db77dd438737e42df0fbfeec982241924816b5378d3d2947b8c9c6dc53b55d` |
