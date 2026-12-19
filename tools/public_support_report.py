@@ -463,6 +463,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gsm_label}]({validation}#gsm8k-paired)'
     gptq_label = 'GPTQ attention replay' if english else 'GPTQ 注意力回放'
     cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
+    dpo_label = 'DPO adapter comparison' if english else 'DPO 适配器对照'
+    cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
@@ -717,6 +719,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="gptq-attention-replay"></a>', '',
               ('[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. One of 61,440 FP16 SDPA outputs differed. Full-model L2 remains open.'
                if english else '[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，61,440 个 FP16 注意力输出中有一处差异。整模型 L2 仍待核验。')]
+    lines += ['', '<a id="dpo-frozen"></a>', '',
+              ('[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. Training L2 remains open.'
+               if english else '[DPO 适配器对照](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) 复用 278360.0 超时前保存的原生数组，候选由 278390.0 补齐。分别固定两份适配器后，两个后端共 303,872 个末位值相同。训练 L2 仍待核验。')]
     lines += ['', '<a id="arc-predictions"></a>', '',
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]

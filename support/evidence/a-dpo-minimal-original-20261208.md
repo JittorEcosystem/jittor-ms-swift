@@ -17,3 +17,20 @@ The unchanged original uses Qwen2-0.5B, `AI-ModelScope/orpo-dpo-mix-40k#20`, LoR
 Both observed Jittor training steps placed all 626 parameter tensors, 336 gradient tensors and the loss on `cuda:0`. Backend fallback was configured as error, and a real tensorboardX SummaryWriter produced a nonempty event file. The final checkpoint has global_step=max_steps=2. All 336 adapter tensors, containing 4,399,104 elements, are finite; all 168 LoRA-B tensors contain nonzero values. Adapter, optimizer, scheduler, RNG and trainer-state files are saved. Original checkpoint inference produced one result row.
 
 This grants only bounded L1 and original training/save/checkpoint-inference L3 coverage. Matched-initial-state L2 comparisons of outputs, gradients and updates remain open; trajectories from different dependency versions or independent initializations are not numerical acceptance. The original has no resumed-training or performance assertion; no resume coverage or L4 pass is claimed. Synchronized performance was not measured, and job runtime is not a performance verdict. Historical failures and environment issues remain retained. Raw logs, JUnit, placement/asset identity and checkpoint hashes are stored outside the repository. The full A-group inventory remains incomplete.
+
+<a id="dpo-frozen"></a>
+
+## 第 2 步适配器交叉核验 / Step-2 adapter cross-check
+
+原例 239459.0 和 246916.0 保存了相同的用户输入。固定 Qwen2-0.5B、43 个 ChatML 输入词元和 SDPA，分别加载两份第 2 步适配器。278360.0 在 cscg-qh04 单张 RTX 4090（卡 1）上完成原生端采集，随后候选端超时。278390.0 在同节点另一张 RTX 4090（卡 2）上复用已核验的原生数组，仅补候选端，用时 19 分 12 秒。原生与候选分别使用 Transformers 4.48.3 和 4.56.2，候选 Jittor 为 `db262668e`，回退计数为零。
+
+固定任一适配器，两个后端的 151,936 个末位 logits 均逐字节一致。更换适配器时有 150,035 个值改变，最大绝对差为 3.046875。四次首选词元均为 1249。此处仅比较一次前向，未核验完整采样、训练初值、梯度和更新，保留 L1/L3。
+
+Original steps 239459.0 and 246916.0 recorded the same user input. Each step-2 adapter was tested with Qwen2-0.5B, a fixed 43-token ChatML prompt and SDPA. Step 278360.0 captured both native arrays on one RTX 4090 (GPU 1, cscg-qh04) before timing out during candidate execution. Step 278390.0 reused the verified arrays and completed only the candidate checks on another RTX 4090 (GPU 2, same node) in 19 min 12 s. Native and candidate used Transformers 4.48.3 and 4.56.2 respectively. Jittor `db262668e` reported zero fallbacks.
+
+For either fixed adapter, all 151,936 last-position logits matched byte for byte across backends. Switching adapters changed 150,035 values with a maximum absolute difference of 3.046875. Token 1249 ranked first in all four runs. This single forward pass did not test full sampling, training initialization, gradients or updates. L1/L3 remain unchanged.
+
+| 适配器来源 / Adapter source | FP32 logits SHA-256 |
+|---|---|
+| 239459.0 | `b44f167695d9f8eefc23bb455a2eed3869bc986dfd6f83062edc437fb84053d7` |
+| 246916.0 | `c9a39c237b0225cd3678acd3688b5ddba03f4f04d884a6448a114978bdcf4fdc` |
