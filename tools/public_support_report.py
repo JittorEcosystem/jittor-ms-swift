@@ -465,7 +465,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
     dpo_label = 'DPO adapter comparison' if english else 'DPO 适配器对照'
     cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
-    embedding_label = 'Embedding inputs' if english else '向量模型输入'
+    embedding_label = 'Embedding and ModernBERT inputs' if english else '向量模型与 ModernBERT 输入'
     cuda_cell += f'<br>[{embedding_label}]({validation}#embedding-inputs)'
     regression_label = 'Regression checkpoints' if english else '回归训练检查点'
     cuda_cell += f'<br>[{regression_label}]({validation}#regression-checkpoints)'
@@ -741,8 +741,8 @@ def unit_lines(registry,lock,english):
               ('[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.'
                if english else '[DPO 适配器对照](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) 复用 278360.0 超时前保存的原生数组，候选由 278390.0 补齐。分别固定两份适配器后，两个后端共 303,872 个末位值相同。278559.0 和 278562.0 对齐输入及可训练初值后，首步 168 个 LoRA B 梯度张量均有差异。278682.0 修复后，LoRA A 零梯度衰减的 1,966,080 个值全部匹配。278738.0 在两端关闭 BF16 低精度归约后，首层带偏置 Q、K、V 投影逐值相同。278832.0 两步回放的梯度相对误差为 4.69% 和 6.40%。训练 L2 未通过。')]
     lines += ['', '<a id="embedding-inputs"></a>', '',
-              ('[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Training L2 remains open.'
-               if english else '[向量模型输入检查](../support/evidence/a-embedding-candidate-original-269015-20261216.md) 279388.0 的 392 个 LoRA 初值与 437 个微批逐批一致。训练 L2 仍待验收。')]
+              ('[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. [ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.en.md) 279426.0 matched the five archived input hashes and 137 of 138 initial parameters. Training L2 remains open.'
+               if english else '[向量模型输入检查](../support/evidence/a-embedding-candidate-original-269015-20261216.md) 279388.0 的 392 个 LoRA 初值与 437 个微批逐批一致。[ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.md) 279426.0 匹配全部五处归档输入哈希和 138 个初值中的 137 个。训练 L2 仍待验收。')]
     lines += ['', '<a id="regression-checkpoints"></a>', '',
               ('Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Steps 279320.0 and 279380.0 matched both first batches and found initial differences in LoRA A and the score heads. Training L2 remains open.'
                if english else '279294.0 和 279296.0 分别对齐[文本回归](../support/evidence/e-reg-llm-20261217.md)和[多模态回归](../support/evidence/e-reg-mllm-20261217.md)的 25 步训练。两项的 392 个 LoRA 张量均有差异。279320.0 和 279380.0 核对首批输入一致，LoRA A 与评分头的初值不同。训练 L2 仍待验收。')]

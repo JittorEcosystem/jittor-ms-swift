@@ -103,7 +103,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="embedding-inputs"></a>
 
-[向量模型输入检查](../support/evidence/a-embedding-candidate-original-269015-20261216.md) 279388.0 的 392 个 LoRA 初值与 437 个微批逐批一致。训练 L2 仍待验收。
+[向量模型输入检查](../support/evidence/a-embedding-candidate-original-269015-20261216.md) 279388.0 的 392 个 LoRA 初值与 437 个微批逐批一致。[ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.md) 279426.0 匹配全部五处归档输入哈希和 138 个初值中的 137 个。训练 L2 仍待验收。
 
 <a id="regression-checkpoints"></a>
 
