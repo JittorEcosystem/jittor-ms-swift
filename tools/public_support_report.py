@@ -455,6 +455,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     guard_label = 'Guard last-token L2' if english else 'Guard 末位 L2'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
+    ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
+    cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF supplemental L1 (4.56.2 / 5.13.0)' if english else 'GOT-OCR HF 补充 L1（4.56.2 / 5.13.0）'
     cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
     task_label = 'Unit tests' if english else '单测'
@@ -696,6 +698,9 @@ def unit_lines(registry,lock,english):
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
+    lines += ['', '<a id="deepseek-vl-response"></a>', '',
+              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
+               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
     lines += ['', '<a id="guard-logits"></a>', '', ('[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.'
                   if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
     lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.'

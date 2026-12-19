@@ -75,6 +75,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 
+<a id="deepseek-vl-response"></a>
+
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。
+
 <a id="guard-logits"></a>
 
 [Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。

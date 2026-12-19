@@ -16,3 +16,11 @@ Both candidate paths ran the vision tower and projector on Jittor at `cuda:0`. E
 Both private LMDeploy copies handle null architectures and use `seq=512` for GEMM startup tuning. The candidate limits `RTLD_DEEPBIND` to TurboMind loading and propagates asynchronous producer errors to the caller. Retained failures include meta reconstruction `275476.0` and PIL resizing `275499.0`, resolved by personal commits `fa5de0516` and `b386c9923`. Pipeline timeout `275526.0` was traced in `275563.0` to a missing model name during template selection. Historical native run `254804.0` set top_p explicitly. This review uses unmodified upstream run `275662.0`.
 
 Execution receipt SHA-256 `51c306b78f16c3f6ddfb7ce35ba48eba0347ed2538d490dcaff6eaba3e7ee5a4`, vision trace SHA-256 `8e5280331a0cab9e466aad793024ac31a9498b2add0753a84e96319f2cb977d7`.
+
+## Same-GPU image response comparison
+
+The existing L1 stands. On 2026-12-19 native Step `278161.0` and candidate Step `278162.0` each called the original `_infer_image` once on the same RTX 4090 on qh04. They used the model revision, image, prompt and respective environments above. Both steps exited successfully. Candidate fallback counts were zero before and after inference and at both vision observations.
+
+The [array and output digests and differences](g-astra2-deepseek-vl-20261219.json) show identical pixels and 625 matching input IDs. The final arrays returned by TurboMind each contained 65 identical IDs. This length measures the low-level engine return value. The upstream request retained `max_tokens=64`. All 298 characters of the response matched.
+
+After FP32 conversion, maximum absolute differences were 1.617798 for encoder outputs and 0.757661 for projections. Mean absolute differences were 0.005325 and 0.005997 respectively. This comparison had no predetermined intermediate tensor tolerances and lacked a complete parameter and buffer audit. It establishes output agreement only. L2 and full acceptance counts remain unchanged.
