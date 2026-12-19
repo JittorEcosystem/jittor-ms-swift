@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 269 | 161 | 108 | 217 | 99 | 6 | 21 |
+| 634 | 269 | 161 | 108 | 217 | 100 | 6 | 21 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -106,6 +106,8 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 <a id="dpo-frozen"></a>
 
 [DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.
+
+[Llama 3.1](../support/evidence/a-llama3-20261218.en.md) matched all 40,015,872 scores in 280643.0. CUDA L2 covers the two recorded paths only.
 
 <a id="qwen2-prefix-scores"></a>
 
@@ -353,6 +355,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_video.py::test_qwen2_5_omni` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-qwen2-5-omni-20261219.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-astra2-qwen25-7b-1m-l2-20261220.en.md)
 - `tests/infer/test_main.py::test_dataset` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-dataset-stream-20261217.en.md)
+- `tests/models/test_llm.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-llama3-20261218.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
 <a id="c-topk4-cuda-20261208"></a>
 
@@ -586,7 +589,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 217, L2 99, L3 6, L4 21; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 217, L2 100, L3 6, L4 21; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

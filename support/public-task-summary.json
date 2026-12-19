@@ -747,6 +747,10 @@
       {
         "nodeid": "tests/infer/test_main.py::test_dataset",
         "evidence": "support/evidence/g-dataset-stream-20261217.md"
+      },
+      {
+        "nodeid": "tests/models/test_llm.py::test_llama3",
+        "evidence": "support/evidence/a-llama3-20261218.md"
       }
     ]
   },
