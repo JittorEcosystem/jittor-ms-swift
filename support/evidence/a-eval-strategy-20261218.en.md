@@ -25,3 +25,19 @@ Step `278321.0` used one RTX 4090 (GPU 3, cscg-qh04). Both checks took 19 min 10
 A separate process loaded the step-25 adapter and ran the original test's final inference statement. The answer to the same addition question remained 2 with different wording. All 532 Swift source hashes remained unchanged and the fallback count was zero. The check covered adapter reload only. It did not restore the optimizer or resume training. L1 is unchanged.
 
 Receipt SHA-256 is `30d07072849997b51e1a227c0ff683dafc862c62c1d708dbe4f217f6d2b27058`.
+
+## Matched Transformers version
+
+Step 279188.0 used one RTX 4090 on cscg-qh06 for 134 seconds. The native run used Transformers 4.56.2, PEFT 0.17.1 and Accelerate 1.10.1 and stopped after the original training call. It reached step 25, matching the candidate. We reused candidate checkpoints from 275470.0 and skipped inference.
+
+All 392 adapter tensors at each checkpoint matched by name, shape, dtype and zero mask. All were finite and each had at least one differing value. Relative error is the Euclidean norm of the difference divided by the native adapter norm. This comparison does not establish matching initialization, batch order or gradients. Training L2 remains open.
+
+| Step | Relative error | Maximum absolute difference |
+|---:|---:|---:|
+| 5 | 0.02045063 | 0.00090864 |
+| 10 | 0.02641616 | 0.00140443 |
+| 15 | 0.02899506 | 0.00155938 |
+| 20 | 0.02974228 | 0.00164953 |
+| 25 | 0.02983117 | 0.00166403 |
+
+SHA-256 (`receipt.json`) `cb2b9443a9f7fe126ebb06d48afcce12b9f83f854a5da51c2d85ae976d46bc74`
