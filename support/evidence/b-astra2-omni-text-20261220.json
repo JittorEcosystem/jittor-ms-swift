@@ -1,0 +1,94 @@
+{
+  "maximum": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "different": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "outside": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tokens": [
+    108386,
+    6313,
+    104139,
+    109944,
+    100364,
+    103929,
+    101037,
+    11319,
+    151645
+  ],
+  "expected": [
+    108386,
+    6313,
+    104139,
+    109944,
+    100364,
+    103929,
+    101037,
+    11319,
+    151645
+  ],
+  "stats": {
+    "hits": 252,
+    "misses": {},
+    "casts": {}
+  },
+  "node": "tests/test_align/test_template/test_vision.py::test_qwen2_5_omni",
+  "scope": "Text component only, request 0",
+  "official_credit": false,
+  "model": "Qwen/Qwen2.5-Omni-7B",
+  "revision": "966424e71a6ef4669fbba56d958f0ed23a5d17ab",
+  "swift": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "candidate": "280465.0",
+  "native": "258540.1",
+  "node_candidate": "cscg-qh04",
+  "node_native": "cscg-qh10",
+  "gpus_per_step": 1,
+  "gpu": "RTX 4090",
+  "sampled_peak_mib": 15092,
+  "shape": [
+    9,
+    152064
+  ],
+  "atol": 0.01,
+  "rtol": 0.01,
+  "raw_float32_le_sha256": "b8bfcd84b414abe3744d8fb3b1435fa70762e31b0289e9986eb1c31084931fc6",
+  "native_npy_sha256": "ea855535863d05c09b3179746d94e28c90e230047de374cd8ffde6f26626ab58",
+  "checksums": {
+    "dec66.py": "e5cfa0e102fadd7d262f4203da1ba055e4902673ce9983c6e2b36d7b600c2728",
+    "dec66.sbatch": "1e5473a0664ea39094be20e247ab674bb87d3d883130dcd72cb6a46bcea7bedd",
+    "candidate.npz": "7e114604d0e179f5bc1d566887f6cbe4104d1e7b182e3c6353fa16a0deec7079",
+    "placement": "038f9bc3ea2af93648fb0cff4f6bd0627a006d89e657f8230b4b94f0f7882def",
+    "isolation": "b311e452fed0fc7f3d0b93f2269411c14a60e8b147435459c3d30ae24ea703e7",
+    "280465-accounting.psv": "fecbdfd522a4ef421ab179ebb8a3956898bd90d952e0f7534d30e3917f1ed9a4",
+    "candidate.log": "57d6a4ce37ed4333520d18868d7ad09790dd91c1b79356e183cbd36fb3a505d6",
+    "memory": "c41b7659767ed51ddca769f45dea2079209709c6be54dd1c01d8480e963d1d7e",
+    "compiled.sha256": "2abd64694f87f46ac7388544ac4a9c880eab2c644590089d5831140b384b3f6d"
+  }
+}

@@ -135,6 +135,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，逐题跨端一致性未核验。
 
+<a id="omni-text-component"></a>
+
+[文本复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 文本组件的 9 个预测与原生逐值相同，图文请求和官方 L2 仍待验证。
+
 <a id="sft-paired-logits"></a>
 
 [SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。279026.0 的模板前四个微批次 CUDA 随机计数均与原生一致，梯度相对误差从 24.06% 降至 2.95%，零值位置仍有 980 处差异。训练 L2 仍待核验。
