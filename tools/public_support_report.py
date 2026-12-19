@@ -457,6 +457,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
     cuda_cell += f'<br>[{sft_pair_label}]({validation}#sft-paired-logits)'
+    arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
+    cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF supplemental L1 (4.56.2 / 5.13.0)' if english else 'GOT-OCR HF 补充 L1（4.56.2 / 5.13.0）'
@@ -703,6 +705,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
               ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
                if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
+    lines += ['', '<a id="arc-predictions"></a>', '',
+              ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
+               if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]
     lines += ['', '<a id="sft-paired-logits"></a>', '',
               ('[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. The first four template microbatches had matching inputs and initial parameters but different accumulated gradients. Training L2 remains open.'
                if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。模板前 4 个微批次的输入和初始参数一致，累积梯度存在差异。训练 L2 仍待核验。')]
