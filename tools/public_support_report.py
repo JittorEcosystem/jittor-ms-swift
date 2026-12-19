@@ -465,6 +465,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
     dpo_label = 'DPO adapter comparison' if english else 'DPO 适配器对照'
     cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
+    archive_label = 'Reward model and GKD checkpoints' if english else '奖励模型与 GKD 检查点'
+    cuda_cell += f'<br>[{archive_label}]({validation}#reward-gkd-checkpoints)'
     quant_label = 'AWQ and GPTQ adapter checks' if english else 'AWQ 和 GPTQ 适配器对照'
     cuda_cell += f'<br>[{quant_label}]({validation}#quantized-adapter-logits)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
@@ -730,6 +732,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="dpo-frozen"></a>', '',
               ('[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.'
                if english else '[DPO 适配器对照](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) 复用 278360.0 超时前保存的原生数组，候选由 278390.0 补齐。分别固定两份适配器后，两个后端共 303,872 个末位值相同。278559.0 和 278562.0 对齐输入及可训练初值后，首步 168 个 LoRA B 梯度张量均有差异。278682.0 修复后，LoRA A 零梯度衰减的 1,966,080 个值全部匹配。278738.0 在两端关闭 BF16 低精度归约后，首层带偏置 Q、K、V 投影逐值相同。278832.0 两步回放的梯度相对误差为 4.69% 和 6.40%。训练 L2 未通过。')]
+    lines += ['', '<a id="reward-gkd-checkpoints"></a>', '',
+              ('The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. Training L2 remains open.'
+               if english else '[奖励模型](../support/evidence/a-ppo-rm-20261218.md) 第 13 步和[多轮 GKD](../support/evidence/a-gkd-multi-turn-20261219.md) 第 99 步的归档适配器相对误差分别为 2.31% 和 7.11%。训练 L2 仍待验收。')]
     lines += ['', '<a id="quantized-adapter-logits"></a>', '',
               ('[AWQ](../support/evidence/a-awq-20261218.en.md) and [GPTQ](../support/evidence/a-gptq-20261218.en.md) checks in 278691.0 and 278692.0 reused step-25 adapters. Both matched the native top token. Maximum absolute logit differences were 0.06934 and 0.02734 respectively. Both remain at L1. Step 279236.0 matched the AWQ 25-step schedule with 2.80% final adapter relative error. Steps 279227.0 and 279229.0 matched the 25-step schedules for [BNB](../support/evidence/a-bnb-20261218.en.md) and [HQQ](../support/evidence/a-hqq-20261218.en.md). Final adapter relative errors were 2.80% and 3.27%.'
                if english else '[AWQ](../support/evidence/a-awq-20261218.md) 和 [GPTQ](../support/evidence/a-gptq-20261218.md) 在 278691.0 和 278692.0 复用第 25 步适配器，首选词元均与原生一致。末位输出最大绝对差分别为 0.06934 和 0.02734，均维持 L1。279236.0 对齐 AWQ 的 25 步训练，末步适配器相对误差为 2.80%。279227.0 和 279229.0 分别对齐 [BNB](../support/evidence/a-bnb-20261218.md) 与 [HQQ](../support/evidence/a-hqq-20261218.md) 的 25 步训练，末步适配器相对误差为 2.80% 和 3.27%。')]

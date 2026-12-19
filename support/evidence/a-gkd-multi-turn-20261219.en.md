@@ -18,3 +18,19 @@ checkpoint-99 SHA-256 `613310466f410cc1bc10a939c887674c16236ac71dd7161b6766b6a4a
 The original test passed once on each backend with no errors, skips or expected failures. All 532 upstream file digests were unchanged during candidate execution, with zero backend fallbacks. Acceptance covers functionality only. Stepwise numerical parity, resume and performance remain unverified.
 
 [Jittor 0fd619188](https://github.com/King-Wood-Shen/jittor/commit/0fd619188d0beb30150695b7826ea88a9d10ecbf) · official.json SHA-256 `ddd9dd6e155ad26cc8df41f1f9e04df74f29d05def310039712321a39cfd72f0`
+
+## Archived adapter comparison
+
+This read-only comparison used CUDA runs 248405.0 and 277249.0. Both archives matched their file hashes. At each checkpoint all 336 tensor names, shapes, dtypes and zero masks matched. Values were finite. Every tensor differed in at least one position.
+
+Relative error divides the norm of the difference by the native Euclidean norm. The final column applies the same calculation to the net parameter change since the previous row. This does not compare individual optimizer steps. Matching initial parameters and training inputs remain unverified. Training L2 remains open.
+
+| Step | Relative error | Maximum absolute difference | Relative change error |
+|---:|---:|---:|---:|
+| 50 | 0.068601 | 0.00388712 | – |
+| 99 | 0.071106 | 0.00412258 | 1.025505 |
+
+Native and candidate adapter SHA-256
+
+- 50 · `22875e0f022550a31ac92b9b46f71a95c72eca584f4b720786fb743011f869c7` · `451634f8fa9c1d55a430f23da445e091c160f5e11ed16c3d8b3a3a6c1b9c7a94`
+- 99 · `48aee052ff9dcc0ba05a9e4280870c23945547cdebec298eb9a3dcb08e0c4c62` · `613310466f410cc1bc10a939c887674c16236ac71dd7161b6766b6a4ae026999`
