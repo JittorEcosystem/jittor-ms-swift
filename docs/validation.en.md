@@ -106,7 +106,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="embedding-inputs"></a>
 
-[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Steps 279431.0 and 279577.0 found a 3.11% gradient difference after four microbatches. [ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.en.md) 279426.0 matched the five archived input hashes and 137 of 138 initial parameters. Step 279641.0 verified corrected truncation bounds, while the classifier hash still differed. Training L2 remains open.
+[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Steps 279431.0 and 279577.0 found a 3.11% gradient difference after four microbatches. [ModernBERT](../support/evidence/a-modernbert-original-269473-20261216.en.md) 279426.0 matched the five archived input hashes and 137 of 138 initial parameters. Step 279641.0 verified corrected truncation bounds, while the classifier hash still differed. Even with shared initial values, all 138 gradients differed at 279905.0. Training L2 remains open.
 
 <a id="regression-checkpoints"></a>
 

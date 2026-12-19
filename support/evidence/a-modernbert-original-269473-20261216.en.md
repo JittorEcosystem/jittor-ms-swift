@@ -22,3 +22,12 @@ The two ordered dataset hashes matched both archives. Input ID hashes matched al
 
 - Native SHA-256 `80a8ee764f2e4478bac079865b0c94b51e0f191e663b43f7e6b47f975fc5fc2a`
 - Jittor SHA-256 `adbc417cb4237f345acdb19b0d3ff2a72819313bc09cb484f4974c1ebc73cde6`
+
+## First backward pass
+
+279905.0 used one RTX 4090 on cscg-qh04 for 1,274 seconds. The candidate loaded the native classifier weight. Both sides matched all 138 initial parameter hashes from 263929.0 and shared the first microbatch of input IDs, attention masks and labels. The training steps returned 0.18377686 (native) and 0.15039957 (candidate).
+
+Before the first optimizer update, all 138 gradient tensors had finite values and all differed. The FP16 AMP gradients were captured before unscaling. The norm of their difference divided by the native norm was 1.142928 across 149,606,402 elements. Zero positions differed at 793 elements. Candidate backend fallbacks were zero. Training L2 remains open.
+
+- Native SHA-256 `c83b6459c6413edff71a27dd6f3387fb5039d08abc9520da8656738d9e244d17`
+- Jittor SHA-256 `818c7a53709b803415ee71521b3752050a17f7cbe8d5339e50d886e9e227efa0`
