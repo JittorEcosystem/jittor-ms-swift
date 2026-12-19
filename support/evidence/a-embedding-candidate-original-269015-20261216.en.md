@@ -19,3 +19,18 @@ Step2169seconds,pytest1092.95seconds and reported training1059.3557seconds inclu
 Step 279388.0 ran both loaders on one RTX 4090 on cscg-qh04 in 491 seconds. The official test at ff512877 used Transformers 4.56.2 and candidate core 168bd96c0. Both runs stopped before the first forward pass. Shapes, dtypes and SHA-256 matched for all 196 LoRA A and 196 LoRA B tensors and for input IDs, attention masks and labels in each of 437 ordered microbatches. The candidate recorded zero backend fallbacks.
 
 Both JSON records have SHA-256 `0403e988e2d674a6d70dcaafc064c7b5826493a2c1061d8257369b1d9fb89949`. This check does not establish gradient or update agreement and does not change the results for 267216.0 and 269015.0.
+
+## Accumulated gradients before the first update
+
+279431.0 saved all four native snapshots before the candidate timed out. Only the candidate ran at 279577.0 (1,748 seconds including FlashAttention compilation). Both steps used one RTX 4090 on cscg-qh04. Both sides verified the initial adapters and each input batch against 279388.0. All 392 gradient tensors were present and finite at each observation. The candidate recorded zero backend fallbacks. The table reports training-step losses, gradient error relative to the native norm, and the number of positions where exactly one side was zero.
+
+| Microbatch | Native | Candidate | Relative error | Zero mismatches |
+|---|---:|---:|---:|---:|
+| 1 | 0.008503853 | 0.008529872 | 3.82909% | 0 |
+| 2 | 0.002586159 | 0.002596080 | 3.78309% | 2103 |
+| 3 | 0.002524940 | 0.002542019 | 3.58208% | 848 |
+| 4 | 0.003925391 | 0.003883719 | 3.10970% | 690 |
+
+Only LoRA B gradients differed. No update ran and training L2 remains open.
+
+SHA-256 (JSON) `83f4780427c2a718b5f21952d25f879b026d793dfbf292d9459430c203c77a2a`
