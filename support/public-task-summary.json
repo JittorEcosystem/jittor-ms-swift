@@ -739,6 +739,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_qwen2_5_omni",
         "evidence": "support/evidence/a-qwen2-5-omni-20261219.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+        "evidence": "support/evidence/a-astra2-qwen25-7b-1m-l2-20261220.md"
       }
     ]
   },
