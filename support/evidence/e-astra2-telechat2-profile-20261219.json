@@ -1,0 +1,78 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_telechat2",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "loader_patch_commit": "758cf0cf48fe19f177bf03295c9059f5e5772c76",
+  "loader_patch_sha256": "2091f58db4e209bd7ba0172434c0a6d02dc27a9b914745a3ab4c2c79226d8610",
+  "baseline_accepted": false,
+  "native": {
+    "step": "254126.0",
+    "host": "cscg-qh04",
+    "allocated_gpu_count": 1,
+    "junit_seconds": "34.915",
+    "source_sha256": "52c73abdcb5ee44ea8146114b2fd2d6bc2767033cb09e8b2dd677797797b50b8",
+    "sha256": {
+      "junit.xml": "51f43d802ea887a8e1c5d02afdd94fa10f2c9731868feca61cff3d95bf1c3c9a",
+      "snapshot-verification.json": "0e24d09849df31013f627b831ab9c68db76cb5e426a443658f44f898c56ab948",
+      "placement.txt": "05b75a7576bcd7f842539da618f3ed4e629cca97feebe5d97c5e29c389d6aa55",
+      "console.log": "f9072d8ca32b01a2f468e7c7204b007635c5a9ac8780f4f6013f6a522c9fde13"
+    }
+  },
+  "jittor": {
+    "nodeid": "tests/test_align/test_template/test_llm.py::test_telechat2",
+    "source_sha": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "model": "TeleAI/TeleChat2-7B-32K",
+    "revision": "5335ee830617f21421be28023f87d5f622c6b8da",
+    "step": "279415.0",
+    "loader_sha": "ae12c1e8cd9e3cbd49a214b34bb7966621853c3ec39970d36a9ff1e0702cf89c",
+    "torch": "2.0.2",
+    "transformers": "4.51.3",
+    "device": "NVIDIA GeForce RTX 4090",
+    "n": 1,
+    "params": 303,
+    "elements": 7617351680,
+    "backend": "flashattn_jittor_official",
+    "outputs": [
+      "fc29a7437f22c50dd727e9d1a2ba1321a45fae6128d31c1a9b45a7c7350b1ea4",
+      "fc29a7437f22c50dd727e9d1a2ba1321a45fae6128d31c1a9b45a7c7350b1ea4"
+    ],
+    "exit": 0,
+    "source_after": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+    "peak": 17382187008,
+    "reserved": 17652776960,
+    "jittor_loaded": true,
+    "fallback": 0,
+    "stats": {
+      "hits": 0,
+      "misses": {},
+      "casts": {},
+      "backend": null
+    },
+    "host": "cscg-qh04",
+    "allocated_gpu_count": 1,
+    "files": 13,
+    "manifest_sha": "c75460c2826d720b6be5fd478c6c0da0a5bb08b49ea177de979b36ab5bb759e6",
+    "bytes_verified": 30471804348,
+    "junit_seconds": "158.102",
+    "sha256": {
+      "ready.json": "7f2188ce5a39f53a0b61413f6c0e4765f934dfa6bd03bd94b75b23d62c94a5c8",
+      "sent.json": "7f2188ce5a39f53a0b61413f6c0e4765f934dfa6bd03bd94b75b23d62c94a5c8",
+      "received.json": "d4320e4404f9022df2683f300a1417891833b12b540fb8e78e69387e8e0306c0",
+      "receipt.json": "9126f962ab169310174f44651c4013f872326c0dcec9d75748e519df044c1c33",
+      "junit.xml": "1f03dc8f69fb491cd5eb6d277953c0bb3951a211817be626d39574ec5937368c",
+      "candidate-yufeng.log": "63ee6847c3068f4ddb79b7d1e60b3b3151782b9d70a6edc0e9a35190b3b27ee4",
+      "candidate-yufeng-placement": "346048c05435a73e07e712e6803c5c492f27929fd714947b816eca59b9d2205a",
+      "candidate-yufeng-isolation": "1026d1450d37f458dfd69f02e8c7ed334f9fb56f4aec07a5a635441bd1060b0c"
+    },
+    "accounting_sha256": "fff42244ba38b135f08d130b2a2ec7cc7ce32769c0130dda74487867428e9963",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "8191663278d7492f793dc6325cb8c8bf7c000fb3",
+    "runner_sha256": "3956b762e6da70b59e90bcde2e2dacab3271b5cf92b4316c1d0dd1dc0b09ac0c",
+    "batch_sha256": "ecc40a4d50222e7423f3ac06944670764314d465ef82430098384fcc43da55df",
+    "sampled_peak_mib": 17408,
+    "physical_gpu_uuid": "GPU-d813000b-1bfa-885e-cd61-0de97b365732",
+    "prefill_trace_groups": 3,
+    "extra_trace_nonfinite": true,
+    "untraced_failed_step": "279370.0"
+  }
+}

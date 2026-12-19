@@ -40,6 +40,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 |
 | [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.md) | `test_codegeex4` | `275342.0` | 通过 |
 | [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.md) | `test_mimo` | `275377.0` | 通过 |
+| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 |
 | [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 |
 | [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 |
 | [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 |
