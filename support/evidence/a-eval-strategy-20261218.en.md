@@ -17,3 +17,11 @@ Both Slurm steps exited successfully. Each JUnit report has one pass, no errors,
 |---|---|---|
 | 274311.0 | `e90846b67eb5f8f85e519de3b8f709f8a3967895a506548f2410ed8985e2d348` | `04d62fa4ebf911b1f569674d452ea64eae21da377412ce7f3f113bc956f279d1` |
 | 275566.0 | `9673f317f7844d122a5b0180df6610937bfda9147648f36620bb826c4158ace6` | `c700e5c0d51f6892c1ec6ac4aa62c384bb0f01b4330a462714416a8cf499d445` |
+
+## Reload in an independent process
+
+Step `278321.0` used one RTX 4090 (GPU 3, cscg-qh04). Both checks took 19 min 10 s in total. Jittor `f4302a8f1` reused checkpoints 5, 10, 15, 20, 25 from `275566.0`. Five file hashes and the training step matched for each archive. All 392 adapter tensors were finite and every tensor changed between consecutive archives.
+
+A separate process loaded the step-25 adapter and ran the original test's final inference statement. The answer to the same addition question remained 2 with different wording. All 532 Swift source hashes remained unchanged and the fallback count was zero. The check covered adapter reload only. It did not restore the optimizer or resume training. L1 is unchanged.
+
+Receipt SHA-256 is `30d07072849997b51e1a227c0ff683dafc862c62c1d708dbe4f217f6d2b27058`.
