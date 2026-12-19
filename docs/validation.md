@@ -91,7 +91,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="gptq-attention-replay"></a>
 
-[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，61,440 个 FP16 注意力输出中有一处差异。整模型 L2 仍待核验。
+[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，278994.0 与 279110.0 重建掩码后均复现各自归档，61,440 个 FP16 值中仍有一处差异。整模型 L2 仍待核验。
 
 <a id="dpo-frozen"></a>
 
