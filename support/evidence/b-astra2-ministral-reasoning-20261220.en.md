@@ -1,0 +1,14 @@
+# mistralai/Ministral-3-8B-Reasoning-2512 · configured CUDA L1
+
+`tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · MS-Swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0`
+
+ModelScope `mistralai/Ministral-3-8B-Reasoning-2512` · `4179ed6cfd6bf1a91c40345e248b4c4678fcac93` · Transformers 5.7.0
+
+| Step | CUDA | JUnit (s) | JUnit SHA-256 |
+|---|---|---:|---|
+| PyTorch 2.13.0+cu130 · `278996.0` | cscg-qh04 · 1 × RTX 4090 | 19.497 | `f3a09eb95f24171c07dcfcb1f958c90b6514cfad844d1d4a109878114780d692` |
+| [Jittor 2.0.2](https://github.com/King-Wood-Shen/jittor/commit/a4d20e297f3d92814ee719243273706f8b8ddfa4) · `279927.0` | cscg-qh04 · 1 × RTX 4090 | 157.496 | `8e42a6a52fb8947e3c986980f33cb9a9d2ca285bda515bd880b7c509a716f9e5` |
+
+Each run passed one test with no failures, errors or skips. Each Step verified 18 files and matched the transfer receipt to its own job. Pytest setup supplied names imported at script entry. The test file digest stayed unchanged. Each run passed the original equality assertion on the first 256 characters of the Swift and Jinja replies.Candidate step 279847.0 diverged at generated token 21 on identical inputs. This run used CUDA_LAUNCH_BLOCKING=1 and CUBLAS_WORKSPACE_CONFIG=:4096:8 with synchronous projection readbacks. Both paths generated 128 tokens. At step 21, tokens 1046 and 1321 tied at 22.625. Asynchronous stability remains unverified. The original cat.png digest was verified. The candidate converted grouping dimensions to tuples and checked 3,136 image positions. All 531 parameter tensors were on cuda:0 before inference.
+
+The candidate used an issubclass check in a private Transformers copy, cuBLAS 12.4.5.8 and cuDNN 9.19.0.56. The Jittor backend fallback counter was zero. Full reply digests differed across runs. Layer-level numerical parity, quality and default installation remain unverified. See the [run record](b-astra2-ministral-reasoning-20261220.json).
