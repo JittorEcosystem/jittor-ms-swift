@@ -31,3 +31,20 @@ Before the first optimizer update, all 138 gradient tensors had finite values an
 
 - Native SHA-256 `c83b6459c6413edff71a27dd6f3387fb5039d08abc9520da8656738d9e244d17`
 - Jittor SHA-256 `818c7a53709b803415ee71521b3752050a17f7cbe8d5339e50d886e9e227efa0`
+
+## FP32 LayerNorm under FP16 autocast
+
+279953.0 captured the first forward pass on cscg-qh04 (841 seconds). The first observed difference preceded attention. In 279982.0 on cscg-qh06 (509 seconds), a single token repeated at the original shape reproduced the old candidate output exactly. Embedding lookup was exact. With autocast enabled, the relative error after LayerNorm was 4.39e-4. Disabling autocast only for LayerNorm reduced it to 8.26e-8.
+
+[Core c69c1a310](https://github.com/King-Wood-Shen/jittor/commit/c69c1a310038f820ded37e30c070b0cee0276443) protects FP32 intermediates for FP32 inputs under Torch autocast. Step 280024.0 on cscg-qh04 (875 seconds) passed four CUDA forward and backward tests covering FP16 and BF16 autocast with and without bias. The single-token error fell to 9.68e-8. All steps used one RTX 4090 each.
+
+The candidate reused the shared classifier and the native forward reference from 279953.0. Relative errors use the native norm as denominator. Neither run updated parameters.
+
+| Output | Before | After |
+|---|---:|---:|
+| `model.embeddings` | 0.0003976375 | 5.475609e-08 |
+| `sdpa.0.out` | 0.001371409 | 4.989933e-05 |
+| `model.layers.0.0` | 0.00086465 | 0.0005478533 |
+| `model.layers.15.0` | 0.2742708 | 0.002434812 |
+| `model.layers.21.0` | 0.282551 | 0.0023377 |
+| `classifier` | 0.8644872 | 0.002403693 |
