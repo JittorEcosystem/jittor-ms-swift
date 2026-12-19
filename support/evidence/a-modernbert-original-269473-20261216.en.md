@@ -13,3 +13,12 @@ Original L1/L3 pass. L2 and applicable L4 remain open. See the [evidence](a-mode
 After 279386.0 failed to import flash_attn.layers, 279426.0 used the original SDPA environment without the optional FlashAttention package. The check used one RTX 4090 on cscg-qh04 for 463 seconds, core 168bd96c0 and Transformers 4.56.2. No backend fallback or optimizer update occurred.
 
 The two ordered dataset hashes matched both archives. Input ID hashes matched all five positions recorded by native 263929.0 (1, 2, 3, 4 and 38), including shape [2, 3141] at position 38. Native position 668 was never archived. Only classifier.weight differed among 138 initial parameter hashes. The check leaves the original 269473.0 result and training L2 status unchanged. Receipt SHA-256 `9b3b35b1ba3d274dc44280af4145a228d12bab60c766ea30ac4d133737f62433`.
+
+## Truncated normal initialization
+
+279514.0 reproduced a second scaling of the absolute bounds followed by clipping on a 2 × 768 FP32 tensor. Only 92 distinct values remained, with standard deviation 0.002552 versus 0.031927 for native. [The compatibility fix](https://github.com/King-Wood-Shen/jittor/commit/deefcebed7f7402b80b7e550e7ed31605ca8722b) samples on the target device using the inverse CDF. The corrected probe had standard deviation 0.031901 and 1,536 distinct values. Its sample differed from native at all positions.
+
+279641.0 passed five CUDA tests covering generator replay, dtype, trainability, aliasing and bounds. The ModernBERT classifier had 1,536 distinct values, standard deviation 0.031870 and peak magnitude 0.072044. No backend fallbacks occurred. The classifier hash still differs from the native archive. Both steps used one RTX 4090 on cscg-qh04, taking 459 and 608 seconds respectively. No training update or new L2 credit.
+
+- Native SHA-256 `80a8ee764f2e4478bac079865b0c94b51e0f191e663b43f7e6b47f975fc5fc2a`
+- Jittor SHA-256 `adbc417cb4237f345acdb19b0d3ff2a72819313bc09cb484f4974c1ebc73cde6`
