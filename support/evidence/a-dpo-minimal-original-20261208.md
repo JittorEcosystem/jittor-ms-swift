@@ -81,3 +81,20 @@ Both backends reproduced their own default Q, K and V. K and V matched across ba
 
 - `4357528ef553208ba68a6491855e7167380687f073066df908e39a9e077797d5`
 - `a040d77d9651c4c20d42ab3639b64ad855f38bd4fefc6fa7fe96ef534812f712`
+
+## 两步受控回放 / Two-step controlled replay
+
+278832.0 在 cscg-qh06 的单张 RTX 4090 上用时 24 分 51 秒。两端都关闭 BF16 低精度归约，候选采用 `c39ec72c1`，回退为零。复用 278559.0 的初值和批次。初始 336 个张量及两个批次的输入、标签和掩码逐值相同。原生端自身的第二步损失也随设置变化，因此本对照不能替代默认配置验证。
+
+Step 278832.0 took 24 min 51 s on one RTX 4090 at cscg-qh06. Both backends disabled reduced-precision BF16 reduction. The candidate used `c39ec72c1` with zero fallbacks. Both reused the initialization and batches from 278559.0. All 336 initial tensors and both batches of inputs, labels and masks matched. This setting also changed the native second loss, limiting the comparison to this configuration.
+
+| 步 / Step | 原生损失 / Native loss | 候选损失 / Candidate loss | 梯度相对误差 / Relative gradient error | 参数更新相对误差 / Relative update error |
+|---|---:|---:|---:|---:|
+| 1 | 0.69314718 | 0.69314718 | 0.046947 | 0.238589 |
+| 2 | 0.66942865 | 0.69985282 | 0.064000 | 0.319011 |
+
+相对误差为差向量的二范数除以原生向量的二范数。首步 168 个 LoRA B 梯度张量均有差异。末步参数有 4,368,850 / 4,399,104 个值不同。按优化器存储槽号和形状比较，一阶和二阶矩各 336 个张量均有差异。槽号与参数名称的映射未独立验证。训练 L2 未通过。
+
+Relative error divides the Euclidean norm of the difference by the native norm. All 168 first-step LoRA B gradient tensors differed. Final parameters differed at 4,368,850 of 4,399,104 values. All 336 first moments and 336 second moments differed by saved slot index and shape. Slot-to-name mapping was not independently verified. Training L2 remains open.
+
+比较摘要 / Comparison SHA-256 `b7c985e84a28fa1e779844cccb119091dab3e149929743d038910533a29b84d0`
