@@ -25,3 +25,18 @@ checkpoint-601 · adapter_model.safetensors SHA-256 `bf41414ddfed21a6dacf51058a9
 The original test passed once on each backend with no errors, skips or expected failures. All 532 upstream file digests were unchanged during candidate execution, with zero backend fallbacks. Acceptance covers functionality only. Stepwise numerical parity, resume and performance remain unverified.
 
 [Jittor 459e89c13](https://github.com/King-Wood-Shen/jittor/commit/459e89c137e82ba0beb811d1e633e97b9b94769b) · official.json SHA-256 `fa590cd86cff1b472d4808e6b409490b0c5c4e61eeb92547f04a64bcabfbeef4`
+
+## CUDA AdamW checkpoint readback
+
+Step `278220.0` on cscg-qh04 used one RTX 4090 (GPU 3) for both reranker checks in 7 min 47 s. After the CPU moment placement failure in `278178.0` and `278180.0`, a five-element probe (`278193.0`) isolated the device mismatch. With [e158a7fdc](https://github.com/King-Wood-Shen/jittor/commit/e158a7fdc5d2b41a66d54b6744ac2a1f0d968afc), both native PyTorch and Jittor separately produced identical parameters after update 201 from same-device and CPU state in FP32 and BF16.
+
+For each checkpoint from `277380.0`, all six file hashes matched. We reconstructed 504 CUDA parameters in archive order and checked their values and shapes. All 1008 AdamW moments loaded from CPU matched the target device, dtype and expected finite values. Step counters and scheduler epoch and learning rates matched. Every parameter changed between adjacent archives. Backend fallbacks were zero.
+
+This check used a LambdaLR container for state only. It did not validate the schedule formula, restore RNG or resume full training. L1 remains unchanged.
+
+| Step | Learning rates | Readback receipt SHA-256 |
+|---|---|---|
+| 200 | 7.507541123606333e-05, 7.507541123606333e-05 | `ae752572981599e48a99b4662f8c731b1d3cfcc03d7ecb1111418d0670832821` |
+| 400 | 2.5151049946307636e-05, 2.5151049946307636e-05 | `edbdf3dabc61d6990e5cd42c5e07448b2f161e6679bc0d5f9ef8b72d8804a844` |
+| 600 | 6.831087073166931e-10, 6.831087073166931e-10 | `171f6044f745344498a8e07d2cc56357b4510da32a5de7a8a156f08fbe95d479` |
+| 601 | 0.0, 0.0 | `9fc41ccc3c4b30d8f2ae7f660afac4f9e83b84383f385aa856d4284dc54f8d60` |
