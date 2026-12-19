@@ -457,6 +457,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
     cuda_cell += f'<br>[{sft_pair_label}]({validation}#sft-paired-logits)'
+    state_label = 'SFT checkpoint checks' if english else 'SFT 检查点核验'
+    cuda_cell += f'<br>[{state_label}]({validation}#sft-state-readback)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
@@ -711,6 +713,11 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="sft-paired-logits"></a>', '',
               ('[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. The first four template microbatches had matching inputs and initial parameters but different accumulated gradients. Training L2 remains open.'
                if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。模板前 4 个微批次的输入和初始参数一致，累积梯度存在差异。训练 L2 仍待核验。')]
+    lines += ['', '<a id="sft-state-readback"></a>', '',
+              ('Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. '
+               'Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested.'
+               if english else '278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。'
+               '278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。')]
     lines += ['', '<a id="guard-logits"></a>', '', ('[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.'
                   if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
     lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.'

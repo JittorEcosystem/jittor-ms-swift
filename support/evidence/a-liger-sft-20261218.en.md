@@ -22,3 +22,14 @@ Rank 0 collected the single validation response (39 generated tokens), rank 1 re
 - `adapter_model.safetensors` SHA256 `153b667a45b5b5aa3d3cd4ee8913395056d3d2b14f77fe61ff659758023005b7`
 - `self_cognition.jsonl` SHA256 `e7b66784f02361cfa0ad4635dae12c0f810d197c22ac89a4b7837195dc4b7b23`
 - `raw.log` SHA256 `67413a48ca3e9fd1b89aa137dcc70a40d92ddd83dc4d078463f27e919fa47e63`
+
+## Independent CUDA state readback
+
+Step `278355.0` used one RTX 4090 (GPU 6 on cscg-qh04) for 00:07:04. Jittor `e158a7fdc` reused checkpoints at steps 25. For each checkpoint, 11 file hashes matched. The check reconstructed 392 CUDA parameters in archive order and restored 784 AdamW moment tensors, checking device, dtype, finiteness and values. Optimizer steps, scheduler counters and learning rates for both groups matched. The fallback count was zero.
+
+Each of the two ranks saved two CUDA RNG states. Each was mapped separately to logical GPU 0. Python, NumPy, CPU and CUDA states matched, and restoring twice reproduced 32 CUDA samples byte for byte. Distributed resume remains untested. The check did not establish the mapping from parameter names to optimizer slots, validate the schedule formula or resume the full model. Acceptance levels remain unchanged.
+
+Receipt SHA-256 hashes
+
+- `checkpoint-25.json`  `5445da53585b0c4ba546a1d3cf079e2cb70d0899a2380b4cc3eb0d0cd7faf09f`
+- `rng.json`  `5fcd9d6fdaf0a2a88c131cf021f64178179a74502a94578cce9537beb326e808`

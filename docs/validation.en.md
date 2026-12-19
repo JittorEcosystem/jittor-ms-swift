@@ -87,6 +87,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. The first four template microbatches had matching inputs and initial parameters but different accumulated gradients. Training L2 remains open.
 
+<a id="sft-state-readback"></a>
+
+Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [eval_strategy](../support/evidence/a-eval-strategy-20261218.en.md) adapters in separate processes. Generated length or wording changed. Steps 278353.0 and 278355.0 restored AdamW states from three [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.en.md) checkpoints and one [Liger](../support/evidence/a-liger-sft-20261218.en.md) checkpoint, respectively. Each check used one RTX 4090. Full training resume remains untested.
+
 <a id="guard-logits"></a>
 
 [Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.

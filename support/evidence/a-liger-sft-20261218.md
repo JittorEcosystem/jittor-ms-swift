@@ -22,3 +22,14 @@
 - `adapter_model.safetensors` SHA256 `153b667a45b5b5aa3d3cd4ee8913395056d3d2b14f77fe61ff659758023005b7`
 - `self_cognition.jsonl` SHA256 `e7b66784f02361cfa0ad4635dae12c0f810d197c22ac89a4b7837195dc4b7b23`
 - `raw.log` SHA256 `67413a48ca3e9fd1b89aa137dcc70a40d92ddd83dc4d078463f27e919fa47e63`
+
+## 独立 CUDA 状态读回
+
+Step `278355.0` 在 cscg-qh04 使用单张 RTX 4090（物理卡 6），耗时 00:07:04。Jittor `e158a7fdc` 复用第 25 步归档。每份校验 11 个文件的哈希，按归档顺序重建 392 个 CUDA 参数，读回 AdamW 的 784 个动量张量，核对设备、类型、有限值和数值。优化器步数、调度器计数和两组学习率一致。回退计数为零。
+
+两个进程各有两份 CUDA 随机状态。逐份映射到逻辑卡 0，核对 Python、NumPy、CPU 和 CUDA 状态，重复恢复后 32 个 CUDA 随机数逐字节一致。未验证分布式续训。仅检查保存状态，未验证参数名与优化器槽位的映射、调度公式或完整模型续训。原验收等级不变。
+
+回执 SHA-256
+
+- `checkpoint-25.json`  `5445da53585b0c4ba546a1d3cf079e2cb70d0899a2380b4cc3eb0d0cd7faf09f`
+- `rng.json`  `5fcd9d6fdaf0a2a88c131cf021f64178179a74502a94578cce9537beb326e808`
