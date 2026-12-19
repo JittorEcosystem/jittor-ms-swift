@@ -1,0 +1,39 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_5",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "media": {
+    "http://images.cocodataset.org/val2017/000000039769.jpg": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e"
+  },
+  "model": "OpenBMB/MiniCPM-V-4_5",
+  "revision": "fdf79bdaada6f9ec177912b633d7a9d868305af2",
+  "native": {
+    "step": "276193.0",
+    "junit_seconds": "21.802",
+    "response_sha256": "1b6e24895d57c5a3e063bc2640022aae231ba240bee33ac5b6a764432d4a6680",
+    "sha256": {
+      "junit.xml": "fa1aaadb0bebfe80e694b6af15554ce0e90d1cd64dfc5d9ae62d5162bef08baf",
+      "receipt.json": "89bdb99e3392a670777761974af621eeb9cc743c1ea12c4a6fb81e7de16bd27b",
+      "received.json": "fe94b5b0f01005bb291571f1db830ce34612da5a838ea5e6a18fcf5948680ddb",
+      "raw.log": "b68f99e8c52aad5d424788158b529626d0b0e03fee68944c34ab1fee088c8631"
+    }
+  },
+  "candidate": {
+    "step": "278250.0",
+    "junit_seconds": "93.313",
+    "response_sha256": "d694e484e9ef9b9ea19b9a209b0edb8107cc2418023a2b793f789e43903977c7",
+    "sha256": {
+      "junit.xml": "5dfba5db217f8a90ce5cef52c7fba2255fc8d447624c3b4d4a8dbc19684860e6",
+      "receipt.json": "efcb782c5b05960cd0bd0862c52dcfe4fbcd81dca4947a6b9d27af8b150e90b2",
+      "received.json": "d54b04254be3e2b24d8f98734ec3b8216a862d0d3d088501585191ef9527bfd7",
+      "candidate-yufeng.log": "2903206d9e294a35912dd0cdaa19d69dc0dc007bd32a8664ed3f5687cc871b7e"
+    }
+  },
+  "input_ids_count": 220,
+  "within_backend_equal": true,
+  "cross_backend_equal": false,
+  "fallback": 0,
+  "extension_hashes": [
+    "5801aa03b94d6e66fe268651b4e1a1ad0629a1c2c3af765de5bc1c4259252b9e",
+    "45af6e13d88b162fb38b39dab81fb5e978b25145c2e511da8917a5d39c6f40dc"
+  ]
+}
