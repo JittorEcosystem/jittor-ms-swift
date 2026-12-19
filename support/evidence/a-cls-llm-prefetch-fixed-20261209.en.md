@@ -19,3 +19,21 @@ The old `246783.0` stall after step 50 remains preserved. `251823.0` completed i
 L4 remains open: elapsed times and memory samples are not synchronized independent performance acceptance.
 
 This result does not certify repository default pins, the complete core suite, other models, multiple workers or the full official inventory. The reused core gate previously measured 1574 passes, six failures and four skips; only manifest/layout checks were repeated afterward. Raw logs, models, complete initial-state hashes and checkpoints remain outside the repository. See the [validation page](../../docs/validation-a-cls-llm-prefetch-fixed-20261209.en.md).
+
+## Archived adapter comparison
+
+Native 239252.0 ended at step 247 and candidate 251900.0 at 248. Only shared saved steps appear below. Each pair had matching tensor keys and shapes and finite values. Candidate tensor hashes matched the training receipt. The error is the norm of the difference divided by the native norm. Matching step numbers do not establish shared initialization or input order. Training L2 remains open.
+
+| Step | Different tensors | Relative error |
+|---:|---:|---:|
+| 50 | 393/393 | 1.414692 |
+| 100 | 393/393 | 1.414779 |
+| 150 | 393/393 | 1.415100 |
+| 200 | 393/393 | 1.415057 |
+
+SHA-256 (Native / Jittor)
+
+- 50 · `e2dd005155c0d945300ff506a291d7b393169182c83a382edb3b243e539d76d2` / `553239f4b3b7613c60294b37ba38b7b76396c28312c9e2083c342f8202be14e1`
+- 100 · `8565c4666dd316202d2e144ab2ea1dbb9c8f99729183f1d577a034b39d67df72` / `3c3a15ba5bb5356904d2ff063e00b3a58992dcafa13f6c6f7cee39b82e6c1d65`
+- 150 · `a3ae41780b531c076a202f9f6b81ccde2ef04120ff5b4af4d9692aef6089db27` / `7d17c2b0acab9c9f3a8d3242e7239be524b66dd4e271167848f733de759be89e`
+- 200 · `8f51e8795924650f528cfb7fc6a9c32e2c40bf9fcc4986dc7825b69a46d9c068` / `6b61e5a196043096aff5240f1d9c9ab6f9cd6b068346cb35122236c2855d0ba5`

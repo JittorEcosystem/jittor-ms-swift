@@ -21,3 +21,17 @@ Root derived exit `1:0` comes from auxiliary `251685.2`, whose optional cache-co
 No independent numerical L2 or performance L4 is granted. Current repository default dependency pins, other models, image paths, TorchScript, multiple workers and full-library support remain unverified. Single-worker deferral does not make native gradient flags thread-local. See the [validation page](../../docs/validation-a-cls-mllm-prefetch-fixed-20261209.en.md).
 
 Source delivery commit [`20a684b22332f1909e89b0ac3b0a485d46274238`](https://github.com/King-Wood-Shen/jittor/commit/20a684b22332f1909e89b0ac3b0a485d46274238) adds only the byte-identical regression, paired documentation/index and regenerated manifest relative to tested `72867c3a`, without runtime-code changes. Manifest generation and layout checks pass; the complete structure-suite result is not relabeled.
+
+## Archived adapter comparison
+
+Native 247237.0 and candidate 251685.0 both ended at step 62. Each pair had matching tensor keys and shapes and finite values. Candidate tensor hashes matched the training receipt. The error is the norm of the difference divided by the native norm. Matching step numbers do not establish shared initialization or input order. Training L2 remains open.
+
+| Step | Different tensors | Relative error |
+|---:|---:|---:|
+| 50 | 337/337 | 1.413585 |
+| 62 | 337/337 | 1.413587 |
+
+SHA-256 (Native / Jittor)
+
+- 50 · `1fbf480080bbd16fafbd98ae88c72bc9c65e275a189595901f6f9b0530f44372` / `9f199f56d00b37b2652706e695186d3ac91c57abc1afe0a1d3e69176e7b1c8e2`
+- 62 · `6aa93ece52c385768a37f9315cdf0e8c95f1351a72705c1458505515068d15f9` / `aa91fc3dbf8fb1b76dcc17f1effd9fa2d2d4fe63e7dadfc0afefeb5afef81cd0`
