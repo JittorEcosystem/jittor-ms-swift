@@ -798,6 +798,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
             'support/evidence/g-astra2-internvl2-20261218.md',
             'support/evidence/g-astra2-internvl25-4b-20261219.md',
+            'support/evidence/b-astra2-ministral-instruct-20261220.md',
             'support/evidence/a-astra2-qwen25-7b-1m-20261219.md',
             'support/evidence/b-astra2-internvl3-9b-20261219.md',
             'support/evidence/g-astra2-qwen2-vl-20261218.md',
