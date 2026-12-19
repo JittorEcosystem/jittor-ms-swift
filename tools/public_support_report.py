@@ -478,6 +478,8 @@ def support(registry,titles,lock,english):
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
+    realworld_label = 'RealWorldQA ten-item score' if english else 'RealWorldQA 十题评分'
+    cuda_cell += f'<br>[{realworld_label}]({validation}#realworldqa-ten)'
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF L1 and 12 vision layers' if english else 'GOT-OCR HF 补充 L1 与 12 层视觉对照'
     cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
@@ -768,6 +770,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="arc-predictions"></a>', '',
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]
+    lines += ['', '<a id="realworldqa-ten"></a>', '',
+              ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Per-item agreement across backends remains unverified.'
+               if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，逐题跨端一致性未核验。')]
     lines += ['', '<a id="sft-paired-logits"></a>', '',
               ('[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. Step 279026.0 matched the native CUDA RNG offsets across four template microbatches. Relative gradient error fell from 24.06% to 2.95%, with 980 zero-mask mismatches. Training L2 remains open.'
                if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。279026.0 的模板前四个微批次 CUDA 随机计数均与原生一致，梯度相对误差从 24.06% 降至 2.95%，零值位置仍有 980 处差异。训练 L2 仍待核验。')]
