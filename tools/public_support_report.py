@@ -465,6 +465,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{gptq_label}]({validation}#gptq-attention-replay)'
     dpo_label = 'DPO adapter comparison' if english else 'DPO 适配器对照'
     cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
+    quant_label = 'AWQ and GPTQ adapter checks' if english else 'AWQ 和 GPTQ 适配器对照'
+    cuda_cell += f'<br>[{quant_label}]({validation}#quantized-adapter-logits)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
@@ -726,6 +728,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="dpo-frozen"></a>', '',
               ('[DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. Training L2 remains open.'
                if english else '[DPO 适配器对照](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) 复用 278360.0 超时前保存的原生数组，候选由 278390.0 补齐。分别固定两份适配器后，两个后端共 303,872 个末位值相同。278559.0 和 278562.0 对齐输入及可训练初值后，首步 168 个 LoRA B 梯度张量均有差异。278682.0 修复后，LoRA A 零梯度衰减的 1,966,080 个值全部匹配。训练 L2 未通过。')]
+    lines += ['', '<a id="quantized-adapter-logits"></a>', '',
+              ('[AWQ](../support/evidence/a-awq-20261218.en.md) and [GPTQ](../support/evidence/a-gptq-20261218.en.md) checks in 278691.0 and 278692.0 reused step-25 adapters. Both matched the native top token. Maximum absolute logit differences were 0.06934 and 0.02734 respectively. Both remain at L1.'
+               if english else '[AWQ](../support/evidence/a-awq-20261218.md) 和 [GPTQ](../support/evidence/a-gptq-20261218.md) 在 278691.0 和 278692.0 复用第 25 步适配器，首选词元均与原生一致。末位输出最大绝对差分别为 0.06934 和 0.02734，均维持 L1。')]
     lines += ['', '<a id="arc-predictions"></a>', '',
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Output L2 remains open.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。')]
