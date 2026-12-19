@@ -9,3 +9,11 @@ The candidate used DLPack from a [separate Jittor commit](https://github.com/Kin
 Both sides returned HTTP 200 for model discovery and both `123*234=?` calls. Regular and streaming requests together used 54 prompt tokens and generated 42 tokens per side, with printed logprobs. The regular replies both gave the incorrect product 28622. The test has no arithmetic assertion. This records service functionality for this configuration only. Full-vocabulary parity, performance, full acceptance and default installation remain unverified.
 
 **Runtime source audit.** The private recipe and runner receipt use `abe87ad57` to identify the DLPack change. The build archive also includes clipping and operator registration changes from `ae4c71c1a` and `1514f4c1a`. Git blob verification matched all 3,475 tracked files to the [combined runtime commit a43b2fa77](https://github.com/King-Wood-Shen/jittor/commit/a43b2fa778116d73faf320bf04dcb5dce25c6756), reconstructed from the sources after the run. The original receipt, Step and counts are unchanged.
+
+## Token-level review
+
+We reused the regular and streaming responses from `275353.0` and `275429.0`. Concatenating the eight logprob chunks of each stream in order yielded 21 tokens including the end marker, matching both regular responses. All four sequences agreed on text, UTF-8 bytes, selected-token logprobs and returned candidate lists.
+
+The requests set `top_logprobs=5`. Each position returned only the selected token with logprob zero. The pinned Swift request constructor omitted `do_sample`, so LMDeploy 0.7.1 used its greedy default and set `top_k` to 1. The returned fields cannot establish five-candidate distribution parity. All four responses gave 28622. The correct product is 28782. L1 remains unchanged.
+
+All four token sequences have the same SHA-256 after compact JSON serialization with sorted keys, `3f8e51ff36434b0273382de30ab413603bc27b55af5dbb32a641155c7c6aef2e`.
