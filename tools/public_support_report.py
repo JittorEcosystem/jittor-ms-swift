@@ -600,6 +600,7 @@ def repaired_templates(lock):
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
             ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
+            ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -728,6 +729,8 @@ def unit_lines(registry,lock,english):
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
     lines += ['', ('[InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.'
                    if english else '[InternVL2.5 图像配置另通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)，362 条记录全部一致，含 67 步 logits。')]
+    lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.'
+                   if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。')]
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
               ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
                if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
