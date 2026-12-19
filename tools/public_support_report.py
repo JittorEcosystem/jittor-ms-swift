@@ -477,7 +477,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
-    extra = 'GOT-OCR HF supplemental L1 (4.56.2 / 5.13.0)' if english else 'GOT-OCR HF 补充 L1（4.56.2 / 5.13.0）'
+    extra = 'GOT-OCR HF supplemental L1 and 128-step comparison' if english else 'GOT-OCR HF 补充 L1 与 128 步对照'
     cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
@@ -767,8 +767,8 @@ def unit_lines(registry,lock,english):
     lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.'
                   if english else '[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.md) 在 278131.0 的 151,936 个末位值与 241928.0 逐位一致。两次分配的物理卡号不同，同卡比较失败，父作业保留 FAILED 1:0。')]
     lines += ['', '<a id="got-ocr-supplement"></a>', '',
-              ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. The existing L1 counts once. Vision tensors exceeded tolerance.'
-               if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。沿用已有 L1 计数。视觉张量仍超差。')]
+              ('[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.en.md) passed the original 200-character check in 275774.0 and 275834.0. 279410.0 and 279411.0 passed the same check. All 128 top tokens matched. Layer 2 exceeded tolerance. L1 counts once.'
+               if english else '[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。279410.0 与 279411.0 也通过该断言。128 步最高分词元均相同，视觉第 2 层仍超差。沿用已有 L1 计数。')]
     lines += ['', '### ' + ('Pinned test records' if english else '固定版本测试记录'), '']
     lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|',
            '| CPU / host | '+str(total['cpu_host'])+(' selected original nodes' if english else ' 个选定官方节点')+' | '+LABELS['partial'][int(english)]+' | ['+('Original execution summaries' if english else '原始执行摘要')+'](#execution-results) | '+('Other official nodes' if english else '其他官方节点')+' |',

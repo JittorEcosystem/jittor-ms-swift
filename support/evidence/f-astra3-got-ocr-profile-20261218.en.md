@@ -7,3 +7,11 @@ Native Step 248066.0 was reused. Steps 275702.0 and 275719.0 failed on rank-thre
 Observers recorded vision tensors and 128 logits steps during the original forward passes. Against 254981.0, 973 elements before patch embedding and 133242 elements after the first vision block exceeded tolerance (rtol and atol both 0.01). Processor versions differed. Full-model L2 remains open. The existing [D L1 record](d-got-ocr-hf-original-cuda-20261213.en.md) counts once.
 
 [e06a804ad](https://github.com/King-Wood-Shen/jittor/commit/e06a804ad60bcccd259628efbe1d61558d44451d) · The Transformers 5.13.0 processor control 275834.0 passed the same assertion on one RTX 4090 on qh06, with a sampled peak of 3752 MiB and zero fallbacks. Against 254981.0, the patch input matched exactly. One element exceeded tolerance after projection. All first attention inputs were within tolerance. The attention and vision block outputs had 4760 and 105982 elements outside tolerance, respectively. This control adds no L1 or L2 count.
+
+### CUDA 13 layer comparison
+
+Native 279410.0 and Jittor 279411.0 used one RTX 4090 each and Transformers 5.13.0. Both verified the same eight model files and original image and passed the official 200-character check. Jittor recorded zero fallbacks. L1 is counted once.
+
+The profile disables channels_last_activations, sets JITTOR_GOT_OCR_WELFORD=1 and restores BF16 after 1D linear interpolation. Both interpolation regression checks passed in 279367.0. The runs captured 145 arrays each. Layers 0 and 1 matched exactly. Layer 2 differed at 546 entries, including three outside tolerance. Its maximum absolute error was 0.0625. The top token matched for all 128 steps, but logits differed by up to 0.875. Full-model L2 remains unverified.
+
+[92db65d59](https://github.com/King-Wood-Shen/jittor/commit/92db65d5924dc93498675303fd0eda58b6449108) · [JSON](f-astra3-got-ocr-profile-20261218.json)

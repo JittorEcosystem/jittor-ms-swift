@@ -136,7 +136,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="got-ocr-supplement"></a>
 
-[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。沿用已有 L1 计数。视觉张量仍超差。
+[GOT-OCR HF](../support/evidence/f-astra3-got-ocr-profile-20261218.md) 在 275774.0 和 275834.0 通过原始前 200 字符断言。279410.0 与 279411.0 也通过该断言。128 步最高分词元均相同，视觉第 2 层仍超差。沿用已有 L1 计数。
 
 ### 固定版本测试记录
 
