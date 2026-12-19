@@ -102,7 +102,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="regression-checkpoints"></a>
 
-Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Training L2 remains open.
+Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Steps 279320.0 and 279380.0 matched both first batches and found initial differences in LoRA A and the score heads. Training L2 remains open.
 
 <a id="reward-gkd-checkpoints"></a>
 
