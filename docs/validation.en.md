@@ -101,7 +101,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="gptq-attention-replay"></a>
 
-[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. Full-model L2 remains open.
+[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. All three equivalent masks in 280476.0 retained that difference. Full-model L2 remains open.
 
 <a id="dpo-frozen"></a>
 
