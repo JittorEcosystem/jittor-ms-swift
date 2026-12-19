@@ -591,6 +591,7 @@ def repaired_templates(lock):
             ('DocOwl2', 'f-astra3-docowl2-attention-profile-20261219'),
             ('Ovis2-2B', 'f-astra3-ovis2-ordered-rms-profile-20261219'),
             ('Ovis1.6-Llama3.2-3B', 'f-astra3-ovis16-siglip-profile-20261219'),
+            ('InternVL2_5-1B-MPO', 'f-astra3-internvl25-mpo-video-profile-20261219'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
