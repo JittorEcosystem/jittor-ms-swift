@@ -109,7 +109,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="classification-adapters"></a>
 
-All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). Training L2 remains open.
+All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Training L2 remains open.
 
 <a id="embedding-inputs"></a>
 

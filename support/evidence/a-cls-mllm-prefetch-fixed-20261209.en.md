@@ -35,3 +35,13 @@ SHA-256 (Native / Jittor)
 
 - 50 · `1fbf480080bbd16fafbd98ae88c72bc9c65e275a189595901f6f9b0530f44372` / `9f199f56d00b37b2652706e695186d3ac91c57abc1afe0a1d3e69176e7b1c8e2`
 - 62 · `6aa93ece52c385768a37f9315cdf0e8c95f1351a72705c1458505515068d15f9` / `aa91fc3dbf8fb1b76dcc17f1effd9fa2d2d4fe63e7dadfc0afefeb5afef81cd0`
+
+## Shared first microbatch
+
+Steps 280332.0 and 280428.0 each used one RTX 4090 on cscg-qh04 for 1,015 and 910 seconds respectively. Core d3d164c79 and the native reference used Transformers 4.56.2. Before copying the 337 native trainable tensors into the candidate, all 168 LoRA A tensors and the score head differed. All 168 LoRA B tensors matched. The input IDs, mask and labels matched by hash.
+
+The native eager training step returned 0.98509216. The candidate configured for flash_attention_2 returned 0.96371162 with 5.67% relative gradient error. Reusing the native reference, the eager candidate returned 0.98318851 with 2.28% error. The latter error was 3.50% for LoRA B and 0.031% for the head. Both comparisons had 337 finite gradients, matching zero positions and zero candidate backend fallbacks. The configuration names do not establish that a specific kernel ran. No optimizer update occurred. Training L2 remains open.
+
+- Native SHA-256 `e8e856de9d591814ff96f2d267044fd111d5770a906fc0916c1719f1585f4f40`
+- Jittor (flash_attention_2) SHA-256 `926fad49f561097ade764f88f79c84bcef42bd36d2591b39a5d0a81515b9936d`
+- Jittor (eager) SHA-256 `9590a6e16b456e657fbb9edbded43b42a505b486045210f4cfee4b7b8a0e6abe`

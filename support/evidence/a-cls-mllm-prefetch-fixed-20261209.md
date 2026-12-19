@@ -35,3 +35,13 @@ SHA-256 (Native / Jittor)
 
 - 50 · `1fbf480080bbd16fafbd98ae88c72bc9c65e275a189595901f6f9b0530f44372` / `9f199f56d00b37b2652706e695186d3ac91c57abc1afe0a1d3e69176e7b1c8e2`
 - 62 · `6aa93ece52c385768a37f9315cdf0e8c95f1351a72705c1458505515068d15f9` / `aa91fc3dbf8fb1b76dcc17f1effd9fa2d2d4fe63e7dadfc0afefeb5afef81cd0`
+
+## 共享首个微批
+
+280332.0 和 280428.0 各使用 cscg-qh04 单张 RTX 4090，分别耗时 1015 和 910 秒。候选核心 d3d164c79 和原生端均使用 Transformers 4.56.2。将 337 个原生可训练张量写入候选前，168 个 LoRA A 和评分头初值均有差异，168 个 LoRA B 均相同。首批输入 ID、掩码和标签哈希一致。
+
+原生 eager 训练步骤返回 0.98509216。候选配置为 flash_attention_2 时返回 0.96371162，梯度相对误差 5.67%。复用原生参考后，eager 候选返回 0.98318851，梯度相对误差 2.28%，其中 LoRA B 为 3.50%，评分头为 0.031%。两次对照的 337 个梯度均为有限值，零值位置一致，候选后端回退为零。这里仅记录注意力配置，未核验具体内核。未更新参数，训练 L2 仍待验收。
+
+- Native SHA-256 `e8e856de9d591814ff96f2d267044fd111d5770a906fc0916c1719f1585f4f40`
+- Jittor (flash_attention_2) SHA-256 `926fad49f561097ade764f88f79c84bcef42bd36d2591b39a5d0a81515b9936d`
+- Jittor (eager) SHA-256 `9590a6e16b456e657fbb9edbded43b42a505b486045210f4cfee4b7b8a0e6abe`
