@@ -100,6 +100,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.
 
+<a id="embedding-inputs"></a>
+
+[Embedding input check](../support/evidence/a-embedding-candidate-original-269015-20261216.en.md) 279388.0 matched all 392 initial LoRA tensors and all 437 ordered microbatches. Training L2 remains open.
+
 <a id="regression-checkpoints"></a>
 
 Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Steps 279320.0 and 279380.0 matched both first batches and found initial differences in LoRA A and the score heads. Training L2 remains open.

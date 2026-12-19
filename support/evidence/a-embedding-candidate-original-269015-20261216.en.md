@@ -13,3 +13,9 @@ Step2169seconds,pytest1092.95seconds and reported training1059.3557seconds inclu
 **Jittor originalL1/L3passes;Native267216.0 is reused.** NoL2/L4,resume/inference,whole-library or default-installation credit. Independent uncontrolled trajectories and differing initial microbatches are not numerical parity. A remains43complete/65remaining;the original goal stays unfinished.
 
 [Machine-readable evidence and fileSHA](a-embedding-candidate-original-269015-20261216.json) · [Retained failures and recovery](a-embedding-candidate-original-recovery-20261216.en.md).
+
+## Initial parameters and data order
+
+Step 279388.0 ran both loaders on one RTX 4090 on cscg-qh04 in 491 seconds. The official test at ff512877 used Transformers 4.56.2 and candidate core 168bd96c0. Both runs stopped before the first forward pass. Shapes, dtypes and SHA-256 matched for all 196 LoRA A and 196 LoRA B tensors and for input IDs, attention masks and labels in each of 437 ordered microbatches. The candidate recorded zero backend fallbacks.
+
+Both JSON records have SHA-256 `0403e988e2d674a6d70dcaafc064c7b5826493a2c1061d8257369b1d9fb89949`. This check does not establish gradient or update agreement and does not change the results for 267216.0 and 269015.0.
