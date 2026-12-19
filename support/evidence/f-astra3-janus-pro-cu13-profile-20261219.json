@@ -1,0 +1,85 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_deepseek_janus",
+  "model": "deepseek-ai/Janus-Pro-7B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "278103.0",
+    "host": "cscg-qh15",
+    "uuid": "GPU-43cb8a5a-a194-7846-232c-b460bee1ad9e",
+    "elapsed": "00:03:24",
+    "sampled_peak_mib": 15208,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "a04c1cea177b70158b2fac94a0c1cfe9bc399943",
+    "manifest_sha256": "1dc42f00f13603e4a3ba364fe466cd28d7fb9f630e9af6a03a109344beb18c30",
+    "files_verified": 14,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "2023a18de12717db4e348cdda0209079043775ca0a1b081ccb875fb83cf7876c",
+      "junit.xml": "d76f25c6a162b745662d7f380676536b7d5685e87b0e752fcd04c46662d36931",
+      "receipt.json": "3373e661d6efe683f111530f172840c6d17760a32d983ca56b837b8dae62dd23",
+      "received.json": "0376a2a5ee9741088f74a2f3100c4075cb9bc98863ba6f0bdb5317f9c850bc1a",
+      "step": "a9329165a67c90685e0818c9d37a4eb010435d9a0dd1d72b5e050d010249bb6d",
+      "acct": "bc2030ea94cccc53b43d6d6ad3816808c4ddc93dae40ddacfabada0fb3485dcf"
+    },
+    "cuda_sdpa": "math",
+    "vendor_commit": "1daa72fa409002d40931bd7b36a9280362469ead"
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278399.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-4b797e8c-3982-9b01-dc17-43d77960643c",
+    "elapsed": "00:14:20",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 15282,
+    "transformers": "4.46.3",
+    "official_json_sha256": "45902bc28d4e12557482bb654ec685b211e84e138ef4781bf3f004eb5aeb88b2",
+    "raw_log_sha256": "33fe5e260568e42704c4bac4c84320f95bf6b95870ab1d54f61585762f0ac566",
+    "junit_xml_sha256": "9d3aa72ad6e5a76a063fb131543412c8438a085a0f037908990ef0fce8470948",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "0bbd4a6df5eba30ec5ebd9acf9883808424f4898",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "7ec4616d898582bc55c651d75a2dc752d0dfbc4a3978d84477624bfb1c2efceb",
+    "received_sha256": "a3903099290003486f67a8f6f18fcf41336227dd3a42317ccebdc9f979fc7abc",
+    "cuda_sdpa": "math",
+    "vendor_commit": "1daa72fa409002d40931bd7b36a9280362469ead"
+  },
+  "prior_raw_log_sha256": {
+    "278198.0": "7844d9366e5307f9914a99a5835dafe1ce56e382525c2c7c1cb828bc1fc9dd19",
+    "278214.0": "05cf85e355d205dc51a9ce868c1656c1a26eb8914dad97ba1a1aa81900b16217",
+    "278223.0": "d06703ededc709cb324349d6e533e2640949a96da5965d80747bd8d89178f2ff",
+    "278280.0": "0f77ad604cf2538a0b7dc2daa1af02509ba2ece9a5a7bd90ef677fc5a344c72b",
+    "278368.0": "bf55f98b0501644e4f87782489f8a94d017897706726c9350a1abb0acd8f618c"
+  },
+  "scope": "The official Janus-Pro-7B image, prompt and full text assertion are unchanged. Both runs use math SDPA. Jittor uses an isolated CUDA 13.0 toolchain and cuBLASLt 13.1.1. On identical first-layer QKV inputs in 278364.0, cuBLASLt 12.2.5 differed from the native output at 490024 elements, while 13.1.1 matched exactly. All three Jittor checks in 278394.0 matched."
+}
