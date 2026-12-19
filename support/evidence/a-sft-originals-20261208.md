@@ -55,3 +55,20 @@ The original same-card comparison with 121,512 outliers remains recorded. This c
 | 适配器 / Adapter | `4ec787264ddabfd3ade33af9aebde75a0779058aadb5d77faddf880bd9444801` |
 | 输入合同 / Input contract | `229bb40a3297f2cb397d87ecf05516651b12871bf400cf12ce80a4f444b62bb0` |
 | 两端数组 / Both arrays | `37a59a369f08fd8f684485c03ad47d9c1c0cd259e697fa61d017d697f84a104b` |
+
+## 2026-12-19 · 同作业同卡配对 / Paired checks in one allocation
+
+`278277.0` 在 cscg-qh04 单张 RTX 4090（卡 1）上分别启动独立 PyTorch 和 Jittor 进程，使用上述第 10 步适配器和第 75 步合并权重。两份原比较器均通过同作业、同物理卡、注意力实现及全量数值检查。每项 151,936 个末位值均有限，最大绝对误差为零，原绝对及相对容差均为 0.01。此次仅确认共享权重的推理一致，未重跑训练，未新增完整节点。
+
+Step `278277.0` ran independent PyTorch and Jittor processes on a single RTX 4090 (GPU 1, cscg-qh04) with the step-10 adapter and step-75 merged weights above. Both original comparators passed the job, physical GPU, attention implementation and full array checks. Each comparison covered 151,936 finite last-position values with zero maximum absolute error at the original absolute and relative tolerances of 0.01. This covers inference with shared weights only. Training was reused and full-node counts are unchanged.
+
+| 节点 / Test | 两端数组 / Both arrays (SHA-256) | 比较回执 / Comparison (SHA-256) |
+|---|---|---|
+| `test_resume_from_checkpoint` | `37a59a369f08fd8f684485c03ad47d9c1c0cd259e697fa61d017d697f84a104b` | `fe5a4250bf70d8ae5a55cd0a867b0f93c4d62801801ad37989a742fdc511d78e` |
+| `test_template` | `8f6d7e8642253ee6533c4bb984e86adf48b7305bc7c320ddc82f9ffe91b7ed94` | `030314e6b54709d5dc2682e5ffabb82ba2d0c105215937a3a4ea16db0f7d5174` |
+
+### test_template · 首次梯度累积 / First gradient accumulation
+
+`278256.0` 与 `278258.0` 在 cscg-qh04 同一张 RTX 4090（卡 2）上使用 Transformers 4.56.2、PEFT 0.17.1 和 Accelerate 1.10.1。两端在首次裁剪和更新前停止。4 个微批次的 8 条样本顺序、输入、掩码、标签、损失分母 233 及 336 个初始参数张量一致。两端的 168 个 LoRA A 梯度均为零，168 个 B 梯度均有差异。累积梯度范数分别为 7.94437828 和 7.92688957。保留原 dropout 0.05，未验证随机掩码相同。训练 L2 仍待核验。
+
+Steps `278256.0` and `278258.0` used the same RTX 4090 (GPU 2, cscg-qh04), Transformers 4.56.2, PEFT 0.17.1 and Accelerate 1.10.1. Both stopped before clipping and the first update. The eight examples across four microbatches matched in order, inputs, masks and labels. The loss denominator was 233 on both sides and all 336 initial tensors matched. The 168 LoRA A gradients were zero on both sides. All 168 B gradients differed. Accumulated gradient norms were 7.94437828 and 7.92688957 respectively. Dropout remained at 0.05 and mask equality was not established. Training L2 remains open.
