@@ -100,6 +100,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.
 
+<a id="regression-checkpoints"></a>
+
+Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/evidence/e-reg-llm-20261217.en.md) and [multimodal regression](../support/evidence/e-reg-mllm-20261217.en.md). All 392 LoRA tensors differed in each comparison. Training L2 remains open.
+
 <a id="reward-gkd-checkpoints"></a>
 
 The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. Training L2 remains open.
