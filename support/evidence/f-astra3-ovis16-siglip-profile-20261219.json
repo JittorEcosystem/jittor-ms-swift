@@ -1,0 +1,103 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_ovis1_6_llama3",
+  "model": "AIDC-AI/Ovis1.6-Llama3.2-3B",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "278205.0",
+    "host": "cscg-qh15",
+    "uuid": "GPU-1da2d5ea-fde1-26e0-407f-f9b6c5a7264a",
+    "elapsed": "00:01:03",
+    "sampled_peak_mib": 9328,
+    "transformers": "4.46.3",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "b8d93d7468f47fd803eb26ec2c1bc2d7e5fba60e",
+    "manifest_sha256": "5a948406519bf10e9ac5b7004805c564f3f378ca693d7a244b22e05bd477e7db",
+    "files_verified": 11,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "7c3fd367b80273a0f19bc67a26b301cdb81479fc71b1e87a277c03a96a511e36",
+      "junit.xml": "19d82639548ae405370e295b6eb9d9918cfd1ab615c5f627169941d6f3f6a835",
+      "receipt.json": "5003fe3b5c441431bbc81e93831396e432d5c1bb9c7f3ff0d0a5b5e0e67572ac",
+      "received.json": "592cee07261a1261af91cbc7ffa6c188c5465254dd1dbd8182f14d5aab708a89",
+      "step": "faa70772fd26015002aaf51670d7d430967e009814d47d1e86ef3e5a30d5873a",
+      "acct": "0afacabb1b927935177e96ffc8c1f6152745792a696a7e280dc563c1117b93f3"
+    },
+    "cuda_sdpa": "math"
+  },
+  "jittor": {
+    "swift_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+    "step": "278902.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-e0c8764d-4b51-62e5-f0d3-4aa27a8ddb68",
+    "elapsed": "00:07:44",
+    "probe_device": "cuda:0",
+    "sampled_peak_mib": 9294,
+    "transformers": "4.46.3",
+    "official_json_sha256": "97fe9f34e58f82a59dac42bcd33e8f1c02525431a4c11a1d176f1d28a48655bc",
+    "raw_log_sha256": "cfac43e7b73b39043ab10706cf070bf08e162fc8438ea5d89fd1e0a07e5ad1a4",
+    "junit_xml_sha256": "fd60a9098df3fdd7b65bcd374e2f170ce8924c2f8ff5c832a0adaa3092aab0c9",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "recipe_versions": {
+      "ms-swift": "4.5.2",
+      "transformers": "4.46.3",
+      "peft": "0.15.2",
+      "accelerate": "1.10.1",
+      "trl": "0.26.2",
+      "msgspec": "0.19.0",
+      "numpy": "1.26.4",
+      "pyarrow": "19.0.1",
+      "datasets": "3.6.0"
+    },
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "71d28bffd586870535fecd3cbac2b31726169cd6",
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ],
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/cat.png",
+        "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+      ]
+    ],
+    "receipt_sha256": "0a9b94f6a6877754b3ff406b80070d158150711c41f575a157b0022ea480d746",
+    "received_sha256": "9a0b8bd1d56f9145bc10feb4dab509aa07e3578de6e15b993d8f0feab6dfae99",
+    "token_head_step": "278672.0",
+    "token_head_log_sha256": "12a7862b73bec757c24256e2cb7e6fe61ba9a684843b36d68164d40e8fe2e80a",
+    "token_head_differences": {
+      "projection": 0,
+      "normalization": 1174,
+      "tokens": 1245,
+      "tokens_from_native_logits": 433
+    },
+    "vision_step": "278591.0",
+    "vision_sha256": "0d2c32beea8adae7d48d1b969c946fb250f31c809a06b1889e29a6b5e314b830",
+    "vision_match": 35,
+    "vision_total": 36,
+    "cuda_sdpa": "math"
+  },
+  "prior_raw_log_sha256": {
+    "278242.0": "961db72c034b3413a11701da34bb4af2f65ef64eea82af538682d184a9afcead",
+    "278245.0": "b1818acf0f2ecd9e5346b72d97fc68a35e2360440e085a0d187907ceefec7d31",
+    "278272.0": "95cc3dd47da9a8004dbda3ad27739d632a69ec2e31f2b7f8ef4fe675d8eafb8c",
+    "278455.0": "d9931aa56f315c383be23d90eea3c9a55bee1ae8458abc2cfd79645d2a1e4406",
+    "278528.0": "45f41c47267e391df44e67274b35e96d36ff3b28261223335a48cf87d7890d26"
+  },
+  "scope": "This profile uses CUDA 13 and math SDPA. SigLIP BF16 layer normalization uses Welford reduction at width 1,152. The tanh approximation of GELU uses FP32 intermediate values and rounds the output to BF16. In 278591.0 the first GELU matched exactly, and 35 of 36 checkpoints matched, including all 27 vision blocks. In 278672.0, the token head projection matched. Normalization differed in 1,174 entries and visual tokens differed in 1,245 entries with a maximum absolute difference of about 7.63 \u00d7 10\u207b\u2076. The original model files, weights and assertions were preserved."
+}
