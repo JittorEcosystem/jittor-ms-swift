@@ -19,3 +19,17 @@ Receipt SHA-256 hashes
 - `checkpoint-5.json`  `c57ac58015da251de08f29e60cf0bbe506a31053aae93a98dd848f1128528911`
 - `checkpoint-10.json`  `27b4fbd5f109cb441881c4005c52162365e81c44a03be7f4486f3d6a031a5278`
 - `checkpoint-15.json`  `103b9a179710e4447734aae985166c044a71da6df4e124f350d7222d844aa46e`
+
+## Training checkpoints under Transformers 4.56.2
+
+Step 279225.0 used one RTX 4090 on cscg-qh04 for 176 seconds. It captured native training with PEFT 0.17.1 and Accelerate 1.10.1 and reused the candidate artifacts from 275414.0. Both reached step 17. Steps 5, 10 and 15 matched all prompts and labels. Exact responses matched on 2/4, 3/4 and 4/4 respectively. The step-15 prediction files had identical SHA-256 hashes. No candidate step-17 archive was available.
+
+Each archived pair matched on the names, shapes, dtypes and zero masks of all 392 finite adapter tensors. Every tensor had at least one differing value. Relative error divides the Euclidean norm of the difference by the native adapter norm. Initial parameters, batch order and gradients remain unverified. Training L2 remains open.
+
+| Step | Relative error | Maximum absolute difference |
+|---:|---:|---:|
+| 5 | 0.00555863 | 0.00086463 |
+| 10 | 0.00618532 | 0.00118360 |
+| 15 | 0.00630941 | 0.00122340 |
+
+SHA-256 (`receipt.json`) `72eadf4a02acfceafe2cef48d47019e5179a2efa671accd5e90814ed87096ace`
