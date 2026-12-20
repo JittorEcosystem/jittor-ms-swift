@@ -161,3 +161,23 @@ SHA-256 (281038.0 / 281047.0 / 281049.0 / 281067.0 / 281092.0 / 281202.0)
 Step 281290.0 ran for 34 seconds on one RTX 4090 on cscg-qh06. PyTorch used cuDNN attention, explicit cuBLAS and BF16 full reduction, disabling split-K only for the forward calls of 72 biased linear layers. All 336 initial trainable tensors and both batches matched the saved candidate from 281202.0. Relative gradient errors were 1.44% and 6.06% with maximum absolute differences of 0.0859375 and 0.2265625. Gradient zero masks matched. The second parameter update had one zero-mask difference. Final losses were 0.696090 and 0.704513. Training L2 remains open.
 
 SHA-256 (281290.0) `61aebd970f6036d5c13f726b061ae2b22af2739af884c87d0472f9dd6354b69f`
+
+## 显式数学注意力两步对照 / Two-step math SDPA replay
+
+在 cscg-qh04 上，281571.0（原生，21 秒）和 281575.0（候选，1428 秒，含编译和回归）各使用一张 RTX 4090。延续 281290.0 的原生带偏置投影设置，两端显式选择数学注意力。候选使用 [1d3d1b297](https://github.com/King-Wood-Shen/jittor/commit/1d3d1b297cbbeb5f28ac9ae0fd69eec34eb3de3d)。首层注意力的前向和 V 梯度逐位相同，Q、K 梯度最大绝对差分别为 0.00024414、0.00048828，未超差。
+
+两端 336 个可训练张量初值和两批输入完全相同，候选零回退。两步梯度相对 L2 误差分别为 1.35% 和 5.10%。按绝对和相对容差各 0.01 统计，分别有 687 和 22680 个梯度值超差，首步全部来自 LoRA B。梯度零值位置相同，两次参数更新和末步优化器两组矩均在容差内。末步损失为 0.690377 和 0.679572。此受控回放仍未通过训练 L2。
+
+Steps 281571.0 (native, 21 s) and 281575.0 (candidate, 1428 s including build and regression checks) each used one RTX 4090 on cscg-qh04. Both selected math SDPA and the native run retained the biased projection settings from 281290.0. With candidate 1d3d1b297, first-layer attention outputs and V gradients matched bitwise. Q and K gradient errors peaked at 0.00024414 and 0.00048828, within tolerance.
+
+All 336 initial trainable tensors and both input batches matched exactly. The candidate recorded zero fallback. Relative gradient L2 errors were 1.35% and 5.10%. With absolute and relative tolerances of 0.01 each, 687 and 22,680 gradient values exceeded tolerance, all in LoRA B on the first step. Gradient zero masks matched. Both parameter updates and both final optimizer moments stayed within tolerance. Final losses were 0.690377 and 0.679572. Training L2 remains open.
+
+SHA-256
+
+- 281571.0 receipt `af9aa3ac303e0e9f4a948c3c9ed7866b7f1d8f4e83cf5d523ae4c8a7357f7f95`
+
+- 281575.0 receipt `d969bf296d4aa9538c0ffa932e307f8b9ac3a70efc8560598ee1f3af52989e59`
+
+- SDPA `aff09706ea5e78cfb22e61641daa2be511840334ea2bf326eda439425ad0b825`
+
+- Comparison `2fc57b4ee3df0d64388b38ec3e7c2c2e1c73a92d5254e2eb6a33ca1de17d32da`
