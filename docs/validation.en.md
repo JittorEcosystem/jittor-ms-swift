@@ -120,6 +120,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.
 
+<a id="merge-training"></a>
+
+[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries.
+
 <a id="classification-adapters"></a>
 
 All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Training L2 remains open.

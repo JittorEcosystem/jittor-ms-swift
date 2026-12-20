@@ -120,6 +120,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。
 
+<a id="merge-training"></a>
+
+[LoRA 合并前训练](../support/evidence/b-lora-merge-unobserved-state-20261211.md) 对照 280799.0 与 280803.0。统一初值及两批输入后，梯度相对误差为 2.46% 和 5.15%，零值位置分别差 4 处和 6 处。
+
 <a id="classification-adapters"></a>
 
 [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md) 的四对同步数检查点与 [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md) 的两对检查点中，每个适配器张量都有差异。共享初值后，280332.0 和 280428.0 的 InternVL2 首批梯度相对误差为 5.67% 和 2.28%。训练 L2 仍待验收。

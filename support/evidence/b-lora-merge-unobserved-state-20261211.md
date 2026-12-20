@@ -7,3 +7,22 @@
 原例退出后，独立受限 NumPy 读取器核对 336 项优化器状态：全部 step=2；336 组 exp_avg 与 exp_avg_sq 均有限、非零，scheduler last_epoch=2、_step_count=3、最终两组学习率为 0，trainer global_step=2。读取前后原件 SHA 不变。历史 `234003.0` 保存状态的 330 项 step=2、6 项 step=1 仍保留；本次无观察钩子的原例未复现该缺口。两个源码包存在多项修复，此结果不能单独归因于延后 DataLoader 预取，也不能证明 Native 动量一致。
 
 这仅复验已有 L1 并补齐保存状态组件证据。历史 Native `233605.0` 与候选 `234003.0` 的 L1 不重计；L1 聚合、L2/L3/L4 和完整节点计数均不变。L2 数值、恢复训练 L3、Torch 文件互操作性和默认安装均未认证。`255404.5` 是 0GPU 元数据查询无法访问 GPU 的失败，原例未失败；随后从原作业采样文件读取设备证据，没有重跑原例。详见[机器回执](b-lora-merge-unobserved-state-20261211.json)及[验证摘要](../../docs/validation-b-lora-merge-unobserved-state-20261211.md)。[English](b-lora-merge-unobserved-state-20261211.en.md)。
+
+## 独立的两步训练对照
+
+两端采用固定原例中的 SftArguments、Qwen2-0.5B、中文 Alpaca #20、Transformers 4.56.2 和 PEFT 0.17.1。PyTorch 280799.0 在 cscg-qh13 用时 27 秒，[Jittor 280803.0](https://github.com/King-Wood-Shen/jittor/commit/d3d164c798659cf342ec3d578a787483d8fe5630) 在 cscg-qh04 含编译共 1617 秒，各使用一张 RTX 4090。
+
+两端均在第一步训练前设置 CUDA 种子 42。候选同步 336 个初始可训练张量，回放两批输入。复制前两批的输入 ID、标签及注意力掩码均已一致。初始 4399104 个参数值完全一致，两步均得到全部 336 个梯度，逐步词元准确率相同，候选零回退。
+
+| 步 | PyTorch 损失 | Jittor 损失 | 梯度相对误差 | 零值位置差异 | 更新后参数相对误差 |
+|---|---|---|---|---|---|
+| 1 | 0.99423546 | 0.99423546 | 2.463% | 4 | 0.118% |
+| 2 | 2.07731032 | 2.07665801 | 5.153% | 6 | 0.142% |
+
+相对误差取全部差值拼接后的欧氏范数除以原生参照范数。末步保存的 672 个优化器矩数组按槽位比较均有差异，槽位比较本身无法验证参数身份。本次只诊断训练过程，未重复合并或推理，也未验证续训。L2 未通过。
+
+| JSON | SHA-256 |
+|---|---|
+| PyTorch | `4190e07431cd0bc6d5c950fc02d969e2a41f8ed7d104c12c876baec4a534ca24` |
+| Jittor | `f16970c80c69e4a6c1900ad682b0c7c8ebb6ef4cb14c35450f37d8e9808b7e6e` |
+| Comparison | `25875fb6ceea02a095a67559e59354a62d2642387107a08638d17c05e2c1873b` |

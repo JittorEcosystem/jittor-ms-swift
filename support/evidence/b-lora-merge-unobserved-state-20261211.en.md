@@ -7,3 +7,22 @@ The candidate is unpublished source tree `8e831399d3b3b4f240f81723b9c08f1807b4a4
 After the original test exited, an independent restricted NumPy reader checked all 336 optimizer states at step 2. Both moment arrays were finite and nonzero for all 336 states; scheduler last_epoch=2, _step_count=3 and both final learning rates=0 agreed with trainer global_step=2. Payload SHA values remained unchanged. The historical `234003.0` checkpoint still records 330 states at step 2 and six at step 1. This gap did not recur in the current unobserved original control. Multiple repairs separate the historical and current source bundles, so this does not isolate the deferred DataLoader prefetch change or establish Native moment equality.
 
 Only existing L1 is revalidated and the saved-state component is supplemented. Native `233605.0` and candidate `234003.0` L1 are not counted again; aggregate L1/L2/L3/L4 and whole-node totals remain unchanged. Numerical L2, resume-training L3, Torch file interoperability and default installation remain unaccepted. Failed step `255404.5` was a zero-GPU metadata query without device access; the original test succeeded. Producer sampling was then read without rerunning the test. See the [machine receipt](b-lora-merge-unobserved-state-20261211.json) and [validation summary](../../docs/validation-b-lora-merge-unobserved-state-20261211.en.md). [中文](b-lora-merge-unobserved-state-20261211.md).
+
+## Separate two-step training comparison
+
+The two processes used the SftArguments from the pinned test, Qwen2-0.5B, Chinese Alpaca #20, Transformers 4.56.2 and PEFT 0.17.1. PyTorch 280799.0 ran for 27 seconds on cscg-qh13. [Jittor 280803.0](https://github.com/King-Wood-Shen/jittor/commit/d3d164c798659cf342ec3d578a787483d8fe5630) ran for 1,617 seconds on cscg-qh04 including compilation. Each used one RTX 4090.
+
+Both processes set the CUDA seed to 42 immediately before the first training step. The candidate copied the 336 initial trainable tensors and replayed both batches. The original IDs, labels and attention masks already matched before copying. All 4,399,104 trainable values matched at initialization. Both steps produced all 336 gradients and identical token accuracies, with no candidate fallback.
+
+| Step | PyTorch loss | Jittor loss | Relative gradient error | Zero-mask differences | Relative parameter error after update |
+|---|---|---|---|---|---|
+| 1 | 0.99423546 | 0.99423546 | 2.463% | 4 | 0.118% |
+| 2 | 2.07731032 | 2.07665801 | 5.153% | 6 | 0.142% |
+
+Relative error is the Euclidean norm of the concatenated differences divided by the reference norm. All 672 saved optimizer moment arrays differed by slot at step two. Slot comparison alone does not verify parameter identity. This training diagnostic excludes merge, inference and resumption. L2 remains open.
+
+| JSON | SHA-256 |
+|---|---|
+| PyTorch | `4190e07431cd0bc6d5c950fc02d969e2a41f8ed7d104c12c876baec4a534ca24` |
+| Jittor | `f16970c80c69e4a6c1900ad682b0c7c8ebb6ef4cb14c35450f37d8e9808b7e6e` |
+| Comparison | `25875fb6ceea02a095a67559e59354a62d2642387107a08638d17c05e2c1873b` |
