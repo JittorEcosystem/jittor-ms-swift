@@ -116,6 +116,10 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 [Qwen2-7B](../support/evidence/g-dataset-stream-20261217.md) 在 280540.0 重建十个分歧点，1520640 个分数全部一致。280596.0 和 280619.0 共用 RoPE 缓冲区，十条冻结缓存轨迹的 430189056 个分数均一致。CUDA L2 限于这些分数，历史采样仍未核验。
 
+<a id="keye-video-scores"></a>
+
+[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。
+
 <a id="classification-adapters"></a>
 
 [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md) 的四对同步数检查点与 [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md) 的两对检查点中，每个适配器张量都有差异。共享初值后，280332.0 和 280428.0 的 InternVL2 首批梯度相对误差为 5.67% 和 2.28%。训练 L2 仍待验收。

@@ -116,6 +116,10 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. CUDA L2 is limited to these scores. Historical sampling remains unverified.
 
+<a id="keye-video-scores"></a>
+
+[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.
+
 <a id="classification-adapters"></a>
 
 All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Training L2 remains open.

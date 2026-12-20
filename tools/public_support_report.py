@@ -467,6 +467,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{dpo_label}]({validation}#dpo-frozen)'
     prefix_label = 'Qwen2-7B prefix scores' if english else 'Qwen2-7B 前缀分数'
     cuda_cell += f'<br>[{prefix_label}]({validation}#qwen2-prefix-scores)'
+    keye_label = 'Keye video scores' if english else 'Keye 视频分数'
+    cuda_cell += f'<br>[{keye_label}]({validation}#keye-video-scores)'
     classification_label = 'Classifier adapters' if english else '分类适配器'
     cuda_cell += f'<br>[{classification_label}]({validation}#classification-adapters)'
     embedding_label = 'Embedding and ModernBERT inputs' if english else '向量模型与 ModernBERT 输入'
@@ -764,6 +766,9 @@ def unit_lines(registry,lock,english):
     lines += ['', '<a id="qwen2-prefix-scores"></a>', '',
               ('[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.en.md) matched all 1,520,640 scores at ten reconstructed divergence points in 280540.0. 280596.0 and 280619.0 matched all 430,189,056 scores on ten frozen cached trajectories with a shared RoPE buffer. CUDA L2 is limited to these scores. Historical sampling remains unverified.'
                if english else '[Qwen2-7B](../support/evidence/g-dataset-stream-20261217.md) 在 280540.0 重建十个分歧点，1520640 个分数全部一致。280596.0 和 280619.0 共用 RoPE 缓冲区，十条冻结缓存轨迹的 430189056 个分数均一致。CUDA L2 限于这些分数，历史采样仍未核验。')]
+    lines += ['', '<a id="keye-video-scores"></a>', '',
+              ('[Keye video](../support/evidence/a-keye-vl-1-5-20261219.en.md) passed the prefix assertion in 280731.0 and 280791.0. All 854 parameters and 39 buffers matched, but 2,469,520 scores exceeded tolerance. The first token difference was at step 60.'
+               if english else '[Keye 视频](../support/evidence/a-keye-vl-1-5-20261219.md) 在 280731.0 和 280791.0 通过前缀断言。854 个参数和 39 个缓冲区一致，2469520 个分数超差，第 60 步首次生成不同词元。')]
     lines += ['', '<a id="classification-adapters"></a>', '',
               ('All adapter tensors differed at four shared saved steps for [Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.en.md) and two for [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.en.md). With shared initial values, 280332.0 and 280428.0 measured 5.67% and 2.28% relative gradient error on the first InternVL2 microbatch. Training L2 remains open.'
                if english else '[Qwen2.5](../support/evidence/a-cls-llm-prefetch-fixed-20261209.md) 的四对同步数检查点与 [InternVL2](../support/evidence/a-cls-mllm-prefetch-fixed-20261209.md) 的两对检查点中，每个适配器张量都有差异。共享初值后，280332.0 和 280428.0 的 InternVL2 首批梯度相对误差为 5.67% 和 2.28%。训练 L2 仍待验收。')]
