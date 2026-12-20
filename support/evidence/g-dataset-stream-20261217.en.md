@@ -35,3 +35,13 @@ Across 2,829 positions all 430,189,056 full-vocabulary scores were finite and id
 | 280596.0 Jittor | `f2cb54450bf0b194d497c32e6f2e8ee0bc0990cc0cf7591e049f6d10aab4cc3c` |
 | 280612.0 RoPE | `897c79021144f67c5210a158ff45be718fc9d92e1d971b0a9fcd19090330503a` |
 | 280619.0 Jittor | `c804b79fe29fd11dda568728a06e8ff9f58c6d4c4ea060fd576cab46d89ffafe` |
+
+## Independent generation on the ten prompts
+
+Steps 280874.0 (PyTorch, 130 seconds) and 280890.0 (Jittor, 00:25:32) used GPU 6 on cscg-qh04, one RTX 4090 per step. Each process generated one request at a time from the original ten prompts using Transformers 4.56.2, BF16 SDPA and CUDA seed 42 set once before the first request. Temperature was 0.7, top-p 0.8, top-k 20 and repetition penalty 1.05. All 339 parameters matched. Jittor used the shared 64-value RoPE buffer described above and the [CUDA sampling fix](https://github.com/King-Wood-Shen/jittor/commit/3bf2e26a18699167b98eac8971ea9876dcaf0451).
+
+All 2,999 sampled IDs including EOS matched. Input IDs, masks, positions and cache positions matched step by step. All 456,039,936 FP32 generation scores were finite and equal, with no zero-mask, argmax or backend fallback differences. Both tolerances were 0.01. None of the new native replies exactly reproduced its historical JSONL text. The comparison covers fresh independent generation, with no claim of recovering the old random stream.
+
+Full acceptance combines the original streaming L1 and the paired CUDA L2 on these ten prompts with a shared rotary buffer. This inference case has no backward, training, recovery or performance requirement.
+
+SHA-256 (PyTorch / Jittor JSON) `cfad8b5528aa5cb9e01f9733edf742c840e3c5139bdae61d7bb8e80ba2d87128` / `d66788a7ffa58085f270b6b9391baca6034fba5110555963f92d86a0bb0f90e0`

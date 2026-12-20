@@ -35,3 +35,13 @@ SHA-256 (NPY) `45643f804c3de5d73b090783dd8d00677735cb0f254735263b9eeb181f774676`
 | 280596.0 Jittor | `f2cb54450bf0b194d497c32e6f2e8ee0bc0990cc0cf7591e049f6d10aab4cc3c` |
 | 280612.0 RoPE | `897c79021144f67c5210a158ff45be718fc9d92e1d971b0a9fcd19090330503a` |
 | 280619.0 Jittor | `c804b79fe29fd11dda568728a06e8ff9f58c6d4c4ea060fd576cab46d89ffafe` |
+
+## 十条提示独立生成
+
+280874.0（PyTorch，130 秒）与 280890.0（Jittor，00:25:32）分别使用 cscg-qh04 的单张 RTX 4090 卡 6。两端使用原十条提示逐条独立生成，Transformers 4.56.2、BF16 SDPA，首条之前设置一次 CUDA 种子 42。温度 0.7、top-p 0.8、top-k 20、重复惩罚 1.05。339 个参数一致，候选使用上述共享的 64 个 RoPE 频率及 [CUDA 采样修复](https://github.com/King-Wood-Shen/jittor/commit/3bf2e26a18699167b98eac8971ea9876dcaf0451)。
+
+含 EOS 共 2999 个采样词元全部一致。逐步输入 ID、掩码、位置和缓存位置一致。456039936 个 FP32 生成分数均有限且相同，零值位置和最高分词元无差异，后端回退为零。绝对和相对容差均为 0.01。新原生回复与旧 JSONL 全文相同的有 0 条，本次只验证两端新生成的轨迹，历史随机流未恢复。
+
+完整验收结合原流式入口 L1 和上述共享旋转频率下十条提示独立生成的 CUDA L2。本推理节点无需反向、训练、恢复或性能验收。
+
+SHA-256 (PyTorch / Jittor JSON) `cfad8b5528aa5cb9e01f9733edf742c840e3c5139bdae61d7bb8e80ba2d87128` / `d66788a7ffa58085f270b6b9391baca6034fba5110555963f92d86a0bb0f90e0`
