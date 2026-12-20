@@ -303,7 +303,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_llm.py::test_internlm2` · [复核证据](../support/evidence/e-astra3-internlm2-20261217.md)
 - `tests/test_align/test_template/test_llm.py::test_olmoe` · [复核证据](../support/evidence/e-astra2-olmoe-20261217.md)
 - `tests/train/test_multilabel.py::test_reg_llm` · [复核证据](../support/evidence/e-reg-llm-20261217.md)
-- `tests/deploy/test_logprobs.py::test_lmdeploy` · [复核证据](../support/evidence/a-lmdeploy-20261218.md) · 普通及流式补充对照的 6386688 个全词表分数逐位一致，仍计 L1。
+- `tests/deploy/test_logprobs.py::test_lmdeploy` · [复核证据](../support/evidence/a-lmdeploy-20261218.md)
 - `tests/train/test_sft.py::test_llm_hqq` · [复核证据](../support/evidence/a-hqq-20261218.md)
 - `tests/train/test_sft.py::test_predict_with_generate` · [复核证据](../support/evidence/a-predict-with-generate-20261218.md)
 - `tests/train/test_sft.py::test_llm_bnb` · [复核证据](../support/evidence/a-bnb-20261218.md)
