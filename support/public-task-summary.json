@@ -775,6 +775,10 @@
       {
         "nodeid": "tests/llm/test_template.py::TestTemplate::test_template",
         "evidence": "support/evidence/a-gptq-block1-270496-20261216.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_video.py::test_minicpmv4_5",
+        "evidence": "support/evidence/a-minicpmv4-5-20261219.md"
       }
     ]
   },

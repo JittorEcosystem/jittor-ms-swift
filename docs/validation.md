@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 274 | 166 | 108 | 217 | 106 | 6 | 21 |
+| 634 | 275 | 167 | 108 | 217 | 107 | 6 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -373,6 +373,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra2-minicpmo-image-l2-20261220.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmv4_5` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra2-minicpmv45-l2-20261220.md)
 - `tests/llm/test_template.py::TestTemplate::test_template` · CUDA L2 · [双侧复核证据](../support/evidence/a-gptq-block1-270496-20261216.md)
+- `tests/test_align/test_template/test_video.py::test_minicpmv4_5` · CUDA L2 · [双侧复核证据](../support/evidence/a-minicpmv4-5-20261219.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
   281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。281284.0 和 281288.0 的受控对照中，超差梯度值由 6501 个降至 101 个，零值位置仍相差 53 处。训练 L2 未通过。
 <a id="c-topk4-cuda-20261208"></a>
@@ -607,7 +608,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 217, L2 106, L3 6, L4 21; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 217, L2 107, L3 6, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
