@@ -40,3 +40,11 @@ This check used a LambdaLR container for state only. It did not validate the sch
 | 400 | 2.5151049946307636e-05, 2.5151049946307636e-05 | `edbdf3dabc61d6990e5cd42c5e07448b2f161e6679bc0d5f9ef8b72d8804a844` |
 | 600 | 6.831087073166931e-10, 6.831087073166931e-10 | `171f6044f745344498a8e07d2cc56357b4510da32a5de7a8a156f08fbe95d479` |
 | 601 | 0.0, 0.0 | `9fc41ccc3c4b30d8f2ae7f660afac4f9e83b84383f385aa856d4284dc54f8d60` |
+
+## CUDA random state and cosine schedule replay
+
+Step `283186.0` on cscg-qh04 used one RTX 4090 (GPU 1) for 404 seconds across both rerankers with Jittor `e158a7fdc` and Transformers 4.56.2. All seven archives passed file hash checks. Restoring Python, NumPy and framework CPU and CUDA random states twice per checkpoint reproduced the saved states and the same Python, NumPy and 32-value CUDA samples.
+
+For `277380.0`, the two parameter groups followed the cosine schedule from step 200 through 601 with zero warmup and a base learning rate of 0.0001. Absolute error stayed below 1e-16 at each step. Each interval ended at the next archived learning rate. Only the scheduler advanced. No model training resumed and no backend fallback occurred. L1 remains unchanged.
+
+Combined report SHA-256 `7e8b0f61cdf4cb3bb53a11aeb4131bbc882fe364e722dedace20c71da95eaab6`
