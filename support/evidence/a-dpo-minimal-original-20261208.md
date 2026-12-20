@@ -98,3 +98,56 @@ Step 278832.0 took 24 min 51 s on one RTX 4090 at cscg-qh06. Both backends disab
 Relative error divides the Euclidean norm of the difference by the native norm. All 168 first-step LoRA B gradient tensors differed. Final parameters differed at 4,368,850 of 4,399,104 values. All 336 first moments and 336 second moments differed by saved slot index and shape. Slot-to-name mapping was not independently verified. Training L2 remains open.
 
 比较摘要 / Comparison SHA-256 `b7c985e84a28fa1e779844cccb119091dab3e149929743d038910533a29b84d0`
+
+## CUDA 注意力后端对照 / CUDA attention backends
+
+281017.0 在 cscg-qh06 单张 RTX 4090 上用时 597 秒。复用 278600.0 的原生首层 Q、K、V 和布尔掩码。原生 PyTorch 选择 EFFICIENT_ATTENTION，1591296 个前向值全部复现。候选 [3bf2e26a1](https://github.com/King-Wood-Shen/jittor/commit/3bf2e26a18699167b98eac8971ea9876dcaf0451) 使用 cuDNN，12 个值不同但均在容差内，后端回退为零。上游梯度由种子 42 生成，取正负一。下表绝对与相对容差均为 0.01。
+
+281017.0 used one RTX 4090 on cscg-qh06 for 597 seconds. It reused the native first-layer Q, K, V and Boolean mask from 278600.0. PyTorch selected EFFICIENT_ATTENTION and reproduced all 1,591,296 forward values. The cuDNN candidate at 3bf2e26a1 differed at 12 values, all within tolerance, with zero fallback. The upstream gradient used random signs with seed 42. Both absolute and relative tolerances were 0.01.
+
+| 梯度 / Gradient | 最大绝对误差 / Max absolute error | 超差 / Outside | 零值差异 / Zero mismatches |
+|---|---:|---:|---:|
+| Q | 0.0372314453125 | 91 | 5 |
+| K | 0.03125 | 0 | 0 |
+| V | 0.0625 | 0 | 2 |
+
+281031.0 在同一节点单卡用时 5 秒。仅在 PyTorch 内切换到 cuDNN 9.19，相对原生默认路径的前向和三个梯度的最大差、差异数、超差数和零值差异数均与上表对照相同。未验证差异索引逐一相同。以 CUDA FP64 数学路径舍入至 BF16 为参照，Q 梯度超差数分别为高效注意力 774、cuDNN 588、BF16 数学路径 0。
+
+281034.0 在同一节点单卡用时 30 秒。原生只启用 cuDNN 注意力，复用 278832.0 的候选结果，两端均禁用 BF16 低精度归约。两批输入和初值一致。两步梯度相对误差为 4.58% 和 6.24%，第二步损失分别为 0.731653 和 0.699853。注意力后端选择无法解释全部差异，训练 L2 未通过。
+
+281031.0 took five seconds on one GPU on the same host. Changing PyTorch alone to cuDNN 9.19 reproduced the peak errors and counts of changed, out-of-tolerance and zero-mask values versus its default path for the forward and all three gradients. This does not establish identical mismatch indices. Against CUDA FP64 math rounded to BF16, Q gradient violations numbered 774 for efficient attention, 588 for cuDNN and zero for BF16 math.
+
+281034.0 took 30 seconds on one GPU on that host. It restricted native attention to cuDNN and reused the candidate from 278832.0. Reduced-precision BF16 reduction remained disabled on both sides. Both batches and the initial trainable parameters matched. Relative gradient errors were 4.58% and 6.24%. Second-step losses were 0.731653 and 0.699853. Backend selection alone did not resolve the training L2 discrepancy.
+
+SHA-256 (281017.0 / 281031.0 / 281034.0)
+
+- `fbd5129ced2753c0e972512e62d648bf44c0c66ce1cec6307df130f22ad51449`
+- `0911e068777e2058dc0f43855854421994c1730abbd14832d31b7a242abb0863`
+- `6c86a53253275bae2a532f083d8cab53bb5291a27dcfb2aad03857793ff0fd3c`
+
+## CUDA 无偏置投影与回放 / Biasless CUDA projections and replay
+
+以下各步在 cscg-qh04 各用一张 RTX 4090。281038.0 用留存的首层输入、掩码和重建的 0 到 887 位置进行分段检查。两端均用 cuDNN 注意力并关闭 BF16 低精度归约。旋转编码、注意力输出和两次归一化均相同。门控和上投影分别有 2692 和 2980 个值不同。首层输出有 10528 个不同，含 19 个零值差异。
+
+281045.0 中原生 cuBLAS 拒绝禁止 split-K。281047.0 的两种原生 cuBLASLt 配置均消除门控和上投影差异，下投影仍有 2974 处差异。281049.0 按投影固定输入，候选下投影匹配原生 cuBLAS。281055.0 的探针在前端作用域外检查精度而中止。281067.0 在前端作用域内用经典 cuBLAS 分别对照三份原生输入，三个投影逐值相同。
+
+[75f55355e](https://github.com/King-Wood-Shen/jittor/commit/75f55355e29cfaf6c12dbe6affed5bac83eabff1) 在完整归约的合格 BF16 无偏置线性层支持显式 cuBLAS。自动模式的选择器名称改为 default。281092.0 的首层 18 个检查点全部相同，梯度测试通过，后端切换测试失败。[eb4c0ff26](https://github.com/King-Wood-Shen/jittor/commit/eb4c0ff26559412b7cda10f5a35c0dab76495c10) 修正热调用与图复用选择，281202.0 通过原切换测试，并完成候选两步回放，含编译共 1327 秒。
+
+与 281034.0 的相同初值、相同输入对照，首步梯度相对误差由 4.58% 降到 1.41%，第二步仍为 6.23%。两步最大绝对梯度差为 0.0703125、0.328125，零值位置差异为零。末步损失为 0.731653 对 0.704513。候选无后端回退，训练 L2 未通过。
+
+Each step used one RTX 4090 on cscg-qh04. Step 281038.0 applied the saved first-layer input and mask with reconstructed positions 0 to 887. Both backends used cuDNN attention with reduced-precision BF16 reduction disabled. Rotary embeddings, attention output and both normalizations matched. The gate and up projections differed at 2,692 and 2,980 values. The block output differed at 10,528 values including 19 zero-mask differences.
+
+In 281045.0 native cuBLAS rejected the no-split-K mode. Both native cuBLASLt modes in 281047.0 matched gate and up projections, leaving 2,974 down-projection differences. Step 281049.0 matched the candidate down projection to native cuBLAS on identical input. Step 281055.0 checked precision outside the frontend scope and stopped. Step 281067.0 compared classic cuBLAS on the three fixed native inputs inside the scope and matched all three projections.
+
+Commit 75f55355e supports explicit cuBLAS on eligible full-reduction BF16 biasless Linear calls. The automatic selector now reports default. Step 281092.0 matched all 18 first-layer checks and passed the gradient test but failed the backend switch test. Commit eb4c0ff26 corrected warm dispatch and graph reuse. Step 281202.0 passed the unchanged switch test and completed the two-step candidate replay in 1,327 seconds including compilation.
+
+Compared with 281034.0 on the same initial trainable values and inputs, relative gradient error dropped from 4.58% to 1.41% on step one and remained 6.23% on step two. Peak gradient errors were 0.0703125 and 0.328125 with no zero-mask differences. Final losses were 0.731653 versus 0.704513. The candidate had zero fallback. Training L2 remains open.
+
+SHA-256 (281038.0 / 281047.0 / 281049.0 / 281067.0 / 281092.0 / 281202.0)
+
+- `bbe960f500d8365c78e0e1a8695023109ad3904d6150051008d91cb38d517e21`
+- `419440c6ba81805237bccef7b6adf71eed122125bc678f4842223dc3b90c21a7`
+- `32989007ea1058a79903f812c5624dffcae29f8b1b7cc50551e0638d6b396f5d`
+- `3aa575a719a873e31498b60311353061e0c2e64cd949a9647460451af1654dd6`
+- `ebd2c4f7da08feb0a4048b659ee7f2228f08b290f22e7d5a6cc932bda32821af`
+- `5e01e634445f5f589098c0fb4a351467b1588ea055cf0940f6ef4c86703e9bca`
