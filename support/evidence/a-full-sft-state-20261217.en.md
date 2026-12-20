@@ -36,3 +36,11 @@ Each step used one RTX 4090 on cscg-qh04. Step 281262.0 replayed the 140-token b
 Step 281275.0 separated BLAS selection from split-K. With FP32 reduction, explicit cuBLAS with split-K disabled matched the candidate on all three projections. cuBLASLt with split-K permitted matched the native baseline. In 281282.0 disabling split-K only for native biased linear forwards matched the candidate from 281262.0 at all 41 observations, including all 24 layer outputs. This comparison did not test backward.
 
 SHA-256 (281262.0 / 281262.0 / 281271.0 / 281275.0 / 281282.0) `c68fafba9a4e6d53404dcc570b1f7ae4ba0b08da6224e8d85a4509343af7cd0c` / `e158c07c52d21bde613f8a2ae2f59a6a51fcf82a07b37af61f6d856e9d8c0844` / `2eb25af73c69d4db44e7e743bfa24fc1e95032080027b31a7e80747de2417950` / `5057d70cf86c2e406d7e760ef98fea5ddcad8a4082487a0ff428bf74e9768539` / `d11bac4fac2d857408f9c462e42a68186cfdcad4c2856fc81ec4200395b0f606`
+
+## Training with controlled bias reduction
+
+Steps 281284.0 and 281288.0 used one RTX 4090 each on cscg-qh04 for 27 and 1,030 seconds. Native PyTorch disabled split-K only for the 72 biased linear forwards. Jittor eb4c0ff26 disabled the optional FlashAttention extension. The input batch, denominator, initial parameters and buffers matched. With these settings both training losses were 0.995609224 and token accuracy was 69/93. Evaluation losses were 2.322634 and 2.325166.
+
+At the same absolute and relative tolerances of 0.01, all 14,281,984 logits and 494,032,768 updated parameter values were within tolerance, with matching zero masks. Of the logits, 15,545 differed in value. Of 494,032,768 gradient values, 101 exceeded tolerance and 53 zero positions differed. Peak gradient error was 0.0322265625 and relative L2 error was 1.337%. The candidate had zero fallback. Training L2 remains open.
+
+SHA-256 (281284.0 / 281288.0) `c2b81fcc22f29f828d5f7d1b50c26448d26c13bed7fc55ba3a98ccf7e8cccca6` / `b5d758c702b60eb6b1568a717679e939b3d925f9176d82e1cf157c9805e3b872`

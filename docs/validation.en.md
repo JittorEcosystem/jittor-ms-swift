@@ -372,7 +372,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_sample.py::test_sampling` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-sampling-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra2-minicpmo-image-l2-20261220.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
-  Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. Training L2 remains open with 6,501 gradient values outside tolerance.
+  Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. The initial 6,501 out-of-tolerance gradients fell to 101 in controlled steps 281284.0 and 281288.0, with 53 zero-mask differences. Training L2 remains open.
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
