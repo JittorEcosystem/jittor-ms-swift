@@ -86,8 +86,11 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed |
 | [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed |
 | [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed |
+| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.en.md) | `test_gemma3n` | `282962.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
+
+Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
 [InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.
 

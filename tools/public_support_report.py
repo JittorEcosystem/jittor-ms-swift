@@ -620,6 +620,7 @@ def repaired_templates(lock):
             ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
             ('PaddleOCR-VL-1.5', 'f-astra3-paddleocr-vl15-profile-20261220'),
             ('GLM-OCR', 'f-astra3-glm-ocr-profile-20261220'),
+            ('gemma-3n-E2B-it', 'f-astra3-gemma3n-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -746,6 +747,8 @@ def unit_lines(registry,lock,english):
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
+    lines += ['', ('Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.'
+                  if english else 'Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。')]
     lines += ['', ('[InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.'
                    if english else '[InternVL2.5 图像配置另通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)，362 条记录全部一致，含 67 步 logits。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.'
