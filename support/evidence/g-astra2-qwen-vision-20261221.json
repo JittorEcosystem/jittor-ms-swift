@@ -1,0 +1,42 @@
+{
+  "scope": "CUDA vision replay from the native output of block 1, no L2 credit",
+  "candidate": "283298.0",
+  "device": "1 x RTX 4090 per step",
+  "first_block_tail": [
+    "283107.0",
+    "283111.0"
+  ],
+  "fallback": 0,
+  "script_sha256": "50c9c37f36c20eadfa1b61616a331632ce58ad77730deae602859e58b37f6415",
+  "log_sha256": "304bb7b191dae66e4608f0031c0320c2c5e5e4b0b49bfd7b375c21d89c032204",
+  "models": {
+    "Qwen2.5-VL-3B": {
+      "native": "282539.0",
+      "first_block_output_sha256": "37944c8ce9deb6a789019b2079b661172e12320caa928760dcd12709b8024242",
+      "blocks_replayed": 31,
+      "shape": [
+        729,
+        2048
+      ],
+      "feature_values": 1492992,
+      "unequal": 0,
+      "max_abs": 0,
+      "fp32_bytes_sha256": "90686d2cd4c3eece68b327e4e3deee2fb6bb2afcee5faf9d651aa0c546e1482f",
+      "npy_sha256": "2efeb2b1d27921e994a7ea4c7175f8472ccc5eeed1c6e4d63476208fd28c6a31"
+    },
+    "Qwen2-VL-2B": {
+      "native": "282514.0",
+      "first_block_output_sha256": "1314819a6759ea0081877245c9f883b07d877c099f846ee923187a8afbb34af8",
+      "blocks_replayed": 31,
+      "shape": [
+        729,
+        1536
+      ],
+      "feature_values": 1119744,
+      "unequal": 0,
+      "max_abs": 0,
+      "fp32_bytes_sha256": "f6b28313c8bf4a887c98c8c861b9725e173ac960a2c664d13d6f4977e3464388",
+      "npy_sha256": "dac9ff540772402dd3386b63ddc14989e7a04e990fe4a1f9ded69d22a8bf07f8"
+    }
+  }
+}

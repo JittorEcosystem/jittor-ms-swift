@@ -100,6 +100,10 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 [OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.
 
+<a id="qwen-vl-replay"></a>
+
+On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). Both remain at L1.
+
 <a id="deepseek-vl-response"></a>
 
 [DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. L1 remains unchanged and L2 is open.

@@ -16,3 +16,9 @@ Both used the LMDeploy 0.7.1 PyTorch engine in eager mode, with Transformers 4.4
 Retained failures cover missing dependencies `275485.0`, queue waiting `275521.0` and template selection `275564.0`. The private setup includes qwen_vl_utils 0.0.11, the original model name, deferred multiprocessing annotations, no graph pool in eager mode and propagation of producer failures. Single-image repetition lost the Tensor interface in `275604.0`. Step `275688.0` reproduced the error and verified personal fix `fd634e62e` before reaching a two-dimensional rotary kernel failure. Step `275751.0` verified the original CUDA kernel but reached the 380-second model timeout. Step `275807.0` used an 840-second outer model limit and took 16 minutes 03 seconds including compilation. This checks reply equality within each environment only. Cross-environment numerical parity, answer quality, performance and default installation remain unverified.
 
 Execution receipt SHA-256 `5e869e99ac044ac2519dbf235a2e0618324b7ec395cbfcef3b60ff9fb93380d8`, vision trace SHA-256 `1f841d69b64c109234a4f0267d9bec3b641e0090e65dbfa9c4cd37100df3eb0f`.
+
+## Segmented vision comparison
+
+Native `283107.0` and candidate `283111.0` matched at seven checkpoints in the second half of block 1. On one RTX 4090, Jittor step `283298.0` used that native block output and verified rotary embeddings to replay blocks 2 through 32 and the merger. The replay used the 1280-wide BF16 LayerNorm from personal branch commit 5709a03fe and full attention in every block.
+
+The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,119,744 BF16 values byte for byte after conversion to FP32 against native `282514.0`, with zero backend fallbacks. Earlier job `283198` exited at the storage check before any compute step. The replay leaves continuous end-to-end inference and language model scores unverified. L1 is unchanged.

@@ -16,3 +16,9 @@ Candidate `275963.0` mixed CPU and CUDA storage when concatenating window bounda
 Jittor supplied the Torch interface and Triton 3.1 CUDA bridge. The private setup avoided graph pools in eager mode and propagated producer exceptions. Both vision forwards used Jittor BF16 inputs [2916,1176] and outputs [729,2048] on cuda:0. The trace recorded 130 model forward returns. All 532 source digests stayed unchanged. Fallback counters were zero before, after and at both vision observations. Sampled memory peaked at 22170 MiB native and 21708 MiB candidate.
 
 Only within-environment reply equality was verified. Cross-framework numerical parity, quality, performance and default setup remain unverified. Execution receipt SHA-256 `88f87e1b23704fd6c2373942784a03ec3d837a577db7406b43656ab78831fa38`, vision trace SHA-256 `77acc266a3b13d703a36fc58b13edc37afa08c7cb2d7a3cea16a4ff73cc0228d`.
+
+## Segmented vision comparison
+
+Native `283107.0` and candidate `283111.0` matched at seven checkpoints in the second half of block 1. On one RTX 4090, Jittor step `283298.0` used that native block output and verified rotary embeddings to replay blocks 2 through 32 and the merger. Triton 3.1 compiled RMSNorm with the observed 16-byte pointer alignment. Blocks 8, 16, 24 and 32 used full attention. The other replayed blocks used 49 windows each.
+
+The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,492,992 BF16 values byte for byte after conversion to FP32 against native `282539.0`, with zero backend fallbacks. Earlier job `283198` exited at the storage check before any compute step. The replay leaves continuous end-to-end inference and language model scores unverified. L1 is unchanged.
