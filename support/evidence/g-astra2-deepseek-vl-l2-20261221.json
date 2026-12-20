@@ -106,5 +106,106 @@
     "281673.0",
     "283191.0"
   ],
-  "vision_trace_sha256": "df30893e71f949eed9b6da9edd3bf2b0767382a82b347bda23ab0ca76b5b210f"
+  "vision_trace_sha256": "df30893e71f949eed9b6da9edd3bf2b0767382a82b347bda23ab0ca76b5b210f",
+  "repeated_request": {
+    "step": "283779.0",
+    "state": "FAILED",
+    "exit": "1:0",
+    "same_gpu": true,
+    "native_verified_replies": 7,
+    "candidate_verified_replies": 1,
+    "failed_at": "candidate warmup 2, answer equality and positive elapsed guard",
+    "l4_accepted": false,
+    "algorithm_columns": [
+      "cin",
+      "cout",
+      "id",
+      "split_k"
+    ],
+    "choices_by_request": [
+      [
+        [
+          "1024",
+          "3072",
+          "5",
+          "1"
+        ],
+        [
+          "1024",
+          "1024",
+          "21",
+          "2"
+        ],
+        [
+          "1024",
+          "4096",
+          "30",
+          "1"
+        ],
+        [
+          "4096",
+          "1024",
+          "30",
+          "3"
+        ],
+        [
+          "1024",
+          "2048",
+          "21",
+          "2"
+        ],
+        [
+          "2048",
+          "2048",
+          "21",
+          "3"
+        ]
+      ],
+      [
+        [
+          "1024",
+          "3072",
+          "21",
+          "1"
+        ],
+        [
+          "1024",
+          "1024",
+          "6",
+          "1"
+        ],
+        [
+          "1024",
+          "4096",
+          "21",
+          "1"
+        ],
+        [
+          "4096",
+          "1024",
+          "6",
+          "1"
+        ],
+        [
+          "1024",
+          "2048",
+          "21",
+          "1"
+        ],
+        [
+          "2048",
+          "2048",
+          "21",
+          "1"
+        ]
+      ]
+    ],
+    "sha256": {
+      "283779-accounting.psv": "9867e399e2766a8e34039a7d4e3ac181799706afa89b500756ab2e3068f0bf61",
+      "283779/native/raw.log": "d19e861282e982d3caf81954b7cf3ea3197366666c5ae47792312cf5b34f8fb8",
+      "283779/candidate/raw.log": "c48e2ca99f265e03584a49014302266879b52210e4a6fae37a78c3a05bfb0438",
+      "283779/candidate/vision.jsonl": "0e86fa9f8e91630e58de29f82c8d788885e01cceb41aaafcab56e4a07aa84365",
+      "perf38c.py": "9daae0fecbaead52929e96ce88b0c0be9fad8c35d6ee8c925f6975c5c9675e76"
+    }
+  }
 }

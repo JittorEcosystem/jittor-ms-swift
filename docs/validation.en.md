@@ -106,7 +106,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="deepseek-vl-response"></a>
 
-[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. Native 283262.0 and candidate 283669.0 matched all 171 TurboMind imports and 6,656,000 scores. The fixed image request passed L2. L4 is open.
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. Native 283262.0 and candidate 283669.0 matched all 171 TurboMind imports and 6,656,000 scores. L2 covers one image request. Repeated-request step 283779.0 failed during the second candidate warmup. L4 is open.
 
 <a id="gsm8k-paired"></a>
 
