@@ -71,7 +71,8 @@
         "tests/train/test_sdar_loss.py::test_metrics_keys_present",
         "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference",
         "tests/llm/test_custom.py::TestCustom::test_custom_model",
-        "tests/train/test_sample.py::test_sampling"
+        "tests/train/test_sample.py::test_sampling",
+        "tests/llm/test_template.py::TestTemplate::test_template"
       ]
     },
     "B": {
