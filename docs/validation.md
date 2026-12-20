@@ -83,6 +83,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 | [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md) | `test_internvl2_phi3` | `279445.0` | 通过 |
 | [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) | `test_got_ocr_hf` | `280049.0` | 通过 |
 | [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) | `test_ovis_ocr2` | `280810.0` | 通过 |
+| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 |
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 

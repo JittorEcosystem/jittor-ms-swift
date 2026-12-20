@@ -83,6 +83,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) | `test_internvl2_phi3` | `279445.0` | Passed |
 | [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) | `test_got_ocr_hf` | `280049.0` | Passed |
 | [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed |
+| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 

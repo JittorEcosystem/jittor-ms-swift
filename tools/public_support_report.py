@@ -617,6 +617,7 @@ def repaired_templates(lock):
             ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
             ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
             ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
+            ('paligemma2-3b-ft-docci-448', 'f-astra3-paligemma2-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
