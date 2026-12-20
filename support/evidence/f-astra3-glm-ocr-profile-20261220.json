@@ -1,0 +1,80 @@
+{
+  "node_id": "tests/test_align/test_template/test_vision.py::test_glm_ocr",
+  "model": "ZhipuAI/GLM-OCR",
+  "upstream_commit": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "baseline_accepted": false,
+  "native": {
+    "step": "281890.0",
+    "host": "cscg-qh06",
+    "uuid": "GPU-6fd1a026-ac64-eea5-bf24-8f267ef29efa",
+    "elapsed": "00:00:31",
+    "sampled_peak_mib": 2980,
+    "transformers": "5.1.0",
+    "torch": "2.13.0+cu130",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "d59244b71518e9df91ac8437ccb34fce852c2c07",
+    "manifest_sha256": "bd01099f589e1ac68ba7836468a41af35f67327141b23f2a7b95d117ca1b4d0d",
+    "files_verified": 8,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "97400d843999c9a648ecb11dc2b3eb055162d65d953116a1d8f6968cee21f27a",
+      "junit.xml": "5cde069e57fff606521478cceba6106993d8bd142a2c516ae8863d7b23dd4709",
+      "receipt.json": "983cbf58639bfe64fa253cde984dd10065c1427fce461356e2e0806397e5cbfd",
+      "received.json": "b0894964af8eb4438fc431f5deac39fa04048e300e9c27369567fa957b40f48c",
+      "step": "8fc4e6efce25a4b5f2d5fb59f983779735e4c89b0707dcfcb44459cd3137eead",
+      "acct": "c16619cc67639a828cd80075380ed1b6f443702b592143dd55f8bcf54f44d06b",
+      "layers.jsonl": "7f46ec4d50e2ff54e263eb68559486d9492772f8af7e7f6e2e9c0d790fbededc"
+    }
+  },
+  "jittor": {
+    "step": "282807.0",
+    "host": "cscg-qh04",
+    "uuid": "GPU-bc6be0a8-1baf-e4b1-738f-316f3e6754e9",
+    "elapsed": "00:04:38",
+    "sampled_peak_mib": 2930,
+    "transformers": "5.1.0",
+    "torch": "2.0.2",
+    "allocated_gpu_count": 1,
+    "hardware": "NVIDIA GeForce RTX 4090",
+    "test_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+    "model_revision": "d59244b71518e9df91ac8437ccb34fce852c2c07",
+    "manifest_sha256": "bd01099f589e1ac68ba7836468a41af35f67327141b23f2a7b95d117ca1b4d0d",
+    "files_verified": 8,
+    "media": [
+      [
+        "http://modelscope-open.oss-cn-hangzhou.aliyuncs.com/images/ocr.png",
+        "a97f145cb72209768efafc67d894531f7494d91a34752b9c2856f191085b8a69"
+      ]
+    ],
+    "hashes": {
+      "raw.log": "d06b5ec3795d9e4dbf967a0117bb07764efa7f18dfcb1bdab106f6676687d08b",
+      "junit.xml": "e068e1fcaf962798a862ed594fc403e4aeab99c878a98dc6f7a8408f212ddeef",
+      "receipt.json": "3995d9aeb92c74ea54b4cce6bc1463eb9c3db957b5443f81f6f744e5150a404a",
+      "received.json": "2307ed04af2518b16343e13da359b6a7764e84db38b34cc6d62e14a144157183",
+      "step": "0d5f1407e406ab6ec07e1088e946b791674e584f69bfa5c858ef9ae73caeeb01",
+      "acct": "d54907155ea2be613ea2701c69a26a04aed9479bfac4a8c53353832fdf8ef7c7"
+    },
+    "fallback_before": 0,
+    "fallback_after": 0,
+    "framework_source_commit": "fe4720272f86d020f37cfa4b1204bccb90b36578"
+  },
+  "prior_raw_log_sha256": {
+    "281878.0": "92399ba98f2b6120edf7600d3a9747c2f8a47a2e6115afffd03c8cb00d68682f",
+    "281885.0": "37af29bb9122b7c626f463e72affb876e49b6a8af60b02eed6f77cd423149671",
+    "281901.0": "d3f99d818336936dc3de5313960461e644950d383cf86ad71b55c03ff48fe9d1",
+    "281907.0": "d3ff1647744d5ce8a9553e040b2d5dfbd9ec5a6fe217124da2066185f64933dd",
+    "282488.0": "254af400b17151262c1d38cace7ea38f931643d458d989b87e6d731775e3b5c3",
+    "282561.0": "50b555d0d2c45213b3b9228e653ef3481965d50bb0d01af8a74e86f64275f91f",
+    "282667.0": "839a64cbc40622d40b0aee324efc5f8079220658d37264306390c7468d5d6ff5",
+    "282713.0": "9a172a1005fc45d3a1f3299ddb55c03bfa824e30d9afd94ff634607ca12d1790",
+    "282792.0": "b79b55cb184764baa337f4cfdc9d7b2b19a06abab16110b4601b71d1120ed37b"
+  },
+  "scope": "Original CUDA assertion under a separate environment profile. No cross-backend logits claim."
+}

@@ -85,6 +85,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 | [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) | `test_ovis_ocr2` | `280810.0` | Passed |
 | [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.en.md) | `test_paligemma2` | `281915.0` | Passed |
 | [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.en.md) | `test_paddle_ocr_1_5` | `282659.0` | Passed |
+| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.en.md) | `test_glm_ocr` | `282807.0` | Passed |
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
