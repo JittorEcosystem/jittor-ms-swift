@@ -22,3 +22,9 @@ Execution receipt SHA-256 `5e869e99ac044ac2519dbf235a2e0618324b7ec395cbfcef3b60f
 Native `283107.0` and candidate `283111.0` matched at seven checkpoints in the second half of block 1. On one RTX 4090, Jittor step `283298.0` used that native block output and verified rotary embeddings to replay blocks 2 through 32 and the merger. The replay used the 1280-wide BF16 LayerNorm from personal branch commit 5709a03fe and full attention in every block.
 
 The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,119,744 BF16 values byte for byte after conversion to FP32 against native `282514.0`, with zero backend fallbacks. Earlier job `283198` exited at the storage check before any compute step. The replay leaves continuous end-to-end inference and language model scores unverified. L1 is unchanged.
+
+## Continuous image question answering
+
+Native `282514.0` and [candidate](https://github.com/King-Wood-Shen/jittor/commit/1c5326234abce6d0443cbf0e8df75a52126fcaae) `283400.0` each called the original `_infer_image` on one RTX 4090. The candidate used cuBLAS 12.4.5.8 and cuDNN 9.19 and ran continuously from the image with zero backend fallbacks. Both steps exited successfully. LMDeploy reported pending asynchronous tasks at shutdown.
+
+The [stepwise comparison](g-astra2-qwen2-vl-continuous-20261221.json) covers 754 prompt IDs and 76 full vocabulary rows. Image inputs, final vision features, input IDs at each step, all row argmax IDs and the final answer matched. Of 11,547,136 scores, 8,810,940 differed with a maximum absolute difference of 0.25. The original L1 result stands. L2 remains open.
