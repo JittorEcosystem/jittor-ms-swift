@@ -453,7 +453,7 @@ def support(registry,titles,lock,english):
     profile_label = (f'CUDA functional passes with fixes: {count} (separate)' if english
                      else f'CUDA 修复配置功能通过 {count} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
-    guard_label = 'Guard last-token L2' if english else 'Guard 末位 L2'
+    guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
     sft_pair_label = 'SFT shared-weight logits' if english else 'SFT 共享权重末位对照'
     cuda_cell += f'<br>[{sft_pair_label}]({validation}#sft-paired-logits)'
@@ -808,8 +808,8 @@ def unit_lines(registry,lock,english):
                '278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。')]
     lines += ['', '<a id="guard-logits"></a>', '', ('[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.en.md) passed L2 in 278107.0 on one RTX 4090 with the repaired configuration. All 151,936 last-token logits matched 241899.0 bit for bit. Earlier L1 and limited L4 records stand separately. Pinned counts are unchanged.'
                   if english else '[Qwen3Guard](../support/evidence/a-qwen3guard-splitkv-20261219.md) 的单卡修复配置在 278107.0 通过 L2。原提示末位的 151,936 个值与 241899.0 逐位一致。沿用既有 L1 和限定 L4，固定版计数不变。')]
-    lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.en.md) matched all 151,936 last-token logits from 241928.0 in 278131.0. The physical GPU indices differed. The same-card check failed and the parent job remains FAILED 1:0.'
-                  if english else '[YuFeng-XGuard](../support/evidence/a-yufeng-splitkv-20261219.md) 在 278131.0 的 151,936 个末位值与 241928.0 逐位一致。两次分配的物理卡号不同，同卡比较失败，父作业保留 FAILED 1:0。')]
+    lines += ['', ('[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.en.md) passed the original same-card L2 comparison in 280946.0. All 151,936 last-token logits matched 241928.0 exactly. The repaired profile leaves the pinned counts unchanged.'
+                  if english else '[YuFeng-XGuard](../support/evidence/a-yufeng-same-card-20261220.md) 在 280946.0 通过原同卡 L2 比较。末位 151,936 个值与 241928.0 逐位一致。修复配置单列，固定版计数不变。')]
     lines += ['', '<a id="ovisocr2-vision"></a>', '',
               ('[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.en.md) passed the full-text assertion in 280211.0. All 29 visual checkpoints matched. First-step logits exceeded tolerance. L1 counts once.'
                if english else '[OvisOCR2](../support/evidence/f-astra3-ovisocr2-profile-20261220.md) 在 280211.0 通过全文断言，29 个视觉检查点全等，首步 logits 仍超差。沿用已有 L1 计数。')]

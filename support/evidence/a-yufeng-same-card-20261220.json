@@ -1,0 +1,166 @@
+{
+  "node_id": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "native_step": "241928.0",
+  "jittor_commit": "873ab3b9233c7f7f5d8477455c156e916116dd43",
+  "flash_attention": "060c9188beec3a8b62b33a3bfa6d5d2d44975fab",
+  "transformers": "4.56.2",
+  "candidate_step": "280946.0",
+  "host": "cscg-qh04",
+  "gpu": "1 x RTX 4090",
+  "accounting": [
+    "280946|a2l2-ysame|COMPLETED|0:0|cscg-qh04|billing=8,cpu=8,gres/gpu=1,mem=48G,node=1|00:00:23|2026-12-20T09:46:04|2026-12-20T09:46:27",
+    "280946.0|bash|COMPLETED|0:0|cscg-qh04|cpu=8,gres/gpu=1,mem=48G,node=1|00:00:21|2026-12-20T09:46:05|2026-12-20T09:46:26"
+  ],
+  "comparison": {
+    "atol": 0.01,
+    "elements": 151936,
+    "input_ids_sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+    "kind": "exact_guard_same_input_last_token_raw_logit_parity",
+    "max_abs_error": 0.0,
+    "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+    "over_tolerance": 0,
+    "passed": true,
+    "physical_gpu": "0",
+    "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+    "rtol": 0.01,
+    "shape": [
+      1,
+      151936
+    ]
+  },
+  "scope": "Repaired same-card last-token L2 only",
+  "baseline_accepted": false,
+  "native": {
+    "attention_mask_sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+    "backend": "native_torch",
+    "input_ids_sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+    "input_ids_shape": [
+      1,
+      315
+    ],
+    "input_tensors": {
+      "attention_mask": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+        "shape": [
+          1,
+          315
+        ]
+      },
+      "input_ids": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+        "shape": [
+          1,
+          315
+        ]
+      }
+    },
+    "kind": "exact_original_prompt_last_token_raw_logits",
+    "logits_dtype": "float32",
+    "logits_sha256": "14bddf814c80f117cdbf07e4044fbf6b467ea8be5e671925572b79c86b40af0a",
+    "logits_shape": [
+      1,
+      151936
+    ],
+    "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+    "parameter_devices": {
+      "cuda:0": 310
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 310
+    },
+    "physical_gpu": "0",
+    "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+    "source": "ff512877",
+    "weight_sha256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27"
+  },
+  "candidate": {
+    "attention_mask_sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+    "backend": "jittor",
+    "input_ids_sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+    "input_ids_shape": [
+      1,
+      315
+    ],
+    "input_tensors": {
+      "attention_mask": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "5decc314ad2255c4aee3c947b688edb29815bdbb87cec7d40d3682cd1d74cbb7",
+        "shape": [
+          1,
+          315
+        ]
+      },
+      "input_ids": {
+        "device": "cuda:0",
+        "dtype": "int64",
+        "sha256": "ccfc359cb173108cfac94c51384b0932a93cb29148197f23c6ff769aa91408e2",
+        "shape": [
+          1,
+          315
+        ]
+      }
+    },
+    "jittor_fallback_after": 0,
+    "jittor_fallback_before": 0,
+    "kind": "exact_original_prompt_last_token_raw_logits",
+    "logits_dtype": "float32",
+    "logits_sha256": "14bddf814c80f117cdbf07e4044fbf6b467ea8be5e671925572b79c86b40af0a",
+    "logits_shape": [
+      1,
+      151936
+    ],
+    "model_id": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+    "parameter_devices": {
+      "cuda:0": 310
+    },
+    "parameter_dtypes": {
+      "torch.bfloat16": 310
+    },
+    "physical_gpu": "0",
+    "revision": "4ada15b0040e07eb63424b714690e210f6c2ece6",
+    "source": "ff512877",
+    "weight_sha256": "957afd92a5896c43bba39a98a7111a7215d4702ec693a574268c8a1b517a6a27"
+  },
+  "flash_hits": 28,
+  "sha256": {
+    "280399/compiled.sha256": "2abd64694f87f46ac7388544ac4a9c880eab2c644590089d5831140b384b3f6d",
+    "280946/allocation.txt": "cbf4f5d0e0c20853766be7ba709806c85816e51d4adaf1bcaebb7469903a72f8",
+    "280946/cache-end": "899be89a6af7896feec5551f30bb599c6e93370a18293cc825633f3b7ff3cca9",
+    "280946/cache-size": "1110556316c5ff219ff3fbc67176e170f297d2c3160014fbbb43ba2cbd1a79ae",
+    "280946/cache-start": "1523dc3749ec7d01549d733f3301b400624f535c3be0d50e3bfadc351b7a0a40",
+    "280946/candidate-report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "280946/candidate-report.json": "4d17dd5a0bb6b6a59a6de8eac62fcaaa784c4134e66eca188bd995a982e31a42",
+    "280946/candidate-report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "280946/candidate-report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "280946/candidate-yufeng-gate.json": "deabd84c5b99472ec2326db6e3b1c56be1a1b581664ddb32cbc54281ebe7f4bd",
+    "280946/candidate-yufeng-isolation": "c46449b2bc4ec56567f98a101de7395f57b32b0f7a4f3a3dccf2b32784c6bd9f",
+    "280946/candidate-yufeng-placement": "36039335094e01639067f7bf70e7ce3c744cb4bb0a93162a79b019bdd5ec3196",
+    "280946/candidate-yufeng-preload.log": "9403e488f22579b3cb6b2cfae882b5331de12ae6717776d748c4cd19e458c4af",
+    "280946/candidate-yufeng.log": "f9a8febc3bd885df1532f294c2865f2c1075a36ee2a52f2f751fecade937eab8",
+    "280946/comparison.json": "b1cc4f05a65ca58e255652cba8359e82ec7fc890ae39420a7d3c6d0888cbbd0e",
+    "280946/comparison.log": "5e05c31c8ccd1480c583893065f0ecd60c5eec62a144865adee26e053cb65bea",
+    "280946/flash.json": "729cc961557feffccbd6cd5e5b8aa338ee73767b4f965d1a3781dd95f154b60a",
+    "280946/gpu.json": "466a3cb9e4867164fd8c3b2f13af4eac3634884da058479de18cdae94c8ce3e8",
+    "280946/native-report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "280946/native-report.json": "c9cd5f0631aea811f60a0a07e7fb7f4a84181f4c4323ad2de959c79c6076e7e4",
+    "280946/native-report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "280946/native-report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "280946/report.ids.npy": "e06de932a9c925ef46d8c0591a7f36f7f245b55e05574fae7d9bade5cbefa5eb",
+    "280946/report.json": "4d17dd5a0bb6b6a59a6de8eac62fcaaa784c4134e66eca188bd995a982e31a42",
+    "280946/report.logits.npy": "92a8b9ba0dd31132a5aa753d0f92ff3aabe3ebe59d5d6df0d9d2a76d8b5ce822",
+    "280946/report.mask.npy": "3b7d11a1c8714f94bcbe5770dbecb501c9af8ba512f904d33ebf1ba3a26d23e2",
+    "280946/storage.txt": "1b633ec076201e0228f8081566df1c6c69e6ce827293d1af85cd151f80ff4a76",
+    "280946-accounting.psv": "7617f08c0db4bb1596de2da5512d432034121d8620386e9cdaf8242575caa01d",
+    "280946.batch.log": "8b69b3ec41008a1776b3063144f0c6c8726b7ee86deb34258b00eebe8a1db538",
+    "split1/code.sha256": "ec5e381d4df3852f1f79d84237111be2b1adf9802f0755fc813e54565942ae5f",
+    "ysame2/paired.sbatch": "0e18a81504969e719528a48072a0adb58f2ffd9827d39616eddfc1eda83884ad",
+    "ysame2/submitted": "9e2ecba342d45aebdc1332168d84f8c4ce3356f2ef76b5da0fc3df44471eb1aa",
+    "ysame2/verified.sha256": "5e7e75943e10752f2e5a05e564a060af443f371662b8c3c26670efaae6e54839"
+  }
+}
