@@ -612,6 +612,7 @@ def repaired_templates(lock):
             ('InternVL2_5-1B-MPO (image)', 'f-astra3-internvl25-mpo-image-profile-20261219'),
             ('Mini-InternVL-Chat-4B-V1-5', 'f-astra3-mini-internvl4b-phi3-profile-20261220'),
             ('GOT-OCR HF', 'f-astra3-got-ocr-l2-profile-20261220'),
+            ('OvisOCR2', 'f-astra3-ovisocr2-l2-profile-20261220'),
     ]:
         record = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
         run = record['jittor']
@@ -744,6 +745,8 @@ def unit_lines(registry,lock,english):
                    if english else '[Mini-InternVL 4B Phi-3 配置另通过 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md)，274 步完整分数与归档原生阶段逐值一致。')]
     lines += ['', ('[GOT-OCR HF L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.en.md) passed in 280049.0. All 145 arrays match exactly, including 128 logits arrays.'
                    if english else '[GOT-OCR HF 独立配置 L2](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) 在 280049.0 通过，145 份数组逐位一致，含 128 步 logits。')]
+    lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
+                   if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
               ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
                if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
