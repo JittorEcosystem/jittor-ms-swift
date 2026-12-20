@@ -22,3 +22,7 @@ Only within-environment reply equality was verified. Cross-framework numerical p
 Native `283107.0` and candidate `283111.0` matched at seven checkpoints in the second half of block 1. On one RTX 4090, Jittor step `283298.0` used that native block output and verified rotary embeddings to replay blocks 2 through 32 and the merger. Triton 3.1 compiled RMSNorm with the observed 16-byte pointer alignment. Blocks 8, 16, 24 and 32 used full attention. The other replayed blocks used 49 windows each.
 
 The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,492,992 BF16 values byte for byte after conversion to FP32 against native `282539.0`, with zero backend fallbacks. Earlier job `283198` exited at the storage check before any compute step. The replay leaves continuous end-to-end inference and language model scores unverified. L1 is unchanged.
+
+## First language block
+
+Native step 283538.0 and candidate step 283551.0 each used one RTX 4090. Both reconstructed 754 input positions including 729 image features. Input and parameter hashes matched. The isolated probe supplied Triton 3.1 compilation attributes after checking 16-byte alignment of input, weight and output pointers. Both candidate runs matched native RMSNorm and QKV. [Array hashes and differences](g-astra2-qwen-language-20261221.json) cover this layer only. Full inference with these attributes remains unverified.

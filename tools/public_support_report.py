@@ -483,7 +483,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{quant_label}]({validation}#quantized-adapter-logits)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
-    qvl_label = 'Qwen-VL vision and generation checks' if english else 'Qwen-VL 视觉与生成对照'
+    qvl_label = 'Qwen-VL vision, language and generation checks' if english else 'Qwen-VL 视觉、语言首层与生成对照'
     cuda_cell += f'<br>[{qvl_label}]({validation}#qwen-vl-replay)'
     ds_label = 'DeepSeek-VL response and vision checks' if english else 'DeepSeek-VL 回答与视觉对照'
     omni_label = 'Omni component comparisons' if english else 'Omni 组件对照'
@@ -760,8 +760,8 @@ def unit_lines(registry,lock,english):
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
                    if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="qwen-vl-replay"></a>', '',
-              ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Full vocabulary scores differed. Both remain at L1.'
-               if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数仍有差异。两项保留 L1。')]
+              ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Full vocabulary scores differed. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Both remain at L1.'
+               if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数仍有差异。首层独立回放 283551.0 向 Triton 传入已核实的对齐属性后，Qwen2-VL 的 1 个 RMSNorm 差异和 8 个 QKV 差异均消失。两项保留 L1。')]
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
               ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. L1 remains unchanged and L2 is open.'
                if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。保留 L1，L2 待验证。')]

@@ -28,3 +28,7 @@ The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,119,7
 Native `282514.0` and [candidate](https://github.com/King-Wood-Shen/jittor/commit/1c5326234abce6d0443cbf0e8df75a52126fcaae) `283400.0` each called the original `_infer_image` on one RTX 4090. The candidate used cuBLAS 12.4.5.8 and cuDNN 9.19 and ran continuously from the image with zero backend fallbacks. Both steps exited successfully. LMDeploy reported pending asynchronous tasks at shutdown.
 
 The [stepwise comparison](g-astra2-qwen2-vl-continuous-20261221.json) covers 754 prompt IDs and 76 full vocabulary rows. Image inputs, final vision features, input IDs at each step, all row argmax IDs and the final answer matched. Of 11,547,136 scores, 8,810,940 differed with a maximum absolute difference of 0.25. The original L1 result stands. L2 remains open.
+
+## First language block
+
+Native step 283538.0 and candidate step 283551.0 each used one RTX 4090. Both reconstructed 754 input positions including 729 image features. Input and parameter hashes matched. The isolated probe supplied Triton 3.1 compilation attributes after checking 16-byte alignment of input, weight and output pointers. The default bridge differed at one RMSNorm value and eight QKV values. The aligned replay matched both arrays bit for bit. [Array hashes and differences](g-astra2-qwen-language-20261221.json) cover this layer only. Full inference with these attributes remains unverified.
