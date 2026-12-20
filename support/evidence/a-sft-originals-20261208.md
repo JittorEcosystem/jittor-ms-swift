@@ -121,3 +121,13 @@ Each step used one RTX 4090 on cscg-qh04. Step 283075.0 captured the native outp
 [Jittor 4f3f40103](https://github.com/King-Wood-Shen/jittor/commit/4f3f401036d0ee0ee274f33ec8984df4013a7c08) preserves the batch dimension for these slices in biasless BF16 linear layers with frozen weights. Step 283220.0 took 474 seconds and passed the targeted regression. The replay matched both the forward result and input gradient bit for bit with zero backend fallbacks. Accumulated gradients across four microbatches still require verification. Training L2 remains open.
 
 SHA-256 (283220.0) `4fec14a7bde310938e9515649742cc61b5b19cbb4e488c63f2f14acdfc572c31`
+
+## 首个微批次的 LoRA B 梯度
+
+原生 282953.0 和 Jittor 283316.0 各用一张 RTX 4090。候选使用 4f3f40103，在 cscg-qh04 上运行 1004 秒。336 份初始参数与输入摘要一致。第 23 层 up_proj 和 q_proj 的 LoRA B 输入、输出梯度和权重梯度共六份张量逐位一致，后端回退为零。首个微批次损失分别为 0.7846783996 和 0.7846784592。此处未验证四个微批次的累计梯度。
+
+## LoRA B gradients on the first microbatch
+
+Native step 282953.0 and Jittor step 283316.0 each used one RTX 4090. The candidate ran commit 4f3f40103 on cscg-qh04 for 1,004 seconds. The inputs and all 336 initial parameter digests matched. For the LoRA B modules of layer 23 up_proj and q_proj, the inputs, output gradients and weight gradients matched bit for bit across all six tensors with zero backend fallbacks. The first microbatch losses were 0.7846783996 and 0.7846784592 respectively. This check did not cover accumulation across four microbatches.
+
+SHA-256 (283316.0) `13a7d1ce6bdcc03f19de29c076d1242bda8202a5c683be7075b048f294c973dc`
