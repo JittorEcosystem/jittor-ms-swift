@@ -93,3 +93,17 @@ Step 279026.0 took 18 min 40 s on one RTX 4090 at cscg-qh04. All 22 CUDA regress
 
 - `8113ae728d7b9701a78df4f410eedaf610584450e3c33ef59d3b42e79a2d0993`
 - `3faa9a53eb5a0688433448e3913740b6633f3d033ec318730f49b6f07f5b9eb1`
+
+## 模板首轮归约对照
+
+281320.0 与 281322.0 在 cscg-qh04 各用一张 RTX 4090，分别运行 21 和 1099 秒。两端使用显式 cuBLAS 和 BF16 完整归约，原生选择 cuDNN 注意力，72 个带偏置线性层前向禁用 split-K。候选 eb4c0ff26 关闭可选 FlashAttention 扩展。原测试在首次裁剪与优化器更新前停止采集，未重复原例验收。
+
+336 个可训练张量初值及四个微批次输入相同，分母均为 233，CUDA 随机计数均从 0 逐批增加 672 至 2688。微批次返回损失的最大绝对差为 1.20e-7 以内。梯度范数分别为 7.850386 和 7.858080，相对二范数误差 1.184%，最大绝对差 0.00537109375。绝对和相对容差均为 0.01 时无超差值，132 个张量中仍有 905 处零值位置不同，其中 434 处仅原生为零。候选零回退。训练 L2 未通过。
+
+## Template gradient accumulation under controlled reduction
+
+Steps 281320.0 and 281322.0 each used one RTX 4090 on cscg-qh04 for 21 and 1,099 seconds. Both used explicit cuBLAS and full BF16 reduction. Native PyTorch selected cuDNN attention and disabled split-K for 72 biased linear forwards. Candidate eb4c0ff26 disabled the optional FlashAttention extension. Capture stopped before the first clipping and optimizer update. The original test pass was reused.
+
+All 336 initial trainable tensors and four input microbatches matched. Both denominators were 233 and CUDA RNG offsets advanced by 672 per microbatch from 0 to 2,688. Returned training losses differed by at most 1.20e-7. Gradient norms were 7.850386 and 7.858080. Relative L2 error was 1.184% with a maximum absolute difference of 0.00537109375. No gradient exceeded the 0.01 absolute and relative tolerances. Zero masks differed at 905 positions in 132 tensors, including 434 zeros unique to the native side. The candidate had zero fallback. Training L2 remains open.
+
+SHA-256 (281322.0) `a8417b98116056d2341acf53c6681c1217e1770fa4b87fc028380808bc29f470`
