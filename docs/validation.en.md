@@ -110,7 +110,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 [DPO adapter checks](../support/evidence/a-dpo-minimal-original-20261208.md#dpo-frozen) used native arrays saved before timeout in 278360.0 and candidate step 278390.0. All 303,872 logits matched across backends with each adapter held fixed. With matching inputs and initial trainable values, steps 278559.0 and 278562.0 differed on all 168 first-step LoRA B gradient tensors. Step 278682.0 matched all 1,966,080 zero-gradient LoRA A decay values after repair. With reduced-precision BF16 reduction disabled on both sides, 278738.0 matched all first-layer Q, K and V projection values with bias. In the two-step replay 278832.0, relative gradient errors were 4.69% and 6.40%. Training L2 remains open.
 
-[Llama 3.1](../support/evidence/a-llama3-20261218.en.md) matched all 40,015,872 scores in 280643.0. CUDA L2 covers the two recorded paths only.
+[Llama 3.1](../support/evidence/a-llama3-20261218.en.md) matched all 40,015,872 scores in 280643.0. 280869.0 matched all 312 sampled IDs given fixed probabilities. CUDA L2 covers the two recorded paths only.
 
 <a id="qwen2-prefix-scores"></a>
 
