@@ -151,3 +151,13 @@ SHA-256 (281038.0 / 281047.0 / 281049.0 / 281067.0 / 281092.0 / 281202.0)
 - `3aa575a719a873e31498b60311353061e0c2e64cd949a9647460451af1654dd6`
 - `ebd2c4f7da08feb0a4048b659ee7f2228f08b290f22e7d5a6cc932bda32821af`
 - `5e01e634445f5f589098c0fb4a351467b1588ea055cf0940f6ef4c86703e9bca`
+
+## 带偏置投影的两步对照
+
+281290.0 在 cscg-qh06 单张 RTX 4090 上运行 34 秒。PyTorch 使用 cuDNN 注意力、显式 cuBLAS 和 BF16 完整归约，只在 72 个带偏置线性层前向禁用 split-K。复用 281202.0 的候选记录，336 个可训练张量初值和两个批次匹配。两步梯度相对误差分别为 1.44% 和 6.06%，最大绝对差为 0.0859375 和 0.2265625。梯度零值位置一致，第二次参数更新量有一处零值位置不同。末步损失为 0.696090 与 0.704513。训练 L2 未通过。
+
+## Two-step comparison of biased projections
+
+Step 281290.0 ran for 34 seconds on one RTX 4090 on cscg-qh06. PyTorch used cuDNN attention, explicit cuBLAS and BF16 full reduction, disabling split-K only for the forward calls of 72 biased linear layers. All 336 initial trainable tensors and both batches matched the saved candidate from 281202.0. Relative gradient errors were 1.44% and 6.06% with maximum absolute differences of 0.0859375 and 0.2265625. Gradient zero masks matched. The second parameter update had one zero-mask difference. Final losses were 0.696090 and 0.704513. Training L2 remains open.
+
+SHA-256 (281290.0) `61aebd970f6036d5c13f726b061ae2b22af2739af884c87d0472f9dd6354b69f`
