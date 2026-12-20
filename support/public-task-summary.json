@@ -763,6 +763,10 @@
       {
         "nodeid": "tests/train/test_sample.py::test_sampling",
         "evidence": "support/evidence/a-sampling-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmo",
+        "evidence": "support/evidence/f-astra2-minicpmo-image-l2-20261220.md"
       }
     ]
   },
