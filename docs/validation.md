@@ -104,7 +104,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="gptq-attention-replay"></a>
 
-[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，278994.0 与 279110.0 重建掩码后均复现各自归档，61,440 个 FP16 值中仍有一处差异。280476.0 的三种等价掩码及 280658.0 的 cuDNN 9.19 均保留该差异。整模型 L2 仍待核验。
+[GPTQ 第 1 层](../support/evidence/a-gptq-block1-270496-20261216.md) 回放 270629.0 的 Q、K、V 相同，278994.0 与 279110.0 重建掩码后均复现各自归档，61,440 个 FP16 值中仍有一处差异。280476.0 的三种等价掩码及 280658.0 的 cuDNN 9.19 均保留该差异。281277.0 原生指定 cuDNN 后注意力输出与候选全部一致。整模型 L2 仍待核验。
 
 <a id="dpo-frozen"></a>
 
@@ -372,6 +372,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/train/test_sample.py::test_sampling` · CUDA L2 · [双侧复核证据](../support/evidence/a-sampling-20261218.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra2-minicpmo-image-l2-20261220.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
+  281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。6501 个梯度值超差，训练 L2 未通过。
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置

@@ -20,3 +20,19 @@ The L1 results from native `190689.86` and Jittor `190689.87` are reused. Slurm 
 | `optimizer.pt` | `9616e9dae44a3ec27863d9ee8e3bf11b1cf7be8c9e42e210226e89d8645189c6` |
 | `rng_state.pth` | `f238e01684cd1060c0c9d055e20076853f0b2c52891b029b9a0e17b9e734db19` |
 | `scheduler.pt` | `2a520226185d4511a241bacffdf24ee10cf3482f8e03ac8ac377d068ba8569e7` |
+
+## Single-step training comparison on a matched batch
+
+PyTorch 281215.0 (28 seconds) and [Jittor eb4c0ff26](https://github.com/King-Wood-Shen/jittor/commit/eb4c0ff26559412b7cda10f5a35c0dab76495c10) 281219.0 (1,541 seconds) each used one RTX 4090 on cscg-qh04. They used the upstream training arguments with Transformers 4.56.2, BF16 full reduction and explicit cuBLAS. Native attention was restricted to cuDNN. Step 281217.0 captured the verified first batch and stopped before training. The candidate's own batch already matched before replay. This new pair had 140 tokens and 93 targets, distinct from the 362-token historical L3 batch. All 290 initial parameters and buffers matched.
+
+Losses were 0.991164 and 0.999296. Token accuracy was 70/93 and 69/93. With absolute and relative tolerances of 0.01, 6,548,818 of 14,281,984 logits and 6,501 of 494,032,768 gradient values exceeded tolerance. Relative gradient error was 9.05%, peak absolute error was 0.48828125 and 56 zero-mask entries differed. All updated parameter values were within tolerance, with a maximum absolute error of 0.000030517578125. The candidate had zero fallback. Training L2 remains open.
+
+SHA-256 (281215.0 / 281217.0 / 281219.0) `bd8b8120b780a663d9036983a58d7335e073447fb48c001a81ca6b4614718a60` / `ad44c317141adf0ce8565020d404c1a60ec4b6e53f45933518a9aefc7c1b0d91` / `d4f6ca68e86ec783d239c0dd4cd370109f90a4e2bfa9714f8a0b6a9bc5169407`
+
+## First-layer bias and reduction
+
+Each step used one RTX 4090 on cscg-qh04. Step 281262.0 replayed the 140-token batch across 24 layers without gradients. The first normalization and Q projection matched exactly. K and V differed at 1,804 and 6,695 values. On frozen inputs in 281271.0 the native K and V matched rounding the matrix product to BF16 before adding bias.
+
+Step 281275.0 separated BLAS selection from split-K. With FP32 reduction, explicit cuBLAS with split-K disabled matched the candidate on all three projections. cuBLASLt with split-K permitted matched the native baseline. In 281282.0 disabling split-K only for native biased linear forwards matched the candidate from 281262.0 at all 41 observations, including all 24 layer outputs. This comparison did not test backward.
+
+SHA-256 (281262.0 / 281262.0 / 281271.0 / 281275.0 / 281282.0) `c68fafba9a4e6d53404dcc570b1f7ae4ba0b08da6224e8d85a4509343af7cd0c` / `e158c07c52d21bde613f8a2ae2f59a6a51fcf82a07b37af61f6d856e9d8c0844` / `2eb25af73c69d4db44e7e743bfa24fc1e95032080027b31a7e80747de2417950` / `5057d70cf86c2e406d7e760ef98fea5ddcad8a4082487a0ff428bf74e9768539` / `d11bac4fac2d857408f9c462e42a68186cfdcad4c2856fc81ec4200395b0f606`

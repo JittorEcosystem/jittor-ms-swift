@@ -104,7 +104,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 <a id="gptq-attention-replay"></a>
 
-[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. All three equivalent masks in 280476.0 retained that difference, as did cuDNN 9.19 in 280658.0. Full-model L2 remains open.
+[GPTQ block 1](../support/evidence/a-gptq-block1-270496-20261216.en.md) replay 270629.0 matched on Q, K and V. Reconstructing the mask in 278994.0 and 279110.0 reproduced both archived outputs, including the single difference in 61,440 FP16 values. All three equivalent masks in 280476.0 retained that difference, as did cuDNN 9.19 in 280658.0. Native cuDNN in 281277.0 matched all candidate attention values. Full-model L2 remains open.
 
 <a id="dpo-frozen"></a>
 
@@ -372,6 +372,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/train/test_sample.py::test_sampling` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-sampling-20261218.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L2 · [Reviewed paired evidence](../support/evidence/f-astra2-minicpmo-image-l2-20261220.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
+  Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. Training L2 remains open with 6,501 gradient values outside tolerance.
 <a id="c-topk4-cuda-20261208"></a>
 
 ### Group C: four top-k CUDA output-device cases
