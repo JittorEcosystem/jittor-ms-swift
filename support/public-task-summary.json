@@ -783,6 +783,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_video.py::test_minicpmv",
         "evidence": "support/evidence/a-minicpmv-20261218.md"
+      },
+      {
+        "nodeid": "tests/deploy/test_logprobs.py::test_lmdeploy",
+        "evidence": "support/evidence/a-lmdeploy-20261218.md"
       }
     ]
   },
