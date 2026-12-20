@@ -26,3 +26,7 @@ The 771 input tokens, image grid and BF16 pixels of request 1 matched the archiv
 - Step 280560.0 used cuBLAS 12.4.5.8, cuDNN 9.19 and a private cache. Greedy decoding matched 700 layer digests and all 3,801,600 logits over 25 steps. Sampled decode peak was 17,438 MiB. Vision and decoding recorded 1,376 and 700 FlashAttention hits respectively.
 
 This replay used separate loading stages and two library configurations. Full model residency, both templates and a single official execution remain unverified here. Steps 280513.0, 280515.0 and 280520.0 failed library isolation checks and remain recorded.
+
+## CUDA buffer and reduction probe
+
+On one RTX 4090 per step, `283541.0` reproduced the CUDA filter but failed exact comparison on 8 of 12 diagnostic sums. Step `283675.0` folded the upper half of each 64-element row into the lower half repeatedly on CUDA. The filter, inverse frequencies and all 12 sums matched the explicit CUDA reference from `281468.0` byte for byte with zero fallback. Against the historical default initialization, 7 filter values, 2 frequencies and 8 sums still differ. This [isolated probe](b-astra2-omni-reduction-20261221.json) does not establish full-model L2.

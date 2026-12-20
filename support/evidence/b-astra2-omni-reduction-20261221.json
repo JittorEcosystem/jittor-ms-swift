@@ -1,0 +1,98 @@
+{
+  "scope": "Isolated CUDA buffer and reduction checks only",
+  "reference": "281468.0",
+  "steps": {
+    "283541.0": {
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "elapsed": "00:00:50",
+      "exit": "1:0",
+      "accounting_sha256": "d7653c9027f012ecba3f7e92d64bf71496ec1bcfee147f8b68a6e1a2d040c788",
+      "probe": {
+        "filter": {
+          "sha": "2f37889d7f779f90e4f2e5de5a7804f636080db29185781be06446ea24054e45",
+          "cuda": {
+            "unequal": 0,
+            "max_abs": 0.0,
+            "exact": true
+          },
+          "default": {
+            "unequal": 7,
+            "max_abs": 1.1175870895385742e-08,
+            "exact": false
+          }
+        },
+        "mix": {
+          "sha": "f3bc8dff0ac7f21cacfafcf81e6ed2ec562bd1eb9ff1649ad1754c88f2f2d43a",
+          "cuda": {
+            "unequal": 8,
+            "max_abs": 1.1920928955078125e-07,
+            "exact": false
+          },
+          "default": {
+            "unequal": 11,
+            "max_abs": 2.384185791015625e-07,
+            "exact": false
+          }
+        },
+        "fallback": 0,
+        "window_exact": true
+      },
+      "script_sha256": "6a984eb50c37f983e88782eac78e4ec3892dcdb921383b0019724c699d0a4ca5",
+      "log_sha256": "44531437652420673f156cdd6d7a78f5a76280110e7decd3c12d2575c576ce51"
+    },
+    "283675.0": {
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "elapsed": "00:00:17",
+      "exit": "0:0",
+      "accounting_sha256": "1f79d01a106569412b966589a1539d2b7a009c1f71e3332435f219da254fb5d4",
+      "probe": {
+        "filter": {
+          "sha": "2f37889d7f779f90e4f2e5de5a7804f636080db29185781be06446ea24054e45",
+          "cuda": {
+            "unequal": 0,
+            "max_abs": 0.0,
+            "exact": true
+          },
+          "default": {
+            "unequal": 7,
+            "max_abs": 1.1175870895385742e-08,
+            "exact": false
+          }
+        },
+        "inv_freq": {
+          "sha": "d0260aaaaed04542e9d3800394120b84b9fb9a09f32da35f91dcf2c54256e1a4",
+          "cuda": {
+            "unequal": 0,
+            "max_abs": 0.0,
+            "exact": true
+          },
+          "default": {
+            "unequal": 2,
+            "max_abs": 1.862645149230957e-09,
+            "exact": false
+          }
+        },
+        "position_sha256": "26af42a9720b6d7bec5743da70140d5b3c49f416f22d03ef86ca1d24bcb3aee4",
+        "mix": {
+          "sha": "09a7377d2797f7cec7a9f12042ff7a1e082a92ed21fcfab04f753133ff7b07f1",
+          "cuda": {
+            "unequal": 0,
+            "max_abs": 0.0,
+            "exact": true
+          },
+          "default": {
+            "unequal": 8,
+            "max_abs": 2.384185791015625e-07,
+            "exact": false
+          }
+        },
+        "fallback": 0,
+        "window_exact": true
+      },
+      "script_sha256": "45fa36a93cd4c01b4da08597c4b40c117d95275ee5e655a0707073b85c00c642",
+      "log_sha256": "84ca06b8467b60a42443622babf25c1b45a603f58a302b22a257eeed01b2c10d"
+    }
+  }
+}

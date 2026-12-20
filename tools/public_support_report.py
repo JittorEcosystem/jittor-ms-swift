@@ -485,8 +485,8 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
     qvl_label = 'Qwen-VL vision, language and generation checks' if english else 'Qwen-VL 视觉、语言首层与生成对照'
     cuda_cell += f'<br>[{qvl_label}]({validation}#qwen-vl-replay)'
-    ds_label = 'DeepSeek-VL response and vision checks' if english else 'DeepSeek-VL 回答与视觉对照'
-    omni_label = 'Omni component comparisons' if english else 'Omni 组件对照'
+    ds_label = 'DeepSeek-VL image request L2' if english else 'DeepSeek-VL 图像请求 L2'
+    omni_label = 'Omni component and reduction checks' if english else 'Omni 组件与求和对照'
     cuda_cell += f'<br>[{omni_label}]({validation}#omni-text-component)'
     realworld_label = 'RealWorldQA ten-item score' if english else 'RealWorldQA 十题评分'
     cuda_cell += f'<br>[{realworld_label}]({validation}#realworldqa-ten)'
@@ -763,8 +763,8 @@ def unit_lines(registry,lock,english):
               ('On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Full vocabulary scores differed. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Both remain at L1.'
                if english else '283298.0 在单张 RTX 4090 上从原生首块输出重放第 2 至 32 块和合并层。[Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.md) 和 [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.md) 的最终视觉特征均逐位一致。Qwen2-VL 连续推理 283400.0 的回答和 76 步最高分 ID 与 282514.0 一致，全词表分数仍有差异。首层独立回放 283551.0 向 Triton 传入已核实的对齐属性后，Qwen2-VL 的 1 个 RMSNorm 差异和 8 个 QKV 差异均消失。两项保留 L1。')]
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
-              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. L1 remains unchanged and L2 is open.'
-               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。保留 L1，L2 待验证。')]
+              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. Native 283262.0 and candidate 283669.0 matched all 171 TurboMind imports and 6,656,000 scores. The fixed image request passed L2. L4 is open.'
+               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。原生 283262.0 与候选 283669.0 的 171 项 TurboMind 导入和 6,656,000 个分数全部一致。固定图像请求通过 L2，L4 待验。')]
     lines += ['', '<a id="gsm8k-paired"></a>', '',
               ('[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.'
                if english else '[GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。')]
@@ -807,8 +807,8 @@ def unit_lines(registry,lock,english):
               ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Per-item agreement across backends remains unverified.'
                if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，逐题跨端一致性未核验。')]
     lines += ['', '<a id="omni-text-component"></a>', '',
-              ('[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Official L2 remains open.'
-               if english else '[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同，官方 L2 仍待验证。')]
+              ('[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. In 283675.0 all 12 sums matched explicit CUDA initialization, while eight differed with default initialization. Official L2 remains open.'
+               if english else '[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。283675.0 的 12 个求和结果均与显式 CUDA 初始化相同，与默认初始化仍差 8 处。官方 L2 仍待验证。')]
     lines += ['', '<a id="sft-paired-logits"></a>', '',
               ('[SFT resume and template](../support/evidence/a-sft-originals-20261208.md) passed both shared-weight inference comparisons in 278277.0 on one RTX 4090. Each comparison matched all 151,936 last-position logits. Step 279026.0 matched the native CUDA RNG offsets across four template microbatches. Relative gradient error fell from 24.06% to 2.95%, with 980 zero-mask mismatches. Steps 281320.0 and 281322.0 reduced these to 1.18% and 905 positions. Step 283220.0 matched the native output and input gradient exactly when replaying the frozen output layer on a sliced sequence. On the first microbatch, 283316.0 matched all six LoRA B tensors for layer 23 up_proj and q_proj. Training L2 remains open.'
                if english else '[SFT 恢复和模板](../support/evidence/a-sft-originals-20261208.md) 在 278277.0 的同一张 RTX 4090 上通过两项共享权重推理对照，每项 151,936 个末位值全部相同。279026.0 的模板前四个微批次 CUDA 随机计数均与原生一致，梯度相对误差从 24.06% 降至 2.95%，零值位置仍有 980 处差异。281320.0 与 281322.0 的归约对照中，误差降至 1.18%，零值位置相差 905 处。283220.0 回放冻结输出层的序列切片，前向结果与输入梯度均和原生逐位一致。283316.0 首个微批次的第 23 层 up_proj 与 q_proj 共六份 LoRA B 张量均逐位一致。训练 L2 仍待核验。')]

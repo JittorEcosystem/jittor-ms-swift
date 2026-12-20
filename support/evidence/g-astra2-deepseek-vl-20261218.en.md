@@ -1,4 +1,4 @@
-# DeepSeek-VL image question answering with LMDeploy · CUDA L1
+# DeepSeek-VL image question answering with LMDeploy · CUDA L1/L2
 
 `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
@@ -30,3 +30,11 @@ After FP32 conversion, maximum absolute differences were 1.617798 for encoder ou
 On 2026-12-21, candidate `283191.0` replayed the pixels from `278161.0` through the vision encoder and projector on a different RTX 4090. It used cuDNN 9.1.0.70 and private branch changes for FP16 LayerNorm, linear layers and [FlashAttention split-KV](https://github.com/King-Wood-Shen/jittor/commit/3a9e0f5237b59965a3b8f099300734530f029078). It reused the build cache after `283098.0` timed out during compilation. FlashAttention recorded 24 hits and the backend recorded zero fallbacks.
 
 The [comparison](g-astra2-deepseek-vl-20261221.json) matched all 310 parameters against native `281673.0`. Neither side had buffers. All 23 shared checkpoints matched. The candidate did not separately capture the input to the first block’s attention output projection. After conversion from FP16 to FP32, all 589,824 encoder values and 1,179,648 projector values matched the arrays from `278161.0` byte for byte. This replay covers vision only. TurboMind weight imports and full vocabulary scores remain unchecked. L1 is unchanged.
+
+## CUDA L2 for the fixed Swift image request
+
+Native `283262.0` and [Jittor](https://github.com/King-Wood-Shen/jittor/commit/1c5326234abce6d0443cbf0e8df75a52126fcaae) `283669.0` each ran the original `_infer_image` once on separate RTX 4090 cards on qh04. Both exited successfully. The observer requested generation logits without changing sampling or the 64-token limit. The earlier candidate `283520.0` timed out compiling FlashAttention. The retry reused its cache. All 532 Swift file hashes stayed unchanged. The candidate vision tower and projector used Jittor CUDA tensors with zero fallback.
+
+The [independent audit](g-astra2-deepseek-vl-l2-20261221.json) verified all 171 FP16 tensors passed to TurboMind after successful copy calls. Names, shapes, dtypes and hashes of all 1,652,656,128 values expanded to FP32 matched. No destinations remained. This checks the import interface, excluding internal repacking. The candidate pixels, encoder and projector outputs matched the saved native arrays from `278161.0` byte for byte. The 310 vision parameters and empty buffer lists were checked separately above.
+
+Both runs matched all 625 input IDs, 65 engine IDs and the 298-character answer. All 6,656,000 finite FP32 scores matched byte for byte. The 65 rows were distinct and nonconstant. Every argmax matched the emitted ID. This independent L2 review supplements the original L1 results without rerunning the pipeline. The diagnostic script itself does not grant acceptance. Synchronized performance and peak memory remain open at L4. Full acceptance and default installation remain unverified.

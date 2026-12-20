@@ -1,0 +1,110 @@
+{
+  "node": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+  "scope": "Configured CUDA L2 for the Swift _infer_image call, with previous original pytest L1",
+  "native": "283262.0",
+  "candidate": "283669.0",
+  "gpu": "RTX 4090, distinct physical devices",
+  "runs": {
+    "283262.0": {
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "elapsed": "00:00:33",
+      "exit": "0:0",
+      "accounting_sha256": "f04bc6a09cb29ce2575eabbaa5a51e15e0cdcc3e30b82d65a25fb00996394f84",
+      "sha256": {
+        "raw.log": "334275a8c738b77043361a7c6c4c4d99393f1fdd5ed6869f8a4fc2217bf37f2d",
+        "step-full.txt": "1e92626e43911c5734bb405c99de745f956b68cf2ff6c9fec71614f16fe73257",
+        "asset-trace.jsonl": "df711bde4fe5ac660efaf910fd09a3402aaa785762e05eb54349db0f0409b7d4",
+        "tmweights.json": "0f0a00951a2ce21abd512a5d85785b8afa9b6d1882016ca0ef9db0466fe1f4ac",
+        "tmscores.json": "d2d63c871ea7aea796f465f1d6e201f26a76094e2cdb3f42f0526082c2a85a66",
+        "tokens.jsonl": "8f064e9c34e0831066c1028a8e3355b381dbcc9e2236aec14a82542a85f35c39",
+        "prompt.json": "554b636df781def3c61c7693a6b8cf17877d1b67077f21fce241b9686d05ff63",
+        "response.json": "6944be8a5c7e2ae4458d05b1c6395218aaa88e146e17689c3c457296a00972ad",
+        "final.json": "56292b92957a7002d4b21fdac9854ef89e2f439594b4434745b60ee57241914d"
+      }
+    },
+    "283669.0": {
+      "node": "cscg-qh04",
+      "gpu_count": 1,
+      "elapsed": "00:06:41",
+      "exit": "0:0",
+      "accounting_sha256": "66930950c6725e625eb705a92ada8ec900e9a8a8f2871ab8ad38b13805041f6a",
+      "sha256": {
+        "raw.log": "81cf15329d3c41f77d47959ae02733df96fa8b14157f306d32c20c688afdc9d0",
+        "step-full.txt": "5a1cd63a30ed76da5694fe0af42718bdb94bdc2f51d36691ec5de87a63c4c6d5",
+        "asset-trace.jsonl": "7c36738b583f87e89df7a1b9cc7187ace243a7b252034b75549b22fccf68444a",
+        "tmweights.json": "0f0a00951a2ce21abd512a5d85785b8afa9b6d1882016ca0ef9db0466fe1f4ac",
+        "tmscores.json": "d2d63c871ea7aea796f465f1d6e201f26a76094e2cdb3f42f0526082c2a85a66",
+        "tokens.jsonl": "8f064e9c34e0831066c1028a8e3355b381dbcc9e2236aec14a82542a85f35c39",
+        "prompt.json": "554b636df781def3c61c7693a6b8cf17877d1b67077f21fce241b9686d05ff63",
+        "response.json": "6944be8a5c7e2ae4458d05b1c6395218aaa88e146e17689c3c457296a00972ad",
+        "final.json": "ab950c077897191daf6b18689b153120dbecdf60f352b6f60e42dd852379e45a"
+      }
+    }
+  },
+  "candidate_commit": "1c5326234abce6d0443cbf0e8df75a52126fcaae",
+  "unchanged_swift_sources": 532,
+  "fallback": 0,
+  "observer_sha256": "151f16fdf7a57a931b864863a41e05d9c001a73a70edb64dc63f72ee3aed365c",
+  "turbomind": {
+    "mismatch": [],
+    "entries": 171,
+    "elements": 1652656128,
+    "unmapped": 0,
+    "score_shape": [
+      65,
+      102400
+    ],
+    "score_unequal": 0,
+    "max_abs": 0.0,
+    "exact": true,
+    "token_ids": true,
+    "scores_sha256": "c2285725a8aceb09b9765044e45035289a714d83f5e852c94f44ddf23e3e4007",
+    "argmax_matches": 65,
+    "nonconstant_unique_rows": 65,
+    "top_k": 1
+  },
+  "vision_reference": "278161.0",
+  "arrays": {
+    "pixel": {
+      "shape": [
+        1,
+        3,
+        384,
+        384
+      ],
+      "unequal": 0,
+      "max_abs": 0.0,
+      "same_bytes": true,
+      "npy_sha256": "966485cb9e4c9fa7a8868c0dbb46d2befffecb468df483a6a3c822b145a3cb50"
+    },
+    "vision": {
+      "shape": [
+        1,
+        576,
+        1024
+      ],
+      "unequal": 0,
+      "max_abs": 0.0,
+      "same_bytes": true,
+      "npy_sha256": "956ab8651424f9a8fe27cbb063b9e814f5632a46cdc1e044bcde8fa3b0ba542e"
+    },
+    "projection": {
+      "shape": [
+        1,
+        576,
+        2048
+      ],
+      "unequal": 0,
+      "max_abs": 0.0,
+      "same_bytes": true,
+      "npy_sha256": "e969bb1704cdc3c17a182c0a6c1aaa11c69d5d08f2140ca4fed8561c1efa1eed"
+    }
+  },
+  "vision_parameters": "860805ef7e7a6b3bdf7e5218a65bab257aa54111510204c98339e9714efaafa1",
+  "vision_parameters_steps": [
+    "281673.0",
+    "283191.0"
+  ],
+  "vision_trace_sha256": "df30893e71f949eed9b6da9edd3bf2b0767382a82b347bda23ab0ca76b5b210f"
+}
