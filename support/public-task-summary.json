@@ -759,6 +759,10 @@
       {
         "nodeid": "tests/eval/test_eval.py::test_eval_native",
         "evidence": "support/evidence/a-arc-20261219.md"
+      },
+      {
+        "nodeid": "tests/train/test_sample.py::test_sampling",
+        "evidence": "support/evidence/a-sampling-20261218.md"
       }
     ]
   },
