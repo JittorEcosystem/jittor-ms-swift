@@ -102,7 +102,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 <a id="deepseek-vl-response"></a>
 
-[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. L1 remains unchanged and L2 is open.
 
 <a id="gsm8k-paired"></a>
 

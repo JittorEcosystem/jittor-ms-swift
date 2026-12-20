@@ -102,7 +102,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="deepseek-vl-response"></a>
 
-[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。保留 L1，L2 待验证。
 
 <a id="gsm8k-paired"></a>
 

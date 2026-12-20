@@ -24,3 +24,9 @@ The existing L1 stands. On 2026-12-19 native Step `278161.0` and candidate Step 
 The [array and output digests and differences](g-astra2-deepseek-vl-20261219.json) show identical pixels and 625 matching input IDs. The final arrays returned by TurboMind each contained 65 identical IDs. This length measures the low-level engine return value. The upstream request retained `max_tokens=64`. All 298 characters of the response matched.
 
 After FP32 conversion, maximum absolute differences were 1.617798 for encoder outputs and 0.757661 for projections. Mean absolute differences were 0.005325 and 0.005997 respectively. This comparison had no predetermined intermediate tensor tolerances and lacked a complete parameter and buffer audit. It establishes output agreement only. L2 and full acceptance counts remain unchanged.
+
+## Vision replay after fixes
+
+On 2026-12-21, candidate `283191.0` replayed the pixels from `278161.0` through the vision encoder and projector on a different RTX 4090. It used cuDNN 9.1.0.70 and private branch changes for FP16 LayerNorm, linear layers and [FlashAttention split-KV](https://github.com/King-Wood-Shen/jittor/commit/3a9e0f5237b59965a3b8f099300734530f029078). It reused the build cache after `283098.0` timed out during compilation. FlashAttention recorded 24 hits and the backend recorded zero fallbacks.
+
+The [comparison](g-astra2-deepseek-vl-20261221.json) matched all 310 parameters against native `281673.0`. Neither side had buffers. All 23 shared checkpoints matched. The candidate did not separately capture the input to the first block’s attention output projection. After conversion from FP16 to FP32, all 589,824 encoder values and 1,179,648 projector values matched the arrays from `278161.0` byte for byte. This replay covers vision only. TurboMind weight imports and full vocabulary scores remain unchecked. L1 is unchanged.

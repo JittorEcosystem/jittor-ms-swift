@@ -483,7 +483,7 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{quant_label}]({validation}#quantized-adapter-logits)'
     arc_label = 'ARC prediction comparison' if english else 'ARC 逐题对照'
     cuda_cell += f'<br>[{arc_label}]({validation}#arc-predictions)'
-    ds_label = 'DeepSeek-VL response comparison' if english else 'DeepSeek-VL 回答对照'
+    ds_label = 'DeepSeek-VL response and vision checks' if english else 'DeepSeek-VL 回答与视觉对照'
     omni_label = 'Omni component comparisons' if english else 'Omni 组件对照'
     cuda_cell += f'<br>[{omni_label}]({validation}#omni-text-component)'
     realworld_label = 'RealWorldQA ten-item score' if english else 'RealWorldQA 十题评分'
@@ -758,8 +758,8 @@ def unit_lines(registry,lock,english):
     lines += ['', ('[OvisOCR2 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.en.md) passed in 280810.0. All 24 language layer outputs and 226 logits arrays matched exactly.'
                    if english else '[OvisOCR2 独立配置 L2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) 在 280810.0 通过，24 个语言层输出和 226 步 logits 全部逐位一致。')]
     lines += ['', '<a id="deepseek-vl-response"></a>', '',
-              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed. L1 remains unchanged and L2 is open.'
-               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。视觉特征有差异，保留 L1，L2 待验证。')]
+              ('[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.en.md) returned the same 298 characters in 278161.0 and 278162.0. Vision features differed in that run. With fixes, isolated replay 283191.0 matched the encoder and projector outputs from 278161.0 byte for byte. L1 remains unchanged and L2 is open.'
+               if english else '[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。保留 L1，L2 待验证。')]
     lines += ['', '<a id="gsm8k-paired"></a>', '',
               ('[GSM8K evaluations](../support/evidence/a-operator-localization-20261212.en.md#gsm8k-paired) at updates 5, 10, 15 and 20 of 260806.0 and 260840.0 matched on 13 of 40 extracted answers and two full responses. Training L2 remains open.'
                if english else '[GSM8K 逐题核验](../support/evidence/a-operator-localization-20261212.md#gsm8k-paired) 对照 260806.0 和 260840.0 第 5、10、15、20 步的 40 对记录，抽取答案相同 13 对，全文相同 2 对。训练 L2 仍待核验。')]
