@@ -72,5 +72,55 @@
     "can36.py": "2f9ba5ecd8739ddd55ef81a0de6f14d0dd3480e7e483d11b7a048913233dfd33",
     "load36.py": "4460bf3935cce385bdd96a3d74224340234a903df8a31586066f19fa587ebdb2",
     "nat36.py": "fc5eb5d04aa57354e512711d4ffe79914c07a2c493ec835767ba268a3c80388a"
+  },
+  "swift_image_comparison": {
+    "scope": "Swift _infer_image only, TurboMind token IDs",
+    "official_l2": false,
+    "native": {
+      "step": "278789.0",
+      "host": "cscg-qh04",
+      "input_count": 1332,
+      "output_count": 63,
+      "trace_sha256": "f59b8a8a345905e4e7c982704644e5f92f3db535acfada6d419c934f305645bd",
+      "pipeline_token_match": true,
+      "pipeline_placeholder_only": true,
+      "embedding_float32_sha256": "0babb2373b816ab7e0eb8ff7c680fa416dde7b7c89f636f1479d2911624d50fd",
+      "gpu_count": 1
+    },
+    "candidate": {
+      "step": "282575.0",
+      "host": "cscg-qh04",
+      "input_count": 1332,
+      "output_count": 63,
+      "trace_sha256": "0a4136955d2974a19b1b9ffa0b3b5d8af5f48544960e44479c13dc96633547fd",
+      "embedding_float32_sha256": "0018453ea1515d28bc681618762d40d8908c5c85031cec2ba73585c80217f37d",
+      "gpu_count": 1,
+      "sha256": {
+        "282575-accounting.psv": "588f3b3578d6e73818726bf99903a30dc99973078328c4ac830a3794ea5f61ed",
+        "iv36/it36.py": "eea57054a038384c85a2ab2983692127306d1b9d88c81247c07377f28f00ba12",
+        "iv36/it36.sh": "fb21e477b8777e2813c405313339c4d73735dee38c87909d49f73dd8dd3db895",
+        "282575/step-full.txt": "b35a72cbcf22dd30a3b0306680144edbbf5b75bcf8104d6f0b2360191e9c411f",
+        "282575/cgroup.txt": "124ca52961f3165919b824960475d54700c653612e2b49605b27e0e34403ad4a",
+        "282575/vision.jsonl": "c29bf4f8323c5bef9515f1ef7886004941ad0b345399d466c580c4f234c33862",
+        "282575/raw.log": "fb069f9933301f43ed4ba03b4cb7102da7009f7c8d7f918a71a433bf82bc6e99",
+        "282575/final.json": "e5ca060346db5d1b581355ae1f5c138ad5588b95875ea8ced37d02eadfebeb7d",
+        "282575/asset-trace.jsonl": "5f896ba696b2cff8f26034ef9a378a22ffc6f05f486f23d8c573c750161caaf7"
+      }
+    },
+    "embedding_range": [
+      41,
+      1321
+    ],
+    "embedding_shape": [
+      1280,
+      2048
+    ],
+    "embedding_hash_equal": false,
+    "input_ids_equal": true,
+    "output_ids_equal": true,
+    "input_ids_sha256": "e8452035a2300bcea6017d8313bb922a40d165c222bd220ef15be11634592c2c",
+    "output_ids_sha256": "02dbbe6f2098fd9f435e3918faa3065d44e5aacabe320ce965ae8d1dac3a5249",
+    "ids_encoding": "compact JSON integer array, UTF-8",
+    "fallback": 0
   }
 }
