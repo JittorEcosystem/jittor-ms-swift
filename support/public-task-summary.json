@@ -751,6 +751,10 @@
       {
         "nodeid": "tests/models/test_llm.py::test_llama3",
         "evidence": "support/evidence/a-llama3-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
+        "evidence": "support/evidence/b-astra2-internvl3-9b-l2-20261220.md"
       }
     ]
   },
