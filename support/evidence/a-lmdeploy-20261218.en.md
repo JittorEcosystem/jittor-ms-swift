@@ -14,6 +14,14 @@ Both sides returned HTTP 200 for model discovery and both `123*234=?` calls. Reg
 
 We reused the regular and streaming responses from `275353.0` and `275429.0`. Concatenating the eight logprob chunks of each stream in order yielded 21 tokens including the end marker, matching both regular responses. All four sequences agreed on text, UTF-8 bytes, selected-token logprobs and returned candidate lists.
 
-The requests set `top_logprobs=5`. Each position returned only the selected token with logprob zero. The pinned Swift request constructor omitted `do_sample`, so LMDeploy 0.7.1 used its greedy default and set `top_k` to 1. The returned fields cannot establish five-candidate distribution parity. All four responses gave 28622. The correct product is 28782. L1 remains unchanged.
+The requests set `top_logprobs=5`. Each position returned only the selected token with logprob zero. The returned fields cannot establish five-candidate distribution parity. All four responses gave 28622. The correct product is 28782. L1 remains unchanged.
 
 All four token sequences have the same SHA-256 after compact JSON serialization with sorted keys, `3f8e51ff36434b0273382de30ab413603bc27b55af5dbb32a641155c7c6aef2e`.
+
+## Supplementary generation scores
+
+Native Step `282778.0` and Jittor Step `282816.0` each used one RTX 4090 on qh04. Slurm step times of 35 and 541 seconds include setup. Both used the original client and the same model revision. The observer enabled `output_logits='generation'` on a copy of the TurboMind generation configuration. Requests, sampling settings and assertions were unchanged. This probe did not rerun the official pytest case.
+
+Both requests had 27 prompt tokens and identical sequences of 21 generated token IDs across runtimes. Each request produced 21 × 152064 vocabulary scores. Across regular and streaming requests, all 6,386,688 FP32 values matched exactly with identical zero positions. All four arrays had SHA-256 `cce0a5030beea3aa6347f0b98cae3dced81315c9f23d2a0329f64f47b690520e`. The candidate parent, child startup and both capture points reported zero fallbacks. Both runtimes warned about semaphore cleanup on exit.
+
+The supplementary runs recorded `top_k=20` at the TurboMind interface. The original HTTP replies establish that each position returned one candidate. The original runs did not directly record internal `top_k`. This comparison covers the vocabulary scores for these fixed requests only. Loaded weights and performance remain unverified. Official credit stays at L1. Comparison SHA-256 is `c03e0a626e180f10ef5b7d515965fcb3f3f798d3a4bccfe02c604388f66b3025`.

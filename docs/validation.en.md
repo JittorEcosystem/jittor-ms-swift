@@ -303,7 +303,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_llm.py::test_internlm2` · [Reviewed evidence](../support/evidence/e-astra3-internlm2-20261217.en.md)
 - `tests/test_align/test_template/test_llm.py::test_olmoe` · [Reviewed evidence](../support/evidence/e-astra2-olmoe-20261217.en.md)
 - `tests/train/test_multilabel.py::test_reg_llm` · [Reviewed evidence](../support/evidence/e-reg-llm-20261217.en.md)
-- `tests/deploy/test_logprobs.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/a-lmdeploy-20261218.en.md)
+- `tests/deploy/test_logprobs.py::test_lmdeploy` · [Reviewed evidence](../support/evidence/a-lmdeploy-20261218.en.md) · All 6,386,688 vocabulary scores matched in supplementary regular and streaming comparisons. Credit remains L1.
 - `tests/train/test_sft.py::test_llm_hqq` · [Reviewed evidence](../support/evidence/a-hqq-20261218.en.md)
 - `tests/train/test_sft.py::test_predict_with_generate` · [Reviewed evidence](../support/evidence/a-predict-with-generate-20261218.en.md)
 - `tests/train/test_sft.py::test_llm_bnb` · [Reviewed evidence](../support/evidence/a-bnb-20261218.en.md)
