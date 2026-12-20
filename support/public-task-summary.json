@@ -755,6 +755,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
         "evidence": "support/evidence/b-astra2-internvl3-9b-l2-20261220.md"
+      },
+      {
+        "nodeid": "tests/eval/test_eval.py::test_eval_native",
+        "evidence": "support/evidence/a-arc-20261219.md"
       }
     ]
   },

@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 271 | 163 | 108 | 217 | 101 | 6 | 21 |
+| 634 | 272 | 164 | 108 | 217 | 102 | 6 | 21 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -146,7 +146,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 <a id="arc-predictions"></a>
 
-[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。输出 L2 仍未通过。
+[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。完整验收包含 280968.0 和 280971.0 的固定顺序 CUDA L2，分数与预测全部一致，Easy 为 6/10，Challenge 为 5/10。
 
 <a id="realworldqa-ten"></a>
 
@@ -368,6 +368,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 - `tests/infer/test_main.py::test_dataset` · CUDA L2 · [双侧复核证据](../support/evidence/g-dataset-stream-20261217.md)
 - `tests/models/test_llm.py::test_llama3` · CUDA L2 · [双侧复核证据](../support/evidence/a-llama3-20261218.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L2 · [双侧复核证据](../support/evidence/b-astra2-internvl3-9b-l2-20261220.md)
+- `tests/eval/test_eval.py::test_eval_native` · CUDA L2 · [双侧复核证据](../support/evidence/a-arc-20261219.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
 <a id="c-topk4-cuda-20261208"></a>
 
@@ -601,7 +602,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 217, L2 101, L3 6, L4 21; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 217, L2 102, L3 6, L4 21; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
