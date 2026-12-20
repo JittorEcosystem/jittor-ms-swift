@@ -107,3 +107,17 @@ Steps 281320.0 and 281322.0 each used one RTX 4090 on cscg-qh04 for 21 and 1,099
 All 336 initial trainable tensors and four input microbatches matched. Both denominators were 233 and CUDA RNG offsets advanced by 672 per microbatch from 0 to 2,688. Returned training losses differed by at most 1.20e-7. Gradient norms were 7.850386 and 7.858080. Relative L2 error was 1.184% with a maximum absolute difference of 0.00537109375. No gradient exceeded the 0.01 absolute and relative tolerances. Zero masks differed at 905 positions in 132 tensors, including 434 zeros unique to the native side. The candidate had zero fallback. Training L2 remains open.
 
 SHA-256 (281322.0) `a8417b98116056d2341acf53c6681c1217e1770fa4b87fc028380808bc29f470`
+
+## 模板训练的冻结输出层回放
+
+在 cscg-qh04 上，各步骤均使用一张 RTX 4090。原生 283075.0 保存了首个微批次的输出层边界。283160.0 从形状为 `[2, 63, 896]` 的输入切取末 42 个位置，保留步幅 `[56448, 896, 1]` 时输入梯度与原生记录逐位一致。把切片压紧后有 2764 处不同，最大绝对差为 1.90735e-6。283165.0 的候选复现了该差异，分批矩阵乘法的梯度与原生一致。该步骤最后尝试在经典 cuBLAS 下禁用 split-K，因后端不支持而退出。
+
+[Jittor 4f3f40103](https://github.com/King-Wood-Shen/jittor/commit/4f3f401036d0ee0ee274f33ec8984df4013a7c08) 在冻结权重的 BF16 无偏置线性层中保留这类切片的批次边界。283220.0 用时 474 秒，定向回归通过，回放的前向结果和输入梯度均逐位一致，后端回退为零。四个微批次的累计梯度仍需复核，训练 L2 保持未通过。
+
+## Frozen output layer replay for template training
+
+Each step used one RTX 4090 on cscg-qh04. Step 283075.0 captured the native output layer on the first microbatch. In 283160.0, the last 42 positions of a `[2, 63, 896]` input retained strides `[56448, 896, 1]` and reproduced the recorded input gradient exactly. Packing that slice changed 2,764 values by at most 1.90735e-6. The candidate reproduced the difference in 283165.0. Batched multiplication matched the native gradient exactly. The final probe in that step exited because classic cuBLAS could not enforce the requested split-K restriction.
+
+[Jittor 4f3f40103](https://github.com/King-Wood-Shen/jittor/commit/4f3f401036d0ee0ee274f33ec8984df4013a7c08) preserves the batch dimension for these slices in biasless BF16 linear layers with frozen weights. Step 283220.0 took 474 seconds and passed the targeted regression. The replay matched both the forward result and input gradient bit for bit with zero backend fallbacks. Accumulated gradients across four microbatches still require verification. Training L2 remains open.
+
+SHA-256 (283220.0) `4fec14a7bde310938e9515649742cc61b5b19cbb4e488c63f2f14acdfc572c31`
