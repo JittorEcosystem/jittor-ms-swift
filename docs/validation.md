@@ -148,7 +148,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="quantized-adapter-logits"></a>
 
-[AWQ](../support/evidence/a-awq-20261218.md) 和 [GPTQ](../support/evidence/a-gptq-20261218.md) 在 278691.0 和 278692.0 复用第 25 步适配器，首选词元均与原生一致。末位输出最大绝对差分别为 0.06934 和 0.02734，均维持 L1。279236.0 对齐 AWQ 的 25 步训练，末步适配器相对误差为 2.80%。279227.0 和 279229.0 分别对齐 [BNB](../support/evidence/a-bnb-20261218.md) 与 [HQQ](../support/evidence/a-hqq-20261218.md) 的 25 步训练，末步适配器相对误差为 2.80% 和 3.27%。
+[AWQ](../support/evidence/a-awq-20261218.md) 和 [GPTQ](../support/evidence/a-gptq-20261218.md) 在 278691.0 和 278692.0 复用第 25 步适配器，首选词元均与原生一致。末位输出最大绝对差分别为 0.06934 和 0.02734，均维持 L1。启用 FlashAttention 2 后，AWQ 283047.0（split_k_iters=1）与 GPTQ 283045.0 在固定提示下各有 152,064 个末位分数与原生逐位相同，训练仍待对齐。279236.0 对齐 AWQ 的 25 步训练，末步适配器相对误差为 2.80%。279227.0 和 279229.0 分别对齐 [BNB](../support/evidence/a-bnb-20261218.md) 与 [HQQ](../support/evidence/a-hqq-20261218.md) 的 25 步训练，末步适配器相对误差为 2.80% 和 3.27%。
 
 <a id="arc-predictions"></a>
 
