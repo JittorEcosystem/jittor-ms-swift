@@ -244,3 +244,13 @@ Step 287260.0 (Jittor `d5c26ab51`, cscg-qh04, one RTX 4090, 592 seconds) used th
 - 287037.0 native.json SHA-256 `1697ed5c091c2b7ee888d1fa5ec5c20b9c7c40c762ef5faa7aad87f17bb879f7`
 - 287260.0 jittor.json SHA-256 `5a9da977c2ba1a653506d179e0676697e277d76535043424556c257bb0faddef`
 - 287260.0 jittor.log SHA-256 `4ba255b8e6f9d528127a6d16d0eb96b2f28ff72564ab9237fb6225cabe6d6f23`
+
+## 分组查询注意力接口 / Grouped-query attention
+
+287294.0 在 cscg-qh04 单张 RTX 4090 上用时 623 秒。Jittor [4be74ff37](https://github.com/King-Wood-Shen/jittor/commit/4be74ff3705830476ce5d45d53b62574e7612482) 在显式数学后端启用 `JITTOR_TORCH_GQA_MATH=1`，由框架处理无掩码 BF16 推理的分组头。因果与非因果两项 CUDA 回归通过。复用上述固定前缀和 336 份适配器参数，264 处观测及 180 个位置的全部分数均逐值一致，无后端回退。此回放仍由诊断脚本分开计算 48 个 K/V 投影的偏置。
+
+Step 287294.0 took 623 seconds on one RTX 4090 on cscg-qh04. Jittor [4be74ff37](https://github.com/King-Wood-Shen/jittor/commit/4be74ff3705830476ce5d45d53b62574e7612482) handled grouped heads within the explicitly selected math backend for unmasked BF16 inference with `JITTOR_TORCH_GQA_MATH=1`. Causal and noncausal CUDA regressions passed. Using the fixed prefix and 336 adapter tensors above, all 264 observations and every score across 180 positions matched exactly with no backend fallback. The probe still added bias separately for the 48 K/V projections.
+
+- 287294.0 regression.log SHA-256 `005bad53bd480b9a45f28e3f04da29b570253f23b768f2779102158cc5e91788`
+- 287294.0 jittor.json SHA-256 `e065f8574bbb28801029dca216ee5d1f7ef152e2e21a5c4e9d5fb5563eb4e039`
+- 287294.0 jittor.log SHA-256 `ee6a249a54ac3e1e3b2c1e9319a0b796e3f2f3bf62a1c6f835ebe3182895af2d`
