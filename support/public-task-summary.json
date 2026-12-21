@@ -801,6 +801,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
         "evidence": "support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmo",
+        "evidence": "support/evidence/f-astra2-minicpmo-image-l4-20261221.md"
       }
     ]
   },
