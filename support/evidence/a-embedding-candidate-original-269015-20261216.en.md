@@ -48,3 +48,12 @@ Steps 284132.0 and 284337.0 each supplied an 8 × 1024 array of BF16 last-token 
 All 16,384 BF16 input gradient values matched exactly. The two FP32 outputs differed at 2,652 and 1,822 positions respectively. Both had a maximum absolute difference of 1.4901161193847656e-8 and identical zero positions. This result covers normalization only. The block 0 discrepancy remains open.
 
 Receipt SHA-256 was `e68f2608ef832a09c1613ec36c77d0f9346d4b8e0182ba1bebeaba10827fa365`.
+
+## First microbatch and normalization reduction order
+
+Step 286320.0 on one RTX 4090 matched native step 284132.0 at the embedding lookup, all 28 transformer blocks and final RMSNorm. The pooled output differed at 1,864 positions and the scaled loss differed by 2.89e-8. The exact loss check failed.
+
+Step 286555.0 ran [Jittor 94d087302](https://github.com/King-Wood-Shen/jittor/commit/94d0873020920bcfd724f2934a9d81d705c94848) for 455 seconds on one RTX 4090 (cscg-qh10, GPU 1). It grouped adjacent products in fours before reducing 256 partial sums. The new CUDA regression passed. Across both archived inputs above, all 16,384 FP32 outputs and 16,384 BF16 input gradients matched native step 284572.0 exactly, with zero backend fallbacks. This verifies isolated normalization. The four-microbatch training comparison remains open.
+
+- 286320.0 report.json SHA-256 `37b1ed814cbc51dc739c573b9a3530f66251dc398906d1b6a9f7b93fd641e0ef`
+- 286555.0 report.json SHA-256 `0d8d60938f16e0ed41c1467c21bad2e9398439f02976ee501617d6c7c20ccd3a`
