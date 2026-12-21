@@ -223,3 +223,14 @@ On one RTX 4090, step 285996.0 differed from native 285838.0 at two key gradient
 - 286486.0 report.json SHA-256 `5424ed0692435714779301a4c8bcc6339bdb2e098f9fe4a9511e1ec7a744c1b8`
 - 286486.0 regression.log SHA-256 `f746c9254f524f10cb4599b8e91797bdbed2dded82bd9edc31a3c91832d22d84`
 - 286486.0 candidate.log SHA-256 `7d2aae3136a014eae204017ccf9233557858aa342f9923f228cf1d62461038d2`
+
+### 2026-12-21 · DPO 两步受控回放 / Two-step controlled DPO replay
+
+使用 Qwen2-0.5B、固定的两批输入和 LoRA 初值，双方均使用数学注意力并关闭 BF16 低精度归约。候选 286553.0 使用上文的 Jittor 2d0a361af，在 cscg-qh04 的 7 号 RTX 4090 上运行 21 分 39 秒，后端回退为零。首批 50 处前反向观测与 283364.0 完全一致。对照原生 281571.0，每步 336 个梯度张量的 4,399,104 个值均逐位相同。两步损失、梯度范数、选中和拒绝样本的对数概率及奖励差值完全相同。两次更新及优化器的 672 个矩张量均无超差或零位置不一致，第二次更新后参数最大绝对差为 3.73e-9。此次固定了注意力后端和归约精度，官方训练 L2 仍待验证。
+
+Both runs used Qwen2-0.5B, identical batches and initial LoRA parameters, math attention and full-precision BF16 reductions. Candidate 286553.0 used Jittor 2d0a361af above on one RTX 4090 (cscg-qh04, GPU 7) for 21 min 39 s with zero backend fallbacks. All 50 first-batch forward and backward observations matched 283364.0. Against native 281571.0, all 4,399,104 values across 336 gradient tensors matched bit for bit at each step. Both losses, gradient norms, chosen and rejected log probabilities and reward margins matched exactly. Neither update nor any of the 672 optimizer moment tensors exceeded tolerance or differed in zero locations. The maximum absolute parameter difference after step two was 3.73e-9. This replay fixed the attention backend and reduction precision. Official training L2 remains open.
+
+- 286553.0 math980.json SHA-256 `74b0450f50466a7123daa43e16b048bc62b5210d056005547f60cbc648993b7f`
+- 286553.0 compare967.json SHA-256 `c186b844c13173d4c02dcc849a322ff4792f3d7319579be18ec53bf9e4772dea`
+- 286553.0 jittor/receipt.json SHA-256 `9a687e36165f6ca8e513875a887ebff4c50bb3eb171ae02fc5b6fb032004b57f`
+- 286553.0 jittor/optimizer.json SHA-256 `dd422ee81f745d6c36221a326de158a1d5f69a6b03aee4f7ac5338752c94a205`
