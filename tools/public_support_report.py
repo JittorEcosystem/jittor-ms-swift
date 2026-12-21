@@ -288,7 +288,7 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2','additional_cuda_l4'}:
         raise ValueError('Invalid official unit inventory')
     batches = load_records()['batches']
     existing_cuda = {
@@ -320,6 +320,19 @@ def inputs():
         if not evidence.startswith(('docs/', 'support/evidence/')) or not (ROOT / evidence).is_file():
             raise ValueError('Missing reviewed CUDA L2 evidence: ' + evidence)
         seen_l2.add(nodeid)
+    seen_l4 = set()
+    for record in registry['unit_tests']['additional_cuda_l4']:
+        if set(record) != {'nodeid', 'evidence'}:
+            raise ValueError('Invalid supplemental CUDA L4 record')
+        nodeid = record['nodeid']
+        if nodeid in seen_l4 or nodeid not in existing_cuda or nodeid not in seen_l2:
+            raise ValueError('Duplicate CUDA L4 node or missing L1/L2 evidence: ' + nodeid)
+        evidence = record['evidence']
+        if (not evidence.startswith('support/evidence/') or not evidence.endswith('.md')
+                or '..' in evidence.split('/')
+                or not all((ROOT / (evidence[:-3] + suffix)).is_file() for suffix in ('.md', '.en.md', '.json'))):
+            raise ValueError('Missing paired CUDA L4 evidence: ' + evidence)
+        seen_l4.add(nodeid)
     for task,row in registry['tasks'].items():
         if set(row)!={'devices'} or not set(row['devices'])<=set(DEVICES):raise ValueError('Invalid public device row')
         for device,record in row['devices'].items():
@@ -360,6 +373,7 @@ def unit_totals(unit):
         total[level]=sum(x['cuda'][level] for x in cats)
     total['L1'] += len(unit['additional_cuda_l1'])
     total['L2'] += len(unit['additional_cuda_l2'])
+    total['L4'] += len(unit['additional_cuda_l4'])
     return total
 
 
@@ -981,6 +995,12 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L2 · ['
                      + ('Reviewed paired evidence' if english else '双侧复核证据') + '](../' + evidence + ')')
+    for record in unit['additional_cuda_l4']:
+        evidence = record['evidence']
+        if english:
+            evidence = evidence[:-3] + '.en.md'
+        lines.append('- `' + record['nodeid'] + '` · CUDA L4 · ['
+                     + ('Paired inference measurements' if english else '同卡推理测量') + '](../' + evidence + ')')
     full_sft = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
     lines.append('- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · ['
                  + ('One update and checkpoint readback' if english else '单步更新与检查点读回')

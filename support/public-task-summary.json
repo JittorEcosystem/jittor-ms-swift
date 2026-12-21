@@ -796,6 +796,12 @@
         "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
         "evidence": "support/evidence/g-astra2-deepseek-vl-20261218.md"
       }
+    ],
+    "additional_cuda_l4": [
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_qwen2_5",
+        "evidence": "support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md"
+      }
     ]
   },
   "tasks": {
