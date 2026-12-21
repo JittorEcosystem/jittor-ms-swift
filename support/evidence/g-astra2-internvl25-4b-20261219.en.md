@@ -16,3 +16,11 @@ The candidate used LMDeploy 0.7.1 with a private vision loader. It checked the s
 The official test verified reply equality within each environment. A separate comparison reused native step `278789.0` and captured only the Swift `_infer_image` path in candidate step `282575.0`. Each ran on one RTX 4090 on cscg-qh04. All 1,332 input IDs, the image range `[41, 1321)` and all 63 token IDs returned by TurboMind matched. The candidate vision path recorded zero fallbacks. Both vision embeddings had shape `[1280, 2048]` after FP32 conversion, with different SHA-256 digests. See the [comparison record](g-astra2-internvl25-4b-20261219.json).
 
 Cross-framework numerical parity, quality, default installation and Jittor-only text generation remain unverified. Execution receipt SHA-256 `7b794d50d1535a717b150eacb0f85ada2ab6abbaac98f3c55d7be73eb994b624`, vision trace SHA-256 `c3df38c8253c6920b7d65d1b137ec07abbf9b8cbbce0e4e74aea7817e709508b`.
+
+## Isolated vision comparison
+
+Native `282673.0` and candidate `287249.0` each used one RTX 4090. The isolated candidate used cuDNN 9.1 and explicitly selected the native eager attention path. An earlier hook on Jittor Var missed the model call. A diagnostic probe applied a CUDA row reduction at the tensor softmax call with FP16 input and output and FP32 accumulation. It ran in all 24 layers with zero fallbacks. The default runtime remains unchanged.
+
+All 346 parameter and buffer records matched. Of 13 checkpoints, the first 11 matched exactly from the pixels through the first vision block. The projection and flattened features describe the same values. Of 2,621,440 final values, 88,929 differed with maximum absolute error 0.0078125. None exceeded `0.01 + 0.01 × |native value|`. This check alone establishes neither generation quality nor performance.
+
+FP32 SHA-256 · 282673.0 `0babb2373b816ab7e0eb8ff7c680fa416dde7b7c89f636f1479d2911624d50fd` · 287249.0 `7245232e1402bf0256c38fc4a6d76002a9a979aaee12758adffed79602ed916f`

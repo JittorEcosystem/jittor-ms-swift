@@ -16,3 +16,11 @@ LMDeploy 0.7.1 used TurboMind for text generation. Native `275848.0` failed voca
 Candidate `275933.0` failed during initialization of parameters without storage. The candidate loader constructed the model in FP16 under no_init_weights and checked names, shapes, dtype and CUDA placement of 346 vision parameters in each load. Observer `275983.0` incorrectly read is_cuda on a native Var. Both final extract_feature calls recorded Jittor FP16 inputs [5,3,448,448] and outputs [5,256,2048] with device storage, device index 0 and DLPack (2,0). All 532 source digests stayed unchanged. Fallback counters were zero before, during both observations and after execution. Sampled memory maxima were 5578 MiB native and 21502 MiB candidate. Short peaks may be missed.
 
 Only within-environment reply equality was verified. Cross-framework numerical parity, quality, default installation and Jittor-only text generation remain unverified. Execution receipt SHA-256 `3167e9fe73c4d6345254f33ee24894a2276373235499ceea41ad78a81fd670b9`, vision trace SHA-256 `699398f865f5dbce82195e64200e13aaed8942c634641def40b69e80dc1e3b3e`.
+
+## Isolated vision comparison
+
+Native `282672.0` and candidate `287248.0` each used one RTX 4090. The isolated candidate used cuDNN 9.1 and explicitly selected the native eager attention path. An earlier hook on Jittor Var missed the model call. A diagnostic probe applied a CUDA row reduction at the tensor softmax call with FP16 input and output and FP32 accumulation. It ran in all 24 layers with zero fallbacks. The default runtime remains unchanged.
+
+All 346 parameter and buffer records matched. Of 13 checkpoints, the first 11 matched exactly from the pixels through the first vision block. The projection and flattened features describe the same values. Of 2,621,440 final values, 58,748 differed with maximum absolute error 0.00390625. None exceeded `0.01 + 0.01 × |native value|`. This check alone establishes neither generation quality nor performance.
+
+FP32 SHA-256 · 282672.0 `ae4fb0f12a3c0d1e2a42e8d11e57fac46310e91ae3338130b2cd81980c6e1ae7` · 287248.0 `7142d762f97a1f38d5041b9c29d5e4434f026c13daf805604f01600077434f1e`
