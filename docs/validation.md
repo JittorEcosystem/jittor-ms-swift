@@ -152,7 +152,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="reward-gkd-checkpoints"></a>
 
-[奖励模型](../support/evidence/a-ppo-rm-20261218.md) 第 13 步和[多轮 GKD](../support/evidence/a-gkd-multi-turn-20261219.md) 第 99 步的归档适配器相对误差分别为 2.31% 和 7.11%。训练 L2 仍待验收。
+[奖励模型](../support/evidence/a-ppo-rm-20261218.md) 第 13 步和[多轮 GKD](../support/evidence/a-gkd-multi-turn-20261219.md) 第 99 步的归档适配器相对误差分别为 2.31% 和 7.11%。 两端合并同一份原生第 13 步适配器后，对同一条 253 词元输入的奖励分数均为 3.65625。训练 L2 仍待验收。
 
 <a id="quantized-adapter-logits"></a>
 

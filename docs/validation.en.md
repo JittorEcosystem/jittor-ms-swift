@@ -152,7 +152,7 @@ Steps 279294.0 and 279296.0 matched the 25-step schedules for [text](../support/
 
 <a id="reward-gkd-checkpoints"></a>
 
-The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. Training L2 remains open.
+The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [multi-turn GKD](../support/evidence/a-gkd-multi-turn-20261219.en.md) adapters had relative errors of 2.31% at step 13 and 7.11% at step 99 respectively. With the same native step-13 adapter merged, both runtimes scored one 253-token reward input at 3.65625. Training L2 remains open.
 
 <a id="quantized-adapter-logits"></a>
 
