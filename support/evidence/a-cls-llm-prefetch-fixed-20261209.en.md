@@ -37,3 +37,14 @@ SHA-256 (Native / Jittor)
 - 100 · `8565c4666dd316202d2e144ab2ea1dbb9c8f99729183f1d577a034b39d67df72` / `3c3a15ba5bb5356904d2ff063e00b3a58992dcafa13f6c6f7cee39b82e6c1d65`
 - 150 · `a3ae41780b531c076a202f9f6b81ccde2ef04120ff5b4af4d9692aef6089db27` / `7d17c2b0acab9c9f3a8d3242e7239be524b66dd4e271167848f733de759be89e`
 - 200 · `8f51e8795924650f528cfb7fc6a9c32e2c40bf9fcc4986dc7825b69a46d9c068` / `6b61e5a196043096aff5240f1d9c9ab6f9cd6b068346cb35122236c2855d0ba5`
+
+## Text classification gradients on the first microbatch, 2026-12-21
+
+Native step 283806.0 and candidate step 283870.0 each used one RTX 4090 on cscg-qh04. They exited with code 0 after 14 and 995 seconds respectively. The probe used upstream ff512877, Transformers 4.56.2 and candidate core 3018cd1f2. Both runs restored 393 initial tensors, three batch inputs and their respective random states. The candidate passed 56 math attention dispatch checks and the low-precision log probability check with zero backend fallbacks.
+
+Scores matched exactly and both losses were 0.3390350341796875. Six sampled dropout masks matched while RNG state hashes differed. Across 393 gradients, 3,552,377 of 9,235,456 values differed. Maximum absolute error was 0.0029296875 and relative L2 error was 0.223669%. All values met the elementwise tolerance with atol and rtol set to 0.01. Zero positions matched. The probe stopped before the first update. Training L2 remains open.
+
+Native and candidate gradient archive SHA-256 digests, respectively
+
+- `100091737d9f4669c7ac055e4b0a1274802a2ccbf2e420c3526b8169ab8de6cc`
+- `5a626bf485e2eee8be90703fb2c034704963e6ad401b99adb13a401e0e2a2c84`
