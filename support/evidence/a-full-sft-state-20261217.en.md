@@ -47,6 +47,13 @@ SHA-256 (281284.0 / 281288.0) `c2b81fcc22f29f828d5f7d1b50c26448d26c13bed7fc55ba3
 
 ## First-step gradients with math SDPA
 
-Step 285189.0 ran on one RTX 4090 on cscg-qh04 for 901 seconds. Jittor 756d0dc3c and native step 281883.0 used Transformers 4.56.2 and math SDPA. Initial parameters, buffers, batch and denominator of 93 matched. The candidate replayed the archived batch after its own inputs produced matching digests. Native loss was 1.0005239248275757 and candidate loss was 1.0005238056182861. All 494,032,768 gradient values matched exactly, including zero positions, with zero backend fallbacks. This diagnostic stopped before the optimizer step. Logits and updated parameters still require comparison under the same configuration. Training L2 remains open.
+Step 285189.0 ran on one RTX 4090 on cscg-qh04 for 901 seconds. Jittor 756d0dc3c and native step 281883.0 used Transformers 4.56.2 and math SDPA. Initial parameters, buffers, batch and denominator of 93 matched. The candidate replayed the archived batch after its own inputs produced matching digests. Native loss was 1.0005239248275757 and candidate loss was 1.0005238056182861. All 494,032,768 gradient values matched exactly, including zero positions, with zero backend fallbacks. This diagnostic stopped before the optimizer step. Training L2 remains open.
 
 SHA-256 (281883.0 / 285189.0) `afed13a134544fbb9ecc5992b37d49c2e7ce911d268d9d6fcc4d97c492a31560` / `e9d104dd1ba1eb4a4123b596c663f6c136b8d647f6fcb74bbdf31b232362a794`
+
+
+## First update with archived gradients
+
+Step 285915.0 ran on one RTX 4090 on cscg-qh04 for 775 seconds with Jittor 756d0dc3c, Transformers 4.56.2 and math SDPA. It reused the native gradients from 281883.0 that matched 285189.0 exactly. All 14,281,984 logits matched. Of 494,032,768 updated parameter values, 384,877 differed, with a maximum absolute difference of 0.0000152587890625. None exceeded the original absolute and relative tolerances of 0.01, and all zero positions matched. There were no backend fallbacks. This diagnostic tested the optimizer separately from backpropagation. Training L2 remains open.
+
+SHA-256 (285915.0) `826ae0f21089b874dfcbe020c0ae4bbd20f93cff7abbe52c1861f79b51984735`
