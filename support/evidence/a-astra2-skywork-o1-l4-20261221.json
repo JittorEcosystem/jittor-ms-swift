@@ -1,0 +1,96 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+  "host": "cscg-qh04",
+  "native_step": "287175.0",
+  "candidate_step": "287175.1",
+  "same_gpu": true,
+  "same_job": true,
+  "within_limits": true,
+  "ratios": [
+    {
+      "latency": 1.6936038288056592,
+      "peak": 0.999746228404668
+    }
+  ],
+  "native": [
+    {
+      "template": "swift",
+      "reply": "8760cb627fd017e2f7f2f4def5ccaaf816ec14d0cb59c2a0313f16e882913482",
+      "seconds": [
+        4.313835489000001,
+        3.0817969990000003,
+        3.021441627,
+        3.0136975770000003,
+        2.9798831910000003,
+        3.111050402,
+        3.1388919270000004
+      ],
+      "allocated": [
+        16112252416,
+        16112252416,
+        16112252416,
+        16112252416,
+        16112252416,
+        16112252416,
+        16112252416
+      ],
+      "median": 3.021441627,
+      "peak": 16112252416
+    }
+  ],
+  "candidate": [
+    {
+      "template": "swift",
+      "reply": "8760cb627fd017e2f7f2f4def5ccaaf816ec14d0cb59c2a0313f16e882913482",
+      "seconds": [
+        6.2029505910000005,
+        5.107518627,
+        5.0780408790000005,
+        4.912957048,
+        5.117125108000001,
+        5.128537994,
+        5.237137211
+      ],
+      "allocated": [
+        16108163584,
+        16108163584,
+        16108163584,
+        16108163584,
+        16108163584,
+        16108163584,
+        16108163584
+      ],
+      "median": 5.117125108000001,
+      "peak": 16108163584
+    }
+  ],
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+  "model": "AI-ModelScope/Skywork-o1-Open-Llama-3.1-8B",
+  "revision": "66e84281bc81615126d6ec7c1324c2adfcac5d2d",
+  "asset_manifest_sha256": "2721257c23e3f72d953b95485772bbf6f76e3fe70fa9a8a2cabf7b8c187c88ef",
+  "files": 13,
+  "bytes": 16069744244,
+  "gpu": "1 x RTX 4090",
+  "native_torch": "2.13.0+cu130",
+  "jittor": "2.0.2",
+  "transformers": "4.51.3",
+  "fallback": 0,
+  "attention_hits": 28672,
+  "extension_manifest_sha256": "16c2e2ec1ad5331344b549ae42e2afed6b6fd9dfc34a7aeac9849ac0321c4e4c",
+  "seed": 42,
+  "warmups": 2,
+  "measurements": 5,
+  "limits": {
+    "latency": 3,
+    "peak": 2
+  },
+  "sha256": {
+    "native/receipt.json": "16c3c703441070ab6661149e3fc73fc8317441b4ee5c30d85072d525239d205a",
+    "receipt.json": "817961acb7e91c1ec23a75e04eb3c0d018e346967e2c1d45883e27ee7e89127e",
+    "received.json": "f0f034470fe8186202804f63a7f16f5321a37bee101ccab322eacfe34571adfa",
+    "native.log": "e1418677813d011e762299f056606b6b00b05bf48ee515d7dab496019974b405",
+    "candidate-yufeng.log": "57e02ec84a8b84c2630960c9def98409f42db2ed4e6bf4e13fbcdf655e97e107",
+    "candidate-yufeng-placement": "673bc6b0a1bc298f08058f35ba318da76fb788dd29c42679e8ff75a6ea239159"
+  }
+}
