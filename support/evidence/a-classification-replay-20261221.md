@@ -40,3 +40,17 @@ Native step 285145.0 and Jittor `9f69f51bf` step 287166.0 used the same 337 init
 - 287166.0 report.json SHA-256 `58798bde95266c941323d4d4ba4bbe7f6cae07f88ceb2a7f2356a3a7f6e44310`
 - 287166.0 candidate.log SHA-256 `a0576c1f26ba8d591045a1ace1be17609e6610490ea1d1f730955014df1626ac`
 - 287166.0 compare1021.txt SHA-256 `50a6a288f35b0a6320105a84da36afa4238e58d1a8ba81b8e64cc6b432240fd3`
+
+## InternVL2 裁剪与融合 AdamW / Clipping and fused AdamW
+
+287221.0 在 cscg-qh04 单张 RTX 4090 上用时 486 秒。原生梯度范数为 120.73714447021484，候选为 120.73713684082031，相差一个 FP32 最小表示间隔。裁剪后梯度逐值一致，但首次更新有 337,927 个参数值和 860,488 个二阶矩值不同。
+
+287245.0 在同节点单张 RTX 4090 上用时 479 秒。Jittor `28878250b` 调整二阶矩计算顺序，并在更新参数时使用舍入前的矩估计。两项 CUDA 回归通过。复用 287221.0 已裁剪的梯度，与 285145.0 对比，337 份参数和 674 份矩估计均逐值一致，无后端回退。本次仅复核首次更新，完整 62 步仍待验证。
+
+Step 287221.0 took 486 seconds on one RTX 4090 on cscg-qh04. The native and candidate gradient norms were 120.73714447021484 and 120.73713684082031, one FP32 ULP apart. Clipped gradients matched exactly. The first update differed in 337,927 parameter values and 860,488 second moment values.
+
+Step 287245.0 took 479 seconds on one RTX 4090 on the same host. Jittor `28878250b` changed the second moment evaluation order and used unrounded moments for the parameter update. Two CUDA regression tests passed. With the clipped gradients saved by 287221.0, all 337 parameter tensors and 674 moment tensors matched 285145.0 exactly with no backend fallback. This checks only the first update of 62.
+
+- 287221.0 candidate.json SHA-256 `540fd8fbeaf5f9c753919659fcd5badfb5d2c7438b741b5ae126e9a7db0e4fd5`
+- 287245.0 candidate.json SHA-256 `29a30b3a786047d32a498099e114dd250025e11b140e2016c5e47ca19409ecd8`
+- 287245.0 regression.log SHA-256 `0586af13632f5b4a4fea086b6cfd4e18fbefc00f4cbef5709bef580ac41a19a5`
