@@ -181,3 +181,23 @@ SHA-256
 - SDPA `aff09706ea5e78cfb22e61641daa2be511840334ea2bf326eda439425ad0b825`
 
 - Comparison `2fc57b4ee3df0d64388b38ec3e7c2c2e1c73a92d5254e2eb6a33ca1de17d32da`
+
+## 首批对数概率与反向偏差 / First-batch log probabilities and backward divergence
+
+284336.0 在 cscg-qh04 使用一张 RTX 4090，耗时 1,288 秒（含编译），回退次数为零。[候选 e3d7cb17f](https://github.com/King-Wood-Shen/jittor/commit/e3d7cb17fbe4dbb2819f696c68b99d559b110829) 启用了逐行 logsumexp 和短行求和，沿用数学注意力、显式 cuBLAS 和 BF16 全精度归约。与原生 281571.0 比较，两批输入及 336 个可训练张量的初值逐位一致。首批选中和拒绝序列的对数概率分别为 −657.356262 和 −879.656372，均与原生完全相同。对照 283364.0 的 50 处记录，25 处前向、末归一化输出梯度和第 23 层输出梯度逐位一致。逆序检查时，首处差异出现在第 22 层输出梯度（从 0 编号）。
+
+两步梯度相对 L2 误差为 0.88% 和 7.47%。绝对和相对容差均为 0.01 时，分别有 255 和 52,674 个值超差。相较 281575.0，首步超差减少，第二步增加。两次更新和末步 672 个优化器矩张量均在数值容差内，第二次更新有一处零值位置不一致。末步损失为 0.690377（原生）和 0.634537（候选）。该受控回放未通过训练 L2。
+
+Step 284336.0 used one RTX 4090 on cscg-qh04 for 1,288 seconds including compilation, with zero fallbacks. Candidate e3d7cb17f enabled row-wise logsumexp and short-row sums with math SDPA, explicit cuBLAS and full-precision BF16 reductions. Both batches and the initial values of all 336 trainable tensors matched native step 281571.0 bitwise. First-batch chosen and rejected log probabilities matched exactly (−657.356262 and −879.656372, rounded for display). Of the 50 boundaries recorded by 283364.0, all 25 forward tensors and the output gradients of the final normalization and layer 23 matched bitwise. The first mismatch in backward order was the output gradient of layer 22 (zero-based).
+
+Relative gradient L2 errors were 0.88% and 7.47%. At absolute and relative tolerances of 0.01 each, 255 and 52,674 values exceeded tolerance. Compared with 281575.0, the first count fell and the second rose. Both updates and all 672 final optimizer moment tensors stayed within numerical tolerance. The second update had one zero-mask mismatch. Final losses were 0.690377 (native) and 0.634537 (candidate). Training L2 remains open.
+
+Jittor 2.0.2 · Transformers 4.56.2 · PEFT 0.17.1 · TRL 0.26.2
+
+SHA-256
+
+- 284336.0 receipt `6ecad681728ce19849e1c11055f9739666723bee211164aafbf773a69cd26b2d`
+
+- Boundary comparison `0ca35aeed18558c8b7dc52ae4615c46a744278db7e45085642b1e052c236649e`
+
+- Two-step comparison `c5b3249d9e95873686a1eeba6b4a569c46712c00d8882e7da9286dad626455cd`
