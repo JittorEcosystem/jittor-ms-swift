@@ -212,3 +212,14 @@ With the first batch inputs, mask, initial adapters and last-block output gradie
 - 284801.0 report SHA-256 `f97a0c6544cd5e4d3265041154417e4494c5d9b9960fc90484006029958b9b2e`
 - 285058.0 report SHA-256 `373d335772e2fb39022301496f3d52f9de1b88a2d486e816d23f039468ba84c8`
 - 285058.0 CUDA regression SHA-256 `39c9b023895c556d13ce3499631c242d4d1e925d9ddc872745ec61c0fd2de727`
+
+### 2026-12-21 · DPO 重复头梯度 / DPO repeated-head gradients
+
+在单张 RTX 4090 上，285996.0 与原生 285838.0 的键、值梯度分别差 2 和 4 个值。286141.0 的数值已对齐，但展开视图的步长测试失败。286314.0 通过四项视图回归，但混合精度模式在每次加法后舍入。286486.0 限制累加期间的精度转换，保留原始广播视图，启用 `JITTOR_TORCH_ORDERED_HEAD_GRAD=1`，用四路 FP32 累加后转回 BF16。在 cscg-qh10 上耗时 00:12:21，新增的混合精度回归通过，后端回退为零。固定首批输入及末层上游梯度时，12 份注意力张量、16 处末层观测和 7 组 LoRA B 权重梯度均与原生逐位一致。两步训练对照仍待验证。
+
+On one RTX 4090, step 285996.0 differed from native 285838.0 at two key gradient entries and four value gradient entries. Step 286141.0 matched the values but failed the expanded view stride test. Step 286314.0 passed four view regressions but rounded each addition under autocast. Step 286486.0 restricted precision conversion during accumulation, retained the native broadcast view and used four FP32 accumulators before casting to BF16 with `JITTOR_TORCH_ORDERED_HEAD_GRAD=1`. It ran for 00:12:21 on cscg-qh10 and passed the new autocast regression with zero backend fallbacks. With first-batch inputs and the last-block upstream gradient fixed, all 12 attention tensors, 16 last-block observations and seven LoRA B weight gradients matched the native references bit for bit. Two-step training validation remains open.
+
+- Jittor [2d0a361af](https://github.com/King-Wood-Shen/jittor/commit/2d0a361af6c2072bcbc721d064d74a6b4ff98acc)
+- 286486.0 report.json SHA-256 `5424ed0692435714779301a4c8bcc6339bdb2e098f9fe4a9511e1ec7a744c1b8`
+- 286486.0 regression.log SHA-256 `f746c9254f524f10cb4599b8e91797bdbed2dded82bd9edc31a3c91832d22d84`
+- 286486.0 candidate.log SHA-256 `7d2aae3136a014eae204017ccf9233557858aa342f9923f228cf1d62461038d2`
