@@ -24,3 +24,13 @@ Step 287192.0 ran for 577 seconds on one RTX 4090 on cscg-qh04. Both backends re
 - 287213.0 regression.log `c62b636c2119c1a79bd0358e98342fcb8c3f1e37580575b97cb7cdc4ef7041d6`
 - 287192.0 native.json `d0831a7529fdf30336b78d768d15b4d5bec223a31d9270bb3a27d1cf42bc606e`
 - 287192.0 candidate.json `84425901b6b3849db1d04547f6d8e62ebf3bb0941783ef26d81b34287b676a3f`
+
+## Qwen3 Embedding 首次更新前的梯度 / Gradients before the first update
+
+在上游 `ff512877` 的 `test_embedding` 中，287234.0 使用 Jittor `2a1c5e999`、BF16 和 FlashAttention 2，在 cscg-qh10 单张 RTX 4090 上耗时 1,582 秒。原生参考取自 cscg-qh04 单卡 279431.0 在取消前完整保存的四个微批。初始适配器和批输入已核对。四次损失及每次累积的 392 份梯度全部逐值一致，四对梯度归档的 SHA-256 分别相同，无后端回退。观测止于首次更新前，尚未覆盖全部 110 次更新。
+
+For upstream `ff512877` test `test_embedding`, step 287234.0 used Jittor `2a1c5e999`, BF16 and FlashAttention 2 on one RTX 4090 on cscg-qh10 for 1,582 seconds. The native reference comprises four complete microbatches saved on one GPU on cscg-qh04 before step 279431.0 was cancelled. The initial adapter and batch inputs were verified. All four losses and all 392 accumulated gradient tensors at each boundary matched exactly. Each pair of gradient archives had identical SHA-256 digests. There were no backend fallbacks. Capture stopped before the first of 110 updates.
+
+- 279431.0 native.json SHA-256 `8e22a6edd7a4457311e0af7ec95b8ea979e3a5d35fdba809e9ac1f4ff22858fa`
+- 287234.0 candidate.json SHA-256 `1d5dfa117edf79d91d077a30ec682a5500cde0e9035caaa9a62e34391fb52b47`
+- 287234.0 compare1026.json SHA-256 `5dddbbacd311f0140796f131da1a646c821be1c11fb16657103c796316a3de68`
