@@ -212,5 +212,117 @@
         ]
       }
     }
+  },
+  "attention_diagnostic": {
+    "step": "284918.0",
+    "gpus": 1,
+    "probe_sha256": "80fdfed2c8aba6f4b9dccf8ba8f618f2895370e44d946e3f476f7f5e8f9666af",
+    "input_sha256": "1d3cec9f0fc63681f7158b64ae9e9f9c35fde5bd7433ae123cc7f3849d8f6acb",
+    "matching": {
+      "model.layers.0.self_attn.q_proj": [
+        [
+          1,
+          274,
+          3072
+        ],
+        "578a72f10ad60f3b57d6687f7e0f7f4adf43c317a1d77ca05509289df5ccb65a"
+      ],
+      "model.layers.0.self_attn.k_proj": [
+        [
+          1,
+          274,
+          1024
+        ],
+        "2cb4ea1dc4ddd6890801bd2af6cad5b1fdd81bee45e429ab27b82886f3a544ed"
+      ],
+      "model.layers.0.self_attn.v_proj": [
+        [
+          1,
+          274,
+          1024
+        ],
+        "cc6c5bec61cd0125a08e12e2e949b61ebe1fcf86eb7e630ed72a5fad38c7981b"
+      ],
+      "cos": [
+        [
+          1,
+          274,
+          128
+        ],
+        "18df55839fb1796af23943680d762bd221c5ab552f78399c95e826d91a96551a"
+      ],
+      "sin": [
+        [
+          1,
+          274,
+          128
+        ],
+        "a09d29bb7e7b1495f07c7eb6e13ba80a25d41de66b243f8f665bc9ae63191094"
+      ],
+      "rotated_q": [
+        [
+          1,
+          24,
+          274,
+          128
+        ],
+        "4615469887e2a3f64e05c6e1c5bb8da9263c76595c2fb543dce584fee28ec05e"
+      ],
+      "rotated_k": [
+        [
+          1,
+          8,
+          274,
+          128
+        ],
+        "a2afda6521eb9385c2a3cbb80042001d9752ffa8dccbec9e53807903cf5e52e2"
+      ],
+      "attention_q": [
+        [
+          1,
+          24,
+          274,
+          128
+        ],
+        "4615469887e2a3f64e05c6e1c5bb8da9263c76595c2fb543dce584fee28ec05e"
+      ],
+      "attention_k": [
+        [
+          1,
+          8,
+          274,
+          128
+        ],
+        "a2afda6521eb9385c2a3cbb80042001d9752ffa8dccbec9e53807903cf5e52e2"
+      ],
+      "attention_v": [
+        [
+          1,
+          8,
+          274,
+          128
+        ],
+        "4a658205fd52122a9148c50caa537449f5006d5c548d99faad5127d4a79fd936"
+      ],
+      "mask": null
+    },
+    "native_output": [
+      [
+        1,
+        274,
+        24,
+        128
+      ],
+      "2f3e1573b018b6fecc1ab2cb81c6f092613a7aed6ed2c00c4544a59322a8dc50"
+    ],
+    "candidate_output": [
+      [
+        1,
+        274,
+        24,
+        128
+      ],
+      "5dbafe5020da9d8f710a638f6179570507f016d3eb18877432481f49363a4bac"
+    ]
   }
 }
