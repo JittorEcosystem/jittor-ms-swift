@@ -61,3 +61,15 @@ Step 284100.0 detected a change at the layer 23 down-projection input during fir
 [Fix d52d5b4e8](https://github.com/King-Wood-Shen/jittor/commit/d52d5b4e8d46377059d0e1229e41a9e1ad7ba21f) preserves the cuBLASLt bias epilogue during recomputation. Step 284394.0 took 506 seconds on one RTX 4090 on cscg-qh04. Six CUDA regressions passed with zero backend fallbacks. For all three projections, the first forward output, recomputed output and input gradient matched native Step 284386.0 bit for bit. This probe did not verify the full first-microbatch gradients. Training L2 remains open.
 
 SHA-256 (report.json) `c3f272ab83750bf5d2b98efe5d6913edaf091104774af72632bde22a2cb65cd1`
+
+## First microbatch after the fix
+
+Step 284802.0 used d52d5b4e8 and the archived native initialization on one RTX 4090 on cscg-qh04 for 930 seconds. All 18 observations matched 284014.0 bit for bit with zero backend fallbacks. The diagnostic required the gradients to reproduce the pre-fix candidate 283872.0. That assertion failed with exit code 1.
+
+An independent comparison of 337 archived gradient tensors against native Step 280332.0 found the same loss of 0.9850921630859375. Of 4,400,896 gradient values, 958,099 differed, with a relative L2 error of 0.3821%. At absolute and relative tolerances of 0.01 each, the count outside tolerance fell from 1,182 to zero. All zero positions matched. The probe stopped before the optimizer update. Training L2 remains open.
+
+SHA-256 (report.json) `ce73fba0552b892b5ac1fba856f60345495e2ebb648cd277a4cbd018260f5887`
+
+SHA-256 (diagnostic849.json) `5336fa71a8d8e356069489e2c067ffb6f30570f2c354ee924865bd9e2648d480`
+
+SHA-256 (candidate.log) `50f82952ff96bf379a8918d18eb51ccefe99de2c0926e94b010f50b5351c5f7f`
