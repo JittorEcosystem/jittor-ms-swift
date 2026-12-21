@@ -90,6 +90,8 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 
+[视频与音频分段验证](../support/evidence/a-video-audio-boundaries-20261222.md) 中，Keye-VL 1.5 编码器 27 层均一致，生成的第 60 个词元首次不同。Gemma3n 在 SiLU 后的投影出现差异。两项 L2 仍待验证。
+
 Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。
 
 LMDeploy [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 的独立视觉复核中，每个模型的 13 个检查点均无超差值。两个模型的生成分数均超差，仅 4B 的回复一致。两项仍为 L1。

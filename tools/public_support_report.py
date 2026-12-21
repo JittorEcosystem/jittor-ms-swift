@@ -765,6 +765,8 @@ def unit_lines(registry,lock,english):
         lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
+    lines += ['', ('[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. Gemma3n diverged at the projection after SiLU. Both L2 checks remain open.'
+                  if english else '[视频与音频分段验证](../support/evidence/a-video-audio-boundaries-20261222.md) 中，Keye-VL 1.5 编码器 27 层均一致，生成的第 60 个词元首次不同。Gemma3n 在 SiLU 后的投影出现差异。两项 L2 仍待验证。')]
     lines += ['', ('Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.'
                   if english else 'Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。')]
     lines += ['', ('The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Generation scores exceeded tolerance for both models. Only the 4B replies matched. Both nodes remain at L1.'
