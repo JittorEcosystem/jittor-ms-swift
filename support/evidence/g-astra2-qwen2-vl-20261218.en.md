@@ -31,6 +31,10 @@ The [stepwise comparison](g-astra2-qwen2-vl-continuous-20261221.json) covers 754
 
 ## First language block
 
-Native step 283538.0 and candidate step 283551.0 each used one RTX 4090. Both reconstructed 754 input positions including 729 image features. Input and parameter hashes matched. The isolated probe supplied Triton 3.1 compilation attributes after checking 16-byte alignment of input, weight and output pointers. The default bridge differed at one RMSNorm value and eight QKV values. The aligned replay matched both arrays bit for bit. [Array hashes and differences](g-astra2-qwen-language-20261221.json) cover this layer only. Full inference with these attributes remains unverified.
+Native step 283538.0 and candidate step 283551.0 each used one RTX 4090. Both reconstructed 754 input positions including 729 image features. Input and parameter hashes matched. The isolated probe supplied Triton 3.1 compilation attributes after checking 16-byte alignment of input, weight and output pointers. The default bridge differed at one RMSNorm value and eight QKV values. The aligned replay matched both arrays bit for bit. [Array hashes and differences](g-astra2-qwen-language-20261221.json) cover this layer only.
 
 In continuous Swift `_infer_image` calls on one RTX 4090 per step, native `282514.0` and candidate `283400.0` matched image inputs, input IDs, all 76 argmax IDs and the response. The final visual features differed at 0 positions. With absolute and relative tolerances of 0.01, 3,077,918 of 11,547,136 scores exceeded tolerance. This comparison covers the helper only. L1 remains unchanged. [JSON](g-astra2-qwen-vl-scores-20261221.json)
+
+## Continuous decoding comparison
+
+Step `286501.0` supplied 16-byte alignment attributes to both RMSNorm kernels and checked the selected pointers before each launch on one RTX 4090. All 1,119,744 visual feature values and the first vocabulary row matched native `282514.0` in continuous inference. The first out-of-tolerance score occurred in the second row. Of 6,685,184 scores across 44 rows with matching inputs, 1,476,619 exceeded tolerance. The argmax token differed in row 44 and the reply changed. This probe covers only the Swift `_infer_image` helper. L1 remains unchanged. [JSON](g-astra2-qwen-vl-decode-20261221.json)
