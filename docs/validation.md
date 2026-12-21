@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 278 | 170 | 108 | 218 | 113 | 6 | 24 |
+| 634 | 278 | 170 | 108 | 218 | 113 | 6 | 25 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -106,7 +106,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="deepseek-vl-response"></a>
 
-[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。原生 283262.0 与候选 283669.0 的 171 项 TurboMind 导入和 6,656,000 个分数全部一致。L2 仅覆盖单次图像请求。重复请求 283779.0 在候选第二次预热时失败，L4 待验。
+[DeepSeek-VL](../support/evidence/g-astra2-deepseek-vl-20261218.md) 在同卡 278161.0 与 278162.0 的回答共 298 个字符，逐字相同。当时视觉特征有差异。修复后单独重放视觉分支，283191.0 的编码和投影与 278161.0 逐字节一致。原生 283262.0 与候选 283669.0 的 171 项 TurboMind 导入和 6,656,000 个分数全部一致。L2 仅覆盖单次图像请求。修复 FP16 LayerNorm 并关闭自动图重放后，286315.0 的 14 条回复均一致。纠正 CSV 表头解析错误后，[L4 复核](../support/evidence/g-astra2-deepseek-vl-l4-20261221.md)确认延迟与采样峰值显存比分别为 1.035 和 1.027。
 
 <a id="gsm8k-paired"></a>
 
@@ -398,6 +398,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [同卡推理测量](../support/evidence/b-astra3-internvl3-9b-l4-20261221.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl` · CUDA L4 · [同卡推理测量](../support/evidence/g-astra2-deepseek-vl-l4-20261221.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
   281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。281284.0 和 281288.0 的受控对照中，超差梯度值由 6501 个降至 101 个，零值位置仍相差 53 处。数学 SDPA 回放 285189.0 在更新前与 281883.0 的 494,032,768 个梯度值逐值一致。285915.0 使用归档梯度，14,281,984 个 logits 完全一致，更新参数均在容差内且零值位置一致。训练 L2 未通过。
 <a id="c-topk4-cuda-20261208"></a>
@@ -632,7 +633,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 218, L2 113, L3 6, L4 24; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 218, L2 113, L3 6, L4 25; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 

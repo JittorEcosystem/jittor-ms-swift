@@ -1,0 +1,64 @@
+{
+  "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "deepseek-ai/deepseek-vl-1.3b-chat",
+  "revision": "ae7bb9b86f42d36582504dda6b123b7f7c80cbbc",
+  "image": "cat.png",
+  "step": "286315.0",
+  "step_status": "COMPLETED 0:0",
+  "job_status": "FAILED 1:0",
+  "failure": "The postprocessor read the CSV header as a GPU sample.",
+  "review": "Checked the header and every data row. Offline and cluster summaries matched.",
+  "review_sha256": "0f4f55883a9e24ce36365623e4b171c546bb732c89fdefeff364458b2f151b3c",
+  "parser_sha256": "82e10b03e5c32cc3077eaa10c9cdd5a70b8830f4b0d9fa137dae1e779be6e65e",
+  "gpu": "1 x RTX 4090",
+  "node": "cscg-qh04",
+  "same_uuid": true,
+  "auto_graph_replay": 0,
+  "jittor": "3810d61f85e25ca19983022747ff68e6720ccbca",
+  "regression": "286088.0",
+  "diagnostic": "286301.0",
+  "repeat": "286307.0",
+  "repeat_digest": "a3e91680d325c0535a29386266fdd245dc86007d6998c1dd8a1355f8127fdc49",
+  "answer_sha256": "b3790c2e49baaea1466b3f99fd474d7bfee25cee7809794264f30b8428ba21f5",
+  "fallback": 0,
+  "warmups": 2,
+  "measurements": 5,
+  "sampling_ms": 20,
+  "results": {
+    "native": {
+      "seconds": [
+        0.302862484,
+        0.302470183,
+        0.302175756,
+        0.303558771,
+        0.302352781
+      ],
+      "median": 0.302470183,
+      "peak_mib": 20532,
+      "samples": 1631,
+      "measurement_sha256": "a94d2d9fa3ecdd49876802f2c6ec6d7afe4bbf7af5162271ca92b7a0b79cc91c",
+      "monitor_sha256": "ad9603e1709c964d29be51c351e5e863d650546d92f5a9f5de6098789af90e2a"
+    },
+    "candidate": {
+      "seconds": [
+        0.313824948,
+        0.313010068,
+        0.312971024,
+        0.31323854,
+        0.31250356
+      ],
+      "median": 0.313010068,
+      "peak_mib": 21078,
+      "samples": 2253,
+      "measurement_sha256": "144daa173b2b6586eaee20e0f8c14535d97e988d309a13bcdaf2293de7c1f647",
+      "monitor_sha256": "8f519198d883ed7206d382a622b617334362f3742df0a78665de0686ed48c498"
+    }
+  },
+  "latency_ratio": 1.0348460297655189,
+  "sampled_peak_ratio": 1.0265926358854471,
+  "limits": {
+    "latency": 3,
+    "peak": 2
+  }
+}

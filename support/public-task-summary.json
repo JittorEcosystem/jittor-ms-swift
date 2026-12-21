@@ -821,6 +821,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_internvl3_9b",
         "evidence": "support/evidence/b-astra3-internvl3-9b-l4-20261221.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
+        "evidence": "support/evidence/g-astra2-deepseek-vl-l4-20261221.md"
       }
     ]
   },
