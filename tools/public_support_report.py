@@ -767,8 +767,8 @@ def unit_lines(registry,lock,english):
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
     lines += ['', ('Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.'
                   if english else 'Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。')]
-    lines += ['', ('The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Both official nodes remain at L1.'
-                   if english else 'LMDeploy [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 的独立视觉复核中，每个模型的 13 个检查点均无超差值。两项官方节点仍为 L1。')]
+    lines += ['', ('The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Generation scores exceeded tolerance for both models. Only the 4B replies matched. Both nodes remain at L1.'
+                   if english else 'LMDeploy [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 的独立视觉复核中，每个模型的 13 个检查点均无超差值。两个模型的生成分数均超差，仅 4B 的回复一致。两项仍为 L1。')]
     lines += ['', ('[InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.'
                    if english else '[InternVL2.5 图像配置另通过 L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md)，362 条记录全部一致，含 67 步 logits。')]
     lines += ['', ('[Mini-InternVL 4B Phi-3 L2](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.en.md) passed separately. All 274 score arrays match the archived native phase exactly.'

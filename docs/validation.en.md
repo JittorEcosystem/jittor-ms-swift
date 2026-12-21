@@ -92,7 +92,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
-The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Both official nodes remain at L1.
+The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Generation scores exceeded tolerance for both models. Only the 4B replies matched. Both nodes remain at L1.
 
 [InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.
 

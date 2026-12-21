@@ -24,3 +24,11 @@ Native `282673.0` and candidate `287249.0` each used one RTX 4090. The isolated 
 All 346 parameter and buffer records matched. Of 13 checkpoints, the first 11 matched exactly from the pixels through the first vision block. The projection and flattened features describe the same values. Of 2,621,440 final values, 88,929 differed with maximum absolute error 0.0078125. None exceeded `0.01 + 0.01 × |native value|`. This check alone establishes neither generation quality nor performance.
 
 FP32 SHA-256 · 282673.0 `0babb2373b816ab7e0eb8ff7c680fa416dde7b7c89f636f1479d2911624d50fd` · 287249.0 `7245232e1402bf0256c38fc4a6d76002a9a979aaee12758adffed79602ed916f`
+
+## Generation scores for one image request
+
+Native `287279.0` and candidate `287281.0` each used one RTX 4090. The original Swift `_infer_image` helper ran with additional TurboMind weight hashing and score capture. Input IDs and image ranges matched. Each path reproduced its vision hash above. Both used greedy decoding with top-k 1 and different automatically assigned random seeds.
+
+All 327 weight types and value hashes matched. The 36 QKV biases had shape [2560] on the native path and [1, 2560] on the candidate. The replies and all 63 generated IDs matched. Of 63 × 151,674 scores, 2,844,157 exceeded tolerance. The maximum absolute difference was 0.27880. The cross-runtime comparison failed L2 under the same tolerance as above.
+
+FP32 SHA-256 · 287279.0 `72cf7e79d0792e833ded11cbd13a6500b79d1752462217e3085680e370df4fcf` · 287281.0 `22ae9c11e228556e5bcf2998f893bd5ad8b2f5bbd9969e22140e58a74e84eae9`
