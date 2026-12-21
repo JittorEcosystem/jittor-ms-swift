@@ -1,4 +1,4 @@
-# Qwen2-VL image question answering with LMDeploy · CUDA L1
+# Qwen2-VL image question answering with LMDeploy · CUDA L1/L2
 
 `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
@@ -38,3 +38,9 @@ In continuous Swift `_infer_image` calls on one RTX 4090 per step, native `28251
 ## Continuous decoding comparison
 
 Step `286501.0` supplied 16-byte alignment attributes to both RMSNorm kernels and checked the selected pointers before each launch on one RTX 4090. All 1,119,744 visual feature values and the first vocabulary row matched native `282514.0` in continuous inference. The first out-of-tolerance score occurred in the second row. Of 6,685,184 scores across 44 rows with matching inputs, 1,476,619 exceeded tolerance. The argmax token differed in row 44 and the reply changed. This probe covers only the Swift `_infer_image` helper. L1 remains unchanged. [JSON](g-astra2-qwen-vl-decode-20261221.json)
+
+## CUDA L2 for both routes on the fixed image
+
+The original L1 receipts cover the unchanged reply equality assertion. Separate calls to the upstream helpers used the original arguments and one RTX 4090 per step. Native and candidate steps were `282514.0` and `286885.0` for Swift, and `286908.0` and `286910.0` for pipeline. The image input, visual features and complete contexts matched within each pair. Swift used 754 input IDs and pipeline used 754. Each route produced 76 rows of 151,936 scores. All 23,094,272 finite scores matched byte for byte after conversion to FP32. All four replies agreed. Both candidate runs recorded zero fallbacks.
+
+The candidate used [Jittor 1c5326234](https://github.com/King-Wood-Shen/jittor/commit/1c5326234abce6d0443cbf0e8df75a52126fcaae) with process-local Triton 3.1 settings. Paged attention used four warps and two stages. The reduction specialized both unit inner strides as constants. Launch checks verified declared pointer alignment and stride divisibility. Kernel bodies stayed unchanged. Native Swift capture `286845.0` reproduced the first three score rows and matched the candidate at all 838 tensor checkpoints byte for byte. Both eight and sixteen warps exceeded tolerance. [Route summaries and controls](g-astra2-qwen-vl-paged-20261221.json) cover single requests under these settings. Default autotuning and L4 remain unverified.

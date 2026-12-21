@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 279 | 171 | 108 | 218 | 114 | 6 | 25 |
+| 634 | 279 | 171 | 108 | 218 | 116 | 6 | 25 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -102,7 +102,7 @@ Gemma3n passed with read-only layer capture enabled. The earlier run without lay
 
 <a id="qwen-vl-replay"></a>
 
-On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. Both remain at L1.
+On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native block 1 outputs. All final vision features matched for [Qwen2.5-VL-3B](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md) and [Qwen2-VL-2B](../support/evidence/g-astra2-qwen2-vl-20261218.en.md). In continuous Qwen2-VL inference, 283400.0 also matched the answer and all 76 argmax IDs from 282514.0. Across the vocabulary, 3,077,918 scores exceeded tolerance. Qwen2.5-VL run 286090.0 matched the answer and all 65 argmax IDs from 282539.0, with 4,972,256 scores outside tolerance. In isolated first-layer replay 283551.0, passing verified alignment attributes to Triton eliminated one RMSNorm and eight QKV differences for Qwen2-VL. Continuous probes 286500.0 and 286501.0 matched native visual features and prefill scores. Both replies diverged during decoding. With four warps, checked alignment and specialized reduction strides, both models reached fixed-request L2. Swift and pipeline matched all 19,751,680 scores for Qwen2.5-VL and 23,094,272 for Qwen2-VL.
 
 <a id="deepseek-vl-response"></a>
 
@@ -396,6 +396,8 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_llm.py::test_skywork_o1` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-astra2-skywork-o1-20261221.en.md)
 - `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-llama3-agent-l2-20261221.en.md)
 - `tests/test_align/test_template/test_video.py::test_keye_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/a-keye-vl-20261219.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-vl-20261218.en.md)
+- `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · CUDA L2 · [Reviewed paired evidence](../support/evidence/g-astra2-qwen2-5-vl-20261218.en.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmo-image-l4-20261221.en.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra3-internvl3-9b-l4-20261221.en.md)
@@ -634,7 +636,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 114, L3 6, L4 25; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 116, L3 6, L4 25; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

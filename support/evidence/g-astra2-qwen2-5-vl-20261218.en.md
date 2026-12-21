@@ -1,4 +1,4 @@
-# Qwen2.5-VL-3B image question answering · configured CUDA L1
+# Qwen2.5-VL-3B image question answering · configured CUDA L1/L2
 
 `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
@@ -32,3 +32,11 @@ In continuous Swift `_infer_image` calls on one RTX 4090 per step, native `28253
 ## Continuous decoding comparison
 
 Step `286500.0` supplied 16-byte alignment attributes to both RMSNorm kernels and checked the selected pointers before each launch on one RTX 4090. All 1,492,992 visual feature values and the first two vocabulary rows matched native `282539.0` in continuous inference. The first out-of-tolerance score occurred in the third row. Of 6,989,056 scores across 46 rows with matching inputs, 2,429,352 exceeded tolerance. The argmax token differed in row 46 and the reply changed. Disabling automatic graph replay in `286605.0` or adding pointer alignment attributes for paged attention in `286815.0` produced the same 65-step trace digest as `286500.0`. This probe covers only the Swift `_infer_image` helper. L1 remains unchanged. [JSON](g-astra2-qwen-vl-decode-20261221.json)
+
+## CUDA L2 for both routes on the fixed image
+
+The original L1 receipts cover the unchanged reply equality assertion. Separate calls to the upstream helpers used the original arguments and one RTX 4090 per step. Native and candidate steps were `282539.0` and `286892.0` for Swift, and `286907.0` and `286912.0` for pipeline. The image input, visual features and complete contexts matched within each pair. Swift used 754 input IDs and pipeline used 764. Each route produced 65 rows of 151,936 scores. All 19,751,680 finite scores matched byte for byte after conversion to FP32. All four replies agreed. Both candidate runs recorded zero fallbacks.
+
+The candidate used [Jittor 1c5326234](https://github.com/King-Wood-Shen/jittor/commit/1c5326234abce6d0443cbf0e8df75a52126fcaae) with process-local Triton 3.1 settings. Paged attention used four warps and two stages. The reduction specialized both unit inner strides as constants. Launch checks verified declared pointer alignment and stride divisibility. Kernel bodies stayed unchanged. Native Swift capture `286858.0` reproduced the first three score rows and matched the candidate at all 1078 tensor checkpoints byte for byte. Both eight and sixteen warps exceeded tolerance. [Route summaries and controls](g-astra2-qwen-vl-paged-20261221.json) cover single requests under these settings. Default autotuning and L4 remain unverified.
+
+The earlier candidate template in `286903.0` omitted the identity statement and used ten fewer IDs. The pipeline comparison uses the LMDeploy default template. Swift retains the model template.
