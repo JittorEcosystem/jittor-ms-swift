@@ -40,3 +40,11 @@ SHA-256 (JSON) `83f4780427c2a718b5f21952d25f879b026d793dfbf292d9459430c203c77a2a
 Step 284337.0 took 1,356 seconds on one RTX 4090 on cscg-qh04. Across 34 observations against native Step 284132.0, token embeddings and labels matched. Block 0 was the first differing output, with 2,671 changed values and six zero mismatches. Using each run’s own input, rounding to BF16 after normalization and again after scaling reproduced the final RMSNorm exactly. FP64 unit vectors computed from the last valid tokens differed from the respective outputs by at most 9.01×10⁻⁹ for native and 6.12×10⁻⁴ for the candidate. Scaled losses were 0.0085038533 and 0.0085298717 respectively. The diagnostic stopped before backward. Training L2 remains open.
 
 SHA-256 (report.json) `6386e47e598023091f4aacfb2dd6dd0d628e0145ff1f82024ac996d850c59428`
+
+## Normalization under CUDA autocast
+
+Steps 284132.0 and 284337.0 each supplied an 8 × 1024 array of BF16 last-token representations. Native step 284572.0 supplied the normalized outputs, upstream gradients and input gradients. Candidate 285043.0 ran [Jittor c0dbc1e6d](https://github.com/King-Wood-Shen/jittor/commit/c0dbc1e6d1be8efede744497a7d48a7a3333b577) on one RTX 4090 (cscg-qh04, physical GPU 1) for 496 seconds. Three regression tests passed with zero backend fallbacks.
+
+All 16,384 BF16 input gradient values matched exactly. The two FP32 outputs differed at 2,652 and 1,822 positions respectively. Both had a maximum absolute difference of 1.4901161193847656e-8 and identical zero positions. This result covers normalization only. The block 0 discrepancy remains open.
+
+Receipt SHA-256 was `e68f2608ef832a09c1613ec36c77d0f9346d4b8e0182ba1bebeaba10827fa365`.
