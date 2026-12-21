@@ -66,3 +66,9 @@ Reconstructing both residual additions in block 0 from each run's own operands g
 Step 280253.0 repeated only the candidate backward comparison after the residual repair, using the shared classifier and native 279905.0 reference. On one RTX 4090 on cscg-qh04 it took 1,137 seconds with zero backend fallbacks. The returned loss was 0.18367997. Relative gradient error went from 0.5627% to 0.5168%, while zero mismatches rose from six to nine. This is a first-microbatch diagnostic. Training L2 remains open.
 
 Jittor SHA-256 `279b2997df8cd600cd75e5f039ae15b545479da39cd139fa626469b68871e965`
+
+## Classifier forward and backward replay
+
+Step 284347.0 took 476 seconds on one RTX 4090 on cscg-qh04. [Candidate 90a30b8f4](https://github.com/King-Wood-Shen/jittor/commit/90a30b8f49b6337419fe89787ab77a9aeb7d69cc) preserved FP32 GELU intermediates and used ordered FP32 Welford and scale-gradient reductions for short rows of scale-only LayerNorm. The CUDA regression passed with zero backend fallbacks. All four forward and seven backward comparisons matched the head trace from 284106.0 and the GELU gradient from 284269.0 bit for bit. Encoder gradients and optimizer updates remain unverified in this replay. Training L2 remains open.
+
+SHA-256 (report.json) `0ee8467d644e0aeb0948c31b3d9e279d3721ef24b183ecf7e1fde1ec6e1370d0`

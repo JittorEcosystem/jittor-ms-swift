@@ -34,3 +34,9 @@ Both JSON records have SHA-256 `0403e988e2d674a6d70dcaafc064c7b5826493a2c1061d82
 Only LoRA B gradients differed. No update ran and training L2 remains open.
 
 SHA-256 (JSON) `83f4780427c2a718b5f21952d25f879b026d793dfbf292d9459430c203c77a2a`
+
+## First microbatch forward trace
+
+Step 284337.0 took 1,356 seconds on one RTX 4090 on cscg-qh04. Across 34 observations against native Step 284132.0, token embeddings and labels matched. Block 0 was the first differing output, with 2,671 changed values and six zero mismatches. Using each run’s own input, rounding to BF16 after normalization and again after scaling reproduced the final RMSNorm exactly. FP64 unit vectors computed from the last valid tokens differed from the respective outputs by at most 9.01×10⁻⁹ for native and 6.12×10⁻⁴ for the candidate. Scaled losses were 0.0085038533 and 0.0085298717 respectively. The diagnostic stopped before backward. Training L2 remains open.
+
+SHA-256 (report.json) `6386e47e598023091f4aacfb2dd6dd0d628e0145ff1f82024ac996d850c59428`
