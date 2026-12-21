@@ -398,7 +398,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [同卡推理测量](../support/evidence/b-astra3-internvl3-9b-l4-20261221.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [单步更新与检查点读回](../support/evidence/a-full-sft-state-20261217.md)
-  281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。281284.0 和 281288.0 的受控对照中，超差梯度值由 6501 个降至 101 个，零值位置仍相差 53 处。训练 L2 未通过。
+  281215.0 和 281219.0 的初值和输入匹配，词元准确率为 70/93 和 69/93。281282.0 在带偏置线性层前向禁用 split-K 后对齐全部 24 层输出。281284.0 和 281288.0 的受控对照中，超差梯度值由 6501 个降至 101 个，零值位置仍相差 53 处。数学 SDPA 回放 285189.0 在更新前与 281883.0 的 494,032,768 个梯度值逐值一致。训练 L2 未通过。
 <a id="c-topk4-cuda-20261208"></a>
 
 ### C 组：4 项 top-k CUDA 输出设备配置
