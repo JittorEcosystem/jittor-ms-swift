@@ -23,3 +23,20 @@ Step 286948.0 used the optional bias-free LayerNorm training path in Jittor `48f
 - 286948.0 report.json `b2471b6d46b8b0766ce5581b5260c23be3589791db0beb7babae62383645687a`
 - 286948.0 regression.log `ea283d30846830c2deb1d4506296f69b51120850c391cb80d630efdbd69ef243`
 - 285241.0 report.json `5a5c3a42cb53d0d0aed776ce20257dabae3ad776e12c0510b909bbf60db9580d`
+
+## InternVL2 首次更新 / First InternVL2 update
+
+在相同的 337 份初始参数和 eager 注意力下，原生 285145.0 与 Jittor `9f69f51bf` 的 287166.0 均使用 cscg-qh10 单张 RTX 4090，分别耗时 23 秒和 916 秒。四个微批的输入、损失和每次累积后的梯度完全相同，共核对 17,603,584 个梯度值。首批梯度复用 280332.0 的归档。首次 AdamW 更新后，337 份参数及 674 份矩估计均满足绝对、相对容差各 0.01，零值位置一致。候选后端无回退。此回放止于首次更新，尚未验证全部 62 步。
+
+Native step 285145.0 and Jittor `9f69f51bf` step 287166.0 used the same 337 initial tensors and eager attention on one RTX 4090 each on cscg-qh10. They took 23 and 916 seconds respectively. Inputs, losses and accumulated gradients matched exactly across four microbatches, covering 17,603,584 gradient values. The first gradient reference came from 280332.0. All 337 parameters and 674 moment tensors met absolute and relative tolerances of 0.01 with matching zero positions after one AdamW update. There were no candidate backend fallbacks. This replay covers one update of 62.
+
+| 更新后 / After update | 不同值数 / Unequal values | 最大绝对差 / Max absolute error |
+|---|---:|---:|
+| Parameters | 2,189,449 | 1.90735e-6 |
+| First moment | 2,433,000 | 4.15975e-6 |
+| Second moment | 2,433,000 | 1.25314e-7 |
+
+- 285145.0 report.json SHA-256 `427b6d1888c1b021721d8b84e0f97fe76df75fc55f5a2f5c661666b6d50a7028`
+- 287166.0 report.json SHA-256 `58798bde95266c941323d4d4ba4bbe7f6cae07f88ceb2a7f2356a3a7f6e44310`
+- 287166.0 candidate.log SHA-256 `a0576c1f26ba8d591045a1ace1be17609e6610490ea1d1f730955014df1626ac`
+- 287166.0 compare1021.txt SHA-256 `50a6a288f35b0a6320105a84da36afa4238e58d1a8ba81b8e64cc6b432240fd3`
