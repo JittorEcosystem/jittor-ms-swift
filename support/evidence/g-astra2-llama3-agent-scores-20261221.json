@@ -92,5 +92,125 @@
     }
   ],
   "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
-  "new_acceptance": false
+  "new_acceptance": false,
+  "first_step_diagnostic": {
+    "step": "284520.0",
+    "gpus": 1,
+    "input_sha256": "1d3cec9f0fc63681f7158b64ae9e9f9c35fde5bd7433ae123cc7f3849d8f6acb",
+    "tokens": 274,
+    "backend": "sdpa",
+    "scores_reproduced_per_side": 128256,
+    "probe_sha256": "2bfbd02e8a982f4ffc022fb887a8e50c9900b02a195c0e68a75f5c801b94d2a8",
+    "first_observed_difference": "model.layers.0.self_attn.o_proj.input",
+    "checkpoints": {
+      "model.embed_tokens": {
+        "native": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "37111fb092d6c28ab68de0c1705043818e067d3a51af5a9a163903113ec930e2"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "37111fb092d6c28ab68de0c1705043818e067d3a51af5a9a163903113ec930e2"
+        ]
+      },
+      "model.layers.0.input_layernorm": {
+        "native": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "e9c2b4869bdd806f8e10e149331474d1d77c5f4911bd124060db88d016824e4f"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "e9c2b4869bdd806f8e10e149331474d1d77c5f4911bd124060db88d016824e4f"
+        ]
+      },
+      "model.layers.0.self_attn.q_proj": {
+        "native": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "578a72f10ad60f3b57d6687f7e0f7f4adf43c317a1d77ca05509289df5ccb65a"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "578a72f10ad60f3b57d6687f7e0f7f4adf43c317a1d77ca05509289df5ccb65a"
+        ]
+      },
+      "model.layers.0.self_attn.k_proj": {
+        "native": [
+          [
+            1,
+            274,
+            1024
+          ],
+          "2cb4ea1dc4ddd6890801bd2af6cad5b1fdd81bee45e429ab27b82886f3a544ed"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            1024
+          ],
+          "2cb4ea1dc4ddd6890801bd2af6cad5b1fdd81bee45e429ab27b82886f3a544ed"
+        ]
+      },
+      "model.layers.0.self_attn.v_proj": {
+        "native": [
+          [
+            1,
+            274,
+            1024
+          ],
+          "cc6c5bec61cd0125a08e12e2e949b61ebe1fcf86eb7e630ed72a5fad38c7981b"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            1024
+          ],
+          "cc6c5bec61cd0125a08e12e2e949b61ebe1fcf86eb7e630ed72a5fad38c7981b"
+        ]
+      },
+      "model.layers.0.self_attn.o_proj.input": {
+        "native": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "2f3e1573b018b6fecc1ab2cb81c6f092613a7aed6ed2c00c4544a59322a8dc50"
+        ],
+        "candidate": [
+          [
+            1,
+            274,
+            3072
+          ],
+          "5dbafe5020da9d8f710a638f6179570507f016d3eb18877432481f49363a4bac"
+        ]
+      }
+    }
+  }
 }
