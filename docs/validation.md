@@ -136,7 +136,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="merge-training"></a>
 
-[LoRA 合并前训练](../support/evidence/b-lora-merge-unobserved-state-20261211.md) 对照 280799.0 与 280803.0。统一初值及两批输入后，梯度相对误差为 2.46% 和 5.15%，零值位置分别差 4 处和 6 处。
+[LoRA 合并前训练](../support/evidence/b-lora-merge-unobserved-state-20261211.md) 对照 280799.0 与 280803.0。统一初值及两批输入后，梯度相对误差为 2.46% 和 5.15%，零值位置分别差 4 处和 6 处。 后续受控回放 285026.0 的首批损失与 336 份梯度逐位一致，参数更新和第二批仍待复核。
 
 <a id="classification-adapters"></a>
 

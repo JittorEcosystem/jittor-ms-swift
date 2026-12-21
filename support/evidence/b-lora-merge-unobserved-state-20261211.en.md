@@ -26,3 +26,12 @@ Relative error is the Euclidean norm of the concatenated differences divided by 
 | PyTorch | `4190e07431cd0bc6d5c950fc02d969e2a41f8ed7d104c12c876baec4a534ca24` |
 | Jittor | `f16970c80c69e4a6c1900ad682b0c7c8ebb6ef4cb14c35450f37d8e9808b7e6e` |
 | Comparison | `25875fb6ceea02a095a67559e59354a62d2642387107a08638d17c05e2c1873b` |
+
+## First backward pass with fixed initial weights and inputs
+
+Jittor 2.0.2 (d52d5b4e8), Transformers 4.56.2 and PEFT 0.17.1 ran on one RTX 4090 in 285026.0 (cscg-qh04, physical GPU 1, 1507 seconds) with zero backend fallbacks. The replay loaded the 336 initial trainable tensors and first batch from 280799.0 and set the CUDA seed to 42 before the training step. Input IDs, labels and attention masks already matched before replacement. The sequence contained 140 tokens, with 93 contributing to the loss.
+
+Both losses were 0.9942354559898376 and all 336 gradient tensors matched exactly. All 27 forward and backward arrays at the last layer’s V projection, MLP down projection and final normalization matched the native observations from 284034.0. This run stopped before the first optimizer update. The second batch, parameter updates and optimizer state still need verification. Training L2 remains open.
+
+- 284034.0 JSON SHA-256 `a1e798f0d52834f6e85e9948b16b602d64c0bc0b9a2ee4baec5b122062aae15f`
+- 285026.0 JSON SHA-256 `0ca04a86ffa2b53d529d312a075458ef68bd48adf2b116d8230877cd5ebbeb78`
