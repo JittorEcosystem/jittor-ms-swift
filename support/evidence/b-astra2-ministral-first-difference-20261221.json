@@ -1,0 +1,76 @@
+{
+  "templates": [
+    {
+      "template": "swift",
+      "first_token_difference": 56,
+      "selected": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.6875,
+        15.75
+      ],
+      "candidate": [
+        15.75,
+        15.6875
+      ],
+      "order": [
+        3435,
+        29025
+      ],
+      "common_input": 942
+    },
+    {
+      "template": "jinja",
+      "first_token_difference": 56,
+      "selected": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.6875,
+        15.75
+      ],
+      "candidate": [
+        15.75,
+        15.6875
+      ],
+      "order": [
+        3435,
+        29025
+      ],
+      "common_input": 942
+    }
+  ],
+  "scope": "Diagnostic comparison of archived scores and generated IDs. No L2 credit.",
+  "runs": [
+    {
+      "step": "281257.0",
+      "device": "NVIDIA GeForce RTX 4090",
+      "revision": "4179ed6cfd6bf1a91c40345e248b4c4678fcac93",
+      "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "sha256": {
+        "raw.log": "16ef6f8a4dea326d5df335bff710d3f9b4a739fad5ad2990a1969a53eab4ae36",
+        "logits-0.npy": "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996",
+        "logits-1.npy": "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996",
+        "receipt.json": "ba6bfe0d09ce420a26c1f20460f14be68c68664a7fe89fc339eaf2290c795f2e",
+        "received.json": "9e7ff261eab76b0c2fdcaa8f1cc26c7800f070d7fc6a1f4209bf6f76a9ae6e23",
+        "junit.xml": "07ef26594e1b15794a5dcce9ec04ece536bdf0d36a337b53883ac2e207903579"
+      }
+    },
+    {
+      "step": "279927.0",
+      "device": "NVIDIA GeForce RTX 4090",
+      "revision": "4179ed6cfd6bf1a91c40345e248b4c4678fcac93",
+      "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+      "sha256": {
+        "candidate-yufeng.log": "1f70e3f05773524efef99ba972379172521936b0456f15f0f6be99403c71f07c",
+        "projection.jsonl": "2484039d1a1d918402f16961ddbe95530574f73c1c522ced9a45b655ac824026",
+        "receipt.json": "fee1061373008e9fac642d5607a2d61afb707bce9344ba3877602eef386e953d",
+        "received.json": "8b42677e05cc6d4f7e3b501a6cde9f5ccfeb6b590210deb06d73e4b349d7f9c0",
+        "junit.xml": "8e42a6a52fb8947e3c986980f33cb9a9d2ca285bda515bd880b7c509a716f9e5"
+      }
+    }
+  ]
+}
