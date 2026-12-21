@@ -1,0 +1,151 @@
+{
+  "node": "tests/test_align/test_template/test_vision.py::test_minicpmv4_5",
+  "host": "cscg-qh04",
+  "native_step": "287145.0",
+  "candidate_step": "287145.1",
+  "same_gpu": true,
+  "same_job": true,
+  "within_limits": true,
+  "ratios": [
+    {
+      "latency": 1.1489537943245558,
+      "peak": 0.9923856961349264
+    },
+    {
+      "latency": 1.119608300767962,
+      "peak": 0.9923856961349264
+    }
+  ],
+  "native": [
+    {
+      "template": "swift",
+      "reply": "1b6e24895d57c5a3e063bc2640022aae231ba240bee33ac5b6a764432d4a6680",
+      "seconds": [
+        10.8736285,
+        7.621058155,
+        7.553562493,
+        7.538620556000001,
+        7.666997803,
+        7.571703350000001,
+        7.516621597
+      ],
+      "allocated": [
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576
+      ],
+      "median": 7.553562493,
+      "peak": 18603672576
+    },
+    {
+      "template": "jinja",
+      "reply": "1b6e24895d57c5a3e063bc2640022aae231ba240bee33ac5b6a764432d4a6680",
+      "seconds": [
+        7.498042043000001,
+        7.454460962000001,
+        7.542849931,
+        7.552225657,
+        7.730006271000001,
+        7.805200115000001,
+        7.893272245
+      ],
+      "allocated": [
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576,
+        18603672576
+      ],
+      "median": 7.730006271000001,
+      "peak": 18603672576
+    }
+  ],
+  "candidate": [
+    {
+      "template": "swift",
+      "reply": "1b6e24895d57c5a3e063bc2640022aae231ba240bee33ac5b6a764432d4a6680",
+      "seconds": [
+        10.545962778,
+        9.004830186000001,
+        8.669946569,
+        8.831630923,
+        8.678694287,
+        8.721180726,
+        8.638801529
+      ],
+      "allocated": [
+        18462018560,
+        18462017536,
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560
+      ],
+      "median": 8.678694287,
+      "peak": 18462018560
+    },
+    {
+      "template": "jinja",
+      "reply": "1b6e24895d57c5a3e063bc2640022aae231ba240bee33ac5b6a764432d4a6680",
+      "seconds": [
+        8.682460276,
+        8.654175534,
+        8.636046971,
+        8.680842568000001,
+        8.62283281,
+        8.688601957000001,
+        8.654579186000001
+      ],
+      "allocated": [
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560,
+        18462018560
+      ],
+      "median": 8.654579186000001,
+      "peak": 18462018560
+    }
+  ],
+  "media_sha256": {
+    "000000039769.jpg": "dea9e7ef97386345f7cff32f9055da4982da5471c48d575146c796ab4563b04e"
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model": "OpenBMB/MiniCPM-V-4_5",
+  "revision": "fdf79bdaada6f9ec177912b633d7a9d868305af2",
+  "asset_manifest_sha256": "a8112580330cd7c62aa7879b163a879aca5f0e49329936e182a7a9a151f7aa8b",
+  "files": 24,
+  "bytes": 17408028656,
+  "gpu": "1 x RTX 4090",
+  "native_torch": "2.13.0+cu130",
+  "jittor": "2.0.2",
+  "transformers": "4.51.3",
+  "fallback": 0,
+  "attention_hits": 64512,
+  "extension_manifest_sha256": "16c2e2ec1ad5331344b549ae42e2afed6b6fd9dfc34a7aeac9849ac0321c4e4c",
+  "seed": 42,
+  "warmups": 2,
+  "measurements": 5,
+  "limits": {
+    "latency": 3,
+    "peak": 2
+  },
+  "sha256": {
+    "native/receipt.json": "a2b8fe683815045a92964366ff2cb6fb2677b25dfdd3e907b378ef1fef7068fd",
+    "receipt.json": "1fd1e0a084ddfc40b1717169c7eb05f92527c6af827e3145f01b697840bc27bc",
+    "received.json": "c7574d1695b3b7da307a69917683852fc03cac08f4e5fe3e6363b322766d68ca",
+    "native.log": "4b5fd3bb790f7503a6da95cf2ce72103894e9481882fb3704035842f06bf00a1",
+    "candidate-yufeng.log": "3743f1bf39d5660335b10b646a94fd465eab08551202e119bb34849460594d6f",
+    "candidate-yufeng-placement": "4fcf56e3c3f1e9a78023a12f41fbb6d10deeeb864192827f4fd0e9c59d4daca7"
+  }
+}
