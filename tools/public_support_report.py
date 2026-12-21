@@ -769,6 +769,8 @@ def unit_lines(registry,lock,english):
                   if english else '[视频与音频分段验证](../support/evidence/a-video-audio-boundaries-20261222.md) 中，Keye-VL 1.5 编码器 27 层均一致，生成的第 60 个词元首次不同。Gemma3n 在 SiLU 后的投影出现差异。两项 L2 仍待验证。')]
     lines += ['', ('Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.'
                   if english else 'Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。')]
+    lines += ['', ('[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.en.md) matched all 128 generated IDs on both template paths in 281061.0 and 281310.0. Each path had 16,938,117 scores outside tolerance, so the node remains at L1.'
+                   if english else '[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.md) 在 281061.0 和 281310.0 的两条模板路径上均有 128 个生成 ID 一致。每条路径仍有 16,938,117 个分数超差，保留 L1。')]
     lines += ['', ('The isolated LMDeploy vision checks for [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) found no values outside tolerance across 13 checkpoints per model. Generation scores exceeded tolerance for both models. Only the 4B replies matched. Both nodes remain at L1.'
                    if english else 'LMDeploy [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 的独立视觉复核中，每个模型的 13 个检查点均无超差值。两个模型的生成分数均超差，仅 4B 的回复一致。两项仍为 L1。')]
     lines += ['', ('[InternVL2.5 image L2](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.en.md) passed separately. All 362 records match exactly, including 67 logits arrays.'

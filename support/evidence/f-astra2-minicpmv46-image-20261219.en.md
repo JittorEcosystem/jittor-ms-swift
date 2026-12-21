@@ -16,3 +16,13 @@ All four calls shared the same 231 input IDs. Responses and generated IDs matche
 The candidate used Transformers 5.7.0, BF16, cuBLAS 12.4.5.8, cuDNN 9.19.0.56, `CUDA_LAUNCH_BLOCKING=1` and `JT_PARA_OPT_LEVEL=4`. A private Transformers copy checked module subclasses. A separate torchvision preprocessing process with no GPU visibility performed the original uint8 bicubic resize. The Jittor model used one GPU with zero backend fallbacks and 111 Welford source cache hits.
 
 The two paths diverged at token 88 in `278531.0`. Differences persisted with fusion disabled in `278587.0`. With an isolated cache and block-level reductions, the single-token diagnostic `278598.0` matched at all 109 checkpoints before the full assertion passed. The result covers only this configuration.
+
+## Full generation score comparison
+
+Native `281061.0` and candidate `281310.0` each used one RTX 4090. The candidate used a private loader for LayerNorm and linear operations and ran the original test with zero backend fallbacks. Each side passed one test without skips. The eight model files, 231 input IDs, pixel data and attention masks matched. Both Swift and Jinja produced matching replies and all 128 generated IDs across runtimes.
+
+Each path captured 128 × 248,094 scores. The two arrays on each side were byte-identical. Across runtimes, 16,938,117 values per path exceeded `0.01 + 0.01 × |native value|`, including 154,088 on the first step. The maximum absolute error was 1.5625. This configuration remains at L1.
+
+Isolated replay `281432.0` checked the chunked recurrence on native first-layer inputs. With a 64-element prefix scan and four accumulators, the first-layer recurrent output and state matched exactly. This replay covered only that first-layer calculation.
+
+NumPy SHA-256 · 281061.0 `aa08391a0f44d87d5efb7e152aa6102963e7f28c88c1967af8c40368d7c6738c` · 281310.0 `708030013aa5e69910ea0216cb13bf2d06ed4179c07cef362b3643c06bbddbb0`
