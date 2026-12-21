@@ -201,3 +201,14 @@ SHA-256
 - Boundary comparison `0ca35aeed18558c8b7dc52ae4615c46a744278db7e45085642b1e052c236649e`
 
 - Two-step comparison `c5b3249d9e95873686a1eeba6b4a569c46712c00d8882e7da9286dad626455cd`
+
+### 2026-12-21 · DPO 末层权重梯度 / Last-block weight gradients
+
+固定第一个批次的输入、掩码、初始适配器和末层输出梯度，对照原生 284540.0。在单张 RTX 4090 上，候选 284801.0 的第 23 层七组 LoRA B 权重梯度共 98 个值不同。采用显式 cuBLAS 计算权重梯度后，285058.0 的四项 CUDA 回归测试通过，七组梯度全部逐值相同，后端回退次数为零。16 处对照仍有三处不同，分别为 K 和 V 投影的 LoRA B 输出梯度，以及上一层输出梯度。最后的断言失败，退出码为 1，耗时 14 分 32 秒。训练 L2 仍待验证。
+
+With the first batch inputs, mask, initial adapters and last-block output gradient fixed, candidate 284801.0 differed from native 284540.0 at 98 entries across seven LoRA B weight gradients in layer 23. On one RTX 4090, step 285058.0 passed four CUDA regression tests and matched all seven gradients elementwise using explicit cuBLAS for weight gradients. There were zero backend fallbacks. Three of 16 comparisons still differed, covering the LoRA B output gradients for K and V and the preceding block’s output gradient. The final assertion failed with exit code 1 after 14 min 32 s. Training L2 remains open.
+
+- Jittor [9953e211e](https://github.com/King-Wood-Shen/jittor/commit/9953e211eaecd49e5cacc6bfadb190ee60fc51ab)
+- 284801.0 report SHA-256 `f97a0c6544cd5e4d3265041154417e4494c5d9b9960fc90484006029958b9b2e`
+- 285058.0 report SHA-256 `373d335772e2fb39022301496f3d52f9de1b88a2d486e816d23f039468ba84c8`
+- 285058.0 CUDA regression SHA-256 `39c9b023895c556d13ce3499631c242d4d1e925d9ddc872745ec61c0fd2de727`
