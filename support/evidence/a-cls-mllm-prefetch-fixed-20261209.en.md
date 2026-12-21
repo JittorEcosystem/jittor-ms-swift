@@ -53,3 +53,11 @@ Step 283872.0 ran for 882 seconds on one RTX 4090 on cscg-qh04 with zero backend
 Both losses were 0.9850921630859375 and all 1,792 score-head gradient values matched exactly. The strict comparison still failed. Of 4,400,896 gradient values, 2,262,653 differed across 168 LoRA B tensors. With atol and rtol each set to 0.01, 1,182 values exceeded tolerance. All zero positions matched. The probe stopped before any update. Training L2 remains open.
 
 Candidate gradient SHA-256 `27fb0ce4acf9cac2c157a9ccbd83a12e155d844d9e7bf8b9ff043e81562cd51b`
+
+## Frozen projection recomputation
+
+Step 284100.0 detected a change at the layer 23 down-projection input during first-microbatch recomputation. To isolate the frozen Q, K and V projections with bias, the probe used a same-shaped normalization output from 284014.0 and differentiated the sum of each projection output. All three recomputed outputs differed from their first forward pass in 284274.0.
+
+[Fix d52d5b4e8](https://github.com/King-Wood-Shen/jittor/commit/d52d5b4e8d46377059d0e1229e41a9e1ad7ba21f) preserves the cuBLASLt bias epilogue during recomputation. Step 284394.0 took 506 seconds on one RTX 4090 on cscg-qh04. Six CUDA regressions passed with zero backend fallbacks. For all three projections, the first forward output, recomputed output and input gradient matched native Step 284386.0 bit for bit. This probe did not verify the full first-microbatch gradients. Training L2 remains open.
+
+SHA-256 (report.json) `c3f272ab83750bf5d2b98efe5d6913edaf091104774af72632bde22a2cb65cd1`
