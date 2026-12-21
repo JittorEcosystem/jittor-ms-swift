@@ -874,6 +874,7 @@ def unit_lines(registry,lock,english):
             'support/evidence/b-astra2-ministral-reasoning-20261220.md',
             'support/evidence/b-astra2-ministral-instruct-20261220.md',
             'support/evidence/a-astra2-qwen25-7b-1m-20261219.md',
+            'support/evidence/a-astra2-skywork-o1-20261221.md',
             'support/evidence/b-astra2-internvl3-9b-20261219.md',
             'support/evidence/g-astra2-qwen2-vl-20261218.md',
             'support/evidence/g-astra2-deepseek-vl-20261218.md',

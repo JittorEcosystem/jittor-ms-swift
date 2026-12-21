@@ -645,6 +645,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
         "evidence": "support/evidence/b-astra2-ministral-reasoning-20261220.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+        "evidence": "support/evidence/a-astra2-skywork-o1-20261221.md"
       }
     ],
     "additional_cuda_l2": [
@@ -795,6 +799,10 @@
       {
         "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl",
         "evidence": "support/evidence/g-astra2-deepseek-vl-20261218.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
+        "evidence": "support/evidence/a-astra2-skywork-o1-20261221.md"
       }
     ],
     "additional_cuda_l4": [
