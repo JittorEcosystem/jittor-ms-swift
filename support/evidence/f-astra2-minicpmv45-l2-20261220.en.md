@@ -16,3 +16,7 @@ Step 281058.0 stopped during dependency setup. Step 281059.0 passed the official
 Native Transformers 4.56.2 and candidate 4.51.3 used the same pinned test. The candidate used a private subclass check and the linked Jittor modules. Both FlashAttention libraries and 17 build records retained their hashes. The candidate recorded 9,216 attention hits, no misses and zero backend fallbacks. This result covers the configured image request only.
 
 [JSON](f-astra2-minicpmv45-l2-20261220.json) · [L1](f-astra2-minicpmv45-image-20261219.en.md)
+
+## Measurements across different GPUs
+
+Native step `283887.0` completed before candidate step `283887.1` timed out. Only the candidate ran again in `284307.0`, with zero fallbacks. Each step used one RTX 4090 with two warmups and five synchronized measurements per template. Median Swift and Jinja times were 7.515 and 7.565 seconds on native and 8.516 and 8.513 seconds on the candidate. The jobs used different physical GPUs. The same-device check failed and L4 remains open. [JSON](f-astra2-minicpmv45-separate-20261221.json)

@@ -42,3 +42,5 @@ Both runs matched all 625 input IDs, 65 engine IDs and the 298-character answer.
 ## Repeated requests on a warm engine
 
 Step `283779.0` on one RTX 4090 failed with exit code 1. The native process verified seven identical answers. The candidate matched the first answer, then failed the combined answer equality and positive elapsed time check during the second warmup. The second answer was not saved. Four cuBLASLt algorithm IDs changed between requests. Two more shapes retained the same ID but changed split-K. The logs do not establish causality. No paired performance ratio is available. L2 covers a single request only.
+
+The cached Linear FP16 bias fix passed three regression tests in single-GPU step `284147.0`. Repeated inference in `284288.0` on one RTX 4090 still failed on the second reply. The first 298 characters matched native exactly. The second reply had 324 characters and shared only the first 10. Identical image input hashes produced different encoder output hashes. All four vision checkpoints reported zero fallbacks. Repeatability and L4 remain open. [JSON](g-astra2-deepseek-vl-repeat-20261221.json)
