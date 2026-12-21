@@ -45,3 +45,11 @@ The native eager training step returned 0.98509216. The candidate configured for
 - Native SHA-256 `e8e856de9d591814ff96f2d267044fd111d5770a906fc0916c1719f1585f4f40`
 - Jittor (flash_attention_2) SHA-256 `926fad49f561097ade764f88f79c84bcef42bd36d2591b39a5d0a81515b9936d`
 - Jittor (eager) SHA-256 `9590a6e16b456e657fbb9edbded43b42a505b486045210f4cfee4b7b8a0e6abe`
+
+## First-microbatch cross entropy and score head, 2026-12-21
+
+Step 283872.0 ran for 882 seconds on one RTX 4090 on cscg-qh04 with zero backend fallbacks. The probe used upstream ff512877 and candidate core 865afefb9. It reused 337 initial tensors and native gradients from 280332.0 and checked the input IDs, mask and labels. The candidate used the eager attention configuration and entered the low-precision log probability path.
+
+Both losses were 0.9850921630859375 and all 1,792 score-head gradient values matched exactly. The strict comparison still failed. Of 4,400,896 gradient values, 2,262,653 differed across 168 LoRA B tensors. With atol and rtol each set to 0.01, 1,182 values exceeded tolerance. All zero positions matched. The probe stopped before any update. Training L2 remains open.
+
+Candidate gradient SHA-256 `27fb0ce4acf9cac2c157a9ccbd83a12e155d844d9e7bf8b9ff043e81562cd51b`
