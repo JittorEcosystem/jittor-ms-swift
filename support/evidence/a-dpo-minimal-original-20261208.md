@@ -234,3 +234,13 @@ Both runs used Qwen2-0.5B, identical batches and initial LoRA parameters, math a
 - 286553.0 compare967.json SHA-256 `c186b844c13173d4c02dcc849a322ff4792f3d7319579be18ec53bf9e4772dea`
 - 286553.0 jittor/receipt.json SHA-256 `9a687e36165f6ca8e513875a887ebff4c50bb3eb171ae02fc5b6fb032004b57f`
 - 286553.0 jittor/optimizer.json SHA-256 `dd422ee81f745d6c36221a326de158a1d5f69a6b03aee4f7ac5338752c94a205`
+
+## DPO 固定前缀推理 / Fixed-prefix DPO inference
+
+287260.0（Jittor `d5c26ab51`，cscg-qh04，单张 RTX 4090，592 秒）使用同一组 336 份候选 LoRA 参数，固定原生回复的前 180 个预测位置。诊断脚本将 48 个 K/V 投影的偏置分开相加，并把两组 K/V 头分别展开给七个查询头。24 层均使用无显式掩码的因果数学注意力。与 287037.0 的原生记录相比，264 处张量完全相同。与 287028.0 的原生输出相比，180 × 151,936 个分数均相同，无后端回退。此结果只覆盖固定前缀，完整生成和官方训练仍待验收。
+
+Step 287260.0 (Jittor `d5c26ab51`, cscg-qh04, one RTX 4090, 592 seconds) used the same 336 candidate LoRA tensors and teacher forcing for the first 180 predictions of the native reply. The probe added bias separately for 48 K/V projections and expanded each of the two KV heads to seven query heads. All 24 layers used causal math attention without an explicit mask. All 264 observations matched the native trace from 287037.0. All 180 × 151,936 scores matched native step 287028.0 with no backend fallback. Full generation and official training remain open.
+
+- 287037.0 native.json SHA-256 `1697ed5c091c2b7ee888d1fa5ec5c20b9c7c40c762ef5faa7aad87f17bb879f7`
+- 287260.0 jittor.json SHA-256 `5a9da977c2ba1a653506d179e0676697e277d76535043424556c257bb0faddef`
+- 287260.0 jittor.log SHA-256 `4ba255b8e6f9d528127a6d16d0eb96b2f28ff72564ab9237fb6225cabe6d6f23`
