@@ -1,0 +1,100 @@
+{
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "new_acceptance": false,
+  "gpus_per_step": 1,
+  "device": "RTX 4090",
+  "runs": [
+    {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282539.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "5224fc49f0687faa0f9beb7c45fa68096379c706fe3b5fc3169bba1cbfaf78f2"
+      },
+      "candidate": {
+        "step": "286090.0",
+        "steps": 65,
+        "scores": 9875840,
+        "prompt_ids": 754,
+        "sha256": "6d509c7cb28b09522a0a11ee939e4280539e29193e5403a564118c0f80632fa9"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": true,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1492992,
+        "different": 1386036,
+        "max_abs": 8.5
+      },
+      "same_ids": true,
+      "first_outside": {
+        "row": 0,
+        "column": 19,
+        "native": 14.8125,
+        "candidate": 14.625
+      },
+      "rows": 65,
+      "scores": 9875840,
+      "different": 8583801,
+      "outside": 4972256,
+      "same_argmax": 65,
+      "max_abs": 0.62841796875
+    },
+    {
+      "model": "Qwen/Qwen2-VL-2B-Instruct",
+      "source": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+      "image_sha": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da",
+      "native": {
+        "step": "282514.0",
+        "steps": 76,
+        "scores": 11547136,
+        "prompt_ids": 754,
+        "sha256": "1fcf637bcc5c590546d54181103354cec066fb7ca11b1a17ac4a5138f77905cd"
+      },
+      "candidate": {
+        "step": "283400.0",
+        "steps": 76,
+        "scores": 11547136,
+        "prompt_ids": 754,
+        "sha256": "629588f547b184bfdccab27e1ac4281ca574cd0b23cf95cfb71004529fc73f27"
+      },
+      "scope": "Swift _infer_image",
+      "atol": 0.01,
+      "rtol": 0.01,
+      "same_response": true,
+      "image": {
+        "values": 3429216,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "features": {
+        "values": 1119744,
+        "different": 0,
+        "max_abs": 0.0
+      },
+      "same_ids": true,
+      "first_outside": {
+        "row": 0,
+        "column": 11,
+        "native": 5.0,
+        "candidate": 4.84375
+      },
+      "rows": 76,
+      "scores": 11547136,
+      "different": 8810940,
+      "outside": 3077918,
+      "same_argmax": 76,
+      "max_abs": 0.25
+    }
+  ]
+}

@@ -26,3 +26,5 @@ The [feature comparison](g-astra2-qwen-vision-20261221.json) matched all 1,492,9
 ## First language block
 
 Native step 283538.0 and candidate step 283551.0 each used one RTX 4090. Both reconstructed 754 input positions including 729 image features. Input and parameter hashes matched. The isolated probe supplied Triton 3.1 compilation attributes after checking 16-byte alignment of input, weight and output pointers. Both candidate runs matched native RMSNorm and QKV. [Array hashes and differences](g-astra2-qwen-language-20261221.json) cover this layer only. Full inference with these attributes remains unverified.
+
+In continuous Swift `_infer_image` calls on one RTX 4090 per step, native `282539.0` and candidate `286090.0` matched image inputs, input IDs, all 65 argmax IDs and the response. The final visual features differed at 1,386,036 positions. With absolute and relative tolerances of 0.01, 4,972,256 of 9,875,840 scores exceeded tolerance. This comparison covers the helper only. L1 remains unchanged. [JSON](g-astra2-qwen-vl-scores-20261221.json)
