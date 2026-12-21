@@ -1,6 +1,6 @@
 {
   "node_id": "tests/eval/test_eval.py::test_eval_mllm",
-  "scope": "Aggregate quality only, no change to L1 or full acceptance",
+  "scope": "Ten-item prediction and score agreement. Full numerical CUDA L2 remains open.",
   "upstream_base": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
   "swift_profile": "a318bf5da75be985f908861cec9da281ab2c8a4d",
   "jittor_profile": "e436258bb28ea07be7d3186a11f23a4bf6f679e5",
@@ -128,6 +128,104 @@
       "280202-accounting.psv": "4b88838e75f6ea3e6fcdcc39a94106a80caaf23ee69d30fce040ae6181f0755a",
       "model.sha256": "aacfdbedc8b930ff68365e71771b63de68a328ac68c5cc42c0b928002fa51b6f",
       "fixed.sha256": "22d78875fbc6e6b7b662023a35c4203f727c965edcb5d2692c08d5c0404e15fb"
+    }
+  },
+  "native_item_check": {
+    "options": {
+      "model": "Qwen/Qwen2.5-VL-3B-Instruct",
+      "eval_dataset": [
+        "realWorldQA"
+      ],
+      "infer_backend": "transformers",
+      "eval_backend": "VLMEvalKit",
+      "eval_limit": 10,
+      "eval_generation_config": {
+        "max_new_tokens": 128,
+        "temperature": 0.1
+      }
+    },
+    "torch": "2.11.0+cu130",
+    "step": "284026.0",
+    "device": "NVIDIA GeForce RTX 4090",
+    "transformers": "4.56.2",
+    "host": "cscg-qh06",
+    "allocated_gpus": 1,
+    "elapsed": "00:00:41",
+    "overall": 0.7,
+    "matched_predictions": 10,
+    "matched_scores": 10,
+    "items": [
+      {
+        "index": 0,
+        "hit": 0,
+        "prediction_sha256": "584f1be10324c335528bc5b38fcdafcff535bc59d76763cc06cb2f919ab6818b"
+      },
+      {
+        "index": 1,
+        "hit": 1,
+        "prediction_sha256": "36ff6f9a5099bfd2fdd5c5550f610199bda4d8b02d50ca1848300d4d5bb9a7c5"
+      },
+      {
+        "index": 2,
+        "hit": 1,
+        "prediction_sha256": "47328b34835ff1b5c2e9e6c895f56eb9d9307396e699678c525563dd113ea1a3"
+      },
+      {
+        "index": 3,
+        "hit": 1,
+        "prediction_sha256": "1576fecde48140271bf2b313a4e18e5152bda7eccc364a53fb8c5f87ff4d8538"
+      },
+      {
+        "index": 4,
+        "hit": 1,
+        "prediction_sha256": "01fec6f6f9196951ee1780f78c46afaa3afff7bb7dce2933929e1ef74aad07fd"
+      },
+      {
+        "index": 5,
+        "hit": 1,
+        "prediction_sha256": "4f19f20c97bb5134f7243e1edd08abdb104e884e36bf174feafce013ebbc3a08"
+      },
+      {
+        "index": 6,
+        "hit": 1,
+        "prediction_sha256": "2cf2ea57c624e4b7559dbe870acc4079d75d9ad0643b32a4a55aee497aa8fd6d"
+      },
+      {
+        "index": 7,
+        "hit": 1,
+        "prediction_sha256": "001d119cfdfec4704aa9bde410961e17e9aaf250185dc8a517932a03b5506084"
+      },
+      {
+        "index": 8,
+        "hit": 0,
+        "prediction_sha256": "ead2b7dccaaf78fad2f83a83dc8476529822f5e9ba08fbeb8d65fb60bf4c9b55"
+      },
+      {
+        "index": 9,
+        "hit": 0,
+        "prediction_sha256": "479777f0d316f6c53ca15fd961d89556fa3fde070801474982aeadb103dc99dc"
+      }
+    ],
+    "artifact_sha256": {
+      "Qwen2_5-VL-3B-Instruct_RealWorldQA.xlsx": "7e5fb10e96d195513532d25fd91f8f6a33f7dae4507b4739d76a189830c7cedf",
+      "Qwen2_5-VL-3B-Instruct_RealWorldQA_acc.csv": "42baf450ab15d6decd4f5cda92ed4c4538d1abb4ececb7af88f87510732731c5",
+      "Qwen2_5-VL-3B-Instruct_RealWorldQA_openai_result.xlsx": "533d73b1cabf1a8db62dee7ac8e4c2810259a1a70e16de8bc429a9398771697e",
+      "acct": "53ec2b84ce207825060f92602aed8dc9da5e8957ed27a2152819a9a6643662b7",
+      "cgroup.txt": "6728d4ef636080d2e9590e6a8df690780744416eba1a8950aecc6ab595f541ef",
+      "config.json": "106859a5d0e7a11c070a7ec3ab1438833ac445fc842394c3b78c004ef20ed237",
+      "eval_result.jsonl": "c1d45dc25e4317a2e9873b9dcd8a56999913da1e13176eae72b124b0c004f37c",
+      "files.txt": "05feb5602b4fdb11a585d890e09699b144b17fc4bfeb07becda46e5cc6c5a796",
+      "gpu.csv": "64d8b9d21a8971bcace71e754417836f475c2b344d033a20e9789b8a26c8811c",
+      "model-check.log": "513bea382903ecad5c3ea559caee5a72ec83496b97b226acb86e60e672280ff3",
+      "placement.txt": "047f6b41e5798e0353706fcc30d0f4f26231b68fd1869c22e0f5bf58d3c54237",
+      "raw.log": "2662aa6e8d728c7d527b9511559f9f3ce2475d31f5b85a800e1f9bb1892f236c",
+      "report.json": "9bb97c330a13273e20cac596d6ae3a93107f55a6d3d58acf863d0444c0f2399e",
+      "usage.csv": "078d3e74839f1e1fda0dfee8376a91847dcc8784671aa4eb665a2e677bf560c6"
+    },
+    "prior_failure": {
+      "step": "284015.0",
+      "reason": "Unconditional OpenCompass import on ff512877",
+      "log_sha256": "b3d033735cceadfe476b75b14ba7a8c8327c38d0fb241f592ef7aacac75de5bd"
     }
   }
 }

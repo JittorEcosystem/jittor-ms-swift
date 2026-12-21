@@ -488,7 +488,7 @@ def support(registry,titles,lock,english):
     ds_label = 'DeepSeek-VL image request L2' if english else 'DeepSeek-VL 图像请求 L2'
     omni_label = 'Omni component and reduction checks' if english else 'Omni 组件与求和对照'
     cuda_cell += f'<br>[{omni_label}]({validation}#omni-text-component)'
-    realworld_label = 'RealWorldQA ten-item score' if english else 'RealWorldQA 十题评分'
+    realworld_label = 'RealWorldQA per-item agreement' if english else 'RealWorldQA 十题逐题核对'
     cuda_cell += f'<br>[{realworld_label}]({validation}#realworldqa-ten)'
     cuda_cell += f'<br>[{ds_label}]({validation}#deepseek-vl-response)'
     extra = 'GOT-OCR HF L1 and 12 vision layers' if english else 'GOT-OCR HF 补充 L1 与 12 层视觉对照'
@@ -804,8 +804,8 @@ def unit_lines(registry,lock,english):
               ('[ARC evaluation](../support/evidence/a-arc-20261219.en.md) completed on one RTX 4090 in 278283.0. Both backends scored 6/10 on each subset. Extracted answers matched on 19 of 20 questions. Full acceptance includes fixed-order CUDA L2 in 280968.0 and 280971.0 with identical scores and predictions, 6/10 Easy and 5/10 Challenge.'
                if english else '[ARC 评测](../support/evidence/a-arc-20261219.md) 在 278283.0 单张 RTX 4090 上完成。两个子集两端均得 6/10，20 题中 19 题提取答案相同。完整验收包含 280968.0 和 280971.0 的固定顺序 CUDA L2，分数与预测全部一致，Easy 为 6/10，Challenge 为 5/10。')]
     lines += ['', '<a id="realworldqa-ten"></a>', '',
-              ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Per-item agreement across backends remains unverified.'
-               if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，逐题跨端一致性未核验。')]
+              ('[RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.'
+               if english else '[RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。')]
     lines += ['', '<a id="omni-text-component"></a>', '',
               ('[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. In 283675.0 all 12 sums matched explicit CUDA initialization, while eight differed with default initialization. Official L2 remains open.'
                if english else '[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。283675.0 的 12 个求和结果均与显式 CUDA 初始化相同，与默认初始化仍差 8 处。官方 L2 仍待验证。')]
