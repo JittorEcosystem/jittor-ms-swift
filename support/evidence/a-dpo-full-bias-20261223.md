@@ -22,3 +22,11 @@ Step 290651.0 (cscg-qh04, one RTX 4090, 589 seconds) passed the policy-switching
 Step 291440.0 ran on one RTX 4090 on cscg-qh04 for 483 seconds. Jittor 72bc5dfe0 used two batches of candidate gradients from 286553.0 after verifying that initial values, batches and gradients matched 281571.0. Gradient norms before clipping were 87.47860717773438 and 91.83349609375. Fused AdamW used learning rates of 0.0001 and 0.00005. All 336 parameter tensors after each update and all 672 final first and second moment tensors matched the native values exactly, including zero positions. No backend fallback occurred. The earlier candidate had 18 differing final parameter values after conversion to BF16. This replay covers computation downstream of the archived gradients. Official training and full generation remain open.
 
 - 291440.0 report.json SHA-256 `4ef0643fa4fade6f9ed32459e0d59baa6120a98517eaea193d6a21cde7b3f59e`
+
+## 第二步更新后的固定前缀 / Fixed prefix after the second update
+
+291509.0 在 cscg-qh07 使用单张 RTX 4090，用时 609 秒。Jittor d4629a74c 载入原生归档的 336 份适配器参数，逐字节核对其与 291440.0 的第二步更新一致。对照原生 286915.0，固定前缀的 180 个位置上所有分数、零值位置和最高分词元均一致，无后端回退。此次仅覆盖固定前缀，完整生成和官方训练 L2 仍待验证。
+
+Step 291509.0 used one RTX 4090 on cscg-qh07 for 609 seconds. Jittor d4629a74c loaded 336 archived native adapter tensors after verifying byte equality with the second update in 291440.0. All scores, zero positions and top tokens at 180 fixed-prefix positions matched native step 286915.0 exactly with no backend fallback. Full generation and official training L2 remain open.
+
+- 291509.0 report.json SHA-256 `e2c5e0a47b2738e24ba59f04674e3fc9828d02947998cd06f7e313dbabb62666`
