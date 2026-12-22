@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 279 | 171 | 108 | 218 | 119 | 6 | 30 |
+| 634 | 279 | 171 | 108 | 218 | 119 | 6 | 31 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -94,7 +94,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
-[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.en.md) passed configured CUDA L2 in 281061.0 and 291034.0. After adjusting single-row RMSNorm, both templates matched all 128 generated IDs and all 63,512,064 scores combined. Same-GPU latency ratios of 3.590 / 3.941 for Swift and Jinja in 291215 exceeded the 3× L4 limit.
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.en.md) passed configured CUDA L2 in 281061.0 and 291034.0. After adjusting single-row RMSNorm, both templates matched all 128 generated IDs and all 63,512,064 scores combined. Same-GPU latency ratios of 3.590 / 3.941 for Swift and Jinja in 291215 exceeded the 3× L4 limit. With a persistent resize worker, [same-GPU L4](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md) passed in 291439.0 and 291439.1.
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.
 
@@ -416,6 +416,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_template/test_agent.py::test_llama3` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-llama3-agent-l4-20261221.en.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-internvl2-l4-20261222.en.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-internvl25-l4-20261222.en.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
   Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. The initial 6,501 out-of-tolerance gradients fell to 101 in controlled steps 281284.0 and 281288.0, with 53 zero-mask differences. The math SDPA replay 285189.0 matched all 494,032,768 gradients from 281883.0 before the optimizer step. Step 285915.0 reused those archived gradients. All 14,281,984 logits matched and all updated parameters met tolerance with matching zero positions. Training L2 remains open.
 <a id="c-topk4-cuda-20261208"></a>
@@ -650,7 +651,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 119, L3 6, L4 30; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 119, L3 6, L4 31; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

@@ -1,0 +1,267 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
+  "native": {
+    "step": "291439.0",
+    "host": "cscg-qh04",
+    "junit_sha256": "13fa7146ea24dd31b34d45784e3a2b59990e60a3bade3d228037796ec614a9f4",
+    "receipt_sha256": "02c8aa8c1ee8344074a8159599db95eac68921bfe1a6341e46f61e137ec07387",
+    "captures": [
+      {
+        "template": "swift",
+        "rows": [
+          {
+            "index": 0,
+            "warmup": true,
+            "elapsed": 5.853261643000001,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 1,
+            "warmup": true,
+            "elapsed": 3.732926017,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 2,
+            "warmup": false,
+            "elapsed": 3.9206045,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 3,
+            "warmup": false,
+            "elapsed": 3.7736590260000002,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 4,
+            "warmup": false,
+            "elapsed": 3.9879537290000004,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 5,
+            "warmup": false,
+            "elapsed": 3.7084700300000004,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 6,
+            "warmup": false,
+            "elapsed": 3.629994464,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          }
+        ],
+        "median": 3.7736590260000002,
+        "max_allocated": 2746619904
+      },
+      {
+        "template": "jinja",
+        "rows": [
+          {
+            "index": 0,
+            "warmup": true,
+            "elapsed": 3.648042997,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 1,
+            "warmup": true,
+            "elapsed": 3.6171750190000003,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 2,
+            "warmup": false,
+            "elapsed": 3.5915241530000004,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 3,
+            "warmup": false,
+            "elapsed": 3.5753470590000003,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 4,
+            "warmup": false,
+            "elapsed": 3.598396616,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 5,
+            "warmup": false,
+            "elapsed": 3.603930649,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 6,
+            "warmup": false,
+            "elapsed": 3.616516384,
+            "peak": 2746619904,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          }
+        ],
+        "median": 3.598396616,
+        "max_allocated": 2746619904
+      }
+    ]
+  },
+  "candidate": {
+    "step": "291439.1",
+    "host": "cscg-qh04",
+    "junit_sha256": "50a9bab4478a4bac436bfe799111c02f946848e3c8478288af6174e8aadd9bcd",
+    "receipt_sha256": "ab877ca9bbaf39106d053a83cf8039f1d31e04e8e9e3f5cecd7acd9d7312e7e8",
+    "captures": [
+      {
+        "template": "swift",
+        "rows": [
+          {
+            "index": 0,
+            "warmup": true,
+            "elapsed": 14.209846197000001,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 1,
+            "warmup": true,
+            "elapsed": 8.84931775,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 2,
+            "warmup": false,
+            "elapsed": 8.598113527,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 3,
+            "warmup": false,
+            "elapsed": 8.692494732,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 4,
+            "warmup": false,
+            "elapsed": 8.658744715000001,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 5,
+            "warmup": false,
+            "elapsed": 8.628018084,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 6,
+            "warmup": false,
+            "elapsed": 8.6057798,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          }
+        ],
+        "median": 8.628018084,
+        "max_allocated": 2737868800
+      },
+      {
+        "template": "jinja",
+        "rows": [
+          {
+            "index": 0,
+            "warmup": true,
+            "elapsed": 8.644807926,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 1,
+            "warmup": true,
+            "elapsed": 8.63351707,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 2,
+            "warmup": false,
+            "elapsed": 8.546007254000001,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 3,
+            "warmup": false,
+            "elapsed": 8.591262193,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 4,
+            "warmup": false,
+            "elapsed": 8.554206826,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 5,
+            "warmup": false,
+            "elapsed": 8.633258652,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          },
+          {
+            "index": 6,
+            "warmup": false,
+            "elapsed": 8.593518790000001,
+            "peak": 2737868800,
+            "reply": "1cad5d4cb10f912ce0641bc9431830e87ef0d307d993693dd0dae6c719608642"
+          }
+        ],
+        "median": 8.591262193,
+        "max_allocated": 2737868800
+      }
+    ]
+  },
+  "same_gpu": true,
+  "resize": {
+    "calls": 28,
+    "unique": 2,
+    "matched": true
+  },
+  "ratios": [
+    {
+      "template": "swift",
+      "latency": 2.2863798834378315,
+      "peak": 0.9968138642018667
+    },
+    {
+      "template": "jinja",
+      "latency": 2.3875250868121647,
+      "peak": 0.9968138642018667
+    }
+  ],
+  "within_limits": true,
+  "fallback": 0,
+  "attention_hits": 23254,
+  "chunked_calls": 252,
+  "warmup": 2,
+  "measured": 5
+}

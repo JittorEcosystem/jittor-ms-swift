@@ -6,7 +6,7 @@ Swift and Jinja each used 231 input positions. The input IDs, preprocessing resu
 
 Single-row decoding uses RMSNorm at width 1024. Steps 290707.0 and 290708.0 reproduced identical inputs and weights at step 11 with only output index 530 differing. The candidate used 256 threads to sum groups of four elements before reducing across the block. Step 290826.0 matched native Step 290677.0 for eleven steps before the full official test confirmed both templates.
 
-The isolated candidate retained FP32 convolution, chunked scans, gated normalization and recurrent reduction during decoding. It recorded 36 chunked calls, 3,322 attention hits and zero backend fallbacks. This result covers only this image request and isolated configuration. It does not establish default installation behavior or L4 performance.
+The isolated candidate retained FP32 convolution, chunked scans, gated normalization and recurrent reduction during decoding. It recorded 36 chunked calls, 3,322 attention hits and zero backend fallbacks. This result covers only this image request and isolated configuration. It does not establish default installation behavior.
 
 `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · [MS-Swift ff512877](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py) · [JSON](f-astra2-minicpmv46-l2-20261223.json) · [L1](f-astra2-minicpmv46-image-20261219.en.md)
 
@@ -24,3 +24,5 @@ Both backends used the same RTX 4090 and passed the original assertion. Each req
 The candidate used `CUDA_LAUNCH_BLOCKING=1` with zero backend fallbacks and unchanged extension hashes. Both peak ratios were within the 2× limit, but both latency ratios exceeded the 3× limit. This measurement did not pass L4.
 
 [JSON](f-astra2-minicpmv46-timing-291215.json) · [CUDA replay](https://github.com/JittorEcosystem/jittor-ms-swift/tree/119a00f1bc75d199d7ca86d7ac2df15d6858d4ca/support/replay/astra2_minicpmv46)
+
+The subsequent same-GPU L4 run passed with the persistent resize worker. [Same-GPU L4 measurements](f-astra2-minicpmv46-l4-20261223.en.md)
