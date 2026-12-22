@@ -114,7 +114,8 @@
         "tests/infer/test_transformers_engine.py::test_stream_infer",
         "tests/deploy/test_logprobs.py::test_pt",
         "tests/models/test_llm.py::test_llama3",
-        "tests/deploy/test_logprobs.py::test_lmdeploy"
+        "tests/deploy/test_logprobs.py::test_lmdeploy",
+        "tests/export/test_quant.py::test_lora_merge_export_minimal"
       ]
     },
     "C": {

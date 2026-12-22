@@ -1008,6 +1008,10 @@ def unit_lines(registry,lock,english):
             evidence = evidence[:-3] + '.en.md'
         lines.append('- `' + record['nodeid'] + '` · CUDA L4 · ['
                      + ('Paired inference measurements' if english else '同卡推理测量') + '](../' + evidence + ')')
+    merge_file = 'b-merge-training-logits-20261223.en.md' if english else 'b-merge-training-logits-20261223.md'
+    lines.append('- `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L3 · ['
+                 + ('Two training updates and optimizer states' if english else '两步训练及优化器状态')
+                 + '](../support/evidence/' + merge_file + ')')
     full_sft = 'a-full-sft-state-20261217.en.md' if english else 'a-full-sft-state-20261217.md'
     lines.append('- `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · ['
                  + ('One update and checkpoint readback' if english else '单步更新与检查点读回')
