@@ -51,3 +51,17 @@ Jittor acb79ca50 extended the existing BF16 affine LayerNorm inference implement
 Native step 291324.0 took 12 seconds on one RTX 4090 on cscg-qh04. Using the archived convolution output and weights from the first block, the two inputs of shape 1 × 225 × 1536 retained strides [345600, 1, 225] and [345600, 1536, 1] through clamping, RMSNorm and SiLU with identical values. The projections reproduced the native and candidate outputs from 287276.0 respectively, differing in 109,359 values. Full audio generation remains unverified.
 
 - 291324.0 report.json SHA-256 `6029fad94d5c8305c3579c3e54d1eb64fe8035864c1c245f3f9d9e76a6a5f1d2`
+
+## Gemma3n 首个音频块 / First Gemma3n audio block
+
+[候选代码 / Candidate revision d848774fa](https://github.com/King-Wood-Shen/jittor/commit/d848774fa4a6da0759a79aad3d0577a2d1af963d)
+
+291820.0 在 cscg-qh06 单张 RTX 4090 上运行 666 秒，复用归档输入、掩码及 22 份权重，执行 Transformers 4.57.6 的首个音频 Conformer 块。输入和卷积输出均匹配，SiLU 后步幅为 [345600, 1, 225]。原始线性投影与原生逐值一致，286811.0 的 28 处观测全部匹配，后端回退为零。
+
+291510.0 的两项 CUDA 回归通过。额外构造的转置视图仍有限制。291687.0 中延迟视图匹配，显式同步和底层存储视图各有 109,359 处投影差异。此次未验证完整音频生成。
+
+Step 291820.0 ran the first Transformers 4.57.6 audio Conformer block on one RTX 4090 on cscg-qh06 in 666 seconds using archived inputs, mask and 22 weights. The convolution input and output matched. The SiLU output retained strides [345600, 1, 225]. The original linear projection matched exactly, as did all 28 observations from 286811.0. No backend fallback occurred.
+
+Both CUDA regression tests passed in 291510.0. Separately constructed transpose views still have a limitation. In step 291687.0 the lazy view matched, while the synchronized and direct storage views each differed at 109,359 projection values. Full audio generation remains unverified.
+
+- 291820.0 report.json SHA-256 `b1e9c47cd5eeb8b01944bbb1ac059a98993c05678ff6d41096991fd8327188ac`
