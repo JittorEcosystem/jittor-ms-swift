@@ -90,7 +90,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
-[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. Step 287350.0 first diverged at frame 0 pre_norm after matching the encoder normalization. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Both L2 checks remain open.
+[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. After the frame 0 pre_norm mismatch on 287350.0, step 290185.0 matched all 19 frame normalizations. Differences now start at the first linear projection. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Both L2 checks remain open.
 
 Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
@@ -142,7 +142,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="merge-training"></a>
 
-[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries. A later controlled replay (285026.0) matched the first loss and all 336 gradient tensors exactly. The update and second batch remain open.
+[LoRA merge training](../support/evidence/b-lora-merge-unobserved-state-20261211.en.md) compared 280799.0 and 280803.0. After matching initial weights and both batches, relative gradient errors were 2.46% and 5.15%. Zero masks differed at four and six entries. A later controlled replay (285026.0) matched the first loss and all 336 gradient tensors exactly. [Step 290211.0](../support/evidence/a-merge-optimizer-20261222.md) matched both updates and all 672 moment tensors with archived gradients. The second backward pass remains open.
 
 <a id="classification-adapters"></a>
 

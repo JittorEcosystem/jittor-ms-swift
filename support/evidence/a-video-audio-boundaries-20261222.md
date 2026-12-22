@@ -31,3 +31,13 @@ Keye-VL 1.5 native step 287317.0 (17 seconds) and Jittor `4351d46a4` step 287350
 - 287341.0 report.json SHA-256 `ca5600108a9503ccc87a1828febb1a318aeb71ee95a122693cf5a5415801ef4e`
 - 287317.0 report.json SHA-256 `bf69a61ff862dfff4c2d08c5286a76d578751aff2c8695f959bda50b09fc2260`
 - 287350.0 report.json SHA-256 `88f3ba53d27da2a5174641ebd2ef50d2c606b9723e6b225f4ec75621e6d1859b`
+
+## Keye-VL 1.5 视频合并复测 / Video merger replay
+
+Jittor [acb79ca50](https://github.com/King-Wood-Shen/jittor/commit/acb79ca50a3a99829156cb89c41ae558274b68bc) 将已有的 BF16 仿射 LayerNorm 推理实现扩展至 4,608 维。290185.0 在 cscg-qh04 的一张 RTX 4090 上用时 535 秒，极值回归通过。与 287317.0 相比，编码器末端归一化及全部 19 帧的 `pre_norm` 均逐值一致，无后端回退。第 0 帧的首个线性投影仍有 652,798 个值不同，峰差 0.0625。共 58 处观测未对齐，合并输出断言失败，完整 L2 仍待验收。
+
+Jittor acb79ca50 extended the existing BF16 affine LayerNorm inference implementation to width 4,608. Step 290185.0 ran for 535 seconds on one RTX 4090 on cscg-qh04 and passed the extreme-value regression. The final encoder normalization and all 19 frame `pre_norm` outputs matched 287317.0 exactly with no backend fallback. The first linear projection on frame 0 differed at 652,798 values with a maximum absolute difference of 0.0625. The merger assertion failed with 58 mismatched observations. Full L2 remains open.
+
+- 290185.0 regression.log SHA-256 `1bf4754226c96888844134961a5566c538cd204cd52ee5b20f25e6c8448789f3`
+- 290185.0 report.json SHA-256 `f88037154494c7a63a0aef351d5732d3181865d548ec8797059e2b721e873618`
+- 290185.0 candidate.log SHA-256 `0bd19a9f50db4ca9607a78030b46773ed5aacbc8a119ef1e7022776d3af2972c`
