@@ -50,3 +50,11 @@ The comparison reused 109 checkpoints from native Step 281099.0 and the first sc
 All 248,094 scores matched exactly in 290389.0. This comparison does not establish agreement for the remaining 127 steps.
 
 NumPy SHA-256 · 290389.0 `279af21082fbe4648a20e0049bae71ce3d6355a3aa40b3fb51bd4a6f33445b4f`
+
+## Full generation after first-token alignment
+
+The isolated script in 290395.0 accepted only the prefill shape and exited at single-token decoding. After adding the decode shape check, Step 290411.0 took 58 seconds on one RTX 4090 on qh13. The original template assertion passed with 36 chunked recurrence calls and zero backend fallbacks.
+
+Swift and Jinja each generated 128 tokens. Both matched the scores from 281061.0 exactly for the first four steps. At step five, 27,744 scores per template exceeded tolerance with a maximum absolute error of 0.125. The first token difference was at step 52, where native selected 46975 and the candidate selected 1901. Across the 52 steps with matching input contexts, 4,754,418 of 12,900,888 scores per template exceeded tolerance with a maximum absolute error of 0.5. This configuration failed L2.
+
+NumPy SHA-256 · 290411.0 `a23877c1ec1e1311e2ed7f6c14517e494131c7b76336f4ed5d0585de777c74b1`

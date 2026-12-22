@@ -94,7 +94,7 @@ Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive
 
 Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
-[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.en.md) matched all 128 generated IDs on both template paths in 281061.0 and 281310.0. Each path had 16,938,117 scores outside tolerance. The isolated recurrence in 290105.0 diverged at step 52. After additional normalization and reduction changes, 290389.0 matched all 109 checkpoints and 248,094 scores for the first token. The node remains at L1.
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.en.md) matched all 128 generated IDs on both template paths in 281061.0 and 281310.0. Each path had 16,938,117 scores outside tolerance. The isolated recurrence in 290105.0 diverged at step 52. After additional normalization and reduction changes, 290389.0 matched all 109 checkpoints and 248,094 scores for the first token. In 290411.0 both templates matched scores through step four, then diverged numerically at step five and in token selection at step 52. The node remains at L1.
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.en.md) and [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.en.md) passed CUDA L2 for one Swift image request each. With isolated FP16 LayerNorm at width 4096, all 6,015,945 and 9,555,462 generation scores matched in 287339.0 and 287340.0 respectively.
 
