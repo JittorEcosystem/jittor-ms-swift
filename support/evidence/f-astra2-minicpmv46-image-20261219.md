@@ -1,5 +1,7 @@
 # MiniCPM-V 4.6 图像描述 · 修复版 CUDA L1
 
+[最新限定配置 L2 证据](f-astra2-minicpmv46-l2-20261223.md)
+
 `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · MS-Swift `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · [SHA-256](f-astra2-minicpmv46-image-20261219.json)
 
 `OpenBMB/MiniCPM-V-4.6` · `9e1c1e66` · COCO val2017 `000000039769.jpg`

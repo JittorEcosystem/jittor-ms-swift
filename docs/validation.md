@@ -18,7 +18,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 | 已收集总数 | 完整验收合计 | CUDA 完整验收 | CPU / 主机完整验收 | CUDA L1 通过 | CUDA L2 通过 | CUDA L3 通过 | CUDA L4 通过 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 279 | 171 | 108 | 218 | 118 | 6 | 30 |
+| 634 | 279 | 171 | 108 | 218 | 119 | 6 | 30 |
 
 总数按固定上游版本已收集的 pytest 用例 ID 计。完整验收要求用例的所有适用等级通过。CUDA 各等级按已发布批次中复核的证据计，同一用例可出现在多个等级。
 
@@ -94,7 +94,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。
 
-[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.md) 在 281061.0 和 281310.0 的两条模板路径上均有 128 个生成 ID 一致。每条路径仍有 16,938,117 个分数超差。290105.0 的隔离递推配置在第 52 步分叉。调整归一化和求和顺序后，290389.0 首步的 109 处检查点和 248,094 个分数全部一致。调整解码递推归约后，双模板分数逐值一致的范围从 290411.0 的前四步扩展至 290662.0 的前十步，首次词元分叉从第 52 步推迟至第 82 步，保留 L1。
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.md) 在 281061.0 和 291034.0 通过限定配置 CUDA L2。调整单行 RMSNorm 后，两个模板各 128 个生成词元和合计 63,512,064 个分数全部一致。
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。
 
@@ -406,6 +406,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 - `tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-qwen2-5-vl-20261218.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-internvl2-20261218.md)
 - `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · CUDA L2 · [双侧复核证据](../support/evidence/g-astra2-internvl25-4b-20261219.md)
+- `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L2 · [双侧复核证据](../support/evidence/f-astra2-minicpmv46-l2-20261223.md)
 - `tests/test_align/test_template/test_llm.py::test_qwen2_5` · CUDA L4 · [同卡推理测量](../support/evidence/a-astra2-qwen25-7b-1m-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmo` · CUDA L4 · [同卡推理测量](../support/evidence/f-astra2-minicpmo-image-l4-20261221.md)
 - `tests/test_align/test_template/test_vision.py::test_internvl3_9b` · CUDA L4 · [同卡推理测量](../support/evidence/b-astra3-internvl3-9b-l4-20261221.md)
@@ -649,7 +650,7 @@ D 组原例GPU验收仅覆盖十三个未缩减原工作量的配置；Reward的
 | 配置 / 设备 | 选择依据与复现命令 | 状态 / 限制 |
 |---|---|---|
 | 选定官方主机节点 / CPU | 各批原工具与 CLI 见[执行摘要](#execution-results)；未发布包装器及无法还原的原命令已标记。见[测试说明](testing.md)。 | 部分验证; 原始日志仓外留存 |
-| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 218, L2 118, L3 6, L4 30; 等级有交集；整行仍未验收 |
+| 选定官方节点 / NVIDIA CUDA | 原工具、CLI 与独立参考见[执行摘要](#execution-results)；参见[测试说明](testing.md)。 | L1 218, L2 119, L3 6, L4 30; 等级有交集；整行仍未验收 |
 
 参数化用例按去重后的实际收集节点计数；等级有交集，L4 为配套性能对照。历史限定结果不证明当前默认固定版本通过。
 
