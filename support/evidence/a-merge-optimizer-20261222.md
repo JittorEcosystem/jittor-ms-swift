@@ -32,3 +32,16 @@ Step 290243.0 (cscg-qh04, one RTX 4090, 1,529 seconds) used 96f5a7508 with the o
 
 - 280799.0 receipt.json SHA-256 `4190e07431cd0bc6d5c950fc02d969e2a41f8ed7d104c12c876baec4a534ca24`
 - 290243.0 receipt.json SHA-256 `064d4133ffb3e537f6f468fe88816f799361e354fa56fc8a23fef6fdd7d76cd6`
+
+## 合并导出与推理 / Merge, export and inference
+
+`tests/export/test_quant.py::test_lora_merge_export_minimal` · `ff512877`
+
+使用 280799.0 和 290243.0 分别保存的两步训练结果，每端 336 份适配器张量。290829.0 完成原生推理，候选在解码时缺少 CUDA 扩展的转置接口。修复 [cd56cd037](https://github.com/King-Wood-Shen/jittor/commit/cd56cd037a81877d8878e5ce25bf376669604231) 后，291267.0 在 cscg-qh04 的一张 RTX 4090 上用时 1440 秒，两项转置回归通过。按原例调用合并导出与候选推理，复用原生回复。双方各自的导出文件摘要与 290829.0 一致。290 份合并权重共 494032768 个有限值，其中 2 个值不同，最大绝对差 3.814697265625e-6，绝对与相对容差各 0.01 时无超差，零值位置一致。唯一输入及生成回复的摘要均相同，后端回退为零。分段对照未记录逐词元分数，不增加整例验收数。
+
+Each side used 336 adapter tensors saved after two training steps in 280799.0 and 290243.0. Native inference completed in 290829.0, where candidate decoding encountered a missing CUDA extension transpose method. With cd56cd037, step 291267.0 passed both transpose tests in a 1,440-second run on one RTX 4090 on cscg-qh04. The replay used the original merge, export and candidate inference calls and reused the saved native response. Each exported file matched its own earlier hash from 290829.0. Of 494,032,768 finite values across 290 merged tensors, two differed, with maximum absolute error 3.814697265625e-6. All met absolute and relative tolerances of 0.01 and zero positions matched. The single input and generated response had matching hashes across backends, with no fallback. This staged comparison did not capture per-token scores and leaves the full acceptance count unchanged.
+
+- 291267.0 native.json SHA-256 `754651e312802d2aef097c191727f719070e77400214c47f054095f34c486abd`
+- 291267.0 candidate.json SHA-256 `e41afdf6071c941db6aa0946409fc88ca7b7b4fe7cf271582d3c969545c3b925`
+- 291267.0 comparison.json SHA-256 `f0c59d2035649d14b1030b13d857c7dde59d08dd94be7339845ba09f91058947`
+- 291267.0 regression.log SHA-256 `4e65784d540c7025d955f92e31963a745b7a9dbadb7fb9bbc703d7274f6c56af`
