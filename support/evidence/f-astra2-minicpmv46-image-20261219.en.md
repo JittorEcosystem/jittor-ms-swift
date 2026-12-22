@@ -58,3 +58,11 @@ The isolated script in 290395.0 accepted only the prefill shape and exited at si
 Swift and Jinja each generated 128 tokens. Both matched the scores from 281061.0 exactly for the first four steps. At step five, 27,744 scores per template exceeded tolerance with a maximum absolute error of 0.125. The first token difference was at step 52, where native selected 46975 and the candidate selected 1901. Across the 52 steps with matching input contexts, 4,754,418 of 12,900,888 scores per template exceeded tolerance with a maximum absolute error of 0.5. This configuration failed L2.
 
 NumPy SHA-256 · 290411.0 `a23877c1ec1e1311e2ed7f6c14517e494131c7b76336f4ed5d0585de777c74b1`
+
+## Recurrent reduction during decoding
+
+Steps 290592.0 and 290621.0 reproduced the first five score vectors of 281061.0 and 290411.0 respectively. Recurrent states differed from step two. After changing the FP32 reduction order in the isolated candidate, all 1,240,470 scores for the first five steps matched in 290642.0.
+
+Step 290662.0 ran the official test with both templates in 57 seconds and passed its original assertion with zero backend fallbacks. Each Step above used one RTX 4090 on qh13. Both Swift and Jinja matched native scores exactly through step ten. At step 11, 73,336 scores per template exceeded tolerance. At step 82 native selected 1901 and the candidate selected 280. Of 20,343,708 scores per template over the 82 steps with matching input contexts, 6,838,317 exceeded tolerance with a maximum absolute error of 0.375. L2 remains unmet.
+
+NumPy SHA-256 · 290662.0 `fb85cfaada070b65e46c310b772f05a3e66d26247428d0501f9acec22605bd0d`
