@@ -19,3 +19,17 @@ With output gradients and LoRA inputs fixed to 285865.0, step 287364.0 differed 
 - 287364.0 report.json SHA-256 `06b20b96e974e831e556b38e358cead6e6206be74187bf56371634bd5e65831e`
 - 290224.0 report.json SHA-256 `0c57129d172a3ed7fa975b55990483e1fd9e835e64808a46d061e5f3019768b9`
 - 290224.0 regression.log SHA-256 `f37317c3423dfe7dcd1fb7dfbcc8a2e7b9041068cdc6e4ce8fbef7cd33395ee9`
+
+## 多模态回归首批 / First multimodal regression batch
+
+`ff512877` · `tests/train/test_multilabel.py::test_reg_mllm`
+
+290348.0（cscg-qh04，单张 RTX 4090，1242 秒）使用 fb095f98e 对照原生 283776.0。47 处前向观测均相同，损失均为 8.112138748168945。393 份梯度共 9233920 个值，零值位置完全相同，按绝对和相对容差各 0.01 比较，超差从 283 个降至 0 个。仅第 0 层 K 投影的 LoRA B 梯度有 9 个值不同，最大绝对差 0.00048828125。六处抽样的 dropout 丢弃记录相同，随机数状态摘要不同。候选回退计数为零。原生 290678.0（cscg-qh13，单张 RTX 4090，62 秒）记录了 99 个微批、25 次更新和 30 份数值归档。完整训练对照仍待核验。
+
+Step 290348.0 (cscg-qh04, one RTX 4090, 1,242 seconds) compared fb095f98e with native step 283776.0. All 47 forward observations matched and both losses were 8.112138748168945. Across 9,233,920 values in 393 gradient tensors, zero positions matched and the count outside absolute and relative tolerances of 0.01 fell from 283 to zero. Only nine values in the layer-zero K projection LoRA B gradient differed, with a maximum absolute error of 0.00048828125. The six sampled dropout records agreed on dropped elements but differed in random state digests. The candidate recorded zero fallbacks. Native step 290678.0 (cscg-qh13, one RTX 4090, 62 seconds) recorded 99 microbatches, 25 updates and 30 numerical archives. Full training comparison remains open.
+
+- 290348.0 candidate-mllm.json SHA-256 `93c38eb3437c2ffc5281a8aabcac3cb09dd78420d0ebe02546052b3b1bb092fb`
+- 290348.0 metrics.json SHA-256 `a1d01cc9ab4f1f24700dead9af36dcb2b2193afd50621f073e4e58d0b348b99c`
+- 290348.0 boundaries682.json SHA-256 `acb8e7b791bd3bff1988b098dd014dccb6e65198670f1b1ce6a9d7600ce08377`
+- 290348.0 compare666.json SHA-256 `a60032079adeccf50aca32fa047a8389e238d99343a597bb28db4b3b3a346685`
+- 290678.0 report.json SHA-256 `1e36fb649fb207c52b4d66eb57d544e9878720173c57df24980aa63871beb53a`
