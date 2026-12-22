@@ -16,3 +16,18 @@ Step 287276.0 (cscg-qh17, one RTX 4090, 475 seconds) reused the verified first-b
 - 287250.0 report.json SHA-256 `274a8fddb088842d400cc90e1bf07714ea93f606df2ab5903d0e00e2c512c02e`
 - 287255.0 report.json SHA-256 `34debf0866cc85e358b873c3c31861870ec673b16b8d4935f379f508d4996127`
 - 287276.0 candidate.json SHA-256 `d36fd0414f98294aead5ac5f0e2df4715e363a4f42e8b4e1021d85560194356f`
+
+## 首块投影与视频合并 / First-block projection and video merging
+
+Gemma3n 的受控回放仅在卷积模块的末端投影显式使用转置存储的输入。Jittor `8f8dbdf72` 的 287341.0（cscg-qh10，613 秒）与原生 286811.0（cscg-qh04，11 秒）在首个 Conformer 块的 28 处观测均逐值一致。该布局由诊断脚本指定，尚未验证完整音频解码。
+
+The controlled Gemma3n replay used transposed input storage specifically for the convolution module’s final projection. Jittor `8f8dbdf72` step 287341.0 (cscg-qh10, 613 seconds) matched native step 286811.0 (cscg-qh04, 11 seconds) exactly at all 28 observations in the first Conformer block. The diagnostic script selected this layout. Full audio decoding remains unverified.
+
+Keye-VL 1.5 的原生 287317.0（17 秒）和 Jittor `4351d46a4` 的 287350.0（538 秒）在 cscg-qh04 复用同一输入。编码器末端的 `post_layernorm` 一致，从第 0 帧的 `pre_norm` 开始，19 帧共 76 个中间结果和合并视频张量均不一致，候选断言失败。以上四个 Step 各使用一张 RTX 4090，候选均无后端回退。两项完整 L2 仍待验证。
+
+Keye-VL 1.5 native step 287317.0 (17 seconds) and Jittor `4351d46a4` step 287350.0 (538 seconds) used identical inputs on cscg-qh04. The final encoder `post_layernorm` matched. Starting at frame 0’s `pre_norm`, all 76 intermediate results across 19 frames and the merged video tensor differed, failing the candidate assertion. Each of these four steps used one RTX 4090. Neither candidate used a backend fallback. Both full L2 checks remain open.
+
+- 286811.0 report.json SHA-256 `49841a3ac6c1bfdf294096f96cc1c37903db031699d860744a25e350ddf3e65a`
+- 287341.0 report.json SHA-256 `ca5600108a9503ccc87a1828febb1a318aeb71ee95a122693cf5a5415801ef4e`
+- 287317.0 report.json SHA-256 `bf69a61ff862dfff4c2d08c5286a76d578751aff2c8695f959bda50b09fc2260`
+- 287350.0 report.json SHA-256 `88f3ba53d27da2a5174641ebd2ef50d2c606b9723e6b225f4ec75621e6d1859b`

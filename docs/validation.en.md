@@ -90,7 +90,7 @@ These functional checks use separate revisions or runtime profiles and are exclu
 
 Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.
 
-[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. Gemma3n diverged at the projection after SiLU. Both L2 checks remain open.
+[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. Step 287350.0 first diverged at frame 0 pre_norm after matching the encoder normalization. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Both L2 checks remain open.
 
 Gemma3n passed with read-only layer capture enabled. The earlier run without layer capture failed the prefix assertion.
 
