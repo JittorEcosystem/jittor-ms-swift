@@ -33,3 +33,14 @@ Step 290348.0 (cscg-qh04, one RTX 4090, 1,242 seconds) compared fb095f98e with n
 - 290348.0 boundaries682.json SHA-256 `acb8e7b791bd3bff1988b098dd014dccb6e65198670f1b1ce6a9d7600ce08377`
 - 290348.0 compare666.json SHA-256 `a60032079adeccf50aca32fa047a8389e238d99343a597bb28db4b3b3a346685`
 - 290678.0 report.json SHA-256 `1e36fb649fb207c52b4d66eb57d544e9878720173c57df24980aa63871beb53a`
+
+## 第零层 K 投影 / Layer-zero K projection
+
+`ff512877` · `tests/train/test_multilabel.py::test_reg_mllm`
+
+原生 291214.0 在 cscg-qh06 单张 RTX 4090 上用时 23 秒，记录了 22 个中间张量并复现 283776.0 的梯度。291264.0 在 cscg-qh04 单张 RTX 4090 上用时 428 秒。使用 fb095f98e，固定原生输出梯度，分别读取和重新计算 LoRA A 输出，得到的 LoRA B 权重梯度与原生完全一致，均与之前全模型候选相差 9 个值，回退为零。连续训练 290749.0 前 8 个微批损失相同，第 8 个微批累计梯度的零值位置有 56 处不同，断言失败。训练 L2 未通过。
+
+Native step 291214.0 recorded 22 intermediate tensors and reproduced the gradients from 283776.0 in 23 seconds on one RTX 4090 on cscg-qh06. Step 291264.0 used fb095f98e on one RTX 4090 on cscg-qh04 for 428 seconds. With the native output gradient fixed, both archived and recomputed LoRA A activations yielded the exact native LoRA B weight gradient. Both differed from the earlier full-model candidate in nine values, with no fallback. In continuous training, 290749.0 matched eight microbatch losses but failed the accumulated gradient assertion at microbatch eight with 56 mismatched zero positions. Training L2 remains open.
+
+- 291214.0 report.json SHA-256 `ccf22bc1e1926a62009d1cce32acd3f22190f8e9b50c78a3b6ac4e864c17ea61`
+- 291264.0 report.json SHA-256 `f289ab542c7e85581ab06c969a4482a643a7fec35b7ec1ff335803e02e904f72`

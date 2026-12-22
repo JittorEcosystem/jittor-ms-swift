@@ -41,3 +41,13 @@ Jittor acb79ca50 extended the existing BF16 affine LayerNorm inference implement
 - 290185.0 regression.log SHA-256 `1bf4754226c96888844134961a5566c538cd204cd52ee5b20f25e6c8448789f3`
 - 290185.0 report.json SHA-256 `f88037154494c7a63a0aef351d5732d3181865d548ec8797059e2b721e873618`
 - 290185.0 candidate.log SHA-256 `0bd19a9f50db4ca9607a78030b46773ed5aacbc8a119ef1e7022776d3af2972c`
+
+## Gemma3n 卷积输出布局 / Convolution output layout
+
+`ff512877` · `tests/test_align/test_template/test_audio.py::test_gemma3n`
+
+原生 291324.0 在 cscg-qh04 单张 RTX 4090 上用时 12 秒。复用首块卷积输出和权重，对形状为 1 × 225 × 1536 的输入分别保留转置布局和转为连续布局。两路在裁剪、RMSNorm 和 SiLU 后数值逐值一致，步幅分别保持 [345600, 1, 225] 和 [345600, 1536, 1]。线性投影分别精确复现 287276.0 的原生与候选结果，两路相差 109359 个值。此诊断未验证完整音频生成。
+
+Native step 291324.0 took 12 seconds on one RTX 4090 on cscg-qh04. Using the archived convolution output and weights from the first block, the two inputs of shape 1 × 225 × 1536 retained strides [345600, 1, 225] and [345600, 1536, 1] through clamping, RMSNorm and SiLU with identical values. The projections reproduced the native and candidate outputs from 287276.0 respectively, differing in 109,359 values. Full audio generation remains unverified.
+
+- 291324.0 report.json SHA-256 `6029fad94d5c8305c3579c3e54d1eb64fe8035864c1c245f3f9d9e76a6a5f1d2`
