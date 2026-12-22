@@ -1,4 +1,4 @@
-# InternVL2-2B image question answering · configured CUDA L1
+# InternVL2-2B image question answering · configured CUDA L1 / L2
 
 `tests/test_align/test_lmdeploy_vlm.py::test_internvl2` · MS-Swift 4.5.2 `ff5128777dd3dc5538f1a95fbcc29442c327d7d2` · SHA-256 `7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255`
 
@@ -32,3 +32,13 @@ Native `287278.0` and candidate `287280.0` each used one RTX 4090. The original 
 All 171 weight shapes, types and value hashes matched. At step 24 the native path chose 24619 and the candidate chose 18392. The replies differed. Across the 24 × 92,553 scores up to and including the first divergence, 707,312 exceeded tolerance. The maximum absolute difference was 0.22623. The cross-runtime comparison failed L2 under the same tolerance as above.
 
 FP32 SHA-256 · 287278.0 `4e2a669af4d14593f0cb96b24481cc53d0a895ce06212fa6017104fc0b9c0800` · 287280.0 `07af515a05c4f54d1709d94a7c4a6796b4536a6e7e8f69874a3c5379b7fc86b9`
+
+## Configured CUDA L2 passed
+
+Layer comparison `287296.0` and `287297.0` localized the first difference to `mlp1.0`, the LayerNorm before projection. Two checks covered the outputs of all 24 vision blocks. The projection inputs matched as well. On top of the isolated configuration above, candidate `287339.0` used the existing CUDA Welford implementation on the 4096-wide FP16 projection input with the original weights, bias and epsilon. Automatic selection for FP16 previously covered only width 1024.
+
+The comparison reused native `287278.0`. Each step used one RTX 4090. All 171 TurboMind weight value hashes matched. The four projection sublayers and all 2,621,440 visual feature values matched exactly. Both paths used greedy top-k 1 with different automatically assigned seeds. The input IDs, image ranges, 65 full vocabulary rows of 92,553 scores (6,015,945 total), row argmax positions, generated IDs and replies matched exactly. The candidate recorded zero fallbacks.
+
+L2 covers the single official Swift `_infer_image` request under this isolated configuration. The comparison did not evaluate pipeline scores, default installations or performance.
+
+SHA-256 · FP32 `4e2a669af4d14593f0cb96b24481cc53d0a895ce06212fa6017104fc0b9c0800` · probe `11d3253e27789142221d4c7fb3830b66d8a64e9dfb0a3375eed54eaf6cf022b4`
