@@ -1,0 +1,144 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+  "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "revision": "4179ed6cfd6bf1a91c40345e248b4c4678fcac93",
+  "fallback": 0,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "status": "L2 failed",
+  "runs": [
+    {
+      "step": "281257.0",
+      "gpus": 1,
+      "version": "2.13.0+cu130",
+      "transformers": "5.7.0",
+      "receipt_sha256": "ba6bfe0d09ce420a26c1f20460f14be68c68664a7fe89fc339eaf2290c795f2e",
+      "junit_sha256": "07ef26594e1b15794a5dcce9ec04ece536bdf0d36a337b53883ac2e207903579",
+      "logits_sha256": [
+        "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996",
+        "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996"
+      ]
+    },
+    {
+      "step": "291345.0",
+      "gpus": 1,
+      "version": "2.0.2",
+      "transformers": "5.7.0",
+      "receipt_sha256": "50fe621d209cbef66d479e6aefb118488a7a5e961a99ad62a9295e3d6d71968e",
+      "junit_sha256": "4da207c88f70384183f3e21fc4a864f26cbf6e33b6a32534ae23743309dd85e6",
+      "logits_sha256": [
+        "235f5bc0675c504ff9dce08ec0137faec271c86114b028fc74218aaa57e4c5d3",
+        "92e99f1275c356f4c65d9931bae489f6fcb9ffc75e3633d6f8258a61d908fe8f"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "template": "swift",
+      "mismatch": [
+        "reply",
+        "tokens"
+      ],
+      "rows": 56,
+      "max_abs": 0.1875,
+      "outside": 1267261,
+      "first": [
+        0,
+        2
+      ],
+      "initial": 942,
+      "same_context_values": 7340032,
+      "first_different_token_one_based": 56,
+      "native_token": 29025,
+      "candidate_token": 3435,
+      "native_scores": [
+        15.75,
+        15.6875
+      ],
+      "candidate_scores": [
+        15.6875,
+        15.75
+      ]
+    },
+    {
+      "template": "jinja",
+      "mismatch": [
+        "reply",
+        "tokens"
+      ],
+      "rows": 56,
+      "max_abs": 0.1875,
+      "outside": 1170389,
+      "first": [
+        0,
+        2
+      ],
+      "initial": 942,
+      "same_context_values": 7340032,
+      "first_different_token_one_based": 56,
+      "native_token": 29025,
+      "candidate_token": 3435,
+      "native_scores": [
+        15.75,
+        15.6875
+      ],
+      "candidate_scores": [
+        15.6875,
+        15.6875
+      ]
+    }
+  ],
+  "cutlass_calls": 48,
+  "first_difference": [
+    {
+      "template": "swift",
+      "common_rows": 56,
+      "first_token": 56,
+      "ids": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.75,
+        15.6875
+      ],
+      "candidate": [
+        15.6875,
+        15.75
+      ],
+      "first_bad_row": 1,
+      "first_bad_id": 2,
+      "values": [
+        0.5234375,
+        0.5078125
+      ],
+      "bad_in_row": 79928
+    },
+    {
+      "template": "jinja",
+      "common_rows": 56,
+      "first_token": 56,
+      "ids": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.75,
+        15.6875
+      ],
+      "candidate": [
+        15.6875,
+        15.6875
+      ],
+      "first_bad_row": 1,
+      "first_bad_id": 2,
+      "values": [
+        0.5234375,
+        0.5078125
+      ],
+      "bad_in_row": 79928
+    }
+  ],
+  "first_candidate_template_difference_one_based": 2,
+  "unequal_scores_at_second_step": 117046
+}
