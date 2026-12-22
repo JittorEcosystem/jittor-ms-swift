@@ -174,7 +174,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="omni-text-component"></a>
 
-[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。283675.0 的 12 个求和结果均与显式 CUDA 初始化相同，与默认初始化仍差 8 处。独立 CUDA 核函数已复现默认初始化的 12 个滤波系数和 64 个逆频率值。官方 L2 仍待验证。
+[分段复现](../support/evidence/b-astra2-omni-text-20261220.md) · Qwen2.5-Omni 分段复现的 9 个文本预测和 25 个图文预测均与原生逐值相同。独立 CUDA 核函数已复现默认初始化的 12 个滤波系数、64 个逆频率值和 12 个组合求和结果。完整音频位置编码仍有 87 个 BF16 值不同。官方 L2 仍待验证。
 
 <a id="sft-paired-logits"></a>
 

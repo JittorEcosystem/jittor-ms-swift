@@ -1,0 +1,147 @@
+{
+  "scope": "Component checks only. No official L2 acceptance.",
+  "default_reference": "281468.0",
+  "steps": {
+    "292083.0": {
+      "host": "cscg-qh04",
+      "elapsed": "00:00:01",
+      "exit": "0:0",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "accounting_sha256": "508681294ea12668ee42cbf157407f1da5e65ed5c502cf6316930511c81afb72",
+      "manifest_sha256": "2240b3f86110122c88a925489dd0ec0445ddd16d774aaf91af74872f22e5a512",
+      "comparison": {
+        "position_sha256": "a7d83c18cfe7c10a4dfa6b245e630df4a6430de0f377ff02e2db94802094112a",
+        "position_exact": false,
+        "mix_different": []
+      }
+    },
+    "292277.0": {
+      "host": "cscg-qh04",
+      "elapsed": "00:00:02",
+      "exit": "0:0",
+      "gpu_count": 1,
+      "device": "RTX 4090",
+      "accounting_sha256": "f2eabe941cebb0736f3a64e33f0a75217388edb3df6c2d3825735d115deee969",
+      "manifest_sha256": "8fc417814c7e0ea957afd3899380bc00052e2706c4f1d95b8218ef7d0efe46e7",
+      "comparison": {
+        "torch.float32": {
+          "different": 108274,
+          "max_abs": 3.0517578125e-05,
+          "first": [
+            [
+              1,
+              56
+            ],
+            [
+              1,
+              57
+            ],
+            [
+              1,
+              65
+            ],
+            [
+              1,
+              74
+            ],
+            [
+              1,
+              113
+            ],
+            [
+              1,
+              114
+            ],
+            [
+              1,
+              120
+            ],
+            [
+              1,
+              191
+            ],
+            [
+              1,
+              200
+            ],
+            [
+              1,
+              279
+            ]
+          ],
+          "first_50": 2994,
+          "native": "7eb985815cc7998752674ed0b71a2b1dae51953e30b5958336b8ab608ca81f25",
+          "candidate": "a7d83c18cfe7c10a4dfa6b245e630df4a6430de0f377ff02e2db94802094112a"
+        },
+        "torch.bfloat16": {
+          "different": 87,
+          "max_abs": 0.00390625,
+          "first": [
+            [
+              62,
+              760
+            ],
+            [
+              115,
+              760
+            ],
+            [
+              124,
+              120
+            ],
+            [
+              159,
+              120
+            ],
+            [
+              186,
+              760
+            ],
+            [
+              204,
+              760
+            ],
+            [
+              248,
+              120
+            ],
+            [
+              248,
+              754
+            ],
+            [
+              266,
+              120
+            ],
+            [
+              310,
+              760
+            ]
+          ],
+          "first_50": 0,
+          "native": "a960a58090958f89d9b4f0010a7db32bafebdf052a4fd4ffe395097aa9794847",
+          "candidate": "1cde8c936803f553b530cce4ee986dc3e3eecedd7d7f4ba0c9c39a4282897edf"
+        }
+      }
+    }
+  },
+  "reduction_inputs": [
+    "291939.0",
+    "291977.0"
+  ],
+  "sums_equal": 12,
+  "shape": [
+    1500,
+    1280
+  ],
+  "reference_npy_sha256": "59932433b1293fdfa01b94a3eb4c7a23ed169daec3ad53227e2697e9477e4b16",
+  "candidate_binary_sha256": "b14580a23f1327922786647565cbc1f7df43c9a47ca5c124549e3503b2b7d12f",
+  "bf16_by_frequency": {
+    "114": 26,
+    "120": 51,
+    "200": 6,
+    "279": 3,
+    "389": 1
+  }
+}

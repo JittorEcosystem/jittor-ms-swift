@@ -174,7 +174,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 <a id="omni-text-component"></a>
 
-[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. In 283675.0 all 12 sums matched explicit CUDA initialization, while eight differed with default initialization. Standalone CUDA kernels matched all 12 filter coefficients and 64 inverse frequencies under default initialization. Official L2 remains open.
+[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. The full audio position table still differed at 87 BF16 entries. Official L2 remains open.
 
 <a id="sft-paired-logits"></a>
 
