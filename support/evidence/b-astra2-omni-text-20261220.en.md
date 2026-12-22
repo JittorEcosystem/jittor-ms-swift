@@ -30,3 +30,7 @@ This replay used separate loading stages and two library configurations. Full mo
 ## CUDA buffer and reduction probe
 
 On one RTX 4090 per step, `283541.0` reproduced the CUDA filter but failed exact comparison on 8 of 12 diagnostic sums. Step `283675.0` folded the upper half of each 64-element row into the lower half repeatedly on CUDA. The filter, inverse frequencies and all 12 sums matched the explicit CUDA reference from `281468.0` byte for byte with zero fallback. Against the historical default initialization, 7 filter values, 2 frequencies and 8 sums still differ. This [isolated probe](b-astra2-omni-reduction-20261221.json) does not establish full-model L2.
+
+## Standalone CUDA checks against native default initialization
+
+Both checks used the default initialization arrays saved by `281468.0` and ran on one RTX 4090 each. Step `291939.0` evaluated the Kaiser window on symmetric coordinates and normalized the filter with a four-column reduction. All 12 sinc values and 12 filter coefficients matched bit for bit. Step `291977.0` used double-precision range reduction and the SLEEF 3.8 expkf polynomial. All 64 inverse frequencies matched bit for bit. These standalone kernels leave Jittor integration, audio positional embeddings and the combined reduction under default initialization unverified. [Device and numerical evidence](b-astra2-omni-initialization-20261223.json)
