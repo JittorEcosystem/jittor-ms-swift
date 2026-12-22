@@ -33,3 +33,10 @@ Step `278355.0` 在 cscg-qh04 使用单张 RTX 4090（物理卡 6），耗时 00
 
 - `checkpoint-25.json`  `5445da53585b0c4ba546a1d3cf079e2cb70d0899a2380b4cc3eb0d0cd7faf09f`
 - `rng.json`  `5fcd9d6fdaf0a2a88c131cf021f64178179a74502a94578cce9537beb326e808`
+
+## 共享适配器的固定前缀对照
+
+`tests/train/test_liger.py::test_sft` · 上游 `ff512877`。原生 287366.0 与 Jittor d4629a74c 的 291564.0 均使用 Qwen2.5-7B-Instruct 修订 16c17498、同一份 checkpoint-25 适配器、BF16 和数学 SDPA。候选在 cscg-qh06 的一张 RTX 4090 上用时 799 秒。固定 69 个输入词元后，36 处中间张量和 39 × 152,064 个分数全部逐值一致，最高分词元和零值位置一致，后端回退为零。两端各有 33 个位置的最高分词元与历史采样结果一致。此对照仅验证固定前缀推理，未验证自由采样或独立双端分布式训练的数值一致性，验收等级不变。
+
+- 291564.0 report.json SHA-256 `0b6515f5e4744970f6d1fbeb39fee457c027c32a96ad814696ad44fa0fd2f7a5`
+- 287366.0 / 291564.0 scores (.npy) SHA-256 `66fd08a71d23b287349559f720c7743243ee0391a14cb0347acd631c7839d0f4`

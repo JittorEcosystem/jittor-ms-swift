@@ -33,3 +33,10 @@ Receipt SHA-256 hashes
 
 - `checkpoint-25.json`  `5445da53585b0c4ba546a1d3cf079e2cb70d0899a2380b4cc3eb0d0cd7faf09f`
 - `rng.json`  `5fcd9d6fdaf0a2a88c131cf021f64178179a74502a94578cce9537beb326e808`
+
+## Fixed prefix with a shared adapter
+
+`tests/train/test_liger.py::test_sft` at upstream `ff512877`. Native step 287366.0 and Jittor d4629a74c step 291564.0 used Qwen2.5-7B-Instruct revision 16c17498, the same checkpoint-25 adapter, BF16 and math SDPA. The candidate took 799 seconds on one RTX 4090 on cscg-qh06. With 69 fixed input tokens, all 36 intermediate tensors and 39 × 152,064 scores matched exactly, including top tokens and zero positions. There was no backend fallback. Both runs selected the historically sampled token at 33 of 39 positions by argmax. This checks fixed-prefix inference only. Free sampling and independent distributed training parity remain unverified. Acceptance levels are unchanged.
+
+- 291564.0 report.json SHA-256 `0b6515f5e4744970f6d1fbeb39fee457c027c32a96ad814696ad44fa0fd2f7a5`
+- 287366.0 / 291564.0 scores (.npy) SHA-256 `66fd08a71d23b287349559f720c7743243ee0391a14cb0347acd631c7839d0f4`
