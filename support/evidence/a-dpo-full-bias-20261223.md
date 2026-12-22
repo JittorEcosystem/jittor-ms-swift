@@ -14,3 +14,11 @@ Step 290651.0 (cscg-qh04, one RTX 4090, 589 seconds) passed the policy-switching
 - 290547.0 lt13.json SHA-256 `e01e7b3d89c1800c174a9dd5c5b0eb49c72662e174cf1491954157f57740044e`
 - 290651.0 jittor.json SHA-256 `2538436a92b7939a9cf975a9776ca094f60c6389036cbe691219ceb8bf950684`
 - 290651.0 regression.log SHA-256 `c8f31e078d5e7a0be406954ed0c42961010324c825f6943b6ff28f7f84ca63f7`
+
+## 两步优化器回放 / Two optimizer steps
+
+291440.0 在 cscg-qh04 的单张 RTX 4090 上用时 483 秒。Jittor 72bc5dfe0 读取 286553.0 的两批候选梯度，核对其与 281571.0 的初值、批次和梯度一致后，执行梯度裁剪与融合 AdamW 更新。裁剪前范数分别为 87.47860717773438 和 91.83349609375，学习率分别为 0.0001 和 0.00005。两次更新各 336 份参数和末步一阶、二阶矩共 672 份张量均与原生逐值一致，零值位置一致，后端回退为零。此前候选末步有 18 个参数值在转换为 BF16 后与原生不同。本次仅核验归档梯度之后的计算，官方训练与完整生成仍待验证。
+
+Step 291440.0 ran on one RTX 4090 on cscg-qh04 for 483 seconds. Jittor 72bc5dfe0 used two batches of candidate gradients from 286553.0 after verifying that initial values, batches and gradients matched 281571.0. Gradient norms before clipping were 87.47860717773438 and 91.83349609375. Fused AdamW used learning rates of 0.0001 and 0.00005. All 336 parameter tensors after each update and all 672 final first and second moment tensors matched the native values exactly, including zero positions. No backend fallback occurred. The earlier candidate had 18 differing final parameter values after conversion to BF16. This replay covers computation downstream of the archived gradients. Official training and full generation remain open.
+
+- 291440.0 report.json SHA-256 `4ef0643fa4fade6f9ed32459e0d59baa6120a98517eaea193d6a21cde7b3f59e`
