@@ -48,3 +48,13 @@ Native and candidate gradient archive SHA-256 digests, respectively
 
 - `100091737d9f4669c7ac055e4b0a1274802a2ccbf2e420c3526b8169ab8de6cc`
 - `5a626bf485e2eee8be90703fb2c034704963e6ad401b99adb13a401e0e2a2c84`
+
+## Controlled replay of the first Qwen2.5 update
+
+Step 291711.0 used archived initial values and inputs for `tests/train/test_cls.py::test_llm` at upstream ff512877. It ran for 1,187 seconds on one RTX 4090 on cscg-qh04. The Jittor revision below enabled low-precision log probabilities in cross entropy and ordered gradient reduction. Six sampled dropout masks matched step 283806.0.
+
+The candidate computed its own gradients and update. All four microbatch losses matched step 284002.0. Against the first gradient archive from 283806.0 and subsequent archives from 284002.0, all four accumulated gradients, the updated parameters and both AdamW moments matched exactly. Each set contained 9,235,456 values across 393 tensors. No backend fallback occurred. This covers the first update only. Full training L2 remains open.
+
+- [Jittor fbab744b5](https://github.com/King-Wood-Shen/jittor/commit/fbab744b53352e9831034982317031de0967efe6)
+- report.json SHA-256 `94c4e834f08aa991a9fc47d8f2232b33d48d96ee43db98f14b3493ecacedb8c0`
+- compare1177.json SHA-256 `7faefef392ca7d7247cd99ec3621883479ad99af355e23886783c43a08471a04`

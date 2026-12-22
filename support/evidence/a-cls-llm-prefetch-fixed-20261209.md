@@ -48,3 +48,13 @@ SHA-256 (Native / Jittor)
 
 - `100091737d9f4669c7ac055e4b0a1274802a2ccbf2e420c3526b8169ab8de6cc`
 - `5a626bf485e2eee8be90703fb2c034704963e6ad401b99adb13a401e0e2a2c84`
+
+## Qwen2.5 首次更新受控回放
+
+在上游 ff512877 的 `tests/train/test_cls.py::test_llm` 中，291711.0 复用归档初值和输入，在 cscg-qh04 的一张 RTX 4090 上运行 1187 秒。候选使用下列 Jittor 提交，启用低精度交叉熵对数和有序梯度归约。六处抽样的 dropout 掩码与 283806.0 相同。
+
+候选自行计算反向和更新。四个微批损失与 284002.0 均相同。对照 283806.0 的首批梯度和 284002.0 的后续归档，四次累积梯度、首次更新后的参数及两组 AdamW 矩估计全部逐值一致。每组含 393 个张量，共 9,235,456 个值。后端回退为零。该回放只覆盖首次更新，完整训练 L2 仍待验收。
+
+- [Jittor fbab744b5](https://github.com/King-Wood-Shen/jittor/commit/fbab744b53352e9831034982317031de0967efe6)
+- report.json SHA-256 `94c4e834f08aa991a9fc47d8f2232b33d48d96ee43db98f14b3493ecacedb8c0`
+- compare1177.json SHA-256 `7faefef392ca7d7247cd99ec3621883479ad99af355e23886783c43a08471a04`
