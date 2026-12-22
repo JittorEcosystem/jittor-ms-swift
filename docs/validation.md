@@ -94,7 +94,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。
 
-[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.md) 在 281061.0 和 281310.0 的两条模板路径上均有 128 个生成 ID 一致。每条路径仍有 16,938,117 个分数超差，保留 L1。
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-image-20261219.md) 在 281061.0 和 281310.0 的两条模板路径上均有 128 个生成 ID 一致。每条路径仍有 16,938,117 个分数超差。290105.0 的隔离递推配置在第 52 步分叉，保留 L1。
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。
 

@@ -26,3 +26,11 @@ Each path captured 128 × 248,094 scores. The two arrays on each side were byte-
 Isolated replay `281432.0` checked the chunked recurrence on native first-layer inputs. With a 64-element prefix scan and four accumulators, the first-layer recurrent output and state matched exactly. This replay covered only that first-layer calculation.
 
 NumPy SHA-256 · 281061.0 `aa08391a0f44d87d5efb7e152aa6102963e7f28c88c1967af8c40368d7c6738c` · 281310.0 `708030013aa5e69910ea0216cb13bf2d06ed4179c07cef362b3643c06bbddbb0`
+
+## Full candidate run with chunked recurrence
+
+Step `287324.0` reached the 15-minute limit during compilation and inference. Step `290105.0` reused the compilation cache and took 352 seconds on one RTX 4090 on qh15. The isolated candidate used FP32 convolution, a four-component RMSNorm reduction, a 64-element chunk scan and four accumulators for the triangular recurrence. The two requests made 36 calls to the chunked recurrence with zero backend fallbacks. The original assertion comparing the two template paths passed.
+
+Both templates matched the initial inputs of `281061.0` but diverged at step 52. The native path chose 46975 and the candidate chose 1901. Over the first 52 steps with equal contexts, 5,720,409 of 12,900,888 scores per path exceeded tolerance with a maximum absolute error of 0.40625. The first step alone had 165,925 scores outside tolerance. Matching the first-layer replay did not establish full generation parity. This experiment failed L2.
+
+NumPy SHA-256 · 290105.0 `0c5149d177b9b9533fd7b282c4f25fb6edc97e9adb9e99390df0eee9595b5ad2`
