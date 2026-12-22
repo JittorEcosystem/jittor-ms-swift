@@ -202,3 +202,16 @@ Native and candidate manifest SHA-256 hashes, respectively
 
 - `f8f7c0cfd8df0a748e87fd139f98a3f9c1942c7a495ac6a299eeaa03b715c42b`
 - `f84d75772d68bf3839b74e3645fe6c8e6e4c0ba4104e179546f5c2a662eb93b5`
+
+## Controlled first forward pass for train and evaluation · 2026-12-23
+
+`tests/train/test_train_eval.py::test_train_eval_loop` · ff512877 · Transformers 4.56.2
+
+Both runs used the first batch of five examples and checked 676 parameter tensors against 285820.0. Step 291745.0 used cuBLASLt 13.1 for the candidate's 24 query projections with bias. Step 292150.0 selected cuDNN attention for all 24 native attention calls. Across 24 layers, all 216 recorded tensor shapes, dtypes and content hashes matched. The candidate reported zero backend fallbacks.
+
+Each step used one RTX 4090. Both probes stopped before backward and the first optimizer update. This comparison isolates the effect of backend selection. The default training path and evaluation outputs still need numerical verification. Acceptance counts are unchanged.
+
+| Step | Host · GPU | Elapsed | Report SHA-256 |
+|---|---|---|---|
+| 291745.0 | cscg-qh04 · 3 | 00:12:42 | `b6347b2bde8bb69d86eb5f018132420f2d72643fc90416f25d36fbab53ac7ebf` |
+| 292150.0 | cscg-qh04 · 0 | 00:00:25 | `39817a7974c61cffceeb70b63c1cd5b4bd17467c0565e49c9c31e72e3cff77cb` |
