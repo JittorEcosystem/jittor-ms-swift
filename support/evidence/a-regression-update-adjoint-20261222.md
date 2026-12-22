@@ -55,3 +55,16 @@ Steps 291289.0 and 291300.0 each used one RTX 4090 on cscg-qh04. Native capture 
 
 - 291289.0 report.json SHA-256 `b8ca97209996d19061dd8ad6f53551a0281288caa77a4631f5b0621b227df1f1`
 - 291300.0 report.json SHA-256 `3c42ac357f4e3e294e51466603d977e28e33ee753cabbb0b1ceb5973f6ee632a`
+
+## 重复注意力头的梯度归约 / Gradient reduction across repeated attention heads
+
+`ff512877` · `tests/train/test_multilabel.py::test_reg_mllm` · `tests/train/test_multilabel.py::test_reg_llm`
+
+两次受控回放各用 cscg-qh06 的一张 RTX 4090，均无后端回退。多模态回归 291482.0 用时 507 秒。Jittor d4629a74c 使用 291359.0 保存的 K 梯度，按顺序归约六个重复头，经过旋转位置编码反向传播后，首层 K 投影输出梯度及 LoRA B 权重梯度均与原生逐值一致。此前候选 290348.0 的 9 处差异在此回放中消失。文本回归 291481.0 用时 580 秒。Jittor 8cdef2c0b 对照 291431.0 的第 15 层记录，两批共 20 项中 18 项逐值一致。仅 K 投影输出梯度分别有 2 个和 1 个值不同，最大绝对误差为 3.814697265625e-6，零值位置一致。两项连续训练 L2 均待验证。
+
+Each controlled replay used one RTX 4090 on cscg-qh06 without backend fallback. Multimodal step 291482.0 took 507 seconds. Jittor d4629a74c reduced six repeated heads in order using the saved K gradient from 291359.0. After rotary embedding backward, both the first layer K projection output gradient and the LoRA B weight gradient matched the native tensors exactly. This resolved the nine differences seen in 290348.0 within the replay. Text step 291481.0 took 580 seconds. Jittor 8cdef2c0b matched 18 of 20 observations from layer 15 in 291431.0 exactly. Only the K projection output gradients differed, at two values in the first microbatch and one in the second. The maximum absolute error was 3.814697265625e-6 and zero positions matched. Training L2 remains open for both nodes.
+
+- 291359.0 report.json SHA-256 `8cc5bf45af1c5920eadb40d7208c6ec194edba33358e9c436a739c37626f0502`
+- 291482.0 report.json SHA-256 `f2487706924953a58cec4b1435db4462b8d2864a1f6e2c62393855256a89da19`
+- 291431.0 report.json SHA-256 `d08cf19a82cea5a16c67a029059f4d2a7ad2a53bbc97b92f67a1ad8f7acec223`
+- 291481.0 report.json SHA-256 `b7e536bea34f6c1f4eb1c888e7187fce0c3903bf0c0121e4bbb29a6b0bf244c4`
