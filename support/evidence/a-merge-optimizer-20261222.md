@@ -56,3 +56,16 @@ Step 291451.0 ran for 1,411 seconds on one RTX 4090 on cscg-qh04. Each side used
 - 291451.0 comparison.json SHA-256 `e6e43778f7a15d174460a33bbfc442bcdc0415cfd2bc4cbc71a7e652c4d42e41`
 - 291451.0 native.json SHA-256 `0182682fd022992eba9d6ab6d34712eee36185a3efb5526281c315172953f5af`
 - 291451.0 candidate.json SHA-256 `c1022e7c79b7e5f05576013405aed78eec0d50335c98d74e97a30a6efcb5f1ea`
+
+## AdamW 状态恢复 / AdamW state restoration
+
+原生 291459.0 在同一作业中先从 233605.0 的原始检查点成功恢复，随后旧候选检查失败。290243.0 的临时检查点已清理。291526.0 使用该步的归档梯度重建状态，336 份适配器参数和 672 份动量与训练归档逐值一致，但从 CPU 读回后载入 CUDA 优化器时设备检查未通过。
+
+[9ba0df146](https://github.com/King-Wood-Shen/jittor/commit/9ba0df14625ecaebe16337b4c2092fae7b22ae41) 按目标参数的设备恢复动量。291729.0 在 cscg-qh04 的一张 RTX 4090 上用时 456 秒，两个 CUDA 回归测试通过。复用上述重建档的四份文件，336 份参数和全部 672 份动量在 CUDA 上逐值一致，调度器恢复到第 2 步，两组学习率为零，重复恢复随机状态得到相同样本，后端回退为零。本次只验证重建状态的读回，未恢复已清理的原档，未执行额外训练步，整例验收状态不变。
+
+In step 291459.0 the native restore from the original checkpoint of 233605.0 succeeded before the older candidate check failed. The temporary checkpoint from 290243.0 was no longer available. Step 291526.0 reconstructed the state from archived gradients. All 336 adapter tensors and 672 moment tensors matched the training archives, but loading the CPU snapshot into the CUDA optimizer failed the device check.
+
+Jittor 9ba0df146 restores moments on each destination parameter’s device. Step 291729.0 took 456 seconds on one RTX 4090 on cscg-qh04 and passed two CUDA regression tests. Using the same four reconstructed files, all 336 parameters and 672 moments matched exactly on CUDA. The scheduler returned to step 2 with both learning rates at zero. Repeated RNG restoration reproduced the sample. No backend fallback occurred. This verifies reconstructed state only. The original candidate snapshot was unavailable and no further training step was run. Full acceptance remains open.
+
+- 291729.0 candidate.json SHA-256 `1724b0d063b1e9509a1f414f0fd60c5c712203fac5202dbd8787317552e8c525`
+- 291729.0 regression.log SHA-256 `5849d6d75891ca8a31175a58b7e07c7ff3e0c55d7bfeb954adefbf6074b707fa`
