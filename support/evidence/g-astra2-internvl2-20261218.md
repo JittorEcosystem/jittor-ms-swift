@@ -42,3 +42,5 @@ FP32 SHA-256 · 287278.0 `4e2a669af4d14593f0cb96b24481cc53d0a895ce06212fa6017104
 L2 仅覆盖官方 Swift `_infer_image` 的单图请求和上述隔离配置。LMDeploy pipeline 的数值、默认安装及性能未在本次验收中验证。
 
 SHA-256 · FP32 `4e2a669af4d14593f0cb96b24481cc53d0a895ce06212fa6017104fc0b9c0800` · probe `11d3253e27789142221d4c7fb3830b66d8a64e9dfb0a3375eed54eaf6cf022b4`
+
+[CUDA L4 同卡测量](g-astra2-internvl2-l4-20261222.md) · `290137.0`

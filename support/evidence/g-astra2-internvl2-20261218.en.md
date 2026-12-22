@@ -42,3 +42,5 @@ The comparison reused native `287278.0`. Each step used one RTX 4090. All 171 Tu
 L2 covers the single official Swift `_infer_image` request under this isolated configuration. The comparison did not evaluate pipeline scores, default installations or performance.
 
 SHA-256 · FP32 `4e2a669af4d14593f0cb96b24481cc53d0a895ce06212fa6017104fc0b9c0800` · probe `11d3253e27789142221d4c7fb3830b66d8a64e9dfb0a3375eed54eaf6cf022b4`
+
+[CUDA L4 measurements](g-astra2-internvl2-l4-20261222.en.md) · `290137.0`

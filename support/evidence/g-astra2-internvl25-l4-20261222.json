@@ -1,0 +1,51 @@
+{
+  "native": {
+    "seconds": [
+      0.960502471,
+      0.713099026,
+      0.710170379,
+      0.710108112,
+      0.70558384,
+      0.709565326,
+      0.707129671
+    ],
+    "median": 0.709565326,
+    "peak_mib": 21480,
+    "samples": 1966,
+    "monitor_sha256": "1791a1080549a0d07fafb0f27381b0faf5ed01e94cf88585df403232e210a6b6"
+  },
+  "candidate": {
+    "seconds": [
+      1.870698947,
+      0.694530305,
+      0.689449791,
+      0.687242208,
+      0.691493113,
+      0.686575428,
+      0.689864344
+    ],
+    "median": 0.689449791,
+    "peak_mib": 22200,
+    "samples": 2885,
+    "monitor_sha256": "a49f3ce46069ed81b3f5d61c1bd179721df37b08f62b29876cb38b2e5f051aa3"
+  },
+  "step": "290138.0",
+  "node": "cscg-qh13",
+  "latency_ratio": 0.9716509047681398,
+  "sampled_peak_ratio": 1.0335195530726258,
+  "answer_sha256": "8d575df2fad29951d7abbf98142f85d4d2c65a3aa5be98448d3e3c8bb14576d7",
+  "passed": true,
+  "nodeid": "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5",
+  "model": "OpenGVLab/InternVL2_5-4B",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "7e8d2c1a71517655fa20ac8642a62a8d86c65ec68c116f434957a02438149255",
+  "reference_step": "287279.0",
+  "gpu_count": 1,
+  "gpu": "RTX 4090",
+  "warmups": 2,
+  "measured": 5,
+  "monitor_ms": 20,
+  "latency_limit": 3,
+  "peak_limit": 2,
+  "probe_manifest_sha256": "a68f98213463745f2d0d45695a189841658d04df2ad5e7bb9b0919c28530c9eb"
+}
