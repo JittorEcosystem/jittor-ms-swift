@@ -21,3 +21,14 @@ In fused AdamW, 72bc5dfe0 rounds the incoming gradient term before accumulating 
 - 290127.0 regression.log SHA-256 `0446e35b0a37d07b9d8553ab872a373fe29f728fec6acc91f8bbc7bd520e0d14`
 - 290211.0 report.json SHA-256 `0e485ad0f78a9fd11ad54ab591927772fe8603f3ea48f95ec550dc7b30291b9f`
 - 290211.0 regression.log SHA-256 `b76573ca4e947b1c61f1eae43545c1e03d4cf6a72825d9198bf05949d076d0bb`
+
+## 连续两批训练 / Two consecutive training batches
+
+`tests/export/test_quant.py::test_lora_merge_export_minimal` · `ff512877`
+
+290243.0（cscg-qh04，单张 RTX 4090，1529 秒）使用 [96f5a7508](https://github.com/King-Wood-Shen/jittor/commit/96f5a75084cb370b9cb6d3a65c6669aa024f8dd6)，读取原例训练参数，复用原生 280799.0 初值，仅在首批前设置 CUDA 种子 42。两批输入和损失均一致，损失为 0.9942354559898376 和 2.07731032371521。首批梯度和首次更新的参数逐值相同。第二批梯度、末步参数和 672 份动量中分别有 42、39、64 个值不同。八组对照的零值位置均一致，绝对和相对容差各 0.01 下无超差，无框架回退。该对照只覆盖合并前的训练，合并导出仍待核验。
+
+Step 290243.0 (cscg-qh04, one RTX 4090, 1,529 seconds) used 96f5a7508 with the original training arguments, initial parameters from native step 280799.0 and CUDA seed 42 set only before the first batch. Both inputs and losses matched. Losses were 0.9942354559898376 and 2.07731032371521. First-batch gradients and the first updated parameters were identical. The second gradients, final parameters and 672 moment tensors had 42, 39 and 64 differing values respectively. All eight comparisons had matching zero positions and no values outside absolute and relative tolerances of 0.01. There were no framework fallbacks. Merge and export remain unverified by this training comparison.
+
+- 280799.0 receipt.json SHA-256 `4190e07431cd0bc6d5c950fc02d969e2a41f8ed7d104c12c876baec4a534ca24`
+- 290243.0 receipt.json SHA-256 `064d4133ffb3e537f6f468fe88816f799361e354fa56fc8a23fef6fdd7d76cd6`
