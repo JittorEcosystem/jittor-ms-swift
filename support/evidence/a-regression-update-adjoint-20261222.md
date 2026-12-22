@@ -44,3 +44,14 @@ Native step 291214.0 recorded 22 intermediate tensors and reproduced the gradien
 
 - 291214.0 report.json SHA-256 `ccf22bc1e1926a62009d1cce32acd3f22190f8e9b50c78a3b6ac4e864c17ea61`
 - 291264.0 report.json SHA-256 `f289ab542c7e85581ab06c969a4482a643a7fec35b7ec1ff335803e02e904f72`
+
+## 文本回归的局部反向传播 / Local backward pass for text regression
+
+`ff512877` · `tests/train/test_multilabel.py::test_reg_llm`
+
+291289.0 与 291300.0 各使用 cscg-qh04 的一张 RTX 4090。原生用时 16 秒，每个微批保存 43 个中间张量。候选用时 548 秒，使用 a8cdef2c0 和原生第 15 层 QKV 输出梯度。两个微批的输入归一化、QKV 汇总梯度、残差梯度，以及第 14 层 gate 和 up 两路输出梯度与 LoRA B 累积权重梯度共 14 项逐值一致，无回退。对比此前完整候选 290901.0 的第二微批，两路累积梯度仍分别有 136 和 143 个值不同。此回放未覆盖产生 QKV 输出梯度的注意力反向传播，训练 L2 仍待验收。
+
+Steps 291289.0 and 291300.0 each used one RTX 4090 on cscg-qh04. Native capture took 16 seconds and saved 43 tensors per microbatch. The candidate used a8cdef2c0 and native gradients at layer 15 QKV outputs for 548 seconds. All 14 observations across two microbatches matched exactly with no fallback. These covered input normalization, the summed QKV gradient, the residual gradient, and the output and accumulated LoRA B weight gradients for the layer 14 gate and up projections. The two accumulated gradients differed from the earlier full candidate run 290901.0 at 136 and 143 values after microbatch two. Attention backward producing the QKV gradients remains outside this replay. Training L2 remains open.
+
+- 291289.0 report.json SHA-256 `b8ca97209996d19061dd8ad6f53551a0281288caa77a4631f5b0621b227df1f1`
+- 291300.0 report.json SHA-256 `3c42ac357f4e3e294e51466603d977e28e33ee753cabbb0b1ceb5973f6ee632a`
