@@ -1,0 +1,169 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+  "source_sha": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "revision": "4179ed6cfd6bf1a91c40345e248b4c4678fcac93",
+  "fallback": 0,
+  "atol": 0.01,
+  "rtol": 0.01,
+  "status": "L2 failed",
+  "runs": [
+    {
+      "step": "281257.0",
+      "gpus": 1,
+      "version": "2.13.0+cu130",
+      "transformers": "5.7.0",
+      "receipt_sha256": "ba6bfe0d09ce420a26c1f20460f14be68c68664a7fe89fc339eaf2290c795f2e",
+      "junit_sha256": "07ef26594e1b15794a5dcce9ec04ece536bdf0d36a337b53883ac2e207903579",
+      "logits_sha256": [
+        "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996",
+        "0a723b85ed07ea42879e914381054ec42da5622e036fc6930de888546b4c9996"
+      ]
+    },
+    {
+      "step": "291552.0",
+      "gpus": 1,
+      "version": "2.0.2",
+      "transformers": "5.7.0",
+      "receipt_sha256": "a62fd9f638c4098123611131abf5aad43bae0bdc940947b796a192ad8c52bf9a",
+      "junit_sha256": "2dcc5ba277a2e3e63ac861e3b7571d3c3988b62424f4787fa9ff9a5f3f276d13",
+      "logits_sha256": [
+        "00e5fb4c5e2b8dd47b5363217b3c893eac1c2563fc779dbc0f34a143d18086d0",
+        "00e5fb4c5e2b8dd47b5363217b3c893eac1c2563fc779dbc0f34a143d18086d0"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "template": "swift",
+      "mismatch": [
+        "reply",
+        "tokens"
+      ],
+      "rows": 56,
+      "max_abs": 0.15625,
+      "outside": 940055,
+      "first": [
+        0,
+        0
+      ],
+      "initial": 942,
+      "same_context_values": 7340032,
+      "first_different_token_one_based": 56,
+      "native_token": 29025,
+      "candidate_token": 3435,
+      "native_scores": [
+        15.75,
+        15.6875
+      ],
+      "candidate_scores": [
+        15.6875,
+        15.6875
+      ]
+    },
+    {
+      "template": "jinja",
+      "mismatch": [
+        "reply",
+        "tokens"
+      ],
+      "rows": 56,
+      "max_abs": 0.15625,
+      "outside": 940055,
+      "first": [
+        0,
+        0
+      ],
+      "initial": 942,
+      "same_context_values": 7340032,
+      "first_different_token_one_based": 56,
+      "native_token": 29025,
+      "candidate_token": 3435,
+      "native_scores": [
+        15.75,
+        15.6875
+      ],
+      "candidate_scores": [
+        15.6875,
+        15.6875
+      ]
+    }
+  ],
+  "cutlass_calls": 48,
+  "first_difference": [
+    {
+      "template": "swift",
+      "common_rows": 56,
+      "first_token": 56,
+      "ids": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.75,
+        15.6875
+      ],
+      "candidate": [
+        15.6875,
+        15.6875
+      ],
+      "first_bad_row": 1,
+      "first_bad_id": 0,
+      "values": [
+        1.3359375,
+        1.375
+      ],
+      "bad_in_row": 82625
+    },
+    {
+      "template": "jinja",
+      "common_rows": 56,
+      "first_token": 56,
+      "ids": [
+        29025,
+        3435
+      ],
+      "native": [
+        15.75,
+        15.6875
+      ],
+      "candidate": [
+        15.6875,
+        15.6875
+      ],
+      "first_bad_row": 1,
+      "first_bad_id": 0,
+      "values": [
+        1.3359375,
+        1.375
+      ],
+      "bad_in_row": 82625
+    }
+  ],
+  "flash_hits": 8704,
+  "template_comparison": {
+    "native": {
+      "first_template_difference": null,
+      "second_row_differences": 0,
+      "step56_ids": [
+        29025,
+        29025
+      ]
+    },
+    "previous": {
+      "first_template_difference": 2,
+      "second_row_differences": 117046,
+      "step56_ids": [
+        3435,
+        3435
+      ]
+    },
+    "flash": {
+      "first_template_difference": null,
+      "second_row_differences": 0,
+      "step56_ids": [
+        3435,
+        3435
+      ]
+    }
+  }
+}
