@@ -45,3 +45,14 @@ Each side used 336 adapter tensors saved after two training steps in 280799.0 an
 - 291267.0 candidate.json SHA-256 `e41afdf6071c941db6aa0946409fc88ca7b7b4fe7cf271582d3c969545c3b925`
 - 291267.0 comparison.json SHA-256 `f0c59d2035649d14b1030b13d857c7dde59d08dd94be7339845ba09f91058947`
 - 291267.0 regression.log SHA-256 `4e65784d540c7025d955f92e31963a745b7a9dbadb7fb9bbc703d7274f6c56af`
+
+## 生成分数 / Generation scores
+
+291451.0 在 cscg-qh04 的一张 RTX 4090 上用时 1411 秒。沿用两端各自的两步训练参数和合并权重，核对 291267.0 的权重、输入和回复摘要。在原例生成调用中逐次记录末位置分数。155 个生成词元、每步输入摘要和全部 155 × 151936 个有限分数均一致，最大绝对差为零，候选无框架回退。291459.0 的原生恢复通过，旧候选 234003.0 的 336 份优化器状态中有 6 份只记录了 1 步，另 330 份记录了 2 步。更新后的候选检查点仍待核验，整例计数未变。
+
+Step 291451.0 ran for 1,411 seconds on one RTX 4090 on cscg-qh04. Each side used its own two-step training parameters and merged weights. Weight, input and response digests matched the respective records from 291267.0. The original generation call captured last-position scores at every step. All 155 generated tokens, input digests and 155 × 151936 finite scores matched exactly, with zero maximum absolute error and no candidate fallback. Native restoration passed in 291459.0. Six of the 336 optimizer states in the older candidate checkpoint from 234003.0 recorded one step and the other 330 recorded two. Recovery of the updated candidate checkpoint remains open. The full acceptance count is unchanged.
+
+- native.npy and candidate.npy SHA-256 `6c1dd16ebeda2e0a3c46450551f1f2058186edce3f5593dd110bd6287e5dd144`
+- 291451.0 comparison.json SHA-256 `e6e43778f7a15d174460a33bbfc442bcdc0415cfd2bc4cbc71a7e652c4d42e41`
+- 291451.0 native.json SHA-256 `0182682fd022992eba9d6ab6d34712eee36185a3efb5526281c315172953f5af`
+- 291451.0 candidate.json SHA-256 `c1022e7c79b7e5f05576013405aed78eec0d50335c98d74e97a30a6efcb5f1ea`
