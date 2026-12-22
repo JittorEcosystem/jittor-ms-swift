@@ -34,3 +34,19 @@ Step `287324.0` reached the 15-minute limit during compilation and inference. St
 Both templates matched the initial inputs of `281061.0` but diverged at step 52. The native path chose 46975 and the candidate chose 1901. Over the first 52 steps with equal contexts, 5,720,409 of 12,900,888 scores per path exceeded tolerance with a maximum absolute error of 0.40625. The first step alone had 165,925 scores outside tolerance. Matching the first-layer replay did not establish full generation parity. This experiment failed L2.
 
 NumPy SHA-256 · 290105.0 `0c5149d177b9b9533fd7b282c4f25fb6edc97e9adb9e99390df0eee9595b5ad2`
+
+## Layer comparison for the first token
+
+The comparison reused 109 checkpoints from native Step 281099.0 and the first score vector from 281061.0. Each Step used one RTX 4090. Step 290205.0 exited after writing its checkpoints and scores because the native file link had expired. The offline comparison used the archived original. Each row covers only the first token.
+
+| Candidate Step | Cumulative changes in the isolated process | Differing checkpoints | Scores outside tolerance | Maximum absolute error |
+| --- | --- | ---: | ---: | ---: |
+| 290205.0 | Chunked recurrence | 73 | 165,925 | 0.40625 |
+| 290256.0 | Gated normalization and FP32 SiLU | 67 | 129,883 | 0.34375 |
+| 290324.0 | Four accumulators for query and key square sums | 64 | 135,691 | 0.25 |
+| 290362.0 | Query and key normalization at width 256 | 25 | 81,945 | 0.15625 |
+| 290389.0 | Stride of 32 between accumulated elements | 0 | 0 | 0 |
+
+All 248,094 scores matched exactly in 290389.0. This comparison does not establish agreement for the remaining 127 steps.
+
+NumPy SHA-256 · 290389.0 `279af21082fbe4648a20e0049bae71ce3d6355a3aa40b3fb51bd4a6f33445b4f`
