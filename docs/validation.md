@@ -94,7 +94,7 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运行未通过前缀断言。
 
-[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.md) 在 281061.0 和 291034.0 通过限定配置 CUDA L2。调整单行 RMSNorm 后，两个模板各 128 个生成词元和合计 63,512,064 个分数全部一致。
+[MiniCPM-V 4.6](../support/evidence/f-astra2-minicpmv46-l2-20261223.md) 在 281061.0 和 291034.0 通过限定配置 CUDA L2。调整单行 RMSNorm 后，两个模板各 128 个生成词元和合计 63,512,064 个分数全部一致。291215 同卡测量中 Swift 和 Jinja 的耗时比分别为 3.590 / 3.941，超过 L4 的 3 倍上限。
 
 [InternVL2-2B](../support/evidence/g-astra2-internvl2-20261218.md) 和 [InternVL2.5-4B](../support/evidence/g-astra2-internvl25-4b-20261219.md) 分别通过 Swift 单图请求的 CUDA L2。隔离配置对宽度 4096 的 FP16 输入使用 Welford LayerNorm 后，287339.0 和 287340.0 的 6,015,945 和 9,555,462 个生成分数分别逐值一致。
 
