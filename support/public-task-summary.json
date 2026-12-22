@@ -831,6 +831,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
         "evidence": "support/evidence/f-astra2-minicpmv46-l2-20261223.md"
+      },
+      {
+        "nodeid": "tests/train/test_sft.py::test_full_sft_minimal",
+        "evidence": "support/evidence/a-full-sft-state-20261217.md"
       }
     ],
     "additional_cuda_l4": [

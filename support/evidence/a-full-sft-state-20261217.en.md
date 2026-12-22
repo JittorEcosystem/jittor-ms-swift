@@ -1,4 +1,17 @@
-# Full SFT update and checkpoint · CUDA L3
+# Full SFT update and checkpoint · CUDA L2/L3
+
+## One-step numerical comparison · CUDA L2
+
+This result reuses the original L1 and L3 runs. Independent native PyTorch step 281883.0 and Jittor 756d0dc3c step 291629.0 used Transformers 4.56.2, BF16, math SDPA and seed 42. The native run disabled split-K for 72 biased linear layers. All 290 initial parameters, buffers, inputs and the count of 93 valid tokens matched. The candidate called the original upstream function directly and used its own backward gradients for the update. It saved a checkpoint, evaluated the model and passed the original assertion. This controlled measurement adds no separate pytest pass.
+
+All 14,281,984 training logits and 494,032,768 gradient values matched exactly. Of 494,032,768 updated values, 384,877 differed by at most 0.0000152587890625. All comparisons met absolute and relative tolerances of 0.01 with identical zero positions and finite values throughout. Training losses were 1.000524 and 1.000524, evaluation losses were 2.325958 and 2.321134, and evaluation token accuracies were 0.445596 and 0.450777. The candidate recorded zero backend fallbacks. Acceptance covers one training step only. Resume, multi-step training and performance remain outside scope.
+
+Each step used one RTX 4090. Slurm elapsed times and receipt digests follow.
+
+- 281883.0 · cscg-qh11 · 35 s · SHA-256 `afed13a134544fbb9ecc5992b37d49c2e7ce911d268d9d6fcc4d97c492a31560`
+- 291629.0 · cscg-qh04 · 1079 s · SHA-256 `fea3fedde438f8eb75da82bf5c4969a928043eef12021606b1a612b80c222c59`
+
+## Earlier measurements
 
 [tests/train/test_sft.py::test_full_sft_minimal](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
 
