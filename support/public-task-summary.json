@@ -835,6 +835,10 @@
       {
         "nodeid": "tests/train/test_sft.py::test_full_sft_minimal",
         "evidence": "support/evidence/a-full-sft-state-20261217.md"
+      },
+      {
+        "nodeid": "tests/export/test_quant.py::test_lora_merge_export_minimal",
+        "evidence": "support/evidence/b-merge-training-logits-20261223.md"
       }
     ],
     "additional_cuda_l4": [
