@@ -83,3 +83,11 @@ Step 292553.0 took 999 seconds on one RTX 4090 (GPU 5, cscg-qh04). Candidate de5
 Native step 292664.0 resumed from update 8 and matched the parameters and both moment tensors from 290430.0 at update 10. Candidate de5cbf06e ran two segments in step 292668.0 on one RTX 4090 on cscg-qh04 in 1,064 seconds, starting from native parameters after updates 8 and 9 respectively. All eight losses, 28 forward and backward observations per microbatch, and all 4,400,896 accumulated gradient values per microbatch matched exactly with zero backend fallbacks. The candidate replay omitted optimizer updates 9 and 10. Full training remains open.
 
 292668.0 · report.json SHA-256 `f39f6ab90fa81d12cb10c8b3d8c343362e9bc17a42e0d510d88f41d1e617bd40`
+
+## InternVL2 第 9、10 步优化器更新 / Optimizer updates 9 and 10
+
+292726.0 使用 2f27558b9，在 cscg-qh04 单张 RTX 4090 上耗时 471 秒。从 291038.0 第 8 步的参数和两组动量恢复，使用 292664.0 和 290430.0 归档的原生累积梯度，连续执行梯度裁剪和融合 AdamW 更新。两步各 337 个参数张量及其一阶、二阶矩均与原生逐值相同，后端回退为零。该诊断与 292668.0 的分段反传分开执行，完整训练仍待验证。
+
+Step 292726.0 ran 2f27558b9 on one RTX 4090 on cscg-qh04 for 471 seconds. Starting with parameters and moments from update 8 in 291038.0, it applied gradient clipping and fused AdamW twice using archived native gradients from 292664.0 and 290430.0. All 337 parameter tensors and both moments matched exactly after each update with zero backend fallbacks. This diagnostic ran separately from the segmented backward replay in 292668.0. Full training remains open.
+
+292726.0 · report.json SHA-256 `737c012a9d33dd2b3d423686bb56f072da4b1aaa9e54254fb238fa348991a2c1`
