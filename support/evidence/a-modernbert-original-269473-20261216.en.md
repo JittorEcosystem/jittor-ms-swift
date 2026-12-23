@@ -90,3 +90,9 @@ Step 292504.0 took 706 seconds on one RTX 4090 (GPU 0, cscg-qh04), with zero bac
 After the mixed precision multiply and divide fix, 890 pooled values still differed in 292578.0. Step 292590.0 ran for 424 seconds on one RTX 4090 (GPU 4, cscg-qh04) with 06f22c16e and JITTOR_TORCH_ORDERED_SEQUENCE_SUM=1. Four regression tests passed with zero backend fallbacks. Replaying the final normalization output from 292504.0 matched all 1,536 head input values in the controlled native cuDNN record 291836.0. This replay covers pooling only. The default backend and full training remain open.
 
 292590.0 · report.json SHA-256 `75969852375915e199c5227282846fa4d910d09d25bf8687984c4853f98cca22`
+
+## Isolated classifier head replay
+
+Step 292802.0 took 491 seconds on one RTX 4090 (GPU 2, cscg-qh04). Candidate 06f22c16e verified all 138 initial parameters and the first batch. It replayed the saved head input from default native step 285241.0 and the pooling output from 292590.0. For each input, the six observations at the inputs and outputs of the dense layer, normalization and classifier matched their respective references exactly, with zero backend fallbacks. The second reference came from native step 291836.0 with cuDNN selected. That step failed its attention backend identification assertion after saving the forward data. Full training and the default encoder remain open.
+
+292802.0 · report.json SHA-256 `8eeac4d9e176db85c778a98c42bc31f5e842992693d8e2c3c0b9588b372b84ba`
