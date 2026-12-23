@@ -67,3 +67,11 @@ Layer 23 used 33,712 rows of 1,204 values for FP32 softmax backward. Of 24 CUDA 
 | 292531.0 | cscg-qh04 · 1 | 00:09:04 |
 
 292531.0 · candidate.json SHA-256 `ad56355a1d0df0e99bf536bf66c7885236c445134430151c92a8a9d5300387c7`
+
+## InternVL2 第 30 至 32 微批 / Microbatches 30–32
+
+292553.0 在 cscg-qh04 的一张 RTX 4090（物理卡 5）上运行 999 秒。从第 7 步的原生参数和第 29 微批的累积梯度恢复后，候选 de5cbf06e 连续回放三个微批。三个损失、每批 28 处前反向观测和每批 4400896 个累积梯度值均与原生逐值一致，未发生后端回退。第 30、31 微批参考 291490.0，第 32 微批梯度参考 291038.0。第 8 步参数更新与后续训练仍待验证。
+
+Step 292553.0 took 999 seconds on one RTX 4090 (GPU 5, cscg-qh04). Candidate de5cbf06e restored native parameters after update 7 and accumulated gradients after microbatch 29. All three losses, 28 forward and backward observations per microbatch and all 4,400,896 accumulated gradient values per microbatch matched exactly, with zero backend fallbacks. Step 291490.0 supplied the references for microbatches 30 and 31 and step 291038.0 supplied the gradients for microbatch 32. Update 8 and subsequent training remain open.
+
+292553.0 · report.json SHA-256 `f7fdf9836d55c335980ecd46fcd2e23dd9f40dd5ccf8235a2ec92d8fcff7a42d`
