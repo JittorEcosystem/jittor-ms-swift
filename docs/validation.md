@@ -927,7 +927,7 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 
 选定 CPU/主机：0；CUDA L1/L2/L3/L4：1/0/1/0。原始 Jittor/原生批次：[PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211)。原始日志仓外留存；源码链接单独不构成执行证据。
 
-原例完整L1复用254195.2/253452.0；第四配置255394.2只补缺失保存阶段及其两组200条推理。四配置共448更新、2,316项保存状态观察核对；仅原训练/保存/checkpoint推理范围L3通过。一个BF16 bias尾段位模式未变单列，不授L2、续训、RNG恢复、Torch互操作或默认安装；完整节点计数不变。见[完整证据](../support/evidence/b-cls-alignment-original-l1-20261211.md)。
+原例完整L1复用254195.2/253452.0；第四配置255394.2只补缺失保存阶段及其两组200条推理。四配置共448更新、2,316项保存状态观察核对；仅原训练/保存/checkpoint推理范围L3通过。一个BF16 bias尾段位模式未变单列，不授L2、续训、RNG恢复、Torch互操作或默认安装；完整节点计数不变。首配置指定 cuDNN 后，首批 290 处前向观测及四批损失一致，累积梯度仍有差异。见[完整证据](../support/evidence/b-cls-alignment-original-l1-20261211.md)。
 
 <a id="unit-execution-c-host11"></a>
 

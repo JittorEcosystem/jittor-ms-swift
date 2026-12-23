@@ -927,7 +927,7 @@ Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/
 
 Selected CPU/host: 0; CUDA L1/L2/L3/L4: 1/0/1/0. Original Jittor/native batches: [PyTorch b-cls-align-native-original-20261211 · 1/0/0](#execution-b-cls-align-native-original-20261211), [Jittor b-cls-align-jittor-original-20261211 · 1/0/0](#execution-b-cls-align-jittor-original-20261211). Raw logs retained privately; source links alone are not execution evidence.
 
-Complete original L1 reuses254195.2/253452.0;255394.2 supplements only fourth-config saving and its two200-response inference calls. Four configurations total448updates and2,316 saved-state observations. Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained. No L2, resume, RNG restoration, Torch interoperability, default-install or full-node credit. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md).
+Complete original L1 reuses254195.2/253452.0;255394.2 supplements only fourth-config saving and its two200-response inference calls. Four configurations total448updates and2,316 saved-state observations. Only original training/save/checkpoint-inference L3 passes. One late-unchanged BF16 bias is retained. No L2, resume, RNG restoration, Torch interoperability, default-install or full-node credit. For the first configuration, controlled cuDNN matched 290 first-batch forward observations and four losses. Accumulated gradients still differ. See [full evidence](../support/evidence/b-cls-alignment-original-l1-20261211.en.md).
 
 <a id="unit-execution-c-host11"></a>
 

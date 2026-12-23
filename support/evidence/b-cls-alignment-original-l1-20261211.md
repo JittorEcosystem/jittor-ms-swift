@@ -11,3 +11,15 @@
 组合核对完整原流程、真实更新、数值化保存状态、现场/保存参数一致性和checkpoint推理后，仅授予原例训练/保存/推理范围的L3。原函数没有resume调用；断点续训、RNG恢复、Native Torch文件互操作性均未验证。Native `weights_only` protocol4 FRAME限制不证明原件损坏或互操作通过。独立数值/梯度L2仍未验收；原L4不适用，耗时仅调度。源码为未发布tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa` / core `c617485…`，不是可安装commit，默认安装未认证。
 
 本次只增加一个适用L3；已有L1不重计，完整节点与aggregate_full不变。历史缺失原件和CPU验证器的路径、F32-only假设失败保留；后续读取器按原BF16做无损位扩展，未更改GPU原件。详见[机器回执](b-cls-alignment-original-l1-20261211.json)及[验证摘要](../../docs/validation-b-cls-alignment-l1-20261211.md)。[English](b-cls-alignment-original-l1-20261211.en.md)。
+
+## 首配置的受控注意力对照
+
+首配置 Qwen2.5-0.5B-Instruct 使用相同的 337 份初值、输入和随机偏移。候选 292524.0 与默认原生 292525.0 的首批前向有 285 处不同，最早在第 0 层注意力输出投影的输入。原生 292669.0 在一张 RTX 4090 上用 18 秒将 24 次注意力调用限定为 cuDNN，290 处观测和损失均与候选逐值一致。
+
+原生 292676.0 在一张 RTX 4090 上用 38 秒完成四个微批及一次更新，每批计入重算后有 48 次 cuDNN 注意力调用。复用候选 292493.0，四个损失逐值一致。第 4 批累积梯度仍有 2,395,814 个值不同，424 处零值位置不符。该受控对照不覆盖默认后端及完整训练，L2 仍待验证。
+
+- 292525.0 report.json SHA-256 `99cba4a162e27272f699885f36ac24855ea96ffa7e1f14328a0cbbfe6893fc19`
+- 292524.0 report.json SHA-256 `660c4f5208f2b8ecc0b0a25ca7c36361126418c18b39bee5e0cdcee4e9eb19fb`
+- 292669.0 report.json SHA-256 `52b9762b948bbddf9e12b3cb518046c2850ac29dd9f8bdc7a06a0e5623a0eb6c`
+- 292493.0 report.json SHA-256 `475e82ea420a367d877ee263c5cf29f9d91255246438d5b0282500ec757a05f0`
+- 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`

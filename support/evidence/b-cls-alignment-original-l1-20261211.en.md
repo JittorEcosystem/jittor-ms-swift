@@ -11,3 +11,15 @@ Parameter-tensor changes from 100 to 112 number 337/337/147/336. One BERT BF16 `
 Only L3 within the original training/save/checkpoint-inference scope is accepted after combining complete workflow, real updates, numeric saved state, live/saved parameter identity and checkpoint inference. The original has no resume call. Resume execution, RNG restoration and Native Torch file interoperability remain unverified. Native `weights_only` protocol4 FRAME limitations prove neither corruption nor interoperability. Independent numerical/gradient L2 remains open; original L4 is inapplicable and time is scheduling data only. Candidate source is unpublished tree `3305bc2b8ef8102f28b56e3ba0fce49e5db7f8fa` / core `c617485…`, not an installable commit; default installation is uncertified.
 
 Only one scoped L3 is added. Existing L1 is not counted again; complete-node and aggregate_full totals remain unchanged. Historical missing files and private verifier path/F32-only assumption failures are retained. Later comparison widens original BF16 bits losslessly, without editing GPU artifacts. See the [machine receipt](b-cls-alignment-original-l1-20261211.json) and [validation summary](../../docs/validation-b-cls-alignment-l1-20261211.en.md). [中文](b-cls-alignment-original-l1-20261211.md).
+
+## Controlled attention comparison for the first configuration
+
+The Qwen2.5-0.5B-Instruct comparison used the same 337 initial tensors, inputs and random offsets. Candidate 292524.0 differed from default native 292525.0 at 285 first-batch forward observations, starting at the input of the attention output projection in layer 0. Native step 292669.0 restricted all 24 attention calls to cuDNN and took 18 seconds on one RTX 4090. All 290 observations and the loss matched the candidate exactly.
+
+Native step 292676.0 ran four microbatches and one update in 38 seconds on one RTX 4090. Each microbatch made 48 cuDNN attention calls including recomputation. All four losses matched archived candidate 292493.0. The fourth accumulated gradient still differed at 2,395,814 values, including 424 zero-position mismatches. Default backend and full training parity remain open for L2.
+
+- 292525.0 report.json SHA-256 `99cba4a162e27272f699885f36ac24855ea96ffa7e1f14328a0cbbfe6893fc19`
+- 292524.0 report.json SHA-256 `660c4f5208f2b8ecc0b0a25ca7c36361126418c18b39bee5e0cdcee4e9eb19fb`
+- 292669.0 report.json SHA-256 `52b9762b948bbddf9e12b3cb518046c2850ac29dd9f8bdc7a06a0e5623a0eb6c`
+- 292493.0 report.json SHA-256 `475e82ea420a367d877ee263c5cf29f9d91255246438d5b0282500ec757a05f0`
+- 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
