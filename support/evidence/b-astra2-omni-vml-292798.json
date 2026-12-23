@@ -1,0 +1,31 @@
+{
+  "scope": "Isolated CPU VML initialization and CUDA packing only. No official L2 or L4 credit.",
+  "step": "292798.0",
+  "host": "cscg-qh04",
+  "elapsed": "00:00:03",
+  "exit": "0:0",
+  "gpu_count": 1,
+  "device": "RTX 4090",
+  "reference_step": "281468.0",
+  "reference_extraction": "292277.0",
+  "shape": [
+    1500,
+    1280
+  ],
+  "runtime": "Intel MKL 2024.2.0, LP64, sequential, vsExp/vsSin/vsCos",
+  "wheel_sha256": "8b4b731a5652258d84e10dd9c28d68d391e5a81a97a482348f602649837611da",
+  "manifest_sha256": "53b586ee8e3ce97e42d2cbd44ba882ee72046971e46e5be558c5941392e0485a",
+  "source_sha256": "4b9512bcc58ecb5985db2b925bc6519d9b88cda0a01ac332f46b5d88061745cd",
+  "accounting_sha256": "e48a75f7e3786fe16e12c0a5ce815a65bf09d59711212ddd5ac66cedaff3a157",
+  "raw_output_sha256": "5e48276dc165201328d6d0259e7a71bb9f655980fdf037ddd6541f0a490d0452",
+  "reference_npy_sha256": "59932433b1293fdfa01b94a3eb4c7a23ed169daec3ad53227e2697e9477e4b16",
+  "comparison": {
+    "fp32": "7eb985815cc7998752674ed0b71a2b1dae51953e30b5958336b8ab608ca81f25",
+    "bf16": "c8abccec3a7d89d546e3e58744f2eaa6144437e99f808b7809459e576c9bc339",
+    "fp32_different": 0,
+    "fp32_first": [],
+    "bf16_different": 0,
+    "bf16_first": [],
+    "max_abs": 0.0
+  }
+}
