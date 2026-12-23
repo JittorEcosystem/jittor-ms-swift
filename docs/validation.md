@@ -172,7 +172,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [RealWorldQA 质量复测](../support/evidence/g-astra2-realworldqa-20261220.md) 在 280202.0 单张 RTX 4090 上完成。候选端在评分前收到 10 份响应，答对 7 题，与原生总分一致。旧作业 254758.0 的 0 分记录保留，原生 284026.0 与候选 280202.0 的十题预测和判分逐项相同，数值 CUDA L2 仍待验证。
 
-[ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293095.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。完整 L2 仍未通过。
+[ChatGLM4 首层](../support/evidence/g-astra2-chatglm4-qkv-293490.json) · 293074.0 调整归约顺序，293095.0 使用 CUDA rsqrtf，配合融合偏置后首层 741,888 个 QKV 值逐位一致。293453.0 与 293490.0 分段回放的注意力和首层输出逐位一致。完整 L2 仍未通过。
 
 <a id="omni-text-component"></a>
 
