@@ -174,7 +174,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 <a id="omni-text-component"></a>
 
-[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. Official L2 remains open.
+[Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. Official L2 remains open.
 
 <a id="sft-paired-logits"></a>
 
