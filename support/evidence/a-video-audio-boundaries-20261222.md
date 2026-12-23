@@ -65,3 +65,13 @@ Step 291820.0 ran the first Transformers 4.57.6 audio Conformer block on one RTX
 Both CUDA regression tests passed in 291510.0. Separately constructed transpose views still have a limitation. In step 291687.0 the lazy view matched, while the synchronized and direct storage views each differed at 109,359 projection values. Full audio generation remains unverified.
 
 - 291820.0 report.json SHA-256 `b1e9c47cd5eeb8b01944bbb1ac059a98993c05678ff6d41096991fd8327188ac`
+
+## Gemma3n 第二个音频块 / Second Gemma3n audio block
+
+[候选代码 / Candidate revision ee30439e7](https://github.com/King-Wood-Shen/jittor/commit/ee30439e7955db3543e1baae875aa26f612cbd36)
+
+292598.0 在一张 RTX 4090 上通过三项回归，归一化输入、平方、均值及输出与原生 292586.0 逐值一致。292623.0 在 cscg-qh07 的一张 RTX 4090 上运行 689 秒，启用 JITTOR_TORCH_STRIDED_MEAN=1，复用第一块的原生输出，第二块的 28 处观测均匹配 292545.0，后端回退为零。完整音频生成仍待验证。
+
+Step 292598.0 passed three regression tests on one RTX 4090. The normalization inputs, squares, means and outputs matched native step 292586.0 exactly. Step 292623.0 took 689 seconds on one RTX 4090 on cscg-qh07 with JITTOR_TORCH_STRIDED_MEAN=1. Starting from the native output of the first block, all 28 observations in the second block matched 292545.0 with zero backend fallbacks. Full audio generation remains open.
+
+292623.0 · report.json SHA-256 `fafc54d231ab43a0a2d283502a4f30c6a91967002e73e309652bf4d4836c3dcd`
