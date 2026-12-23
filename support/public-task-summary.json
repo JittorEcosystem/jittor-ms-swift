@@ -889,6 +889,10 @@
       {
         "nodeid": "tests/test_align/test_template/test_vision.py::test_minicpmv4_6",
         "evidence": "support/evidence/f-astra2-minicpmv46-l4-20261223.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+        "evidence": "support/evidence/b-astra2-ministral-reasoning-l4-20261223.md"
       }
     ]
   },
