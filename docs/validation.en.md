@@ -172,7 +172,7 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.
 
-[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-292995.json) · With fixed normalization, fused bias reduced QKV differences from 140,301 to 8 in 292995.0 against the 292972.0 reference. Full L2 remains open.
+[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-293095.json) · Ordered reduction in 293074.0 and CUDA rsqrtf in 293095.0 matched all 741,888 first-layer QKV values with fused bias. Full L2 remains open.
 
 <a id="omni-text-component"></a>
 
