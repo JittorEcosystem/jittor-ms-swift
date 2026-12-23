@@ -31,3 +31,11 @@
 - 292851.0 report.json SHA-256 `245720b07feec1ba322b84e2e3dfb628c2d658674852872b7d753e3f7cd5f3e8`
 - 294254.0 report.json SHA-256 `cf4f8daf4aa3d9ba3c4d8a2cc84ffb07a1df131941a002578d9fb8d74184c453`
 - 294254.0 junit.xml SHA-256 `7baaca180bb3e86c4bc82f8920c3192363d3ef3b4301cf75befca29521c27f42`
+
+## 首微批重算梯度
+
+294478.0 在 cscg-qh04 物理卡 6 上使用一张 RTX 4090，耗时 962 秒。Jittor d0fbfc9b6 恢复原生初值与随机状态，后端零回退。末层和分类头 29 处观测与 292695.0 逐值一致。对照指定 cuDNN 注意力的 292676.0，首微批损失一致，337 组梯度的 4,400,896 个值中有 575,465 个不完全相等，均满足 0.01 + 0.01 × |原生值|，零值位置一致。对照默认原生 292440.0，仍有 2,316,851 个梯度值不同。该受控结果不计入完整验收。
+
+- 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
+- 294478.0 report.json SHA-256 `876ec413c828e1a10dfb4837dddd922a0bd5e4d34857685527e282764a6c6b9c`
+- 292695.0 report.json SHA-256 `b745c7e6edb66fae744167f81eceeb6beb0bef4f54e144447666a5d6b07b31dd`

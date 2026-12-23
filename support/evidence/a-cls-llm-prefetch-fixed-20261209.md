@@ -58,3 +58,9 @@ SHA-256 (Native / Jittor)
 - [Jittor fbab744b5](https://github.com/King-Wood-Shen/jittor/commit/fbab744b53352e9831034982317031de0967efe6)
 - report.json SHA-256 `94c4e834f08aa991a9fc47d8f2232b33d48d96ee43db98f14b3493ecacedb8c0`
 - compare1177.json SHA-256 `7faefef392ca7d7247cd99ec3621883479ad99af355e23886783c43a08471a04`
+
+## Qwen2.5 LoRA B · 294459.0
+
+294459.0 在 cscg-qh04 物理卡 7（单张 RTX 4090）运行 476 秒。Jittor 05dd70023 使用独立 cuBLAS 13.1.0.3，关闭 BF16 低精度归约和 JITTOR_TORCH_LT_EXPANSION_DW。逐层回放第 18、19 微批，使用第 4 步后的 FP32 权重及归档输入、上游梯度和此前累积梯度。67 次均走经典 cuBLAS 路径，后端零回退。gate 和 up 投影的 LoRA B 累积梯度共 33 加 34 组，每组 8960 × 8，共 4,802,560 个值与原生逐值一致。连续训练和完整原例仍待验证。
+
+- report.json SHA-256 `187698aa24cf6a09d4dab212d1307afff83c8431e291149e86ec4864254b0b11`
