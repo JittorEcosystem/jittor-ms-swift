@@ -215,3 +215,12 @@ Each step used one RTX 4090. Both probes stopped before backward and the first o
 |---|---|---|---|
 | 291745.0 | cscg-qh04 · 3 | 00:12:42 | `b6347b2bde8bb69d86eb5f018132420f2d72643fc90416f25d36fbab53ac7ebf` |
 | 292150.0 | cscg-qh04 · 0 | 00:00:25 | `39817a7974c61cffceeb70b63c1cd5b4bd17467c0565e49c9c31e72e3cff77cb` |
+
+## First-layer attention backward replay for the train and evaluation loop
+
+Native step 292409.0 used cuDNN for the first microbatch and recorded the first attention layer’s inputs, output and incoming gradient. Candidate step 292448.0 reused those inputs and the verified mask. All four BF16 arrays of shape 5 × 14 × 280 × 64 matched exactly, covering the output and the gradients of Q, K and V. The candidate recorded zero backend fallbacks. Each step used one RTX 4090. This result covers one layer under a controlled backend. The controlled and default native paths still differ on 218 of 386 parameter gradients. Full training and evaluation L2 remains open.
+
+| Step | Host · GPU | Time | Report SHA-256 |
+|---|---|---|---|
+| 292409.0 | cscg-qh04 · 7 | 00:00:17 | `5cd4d6d96eec9b0dfea423cc3c1ced01941e4ce44cf236906140a56bb70bcb89` |
+| 292448.0 | cscg-qh06 · 0 | 00:09:38 | `3fa96daf70792cfb9786b5489af7b27b62c05de04b8f4fe2c169fb4d27133ece` |
