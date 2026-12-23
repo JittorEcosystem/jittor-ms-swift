@@ -131,3 +131,14 @@ SHA-256 (283220.0) `4fec14a7bde310938e9515649742cc61b5b19cbb4e488c63f2f14acdfc57
 Native step 282953.0 and Jittor step 283316.0 each used one RTX 4090. The candidate ran commit 4f3f40103 on cscg-qh04 for 1,004 seconds. The inputs and all 336 initial parameter digests matched. For the LoRA B modules of layer 23 up_proj and q_proj, the inputs, output gradients and weight gradients matched bit for bit across all six tensors with zero backend fallbacks. The first microbatch losses were 0.7846783996 and 0.7846784592 respectively. This check did not cover accumulation across four microbatches.
 
 SHA-256 (283316.0) `13a7d1ce6bdcc03f19de29c076d1242bda8202a5c683be7075b048f294c973dc`
+
+## test_resume_from_checkpoint · 2026-12-23 · 恢复后的首个微批 / First microbatch after resume
+
+从第 5 步恢复后，两端的 336 个可训练张量和首个微批输入逐值一致。原生 292294.0 使用 cuDNN 注意力。候选 292458.0 将 CUDA 随机状态从种子 42、偏移 2027522048 恢复到原生快照的种子 42、偏移 17568。24 层中每层的 Q、K、V、输出投影、MLP 和整层输出共 144 处，形状和数值哈希全部相同。候选在第 23 层输出处停止，后端回退为零。此对照未验证默认恢复路径、反向传播或参数更新。训练 L2 仍待验证。
+
+After resuming at step 5, both runs matched on all 336 trainable tensors and the first microbatch inputs. Native step 292294.0 used cuDNN attention. Candidate step 292458.0 restored the native checkpoint’s CUDA offset of 17,568 in place of 2,027,522,048, with seed 42 unchanged. Shapes and value hashes matched at all 144 observations across 24 layers, covering Q, K, V, output projection, MLP and block outputs. The candidate stopped at block 23 with zero backend fallbacks. The default resume path, backward pass and optimizer update remain unverified by this comparison. Training L2 remains open.
+
+| Step | Host · RTX 4090 | Time | report.json SHA-256 |
+|---|---|---|---|
+| 292294.0 | cscg-qh04 · 4 | 00:00:29 | `af3685d9f82569ff8b4ddf1a999bba11f96a2e101a44494629e87f13e1e95076` |
+| 292458.0 | cscg-qh04 · 5 | 00:11:53 | `6d8d64ca3cceee945962142129ae6e3e28870b366e59fe6af8329d409d7fc4e0` |
