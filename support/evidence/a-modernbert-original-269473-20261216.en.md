@@ -96,3 +96,9 @@ After the mixed precision multiply and divide fix, 890 pooled values still diffe
 Step 292802.0 took 491 seconds on one RTX 4090 (GPU 2, cscg-qh04). Candidate 06f22c16e verified all 138 initial parameters and the first batch. It replayed the saved head input from default native step 285241.0 and the pooling output from 292590.0. For each input, the six observations at the inputs and outputs of the dense layer, normalization and classifier matched their respective references exactly, with zero backend fallbacks. The second reference came from native step 291836.0 with cuDNN selected. That step failed its attention backend identification assertion after saving the forward data. Full training and the default encoder remain open.
 
 292802.0 · report.json SHA-256 `8eeac4d9e176db85c778a98c42bc31f5e842992693d8e2c3c0b9588b372b84ba`
+
+## 294303.0
+
+Step 294303.0 ran for 532 seconds on one RTX 4090 (GPU 1, cscg-qh04). Jittor 06f22c16e verified 138 initial tensors, dataset order and first-batch inputs, then used the classifier head input and output gradient saved in native step 292856.0. The output, input gradient and four parameter gradients matched exactly with zero backend fallbacks. This replay excluded encoder backpropagation and parameter updates.
+
+report.json SHA-256 `8681e7b8fa007ad996b0a77d60452a3fd4b3d197da2452510d41e727f50c4e41`

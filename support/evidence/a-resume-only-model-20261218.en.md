@@ -19,3 +19,9 @@ Both compute steps exited successfully with one pass each and no failures, error
 | 276516.0 | `e27b0d2e684032aaa204135356a8b8a8046be091806ac8b74dfe8cd7f0a2fb07` | `175c7c376a165ba97d0696b836e2931db02e30f421b04c4719048ebccb64cab9` |
 
 Final second-stage losses were 1.52966442 and 1.55543518, with gradient norms of 0.46495275 and 2.08549587. Credit is limited to CUDA L1. Shard diagnostic 276443.0 is separate. Steps 276516.1 through .8 used no GPUs for monitoring and archiving. Step .5 failed to read a log before the second stage created it.
+
+## 294286.0
+
+Step 294286.0 ran for 791 seconds on one RTX 4090 (GPU 2, cscg-qh09). Jittor d6e84d37a used zeros for the cuDNN attention capability check. The first microbatch ended at CUDA RNG offset 768, down from 2816 in step 292811.0. This matches the next native microbatch start in 292225.0. All 168 dropout RNG ranges matched between forward and recomputation. The candidate had zero backend fallbacks. The first loss remained 0.335714 versus 0.336712 natively. Full gradients and updates remain unverified.
+
+receipt.json SHA-256 `06abf356d668f1f45fade6eac13aa3e761d3bcf656fea6f5ce90e195daa884f6`
