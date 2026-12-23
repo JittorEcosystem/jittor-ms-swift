@@ -15,3 +15,11 @@ Step 290390.0 used one RTX 4090 on cscg-qh04 for 524 seconds. The replay reused 
 - 287317.0 report.json SHA-256 `bf69a61ff862dfff4c2d08c5286a76d578751aff2c8695f959bda50b09fc2260`
 - 290390.0 report.json SHA-256 `44e62e625d0e980b6f0195142add3a87df8733e12e9ba8228f7b5f2f0b70140f`
 - 290390.0 candidate.log SHA-256 `52d69c225a2aa2294e8304b485ba300b5e4aa185d8abbcae2301d178095d7cad`
+
+## 从像素到视频嵌入 / From pixels to video embeddings
+
+292315.0 在 cscg-qh06 物理卡 0 使用一张 RTX 4090，用时 1312 秒。从原视频像素开始连续执行视觉塔，保留独立的 cuBLASLt 13.1.0 投影库。输入嵌入、27 层编码器、末端归一化、19 帧各 4 处投影及最终视频嵌入共 106 处均匹配分段归档，框架零回退。最终 2456 × 4096 个值与原生 287317.0 逐值一致。双卡整模型探针 291980.0 的 76 处投影均与本次不同，每帧在 pre_norm 输出处已存在差异。完整生成仍待验证。
+
+Step 292315.0 used one RTX 4090 on cscg-qh06, GPU 0, for 1,312 seconds. The vision tower ran continuously from the video pixels with the isolated cuBLASLt 13.1.0 projector. All 106 observations matched the segment archives, covering the embedding, 27 encoder layers, final normalization, four projection stages for each of 19 frames and the video output. The backend recorded zero fallbacks. All 2456 × 4096 output values matched native step 287317.0 exactly. The two-GPU full-model probe 291980.0 differed at all 76 projection stages, including the pre_norm output of every frame. Full generation remains open.
+
+- 292315.0 report.json SHA-256 `5bdc8f632f59263c2ccefba325cf9a55ace9ed0e362ba746fe2aa9298bc8e4ed`
