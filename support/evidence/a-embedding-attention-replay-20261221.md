@@ -34,3 +34,11 @@ For upstream `ff512877` test `test_embedding`, step 287234.0 used Jittor `2a1c5e
 - 279431.0 native.json SHA-256 `8e22a6edd7a4457311e0af7ec95b8ea979e3a5d35fdba809e9ac1f4ff22858fa`
 - 287234.0 candidate.json SHA-256 `1d5dfa117edf79d91d077a30ec682a5500cde0e9035caaa9a62e34391fb52b47`
 - 287234.0 compare1026.json SHA-256 `5dddbbacd311f0140796f131da1a646c821be1c11fb16657103c796316a3de68`
+
+## 第 38 微批归一化 / Normalization on microbatch 38
+
+在 8 × 1024 的 BF16 输入上，[ea18bbf9d](https://github.com/King-Wood-Shen/jittor/commit/ea18bbf9df3df7fad5b00e346b0e60d60388c6c1) 按行数匹配 CUDA 的归约顺序。以 292262.0 的原生输出为准，292388.0 的九项回归全部通过。独立回放从末层 RMSNorm 到 InfoNCE，八个数组共 892929 个值逐值一致，含损失和反向梯度，零回退。两次均使用 cscg-qh04 上一张 RTX 4090，分别为物理卡 0 和 6，用时 665 秒和 759 秒。完整训练 L2 仍待验证。
+
+For the 8 × 1024 BF16 input, the fix uses the row count to match CUDA reduction order. Step 292388.0 passed nine regression cases. In the isolated replay from the final RMSNorm through InfoNCE, all 892,929 values across eight arrays matched native step 292262.0 exactly, including the loss and backward gradients. The candidate recorded zero fallbacks. Both steps used one RTX 4090 on cscg-qh04. The native step took 665 seconds on GPU 0 and the candidate step took 759 seconds on GPU 6. Full training L2 remains open.
+
+- NPZ SHA-256 `4d45eb7120657d2cead739cf5cd18ff2a62f95c54216f98c48549271252c6531`
