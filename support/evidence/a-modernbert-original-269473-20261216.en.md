@@ -78,3 +78,9 @@ SHA-256 (report.json) `0ee8467d644e0aeb0948c31b3d9e279d3721ef24b183ecf7e1fde1ec6
 Step 291843.0 verified native FP32 LayerNorm statistics against the layer 0 MLP input normalization output from 291836.0. The input shape was 2 × 54 × 768, with scale, no bias and epsilon 1e-5. With gradient tracking disabled, [candidate f138d575b](https://github.com/King-Wood-Shen/jittor/commit/f138d575b2a28c5a8fc9470b35793a218c809e6c) used the ordered CUDA reduction. Step 292430.0 matched all 82,944 native values exactly, resolving 34,845 differences from 286948.0. Three CUDA regression tests passed. The replay recorded zero backend fallbacks. Both steps used one RTX 4090 on cscg-qh04. The statistics check took 3 seconds on GPU 3 and the candidate took 460 seconds on GPU 0. This checks one normalization operation. Full training L2 remains open.
 
 292430.0 · report.json SHA-256 `bd207f7d2965a0c134b786a2f26c57fab9ead8e3a5ec12d1c6a0becc7aa95678`
+
+## First microbatch encoder forward pass
+
+Step 292504.0 took 706 seconds on one RTX 4090 (GPU 0, cscg-qh04), with zero backend fallbacks. All 224 encoder hashes through the final normalization matched the saved forward observations from native cuDNN diagnostic 291836.0. All six head observations differed, starting at the input to head.dense. Against default native step 285241.0, 226 observations still differed. Full training L2 remains open.
+
+292504.0 · report.json SHA-256 `9cccf72287377913965078a9f2d6585a32cb75c3455a0fb94c31ac1fb0cd9e2e`

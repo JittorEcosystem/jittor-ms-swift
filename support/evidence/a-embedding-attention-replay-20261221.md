@@ -42,3 +42,11 @@ For upstream `ff512877` test `test_embedding`, step 287234.0 used Jittor `2a1c5e
 For the 8 × 1024 BF16 input, the fix uses the row count to match CUDA reduction order. Step 292388.0 passed nine regression cases. In the isolated replay from the final RMSNorm through InfoNCE, all 892,929 values across eight arrays matched native step 292262.0 exactly, including the loss and backward gradients. The candidate recorded zero fallbacks. Both steps used one RTX 4090 on cscg-qh04. The native step took 665 seconds on GPU 0 and the candidate step took 759 seconds on GPU 6. Full training L2 remains open.
 
 - NPZ SHA-256 `4d45eb7120657d2cead739cf5cd18ff2a62f95c54216f98c48549271252c6531`
+
+## 第 38 至 40 微批 / Microbatches 38–40
+
+292488.0 从原生第 9 步参数和第 37 微批的累积梯度恢复，在 cscg-qh04 的一张 RTX 4090（物理卡 1）上运行 1701 秒。三个损失与原生一致，每批 5046272 个累积梯度值逐值一致，未发生后端回退。第 38、39 批参考 290956.0，第 40 批参考 287319.0。未执行第 10 步更新，完整训练 L2 仍待验证。
+
+Step 292488.0 resumed from native step 9 parameters and accumulated gradients after microbatch 37. It took 1,701 seconds on one RTX 4090 (GPU 1, cscg-qh04). All three losses and all 5,046,272 accumulated gradient values per batch matched exactly, with zero backend fallbacks. The references were 290956.0 for batches 38 and 39 and 287319.0 for batch 40. Update 10 was outside this replay. Full training L2 remains open.
+
+292488.0 · report.json SHA-256 `7a9d3c367ad391fa89bddf13c450676c474f8b9345da3bbde2b18f41676757c0`
