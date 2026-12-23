@@ -1071,11 +1071,36 @@ The fixed upstream Swift [ff512877](https://github.com/modelscope/ms-swift/commi
 - [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_part_mixin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
 - [`tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_diffusers_sd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_restuning.py): `@unittest.skip('swift3.0')`; source SHA-256 `090fca2eece10f4902ac0e709db258722ef5fee90a5ed5e4bcc5f16f64b17f47`.
 
+<a id="representative-history"></a>
+
+### Historical CPU and Ascend coverage
+
+The [reviewed index](../support/representative-history.json) lists representative runs from revision 629. They used earlier framework builds and include reduced inputs, functional checks and staged runs. The current release totals are unchanged. Raw execution receipts remain private.
+
+| Scope | CPU | Ascend | Counting rule |
+|---|---:|---:|---|
+| Accepted official test nodes | 295 | 117 | 89 in common, 323 distinct node IDs |
+| Paired example workflows | 9 | 28 | 37 backend pairs, counted separately from unit tests |
+
+Another 4 Ascend checks did not pass. Native-only attempts are excluded. The task sections below identify the selected scripts and limits. A workflow result alone does not establish full-directory coverage, numerical agreement, training quality or performance.
+
 <a id="examples-train-tuners-lora"></a>
 
 ## LoRA efficient fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora)
+
+<a id="history-examples-train-tuners-lora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/tuners/lora/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | LoRA training, optimizer step and checkpoint readback. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1134,6 +1159,18 @@ Limit: Other noise, reload, models, precisions and multi-GPU untested; current d
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full)
 
+<a id="history-examples-train-full"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Full-parameter fine-tuning in stages. The complete optimizer was not reloaded in this workflow. |
+
+### Device validation
+
 
 <a id="cuda-4090-examples-train-full"></a>
 
@@ -1167,6 +1204,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora)
 
+<a id="history-examples-train-qlora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/qlora/bnb/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora/bnb/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Four-bit NF4, rank-8 LoRA, two updates, save and readback. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -1189,6 +1238,18 @@ Selected configurations:
 ## GRPO reinforcement learning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo)
+
+<a id="history-examples-train-grpo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/grpo/internal/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/transformers.sh) | `Qwen/Qwen2.5-7B` | Both GRPO steps used zero learning rate. A nonzero parameter update remains unverified. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-grpo"></a>
@@ -1235,6 +1296,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo)
 
+<a id="history-examples-train-rlhf-dpo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/dpo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo/lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | DPO training and saving. Cross-backend error was not measured. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -1258,6 +1331,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm)
 
+<a id="history-examples-train-rlhf-rm"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/rm/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | Reward-model training, evaluation, saving and readback. Score equality was not checked. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -1280,6 +1365,18 @@ Selected configurations:
 ## PPO reinforcement learning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo)
+
+<a id="history-examples-train-rlhf-ppo"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/ppo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/lora.sh) | `PPO LoRA` | PPO training and readback were checked separately. The native parent run remains failed. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-rlhf-ppo"></a>
@@ -1313,6 +1410,18 @@ Selected configurations:
 ## GKD knowledge distillation
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd)
+
+<a id="history-examples-train-rlhf-gkd"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/rlhf/gkd/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd/full.sh) | `Qwen/Qwen2.5-7B` | GKD training and validation completed. A reload check failed before a separate readback passed. No uninterrupted run passed. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1356,6 +1465,18 @@ Limit: Original upstream GKD node not directly run; vLLM, remote data and whole 
 ## Language-model inference
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer)
+
+<a id="history-examples-infer"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/infer/cli_demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/cli_demo.sh) | `Qwen/Qwen2.5-1.5B-Instruct` | CLI inference with matching prompt IDs, generated IDs and response text. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1472,6 +1593,18 @@ Limit: Outer swift dispatcher, streaming generation, server concurrency, other e
 ## LoRA weight merging
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh)
+
+<a id="history-examples-export-merge-lora-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/export/merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | Each backend merged and reloaded its own LoRA adapter. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1642,6 +1775,18 @@ Limit: Original upstream pretraining node was not directly run; relocated reposi
 ## Joint multimodal fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal)
+
+<a id="history-examples-train-multimodal"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/infer.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | Each backend loaded its step-2 checkpoint and streamed up to eight tokens for one OCR sample. The texts differed and were incomplete. Formula accuracy remains unverified. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -1881,6 +2026,18 @@ Limit: Jittor vision encoding and native TurboMind generation run in separate pr
 ## LoRA serving
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora)
+
+<a id="history-examples-deploy-lora"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | `Qwen/Qwen2.5-7B-Instruct` | Two LoRA adapters, three HTTP requests and an eight-token limit per request. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2445,6 +2602,19 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker)
 
+<a id="history-examples-train-reranker"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT training on SciDocs reranking data. |
+| Ascend | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT training on SciDocs reranking data. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2467,6 +2637,23 @@ Selected configurations:
 ## Classification and regression training
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls)
+
+<a id="history-examples-train-seq-cls"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | Chinese BERT classification fine-tuning and readback. |
+| CPU | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | Single-score regression on STS-B. |
+| CPU | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | JD review binary classification with LoRA. |
+| Ascend | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | Chinese BERT classification fine-tuning and readback. |
+| Ascend | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | JD review binary classification with LoRA. |
+| Ascend | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | Single-score regression on STS-B. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2778,6 +2965,19 @@ Limit: Limited to this single-GPU tool-call configuration; logits, concurrency, 
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert)
 
+<a id="history-examples-deploy-bert"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP server and client request. |
+| Ascend | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP server and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2827,6 +3027,19 @@ Limit: The fixed linked server.sh and client.py workflow is complete at this sel
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding)
 
+<a id="history-examples-deploy-embedding"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | Embedding service and client request. |
+| Ascend | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | Embedding service and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2854,6 +3067,19 @@ Selected configurations:
 ## Reranker serving
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker)
+
+<a id="history-examples-deploy-reranker"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | Reranking service and client request. |
+| Ascend | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | Reranking service and client request. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -2886,6 +3112,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model)
 
+<a id="history-examples-deploy-reward-model"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/deploy/reward_model/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model/server.sh) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | Reward-model service and client request. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -2908,6 +3146,19 @@ Selected configurations:
 ## Sequence-classification serving
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls)
+
+<a id="history-examples-deploy-seq-cls"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | Each backend served its own classification adapter and handled client requests. |
+| Ascend | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | Each backend served its own classification adapter and handled client requests. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -3020,6 +3271,18 @@ Selected configurations:
 ## MoE model training
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe)
+
+<a id="history-examples-train-moe"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/moe/qwen3_moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe/qwen3_moe.sh) | `Qwen/Qwen3-30B-A3B-Instruct-2507` | BF16 LoRA training, validation and fresh-process readback for the MoE model. |
+
+### Device validation
 
 
 <a id="cuda-4090-examples-train-moe"></a>
@@ -3391,6 +3654,19 @@ Limit: Original larger model, HTTP deployment, live tools and other locations un
 
 [Official example](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
 
+<a id="history-examples-infer-demo-bert-py"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| CPU | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | Chinese classification demo and CLI inference. |
+| Ascend | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | Chinese classification demo and CLI inference. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | Official BERT LoRA demo, 1,000 JD examples and two public strings | Selected CPU case passed | [CPU evidence](cuda-evidence/bert-infer-login-cpu.en.md) | Linux login node, zero GPUs. Numeric comparison covers two public inputs. |
@@ -3631,6 +3907,18 @@ Limit: One multimodal input only; this is the default function when the fixed fi
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py)
 
+<a id="history-examples-infer-demo-reward-model-py"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/infer/demo_reward_model.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | Reward-model inference. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -3728,6 +4016,18 @@ Selected configurations:
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh)
 
+<a id="history-examples-train-multimodal-caption-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/caption.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | COCO captioning, two BF16 LoRA updates and checkpoint readback. |
+
+### Device validation
+
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
 | CPU | No accepted selected configuration | Unverified | — | No device-wide claim |
@@ -3785,6 +4085,18 @@ Selected configurations:
 ## OCR fine-tuning
 
 [Official example](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh)
+
+<a id="history-examples-train-multimodal-ocr-sh"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | Handwritten LaTeX OCR with three training samples and one validation sample. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -4969,6 +5281,19 @@ Previously published selected entrypoint evidence (bounded to each linked config
 ## DeepSeek-OCR model examples
 
 [Official example](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr)
+
+<a id="history-examples-models-deepseek-ocr"></a>
+
+### Historical workflow pairs
+
+[Scope and counts](#representative-history)
+
+| Device | Selected script | Model or configuration | Observed scope |
+|---|---|---|---|
+| Ascend | [`examples/models/deepseek_ocr/infer.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/infer.py) | `deepseek-ai/DeepSeek-OCR` | One image with a 16-token limit for each of standard and streaming inference. |
+| Ascend | [`examples/models/deepseek_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/train.sh) | `deepseek-ai/DeepSeek-OCR` | Handwriting LoRA with three training samples, one validation sample and two updates. |
+
+### Device validation
 
 | Device | Selected configuration / source | Result | Evidence | Not covered |
 |---|---|---|---|---|

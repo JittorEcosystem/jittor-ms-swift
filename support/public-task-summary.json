@@ -2646,5 +2646,20 @@
         }
       }
     }
+  },
+  "representative_history": {
+    "revision": 629,
+    "index": "representative-history.json",
+    "sha256": "d0d2554ec523aeec35a7d71ed6948b1214954e6a73e7071545a44dbd48c0bdee",
+    "unit_nodes": {
+      "cpu": 295,
+      "ascend": 117,
+      "overlap": 89
+    },
+    "ascend_not_passed": 4,
+    "workflow_pairs": {
+      "cpu": 9,
+      "ascend": 28
+    }
   }
 }

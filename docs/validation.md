@@ -1071,11 +1071,36 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 - [`tests/tuners/test_scetuning.py::TestSCETuning::test_scetuning_part_mixin`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_scetuning.py): `@unittest.skip('Legacy test cases')`; source SHA-256 `e98c3cbda24aee9a63b1250b3baa727f596aae518e7e7a550d1aac3a7e75be0a`.
 - [`tests/tuners/test_swift_restuning.py::TestSwiftResTuning::test_swift_restuning_diffusers_sd`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/tuners/test_swift_restuning.py): `@unittest.skip('swift3.0')`; source SHA-256 `090fca2eece10f4902ac0e709db258722ef5fee90a5ed5e4bcc5f16f64b17f47`.
 
+<a id="representative-history"></a>
+
+### CPU 与昇腾历史覆盖
+
+[逐项索引](../support/representative-history.json)列出第 629 版台账中使用早期框架版本的代表性验证。部分用例缩减了输入规模，部分仅检查功能或按阶段验收。当前发布的验收计数保持不变。原始运行回执未公开。
+
+| 范围 | CPU | 昇腾 | 计数口径 |
+|---|---:|---:|---|
+| 已验收的官方单测节点 | 295 | 117 | 两侧重叠 89 项，去重后 323 项 |
+| 原生与 Jittor 配对场景 | 9 | 28 | 共 37 对，单独统计，不计入单测 |
+
+昇腾另有 4 项未通过。仅执行原生侧的尝试不计入配对。下方各任务列出实际脚本与验证边界。单个流程通过不能证明整目录覆盖、数值一致、训练质量或性能。
+
 <a id="examples-train-tuners-lora"></a>
 
 ## LoRA 高效微调
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora)
+
+<a id="history-examples-train-tuners-lora"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/tuners/lora/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/tuners/lora/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | LoRA 训练、优化器更新与检查点回读。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1134,6 +1159,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full)
 
+<a id="history-examples-train-full"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/full/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/full/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | 全参数微调，分段核验。未在同一次流程中重载完整优化器。 |
+
+### 设备验证记录
+
 
 <a id="cuda-4090-examples-train-full"></a>
 
@@ -1167,6 +1204,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora)
 
+<a id="history-examples-train-qlora"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/qlora/bnb/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/qlora/bnb/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | 4 位 NF4，LoRA 秩 8，两次更新后保存并回读。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -1189,6 +1238,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## GRPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo)
+
+<a id="history-examples-train-grpo"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/grpo/internal/transformers.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/grpo/internal/transformers.sh) | `Qwen/Qwen2.5-7B` | GRPO 两步的学习率都为零，未验证非零参数更新。 |
+
+### 设备验证记录
 
 
 <a id="cuda-4090-examples-train-grpo"></a>
@@ -1235,6 +1296,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo)
 
+<a id="history-examples-train-rlhf-dpo"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/rlhf/dpo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/dpo/lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | DPO 训练和保存。未评估跨框架数值误差。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -1258,6 +1331,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm)
 
+<a id="history-examples-train-rlhf-rm"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/rlhf/rm/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/rm/train.sh) | `Qwen/Qwen2.5-7B-Instruct` | 奖励模型训练、评估、保存与回读。未核验分数相等。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -1280,6 +1365,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## PPO 强化学习
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo)
+
+<a id="history-examples-train-rlhf-ppo"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/rlhf/ppo/lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/ppo/lora.sh) | `PPO LoRA` | PPO 训练与独立回读分开验收。原生父进程的失败记录保留。 |
+
+### 设备验证记录
 
 
 <a id="cuda-4090-examples-train-rlhf-ppo"></a>
@@ -1313,6 +1410,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## GKD 知识蒸馏
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd)
+
+<a id="history-examples-train-rlhf-gkd"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/rlhf/gkd/full.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/rlhf/gkd/full.sh) | `Qwen/Qwen2.5-7B` | GKD 训练和验证完成，独立重载检查首次失败，另一次回读通过。未连续跑通。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1356,6 +1465,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## 语言模型推理
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer)
+
+<a id="history-examples-infer"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/infer/cli_demo.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/cli_demo.sh) | `Qwen/Qwen2.5-1.5B-Instruct` | CLI 推理，提示词和生成的 token ID 及回复文本一致。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1472,6 +1593,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## LoRA 权重合并
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh)
+
+<a id="history-examples-export-merge-lora-sh"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/export/merge_lora.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/export/merge_lora.sh) | `Qwen/Qwen2.5-7B-Instruct` | 两侧各自合并并重新加载 LoRA。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1642,6 +1775,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## 多模态联合微调
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal)
+
+<a id="history-examples-train-multimodal"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/multimodal/infer.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/infer.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | 各自加载第 2 步检查点，同一条 OCR 样本流式生成最多 8 个 token。两侧文本不同且不完整，未验证公式识别准确率。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -1881,6 +2026,18 @@ C组原host63逐项审查现为59项原node无GPU阶段、4项真实GPU条件分
 ## LoRA 服务部署
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora)
+
+<a id="history-examples-deploy-lora"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/deploy/lora/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/lora/server.sh) | `Qwen/Qwen2.5-7B-Instruct` | 双 LoRA 服务，三次 HTTP 请求，每次上限 8 个 token。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -2445,6 +2602,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker)
 
+<a id="history-examples-train-reranker"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT 在 SciDocs 重排数据上的训练。 |
+| 昇腾 | [`examples/train/reranker/train_reranker.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/reranker/train_reranker.sh) | `iic/gte-reranker-modernbert-base` | ModernBERT 在 SciDocs 重排数据上的训练。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2467,6 +2637,23 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## 分类与回归训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls)
+
+<a id="history-examples-train-seq-cls"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | 中文 BERT 分类微调和回读。 |
+| CPU | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | STS-B 单分值回归。 |
+| CPU | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | 京东评论二分类 LoRA 微调。 |
+| 昇腾 | [`examples/train/seq_cls/bert/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/bert/sft.sh) | `AI-ModelScope/bert-base-chinese` | 中文 BERT 分类微调和回读。 |
+| 昇腾 | [`examples/train/seq_cls/qwen2_5/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/qwen2_5/sft.sh) | `Qwen/Qwen2.5-0.5B` | 京东评论二分类 LoRA 微调。 |
+| 昇腾 | [`examples/train/seq_cls/regression/sft.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/seq_cls/regression/sft.sh) | `Qwen/Qwen2.5-0.5B` | STS-B 单分值回归。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -2778,6 +2965,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert)
 
+<a id="history-examples-deploy-bert"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP 服务及客户端请求。 |
+| 昇腾 | [`examples/deploy/bert/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/bert/server.sh) | `AI-ModelScope/bert-base-chinese` | BERT HTTP 服务及客户端请求。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2827,6 +3027,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding)
 
+<a id="history-examples-deploy-embedding"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | 向量服务和客户端请求。 |
+| 昇腾 | [`examples/deploy/embedding/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/embedding/server.sh) | `Qwen/Qwen3-Embedding-0.6B` | 向量服务和客户端请求。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2854,6 +3067,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## 重排序服务
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker)
+
+<a id="history-examples-deploy-reranker"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | 重排服务和客户端请求。 |
+| 昇腾 | [`examples/deploy/reranker/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reranker/server.sh) | `BAAI/bge-reranker-v2-m3` | 重排服务和客户端请求。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -2886,6 +3112,18 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model)
 
+<a id="history-examples-deploy-reward-model"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/deploy/reward_model/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/reward_model/server.sh) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | 奖励模型服务和客户端请求。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -2908,6 +3146,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## 序列分类服务
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls)
+
+<a id="history-examples-deploy-seq-cls"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | 用各自的分类适配器部署并请求服务。 |
+| 昇腾 | [`examples/deploy/seq_cls/server.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/deploy/seq_cls/server.sh) | `Qwen/Qwen2.5-0.5B` | 用各自的分类适配器部署并请求服务。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -3020,6 +3271,18 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## MoE 模型训练
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe)
+
+<a id="history-examples-train-moe"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/moe/qwen3_moe.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/moe/qwen3_moe.sh) | `Qwen/Qwen3-30B-A3B-Instruct-2507` | MoE 的 BF16 LoRA 训练、验证和独立进程回读。 |
+
+### 设备验证记录
 
 
 <a id="cuda-4090-examples-train-moe"></a>
@@ -3391,6 +3654,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/88d727951203256baa564c643c651b6f8d90fd7e/examples/infer/demo_bert.py)
 
+<a id="history-examples-infer-demo-bert-py"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| CPU | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | 中文分类示例及 CLI 推理。 |
+| 昇腾 | [`examples/infer/demo_bert.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_bert.py) | `AI-ModelScope/bert-base-chinese` | 中文分类示例及 CLI 推理。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 官方 BERT LoRA 示例，京东评论 1,000 条及两条公开文本 | CPU 限定用例通过 | [CPU 验收证据](cuda-evidence/bert-infer-login-cpu.md) | Linux 登录节点，零 GPU。数值对照覆盖两条公开输入。 |
@@ -3631,6 +3907,18 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py)
 
+<a id="history-examples-infer-demo-reward-model-py"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/infer/demo_reward_model.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/infer/demo_reward_model.py) | `Shanghai_AI_Laboratory/internlm2-1_8b-reward` | 奖励模型推理。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3728,6 +4016,18 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh)
 
+<a id="history-examples-train-multimodal-caption-sh"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/multimodal/caption.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/caption.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | COCO 图像描述，BF16 LoRA 两次更新与检查点回读。 |
+
+### 设备验证记录
+
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
 | CPU | 尚无已验收选定配置 | 未验证 | — | 不作设备整体通过声明 |
@@ -3785,6 +4085,18 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## 文字识别微调
 
 [官方示例](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh)
+
+<a id="history-examples-train-multimodal-ocr-sh"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/train/multimodal/ocr.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/train/multimodal/ocr.sh) | `Qwen/Qwen2.5-VL-7B-Instruct` | 手写 LaTeX 识别，3 条训练、1 条验证。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -4969,6 +5281,19 @@ server 与 client 入口共享同一组已测服务配置，不累计为两组�
 ## DeepSeek-OCR 模型示例
 
 [官方示例](https://github.com/modelscope/ms-swift/tree/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr)
+
+<a id="history-examples-models-deepseek-ocr"></a>
+
+### 历史配对场景
+
+[范围与计数](#representative-history)
+
+| 设备 | 选定脚本 | 模型或配置 | 实测范围 |
+|---|---|---|---|
+| 昇腾 | [`examples/models/deepseek_ocr/infer.py`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/infer.py) | `deepseek-ai/DeepSeek-OCR` | 一张图，普通与流式推理分别上限 16 个 token。 |
+| 昇腾 | [`examples/models/deepseek_ocr/train.sh`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/examples/models/deepseek_ocr/train.sh) | `deepseek-ai/DeepSeek-OCR` | 手写识别 LoRA，3 条训练、1 条验证、两次更新。 |
+
+### 设备验证记录
 
 | 设备 | 选定配置 / 来源 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
