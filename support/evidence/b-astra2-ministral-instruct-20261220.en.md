@@ -14,3 +14,5 @@ Each run passed one test with no failures, errors or skips. Each Step verified 1
 The candidate used an issubclass check in a private Transformers copy, cuBLAS 12.4.5.8 and cuDNN 9.19.0.56. The Jittor backend fallback counter was zero. Full reply digests matched across runs. Layer-level numerical parity, quality and default installation remain unverified. See the [run record](b-astra2-ministral-instruct-20261220.json).
 
 Candidate `291972.0` fixed the template date to 2026-12-20 to reproduce the input digest from native `280659.0`. With separate YaRN products and FlashAttention, all 131,072 first-step scores matched. Only two inverse-frequency buffers differed across 148 prefill checkpoints against `281032.0`. All 128 generated tokens matched, but 2,678,239 scores exceeded tolerance starting at step 2. Maximum absolute error was 0.25. The original assertions passed with zero backend fallbacks. L2 failed. [JSON](b-astra2-ministral-decode-20261223.json)
+
+Candidate `292558.0` passed [configured CUDA L2](b-astra2-ministral-instruct-l2-20261223.en.md) with exact full-vocabulary scores.

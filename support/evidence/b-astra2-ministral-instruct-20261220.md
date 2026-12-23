@@ -14,3 +14,5 @@ ModelScope `mistralai/Ministral-3-8B-Instruct-2512-BF16` · `0dbf3b5c2779c80c50e
 候选在私有 Transformers 副本中用 issubclass 检查模型类，使用 cuBLAS 12.4.5.8 和 cuDNN 9.19.0.56。Jittor 后端回退计数为 0。跨端完整回复摘要一致。本项未验证逐层数值、质量或默认安装配置。详见[运行凭证](b-astra2-ministral-instruct-20261220.json)。
 
 候选 `291972.0` 将模板日期固定为原生 `280659.0` 的 2026-12-20，输入摘要一致。拆开 YaRN 的两次乘法后使用 FlashAttention，首步 131,072 个分数全部相同。与 `281032.0` 对比，148 个预填充检查点中仅两个逆频率缓冲区摘要不同。128 个生成词元一致，但从第 2 步起共 2,678,239 个分数超差，最大绝对误差 0.25。 原断言通过，后端回退为零，L2 未通过。 [JSON](b-astra2-ministral-decode-20261223.json)
+
+候选 `292558.0` 全词表分数逐值一致，已通过[限定配置 CUDA L2](b-astra2-ministral-instruct-l2-20261223.md)。
