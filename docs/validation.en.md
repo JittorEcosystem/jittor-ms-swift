@@ -18,7 +18,7 @@ CUDA acceptance v2 is a separate assessment of existing evidence; earlier test o
 
 | Collected tests | Fully accepted (all devices) | CUDA fully accepted | CPU / host fully accepted | CUDA L1 passed | CUDA L2 passed | CUDA L3 passed | CUDA L4 passed |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 634 | 281 | 173 | 108 | 218 | 123 | 7 | 32 |
+| 634 | 281 | 173 | 108 | 218 | 123 | 7 | 33 |
 
 The denominator is the number of collected pytest node IDs at the pinned upstream revision. Full acceptance requires all applicable levels for a node to pass. The CUDA level columns count reviewed evidence in selected public batches. These columns can overlap and should be read individually.
 
@@ -422,6 +422,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 - `tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5` · CUDA L4 · [Paired inference measurements](../support/evidence/g-astra2-internvl25-l4-20261222.en.md)
 - `tests/test_align/test_template/test_vision.py::test_minicpmv4_6` · CUDA L4 · [Paired inference measurements](../support/evidence/f-astra2-minicpmv46-l4-20261223.en.md)
 - `tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra2-ministral-reasoning-l4-20261223.en.md)
+- `tests/test_align/test_template/test_vision.py::test_mistral_2512` · CUDA L4 · [Paired inference measurements](../support/evidence/b-astra2-ministral-instruct-l4-20261223.en.md)
 - `tests/export/test_quant.py::test_lora_merge_export_minimal` · CUDA L3 · [Two training updates and optimizer states](../support/evidence/b-merge-training-logits-20261223.en.md)
 - `tests/train/test_sft.py::test_full_sft_minimal` · CUDA L3 · [One update and checkpoint readback](../support/evidence/a-full-sft-state-20261217.en.md)
   Steps 281215.0 and 281219.0 matched initial state and inputs, with token accuracy 70/93 and 69/93. Step 281282.0 matched all 24 layer outputs with split-K disabled for biased linear forwards. The initial 6,501 out-of-tolerance gradients fell to 101 in controlled steps 281284.0 and 281288.0, with 53 zero-mask differences. The math SDPA replay 285189.0 matched all 494,032,768 gradients from 281883.0 before the optimizer step. Step 285915.0 reused those archived gradients. All 14,281,984 logits matched and all updated parameters met tolerance with matching zero positions. Step 291629.0 passed one-step training L2 with its own gradients, checkpoint save and evaluation under math SDPA.
@@ -657,7 +658,7 @@ D original-scope GPU acceptance is limited to thirteen unchanged-workload origin
 | Configuration / device | Selection and reproducibility | State / limitation |
 |---|---|---|
 | Selected official host nodes / CPU | Original tool and CLI for each batch in the [execution summaries](#execution-results); unpublished wrappers and missing original commands are marked. See [testing notes](testing.en.md). | Partially verified; raw logs retained privately |
-| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 123, L3 7, L4 32; levels overlap; full row open |
+| Selected official nodes / NVIDIA CUDA | Original tool/CLI and independent reference in the [execution summaries](#execution-results); see [testing notes](testing.en.md). | L1 218, L2 123, L3 7, L4 33; levels overlap; full row open |
 
 Parameterized cases count by deduplicated collected node. Levels overlap; L4 counts companion performance comparisons. These bounded historical results do not certify current default pins.
 

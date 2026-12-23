@@ -1,0 +1,174 @@
+{
+  "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512",
+  "native": [
+    {
+      "template": "swift",
+      "rows": [
+        {
+          "index": 0,
+          "warmup": true,
+          "elapsed": 8.781541166,
+          "peak": 18241397248,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 1,
+          "warmup": true,
+          "elapsed": 6.496989953000001,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 2,
+          "warmup": false,
+          "elapsed": 6.78972774,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 3,
+          "warmup": false,
+          "elapsed": 6.561396029000001,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 4,
+          "warmup": false,
+          "elapsed": 6.564493054000001,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 5,
+          "warmup": false,
+          "elapsed": 6.534857485000001,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 6,
+          "warmup": false,
+          "elapsed": 6.560165072,
+          "peak": 18242165760,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        }
+      ],
+      "median": 6.561396029000001,
+      "max_allocated": 18242165760,
+      "peak": 18242165760
+    }
+  ],
+  "candidate": [
+    {
+      "template": "swift",
+      "rows": [
+        {
+          "index": 0,
+          "warmup": true,
+          "elapsed": 11.58442273,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 1,
+          "warmup": true,
+          "elapsed": 9.715315682,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 2,
+          "warmup": false,
+          "elapsed": 9.691535283,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 3,
+          "warmup": false,
+          "elapsed": 9.684553343000001,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 4,
+          "warmup": false,
+          "elapsed": 9.702361611,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 5,
+          "warmup": false,
+          "elapsed": 9.709648608,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        },
+        {
+          "index": 6,
+          "warmup": false,
+          "elapsed": 9.710001164000001,
+          "peak": 18148127232,
+          "reply": "139810a1e4deb0a9edb7de0c6d50d95826cc1ca87b715aaecdce6d07fc3186a3"
+        }
+      ],
+      "median": 9.702361611,
+      "max_allocated": 18148127232,
+      "peak": 18148127232
+    }
+  ],
+  "same_gpu": true,
+  "ratios": [
+    {
+      "template": "swift",
+      "latency": 1.4787038563314252,
+      "peak": 0.9948449910368538
+    }
+  ],
+  "within_limits": true,
+  "same_job": true,
+  "node": "tests/test_align/test_template/test_vision.py::test_mistral_2512",
+  "host": "cscg-qh04",
+  "native_step": "292605.0",
+  "native_junit_sha256": "266a2b52b1c4db932397dde4897a6dd5bf35bd3fb8b796339413f885482b663e",
+  "candidate_step": "292605.1",
+  "candidate_junit_sha256": "0c4beb0fbd2aa10f266473e1063c1d349536990d682c42aef0c0fcd9c2da1a22",
+  "single_row_rms": 61341,
+  "grouped_attention": 30226,
+  "vision_cutlass": 168,
+  "manifest_sha256": "3826f24add0022417e8f51f75b1fba79823c9bff71feb460ba4402f91c529bed",
+  "prompt_date": "2026-12-20",
+  "media_sha256": {
+    "cat.png": "c3584308759f01990ce4e35dfdfd980a9eadfe38d25d1ac5ea9d01ee275069da"
+  },
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "source_sha256": "dc949a7c46b4ac9e276625fab8db818d92059a8839ae89feca733385a60682c0",
+  "model": "mistralai/Ministral-3-8B-Instruct-2512-BF16",
+  "revision": "0dbf3b5c2779c80c50eea4d76fe65d805ab0021e",
+  "asset_manifest_sha256": "5edf6993854126b9b84ef769399745c37ef333000836e4faf824243291ef219d",
+  "files": 18,
+  "bytes": 17870385546,
+  "gpu": "1 x RTX 4090",
+  "native_torch": "2.13.0+cu130",
+  "torch_compat_version": "2.0.2",
+  "transformers": "5.7.0",
+  "fallback": 0,
+  "attention_hits": 30464,
+  "extension_manifest_sha256": "3e134e821acf53e34f5cdee77231c718cdc07a5c2f558b0288d318e6450c4d06",
+  "seed": 42,
+  "warmups": 2,
+  "measurements": 5,
+  "limits": {
+    "latency": 3,
+    "peak": 2
+  },
+  "sha256": {
+    "native/receipt.json": "d4c3e953ae3a8e8798cbd22cafc356f8c38402699bd4ffa8eb00e5d194cf5a0a",
+    "receipt.json": "584d943c59e4fb46ce3320ec002aa0732a72da0a3f2f7f1f527233b6bff74848",
+    "received.json": "a6ffb050354fd959b182be30ebd3503e4813c0400f51f772a5e35f76da7e4670",
+    "native/raw.log": "9c8e003eafc8d860e5d9be15914c92c50f68899831d9d22f8c14d86d494bfc90",
+    "candidate-yufeng.log": "2f29696ab4b2d82f80e93fe78b229568106199d42fd80565ab7b6f7cdb811529",
+    "candidate-yufeng-placement": "6c4967b50c27313eae670b9077f7371562da3e0d4cb01936b26d922bb114189a"
+  }
+}
