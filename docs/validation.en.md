@@ -134,7 +134,7 @@ On one RTX 4090, 283298.0 replayed blocks 2–32 and the merger from native bloc
 
 <a id="gemma3n-audio-scores"></a>
 
-[Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. CUDA L2 remains open.
+[Gemma 3n E4B audio](../support/evidence/a-gemma3n-20261218.en.md) steps 283176.0 and 284036.0 matched all 1,676 parameters and 186 buffers. Each backend passed the template equality assertion. Both templates diverged across backends at token 8. Step 294471.0 matched all four inputs to layer 0 in an isolated AltUp replay. CUDA L2 remains open.
 
 <a id="keye-video-scores"></a>
 
