@@ -839,6 +839,10 @@
       {
         "nodeid": "tests/export/test_quant.py::test_lora_merge_export_minimal",
         "evidence": "support/evidence/b-merge-training-logits-20261223.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512_thinking",
+        "evidence": "support/evidence/b-astra2-ministral-reasoning-l2-20261223.md"
       }
     ],
     "additional_cuda_l4": [
