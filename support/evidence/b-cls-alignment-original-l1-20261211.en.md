@@ -23,3 +23,11 @@ Native step 292676.0 ran four microbatches and one update in 38 seconds on one R
 - 292669.0 report.json SHA-256 `52b9762b948bbddf9e12b3cb518046c2850ac29dd9f8bdc7a06a0e5623a0eb6c`
 - 292493.0 report.json SHA-256 `475e82ea420a367d877ee263c5cf29f9d91255246438d5b0282500ec757a05f0`
 - 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
+
+## Frozen projections during recomputation
+
+Step 294254.0 took 470 seconds on one RTX 4090 (GPU 4, cscg-qh09). Jittor d0fbfc9b6 passed two BF16 frozen projection tests covering input gradients with autocast enabled and disabled. Using the layer 23 input and frozen weights from native step 292851.0, input normalization and the biased Q, K and V projections matched native values exactly with gradients enabled and disabled. All six projections used cuBLASLt with zero backend fallbacks. This local replay did not cover downstream attention or full microbatch gradients. L2 remains open.
+
+- 292851.0 report.json SHA-256 `245720b07feec1ba322b84e2e3dfb628c2d658674852872b7d753e3f7cd5f3e8`
+- 294254.0 report.json SHA-256 `cf4f8daf4aa3d9ba3c4d8a2cc84ffb07a1df131941a002578d9fb8d74184c453`
+- 294254.0 junit.xml SHA-256 `7baaca180bb3e86c4bc82f8920c3192363d3ef3b4301cf75befca29521c27f42`

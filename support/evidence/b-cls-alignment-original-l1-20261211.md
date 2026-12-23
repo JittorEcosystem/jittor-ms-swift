@@ -23,3 +23,11 @@
 - 292669.0 report.json SHA-256 `52b9762b948bbddf9e12b3cb518046c2850ac29dd9f8bdc7a06a0e5623a0eb6c`
 - 292493.0 report.json SHA-256 `475e82ea420a367d877ee263c5cf29f9d91255246438d5b0282500ec757a05f0`
 - 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
+
+## 末层冻结投影重算
+
+294254.0 在 cscg-qh09 的一张 RTX 4090（物理卡 4）上用时 470 秒。Jittor d0fbfc9b6 通过两项 BF16 冻结投影回归，覆盖输入梯度及自动混合精度开关。复用原生 292851.0 的第 23 层输入和冻结权重，在开启及关闭梯度时，输入归一化和带偏置的 Q、K、V 投影均与原生逐值一致。六次投影均命中 cuBLASLt，后端回退为零。该局部回放未覆盖后续注意力和整批梯度，L2 仍待验证。
+
+- 292851.0 report.json SHA-256 `245720b07feec1ba322b84e2e3dfb628c2d658674852872b7d753e3f7cd5f3e8`
+- 294254.0 report.json SHA-256 `cf4f8daf4aa3d9ba3c4d8a2cc84ffb07a1df131941a002578d9fb8d74184c453`
+- 294254.0 junit.xml SHA-256 `7baaca180bb3e86c4bc82f8920c3192363d3ef3b4301cf75befca29521c27f42`
