@@ -54,3 +54,16 @@ Step 287245.0 took 479 seconds on one RTX 4090 on the same host. Jittor `2887825
 - 287221.0 candidate.json SHA-256 `540fd8fbeaf5f9c753919659fcd5badfb5d2c7438b741b5ae126e9a7db0e4fd5`
 - 287245.0 candidate.json SHA-256 `29a30b3a786047d32a498099e114dd250025e11b140e2016c5e47ca19409ecd8`
 - 287245.0 regression.log SHA-256 `0586af13632f5b4a4fea086b6cfd4e18fbefc00f4cbef5709bef580ac41a19a5`
+
+## InternVL2 第 30 微批的注意力反向 / Attention backward on microbatch 30
+
+第 23 层的 FP32 Softmax 反向输入有 33712 行，每行 1204 个值。292522.0 检查了 24 种 CUDA 归约和减法组合，只有每块 256 线程、每次连续累加四个乘积并使用融合乘减的组合与原生逐值一致。[候选 de5cbf06e](https://github.com/King-Wood-Shen/jittor/commit/de5cbf06e531fddeaaf835f75c90f1d3686f97c7) 在启用有序反向时覆盖宽度大于 1024、不超过 2048 且能被 4 整除的 FP32 行。292531.0 通过新增 CUDA 回归，独立回放的 8 个张量哈希与 292500.0 的原生记录一致，另 15 个数组逐值一致，包括原先有 3 处差异的 K 投影梯度。后端回退为零。该检查仅覆盖独立注意力计算，完整训练 L2 仍待验证。
+
+Layer 23 used 33,712 rows of 1,204 values for FP32 softmax backward. Of 24 CUDA reduction and subtraction variants in step 292522.0, only 256 threads per block, four adjacent products per iteration and fused subtraction reproduced every native value. With ordered backward enabled, the change covers FP32 widths divisible by four in (1024, 2048]. Step 292531.0 passed the new CUDA regression. Eight tensor hashes matched the native record from 292500.0 and 15 other arrays matched exactly, including the key projection gradient that previously differed at three positions. The isolated attention replay recorded zero backend fallbacks. Full training L2 remains open.
+
+| Step | Host · RTX 4090 | Time |
+|---|---|---|
+| 292522.0 | cscg-qh04 · 6 | 00:00:04 |
+| 292531.0 | cscg-qh04 · 1 | 00:09:04 |
+
+292531.0 · candidate.json SHA-256 `ad56355a1d0df0e99bf536bf66c7885236c445134430151c92a8a9d5300387c7`
