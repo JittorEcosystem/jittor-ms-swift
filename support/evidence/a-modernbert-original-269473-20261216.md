@@ -72,3 +72,9 @@ Jittor SHA-256 `279b2997df8cd600cd75e5f039ae15b545479da39cd139fa626469b68871e965
 284347.0 在 cscg-qh04 使用一张 RTX 4090，耗时 476 秒。[候选 90a30b8f4](https://github.com/King-Wood-Shen/jittor/commit/90a30b8f49b6337419fe89787ab77a9aeb7d69cc) 保留 GELU 的 FP32 中间值，短行无偏置 LayerNorm 使用有序 FP32 Welford 归约和缩放参数梯度归约。CUDA 回归通过，后端回退为零。以 284106.0 的分类头记录和 284269.0 的 GELU 梯度为对照，4 处前向和 7 处反向结果均逐位一致。该局部回放未覆盖编码器梯度或优化器更新，训练 L2 仍待验收。
 
 SHA-256 (report.json) `0ee8467d644e0aeb0948c31b3d9e279d3721ef24b183ecf7e1fde1ec6e1370d0`
+
+## 关闭梯度跟踪时的编码器第 0 层归一化
+
+291843.0 用原生 FP32 LayerNorm 统计量核对了 291836.0 第 0 层 MLP 前的归一化输出。输入形状为 2 × 54 × 768，带缩放权重、无偏置，epsilon 为 1e-5。关闭梯度跟踪时，[候选 f138d575b](https://github.com/King-Wood-Shen/jittor/commit/f138d575b2a28c5a8fc9470b35793a218c809e6c) 使用有序 CUDA 归约。292430.0 与原生的 82944 个值逐值一致，消除了 286948.0 的 34845 处差异。三项 CUDA 回归均通过，回放中后端回退为零。两步各用 cscg-qh04 一张 RTX 4090，统计量核验使用物理卡 3 耗时 3 秒，候选使用物理卡 0 耗时 460 秒。本次仅核验该归一化操作，完整训练 L2 仍待验证。
+
+292430.0 · report.json SHA-256 `bd207f7d2965a0c134b786a2f26c57fab9ead8e3a5ec12d1c6a0becc7aa95678`

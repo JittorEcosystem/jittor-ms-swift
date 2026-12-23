@@ -72,3 +72,9 @@ Jittor SHA-256 `279b2997df8cd600cd75e5f039ae15b545479da39cd139fa626469b68871e965
 Step 284347.0 took 476 seconds on one RTX 4090 on cscg-qh04. [Candidate 90a30b8f4](https://github.com/King-Wood-Shen/jittor/commit/90a30b8f49b6337419fe89787ab77a9aeb7d69cc) preserved FP32 GELU intermediates and used ordered FP32 Welford and scale-gradient reductions for short rows of scale-only LayerNorm. The CUDA regression passed with zero backend fallbacks. All four forward and seven backward comparisons matched the head trace from 284106.0 and the GELU gradient from 284269.0 bit for bit. Encoder gradients and optimizer updates remain unverified in this replay. Training L2 remains open.
 
 SHA-256 (report.json) `0ee8467d644e0aeb0948c31b3d9e279d3721ef24b183ecf7e1fde1ec6e1370d0`
+
+## Encoder layer 0 with gradient tracking disabled
+
+Step 291843.0 verified native FP32 LayerNorm statistics against the layer 0 MLP input normalization output from 291836.0. The input shape was 2 × 54 × 768, with scale, no bias and epsilon 1e-5. With gradient tracking disabled, [candidate f138d575b](https://github.com/King-Wood-Shen/jittor/commit/f138d575b2a28c5a8fc9470b35793a218c809e6c) used the ordered CUDA reduction. Step 292430.0 matched all 82,944 native values exactly, resolving 34,845 differences from 286948.0. Three CUDA regression tests passed. The replay recorded zero backend fallbacks. Both steps used one RTX 4090 on cscg-qh04. The statistics check took 3 seconds on GPU 3 and the candidate took 460 seconds on GPU 0. This checks one normalization operation. Full training L2 remains open.
+
+292430.0 · report.json SHA-256 `bd207f7d2965a0c134b786a2f26c57fab9ead8e3a5ec12d1c6a0becc7aa95678`
