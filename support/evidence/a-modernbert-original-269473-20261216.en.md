@@ -84,3 +84,9 @@ Step 291843.0 verified native FP32 LayerNorm statistics against the layer 0 MLP 
 Step 292504.0 took 706 seconds on one RTX 4090 (GPU 0, cscg-qh04), with zero backend fallbacks. All 224 encoder hashes through the final normalization matched the saved forward observations from native cuDNN diagnostic 291836.0. All six head observations differed, starting at the input to head.dense. Against default native step 285241.0, 226 observations still differed. Full training L2 remains open.
 
 292504.0 · report.json SHA-256 `9cccf72287377913965078a9f2d6585a32cb75c3455a0fb94c31ac1fb0cd9e2e`
+
+## Masked pooling
+
+After the mixed precision multiply and divide fix, 890 pooled values still differed in 292578.0. Step 292590.0 ran for 424 seconds on one RTX 4090 (GPU 4, cscg-qh04) with 06f22c16e and JITTOR_TORCH_ORDERED_SEQUENCE_SUM=1. Four regression tests passed with zero backend fallbacks. Replaying the final normalization output from 292504.0 matched all 1,536 head input values in the controlled native cuDNN record 291836.0. This replay covers pooling only. The default backend and full training remain open.
+
+292590.0 · report.json SHA-256 `75969852375915e199c5227282846fa4d910d09d25bf8687984c4853f98cca22`
