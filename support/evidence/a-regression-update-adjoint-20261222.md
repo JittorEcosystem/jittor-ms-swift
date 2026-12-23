@@ -68,3 +68,14 @@ Each controlled replay used one RTX 4090 on cscg-qh06 without backend fallback. 
 - 291482.0 report.json SHA-256 `f2487706924953a58cec4b1435db4462b8d2864a1f6e2c62393855256a89da19`
 - 291431.0 report.json SHA-256 `d08cf19a82cea5a16c67a029059f4d2a7ad2a53bbc97b92f67a1ad8f7acec223`
 - 291481.0 report.json SHA-256 `b7e536bea34f6c1f4eb1c888e7187fce0c3903bf0c0121e4bbb29a6b0bf244c4`
+
+## 第四步 AdamW 更新 / Fourth AdamW update
+
+文本和多模态回归均从第 3 步状态及第 16 个微批累积的梯度回放。旧诊断将 BF16 分类头的一阶与二阶矩恢复为 FP32，复现了两组旧候选的参数差异。按参数类型恢复双矩后，直接使用原生裁剪梯度和在候选端执行裁剪两种方式均逐值匹配原生。每个配置核验了 393 个参数及 786 个矩张量。候选后端回退为零。本次只验证独立更新，连续训练 L2 仍待验证。
+
+Both text and multimodal regression replays used the state after step 3 and accumulated gradients from microbatch 16. Restoring the BF16 classifier’s two moments as FP32 reproduced the earlier diagnostic’s parameter differences. Restoring the moments in each parameter’s dtype matched the native update exactly with both native and candidate gradient clipping. Each configuration covered 393 parameter tensors and 786 moment tensors. The candidate recorded zero backend fallbacks. Continuous training L2 remains open.
+
+| Step | Host · RTX 4090 | Time | report.json SHA-256 |
+|---|---|---|---|
+| 292490.0 | cscg-qh07 · 4 | 00:00:07 | `5895062caad6b323c1f283eb66e2ec180628d2ca3b8236f0eb7fc2c3c6dea420` |
+| 292492.0 | cscg-qh04 · 0 | 00:08:43 | `e7924e21336e0f05841a443aba580f64b56ab777cadd949df12b67d7c5c8944e` |
