@@ -39,3 +39,11 @@
 - 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
 - 294478.0 report.json SHA-256 `876ec413c828e1a10dfb4837dddd922a0bd5e4d34857685527e282764a6c6b9c`
 - 292695.0 report.json SHA-256 `b745c7e6edb66fae744167f81eceeb6beb0bef4f54e144447666a5d6b07b31dd`
+
+## 首次更新的受控回放
+
+294627.0 在 cscg-qh04 物理卡 6 上使用一张 RTX 4090，耗时 1021 秒，后端零回退。Jittor d0fbfc9b6 恢复 294478.0 的首微批梯度和损失，从随机偏移 768 继续第 2 至 4 微批及首次 AdamW 更新。对照指定 cuDNN 注意力的 292676.0，四批损失均逐值一致。累积梯度的 4,400,896 个值中有 4 个超出原容差，均位于第 0 层，其中 3 个在 V 投影，1 个在门控投影。另有 320 个零值位置不一致，更新后参数和两组 AdamW 矩估计均保留相同的 320 处差异。完整验收仍待通过。
+
+- 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
+- 294627.0 report.json SHA-256 `d90de81b32204052fab8321ea6cd264e815c72c439b056869230a4ee9b59cb0d`
+- 294478.0 report.json SHA-256 `876ec413c828e1a10dfb4837dddd922a0bd5e4d34857685527e282764a6c6b9c`

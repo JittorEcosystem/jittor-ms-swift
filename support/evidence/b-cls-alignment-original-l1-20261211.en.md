@@ -39,3 +39,11 @@ Step 294478.0 used one RTX 4090 (GPU 6, cscg-qh04) for 962 seconds. Jittor d0fbf
 - 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
 - 294478.0 report.json SHA-256 `876ec413c828e1a10dfb4837dddd922a0bd5e4d34857685527e282764a6c6b9c`
 - 292695.0 report.json SHA-256 `b745c7e6edb66fae744167f81eceeb6beb0bef4f54e144447666a5d6b07b31dd`
+
+## Controlled first update
+
+Step 294627.0 ran for 1,021 seconds on one RTX 4090 (GPU 6, cscg-qh04) with zero backend fallbacks. Jittor d0fbfc9b6 restored the first microbatch gradients and loss from 294478.0 and resumed at random offset 768 for microbatches 2 through 4 and the first AdamW update. All four losses matched the cuDNN attention control 292676.0 exactly. Of 4,400,896 accumulated gradient values, four exceeded the original tolerance, three in the value projection and one in the gate projection of layer 0. The same 320 zero-location mismatches persisted in the updated parameters and both AdamW moments. Full acceptance remains open.
+
+- 292676.0 report.json SHA-256 `ff48e1d2a7a842b8e89396df07dbb64206f5e8d8e8e614aa273b37ca487e9abe`
+- 294627.0 report.json SHA-256 `d90de81b32204052fab8321ea6cd264e815c72c439b056869230a4ee9b59cb0d`
+- 294478.0 report.json SHA-256 `876ec413c828e1a10dfb4837dddd922a0bd5e4d34857685527e282764a6c6b9c`
