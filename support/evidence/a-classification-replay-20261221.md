@@ -75,3 +75,11 @@ Layer 23 used 33,712 rows of 1,204 values for FP32 softmax backward. Of 24 CUDA 
 Step 292553.0 took 999 seconds on one RTX 4090 (GPU 5, cscg-qh04). Candidate de5cbf06e restored native parameters after update 7 and accumulated gradients after microbatch 29. All three losses, 28 forward and backward observations per microbatch and all 4,400,896 accumulated gradient values per microbatch matched exactly, with zero backend fallbacks. Step 291490.0 supplied the references for microbatches 30 and 31 and step 291038.0 supplied the gradients for microbatch 32. Update 8 and subsequent training remain open.
 
 292553.0 · report.json SHA-256 `f7fdf9836d55c335980ecd46fcd2e23dd9f40dd5ccf8235a2ec92d8fcff7a42d`
+
+## InternVL2 第 33 至 40 微批 / Microbatches 33–40
+
+原生 292664.0 从第 8 步恢复，第 10 步参数和两组动量均与 290430.0 逐值一致。候选 292668.0 在 cscg-qh04 单张 RTX 4090 上用 1064 秒完成两段回放，分别从原生第 8 和第 9 步参数开始。第 33 至 40 微批的损失、每批 28 处前反向观测及每批 4400896 个累积梯度值均逐值一致，后端回退为零。候选 de5cbf06e 的这次回放未执行第 9 和第 10 步优化器更新，完整训练仍待验证。
+
+Native step 292664.0 resumed from update 8 and matched the parameters and both moment tensors from 290430.0 at update 10. Candidate de5cbf06e ran two segments in step 292668.0 on one RTX 4090 on cscg-qh04 in 1,064 seconds, starting from native parameters after updates 8 and 9 respectively. All eight losses, 28 forward and backward observations per microbatch, and all 4,400,896 accumulated gradient values per microbatch matched exactly with zero backend fallbacks. The candidate replay omitted optimizer updates 9 and 10. Full training remains open.
+
+292668.0 · report.json SHA-256 `f39f6ab90fa81d12cb10c8b3d8c343362e9bc17a42e0d510d88f41d1e617bd40`
