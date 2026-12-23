@@ -64,3 +64,9 @@ The candidate computed its own gradients and update. All four microbatch losses 
 Step 294459.0 ran for 476 seconds on one RTX 4090 (GPU 7, cscg-qh04). Jittor 05dd70023 used an isolated cuBLAS 13.1.0.3 installation with BF16 reduced-precision reduction and JITTOR_TORCH_LT_EXPANSION_DW disabled. Each layer replay used FP32 weights after update 4, archived inputs, upstream gradients and previous accumulated gradients. All 67 calls used classic cuBLAS with zero backend fallbacks. Microbatches 18 and 19 contributed 33 and 34 gate and up projection LoRA B accumulated gradients respectively. All 4,802,560 values across the 67 tensors of shape 8960 × 8 matched the native reference exactly. Continuous training and the full test remain unverified.
 
 - report.json SHA-256 `187698aa24cf6a09d4dab212d1307afff83c8431e291149e86ec4864254b0b11`
+
+## Qwen2.5 · 294597.0
+
+Step 294597.0 took 1,107 seconds on one RTX 4090 (GPU 3, cscg-qh06). Jittor 05dd70023 used isolated cuBLAS 13.1.0.3 and restored the weights after update 4 and accumulated gradients after microbatch 18 from 292536.0 at random offset 16240. Both losses and all 393 accumulated gradients per microbatch matched native step 292387.0 exactly for microbatches 19 and 20 with zero backend fallbacks. The fifth optimizer update and continuous training remain unverified.
+
+- report.json SHA-256 `611fb8c3322e0396319e2edbe39e86b9a1185c3f5fbcb6ba4fb2ef7ad55ca8b5`
