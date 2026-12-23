@@ -182,7 +182,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="sft-state-readback"></a>
 
-278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。
+278321.0 在独立进程重载 [epoch](../support/evidence/a-epoch-20261218.md) 和 [eval_strategy](../support/evidence/a-eval-strategy-20261218.md) 适配器，生成长度或措辞有变化。279186.0 和 279188.0 采用 Transformers 4.56.2 后分别与候选同为 39 和 25 步，末步适配器相对误差为 3.56% 和 2.98%。278353.0 和 278355.0 分别读回 [predict_with_generate](../support/evidence/a-predict-with-generate-20261218.md) 的三份和 [Liger](../support/evidence/a-liger-sft-20261218.md) 的一份 AdamW 状态。各用单张 RTX 4090，未验证完整续训。Liger 回放 291564.0 共享适配器并固定前缀后，39 个位置的分数均与原生一致。292841.0 共享固定概率矩阵，39 次抽样及 40 个随机数状态均一致，自由生成仍待核验。279225.0 对照第 5、10、15 步，12 条生成回复有 9 条完全一致，其中第 15 步全部一致。
 
 <a id="guard-logits"></a>
 

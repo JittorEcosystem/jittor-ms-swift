@@ -40,3 +40,11 @@ Receipt SHA-256 hashes
 
 - 291564.0 report.json SHA-256 `0b6515f5e4744970f6d1fbeb39fee457c027c32a96ad814696ad44fa0fd2f7a5`
 - 287366.0 / 291564.0 scores (.npy) SHA-256 `66fd08a71d23b287349559f720c7743243ee0391a14cb0347acd631c7839d0f4`
+
+## Single draws from fixed probabilities
+
+Step 292841.0 took 411 seconds on one RTX 4090 (GPU 4, cscg-qh04). Native Transformers 4.56.2 applied the base model sampling configuration to the fixed-prefix scores above to produce a shared FP32 probability matrix. Native PyTorch and Jittor d4629a74c each drew one token per row starting at seed 42 and offset 0. All 39 tokens and all 40 RNG states including the initial state matched. The final offset was 156, with zero candidate fallbacks. Both runs differed from the historical generation at four positions. The draws did not feed subsequent inference steps, so this check does not establish free generation or training parity.
+
+- native.json SHA-256 `29ef9f05e309cd007e844ed994d47f90deddc33f44e177780407268ece2e5eb1`
+- candidate.json SHA-256 `691ee87bf3e877452221b62d77bfeda165b06e0298cf7de8b1d66b9591789e4f`
+- probs.npy SHA-256 `b97c8dc1cd6d559c76b59199904a4ad7d6ac1bdac392510f69a94efa0109636d`
