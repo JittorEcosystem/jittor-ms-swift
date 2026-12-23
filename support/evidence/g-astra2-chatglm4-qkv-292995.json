@@ -1,0 +1,191 @@
+{
+  "node_id": "tests/test_align/test_template/test_agent.py::test_chatglm4",
+  "scope": "CUDA prefill layer 0 only. L1 unchanged. Full L2 failed in the historical run and remains unverified on the new backend.",
+  "original_steps": [
+    "284311.0",
+    "284517.0"
+  ],
+  "revision": "2ae054fa9ef8c2ca335ee9ac3cf108ce86d823a8",
+  "initial_tokens": 161,
+  "inputs_sha256": "c1f79cf3284cf1d5cf4d462a39fdc68ba98fc0ec5ad8f03005c8e9113135baec",
+  "baseline": {
+    "step": "292972.0",
+    "host": "cscg-qh08",
+    "gpus": 1,
+    "seconds": {
+      "n": 9.0,
+      "c": 44.0,
+      "candidate_preload": 429.0
+    },
+    "scope": "Layer 0 diagnostic, no official test credit",
+    "values": {
+      "x": {
+        "count": 659456,
+        "unequal": 0,
+        "max_abs": 0.0,
+        "outside": 0,
+        "first": []
+      },
+      "variance": {
+        "count": 161,
+        "unequal": 105,
+        "max_abs": 6.821210263296962e-13,
+        "outside": 0,
+        "first": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "inv": {
+        "count": 161,
+        "unequal": 72,
+        "max_abs": 0.000244140625,
+        "outside": 0,
+        "first": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "norm": {
+        "count": 659456,
+        "unequal": 7,
+        "max_abs": 3.0517578125e-05,
+        "outside": 0,
+        "first": [
+          [
+            0,
+            0,
+            1222
+          ],
+          [
+            0,
+            18,
+            2944
+          ],
+          [
+            0,
+            30,
+            1416
+          ]
+        ]
+      },
+      "qkv": {
+        "count": 741888,
+        "unequal": 140301,
+        "max_abs": 0.0625,
+        "outside": 0,
+        "first": [
+          [
+            0,
+            0,
+            4
+          ],
+          [
+            0,
+            0,
+            13
+          ],
+          [
+            0,
+            0,
+            36
+          ]
+        ],
+        "q_k_v_unequal": [
+          123105,
+          5196,
+          12000
+        ]
+      }
+    }
+  },
+  "baseline_core_compile_seconds": 331.004,
+  "control_step": "292995.0",
+  "control_host": "cscg-qh04",
+  "gpu_per_step": 1,
+  "gpu": "RTX 4090",
+  "control_seconds": 31,
+  "control": {
+    "c-norm": {
+      "different": 7,
+      "same_norm_rows": 0,
+      "max_abs": 3.0517578125e-05,
+      "outside": 0
+    },
+    "b-norm": {
+      "different": 4,
+      "same_norm_rows": 1,
+      "max_abs": 3.0517578125e-05,
+      "outside": 0
+    },
+    "c-qkv": {
+      "different": 140301,
+      "same_norm_rows": 135413,
+      "max_abs": 0.0625,
+      "outside": 0
+    },
+    "b-qkv": {
+      "different": 11,
+      "same_norm_rows": 3,
+      "max_abs": 6.103515625e-05,
+      "outside": 0
+    },
+    "b-fixed_bias": {
+      "different": 8,
+      "same_norm_rows": 0,
+      "max_abs": 6.103515625e-05,
+      "outside": 0
+    },
+    "b-split_bias": {
+      "different": 140301,
+      "same_norm_rows": 135413,
+      "max_abs": 0.0625,
+      "outside": 0
+    },
+    "split_vs_old": 0
+  },
+  "fields": {
+    "c": "prior candidate",
+    "b": "updated candidate",
+    "fixed_bias": "prior candidate normalization, fused bias",
+    "split_bias": "prior candidate normalization, separate BF16 bias addition",
+    "same_norm_rows": "number of unequal values across 155 rows where prior candidate and native normalization agree",
+    "outside": "absolute difference exceeds 0.01 + 0.01 * abs(native)"
+  },
+  "sha256": {
+    "292972/292972.psv": "626312d61e290b4b6be7703a50c55aff881fe1a327f308a92a1a4fc14039a22d",
+    "292972/292972.transfer.sha256": "e628282543670c7f9c82c099039e1aa79fb6c7da48adc473ab17d61790a7a41b",
+    "292972/prefix32a/run.sha256": "4f1acd934d01078a90fda433073b8c28d622f46b6d4576d8cd04e9a4c8e3bcec",
+    "292972/prefix32a/probe.py": "e0dfc032a3f4a3f451e71edf1a43cb47e567330983c0df7184dab99c1e9226c0",
+    "292995/292995.psv": "f3a7a11661a4821d3623250a3b74ec20b20462b1ad29a221f7f653a0201d0e0f",
+    "292995/292995.transfer.sha256": "3dc08474d7cffe7c261f3f4f42a612972aa88a819503282b7612f6b154475f8d",
+    "292995/prefix32b/run.sha256": "9c88b1cd372447104f4990f6be842453e648025d04f2bc84e6d87060fa40f696",
+    "292995/prefix32b/probe.py": "ef601916fdd14c1330734abddd3f85ca51688a33021d68a35bb597c5d317ca1b"
+  }
+}

@@ -172,6 +172,8 @@ The archived [reward model](../support/evidence/a-ppo-rm-20261218.en.md) and [mu
 
 [RealWorldQA quality check](../support/evidence/g-astra2-realworldqa-20261220.en.md) on one RTX 4090 in 280202.0 received all ten responses before scoring. The candidate matched the native aggregate at 7/10. The earlier 0/10 in 254758.0 stands. Native step 284026.0 matched all ten predictions and scores from 280202.0. Numerical CUDA L2 remains open.
 
+[ChatGLM4 layer 0](../support/evidence/g-astra2-chatglm4-qkv-292995.json) · With fixed normalization, fused bias reduced QKV differences from 140,301 to 8 in 292995.0 against the 292972.0 reference. Full L2 remains open.
+
 <a id="omni-text-component"></a>
 
 [Component replay](../support/evidence/b-astra2-omni-text-20261220.en.md) · Segmented Qwen2.5-Omni replay matched the native logits for nine text predictions and 25 image predictions. Standalone CUDA kernels matched all 12 filter coefficients, 64 inverse frequencies and 12 diagnostic sums under default initialization. In 292863.0, Jittor CUDA tensors with external initialization matched the native filter, inverse frequencies, mixed sums and full FP32 and BF16 position tables. In 292886.0, blockwise reads matched both archived weight digests for the output head and token embeddings. Official L2 remains open.
