@@ -290,3 +290,67 @@ def test_qwen3_vl_cuda_coverage_links_only_two_verified_scripts():
         evidence = 'qwen3-vl-training-4090.md' if english else 'qwen3-vl-training-4090.zh.md'
         assert f'cuda-evidence/{evidence}#mixed' in validation
         assert f'cuda-evidence/{evidence}#zero3' in validation
+
+
+def test_historical_device_pairs_are_linked_without_changing_release_counts():
+    registry, titles, lock = report.inputs()
+    history = report.load_history(registry, titles, lock)
+    ref = registry['representative_history']
+    assert ref['unit_nodes'] == {'cpu': 295, 'ascend': 117, 'overlap': 89}
+    assert ref['ascend_not_passed'] == 4
+    assert ref['workflow_pairs'] == {'cpu': 9, 'ascend': 28}
+    assert len(history) == 25
+    for english in (False, True):
+        suffix = '.en' if english else ''
+        matrix = report.support(registry, titles, lock, english)
+        page = report.validation(registry, titles, lock, english)
+        assert f'(validation{suffix}.md#representative-history)' in matrix
+        link = ('Historical coverage · CPU 295 · Ascend 117 · 37 workflow pairs'
+                if english else '历史覆盖 · CPU 295 项 · 昇腾 117 项 · 配对场景 37 项')
+        assert f'[{link}](validation{suffix}.md#representative-history)' in matrix.split('|---', 1)[0]
+        assert page.count('<a id="representative-history"></a>') == 1
+        assert ('323 distinct node IDs' if english else '去重后 323 项') in page
+        assert ('texts differed' if english else '文本不同') in page
+        assert ('No uninterrupted run passed' if english else '未连续跑通') in page
+        for task, rows in history.items():
+            target = 'history-' + report.anchor(task)
+            assert page.count(f'<a id="{target}"></a>') == 1
+            section = page.split(f'<a id="{target}"></a>')[1].split('### ', 2)[1]
+            row = next(line for line in matrix.splitlines()
+                       if line.startswith('| [') and f']({report.task_url(task, lock)})' in line)
+            assert f'(validation{suffix}.md#{target})' in row.split(' | ')[-1]
+            for item in rows:
+                assert item['script'] in section and item['en' if english else 'zh'] in section
+
+
+def test_historical_device_pairs_reject_duplicates_drift_and_unowned_scripts(monkeypatch):
+    import hashlib
+    import json
+    from copy import deepcopy
+
+    import pytest
+
+    registry, titles, lock = report.inputs()
+    ref = registry['representative_history']
+    source = ROOT / 'support' / ref['index']
+    payload = json.loads(source.read_bytes())
+    original = Path.read_bytes
+    for change in ('duplicate', 'device', 'unowned', 'overlap', 'digest', 'upstream'):
+        changed = deepcopy(payload)
+        current = deepcopy(registry)
+        if change == 'duplicate':
+            changed['workflows'][1] = changed['workflows'][0]
+        elif change == 'device':
+            changed['workflows'][0]['device'] = 'cuda'
+        elif change == 'unowned':
+            changed['workflows'][0]['script'] = 'examples/unreviewed.sh'
+        elif change == 'overlap':
+            current['representative_history']['unit_nodes']['overlap'] += 1
+        elif change == 'upstream':
+            changed['upstream'] = '0' * 40
+        raw = json.dumps(changed).encode()
+        if change != 'digest':
+            current['representative_history']['sha256'] = hashlib.sha256(raw).hexdigest()
+        monkeypatch.setattr(Path, 'read_bytes', lambda path: raw if path == source else original(path))
+        with pytest.raises(ValueError):
+            report.load_history(current, titles, lock)

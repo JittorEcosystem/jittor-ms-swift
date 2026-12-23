@@ -1,0 +1,1327 @@
+{
+  "schema_version": 1,
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "revision": 629,
+  "unit_nodes": {
+    "tests/app/test_app.py::test_audio": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/app/test_app.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/app/test_app.py::test_lora": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/app/test_app.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_dataset.py::test_lmdeploy": [
+      "ascend"
+    ],
+    "tests/deploy/test_dataset.py::test_pt": [
+      "cpu"
+    ],
+    "tests/deploy/test_dataset.py::test_vllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_dataset.py::test_vllm_origin": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_logprobs.py::test_lmdeploy": [
+      "ascend"
+    ],
+    "tests/deploy/test_logprobs.py::test_pt": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_logprobs.py::test_vllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_logprobs.py::test_vllm_origin": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/deploy/test_logprobs.py::test_vllm_vlm": [
+      "ascend"
+    ],
+    "tests/eval/test_eval.py::test_eval_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/eval/test_eval.py::test_eval_mllm": [
+      "cpu"
+    ],
+    "tests/eval/test_eval.py::test_eval_native": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/eval/test_eval.py::test_eval_url": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_audio_quant": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_bert": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_llm_quant": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_lora_merge_export_minimal": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_reward_model": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_vlm_bnb_quant": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/export/test_quant.py::test_vlm_quant": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/general/test_data_preprocess.py::TestDataPreprocess::test_data_collator_padding": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_content_blocks": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_anthropic_multimodal_content_blocks": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_is_auto_detected": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_multimodal_content_blocks": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestProviderMessagesPreprocess::test_openai_parallel_tool_calls": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_empty_rejected_messages_does_not_crash": [
+      "cpu"
+    ],
+    "tests/general/test_data_preprocess.py::TestRejectedMessagesPreprocess::test_valid_rejected_messages_preserved": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_agent": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_cls": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_dataset_info": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_dpo": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_kto": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_mllm": [
+      "cpu"
+    ],
+    "tests/general/test_dataset.py::test_sft": [
+      "cpu"
+    ],
+    "tests/general/test_model.py::TestMolmo2Registration::test_registration": [
+      "cpu"
+    ],
+    "tests/general/test_model.py::test_modelscope_hub": [
+      "cpu"
+    ],
+    "tests/general/test_model.py::test_qwen2": [
+      "cpu"
+    ],
+    "tests/general/test_optional_template_dependencies.py::TestOptionalTemplateDependencies::test_template_import_without_qwen_vl_utils": [
+      "cpu"
+    ],
+    "tests/general/test_sampler_engine_kwargs.py::test_duplicate_torch_dtype_would_raise": [
+      "cpu"
+    ],
+    "tests/general/test_sampler_engine_kwargs.py::test_engine_kwargs_passthrough": [
+      "cpu"
+    ],
+    "tests/general/test_sampler_engine_kwargs.py::test_engine_kwargs_torch_dtype_no_crash": [
+      "cpu"
+    ],
+    "tests/general/test_template.py::test_load_video_minicpmv_handles_zero_fps": [
+      "cpu"
+    ],
+    "tests/general/test_template.py::test_save_pil_image_dimension_collision": [
+      "cpu"
+    ],
+    "tests/general/test_template_meta.py::test_replace_system_preserves_non_string_elements": [
+      "cpu"
+    ],
+    "tests/hub/test_check_model.py::TestCheckModel::test_check_model": [
+      "cpu"
+    ],
+    "tests/infer/test_agent.py::test_infer": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/infer/test_agent.py::test_sft": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/infer/test_infer.py::test_infer": [
+      "cpu"
+    ],
+    "tests/infer/test_infer.py::test_stream": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_ends_iteration_in_non_strict_mode": [
+      "cpu"
+    ],
+    "tests/infer/test_infer_engine.py::TestInferEngine::test_stream_error_is_raised_in_strict_mode": [
+      "cpu"
+    ],
+    "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_caps_requested_tokens_to_available_context": [
+      "cpu"
+    ],
+    "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_longer_than_context": [
+      "cpu"
+    ],
+    "tests/infer/test_infer_engine_limits.py::TestInferEngineLimits::test_rejects_prompt_that_leaves_no_generation_space": [
+      "cpu"
+    ],
+    "tests/infer/test_logprobs.py::test_infer": [
+      "cpu"
+    ],
+    "tests/infer/test_logprobs.py::test_stream": [
+      "cpu"
+    ],
+    "tests/infer/test_main.py::test_dataset_ddp": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/infer/test_main.py::test_dataset_mp_ddp": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/infer/test_sglang.py::test_engine": [
+      "ascend"
+    ],
+    "tests/infer/test_sglang.py::test_engine_stream": [
+      "ascend"
+    ],
+    "tests/infer/test_sglang.py::test_eval": [
+      "ascend"
+    ],
+    "tests/infer/test_sglang.py::test_infer": [
+      "ascend"
+    ],
+    "tests/infer/test_transformers_engine.py::test_batch_infer": [
+      "cpu"
+    ],
+    "tests/infer/test_transformers_engine.py::test_single_infer_with_system": [
+      "cpu"
+    ],
+    "tests/infer/test_transformers_engine.py::test_stream_infer": [
+      "cpu"
+    ],
+    "tests/llm/test_custom.py::TestCustom::test_custom_model": [
+      "cpu"
+    ],
+    "tests/llm/test_run.py::TestRun::test_custom_dataset": [
+      "cpu"
+    ],
+    "tests/llm/test_run.py::TestRun::test_pai_compat": [
+      "cpu"
+    ],
+    "tests/llm/test_run.py::TestRun::test_template": [
+      "cpu"
+    ],
+    "tests/llm/test_utils.py::TestLlmUtils::test_count_endswith": [
+      "cpu"
+    ],
+    "tests/llm/test_utils.py::TestLlmUtils::test_count_startswith": [
+      "cpu"
+    ],
+    "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix": [
+      "cpu"
+    ],
+    "tests/loss_scale/test_ignore_think_prefix.py::test_ignore_think_prefix_only_matches_response_start": [
+      "cpu"
+    ],
+    "tests/models/test_llm.py::test_llama3": [
+      "cpu"
+    ],
+    "tests/models/test_mllm.py::test_cogvlm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_cls.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_deepseek_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_internvl2": [
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_internvl2_5": [
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_5_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_qwen2_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_lmdeploy_vlm.py::test_qwen_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_gemma4_audio": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_gemma4_audio_collator_3d": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_gemma4_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen2_5_omni_audio": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen2_5_omni_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen2_5_omni_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen2_5_omni_video_use_audio_in_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen2_5_vl_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_5_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_5_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_omni_audio": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_omni_audio_non_hop_aligned": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_omni_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_omni_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_omni_video_use_audio_in_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_vl_image": [
+      "cpu"
+    ],
+    "tests/test_align/test_mm_processor_align.py::test_qwen3_vl_video": [
+      "cpu"
+    ],
+    "tests/test_align/test_padding_side.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_padding_side.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype0]": [
+      "cpu"
+    ],
+    "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[mean-dtype1]": [
+      "cpu"
+    ],
+    "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype0]": [
+      "cpu"
+    ],
+    "tests/test_align/test_rlhf_loss.py::test_sequence_parallel_selective_log_softmax[sum-dtype1]": [
+      "cpu"
+    ],
+    "tests/test_align/test_template/test_gene.py::test_deepseek_janus_pro_gene": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_glm4_1v": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_glm4_5_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_glm4v": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_keye_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_kimi_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_5": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_minicpmv_2_6": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_ovis2": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_5_omni": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_5_vl": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_audio": [
+      "ascend"
+    ],
+    "tests/test_align/test_vllm_vlm.py::test_qwen2_vl": [
+      "ascend"
+    ],
+    "tests/train/test_cls.py::test_bert": [
+      "cpu"
+    ],
+    "tests/train/test_cls.py::test_llm": [
+      "cpu"
+    ],
+    "tests/train/test_cls.py::test_mllm": [
+      "cpu"
+    ],
+    "tests/train/test_embedding.py::test_embedding": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_embedding.py::test_reranker": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_embedding.py::test_reranker2": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_export_cached_dataset.py::test_export_cached_dataset": [
+      "cpu"
+    ],
+    "tests/train/test_export_cached_dataset.py::test_sft": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_freeze.py::test_full_aligner": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_freeze.py::test_full_vit": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_freeze.py::test_lora_aligner": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_freeze.py::test_lora_vit": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_gkd.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_gkd.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_gkd.py::test_multi_turn": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_grpo_minimal": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_llm_vllm": [
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_llm_vllm_zero2": [
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_llm_zero2": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_grpo.py::test_mllm_pt": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_kto.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_kto.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_liger.py::test_mllm_dpo": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_liger.py::test_sft": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_multilabel.py::test_reg_llm": [
+      "cpu"
+    ],
+    "tests/train/test_multilabel.py::test_reg_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_packing.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_packing.py::test_mllm_streaming": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_packing.py::test_streaming": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_ppo.py::test_ppo": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_ppo.py::test_rm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_pt.py::test_llm": [
+      "cpu"
+    ],
+    "tests/train/test_pt.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_pt.py::test_pretrain_minimal": [
+      "cpu"
+    ],
+    "tests/train/test_resume_from_checkpoint.py::test_resume_from_checkpoint": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_rlhf.py::test_dpo_minimal": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_rlhf.py::test_llm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_rlhf.py::test_mllm": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_rlhf.py::test_mllm_zero3": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_clip_bounds_respected": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_lambda_zero_is_plain_broadcast": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_matches_reference_full_rlsd": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_matches_reference_mixed_lambda": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_negative_only_leaves_positive_sequences_untouched": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_no_grad_flows_through_reweight": [
+      "cpu"
+    ],
+    "tests/train/test_rlsd_reweight.py::test_sign_flip_for_negative_advantage": [
+      "cpu"
+    ],
+    "tests/train/test_sample.py::test_sampling": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_gate_metric_is_sigmoid_beta_delta": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_grad_only_through_student": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_higher_beta_sharpens_gate": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_matches_reference_default_beta": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_matches_reference_other_beta": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_metrics_keys_present": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_seq_mean_agg_modes_match_reference": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_token_mean_aggregation_formula": [
+      "cpu"
+    ],
+    "tests/train/test_sdar_loss.py::test_zero_gap_gives_zero_loss": [
+      "cpu"
+    ],
+    "tests/train/test_sft.py::test_agent": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_emu3_gen": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_epoch": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_eval_strategy": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_full_sft_minimal": [
+      "cpu"
+    ],
+    "tests/train/test_sft.py::test_grounding": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_awq": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_bnb": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_ddp": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_gptq": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_hqq": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_streaming": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_llm_transformers_4_33": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_lora_sft_minimal": [
+      "cpu"
+    ],
+    "tests/train/test_sft.py::test_mllm_mp": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_mllm_streaming": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_mllm_streaming_mp_ddp": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_mllm_streaming_zero3": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_mllm_zero3": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_moe": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_predict_with_generate": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_predict_with_generate_zero3": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_qwen2_audio": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_qwen_vl": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_resume_from_checkpoint": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_resume_only_model": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_template": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_sft.py::test_unsloth": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_train_eval.py::test_train_eval_loop": [
+      "cpu"
+    ],
+    "tests/train/test_vit_lr.py::test_vit_lr": [
+      "cpu",
+      "ascend"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_sequence_level": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_mask": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_clipped_frac_token_truncate": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_uniform_weights": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestISCorrectionMetrics::test_ess_varied_weights": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_chi2_divergence": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_k3_kl_estimator": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestOffpolicyMetrics::test_kl_divergence_same_policy": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_completion_mask": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_edge_cases": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_safety_bound": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_mask_basic": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_sequence_truncate_basic": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_threshold_sensitivity": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_mask_basic": [
+      "cpu"
+    ],
+    "tests/train/test_vllm_importance_sampling_basic.py::TestVLLMImportanceSampling::test_token_truncate_basic": [
+      "cpu"
+    ],
+    "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_extra_state_dict": [
+      "cpu"
+    ],
+    "tests/tuners/test_extra_state_dict.py::TestExtraStateDict::test_swift_modules_to_save": [
+      "cpu"
+    ],
+    "tests/tuners/test_merged_linear.py::TestMergedLinear::test_swift_lora_forward": [
+      "cpu"
+    ],
+    "tests/tuners/test_neft.py::TestNEFT::test_neft": [
+      "cpu"
+    ],
+    "tests/tuners/test_neft.py::TestNEFT::test_neft_lora": [
+      "cpu"
+    ],
+    "tests/tuners/test_peft.py::TestPeft::test_lora_reload_by_peft": [
+      "cpu"
+    ],
+    "tests/tuners/test_peft.py::TestPeft::test_peft_adalora_injection": [
+      "cpu"
+    ],
+    "tests/tuners/test_peft.py::TestPeft::test_peft_lora_dtype": [
+      "cpu"
+    ],
+    "tests/tuners/test_peft.py::TestPeft::test_peft_lora_injection": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_part": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_mix": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_ok": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_save_to_peft_param": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_adapter_forward": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_forward": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_lora_injection_bf16": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_multiple_adapters_switching": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_prompt_forward": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_restuner_forward": [
+      "cpu"
+    ],
+    "tests/tuners/test_swift_base.py::TestSwift::test_swift_side_bert": [
+      "cpu"
+    ],
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_no_offset": [
+      "cpu"
+    ],
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestNonPacked::test_with_offsets": [
+      "cpu"
+    ],
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_single_sample": [
+      "cpu"
+    ],
+    "tests/utils/test_assemble_teacher_topk_logprobs.py::TestPacked::test_two_samples": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_orm_base_class": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_async_reward_is_detected": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_run_async_function_in_daemon_loop": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardFunctions::test_start_and_shutdown_event_loop_in_daemon": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardPerformance::test_async_reward_function_batch_performance": [
+      "cpu"
+    ],
+    "tests/utils/test_async_rewards.py::TestAsyncRewardPerformance::test_parallel_async_execution": [
+      "cpu"
+    ],
+    "tests/utils/test_file_utils.py::TestFileUtils::test_copy_files": [
+      "cpu"
+    ],
+    "tests/utils/test_hub_utils.py::TestHubUtils::test_download_file_closes_response": [
+      "cpu"
+    ],
+    "tests/utils/test_hub_utils.py::TestHubUtils::test_download_ms_file_preserves_bytes_and_closes_response": [
+      "cpu"
+    ],
+    "tests/utils/test_io_utils.py::TestIOUtils::test_jsonl": [
+      "cpu"
+    ],
+    "tests/utils/test_io_utils.py::TestIOUtils::test_jsonl2": [
+      "cpu"
+    ],
+    "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_missing_memory_api_returns_zero": [
+      "cpu"
+    ],
+    "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_model_parallel_reports_per_device_maximum": [
+      "cpu"
+    ],
+    "tests/utils/test_max_reserved_memory.py::TestMaxReservedMemory::test_non_model_parallel_uses_current_device": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_no_teacher": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_scalar_coef": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestExpandAdvantageScalarCoef::test_zero_coef_no_injection": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_empty_subset_teacher_still_visited": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_multi_teacher_scatter_back": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_phase_split_concurrent_scatter": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_phase_split_non_main_no_infer": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestFetchTeacherParsedByRouting::test_single_teacher_one_fetch": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_empty_json_list": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_invalid_tags": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_missing_url": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_multi_empty_tags_rejected": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_multi_json": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_non_dict_entry_rejected": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_none": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_overlapping_tags_rejected": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_single_url": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestParseTeacherModelServer::test_parse_tags_coerced_to_str": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_get_tag_no_tag_returns_none": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_get_tag_reads_tag_key": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_one_to_one": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_single_teacher_all_samples": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestRouteSamplesToTeachers::test_route_unmatched_fails_fast": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_fetch_by_routing": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_injected_tags_route_correctly": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_interleave_preserves_per_dataset_tags": [
+      "cpu"
+    ],
+    "tests/utils/test_multi_teacher.py::TestStreamingDatasetMultiTeacherRouting::test_streaming_routing_matches_non_streaming": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_complex_expression": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_extra_whitespace": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_latex": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_with_plain_number": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_answer_tag_wrong_answer": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_batch_processing_no_tag": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_different_forms_same_answer": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_empty_solution": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_equivalent_fractions": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_latex_display_math_delimiters": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_latex_in_long_text": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_latex_inline_math_delimiters": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_long_text_with_answer_tag": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_malformed_latex": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_batch_with_and_without_tags": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_mixed_latex_delimiters": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_answer_tags": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_multiple_steps_with_boxed": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_pure_latex_format": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_real_world_example_from_user": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_solution_with_answer_tag": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathAccuracy::test_wrong_answer_no_tag": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathORM::test_different_values_are_rejected_when_parsing_fails": [
+      "cpu"
+    ],
+    "tests/utils/test_rewards.py::TestMathORM::test_identical_cleaned_values_are_accepted_when_parsing_fails": [
+      "cpu"
+    ],
+    "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_helpers_ignore_nonfinite_padding": [
+      "cpu"
+    ],
+    "tests/utils/test_teacher_advantage.py::TestTeacherAdvantageMasking::test_teacher_kl_masks_padding_before_exp": [
+      "cpu"
+    ],
+    "tests/utils/test_torch_utils.py::TestTorchUtils::test_find_sub_module": [
+      "cpu"
+    ]
+  },
+  "ascend_not_passed": 4,
+  "workflows": [
+    {
+      "device": "ascend",
+      "script": "examples/train/tuners/lora/train.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "LoRA 训练、优化器更新与检查点回读。",
+      "en": "LoRA training, optimizer step and checkpoint readback."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/infer/cli_demo.sh",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "zh": "CLI 推理，提示词和生成的 token ID 及回复文本一致。",
+      "en": "CLI inference with matching prompt IDs, generated IDs and response text."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/export/merge_lora.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "两侧各自合并并重新加载 LoRA。",
+      "en": "Each backend merged and reloaded its own LoRA adapter."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/lora/server.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "双 LoRA 服务，三次 HTTP 请求，每次上限 8 个 token。",
+      "en": "Two LoRA adapters, three HTTP requests and an eight-token limit per request."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/rlhf/dpo/lora.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "DPO 训练和保存。未评估跨框架数值误差。",
+      "en": "DPO training and saving. Cross-backend error was not measured."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/grpo/internal/transformers.sh",
+      "model": "Qwen/Qwen2.5-7B",
+      "zh": "GRPO 两步的学习率都为零，未验证非零参数更新。",
+      "en": "Both GRPO steps used zero learning rate. A nonzero parameter update remains unverified."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/full/train.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "全参数微调，分段核验。未在同一次流程中重载完整优化器。",
+      "en": "Full-parameter fine-tuning in stages. The complete optimizer was not reloaded in this workflow."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/qlora/bnb/train.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "4 位 NF4，LoRA 秩 8，两次更新后保存并回读。",
+      "en": "Four-bit NF4, rank-8 LoRA, two updates, save and readback."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/rlhf/rm/train.sh",
+      "model": "Qwen/Qwen2.5-7B-Instruct",
+      "zh": "奖励模型训练、评估、保存与回读。未核验分数相等。",
+      "en": "Reward-model training, evaluation, saving and readback. Score equality was not checked."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/rlhf/ppo/lora.sh",
+      "model": "PPO LoRA",
+      "zh": "PPO 训练与独立回读分开验收。原生父进程的失败记录保留。",
+      "en": "PPO training and readback were checked separately. The native parent run remains failed."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/infer/demo_bert.py",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "中文分类示例及 CLI 推理。",
+      "en": "Chinese classification demo and CLI inference."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/deploy/bert/server.sh",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "BERT HTTP 服务及客户端请求。",
+      "en": "BERT HTTP server and client request."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/train/seq_cls/bert/sft.sh",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "中文 BERT 分类微调和回读。",
+      "en": "Chinese BERT classification fine-tuning and readback."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/deploy/embedding/server.sh",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "zh": "向量服务和客户端请求。",
+      "en": "Embedding service and client request."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/deploy/reranker/server.sh",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "zh": "重排服务和客户端请求。",
+      "en": "Reranking service and client request."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/train/seq_cls/regression/sft.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "STS-B 单分值回归。",
+      "en": "Single-score regression on STS-B."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/train/seq_cls/qwen2_5/sft.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "京东评论二分类 LoRA 微调。",
+      "en": "JD review binary classification with LoRA."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/deploy/seq_cls/server.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "用各自的分类适配器部署并请求服务。",
+      "en": "Each backend served its own classification adapter and handled client requests."
+    },
+    {
+      "device": "cpu",
+      "script": "examples/train/reranker/train_reranker.sh",
+      "model": "iic/gte-reranker-modernbert-base",
+      "zh": "ModernBERT 在 SciDocs 重排数据上的训练。",
+      "en": "ModernBERT training on SciDocs reranking data."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/infer/demo_bert.py",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "中文分类示例及 CLI 推理。",
+      "en": "Chinese classification demo and CLI inference."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/bert/server.sh",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "BERT HTTP 服务及客户端请求。",
+      "en": "BERT HTTP server and client request."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/seq_cls/bert/sft.sh",
+      "model": "AI-ModelScope/bert-base-chinese",
+      "zh": "中文 BERT 分类微调和回读。",
+      "en": "Chinese BERT classification fine-tuning and readback."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/embedding/server.sh",
+      "model": "Qwen/Qwen3-Embedding-0.6B",
+      "zh": "向量服务和客户端请求。",
+      "en": "Embedding service and client request."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/reranker/server.sh",
+      "model": "BAAI/bge-reranker-v2-m3",
+      "zh": "重排服务和客户端请求。",
+      "en": "Reranking service and client request."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/seq_cls/qwen2_5/sft.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "京东评论二分类 LoRA 微调。",
+      "en": "JD review binary classification with LoRA."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/seq_cls/server.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "用各自的分类适配器部署并请求服务。",
+      "en": "Each backend served its own classification adapter and handled client requests."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/seq_cls/regression/sft.sh",
+      "model": "Qwen/Qwen2.5-0.5B",
+      "zh": "STS-B 单分值回归。",
+      "en": "Single-score regression on STS-B."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/reranker/train_reranker.sh",
+      "model": "iic/gte-reranker-modernbert-base",
+      "zh": "ModernBERT 在 SciDocs 重排数据上的训练。",
+      "en": "ModernBERT training on SciDocs reranking data."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/infer/demo_reward_model.py",
+      "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+      "zh": "奖励模型推理。",
+      "en": "Reward-model inference."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/deploy/reward_model/server.sh",
+      "model": "Shanghai_AI_Laboratory/internlm2-1_8b-reward",
+      "zh": "奖励模型服务和客户端请求。",
+      "en": "Reward-model service and client request."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/models/deepseek_ocr/infer.py",
+      "model": "deepseek-ai/DeepSeek-OCR",
+      "zh": "一张图，普通与流式推理分别上限 16 个 token。",
+      "en": "One image with a 16-token limit for each of standard and streaming inference."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/models/deepseek_ocr/train.sh",
+      "model": "deepseek-ai/DeepSeek-OCR",
+      "zh": "手写识别 LoRA，3 条训练、1 条验证、两次更新。",
+      "en": "Handwriting LoRA with three training samples, one validation sample and two updates."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/multimodal/caption.sh",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "zh": "COCO 图像描述，BF16 LoRA 两次更新与检查点回读。",
+      "en": "COCO captioning, two BF16 LoRA updates and checkpoint readback."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/multimodal/ocr.sh",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "zh": "手写 LaTeX 识别，3 条训练、1 条验证。",
+      "en": "Handwritten LaTeX OCR with three training samples and one validation sample."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/moe/qwen3_moe.sh",
+      "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+      "zh": "MoE 的 BF16 LoRA 训练、验证和独立进程回读。",
+      "en": "BF16 LoRA training, validation and fresh-process readback for the MoE model."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/rlhf/gkd/full.sh",
+      "model": "Qwen/Qwen2.5-7B",
+      "zh": "GKD 训练和验证完成，独立重载检查首次失败，另一次回读通过。未连续跑通。",
+      "en": "GKD training and validation completed. A reload check failed before a separate readback passed. No uninterrupted run passed."
+    },
+    {
+      "device": "ascend",
+      "script": "examples/train/multimodal/infer.sh",
+      "model": "Qwen/Qwen2.5-VL-7B-Instruct",
+      "zh": "各自加载第 2 步检查点，同一条 OCR 样本流式生成最多 8 个 token。两侧文本不同且不完整，未验证公式识别准确率。",
+      "en": "Each backend loaded its step-2 checkpoint and streamed up to eight tokens for one OCR sample. The texts differed and were incomplete. Formula accuracy remains unverified."
+    }
+  ]
+}

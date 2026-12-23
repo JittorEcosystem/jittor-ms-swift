@@ -6,6 +6,7 @@ import json
 import re
 from pathlib import Path
 from public_unit_executions import load_records, batch_links, execution_lines
+from public_representative_history import load_history, history_overview, workflow_lines
 from public_task_details import load_details, field as detail_field
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -437,6 +438,16 @@ def cuda_4090_lines(key, rows, lock, english):
 
 def support(registry,titles,lock,english):
     suffix='.en' if english else ''
+    history = load_history(registry, titles, lock)
+    ref = registry['representative_history']
+    total_pairs = sum(ref['workflow_pairs'].values())
+    counts = ref['unit_nodes']
+    label = (
+        f'Historical coverage · CPU {counts["cpu"]} · Ascend {counts["ascend"]} · {total_pairs} workflow pairs'
+        if english else
+        f'历史覆盖 · CPU {counts["cpu"]} 项 · 昇腾 {counts["ascend"]} 项 · 配对场景 {total_pairs} 项'
+    )
+    history_link = f'[{label}](validation{suffix}.md#representative-history)'
     total=unit_totals(registry['unit_tests'])
     limits = cuda_4090_limits(titles)
     audit_link = '[RTX 4090 audit by script](cuda-4090-audit.en.md)' if english else '[RTX 4090 全量逐脚本盘点](cuda-4090-audit.md)'
@@ -446,7 +457,7 @@ def support(registry,titles,lock,english):
            ('CUDA acceptance v2 records workflow, task quality, training/resume, and performance separately. Acceptance follows fixed upstream examples and explicitly requested configurations; optional extensions do not block completion. Device cells and counts change only after task evidence review; see [testing rules](testing.en.md#cuda-acceptance-v2).' if english else 'CUDA 验收 v2 分别记录流程、任务质量、训练/恢复与性能。验收按固定上游原例及用户明确要求的配置，额外扩展不阻塞原例结项；设备格和计数仅在逐任务证据复核后更新。见[测试规则](testing.md#cuda-acceptance-v2)。'),'',
            ('RTX 4090 limits assume up to eight 24 GB cards per job. A script is marked when its model and recipe exceed the memory or runtime budget, or require an unavailable CUDA kernel. Layout notes flag scripts that need a different GPU split. Unmarked scripts still need runtime verification.'
             if english else 'RTX 4090 按每任务最多 8 张 24 GB 卡核算。标注超出显存或运行时长预算，或需要本机不具备的 CUDA 内核的脚本。原并行配置需调整的脚本单独列出。未标注的脚本仍需实跑验证。'),'',
-           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link,'' ,
+           '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md) · '+audit_link+' · '+history_link,'' ,
            '| '+('Task' if english else '任务')+' | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|']
     accepted = accepted_unit_totals(lock)
     coverage = f"{accepted['cuda']}/{accepted['collected']}"
@@ -511,11 +522,14 @@ def support(registry,titles,lock,english):
     cuda_cell += f'<br>[{extra}]({validation}#got-ocr-supplement)'
     ovis_label = 'OvisOCR2 vision checks' if english else 'OvisOCR2 视觉对照'
     cuda_cell += f'<br>[{ovis_label}]({validation}#ovisocr2-vision)'
+    historical_count = ref['unit_nodes']['ascend']
+    old_runs = f'{historical_count} historical nodes' if english else f'历史验证 {historical_count} 项'
     task_label = 'Unit tests' if english else '单测'
     task_cell = f'[{task_label}](testing{suffix}.md)'
     lines.append('| ' + task_cell + ' | '
                  + cuda_cell + ' | [' + status(None,english) + '](' + validation + '#unit-tests) | ['
-                 + status(None,english) + '](' + validation + '#unit-tests) |')
+                 + status(None,english) + '](' + validation + '#unit-tests)'
+                 + f'<br>[{old_runs}]({validation}#representative-history) |')
     for key,title in titles.items():
         cells=[]
         for dev in DEVICES:
@@ -560,6 +574,12 @@ def support(registry,titles,lock,english):
                         name = path.removeprefix(key + '/') if path.startswith(key + '/') else path.removeprefix('examples/')
                         scripts.append(f'[`{name}`]({task_url(path, lock)})')
                     cell += f'<br>[{label}]({resource_link}) · ' + ', '.join(scripts)
+            if dev == 'ascend' and key in history:
+                count = sum(row['device'] == dev for row in history[key])
+                if count:
+                    label = (f'{count} historical ' + ('pair' if count == 1 else 'pairs')
+                             if english else f'历史配对 {count} 项')
+                    cell += f'<br>[{label}]({validation}#history-{anchor(key)})'
             cells.append(cell)
         task_cell='['+title['en' if english else 'zh']+']('+task_url(key,lock)+')'
         if key=='examples/export/ollama.sh':
@@ -1154,6 +1174,7 @@ def unit_lines(registry,lock,english):
     return lines
 
 def validation(registry,titles,lock,english):
+    history = load_history(registry, titles, lock)
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
            ('Unit tests first; then common workflows, extensions, scaling and specialized tasks.' if english else '单测优先；其余按常用核心任务、扩展、规模化及专项场景排序。'),'',
@@ -1161,6 +1182,7 @@ def validation(registry,titles,lock,english):
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','',
            '<a id="unit-tests"></a>','', '## '+('Unit tests' if english else '单测'),'']
     lines+=unit_lines(registry,lock,english)
+    lines += history_overview(registry, english)
     details=load_details(set(titles))
     limits = cuda_4090_limits(titles)
     for key,title in titles.items():
@@ -1168,6 +1190,9 @@ def validation(registry,titles,lock,english):
         lines+=['<a id="'+anchor(key)+'"></a>','','## '+title['en' if english else 'zh'],'',
                 '['+('Official example' if english else '官方示例')+']('+task_url(key,lock)+')','',
                 ]
+        if key in history:
+            lines += workflow_lines(history[key], lock, english, anchor(key))
+            lines += ['### ' + ('Device validation' if english else '设备验证记录'), '']
         if key in limits:
             lines += cuda_4090_lines(key, limits[key], lock, english)
         lines += [
