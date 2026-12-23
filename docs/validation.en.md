@@ -221,7 +221,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-cpu4 · 4/0/0](#execution-ray-gkd-candidate-cpu4), [Jittor ray-gkd-candidate-scheduler-cpu3 · 3/0/0](#execution-ray-gkd-candidate-scheduler-cpu3), [PyTorch ray-gkd-oracle-assemble-cpu · 1/0/0](#execution-ray-gkd-oracle-assemble-cpu), [PyTorch ray-gkd-oracle-cpu5 · 4/1/0](#execution-ray-gkd-oracle-cpu5), [PyTorch ray-gkd-oracle-scheduler-cpu4 · 3/1/0](#execution-ray-gkd-oracle-scheduler-cpu4) | 7 | CPU / host |
 | `tests/megatron/test_ray_gkd.py`<br>[Jittor ray-gkd-candidate-build-cuda · 1/0/0](#execution-ray-gkd-candidate-build-cuda), [Jittor ray-gkd-candidate-cuda4 · 0/0/0](#execution-ray-gkd-candidate-cuda4), [Jittor ray-gkd-candidate-cuda4-l2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-l2), [Jittor ray-gkd-candidate-cuda4-v2 · 4/0/0](#execution-ray-gkd-candidate-cuda4-v2), [PyTorch ray-gkd-oracle-build-cuda · 1/0/0](#execution-ray-gkd-oracle-build-cuda), [PyTorch ray-gkd-oracle-cuda4 · 4/0/0](#execution-ray-gkd-oracle-cuda4), [PyTorch ray-gkd-oracle-cuda4-l2 · 4/0/0](#execution-ray-gkd-oracle-cuda4-l2) | 5 | NVIDIA / CUDA |
 | `tests/test_align/test_rlhf_loss.py`<br>[Jittor rlhf-loss-candidate · 4/0/0](#execution-rlhf-loss-candidate), [Jittor rlhf-loss-candidate-l2 · 4/0/0](#execution-rlhf-loss-candidate-l2), [PyTorch rlhf-loss-oracle · 4/0/0](#execution-rlhf-loss-oracle), [PyTorch rlhf-loss-oracle-l2 · 4/0/0](#execution-rlhf-loss-oracle-l2), [PyTorch rlhf-loss-oracle-placement · 3/0/0](#execution-rlhf-loss-oracle-placement) | 5 | NVIDIA / CUDA |
-| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905) | 34 | NVIDIA / CUDA |
+| `tests/train/test_pt.py`<br>`tests/train/test_rlsd_reweight.py`<br>`tests/train/test_sdar_loss.py`<br>`tests/train/test_sft.py`<br>`tests/train/test_vllm_importance_sampling_basic.py`<br>[Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905), [PyTorch astra3-pt-mllm-native-20261223 · 1/0/0](#execution-astra3-pt-mllm-native-20261223), [PyTorch astra3-streaming16-reused-train-20261223 · 1/0/0](#execution-astra3-streaming16-reused-train-20261223) | 34 | NVIDIA / CUDA |
 | `tests/utils/test_assemble_teacher_topk_logprobs.py`<br>`tests/utils/test_max_reserved_memory.py`<br>`tests/utils/test_torch_utils.py`<br>[Jittor cpu-logic-candidate · 6/0/0](#execution-cpu-logic-candidate), [PyTorch cpu-logic-oracle · 6/0/0](#execution-cpu-logic-oracle), [Jittor ray-gkd-candidate-topk-cpu4 · 4/0/0](#execution-ray-gkd-candidate-topk-cpu4), [PyTorch ray-gkd-oracle-topk-cpu4 · 4/0/0](#execution-ray-gkd-oracle-topk-cpu4), [Jittor c-find-sub-module-no-build-failure · 0/0/0](#execution-c-find-sub-module-no-build-failure), [PyTorch c-find-sub-module-native-cpu · 1/0/0](#execution-c-find-sub-module-native-cpu), [Jittor c-find-sub-module-jittor-cpu · 1/0/0](#execution-c-find-sub-module-jittor-cpu) | 8 | CPU / host |
 | `tests/utils/test_multi_teacher.py`<br>`tests/utils/test_teacher_advantage.py`<br>`tests/utils/test_assemble_teacher_topk_logprobs.py`<br>[Jittor multi-teacher-candidate · 3/0/0](#execution-multi-teacher-candidate), [Jittor multi-teacher-candidate-l2 · 3/0/0](#execution-multi-teacher-candidate-l2), [PyTorch multi-teacher-oracle · 3/0/0](#execution-multi-teacher-oracle), [PyTorch multi-teacher-oracle-l2 · 3/0/0](#execution-multi-teacher-oracle-l2), [Jittor teacher-advantage-candidate · 2/0/0](#execution-teacher-advantage-candidate), [PyTorch teacher-advantage-oracle · 2/0/0](#execution-teacher-advantage-oracle), [PyTorch teacher-advantage-oracle-l2 · 2/0/0](#execution-teacher-advantage-oracle-l2), [PyTorch c-topk4-torch-cuda-20261208 · 4/0/0](#execution-c-topk4-torch-cuda-20261208), [Jittor c-topk4-jittor-cuda-20261208 · 4/0/0](#execution-c-topk4-jittor-cuda-20261208), [PyTorch c-streaming4-native-nccl2-261025 · 4/0/0](#execution-c-streaming4-native-nccl2-261025), [Jittor c-streaming4-candidate-nccl2-262370 · 4/0/0](#execution-c-streaming4-candidate-nccl2-262370) | 14 | NVIDIA / CUDA |
 | `tests/tuners/test_swift_base.py`<br>[PyTorch c-swift-forward4-shared-init-torch-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-torch-cuda-20261208), [Jittor c-swift-forward4-shared-init-jittor-cuda-20261208 · 4/0/0](#execution-c-swift-forward4-shared-init-jittor-cuda-20261208) | 20 | NVIDIA / CUDA |
@@ -828,7 +828,7 @@ Mini4B 270550.0 (one RTX4090) completes original four calls/JUnit1P0skip but rec
 
 Upstream Swift source: [ff512877](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2); original test scope: `tests/train/test_pt.py; tests/train/test_rlsd_reweight.py; tests/train/test_sdar_loss.py; tests/train/test_sft.py; tests/train/test_vllm_importance_sampling_basic.py`.
 
-Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/33/6/8. Original Jittor/native batches: [Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905). Raw logs retained privately; source links alone are not execution evidence.
+Selected CPU/host: 0; CUDA L1/L2/L3/L4: 34/33/6/8. Original Jittor/native batches: [Jittor full-sft-minimal-candidate-v1-official · 1/0/0](#execution-full-sft-minimal-candidate-v1-official), [PyTorch full-sft-minimal-native-v1-junit · 1/0/0](#execution-full-sft-minimal-native-v1-junit), [Jittor importance-candidate · 16/0/0](#execution-importance-candidate), [PyTorch importance-oracle · 16/0/0](#execution-importance-oracle), [Jittor lora-sft-minimal-candidate-v1-official · 1/0/0](#execution-lora-sft-minimal-candidate-v1-official), [PyTorch lora-sft-minimal-native-v1-junit · 1/0/0](#execution-lora-sft-minimal-native-v1-junit), [Jittor pretrain-minimal-candidate-v1-official · 0/1/0](#execution-pretrain-minimal-candidate-v1-official), [Jittor pretrain-minimal-candidate-v2-official · 1/0/0](#execution-pretrain-minimal-candidate-v2-official), [Jittor pretrain-minimal-candidate-v3-official · 1/0/0](#execution-pretrain-minimal-candidate-v3-official), [PyTorch pretrain-minimal-native-junit · 0/1/0](#execution-pretrain-minimal-native-junit), [PyTorch pretrain-minimal-native-v2-junit · 0/1/0](#execution-pretrain-minimal-native-v2-junit), [PyTorch pretrain-minimal-native-v3-junit · 1/0/0](#execution-pretrain-minimal-native-v3-junit), [Jittor rlsd-candidate · 7/0/0](#execution-rlsd-candidate), [Jittor rlsd-candidate-l2 · 7/0/0](#execution-rlsd-candidate-l2), [PyTorch rlsd-oracle · 7/0/0](#execution-rlsd-oracle), [PyTorch rlsd-oracle-l2 · 7/0/0](#execution-rlsd-oracle-l2), [Jittor sdar-candidate · 9/0/0](#execution-sdar-candidate), [Jittor sdar-candidate-l2 · 8/1/0](#execution-sdar-candidate-l2), [Jittor sdar-candidate-l2-v2 · 9/0/0](#execution-sdar-candidate-l2-v2), [PyTorch sdar-oracle · 9/0/0](#execution-sdar-oracle), [PyTorch sdar-oracle-l2 · 9/0/0](#execution-sdar-oracle-l2), [PyTorch sdar-oracle-l2-v2 · 9/0/0](#execution-sdar-oracle-l2-v2), [Jittor a-sdar-two-returns-jittor-cuda-20261210 · 2/0/0](#execution-a-sdar-two-returns-jittor-cuda-20261210), [PyTorch a-sdar-three-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-torch-cuda-20261210), [Jittor a-sdar-three-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-three-returns-jittor-cuda-20261210), [PyTorch a-sdar-beta-modes-returns-torch-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-torch-cuda-20261210), [Jittor a-sdar-beta-modes-returns-jittor-cuda-20261210 · 3/0/0](#execution-a-sdar-beta-modes-returns-jittor-cuda-20261210), [Jittor c-pt-original-matched-l2-258905 · 1/0/0](#execution-c-pt-original-matched-l2-258905), [Jittor c-sft-original-matched-l2-258905 · 1/0/0](#execution-c-sft-original-matched-l2-258905), [PyTorch astra3-pt-mllm-native-20261223 · 1/0/0](#execution-astra3-pt-mllm-native-20261223), [PyTorch astra3-streaming16-reused-train-20261223 · 1/0/0](#execution-astra3-streaming16-reused-train-20261223). Raw logs retained privately; source links alone are not execution evidence.
 
 The companion L4 result for `tests/train/test_sdar_loss.py::test_grad_only_through_student` covers only a 64×2048 float32, token-mean synchronized forward and backward path. Two alternating independent PyTorch/Jittor comparisons on the same RTX 4090 pass the frozen criteria: latency is 2.70× and 2.61× native (limit 3×), peak allocated memory is 0.64× native (limit 2×), loss, metrics and student gradients agree, teacher gradients are absent, and Jittor fallback is zero. An earlier cross-device latency result of 3.07× exceeded the limit and remains a recorded failure. This same-device result credits only this path's L4; it does not extend to other SDAR paths or the full unit row. Raw reports are retained privately. Independent same-card default-beta5 and beta1 comparisons also meet their frozen latency and memory limits; see the [two bounded performance records](../support/evidence/a-sdar-beta5-beta1-20261208.en.md) for exact configurations and scope. This addition does not change aggregate counts. Retained CUDA L1/L2 for 16 importance sampling originals were rechecked per node: values, shapes, dtypes and devices agree for 60 tensors (265 tensor scalars) and 15 metric scalars, with zero candidate fallback. The threshold node uses its separately repaired record; the earlier bool.sum dtype failure is preserved. The file tests only local MockGRPOTrainer/MockAccelerator and metrics, without importing a production vLLM engine. L3/L4 are inapplicable to this node set; this grants no production vLLM, training or performance support. See the [bounded 16-node evidence](../support/evidence/a-importance16-retained-20261208.md). No replay or aggregate count change. Retained original L1/L2 for seven RLSD and nine SDAR nodes were rechecked from saved CUDA tensors and gradients: all 88 tensors satisfy the original frozen tolerances and masks, without replaying passed originals. Each node retains only its recorded bounded L4 or source-backed inapplicability. The old large-input SDAR seq-sum gradient-norm failure remains separate; no complete numerical pass for that large input is granted. See the [16 original nodes and companion-stage boundaries](../support/evidence/a-loss16-retained-20261208.md). Aggregate counts are unchanged.
 
@@ -5824,6 +5824,8 @@ Original task launcher: `run_candidate_cpu_logic.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-cpu-logic-oracle"></a>
@@ -5854,6 +5856,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_cpu_logic.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -5888,6 +5892,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_data_preprocess7.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -5927,6 +5933,8 @@ Original task launcher: `run_oracle_data_preprocess7.sh`. Task-local launcher is
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-full-sft-minimal-candidate-v1-official"></a>
@@ -5954,6 +5962,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -5986,6 +5996,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_full_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6030,6 +6042,8 @@ Original task launcher: `run_candidate_importance.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-importance-oracle"></a>
@@ -6071,6 +6085,8 @@ Original task launcher: `run_oracle_importance.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-lora-sft-minimal-candidate-v1-official"></a>
@@ -6098,6 +6114,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_lora_sft_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -6131,6 +6149,8 @@ Original task launcher: `run_oracle_lora_sft_minimal.sh`. Task-local launcher is
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-messages-host4-candidate-v1-official"></a>
@@ -6162,6 +6182,8 @@ Original task launcher: `run_candidate_messages_host4.sh`. Task-local launcher i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-messages-host4-native-v1-junit"></a>
@@ -6190,6 +6212,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_messages_host4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6221,6 +6245,8 @@ Original task launcher: `run_candidate_multi_teacher.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-multi-teacher-candidate-l2"></a>
@@ -6251,6 +6277,8 @@ Original task launcher: `run_candidate_multi_teacher_l2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-multi-teacher-oracle"></a>
@@ -6278,6 +6306,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_multi_teacher.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6307,6 +6337,8 @@ Original task launcher: `run_oracle_multi_teacher_l2.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-pretrain-minimal-candidate-v1-official"></a>
@@ -6332,6 +6364,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Public reproduction entry; original command is not recoverable, so equivalence is unverified:
 
@@ -6362,6 +6396,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original command not independently recoverable from retained current runner; public reproduction entry only.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Public reproduction entry; original command is not recoverable, so equivalence is unverified:
 
@@ -6397,6 +6433,8 @@ Original task launcher: `run_candidate_pretrain_minimal.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
 ```bash
@@ -6427,6 +6465,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-pretrain-minimal-native-v2-junit"></a>
@@ -6450,6 +6490,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: historical original command and process exit not independently recoverable from retained runner; JUnit/console still retained.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6476,6 +6518,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_pretrain_minimal.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6507,6 +6551,8 @@ Original task launcher: `run_candidate_provider_messages_host3.sh`. Task-local l
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-provider-messages-host3-native-v1-junit"></a>
@@ -6535,6 +6581,8 @@ Original task launcher: `run_oracle_provider_messages_host3.sh`. Task-local laun
 
 Command provenance: original native pytest CLI arguments with private interpreter/source/output roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Native reference JUnit; setup/call/teardown phases not separately encoded by this JUnit. Not a Jittor acceptance claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-build-cuda"></a>
@@ -6562,6 +6610,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6594,6 +6644,8 @@ Original task launcher: `run_candidate_ray_gkd_cpu4.sh`. Task-local launcher is 
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-cuda4"></a>
@@ -6619,6 +6671,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_cuda4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6651,6 +6705,8 @@ Original task launcher: `run_candidate_ray_gkd_cuda4_l2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-cuda4-v2"></a>
@@ -6682,6 +6738,8 @@ Original task launcher: `run_candidate_ray_gkd_cuda4_v2.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-candidate-scheduler-cpu3"></a>
@@ -6711,6 +6769,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_ray_gkd_scheduler_cpu3.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6743,6 +6803,8 @@ Original task launcher: `run_candidate_teacher_topk_cpu4.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-assemble-cpu"></a>
@@ -6769,6 +6831,8 @@ Original task launcher: `run_oracle_ray_gkd_assemble_cpu.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-build-cuda"></a>
@@ -6794,6 +6858,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_ray_gkd_build_cuda.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6827,6 +6893,8 @@ Original task launcher: `run_oracle_ray_gkd_cpu5.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-cuda4"></a>
@@ -6856,6 +6924,8 @@ Original task launcher: `run_oracle_ray_gkd_cuda4.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-cuda4-l2"></a>
@@ -6884,6 +6954,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_ray_gkd_cuda4_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6916,6 +6988,8 @@ Original task launcher: `run_oracle_ray_gkd_scheduler_cpu4.sh`. Task-local launc
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-ray-gkd-oracle-topk-cpu4"></a>
@@ -6944,6 +7018,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_teacher_topk_cpu4.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -6976,6 +7052,8 @@ Original task launcher: `run_candidate_rlhf_loss.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-candidate-l2"></a>
@@ -7007,6 +7085,8 @@ Original task launcher: `run_candidate_rlhf_loss_l2.sh`. Task-local launcher is 
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-oracle"></a>
@@ -7035,6 +7115,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlhf_loss.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7065,6 +7147,8 @@ Original task launcher: `run_oracle_rlhf_loss_l2.sh`. Task-local launcher is not
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlhf-loss-oracle-placement"></a>
@@ -7092,6 +7176,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlhf_loss_placement.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7127,6 +7213,8 @@ Original task launcher: `run_candidate_rlsd.sh`. Task-local launcher is not incl
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-candidate-l2"></a>
@@ -7161,6 +7249,8 @@ Original task launcher: `run_candidate_rlsd_l2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-oracle"></a>
@@ -7193,6 +7283,8 @@ Original task launcher: `run_oracle_rlsd.sh`. Task-local launcher is not include
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-rlsd-oracle-l2"></a>
@@ -7224,6 +7316,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_rlsd_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7260,6 +7354,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_sdar.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7299,6 +7395,8 @@ Original task launcher: `run_candidate_sdar_l2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-candidate-l2-v2"></a>
@@ -7335,6 +7433,8 @@ Original task launcher: `run_candidate_sdar_l2_v2.sh`. Task-local launcher is no
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-oracle"></a>
@@ -7368,6 +7468,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_sdar.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7403,6 +7505,8 @@ Original task launcher: `run_oracle_sdar_l2.sh`. Task-local launcher is not incl
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-sdar-oracle-l2-v2"></a>
@@ -7437,6 +7541,8 @@ Original task launcher: `run_oracle_sdar_l2_v2.sh`. Task-local launcher is not i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-candidate"></a>
@@ -7466,6 +7572,8 @@ Original task launcher: `run_candidate_teacher_advantage.sh`. Task-local launche
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-oracle"></a>
@@ -7493,6 +7601,8 @@ Original task launcher: `run_oracle_teacher_advantage.sh`. Task-local launcher i
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-teacher-advantage-oracle-l2"></a>
@@ -7519,6 +7629,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_oracle_teacher_advantage_l2.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7548,6 +7660,8 @@ Original task launcher: `run_candidate_transformers_engine.sh`. Task-local launc
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-candidate-v2"></a>
@@ -7576,6 +7690,8 @@ Original task launcher: `run_candidate_transformers_engine_v2.sh`. Task-local la
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-candidate-v3"></a>
@@ -7603,6 +7719,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_transformers_engine_v3.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7633,6 +7751,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_candidate_transformers_engine_v5.sh`. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
+
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
 
 Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):
 
@@ -7668,6 +7788,8 @@ Original task launcher: `run_oracle_transformers_engine.sh`. Task-local launcher
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-transformers-engine-oracle-placement-v2"></a>
@@ -7696,6 +7818,8 @@ Original task launcher: `run_oracle_transformers_engine_placement_v2.sh`. Task-l
 
 Command provenance: original CLI arguments with private interpreter/output/wrapper roots represented by variables; shell stdout redirection omitted.
 
+Run boundary: Original official pytest only; companion numerical/performance audits are separate. A passing node is not automatically accepted at all L1-L4 levels.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-gptq-native-original"></a>
@@ -7721,6 +7845,8 @@ $ORACLE_PY -m pytest -q -s -p gptq_template_native_resolver "$SWIFT/tests/llm/te
 Original task launcher: `task-local GPU wrapper (unpublished)`. Task-local launcher is not included in this public repository.
 
 Command provenance: Original unchanged pytest assertion passed through a private exact-model resolver; interpreter and output paths are withheld.
+
+Run boundary: Independent native CUDA official original for the exact pinned Qwen2.5-3B GPTQ model; candidate L1 is separate and L2/L4 remain open.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7754,6 +7880,8 @@ Original task launcher: `task-local GPU wrapper (unpublished)`. Task-local launc
 
 Command provenance: Original unchanged pytest assertion passed on the delivered personal Jittor source repair; interpreter, asset resolver and output paths are withheld.
 
+Run boundary: L1 for this one original: 252 quantized CUDA layers, all 74 parameters and 1117 buffers on cuda:0, four replies matched the independent native original, and five fallback checks stayed zero. Numerical logits L2 and synchronized L4 remain open.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-find-sub-module-no-build-failure"></a>
@@ -7780,6 +7908,8 @@ Original task launcher: `run_missing_jittor_no_build.sh`. Task-local launcher is
 
 Command provenance: original CLI arguments with private interpreter and output roots represented by variables; exited before official node collection.
 
+Run boundary: Failed pre-collection attempt retained; zero selected nodes and zero coverage credit.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-find-sub-module-native-cpu"></a>
@@ -7801,6 +7931,8 @@ Original command cannot be independently recovered from the retained runner.
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: original CLI not independently recoverable from the retained native receipt.
+
+Run boundary: Independent native original CPU assertion; matching pinned StructBERT checkpoint. Original CLI and launcher cannot be independently recovered from the retained receipt.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7830,6 +7962,8 @@ Original task launcher: `run_official_cpu_compute_gpu_alloc_20261206.sbatch`. Ta
 
 Command provenance: original CLI arguments with private interpreter and output roots represented by variables.
 
+Run boundary: Original official CPU assertion only. Same pinned StructBERT model and checkpoint on both sides; Jittor model parameters observed on CPU. GPU allocation for the candidate is not CUDA computation. No independent numerical L2 or performance L4 claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-topk4-torch-cuda-20261208"></a>
@@ -7858,6 +7992,8 @@ PYTHONPATH="$PWD/tools" C_GPU_PLACEMENT_TRACE="$EVIDENCE/trace.jsonl" "$PY" tool
 Original task launcher: `tools/unit_topk4_cuda/run_gpu_fixture.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Published device fixture; controlled backend environment and output directory supplied by caller..
+
+Run boundary: CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7890,6 +8026,8 @@ Original task launcher: `tools/unit_topk4_cuda/run_gpu_fixture.py`. Task-local l
 
 Command provenance: Published device fixture; controlled backend environment and output directory supplied by caller..
 
+Run boundary: CUDA output-device configuration: unchanged original test file/assertions, helper device argument CPU -> CUDA. Helper assembles on CPU then transfers outputs to CUDA; not GPU-only assembly or a performance claim. L1/L2 passed; L3/L4 not applicable.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-swift-forward4-shared-init-torch-cuda-20261208"></a>
@@ -7918,6 +8056,8 @@ PYTHONPATH="$PWD/tools:$PYTHONPATH" C_GPU_SHARED_INITIALIZATION_MODE=capture C_G
 Original task launcher: `tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository..
+
+Run boundary: Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -7950,6 +8090,8 @@ Original task launcher: `tools/unit_swift_forward4_cuda_l2/run_gpu_fixture.py`. 
 
 Command provenance: Published fixture; invoke once per listed node in a fresh process with fixed backend environment and immutable shared initialization. Tool path normalized to the public repository..
 
+Run boundary: Explicit CUDA placement and shared native trainable initialization preserve original source/model/precision/algorithm/assertions. Four L1/L2 passes: 24 operand pairs, rtol1e-5/atol1e-8, maxabs7.152557373046875e-7, candidate fallback zero. No RNG-sequence identity, default-pin, L3 or L4 claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-math15b-original-torch-20261209"></a>
@@ -7976,6 +8118,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
 
+Run boundary: Original 252416.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-math15b-original-jittor-20261209"></a>
@@ -8001,6 +8145,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
+
+Run boundary: Original 252421.0: one RTX4090; exact Math1.5B revision, BF16, Transformers4.56.2; original two-template equality and independent Native output parity pass (2x51 input, 2x128 generated tokens). L3/L4 source-inapplicable; no default-pin or internal-logit certification.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8031,6 +8177,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual selected original arguments with normalized roots; unpublished read-only return observer and retained frozen input bridge. Recorded isolated CUDA runtime required..
 
+Run boundary: 253395.0: complete3loss/12metric L2 against completed independent Native253361.0 component; Native later launcher preflight failed and remains failed. Inputs exactly match retained oracle; float32 atol=rtol1e-5, maximum absolute error0, fallback0. Old original L1 reused; no new level-count duplication, backward, performance or default-pin certification. See support/evidence/a-sdar-two-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-qwen3-4b-original-torch-20261210"></a>
@@ -8057,6 +8205,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
 
+Run boundary: Original 253416.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-qwen3-4b-original-jittor-20261210"></a>
@@ -8082,6 +8232,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots. Unpublished task-local setup binds original __main__ imports and resolves SHA-verified immutable model assets. Recorded isolated runtime required..
+
+Run boundary: Original 253434.0: oneRTX4090; exactQwen3-4B revision, BF16, Transformers4.56.2; fouractualcalls and originalSwift/Jinja equality pass. L1 only; allencodedinputs match Native, secondreply wordingdiffers after45generatedtokens. Numerical/taskquality L2 pending, not an automatic numericalfailure. L3/L4 sourceN/A; no defaultpin or visualsupport certification. See support/evidence/a-qwen3-4b-template-l1-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8110,6 +8262,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
+
+Run boundary: 253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8141,6 +8295,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
 
+Run boundary: 253671.0 singleRTX4090; three original cases pass. Missing actual3loss/12metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-three-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-sdar-beta-modes-returns-torch-cuda-20261210"></a>
@@ -8168,6 +8324,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: Not recoverable. Task-local launcher is not included in this public repository.
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
+
+Run boundary: 253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8199,6 +8357,8 @@ Original task launcher: Not recoverable. Task-local launcher is not included in 
 
 Command provenance: Original selected pytest arguments with normalized roots; task-local read-only return observer and unchanged retained frozen-input bridge; isolated runtime required..
 
+Run boundary: 253799.0 singleRTX4090; three original cases pass. Missing actual5loss/20metrics match under existing float32 atol=rtol1e-5, maxabs0, actual retained inputs matched, candidatefallback0. Existing node/level counts unchanged; no new L4 or fullnode/defaultpin certification. See support/evidence/a-sdar-beta-modes-return-metrics-20261210.json.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-b-cls-align-native-original-20261211"></a>
@@ -8224,6 +8384,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not included in this public repository.
 
 Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
+
+Run boundary: Reused complete original 253452.0 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8253,6 +8415,8 @@ Original task launcher: `$LOCAL_SLURM_SCRIPT`. Task-local launcher is not includ
 
 Command provenance: Normalized actual private entry CLI; wrapper calls unchanged pinned pytest.main. Exact asset routing and read-only metadata/parameter observations require the recorded task environment; no public reproduction command is asserted..
 
+Run boundary: Reused complete original 254195.2 on1RTX4090; no duplicate L1 count. Candidate is unpublished3305/C617. See support/evidence/b-cls-alignment-original-l1-20261211.json for separate scoped L3 composite; numericalL2, resume and default install are not granted.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-c-pt-original-matched-l2-258905"></a>
@@ -8280,6 +8444,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `release-route-gpu.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified..
+
+Run boundary: Step 258905.3, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8309,6 +8475,8 @@ Original task launcher: `release-route-gpu.sbatch`. Task-local launcher is not i
 
 Command provenance: Exact archived pytest CLI retained with private interpreter/source/evidence roots represented by variables. Existing generic public runner pins the older core recipe and is not certified for this new runtime binding; it does not reproduce private matched-training/exact-assets collectors. No public reproduction command for this acceptance is currently certified..
 
+Run boundary: Step 258905.4, one RTX 4090, cuda:0, dirty source 702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208. Complete unchanged official call and two matched training/optimizer updates pass independent numerical L2 and raw-array L3 audit; all 12 actual prefill/decode calls pass. L4 is source-inapplicable. Existing L1 and L3 counts are not duplicated; only L2 gains this node. Original JUnit does not separately encode setup/teardown phases. No default-installation, full-library or performance claim. Raw archive SHA256 25438974b0c8f7b2610d794eedd59ee214273d211471ae63a0d5d902ac41eac3; 248 manifest files verified. Historical independent Native references remain unchanged. Tested_GPU_bundle=702c3349906152bc298a8ae4faec1bdc41bfffcc424593b710f52de896a4f208; release_candidate_bundle=0be95b8f41cbafc5fed999cb5fc7e452f069267ccccf0d17c368e8c5be8793ae. The published core_commit binds release_candidate0be through the recorded existing-disabled0 AST equivalence; Job258905 executed702, not0be. The only additional change is a CPU test fixture with unchanged assertions.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-f-omni-audio-native-260902"></a>
@@ -8335,6 +8503,8 @@ Original task launcher: `run_qwen2p5_omni_audio_native_exact_shared_deps_v2.sbat
 
 Command provenance: Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command..
 
+Run boundary: Independent native original L1: numeric Slurm Step 260902.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22422848000 bytes. Isolated qwen-omni-utils 0.0.9 dependency; no Jittor acceptance credit from this native reference.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-f-omni-audio-jittor-261041"></a>
@@ -8360,6 +8530,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_qwen2p5_omni_audio_jittor_transpose_fix.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact private Slurm launcher invoked this task-local Python wrapper; wrapper used pytest.main -q -s with unchanged pinned official node and JUnit output. Private interpreter/source/evidence roots are represented by variables. The unpublished wrapper and media fixture are required; this redacted command is not a certified public reproduction command..
+
+Run boundary: Jittor original L2: numeric Slurm Step 261041.0, one RTX 4090. Original 128-token audio test passed 1/1 with unchanged response == response2. Native and Jittor executions are distinct. Peak allocated memory 22416923136 bytes. Task-private one-operation audio-pool transpose compatibility fix; earlier 260927.0 host-memory/shape failure retained privately. This certifies only the exact source, asset, input and runtime. L3 training and L4 performance are inapplicable to this original assertion; no default-installation or full-library claim.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8389,6 +8561,8 @@ timeout --signal=TERM --kill-after=30s 300s srun --job-name=c-streaming4-native-
 Original task launcher: `streaming2rank.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified..
+
+Run boundary: Step 261025.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8421,6 +8595,8 @@ Original task launcher: `streaming2rank.sbatch`. Task-local launcher is not incl
 
 Command provenance: Exact archived Slurm/rank entry retained with private path roots represented by variables. The unpublished rank wrapper invokes pytest.main on the unchanged original TestStreamingDatasetMultiTeacherRouting class with -q -ra -s -p c_streaming_nccl_observer and rank-local JUnit. The candidate first performs stdlib raw device preflight via -I -S, then executes the original runner. No public reproduction command is certified..
 
+Run boundary: Step 262370.1; two ranks on two distinct physical RTX4090 GPUs, each visible as cuda:0. Four unique original nodes;4passed/40original barriers per rank (8,8,8,16), not8unique nodes. Native261025.1 is reused without rerun. Candidate262370.1 has zero fallback, exact per-rank NO_BUILD caches, CUDA int32[1] barrier markers with actual post-sync sum[1], original-source hashes and unchanged assertions. L1 functional NCCL/original assertions only; no additional numerical L2, training L3 or performance L4. Candidate CUDA12.2/NCCL2.18.3; Native Torch2.11.0+cu130/NCCL2.28.9. Bounded Socket path: NCCL_P2P_DISABLE=1, NCCL_IB_DISABLE=1, NCCL_SHM_DISABLE=1; no default SHM or full-library support claim. Candidate entry uses supported JT_MPI=0, Slurm allow-task-sharing, a private project cwd/root and unmodified find_spec(vllm)==None. No core source change; core bb35b7f56d9d3bbc18c0c55988281c4b8f7b1721. Archive05cfe54eae7fc27f6d786502c25e51b91df2144a7ea2ee1da09b8da2100559df;42files verified. Historical failures and CPU63 passes remain; move these4 existing accepted IDs from host to CUDA without increasing unique coverage.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-e-ernie-jittor-original-262373"></a>
@@ -8448,6 +8624,8 @@ timeout --signal=TERM --kill-after=15s 25m "$CANDIDATE_PY" "$E_PRIVATE/ernie_jit
 Original task launcher: `ernie_jittor_candidate.py`. Task-local launcher is not included in this public repository.
 
 Command provenance: Original ff512877 pytest node and assertion on one RTX 4090; exact-ID 13-file model resolver and fixed 4b92 runtime. Private wrapper and raw logs are retained outside the repository..
+
+Run boundary: Job/Step 262373/262373.0 on cscg-qh04, one physical RTX 4090 GPU-3c43713b-3ee9-956f-d6cd-95e55d2cdfea (physical1, cgroup-visible0), original one-case JUnit passed, Jittor CUDA fallback 0, sampled peak 1584 MiB, terminal Job and Step COMPLETED 0:0. Independent native original Step248023.0 passed on the same physical GPU; original Swift/Jinja response-equality assertion is the source-required functional comparison. No independent numerical L2 or speed claim. Detailed scope and preserved first failure: [中文证据](../support/evidence/e-ernie-official-cuda-20261214.md) / [English evidence](../support/evidence/e-ernie-official-cuda-20261214.en.md).
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8477,6 +8655,8 @@ Original task launcher: `run_nemo_supported_official_v4_20261214.sh`. Task-local
 
 Command provenance: Original pytest node with exact checkpoint resolver and readonly model/input/device metadata plugin; public torch_sdpa profile. Raw private launcher and evidence are retained..
 
+Run boundary: Step262933.0 on qh07,oneRTX4090,COMPLETED0:0. Original default/Jinja max_tokens512 assertion passes. Same-allocation L4 uses2warmups/5measurements perpath:latency ratios2.239344938/2.245033817<=3;peak ratios0.999135975<=2,all replies match Native.324FP16 CUDA parameters and6original build metadata files perCandidate process verified,fallback0. Existing last-position[1,256000]bounded-prefill L2 is reused,not recollected. Source1753 broadQA is not allgreen;no default installation/Core-main certification or whole-node publication claim.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-embedding-original-torch-20261216"></a>
@@ -8502,6 +8682,8 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_embedding_native_original_20261215.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original pytest arguments with normalized roots; task-local SHA-verified asset resolver and read-only training/checkpoint observer; isolated recorded runtime required..
+
+Run boundary: Original267216.0: oneRTX4090; Native-only full437microsteps/110updates/22checkpoint readbacks,392optimizer counters exact at each save, actualBF16Flash forward/backward. Candidate original,L2/L4 pending; no default-runtime or whole-node credit.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
@@ -8531,6 +8713,8 @@ Original task launcher: `run_embedding_candidate_original_v3_20261216.sbatch`. T
 
 Command provenance: Actual unchanged original pytest with SHA-frozen assets and readonly checkpoint/physicalCUDA observer; pristine public cuda9896a644 but isolated task-local bootstrap,not a default-installation claim..
 
+Run boundary: Original269015.0 on qh17/oneRTX4090 completes437microsteps,110updates,22fully-read checkpoints and all392optimizer counters at every original save;392FP32 adapter tensors change everycheckpoint,realBF16Flash forward/backward,fallback0. Native267216.0 reused. L1/L3only;L2/L4 remain open. Cold timing/allocator peaks are scheduling-only;existing one-thread DataLoader warning retained. Public source9896a644;no production patch or whole-node/default-installation credit.
+
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 
 <a id="execution-a-modernbert-original-jittor-20261216"></a>
@@ -8558,6 +8742,92 @@ Original CLI (path roots substituted; stdout redirection omitted):
 Original task launcher: `run_modernbert_candidate_original_v7_20261216.sbatch`. Task-local launcher is not included in this public repository.
 
 Command provenance: Actual original invocation with isolated runtime and read-only evidence observer. CUDA 9896a644 plus the linked bundled FlashAttention publication patch..
+
+Run boundary: 269473.0, one RTX 4090. Original SDPA training and inference complete, 990 microsteps, 248 Trainer updates, five checkpoint readbacks and 20 CUDA inference samples, framework fallback zero. Native263929.0 reused. L1/L3 only.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-pt-mllm-native-20261223"></a>
+
+### Independent PyTorch · astra3-pt-mllm-native-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_pt.py::test_mllm`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_pt.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-pt40full513 single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The exact original official pytest node passed end-to-end on the original ff512877 test source. Native PyTorch 2.11.0+cu130; the single-GPU wrapper only records public fields and resolves the exact cached model and datasets..
+
+Run boundary: Full exact original pytest node; original source and assertions unchanged.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-qwen-vl-native-20261223"></a>
+
+### Independent PyTorch · astra3-qwen-vl-native-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/test_align/test_template/test_vision.py::test_qwen_vl`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/test_align/test_template/test_vision.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-qvfontn single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The exact original official pytest node passed end-to-end on the original ff512877 test source. Native PyTorch 2.11.0+cu130; the single-GPU wrapper only records public fields and resolves the exact cached model and datasets..
+
+Run boundary: Full exact original pytest node; original source and assertions unchanged.
+
+Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
+
+<a id="execution-astra3-streaming16-reused-train-20261223"></a>
+
+### Independent PyTorch · astra3-streaming16-reused-train-20261223
+
+| Device | Selected | Pass | Fail | Skip | Collection errors | Exit | Fallback |
+|---|---:|---:|---:|---:|---:|---:|---|
+| CUDA · NVIDIA GeForce RTX 4090 | 1 | 1 | 0 | 0 | 0 | 0 | Not instrumented |
+
+Software: Swift 4.5.2; native PyTorch 2.11.0+cu130; [Swift source](https://github.com/modelscope/ms-swift/commit/ff5128777dd3dc5538f1a95fbcc29442c327d7d2).
+
+Complete collected official node IDs:
+
+- [`tests/train/test_sft.py::test_mllm_streaming`](https://github.com/modelscope/ms-swift/blob/ff5128777dd3dc5538f1a95fbcc29442c327d7d2/tests/train/test_sft.py)
+
+Original CLI (path roots substituted; stdout redirection omitted):
+
+```bash
+"$ORACLE_PY" -uB "$LOCAL_WRAPPER/run.py"
+```
+
+Original task launcher: `astra3-stream16verify single-GPU wrapper`. Task-local launcher is not included in this public repository.
+
+Command provenance: The original pytest body passed on the exact ff512877 test source. This staged check reused the verified checkpoint-16 produced by the same test in a prior single-GPU run, then ran the unchanged upstream InferArguments/infer_main statement inside pytest; the full node was not retrained in this second process..
+
+Run boundary: Staged validation: the same official node’s 16-step training and merge were completed and verified in the earlier single-GPU phase. This pytest hook reused that checkpoint-16, then ran the unchanged official test body’s complete infer_main call and passed. This is not an uninterrupted training-to-inference run in one process.
 
 Level boundary: original official pytest outcome only. Numerical parity and performance are separately recorded below; the full unit-test row is not accepted.
 

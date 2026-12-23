@@ -26,9 +26,9 @@ FAILURE_ZH = {
 
 def load_records():
     data = json.loads((ROOT / 'support/public-unit-executions.json').read_text())
-    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 93:
+    if data.get('schema_version') != 1 or len(data.get('batches', [])) != 96:
         raise ValueError('Unexpected official execution inventory')
-    if len({row['id'] for row in data['batches']}) != 93:
+    if len({row['id'] for row in data['batches']}) != 96:
         raise ValueError('Duplicate public execution anchor')
     allowed = {'id', 'backend', 'device', 'hardware', 'nodes', 'node_outcomes',
                'selected_count', 'passed', 'failed', 'skipped', 'exit_code',
@@ -120,6 +120,11 @@ def execution_lines(english):
             '现存运行器不能独立还原历史原命令及进程退出码；JUnit/控制台原件仍仓外保留' if row['id'].endswith('junit') else
             '现存运行器不能独立还原历史原命令；此处仅列仓内复现入口')
         lines += [('Command provenance: ' if english else '命令来源：') + command_state + '.', '']
+        note = row['level_note']
+        if isinstance(note, dict):
+            note = note['en' if english else 'zh']
+        if note:
+            lines += [('Run boundary: ' if english else '阶段边界：') + note, '']
         if row['public_reproduction_command']:
             lines += [('Repository reproduction entry (different from the unpublished wrapper; resolver/observer behavior is not reproduced):' if english else '仓内复现入口（不同于未发布的包装器；不复现其 resolver/observer 行为）：') if row['wrapper_unpublished'] else
                       ('Public reproduction entry; original command is not recoverable, so equivalence is unverified:' if english else '公开复现入口；原命令未能还原，等价性待核：'), '',
