@@ -649,6 +649,14 @@
       {
         "nodeid": "tests/test_align/test_template/test_llm.py::test_skywork_o1",
         "evidence": "support/evidence/a-astra2-skywork-o1-20261221.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_vllm_vlm.py::test_deepseek_ocr",
+        "evidence": "support/evidence/cuda-unit-300951.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
+        "evidence": "support/evidence/cuda-unit-301155.md"
       }
     ],
     "additional_cuda_l2": [

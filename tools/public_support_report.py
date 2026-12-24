@@ -896,6 +896,8 @@ def unit_lines(registry,lock,english):
               + '](../support/evidence/' + review + ')', '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
+        if english and evidence.startswith('support/evidence/cuda-unit-'):
+            evidence = evidence.removesuffix('.md') + '.en.md'
         if english and evidence in {
             'support/evidence/a-lmdeploy-20261218.md',
             'support/evidence/g-astra2-qwen2-5-vl-20261218.md',
