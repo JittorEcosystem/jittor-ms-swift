@@ -312,6 +312,8 @@ def inputs():
         seen_host.add(node)
         stem = ('support/evidence/host-template-batch-1225' if batch else
                 'support/evidence/host-unit-' + step.split('.')[0])
+        if batch and record['evidence'] == 'support/evidence/host-batch-' + step[5:] + '.md':
+            stem = record['evidence'].removesuffix('.md')
         for suffix in ('.md', '.en.md'):
             text = (ROOT / (stem + suffix)).read_text()
             if batch:

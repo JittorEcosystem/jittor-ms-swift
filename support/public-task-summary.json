@@ -972,6 +972,11 @@
         "nodeid": "tests/test_align/test_template/test_template.py::test_preserve_thinking",
         "run": "host-3f8df5296984",
         "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/general/test_model.py::test_modelscope_hub",
+        "run": "host-c36d2322f149",
+        "evidence": "support/evidence/host-batch-c36d2322f149.md"
       }
     ]
   },
