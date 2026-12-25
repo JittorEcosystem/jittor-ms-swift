@@ -859,7 +859,15 @@ def unit_lines(registry,lock,english):
             native, candidate = paired_steps[stem]
             result = f'{passed} · `{native}` → `{candidate}`'
 
-        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} | {result} |')
+        functional = passed
+        if stem == 'e-astra3-minicpm4-profile-20261217':
+            data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+            control = data['paired_native_functional']
+            if (control['template_sha256'] != data['template_sha256']
+                    or control['original_assertions'] != 'passed' or control['allocated_gpu_count'] != 1):
+                raise ValueError('Review MiniCPM4 native control')
+            functional += f" · PyTorch `{control['step']}`"
+        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {functional} | {result} |')
     lines += ['', ('A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.'
                    if english else '破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。')]
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'

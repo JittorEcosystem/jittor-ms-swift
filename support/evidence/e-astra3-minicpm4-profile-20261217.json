@@ -47,5 +47,20 @@
       "memory.csv": "408ffeb90e2796684336a0830d635ee2124c9ecb3a524d25211c7278b727d238",
       "step": "0ff60ed40e41453571425ae9632bd9f5a2529ca58a7037729445fd431d9247df"
     }
+  },
+  "paired_native_functional": {
+    "step": "304635.0",
+    "allocated_gpu_count": 1,
+    "device": "NVIDIA GeForce RTX 4090",
+    "template_sha256": "aa400a667d2a4d5770842eec2e36993d1a06033c6d44c9745603ed5b2923a85a",
+    "original_assertions": "passed",
+    "responses": 4,
+    "numerical_credit": false,
+    "pinned_credit": false,
+    "sha256": {
+      "junit.xml": "b287f88a5ecd42028245ff4bcddb8db75baddc235d96c859c8b4a140d59d19c1",
+      "responses.jsonl": "d96b749008ce757ba767cdd3491d0ce923ef99c1dab459e19bc0fc7d2b667588",
+      "receipt.json": "fab3e05abd0854d13a0731c7528cd04a7e44c5198d0cf14a26a818b90fca7835"
+    }
   }
 }
