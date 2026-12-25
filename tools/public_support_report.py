@@ -289,7 +289,7 @@ def inputs():
     titles={task['id']:task['title'] for task in discovered[1:]}
     if registry.get('schema_version')!=1 or set(registry['tasks'])!=set(titles):
         raise ValueError('Public task registry differs from official task order')
-    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_cuda_l1','additional_cuda_l2','additional_cuda_l4'}:
+    if registry['unit_tests']['status']!='partial' or set(registry['unit_tests'])!={'status','categories','additional_host_l1','additional_cuda_l1','additional_cuda_l2','additional_cuda_l4'}:
         raise ValueError('Invalid official unit inventory')
     batches = load_records()['batches']
     existing_cuda = {
@@ -298,6 +298,20 @@ def inputs():
         for outcome in batch['node_outcomes'] if outcome['call'] == 'passed'
     }
     pinned_sources = set(json.loads((ROOT / 'upstream/snapshot/source-tree.json').read_text()))
+    seen_host = set()
+    for record in registry['unit_tests']['additional_host_l1']:
+        node = record['nodeid']
+        step = record['step']
+        if (node in seen_host or node.split('::')[0] not in pinned_sources or
+                not re.fullmatch(r'tests/[\w/]+[.]py::test_\w+', node) or
+                not re.fullmatch(r'[0-9]+[.]0', step)):
+            raise ValueError('Invalid or duplicate host node: ' + node)
+        seen_host.add(node)
+        stem = 'support/evidence/host-unit-' + step.split('.')[0]
+        for suffix in ('.md', '.en.md'):
+            text = (ROOT / (stem + suffix)).read_text()
+            if record['evidence'] != stem + '.md' or node not in text or step not in text:
+                raise ValueError('Host evidence mismatch: ' + node)
     for record in registry['unit_tests']['additional_cuda_l1']:
         if set(record) != {'nodeid', 'evidence'}:
             raise ValueError('Invalid supplemental CUDA unit record')
@@ -472,6 +486,10 @@ def support(registry,titles,lock,english):
     overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
                else f"完整验收合计 {complete}/{accepted['collected']} 项")
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
+    for row in registry['unit_tests']['additional_host_l1']:
+        name = row['nodeid'].split('::')[-1]
+        label = 'Host L1 passed' if english else '主机 L1 通过'
+        cuda_cell += f'<br>[{name} · {label}]({validation}#host-{name})'
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     count = len(repaired_templates(lock))
@@ -894,6 +912,13 @@ def unit_lines(registry,lock,english):
     review = 'unit-review-20261206.en.md' if english else 'unit-review-20261206.md'
     lines += ['', '[' + ('December 6 review and additional CUDA nodes' if english else '12 月 6 日复核与新增 CUDA 节点')
               + '](../support/evidence/' + review + ')', '']
+    for row in unit['additional_host_l1']:
+        name = row['nodeid'].split('::')[-1]
+        evidence = row['evidence'].removesuffix('.md') + ('.en.md' if english else '.md')
+        label = ('Host L1 passed. Native comparison pending.' if english
+                 else '主机 L1 通过，独立原生对照待补。')
+        lines += [f'<a id="host-{name}"></a>', '',
+                  f"[`{row['nodeid']}`](../{evidence}) · {row['step']} · {label}", '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
         if english and evidence.startswith('support/evidence/cuda-unit-'):

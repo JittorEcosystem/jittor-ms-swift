@@ -906,6 +906,13 @@
         "nodeid": "tests/test_align/test_template/test_vision.py::test_mistral_2512",
         "evidence": "support/evidence/b-astra2-ministral-instruct-l4-20261223.md"
       }
+    ],
+    "additional_host_l1": [
+      {
+        "nodeid": "tests/general/test_dataset.py::test_dataset_info",
+        "step": "303483.0",
+        "evidence": "support/evidence/host-unit-303483.md"
+      }
     ]
   },
   "tasks": {

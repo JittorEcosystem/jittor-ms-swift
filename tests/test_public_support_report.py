@@ -78,6 +78,8 @@ def test_official_unit_counts_do_not_include_example_configurations():
         _, task_cell, cuda_cell, *_ = unit_row.split('|')
         assert 'CPU /' not in task_cell
         assert ('CPU / host fully accepted: 108' if english else 'CPU / 主机完整验收 108 项') in cuda_cell
+        assert '#host-test_dataset_info' in cuda_cell
+        assert '303483.0' in first and 'host-unit-303483' in first
         assert '173/634' in cuda_cell
         assert f'L1 {l1} · L2 123 · L3 7 · L4 33' in cuda_cell
         assert '281/634' in cuda_cell
