@@ -998,6 +998,11 @@
         "nodeid": "tests/general/test_template.py::test_template",
         "run": "host-ec72f231844e",
         "evidence": "support/evidence/host-batch-ec72f231844e.md"
+      },
+      {
+        "nodeid": "tests/general/test_template.py::test_llm_dataset_map",
+        "run": "host-df65e72080f1",
+        "evidence": "support/evidence/host-batch-df65e72080f1.md"
       }
     ]
   },
