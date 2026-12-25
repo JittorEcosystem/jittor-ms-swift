@@ -237,7 +237,7 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 <a id="host-test_dataset_info"></a>
 
-[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host L1 passed. Native comparison pending.
+[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host L1 passed on both backends. Output comparison pending.
 
 <a id="host-test_deepseek_v4_flash_thinking"></a>
 

@@ -911,6 +911,7 @@
       {
         "nodeid": "tests/general/test_dataset.py::test_dataset_info",
         "step": "303483.0",
+        "native_junit_sha256": "19bd8535bdd0fa33981414d003853307fcf0834e3eb27d5e5bbb22df05afd9b3",
         "evidence": "support/evidence/host-unit-303483.md"
       },
       {

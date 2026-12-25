@@ -237,7 +237,7 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 <a id="host-test_dataset_info"></a>
 
-[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.md) · 303483.0 · 主机 L1 通过，独立原生对照待补。
+[`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.md) · 303483.0 · 主机 L1 两端均通过，尚未逐条比对输出。
 
 <a id="host-test_deepseek_v4_flash_thinking"></a>
 

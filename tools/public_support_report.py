@@ -303,7 +303,12 @@ def inputs():
         node = record['nodeid']
         batch = 'run' in record
         step = record['run' if batch else 'step']
-        if set(record) != {'nodeid', 'evidence', 'run' if batch else 'step'}:
+        fields = {'nodeid', 'evidence', 'run' if batch else 'step'}
+        if not batch and 'native_junit_sha256' in record:
+            fields.add('native_junit_sha256')
+            if not re.fullmatch(r'[0-9a-f]{64}', record['native_junit_sha256']):
+                raise ValueError('Invalid native JUnit digest: ' + node)
+        if set(record) != fields:
             raise ValueError('Invalid host receipt')
         if (node in seen_host or node.split('::')[0] not in pinned_sources or
                 not re.fullmatch(r'tests/[\w/]+[.]py::test_\w+', node) or
@@ -320,6 +325,8 @@ def inputs():
                 section = text.partition('## ' + step + '\n')[2].split('\n## ')[0]
                 if f'`{node}`' not in section or not re.search(r'JUnit SHA256 `' + step[5:] + r'[0-9a-f]{52}`', section):
                     raise ValueError('Mismatched host batch: ' + node)
+            if 'native_junit_sha256' in record and f"| PyTorch junit.xml | `{record['native_junit_sha256']}` |" not in text:
+                raise ValueError('Missing native JUnit evidence: ' + node)
             if record['evidence'] != stem + '.md' or node not in text or step not in text:
                 raise ValueError('Host evidence mismatch: ' + node)
     for record in registry['unit_tests']['additional_cuda_l1']:
@@ -928,6 +935,9 @@ def unit_lines(registry,lock,english):
         evidence = row['evidence'].removesuffix('.md') + ('.en.md' if english else '.md')
         label = ('Host L1 passed. Native comparison pending.' if english
                  else '主机 L1 通过，独立原生对照待补。')
+        if 'native_junit_sha256' in row:
+            label = ('Host L1 passed on both backends. Output comparison pending.' if english
+                     else '主机 L1 两端均通过，尚未逐条比对输出。')
         lines += [f'<a id="host-{name}"></a>', '',
                   f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
     for record in unit['additional_cuda_l1']:
