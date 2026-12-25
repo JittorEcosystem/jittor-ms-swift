@@ -912,6 +912,66 @@
         "nodeid": "tests/general/test_dataset.py::test_dataset_info",
         "step": "303483.0",
         "evidence": "support/evidence/host-unit-303483.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_thinking",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_reasoning_effort",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_generation_prompt",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_chat_mode",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_keeps_history_thinking",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_parallel_tool_calls",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_is_text_only",
+        "run": "host-b41a06ac46d7",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_template.py::test_deepseek_v2_5",
+        "run": "host-ac1391a6e63a",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_template.py::test_qwen2_5_math_reward",
+        "run": "host-ac1391a6e63a",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_template.py::test_deepseek_v3_1",
+        "run": "host-ac1391a6e63a",
+        "evidence": "support/evidence/host-template-batch-1225.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_template/test_template.py::test_preserve_thinking",
+        "run": "host-3f8df5296984",
+        "evidence": "support/evidence/host-template-batch-1225.md"
       }
     ]
   },

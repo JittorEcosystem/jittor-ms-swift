@@ -301,15 +301,23 @@ def inputs():
     seen_host = set()
     for record in registry['unit_tests']['additional_host_l1']:
         node = record['nodeid']
-        step = record['step']
+        batch = 'run' in record
+        step = record['run' if batch else 'step']
+        if set(record) != {'nodeid', 'evidence', 'run' if batch else 'step'}:
+            raise ValueError('Invalid host receipt')
         if (node in seen_host or node.split('::')[0] not in pinned_sources or
                 not re.fullmatch(r'tests/[\w/]+[.]py::test_\w+', node) or
-                not re.fullmatch(r'[0-9]+[.]0', step)):
+                not re.fullmatch(r'host-[a-f0-9]{12}' if batch else r'[0-9]+[.]0', step)):
             raise ValueError('Invalid or duplicate host node: ' + node)
         seen_host.add(node)
-        stem = 'support/evidence/host-unit-' + step.split('.')[0]
+        stem = ('support/evidence/host-template-batch-1225' if batch else
+                'support/evidence/host-unit-' + step.split('.')[0])
         for suffix in ('.md', '.en.md'):
             text = (ROOT / (stem + suffix)).read_text()
+            if batch:
+                section = text.partition('## ' + step + '\n')[2].split('\n## ')[0]
+                if f'`{node}`' not in section or not re.search(r'JUnit SHA256 `' + step[5:] + r'[0-9a-f]{52}`', section):
+                    raise ValueError('Mismatched host batch: ' + node)
             if record['evidence'] != stem + '.md' or node not in text or step not in text:
                 raise ValueError('Host evidence mismatch: ' + node)
     for record in registry['unit_tests']['additional_cuda_l1']:
@@ -486,10 +494,11 @@ def support(registry,titles,lock,english):
     overall = (f"Fully accepted {complete}/{accepted['collected']} (all devices)" if english
                else f"完整验收合计 {complete}/{accepted['collected']} 项")
     cuda_cell = '<br>'.join(f'[{label}]({summary_link})' for label in (overall, host_label, unit, levels))
-    for row in registry['unit_tests']['additional_host_l1']:
+    host_cases = registry['unit_tests']['additional_host_l1']
+    for row in host_cases[:1]:
         name = row['nodeid'].split('::')[-1]
         label = 'Host L1 passed' if english else '主机 L1 通过'
-        cuda_cell += f'<br>[{name} · {label}]({validation}#host-{name})'
+        cuda_cell += f'<br>[{label} · {len(host_cases)} '+('additional cases' if english else '项（另列）')+f']({validation}#host-{name})'
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     count = len(repaired_templates(lock))
@@ -918,7 +927,7 @@ def unit_lines(registry,lock,english):
         label = ('Host L1 passed. Native comparison pending.' if english
                  else '主机 L1 通过，独立原生对照待补。')
         lines += [f'<a id="host-{name}"></a>', '',
-                  f"[`{row['nodeid']}`](../{evidence}) · {row['step']} · {label}", '']
+                  f"[`{row['nodeid']}`](../{evidence}) · {row.get('step', row.get('run'))} · {label}", '']
     for record in unit['additional_cuda_l1']:
         evidence = record['evidence']
         if english and evidence.startswith('support/evidence/cuda-unit-'):

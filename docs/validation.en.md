@@ -239,6 +239,54 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 [`tests/general/test_dataset.py::test_dataset_info`](../support/evidence/host-unit-303483.en.md) · 303483.0 · Host L1 passed. Native comparison pending.
 
+<a id="host-test_deepseek_v4_flash_thinking"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_reasoning_effort"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_reasoning_effort`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_generation_prompt"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_generation_prompt`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_chat_mode"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_chat_mode`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_tool_call"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_tool_call_keeps_history_thinking"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_tool_call_keeps_history_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_parallel_tool_calls"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_parallel_tool_calls`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v4_flash_is_text_only"></a>
+
+[`tests/test_align/test_template/test_deepseek_v4_flash.py::test_deepseek_v4_flash_is_text_only`](../support/evidence/host-template-batch-1225.en.md) · host-b41a06ac46d7 · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v2_5"></a>
+
+[`tests/test_align/test_template/test_template.py::test_deepseek_v2_5`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_qwen2_5_math_reward"></a>
+
+[`tests/test_align/test_template/test_template.py::test_qwen2_5_math_reward`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_deepseek_v3_1"></a>
+
+[`tests/test_align/test_template/test_template.py::test_deepseek_v3_1`](../support/evidence/host-template-batch-1225.en.md) · host-ac1391a6e63a · Host L1 passed. Native comparison pending.
+
+<a id="host-test_preserve_thinking"></a>
+
+[`tests/test_align/test_template/test_template.py::test_preserve_thinking`](../support/evidence/host-template-batch-1225.en.md) · host-3f8df5296984 · Host L1 passed. Native comparison pending.
+
 - `tests/test_align/test_template/test_video.py::test_ovis2_5` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
 - `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
 - `tests/eval/test_eval.py::test_eval_mllm` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
