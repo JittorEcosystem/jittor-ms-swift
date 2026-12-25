@@ -13,3 +13,5 @@ JSONL SHA256 `63e039b9e78afa092eb88be141b592b4daf2bcc42ad98874b663060134f686cf`
 pytest · 2 passed · 17.101 s
 
 - `tests/general/test_dataset.py::test_kto` · Used both original KTO Parquet shards.
+
+- `tests/general/test_dataset.py::test_cls` · Used the HC3-Chinese baike subset with the original preprocessing.

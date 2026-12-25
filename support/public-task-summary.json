@@ -988,6 +988,11 @@
         "nodeid": "tests/general/test_dataset.py::test_kto",
         "run": "host-2660795de229",
         "evidence": "support/evidence/host-batch-2660795de229.md"
+      },
+      {
+        "nodeid": "tests/general/test_dataset.py::test_cls",
+        "run": "host-2660795de229",
+        "evidence": "support/evidence/host-batch-2660795de229.md"
       }
     ]
   },

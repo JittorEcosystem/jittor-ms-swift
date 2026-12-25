@@ -13,3 +13,5 @@ JSONL SHA256 `63e039b9e78afa092eb88be141b592b4daf2bcc42ad98874b663060134f686cf`
 pytest · 2 passed · 17.101 s
 
 - `tests/general/test_dataset.py::test_kto` · 使用原始 KTO 数据的两个 Parquet 分片。
+
+- `tests/general/test_dataset.py::test_cls` · 使用 HC3-Chinese 的 baike 子集，保留官方数据预处理。
