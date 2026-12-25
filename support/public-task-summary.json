@@ -657,6 +657,10 @@
       {
         "nodeid": "tests/test_align/test_vllm_vlm.py::test_paddleocr_vl",
         "evidence": "support/evidence/cuda-unit-301155.md"
+      },
+      {
+        "nodeid": "tests/test_align/test_vllm_vlm.py::test_deepseek_vl_v2",
+        "evidence": "support/evidence/cuda-unit-304709.md"
       }
     ],
     "additional_cuda_l2": [
