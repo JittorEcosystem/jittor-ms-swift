@@ -978,6 +978,11 @@
         "nodeid": "tests/general/test_model.py::test_modelscope_hub",
         "run": "host-c36d2322f149",
         "evidence": "support/evidence/host-batch-c36d2322f149.md"
+      },
+      {
+        "nodeid": "tests/general/test_template.py::test_mllm",
+        "run": "host-18ff22f1152a",
+        "evidence": "support/evidence/host-batch-18ff22f1152a.md"
       }
     ]
   },
