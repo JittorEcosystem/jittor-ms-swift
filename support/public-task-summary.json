@@ -993,6 +993,11 @@
         "nodeid": "tests/general/test_dataset.py::test_cls",
         "run": "host-2660795de229",
         "evidence": "support/evidence/host-batch-2660795de229.md"
+      },
+      {
+        "nodeid": "tests/general/test_template.py::test_template",
+        "run": "host-ec72f231844e",
+        "evidence": "support/evidence/host-batch-ec72f231844e.md"
       }
     ]
   },

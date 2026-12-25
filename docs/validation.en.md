@@ -303,6 +303,10 @@ Step 278321.0 reloaded [epoch](../support/evidence/a-epoch-20261218.en.md) and [
 
 [`tests/general/test_dataset.py::test_cls`](../support/evidence/host-batch-2660795de229.en.md) · host-2660795de229 · Host L1 passed. Native comparison pending.
 
+<a id="host-test_template"></a>
+
+[`tests/general/test_template.py::test_template`](../support/evidence/host-batch-ec72f231844e.en.md) · host-ec72f231844e · Host L1 passed. Native comparison pending.
+
 - `tests/test_align/test_template/test_video.py::test_ovis2_5` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
 - `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)
 - `tests/eval/test_eval.py::test_eval_mllm` · [Reviewed evidence](../support/evidence/seven-group-unit-sync-20261209.en.md#dec11-update)

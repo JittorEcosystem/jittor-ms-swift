@@ -303,6 +303,10 @@ Gemma3n 在启用只读逐层采集时通过。此前未采集逐层数值的运
 
 [`tests/general/test_dataset.py::test_cls`](../support/evidence/host-batch-2660795de229.md) · host-2660795de229 · 主机 L1 通过，独立原生对照待补。
 
+<a id="host-test_template"></a>
+
+[`tests/general/test_template.py::test_template`](../support/evidence/host-batch-ec72f231844e.md) · host-ec72f231844e · 主机 L1 通过，独立原生对照待补。
+
 - `tests/test_align/test_template/test_video.py::test_ovis2_5` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
 - `tests/test_align/test_template/test_vision.py::test_mineru2_5_pro` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
 - `tests/eval/test_eval.py::test_eval_mllm` · [复核证据](../support/evidence/seven-group-unit-sync-20261209.md#dec11-update)
