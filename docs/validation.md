@@ -32,61 +32,63 @@ CUDA 验收 v2 对既有证据另作判定；旧测试结果和失败保留在�
 
 下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。
 
-| 模型与证据 | 官方用例 | CUDA Step | 功能验收 |
-|---|---|---|---|
-| [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 |
-| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 |
-| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 |
-| [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 |
-| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.md) | `test_codegeex4` | `275342.0` | 通过 |
-| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.md) | `test_mimo` | `275377.0` | 通过 |
-| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 |
-| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 |
-| [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 |
-| [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 |
-| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) | `test_dots_ocr` | `275802.0` | 通过 |
-| [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.md) | `test_deepseek_janus_pro_gene` | `275928.0` | 通过 |
-| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) | `test_qwen3_vl` | `276128.0` | 通过 |
-| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md) | `test_gemma3_vision` | `276281.0` | 通过 |
-| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.md) | `test_paligemma` | `276321.0` | 通过 |
-| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md) | `test_interns1` | `276401.0` | 通过 |
-| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | `test_deepseek_ocr_2` | `276486.0` | 通过 |
-| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md) | `test_minicpmv` | `276631.0` | 通过 |
-| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | `test_llava_onevision1_5` | `276722.0` | 通过 |
-| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.md) | `test_phi3_vision` | `276841.0` | 通过 |
-| [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 |
-| [Qwen3-4B](../support/evidence/a-astra2-qwen3-4b-profile-20261219.md) | `test_qwen3` | `278082.0` | 通过 |
-| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) | `test_megrez_omni` | `277131.0` | 通过 |
-| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | `test_llava_hf` | `277165.0` | 通过 |
-| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | `test_sensenova_si` | `277333.0` | 通过 |
-| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.md) | `test_llava` | `277314.0` | 通过 |
-| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md) | `test_gemma4` | `277336.0` | 通过 |
-| [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 |
-| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | `test_mplug_owl3` | `277572.0` | 通过 |
-| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md) | `test_medgemma3_vision` | `277723.0` | 通过 |
-| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.md) | `test_valley` | `277776.0` | 通过 |
-| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 |
-| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | `test_keye_vl` | `277911.0` | 通过 |
-| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 |
-| [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) | `test_deepseek_ocr` | `277991.0` | 通过 |
-| [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) | `test_unlimited_ocr` | `278000.0` | 通过 |
-| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | `test_phi4_vision` | `278044.0` | 通过 |
-| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) | `test_gemma3` | `278070.0` | 通过 |
-| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | `test_keye_vl_1_5` | `278096.0` | 通过 |
-| [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) | `test_deepseek_janus` | `278399.0` | 通过 |
-| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md) | `test_sailvl2` | `278472.0` | 通过 |
-| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | `test_doc_owl2` | `278567.0` | 通过 |
-| [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) | `test_ovis2` | `278701.0` | 通过 |
-| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | `test_ovis1_6_llama3` | `278902.0` | 通过 |
-| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 |
-| [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 |
-| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md) | `test_internvl2_phi3` | `279445.0` | 通过 |
-| [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) | `test_got_ocr_hf` | `280049.0` | 通过 |
-| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) | `test_ovis_ocr2` | `280810.0` | 通过 |
-| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 |
-| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | `test_paddle_ocr_1_5` | `282659.0` | 通过 |
-| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | `test_glm_ocr` | `282807.0` | 通过 |
-| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | `test_gemma3n` | `282962.0` | 通过 |
+| 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |
+|---|---|---|---|---|
+| [DeepSeek-R1-Distill](../support/evidence/e-astra3-deepseek-r1-profile-20261217.md) | `test_deepseek_r1_distill` | `274291.0` | 通过 | — |
+| [MiniCPM4](../support/evidence/e-astra3-minicpm4-profile-20261217.md) | `test_minicpm` | `274291.1` | 通过 | — |
+| [InternLM3](../support/evidence/e-astra2-internlm3-profile-20261217.md) | `test_internlm3` | `274404.0` | 通过 | — |
+| [InternLM-Chat-7B](../support/evidence/e-astra2-internlm-chat7b-profile-20261217.md) | `test_internlm` | `274437.0` | 通过 | — |
+| [CodeGeeX4](../support/evidence/e-astra2-codegeex4-profile-20261218.md) | `test_codegeex4` | `275342.0` | 通过 | — |
+| [MiMo-7B-RL-0530](../support/evidence/e-astra2-mimo-profile-20261218.md) | `test_mimo` | `275377.0` | 通过 | — |
+| [TeleChat2-7B-32K](../support/evidence/e-astra2-telechat2-profile-20261219.md) | `test_telechat2` | `279415.0` | 通过 | — |
+| [ChatGLM4](../support/evidence/e-astra2-chatglm4-profile-20261218.md) | `test_chatglm4` | `275416.0` | 通过 | — |
+| [HunyuanOCR](../support/evidence/f-astra3-hunyuanocr-profile-20261218.md) | `test_hunyuan_ocr` | `275444.0` | 通过 | — |
+| [UI-TARS-2B-SFT](../support/evidence/f-astra3-ui-tars-profile-20261218.md) | `test_ui_tars` | `275619.0` | 通过 | — |
+| [dots.ocr](../support/evidence/f-astra3-dots-ocr-profile-20261218.md) | `test_dots_ocr` | `275802.0` | 通过 | — |
+| [Janus-Pro-1B (interactive)](../support/evidence/f-astra3-janus-profile-20261218.md) | `test_deepseek_janus_pro_gene` | `275928.0` | 通过 | — |
+| [Qwen3-VL-4B-Instruct](../support/evidence/f-astra3-qwen3-vl-profile-20261218.md) | `test_qwen3_vl` | `276128.0` | 通过 | — |
+| [gemma-3-4b-it](../support/evidence/f-astra3-gemma3-vision-profile-20261218.md) | `test_gemma3_vision` | `276281.0` | 通过 | — |
+| [paligemma-3b-mix-224](../support/evidence/f-astra3-paligemma-profile-20261218.md) | `test_paligemma` | `276321.0` | 通过 | — |
+| [Intern-S1-mini](../support/evidence/f-astra3-intern-s1-mini-profile-20261218.md) | `test_interns1` | `276401.0` | 通过 | — |
+| [DeepSeek-OCR-2](../support/evidence/f-astra3-deepseek-ocr-2-profile-20261218.md) | `test_deepseek_ocr_2` | `276486.0` | 通过 | — |
+| [MiniCPM-V-4](../support/evidence/f-astra3-minicpm-v-4-profile-20261218.md) | `test_minicpmv` | `276631.0` | 通过 | — |
+| [LLaVA-OneVision-1.5-4B-Instruct](../support/evidence/f-astra3-llava-onevision-15-profile-20261218.md) | `test_llava_onevision1_5` | `276722.0` | 通过 | — |
+| [Phi-3.5-vision-instruct](../support/evidence/f-astra3-phi35-vision-profile-20261218.md) | `test_phi3_vision` | `276841.0` | 通过 | — |
+| [InternVL3-8B](../support/evidence/b-astra2-internvl3-8b-profile-20261218.md) | `test_internvl3_8b` | `277208.0` | 通过 | — |
+| [Qwen3-4B](../support/evidence/a-astra2-qwen3-4b-profile-20261219.md) | `test_qwen3` | `278082.0` | 通过 | — |
+| [Megrez-3B-Omni](../support/evidence/f-astra3-megrez-omni-profile-20261218.md) | `test_megrez_omni` | `277131.0` | 通过 | — |
+| [llava-v1.6-mistral-7b-hf](../support/evidence/f-astra3-llava-hf-profile-20261218.md) | `test_llava_hf` | `277165.0` | 通过 | — |
+| [SenseNova-SI-1.1-InternVL3-8B](../support/evidence/f-astra3-sensenova-si-profile-20261218.md) | `test_sensenova_si` | `277333.0` | 通过 | — |
+| [llava-v1.6-mistral-7b](../support/evidence/f-astra3-llava-next-profile-20261218.md) | `test_llava` | `277314.0` | 通过 | — |
+| [gemma-4-E2B-it](../support/evidence/f-astra3-gemma4-vision-profile-20261218.md) | `test_gemma4` | `277336.0` | 通过 | — |
+| [Yi-VL-6B](../support/evidence/f-astra3-yi-vl-profile-20261219.md) | `test_yi_vl` | `277438.0` | 通过 | — |
+| [mPLUG-Owl3-7B-241101](../support/evidence/f-astra3-mplug-owl3-profile-20261219.md) | `test_mplug_owl3` | `277572.0` | 通过 | — |
+| [medgemma-4b-it](../support/evidence/f-astra3-medgemma3-vision-profile-20261219.md) | `test_medgemma3_vision` | `277723.0` | 通过 | — |
+| [Valley-Eagle-7B](../support/evidence/f-astra3-valley-image-profile-20261219.md) | `test_valley` | `277776.0` | 通过 | — |
+| [Glyph](../support/evidence/f-astra3-glyph-profile-20261219.md) | `test_glyph` | `277890.0` | 通过 | — |
+| [Keye-VL-8B-Preview](../support/evidence/f-astra3-keye-vl-profile-20261219.md) | `test_keye_vl` | `277911.0` | 通过 | — |
+| [Qwen2.5-VL-7B-Instruct](../support/evidence/f-astra3-qwen25-vl-batch-profile-20261219.md) | `test_qwen2_5_vl_batch_infer` | `277951.0` | 通过 | — |
+| [DeepSeek-OCR](../support/evidence/f-astra3-deepseek-ocr-profile-20261219.md) | `test_deepseek_ocr` | `277991.0` | 通过 | — |
+| [Unlimited-OCR](../support/evidence/f-astra3-unlimited-ocr-profile-20261219.md) | `test_unlimited_ocr` | `278000.0` | 通过 | — |
+| [Phi-4-multimodal-instruct](../support/evidence/f-astra3-phi4-vision-profile-20261219.md) | `test_phi4_vision` | `278044.0` | 通过 | — |
+| [gemma-3-1b-it](../support/evidence/f-astra3-gemma3-llm-profile-20261219.md) | `test_gemma3` | `278070.0` | 通过 | — |
+| [Keye-VL-1_5-8B](../support/evidence/f-astra3-keye-vl-15-image-profile-20261219.md) | `test_keye_vl_1_5` | `278096.0` | 通过 | — |
+| [Janus-Pro-7B](../support/evidence/f-astra3-janus-pro-cu13-profile-20261219.md) | `test_deepseek_janus` | `278399.0` | 通过 | — |
+| [SAIL-VL2-2B](../support/evidence/f-astra3-sailvl2-cudnn19-profile-20261219.md) | `test_sailvl2` | `278472.0` | 通过 | — |
+| [DocOwl2](../support/evidence/f-astra3-docowl2-attention-profile-20261219.md) | `test_doc_owl2` | `278567.0` | 通过 | — |
+| [Ovis2-2B](../support/evidence/f-astra3-ovis2-ordered-rms-profile-20261219.md) | `test_ovis2` | `278701.0` | 通过 | — |
+| [Ovis1.6-Llama3.2-3B](../support/evidence/f-astra3-ovis16-siglip-profile-20261219.md) | `test_ovis1_6_llama3` | `278902.0` | 通过 | — |
+| [InternVL2_5-1B-MPO](../support/evidence/f-astra3-internvl25-mpo-video-profile-20261219.md) | `test_internvl2_5_mpo` | `278951.0` | 通过 | — |
+| [InternVL2_5-1B-MPO (image)](../support/evidence/f-astra3-internvl25-mpo-image-profile-20261219.md) | `test_internvl2_5_mpo` | `279267.0` | 通过 | 通过 · `274612.0` → `279267.0` |
+| [Mini-InternVL-Chat-4B-V1-5](../support/evidence/f-astra3-mini-internvl4b-phi3-profile-20261220.md) | `test_internvl2_phi3` | `279445.0` | 通过 | 通过 · `269091.0` → `279445.0` |
+| [GOT-OCR HF](../support/evidence/f-astra3-got-ocr-l2-profile-20261220.md) | `test_got_ocr_hf` | `280049.0` | 通过 | 通过 · `279410.0` → `280049.0` |
+| [OvisOCR2](../support/evidence/f-astra3-ovisocr2-l2-profile-20261220.md) | `test_ovis_ocr2` | `280810.0` | 通过 | 通过 · `280243.0` → `280810.0` |
+| [paligemma2-3b-ft-docci-448](../support/evidence/f-astra3-paligemma2-profile-20261220.md) | `test_paligemma2` | `281915.0` | 通过 | — |
+| [PaddleOCR-VL-1.5](../support/evidence/f-astra3-paddleocr-vl15-profile-20261220.md) | `test_paddle_ocr_1_5` | `282659.0` | 通过 | — |
+| [GLM-OCR](../support/evidence/f-astra3-glm-ocr-profile-20261220.md) | `test_glm_ocr` | `282807.0` | 通过 | — |
+| [gemma-3n-E2B-it](../support/evidence/f-astra3-gemma3n-profile-20261220.md) | `test_gemma3n` | `282962.0` | 通过 | — |
+
+破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。
 
 每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。
 

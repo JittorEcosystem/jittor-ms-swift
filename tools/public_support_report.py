@@ -511,8 +511,9 @@ def support(registry,titles,lock,english):
     snapshot_label = 'December 13 rerun status' if english else '12 月 13 日复测进度'
     cuda_cell += f'<br>[{snapshot_label}](validation-status-20261213{suffix}.md)'
     count = len(repaired_templates(lock))
-    profile_label = (f'CUDA functional passes with fixes: {count} (separate)' if english
-                     else f'CUDA 修复配置功能通过 {count} 项（单列）')
+    paired = len(repaired_l2_steps(lock))
+    profile_label = (f'CUDA with fixes · {count} functional passes, including {paired} L2 passes (separate)' if english
+                     else f'CUDA 修复配置功能通过 {count} 项，其中 L2 通过 {paired} 项（单列）')
     cuda_cell += f'<br>[{profile_label}]({validation}#astra3-repaired-templates)'
     guard_label = 'Guard last-token L2 (2 repaired)' if english else 'Guard 末位 L2（修复配置 2 项）'
     cuda_cell += f'<br>[{guard_label}]({validation}#guard-logits)'
@@ -712,6 +713,40 @@ def repaired_templates(lock):
     return rows
 
 
+def repaired_l2_steps(lock):
+    """Keep numerical evidence within the exact repaired profile that produced it."""
+    steps = {}
+    for _, _, step, stem in repaired_templates(lock):
+        if stem not in {
+            'f-astra3-internvl25-mpo-image-profile-20261219',
+            'f-astra3-mini-internvl4b-phi3-profile-20261220',
+            'f-astra3-got-ocr-l2-profile-20261220',
+            'f-astra3-ovisocr2-l2-profile-20261220',
+        }:
+            continue
+        data = json.loads((ROOT / 'support/evidence' / (stem + '.json')).read_text())
+        native, comparison = data['native'], data['comparison']
+        if stem.startswith('f-astra3-mini-internvl4b-'):
+            # Only the successful native phase of 269091.0 is reused.
+            ok = (native['native_pytest_exit'] == native['native_control_exit'] == 0
+                  and comparison['weight_digest_match'] is True
+                  and comparison['prefixes_and_generated_ids_exact'] is True
+                  and comparison['exact_fp32_score_arrays'] == 274
+                  and data['control']['fallback_before'] == data['control']['fallback_after'] == 0)
+        elif stem.startswith('f-astra3-internvl25-mpo-image-'):
+            ok = (comparison['pass'] is True and not comparison['missing']
+                  and not comparison['extra'] and not comparison['failures']
+                  and sum(comparison['counts'].values()) == 362)
+        else:
+            ok = (data['full_model_L2_pass'] is True and comparison['pass'] is True
+                  and not comparison['errors']
+                  and comparison.get('hashes_equal', comparison.get('exact')) == comparison['count'])
+        if not ok or native['allocated_gpu_count'] != 1 or not re.fullmatch(r'\d+\.\d+', native['step']):
+            raise ValueError('Review paired numerical evidence: ' + stem)
+        steps[stem] = (native['step'], step)
+    return steps
+
+
 def accepted_unit_totals(lock):
     data = json.loads((ROOT / 'support/accepted-unit-nodes.json').read_text())
     if data['upstream_commit'] != lock['commit'] or set(data['collected']) != set(data['groups']):
@@ -813,12 +848,20 @@ def unit_lines(registry,lock,english):
               '### ' + ('Repaired CUDA templates' if english else 'CUDA 模板修复配置'), '',
               ('These functional checks use separate revisions or runtime profiles and are excluded from pinned counts.'
                if english else '下列功能验收使用独立修复版本或运行配置，固定版统计保持不变。'), '']
-    lines += [('| Model and evidence | Official test | CUDA Step | Functional check |' if english else
-               '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 |'), '|---|---|---|---|']
+    lines += [('| Model and evidence | Official test | CUDA Step | Functional check | Numerical check L2 (native → Jittor) |' if english else
+               '| 模型与证据 | 官方用例 | CUDA Step | 功能验收 | 数值对照 L2（原生 → Jittor） |'), '|---|---|---|---|---|']
     suffix = '.en' if english else ''
     passed = 'Passed' if english else '通过'
+    paired_steps = repaired_l2_steps(lock)
     for model, test, step, stem in repaired_templates(lock):
-        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} |')
+        result = '—'
+        if stem in paired_steps:
+            native, candidate = paired_steps[stem]
+            result = f'{passed} · `{native}` → `{candidate}`'
+
+        lines.append(f'| [{model}](../support/evidence/{stem}{suffix}.md) | `{test}` | `{step}` | {passed} | {result} |')
+    lines += ['', ('A dash means no L2 pass is recorded for this profile. Only the successful native phase of 269091.0 is reused. Its job failed on an earlier candidate.'
+                   if english else '破折号表示此配置未登记 L2 通过。269091.0 仅复用成功的原生阶段，旧候选失败导致该作业整体失败。')]
     lines += ['', ('Each step used one RTX 4090 with zero fallbacks. Janus-Pro-1B checks interactive image input only. Image generation and answer correctness remain unverified. These checks do not establish numerical or performance parity.'
                   if english else '每项使用 1 张 RTX 4090，回退次数均为 0。Janus-Pro-1B 仅验证图文交互完成，未验证文生图或答案正确性。未据此认定数值或性能对齐。')]
     lines += ['', ('[Video and audio diagnostics](../support/evidence/a-video-audio-boundaries-20261222.md) matched all 27 Keye-VL 1.5 encoder layers. The first generated token mismatch was at position 60. After the frame 0 pre_norm mismatch on 287350.0, step 290185.0 matched all 19 frame normalizations. The first projection differed there. A [cuBLASLt 13.1.0 replay](../support/evidence/a-keye-projection-20261223.md) matched all 78 video observations on 290390.0. Step 292315.0 matched all 106 observations from pixels through projection on one GPU. The two-GPU model still diverged. Gemma3n step 287341.0 matched all 28 first-block observations with explicit transposed input storage for the projection. Step 291324.0 reproduced 109,359 projection differences by changing only the convolution output layout. Step 291820.0 matched all 28 observations using the original Gemma3n block and its unmodified projection. Step 292623.0 matched all 28 observations in the second audio block. Both L2 checks remain open.'
