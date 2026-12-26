@@ -1,0 +1,68 @@
+{
+  "node": "tests/test_align/test_template/test_llm.py::test_yufeng_xguard",
+  "upstream": "ff5128777dd3dc5538f1a95fbcc29442c327d7d2",
+  "model": "Alibaba-AAIG/YuFeng-XGuard-Reason-0.6B",
+  "comparison": {
+    "same_physical_gpu": false,
+    "checks": {
+      "node": true,
+      "model": true,
+      "manifest": true,
+      "source": true,
+      "requests": true,
+      "responses": true,
+      "seed": true,
+      "transformers": true,
+      "assertions": true,
+      "state": true,
+      "templates": true,
+      "row_count": true,
+      "generation": true,
+      "matching_inputs": true,
+      "scores": true,
+      "device_model": true
+    },
+    "steps": [
+      "307229.0",
+      "307423.0"
+    ],
+    "atol": 0.01,
+    "rtol": 0.01,
+    "native_rows": 222,
+    "candidate_rows": 222,
+    "different_rows": 0,
+    "outside": 0,
+    "max_abs": 0.0
+  },
+  "runs": [
+    {
+      "step": "307229.0",
+      "host": "cscg-qh07",
+      "elapsed": "00:00:22",
+      "gpu": "1 × RTX 4090",
+      "step_exit": "0:0",
+      "framework": "2.11.0+cu130",
+      "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+      "manifest_sha256": "3229c596c649127679679f55df2791a20e0cf9fb2b43f54fa7e28d0a9554e158",
+      "scores_receipt_sha256": "7ec1c96a1ed3b8c2883c5acc6b927929796635eb72e130c5c98f53b82b55124d",
+      "state_sha256": "6f49d39cfb8fcd5927fd6a72e306534b761f31e5382e65f6639b711398ed6c94",
+      "raw_sha256": "ab4bb36ff0d3355915e2d948953839e53b64bc881f657537b9c8efde99c973b0"
+    },
+    {
+      "step": "307423.0",
+      "host": "cscg-qh10",
+      "elapsed": "00:00:24",
+      "gpu": "1 × RTX 4090",
+      "step_exit": "0:0",
+      "framework": "2.0.2",
+      "source_sha256": "4c12e194ea80fff13ba45d69593945917b0b4521526e082832488ba0fe036327",
+      "manifest_sha256": "3229c596c649127679679f55df2791a20e0cf9fb2b43f54fa7e28d0a9554e158",
+      "scores_receipt_sha256": "258dabd7d967fd485f79357b9a26f538a37c24ba1f5318e5187d83d5f16c4a0b",
+      "state_sha256": "6f49d39cfb8fcd5927fd6a72e306534b761f31e5382e65f6639b711398ed6c94",
+      "raw_sha256": "18c5248b02e5436ffc825dcd8f4859ce08d894043e5d9303d8261479a88ab873"
+    }
+  ],
+  "flash_hits": 6216,
+  "fallback": 0,
+  "inv_freq_sha256": "138c99b109d7affbfba059e435670918fe4531bce4709b6e86f3f22f7ef80f6e"
+}
